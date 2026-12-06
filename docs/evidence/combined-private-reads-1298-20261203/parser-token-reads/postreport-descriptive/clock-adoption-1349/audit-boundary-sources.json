@@ -1,0 +1,22 @@
+{
+  "purpose": "I use these documents to define a finite CPython source-model guard, not a sandbox or executable attestation.",
+  "runtime_evidence_not_yet_obtained": true,
+  "sources": [
+    {
+      "fact": "Python audit hooks may abort events but are not a sandbox against malicious trusted Python.",
+      "url": "https://docs.python.org/3.12/library/sys.html"
+    },
+    {
+      "fact": "The documented events include os.kill/killpg/exec/fork/system/posix_spawn, subprocess.Popen, socket events and _thread.start_new_thread.",
+      "url": "https://docs.python.org/3.12/library/audit_events.html"
+    },
+    {
+      "fact": "The315 table also lists thread/process/network audit events.",
+      "url": "https://docs.python.org/3.15/library/audit_events.html"
+    },
+    {
+      "fact": "The start_new_thread function calls PySys_Audit before allocating/starting the thread.",
+      "url": "https://raw.githubusercontent.com/python/cpython/v3.12.3/Modules/_threadmodule.c"
+    }
+  ]
+}

@@ -1,0 +1,696 @@
+{
+  "clock": "I wrap every fresh Clock.now after exec and preserve original return/increment and direct value mutation semantics.",
+  "critical_dispatch": "I check exact file/line, loaded fake class or reviewed lambda, LIFO lease and final guard identity; the CPython hook still denies real effects.",
+  "critical_model_leases": [
+    {
+      "file": "check_watched_pump.py",
+      "line": 65,
+      "replacement": "that loaded check_process_pump.SimulatedPopen",
+      "restores": "previous installed guard",
+      "target": "subprocess.Popen"
+    },
+    {
+      "file": "check_native_live_control.py",
+      "line": 108,
+      "replacement": "that live matrix Process subclass",
+      "restores": "previous loaded SimulatedPopen",
+      "target": "subprocess.Popen"
+    },
+    {
+      "file": "check_native_alarm_control.py",
+      "line": 143,
+      "replacement": "that alarm matrix Process subclass",
+      "restores": "previous loaded SimulatedPopen",
+      "target": "subprocess.Popen"
+    },
+    {
+      "file": "check_watched_pump.py",
+      "line": 74,
+      "replacement": "line71 reviewed lambda",
+      "restores": "previous installed guard",
+      "target": "process_pump.get_process_group"
+    },
+    {
+      "file": "check_watched_pump.py",
+      "line": 74,
+      "replacement": "line72 reviewed lambda",
+      "restores": "previous installed guard",
+      "target": "process_pump.signal_group"
+    },
+    {
+      "file": "check_watched_pump.py",
+      "line": 74,
+      "replacement": "line73 reviewed lambda",
+      "restores": "previous installed guard",
+      "target": "process_pump.signal_pid"
+    }
+  ],
+  "descriptor_operations": "I track open/pipe/dup and recognize private io.open descriptors from their current procfs target before metadata operations. Final actual descriptor identity census must equal its baseline.",
+  "entropy_max_bytes": 256,
+  "environment": "I pass one fixed parent environment and refuse putenv/unsetenv audit events; source reads grant no host authentication.",
+  "metadata_only": true,
+  "new_target_executed": false,
+  "patch_sites": [
+    {
+      "executed": true,
+      "expression": "patch.object(n.capture.subprocess, 'Popen', Process)",
+      "file": "check_native_alarm_control.py",
+      "function": "run_case",
+      "line": 143,
+      "rule": "I permit this exact reviewed test patch; process/signal targets require checked LIFO model leases."
+    },
+    {
+      "executed": true,
+      "expression": "patch.object(n.owner, 'OwnedPump', make)",
+      "file": "check_native_alarm_control.py",
+      "function": "run_case",
+      "line": 143,
+      "rule": "I permit this exact reviewed test patch; process/signal targets require checked LIFO model leases."
+    },
+    {
+      "executed": true,
+      "expression": "patch.object(n.io, 'OwnedFixture', owned_fixture)",
+      "file": "check_native_alarm_control.py",
+      "function": "run_case",
+      "line": 144,
+      "rule": "I permit this exact reviewed test patch; process/signal targets require checked LIFO model leases."
+    },
+    {
+      "executed": true,
+      "expression": "patch.object(n.product, 'finish_owned', finish)",
+      "file": "check_native_alarm_control.py",
+      "function": "run_case",
+      "line": 145,
+      "rule": "I permit this exact reviewed test patch; process/signal targets require checked LIFO model leases."
+    },
+    {
+      "executed": true,
+      "expression": "patch.object(n.files.NegativeReportFile, 'after_negative_sampler', report_after)",
+      "file": "check_native_alarm_control.py",
+      "function": "run_case",
+      "line": 145,
+      "rule": "I permit this exact reviewed test patch; process/signal targets require checked LIFO model leases."
+    },
+    {
+      "executed": true,
+      "expression": "patch.object(n, 'prepared_unchanged', unchanged)",
+      "file": "check_native_alarm_control.py",
+      "function": "run_case",
+      "line": 146,
+      "rule": "I permit this exact reviewed test patch; process/signal targets require checked LIFO model leases."
+    },
+    {
+      "executed": true,
+      "expression": "patch.object(m.pump, 'tick', tick)",
+      "file": "check_native_alarm_control.py",
+      "function": "run_case",
+      "line": 146,
+      "rule": "I permit this exact reviewed test patch; process/signal targets require checked LIFO model leases."
+    },
+    {
+      "executed": true,
+      "expression": "patch.object(m.pump.selector, 'select', lambda timeout: selector(0))",
+      "file": "check_native_alarm_control.py",
+      "function": "run_case",
+      "line": 147,
+      "rule": "I permit this exact reviewed test patch; process/signal targets require checked LIFO model leases."
+    },
+    {
+      "executed": true,
+      "expression": "patch.object(n.io, 'write_pipe', write_command)",
+      "file": "check_native_alarm_control.py",
+      "function": "run_case",
+      "line": 147,
+      "rule": "I permit this exact reviewed test patch; process/signal targets require checked LIFO model leases."
+    },
+    {
+      "executed": false,
+      "expression": "patch.object(g, 'EXE', os.fsencode(executable))",
+      "file": "check_native_alarm_control.py",
+      "function": "__init__",
+      "line": 48,
+      "rule": "I do not execute this peer main or nested helper. Critical effect guards still apply."
+    },
+    {
+      "executed": true,
+      "expression": "patch.object(n.files.ReportFile, 'evidence', side_effect=RuntimeError('modeled report evidence failure'))",
+      "file": "check_native_live_control.py",
+      "function": "run_case",
+      "line": 107,
+      "rule": "I permit this exact reviewed test patch; process/signal targets require checked LIFO model leases."
+    },
+    {
+      "executed": true,
+      "expression": "patch.object(n.capture.subprocess, 'Popen', Process)",
+      "file": "check_native_live_control.py",
+      "function": "run_case",
+      "line": 108,
+      "rule": "I permit this exact reviewed test patch; process/signal targets require checked LIFO model leases."
+    },
+    {
+      "executed": true,
+      "expression": "patch.object(n.owner, 'OwnedPump', make)",
+      "file": "check_native_live_control.py",
+      "function": "run_case",
+      "line": 108,
+      "rule": "I permit this exact reviewed test patch; process/signal targets require checked LIFO model leases."
+    },
+    {
+      "executed": true,
+      "expression": "patch.object(n, 'prepared_unchanged', unchanged)",
+      "file": "check_native_live_control.py",
+      "function": "run_case",
+      "line": 109,
+      "rule": "I permit this exact reviewed test patch; process/signal targets require checked LIFO model leases."
+    },
+    {
+      "executed": true,
+      "expression": "patch.object(n.product, 'finish_owned', finish)",
+      "file": "check_native_live_control.py",
+      "function": "run_case",
+      "line": 109,
+      "rule": "I permit this exact reviewed test patch; process/signal targets require checked LIFO model leases."
+    },
+    {
+      "executed": true,
+      "expression": "patch.object(m.pump, 'tick', tick)",
+      "file": "check_native_live_control.py",
+      "function": "run_case",
+      "line": 110,
+      "rule": "I permit this exact reviewed test patch; process/signal targets require checked LIFO model leases."
+    },
+    {
+      "executed": true,
+      "expression": "patch.object(m.pump.selector, 'select', lambda timeout: selector(0))",
+      "file": "check_native_live_control.py",
+      "function": "run_case",
+      "line": 110,
+      "rule": "I permit this exact reviewed test patch; process/signal targets require checked LIFO model leases."
+    },
+    {
+      "executed": true,
+      "expression": "patch.object(n.io, 'write_pipe', write_command)",
+      "file": "check_native_live_control.py",
+      "function": "run_case",
+      "line": 111,
+      "rule": "I permit this exact reviewed test patch; process/signal targets require checked LIFO model leases."
+    },
+    {
+      "executed": false,
+      "expression": "patch.object(g, 'EXE', os.fsencode(executable))",
+      "file": "check_native_live_control.py",
+      "function": "__init__",
+      "line": 50,
+      "rule": "I do not execute this peer main or nested helper. Critical effect guards still apply."
+    },
+    {
+      "executed": true,
+      "expression": "patch.object(p.subprocess, 'Popen', legacy.SimulatedPopen)",
+      "file": "check_watched_pump.py",
+      "function": "model",
+      "line": 65,
+      "rule": "I permit this exact reviewed test patch; process/signal targets require checked LIFO model leases."
+    },
+    {
+      "executed": true,
+      "expression": "patch.multiple(p.notice_module.select, create=True, **p.notice_module.KQUEUE_CONSTANTS)",
+      "file": "check_watched_pump.py",
+      "function": "model",
+      "line": 66,
+      "rule": "I permit this exact reviewed test patch; process/signal targets require checked LIFO model leases."
+    },
+    {
+      "executed": true,
+      "expression": "patch.object(obj, key, value)",
+      "file": "check_watched_pump.py",
+      "function": "model",
+      "line": 74,
+      "rule": "I permit this exact reviewed test patch; process/signal targets require checked LIFO model leases."
+    },
+    {
+      "executed": false,
+      "expression": "patch.object(p, 'make_exit_notice', factory)",
+      "file": "check_watched_pump.py",
+      "function": "ownership",
+      "line": 107,
+      "rule": "I do not execute this peer main or nested helper. Critical effect guards still apply."
+    },
+    {
+      "executed": false,
+      "expression": "patch.object(m.pump.selector, 'select', side_effect=OSError(5, 'modeled selector failure'))",
+      "file": "check_watched_pump.py",
+      "function": "selector_failure",
+      "line": 234,
+      "rule": "I do not execute this peer main or nested helper. Critical effect guards still apply."
+    },
+    {
+      "executed": false,
+      "expression": "patch.object(p.notice_module, 'make_queue', lambda: Queue())",
+      "file": "check_watched_pump.py",
+      "function": "failed_refusal_clock",
+      "line": 247,
+      "rule": "I do not execute this peer main or nested helper. Critical effect guards still apply."
+    },
+    {
+      "executed": false,
+      "expression": "patch.object(p, 'now_ns', clock)",
+      "file": "check_watched_pump.py",
+      "function": "failed_refusal_clock",
+      "line": 257,
+      "rule": "I do not execute this peer main or nested helper. Critical effect guards still apply."
+    },
+    {
+      "executed": false,
+      "expression": "patch.object(m.pump.selector, 'select', select)",
+      "file": "check_watched_pump.py",
+      "function": "failed_refusal_clock",
+      "line": 257,
+      "rule": "I do not execute this peer main or nested helper. Critical effect guards still apply."
+    },
+    {
+      "executed": false,
+      "expression": "patch.object(p, 'now_ns', clock)",
+      "file": "check_watched_pump.py",
+      "function": "inner_cancellation",
+      "line": 289,
+      "rule": "I do not execute this peer main or nested helper. Critical effect guards still apply."
+    },
+    {
+      "executed": false,
+      "expression": "patch.object(p.notice_module, 'now_ns', clock)",
+      "file": "check_watched_pump.py",
+      "function": "inner_cancellation",
+      "line": 289,
+      "rule": "I do not execute this peer main or nested helper. Critical effect guards still apply."
+    },
+    {
+      "executed": false,
+      "expression": "patch.object(p.notice_module, 'make_queue', lambda: other_queue)",
+      "file": "check_watched_pump.py",
+      "function": "cross_row",
+      "line": 311,
+      "rule": "I do not execute this peer main or nested helper. Critical effect guards still apply."
+    },
+    {
+      "executed": false,
+      "expression": "patch.object(m.pump.selector, 'select', side_effect=original)",
+      "file": "check_watched_pump.py",
+      "function": "interrupted_retention",
+      "line": 324,
+      "rule": "I do not execute this peer main or nested helper. Critical effect guards still apply."
+    },
+    {
+      "executed": false,
+      "expression": "patch.object(m.pump, '_refuse_exit', side_effect=KeyboardInterrupt('modeled early retention interruption'))",
+      "file": "check_watched_pump.py",
+      "function": "interrupted_retention",
+      "line": 324,
+      "rule": "I do not execute this peer main or nested helper. Critical effect guards still apply."
+    },
+    {
+      "executed": false,
+      "expression": "patch.object(m.queue, 'control', control)",
+      "file": "check_watched_pump.py",
+      "function": "trailing_clock_failure",
+      "line": 344,
+      "rule": "I do not execute this peer main or nested helper. Critical effect guards still apply."
+    },
+    {
+      "executed": false,
+      "expression": "patch.object(p.notice_module, 'now_ns', failing_clock)",
+      "file": "check_watched_pump.py",
+      "function": "trailing_clock_failure",
+      "line": 344,
+      "rule": "I do not execute this peer main or nested helper. Critical effect guards still apply."
+    },
+    {
+      "executed": false,
+      "expression": "patch.object(p, 'make_exit_notice', factory)",
+      "file": "check_watched_pump.py",
+      "function": "actual_owner",
+      "line": 495,
+      "rule": "I do not execute this peer main or nested helper. Critical effect guards still apply."
+    }
+  ],
+  "source_file_limit": 1048576,
+  "source_files": 40,
+  "source_model_host_authentication": false,
+  "source_snapshots": [
+    {
+      "bytes": 13837,
+      "limit": 1048576,
+      "name": "check_identity.py",
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_identity.py",
+      "role": "external-trusted-test-peer",
+      "sha256": "108719a83e3ae69b873d66b497dc2e70da0e670dd45a1558562e5aed31ede610"
+    },
+    {
+      "bytes": 7096,
+      "limit": 1048576,
+      "name": "check_macho_image.py",
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_macho_image.py",
+      "role": "external-trusted-test-peer",
+      "sha256": "5f0a348b9c845c8909684685dfef2d4edcfdef89767d1b89266a55b99adc6036"
+    },
+    {
+      "bytes": 22039,
+      "limit": 1048576,
+      "name": "check_native_alarm_control.py",
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-retention-1349/successor/check_native_alarm_control.py",
+      "role": "selected-data-explicit-trusted-test",
+      "sha256": "9e86a318a93fb2446ccd6bf895fb4ef6ecb564272895d88e6dd97f41e2f25b9a"
+    },
+    {
+      "bytes": 12002,
+      "limit": 1048576,
+      "name": "check_native_live_control.py",
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-retention-1349/successor/check_native_live_control.py",
+      "role": "selected-data-explicit-trusted-test",
+      "sha256": "99ef61dd54764d5df54a7f0d56f60590a28c096ee03353c0be1ddca22d0908a7"
+    },
+    {
+      "bytes": 11551,
+      "limit": 1048576,
+      "name": "check_owner_fixture_integration.py",
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_owner_fixture_integration.py",
+      "role": "external-trusted-test-peer",
+      "sha256": "c94c591954991fa33b3927c28be800ac0667adb87445e919094ee340ff1047fa"
+    },
+    {
+      "bytes": 22034,
+      "limit": 1048576,
+      "name": "check_phase_window.py",
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_phase_window.py",
+      "role": "external-trusted-test-peer",
+      "sha256": "65ef0fa995f39a700d6a380ab14f30f859cb46c3d9ebdd7452c443d698c3b041"
+    },
+    {
+      "bytes": 20122,
+      "limit": 1048576,
+      "name": "check_process_pump.py",
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_process_pump.py",
+      "role": "external-trusted-test-peer",
+      "sha256": "1830afb29c58a054e143b5016d7cc90da86df855995bbaaf1de983da666b00a6"
+    },
+    {
+      "bytes": 20355,
+      "limit": 1048576,
+      "name": "check_sample_report.py",
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_sample_report.py",
+      "role": "external-trusted-test-peer",
+      "sha256": "d75c127b33a899a6fde1af03ba94ff8f169b240fe4a0450e5905a87d41fdde8e"
+    },
+    {
+      "bytes": 31632,
+      "limit": 1048576,
+      "name": "check_watched_pump.py",
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_watched_pump.py",
+      "role": "external-trusted-test-peer",
+      "sha256": "b1ce43a664133281d66a55b10aed4feddb8282dc1be057cc24c490122c7cd97c"
+    },
+    {
+      "bytes": 17088,
+      "limit": 1048576,
+      "name": "controller_io.py",
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-retention-1349/successor/controller_io.py",
+      "role": "selected-code",
+      "sha256": "54d9602bba1a8a78db1bb46c5023fbef9abdf5569688261a975da8c2f365deed"
+    },
+    {
+      "bytes": 24947,
+      "limit": 1048576,
+      "name": "controller_owner.py",
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-retention-1349/successor/controller_owner.py",
+      "role": "selected-code",
+      "sha256": "19f196ff1e2db5d8399a72b4fe2494ef02e707e64a01178faf2c2429ecb04f88"
+    },
+    {
+      "bytes": 7940,
+      "limit": 1048576,
+      "name": "death_sampler.py",
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-retention-1349/successor/death_sampler.py",
+      "role": "selected-code",
+      "sha256": "462e3782421a380f7f4ab4ec0b06e6f938d84e0c69c2c43ba1b111a71a31dba3"
+    },
+    {
+      "bytes": 5710,
+      "limit": 1048576,
+      "name": "detached_identity.py",
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-retention-1349/successor/detached_identity.py",
+      "role": "selected-code",
+      "sha256": "099eb37c40bdbb0e7e7ad9394ffc7c331627497db342774b52e3873d6db43692"
+    },
+    {
+      "bytes": 6994,
+      "limit": 1048576,
+      "name": "exit_notice.py",
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-retention-1349/successor/exit_notice.py",
+      "role": "selected-code",
+      "sha256": "09eaabd3e6dfa90e523eee6ceb7c4f276b21dbb9eac1803a1f3dafd5e48c42ef"
+    },
+    {
+      "bytes": 10183,
+      "limit": 1048576,
+      "name": "exit_window.py",
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-retention-1349/successor/exit_window.py",
+      "role": "selected-code",
+      "sha256": "2b311bb6ad6570fb73d55a565a5c9916b1c9b0bb4c3129d36c1966a99a50a653"
+    },
+    {
+      "bytes": 12980,
+      "limit": 1048576,
+      "name": "fixture_checks.py",
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-retention-1349/successor/fixture_checks.py",
+      "role": "selected-code",
+      "sha256": "3edaef38212906a7e793d943c8efccd9ba3691bf06c4ecb616a227b49729f2e8"
+    },
+    {
+      "bytes": 14818,
+      "limit": 1048576,
+      "name": "fixture_protocol.py",
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-retention-1349/successor/fixture_protocol.py",
+      "role": "selected-code",
+      "sha256": "7f40699eea091c6a5c56aa07523e073248e92ea16df4872803b96680177a8e72"
+    },
+    {
+      "bytes": 15800,
+      "limit": 1048576,
+      "name": "forced_sampler.py",
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-retention-1349/successor/forced_sampler.py",
+      "role": "selected-code",
+      "sha256": "55a809efc0919a96dffe911264534ed4e4118357d435ec0c210f2adb7d229200"
+    },
+    {
+      "bytes": 961,
+      "limit": 1048576,
+      "name": "guard_commands.py",
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-retention-1349/successor/guard_commands.py",
+      "role": "selected-code",
+      "sha256": "6294953aee322351df65f599f8291dcb8b46f9eefd6e420ed790c3ae9dcffa98"
+    },
+    {
+      "bytes": 24094,
+      "limit": 1048576,
+      "name": "held_writer.py",
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-retention-1349/successor/held_writer.py",
+      "role": "selected-code",
+      "sha256": "388c6bcefc24b7527099da17f2fc7538be90a68a8dc0d6edb36ab300d22d7e3b"
+    },
+    {
+      "bytes": 1847,
+      "limit": 1048576,
+      "name": "helper_build_argv.py",
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-retention-1349/successor/helper_build_argv.py",
+      "role": "selected-code",
+      "sha256": "b5021fa7bbb9de8b11b9f0e1cc3431a28eb1ddc03b011e1502d017650e57cdf3"
+    },
+    {
+      "bytes": 526,
+      "limit": 1048576,
+      "name": "helper_capture_policy.py",
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-retention-1349/successor/helper_capture_policy.py",
+      "role": "selected-code",
+      "sha256": "b7d7f6094f8a56c00b61b2d772fe5e45c050a47ab1b70fdc99859bed3669a6a0"
+    },
+    {
+      "bytes": 1006,
+      "limit": 1048576,
+      "name": "helper_command_deadline.py",
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-retention-1349/successor/helper_command_deadline.py",
+      "role": "selected-code",
+      "sha256": "64c547c88ac7141146ce76f44b098555a1145743ca5a6d6e0e022c7945bea54a"
+    },
+    {
+      "bytes": 2482,
+      "limit": 1048576,
+      "name": "helper_dependencies.py",
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-retention-1349/successor/helper_dependencies.py",
+      "role": "selected-code",
+      "sha256": "de9de8ba0e7741fd192879b3184db38c113d21f28d27ff253f09765b7a343cd9"
+    },
+    {
+      "bytes": 16970,
+      "limit": 1048576,
+      "name": "identity.py",
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-retention-1349/successor/identity.py",
+      "role": "selected-code",
+      "sha256": "a139d02c420256991abf439288e49e409fd065e04ffe186cae1a9f2ab361ab00"
+    },
+    {
+      "bytes": 5087,
+      "limit": 1048576,
+      "name": "macho_image.py",
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-retention-1349/successor/macho_image.py",
+      "role": "selected-code",
+      "sha256": "418d12b839289efe9a23250a13322ccd006d5c493527df00b196ef77732b8e5f"
+    },
+    {
+      "bytes": 19063,
+      "limit": 1048576,
+      "name": "main_git_context.py",
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-retention-1349/successor/main_git_context.py",
+      "role": "selected-code",
+      "sha256": "0c1be165a24206173fd9eda3abe69ad2b219e5bd04c03bcb83e3336cccdba5de"
+    },
+    {
+      "bytes": 6274,
+      "limit": 1048576,
+      "name": "native_admission.py",
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-retention-1349/successor/native_admission.py",
+      "role": "selected-code",
+      "sha256": "41960459cc2ecee75a190983e57219197ca36d0bfedbe160db57196bb94e4327"
+    },
+    {
+      "bytes": 116489,
+      "limit": 1048576,
+      "name": "native_controller.py",
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-retention-1349/successor/native_controller.py",
+      "role": "selected-code",
+      "sha256": "b2db4d5fa3bde40f00f4aa70408f6122f00f0607ca97f64dde9e59de3f91ad7e"
+    },
+    {
+      "bytes": 6931,
+      "limit": 1048576,
+      "name": "observer_file.py",
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-retention-1349/successor/observer_file.py",
+      "role": "selected-code",
+      "sha256": "9052688264ab1c52d4a2d73d52cbde0f38e8d3ecbf74ede257037aa3aa4ea00e"
+    },
+    {
+      "bytes": 32651,
+      "limit": 1048576,
+      "name": "observer_run.py",
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-retention-1349/successor/observer_run.py",
+      "role": "selected-code",
+      "sha256": "3b6ef305a3d023203a3700a65749e7dde1b44cf9fb4e4c7d013d1628519a86ca"
+    },
+    {
+      "bytes": 15568,
+      "limit": 1048576,
+      "name": "phase_window.py",
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-retention-1349/successor/phase_window.py",
+      "role": "selected-code",
+      "sha256": "b6f05f895c6699608533fdd1f1c570fb371100268415ce06f77dd18af31a5f9f"
+    },
+    {
+      "bytes": 33006,
+      "limit": 1048576,
+      "name": "process_pump.py",
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-retention-1349/successor/process_pump.py",
+      "role": "selected-code",
+      "sha256": "0816e3f60fefbcef4785a9457912f0fd38f91f74d40fbe636077bd73e0316752"
+    },
+    {
+      "bytes": 24866,
+      "limit": 1048576,
+      "name": "product_controller.py",
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-retention-1349/successor/product_controller.py",
+      "role": "selected-code",
+      "sha256": "854d882e9908f4699e423070f373c10cefa88c87b50a5221598365bd43cb4375"
+    },
+    {
+      "bytes": 7532,
+      "limit": 1048576,
+      "name": "provider_binding.py",
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-retention-1349/successor/provider_binding.py",
+      "role": "selected-code",
+      "sha256": "313b2458c726c33d3211953f90dc53f8007c60bb07ed7664ebe39642944b13b3"
+    },
+    {
+      "bytes": 11146,
+      "limit": 1048576,
+      "name": "publication.py",
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-retention-1349/successor/publication.py",
+      "role": "selected-code",
+      "sha256": "fb3927ed90f398ed53febdd57f7bfe9c9b7bcb945863155b4c41278a2c3c2eb4"
+    },
+    {
+      "bytes": 17193,
+      "limit": 1048576,
+      "name": "sample_report.py",
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-retention-1349/successor/sample_report.py",
+      "role": "selected-code",
+      "sha256": "d60b1107ea522f7b2c9d24bd2dc3312d7be86c360022017a5289087dd526f069"
+    },
+    {
+      "bytes": 10068,
+      "limit": 1048576,
+      "name": "sample_status.py",
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-retention-1349/successor/sample_status.py",
+      "role": "selected-code",
+      "sha256": "d77384c50f079941374127289e695bbfbd02edbfc8cc0d68715c0e9012022ec8"
+    },
+    {
+      "bytes": 1809,
+      "limit": 1048576,
+      "name": "sampler_custody.py",
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-retention-1349/successor/sampler_custody.py",
+      "role": "selected-code",
+      "sha256": "d3e0ae63f30881dfa0658001eb0d167c3bb5fc13f66bb45c1d14aa5e85969bf4"
+    },
+    {
+      "bytes": 7687,
+      "limit": 1048576,
+      "name": "verify-exit-origin-binding.py",
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-retention-1349/successor/verify-exit-origin-binding.py",
+      "role": "selected-code",
+      "sha256": "ee1f112dd39fe97b0f7abb07f6c0628527b3fb71a91091be949c4d0838a80113"
+    }
+  ],
+  "source_total_bytes": 640384,
+  "source_total_limit": 1048576,
+  "stdlib_imports": [
+    "argparse",
+    "ast",
+    "contextlib",
+    "copy",
+    "errno",
+    "functools",
+    "hashlib",
+    "importlib.util",
+    "inspect",
+    "io",
+    "json",
+    "os",
+    "pathlib",
+    "platform",
+    "re",
+    "select",
+    "selectors",
+    "shlex",
+    "shutil",
+    "signal",
+    "stat",
+    "struct",
+    "subprocess",
+    "sys",
+    "tempfile",
+    "threading",
+    "time",
+    "types",
+    "unittest.mock",
+    "uuid",
+    "zipfile"
+  ],
+  "writes": "I permit private worker paths only, with no source-created symlinks, chdir or foreign directory FDs; mkdir/remove/chmod/chown/utime use their actual audit argument positions."
+}

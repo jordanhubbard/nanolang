@@ -1,0 +1,138 @@
+"""I author source/metadata bytes only; I execute no entry, selector or reader."""
+from pathlib import Path
+import ast,copy,hashlib,json
+D=Path(__file__).resolve().parent;B=D.parent;R=Path.cwd();C=B/'clock-retention-1349';P=B/'publication-adoption-1346';L=B/'launcher-selection-1346'
+sha=lambda raw:hashlib.sha256(raw).hexdigest()
+enc=lambda v:(json.dumps(v,indent=2,sort_keys=True)+'\n').encode()
+def ref(p):raw=p.read_bytes();return dict(path=str(p.relative_to(R)),bytes=len(raw),sha256=sha(raw))
+def replace(s,a,z):assert s.count(a)==1,(a,s.count(a));return s.replace(a,z)
+config=json.loads((C/'pins.json').read_bytes());manifest=json.loads((C/'candidate-manifest.json').read_bytes());plan=json.loads((C/'loader-plan.json').read_bytes());loader_raw=(C/'reader-loader.py.txt').read_bytes();tree=ast.parse(loader_raw)
+constants={n.targets[0].id:ast.literal_eval(n.value) for n in tree.body if isinstance(n,ast.Assign) and isinstance(n.targets[0],ast.Name)}
+static=constants['STATIC'];dynamic=tuple(sorted({n for n,f in constants['DYNAMIC']}));readers=config['readers'];assert len(static)==13 and len(dynamic)==9 and len(readers)==19
+adoption=dict(kind='trusted_reported_original_clock_epoch_v1',producer={n:ref(C/'successor'/n) for n in manifest['files']},readers={n:ref(C/'readers'/n) for n in readers},loader=ref(C/'reader-loader.py.txt'),references={n:ref(C/n) for n in ('candidate-manifest.json','policy.json','epoch-build-pins.json','execution-domain-pins.json','call-census.json','static-inventory.json')},code_roles=manifest['python_files'],reader_instances=25,native_execution=False,source_host_authenticated=False,clock_authenticated=False,independent_full_reader_checked=False,whole_main_approved=False,release_accepted=False)
+(D/'adoption.json').write_bytes(enc(adoption))
+# I retain the old public reader ownership/exception contract with exact source edits.
+old=(P/'trusted_reader.py').read_text();s=old
+s=replace(s,"ROOT='/__nanolang_trusted_reader_1346__'","ROOT='/__nanolang_trusted_clock_reader_1349__'")
+for key,value in [('STATIC',static),('DYNAMIC',dynamic),('ADOPTION_SHA256',sha(enc(adoption))),('LOADER_SHA256',sha(loader_raw)),('READER_SHA256',readers),('EXPECTED_GRAPH',tuple((r['alias'],r['file'],readers[r['file']]) for r in plan['expected_execution_order']))]:
+ nodes=[n for n in ast.parse(s).body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id==key for t in n.targets)];assert len(nodes)==1;n=nodes[0];a=ast.get_source_segment(s,n);s=replace(s,a,key+'='+repr(value))
+s=replace(s,'class DocumentRefusal(RuntimeError):pass','class DocumentRefusal(RuntimeError):pass\nclass LifecycleRefusal(RuntimeError):pass')
+s=replace(s,"message='I refuse my reported control document.' if kind is DocumentRefusal else 'I refuse my trusted publication reader entry.'","message='I refuse my reported raw control lifecycle.' if kind is LifecycleRefusal else 'I refuse my reported control document.' if kind is DocumentRefusal else 'I refuse my trusted publication reader entry.'")
+sig='adoption_raw,trusted_loader_raw,trusted_sources,*,control,ready_raw,run_raw,manifest_raw,inventory_raw,policy_raw,prepared_raw,control_raw,owner_raw,streams,index_rows'
+s=replace(s,'def verify_control('+sig+'):', 'def _verify_request('+sig.replace('*,control','*,raw_request,control')+'):')
+s=replace(s,'        f=sys.flags','        _need(type(raw_request) is bool)\n        f=sys.flags')
+s=replace(s,"records=tuple((r['name'],r['file'],r['sha256']) for r in pinned.executed)","records=tuple((r['alias'],r['file'],r['sha256']) for r in pinned.executed)")
+s=replace(s,'len(graph)==17 and len({n for m,n in graph.values()})==15','len(graph)==25 and len({n for m,n in graph.values()})==19')
+s=replace(s,'value=document.verify(control,ready_raw,run_raw,manifest_raw,inventory_raw,policy_raw,prepared_raw,control_raw,owner_raw,streams,index_rows)','value=(document.raw_lifecycle.verify if raw_request else document.verify)(control,ready_raw,run_raw,manifest_raw,inventory_raw,policy_raw,prepared_raw,control_raw,owner_raw,streams,index_rows)')
+s=replace(s,'document_failed=type(error) is document.DocumentRefusal','document_failed=type(error) is (document.raw_lifecycle.LifecycleRefusal if raw_request else document.DocumentRefusal)')
+s=replace(s,'        if admitted:\n            # I identify partial installs','''        if admitted:
+            if pinned is not None:
+                try:
+                    if sys.modules is installed_dict:pinned.close()
+                    else:pinned.owned={};pinned._closed=True
+                except BaseException as error:
+                    unclean=True
+                    if teardown is None or isinstance(teardown,Exception) and not isinstance(error,Exception):teardown=error
+            # I identify partial installs''')
+s=replace(s,'if primary is not None:_redact(DocumentRefusal if document_failed else EntryRefusal)','if primary is not None:_redact((LifecycleRefusal if raw_request else DocumentRefusal) if document_failed else EntryRefusal)')
+for name,flag in [('verify_control',False),('verify_raw_control',True)]:
+ s+='\ndef '+name+'('+sig+'):\n    return _verify_request(adoption_raw,trusted_loader_raw,trusted_sources,raw_request='+repr(flag)+',control=control,ready_raw=ready_raw,run_raw=run_raw,manifest_raw=manifest_raw,inventory_raw=inventory_raw,policy_raw=policy_raw,prepared_raw=prepared_raw,control_raw=control_raw,owner_raw=owner_raw,streams=streams,index_rows=index_rows)\n'
+ast.parse(s);(D/'trusted_reader.py').write_text(s);(D/'reader-entry-source-audit.json').write_bytes(enc(dict(metadata_only=True,before_sha256=sha(old.encode()),after_sha256=sha(s.encode()),static=list(static),dynamic=list(dynamic),reader_files=19,reader_instances=25,candidate_reader_bytes_changed=False,new_entry_executed=False)))
+contract=copy.deepcopy(json.loads((L/'launch-contract.json').read_bytes()))
+for key,p in [('adoption',D/'adoption.json'),('reader_entry',D/'trusted_reader.py'),('entry',C/'successor/observer_entry.py'),('bootstrap',C/'successor/observer_bootstrap.py'),('manifest',C/'candidate-manifest.json'),('policy',C/'policy.json')]:contract[key]=ref(p)
+(D/'launch-contract.json').write_bytes(enc(contract))
+rows=[]
+def add(role,r):rows.append(dict(role=role,**r,limit=16*1024**2 if role=='reference:call-census.json' else 1024**2))
+add('contract',ref(D/'launch-contract.json'));add('adoption',ref(D/'adoption.json'));add('reader-entry',ref(D/'trusted_reader.py'))
+for n,r in adoption['producer'].items():add('producer:'+('code' if n in adoption['code_roles'] else 'data'),r)
+for n,r in adoption['readers'].items():add('reader',r)
+add('reader-loader',adoption['loader'])
+for n,r in adoption['references'].items():add('reference:'+n,r)
+rows.sort(key=lambda r:r['path']);total=sum(r['bytes'] for r in rows);assert len(rows)==len({r['path'] for r in rows})==125 and total<=16*1024**2 and all(r['bytes']<=r['limit'] for r in rows)
+(D/'selection-inventory.json').write_bytes(enc(rows))
+s=(L/'selection.py').read_text();s=s.replace('launcher-selection-1346/selection.py','clock-adoption-1349/selection.py').replace('launcher-selection-1346/launch-contract.json','clock-adoption-1349/launch-contract.json')
+s=replace(s,"CONTRACT_SHA='1012e6436a78e60371ae7a01edb8d0f10410d4dda6e8e6c913e49989217f742d'","CONTRACT_SHA="+repr(sha(enc(contract))))
+s=replace(s,"INVENTORY_SHA='4a84af11713d76481859bff530342adc0fcf5fe266f556a69f4baacf1e9735d5'","INVENTORY_SHA="+repr(sha(enc(rows))))
+s=s.replace("len(adoption['readers'])==15","len(adoption['readers'])==19").replace('==121','==125').replace('selected_files=121','selected_files=125').replace('reader_files=15','reader_files=19').replace('11379693',str(total)).replace('/publication-control-1346-v4/call-census.json','/clock-retention-1349/call-census.json')
+s=replace(s,'import argparse,copy,dataclasses,hashlib,json,os,re,secrets,selectors,stat,subprocess,sys,time','import argparse,copy,dataclasses,hashlib,json,os,re,secrets,selectors,stat,subprocess,sys,time,types')
+s+='''
+class BoundReader:
+    __slots__=('_cookie','_entry','_adoption','_loader','_sources','_summary')
+    def __init__(self,cookie,entry,adoption,loader,sources,summary):
+        _need(cookie is COOKIE,'reader_owner');self._cookie=cookie;self._entry=entry;self._adoption=adoption;self._loader=loader;self._sources=dict(sources);self._summary=copy.deepcopy(summary)
+    @property
+    def summary(self):return copy.deepcopy(self._summary)
+    def verify_control(self,**payload):
+        _need(self._cookie is COOKIE,'reader_owner');return self._entry.verify_control(self._adoption,self._loader,dict(self._sources),**payload)
+    def verify_raw_control(self,**payload):
+        _need(self._cookie is COOKIE,'reader_owner');return self._entry.verify_raw_control(self._adoption,self._loader,dict(self._sources),**payload)
+
+def reader(selection):
+    _need(type(selection) is Selection and selection._cookie is COOKIE and selection._used is False,'selection_owner')
+    _recheck(selection);snapshots={str(Path(s.path).relative_to(_root())):s.raw for s in selection._snapshots}
+    contract=json.loads(snapshots[CONTRACT]);adoption_raw=snapshots[contract['adoption']['path']];adoption=json.loads(adoption_raw)
+    raw=snapshots[contract['reader_entry']['path']];entry=types.ModuleType('_trusted_current_clock_reader');entry.__file__=str(_root()/contract['reader_entry']['path'])
+    exec(compile(raw,entry.__file__,'exec',dont_inherit=True,optimize=sys.flags.optimize),entry.__dict__)
+    return BoundReader(COOKIE,entry,adoption_raw,snapshots[adoption['loader']['path']],{n:snapshots[r['path']] for n,r in adoption['readers'].items()},selection.summary)
+'''
+ast.parse(s);(D/'selection.py').write_text(s)
+# The stable entry is external trust code; neither it nor the selector is in the125-file inventory.
+boot='''"""I bind my current external source/data selector; I authorize no native run."""
+import collections,hashlib,os,stat,sys,types
+from pathlib import Path
+LOCATION=@@LOCATION@@
+SELECTOR=@@SELECTOR@@
+SELECTOR_SHA256=@@SHA@@
+SELECTOR_BYTES=@@BYTES@@
+MAX_FILE=1024**2
+MAX_REPORT=16*1024**2
+_CURRENT=None
+_INITIAL=None
+class CurrentSelectionRefusal(RuntimeError):pass
+class _Invalid(Exception):pass
+def _need(ok,reason=None):
+    if not ok:raise _Invalid()
+def _sha(raw):return hashlib.sha256(raw).hexdigest()
+@@MARK@@
+@@SNAPSHOT@@
+def _module():
+    global _CURRENT,_INITIAL
+    path=Path(__file__);_need(path.is_absolute() and path==path.resolve(strict=True))
+    root=path.parents[5];_need(path==root/LOCATION)
+    snapshot=_snapshot(root/SELECTOR,MAX_FILE)
+    _need(len(snapshot.raw)==SELECTOR_BYTES and _sha(snapshot.raw)==SELECTOR_SHA256)
+    if _CURRENT is None:
+        name='_trusted_current_clock_selector';_need(name not in sys.modules)
+        m=types.ModuleType(name);m.__file__=snapshot.path;sys.modules[name]=m
+        installed=sys.modules;primary=None
+        try:exec(compile(snapshot.raw,m.__file__,'exec',dont_inherit=True,optimize=sys.flags.optimize),m.__dict__)
+        except BaseException as error:primary=error
+        owned=sys.modules is installed and installed.get(name) is m
+        if owned:del installed[name]
+        if primary is not None:raise primary
+        _need(owned)
+        _CURRENT=m;_INITIAL=snapshot
+    else:_need(snapshot.raw==_INITIAL.raw and snapshot.identity==_INITIAL.identity)
+    return _CURRENT
+def _call(name,*args):
+    value=None;ok=False
+    try:value=getattr(_module(),name)(*args);ok=True
+    except Exception:pass
+    if not ok:
+        try:raise CurrentSelectionRefusal('I refuse my current source and reader selection.') from None
+        except CurrentSelectionRefusal as error:
+            error.__cause__=None;error.__context__=None;error.__suppress_context__=True;raise
+    return value
+def select():return _call('select')
+def probe(selection,action):return _call('probe',selection,action)
+def reader(selection):return _call('reader',selection)
+'''
+oldtree=ast.parse((L/'selection.py').read_bytes());oldtext=(L/'selection.py').read_text();chunks={n.name:ast.get_source_segment(oldtext,n) for n in oldtree.body if isinstance(n,(ast.FunctionDef,ast.ClassDef))}
+boot=boot.replace('@@LOCATION@@',repr(str((B/'selected_epoch.py').relative_to(R)))).replace('@@SELECTOR@@',repr(str((D/'selection.py').relative_to(R)))).replace('@@SHA@@',repr(sha(s.encode()))).replace('@@BYTES@@',str(len(s.encode())))
+boot=boot.replace('@@MARK@@',chunks['_mark']+'\n'+chunks['Snapshot']).replace('@@SNAPSHOT@@',chunks['_snapshot'])
+# I use a plain immutable record to avoid an implicit sys.modules requirement at boot.
+boot=boot.replace('@dataclasses.dataclass(frozen=True,slots=True)\n','')
+boot=boot.replace('class Snapshot:\n    path:str\n    raw:bytes\n    identity:tuple',"Snapshot=collections.namedtuple('CurrentSnapshot','path raw identity')")
+ast.parse(boot);(B/'selected_epoch.py').write_text(boot)
+(D/'entry-authoring.json').write_bytes(enc(dict(metadata_only=True,new_entry_selector_wrapper_executed=False,selected_snapshots=125,selected_bytes=total,inventory_sha256=sha(enc(rows)),external_entries={n:ref(p) for n,p in [('selected_epoch.py',B/'selected_epoch.py'),('selection.py',D/'selection.py')]},candidate_manifest_sha256=sha((C/'candidate-manifest.json').read_bytes()),candidate_policy_sha256=sha((C/'policy.json').read_bytes()),candidate_reader_files=19,reader_instances=25)))
+print(json.dumps(dict(metadata_only=True,selected_snapshots=125,selected_bytes=total,new_entry_selector_wrapper_executed=False)))

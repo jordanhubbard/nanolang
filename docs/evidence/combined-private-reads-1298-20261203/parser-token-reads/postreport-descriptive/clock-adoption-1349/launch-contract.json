@@ -1,0 +1,43 @@
+{
+  "adoption": {
+    "bytes": 40173,
+    "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-adoption-1349/adoption.json",
+    "sha256": "a95136ec53dc7bef39659d7d4d113546969581413fd14e727ada678bb464e989"
+  },
+  "artifact_code_execution_authorized": false,
+  "bootstrap": {
+    "bytes": 25204,
+    "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-retention-1349/successor/observer_bootstrap.py",
+    "sha256": "f712738429b19dfaae860022ba8f12b58010da4ce9215556b070d2e6449fb188"
+  },
+  "entry": {
+    "bytes": 31953,
+    "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-retention-1349/successor/observer_entry.py",
+    "sha256": "fd1cf46ef038d70a780b31597f3801b1e2821836653f56fc42230de3dd82f897"
+  },
+  "independent_full_reader_accepted": false,
+  "kind": "trusted_publication_launch_selection_v1",
+  "manifest": {
+    "bytes": 15562,
+    "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-retention-1349/candidate-manifest.json",
+    "sha256": "c3401d014bb21230ac62cbe1becbb85c2fc065b9f9d50bddfd4850bbaafdb906"
+  },
+  "native_run_authorized": false,
+  "original_product_commit": "9d7ce352cabbc374fae0e3d7bfbe5f21908f66c3",
+  "original_provider_job": 144958147517,
+  "original_provider_outcome": "failure",
+  "policy": {
+    "bytes": 352718,
+    "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-retention-1349/policy.json",
+    "sha256": "27b8e012ae5547abd7ba7a6978bfe67ebfca658f4aac70c69ee7ef34a00d80a7"
+  },
+  "probe_actions": [
+    "help",
+    "invalid_arguments"
+  ],
+  "reader_entry": {
+    "bytes": 13604,
+    "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-adoption-1349/trusted_reader.py",
+    "sha256": "528ab12ba8cedfc1af91571b6d39deccf6dbfa71656533d5886bfde6f841cf42"
+  }
+}

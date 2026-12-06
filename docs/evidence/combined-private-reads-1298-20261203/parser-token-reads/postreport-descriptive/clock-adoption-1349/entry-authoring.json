@@ -1,0 +1,23 @@
+{
+  "candidate_manifest_sha256": "c3401d014bb21230ac62cbe1becbb85c2fc065b9f9d50bddfd4850bbaafdb906",
+  "candidate_policy_sha256": "27b8e012ae5547abd7ba7a6978bfe67ebfca658f4aac70c69ee7ef34a00d80a7",
+  "candidate_reader_files": 19,
+  "external_entries": {
+    "selected_epoch.py": {
+      "bytes": 3961,
+      "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/selected_epoch.py",
+      "sha256": "49ab72d89e403da33fd551a24214486e6d8b31d572a6dd6ac368a36dd1c4db4e"
+    },
+    "selection.py": {
+      "bytes": 20802,
+      "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-adoption-1349/selection.py",
+      "sha256": "b55bc2b6dfae5f22941eeb3c64f2ccf721c9ed854d3d907142556cdb6d5964fe"
+    }
+  },
+  "inventory_sha256": "0df93fbcdbd8272fe4a47aa004a1c8b077f998341fbed527e899420d335625b7",
+  "metadata_only": true,
+  "new_entry_selector_wrapper_executed": false,
+  "reader_instances": 25,
+  "selected_bytes": 11438242,
+  "selected_snapshots": 125
+}

@@ -1,0 +1,35 @@
+{
+  "after_sha256": "528ab12ba8cedfc1af91571b6d39deccf6dbfa71656533d5886bfde6f841cf42",
+  "before_sha256": "8636806c47de35082b5571cce96c78583ba83dd884bfd33542dfea87e55b28f6",
+  "candidate_reader_bytes_changed": false,
+  "dynamic": [
+    "fixture_identity",
+    "forced_fixture_checks",
+    "forced_stream_custody",
+    "forced_strict_status",
+    "held_detached_identity",
+    "held_detached_queries",
+    "held_status_binding",
+    "identity_phase_boundary",
+    "protocol_fixture_checks"
+  ],
+  "metadata_only": true,
+  "new_entry_executed": false,
+  "reader_files": 19,
+  "reader_instances": 25,
+  "static": [
+    "reader_git_tree",
+    "reader_source",
+    "reader_roots",
+    "fixture_protocol",
+    "held_writer",
+    "reader_fixture_protocol",
+    "reader_control_capture",
+    "reader_publication",
+    "reader_epoch",
+    "reader_json",
+    "forced_sampler",
+    "reader_query_lifecycle",
+    "reader_control_document"
+  ]
+}

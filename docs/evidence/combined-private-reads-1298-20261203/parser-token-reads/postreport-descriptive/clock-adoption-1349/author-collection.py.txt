@@ -1,0 +1,61 @@
+"""I author AST/hash/JSON metadata only; I never import a qualification target."""
+from pathlib import Path
+from collections import Counter
+import ast,hashlib,json
+R=Path.cwd();B=R/'docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive';D=B/'clock-adoption-1349';C=B/'clock-retention-1349';P=B/'publication-adoption-1346';L=B/'launcher-selection-1346'
+def sha(raw):return hashlib.sha256(raw).hexdigest()
+def enc(v):return (json.dumps(v,indent=2,sort_keys=True)+'\n').encode()
+def ref(p):
+ raw=p.read_bytes();return dict(path=str(p.relative_to(R)),bytes=len(raw),sha256=sha(raw))
+def constants(raw):
+ result={}
+ for n in ast.parse(raw).body:
+  if isinstance(n,ast.Assign) and len(n.targets)==1 and isinstance(n.targets[0],ast.Name):
+   try:result[n.targets[0].id]=ast.literal_eval(n.value)
+   except (ValueError,TypeError):pass
+ return result
+ad=json.loads((D/'adoption.json').read_bytes());source_map=json.loads((D/'transitive-load-map.json').read_bytes());test_rows=[];patch_rows=[];imports=set()
+for name,row in source_map['files'].items():
+ raw=Path(row['path']).read_bytes();assert len(raw)==row['bytes'] and sha(raw)==row['sha256'];tree=ast.parse(raw);test_rows.append({**row,'name':name,'limit':1024**2})
+ functions=[n for n in ast.walk(tree) if isinstance(n,(ast.FunctionDef,ast.AsyncFunctionDef))]
+ for n in ast.walk(tree):
+  if isinstance(n,ast.Import):imports.update(a.name for a in n.names)
+  if isinstance(n,ast.ImportFrom):imports.add(n.module)
+  if isinstance(n,ast.Call) and isinstance(n.func,ast.Attribute) and n.func.attr in ('object','multiple') and isinstance(n.func.value,ast.Name) and n.func.value.id=='patch':
+   owners=[f for f in functions if f.lineno<=n.lineno<=f.end_lineno];owner=min(owners,key=lambda f:f.end_lineno-f.lineno).name if owners else '<module>'
+   executed=(name in ('check_native_live_control.py','check_native_alarm_control.py') and owner=='run_case') or (name=='check_watched_pump.py' and owner=='model')
+   patch_rows.append(dict(file=name,line=n.lineno,expression=ast.unparse(n),function=owner,executed=executed,rule='I permit this exact reviewed test patch; process/signal targets require checked LIFO model leases.' if executed else 'I do not execute this peer main or nested helper. Critical effect guards still apply.'))
+model_sites=[dict(file='check_watched_pump.py',line=65,target='subprocess.Popen',replacement='that loaded check_process_pump.SimulatedPopen',restores='previous installed guard'),dict(file='check_native_live_control.py',line=108,target='subprocess.Popen',replacement='that live matrix Process subclass',restores='previous loaded SimulatedPopen'),dict(file='check_native_alarm_control.py',line=143,target='subprocess.Popen',replacement='that alarm matrix Process subclass',restores='previous loaded SimulatedPopen'),dict(file='check_watched_pump.py',line=74,target='process_pump.get_process_group',replacement='line71 reviewed lambda',restores='previous installed guard'),dict(file='check_watched_pump.py',line=74,target='process_pump.signal_group',replacement='line72 reviewed lambda',restores='previous installed guard'),dict(file='check_watched_pump.py',line=74,target='process_pump.signal_pid',replacement='line73 reviewed lambda',restores='previous installed guard')]
+# I identify critical dispatch by the exact loaded source function plus target/attribute.
+# Each maps to one unique AST patch call; caller f_lineno is diagnostic only.
+for row in model_sites:
+ file=row['file'];tree=ast.parse(Path(source_map['files'][file]['path']).read_bytes());fn=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name==('model' if file=='check_watched_pump.py' else 'run_case'))
+ funcs=[n for n in ast.walk(fn) if isinstance(n,ast.FunctionDef)]
+ calls=[]
+ for n in ast.walk(fn):
+  if isinstance(n,ast.Call) and isinstance(n.func,ast.Attribute) and isinstance(n.func.value,ast.Name) and n.func.value.id=='patch' and n.func.attr=='object':
+   owner=min((f for f in funcs if f.lineno<=n.lineno<=f.end_lineno),key=lambda f:f.end_lineno-f.lineno)
+   if owner is fn:calls.append(n)
+ calls.sort(key=lambda n:(n.lineno,n.col_offset));matches=[n for n in calls if n.lineno==row['line'] and (isinstance(n.args[1],ast.Constant) and n.args[1].value==row['target'].split('.')[-1] or isinstance(n.args[1],ast.Name) and n.args[1].id=='key')];assert len(matches)==1
+ row.update(function=fn.name,ast_call_index=calls.index(matches[0])+1,attribute=row['target'].split('.')[-1],line_is_authorization=False)
+ if row['attribute'] in ('get_process_group','signal_group','signal_pid'):row['replacement_line']={'get_process_group':71,'signal_group':72,'signal_pid':73}[row['attribute']]
+assert len(test_rows)==40 and max(r['bytes'] for r in test_rows)<=1024**2 and sum(r['bytes'] for r in test_rows)<=1024**2
+binding=dict(metadata_only=True,new_target_executed=False,source_files=40,source_file_limit=1024**2,source_total_bytes=sum(r['bytes'] for r in test_rows),source_total_limit=1024**2,source_snapshots=test_rows,stdlib_imports=sorted(imports),patch_sites=patch_rows,critical_model_leases=model_sites,critical_dispatch='I check the exact loaded function code identity plus target/attribute, mapped to one unique reviewed AST patch call, the exact loaded fake class or reviewed lambda, LIFO lease and final guard identity. Caller f_lineno is diagnostic only; the CPython hook still denies real effects.',descriptor_operations='I track open/pipe/dup and recognize private io.open descriptors from their current procfs target before metadata operations. Final actual descriptor identity census must equal its baseline.',writes='I permit private worker paths only, with no source-created symlinks, chdir or foreign directory FDs; mkdir/remove/chmod/chown/utime use their actual audit argument positions.',entropy_max_bytes=256,environment='I pass one fixed parent environment and refuse putenv/unsetenv audit events; source reads grant no host authentication.',clock='I wrap every fresh Clock.now after exec and preserve original return/increment and direct value mutation semantics.',source_model_host_authentication=False)
+(D/'runtime-effect-bindings.json').write_bytes(enc(binding))
+paths={n:str((D/n).relative_to(R)) for n in ('runtime.py','effects.py','source_model.py','api_models.py','collect.py','readback.py','trusted_reader.py','selection.py','adoption.json','selection-inventory.json','launch-contract.json','transitive-load-map.json','effect-site-inventory.json','effect-dispositions-v2.json','effect-dispositions-v3.json','stdlib-rehearsal-plan.json','binder-shapes.json','runtime-effect-bindings.json','legacy-selection-check.py.txt','legacy-selection-edit.json')};paths['selected_epoch.py']=str((B/'selected_epoch.py').relative_to(R));paths['reader-loader.py.txt']=str((C/'reader-loader.py.txt').relative_to(R));paths['prior-landing-receipt.json']=str((B/'clock-retention-landing-1349/receipt.json').relative_to(R))
+for label,base in (('baseline-clock',C),('baseline-entry',P),('baseline-selector',L)):
+ for name in ('check.py','pins.json'):paths[label+'/'+name]=str((base/name).relative_to(R))
+for name,row in ad['readers'].items():paths['reader/'+name]=row['path']
+for name,row in source_map['files'].items():paths['source/'+name]=str(Path(row['path']).relative_to(R))
+raw_tree=ast.parse((C/'readers/reader_query_lifecycle.py').read_bytes());flags=sorted(n.target.id for cls in raw_tree.body if isinstance(cls,ast.ClassDef) and cls.name=='Result' for n in cls.body if isinstance(n,ast.AnnAssign) and isinstance(n.annotation,ast.Name) and n.annotation.id=='bool');pending=constants((C/'readers/reader_query_lifecycle.py').read_bytes())['PENDING'];interpreters=json.loads((C/'pins.json').read_bytes())['interpreters'];modes=[]
+for version,label in (('3.15.2','py315'),('3.12.3','py312')):
+ for optimized in (False,True):modes.append(dict(name=label+('-optimized' if optimized else '-normal'),executable=interpreters[version]['executable'],version=version,optimized=optimized))
+external={n:ref(R/paths[n]) for n in ('selected_epoch.py','selection.py')};files={n:sha((R/p).read_bytes()) for n,p in paths.items()};cfg=dict(kind='clock_adoption_fixed_collection_inputs',paths=paths,files=files,interpreters=interpreters,modes=modes,stages=['baseline-clock','baseline-entry','baseline-selector','source-model','adopted-api-startup'],worker_seconds=180,worker_cleanup_seconds=2,worker_count=20,startup_child_count=16,retries=0,worker_stdout_limit=32*1024**2,worker_stderr_limit=1024**2,external_entries=external,raw_flags=flags,raw_pending=pending,source_file_cap=1024**2,source_total_cap=1024**2,source_total_bytes=binding['source_total_bytes'],source_file_count=40,source_request_keys=62,selected_snapshots=125,selected_bytes=11438242,new_program_file_cap=1024**2,new_program_total_cap=1024**2,workspace_volume='/home/jkh/.local/share/fleet-migration/puck-volume',temporary_root='/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-clock-adoption-1349')
+programs={n:ref(D/n) for n in ('runtime.py','effects.py','source_model.py','api_models.py','collect.py','readback.py','legacy-selection-check.py.txt')};assert max(v['bytes'] for v in programs.values())<=cfg['new_program_file_cap'] and sum(v['bytes'] for v in programs.values())<=cfg['new_program_total_cap'];cfg['new_programs']=programs
+(D/'collection-inputs.json').write_bytes(enc(cfg))
+syntax={}
+for p in D.iterdir():
+ if p.name.endswith(('.py','.py.txt')):ast.parse(p.read_bytes());syntax[p.name]=ref(p)
+syntax['selected_epoch.py']=ref(B/'selected_epoch.py')
+(D/'authoring-checks.json').write_bytes(enc(dict(metadata_only=True,new_target_executed=False,actual_complete_review_requested=False,source_body_or_API_or_checker_or_startup_executed=False,syntax=syntax,selected_snapshots=125,selected_bytes=11438242,source_domain_files=len(test_rows),source_domain_bytes=binding['source_total_bytes'],source_request_keys=len(source_map['runtime_request_keys']),new_programs=programs,new_program_total_bytes=sum(v['bytes'] for v in programs.values()),external_entries=external,patch_site_count=len(patch_rows),critical_model_leases=len(model_sites))))
+print(json.dumps(dict(metadata_only=True,new_target_executed=False,source_files=40,source_bytes=binding['source_total_bytes'],new_program_bytes=sum(v['bytes'] for v in programs.values()),syntax_files=len(syntax))))

@@ -1,0 +1,140 @@
+{
+  "actual_complete_review_requested": false,
+  "critical_model_leases": 6,
+  "external_entries": {
+    "selected_epoch.py": {
+      "bytes": 3961,
+      "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/selected_epoch.py",
+      "sha256": "49ab72d89e403da33fd551a24214486e6d8b31d572a6dd6ac368a36dd1c4db4e"
+    },
+    "selection.py": {
+      "bytes": 20802,
+      "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-adoption-1349/selection.py",
+      "sha256": "b55bc2b6dfae5f22941eeb3c64f2ccf721c9ed854d3d907142556cdb6d5964fe"
+    }
+  },
+  "metadata_only": true,
+  "new_program_total_bytes": 107711,
+  "new_programs": {
+    "api_models.py": {
+      "bytes": 22920,
+      "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-adoption-1349/api_models.py",
+      "sha256": "11cce56f7d35cecd5fe7df9358146cb8a4348ded3efeadf85deb24a3575d298e"
+    },
+    "collect.py": {
+      "bytes": 9886,
+      "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-adoption-1349/collect.py",
+      "sha256": "372574c6644404d12942ac6020af12c0f187d8c29b735ffaf4fb965399adbaa5"
+    },
+    "effects.py": {
+      "bytes": 17548,
+      "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-adoption-1349/effects.py",
+      "sha256": "a213f1cc8b72f313515d57e5498dcc619a79df541832290585b43036fa97844a"
+    },
+    "legacy-selection-check.py.txt": {
+      "bytes": 17977,
+      "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-adoption-1349/legacy-selection-check.py.txt",
+      "sha256": "d7991650c0a31b1c00a5ade64d5e52c5384c83b98c168f2602344d1ff5ff6840"
+    },
+    "readback.py": {
+      "bytes": 13894,
+      "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-adoption-1349/readback.py",
+      "sha256": "0bc91d7d96f87a2bb0eba904d59411552f2783a5404d91225712773e8255f310"
+    },
+    "runtime.py": {
+      "bytes": 8234,
+      "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-adoption-1349/runtime.py",
+      "sha256": "8812ef821f03fa9926b128a13c66183eee8195c8ddb17d505a8be4329961e435"
+    },
+    "source_model.py": {
+      "bytes": 17252,
+      "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-adoption-1349/source_model.py",
+      "sha256": "bd6399844a5c4d5c3004dcfea5adc3f41ea2c920a31651039a0fddf32b5537c5"
+    }
+  },
+  "new_target_executed": false,
+  "patch_site_count": 35,
+  "selected_bytes": 11438242,
+  "selected_snapshots": 125,
+  "source_body_or_API_or_checker_or_startup_executed": false,
+  "source_domain_bytes": 640384,
+  "source_domain_files": 40,
+  "source_request_keys": 62,
+  "syntax": {
+    "api_models.py": {
+      "bytes": 22920,
+      "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-adoption-1349/api_models.py",
+      "sha256": "11cce56f7d35cecd5fe7df9358146cb8a4348ded3efeadf85deb24a3575d298e"
+    },
+    "author-collection.py.txt": {
+      "bytes": 10325,
+      "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-adoption-1349/author-collection.py.txt",
+      "sha256": "3fcbe115ee9dd3cdb7aa189533a05d69e07ce22aff09defb564c9546bc4107c0"
+    },
+    "author-design-inventory.py.txt": {
+      "bytes": 8507,
+      "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-adoption-1349/author-design-inventory.py.txt",
+      "sha256": "6376e6d7341b28e143c5063508d77e6d3a197aba82e2a793d8b585500a1b8ecb"
+    },
+    "author-entry.py.txt": {
+      "bytes": 13459,
+      "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-adoption-1349/author-entry.py.txt",
+      "sha256": "a7c399d03cb34f7ee66b6a4fa8793a3760e2503319ba5b1dfe5ebd2d81edefce"
+    },
+    "author-review-inputs.py.txt": {
+      "bytes": 5448,
+      "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-adoption-1349/author-review-inputs.py.txt",
+      "sha256": "da84371357936ea5b0a6843e755b3d599540623b1345a9f3c9a67c202994b833"
+    },
+    "author-stdlib-plan.py.txt": {
+      "bytes": 9015,
+      "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-adoption-1349/author-stdlib-plan.py.txt",
+      "sha256": "854a2ea7b8f88208d9d82b522861a89c65a0ab955b0495e6cf65e9900d343ca4"
+    },
+    "collect.py": {
+      "bytes": 9886,
+      "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-adoption-1349/collect.py",
+      "sha256": "372574c6644404d12942ac6020af12c0f187d8c29b735ffaf4fb965399adbaa5"
+    },
+    "effects.py": {
+      "bytes": 17548,
+      "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-adoption-1349/effects.py",
+      "sha256": "a213f1cc8b72f313515d57e5498dcc619a79df541832290585b43036fa97844a"
+    },
+    "legacy-selection-check.py.txt": {
+      "bytes": 17977,
+      "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-adoption-1349/legacy-selection-check.py.txt",
+      "sha256": "d7991650c0a31b1c00a5ade64d5e52c5384c83b98c168f2602344d1ff5ff6840"
+    },
+    "readback.py": {
+      "bytes": 13894,
+      "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-adoption-1349/readback.py",
+      "sha256": "0bc91d7d96f87a2bb0eba904d59411552f2783a5404d91225712773e8255f310"
+    },
+    "runtime.py": {
+      "bytes": 8234,
+      "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-adoption-1349/runtime.py",
+      "sha256": "8812ef821f03fa9926b128a13c66183eee8195c8ddb17d505a8be4329961e435"
+    },
+    "selected_epoch.py": {
+      "bytes": 3961,
+      "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/selected_epoch.py",
+      "sha256": "49ab72d89e403da33fd551a24214486e6d8b31d572a6dd6ac368a36dd1c4db4e"
+    },
+    "selection.py": {
+      "bytes": 20802,
+      "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-adoption-1349/selection.py",
+      "sha256": "b55bc2b6dfae5f22941eeb3c64f2ccf721c9ed854d3d907142556cdb6d5964fe"
+    },
+    "source_model.py": {
+      "bytes": 17252,
+      "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-adoption-1349/source_model.py",
+      "sha256": "bd6399844a5c4d5c3004dcfea5adc3f41ea2c920a31651039a0fddf32b5537c5"
+    },
+    "trusted_reader.py": {
+      "bytes": 13604,
+      "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-adoption-1349/trusted_reader.py",
+      "sha256": "528ab12ba8cedfc1af91571b6d39deccf6dbfa71656533d5886bfde6f841cf42"
+    }
+  }
+}

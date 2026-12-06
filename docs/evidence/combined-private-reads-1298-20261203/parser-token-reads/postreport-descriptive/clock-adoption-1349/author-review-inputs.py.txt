@@ -1,0 +1,35 @@
+"""I author a complete review packet and verify its direct coverage, without target execution."""
+from pathlib import Path
+import hashlib,json
+R=Path.cwd();B=R/'docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive';D=B/'clock-adoption-1349';K='clockadopt1349-complete-v2'
+def sha(raw):return hashlib.sha256(raw).hexdigest()
+first=(B/'clockadopt1349-complete-prompt.txt').read_text();header='''I need a NEW actual COMPLETE-v2 review, scope containing "clock-aware source reader adoption complete". The first COMPLETE review rejected three deterministic defects; it ran459.029seconds, exit0/no timeout,2640unchanged direct inputs. I preserve its old bytes under clock-adoption-1349-before-complete-v2, its actual report/maps under clockadopt1349-complete-*, and complete-v1-audit.json additionally records seven omitted peer map keys. No new runtime, checker, API, source body, variant, safe rehearsal, startup child or cohort has executed. Only AST/hash/JSON metadata authoring ran. No cohort has been consumed.
+
+Read the full corrections in clock-adoption-1349/implementation.md. The v3 effect dispositions supplement the preserved v2 design table. Review the current implementations AGAIN, including:
+1 live-global FunctionType variant and all loaded/global identity checks; every run_case prepared_unchanged and factory patch must reach it;
+2 STRICT ancestor metadata only (stat/lstat/readlink), denied ancestor data reads/directory contents/mutations, plus safe private resolve/stat rehearsal;
+3 LIFO wrapper-authorized open tickets bridging audit events without dir_fd, exact raw path/flags with only CLOEXEC normalization, exact one-event accounting and cleanup; nested TemporaryDirectory fd traversal must work;
+4 exact loaded function CODE IDENTITY (id plus is check, avoiding structural code-object equality) and target/attribute -> one unique reviewed AST patch, exact fake base/subclass/lambda checks, nested restoration. Caller f_lineno is diagnostic only; I choose your alternative removing caller-line authorization, so I have NOT run attribution snippets before COMPLETE;
+5 stdlib-rehearsal-plan.json has the ACTUAL installed3.12.3/3.15.2 posixpath/shutil/tempfile/pathlib/selector sources and hashes, ten literal call-to-guard expectations. Read and verify those actual source files, including3.12 _joinrealpath and3.15 rewritten realpath, recursive vs stack-based rmtree, relative open names and dir_fd behavior. Safe private-I/O rehearsal code is authored and UNRUN; it will run inside each source worker only AFTER your approval, under the unchanged180second bound. It tests no dangerous actual operation;
+6 binder-shapes.json compares actual producer kwargs and reader JSON-decoded kwargs path; runtime isolated replay checks keys/types before using actual pure binders, inside the finite IO fence;
+7 I serialize secondary teardown errors and preserve primary identity with a note; startup distinctness is worker/mode/action/nonce (not pid uniqueness);
+8 I add direct/adopted supported-document byte negatives and explicit unsupported-route refusals, leaving the other four whole documents unqualified;
+9 collect.py validates EVERY configured path/hash and BOTH external entry size/hash references against YOUR actual completed before-map BEFORE reserving any collection. The packet input author unions the entire prior design/complete input-name sets, all current config paths, all ten actual stdlib source paths, current code/metadata and frozen rejected copies; no test peer remains transitively named but directly unpinned.
+
+The rest of the original contract below remains unchanged. In conflicts, this correction header, current implementation.md, v3 dispositions and actual current source control. I require a fresh approve with no medium/high/blocking findings before any execution. Read only; no commands, tests, imports, edits, agents or MCP. Inspect concrete source and trace safety/correctness rather than assuming metadata proves code behavior.
+
+'''
+(B/(K+'-prompt.txt')).write_text(header+first)
+cfg=json.loads((D/'collection-inputs.json').read_bytes());names=set(json.loads((B/'clockadopt1349-design-v2-inputs.json').read_bytes()))|set(json.loads((B/'clockadopt1349-complete-inputs.json').read_bytes()))|set(cfg['paths'].values())
+for base in (D,B/'clock-adoption-1349-before-complete-v2'):
+ names.update(str(p.relative_to(R)) for p in base.rglob('*') if p.is_file())
+for prefix in ('clockadopt1349-design','clockadopt1349-complete'):
+ names.update(str(p.relative_to(R)) for p in B.glob(prefix+'*') if p.is_file() and not p.name.startswith(K+'-'))
+stdlib=json.loads((D/'stdlib-rehearsal-plan.json').read_bytes())['stdlib_sources'];names.update(stdlib)
+for p in (B/'selected_epoch.py',B/'zip-transport-review-driver-v3.py.txt',B/(K+'-prompt.txt'),B/(K+'-inputs.json')):names.add(str(p.relative_to(R)))
+(B/(K+'-inputs.json')).write_text(json.dumps(sorted(names),indent=2)+'\n')
+assert set(cfg['paths'].values())<=names
+assert all((R/p).is_file() for p in names)
+assert all(sha((R/p).read_bytes())==cfg['files'][n] for n,p in cfg['paths'].items())
+assert all(sha(Path(p).read_bytes())==v['sha256'] and len(Path(p).read_bytes())==v['bytes'] for p,v in stdlib.items())
+print(json.dumps(dict(metadata_only=True,new_target_executed=False,kind=K,inputs=len(names),direct_config_paths=len(set(cfg['paths'].values())),stdlib_files=len(stdlib),all_config_paths_directly_covered=True)))

@@ -1,0 +1,28 @@
+{
+  "evidence_free_inodes": 197253942,
+  "fresh_agent_heartbeats": [
+    {
+      "age_seconds": 3.936308,
+      "id": "agent_bullwinkle",
+      "last_seen_at": "2026-12-06T12:36:36.339508+00:00",
+      "status": "idle"
+    },
+    {
+      "age_seconds": 0.941679,
+      "id": "agent_natasha",
+      "last_seen_at": "2026-12-06T12:36:39.334137+00:00",
+      "status": "idle"
+    },
+    {
+      "age_seconds": 27.271682,
+      "id": "agent_rocky",
+      "last_seen_at": "2026-12-06T12:36:13.004134+00:00",
+      "status": "idle"
+    }
+  ],
+  "local_and_madmax_mac_webmux": "active in direct systemctl observations",
+  "observed_at": "2026-12-06T12:36:40.275816+00:00",
+  "puck_development_loop_started": false,
+  "puck_webmux": "launchctl PID74148 and HTTP health name puck/status ok",
+  "workspace_mount_present": true
+}

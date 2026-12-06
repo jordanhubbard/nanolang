@@ -1,0 +1,276 @@
+{
+  "candidate_code_roles": 31,
+  "candidate_graph": [
+    {
+      "alias": "reader_git_tree",
+      "file": "reader_git_tree.py"
+    },
+    {
+      "alias": "reader_source",
+      "file": "reader_source.py"
+    },
+    {
+      "alias": "reader_roots",
+      "file": "reader_roots.py"
+    },
+    {
+      "alias": "fixture_protocol",
+      "file": "fixture_protocol.py"
+    },
+    {
+      "alias": "protocol_fixture_checks",
+      "file": "fixture_checks.py"
+    },
+    {
+      "alias": "fixture_identity",
+      "file": "identity.py"
+    },
+    {
+      "alias": "identity_phase_boundary",
+      "file": "phase_window.py"
+    },
+    {
+      "alias": "held_writer",
+      "file": "held_writer.py"
+    },
+    {
+      "alias": "held_detached_queries",
+      "file": "detached_identity.py"
+    },
+    {
+      "alias": "held_detached_identity",
+      "file": "identity.py"
+    },
+    {
+      "alias": "identity_phase_boundary",
+      "file": "phase_window.py"
+    },
+    {
+      "alias": "held_status_binding",
+      "file": "sample_status.py"
+    },
+    {
+      "alias": "reader_fixture_protocol",
+      "file": "reader_fixture_protocol.py"
+    },
+    {
+      "alias": "reader_control_capture",
+      "file": "reader_control_capture.py"
+    },
+    {
+      "alias": "reader_publication",
+      "file": "reader_publication.py"
+    },
+    {
+      "alias": "reader_epoch",
+      "file": "reader_epoch.py"
+    },
+    {
+      "alias": "reader_json",
+      "file": "reader_json.py"
+    },
+    {
+      "alias": "forced_sampler",
+      "file": "forced_sampler.py"
+    },
+    {
+      "alias": "forced_strict_status",
+      "file": "sample_status.py"
+    },
+    {
+      "alias": "forced_fixture_checks",
+      "file": "fixture_checks.py"
+    },
+    {
+      "alias": "fixture_identity",
+      "file": "identity.py"
+    },
+    {
+      "alias": "identity_phase_boundary",
+      "file": "phase_window.py"
+    },
+    {
+      "alias": "forced_stream_custody",
+      "file": "sampler_custody.py"
+    },
+    {
+      "alias": "reader_query_lifecycle",
+      "file": "reader_query_lifecycle.py"
+    },
+    {
+      "alias": "reader_control_document",
+      "file": "reader_control_document.py"
+    }
+  ],
+  "candidate_manifest_sha256": "c3401d014bb21230ac62cbe1becbb85c2fc065b9f9d50bddfd4850bbaafdb906",
+  "candidate_policy_sha256": "27b8e012ae5547abd7ba7a6978bfe67ebfca658f4aac70c69ee7ef34a00d80a7",
+  "candidate_producer_files": 96,
+  "candidate_reader_files": 19,
+  "external_stable_entry_in_selection_inventory": false,
+  "metadata_only": true,
+  "planned_selected_snapshots": 125,
+  "prior_selector": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/launcher-selection-1346/selection.py",
+  "prior_selector_sha256": "5e6be1912d3d9592560975e4e15fe828ac522f636113ea60c4805538222b7006",
+  "prior_wrapper": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-adoption-1346/trusted_reader.py",
+  "prior_wrapper_sha256": "8636806c47de35082b5571cce96c78583ba83dd884bfd33542dfea87e55b28f6",
+  "source_commit": "74ad7089d31d5d08c6638bfbf66fa97a7c65e430",
+  "target_executed": false,
+  "test_domains": [
+    {
+      "bytes": 12002,
+      "name": "check_native_live_control.py",
+      "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-retention-1349/successor/check_native_live_control.py",
+      "sha256": "99ef61dd54764d5df54a7f0d56f60590a28c096ee03353c0be1ddca22d0908a7",
+      "source_only_top_loader_sites": [
+        {
+          "expression": "load('native_live_body_controls','native_controller.py')",
+          "line": 17
+        },
+        {
+          "expression": "load('native_live_pipe_models','check_watched_pump.py')",
+          "line": 18
+        },
+        {
+          "expression": "load('native_live_identity_models','check_identity.py')",
+          "line": 19
+        },
+        {
+          "expression": "load('native_live_report_models','check_sample_report.py')",
+          "line": 20
+        },
+        {
+          "expression": "load('native_live_protocol_models','check_owner_fixture_integration.py')",
+          "line": 21
+        }
+      ]
+    },
+    {
+      "bytes": 22039,
+      "name": "check_native_alarm_control.py",
+      "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-retention-1349/successor/check_native_alarm_control.py",
+      "sha256": "9e86a318a93fb2446ccd6bf895fb4ef6ecb564272895d88e6dd97f41e2f25b9a",
+      "source_only_top_loader_sites": [
+        {
+          "expression": "load('alarm_control_source','native_controller.py')",
+          "line": 17
+        },
+        {
+          "expression": "load('alarm_control_pipes','check_watched_pump.py')",
+          "line": 18
+        },
+        {
+          "expression": "load('alarm_control_packets','check_identity.py')",
+          "line": 19
+        },
+        {
+          "expression": "load('alarm_control_image','check_macho_image.py')",
+          "line": 20
+        }
+      ]
+    },
+    {
+      "bytes": 31632,
+      "name": "check_watched_pump.py",
+      "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_watched_pump.py",
+      "sha256": "b1ce43a664133281d66a55b10aed4feddb8282dc1be057cc24c490122c7cd97c",
+      "source_only_top_loader_sites": [
+        {
+          "expression": "load('watched_pump_controls','process_pump.py')",
+          "line": 20
+        },
+        {
+          "expression": "load('watched_legacy_simulated_process','check_process_pump.py')",
+          "line": 21
+        },
+        {
+          "expression": "load('watched_legacy_phase_fixture','check_phase_window.py')",
+          "line": 22
+        }
+      ]
+    },
+    {
+      "bytes": 20122,
+      "name": "check_process_pump.py",
+      "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_process_pump.py",
+      "sha256": "1830afb29c58a054e143b5016d7cc90da86df855995bbaaf1de983da666b00a6",
+      "source_only_top_loader_sites": [
+        {
+          "expression": "importlib.util.spec_from_file_location('owned_pipe_pump',base/'process_pump.py')",
+          "line": 12
+        }
+      ]
+    },
+    {
+      "bytes": 22034,
+      "name": "check_phase_window.py",
+      "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_phase_window.py",
+      "sha256": "65ef0fa995f39a700d6a380ab14f30f859cb46c3d9ebdd7452c443d698c3b041",
+      "source_only_top_loader_sites": [
+        {
+          "expression": "importlib.util.spec_from_file_location(\"phase_window\", Path(__file__).with_name(\"phase_window.py\"))",
+          "line": 9
+        }
+      ]
+    },
+    {
+      "bytes": 13837,
+      "name": "check_identity.py",
+      "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_identity.py",
+      "sha256": "108719a83e3ae69b873d66b497dc2e70da0e670dd45a1558562e5aed31ede610",
+      "source_only_top_loader_sites": [
+        {
+          "expression": "importlib.util.spec_from_file_location(\"identity_data_boundary\", base / \"identity.py\")",
+          "line": 10
+        }
+      ]
+    },
+    {
+      "bytes": 20355,
+      "name": "check_sample_report.py",
+      "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_sample_report.py",
+      "sha256": "d75c127b33a899a6fde1af03ba94ff8f169b240fe4a0450e5905a87d41fdde8e",
+      "source_only_top_loader_sites": [
+        {
+          "expression": "load('sample_report_controls','sample_report.py')",
+          "line": 22
+        },
+        {
+          "expression": "load('sample_native_golden','check_identity.py')",
+          "line": 23
+        },
+        {
+          "expression": "load('sample_image_golden','check_macho_image.py')",
+          "line": 24
+        }
+      ]
+    },
+    {
+      "bytes": 7096,
+      "name": "check_macho_image.py",
+      "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_macho_image.py",
+      "sha256": "5f0a348b9c845c8909684685dfef2d4edcfdef89767d1b89266a55b99adc6036",
+      "source_only_top_loader_sites": [
+        {
+          "expression": "importlib.util.spec_from_file_location('macho_metadata_boundary',base/'macho_image.py')",
+          "line": 11
+        }
+      ]
+    },
+    {
+      "bytes": 11551,
+      "name": "check_owner_fixture_integration.py",
+      "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_owner_fixture_integration.py",
+      "sha256": "c94c591954991fa33b3927c28be800ac0667adb87445e919094ee340ff1047fa",
+      "source_only_top_loader_sites": [
+        {
+          "expression": "load('integrated_standalone_owner',base/'controller_owner.py')",
+          "line": 19
+        },
+        {
+          "expression": "load('threadfree_simulated_owner',base/'check_process_pump.py')",
+          "line": 21
+        }
+      ]
+    }
+  ]
+}
