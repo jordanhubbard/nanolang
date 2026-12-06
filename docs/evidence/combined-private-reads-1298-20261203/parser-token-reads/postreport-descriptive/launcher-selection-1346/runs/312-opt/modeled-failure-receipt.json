@@ -1,0 +1,10 @@
+{
+  "action": "modeled_only",
+  "evidence": {
+    "complete": false,
+    "failure_reason": "modeled",
+    "modeled": true,
+    "stdout_hex": "61"
+  },
+  "receipt_written": true
+}

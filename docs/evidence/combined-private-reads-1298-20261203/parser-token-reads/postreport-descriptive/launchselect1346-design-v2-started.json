@@ -1,0 +1,23 @@
+{
+  "kind": "launchselect1346-design-v2",
+  "started_at": "2026-12-06T08:51:39.244927+00:00",
+  "source_before_sha256": {
+    "docs/ROADMAP.md": "3dc52a50c24512953f647ba5f271b76dc190a624af1c48da13492f43e5716110",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/entry-plan.md": "1216d301d755cf826c23d4018cfb6720b84576f75f70f7dae1c6a0022c32cb8b",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/launcher-selection-1346/launch-contract.json": "1012e6436a78e60371ae7a01edb8d0f10410d4dda6e8e6c913e49989217f742d",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/launcher-selection-1346/plan-v2.md": "f8cff88580a0d2023ae51b4ed5d6c971c5032094c9c9691f0cb76e9663a13efd",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/launcher-selection-1346/plan.md": "5e60c878cc1d78096a8171512ee68901ed4f288efe6cbcb0ab33f11e61424ff9",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/launcher-selection-1346/selection-inventory.json": "4a84af11713d76481859bff530342adc0fcf5fe266f556a69f4baacf1e9735d5",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/launcher-selection-1346/selection-size-observation.json": "b68b13200ae81e76d2b921992cc4b1110ccda56e1a36a3e6d9367910662068ac",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/launchselect1346-design-review.json": "5670896ff5fb5890fde2f5283facc3c3df544ffd73f2d946901c41af5edc0b9a",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-adoption-1346/acceptance-audit.md": "c547915213a289ff21f80ba800d68a3b057cb8383bd58432f03af0acbc6f5756",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-adoption-1346/adoption.json": "9cb5a42f4f300b71557868a1dc7c11b900d1e3f5453981f10b210cb8b936fc05",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-adoption-1346/final-seal.json": "fa256cf2cca77e85db5a9e3e3c03d14e7fefd973dbe89767c14ba0408c05e5d2",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-adoption-1346/trusted_reader.py": "8636806c47de35082b5571cce96c78583ba83dd884bfd33542dfea87e55b28f6",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/observer_entry.py": "fd1cf46ef038d70a780b31597f3801b1e2821836653f56fc42230de3dd82f897"
+  },
+  "prompt_sha256": "479fa2497668ff7d473add00f793c7f90cf21d6f1afe552b9005f043122e451f",
+  "complete": false,
+  "pid": 3134116,
+  "pgid": 3134116
+}

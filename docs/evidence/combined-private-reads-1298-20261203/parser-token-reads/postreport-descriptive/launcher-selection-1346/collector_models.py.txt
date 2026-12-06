@@ -1,0 +1,78 @@
+"""I model collector failure/cleanup; I create no process or descriptor."""
+import copy,types,subprocess
+from contextlib import ExitStack
+from unittest.mock import patch
+class Pipe:
+    def __init__(self,world,name,number):self.world=world;self.name=name;self.number=number;self.calls=0
+    def fileno(self):return self.number
+    def close(self):
+        self.calls+=1
+        if self.name=='stdout' and self.world.effect=='pipe_close':raise self.world.secondary
+class Process:
+    def __init__(self,world):self.world=world;self.pid=12345;self.stdout=world.pipes['stdout'];self.stderr=world.pipes['stderr'];self.killed=False;self.waits=0
+    def poll(self):return -9 if self.killed else None
+    def kill(self):self.killed=True;self.world.kills+=1
+    def wait(self,timeout):
+        self.waits+=1
+        if self.world.effect=='wait_timeout' and not self.killed:raise subprocess.TimeoutExpired('my modeled child',timeout)
+        self.world.waited=True
+        return -9 if self.killed else self.world.code
+class Selector:
+    def __init__(self,world):self.world=world;self.entries={};self.closed=0
+    def register(self,pipe,mask,name):self.entries[pipe]=types.SimpleNamespace(fileobj=pipe,data=name)
+    def unregister(self,pipe):del self.entries[pipe]
+    def get_map(self):return self.entries
+    def select(self,timeout):return [(key,1) for key in list(self.entries.values())]
+    def close(self):
+        self.closed+=1
+        if self.world.effect in ('selector_close','read_cleanup'):raise self.world.secondary
+class World:
+    def __init__(self,effect):
+        self.effect=effect;self.primary=KeyboardInterrupt('my modeled read') if effect=='read_cleanup' else OSError('my modeled setup');self.secondary=SystemExit('my modeled cleanup');self.code=70 if effect=='late_exit' else 0;self.kills=0;self.waited=False;self.calls=0;self.opens=0;self.read_calls=0;self.blocking=[]
+        self.pipes={name:Pipe(self,name,n) for name,n in [('stdout',901),('stderr',902)]};self.process=Process(self);self.selector=Selector(self);self.raw={'stdout':bytearray(b'x'*8193 if effect=='cap' else b'my modeled output'),'stderr':bytearray()}
+    def popen(self,*a,**kw):
+        self.opens+=1
+        if kw!=dict(stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,cwd='/',env={'PATH':'/usr/bin:/bin','LANG':'C.UTF-8','LC_ALL':'C.UTF-8','COLUMNS':'80','LINES':'24'},close_fds=True,start_new_session=False):raise AssertionError('I refuse a changed modeled collector interface.')
+        return self.process
+    def factory(self):
+        if self.effect=='selector_setup':raise self.primary
+        return self.selector
+    def set_blocking(self,fd,value):
+        self.blocking.append((fd,value))
+        if self.effect=='blocking_setup':raise self.primary
+    def read(self,fd,size):
+        self.read_calls+=1
+        if self.effect=='read_cleanup':raise self.primary
+        name='stdout' if fd==901 else 'stderr' if fd==902 else None
+        if name is None:raise AssertionError('I refuse a foreign modeled descriptor.')
+        raw=bytes(self.raw[name][:size]);del self.raw[name][:size];return raw
+    def clock(self):
+        self.calls+=1
+        if self.effect=='timeout' and self.calls>=2:return 11.0
+        if self.effect=='post_wait_timeout' and self.waited:return 11.0
+        return (self.calls-1)/100
+
+def run(m,need):
+    records=[]
+    for effect in ('success','late_exit','selector_setup','blocking_setup','cap','timeout','wait_timeout','post_wait_timeout','selector_close','pipe_close','read_cleanup'):
+        world=World(effect);record={};caught=None;value=None
+        with ExitStack() as stack:
+            for obj,name,target in [(m.subprocess,'Popen',world.popen),(m.selectors,'DefaultSelector',world.factory),(m.os,'set_blocking',world.set_blocking),(m.os,'read',world.read),(m.time,'monotonic',world.clock)]:stack.enter_context(patch.object(obj,name,side_effect=target))
+            try:value=m._collect(['my-modeled-interpreter'],record)
+            except BaseException as error:caught=error
+        need('modeled one owned spawn '+effect,world.opens==1)
+        need('modeled both pipe close attempts '+effect,all(p.calls==1 for p in world.pipes.values()))
+        need('modeled child reaped '+effect,record['reaped'] is True and world.waited)
+        need('modeled selector once close '+effect,world.selector.closed==(0 if effect=='selector_setup' else 1))
+        if effect in ('success','late_exit'):
+            need('modeled observed terminal status '+effect,caught is None and value==(b'my modeled output',b'',world.code) and not record['killed'] and not record['timed_out'])
+        elif effect in ('selector_setup','blocking_setup','read_cleanup'):
+            need('modeled primary identity '+effect,caught is world.primary and world.kills==1)
+            if effect=='read_cleanup':need('modeled secondary cleanup priority',record['cleanup_failed'] is True and bool(world.primary.__notes__))
+        elif effect in ('selector_close','pipe_close'):need('modeled cleanup after successful body identity '+effect,caught is world.secondary and record['cleanup_failed'] is True and not record['killed'])
+        else:
+            need('modeled exact private refusal '+effect,type(caught) is m._Invalid and caught.reason==('probe_cap' if effect=='cap' else 'probe_timeout'))
+            need('modeled timeout flag '+effect,record['timed_out'] is (effect!='cap'))
+            need('modeled kill only still-live owner '+effect,world.kills==(0 if effect=='post_wait_timeout' else 1))
+        records.append(dict(effect=effect,modeled=True,real_process=False,returncode=record.get('returncode'),killed=record['killed'],timed_out=record['timed_out'],reaped=record['reaped'],cleanup_failed=record['cleanup_failed'],stdout_bytes=len(bytes.fromhex(record['stdout_hex'])),pipe_close_attempts={n:p.calls for n,p in world.pipes.items()}))
+    return records

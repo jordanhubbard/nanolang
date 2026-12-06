@@ -1,0 +1,1115 @@
+{
+  "all_admitted": true,
+  "files": [
+    {
+      "admitted": true,
+      "bytes": 2073,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/launcher-selection-1346/launch-contract.json",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 42920,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-adoption-1346/adoption.json",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 10422,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-adoption-1346/trusted_reader.py",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 9390151,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/call-census.json",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 15562,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/candidate-manifest.json",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 15738,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/epoch-build-pins.json",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 1889,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/execution-domain-pins.json",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 352718,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/policy.json",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 2703,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/reader-loader.py.txt",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 5710,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/readers/detached_identity.py",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 12980,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/readers/fixture_checks.py",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 14818,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/readers/fixture_protocol.py",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 24094,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/readers/held_writer.py",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 16970,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/readers/identity.py",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 15568,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/readers/phase_window.py",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 29378,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/readers/reader_control_capture.py",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 10423,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/readers/reader_control_document.py",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 239,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/readers/reader_epoch.py",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 8113,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/readers/reader_fixture_protocol.py",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 6621,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/readers/reader_git_tree.py",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 6816,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/readers/reader_publication.py",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 20112,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/readers/reader_roots.py",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 8538,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/readers/reader_source.py",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 10068,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/readers/sample_status.py",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 10935,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/static-inventory.json",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 618,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/alarm-control-contract-binding.json",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 9822,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/alarm-control-contract.md",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 19086,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/check_control_integration.py",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 6749,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/check_control_report_data.py",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 13678,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/check_held_data.py",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 10083,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/check_held_gates.py",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 22039,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/check_native_alarm_control.py",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 32494,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/check_native_forced_control.py",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 22915,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/check_native_identity_controls.py",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 12002,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/check_native_live_control.py",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 74840,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/control-integration-before-native.py.txt",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 2789,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/control-integration-clarifications.md",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 5229,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/control-integration-plan.md",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 2932,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/control-integration-review-fixes.md",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 106203,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/control-integration-source-delta.json",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 5849,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/control-integration-source-pins.json",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 3158,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/control_source_inverse.py",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 16124,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/controller-io.before-held.py.txt",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 17088,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/controller_io.py",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 24947,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/controller_owner.py",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 5652,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/current-postreport-alarm-control-design-fixed-1298-invocation.json",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 14740,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/current-postreport-alarm-control-design-fixed-1298-review.json",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 5139,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/current-postreport-exit-amendment-schema-fixed-1298-invocation.json",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 14165,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/current-postreport-exit-amendment-schema-fixed-1298-review.json",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 8425,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/current-postreport-forced-sampler-design-close-fixed-1298-invocation.json",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 8814,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/current-postreport-forced-sampler-design-close-fixed-1298-review.json",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 7530,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/current-postreport-forced-sampler-design-fixed-1298-invocation.json",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 12347,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/current-postreport-forced-sampler-design-fixed-1298-review.json",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 6690,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/current-postreport-held-writer-design-fixed-1298-invocation.json",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 16491,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/current-postreport-held-writer-design-fixed-1298-review.json",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 3341,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/current-postreport-held-writer-tick-design-1298-invocation.json",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 9220,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/current-postreport-held-writer-tick-design-1298-review.json",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 11111,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/current-postreport-sample-identity-final-design-1298-review.json",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 4781,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/current-postreport-sample-status-design-schema-fixed-1298-invocation.json",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 7605,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/current-postreport-sample-status-design-schema-fixed-1298-review.json",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 8797,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/death-sampler.before-forced.py.txt",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 7940,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/death_sampler.py",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 18261,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/design-with-exit-origin.md",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 18261,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/design-with-exit-origin.proposed.md",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 17852,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/design.md",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 5710,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/detached_identity.py",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 12176,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/exit-origin-amendment.md",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 4118,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/exit-origin-design-binding.json",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 3588,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/exit-origin-design-binding.proposed.json",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 2186,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/exit-origin-design-projection.json",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 6994,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/exit_notice.py",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 10183,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/exit_window.py",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 10001,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/fixture-checks.before-alarm.py.txt",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 12980,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/fixture_checks.py",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 14818,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/fixture_protocol.py",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 1035,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/forced-sampler-contract-binding.json",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 13907,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/forced-sampler-contract.before-close-fix.md",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 15304,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/forced-sampler-contract.md",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 15800,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/forced_sampler.py",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 961,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/guard_commands.py",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 1254,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/held-pre-source-pins.json",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 2046,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/held-writer-clarifications.md",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 1690,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/held-writer-contract-binding.json",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 16679,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/held-writer-contract.md",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 2151,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/held-writer-tick-clarification.md",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 24094,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/held_writer.py",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 1847,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/helper_build_argv.py",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 526,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/helper_capture_policy.py",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 1006,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/helper_command_deadline.py",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 2482,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/helper_dependencies.py",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 16337,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/identity.before-held.py.txt",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 16970,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/identity.py",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 5087,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/macho_image.py",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 19063,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/main_git_context.py",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 61924,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/native-controller.before-held.py.txt",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 6274,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/native_admission.py",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 116423,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/native_controller.py",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 4199,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/observer-file.before-alarm.py.txt",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 5630,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/observer-file.before-forced.py.txt",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 25204,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/observer_bootstrap.py",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 31953,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/observer_entry.py",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 6931,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/observer_file.py",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 32651,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/observer_run.py",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 10200,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/owned_fixture.c",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 4261,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/owned_held_writer.c",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 15568,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/phase_window.py",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 33006,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/process_pump.py",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 24449,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/product-controller.before-alarm-launch.py.txt",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 24866,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/product_controller.py",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 7532,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/provider_binding.py",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 11146,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/publication.py",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 5301,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/query_identity.c",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 10275,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/sample-identity-amendment.md",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 1952,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/sample-identity-design-binding.json",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 545,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/sample-status-clarifications.md",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 734,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/sample-status-contract-binding.json",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 9553,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/sample-status-contract.md",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 17193,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/sample_report.py",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 10068,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/sample_status.py",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 1809,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/sampler_custody.py",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 7687,
+      "canonical": true,
+      "mode": 33188,
+      "nlink": 1,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/verify-exit-origin-binding.py",
+      "uid": 1000
+    },
+    {
+      "admitted": true,
+      "bytes": 7845048,
+      "canonical": true,
+      "mode": 33261,
+      "nlink": 1,
+      "path": "/usr/bin/python3.12",
+      "uid": 0
+    },
+    {
+      "admitted": true,
+      "bytes": 198800,
+      "canonical": true,
+      "mode": 33133,
+      "nlink": 1,
+      "path": "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2/bin/python3.15",
+      "uid": 1000
+    }
+  ],
+  "metadata_only": true,
+  "observed_at": "2026-12-06T09:08:23.899297+00:00",
+  "target_executed": false
+}

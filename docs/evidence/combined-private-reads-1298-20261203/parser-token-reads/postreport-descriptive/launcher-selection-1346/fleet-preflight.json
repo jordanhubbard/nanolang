@@ -1,0 +1,32 @@
+{
+  "agent_heartbeats": [
+    {
+      "age_seconds": 5.368373,
+      "id": "agent_bullwinkle",
+      "last_seen_at": "2026-12-06T09:20:07.580769+00:00",
+      "name": "bullwinkle",
+      "status": "idle"
+    },
+    {
+      "age_seconds": 2.912124,
+      "id": "agent_natasha",
+      "last_seen_at": "2026-12-06T09:20:10.037018+00:00",
+      "name": "natasha",
+      "status": "idle"
+    },
+    {
+      "age_seconds": 14.280338,
+      "id": "agent_rocky",
+      "last_seen_at": "2026-12-06T09:19:58.668804+00:00",
+      "name": "rocky",
+      "status": "idle"
+    }
+  ],
+  "local_and_madmax_services": "mac-agent and user WebMux active in direct systemctl observations",
+  "metadata_only": true,
+  "observed_at": "2026-12-06T09:20:12.949142+00:00",
+  "puck_development_or_unattended_loop_started": false,
+  "puck_webmux": "com.webmux.server has PID; HTTP8080 /api/health returned name puck,status ok",
+  "repairs_performed": false,
+  "rocky_direct_ssh": "transport timeout to configured Tailscale address; no agent failure inferred from SSH alone"
+}

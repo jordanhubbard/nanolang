@@ -1,0 +1,43 @@
+{
+  "adoption": {
+    "bytes": 42920,
+    "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-adoption-1346/adoption.json",
+    "sha256": "9cb5a42f4f300b71557868a1dc7c11b900d1e3f5453981f10b210cb8b936fc05"
+  },
+  "artifact_code_execution_authorized": false,
+  "bootstrap": {
+    "bytes": 25204,
+    "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/observer_bootstrap.py",
+    "sha256": "f712738429b19dfaae860022ba8f12b58010da4ce9215556b070d2e6449fb188"
+  },
+  "entry": {
+    "bytes": 31953,
+    "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/observer_entry.py",
+    "sha256": "fd1cf46ef038d70a780b31597f3801b1e2821836653f56fc42230de3dd82f897"
+  },
+  "independent_full_reader_accepted": false,
+  "kind": "trusted_publication_launch_selection_v1",
+  "manifest": {
+    "bytes": 15562,
+    "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/candidate-manifest.json",
+    "sha256": "7cb3552e73fc57f3afc3f507db64122313461d0f52feafe5e8faec372df22d57"
+  },
+  "native_run_authorized": false,
+  "original_product_commit": "9d7ce352cabbc374fae0e3d7bfbe5f21908f66c3",
+  "original_provider_job": 144958147517,
+  "original_provider_outcome": "failure",
+  "policy": {
+    "bytes": 352718,
+    "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/policy.json",
+    "sha256": "3be09d015e88eb125b39c99100130d15a2e6607ef2aa520fc780aecc38111f52"
+  },
+  "probe_actions": [
+    "help",
+    "invalid_arguments"
+  ],
+  "reader_entry": {
+    "bytes": 10422,
+    "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-adoption-1346/trusted_reader.py",
+    "sha256": "8636806c47de35082b5571cce96c78583ba83dd884bfd33542dfea87e55b28f6"
+  }
+}

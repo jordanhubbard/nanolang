@@ -1,0 +1,21 @@
+{
+  "contract_bytes": 2073,
+  "entry": {
+    "bytes": 31953,
+    "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/observer_entry.py",
+    "sha256": "fd1cf46ef038d70a780b31597f3801b1e2821836653f56fc42230de3dd82f897"
+  },
+  "largest": {
+    "bytes": 9390151,
+    "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/call-census.json",
+    "sha256": "e82821a8e7be79041fec2042510f2cd94eb82802f492b03cd505d0507ba10e41"
+  },
+  "metadata_only": true,
+  "pinned_data_report_limit": 16777216,
+  "selected_file_count": 121,
+  "selected_rows_total_bytes": 11377620,
+  "source_code_limit": 1048576,
+  "statements": "I derive these sizes from pinned trusted metadata before runtime authoring or execution; they grant no native/full-reader/host acceptance.",
+  "target_executed": false,
+  "total_limit": 16777216
+}
