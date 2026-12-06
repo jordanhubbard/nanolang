@@ -15,7 +15,7 @@ class SourceLeases:
     def __init__(self,owners,site_table,binding_module):
         self.owners=owners;self.binding=binding_module
         self.selector_class=selectors.DefaultSelector;self.selector_walk=binding_module.class_walk(self.selector_class,'select');self.selector_function=self.selector_walk[-1][1];self.require(type(self.selector_function) is types.FunctionType,'I require my exact per-interpreter Python selector function.');self.selector_code=self.selector_function.__code__;self.selector_globals=selectors.__dict__
-        self.owners=owners;self.rows=site_table['rows'];self.binding=binding_module;self.contexts={};self.stack=[];self.receipts=[]
+        self.owners=owners;self.rows=site_table['rows'];self.binding=binding_module;self.contexts={};self.stack=[];self.receipts=[];self.sequence=0
     def require(self,ok,message):
         if not ok:
             error=self.binding.BindingRefusal(message);case=self.owners.current
@@ -115,7 +115,7 @@ class SourceLeases:
         if attribute=='make_queue' and context['file']=='check_native_identity_controls.py':
             self.require(target is n.capture.notice_module and local.get('queue_order') is case['identity_queue_order'],'I require my actual identity notice queue order.')
             value=self.owners.identity_queue_factory(value,module,target,row);patcher.new=value
-        receipt=dict(file=context['file'],case=case['ordinal'],attribute=attribute,target=row['target'],call_span=row['call_span'],ast_sha256=row['ast_sha256'],entered=False,restored=False,original_replacement_verified=True,queue_adapter=value is not original)
+        receipt=dict(file=context['file'],case=case['ordinal'],attribute=attribute,target=row['target'],call_span=row['call_span'],ast_sha256=row['ast_sha256'],entered=False,restored=False,entered_sequence=None,restored_sequence=None,original_replacement_verified=True,queue_adapter=value is not original)
         lease=dict(patcher=patcher,target=target,attribute=attribute,before=before,original=original,installed=value,row=row,receipt=receipt,case=case)
         self.receipts.append(receipt);return lease
     def entered(self,lease):
@@ -124,14 +124,14 @@ class SourceLeases:
         self.require(installed is lease['installed'],'I require my exact installed source replacement.')
         try:lease['before'].installed(installed)
         except BaseException as error:self.owners.latch.capture(error,'source-binding-installed',lease['case']['ordinal']);raise
-        self.stack.append(lease);lease['receipt']['entered']=True
+        self.sequence+=1;self.stack.append(lease);lease['receipt'].update(entered=True,entered_sequence=self.sequence)
     def exited(self,lease):
         self.require(self.stack and self.stack[-1] is lease,'I require global LIFO source lease restoration.')
         # Effects invokes the actual mock exit first; this helper observes its
         # restoration and never repairs a source target or owner state itself.
         try:self.binding.verify_binding(lease['before'])
         except BaseException as error:self.owners.latch.capture(error,'source-binding-restoration',lease['case']['ordinal']);raise
-        self.stack.pop();lease['receipt'].update(restored=True,binding=lease['before'].receipt())
+        self.stack.pop();self.sequence+=1;lease['receipt'].update(restored=True,restored_sequence=self.sequence,binding=lease['before'].receipt())
     def end_case(self,case):
         self.require(not self.stack,'I require all source leases restored before owner acknowledgment.')
         rows=[r for r in self.receipts if r['case']==case['ordinal']]

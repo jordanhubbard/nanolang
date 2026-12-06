@@ -1,0 +1,132 @@
+{
+  "binding_controls": 27,
+  "collection_reserved": false,
+  "event_observation_edit_exact_inverse_checked": true,
+  "exact_binding_fields": [
+    "attribute",
+    "checker",
+    "entered",
+    "entry_slot_present",
+    "kind",
+    "method_function_verified",
+    "method_receiver_verified",
+    "restored",
+    "role",
+    "static_mro_verified",
+    "synthetic"
+  ],
+  "exact_boundary_identity_fields": [
+    "before",
+    "case",
+    "complete",
+    "kind",
+    "provider_instance",
+    "provider_source_sha256",
+    "registry_identity_retained",
+    "route",
+    "verifier_identity_checked"
+  ],
+  "exact_census_fields": [
+    "instance",
+    "name",
+    "provider",
+    "registry_count",
+    "sha256"
+  ],
+  "exact_owner_case_fields": [
+    "args",
+    "body_seconds",
+    "boundary_seconds",
+    "complete",
+    "direct_bindings_entered",
+    "direct_bindings_restored",
+    "direct_targets",
+    "expected_variant_primary",
+    "factory_calls",
+    "identity_factory_calls",
+    "kind",
+    "kwargs",
+    "notice_with_queue",
+    "ordinal",
+    "primary",
+    "queues",
+    "registry_identity_retained",
+    "registry_remaining",
+    "route",
+    "seconds",
+    "source_lease_counts",
+    "unused_outer_queue",
+    "watched_factory_calls"
+  ],
+  "exact_queue_fields": [
+    "close_calls",
+    "control_calls",
+    "fileno_calls",
+    "kind",
+    "ordinal",
+    "raw_counter"
+  ],
+  "exact_source_lease_fields": [
+    "ast_sha256",
+    "attribute",
+    "binding",
+    "call_span",
+    "case",
+    "entered",
+    "entered_sequence",
+    "file",
+    "original_replacement_verified",
+    "queue_adapter",
+    "restored",
+    "restored_sequence",
+    "target"
+  ],
+  "external_entry_activated": false,
+  "files": {
+    "readback-source-schema.json": {
+      "bytes": 2236,
+      "sha256": "8daaade3e278303b03883cf1293a4afdf7f10eb4ef583497b1fa73b553740d6d"
+    },
+    "readback_owner.py": {
+      "bytes": 17006,
+      "sha256": "89471747360b52f23f3ea45ccaecea495cdff01441403248903b7e8a5bf12f4e"
+    },
+    "readback_source.py": {
+      "bytes": 12529,
+      "sha256": "810dd61fbbb7c8854e5a5d2dff9406fc23db91756e702be4962ed91bf8234663"
+    },
+    "source_lease_models.before-event-sequence.py.txt": {
+      "bytes": 14066,
+      "sha256": "893b1a93fadfbaab28110b98478af043e73e46df84e4203e7bcce9103c69230b"
+    },
+    "source_lease_models.py": {
+      "bytes": 14229,
+      "sha256": "3e21ff5eafefc9ed437f54f23a31f72490334033ee5e19150b0c2d0c685df2e8"
+    }
+  },
+  "metadata_only": true,
+  "new_helper_executed": false,
+  "original_cases": 101,
+  "pure_metadata_readback_has_no_target_or_file_loader_calls": true,
+  "readback_executed": false,
+  "real_verifier_calls": 117,
+  "release_accepted": false,
+  "remaining": [
+    "I finish full readback orchestration and adopted API/startup/control sensitivity audits.",
+    "I finish all required helper sensitivities.",
+    "I pin actual interpreter/dependency closures and final collection inputs.",
+    "I deliberately activate the pending entry before actual COMPLETE input pinning.",
+    "I obtain actual COMPLETE before any helper, control, readback, startup or reservation."
+  ],
+  "selected_bytes": 11451583,
+  "selected_snapshots": 125,
+  "source_cases": 113,
+  "source_lease_activations": 1638,
+  "source_lease_events": 3276,
+  "source_root_and_effect_schema_parity": true,
+  "source_sites": 32,
+  "used_queue_views": 168,
+  "watched_critical_activations": 565,
+  "whole_main_approved": false,
+  "whole_readback_orchestration_integrated": false
+}

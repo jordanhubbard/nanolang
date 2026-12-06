@@ -1,0 +1,49 @@
+from pathlib import Path
+import ast,hashlib,json,subprocess
+R=Path.cwd();D=R/'docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298'
+def need(ok,label):
+ if not ok:raise AssertionError(label)
+def sha(raw):return hashlib.sha256(raw).hexdigest()
+def tree(name):return ast.parse((D/name).read_bytes(),filename=name)
+def fn(root,name):return next(n for n in ast.walk(root) if isinstance(n,ast.FunctionDef) and n.name==name)
+def literal_set(root,name):
+ n=next(n.value for n in root.body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id==name for t in n.targets));need(isinstance(n,ast.Call) and isinstance(n.func,ast.Name) and n.func.id=='frozenset','I require a literal field contract.');return set(ast.literal_eval(n.args[0]))
+def keys(call):
+ need(isinstance(call,ast.Call) and isinstance(call.func,ast.Name) and call.func.id=='dict','I require explicit serialized dict fields.');return {k.arg for k in call.keywords}
+def named_assignment(root,name):return next(n.value for n in ast.walk(root) if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id==name for t in n.targets))
+def updates(root,name):return [n for n in ast.walk(root) if isinstance(n,ast.Call) and isinstance(n.func,ast.Attribute) and isinstance(n.func.value,ast.Name) and n.func.value.id==name and n.func.attr=='update']
+owner=tree('owner_boundary_models.py');source=tree('source_lease_models.py');reader=tree('readback_owner.py');wrapped=fn(fn(owner,'wrap_case'),'wrapped');case_fields=keys(named_assignment(wrapped,'record'))|{k.arg for n in updates(wrapped,'record') for k in n.keywords}
+for n in ast.walk(wrapped):
+ if isinstance(n,ast.Assign):
+  for target in n.targets:
+   if isinstance(target,ast.Subscript) and isinstance(target.value,ast.Name) and target.value.id=='record' and isinstance(target.slice,ast.Constant) and type(target.slice.value) is str:case_fields.add(target.slice.value)
+need(case_fields==literal_set(reader,'CASE_KEYS')|{'primary'},'I derive every actual owner-case field and only the optional scoped primary from its writer AST.')
+queue_class=next(n for n in owner.body if isinstance(n,ast.ClassDef) and n.name=='QueueView');queue_return=next(n.value for n in fn(queue_class,'snapshot').body if isinstance(n,ast.Return));need(keys(queue_return)==literal_set(reader,'QUEUE_KEYS'),'I match exact queue snapshot fields.')
+census=fn(owner,'census');row=next(n.args[0] for n in ast.walk(census) if isinstance(n,ast.Call) and isinstance(n.func,ast.Attribute) and isinstance(n.func.value,ast.Name) and n.func.value.id=='out' and n.func.attr=='append');need(keys(row)==literal_set(reader,'CENSUS_KEYS'),'I match exact actual owner-instance census fields.')
+boundary=keys(named_assignment(fn(owner,'real_call'),'row'));need(boundary==literal_set(reader,'BOUNDARY_KEYS'),'I match actual verifier call identity fields before outcome-specific data.')
+prepare=fn(source,'prepare');lease_fields=keys(named_assignment(prepare,'receipt'))
+for name in ('entered','exited'):
+ for n in ast.walk(fn(source,name)):
+  if isinstance(n,ast.Call) and isinstance(n.func,ast.Attribute) and n.func.attr=='update' and isinstance(n.func.value,ast.Subscript) and isinstance(n.func.value.slice,ast.Constant) and n.func.value.slice.value=='receipt':lease_fields.update(k.arg for k in n.keywords)
+need(lease_fields==literal_set(reader,'LEASE_KEYS'),'I match every actual source lease receipt/event field with a closed reader schema.')
+binding=tree('binding_models.py');cls=next(n for n in binding.body if isinstance(n,ast.ClassDef) and n.name=='Binding');value=next(n.value for n in fn(cls,'receipt').body if isinstance(n,ast.Return));need(keys(value)==literal_set(reader,'BINDING_KEYS'),'I match every actual function/receiver/MRO receipt field.')
+prior=subprocess.check_output(['git','show','HEAD:'+str((D/'source_lease_models.py').relative_to(R))]);need((D/'source_lease_models.before-event-sequence.py.txt').read_bytes()==prior,'I preserve my exact prior unrun source lease helper.')
+current=(D/'source_lease_models.py').read_text();back=current.replace(';self.sequence=0','').replace('entered=False,restored=False,entered_sequence=None,restored_sequence=None,original_replacement_verified=True','entered=False,restored=False,original_replacement_verified=True').replace("self.sequence+=1;self.stack.append(lease);lease['receipt'].update(entered=True,entered_sequence=self.sequence)","self.stack.append(lease);lease['receipt']['entered']=True").replace("self.stack.pop();self.sequence+=1;lease['receipt'].update(restored=True,restored_sequence=self.sequence,binding=lease['before'].receipt())","self.stack.pop();lease['receipt'].update(restored=True,binding=lease['before'].receipt())");need(back.encode()==prior,'I prove an exact inverse for only added source event observations, preserving every old assertion and stack operation.')
+contract=json.loads((D/'readback-source-schema.json').read_bytes());model=tree('source_model.py');state=fn(model,'nonblob_state');root_dict=next(n for n in ast.walk(state) if isinstance(n,ast.Call) and isinstance(n.func,ast.Name) and n.func.id=='dict' and any(k.arg=='kind' for k in n.keywords));effect=next(k.value.orelse for k in root_dict.keywords if k.arg=='effects');need(set(contract['source_fields'])==keys(root_dict)|{'publication_blobs'} and set(contract['effect_fields'])==keys(effect),'I close the exact current complete-source/effect report schemas.')
+case_plan=json.loads((D/'source-case-table.json').read_bytes());cases=case_plan['cases'];count=sum(r['count'] for s in cases for r in s['expected_source_lease_activations']);sites=json.loads((D/'source-lease-sites.json').read_bytes())['rows'];critical=json.loads((D/'runtime-effect-bindings.json').read_bytes())['critical_model_leases'];watched=[r for r in critical if r['file']=='check_watched_pump.py'];need(len(cases)==113 and count==1638 and len(sites)==32 and len(watched)==5 and len(cases)*len(watched)==565,'I preserve every original and new planned case/site/critical lease count.')
+files=('readback_owner.py','readback_source.py','readback-source-schema.json','source_lease_models.py','source_lease_models.before-event-sequence.py.txt');hashes={}
+for name in files:
+ raw=(D/name).read_bytes();hashes[name]=dict(bytes=len(raw),sha256=sha(raw))
+ if name.endswith(('.py','.py.txt')):ast.parse(raw,filename=name)
+ else:json.loads(raw)
+for name in ('readback_owner.py','readback_source.py'):
+ for call in (n for n in ast.walk(tree(name)) if isinstance(n,ast.Call)):
+  need(not (isinstance(call.func,ast.Name) and call.func.id in ('exec','eval','compile','open','__import__')),'I author no target execution or open primitive in pure metadata auditors.')
+  need(not (isinstance(call.func,ast.Attribute) and call.func.attr in ('open','read_bytes','read_text','exec_module','load_module','Popen','system')),'I author no file/process/source loader in pure metadata auditors.')
+selected=json.loads((D/'selection-inventory.json').read_bytes())
+for row in selected:
+ raw=(R/row['path']).read_bytes();need(len(raw)==row['bytes']<=row['limit'] and sha(raw)==row['sha256'],'I preserve each selected source/data snapshot.')
+need(len(selected)==125 and sum(r['bytes'] for r in selected)==11451583,'I retain my entire selected package.');need(sha((D.parent/'selected_epoch.py').read_bytes())=='49ab72d89e403da33fd551a24214486e6d8b31d572a6dd6ac368a36dd1c4db4e','I preserve my unactivated external entry.');need(sha((R/'src/module_builder.c').read_bytes())=='bb1485f6d941ee5357b8cb76c249e4bd6cbfca4545d6934048915c703c3325cc','I preserve protected C.');need(not (D/'collection-reservation.json').exists(),'I reserve no new cohort.')
+record=dict(metadata_only=True,new_helper_executed=False,readback_executed=False,collection_reserved=False,files=hashes,exact_owner_case_fields=sorted(case_fields),exact_queue_fields=sorted(literal_set(reader,'QUEUE_KEYS')),exact_census_fields=sorted(literal_set(reader,'CENSUS_KEYS')),exact_boundary_identity_fields=sorted(boundary),exact_source_lease_fields=sorted(lease_fields),exact_binding_fields=sorted(literal_set(reader,'BINDING_KEYS')),event_observation_edit_exact_inverse_checked=True,source_root_and_effect_schema_parity=True,pure_metadata_readback_has_no_target_or_file_loader_calls=True,source_cases=113,original_cases=101,real_verifier_calls=117,used_queue_views=168,source_sites=32,source_lease_activations=1638,source_lease_events=3276,watched_critical_activations=565,binding_controls=27,selected_snapshots=125,selected_bytes=11451583,external_entry_activated=False,whole_readback_orchestration_integrated=False,whole_main_approved=False,release_accepted=False,remaining=['I finish full readback orchestration and adopted API/startup/control sensitivity audits.','I finish all required helper sensitivities.','I pin actual interpreter/dependency closures and final collection inputs.','I deliberately activate the pending entry before actual COMPLETE input pinning.','I obtain actual COMPLETE before any helper, control, readback, startup or reservation.'])
+with (D/'owner-source-readback-authoring-checks.json').open('x') as f:json.dump(record,f,sort_keys=True,indent=2);f.write('\n')
+print(json.dumps({k:record[k] for k in ('metadata_only','new_helper_executed','source_cases','source_lease_activations','source_lease_events','watched_critical_activations','whole_readback_orchestration_integrated')}))
