@@ -1,7 +1,7 @@
 """I collect one fixed20-worker source/data cohort after actual complete review."""
 from pathlib import Path
 import datetime,hashlib,json,os,selectors,signal,subprocess,sys,time
-D=Path(__file__).resolve().parent;R=Path.cwd();B=D.parent;K='fourpub1352-complete'
+D=Path(__file__).resolve().parent;R=Path.cwd();B=D.parent;K='fourpub1353-complete'
 STAGES=('baseline-clock','baseline-entry','baseline-selector','source-model','adopted-api-startup')
 SECONDS=180;CLEANUP=2;CAPS={'stdout':32*1024**2,'stderr':1024**2}
 def need(ok,label):
@@ -133,7 +133,7 @@ def main():
  volume=Path(cfg['workspace_volume']);artifact_base=Path(cfg['artifact_root']);temporary_base=Path(cfg['temporary_root']);need(artifact_base.is_absolute() and temporary_base.is_absolute() and artifact_base!=temporary_base and artifact_base.is_relative_to(volume) and temporary_base.is_relative_to(volume) and not artifact_base.is_relative_to(temporary_base) and not temporary_base.is_relative_to(artifact_base),'I require distinct dedicated volume-backed roots.')
  root=artifact_base/sys.argv[1];temporary=temporary_base/sys.argv[1];storage=Storage(cfg);receipt=dict(kind='fourpub1352_fixed_collection',created_at=datetime.datetime.now(datetime.timezone.utc).isoformat(),review_invocation_sha256=review_sha,configuration_sha256=sha(cfg_raw),input_before=i['source_before_sha256'],stages=list(STAGES),worker_count=20,startup_child_count=16,worker_seconds=SECONDS,retries=0,records=[],storage_admissions=storage.records,artifact_root=str(root),temporary_root=str(temporary),complete=False,native_execution=False,source_host_authenticated=False,clock_authenticated=False,independent_full_reader_checked=False,whole_main_approved=False,release_accepted=False);primary=None;results={}
  try:
-  reservation=D/'collection-reservation.json';a=storage.before(reservation,'exclusive-permanent-reservation',volume_only=False);write(reservation,dict(kind='fourpub1352_single_reservation',label=sys.argv[1],review_invocation_sha256=review_sha,configuration_sha256=sha(cfg_raw),artifact_root=str(root),temporary_root=str(temporary),admission=a,retry_allowed=False));storage.after(a)
+  reservation=D/'collection-reservation-1353.json';a=storage.before(reservation,'exclusive-permanent-reservation',volume_only=False);write(reservation,dict(kind='fourpub1352_single_reservation',label=sys.argv[1],review_invocation_sha256=review_sha,configuration_sha256=sha(cfg_raw),artifact_root=str(root),temporary_root=str(temporary),admission=a,retry_allowed=False));storage.after(a)
   a=storage.before(root,'artifact-cohort-root');root.mkdir(parents=True,exist_ok=False);storage.root=root;storage.after(a)
   a=storage.before(temporary,'temporary-cohort-root');temporary.mkdir(parents=True,exist_ok=False);storage.after(a)
   for stage in STAGES:

@@ -1,0 +1,733 @@
+diff --git a/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/collect.py b/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/collect.py
+index 0b64833a0f2..d3d4f86d24c 100644
+--- a/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/collect.py
++++ b/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/collect.py
+@@ -1,7 +1,7 @@
+ """I collect one fixed20-worker source/data cohort after actual complete review."""
+ from pathlib import Path
+ import datetime,hashlib,json,os,selectors,signal,subprocess,sys,time
+-D=Path(__file__).resolve().parent;R=Path.cwd();B=D.parent;K='fourpub1352-complete'
++D=Path(__file__).resolve().parent;R=Path.cwd();B=D.parent;K='fourpub1353-complete'
+ STAGES=('baseline-clock','baseline-entry','baseline-selector','source-model','adopted-api-startup')
+ SECONDS=180;CLEANUP=2;CAPS={'stdout':32*1024**2,'stderr':1024**2}
+ def need(ok,label):
+@@ -133,7 +133,7 @@ def main():
+  volume=Path(cfg['workspace_volume']);artifact_base=Path(cfg['artifact_root']);temporary_base=Path(cfg['temporary_root']);need(artifact_base.is_absolute() and temporary_base.is_absolute() and artifact_base!=temporary_base and artifact_base.is_relative_to(volume) and temporary_base.is_relative_to(volume) and not artifact_base.is_relative_to(temporary_base) and not temporary_base.is_relative_to(artifact_base),'I require distinct dedicated volume-backed roots.')
+  root=artifact_base/sys.argv[1];temporary=temporary_base/sys.argv[1];storage=Storage(cfg);receipt=dict(kind='fourpub1352_fixed_collection',created_at=datetime.datetime.now(datetime.timezone.utc).isoformat(),review_invocation_sha256=review_sha,configuration_sha256=sha(cfg_raw),input_before=i['source_before_sha256'],stages=list(STAGES),worker_count=20,startup_child_count=16,worker_seconds=SECONDS,retries=0,records=[],storage_admissions=storage.records,artifact_root=str(root),temporary_root=str(temporary),complete=False,native_execution=False,source_host_authenticated=False,clock_authenticated=False,independent_full_reader_checked=False,whole_main_approved=False,release_accepted=False);primary=None;results={}
+  try:
+-  reservation=D/'collection-reservation.json';a=storage.before(reservation,'exclusive-permanent-reservation',volume_only=False);write(reservation,dict(kind='fourpub1352_single_reservation',label=sys.argv[1],review_invocation_sha256=review_sha,configuration_sha256=sha(cfg_raw),artifact_root=str(root),temporary_root=str(temporary),admission=a,retry_allowed=False));storage.after(a)
++  reservation=D/'collection-reservation-1353.json';a=storage.before(reservation,'exclusive-permanent-reservation',volume_only=False);write(reservation,dict(kind='fourpub1352_single_reservation',label=sys.argv[1],review_invocation_sha256=review_sha,configuration_sha256=sha(cfg_raw),artifact_root=str(root),temporary_root=str(temporary),admission=a,retry_allowed=False));storage.after(a)
+   a=storage.before(root,'artifact-cohort-root');root.mkdir(parents=True,exist_ok=False);storage.root=root;storage.after(a)
+   a=storage.before(temporary,'temporary-cohort-root');temporary.mkdir(parents=True,exist_ok=False);storage.after(a)
+   for stage in STAGES:
+diff --git a/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/collection-inputs.json b/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/collection-inputs.json
+index 42cbf53079e..610bffd2675 100644
+--- a/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/collection-inputs.json
++++ b/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/collection-inputs.json
+@@ -28,7 +28,7 @@
+     "binding_models.py": "4021d0ab83a53473102a655075059e518240e526ef5a146340c86a8c235af01b",
+     "candidate-manifest.json": "12eab30d9414730c4248d40f87c8755d5b53b874b1e3b25e2e3b07a6bb202739",
+     "codec_controls.py": "9ded034d9a54390bf5e0383085a8e65276ad39207dcfbab0dbeede20fbfa8706",
+-    "collect.py": "eb2573aa9724d845891e3f6159d53aff47812426113afa93c4e5cbdf9efd9646",
++    "collect.py": "2251847ab6bc49273262d9da7b73aa08c026d9bcc0a550142e20f60791b8a5dd",
+     "collector-layout.json": "de679782ff67f62e864c244fb67b94b15dd0a6f0425f133e26b264e36da37491",
+     "effect-dispositions-v2.json": "cc91e139156005ff1422a11cfa80f97616c97f61835eb8753a1d2d43d81e867e",
+     "effect-dispositions-v3.json": "92b7f5dca441ca36ce0d3d8e50cd87465f0553fada267c963514fbd0f3c1bb03",
+@@ -38,8 +38,8 @@
+     "helper_controls.py": "dfba4897aa522d204502e27be5b89ab76cfef0420a56190aa0a237119b5d1cc5",
+     "launch-contract.json": "7af95b9a5204bcb644ea79af57d4c174bba14463d3955936f90156a6a631b15e",
+     "lease_controls.py": "c7bc5354327c5ce3038e0bd6e4b807e7fb5f11f10c3236f882ff418c546348bc",
+-    "legacy-selection-check.py.txt": "d7991650c0a31b1c00a5ade64d5e52c5384c83b98c168f2602344d1ff5ff6840",
+-    "legacy-selection-edit.json": "e6e7b7e87e179e2ea7ae478dc1cbfb6f45066ce566b110e7869fe4b9355aec55",
++    "legacy-selection-check.py.txt": "f4528d4aef9781136ba02372708962c0dd4d32bba85f28ad8875a31828e6102b",
++    "legacy-selection-edit.json": "82a7204f969dad5772e3760cc0f48c01bad23e982e1c4920671b3efe467dbcf8",
+     "loader-plan.json": "d88edda860800d2f9c2c48114953a4ce0f84031aad79f25cecdd0d78b3cfead4",
+     "owner-case-table.json": "f8afec5404752b2eda4f4a30633546093b0564fda58d3b48ce249250e19d5ed3",
+     "owner_boundary_models.py": "73cdf84a940a30256823b28a13998df97de4828d9bb513878663273101ce57c6",
+@@ -51,12 +51,12 @@
+     "publication_models.py": "f541985e549e28759ba3ff71dfafa43ca293f2de9e0e120cd639fb66d6bfca51",
+     "readback-api-schema.json": "3c1868ac007e939fb6a32bc3cd7660234d49e4d88cc5ed929c59c2e5e0fa4256",
+     "readback-source-schema.json": "6d1696fc545d0d6d7b93fa301173caae321726d8cb8b67e5b46fb9901640885f",
+-    "readback.py": "03685fd1bcdb9831a10204118066c01499eea962644f569313b9060cec258082",
++    "readback.py": "847aab9939f4cf5145918abac5ba6f95e22f8c1275b932dbc56bb7623e498cb2",
+     "readback_api.py": "32772f1ef0ad402b341a39c3f13eef1c54df935e8b81d43fab1c14951be73042",
+     "readback_owner.py": "89471747360b52f23f3ea45ccaecea495cdff01441403248903b7e8a5bf12f4e",
+     "readback_publication.py": "838ab6b45c3ffb933714ee4cd54460fd7fb6312b75ad559cfe2b4196892185af",
+     "readback_source.py": "053109ce8025021621c7ab918806c7a478ae0b4eae2fdea47b330a7806f90a7b",
+-    "readback_storage.py": "3b3d2277705a9acded76b99720c35d0d7542c47596841e81d77d38287655eebe",
++    "readback_storage.py": "f953bdc63117b8dd424e21857bb778eb0f91b291242d158e9c827d35a5564199",
+     "reader-loader.py.txt": "611801464371a100d4667c42efbaa2753198952196e064fcce98cdde298e7983",
+     "reader/detached_identity.py": "099eb37c40bdbb0e7e7ad9394ffc7c331627497db342774b52e3873d6db43692",
+     "reader/fixture_checks.py": "3edaef38212906a7e793d943c8efccd9ba3691bf06c4ecb616a227b49729f2e8",
+@@ -79,7 +79,7 @@
+     "reader/sampler_custody.py": "d3e0ae63f30881dfa0658001eb0d167c3bb5fc13f66bb45c1d14aa5e85969bf4",
+     "route-schema-plan.json": "f0ad380ee9aa53d17d776049225b1979a02c942ae8ff6069b47c93b23a7ffb7a",
+     "runtime-effect-bindings.json": "f2fb3a18a81f929a938e1fcc2474852f661477f254afb4b6f92ab2a245a95443",
+-    "runtime.py": "e95c9dc54b92c73cfda3ce84bb4e0269cd697de4bd9bf9309d6b022554705fb0",
++    "runtime.py": "2172cee1e4af916677faec2a2be4243df60d957170bb2cdb4ad801e0f9ffa766",
+     "selected_epoch.py": "34ace77a3fbc5b7ad732dffd8c85b84292fa18d13b1bc1fd65b6783dbf79047f",
+     "selection-inventory.json": "2582bd18f1908ed58eee2dc422c96c944451e9fbf17e3e70d6b17ca7e49ecf75",
+     "selection.py": "c53b4d859a6cf4254accbed6f6cd76e7e10f8b76457928b972f8a1013e9f545e",
+@@ -228,8 +228,8 @@
+     "helper_controls.py": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/helper_controls.py",
+     "launch-contract.json": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/launch-contract.json",
+     "lease_controls.py": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/lease_controls.py",
+-    "legacy-selection-check.py.txt": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-owner-repair-1350/legacy-selection-check.py.txt",
+-    "legacy-selection-edit.json": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-owner-repair-1350/legacy-selection-edit.json",
++    "legacy-selection-check.py.txt": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/legacy-selection-check.py.txt",
++    "legacy-selection-edit.json": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/legacy-selection-edit.json",
+     "loader-plan.json": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/loader-plan.json",
+     "owner-case-table.json": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-owner-repair-1350/owner-case-table.json",
+     "owner_boundary_models.py": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/owner_boundary_models.py",
+diff --git a/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/collection-reservation.json b/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/collection-reservation.json
+new file mode 100644
+index 00000000000..d28574db800
+--- /dev/null
++++ b/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/collection-reservation.json
+@@ -0,0 +1,28 @@
++{
++  "admission": {
++    "admitted": true,
++    "allocation_completed": false,
++    "existing_parent": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298",
++    "kind": "exclusive-permanent-reservation",
++    "monotonic_ns": 116490331136472,
++    "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/collection-reservation.json",
++    "required_f_favail_strictly_greater_than": 1000,
++    "sampled_at": "2026-12-06T19:26:07.536789+00:00",
++    "target_device": 66306,
++    "target_f_bavail": 380340014,
++    "target_f_favail": 197144958,
++    "target_f_frsize": 4096,
++    "volume": "/home/jkh/.local/share/fleet-migration/puck-volume",
++    "volume_device": 1818,
++    "volume_f_bavail": 18390535,
++    "volume_f_favail": 463669,
++    "volume_f_frsize": 4096
++  },
++  "artifact_root": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1352a20261206",
++  "configuration_sha256": "bd307e0e9257731b48b9960fc027c1ee253f9b636ff505df22c7166ab7a6bc88",
++  "kind": "fourpub1352_single_reservation",
++  "label": "fourpub1352a20261206",
++  "retry_allowed": false,
++  "review_invocation_sha256": "549fda9b4d984e6659aec48f2111fd263c4fa506bee61ebf4bc6149a0930a85f",
++  "temporary_root": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-temporary/fourpub1352a20261206"
++}
+diff --git a/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/failed-cohort.json b/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/failed-cohort.json
+new file mode 100644
+index 00000000000..f0cc61d422f
+--- /dev/null
++++ b/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/failed-cohort.json
+@@ -0,0 +1,349 @@
++{
++  "artifact_root": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1352a20261206",
++  "collection_error_type": "RuntimeError",
++  "complete": false,
++  "corrected_candidate_complete_approved": false,
++  "corrected_candidate_executed": false,
++  "failed_worker": {
++    "execution_seconds": 0.8978775330033386,
++    "group_empty": true,
++    "mode": "py315-normal",
++    "pipe_closed": [
++      "stdout",
++      "stderr"
++    ],
++    "reaped": true,
++    "returncode": 1,
++    "stage": "baseline-selector"
++  },
++  "failed_workers": 1,
++  "failure_site": "selector baseline child receipt path.relative_to(checkout)",
++  "focused_controls_executed": false,
++  "issue": 1353,
++  "kind": "fourpub1352_terminal_failed_cohort",
++  "native_execution": false,
++  "not_started_workers": 11,
++  "outputs": {
++    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1352a20261206/admission-000.json": {
++      "bytes": 1009,
++      "sha256": "a28865eb61e27e7a4aec6b2e838cde73de023457838a2997f89387f7fbaa74b7"
++    },
++    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1352a20261206/admission-001.json": {
++      "bytes": 753,
++      "sha256": "401fdbb02411242bde82f57985ed00f6be35d46b06182bfce61c05d37aa26332"
++    },
++    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1352a20261206/admission-002.json": {
++      "bytes": 754,
++      "sha256": "3ae3eb19406d68e24221b1745339ff6e672abd22a58dc8839e1e0d70ab2fb25e"
++    },
++    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1352a20261206/admission-003.json": {
++      "bytes": 838,
++      "sha256": "796f78ce173c75889204855836c44dbcb028b6599f99bb14c2ec0bb768a48f93"
++    },
++    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1352a20261206/admission-004.json": {
++      "bytes": 839,
++      "sha256": "7d4166eb19cbb57717e73b4369c8779d40a6a6a29913a87ff9e28b6cf8b27301"
++    },
++    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1352a20261206/admission-005.json": {
++      "bytes": 870,
++      "sha256": "40f144d3b1ac64092ab719f442c1d7549157351a7d53bf9744770f4ccbb5c989"
++    },
++    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1352a20261206/admission-006.json": {
++      "bytes": 870,
++      "sha256": "22a6920c6e6dbb6bb17faa59af5cc3e523cd9a20619c4c876e05fd7413c7c837"
++    },
++    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1352a20261206/admission-007.json": {
++      "bytes": 854,
++      "sha256": "1337a6f7c36b18a8c1d754c7e1c8355c80a63f2ac04988f1e32654f5c141946c"
++    },
++    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1352a20261206/admission-008.json": {
++      "bytes": 841,
++      "sha256": "4232f3a27fae8a73f277b81f28f5164d220114e72dbe9e347135031e23c98ad3"
++    },
++    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1352a20261206/admission-009.json": {
++      "bytes": 842,
++      "sha256": "036d43890a2f8cdfc43467019a4e24acc6936f9b9584b45d3e30c3da7d799a92"
++    },
++    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1352a20261206/admission-010.json": {
++      "bytes": 876,
++      "sha256": "1ae59b04109bdd21008bdbc568e28c9b24d23ef0f5bf4c53fcbbe95830d95591"
++    },
++    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1352a20261206/admission-011.json": {
++      "bytes": 876,
++      "sha256": "c8e804c21ec88344a8f63ef15dd9826c688eb57aecc15d5b5ccfbf07e83b5c22"
++    },
++    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1352a20261206/admission-012.json": {
++      "bytes": 860,
++      "sha256": "e52214d692a4caf40219dd99efad37216ea36ac29df8ed53f70e1f3bcc5bfb3c"
++    },
++    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1352a20261206/admission-013.json": {
++      "bytes": 838,
++      "sha256": "dc015d65a63d618ef4c5dbd449b4d1e19f363c8387bf91d471bc96517d17a168"
++    },
++    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1352a20261206/admission-014.json": {
++      "bytes": 839,
++      "sha256": "1bcf8e01d6aad03e6f9eae09d4cf13a0e22659f39f675870813edcfb67f420e3"
++    },
++    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1352a20261206/admission-015.json": {
++      "bytes": 870,
++      "sha256": "a598f601bae4fead86a2be0bc25b9626d313b3e0495065575d72d0eeb044681e"
++    },
++    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1352a20261206/admission-016.json": {
++      "bytes": 870,
++      "sha256": "d6491a1dc1ce121aba28cc2e26b1889b7d5c3db7b72c7e0042037b0a0451de74"
++    },
++    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1352a20261206/admission-017.json": {
++      "bytes": 854,
++      "sha256": "6869b9b1b1b27349ba81220026004895250a59ff59c59e4d9fd9b761063d6ab3"
++    },
++    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1352a20261206/admission-018.json": {
++      "bytes": 841,
++      "sha256": "5fd667f98058dc668277102b0ad4743388a7ba862ad0b8252d8c7269b9b8251d"
++    },
++    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1352a20261206/admission-019.json": {
++      "bytes": 842,
++      "sha256": "32d26b894e52eed078537223c315e891c0721e030369059b88be549004c0f20b"
++    },
++    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1352a20261206/admission-020.json": {
++      "bytes": 876,
++      "sha256": "b9fabf4d54aed38baeeedae194a848f8a0a7e3f214564ead21b16ae2117ddd69"
++    },
++    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1352a20261206/admission-021.json": {
++      "bytes": 876,
++      "sha256": "5aeb563e1c6e9ccf178d5f8a7c87ac3bca7a6ec28b37c49864d6335fe1d7b059"
++    },
++    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1352a20261206/admission-022.json": {
++      "bytes": 860,
++      "sha256": "b54aa7fc8d7ed4591a52113e8714709e825a36e16d7c7806aa562f35a406b6c6"
++    },
++    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1352a20261206/admission-023.json": {
++      "bytes": 838,
++      "sha256": "2982aa940c5e9beb50c7a0a16ef0b64a8ac6eb135fc9d774eac30f181d14c692"
++    },
++    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1352a20261206/admission-024.json": {
++      "bytes": 839,
++      "sha256": "4f4dba01d1f6bf83650e6a8cf70a60cb4e720d224a179851a7ca7ac41ec38e56"
++    },
++    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1352a20261206/admission-025.json": {
++      "bytes": 870,
++      "sha256": "45b5bc800c3f0d1d94d4704db44856a33a004801365fd204d144624bb6ce7ea4"
++    },
++    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1352a20261206/admission-026.json": {
++      "bytes": 870,
++      "sha256": "dce35ad63c731fed318e48aa60e09a6e44d66380a59933753ac2406ef256dc02"
++    },
++    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1352a20261206/admission-027.json": {
++      "bytes": 854,
++      "sha256": "f41bf2a64da149ff65cfd534bfcfe260d8acb46ef09ecc81525b1868aada61df"
++    },
++    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1352a20261206/admission-028.json": {
++      "bytes": 841,
++      "sha256": "18aa7c49571496ba5713deb275fb6033c45c3b28b83efcc255065595ae0d4b72"
++    },
++    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1352a20261206/admission-029.json": {
++      "bytes": 842,
++      "sha256": "4b728817ba5f3832c85a9904ae70c3463736179f16b3adb604ff9b915b04de70"
++    },
++    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1352a20261206/admission-030.json": {
++      "bytes": 876,
++      "sha256": "04b6fe590b247a603ab751d48ae666b4dbef58dd7b24e7fd1a4672c80910b0e4"
++    },
++    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1352a20261206/admission-031.json": {
++      "bytes": 876,
++      "sha256": "87a17af5f6c39e1c7c09e48e5bd8df248e59bc1e88fd2f7c128d1b77916679e9"
++    },
++    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1352a20261206/admission-032.json": {
++      "bytes": 860,
++      "sha256": "f4d9e12eb10ff56284acb4711d911f54e54ca7d0fa1a09149dbe4c62ce756da6"
++    },
++    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1352a20261206/admission-033.json": {
++      "bytes": 838,
++      "sha256": "b20f79e49d8e1546b71deb7c0b325790727259b0b8a9fabd6fb5b233d5a694b9"
++    },
++    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1352a20261206/admission-034.json": {
++      "bytes": 839,
++      "sha256": "0c9124bf2f3bb2f2ed21e87158535a3ae4336e684f3e1b2c03daeaebd968e255"
++    },
++    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1352a20261206/admission-035.json": {
++      "bytes": 870,
++      "sha256": "ee77108965fa83f844f3be75e12a9995aa75976c944a9af3574800455c25fdd1"
++    },
++    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1352a20261206/admission-036.json": {
++      "bytes": 870,
++      "sha256": "4520fd8116a0e7bb59b3662fb5b03d6df553edae89438d3b4ff317902aa33450"
++    },
++    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1352a20261206/admission-037.json": {
++      "bytes": 854,
++      "sha256": "181c8493f9aeebcbcdc24a321db586714ec35b7c3577f9d01edee20ed2d3a0f4"
++    },
++    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1352a20261206/admission-038.json": {
++      "bytes": 841,
++      "sha256": "4ec4244babc0238504fb32d8d24d54ccce52665d8aa02fe68c04cb06b75e6a90"
++    },
++    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1352a20261206/admission-039.json": {
++      "bytes": 842,
++      "sha256": "553e7982886e83723109e7ab3651fc6e8dbb77f8df804cc98e3d13dcc3d97603"
++    },
++    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1352a20261206/admission-040.json": {
++      "bytes": 876,
++      "sha256": "485471af025447a603d02f8e73f6d278da615c83c8db40d1a5ce0477f83b9467"
++    },
++    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1352a20261206/admission-041.json": {
++      "bytes": 876,
++      "sha256": "707a6004f8b83faaf4ec81db83373ce6f356160b9d61e32d2810b65f4949f79f"
++    },
++    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1352a20261206/admission-042.json": {
++      "bytes": 860,
++      "sha256": "f9b7a0f6490ce0a9f3254aae2a1f5aede8b527520c770ad7e4c4b5583f775712"
++    },
++    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1352a20261206/admission-043.json": {
++      "bytes": 841,
++      "sha256": "adf2c092077680be0973da19772f4925f20361b57a4197d771bb30e38e728a25"
++    },
++    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1352a20261206/admission-044.json": {
++      "bytes": 842,
++      "sha256": "05587a47ca8064e5e8dd721897342a8592aba5bd0be678b7c9a2f7bbcd7f866d"
++    },
++    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1352a20261206/admission-045.json": {
++      "bytes": 876,
++      "sha256": "875794957b76edebf1d18170848dfaf19a3a26d059bf4129b6bfcb2342bb646a"
++    },
++    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1352a20261206/admission-046.json": {
++      "bytes": 876,
++      "sha256": "c0df8002ea96f34a2bd0828f64d82f6fc5807f5e8542374f2e1b3a65286f8056"
++    },
++    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1352a20261206/admission-047.json": {
++      "bytes": 860,
++      "sha256": "cfc1ff4dc51bd3d2a9e0a654e3a87dc9ddbfdb606f5f770d65f1b967eeb7a5d1"
++    },
++    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1352a20261206/baseline-clock-py312-normal/receipt.json": {
++      "bytes": 16894,
++      "sha256": "f7c9f82c23cdb6203327604e96a80ea5ccd3fa6cd585cabd3d7186a28c6b594d"
++    },
++    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1352a20261206/baseline-clock-py312-normal/stderr.bin": {
++      "bytes": 0,
++      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
++    },
++    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1352a20261206/baseline-clock-py312-normal/stdout.bin": {
++      "bytes": 378499,
++      "sha256": "cda693316d916b2356681e722680c7a1f3e8bb0d9c9100517c27df74a3c8c9ff"
++    },
++    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1352a20261206/baseline-clock-py312-optimized/receipt.json": {
++      "bytes": 16912,
++      "sha256": "fd2c2389672686f34eb88f9ac0faab9ef36f2608c9c5bdf4090e7cd18568e1f2"
++    },
++    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1352a20261206/baseline-clock-py312-optimized/stderr.bin": {
++      "bytes": 0,
++      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
++    },
++    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1352a20261206/baseline-clock-py312-optimized/stdout.bin": {
++      "bytes": 378497,
++      "sha256": "0b8b982f226876983a3d338c80cf621182d68a3c6d1e6a7b03a676de04041b80"
++    },
++    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1352a20261206/baseline-clock-py315-normal/receipt.json": {
++      "bytes": 16991,
++      "sha256": "b1c201e37a8b9e78a38a87cb2a82d46441a0709c4038ed3249d2b45f4bc0c2ce"
++    },
++    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1352a20261206/baseline-clock-py315-normal/stderr.bin": {
++      "bytes": 0,
++      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
++    },
++    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1352a20261206/baseline-clock-py315-normal/stdout.bin": {
++      "bytes": 378595,
++      "sha256": "a72c9931f5996db27abf037b38aab61f79a4c56a2e34de9d680a88889f3df560"
++    },
++    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1352a20261206/baseline-clock-py315-optimized/receipt.json": {
++      "bytes": 17010,
++      "sha256": "7d5923022048718f9582f3a2e641370d6d101b1a1588d3e9537715f856659416"
++    },
++    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1352a20261206/baseline-clock-py315-optimized/stderr.bin": {
++      "bytes": 0,
++      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
++    },
++    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1352a20261206/baseline-clock-py315-optimized/stdout.bin": {
++      "bytes": 378593,
++      "sha256": "524e15e3c06f165207404bdc06a6baf53de7a096ee18e25b7bb9870366754fc3"
++    },
++    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1352a20261206/baseline-entry-py312-normal/receipt.json": {
++      "bytes": 16895,
++      "sha256": "394838702b9eaac42e8a3ddd34dcbe2ea72525999c62bd46cbca3dc3ffaf9478"
++    },
++    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1352a20261206/baseline-entry-py312-normal/stderr.bin": {
++      "bytes": 0,
++      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
++    },
++    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1352a20261206/baseline-entry-py312-normal/stdout.bin": {
++      "bytes": 308057,
++      "sha256": "d857aa037f11560d9683589afc8cd2aaa438cee4642b24b6190714a24238f745"
++    },
++    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1352a20261206/baseline-entry-py312-optimized/receipt.json": {
++      "bytes": 16913,
++      "sha256": "9c6ef97db40b57a1bf8f8d0dba3aa8d190c2fc06e7f774fccc99d5b3f13c9e37"
++    },
++    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1352a20261206/baseline-entry-py312-optimized/stderr.bin": {
++      "bytes": 0,
++      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
++    },
++    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1352a20261206/baseline-entry-py312-optimized/stdout.bin": {
++      "bytes": 308055,
++      "sha256": "3fba68a51d0f4a2c3b7c4200467b8b097ed9280fdbc34ead36fbf3b992704566"
++    },
++    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1352a20261206/baseline-entry-py315-normal/receipt.json": {
++      "bytes": 16990,
++      "sha256": "7ceadad831f0730021517452b2a8d666f92e514cad9bc20f20f2ea4c86ac089e"
++    },
++    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1352a20261206/baseline-entry-py315-normal/stderr.bin": {
++      "bytes": 0,
++      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
++    },
++    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1352a20261206/baseline-entry-py315-normal/stdout.bin": {
++      "bytes": 114554,
++      "sha256": "c3e200b3b1cee78dd173e40728f41462c68f52ec6a682a23003bdeb55526a6a4"
++    },
++    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1352a20261206/baseline-entry-py315-optimized/receipt.json": {
++      "bytes": 17007,
++      "sha256": "846872b04b5174293ad6080295a84e629fddba568be0362eecc4753a14b8fbd1"
++    },
++    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1352a20261206/baseline-entry-py315-optimized/stderr.bin": {
++      "bytes": 0,
++      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
++    },
++    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1352a20261206/baseline-entry-py315-optimized/stdout.bin": {
++      "bytes": 114552,
++      "sha256": "e95331fa8364f4f88d57b0b8f5f6a4c47c670e208888a0d9d3d109fe923aebc5"
++    },
++    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1352a20261206/baseline-selector-py315-normal/historical-runs/315/help.json": {
++      "bytes": 42170,
++      "sha256": "097a39f9f0c8d980cb78159e22811f31f58e6afebb1e348bb60bbca919badf00"
++    },
++    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1352a20261206/baseline-selector-py315-normal/receipt.json": {
++      "bytes": 17101,
++      "sha256": "5ecebf96440c22b2a80067b0693f5ee130d6cb2b78a6a9615fc25dd9c671c0c0"
++    },
++    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1352a20261206/baseline-selector-py315-normal/stderr.bin": {
++      "bytes": 31862,
++      "sha256": "0852c9f389b0f087b98e11210306c3c2bc968a86563c29b8d76a91b38a3b0f67"
++    },
++    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1352a20261206/baseline-selector-py315-normal/stdout.bin": {
++      "bytes": 1949,
++      "sha256": "2632dcadd550d5b14d1d0a8307ac39b5eb6f58db35aed80b02179a6b7b5ebd5f"
++    },
++    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1352a20261206/collection.json": {
++      "bytes": 1973082,
++      "sha256": "814490717c496df12e12fd2b1d6154bb9641c821d7e254fda0eed57f5ea0a752"
++    }
++  },
++  "passed_workers": 8,
++  "primary_error_type": "ValueError",
++  "readback_executed": false,
++  "release_accepted": false,
++  "reservation_retained": true,
++  "retry_allowed": false,
++  "review_inputs_unchanged_through_collection": true,
++  "review_scope": "four-route publication complete",
++  "review_verdict": "approve",
++  "source_commit": "873720e7c83",
++  "source_model_executed": false,
++  "storage_admissions": 48,
++  "whole_main_approved": false
++}
+diff --git a/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/legacy-selection-check.py.txt b/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/legacy-selection-check.py.txt
+new file mode 100644
+index 00000000000..a6285c26d99
+--- /dev/null
++++ b/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/legacy-selection-check.py.txt
+@@ -0,0 +1,161 @@
++"""I qualify selected entry snapshot startup; I run no native body."""
++import ast,copy,dataclasses,hashlib,io,json,os,stat,subprocess,sys,time,types
++from pathlib import Path
++from contextlib import ExitStack
++from unittest.mock import patch
++D=Path(__file__).resolve().parent;R=Path.cwd();B=D.parent;checks=[];children=[];failures=[];serial=0
++REAL_POPEN=subprocess.Popen
++
++def need(label,ok):
++    if not ok:raise AssertionError(label)
++    checks.append(label)
++def sha(raw):return hashlib.sha256(raw).hexdigest()
++def load(raw,name,path):
++    global serial
++    serial+=1;m=types.ModuleType(name+str(serial));m.__file__=str(path);sys.modules[m.__name__]=m;exec(compile(raw,str(path),'exec',dont_inherit=True,optimize=sys.flags.optimize),m.__dict__);return m
++
++def refusal(label,action,kind,reason=None,identity=None):
++    caught=None
++    try:action()
++    except BaseException as error:caught=error
++    need(label+' exact refusal',caught is identity if identity is not None else type(caught) is kind)
++    if reason is not None:need(label+' attributed reason',caught.reason==reason)
++    if kind.__name__=='SelectionRefusal':need(label+' public redaction',caught.args==('I refuse my trusted publication launch selection.',) and caught.__context__ is None and caught.__cause__ is None and caught.__suppress_context__ is True)
++    return caught
++
++def retain_failure(selection,action,primary,path,records):
++    row=dict(action=action,evidence=selection.evidence,receipt_written=True)
++    records.append(row)
++    try:
++        with path.open('x') as out:json.dump(row,out,indent=2,sort_keys=True);out.write('\n')
++    except BaseException:
++        row['receipt_written']=False
++        try:primary.add_note('I also fail to persist my startup probe failure receipt.')
++        except BaseException:pass
++    return row
++
++def fd_models(m):
++    source=D/'launch-contract.json';baseline=m._snapshot(source,m.MAX_FILE);need('real bounded source snapshot baseline',baseline.raw==source.read_bytes())
++    real_read=os.read;real_close=os.close;real_fstat=os.fstat
++    for primary in (None,ValueError('my source read'),KeyboardInterrupt('my source read')):
++        secondary=OSError('my source close');closed=[];seen=None;ebadf=False
++        def close(fd):real_close(fd);closed.append(fd);raise secondary
++        def read(fd,size):
++            if primary is not None:raise primary
++            return real_read(fd,size)
++        with patch.object(m.os,'read',side_effect=read),patch.object(m.os,'close',side_effect=close):
++            try:m._snapshot(source,m.MAX_FILE)
++            except BaseException as error:
++                # My first subsequent descriptor operation proves the real close.
++                try:real_fstat(closed[0])
++                except OSError as status:ebadf=status.errno==9
++                seen=error
++        need('real source close identity and one attempt',seen is (secondary if primary is None else primary) and len(closed)==1 and ebadf)
++        if primary is not None:need('real source secondary diagnostic',primary.__notes__==['I also fail to close my selected source descriptor.'])
++    for field,value,reason in [('st_mode',stat.S_IFIFO|0o600,'selected_file'),('st_nlink',2,'selected_file'),('st_uid',os.geteuid()+1,'selected_file'),('st_size',m.MAX_FILE+1,'selected_file'),('st_uid',True,'selected_identity')]:
++        reads=[]
++        def fstat(fd):
++            actual=real_fstat(fd);names=('st_dev','st_ino','st_mode','st_uid','st_gid','st_nlink','st_size','st_mtime_ns','st_ctime_ns');values={n:getattr(actual,n) for n in names};values[field]=value;return types.SimpleNamespace(**values)
++        def tracked(fd,size):reads.append(fd);return real_read(fd,size)
++        with patch.object(m.os,'fstat',side_effect=fstat),patch.object(m.os,'read',side_effect=tracked):refusal('modeled source metadata '+field+str(value),lambda:m._snapshot(source,m.MAX_FILE),m._Invalid,reason)
++        need('modeled source metadata before byte read',reads==[])
++
++def main():
++    config=json.loads((D/'pins.json').read_bytes());sources={n:(R/p).read_bytes() for n,p in config['paths'].items()}
++    need('all source/input pins before target',all(sha(sources[n])==v for n,v in config['files'].items()))
++    need('genuine isolated parent modes',sys.flags.isolated==sys.flags.no_site==sys.flags.dont_write_bytecode==sys.flags.ignore_environment==1 and sys.flags.safe_path is True)
++    old=json.loads(sources['prior-seal.json']);need('previous1843seal only intended roadmap drift',len(old['sha256'])==1843 and [n for n,p in old['sha256'].items() if sha((R/n).read_bytes())!=p]==['docs/ROADMAP.md'])
++    inventory=json.loads(sources['selection-inventory.json']);need('explicit121unique bounded inventory including contract',len(inventory)==len({r['path'] for r in inventory})==len({(r['role'],r['path']) for r in inventory})==121 and sum(r['bytes'] for r in inventory)==11379693 and all(r['bytes']<=r['limit'] for r in inventory))
++    m=load(sources['selection.py'],'trusted_launch_selection',D/'selection.py');need('pinned inventory literal',m.INVENTORY_SHA==sha(sources['selection-inventory.json']));s=m.select();summary=s.summary
++    records=[dict(path=str(Path(p.path).relative_to(R)),bytes=len(p.raw),sha256=sha(p.raw),identity=p.identity) for p in s._snapshots]
++    need('actual121snapshots bind complete inventory',[(r['path'],r['bytes'],r['sha256']) for r in records]==[(r['path'],r['bytes'],r['sha256']) for r in inventory] and summary['selected_files']==121 and summary['selected_bytes']==11379693)
++    need('actual exact96/31/15pair selected',summary['producer_files']==96 and summary['code_roles']==31 and summary['reader_files']==15 and summary['selected_source_reader_pair_checked'] is True)
++    need('actual unchanged authority and snapshot-only scope',summary['entry_snapshot_prefix_only'] is True and all(summary[k] is False for k in ['file_script_importer_cache_branch_checked','native_run_authorized','independent_full_reader_checked','source_host_authenticated','whole_main_approved','release_accepted']))
++    changed=s.summary;changed['native_run_authorized']=True;need('selection summary copy isolation',s.summary['native_run_authorized'] is False)
++    entry=next(p.raw for p in s._snapshots if p.path==summary['entry_path']);tree=ast.parse(entry);options=[n for n in tree.body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='OPTIONS' for t in n.targets)];need('independent literal option oracle matches source',len(options)==1 and tuple(ast.literal_eval(options[0].value))==m.OPTIONS)
++    need('native gate source branch unchanged',b"if options is None:return 0" in entry and b"require(not _ATTEMPTED);_ATTEMPTED=True" in entry and b"return _execute(options,kinds)" in entry)
++    fd_models(m)
++    count=[]
++    def spawn(*args,**kwargs):
++        child=REAL_POPEN(*args,**kwargs);count.append(child.pid);return child
++    with patch.object(m.subprocess,'Popen',side_effect=spawn):
++        real_snapshot=m._snapshot;source_calls=[]
++        def track(path,limit,**kwargs):source_calls.append(str(path));return real_snapshot(path,limit,**kwargs)
++        with patch.object(m,'_snapshot',side_effect=track):
++            before=(len(count),len(source_calls));refusal('forged selection rejects before action',lambda:m.probe(object(),'help'),m.SelectionRefusal);need('forged no snapshot or child',(len(count),len(source_calls))==before)
++            before=(len(count),len(source_calls));refusal('native action never exposed',lambda:m.probe(s,'native_run'),m.SelectionRefusal);need('invalid action before source or child',(len(count),len(source_calls))==before)
++            need('invalid action private reason retained',s.evidence['failure_kind']=='_Invalid' and s.evidence['failure_reason']=='probe_action')
++            previous=s.evidence;before=(len(count),len(source_calls));refusal('consumed invalid action cannot resume',lambda:m.probe(s,'help'),m.SelectionRefusal);need('consumed no source child or receipt reset',(len(count),len(source_calls))==before and s.evidence==previous)
++        for relative in [m.CONTRACT,config['adoption_path'],summary['entry_path'],config['bootstrap_path'],config['reader_path'],config['manifest_path'],config['policy_path']]:
++            wanted=str(R/relative);seen=[]
++            def bad(path,limit,**kwargs):
++                original=real_snapshot(path,limit,**kwargs)
++                if str(path)==wanted:seen.append(True);return dataclasses.replace(original,raw=original.raw+b' ')
++                return original
++            before=len(count)
++            with patch.object(m,'_snapshot',side_effect=bad):refusal('changed trusted snapshot refuses '+Path(relative).name,m.select,m.SelectionRefusal)
++            need('changed snapshot actually reached before zero spawn',seen==[True] and len(count)==before)
++        for mutation in ('extra_source','missing_reader','duplicate_role','bad_path'):
++            contract=json.loads(sources['launch-contract.json']);adoption=json.loads(sources['adoption.json'])
++            if mutation=='extra_source':adoption['producer']['extra.py']=next(iter(adoption['producer'].values()))
++            elif mutation=='missing_reader':del adoption['readers'][next(iter(adoption['readers']))]
++            elif mutation=='duplicate_role':adoption['code_roles'][0]=adoption['code_roles'][1]
++            else:contract['reader_entry']['path']='../untrusted.py'
++            before=len(count);refusal('modeled trusted inventory guard '+mutation,lambda:m._inventory(contract,adoption,sources['launch-contract.json']),m._Invalid,'selected_inventory' if mutation=='bad_path' else 'selected_sets')
++            need('modeled inventory guard zero spawn',len(count)==before)
++        label=('315' if sys.version_info[:2]==(3,15) else '312')+('-opt' if sys.flags.optimize else '');run=Path(OUTPUT_ROOT)/label;run.mkdir(parents=True,exist_ok=False)
++        for action in ('help','invalid_arguments'):
++            selected=m.select();before=len(count)
++            try:
++                result=m.probe(selected,action)
++                with (run/(action+'.json')).open('x') as out:json.dump(result,out,indent=2,sort_keys=True);out.write('\n')
++            except BaseException as primary:
++                retain_failure(selected,action,primary,run/(action+'.failed.json'),failures)
++                raise
++            need('one actual owned entry child '+action,len(count)==before+1 and result['pid']==count[-1])
++            need('actual terminal owned child and clean capture '+action,result['complete'] is True and result['reaped'] is True and result['timed_out'] is False and result['killed'] is False and result['cleanup_failed'] is False and sorted(result['pipe_closed'])==['stderr','stdout'] and result['seconds']<=10 and result['program_bytes']<=65536)
++            need('actual snapshot-only no native '+action,result['entry_snapshot_prefix_only'] is True and all(result[k] is False for k in ['file_script_importer_cache_branch_checked','native_execution','source_host_authenticated','caller_outcome_authenticated','independent_full_reader_checked','whole_main_approved','release_accepted']))
++            need('actual no run attempt '+action,result['attempted']==('missing' if sys.flags.optimize else 'False') and result['preimport_baseline']==('missing' if sys.flags.optimize else 'True') and result['returncode']==(70 if sys.flags.optimize else 0 if action=='help' else 2))
++            children.append(dict(action=action,path=str(run/(action+'.json')),sha256=sha((run/(action+'.json')).read_bytes()),pid=result['pid'],returncode=result['returncode'],optimized=result['optimized'],program_sha256=result['program_sha256'],expected_help_sha256=result['expected_help_sha256'],entry_stdout_sha256=result['entry_stdout_sha256'],entry_stdout_bytes=result['entry_stdout_bytes'],entry_stderr_bytes=result['entry_stderr_bytes'],actual_entry_preimport_checked=result['actual_entry_preimport_checked'],actual_optimized_startup_refusal_checked=result['actual_optimized_startup_refusal_checked']))
++            before=len(count);previous=selected.evidence;refusal('actual completed selection cannot rerun '+action,lambda:m.probe(selected,action),m.SelectionRefusal);need('actual reuse no extra spawn and original evidence preserved '+action,len(count)==before and selected.evidence==previous)
++            before_private=len(count);stdout=bytes.fromhex(result['stdout_hex']);stderr=bytes.fromhex(result['stderr_hex']);nonce=result['nonce'];version='3.15.2' if sys.version_info[:2]==(3,15) else '3.12.3';interpreter=config['interpreters'][version];expected=m._expected_help()
++            def parse(raw=stdout,err=stderr,code=result['returncode'],token=nonce):return m._frames(raw,err,code,token,version,interpreter,action,expected)
++            need('actual packet paired parser baseline '+action,parse()['attempted']==result['attempted'])
++            cases=[('missing_start',stdout[1:],stderr,result['returncode'],nonce,'probe_frames'),('extra_start',stdout+b'NL-ENTRY-START\t',stderr,result['returncode'],nonce,'probe_frames'),('wrong_nonce',stdout,stderr,result['returncode'],'0'*32 if nonce!='0'*32 else '1'*32,'probe_frames'),('wrong_exit',stdout,stderr,0 if sys.flags.optimize else 70,nonce,'probe_outcome'),('wrong_stderr',stdout,b'foreign diagnostic',result['returncode'],nonce,'probe_stderr'),('over_cap',b'x'*(m.MAX_PIPE+1),stderr,result['returncode'],nonce,'probe_bytes')]
++            for case,raw,err,code,token,reason in cases:refusal('attributed frame mutation '+action+case,lambda:m._frames(raw,err,code,token,version,interpreter,action,expected),m._Invalid,reason)
++            need('parser cases spawn no child '+action,len(count)==before_private)
++        need('exact two actual children per lane',len(count)==2)
++    model=load(sources['collector_models.py.txt'],'trusted_collector_models',D/'collector_models.py.txt');modeled=model.run(m,need)
++    need('actual counted probe children remain two',len(count)==2)
++    supervisor=load(sources['supervisor.py.txt'],'trusted_finalizer_models',D/'supervisor.py.txt');finalizer_cases=[]
++    for effect in ('primary_rehash','rehash_only','write_only','interrupt_both'):
++        before={'fixed':'pin'};body=KeyboardInterrupt('my primary') if effect=='interrupt_both' else ValueError('my primary') if effect=='primary_rehash' else None
++        failure=OSError('my finalization');writes=[];report={'complete':True};stream=io.StringIO()
++        def after():
++            if effect in ('primary_rehash','rehash_only','interrupt_both'):raise failure
++            return dict(before)
++        def write(text):
++            writes.append(text)
++            if effect in ('write_only','interrupt_both'):raise failure
++        receipt=types.SimpleNamespace(write_text=write);observed=None
++        with patch.object(supervisor,'pins',side_effect=after),patch.object(supervisor.sys,'stderr',stream):
++            try:supervisor.finalize(report,before,receipt,body)
++            except BaseException as error:observed=error
++        need('modeled finalization attempts receipt '+effect,len(writes)==1)
++        need('modeled finalization marks failure '+effect,report['complete'] is False and bool(report['finalization_failures']))
++        need('modeled finalization primary priority '+effect,observed is (None if body is not None else failure))
++        if body is not None:need('modeled finalization primary note '+effect,bool(body.__notes__))
++        if effect in ('write_only','interrupt_both'):need('modeled finalization stderr fallback '+effect,'qualification_final_report' in stream.getvalue())
++        finalizer_cases.append(dict(effect=effect,modeled=True,primary_preserved=body is not None,receipt_attempts=len(writes),failures=report['finalization_failures']))
++    need('selected source identities stable after probes',all(m._snapshot(Path(p.path),m.MAX_REPORT if p.path.endswith('/publication-control-1346-v4/call-census.json') else m.MAX_FILE)==p for p in s._snapshots))
++    local_log=[];primary=RuntimeError('my modeled receipt');fixture=types.SimpleNamespace(evidence=dict(complete=False,modeled=True,stdout_hex='61',failure_reason='modeled'))
++    path=run/'modeled-failure-receipt.json';row=retain_failure(fixture,'modeled_only',primary,path,local_log);need('modeled failure receipt persisted no-clobber',row['receipt_written'] is True and len(local_log)==1 and json.loads(path.read_bytes())['evidence']==fixture.evidence and json.loads(path.read_bytes())['receipt_written'] is True)
++    row=retain_failure(fixture,'modeled_only',primary,path,local_log);need('modeled receipt collision keeps primary and memory evidence',row['receipt_written'] is False and len(local_log)==2 and primary.__notes__==['I also fail to persist my startup probe failure receipt.'])
++    need('no actual failed probe receipts',failures==[])
++    need('final input byte pins unchanged',all(sha((R/p).read_bytes())==config['files'][n] for n,p in config['paths'].items()))
++    need('final1843sealed custody except roadmap',all(n=='docs/ROADMAP.md' or sha((R/n).read_bytes())==pin for n,pin in old['sha256'].items()))
++    return dict(complete=True,count=len(checks),checks=checks,executable=sys.executable,version=sys.version,optimized=bool(sys.flags.optimize),flags={n:getattr(sys.flags,n) for n in ('isolated','no_site','dont_write_bytecode','safe_path','ignore_environment','optimize')},selection_summary=summary,selected_source_records=records,actual_children=children,failed_probe_receipts=failures,modeled_collector_cases=modeled,modeled_finalizer_cases=finalizer_cases,actual_child_count=2,actual_entry_snapshot_probed=True,file_script_importer_cache_branch_checked=False,native_execution=False,source_host_authenticated=False,independent_full_reader_checked=False,whole_main_approved=False,release_accepted=False)
++if __name__=='__main__':
++    report=dict(complete=False,checks=checks);start=time.monotonic()
++    try:report=main()
++    finally:report.update(count=len(checks),seconds=time.monotonic()-start,failed_probe_receipts=failures);print(json.dumps(report,sort_keys=True),flush=True)
+diff --git a/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/legacy-selection-edit.json b/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/legacy-selection-edit.json
+new file mode 100644
+index 00000000000..ac3a3244792
+--- /dev/null
++++ b/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/legacy-selection-edit.json
+@@ -0,0 +1,17 @@
++{
++  "adapted_sha256": "f4528d4aef9781136ba02372708962c0dd4d32bba85f28ad8875a31828e6102b",
++  "assertions_changed": false,
++  "edits": [
++    {
++      "after": "run=Path(OUTPUT_ROOT)/label",
++      "before": "run=D/'runs'/label"
++    },
++    {
++      "after": "str(run/(action+'.json'))",
++      "before": "str((run/(action+'.json')).relative_to(R))"
++    }
++  ],
++  "metadata_only": true,
++  "original_sha256": "97347c48401d2426526cfadf11b8f30823e1a1ca00166181a3e589a8861fc8c1",
++  "program_executed": false
++}
+diff --git a/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/readback.py b/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/readback.py
+index d058e7d29d1..ffdfebc74ce 100644
+--- a/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/readback.py
++++ b/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/readback.py
+@@ -1,7 +1,7 @@
+ """I audit one reviewed collection from bounded metadata; I replay no producer."""
+ from pathlib import Path
+ import hashlib,json,os,sys,types
+-D=Path(__file__).resolve().parent;R=Path.cwd();B=D.parent;K='fourpub1352-complete';CHECKS={}
++D=Path(__file__).resolve().parent;R=Path.cwd();B=D.parent;K='fourpub1353-complete';CHECKS={}
+ STAGES=('baseline-clock','baseline-entry','baseline-selector','source-model','adopted-api-startup')
+ AUTHORITY=('native_execution','source_host_authenticated','clock_authenticated','independent_full_reader_checked','whole_main_approved','release_accepted')
+ 
+@@ -56,7 +56,7 @@ def main():
+  inventory=read(R/cfg['paths']['selection-inventory.json']);need(len(inventory)==125 and sum(r['bytes'] for r in inventory)==11451583<=16*1024**2,'I require my exact selected125snapshot byte sum.');roles={}
+  for row in inventory:need((R/row['path']).stat().st_size==row['bytes']<=row['limit'] and file_sha(R/row['path'])==row['sha256'],'I verify each selected package size/hash/cap.');roles[row['role']]=roles.get(row['role'],0)+1
+  need(roles.get('producer:code')==31 and roles.get('producer:data')==65 and roles.get('reader')==19 and roles.get('reader-loader')==roles.get('reader-entry')==roles.get('contract')==roles.get('adoption')==1 and sum(n for k,n in roles.items() if k.startswith('reference:'))==6,'I retain the exact selected source/data/reader decomposition.')
+- audits={name:load_metadata('readback_'+name+'.py',before) for name in ('publication','storage','owner','source','api')};admissions={p.name:read(p,65536) for p in root.glob('admission-*.json')};storage_projection=audits['storage'].audit(collection,read(D/'collection-reservation.json',65536),admissions,cfg,label,str(D),need)
++ audits={name:load_metadata('readback_'+name+'.py',before) for name in ('publication','storage','owner','source','api')};admissions={p.name:read(p,65536) for p in root.glob('admission-*.json')};storage_projection=audits['storage'].audit(collection,read(D/'collection-reservation-1353.json',65536),admissions,cfg,label,str(D),need)
+  def plan(name):return read(R/cfg['paths'][name])
+  adoption=plan('adoption.json');source_map=plan('transitive-load-map.json');specs=plan('source-case-table.json')['cases'];sites=plan('source-lease-sites.json');critical=plan('runtime-effect-bindings.json')['critical_model_leases'];source_contract=plan('readback-source-schema.json');api_contract=plan('readback-api-schema.json');route_plan=plan('route-schema-plan.json')['rows'];loader_plan=plan('loader-plan.json');manifest=bounded(R/cfg['paths']['candidate-manifest.json'],1024**2);native=bounded(R/adoption['producer']['native_controller.py']['path'],1024**2);prior_api=plan('prior-owner-api.json')
+  expected_program_raw=bounded(D/'runtime.py',1024**2);declared=str(D/'runtime.py');expected_program="import sys\n__file__="+repr(declared)+"\nsys.argv=[__file__]+sys.argv[1:]\nexec(compile("+repr(expected_program_raw)+",__file__,'exec',dont_inherit=True,optimize=sys.flags.optimize),globals(),globals())\n";projections={};children=[];source_raw={};source_projection={};artifact_hash={};worker_hashes={}
+@@ -74,7 +74,7 @@ def main():
+    else:
+     need(report['count']==205 and len(report['actual_children'])==report['actual_child_count']==2 and report['failed_probe_receipts']==[],'I retain205historical selector assertions and two actual children.')
+     for child in report['actual_children']:
+-     raw=bounded(R/child['path'],1024**2);need(sha(raw)==child['sha256'],'I bind every historical child receipt.');children.append(audits['api'].startup(parse(raw),row,value['version'],need))
++     label=('315' if value['version'].startswith('3.15.') else '312')+('-opt' if row['optimized'] else '');expected_child=directory/'historical-runs'/label/(child['action']+'.json');need(child['action'] in ('help','invalid_arguments') and child['path']==str(expected_child),'I bind my exact volume-backed historical child output path.');raw=bounded(expected_child,1024**2);need(sha(raw)==child['sha256'],'I bind every historical child receipt.');children.append(audits['api'].startup(parse(raw),row,value['version'],need))
+    historical=[p for p in old['collection_outputs'] if p.endswith('/'+name+'/stdout.bin')];need(len(historical)==1,'I require one actually qualified historical report for this exact mode.');previous=read(R/historical[0],32*1024**2)['baseline'];excluded=('version','executable','optimized','flags','actual_children');normalized={k:v for k,v in report.items() if k not in excluded};need(canonical(normalized)==canonical({k:v for k,v in previous.items() if k not in excluded}),'I preserve every original same-mode historical semantic/monitor field.');need(report['version']==value['version'] and report['executable']==row['executable'] and report['optimized'] is row['optimized'] and report['flags']['optimize']==int(row['optimized']),'I bind historical interpreter attribution before named mode projection.')
+    if row['stage']=='baseline-entry':
+     files=['/__nanolang_trusted_reader_1346__/readers/'+n for n in ('held_writer.py','detached_identity.py','sample_status.py')];profile_rows=[];stats=[]
+diff --git a/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/readback_storage.py b/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/readback_storage.py
+index 2fa130a7a22..58abd23c51a 100644
+--- a/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/readback_storage.py
++++ b/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/readback_storage.py
+@@ -17,7 +17,7 @@ def audit(collection,reservation,admission_files,cfg,label,evidence_directory,ch
+  check(artifact_base!=temporary_base and artifact_base.is_relative_to(volume) and temporary_base.is_relative_to(volume) and not artifact_base.is_relative_to(temporary_base) and not temporary_base.is_relative_to(artifact_base),'I require separate exact reviewed volume roots.');root=artifact_base/label;temporary=temporary_base/label
+  check(collection['kind']=='fourpub1352_fixed_collection' and collection['complete'] is True and type(collection['retries']) is int and collection['retries']==0 and collection['artifact_root']==str(root) and collection['temporary_root']==str(temporary),'I require the actual complete unretried volume-backed cohort.')
+  check(cfg['stages']==collection['stages']==list(STAGES) and [m['name'] for m in cfg['modes']]==list(MODES) and collection['worker_count']==20 and collection['startup_child_count']==16 and collection['worker_seconds']==180,'I preserve the original fixed stage/mode/worker/startup/deadline contract.')
+- expected=[('exclusive-permanent-reservation',directory/'collection-reservation.json'),('artifact-cohort-root',root),('temporary-cohort-root',temporary)]
++ expected=[('exclusive-permanent-reservation',directory/'collection-reservation-1353.json'),('artifact-cohort-root',root),('temporary-cohort-root',temporary)]
+  worker_order=[]
+  for stage in STAGES:
+   for mode in MODES:
+diff --git a/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/runtime.py b/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/runtime.py
+index 1f9f1c16ad1..81d2cab3d71 100644
+--- a/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/runtime.py
++++ b/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/runtime.py
+@@ -2,7 +2,7 @@
+ from pathlib import Path
+ import ast,copy,dataclasses,hashlib,importlib.util,io,json,os,signal,subprocess,sys,time,types
+ from contextlib import redirect_stdout
+-D=Path(__file__).resolve().parent;R=Path.cwd();B=D.parent;K='fourpub1352-complete'
++D=Path(__file__).resolve().parent;R=Path.cwd();B=D.parent;K='fourpub1353-complete'
+ KEYS=('control','ready_raw','run_raw','manifest_raw','inventory_raw','policy_raw','prepared_raw','control_raw','owner_raw','streams','index_rows')
+ def sha(raw):return hashlib.sha256(raw).hexdigest()
+ def encode(value):return (json.dumps(value,sort_keys=True,ensure_ascii=True,allow_nan=False)+'\n').encode()
+@@ -150,7 +150,14 @@ def baseline(run):
+  elif run.stage=='baseline-entry':
+   m=run.module('baseline-entry/check.py','preserved_entry');value=invoke_main(m);run.check('entry baseline unchanged2119+4358',value['complete'] is True and value['count']==len(value['checks'])==2119 and value['direct_controls']==4358)
+  else:
+-  original=run.raw('baseline-selector/check.py').decode();adapted=run.raw('legacy-selection-check.py.txt').decode();delta=json.loads(run.raw('legacy-selection-edit.json'));at=delta['position_chars'];run.check('one output relocation input',original.count(delta['before'])==1 and original[at:at+len(delta['before'])]==delta['before']);run.check('one exact output relocation and inverse',adapted==original[:at]+delta['after']+original[at+len(delta['before']):] and adapted[:at]+delta['before']+adapted[at+len(delta['after']):]==original)
++  original=run.raw('baseline-selector/check.py').decode();adapted=run.raw('legacy-selection-check.py.txt').decode();delta=json.loads(run.raw('legacy-selection-edit.json'));expected=original
++  run.check('two output path relocation inputs',delta['assertions_changed'] is False and len(delta['edits'])==2 and sha(original.encode())==delta['original_sha256'])
++  for edit in delta['edits']:
++   need(expected.count(edit['before'])==1);expected=expected.replace(edit['before'],edit['after'])
++  inverse=adapted
++  for edit in reversed(delta['edits']):
++   need(inverse.count(edit['after'])==1);inverse=inverse.replace(edit['after'],edit['before'])
++  run.check('two exact output path relocations and inverse',adapted==expected and inverse==original and sha(adapted.encode())==delta['adapted_sha256'])
+   m=run.module('legacy-selection-check.py.txt','preserved_selector',namespace={'OUTPUT_ROOT':str(run.output/'historical-runs')});m.__file__=str(run.path('baseline-selector/check.py'));m.D=run.path('baseline-selector/check.py').parent
+   value=invoke_main(m);run.check('selector baseline original205checks',value['complete'] is True and value['count']==len(value['checks'])==205)
+  return value

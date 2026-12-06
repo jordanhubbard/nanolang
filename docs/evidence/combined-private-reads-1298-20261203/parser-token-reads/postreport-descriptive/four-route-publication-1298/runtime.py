@@ -2,7 +2,7 @@
 from pathlib import Path
 import ast,copy,dataclasses,hashlib,importlib.util,io,json,os,signal,subprocess,sys,time,types
 from contextlib import redirect_stdout
-D=Path(__file__).resolve().parent;R=Path.cwd();B=D.parent;K='fourpub1352-complete'
+D=Path(__file__).resolve().parent;R=Path.cwd();B=D.parent;K='fourpub1353-complete'
 KEYS=('control','ready_raw','run_raw','manifest_raw','inventory_raw','policy_raw','prepared_raw','control_raw','owner_raw','streams','index_rows')
 def sha(raw):return hashlib.sha256(raw).hexdigest()
 def encode(value):return (json.dumps(value,sort_keys=True,ensure_ascii=True,allow_nan=False)+'\n').encode()
