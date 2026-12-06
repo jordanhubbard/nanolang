@@ -1,0 +1,13 @@
+{
+  "kind": "static hash and AST-only audit",
+  "configured_inputs": 104,
+  "old_seal_inputs": 380,
+  "old_sealed_inputs_changed": [
+    "docs/ROADMAP.md"
+  ],
+  "old_manifest_sha256": "13fb47744465b89fc08c47b8eb08c6256ec6e4865df3c316dda59fdfe627b95e",
+  "candidate_manifest_sha256": "59ab8d15dc4cb62bbb81627e471992bc5e617002b1d6ab314d34f5e2b9dd879c",
+  "target_or_model_or_checker_executed": false,
+  "package_policy_updated": false,
+  "full_reader_composed": false
+}

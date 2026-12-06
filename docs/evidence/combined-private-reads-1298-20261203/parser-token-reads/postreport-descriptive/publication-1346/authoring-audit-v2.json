@@ -1,0 +1,12 @@
+{
+  "configured_inputs": 104,
+  "old_sealed_inputs": 380,
+  "old_sealed_inputs_changed": [
+    "docs/ROADMAP.md"
+  ],
+  "unique_literal_variant_anchors": 7,
+  "variants_expected": 12,
+  "target_or_model_or_checker_executed": false,
+  "package_policy_updated": false,
+  "full_reader_composed": false
+}

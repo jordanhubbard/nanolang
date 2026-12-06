@@ -1,0 +1,30 @@
+"""I seal reported publication evidence after actual restricted results approval."""
+from pathlib import Path
+import hashlib,json
+R=Path.cwd();D=Path(__file__).resolve().parent;B=D.parent;K='publication1346-results'
+def need(ok):
+    if not ok:raise RuntimeError('I refuse my publication evidence seal.')
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def main():
+    names=json.loads((B/(K+'-inputs.json')).read_bytes());pins={n:sha(R/n) for n in names};inv=json.loads((B/(K+'-invocation.json')).read_bytes());review=json.loads((B/(K+'-review.json')).read_bytes())['structured_output']
+    need(inv['kind']==K and inv['exit_code']==0 and inv['timed_out'] is False and inv['sources_unchanged'] is True and inv['tools']==['Read','Glob','Grep'] and inv['restricted'] is True and inv['mcp_servers']==[] and inv['nested_agents_allowed'] is False and inv['source_edits_allowed'] is False)
+    need(review['verdict']=='approve' and 'forced held publication successor' in review['scope'] and all(f['severity'].lower() in ('low','info','advisory') for f in review['findings']))
+    need(sha(B/(K+'-review.json'))==inv['review_sha256'] and sha(B/(K+'-prompt.txt'))==inv['prompt_sha256'] and pins==inv['source_before_sha256']==inv['source_after_sha256'])
+    actual=json.loads((D/'cohort.json').read_bytes());readback=json.loads((D/'readback.json').read_bytes());need(actual['complete'] is True and actual['sources_unchanged'] is True and actual['input_before_sha256']==actual['input_after_sha256'] and all(sha(R/n)==h for n,h in actual['input_after_sha256'].items()))
+    need(actual['controls_per_mode']==1834 and actual['total_controls']==7336 and len(actual['runs'])==4 and readback['complete'] is True and readback['target_replayed'] is False and readback['controls_per_mode']==1834 and readback['total_controls']==7336 and readback['full_reader_checked'] is False and readback['native_execution'] is False and readback['publication_issue_complete'] is False and readback['legacy_public_close_issue_complete'] is False)
+    old=json.loads((B/'owner-reader-final-seal.json').read_bytes())['sha256'];changed={n for n,h in old.items() if sha(R/n)!=h};need(changed=={'docs/ROADMAP.md'})
+    old_manifest=B/'gitexec-successor-manifest.json';need(sha(old_manifest)=='13fb47744465b89fc08c47b8eb08c6256ec6e4865df3c316dda59fdfe627b95e');manifest=json.loads(old_manifest.read_bytes());need(len(manifest['files'])==96 and len(manifest['python_files'])==31)
+    for name,row in manifest['files'].items():need((B/name).stat().st_size==row['bytes'] and sha(B/name)==row['sha256'])
+    candidate=json.loads((D/'candidate-manifest.json').read_bytes());need(set(p.name for p in (D/'successor').iterdir())==set(candidate['files']) and len(candidate['files'])==96 and candidate['python_files']==manifest['python_files']);differences=[]
+    for name,row in candidate['files'].items():
+        need((D/'successor'/name).stat().st_size==row['bytes'] and sha(D/'successor'/name)==row['sha256'])
+        if row!=manifest['files'][name]:differences.append(name)
+    need(set(differences)=={'publication.py','native_controller.py'})
+    names=set(names)|set(old)|{'docs/ROADMAP.md',str((B/'owner-reader-final-seal.json').relative_to(R)),str(old_manifest.relative_to(R))}
+    names.update(str((B/name).relative_to(R)) for name in manifest['files'])
+    names.update(str(p.relative_to(R)) for p in D.rglob('*') if p.is_file() and p.name!='final-seal.json')
+    names.update(str(p.relative_to(R)) for p in B.glob('publication1346-*') if p.is_file())
+    value=dict(complete=True,files=len(names),sha256={n:sha(R/n) for n in sorted(names)},historical_owner_seal_changed=sorted(changed),original_package_files=96,candidate_package_files=96,candidate_overrides=sorted(differences),scope='reported publication source and fake-IO/byte models only;1346control-document/UID-host/composed-reader/package-policy and1347legacy-close/all broader native/security/platform/release obligations remain open')
+    with (D/'final-seal.json').open('x') as out:out.write(json.dumps(value,indent=2,sort_keys=True)+'\n')
+    print(json.dumps(dict(complete=True,files=len(names),seal_sha256=sha(D/'final-seal.json'))))
+if __name__=='__main__':main()

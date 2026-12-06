@@ -1,0 +1,52 @@
+{
+  "review_sha256": "b4cdd04db60405eb4d6370883cc5c85b10014c682166b4236d23a478e534476e",
+  "kind": "publication1346-design",
+  "started_at": "2026-12-06T05:14:47.299734+00:00",
+  "seconds": 178.0133200259952,
+  "pid": 2953036,
+  "exit_code": 0,
+  "timed_out": false,
+  "tools": [
+    "Read",
+    "Glob",
+    "Grep"
+  ],
+  "restricted": true,
+  "mcp_servers": [],
+  "nested_agents_allowed": false,
+  "source_edits_allowed": false,
+  "prompt_sha256": "858efad615de14c008f8b6deff537e3f79e40d395063c3129f8ce61acbca5620",
+  "source_before_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-1346/plan.md": "99cf798db6432eca54a2e40306271072f9e7670c1b37ff45eda7857dce4b868c",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication.py": "a592b5296104a19e07f5f6c0634568ea514ae0bf80476d1948728cc84a01af71",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/native_controller.py": "67e0bc50110679980bb6e8cf67b11d49137083c473aa54106f53136c5fec53f6",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/controller_owner.py": "19f196ff1e2db5d8399a72b4fe2494ef02e707e64a01178faf2c2429ecb04f88",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/controller_io.py": "54d9602bba1a8a78db1bb46c5023fbef9abdf5569688261a975da8c2f365deed",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/observer_run.py": "2fd2f90b16cb20e52fb95444b47af3d997800a5abc56a83def2c0215f2b7c15c",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader_roots.py": "d1181b41689f4586746910a92ee732c76f70be54f9201750877fff00dd14b64c",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader_control_capture.py": "3398dd9ab41ae350e891966e140825ecfd6d40d3c7443d7b36f37262055112e3",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/owner-reader-results.md": "fd0b33b6318570aaef423966804eb4f46253c6c803bd128ea7f19126ea25e6e5",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/owner-reader-final-seal.json": "abbabaefa153b996366e0ab9d3f567cb759b515eaada405cd0b80900091a1e0e",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/gitexec-successor-manifest.json": "13fb47744465b89fc08c47b8eb08c6256ec6e4865df3c316dda59fdfe627b95e",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/zip-transport-review-driver-v3.py.txt": "38caf463e78175ec1eea85dc19af7e484f7a16a8f9d20e204e3f7fedc1331705",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication1346-design-prompt.txt": "858efad615de14c008f8b6deff537e3f79e40d395063c3129f8ce61acbca5620",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication1346-design-inputs.json": "64cd04a6d36edc1cb05a116e00b0c861eed698964558d540cf094dfdd911c1e3"
+  },
+  "source_after_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-1346/plan.md": "99cf798db6432eca54a2e40306271072f9e7670c1b37ff45eda7857dce4b868c",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication.py": "a592b5296104a19e07f5f6c0634568ea514ae0bf80476d1948728cc84a01af71",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/native_controller.py": "67e0bc50110679980bb6e8cf67b11d49137083c473aa54106f53136c5fec53f6",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/controller_owner.py": "19f196ff1e2db5d8399a72b4fe2494ef02e707e64a01178faf2c2429ecb04f88",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/controller_io.py": "54d9602bba1a8a78db1bb46c5023fbef9abdf5569688261a975da8c2f365deed",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/observer_run.py": "2fd2f90b16cb20e52fb95444b47af3d997800a5abc56a83def2c0215f2b7c15c",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader_roots.py": "d1181b41689f4586746910a92ee732c76f70be54f9201750877fff00dd14b64c",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader_control_capture.py": "3398dd9ab41ae350e891966e140825ecfd6d40d3c7443d7b36f37262055112e3",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/owner-reader-results.md": "fd0b33b6318570aaef423966804eb4f46253c6c803bd128ea7f19126ea25e6e5",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/owner-reader-final-seal.json": "abbabaefa153b996366e0ab9d3f567cb759b515eaada405cd0b80900091a1e0e",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/gitexec-successor-manifest.json": "13fb47744465b89fc08c47b8eb08c6256ec6e4865df3c316dda59fdfe627b95e",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/zip-transport-review-driver-v3.py.txt": "38caf463e78175ec1eea85dc19af7e484f7a16a8f9d20e204e3f7fedc1331705",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication1346-design-prompt.txt": "858efad615de14c008f8b6deff537e3f79e40d395063c3129f8ce61acbca5620",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication1346-design-inputs.json": "64cd04a6d36edc1cb05a116e00b0c861eed698964558d540cf094dfdd911c1e3"
+  },
+  "sources_unchanged": true
+}

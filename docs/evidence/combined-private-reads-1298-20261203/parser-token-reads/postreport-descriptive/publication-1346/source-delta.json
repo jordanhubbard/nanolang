@@ -1,0 +1,38 @@
+{
+  "anchor": "3230eda757b405abe684e54b3bbf736e0b6f9637",
+  "files": 96,
+  "code_roles": 31,
+  "changes": {
+    "native_controller.py": {
+      "before": {
+        "bytes": 116279,
+        "sha256": "67e0bc50110679980bb6e8cf67b11d49137083c473aa54106f53136c5fec53f6"
+      },
+      "after": {
+        "bytes": 116423,
+        "sha256": "48d8f86b8a768fb7334ac1bbc2ec6700e675dcb9d8dc35a1828e21a0fc67ac82"
+      }
+    },
+    "publication.py": {
+      "before": {
+        "bytes": 5348,
+        "sha256": "a592b5296104a19e07f5f6c0634568ea514ae0bf80476d1948728cc84a01af71"
+      },
+      "after": {
+        "bytes": 10155,
+        "sha256": "2606fba19a14c5da256d9ce8ed289c77d8f803f447e15b5c1bd1116ddbc59a57"
+      }
+    }
+  },
+  "controller_before": "            publication.readback(manifest,output/'manifest.json',pump.final_manifest_storage)",
+  "controller_after": "            data['owner_manifest_storage'],data['owner_manifest_readback']=publication.retained_readback(manifest,output/'manifest.json',pump.final_manifest_storage)",
+  "controller_functions": [
+    "forced_fixture_control",
+    "held_writer_control"
+  ],
+  "publication_import_additions": "import copy\nimport re\n",
+  "publication_suffix": "\n\ndef _readback_strict(value,path,storage,*,limit=None):\n    \"\"\"I require actual caller outcome and clean publication, never a file alone.\n\n    Failed post-link cleanup may leave bytes different from a raised packet.\n    Those bytes are explicitly non-authoritative. A future ZIP reader must\n    independently bind the successful whole-main outcome and retained receipt.\n    I establish no directory-fsync or crash-durability guarantee.\n    \"\"\"\n    def require(condition,message):\n        if not condition:raise RuntimeError('I refuse '+message+'.')\n    require(type(storage) is dict and storage.get('published') is True and storage.get('error') is None and\n            storage.get('temporary_removed') is True and type(storage.get('nlink')) is int and storage['nlink']==1 and\n            storage.get('temporary_cleanup_error') is None and storage.get('post_publication_stat_error') is None,\n            'unclean publication readback')\n    payload=(json.dumps(value,indent=2)+'\\n').encode()\n    require(limit is None or (type(limit) is int and limit>0 and len(payload)<=limit),'invalid readback limit')\n    require(storage.get('path')==str(path) and type(storage.get('bytes')) is int and storage['bytes']==len(payload) and\n            storage.get('sha256')==hashlib.sha256(payload).hexdigest(),'caller/publication byte custody mismatch')\n    require(type(storage.get('temporary_path')) is str and not os.path.lexists(storage['temporary_path']),\n            'leftover publication temporary file')\n    require(not list(Path(path).parent.glob('.owned-capture-*')),'leftover capture publication temporaries')\n    effective_uid=os.geteuid()\n    require(type(effective_uid) is int and 0<=effective_uid<=2**32-1,'invalid effective UID')\n    descriptor=os.open(path,os.O_RDONLY|os.O_NONBLOCK|os.O_NOFOLLOW|os.O_CLOEXEC)\n    def identity(status):\n        return (status.st_dev,status.st_ino,status.st_mode,status.st_size,status.st_nlink,status.st_uid,status.st_gid,status.st_mtime_ns,status.st_ctime_ns)\n    pending=None\n    try:\n        before=os.fstat(descriptor)\n        require(all(type(getattr(before,key)) is int for key in ('st_dev','st_ino','st_mode','st_size','st_nlink','st_uid','st_gid','st_mtime_ns','st_ctime_ns')) and before.st_mode==0o100600 and before.st_uid==effective_uid and before.st_nlink==1 and before.st_size==len(payload) and\n                type(storage.get('device')) is int and type(storage.get('inode')) is int and\n                (before.st_dev,before.st_ino)==(storage['device'],storage['inode']),'changed published file identity')\n        chunks=[];left=len(payload)+1\n        while left:\n            chunk=os.read(descriptor,min(left,65536))\n            if not chunk:break\n            chunks.append(chunk);left-=len(chunk)\n        require(b''.join(chunks)==payload and identity(os.fstat(descriptor))==identity(before),\n                'published bytes differing from actual caller outcome')\n    except BaseException as error:\n        pending=error\n        raise\n    finally:\n        try:os.close(descriptor)\n        except BaseException as error:\n            if pending is None:raise\n            pending.publication_readback_close_error=repr(error)\n    return dict(schema=1,path=str(path),bytes=len(payload),sha256=storage['sha256'],device=before.st_dev,inode=before.st_ino,mode=before.st_mode,uid=before.st_uid,gid=before.st_gid,nlink=before.st_nlink,effective_uid=effective_uid,source_host_identity_checked=True,caller_bytes_checked=True,zip_readback_checked=False)\n\n\ndef retained_readback(value,path,storage,*,limit=None):\n    \"\"\"I retain the exact point-in-time storage that my strict readback checked.\"\"\"\n    def require(ok):\n        if not ok:raise RuntimeError('I refuse my retained publication evidence.')\n    require(type(storage) is dict and tuple(storage)==('path','published','error','temporary_path','temporary_removed','nlink','bytes','sha256','device','inode'))\n    require(type(storage['path']) is str and storage['path']==str(path) and storage['published'] is True and storage['error'] is None and storage['temporary_removed'] is True)\n    require(type(storage['temporary_path']) is str and re.fullmatch(re.escape(str(Path(path).parent))+r'/\\.owned-capture-[A-Za-z0-9_-]{1,128}',storage['temporary_path']) is not None)\n    for key,low,high in [('nlink',1,1),('bytes',1,32*1024**2),('device',0,2**127-1),('inode',1,2**127-1)]:require(type(storage[key]) is int and low<=storage[key]<=high)\n    require(type(storage['sha256']) is str and re.fullmatch('[0-9a-f]{64}',storage['sha256']) is not None)\n    retained=copy.deepcopy(storage);before=json.dumps(retained,indent=2,ensure_ascii=True)\n    receipt=_readback_strict(value,path,retained,limit=limit)\n    require(json.dumps(retained,indent=2,ensure_ascii=True)==before)\n    return retained,receipt\n",
+  "package_policy_updated": false,
+  "composed_reader_updated": false,
+  "native_execution": false
+}

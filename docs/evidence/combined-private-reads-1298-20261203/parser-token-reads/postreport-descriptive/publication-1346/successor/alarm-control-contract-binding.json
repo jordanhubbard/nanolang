@@ -1,0 +1,12 @@
+{
+  "kind": "alarm_control_design_binding_v1",
+  "files": {
+    "alarm-control-contract.md": "8f0f0a2011dfbdcecc44fbbaa5488fe50ff23a5c34e023d106ebeb22b9857925"
+  },
+  "approved_review": "current-postreport-alarm-control-design-fixed-1298-review.json",
+  "approved_review_sha256": "59ff39ac6371510402c5807c4fad98e42035dc24a276dec8239db5576ceccdb5",
+  "approved_invocation": "current-postreport-alarm-control-design-fixed-1298-invocation.json",
+  "approved_invocation_sha256": "1b6281d51d4ef54b118815d18be817d1f8b3815f84630bc79257e40e6ad29a21",
+  "implementation_approved": false,
+  "native_execution_approved": false
+}
