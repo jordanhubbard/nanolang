@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "/usr/bin/python3.12",
+    "-I",
+    "-S",
+    "-B",
+    "-P",
+    "-O",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_gitexec_symtable.py"
+  ],
+  "exit_code": 0,
+  "label": "312-O",
+  "pid": 64795,
+  "retry": false,
+  "seconds": 3.763021236001805,
+  "stderr_bytes": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_bytes": 97351,
+  "stdout_sha256": "694155dc64aa328688e75401f00b87ace9455e9a8db8c2f57ecf43ad42b8628c",
+  "symbol_table_observations_sha256": "888493ab627b0397b4eb1a7a4de08a7c707615e4943d11c6f4fde82fcb877dd9",
+  "timed_out": false,
+  "timeout_seconds": 180
+}

@@ -426,8 +426,31 @@ class _Entry:
             require(self._snapshot(self.retained_root/name,limit)[0]==initial[0]);self._file_mode(self.retained_root/name)
         self._envelope_check()
 
+    def _git_configuration_execution(self,value):
+        keys=('kind','policy','route_inventory','unowned_git_routes_present','configuration_policy_enforced',
+            'configuration_child_census_checked','transitive_execution_qualified','absence_of_configuration_execution_established',
+            'fingerprints_establish_execution_policy','configuration_keys_exported','configuration_values_exported','routes')
+        require(type(value) is dict and all(type(key) is str for key in value) and tuple(value)==keys)
+        for key,expected in (('kind','unqualified_git_configuration_execution'),('policy','record_only_no_key_policy'),
+                ('route_inventory','declared_source_routes_only')):
+            require(type(value[key]) is str and value[key]==expected)
+        require(value['unowned_git_routes_present'] is True)
+        for key in ('configuration_policy_enforced','configuration_child_census_checked','transitive_execution_qualified',
+                'absence_of_configuration_execution_established','fingerprints_establish_execution_policy',
+                'configuration_keys_exported','configuration_values_exported'):
+            require(value[key] is False)
+        rows=value['routes'];plans=(('native_admission.py','git',False),
+            ('guard_commands.py','PinnedCommands.check_output',False),('main_git_context.py','GitContext._query',True))
+        require(type(rows) is list and len(rows)==len(plans))
+        for row,(file,symbol,owned) in zip(rows,plans):
+            require(type(row) is dict and all(type(key) is str for key in row) and
+                tuple(row)==('file','symbol','argv0','root_process_owned'))
+            require(all(type(row[key]) is str for key in ('file','symbol','argv0')) and
+                row['file']==file and row['symbol']==symbol and row['argv0']=='/usr/bin/git' and
+                row['root_process_owned'] is owned)
+
     def _execution_residuals(self,value):
-        require(type(value) is dict and set(value)=={'kind','admitted_digests_only','sources','open_boundaries'} and
+        require(type(value) is dict and set(value)=={'kind','admitted_digests_only','sources','open_boundaries','git_configuration_execution'} and
             value['kind']=='unqualified_repo_tree_execution_admission' and value['admitted_digests_only'] is True)
         rows=value['sources'];plans=(('scripts/ci_select_capture_clang.py','whole_module'),
             ('scripts/ci_selfhosted_compound_audit.py','whole_frozen_guard'),
@@ -443,6 +466,7 @@ class _Entry:
         require(rows[1]['admitted_sha256']==self.core.admission.provider.GUARD_SHA and
             rows[2]['admitted_sha256']==self.core.admission.provider.CONTROLLER_SHA)
         require(value['open_boundaries']==['Git configuration-driven execution','transitive tools','stdlib and launcher trust'])
+        self._git_configuration_execution(value['git_configuration_execution'])
         require(value==self.run.execution_residuals())
 
     def finish(self):

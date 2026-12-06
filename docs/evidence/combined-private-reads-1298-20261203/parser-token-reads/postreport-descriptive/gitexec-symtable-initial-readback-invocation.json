@@ -1,0 +1,16 @@
+{
+  "kind": "actual_initial_non_candidate_readback",
+  "argv": [
+    "/home/jkh/.local/bin/python3",
+    "-I",
+    "-S",
+    "-B",
+    "-P",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/readback_gitexec_symtable.py"
+  ],
+  "exit_code": 0,
+  "stdout_bytes": 325,
+  "stdout_sha256": "581cbc22891ec3e8a87008247899e4e3e5a1d1f4625cd0ad20b0f32c71d5b18e",
+  "stderr_bytes": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

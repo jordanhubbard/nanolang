@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "/home/linuxbrew/.linuxbrew/bin/python3.15",
+    "-I",
+    "-S",
+    "-B",
+    "-P",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_gitexec.py"
+  ],
+  "exit_code": 0,
+  "label": "315",
+  "pid": 4082534,
+  "retry": false,
+  "seconds": 4.2488430040029925,
+  "stderr_bytes": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_bytes": 71137,
+  "stdout_sha256": "df3f19cae52abb0bff82b9baf2245c0c2db7df1144ac9defe31a5134242c52d6",
+  "timed_out": false,
+  "timeout_seconds": 180
+}

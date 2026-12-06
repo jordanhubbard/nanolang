@@ -1,0 +1,70 @@
+{
+  "kind": "static_source_inspection_no_candidate",
+  "anchor": "2b1327ba805d438d966d2ce82b7132e1bf4b0a25",
+  "files": [
+    {
+      "file": "native_admission.py",
+      "sha256": "41960459cc2ecee75a190983e57219197ca36d0bfedbe160db57196bb94e4327",
+      "symbols": [
+        {
+          "name": "git",
+          "line": 70,
+          "source": "def git(root,*args):\n    # I invoke only Git, before any native control or product ownership exists.\n    return subprocess.check_output(['/usr/bin/git',*args],cwd=root,timeout=60)"
+        }
+      ]
+    },
+    {
+      "file": "guard_commands.py",
+      "sha256": "6294953aee322351df65f599f8291dcb8b46f9eefd6e420ed790c3ae9dcffa98",
+      "symbols": [
+        {
+          "name": "check_output",
+          "line": 8,
+          "source": "def check_output(self,argv,**kwargs):\n        if not (type(argv) is list and argv and all(type(value) is str and '\\0' not in value for value in argv) and argv[0] in COMMANDS):\n            raise ValueError('I refuse an unadmitted frozen-guard command.')\n        if set(kwargs)-{'cwd','text','timeout','encoding','errors'}:\n            raise ValueError('I refuse unsupported frozen-guard command options.')\n        options=dict(kwargs);options.setdefault('timeout',60)\n        if type(options['timeout']) is not int or not 0<options['timeout']<=60 or options.get('shell'):\n            raise ValueError('I refuse an unbounded or shell-based frozen-guard command.')\n        return subprocess.check_output([COMMANDS[argv[0]],*argv[1:]],**options)"
+        }
+      ]
+    },
+    {
+      "file": "main_git_context.py",
+      "sha256": "0c1be165a24206173fd9eda3abe69ad2b219e5bd04c03bcb83e3336cccdba5de",
+      "symbols": [
+        {
+          "name": "_query",
+          "line": 222,
+          "source": "def _query(self,facts,environment):\n        capture=_Capture(self,self._private_parent)\n        try:\n            custody={}\n            result=self._core.owned_command(capture.path,'git-config',list(ARGV),cwd=self._root,environment=environment,custody=custody,seconds=60)\n            capture.check()\n            require(type(result) is dict and set(result)=={'stdout','stderr','manifest','storage','wait_completion'},'a different private Git command result')\n            require(set(custody)=={'stage','owner_finalized','owner_manifest_storage'} and\n                type(custody['stage']) is str and custody['stage']=='returned' and custody['owner_finalized'] is True and\n                custody['owner_manifest_storage'] is result['storage'],'unfinished private Git caller custody')\n            completion=result['wait_completion']\n            require(type(completion) is tuple and len(completion)==2 and all(type(value) is int for value in completion),\n                'an invalid private Git command completion')\n            records=[row for row in self._bundle._modules if row['file']=='helper_command_deadline.py' and row['executed'] is True]\n            require(len(records)==1 and type(records[0]['module']) is types.ModuleType and\n                records[0]['module'] is self._core.command_deadline,'a foreign or ambiguous private Git deadline helper')\n            deadline=records[0]['module']\n            require(type(result['stdout']) is bytes and type(result['stderr']) is bytes and result['stderr']==b'','nonempty Git configuration stderr')\n            manifest=result['manifest'];owner=manifest['controller_owner'];rows=manifest['processes']\n            require(owner['finalization_complete'] is True and owner['interrupted'] is False and owner['first_signal'] is None and\n                owner['handler_restoration_errors']==[],'unfinished private Git command ownership')\n            require(len(rows)==1 and rows[0]['label']=='git-config' and rows[0]['argv']==list(ARGV) and rows[0]['cwd']==str(self._root)\n                and type(rows[0]['returncode']) is int and rows[0]['returncode']==0 and rows[0]['capture_complete'] is True and\n                not rows[0]['forced_actions'] and not rows[0]['io_errors'] and not rows[0]['callback_errors'] and rows[0]['setup_error'] is None,\n                'a dirty private Git process')\n            row=rows[0]\n            require(deadline.verify(row['spawn_start_ns'],row['spawn_returned_ns'],row['terminal_ns'],\n                row['channels']['stdout']['eof_processing_complete_ns'],row['channels']['stderr']['eof_processing_complete_ns'],60)==completion,\n                'changed private Git command completion')\n            for channel in ('stdout','stderr'):\n                raw=result[channel];file=rows[0]['files'][channel]\n                require(file['bytes']==len(raw) and file['sha256']==hashlib.sha256(raw).hexdigest(),\n                    'changed private Git capture bytes')\n            self._core.publication.readback(manifest,capture.path/'manifest.json',result['storage'])\n            capture.seal=(manifest,result['storage'])\n            records=_records(result['stdout']);cache={}\n            origins=[self._origin(scope,spelling,cache) for scope,spelling in dict.fromkeys(records)]\n            after,unused=self._facts();require(after==facts,'changed Git context around query')\n            return dict(facts=facts,query=self._digest('effective-query',result['stdout']),rows=len(records),origins=origins,\n                mapping=self._json_digest('origin-order',records)),capture\n        finally:capture.close()"
+        }
+      ]
+    },
+    {
+      "file": "observer_run.py",
+      "sha256": "0383f59d4de56f35fd5a19706eecc1a01bb4de8687cebd0a524781221209dcef",
+      "symbols": [
+        {
+          "name": "execution_residuals",
+          "line": 247,
+          "source": "def execution_residuals(self):\n        self._guard();source=self._context['source'];provider=self._core.admission.provider\n        plans=(('scripts/ci_select_capture_clang.py','whole_module',None),\n            ('scripts/ci_selfhosted_compound_audit.py','whole_frozen_guard',provider.GUARD_SHA),\n            ('scripts/ci_current_emitter_cpu.py','provider_bytes_ast_only',provider.CONTROLLER_SHA))\n        rows=[]\n        for path,form,pinned in plans:\n            digest=source.sources[path]['sha256']\n            require(type(digest) is str and re.fullmatch(r'[0-9a-f]{64}',digest) is not None and\n                (pinned is None or digest==pinned),'different admitted repo-tree execution digest')\n            rows.append(dict(path=path,form=form,admitted_sha256=digest,outside_verified_bundle=True,\n                bootstrap_ast_scan_checked=False,executable_closure_qualified=False))\n        return dict(kind='unqualified_repo_tree_execution_admission',admitted_digests_only=True,sources=rows,\n            open_boundaries=['Git configuration-driven execution','transitive tools','stdlib and launcher trust'])"
+        }
+      ]
+    },
+    {
+      "file": "observer_entry.py",
+      "sha256": "b9da5e623c381ce8f862bbba06dc2fac1dea845d271a2ee2c46161a7b3be409d",
+      "symbols": [
+        {
+          "name": "_execution_residuals",
+          "line": 429,
+          "source": "def _execution_residuals(self,value):\n        require(type(value) is dict and set(value)=={'kind','admitted_digests_only','sources','open_boundaries'} and\n            value['kind']=='unqualified_repo_tree_execution_admission' and value['admitted_digests_only'] is True)\n        rows=value['sources'];plans=(('scripts/ci_select_capture_clang.py','whole_module'),\n            ('scripts/ci_selfhosted_compound_audit.py','whole_frozen_guard'),\n            ('scripts/ci_current_emitter_cpu.py','provider_bytes_ast_only'))\n        require(type(rows) is list and len(rows)==len(plans))\n        for row,(path,form) in zip(rows,plans):\n            require(type(row) is dict and set(row)=={'path','form','admitted_sha256','outside_verified_bundle',\n                'bootstrap_ast_scan_checked','executable_closure_qualified'} and\n                all(type(row[key]) is str for key in ('path','form','admitted_sha256')) and row['path']==path and row['form']==form and\n                re.fullmatch(r'[0-9a-f]{64}',row['admitted_sha256']) is not None and\n                row['outside_verified_bundle'] is True and row['bootstrap_ast_scan_checked'] is False and\n                row['executable_closure_qualified'] is False)\n        require(rows[1]['admitted_sha256']==self.core.admission.provider.GUARD_SHA and\n            rows[2]['admitted_sha256']==self.core.admission.provider.CONTROLLER_SHA)\n        require(value['open_boundaries']==['Git configuration-driven execution','transitive tools','stdlib and launcher trust'])\n        require(value==self.run.execution_residuals())"
+        }
+      ]
+    }
+  ],
+  "frozen_guard": {
+    "path": "scripts/ci_selfhosted_compound_audit.py",
+    "git_revision": "9d7ce352cabbc374fae0e3d7bfbe5f21908f66c3",
+    "sha256": "889be5cbbe7fcbdfd05a40dac7076f6f88413f5c253c3f5e205d41972391259b",
+    "source_guard": "def source_guard(root):\n    rows = {}\n    tree = subprocess.check_output(['git', 'ls-tree', '-r', '-z', PRODUCT], cwd=root)\n    for item in tree.split(b'\\0'):\n        if not item:\n            continue\n        metadata, raw_name = item.split(b'\\t', 1)\n        _, kind, oid = metadata.split()\n        name = raw_name.decode()\n        if kind != b'blob' or name.startswith('docs/evidence/'):\n            continue\n        raw = (root / name).read_bytes()\n        assert hashlib.sha1(b'blob ' + str(len(raw)).encode() + b'\\0' + raw).hexdigest() == oid.decode(), name\n        rows[name] = dict(git_blob=oid.decode(), sha256=sha(raw), size=len(raw))\n    return rows"
+  },
+  "finding": "I fingerprint configuration and record a broad open-boundary label, but the artifact has no explicit typed declaration of unowned Git routes/no-key-policy/no-transitive-child-census. This is a source declaration, not observed child execution.",
+  "source_edited": false,
+  "native_or_target_code_executed": false
+}

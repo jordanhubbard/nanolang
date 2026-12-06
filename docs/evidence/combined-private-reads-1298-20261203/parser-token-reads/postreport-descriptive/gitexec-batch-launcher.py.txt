@@ -1,0 +1,17 @@
+"""I retain my reviewed supervisor's actual process exit, without replaying it."""
+import datetime,hashlib,json,subprocess,sys,time
+from pathlib import Path
+B=Path(__file__).resolve().parent
+out=B/'gitexec-supervisor.stdout.json';err=B/'gitexec-supervisor.stderr.txt';record_path=B/'gitexec-supervisor-invocation.json'
+if out.exists() or err.exists() or record_path.exists():raise RuntimeError('I refuse an existing supervisor invocation.')
+argv=[sys.executable,'-I','-S','-B','-P',str(B/'replay_gitexec.py')]
+record=dict(kind='actual_one_pass_supervisor_invocation',argv=argv,started=datetime.datetime.now(datetime.timezone.utc).isoformat(),complete=False,launcher_path=str(Path(__file__).resolve()),launcher_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),supervisor_sha256=hashlib.sha256((B/'replay_gitexec.py').read_bytes()).hexdigest())
+record_path.write_text(json.dumps(record,indent=2)+'\n');start=time.monotonic()
+with out.open('xb') as stdout,err.open('xb') as stderr:
+    child=subprocess.Popen(argv,stdout=stdout,stderr=stderr,start_new_session=True)
+    record['pid']=child.pid;record_path.write_text(json.dumps(record,indent=2)+'\n')
+    code=child.wait()
+record.update(complete=True,exit_code=code,seconds=time.monotonic()-start)
+for stream,path in [('stdout',out),('stderr',err)]:
+    raw=path.read_bytes();record[stream+'_bytes']=len(raw);record[stream+'_sha256']=hashlib.sha256(raw).hexdigest()
+record_path.write_text(json.dumps(record,indent=2)+'\n')

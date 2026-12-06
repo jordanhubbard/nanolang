@@ -257,7 +257,15 @@ class FixedRun:
             rows.append(dict(path=path,form=form,admitted_sha256=digest,outside_verified_bundle=True,
                 bootstrap_ast_scan_checked=False,executable_closure_qualified=False))
         return dict(kind='unqualified_repo_tree_execution_admission',admitted_digests_only=True,sources=rows,
-            open_boundaries=['Git configuration-driven execution','transitive tools','stdlib and launcher trust'])
+            open_boundaries=['Git configuration-driven execution','transitive tools','stdlib and launcher trust'],
+            git_configuration_execution=dict(kind='unqualified_git_configuration_execution',policy='record_only_no_key_policy',
+                route_inventory='declared_source_routes_only',unowned_git_routes_present=True,
+                configuration_policy_enforced=False,configuration_child_census_checked=False,transitive_execution_qualified=False,
+                absence_of_configuration_execution_established=False,fingerprints_establish_execution_policy=False,
+                configuration_keys_exported=False,configuration_values_exported=False,
+                routes=[dict(file='native_admission.py',symbol='git',argv0='/usr/bin/git',root_process_owned=False),
+                    dict(file='guard_commands.py',symbol='PinnedCommands.check_output',argv0='/usr/bin/git',root_process_owned=False),
+                    dict(file='main_git_context.py',symbol='GitContext._query',argv0='/usr/bin/git',root_process_owned=True)]))
 
     def _prepared_check(self):
         self._layout_unchanged();self._observer_check(self._context['observer'])

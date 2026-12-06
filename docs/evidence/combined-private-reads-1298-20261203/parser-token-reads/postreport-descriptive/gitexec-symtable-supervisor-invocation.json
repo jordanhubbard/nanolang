@@ -1,0 +1,23 @@
+{
+  "kind": "actual_one_pass_supervisor_invocation",
+  "argv": [
+    "/home/linuxbrew/.linuxbrew/bin/python3.15",
+    "-I",
+    "-S",
+    "-B",
+    "-P",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/replay_gitexec_symtable.py"
+  ],
+  "started": "2026-12-06T00:26:10.269215+00:00",
+  "complete": true,
+  "launcher_path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/gitexec-symtable-batch-launcher.py.txt",
+  "launcher_sha256": "f94b71dd07da39825c93b85153e55cfabdb901743ccfe1b5bca35164be78e151",
+  "supervisor_sha256": "d5cef8e2b2815c54a7da02f61a5a67762a8c82b4af4c99edeaabd8845db272a8",
+  "pid": 57038,
+  "exit_code": 0,
+  "seconds": 15.965461152998614,
+  "stdout_bytes": 174,
+  "stdout_sha256": "aad6e89ba16af3e323ffb712612bd123fd86ea614a9603e0f6aaadac490f3af7",
+  "stderr_bytes": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

@@ -1,0 +1,26 @@
+{
+  "kind": "static_installer_source_audit_not_runtime_observation",
+  "argv0_means": "resolved executable selected by the adapter, not the bare frozen guard request",
+  "root_process_owned_means": "root process launched through the fixed owned_command route by static source declaration; no descendant, signal, census or runtime observation claim",
+  "adapter_non_git_commands_out_of_scope": [
+    "sysctl",
+    "vm_stat"
+  ],
+  "assignment": [
+    {
+      "line": 89,
+      "source": "self.binding.guard.subprocess=guard_commands.PinnedCommands()"
+    }
+  ],
+  "source_guard_calls": [
+    {
+      "line": 91,
+      "source": "self.binding.guard.source_guard(self.root)"
+    },
+    {
+      "line": 104,
+      "source": "self.binding.guard.source_guard(self.root)"
+    }
+  ],
+  "limits": "I bind these lexical sites and the frozen blob; this is not alias analysis or an exhaustive execution-route census."
+}

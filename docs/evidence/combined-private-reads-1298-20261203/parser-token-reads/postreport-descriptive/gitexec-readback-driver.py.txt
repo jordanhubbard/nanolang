@@ -1,0 +1,17 @@
+import datetime,hashlib,json,subprocess,sys,time
+from pathlib import Path
+B=Path(__file__).resolve().parent;R=Path.cwd()
+def sha(raw):return hashlib.sha256(raw).hexdigest()
+expected=sha((B/'gitexec-independent-readback.json').read_bytes())
+names=set(json.loads((B/'gitexec-binding-implementation-inputs.json').read_bytes()))
+for p in [B/'readback_gitexec.py',B/'gitexec-batch-launcher.py.txt',B/'gitexec-readback-driver.py.txt',B/'gitexec-supervisor-invocation.json',B/'gitexec-supervisor.stdout.json',B/'gitexec-supervisor.stderr.txt',B/'gitexec-binding-implementation-review.json',B/'gitexec-binding-implementation-invocation.json',B/'gitexec-binding-implementation-started.json',*sorted((B/'gitexec-runs').iterdir())]:names.add(str(p.relative_to(R)))
+def pins():return {name:sha((R/name).read_bytes()) for name in sorted(names)}
+before=pins();argv=[sys.executable,'-I','-S','-B','-P',str(B/'readback_gitexec.py')];started=datetime.datetime.now(datetime.timezone.utc).isoformat();start=time.monotonic()
+with (B/'gitexec-readback.stdout.json').open('xb') as out,(B/'gitexec-readback.stderr.txt').open('xb') as err:
+    result=subprocess.run(argv,stdout=out,stderr=err,timeout=30)
+after=pins();record=dict(kind='actual_retained_receipt_readback_reproduction_not_candidate_replay',argv=argv,started=started,seconds=time.monotonic()-start,exit_code=result.returncode,source_before_sha256=before,source_after_sha256=after,sources_unchanged=before==after,expected_output_sha256=expected,output_sha256=sha((B/'gitexec-independent-readback.json').read_bytes()))
+for stream,suffix in [('stdout','stdout.json'),('stderr','stderr.txt')]:
+    raw=(B/('gitexec-readback.'+suffix)).read_bytes();record[stream+'_bytes']=len(raw);record[stream+'_sha256']=sha(raw)
+(B/'gitexec-readback-invocation.json').write_text(json.dumps(record,indent=2)+'\n')
+if not(result.returncode==0 and before==after and record['output_sha256']==expected and record['stderr_bytes']==0):raise RuntimeError('I refuse my independent readback reproduction.')
+print(json.dumps({k:record[k] for k in ('exit_code','sources_unchanged','output_sha256','stderr_bytes')}))
