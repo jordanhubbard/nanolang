@@ -1,0 +1,93 @@
+{
+  "artifact_root": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355a20261206",
+  "complete": false,
+  "error_type": "SourceProofError",
+  "failed_worker": {
+    "execution_seconds": 17.41647516199737,
+    "group_empty": true,
+    "mode": "py315-normal",
+    "pipe_closed": [
+      "stdout",
+      "stderr"
+    ],
+    "reaped": true,
+    "returncode": 1,
+    "stage": "source-model"
+  },
+  "failed_workers": 1,
+  "first_failure": {
+    "case": null,
+    "message": "I require one actual retained receipt return expression.",
+    "sequence": 1,
+    "stage": "source-worker",
+    "type": "SourceProofError"
+  },
+  "focused_controls_completed": 28,
+  "issue": 1355,
+  "kind": "fourpub1355_terminal_failed_cohort",
+  "native_execution": false,
+  "not_started_workers": 19,
+  "outputs": {
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355a20261206/admission-000.json": {
+      "bytes": 1014,
+      "sha256": "6b1548d8ca5aa7425018ff6811ad88fa40092c919a0a692a24bedf52aa6f62ef"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355a20261206/admission-001.json": {
+      "bytes": 784,
+      "sha256": "981eef22b9181391684187538fbec6873da8a0b109de188774ae381ad81ffa54"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355a20261206/admission-002.json": {
+      "bytes": 785,
+      "sha256": "5668f84e27584ba16a68c1ee5c6f1f83d478de76f84bb77460958b0609b0d099"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355a20261206/admission-003.json": {
+      "bytes": 836,
+      "sha256": "b1f2c57dcb82beb27ae1c834aff84ecc166990e124a341bd91fd179c77c93040"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355a20261206/admission-004.json": {
+      "bytes": 837,
+      "sha256": "9de0de02854c7e611a0ee0672c6876d3b981cad3fd9fe53fe1867f0c738b8d9a"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355a20261206/admission-005.json": {
+      "bytes": 866,
+      "sha256": "badfa55c17870db3ff450b9a95284b157ca33fc33d3edfee6c6b322cbd40beb1"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355a20261206/admission-006.json": {
+      "bytes": 866,
+      "sha256": "f75de324bf0c49f30d937d6de4a10b3b335c68e97e2d819c95e999316ce10827"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355a20261206/admission-007.json": {
+      "bytes": 850,
+      "sha256": "3cf8627253263be285570d5050f00a7c74cefa1f83af54746d4626dd37761f3e"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355a20261206/collection.json": {
+      "bytes": 1814153,
+      "sha256": "ca65183544c42a9b8acfd22cf142a0cd582dde233237b7e0d759d1ac3141ffde"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355a20261206/source-model-py315-normal/receipt.json": {
+      "bytes": 17365,
+      "sha256": "190e51f1802ae7691852f53105489e43d0e2288cb6125b00ef01bd63237c1f55"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355a20261206/source-model-py315-normal/source-model.json": {
+      "bytes": 3764238,
+      "sha256": "6d5c926077cc316bb83de6f8e764d26ec2c296eb07e9e89d509d67971c13fa34"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355a20261206/source-model-py315-normal/stderr.bin": {
+      "bytes": 32166,
+      "sha256": "6a118ee1a5b04ff9f2e2b476f5ce204f509f7707765c3371fae47402d4bfa3ce"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355a20261206/source-model-py315-normal/stdout.bin": {
+      "bytes": 1914,
+      "sha256": "af4962365c48c4be5a8a2e55dfe1ce8d3b949536372090cba9688d1dd3ebbfb5"
+    }
+  },
+  "passed_workers": 0,
+  "readback_executed": false,
+  "release_accepted": false,
+  "retry_allowed": false,
+  "review_inputs_unchanged_through_collection": true,
+  "source_cases_completed": 105,
+  "source_cases_required": 113,
+  "source_commit": "12847383983",
+  "whole_main_approved": false
+}

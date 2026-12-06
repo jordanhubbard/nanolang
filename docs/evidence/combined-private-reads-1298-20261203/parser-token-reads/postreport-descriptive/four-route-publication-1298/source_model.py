@@ -137,6 +137,7 @@ CLOCK_MESSAGE='I require my captured finish-request clock to pass unchanged thro
 def omitted_variant(raw,original,route):
  text=raw.decode();tree=ast.parse(raw);function=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name==original.__name__)
  sites=[k.value for n in ast.walk(function) if isinstance(n,ast.Call) and isinstance(n.func,ast.Attribute) and isinstance(n.func.value,ast.Name) and n.func.value.id=='data' and n.func.attr=='update' for k in n.keywords if k.arg=='owner_manifest_readback']
+ sites += [n.value for n in ast.walk(function) if isinstance(n,ast.Assign) and len(n.targets)==1 and isinstance(n.targets[0],ast.Subscript) and isinstance(n.targets[0].value,ast.Name) and n.targets[0].value.id=='data' and isinstance(n.targets[0].slice,ast.Constant) and n.targets[0].slice.value=='owner_manifest_readback']
  need(len(sites)==1 and isinstance(sites[0],ast.Name) and sites[0].id=='publication_receipt','I require one actual retained receipt return expression.')
  node=sites[0];lines=raw.splitlines(keepends=True);at=sum(map(len,lines[:node.lineno-1]))+node.col_offset;end=sum(map(len,lines[:node.end_lineno-1]))+node.end_col_offset;before=raw[at:end];after=b'None';changed=raw[:at]+after+raw[end:]
  need(before==b'publication_receipt' and changed[:at]+before+changed[at+len(after):]==raw,'I require my exact reversible omitted-receipt edit.')

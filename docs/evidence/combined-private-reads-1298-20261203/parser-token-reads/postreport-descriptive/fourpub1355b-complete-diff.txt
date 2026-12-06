@@ -1,0 +1,128 @@
+diff --git a/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/collect.py b/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/collect.py
+index 17402c23439..f8060ce6a44 100644
+--- a/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/collect.py
++++ b/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/collect.py
+@@ -1,7 +1,7 @@
+ """I collect one fixed20-worker source/data cohort after actual complete review."""
+ from pathlib import Path
+ import datetime,hashlib,json,os,selectors,signal,subprocess,sys,time
+-D=Path(__file__).resolve().parent;R=Path.cwd();B=D.parent;K='fourpub1355-complete'
++D=Path(__file__).resolve().parent;R=Path.cwd();B=D.parent;K='fourpub1355b-complete'
+ STAGES=('source-model','baseline-clock','baseline-entry','baseline-selector','adopted-api-startup')
+ SECONDS=180;CLEANUP=2;CAPS={'stdout':32*1024**2,'stderr':1024**2}
+ def need(ok,label):
+@@ -133,7 +133,7 @@ def main():
+  volume=Path(cfg['workspace_volume']);artifact_base=Path(cfg['artifact_root']);temporary_base=Path(cfg['temporary_root']);need(artifact_base.is_absolute() and temporary_base.is_absolute() and artifact_base!=temporary_base and artifact_base.is_relative_to(volume) and temporary_base.is_relative_to(volume) and not artifact_base.is_relative_to(temporary_base) and not temporary_base.is_relative_to(artifact_base),'I require distinct dedicated volume-backed roots.')
+  root=artifact_base/sys.argv[1];temporary=temporary_base/sys.argv[1];storage=Storage(cfg);receipt=dict(kind='fourpub1352_fixed_collection',created_at=datetime.datetime.now(datetime.timezone.utc).isoformat(),review_invocation_sha256=review_sha,configuration_sha256=sha(cfg_raw),input_before=i['source_before_sha256'],stages=list(STAGES),worker_count=20,startup_child_count=16,worker_seconds=SECONDS,retries=0,records=[],storage_admissions=storage.records,artifact_root=str(root),temporary_root=str(temporary),complete=False,native_execution=False,source_host_authenticated=False,clock_authenticated=False,independent_full_reader_checked=False,whole_main_approved=False,release_accepted=False);primary=None;results={}
+  try:
+-  reservation=D/'collection-reservation-1355.json';a=storage.before(reservation,'exclusive-permanent-reservation',volume_only=False);write(reservation,dict(kind='fourpub1352_single_reservation',label=sys.argv[1],review_invocation_sha256=review_sha,configuration_sha256=sha(cfg_raw),artifact_root=str(root),temporary_root=str(temporary),admission=a,retry_allowed=False));storage.after(a)
++  reservation=D/'collection-reservation-1355b.json';a=storage.before(reservation,'exclusive-permanent-reservation',volume_only=False);write(reservation,dict(kind='fourpub1352_single_reservation',label=sys.argv[1],review_invocation_sha256=review_sha,configuration_sha256=sha(cfg_raw),artifact_root=str(root),temporary_root=str(temporary),admission=a,retry_allowed=False));storage.after(a)
+   a=storage.before(root,'artifact-cohort-root');root.mkdir(parents=True,exist_ok=False);storage.root=root;storage.after(a)
+   a=storage.before(temporary,'temporary-cohort-root');temporary.mkdir(parents=True,exist_ok=False);storage.after(a)
+   for stage in STAGES:
+diff --git a/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/collection-inputs.json b/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/collection-inputs.json
+index ccd8d3216e6..d050853bbed 100644
+--- a/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/collection-inputs.json
++++ b/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/collection-inputs.json
+@@ -28,7 +28,7 @@
+     "binding_models.py": "4021d0ab83a53473102a655075059e518240e526ef5a146340c86a8c235af01b",
+     "candidate-manifest.json": "12eab30d9414730c4248d40f87c8755d5b53b874b1e3b25e2e3b07a6bb202739",
+     "codec_controls.py": "9ded034d9a54390bf5e0383085a8e65276ad39207dcfbab0dbeede20fbfa8706",
+-    "collect.py": "f9e857a8c9732d2e626e944a7e495a485c0e3fce9ff5e26a3baf8c3eef1a64f1",
++    "collect.py": "61a4414fdcabff7e906c9bbb920f8ed1a2552c8660c3541d758c1c41ef49a7ab",
+     "collector-layout.json": "de679782ff67f62e864c244fb67b94b15dd0a6f0425f133e26b264e36da37491",
+     "effect-dispositions-v2.json": "cc91e139156005ff1422a11cfa80f97616c97f61835eb8753a1d2d43d81e867e",
+     "effect-dispositions-v3.json": "92b7f5dca441ca36ce0d3d8e50cd87465f0553fada267c963514fbd0f3c1bb03",
+@@ -51,12 +51,12 @@
+     "publication_models.py": "a88ca70b82c0ca3a6ed18e36ec661c40ff7ad9d1dd927ab7c8789ca03869dc4f",
+     "readback-api-schema.json": "3c1868ac007e939fb6a32bc3cd7660234d49e4d88cc5ed929c59c2e5e0fa4256",
+     "readback-source-schema.json": "6d1696fc545d0d6d7b93fa301173caae321726d8cb8b67e5b46fb9901640885f",
+-    "readback.py": "9cdfefeaede53f7547a667d3d36a9e572679ec958c58eb99ceca8fdee2641607",
++    "readback.py": "63200b187381a2936117d9c96f4061a3b7b39934d1494afa76dca1e362dc6d1f",
+     "readback_api.py": "32772f1ef0ad402b341a39c3f13eef1c54df935e8b81d43fab1c14951be73042",
+     "readback_owner.py": "89471747360b52f23f3ea45ccaecea495cdff01441403248903b7e8a5bf12f4e",
+     "readback_publication.py": "aca6f1a5657b4b98c82ab9c5ce19f884a1c02d559f58a08f0fb5b849ae494daa",
+     "readback_source.py": "053109ce8025021621c7ab918806c7a478ae0b4eae2fdea47b330a7806f90a7b",
+-    "readback_storage.py": "c6ef729ed965ff4d54d47f0f8b655109fa8c9fbcdc64fc520296ef1c8b7ca92b",
++    "readback_storage.py": "6561510f862a75a2c1278836eb11c8666530099f4ae6942ff1cb8cd48cdbc5d9",
+     "reader-loader.py.txt": "611801464371a100d4667c42efbaa2753198952196e064fcce98cdde298e7983",
+     "reader/detached_identity.py": "099eb37c40bdbb0e7e7ad9394ffc7c331627497db342774b52e3873d6db43692",
+     "reader/fixture_checks.py": "3edaef38212906a7e793d943c8efccd9ba3691bf06c4ecb616a227b49729f2e8",
+@@ -79,7 +79,7 @@
+     "reader/sampler_custody.py": "d3e0ae63f30881dfa0658001eb0d167c3bb5fc13f66bb45c1d14aa5e85969bf4",
+     "route-schema-plan.json": "f0ad380ee9aa53d17d776049225b1979a02c942ae8ff6069b47c93b23a7ffb7a",
+     "runtime-effect-bindings.json": "f2fb3a18a81f929a938e1fcc2474852f661477f254afb4b6f92ab2a245a95443",
+-    "runtime.py": "b7ecbc080634b5ecf75e765b7d044e4135d36531dfd0bcd2bd9f024299ffa224",
++    "runtime.py": "157878d4455e555803684810cc10ae22f85b4c74d92137e254ef2597cd9200c6",
+     "selected_epoch.py": "34ace77a3fbc5b7ad732dffd8c85b84292fa18d13b1bc1fd65b6783dbf79047f",
+     "selection-inventory.json": "2582bd18f1908ed58eee2dc422c96c944451e9fbf17e3e70d6b17ca7e49ecf75",
+     "selection.py": "c53b4d859a6cf4254accbed6f6cd76e7e10f8b76457928b972f8a1013e9f545e",
+@@ -128,7 +128,7 @@
+     "source/sampler_custody.py": "d3e0ae63f30881dfa0658001eb0d167c3bb5fc13f66bb45c1d14aa5e85969bf4",
+     "source/verify-exit-origin-binding.py": "ee1f112dd39fe97b0f7abb07f6c0628527b3fb71a91091be949c4d0838a80113",
+     "source_lease_models.py": "3e21ff5eafefc9ed437f54f23a31f72490334033ee5e19150b0c2d0c685df2e8",
+-    "source_model.py": "45e5f04238cfbcc18761885c3b514f2325972479f98c4affebee3b037f90ef50",
++    "source_model.py": "040f37d8edf430517e1bc89cb02113b2604d20aedd09e0401f63d4729d8e127e",
+     "stdlib-rehearsal-plan.json": "419a5f536690273b96967c3445a56440b6ecd0566a63a8508d509206872c3154",
+     "storage_controls.py": "724f1e44d408a0174e31a66b148427618480f32221abb634e7f939b1d15ebc33",
+     "transitive-load-map.json": "5bfcf769af58ffb34d26e53cc88e1b96ae9f1e135078791ac865b00093c1e2a3",
+diff --git a/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/readback.py b/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/readback.py
+index c82719ac672..a6b841b0f5b 100644
+--- a/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/readback.py
++++ b/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/readback.py
+@@ -1,7 +1,7 @@
+ """I audit one reviewed collection from bounded metadata; I replay no producer."""
+ from pathlib import Path
+ import hashlib,json,os,sys,types
+-D=Path(__file__).resolve().parent;R=Path.cwd();B=D.parent;K='fourpub1355-complete';CHECKS={}
++D=Path(__file__).resolve().parent;R=Path.cwd();B=D.parent;K='fourpub1355b-complete';CHECKS={}
+ STAGES=('source-model','baseline-clock','baseline-entry','baseline-selector','adopted-api-startup')
+ AUTHORITY=('native_execution','source_host_authenticated','clock_authenticated','independent_full_reader_checked','whole_main_approved','release_accepted')
+ 
+@@ -56,7 +56,7 @@ def main():
+  inventory=read(R/cfg['paths']['selection-inventory.json']);need(len(inventory)==125 and sum(r['bytes'] for r in inventory)==11451583<=16*1024**2,'I require my exact selected125snapshot byte sum.');roles={}
+  for row in inventory:need((R/row['path']).stat().st_size==row['bytes']<=row['limit'] and file_sha(R/row['path'])==row['sha256'],'I verify each selected package size/hash/cap.');roles[row['role']]=roles.get(row['role'],0)+1
+  need(roles.get('producer:code')==31 and roles.get('producer:data')==65 and roles.get('reader')==19 and roles.get('reader-loader')==roles.get('reader-entry')==roles.get('contract')==roles.get('adoption')==1 and sum(n for k,n in roles.items() if k.startswith('reference:'))==6,'I retain the exact selected source/data/reader decomposition.')
+- audits={name:load_metadata('readback_'+name+'.py',before) for name in ('publication','storage','owner','source','api')};admissions={p.name:read(p,65536) for p in root.glob('admission-*.json')};storage_projection=audits['storage'].audit(collection,read(D/'collection-reservation-1355.json',65536),admissions,cfg,label,str(D),need)
++ audits={name:load_metadata('readback_'+name+'.py',before) for name in ('publication','storage','owner','source','api')};admissions={p.name:read(p,65536) for p in root.glob('admission-*.json')};storage_projection=audits['storage'].audit(collection,read(D/'collection-reservation-1355b.json',65536),admissions,cfg,label,str(D),need)
+  def plan(name):return read(R/cfg['paths'][name])
+  adoption=plan('adoption.json');source_map=plan('transitive-load-map.json');specs=plan('source-case-table.json')['cases'];sites=plan('source-lease-sites.json');critical=plan('runtime-effect-bindings.json')['critical_model_leases'];source_contract=plan('readback-source-schema.json');api_contract=plan('readback-api-schema.json');route_plan=plan('route-schema-plan.json')['rows'];loader_plan=plan('loader-plan.json');manifest=bounded(R/cfg['paths']['candidate-manifest.json'],1024**2);native=bounded(R/adoption['producer']['native_controller.py']['path'],1024**2);prior_api=plan('prior-owner-api.json')
+  expected_program_raw=bounded(D/'runtime.py',1024**2);declared=str(D/'runtime.py');expected_program="import sys\n__file__="+repr(declared)+"\nsys.argv=[__file__]+sys.argv[1:]\nexec(compile("+repr(expected_program_raw)+",__file__,'exec',dont_inherit=True,optimize=sys.flags.optimize),globals(),globals())\n";projections={};children=[];source_raw={};source_projection={};artifact_hash={};worker_hashes={}
+diff --git a/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/readback_storage.py b/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/readback_storage.py
+index 84bfc537727..786c0384725 100644
+--- a/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/readback_storage.py
++++ b/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/readback_storage.py
+@@ -17,7 +17,7 @@ def audit(collection,reservation,admission_files,cfg,label,evidence_directory,ch
+  check(artifact_base!=temporary_base and artifact_base.is_relative_to(volume) and temporary_base.is_relative_to(volume) and not artifact_base.is_relative_to(temporary_base) and not temporary_base.is_relative_to(artifact_base),'I require separate exact reviewed volume roots.');root=artifact_base/label;temporary=temporary_base/label
+  check(collection['kind']=='fourpub1352_fixed_collection' and collection['complete'] is True and type(collection['retries']) is int and collection['retries']==0 and collection['artifact_root']==str(root) and collection['temporary_root']==str(temporary),'I require the actual complete unretried volume-backed cohort.')
+  check(cfg['stages']==collection['stages']==list(STAGES) and [m['name'] for m in cfg['modes']]==list(MODES) and collection['worker_count']==20 and collection['startup_child_count']==16 and collection['worker_seconds']==180,'I preserve my reviewed stage order and original mode/worker/startup/deadline contract.')
+- expected=[('exclusive-permanent-reservation',directory/'collection-reservation-1355.json'),('artifact-cohort-root',root),('temporary-cohort-root',temporary)]
++ expected=[('exclusive-permanent-reservation',directory/'collection-reservation-1355b.json'),('artifact-cohort-root',root),('temporary-cohort-root',temporary)]
+  worker_order=[]
+  for stage in STAGES:
+   for mode in MODES:
+diff --git a/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/runtime.py b/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/runtime.py
+index b2521236705..7321ae5fb58 100644
+--- a/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/runtime.py
++++ b/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/runtime.py
+@@ -2,7 +2,7 @@
+ from pathlib import Path
+ import ast,copy,dataclasses,hashlib,importlib.util,io,json,os,signal,subprocess,sys,time,types
+ from contextlib import redirect_stdout
+-D=Path(__file__).resolve().parent;R=Path.cwd();B=D.parent;K='fourpub1355-complete'
++D=Path(__file__).resolve().parent;R=Path.cwd();B=D.parent;K='fourpub1355b-complete'
+ KEYS=('control','ready_raw','run_raw','manifest_raw','inventory_raw','policy_raw','prepared_raw','control_raw','owner_raw','streams','index_rows')
+ def sha(raw):return hashlib.sha256(raw).hexdigest()
+ def encode(value):return (json.dumps(value,sort_keys=True,ensure_ascii=True,allow_nan=False)+'\n').encode()
+diff --git a/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/source_model.py b/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/source_model.py
+index 5c4b28e6815..ce5b5095bf3 100644
+--- a/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/source_model.py
++++ b/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/source_model.py
+@@ -137,6 +137,7 @@ CLOCK_MESSAGE='I require my captured finish-request clock to pass unchanged thro
+ def omitted_variant(raw,original,route):
+  text=raw.decode();tree=ast.parse(raw);function=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name==original.__name__)
+  sites=[k.value for n in ast.walk(function) if isinstance(n,ast.Call) and isinstance(n.func,ast.Attribute) and isinstance(n.func.value,ast.Name) and n.func.value.id=='data' and n.func.attr=='update' for k in n.keywords if k.arg=='owner_manifest_readback']
++ sites += [n.value for n in ast.walk(function) if isinstance(n,ast.Assign) and len(n.targets)==1 and isinstance(n.targets[0],ast.Subscript) and isinstance(n.targets[0].value,ast.Name) and n.targets[0].value.id=='data' and isinstance(n.targets[0].slice,ast.Constant) and n.targets[0].slice.value=='owner_manifest_readback']
+  need(len(sites)==1 and isinstance(sites[0],ast.Name) and sites[0].id=='publication_receipt','I require one actual retained receipt return expression.')
+  node=sites[0];lines=raw.splitlines(keepends=True);at=sum(map(len,lines[:node.lineno-1]))+node.col_offset;end=sum(map(len,lines[:node.end_lineno-1]))+node.end_col_offset;before=raw[at:end];after=b'None';changed=raw[:at]+after+raw[end:]
+  need(before==b'publication_receipt' and changed[:at]+before+changed[at+len(after):]==raw,'I require my exact reversible omitted-receipt edit.')
