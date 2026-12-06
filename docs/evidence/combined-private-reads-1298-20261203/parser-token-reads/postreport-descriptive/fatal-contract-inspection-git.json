@@ -1,0 +1,37 @@
+{
+  "kind": "actual_read_only_tooling_Git_source_retrieval_not_candidate",
+  "records": [
+    {
+      "argv": [
+        "/usr/bin/git",
+        "show",
+        "6a3486a9d5c096e604e38ea44b77816dce2ff406:docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/observer_entry.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.017927604996657465,
+      "stdout_bytes": 19568,
+      "stdout_sha256": "8043ead104cce8209910d402d4c3a20954e94d77a91531c86fcd64f6d715ee64",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_output": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/fatal-contract-original-entry.py.txt"
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "show",
+        "6a3486a9d5c096e604e38ea44b77816dce2ff406:docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/observer_bootstrap.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.02375734799716156,
+      "stdout_bytes": 20507,
+      "stdout_sha256": "f6446f6e029f19e64c66cd70661fed2ce2d776e96f3b6c80868eba38360fac45",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_output": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/fatal-contract-original-bootstrap.py.txt"
+    }
+  ],
+  "configuration_policy_enforced": false,
+  "child_census_qualified": false,
+  "configuration_keys_or_values_inspected": false,
+  "limits": "I use real Git for source retrieval under the tooling environment/configuration; this is not pure byte-only authoring or evidence of no configuration execution. Other status/log/issue tools are outside the candidate."
+}

@@ -1,0 +1,33 @@
+"""I bind current source and actual review receipts; I execute no target/model."""
+import hashlib,json
+from pathlib import Path
+B=Path(__file__).resolve().parent;R=Path.cwd();CHECKS=[]
+def sha(raw):return hashlib.sha256(raw).hexdigest()
+def need(value,label):
+    if not value:raise RuntimeError('I refuse '+label+'.')
+    CHECKS.append(label)
+def load(name):return json.loads((B/name).read_bytes())
+def main():
+    verdicts={};records={}
+    for kind,scope in [('fatal-contract-review','fatal fallback contract adjudication'),('whole-main-renewed','renewed whole-main source audit')]:
+        inv=load(kind+'-invocation.json');start=load(kind+'-started.json');review=load(kind+'-review.json')['structured_output'];names=load(kind+'-inputs.json')
+        need(inv['kind']==kind and inv['exit_code']==0 and inv['timed_out'] is False and inv['sources_unchanged'] is True and inv['source_before_sha256']==inv['source_after_sha256']==start['source_before_sha256'],kind+' actual terminal source seal')
+        need(set(names)==set(inv['source_after_sha256']) and len(names)==len(set(names)),kind+' exact declared input set')
+        need(inv['tools']==['Read','Glob','Grep'] and inv['restricted'] is True and inv['mcp_servers']==[] and inv['nested_agents_allowed'] is False and inv['source_edits_allowed'] is False,kind+' actual read-only restrictions')
+        need(scope in review['scope'].lower() and review['verdict'] in ('approve','reject'),kind+' exact scoped verdict')
+        need(review['verdict']!='approve' or not any(f['severity'].lower() in ('medium','high','blocker') for f in review['findings']),kind+' no approval with unresolved source blocker')
+        for name,digest in inv['source_after_sha256'].items():need(sha((R/name).read_bytes())==digest,kind+' retained input '+name)
+        prompt=str((B/(kind+'-prompt.txt')).relative_to(R));need(inv['prompt_sha256']==start['prompt_sha256']==inv['source_after_sha256'][prompt],kind+' actual prompt binding')
+        verdicts[kind]=review['verdict'];records[kind]=dict(declared_inputs=len(names),invocation_sha256=sha((B/(kind+'-invocation.json')).read_bytes()),review_sha256=sha((B/(kind+'-review.json')).read_bytes()),findings=len(review['findings']))
+    need(verdicts['fatal-contract-review']=='approve','actual fatal-contract adjudication approval')
+    package=load('whole-main-renewed-package.json');policy=load('gitexec-successor-policy.json');need(set(package['files'])==set(policy['files']) and len(package['files'])==96 and len(package['code_roles'])==31,'same96files31code roles')
+    rows={}
+    for name,row in package['files'].items():
+        raw=(B/name).read_bytes();need(len(raw)==row['bytes']==policy['files'][name]['bytes'] and sha(raw)==row['sha256']==policy['files'][name]['sha256'] and row['role']==policy['files'][name]['role'],'current unchanged source role '+name);rows[name]=dict(bytes=len(raw),sha256=sha(raw))
+    manifest=(json.dumps(dict(schema=1,entry='native_controller.py',python_files=sorted(n for n,r in package['files'].items() if r['role']=='code'),files={n:rows[n] for n in sorted(rows)}),sort_keys=True,indent=2,ensure_ascii=True,allow_nan=False)+'\n').encode()
+    need(manifest==(B/'gitexec-successor-manifest.json').read_bytes() and sha(manifest)==package['manifest_sha256'],'independently reconstructed current manifest bytes')
+    need(sha((R/'src/module_builder.c').read_bytes())=='bb1485f6d941ee5357b8cb76c249e4bd6cbfca4545d6934048915c703c3325cc','protected Puck source unchanged')
+    audit=load('fatal-contract-source-audit.json');need(audit['checks']==140 and audit['target_definition_executed'] is False and audit['actual_exit_status_observed'] is False,'static fatal-contract scope only')
+    result=dict(kind='retained_source_and_actual_review_readback_not_target_execution',checks=len(CHECKS),check_labels=CHECKS,review_records=records,verdicts=verdicts,manifest_sha256=sha(manifest),runtime_source_edited=False,target_definition_executed=False,whole_main_source_approved=verdicts['whole-main-renewed']=='approve',whole_main_runtime_approved=False,native_accepted=False,release_accepted=False,limits='I reconstruct package/manifest bytes and validate declared review/source receipts. I do not independently derive reviewer conclusions, replay historical models or inspect actual target/native behavior. No source-review verdict upgrades runtime/outer-reader/security/release acceptance.')
+    (B/'whole-main-renewed-readback.json').write_text(json.dumps(result,sort_keys=True,indent=2)+'\n');print(json.dumps({k:v for k,v in result.items() if k not in ('check_labels','review_records','limits')},sort_keys=True))
+if __name__=='__main__':main()

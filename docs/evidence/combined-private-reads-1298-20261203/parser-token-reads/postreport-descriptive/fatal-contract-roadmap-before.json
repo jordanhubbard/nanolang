@@ -1,0 +1,14 @@
+[
+  [
+    129,
+    "- [ ] Under #1298 I adjudicate the whole-main review fallback-status finding against my retained no-second-exit/FatalBoundaryFailure-rethrow contract before changing exit semantics or any original assertion."
+  ],
+  [
+    130,
+    "- [ ] Under #1298 I integrate the reviewed bootstrap with fixed whole-main orchestration: construct exactly one bundle, abort every ordinary error/interrupt without recovery, qualify action-normal-return ownership closure and the latched-interrupt exit aperture, then bind complete code/data inventory, unhooked runtime reads and separately admitted repo-root execution. I retain scanner flag/type limits and the actual native exit/abandoned-child qualification gate."
+  ],
+  [
+    141,
+    "- [ ] Under #1298 I bind verified original-source/binding receipts and exact model reason evidence through the whole-main reader and qualify actual fatal-main behavior. I retain all same-job native, tool/SDK/source, report/status, forced-sampler, held-writer, kernel/clock/cancellation, import-binding and whole-observer review gates."
+  ]
+]

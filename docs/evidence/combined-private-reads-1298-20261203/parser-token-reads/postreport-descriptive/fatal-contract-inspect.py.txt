@@ -1,0 +1,56 @@
+"""I inspect retained contract/source bytes; I execute no target definition."""
+import ast,hashlib,json
+from pathlib import Path
+B=Path(__file__).resolve().parent;CHECKS=[]
+def sha(raw):return hashlib.sha256(raw).hexdigest()
+def need(value,label):
+    if not value:raise RuntimeError('I refuse '+label+'.')
+    CHECKS.append(label)
+def read(name):return (B/name).read_bytes()
+def load(name):return json.loads(read(name))
+def canonical(n):
+    if isinstance(n,ast.AST):return [type(n).__name__,[[k,canonical(v)] for k,v in ast.iter_fields(n) if v is not None]]
+    if isinstance(n,list):return [canonical(v) for v in n]
+    if type(n) is bytes:return ['bytes_hex',n.hex()]
+    if type(n) is float:return ['float_hex',n.hex()]
+    if type(n) is complex:return ['complex_hex',n.real.hex(),n.imag.hex()]
+    if n is Ellipsis:return ['ellipsis']
+    return n
+def digest(n):return sha(json.dumps(canonical(n),ensure_ascii=True,separators=(',',':')).encode())
+def function(tree,name,klass=None):
+    parents=tree.body if klass is None else next(n for n in tree.body if isinstance(n,ast.ClassDef) and n.name==klass).body
+    found=[n for n in parents if isinstance(n,ast.FunctionDef) and n.name==name];need(len(found)==1,'unique source function '+str(klass)+'.'+name);return found[0]
+def integer(tree,name):
+    found=[n.value for n in tree.body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id==name for t in n.targets)];need(len(found)==1,'unique constant '+name);return ast.literal_eval(found[0])
+def main():
+    invs={};reviews={}
+    for kind in ('current-postreport-entry-design-v4-1298','current-postreport-entry-implementation-1298','current-postreport-entry-advisories-1298'):
+        inv=load(kind+'-invocation.json');review=load(kind+'-review.json')['structured_output'];need(inv['exit_code']==0 and inv['timed_out'] is False and inv['sources_unchanged'] is True and inv['source_before_sha256']==inv['source_after_sha256'],kind+' actual terminal unchanged declared inputs')
+        need(inv['tools']==['Read','Glob','Grep'] and inv['mcp_servers']==[] and inv['nested_agents_allowed'] is False and inv['source_edits_allowed'] is False,kind+' restricted review');need(review['verdict']=='approve',kind+' actual approve verdict');invs[kind]=inv;reviews[kind]=dict(verdict=review['verdict'],scope=review['scope'])
+    design=invs['current-postreport-entry-design-v4-1298'];implementation=invs['current-postreport-entry-implementation-1298']
+    for name in ('entry-plan-v3.md','entry-plan-v4.md'):
+        key=str(B.relative_to(Path.cwd())/name);need(sha(read(name))==design['source_after_sha256'][key],'exact design-bound '+name)
+    for current,old in [('observer_entry.py','fatal-contract-original-entry.py.txt'),('observer_bootstrap.py','fatal-contract-original-bootstrap.py.txt')]:
+        key=str(B.relative_to(Path.cwd())/current);need(sha(read(old))==implementation['source_after_sha256'][key],'original bytes equal actual implementation-review pin '+current)
+    origin=load('fatal-contract-inspection-git.json');need(len(origin['records'])==2 and all(r['exit_code']==0 and r['stderr_bytes']==0 and r['argv'][:2]==['/usr/bin/git','show'] and sha(Path(r['retained_output']).read_bytes())==r['stdout_sha256'] and len(Path(r['retained_output']).read_bytes())==r['stdout_bytes'] for r in origin['records']),'actual disclosed Git source-retrieval bytes/statuses')
+    now_entry=ast.parse(read('observer_entry.py'));old_entry=ast.parse(read('fatal-contract-original-entry.py.txt'));now_boot=ast.parse(read('observer_bootstrap.py'));old_boot=ast.parse(read('fatal-contract-original-bootstrap.py.txt'));source=[]
+    for filename,current,old,names,klass in [('observer_entry.py',now_entry,old_entry,('main','_hook','_diagnostic'),None),('observer_bootstrap.py',now_boot,old_boot,('hard_exit',),None),('observer_bootstrap.py',now_boot,old_boot,('_fatal_refusal',),'VerifiedBundle')]:
+        raw=read(filename).decode()
+        for name in names:
+            node=function(current,name,klass);prior=function(old,name,klass);need(canonical(node)==canonical(prior),'original/current complete function structural equality '+filename+':'+str(klass)+'.'+name)
+            source.append(dict(file=filename,symbol=(klass+'.' if klass else '')+name,line=node.lineno,ast_sha256=digest(node),source=ast.get_source_segment(raw,node)))
+    main_fn=function(now_entry,'main');top=next(n for n in main_fn.body if isinstance(n,ast.Try));handlers=top.handlers
+    need(len(handlers)==5 and ast.unparse(handlers[0].type)=="kinds['fatal']" and handlers[0].name is None and len(handlers[0].body)==1 and isinstance(handlers[0].body[0],ast.Raise) and handlers[0].body[0].exc is None and handlers[0].body[0].cause is None,'captured fatal clause first and only bare raise')
+    need([ast.unparse(h.type) for h in handlers]==["kinds['fatal']",'KeyboardInterrupt',"kinds['interrupt']",'ParseRefusal','Exception'],'unchanged exact outer handler order')
+    need(not any(isinstance(n,ast.Call) and isinstance(n.func,ast.Attribute) and n.func.attr=='_exit' for n in ast.walk(main_fn)),'no explicit _exit call in main source')
+    hard=function(now_boot,'hard_exit');exits=[n for n in ast.walk(hard) if isinstance(n,ast.Call) and ast.unparse(n.func)=='os._exit'];need(len(exits)==1 and ast.unparse(exits[0])=='os._exit(FATAL_EXIT)' and integer(now_boot,'FATAL_EXIT')==integer(old_boot,'FATAL_EXIT')==70,'single source hard_exit call requests literal policy70')
+    need(isinstance(hard.body[0],ast.If) and ast.unparse(hard.body[0].test)=='not bundle._fatal' and isinstance(hard.body[1],ast.Try),'fatal latch block precedes exit try')
+    stage=function(now_boot,'call_owned_stage');need(ast.unparse(stage.body[1])=='bundle._fatal_refusal()','current fixed-stage fatal refusal precedes owner/action path')
+    hook=function(now_entry,'_hook');need(len(hook.body)==1 and ast.unparse(hook.body[0])=="_diagnostic(b'I refuse my trusted observer entry.\\n')",'unchanged fixed hook source ignores exception arguments')
+    whole=load('whole-main-source-design-review.json')['structured_output'];findings=[f for f in whole['findings'] if 'FatalBoundaryFailure' in f['problem']];need(len(findings)==1 and findings[0]['severity']=='medium' and 'second os._exit(70)' in findings[0]['requested_change'],'exact contradictory whole-main recommendation retained')
+    for name in load('gitexec-static-pins.json')['files']:
+        need(sha(read(name))==load('gitexec-static-pins.json')['files'][name],'unchanged admitted role '+name)
+    need(sha((Path.cwd()/'src/module_builder.c').read_bytes())=='bb1485f6d941ee5357b8cb76c249e4bd6cbfca4545d6934048915c703c3325cc','protected Puck source pin unchanged')
+    result=dict(kind='static_contract_source_inspection_no_target_execution',anchor='648a73544b9b117261a9ceca1252351f157c74c2',checks=len(CHECKS),check_labels=CHECKS,current_files={n:sha(read(n)) for n in ('observer_entry.py','observer_bootstrap.py','controller_owner.py','observer_run.py')},selected_original_current_source=source,reviews=reviews,conflicting_finding=findings[0],historical_full_input_maps_replayed=False,historical_runtime_models_replayed=False,target_definition_executed=False,actual_exit_status_observed=False,source_edited=False,native_accepted=False,whole_main_approved=False,release_accepted=False,limits='I compare selected complete functions structurally, omitting positions/comments/None fields. I verify relevant historical plan/source pins and declared review-map equality, not every historical input or native behavior. Git reads are actual disclosed tooling operations; no target definition is imported/compiled/executed. Whole-main reader/outer outcome admission remains pending.')
+    (B/'fatal-contract-source-audit.json').write_text(json.dumps(result,sort_keys=True,indent=2)+'\n');print(json.dumps({k:v for k,v in result.items() if k not in ('check_labels','selected_original_current_source','reviews','conflicting_finding','limits','current_files')},sort_keys=True))
+if __name__=='__main__':main()

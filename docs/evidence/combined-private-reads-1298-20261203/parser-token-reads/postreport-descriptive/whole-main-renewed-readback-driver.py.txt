@@ -1,0 +1,19 @@
+"""I record one source/receipt readback reproduction, never a target replay."""
+import datetime,hashlib,json,subprocess,sys,time
+from pathlib import Path
+B=Path(__file__).resolve().parent;R=Path.cwd()
+def sha(raw):return hashlib.sha256(raw).hexdigest()
+expected=sha((B/'whole-main-renewed-readback.json').read_bytes());names=set()
+for kind in ('fatal-contract-review','whole-main-renewed'):
+    names.update(json.loads((B/(kind+'-inputs.json')).read_bytes()))
+    for suffix in ('-review.json','-invocation.json','-started.json'):names.add(str((B/(kind+suffix)).relative_to(R)))
+for name in ('whole-main-renewed-readback.py.txt','whole-main-renewed-readback-driver.py.txt'):names.add(str((B/name).relative_to(R)))
+def pins():return {name:sha((R/name).read_bytes()) for name in sorted(names)}
+before=pins();argv=[sys.executable,'-I','-S','-B','-P',str(B/'whole-main-renewed-readback.py.txt')];begin=time.monotonic();started=datetime.datetime.now(datetime.timezone.utc).isoformat()
+with (B/'whole-main-renewed-readback.stdout.json').open('xb') as out,(B/'whole-main-renewed-readback.stderr.txt').open('xb') as err:r=subprocess.run(argv,stdout=out,stderr=err,timeout=30)
+after=pins();record=dict(kind='actual_static_source_review_readback_reproduction_not_target_replay',argv=argv,started=started,seconds=time.monotonic()-begin,exit_code=r.returncode,source_before_sha256=before,source_after_sha256=after,sources_unchanged=before==after,expected_output_file_sha256=expected,output_file_sha256=sha((B/'whole-main-renewed-readback.json').read_bytes()))
+for stream,suffix in [('stdout','stdout.json'),('stderr','stderr.txt')]:
+    raw=(B/('whole-main-renewed-readback.'+suffix)).read_bytes();record[stream+'_bytes']=len(raw);record[stream+'_sha256']=sha(raw)
+(B/'whole-main-renewed-readback-invocation.json').write_text(json.dumps(record,sort_keys=True,indent=2)+'\n')
+if not(r.returncode==0 and before==after and expected==record['output_file_sha256'] and record['stderr_bytes']==0):raise RuntimeError('I refuse my source-review readback reproduction.')
+print(json.dumps({k:record[k] for k in ('exit_code','sources_unchanged','output_file_sha256','stderr_bytes')},sort_keys=True))
