@@ -1,0 +1,21 @@
+"""I audit retained owner-reader outputs and hashes without replaying a target."""
+from pathlib import Path
+import hashlib,json
+R=Path.cwd();B=Path(__file__).resolve().parent
+def need(ok):
+    if not ok:raise RuntimeError('I refuse my owner-reader readback.')
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def main():
+    receipt=json.loads((B/'owner-reader-actual-invocation.json').read_bytes());launch=json.loads((B/'owner-reader-launch-invocation.json').read_bytes());need(receipt['complete'] and receipt['sources_unchanged'] and launch['complete'] and launch['exit_code']==0 and receipt['input_before_sha256']==receipt['input_after_sha256'])
+    for n,h in receipt['input_after_sha256'].items():need(sha(R/n)==h)
+    for n in ['owner-reader-launch.stdout.txt','owner-reader-launch.stderr.txt']:need(sha(B/n)==launch[n+'_sha256'] and (B/n).stat().st_size==0)
+    config=json.loads((B/'owner-reader-config.json').read_bytes());inv=json.loads((B/'owner-reader-complete-v2-invocation.json').read_bytes());need(sha(B/'owner-reader-complete-v2-review.json')==receipt['review_sha256']==inv['review_sha256'] and sha(B/'owner-reader-complete-v2-invocation.json')==receipt['review_invocation_sha256'])
+    modes=[('315','3.15.2',False),('312','3.12.3',False),('315-opt','3.15.2',True),('312-opt','3.12.3',True)];need([(r['label'],r['version'],r['optimized']) for r in receipt['runs']]==modes)
+    values=[]
+    for r in receipt['runs']:
+        exe=Path(config['interpreters'][r['version']]['executable']);need(sha(exe)==r['interpreter_sha256']==config['interpreters'][r['version']]['executable_sha256']);need(r['argv']==[str(exe),'-I','-S','-B','-P']+(['-O'] if r['optimized'] else [])+[str(B/'check_reader_control_capture.py'),str(B/'owner-reader-config.json')]);need(r['storage']['cache_mount_present'] is True and r['storage']['evidence_free_inodes']>1000 and r['storage']['scratch_created'] is False)
+        out=B/('owner-reader-'+r['label']+'.stdout.json');err=B/('owner-reader-'+r['label']+'.stderr.txt');need(r['exit_code']==0 and not r['timed_out'] and r['timeout_seconds']==180 and sha(out)==r['stdout_sha256'] and sha(err)==r['stderr_sha256'] and err.stat().st_size==0)
+        v=json.loads(out.read_bytes());need(v['complete'] and v['count']==len(v['checks']) and v['version'].split()[0]==r['version'] and v['optimized']==r['optimized'] and not v['native_execution'] and not v['full_reader_checked'] and v['runtime_module_instances']==14 and v['runtime_unique_files']==12 and len(v['variants'])==11);values.append(v)
+    need(len(values)==4 and all(v['checks']==values[0]['checks'] and v['variants']==values[0]['variants'] for v in values))
+    print(json.dumps(dict(complete=True,target_replayed=False,source_output_custody_checked=True,identical_four_mode_controls=True,controls_per_mode=values[0]['count'],total_controls=sum(v['count'] for v in values),variant_hashes={v['name']:v['sha256'] for v in values[0]['variants']},native_execution=False,full_reader_checked=False),sort_keys=True))
+if __name__=='__main__':main()

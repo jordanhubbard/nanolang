@@ -1,0 +1,10 @@
+"""I preserve one terminal launch status, including failure, without retry."""
+from pathlib import Path
+import hashlib,json,subprocess,sys,time
+B=Path.cwd()/'docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive';receipt=B/'owner-reader-launch-invocation.json';exe=Path(sys.executable);start=time.monotonic();argv=[str(exe),'-I','-S','-B','-P',str(B/'owner-reader-supervisor.py.txt')]
+record=dict(complete=False,argv=argv,supervisor_interpreter=dict(executable=str(exe),resolved=str(exe.resolve()),sha256=hashlib.sha256(exe.read_bytes()).hexdigest(),version=sys.version))
+with receipt.open('x') as out:json.dump(record,out)
+with (B/'owner-reader-launch.stdout.txt').open('x') as out,(B/'owner-reader-launch.stderr.txt').open('x') as err:code=subprocess.call(argv,stdout=out,stderr=err)
+record.update(complete=True,exit_code=code,seconds=time.monotonic()-start)
+for n in ['owner-reader-launch.stdout.txt','owner-reader-launch.stderr.txt']:record[n+'_sha256']=hashlib.sha256((B/n).read_bytes()).hexdigest()
+receipt.write_text(json.dumps(record,indent=2)+'\n');raise SystemExit(code)

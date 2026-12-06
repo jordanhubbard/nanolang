@@ -1,0 +1,140 @@
+"""I author source-shaped owner byte models, not native query/report semantics."""
+import copy,hashlib,json
+Q=10000;NS=1000000000
+SOURCE='/Users/runner/work/nanolang/nanolang';OUTPUT=SOURCE+'/.test_output/postreport-descriptive-native';PREP=OUTPUT+'/fixed-preparation'
+FLAGS={'fixture_returncode_checked':True,'stderr_checked':True,'both_capture_EOF_and_termination_checked':True,'native_run_not_checked':True,'descriptive_raw_report_valid':False,'stdout_custody_checked':True,'owner_manifest_checked':True,'full_artifact_readback_not_checked':True}
+def encode(x):return (json.dumps(x,indent=2)+'\n').encode()
+def sha(x):return hashlib.sha256(x).hexdigest()
+def protocol(p,kind,pid,child,start,writes,*,note_at=None,eof=None):
+    operations=[]
+    def feed(row,t):operations.append(('feed',row,t))
+    if kind=='held':feed(dict(event='held-ready',clock='CLOCK_MONOTONIC',at_ns=start+8*Q,parent=pid,controller=100,writer=child,pgid=pid,writer_pgid=pid),start+10*Q)
+    else:feed(dict(event='owned-ready',parent=pid,controller=100,child=child,kind=kind,nonfatal_fixture=kind=='nonfatal'),start+10*Q)
+    for command,t in writes:
+        operations.append(('write',command,t,t+2*Q))
+        if kind=='held':feed(dict(event='held-started' if command=='g' else 'held-parent-exit',clock='CLOCK_MONOTONIC',before_ns=t+3*Q,after_ns=t+5*Q),t+10*Q)
+        elif command=='q':feed(dict(event='owned-finished',valid=True,forced_cleanup=False,reaped=True,wait_status=14 if kind=='alarm' else 0),t+10*Q)
+        else:
+            if command=='x':feed(dict(event='owned-exit-note',clock='CLOCK_MONOTONIC',before_ns=t+5*Q,after_ns=t+7*Q,last_no_event_ns=t+5*Q-1,event_pid=child,event_filter=-5,child=child,count=1,flags=0x8010,fflags=0x80000000,valid=True),t+10*Q)
+            feed(dict(event='owned-command',command=command,valid=True,reaped=command=='r',wait_status=14 if command=='r' and kind=='alarm' else 0,clock='CLOCK_MONOTONIC',before_ns=t+3*Q,after_ns=t+(8 if command=='x' else 5)*Q),t+10*Q)
+            if kind=='alarm' and command=='z':
+                t=note_at;feed(dict(event='owned-exit-note',clock='CLOCK_MONOTONIC',before_ns=t,after_ns=t+2*Q,last_no_event_ns=t-1,event_pid=child,event_filter=-5,child=child,count=1,flags=0x8010,fflags=0x80000000,valid=True),t+10*Q)
+    decoder=p.held.HeldStream(pid,100,start) if kind=='held' else p.ordinary.FixtureStream(parent_pid=pid,controller_pid=100,kind=kind,spawn_start_ns=start)
+    raw=b'';deliveries=[];i=0
+    while i<len(operations):
+        op=operations[i]
+        if op[0]=='write':
+            if kind=='held':decoder.written(op[1],op[2],op[3],1)
+            else:decoder.command_written(op[1],before_ns=op[2],after_ns=op[3],write_result=1)
+            i+=1;continue
+        stamp=op[2];chunks=[]
+        while i<len(operations) and operations[i][0]=='feed' and operations[i][2]==stamp:
+            chunks.append(json.dumps(operations[i][1],separators=(',',':')).encode()+b'\n');i+=1
+        chunk=b''.join(chunks);raw+=chunk;deliveries.append(stamp)
+        if kind=='held':decoder.feed(chunk,stamp)
+        else:decoder.feed(chunk,received_ns=stamp)
+    eof=deliveries[-1]+95*Q if eof is None else eof
+    result=decoder.finish(eof) if kind=='held' else decoder.finish(received_ns=eof)
+    if kind!='held':result.update(FLAGS)
+    return dict(raw=raw,record=result,deliveries=deliveries,eof=eof,start=start,pid=pid,child=child,kind=kind,writes=writes)
+
+def build(p,control,*,absence=1,alarm_code=255,reuse=False,report=True):
+    fixtures={};queries=[];sample=None;notice_centers={};action=None
+    def fixture(label,kind,pid,child,start,times,**kw):fixtures[label]=protocol(p,kind,pid,child,start,[(c,t*Q if type(t) is int and t<10000 else t) for c,t in times],**kw)
+    def query(label,parent,child,t,*,code=0,short=False):queries.append(dict(label=label,parent=parent,child=child,start=t,eof=t+(100 if short else 5*Q),returned=t+(10 if short else Q),code=code))
+    if control=='wrong-parent':
+        fixture('parent-a','live',200,300,100*Q,[('g',120),('x',340),('r',360),('q',380)])
+        fixture('parent-b','live',201,301,200*Q,[('g',220),('x',600),('r',620),('q',640)])
+        for label,parent,child,t in [('parent-a-pre',200,300,140),('parent-b-pre',201,301,240),('wrong-parent-query',200,301,260),('parent-a-post',200,300,280),('parent-b-post',201,301,300)]:query(label,parent,child,t*Q)
+        order=['parent-a','parent-a-pre','parent-b','parent-b-pre','wrong-parent-query','parent-a-post','parent-b-post']
+    elif control=='nonfatal':
+        fixture('nonfatal','nonfatal',200,300,100*Q,[(c,t) for c,t in zip('gzahxrq',[120,160,180,200,240,260,280])]);query('nonfatal-pre',200,300,140*Q);query('nonfatal-post',200,300,220*Q);order=['nonfatal','nonfatal-pre','nonfatal-post']
+    elif control=='live':
+        fixture('fixture','live',200,300,100*Q,[(c,t) for c,t in zip('ghxrq',[120,800,820,840,860])]);query('live-pre',200,300,140*Q);query('live-post',200,300,180*Q);query('owned-zombie',200,300,831*Q);query('owned-absent',200,300,851*Q,code=2);sample=dict(start=160*Q,eof=170*Q,code=0);order=['fixture','live-pre','sample','live-post','owned-zombie','owned-absent']
+    elif control=='alarm':
+        note=200*Q+100000000+5*Q;sample_end=note+15*Q;zombie=sample_end+Q;reap=zombie+8*Q;absent=reap+11*Q;quit_at=absent+8*Q
+        fixture('fixture','alarm',200,300,100*Q,[('g',120),('z',200),('r',reap),('q',quit_at)],note_at=note);query('alarm-pre',200,300,140*Q);query('alarm-mid',200,300,180*Q);query('alarm-zombie',200,300,zombie);query('alarm-absent',200,300,absent,code=2);sample=dict(start=160*Q,eof=sample_end,code=alarm_code);order=['fixture','alarm-pre','sample','alarm-mid','alarm-zombie','alarm-absent']
+    elif control=='forced':
+        action=160*Q+250000000+Q;post=action+3*Q;heartbeat=post+8*Q
+        fixture('fixture','live',200,300,100*Q,[('g',120),('h',heartbeat),('x',heartbeat+20*Q),('r',heartbeat+40*Q),('q',heartbeat+60*Q)]);query('forced-pre',200,300,140*Q);query('forced-mid',200,300,180*Q);query('forced-post',200,300,post);sample=dict(start=160*Q,eof=action+Q,code=-9);order=['fixture','forced-pre','sample','forced-mid','forced-post']
+    elif control=='held-writer':
+        nc=180*Q;notice=nc+12;deadline=notice+2*NS;action=deadline+1000;eof=action+1000
+        fixture('held-parent','held',200,300,100*Q,[('g',120),('x',160)],eof=eof);notice_centers['held-parent']=nc;query('held-pre',200,300,140*Q);query('held-detached',200,300,190*Q,code=2)
+        for i,offset in enumerate((0,100000000,500000000)[:absence]):query('held-absence-'+str(i),200,300,eof+20+offset+40,code=2,short=True)
+        order=['held-parent','held-pre','held-detached']+['held-absence-'+str(i) for i in range(absence)]
+    else:raise ValueError(control)
+    base='controls/'+control+'/';absolute=OUTPUT+'/'+base;rows={};rawmap={};all_writes=[]
+    def row(label,pid,argv,start,returned,eof,code,rawout,rawerr,*,fixture_data=None,sample=False):
+        rawmap[base+'capture/'+label+'.stdout']=rawout;rawmap[base+'capture/'+label+'.stderr']=rawerr
+        channels={};files={}
+        for name,raw in [('stdout',rawout),('stderr',rawerr)]:
+            channels[name]=dict(registered=False,nonblocking=True,end='eof',end_ns=eof-4,retention_valid=True,retained_bytes=len(raw),total_bytes=len(raw),memory_truncated=False,first_read_zero_ns=eof-5,eof_processing_complete_ns=eof+4,retention_limit=8192 if sample or control=='held-writer' and fixture_data else None,limit_exceeded=False)
+            files[name]=dict(path=absolute+'capture/'+label+'.'+name,bytes=len(raw),sha256=sha(raw))
+        cb=[]
+        if fixture_data:
+            cb=[dict(channel='stdout',eof=False,before_ns=t-3,after_ns=t+3) for t in fixture_data['deliveries']]+[dict(channel='stdout',eof=True,before_ns=eof-3,after_ns=eof+3)]
+        special=control=='forced' and sample or control=='held-writer' and fixture_data is not None
+        v=dict(label=label,pid=pid,argv=argv,cwd=SOURCE,spawn_start_ns=start,spawn_returned_ns=returned,terminal_ns=eof+20,returncode=code,setup_error=None,channels=channels,forced_actions=[],callback_errors=[],callback_brackets=cb,io_errors=[],capture_complete=not special,exit_observation={},files=files)
+        if not fixture_data and not sample:v['query_packet']=dict(bytes=len(rawout),sha256=sha(rawout))
+        if special:v['forced_actions']=[dict(reason='I exercise owned sampler timeout cleanup.' if control=='forced' else 'I exercise owned held-writer cleanup.',group=True,monotonic_ns=action,call_completed=True)]
+        rows[label]=v
+    for label,f in fixtures.items():
+        row(label,f['pid'],[PREP+'/held-helper/owned_held_writer'] if f['kind']=='held' else [PREP+'/helpers/owned_fixture',f['kind']],f['start'],f['start']+5*Q,f['eof'],0,f['raw'],b'',fixture_data=f);all_writes.extend((t,t+2*Q) for c,t in f['writes']);notice_centers.setdefault(label,f['eof'])
+    for i,q in enumerate(queries):
+        pid=400+i
+        if reuse and i==len(queries)-1:pid=400
+        row(q['label'],pid,[PREP+'/helpers/query_identity',str(q['parent']),str(q['child'])],q['start'],q['returned'],q['eof'],q['code'],('owner-query:'+q['label']+'\n').encode(),b'')
+    if sample:
+        argv=['/usr/bin/sample','300','1','10','-file',absolute+'sample.txt'];expected=p.held.status.expected_stderr(argv)
+        out=b'negative stdout' if control=='alarm' and sample['code']==0 else b'';err=expected if control=='live' else expected.splitlines(keepends=True)[0] if control=='forced' else b'negative sampler model\n'
+        row('sample',500,argv,sample['start'],sample['start']+Q,sample['eof'],sample['code'],out,err,sample=True)
+    rows=[rows[label] for label in order]
+    critical={r['terminal_ns']-20 for r in rows}|set(notice_centers.values())
+    for f in fixtures.values():critical.update(f['deliveries']);critical.update(t-Q for c,t in f['writes'])
+    if control=='held-writer':critical.add(deadline)
+    centers=set(critical);end=max(critical)
+    for t in range(rows[0]['spawn_returned_ns']+5000000,end,5000000):
+        if any(not (t+30<=a or b<=t-10) for a,b in all_writes):continue
+        if any(not (t+30<=r['spawn_start_ns'] or r['spawn_returned_ns']+8<=t-10) for r in rows):continue
+        centers.add(t)
+    centers=sorted(centers);ticks=[(t-10,t+30) for t in centers]
+    for label,f in fixtures.items():
+        r=next(r for r in rows if r['label']==label);returned=r['spawn_returned_ns'];initial=dict(before_ns=returned+3,after_ns=returned+4,events=[])
+        reg=dict(pid=r['pid'],before_ns=returned+1,after_ns=returned+2,requested_filter=-5,requested_flags=21,requested_fflags=0x80000000,requested_udata=0,outcome='registered',result_count=0,errno=0,queue_cloexec=True,initial_poll=initial)
+        polls=[initial];iters=[];policies=[];prior=initial['after_ns'];last_prior=None;notice=None
+        for t,(a,b) in zip(centers,ticks):
+            if not returned<=a<r['terminal_ns']:continue
+            active=[x for x in rows if x['label'] in fixtures and x['spawn_returned_ns']<=a<x['terminal_ns']];position=[x['label'] for x in active].index(label)
+            poll=None
+            if control!='held-writer' or a<action:
+                events=[dict(ident=r['pid'],filter=-5,flags=0x8010,fflags=0x80000000,data=0,udata=0)] if t==notice_centers[label] else []
+                poll=dict(before_ns=t+10+position*3,after_ns=t+12+position*3,events=events);polls.append(poll)
+                if events:notice=poll['after_ns'];last_prior=prior
+                prior=poll['after_ns']
+            iters.append(dict(start_ns=a,end_ns=b,poll=poll));timeout=0 if t in {w-Q for c,w in f['writes']} else .002
+            if control=='held-writer' and a<action and notice is not None:timeout=min(timeout,max(0,(notice+2*NS-a)/NS))
+            policies.append(dict(selector_timeout_seconds=timeout,notice_poll_timeout_seconds=0))
+        if notice is None:raise AssertionError('I lost my modeled native notice.')
+        armed=control not in ('wrong-parent','nonfatal');arm=None;index=None
+        if armed:
+            g=f['deliveries'][1];arm=g+31;prefix=[v for v in iters if v['end_ns']<=g+30];index=next((i for i,v in enumerate(prefix) if v['end_ns']>=arm),len(prefix))
+            if index==len(prefix) or prefix[index]['start_ns']>arm:index=max(0,index-1)
+        refs=[]
+        if control=='held-writer':refs=[dict(message=p.held.DEADLINE_REFUSAL,monotonic_ns=deadline+13),dict(message=p.held.TICK_REFUSAL,monotonic_ns=deadline+31),dict(message=p.held.FORCED_REFUSAL,monotonic_ns=action+1),dict(message=p.held.POLL_REFUSAL,monotonic_ns=f['eof']+31)]
+        r['exit_observation']=dict(exit_notice_required=True,exit_refusals=refs,exit_iterations=iters,exit_wait_policy=policies,forced_cleanup=control=='held-writer',exit_coverage_start_ns=arm,exit_coverage_index=index,exit_origin_kind='owned_parent_native_exit_notice',exit_notice_ns=notice,registration=reg,last_prior_poll_ns=last_prior,polls=polls,errors=[],queue_closed=True,wait_policy_kind='controller_requested_timeout_attestation')
+    for r in rows:
+        if r['label'] in fixtures:continue
+        r['exit_observation']=dict(exit_notice_required=False,exit_refusals=[],exit_iterations=[],exit_wait_policy=[],forced_cleanup=control=='forced' and r['label']=='sample',exit_coverage_start_ns=None,exit_coverage_index=None,exit_origin_kind='unavailable',exit_notice_ns=None,registration=None,last_prior_poll_ns=None,polls=[],errors=[],queue_closed=None,wait_policy_kind='controller_requested_timeout_attestation')
+    owner=dict(cancellation_signals_deferred=True,interrupted=False,first_signal=None,first_signal_monotonic_ns=None,signal_clock_failure=False,signal_count=0,handler_restoration_errors=[],initial_dispositions={'1':'SIG_DFL','2':'default_int_handler','15':'SIG_DFL'},initial_mask=[],finalization_complete=True,native_ownership_controls_not_checked=True)
+    value=dict(kind='owned_process_capture_only',clock='CLOCK_MONOTONIC',processes=rows,ticks=[x for pair in ticks for x in pair],memory_prefix_limit=4*1024**2,callback_memory_bounded_by_pump=False,descriptive_only=True,acceptance=False,controller_owner=owner)
+    case=dict(control=control,value=value,rawmap=rawmap,protocols=tuple((label,encode(f['record'])) for label,f in fixtures.items()),storage=None if control in ('forced','held-writer') else dict(path=absolute+'manifest.json',published=True,error=None,temporary_path=absolute+'.owned-capture-model',temporary_removed=True,nlink=1,bytes=0,sha256='0'*64,device=1,inode=2),extra={},outside={'documents/prepared.json':b'{}\n'},report_body=b'model report\n' if report else None)
+    if control in ('live','alarm','forced') and report:case['extra'][base+'sample.txt']=case['report_body']
+    return seal(case)
+
+def seal(case):
+    raw=encode(case['value']);case['manifest']=raw
+    if case['storage'] is not None:case['storage']['bytes']=len(raw);case['storage']['sha256']=sha(raw)
+    all_files={**case['rawmap'],**case['extra'],**case['outside'],'controls/'+case['control']+'/manifest.json':raw}
+    case['index']=tuple((k,len(v),sha(v)) for k,v in sorted(all_files.items()));return case
+
+def arguments(case):return (case['control'],case['manifest'],None if case['storage'] is None else encode(case['storage']),tuple(sorted(case['rawmap'].items())),case['protocols'],case['index'],100)

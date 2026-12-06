@@ -1,0 +1,59 @@
+{
+  "interpreters": {
+    "3.12.3": {
+      "executable": "/usr/bin/python3.12",
+      "executable_sha256": "c86f21d0da9290ece2d7d49a3f7ed52aed59cb029abdf0ea25c79634f6cbe960",
+      "sys_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]"
+    },
+    "3.15.2": {
+      "executable": "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2/bin/python3.15",
+      "executable_sha256": "c3c275111ff82b7513b8cd7fc113516ed60995a5d5dd85d8efef3eab86e31045",
+      "sys_version": "3.15.2 (main, Oct 25 2026, 16:57:51) [GCC 13.3.0]"
+    }
+  },
+  "mount": "/home/jkh/.local/share/fleet-migration/puck-volume",
+  "runtime_files": [
+    "detached_identity.py",
+    "fixture_checks.py",
+    "fixture_protocol.py",
+    "held_writer.py",
+    "identity.py",
+    "phase_window.py",
+    "reader_control_capture.py",
+    "reader_fixture_protocol.py",
+    "reader_git_tree.py",
+    "reader_roots.py",
+    "reader_source.py",
+    "sample_status.py"
+  ],
+  "sources": {
+    "check_reader_control_capture.py": "406cbd18105e5a3df08bfb8b96128e01199ee8c8ce98b027cd417fec3ee42c2c",
+    "controller_io.py": "54d9602bba1a8a78db1bb46c5023fbef9abdf5569688261a975da8c2f365deed",
+    "controller_owner.py": "19f196ff1e2db5d8399a72b4fe2494ef02e707e64a01178faf2c2429ecb04f88",
+    "death_sampler.py": "462e3782421a380f7f4ab4ec0b06e6f938d84e0c69c2c43ba1b111a71a31dba3",
+    "detached_identity.py": "099eb37c40bdbb0e7e7ad9394ffc7c331627497db342774b52e3873d6db43692",
+    "exit_notice.py": "09eaabd3e6dfa90e523eee6ceb7c4f276b21dbb9eac1803a1f3dafd5e48c42ef",
+    "exit_window.py": "2b311bb6ad6570fb73d55a565a5c9916b1c9b0bb4c3129d36c1966a99a50a653",
+    "fixture_checks.py": "3edaef38212906a7e793d943c8efccd9ba3691bf06c4ecb616a227b49729f2e8",
+    "fixture_protocol.py": "7f40699eea091c6a5c56aa07523e073248e92ea16df4872803b96680177a8e72",
+    "forced_sampler.py": "55a809efc0919a96dffe911264534ed4e4118357d435ec0c210f2adb7d229200",
+    "held_writer.py": "388c6bcefc24b7527099da17f2fc7538be90a68a8dc0d6edb36ab300d22d7e3b",
+    "identity.py": "a139d02c420256991abf439288e49e409fd065e04ffe186cae1a9f2ab361ab00",
+    "native_controller.py": "67e0bc50110679980bb6e8cf67b11d49137083c473aa54106f53136c5fec53f6",
+    "observer_run.py": "2fd2f90b16cb20e52fb95444b47af3d997800a5abc56a83def2c0215f2b7c15c",
+    "owner-reader-loader.py.txt": "fea3367ad4c72f673832ea1f35ac1d080124588b1b6793f63a78ea01784012b7",
+    "owner-reader-model.py.txt": "0497e7eebf43912d3dce1a1b45670b533a32aeea5d1f682740fd357254d94c4e",
+    "owner-reader-supervisor.py.txt": "48ba91f0e25d0202e9fb08713e9bf51258d69ac8efff6c6b2ba4097b03deed69",
+    "phase_window.py": "b6f05f895c6699608533fdd1f1c570fb371100268415ce06f77dd18af31a5f9f",
+    "process_pump.py": "0816e3f60fefbcef4785a9457912f0fd38f91f74d40fbe636077bd73e0316752",
+    "product_controller.py": "854d882e9908f4699e423070f373c10cefa88c87b50a5221598365bd43cb4375",
+    "publication.py": "a592b5296104a19e07f5f6c0634568ea514ae0bf80476d1948728cc84a01af71",
+    "reader_control_capture.py": "b90f08b1834986dfd0552fd4d74692489dddd77db56451905c8346408768f396",
+    "reader_fixture_protocol.py": "8bafc441479ce58a1404b74c167693c00074ce994a13d79db8d24227b6f2dfa7",
+    "reader_git_tree.py": "d3779681bf3f55c2ad42e30230fd85bb5c65da6a9db87f1bd682d64943ec4093",
+    "reader_roots.py": "d1181b41689f4586746910a92ee732c76f70be54f9201750877fff00dd14b64c",
+    "reader_source.py": "963f163f8004b09480e3bc55be0a2547b5a9477dde10f56e3278eb4cdc0b3e40",
+    "sample_report.py": "d60b1107ea522f7b2c9d24bd2dc3312d7be86c360022017a5289087dd526f069",
+    "sample_status.py": "d77384c50f079941374127289e695bbfbd02edbfc8cc0d68715c0e9012022ec8"
+  }
+}

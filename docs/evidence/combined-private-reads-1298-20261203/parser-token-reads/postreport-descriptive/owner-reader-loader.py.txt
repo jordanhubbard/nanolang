@@ -1,0 +1,33 @@
+"""I execute only already-hashed trusted project bytes, including sibling loads."""
+from pathlib import Path
+import hashlib,importlib.util,sys,types
+from unittest.mock import patch
+STATIC=('reader_git_tree','reader_source','reader_roots','fixture_protocol','held_writer','reader_fixture_protocol','reader_control_capture')
+DYNAMIC={('protocol_fixture_checks','fixture_checks.py'),('fixture_identity','identity.py'),('identity_phase_boundary','phase_window.py'),('held_detached_queries','detached_identity.py'),('held_detached_identity','identity.py'),('held_status_binding','sample_status.py')}
+class Pinned:
+    def __init__(self,base,sources,hashes):
+        self.base=base;self.sources=sources;self.hashes=hashes;self.executed=[];self.original=importlib.util.spec_from_file_location
+    def need(self,v):
+        if not v:raise RuntimeError('I refuse an unpinned owner-reader load.')
+    def spec(self,name,location,**kwargs):
+        path=Path(location);self.need(path.parent==self.base and (name,path.name) in DYNAMIC|{(n,n+'.py') for n in STATIC} and not kwargs)
+        return self.original(name,str(path),loader=Buffer(self,name,path.name))
+    def load(self):
+        with patch.object(importlib.util,'spec_from_file_location',side_effect=self.spec):
+            for name in STATIC:
+                self.need(name not in sys.modules);spec=self.spec(name,self.base/(name+'.py'));module=importlib.util.module_from_spec(spec);sys.modules[name]=module;spec.loader.exec_module(module)
+        return sys.modules['reader_control_capture']
+    def graph(self,root):
+        todo=[root];seen={}
+        while todo:
+            m=todo.pop()
+            if id(m) in seen:continue
+            path=Path(m.__file__);self.need(path.parent==self.base and path.name in self.sources and m.__loader__.__class__ is Buffer);seen[id(m)]=(m,path.name)
+            todo.extend(x for x in vars(m).values() if isinstance(x,types.ModuleType) and getattr(x,'__file__',None) and Path(x.__file__).parent==self.base)
+        return seen
+class Buffer:
+    def __init__(self,owner,name,filename):self.owner=owner;self.name=name;self.filename=filename
+    def create_module(self,spec):return None
+    def get_filename(self,fullname):return str(self.owner.base/self.filename)
+    def exec_module(self,module):
+        p=self.owner;p.need(self.filename in p.sources);raw=p.sources[self.filename];digest=hashlib.sha256(raw).hexdigest();p.need(digest==p.hashes[self.filename]);p.executed.append(dict(name=self.name,file=self.filename,sha256=digest));exec(compile(raw,self.get_filename(self.name),'exec',dont_inherit=True,optimize=sys.flags.optimize),module.__dict__)

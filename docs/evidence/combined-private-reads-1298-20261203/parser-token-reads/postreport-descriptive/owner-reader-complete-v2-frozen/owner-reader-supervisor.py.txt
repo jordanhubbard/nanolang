@@ -1,0 +1,50 @@
+"""I run one approved pure owner-reader cohort with no retry."""
+from pathlib import Path
+import datetime,hashlib,json,os,signal,subprocess,time
+R=Path.cwd();B=R/'docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive';K='owner-reader-complete-v2'
+def need(ok):
+    if not ok:raise RuntimeError('I refuse my raw owner capture reader cohort.')
+def sha(path):
+    digest=hashlib.sha256()
+    with path.open('rb') as stream:
+        while chunk:=stream.read(65536):digest.update(chunk)
+    return digest.hexdigest()
+def pins():return {n:sha(R/n) for n in json.loads((B/(K+'-inputs.json')).read_bytes())}
+def authorize(inv,review,*,review_sha,prompt_sha,current):
+    need(inv['kind']==K and inv['tools']==['Read','Glob','Grep'] and inv['restricted'] is True and inv['mcp_servers']==[] and inv['nested_agents_allowed'] is False and inv['source_edits_allowed'] is False)
+    need(inv['exit_code']==0 and inv['timed_out'] is False and inv['sources_unchanged'] is True and review['verdict']=='approve' and 'raw owner capture reader' in review['scope'])
+    need(all(f['severity'].lower() in ('low','info','advisory') for f in review['findings']))
+    need(review_sha==inv['review_sha256'] and prompt_sha==inv['prompt_sha256'] and current==inv['source_before_sha256']==inv['source_after_sha256'])
+def storage(config):
+    need(os.path.ismount(config['mount']));s=os.statvfs(B);need(s.f_favail>1000)
+    return dict(evidence_free_inodes=s.f_favail,evidence_available_bytes=s.f_bavail*s.f_frsize,cache_mount_present=True,scratch_created=False)
+def main():
+    c=json.loads((B/'owner-reader-config.json').read_bytes());before=pins();inv=json.loads((B/(K+'-invocation.json')).read_bytes());review=json.loads((B/(K+'-review.json')).read_bytes())['structured_output']
+    authorize(inv,review,review_sha=sha(B/(K+'-review.json')),prompt_sha=sha(B/(K+'-prompt.txt')),current=before);capacity=storage(c);receipt=B/'owner-reader-actual-invocation.json'
+    need(not os.path.lexists(receipt))
+    for label in ['315','312','315-opt','312-opt']:
+        for suffix in ['.stdout.json','.stderr.txt']:need(not os.path.lexists(B/('owner-reader-'+label+suffix)))
+    with receipt.open('x') as out:json.dump(dict(complete=False,reserved_at=datetime.datetime.now(datetime.timezone.utc).isoformat()),out)
+    report=dict(complete=False,review_sha256=sha(B/(K+'-review.json')),review_invocation_sha256=sha(B/(K+'-invocation.json')),input_before_sha256=before,runs=[],storage_preflight=capacity,scope='raw owner capture reader models only; native/full-reader/release remain open')
+    try:
+        outputs=[]
+        for label,version,opt in [('315','3.15.2',False),('312','3.12.3',False),('315-opt','3.15.2',True),('312-opt','3.12.3',True)]:
+            cap=storage(c);exe=Path(c['interpreters'][version]['executable']);need(sha(exe)==c['interpreters'][version]['executable_sha256'])
+            argv=[str(exe),'-I','-S','-B','-P']+(['-O'] if opt else [])+[str(B/'check_reader_control_capture.py'),str(B/'owner-reader-config.json')]
+            row=dict(label=label,version=version,optimized=opt,interpreter_sha256=sha(exe),argv=argv,timeout_seconds=180,timed_out=False,storage=cap);report['runs'].append(row);start=time.monotonic();outpath=B/('owner-reader-'+label+'.stdout.json');errpath=B/('owner-reader-'+label+'.stderr.txt')
+            with outpath.open('x') as out,errpath.open('x') as err:
+                p=subprocess.Popen(argv,stdout=out,stderr=err,start_new_session=True);row.update(pid=p.pid,pgid=os.getpgid(p.pid))
+                try:row['exit_code']=p.wait(timeout=180)
+                except subprocess.TimeoutExpired:os.killpg(p.pid,signal.SIGKILL);row['exit_code']=p.wait();row['timed_out']=True
+            row.update(seconds=time.monotonic()-start,stdout_sha256=sha(outpath),stderr_sha256=sha(errpath));need(row['exit_code']==0 and not row['timed_out'] and errpath.stat().st_size==0)
+            value=json.loads(outpath.read_bytes());outputs.append(value);need(value['complete'] is True and value['optimized']==opt and value['version'].split()[0]==version and value['count']==len(value['checks']) and value['native_execution'] is False and value['full_reader_checked'] is False)
+            need(value['runtime_module_instances']==14 and value['runtime_unique_files']==12 and len(value['variants'])==11)
+            executed=value['executed_source_records'];need(len(executed)==14 and {v['file'] for v in executed}==set(c['runtime_files']) and all(v['sha256']==c['sources'][v['file']] for v in executed))
+            need(value['flags']==dict(isolated=1,no_site=1,dont_write_bytecode=1,safe_path=True,ignore_environment=1,optimize=int(opt)))
+        need(all(v['checks']==outputs[0]['checks'] and v['variants']==outputs[0]['variants'] for v in outputs));report['total_controls']=sum(v['count'] for v in outputs);report['complete']=True
+    finally:
+        report['input_after_sha256']=pins();report['sources_unchanged']=before==report['input_after_sha256']
+        if not report['sources_unchanged']:report['complete']=False
+        receipt.write_text(json.dumps(report,sort_keys=True,indent=2)+'\n')
+    need(report['complete'])
+if __name__=='__main__':main()

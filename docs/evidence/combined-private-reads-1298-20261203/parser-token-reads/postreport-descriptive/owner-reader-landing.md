@@ -1,0 +1,7 @@
+# I land only my reported capture component
+
+I retain698checks per mode/2792total from exactly one approved3.15.2/3.12.3normal/optimized cohort, and successful improved readback without target replay. My actual complete-v4 and results reviews approve this component only. The current design is owner-reader-plan-v4.md; cohort-pinned plan-v2 stays unchanged. My roadmap closes only the design, retained-readback, helper-PID correction and reported capture component rows. It leaves publication gap#1346, inode admission#1345, advisory held/lifecycle/signal coverage, full reader/outer/native/platform/security/release and all original5.1/#1298 obligations open.
+
+The results reviewer prose called its inputs list95names, conflating the cohort95 with the results review119. My actual results-input manifest and the driver's before/after maps each contain119names, independently rehashed and unchanged. The cohort remains95input pins. This correction changes no tested source or approval boundary. The final seal rehashes both actual input sets and the prior274inputs, with exactlydocs/ROADMAP.md changed among the old seal. Reviewer SHA computation was not claimed.
+
+I preserve the six unrelated stashes and protected module_builder.c bytes. No owned RAM scratch exists, and I reclaim no qualification-store contents. I commit/pull--rebase/push this branch and verify live remote equality; the commit/hash/status receipt belongs in#1298 because adding its own commit hash here would change this file.
