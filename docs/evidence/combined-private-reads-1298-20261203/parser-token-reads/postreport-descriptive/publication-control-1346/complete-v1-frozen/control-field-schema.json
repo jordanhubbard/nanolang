@@ -1,0 +1,262 @@
+{
+  "source_sha256": "48d8f86b8a768fb7334ac1bbc2ec6700e675dcb9d8dc35a1828e21a0fc67ac82",
+  "false_claims": [
+    "accepted_interior_postreport",
+    "accepted_cleanup_cost",
+    "accepted_cpu_attribution",
+    "accepted_speedup",
+    "original_gate_passed",
+    "adopted",
+    "release_accepted"
+  ],
+  "controls": {
+    "forced": {
+      "function": "forced_fixture_control",
+      "data_keys": [
+        "disk_guard",
+        "fixture_custody",
+        "forced_sampler",
+        "independent_parent_exit",
+        "lifecycle",
+        "mid_context",
+        "observation_refused_before_cleanup",
+        "owner_manifest_readback",
+        "owner_manifest_storage",
+        "policy",
+        "post_context",
+        "pre_context",
+        "ready",
+        "report_custody",
+        "report_mode",
+        "sampler_custody"
+      ],
+      "top_keys": [
+        "kind",
+        "contract",
+        "data",
+        "prepared_context",
+        "remaining_matrix_not_qualified",
+        "attach_or_suspension_established",
+        "kill_causation_established",
+        "descriptive_raw_report_valid",
+        "accepted_interior_postreport",
+        "accepted_cleanup_cost",
+        "accepted_cpu_attribution",
+        "accepted_speedup",
+        "original_gate_passed",
+        "adopted",
+        "release_accepted"
+      ],
+      "sites": [
+        {
+          "line": 1403,
+          "key": "disk_guard",
+          "form": "data update",
+          "success_required": true
+        },
+        {
+          "line": 1403,
+          "key": "forced_sampler",
+          "form": "data update",
+          "success_required": true
+        },
+        {
+          "line": 1403,
+          "key": "lifecycle",
+          "form": "data update",
+          "success_required": true
+        },
+        {
+          "line": 1403,
+          "key": "mid_context",
+          "form": "data update",
+          "success_required": true
+        },
+        {
+          "line": 1403,
+          "key": "observation_refused_before_cleanup",
+          "form": "data update",
+          "success_required": true
+        },
+        {
+          "line": 1403,
+          "key": "policy",
+          "form": "data update",
+          "success_required": true
+        },
+        {
+          "line": 1403,
+          "key": "post_context",
+          "form": "data update",
+          "success_required": true
+        },
+        {
+          "line": 1403,
+          "key": "pre_context",
+          "form": "data update",
+          "success_required": true
+        },
+        {
+          "line": 1403,
+          "key": "ready",
+          "form": "data update",
+          "success_required": true
+        },
+        {
+          "line": 1403,
+          "key": "report_mode",
+          "form": "data update",
+          "success_required": true
+        },
+        {
+          "line": 1417,
+          "key": "owner_manifest_readback",
+          "form": "data store",
+          "success_required": true
+        },
+        {
+          "line": 1417,
+          "key": "owner_manifest_storage",
+          "form": "data store",
+          "success_required": true
+        },
+        {
+          "line": 1422,
+          "key": "sampler_custody",
+          "form": "data store",
+          "success_required": true
+        },
+        {
+          "line": 1425,
+          "key": "fixture_custody",
+          "form": "data store",
+          "success_required": true
+        },
+        {
+          "line": 1426,
+          "key": "independent_parent_exit",
+          "form": "data store",
+          "success_required": true
+        },
+        {
+          "line": 1436,
+          "key": "report_custody",
+          "form": "data store",
+          "success_required": true
+        }
+      ],
+      "success_annotation": "I require every listed key on successful return. report_custody is finally-added for forced; any failed population retains a primary and prevents return. All other listed fields are successful body/finalization assignments.",
+      "function_sha256": "2001a8b4e809192ca20e2c59a6c96b00009ac7cbe6481864d9cdd3c146719bdc"
+    },
+    "held-writer": {
+      "function": "held_writer_control",
+      "data_keys": [
+        "coverage_count",
+        "coverage_start_index",
+        "detached_context",
+        "disk_guard",
+        "final_custody",
+        "guard",
+        "lifecycle",
+        "owner_manifest_readback",
+        "owner_manifest_storage",
+        "pre_context",
+        "protocol",
+        "writer_group"
+      ],
+      "top_keys": [
+        "kind",
+        "contract",
+        "data",
+        "prepared_context",
+        "remaining_matrix_not_qualified",
+        "kill_causation_established",
+        "kernel_delivery_bound_established",
+        "descriptive_raw_report_valid",
+        "accepted_interior_postreport",
+        "accepted_cleanup_cost",
+        "accepted_cpu_attribution",
+        "accepted_speedup",
+        "original_gate_passed",
+        "adopted",
+        "release_accepted"
+      ],
+      "sites": [
+        {
+          "line": 1568,
+          "key": "coverage_count",
+          "form": "data update",
+          "success_required": true
+        },
+        {
+          "line": 1568,
+          "key": "coverage_start_index",
+          "form": "data update",
+          "success_required": true
+        },
+        {
+          "line": 1568,
+          "key": "detached_context",
+          "form": "data update",
+          "success_required": true
+        },
+        {
+          "line": 1568,
+          "key": "disk_guard",
+          "form": "data update",
+          "success_required": true
+        },
+        {
+          "line": 1568,
+          "key": "guard",
+          "form": "data update",
+          "success_required": true
+        },
+        {
+          "line": 1568,
+          "key": "lifecycle",
+          "form": "data update",
+          "success_required": true
+        },
+        {
+          "line": 1568,
+          "key": "pre_context",
+          "form": "data update",
+          "success_required": true
+        },
+        {
+          "line": 1568,
+          "key": "protocol",
+          "form": "data update",
+          "success_required": true
+        },
+        {
+          "line": 1568,
+          "key": "writer_group",
+          "form": "data update",
+          "success_required": true
+        },
+        {
+          "line": 1576,
+          "key": "owner_manifest_readback",
+          "form": "data store",
+          "success_required": true
+        },
+        {
+          "line": 1576,
+          "key": "owner_manifest_storage",
+          "form": "data store",
+          "success_required": true
+        },
+        {
+          "line": 1577,
+          "key": "final_custody",
+          "form": "data store",
+          "success_required": true
+        }
+      ],
+      "success_annotation": "I require every listed key on successful return. report_custody is finally-added for forced; any failed population retains a primary and prevents return. All other listed fields are successful body/finalization assignments.",
+      "function_sha256": "70b2d5dc984999a4ea440fa99cc5377a8d6cd251b7bbc699dd8c30fefa18f715"
+    }
+  }
+}

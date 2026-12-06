@@ -1,0 +1,8 @@
+{
+  "authoring_source_sha256": "3aae984d29ec9a624a405e0a68045b9d9ef944f97f2f4c695ceaab60b9d4c5f9",
+  "output_sha256": "0f7e81e5b5974e630a2ef7f3bbea0dd3de31774d9e5ea26c7752a0ca6f6e4a5a",
+  "code_sites": 6,
+  "trusted_sites": 4,
+  "candidate_executed": false,
+  "source_AST_metadata_only": true
+}

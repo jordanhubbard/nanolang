@@ -1,0 +1,63 @@
+{
+  "phase": "old reviewed scanner metadata authoring",
+  "error": "I refuse an unknown primitive spelling.",
+  "unknown": [
+    {
+      "file": "observer_entry.py",
+      "line": 18,
+      "expression": "sys.modules.get"
+    },
+    {
+      "file": "observer_entry.py",
+      "line": 18,
+      "expression": "sys.modules.get"
+    },
+    {
+      "file": "observer_entry.py",
+      "line": 166,
+      "expression": "sys.modules.get"
+    },
+    {
+      "file": "observer_entry.py",
+      "line": 166,
+      "expression": "sys.modules.get"
+    },
+    {
+      "file": "observer_entry.py",
+      "line": 166,
+      "expression": "sys.modules.get"
+    },
+    {
+      "file": "observer_entry.py",
+      "line": 190,
+      "expression": "sys.path_importer_cache.items"
+    },
+    {
+      "file": "observer_entry.py",
+      "line": 132,
+      "expression": "sys.modules.get"
+    },
+    {
+      "file": "observer_entry.py",
+      "line": 133,
+      "expression": "sys.modules.get"
+    },
+    {
+      "file": "provider_binding.py",
+      "line": 97,
+      "expression": "hashlib.sha256(archive).hexdigest"
+    },
+    {
+      "file": "publication.py",
+      "line": 178,
+      "expression": "re.escape"
+    },
+    {
+      "file": "sample_report.py",
+      "line": 57,
+      "expression": "hashlib.sha256(verified_bytes(filename)).hexdigest"
+    }
+  ],
+  "candidate_executed": false,
+  "new_epoch_builder_executed": false
+}

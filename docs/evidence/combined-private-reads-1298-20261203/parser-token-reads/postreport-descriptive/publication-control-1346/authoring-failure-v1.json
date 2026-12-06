@@ -1,0 +1,7 @@
+{
+  "kind": "authoring assertion only, no candidate execution",
+  "error": "observer_run execute anchor used 'a repeated fixed-run execution'; actual source says 'a second fixed run attempt'",
+  "script_sha256": "33d0831fb75b4f353d57e2c82e9b54bca3e4844d89570f972552a8ef79373d24",
+  "changed_output": "successor/publication.py only; observer_run edit is transactional in memory before write",
+  "candidate_executed": false
+}

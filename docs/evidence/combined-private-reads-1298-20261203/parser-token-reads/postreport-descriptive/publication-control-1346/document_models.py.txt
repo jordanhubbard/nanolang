@@ -1,0 +1,143 @@
+"""I compose synthetic byte/index shapes; my query/report fields are placeholders."""
+import copy,json,dataclasses
+from unittest.mock import patch
+
+def run(h):
+    m=h.document;r=h.roots;need=h.need;encode=h.encode;sha=h.sha
+    names=('entry-ready.json','run-envelope.json','verified-bundle/manifest.json','verified-bundle/inventory.json')
+    historical=[json.loads(h.sources['root-fixture/'+n]) for n in names];marker=json.loads(h.sources['root-fixture/source-index.json'])
+    original_index=tuple(tuple(row) for row in marker['inventory'])
+    old=h.module('historical_roots_diagnostic',h.sources['historical_roots.py.txt'])
+    oldargs=tuple(h.sources['root-fixture/'+n] for n in names)+(original_index,marker['manifest_sha256'])
+    baseline=old.verify(*oldargs);need('historical root92 baseline',baseline.declared_bundle_files==92)
+    # I produce the actual residual shape from the selected source method, with fake admitted digests.
+    digests=json.loads(h.sources['original-execution-digests.json'])['sha256']
+    residual_fn=h.selected_method('source_execution_residual',h.sources['successor/observer_run.py'],'FixedRun','execution_residuals',dict(re=__import__('re'),require=lambda ok,msg:need('actual residual '+msg,ok)))
+    provider=type('Provider',(),dict(GUARD_SHA=digests['scripts/ci_selfhosted_compound_audit.py'],CONTROLLER_SHA=digests['scripts/ci_current_emitter_cpu.py']))()
+    peer=type('Peer',(),{})();peer._guard=lambda:None;peer._context={'source':type('Source',(),{'sources':{k:dict(sha256=v) for k,v in digests.items()}})()};peer._core=type('Core',(),{'admission':type('Admission',(),{'provider':provider})()})()
+    residual=residual_fn(peer)
+    def pack_old(docs):
+        values=copy.deepcopy(docs);raws=[encode(x) for x in values];values[0]['run_envelope']=dict(path='run-envelope.json',bytes=len(raws[1]),sha256=sha(raws[1]));raws[0]=encode(values[0]);index={p:(n,s) for p,n,s in original_index}
+        for p,raw in zip(names,raws):index[p]=(len(raw),sha(raw))
+        return (*raws,tuple((p,*v) for p,v in sorted(index.items())),marker['manifest_sha256'])
+    oldgap=copy.deepcopy(historical);oldgap[1]['repo_tree_execution']=residual
+    h.raised('old root refuses actual current residual',lambda:old.verify(*pack_old(oldgap)),expected=old.RootsRefusal)
+    def case(route):
+        capture=h.owner_model.build(m.capture.protocols,route);capture['storage']=dict(path=m.publication.OUTPUT+'/controls/'+route+'/manifest.json',published=True,error=None,temporary_path=m.publication.OUTPUT+'/controls/'+route+'/.owned-capture-model',temporary_removed=True,nlink=1,bytes=len(capture['manifest']),sha256=sha(capture['manifest']),device=5,inode=123)
+        h.owner_model.seal(capture);protocol=json.loads(capture['protocols'][0][1]);prepared={'count':1,'float':0.0,'nested':{'b':False,'a':None}}
+        data={key:None for key in h.schema[route]['data_keys']};data['owner_manifest_storage']=copy.deepcopy(capture['storage'])
+        data['owner_manifest_readback']=dict(schema=1,path=capture['storage']['path'],bytes=len(capture['manifest']),sha256=sha(capture['manifest']),device=5,inode=123,mode=0o100600,uid=1001,gid=1002,nlink=1,effective_uid=1001,source_host_identity_checked=True,caller_bytes_checked=True,zip_readback_checked=False)
+        data['fixture_custody' if route=='forced' else 'protocol']=protocol
+        if route=='forced':data['ready']=copy.deepcopy(protocol['events'][0]['row'])
+        control=dict(h.schema[route]['literal_values']);control.update(kind=h.schema[route]['kind'],contract=dict(binding_sha256=h.schema[route]['binding_sha256'],implementation_approved=False,native_execution_approved=False),data=data,prepared_context=copy.deepcopy(prepared))
+        need('positive control independently complete',set(control)==set(h.schema[route]['top_keys']))
+        docs=copy.deepcopy(historical);ready,run,manifest,inventory=docs;manifest=json.loads(h.sources['candidate-manifest.json']);docs[2]=manifest
+        manifest_raw=h.sources['candidate-manifest.json'];inventory.update(manifest_bytes=len(manifest_raw),manifest_sha256=sha(manifest_raw),external_manifest_sha256=sha(manifest_raw),files=[dict(name=n,role='code' if n in manifest['python_files'] else 'data',bytes=row['bytes'],sha256=row['sha256'],path='files/'+n) for n,row in sorted(manifest['files'].items())]);run['verified_bundle']=copy.deepcopy(inventory)
+        run['repo_tree_execution']=copy.deepcopy(residual);run['source_identity']=dict(kind='reported_fixed_run_effective_uid_v1',effective_uid=1001,boundary_policy='checked_at_fixed_run_boundaries',host_authenticated=False)
+        ready.update(manifest_sha256=sha(manifest_raw),entry_sha256=manifest['files']['observer_entry.py']['sha256'],bootstrap_sha256=manifest['files']['observer_bootstrap.py']['sha256'])
+        for row in ready['inputs'].values():row['original_file_identity'][4]=1001;row['original_parent_identity'][3]=1001
+        files={p:(n,s) for p,n,s in original_index if not p.startswith(('verified-bundle/files/','controls/'+route+'/'))}
+        for n,row in manifest['files'].items():files['verified-bundle/files/'+n]=(row['bytes'],row['sha256'])
+        for p,raw in {**capture['rawmap'],**capture['extra'],'controls/'+route+'/manifest.json':capture['manifest']}.items():files[p]=(len(raw),sha(raw))
+        return dict(route=route,docs=docs,files=files,capture=capture,prepared=prepared,control=control)
+    def args(case):
+        ready,run,manifest,inventory=copy.deepcopy(case['docs']);prepared_raw=encode(case['prepared']);control_raw=encode(case['control']);manifest_raw=h.sources['candidate-manifest.json']
+        for label,raw in (('prepared',prepared_raw),(case['route'],control_raw)):run['documents'][label]=dict(path='documents/'+label+'.json',bytes=len(raw),sha256=sha(raw))
+        run_raw=encode(run);ready['run_envelope']=dict(path='run-envelope.json',bytes=len(run_raw),sha256=sha(run_raw));raws=[encode(ready),run_raw,manifest_raw,encode(inventory)];files=dict(case['files'])
+        for p,raw in list(zip(names,raws))+[('documents/prepared.json',prepared_raw),('documents/'+case['route']+'.json',control_raw)]:files[p]=(len(raw),sha(raw))
+        index=tuple((p,*v) for p,v in sorted(files.items()))
+        return (case['route'],*raws,h.sources['policy.json'],prepared_raw,control_raw,case['capture']['manifest'],tuple(sorted(case['capture']['rawmap'].items())),index)
+    def private(label,values,reason):
+        e=h.raised(label,lambda:m._verify(*values),expected=m._Invalid);need(label+' attributed',e.reason==reason)
+        e=h.raised(label+' public',lambda:m.verify(*values),expected=m.DocumentRefusal);need(label+' private error redacted',e.args==('I refuse my reported control document.',) and e.__context__ is None and e.__cause__ is None)
+    def root_arguments(values):return (*values[1:5],values[-1],m.epoch.MANIFEST_SHA256)
+    def root_guard(label,action,owner,fragment):
+        lines=h.sources['readers/reader_roots.py'].decode().splitlines();expected=[i+1 for i,line in enumerate(lines) if fragment in line];need('unique root guard source '+label,len(expected)==1)
+        error=h.raised(label,action,expected=r._Invalid);trace=error.__traceback__;attributed=[]
+        while trace is not None:
+            if trace.tb_frame.f_globals is r.__dict__ and trace.tb_frame.f_code.co_name==owner:attributed.append(trace.tb_lineno)
+            trace=trace.tb_next
+        need('exact private root guard '+label,attributed==expected)
+    def flags(label,obj,kind,count_key,true_fields):
+        need(label+' exact child type',type(obj) is kind);boolean_fields=[field for field in dataclasses.fields(kind) if field.type is bool]
+        need(label+' nonvacuous count',len(boolean_fields)==h.bool_counts[count_key] and len(boolean_fields)>0)
+        need(label+' exact true/false authority',all(getattr(obj,field.name) is (field.name in true_fields) for field in boolean_fields))
+    for route in ('forced','held-writer'):
+        c=case(route);values=args(c);result=m.verify(*values);need('composed positive '+route,type(result) is m.Result and result.reported_effective_uid==1001 and result.controller_pid==100 and result.root.declared_bundle_files==96)
+        flags('document',result,m.Result,'document',('reported_control_document_relations_match','reported_publication_projection_bound','reported_protocol_projection_bound','reported_run_uid_bound'))
+        flags('roots',result.root,r.Result,'roots',('supplied_inventory_relations_match','root_schema_relations_match'))
+        flags('capture',result.capture,m.capture.Result,'capture',('reported_capture_relations_match','reported_exit_relations_match'))
+        flags('publication',result.publication,m.publication.Result,'publication',('reported_publication_relations_match',))
+        for label,child in result.capture.protocols:flags('protocol '+label,child,m.capture.protocols.Result,'protocol',('reported_protocol_bytes_match',))
+        need('three frozen typed children',type(result.root) is r.Result and type(result.capture) is m.capture.Result and type(result.publication) is m.publication.Result and not hasattr(result,'__dict__'))
+        # I observe the exact tuple identity at all child calls, without substituting results.
+        seen=[]
+        def spy(original,position):
+            def call(*a,**kw):seen.append(a[position]);return original(*a,**kw)
+            return call
+        with patch.object(r,'verify',side_effect=spy(r.verify,4)),patch.object(m.capture,'verify',side_effect=spy(m.capture.verify,5)),patch.object(m.publication,'verify',side_effect=spy(m.publication.verify,4)):
+            m.verify(*values)
+        need('same unadapted index identity',len(seen)==3 and all(v is values[-1] for v in seen))
+        altered=copy.deepcopy(c);altered['control']['prepared_context']={'nested':{'a':None,'b':False},'float':0.0,'count':1};need('prepared dictionary order independent',m.verify(*args(altered)).reported_control_document_relations_match)
+        for bad in (True,1.0):
+            altered=copy.deepcopy(c);altered['control']['prepared_context']['count']=bad;private('prepared exact numeric type '+repr(bad),args(altered),'prepared_context')
+        altered=copy.deepcopy(c);altered['control']['prepared_context']['float']=-0.0;private('prepared signed zero',args(altered),'prepared_context')
+        for key in m.SCHEMAS[route]:
+            altered=copy.deepcopy(c);del altered['control']['data'][key];private('missing data '+key,args(altered),'data_keys')
+        for key in c['control']:
+            altered=copy.deepcopy(c);del altered['control'][key];private('missing top '+key,args(altered),'control_keys')
+        for section in ('control','data','contract'):
+            altered=copy.deepcopy(c);target=altered['control'] if section=='control' else altered['control'][section];target['unknown']=None;private('unknown '+section,args(altered),{'control':'control_keys','data':'data_keys','contract':'contract_keys'}[section])
+        for key in ('descriptive_raw_report_valid',*m.EXTRAS[route],*r.FALSE):
+            altered=copy.deepcopy(c);altered['control'][key]=True;private('inflated control '+key,args(altered),'control_claim')
+        for key in ('binding_sha256','implementation_approved','native_execution_approved'):
+            altered=copy.deepcopy(c);altered['control']['contract'][key]=True;private('contract '+key,args(altered),'contract_values')
+        malformed=[tuple(reversed(values[-1])),values[-1]*2,tuple(list(values[-1])+[('.owned-capture-hidden',0,'0'*64)]),tuple(sorted(values[-1]+(('documents/prepared.json/child',0,'0'*64),))),tuple(sorted(values[-1]+(('Documents/unseen',0,'0'*64),))),tuple(sorted(values[-1]+(('/'.join(['x']*25),0,'0'*64),)))]
+        for index in malformed:
+            modified=list(values);modified[-1]=index
+            with patch.object(r,'verify',side_effect=AssertionError('I must refuse before child verify.')) as spy:
+                h.raised('bad common index refuses',lambda:m.verify(*modified),expected=m.DocumentRefusal);need('bad common index zero root calls',spy.call_count==0)
+        for number,reason in ((5,'policy_epoch'),(3,'manifest_epoch')):
+            altered=list(values);altered[number]=b'{}\n';private('trusted epoch byte mutation '+str(number),altered,reason)
+        # I mutate independently checked root descriptors and retain precise private attribution there.
+        for key in ('repo_tree_execution','source_identity'):
+            altered=copy.deepcopy(c);del altered['docs'][1][key];values_bad=args(altered);root_guard('required current run '+key,lambda:r._verify(*root_arguments(values_bad)),'_verify',"_keys(run,{'kind'");h.raised('parent refuses missing current key',lambda:m.verify(*values_bad),expected=m.DocumentRefusal)
+        for key in residual:
+            altered=copy.deepcopy(residual);del altered[key];root_guard('missing residual key '+key,lambda:r._execution_residual(altered),'_execution_residual',"_keys(value,('kind','admitted_digests_only'")
+        for index,row in enumerate(residual['sources']):
+            for key in row:
+                for bad in (None,True,False,0,1,'changed'):
+                    if type(bad) is type(row[key]) and bad==row[key]:continue
+                    altered=copy.deepcopy(residual);altered['sources'][index][key]=bad;fragment="_need(row['outside_verified_bundle']" if key in ('outside_verified_bundle','bootstrap_ast_scan_checked','executable_closure_qualified') else "_keys(row,keys);_need(tuple(row)==keys";root_guard('source residual field '+key+repr(bad),lambda:r._execution_residual(altered),'_execution_residual',fragment)
+        for key,value in residual['git_configuration_execution'].items():
+            altered=copy.deepcopy(residual);del altered['git_configuration_execution'][key];root_guard('Git residual key '+key,lambda:r._execution_residual(altered),'_execution_residual',"_keys(git,keys);_need(tuple(git)==keys")
+        for key,bad,fragment in (
+            ('kind','changed',"_need(value['kind']=='unqualified_repo_tree_execution_admission'"),
+            ('admitted_digests_only',False,"_need(value['kind']=='unqualified_repo_tree_execution_admission'"),
+            ('open_boundaries',[],"_need(value['open_boundaries']=="),
+            ('sources',[],"rows=value['sources'];_need(type(rows) is list")):
+            altered=copy.deepcopy(residual);altered[key]=bad;root_guard('residual value '+key,lambda:r._execution_residual(altered),'_execution_residual',fragment)
+        for key in residual['git_configuration_execution']:
+            if key in ('routes',):continue
+            altered=copy.deepcopy(residual);altered['git_configuration_execution'][key]='changed'
+            fragment="_false(git,false)" if key.startswith(('configuration_policy','configuration_child','transitive_execution','absence_of','fingerprints_establish','configuration_keys','configuration_values')) else "_keys(git,keys);_need(tuple(git)==keys"
+            root_guard('Git residual value '+key,lambda:r._execution_residual(altered),'_execution_residual',fragment)
+        for number,row in enumerate(residual['git_configuration_execution']['routes']):
+            for key in row:
+                altered=copy.deepcopy(residual);altered['git_configuration_execution']['routes'][number][key]=not row[key] if type(row[key]) is bool else 'changed';root_guard('Git route value '+key,lambda:r._execution_residual(altered),'_execution_residual',"_need(tuple(row)==('file','symbol','argv0','root_process_owned')")
+        for key in ('sources','routes'):
+            altered=copy.deepcopy(residual)
+            if key=='sources':altered[key].reverse();fragment="_keys(row,keys);_need(tuple(row)==keys"
+            else:altered['git_configuration_execution']['routes'].reverse();fragment="_need(tuple(row)==('file','symbol','argv0','root_process_owned')"
+            root_guard('ordered residual '+key,lambda:r._execution_residual(altered),'_execution_residual',fragment)
+        for bad in (None,True,-1,2**32):
+            altered=copy.deepcopy(c);altered['docs'][1]['source_identity']['effective_uid']=bad;values_bad=args(altered);root_guard('root UID exact bound '+repr(bad),lambda:r._verify(*root_arguments(values_bad)),'_source_identity',"_int(value['effective_uid'],0,2**32-1)")
+        altered=copy.deepcopy(c);altered['docs'][1]['source_identity']['effective_uid']=1002;values_bad=args(altered);root_guard('run source UID differs from original inputs',lambda:r._verify(*root_arguments(values_bad)),'_verify',"_need(all(row['original_file_identity'][4]")
+        for key in ('uid','effective_uid'):
+            altered=copy.deepcopy(c);altered['control']['data']['owner_manifest_readback'][key]=1002
+            changed_args=args(altered);publication_args=(route,changed_args[8],encode(altered['control']['data']['owner_manifest_storage']),encode(altered['control']['data']['owner_manifest_readback']),changed_args[-1],1001);error=h.raised('receipt UID attributed '+key,lambda:m.publication._verify(*publication_args),expected=m.publication._Invalid);need('specific receipt UID reason',error.reason=='receipt_'+key);h.raised('parent receipt UID refusal',lambda:m.verify(*changed_args),expected=m.DocumentRefusal)
+        modified=list(values);modified[-2]=tuple(reversed(modified[-2]));private('stream order',modified,'stream_order')
+        for bad in (b'bad',b'\xff',b'{"x":1,"x":2}',b'{"x":NaN}',b'['*33+b']'*33):h.raised('bounded control parser',lambda:m._json(bad),expected=Exception)
+        for primary in (KeyboardInterrupt('my primary'),SystemExit(9)):
+            with patch.object(m,'_json',side_effect=primary):h.raised('document interrupt identity',lambda:m.verify(*values),identity=primary)
+    h.need('pure root retains unqualified residual',result.root.whole_main_approved is False and result.root.full_artifact_reference_closure_checked is False)

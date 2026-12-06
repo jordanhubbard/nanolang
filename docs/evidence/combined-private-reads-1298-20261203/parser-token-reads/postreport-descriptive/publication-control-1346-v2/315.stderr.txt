@@ -1,0 +1,53 @@
+Traceback (most recent call last):
+  File "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v2/check.py", line 111, in <module>
+    try:report=main()
+               ~~~~^^
+  File "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v2/check.py", line 102, in main
+    census,independent_schema=source_checks(config);io_model=module('control_publication_fake_io',sources['model_io.py.txt']);owner_model=module('control_publication_owner_models',sources['owner-byte-models.py.txt']);source_model=module('control_publication_source_models',sources['source_models.py.txt']);doc_model=module('control_publication_document_models',sources['document_models.py.txt']);builder=module('control_publication_epoch_builder',sources['epoch_builder.py.txt'])
+                              ~~~~~~~~~~~~~^^^^^^^^
+  File "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v2/check.py", line 65, in source_checks
+    schema_helper=module('independent_control_schema_models',sources['schema_models.py.txt']);h=types.SimpleNamespace(need=need,sources=sources,document=document,roots=roots);independent_schema=schema_helper.derive(h)
+                                                                                                                                                                                                  ~~~~~~~~~~~~~~~~~~~~^^^
+  File "<independent_control_schema_models>", line 32, in derive
+  File "<independent_control_schema_models>", line 9, in ast_sha
+  File "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2/lib/python3.15/json/__init__.py", line 241, in dumps
+    **kw).encode(obj)
+          ~~~~~~^^^^^
+  File "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2/lib/python3.15/json/encoder.py", line 202, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+  File "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2/lib/python3.15/json/encoder.py", line 263, in iterencode
+    return _iterencode(o, 0)
+  File "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2/lib/python3.15/json/encoder.py", line 182, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+                    f'is not JSON serializable')
+TypeError: Object of type bytes is not JSON serializable
+when serializing list item 1
+when serializing list item 0
+when serializing list item 1
+when serializing list item 0
+when serializing list item 1
+when serializing list item 2
+when serializing list item 1
+when serializing list item 0
+when serializing list item 1
+when serializing list item 1
+when serializing list item 1
+when serializing list item 0
+when serializing list item 1
+when serializing list item 1
+when serializing list item 1
+when serializing list item 1
+when serializing list item 0
+when serializing list item 1
+when serializing list item 3
+when serializing list item 1
+when serializing list item 2
+when serializing list item 1
+when serializing list item 13
+when serializing list item 1
+when serializing list item 0
+when serializing list item 1
+when serializing list item 21
+when serializing list item 1
+when serializing list item 2
+when serializing list item 1

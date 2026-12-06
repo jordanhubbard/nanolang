@@ -1,0 +1,86 @@
+"""I author one preserved source epoch; I execute no candidate source."""
+from pathlib import Path
+import ast,hashlib,json
+B=Path.cwd()/'docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive';E=B/'publication-control-1346';OLD=B/'publication-1346/successor'
+K='controlpub1346-design-v2'
+inv=json.loads((B/(K+'-invocation.json')).read_bytes());review=json.loads((B/(K+'-review.json')).read_bytes())['structured_output']
+assert inv['exit_code']==0 and inv['timed_out'] is False and inv['sources_unchanged'] is True and review['verdict']=='approve'
+assert all(f['severity'].lower() in ('low','info','advisory') for f in review['findings'])
+for name,digest in inv['source_after_sha256'].items():assert hashlib.sha256(Path(name).read_bytes()).hexdigest()==digest
+assert hashlib.sha256((B/(K+'-review.json')).read_bytes()).hexdigest()==inv['review_sha256'] and hashlib.sha256((B/(K+'-prompt.txt')).read_bytes()).hexdigest()==inv['prompt_sha256']
+P=E/'successor';P.mkdir(exist_ok=True);manifest=json.loads((B/'publication-1346/candidate-manifest.json').read_bytes());deltas={}
+for name,row in manifest['files'].items():
+    raw=(OLD/name).read_bytes();assert len(raw)==row['bytes'] and hashlib.sha256(raw).hexdigest()==row['sha256'];(P/name).write_bytes(raw)
+def edit(name,steps,base=OLD):
+    old=(base/name).read_text();text=old
+    for before,after in steps:
+        assert text.count(before)==1,(name,before[:100],text.count(before));text=text.replace(before,after,1)
+    ast.parse(text,filename=name);(P/name).write_text(text);deltas[name]=dict(before_sha256=hashlib.sha256(old.encode()).hexdigest(),after_sha256=hashlib.sha256(text.encode()).hexdigest(),replacements=[dict(before=a,after=z) for a,z in steps])
+aux='''def _diagnostic(error):
+    """I retain ordinary repr bytes and refuse a diagnostic replacing a primary."""
+    try:return repr(error)
+    except BaseException:return 'I cannot retain my exception representation.'
+
+
+def _attach_secondary(primary,name,error):
+    """I drop only an auxiliary diagnostic if its primary rejects attachment."""
+    try:
+        text=_diagnostic(error)
+        if name=='publication_readback_close_error':primary.publication_readback_close_error=text
+        elif name=='controller_temporary_cleanup_error':primary.controller_temporary_cleanup_error=text
+        elif name=='controller_post_publication_stat_error':primary.controller_post_publication_stat_error=text
+        else:return False
+        return True
+    except BaseException:return False
+
+
+'''
+public=(OLD/'publication.py').read_text();tree=ast.parse(public);node=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='readback');old_read=ast.get_source_segment(public,node);new_read=old_read.replace('    try:\n        before=os.fstat(descriptor)','    pending=None\n    try:\n        before=os.fstat(descriptor)',1).replace('    finally:\n        primary=sys.exc_info()[1]','    except BaseException as error:\n        pending=error\n        raise\n    finally:',1).replace('if primary is None:raise\n            primary.publication_readback_close_error=repr(error)',"if pending is None:raise\n            _attach_secondary(pending,'publication_readback_close_error',error)",1)
+edit('publication.py',[("def publish(value,path,storage,*,limit=None):",aux+"def publish(value,path,storage,*,limit=None):"),(old_read,new_read),("storage['error']=repr(error)","storage['error']=_diagnostic(error)"),("storage['temporary_cleanup_error']=repr(error)","storage['temporary_cleanup_error']=_diagnostic(error)"),("primary.controller_temporary_cleanup_error=repr(error)","_attach_secondary(primary,'controller_temporary_cleanup_error',error)"),("storage['post_publication_stat_error']=repr(error)","storage['post_publication_stat_error']=_diagnostic(error)"),("primary.controller_post_publication_stat_error=repr(error)","_attach_secondary(primary,'controller_post_publication_stat_error',error)"),("pending.publication_readback_close_error=repr(error)","_attach_secondary(pending,'publication_readback_close_error',error)")])
+uid_helper='''def _source_uid_value():
+    value=os.geteuid();require(type(value) is int and 0<=value<=2**32-1,'an invalid fixed-run source UID')
+    return value
+
+
+'''
+uid_methods='''    def _require_uid(self):
+        require(type(self._source_uid) is int and 0<=self._source_uid<=2**32-1,'an uninitialized fixed-run source UID')
+        require(_source_uid_value()==self._source_uid,'a changed fixed-run source UID')
+
+    def _source_identity(self):
+        self._guard();require(self._uid_constructing is False,'an unfinished fixed-run UID constructor')
+        return dict(kind='reported_fixed_run_effective_uid_v1',effective_uid=self._source_uid,
+            boundary_policy='checked_at_fixed_run_boundaries',host_authenticated=False)
+
+'''
+run=(OLD/'observer_run.py').read_text();guard=ast.get_source_segment(run,next(n for n in ast.walk(ast.parse(run)) if isinstance(n,ast.FunctionDef) and n.name=='_guard'));new_guard=guard+"\n        if self._uid_constructing is not True:self._require_uid()"
+control_last="        for name in extra-{'control','contract'}:require(value[name] is False,'an inflated negative control claim')\n        return value"
+uid_control="""        for name in extra-{'control','contract'}:require(value[name] is False,'an inflated negative control claim')
+        if label in ('forced','held-writer'):
+            data=value['data'];receipt=data.get('owner_manifest_readback')
+            require(type(data) is dict and type(receipt) is dict and type(receipt.get('uid')) is int and
+                type(receipt.get('effective_uid')) is int and receipt['uid']==receipt['effective_uid']==self._source_uid,
+                'a control publication UID differing from its fixed run')
+        return value"""
+edit('observer_run.py',[("class FixedRun:",uid_helper+"class FixedRun:"),("        self._trace=[];self._documents={};self._resources={};self._product_authorizations=0\n        self._guard()","        self._trace=[];self._documents={};self._resources={};self._product_authorizations=0\n        self._uid_constructing=True;self._source_uid=None\n        try:\n            self._guard();self._source_uid=_source_uid_value()\n        finally:self._uid_constructing=False"),(guard,new_guard),("    def _stage(self,name,action):",uid_methods+"    def _stage(self,name,action):"),("        self._guard();require(self._active is None,'nested fixed-run boundaries')","        self._guard();require(self._uid_constructing is False,'an unfinished fixed-run UID constructor');require(self._active is None,'nested fixed-run boundaries')"),("        self._guard();require(not self._consumed,'a second fixed run attempt')","        self._guard();require(self._uid_constructing is False,'an unfinished fixed-run UID constructor');require(not self._consumed,'a second fixed run attempt')"),(control_last,uid_control),("verified_bundle=self._inventory,git_custody=self._git_initial,native_controls_returned_normally=True,","verified_bundle=self._inventory,git_custody=self._git_initial,native_controls_returned_normally=True,\n                source_identity=self._source_identity(),")])
+entry_method='''    def _source_identity(self,value):
+        require(type(value) is dict and all(type(key) is str for key in value) and
+            tuple(value)==('kind','effective_uid','boundary_policy','host_authenticated'))
+        require(type(value['kind']) is str and value['kind']=='reported_fixed_run_effective_uid_v1' and
+            type(value['boundary_policy']) is str and value['boundary_policy']=='checked_at_fixed_run_boundaries' and
+            value['host_authenticated'] is False)
+        current=os.geteuid();require(type(current) is int and 0<=current<=2**32-1)
+        require(type(value['effective_uid']) is int and value['effective_uid']==current)
+
+'''
+edit('observer_entry.py',[("    def _execution_residuals(self,value):",entry_method+"    def _execution_residuals(self,value):"),("        self._execution_residuals(e['repo_tree_execution'])","        self._source_identity(e.get('source_identity'));self._execution_residuals(e['repo_tree_execution'])")])
+(E/'producer-deltas.json').write_text(json.dumps(dict(anchor='f3b6425eab797097fbc72b18fa7b1d0eeeb92105',base='publication-1346/successor',changed=deltas,source_only=True,native_execution=False),indent=2)+'\n')
+old=json.loads((B/'gitexec-successor-manifest.json').read_bytes());changes_original=[];changes_previous=[]
+for name,row in manifest['files'].items():
+    body=(P/name).read_bytes();pin=dict(bytes=len(body),sha256=hashlib.sha256(body).hexdigest())
+    if pin!=row:changes_previous.append(name)
+    if pin!=old['files'][name]:changes_original.append(name)
+assert set(changes_previous)=={'publication.py','observer_run.py','observer_entry.py'}
+assert set(changes_original)=={'publication.py','native_controller.py','observer_run.py','observer_entry.py'}
+(E/'source-shape.json').write_text(json.dumps(dict(package_files=96,code_roles=31,changed_previous=changes_previous,changed_original=changes_original,candidate_executed=False),indent=2)+'\n')
+print('I authored three changed producer modules; no candidate code executed.')

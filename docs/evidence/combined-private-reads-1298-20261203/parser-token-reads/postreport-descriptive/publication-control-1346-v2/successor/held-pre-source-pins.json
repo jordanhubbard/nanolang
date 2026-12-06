@@ -1,0 +1,28 @@
+{
+  "kind": "held_writer_preimplementation_source_pins",
+  "source_commit": "0bd876e73ad6a0b1c3a4e1ead247c53749c15985",
+  "files": [
+    {
+      "source": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/identity.py",
+      "snapshot": "identity.before-held.py.txt",
+      "git_blob": "1ee466fc09e74c5462b72d8d0ba3617fb89c2a4e",
+      "sha256": "f7f8772a2064556a1f00627c804b7ca8faa5648e8892e0ea84a2c4367ffeeec7",
+      "bytes": 16337
+    },
+    {
+      "source": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/native_controller.py",
+      "snapshot": "native-controller.before-held.py.txt",
+      "git_blob": "a0d149d4f9b4d59cfd6a0fddf3422fc9b67c3631",
+      "sha256": "b14f379290e4dc1ed3b649663a7fbef538f00236d0e11e04096c9b9a0d6f5038",
+      "bytes": 61924
+    },
+    {
+      "source": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/controller_io.py",
+      "snapshot": "controller-io.before-held.py.txt",
+      "git_blob": "76d834c5c8c1ac1dda92bbb8be791e2862912c13",
+      "sha256": "3c2a6f2ec0a36e587e2c3b9e10211ab14169acedd97bfc3f622ed5422f803c81",
+      "bytes": 16124
+    }
+  ],
+  "native_execution": false
+}

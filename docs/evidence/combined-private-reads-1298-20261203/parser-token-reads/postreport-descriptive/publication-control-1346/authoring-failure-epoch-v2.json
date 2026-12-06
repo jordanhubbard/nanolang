@@ -1,0 +1,7 @@
+{
+  "phase": "authoring metadata serialization",
+  "error": "TypeError: keys must be str, int, float, bool or None, not tuple",
+  "field": "execution_ast_pins",
+  "output_files_created": false,
+  "candidate_executed": false
+}

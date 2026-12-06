@@ -1,0 +1,132 @@
+"""I model selected source ASTs with fake peers, never a native run."""
+import ast,copy,hashlib,json,re,stat,sys,types
+from unittest.mock import patch
+from pathlib import PurePosixPath
+
+def run(h):
+    need,raised,selected=h.need,h.raised,h.selected;raw=h.sources['successor/publication.py'];io=h.io_model
+    def setup(route,source=raw,*,publish=True):
+        w=io.World(h.publication.OUTPUT+'/controls/'+route+'/manifest.json')
+        tree=ast.parse(source);names={n.name for n in tree.body if isinstance(n,ast.FunctionDef)}
+        p=selected('publication_model_'+str(len(h.models)),source,names,dict(copy=copy,re=re,json=json,hashlib=hashlib,stat=stat,sys=sys,os=w.os,Path=w.Path,tempfile=w.tempfile));h.models.append(p)
+        value=dict(kind='my synthetic publication',acceptance=False);storage={}
+        if publish:p.publish(value,w.Path(w.path),storage)
+        return w,p,value,storage
+    legacy=h.selected('previous_publication_model_functions',h.sources['previous-checker.py.txt'],{'producer_failure_models','reader_reason_models'},dict(need=need,raised=raised,patch=patch,copy=copy,encode=h.encode,json=json))
+    legacy.producer_failure_models(lambda route:setup(route,publish=False)[:3])
+    for route in ('forced','held-writer'):
+        w,p,value,storage=setup(route);retained,receipt=p.retained_readback(value,w.Path(w.path),storage);case=(route,value,retained,receipt)
+        def publication_args(case):
+            route,value,storage,receipt=case;payload=h.encode(value);relative='controls/'+route+'/manifest.json'
+            return route,payload,h.encode(storage),h.encode(receipt),((relative,len(payload),h.sha(payload)),),1001
+        legacy.reader_reason_models(case,h.publication,publication_args)
+    for route in ('forced','held-writer'):
+        for method in ('readback','retained_readback'):
+            for ambient in (False,True):
+                for primary_type in (None,ValueError,KeyboardInterrupt,SystemExit):
+                    for secondary_type in (OSError,KeyboardInterrupt,SystemExit):
+                        w,p,value,storage=setup(route);primary=None if primary_type is None else primary_type('my body');secondary=secondary_type('my close');w.fail['close']=secondary
+                        if primary is not None:w.fail['read']=primary
+                        def exercise():
+                            error=raised('body-close exact identity '+str((route,method,ambient,primary_type,secondary_type)),lambda:getattr(p,method)(value,w.Path(w.path),storage),identity=secondary if primary is None else primary)
+                            need('one close attempt',w.calls.count('close')==1)
+                            if primary is not None:need('ordinary attached diagnostic',error.publication_readback_close_error==repr(secondary))
+                        if ambient:
+                            try:raise RuntimeError('my unrelated handled exception')
+                            except RuntimeError:exercise()
+                        else:exercise()
+            w,p,value,storage=setup(route);result=getattr(p,method)(value,w.Path(w.path),storage)
+            if method=='readback':need('successful public five-key shape',set(result)=={'bytes','sha256','source_host_identity_checked','caller_bytes_checked','zip_readback_checked'})
+            else:need('successful retained pair',type(result) is tuple and len(result)==2 and type(result[0]) is dict and type(result[1]) is dict)
+            class BadRepr(OSError):
+                def __repr__(self):raise KeyboardInterrupt('my secondary repr')
+            class NoAttributes(ValueError):
+                def __setattr__(self,name,value):raise SystemExit('my rejected attribute')
+            for primary in (ValueError('ordinary primary'),NoAttributes('my primary')):
+                for secondary in (BadRepr('my close'),SystemExit('my close')):
+                    w,p,value,storage=setup(route);w.fail['read']=primary;w.fail['close']=secondary
+                    raised('hostile secondary preserves primary '+method,lambda:getattr(p,method)(value,w.Path(w.path),storage),identity=primary)
+            for failure in ('read','close','unlink','stat.4'):
+                w,p,value,storage=setup(route);error=BadRepr('my bad repr');w.fail[failure]=error
+                if failure in ('read','close'):raised('successful body does not swallow hostile close/body',lambda:getattr(p,method)(value,w.Path(w.path),storage),identity=error)
+                else:
+                    w,p,value,storage=setup(route);w.fail[failure]=error;raised('publish hostile diagnostic preserves identity',lambda:p.publish(value,w.Path(w.parent+'/second.json'),{}),identity=error)
+        for primary in (ValueError('my publish primary'),NoAttributes('my publish primary'),KeyboardInterrupt('my publish primary')):
+            for secondary in (BadRepr('my secondary'),SystemExit('my secondary')):
+                for kind in ('temporary','poststat'):
+                    w,p,value,storage=setup(route,publish=False)
+                    if kind=='temporary':w.fail.update(write=primary,unlink=secondary)
+                    else:w.fail.update({'stat.1':primary,'stat.2':secondary})
+                    raised('publish hostile secondary preserves primary '+kind,lambda:p.publish(value,w.Path(w.path),storage),identity=primary)
+                    need('publish error state remains failed',storage['error']==repr(primary) and storage['published'] is (kind=='poststat'))
+        # I retain the old public ambient-exception failure as a diagnostic witness.
+        w,p,value,storage=setup(route,h.sources['previous/publication.py']);secondary=OSError('my old close');w.fail['close']=secondary
+        try:raise RuntimeError('my ambient witness')
+        except RuntimeError as ambient:
+            result=p.readback(value,w.Path(w.path),storage);need('old public close failure swallowed',result['caller_bytes_checked'] is True and ambient.publication_readback_close_error==repr(secondary))
+    for prior in (False,True):
+        for value in (None,True,17,b'.owned-capture-x',[]):
+            w,p,payload,storage=setup('forced',h.sources['previous/publication.py'] if prior else raw);storage['temporary_path']=value;before=len(w.calls)
+            raised('retained non-string precondition parity',lambda:p.retained_readback(payload,w.Path(w.path),storage),expected=RuntimeError);need('non-string retained no IO',len(w.calls)==before)
+    # I compare the exact old regex predicate to the successor literal-prefix grammar.
+    for parent in ('/simple','/a.b/[c]+(d)','/unicode/é','/root with space','/'):
+        prefix=str(PurePosixPath(parent))+'/'
+        for suffix in ('','.owned-capture-x','.owned-capture-','x/.owned-capture-x','.owned-capture-'+('a'*128),'.owned-capture-'+('a'*129),'.owned-capture-x\n'):
+            for path in (prefix+suffix,prefix+'nested/'+suffix,prefix[:-1]+suffix,'/other/'+suffix):
+                before=re.fullmatch(re.escape(str(PurePosixPath(parent)))+r'/\.owned-capture-[A-Za-z0-9_-]{1,128}',path) is not None
+                after=path.startswith(prefix) and re.fullmatch(r'\.owned-capture-[A-Za-z0-9_-]{1,128}',path[len(prefix):]) is not None
+                need('retained path predicate equivalence',before==after)
+    uid_models(h)
+
+def uid_models(h):
+    raw=h.sources['successor/observer_run.py'];tree=ast.parse(raw);klass=next(n for n in tree.body if isinstance(n,ast.ClassDef) and n.name=='FixedRun')
+    names={'__init__','_guard','_require_uid','_source_identity','_stage','_control_result','_false_claims','_normalize','execute'}
+    methods=[n for n in klass.body if isinstance(n,ast.FunctionDef) and n.name in names];h.need('all selected fixed-run methods',len(methods)==len(names))
+    cls=ast.ClassDef(name='FixedRun',bases=[],keywords=[],body=methods,decorator_list=[]);ast.fix_missing_locations(cls)
+    top=[n for n in tree.body if isinstance(n,(ast.FunctionDef,ast.ClassDef)) and n.name in ('RunRefusal','require','_raw_shape','_equivalent_json','_source_uid_value','_nonfinite')]
+    world=types.SimpleNamespace(uid=1001,error=None,calls=[])
+    def geteuid():
+        world.calls.append('uid')
+        if world.error is not None:raise world.error
+        return world.uid
+    ns=dict(json=json,types=types,os=types.SimpleNamespace(geteuid=geteuid),MAX_DOCUMENT=64*1024**2)
+    exec(compile(ast.Module(body=top+[cls],type_ignores=[]),'<actual selected UID ASTs>','exec',dont_inherit=True,optimize=sys.flags.optimize),ns);C=ns['FixedRun'];R=ns['RunRefusal']
+    def fresh(*,construct=True):
+        core=types.ModuleType('my_fake_controller');core.product=types.SimpleNamespace(phase=types.SimpleNamespace(FALSE_CLAIMS=h.roots.FALSE,unique_object=dict))
+        calls=[];bundle=types.SimpleNamespace(require_active=lambda:calls.append('active'),call_owned_stage=lambda action:action())
+        bundle._modules=[dict(file='native_controller.py',executed=True,module=core),dict(file='observer_run.py',executed=True,module=types.SimpleNamespace(FixedRun=C))]
+        obj=C.__new__(C)
+        if construct:obj.__init__(bundle,core)
+        return obj,bundle,core,calls
+    world.uid=1001;obj,bundle,core,calls=fresh();projection=obj._source_identity();h.need('actual UID exact source projection',projection==dict(kind='reported_fixed_run_effective_uid_v1',effective_uid=1001,boundary_policy='checked_at_fixed_run_boundaries',host_authenticated=False))
+    h.raised('reinit preserves source UID',lambda:obj.__init__(bundle,core),expected=R);h.need('reinit unchanged UID',obj._source_uid==1001 and obj._uid_constructing is False)
+    actions=[];h.need('stable stage returns',obj._stage('my-stage',lambda:actions.append('stage') or 7)==7 and actions==['stage'])
+    world.uid=1002;before=list(obj._trace);error=h.raised('boundary changed UID',lambda:obj._stage('forbidden',lambda:actions.append('forbidden')),expected=R);h.need('UID cause before action',error.args==('I refuse a changed fixed-run source UID.',) and obj._trace==before and actions==['stage'])
+    world.uid=1001;h.need('restored transient remains outside boundary census',obj._source_identity()==projection)
+    for invalid in (None,True,-1,2**32,'1001'):
+        world.uid=invalid;partial,bundle,core,calls=fresh(construct=False);h.raised('invalid UID construction',lambda:partial.__init__(bundle,core),expected=R);h.need('failed ctor clears constructing',partial._uid_constructing is False and partial._source_uid is None)
+        world.uid=1001
+        for action in (lambda:partial._stage('forbidden',lambda:actions.append('forbidden')),lambda:partial.execute(archive=None,metadata=None,job=None),partial._source_identity):
+            e=h.raised('partial ctor later refuses',action,expected=R);h.need('exact uninitialized UID refusal',e.args==('I refuse an uninitialized fixed-run source UID.',) and partial._trace==[] and partial._consumed is False)
+    fault=OSError('my UID sampler');world.error=fault;partial,bundle,core,calls=fresh(construct=False);h.raised('UID sampler original identity',lambda:partial.__init__(bundle,core),identity=fault);world.error=None;h.need('sampler failure clears state',partial._source_uid is None and partial._uid_constructing is False)
+    for method in (partial._source_identity,lambda:partial._stage('forbidden',lambda:actions.append('forbidden')),lambda:partial.execute(archive=None,metadata=None,job=None)):
+        e=h.raised('failed sampler normal path refuses',method,expected=R);h.need('failed sampler precise refusal',e.args==('I refuse an uninitialized fixed-run source UID.',) and partial._trace==[] and partial._consumed is False)
+    world.uid=1001;obj,bundle,core,calls=fresh();obj._prepared={'a':1}
+    for route in ('forced','held-writer'):
+        value=dict(kind='native_forced_fixture_source_result' if route=='forced' else 'native_held_writer_source_result',contract={},data={'owner_manifest_readback':dict(uid=1001,effective_uid=1001)},prepared_context={'a':1},remaining_matrix_not_qualified=True,descriptive_raw_report_valid=False,**{k:False for k in h.roots.FALSE},**{k:False for k in h.document.EXTRAS[route]})
+        h.need('actual control UID accepted',obj._control_result(route,value)==value)
+        for key in ('uid','effective_uid'):
+            for bad in (None,True,-1,1002,2**32):
+                altered=copy.deepcopy(value);altered['data']['owner_manifest_readback'][key]=bad;e=h.raised('actual control UID refusal',lambda:obj._control_result(route,altered),expected=R);h.need('specific control UID cause',e.args==('I refuse a control publication UID differing from its fixed run.',))
+        for bad in ({},None,[],{'uid':1001}):
+            altered=copy.deepcopy(value);altered['data']['owner_manifest_readback']=bad;h.raised('malformed retained UID receipt refuses',lambda:obj._control_result(route,altered),expected=R)
+    entry=h.selected_method('source_identity_entry',h.sources['successor/observer_entry.py'],'_Entry','_source_identity',dict(os=types.SimpleNamespace(geteuid=geteuid),require=lambda ok:ns['require'](ok,'entry source UID')))
+    entry(None,projection)
+    for uid in (1002,True,-1,2**32):
+        world.uid=uid;h.raised('independent entry current UID refusal',lambda:entry(None,projection),expected=R)
+    world.uid=1001
+    for key in projection:
+        altered=copy.deepcopy(projection);del altered[key];h.raised('independent entry missing schema '+key,lambda:entry(None,altered),expected=R)
+    for key in ('kind','boundary_policy','host_authenticated','effective_uid'):
+        altered=copy.deepcopy(projection);altered[key]=True if key!='host_authenticated' else 0;h.raised('independent entry malformed schema '+key,lambda:entry(None,altered),expected=R)
+    altered=copy.deepcopy(projection);altered['unknown']=False;h.raised('independent entry unknown schema',lambda:entry(None,altered),expected=R)

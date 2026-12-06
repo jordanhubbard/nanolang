@@ -1,0 +1,854 @@
+{
+  "kind": "fixed_observer_run_body_source_result",
+  "classification": "fixed_run_completed_pending_independent_readback",
+  "product": "9d7ce352cabbc374fae0e3d7bfbe5f21908f66c3",
+  "controls": [
+    "live",
+    "wrong-parent",
+    "nonfatal",
+    "alarm",
+    "forced",
+    "held-writer"
+  ],
+  "product_authorizations": 1,
+  "stages": [
+    "manifest",
+    "layout",
+    "git-module",
+    "git-context",
+    "git-evidence",
+    "prepare",
+    "prepared",
+    "preparation-inputs",
+    "baseline-resources",
+    "prepared-document",
+    "bundle-retention",
+    "live-output",
+    "live-git",
+    "live-prepared",
+    "live-preparation-inputs",
+    "live-resources",
+    "live",
+    "live-document",
+    "wrong-parent-output",
+    "wrong-parent-git",
+    "wrong-parent-prepared",
+    "wrong-parent-preparation-inputs",
+    "wrong-parent-resources",
+    "wrong-parent",
+    "wrong-parent-document",
+    "nonfatal-output",
+    "nonfatal-git",
+    "nonfatal-prepared",
+    "nonfatal-preparation-inputs",
+    "nonfatal-resources",
+    "nonfatal",
+    "nonfatal-document",
+    "alarm-output",
+    "alarm-git",
+    "alarm-prepared",
+    "alarm-preparation-inputs",
+    "alarm-resources",
+    "alarm",
+    "alarm-document",
+    "forced-output",
+    "forced-git",
+    "forced-prepared",
+    "forced-preparation-inputs",
+    "forced-resources",
+    "forced",
+    "forced-document",
+    "held-writer-output",
+    "held-writer-git",
+    "held-writer-prepared",
+    "held-writer-preparation-inputs",
+    "held-writer-resources",
+    "held-writer",
+    "held-writer-document",
+    "product-output",
+    "product-git",
+    "product-prepared",
+    "product-preparation-inputs",
+    "product-resources",
+    "product",
+    "product-document",
+    "final-git",
+    "final-prepared",
+    "final-readback",
+    "envelope"
+  ],
+  "documents": {
+    "prepared": {
+      "path": "documents/prepared.json",
+      "bytes": 426,
+      "sha256": "c3c27ebc6c7e6b3e3cf8d7b851590fe3fa45f904f23397e2f3884bc1eb8c6066"
+    },
+    "live": {
+      "path": "documents/live.json",
+      "bytes": 894,
+      "sha256": "b99336c1903bbd2413001bf0968cf3fd04a5ee7e7acba7b4699213fd67eda6be"
+    },
+    "wrong-parent": {
+      "path": "documents/wrong-parent.json",
+      "bytes": 927,
+      "sha256": "0cc1a25bfbbb3b16c817a41a6c159477eba959036f179999dfba85e86fe37451"
+    },
+    "nonfatal": {
+      "path": "documents/nonfatal.json",
+      "bytes": 923,
+      "sha256": "ef1f7c1224c70fb04ebe929af773915a2b371efd12572049827ef2be7070e116"
+    },
+    "alarm": {
+      "path": "documents/alarm.json",
+      "bytes": 913,
+      "sha256": "56e4dc0f90a545f6e7c7f56b7bbf333f7cb3a55f5f7b9c76824edeba4f5dfa46"
+    },
+    "forced": {
+      "path": "documents/forced.json",
+      "bytes": 998,
+      "sha256": "f70f4f9bf6e8769f37f34528f9f0185dcc1a11aab8caf78821100227308261d0"
+    },
+    "held-writer": {
+      "path": "documents/held-writer.json",
+      "bytes": 996,
+      "sha256": "ff5923d96cc4789c89f67f3956c2e08817e00613352374b2d136bcc23a4817ac"
+    },
+    "product": {
+      "path": "documents/product.json",
+      "bytes": 535,
+      "sha256": "aaedcc986f6ea3eb8249b1a80f1f6b3bace0d7b8cdfe4a8f2650f076e3a2c2e4"
+    }
+  },
+  "resources": {
+    "live": {
+      "path": "resources/live/admission.json",
+      "sha256": "a781f2b16b813aeabfa03db2e691c15c2f36ebab7363589790e1160891174dac"
+    },
+    "wrong-parent": {
+      "path": "resources/wrong-parent/admission.json",
+      "sha256": "a781f2b16b813aeabfa03db2e691c15c2f36ebab7363589790e1160891174dac"
+    },
+    "nonfatal": {
+      "path": "resources/nonfatal/admission.json",
+      "sha256": "a781f2b16b813aeabfa03db2e691c15c2f36ebab7363589790e1160891174dac"
+    },
+    "alarm": {
+      "path": "resources/alarm/admission.json",
+      "sha256": "a781f2b16b813aeabfa03db2e691c15c2f36ebab7363589790e1160891174dac"
+    },
+    "forced": {
+      "path": "resources/forced/admission.json",
+      "sha256": "a781f2b16b813aeabfa03db2e691c15c2f36ebab7363589790e1160891174dac"
+    },
+    "held-writer": {
+      "path": "resources/held-writer/admission.json",
+      "sha256": "a781f2b16b813aeabfa03db2e691c15c2f36ebab7363589790e1160891174dac"
+    },
+    "product": {
+      "path": "resources/product/admission.json",
+      "sha256": "a781f2b16b813aeabfa03db2e691c15c2f36ebab7363589790e1160891174dac"
+    }
+  },
+  "preparation_inputs": {
+    "restore-intent": {
+      "path": "fixed-preparation/restore-intent.json",
+      "bytes": 223,
+      "sha256": "afb8a163c65374d3ac8f21a0dac4c27be4c6bf46103460bfff57872baf757088"
+    },
+    "original-resources": {
+      "path": "fixed-preparation/inputs/resource-admission.original.json",
+      "bytes": 384,
+      "sha256": "a781f2b16b813aeabfa03db2e691c15c2f36ebab7363589790e1160891174dac"
+    }
+  },
+  "verified_bundle": {
+    "kind": "declared_verified_source_bundle_only",
+    "external_manifest_sha256": "7ed26dddb408a60a3c98ddd3ceb35eec8fe6473ca2098715e025fe64c8f2132b",
+    "manifest_bytes": 12709,
+    "manifest_sha256": "7ed26dddb408a60a3c98ddd3ceb35eec8fe6473ca2098715e025fe64c8f2132b",
+    "files": [
+      {
+        "name": "alarm-control-contract-binding.json",
+        "role": "data",
+        "bytes": 618,
+        "sha256": "d6d13c50ff0fe823de862a3eb7b1802bf6d33e96d5be71125073c75c00e695bf",
+        "path": "files/alarm-control-contract-binding.json"
+      },
+      {
+        "name": "alarm-control-contract.md",
+        "role": "data",
+        "bytes": 9822,
+        "sha256": "8f0f0a2011dfbdcecc44fbbaa5488fe50ff23a5c34e023d106ebeb22b9857925",
+        "path": "files/alarm-control-contract.md"
+      },
+      {
+        "name": "check_control_integration.py",
+        "role": "data",
+        "bytes": 19086,
+        "sha256": "3848200ceade45857ca3adce35be98324486659c749f444235065601584f4334",
+        "path": "files/check_control_integration.py"
+      },
+      {
+        "name": "check_control_report_data.py",
+        "role": "data",
+        "bytes": 6749,
+        "sha256": "e22698543d7d91a682dc5e0c2a0dc79f8ffcec30378bd744988e269f9ddb5d13",
+        "path": "files/check_control_report_data.py"
+      },
+      {
+        "name": "check_held_data.py",
+        "role": "data",
+        "bytes": 13678,
+        "sha256": "e020a757ed3f104c1c816f8a11657e80900de76111bd7d43683b11f647be4f90",
+        "path": "files/check_held_data.py"
+      },
+      {
+        "name": "check_held_gates.py",
+        "role": "data",
+        "bytes": 10083,
+        "sha256": "44545dfd2f270977ae74adc36efdfd17fed08823d8718343ec2a923217708853",
+        "path": "files/check_held_gates.py"
+      },
+      {
+        "name": "check_native_alarm_control.py",
+        "role": "data",
+        "bytes": 22039,
+        "sha256": "9e86a318a93fb2446ccd6bf895fb4ef6ecb564272895d88e6dd97f41e2f25b9a",
+        "path": "files/check_native_alarm_control.py"
+      },
+      {
+        "name": "check_native_forced_control.py",
+        "role": "data",
+        "bytes": 32494,
+        "sha256": "218bc3abf590c43bfa921726e6882e7cf723298dd9f7eb5770139a6bda136f54",
+        "path": "files/check_native_forced_control.py"
+      },
+      {
+        "name": "check_native_identity_controls.py",
+        "role": "data",
+        "bytes": 22915,
+        "sha256": "0ead10052e636b2f0670ebe5ceb87dc4c4bff83c3738efa3222cb5339f378c8e",
+        "path": "files/check_native_identity_controls.py"
+      },
+      {
+        "name": "check_native_live_control.py",
+        "role": "data",
+        "bytes": 12002,
+        "sha256": "99ef61dd54764d5df54a7f0d56f60590a28c096ee03353c0be1ddca22d0908a7",
+        "path": "files/check_native_live_control.py"
+      },
+      {
+        "name": "control-integration-before-native.py.txt",
+        "role": "data",
+        "bytes": 74840,
+        "sha256": "664752bbf48b1a6c273cb3dad39415b939c1e989e9ca43ff3b280a39a167966d",
+        "path": "files/control-integration-before-native.py.txt"
+      },
+      {
+        "name": "control-integration-clarifications.md",
+        "role": "data",
+        "bytes": 2789,
+        "sha256": "1846495fee338a30ba275f3bd0d0ad44515039eee6c8fdf01db455ee74fdf86f",
+        "path": "files/control-integration-clarifications.md"
+      },
+      {
+        "name": "control-integration-plan.md",
+        "role": "data",
+        "bytes": 5229,
+        "sha256": "44e50bcc6737392dd6228ed9d53b560c2b1bbf77adc0f9dc4b57b2990a202d59",
+        "path": "files/control-integration-plan.md"
+      },
+      {
+        "name": "control-integration-review-fixes.md",
+        "role": "data",
+        "bytes": 2932,
+        "sha256": "4d6851c4dbe9a6f3f5775e1dac3c5ceb2cf7d1d0f4ef1585c8703a8e04eed9f6",
+        "path": "files/control-integration-review-fixes.md"
+      },
+      {
+        "name": "control-integration-source-delta.json",
+        "role": "data",
+        "bytes": 106203,
+        "sha256": "0a3d6aba923580d52cad6ec68b32a9f8bf39134a78fc589bc4bd5adf69efa710",
+        "path": "files/control-integration-source-delta.json"
+      },
+      {
+        "name": "control-integration-source-pins.json",
+        "role": "data",
+        "bytes": 5849,
+        "sha256": "9aef26c3bfb17fdd42a6fcfdde4b6c37b285f44fb034dc7f0741ef70133c737d",
+        "path": "files/control-integration-source-pins.json"
+      },
+      {
+        "name": "control_source_inverse.py",
+        "role": "data",
+        "bytes": 3158,
+        "sha256": "e1ac6c068ab4626e95c619e40be8eb123343af4f02b09ef58b88790c1074ee48",
+        "path": "files/control_source_inverse.py"
+      },
+      {
+        "name": "controller-io.before-held.py.txt",
+        "role": "data",
+        "bytes": 16124,
+        "sha256": "3c2a6f2ec0a36e587e2c3b9e10211ab14169acedd97bfc3f622ed5422f803c81",
+        "path": "files/controller-io.before-held.py.txt"
+      },
+      {
+        "name": "controller_io.py",
+        "role": "code",
+        "bytes": 17088,
+        "sha256": "54d9602bba1a8a78db1bb46c5023fbef9abdf5569688261a975da8c2f365deed",
+        "path": "files/controller_io.py"
+      },
+      {
+        "name": "controller_owner.py",
+        "role": "code",
+        "bytes": 21343,
+        "sha256": "36dc830ba376e00369032d647271c67f76532af7ff6e81efdcedcc23ee7f0545",
+        "path": "files/controller_owner.py"
+      },
+      {
+        "name": "current-postreport-alarm-control-design-fixed-1298-invocation.json",
+        "role": "data",
+        "bytes": 5652,
+        "sha256": "1b6281d51d4ef54b118815d18be817d1f8b3815f84630bc79257e40e6ad29a21",
+        "path": "files/current-postreport-alarm-control-design-fixed-1298-invocation.json"
+      },
+      {
+        "name": "current-postreport-alarm-control-design-fixed-1298-review.json",
+        "role": "data",
+        "bytes": 14740,
+        "sha256": "59ff39ac6371510402c5807c4fad98e42035dc24a276dec8239db5576ceccdb5",
+        "path": "files/current-postreport-alarm-control-design-fixed-1298-review.json"
+      },
+      {
+        "name": "current-postreport-exit-amendment-schema-fixed-1298-invocation.json",
+        "role": "data",
+        "bytes": 5139,
+        "sha256": "017d63d909644327134ed571de9e8a1c8f901cfee62b622fe05b93bb7011b8b5",
+        "path": "files/current-postreport-exit-amendment-schema-fixed-1298-invocation.json"
+      },
+      {
+        "name": "current-postreport-exit-amendment-schema-fixed-1298-review.json",
+        "role": "data",
+        "bytes": 14165,
+        "sha256": "933ffefc712f5ead9628eae6d6e66d52ecab32d12640661686474ffb6e233d66",
+        "path": "files/current-postreport-exit-amendment-schema-fixed-1298-review.json"
+      },
+      {
+        "name": "current-postreport-forced-sampler-design-close-fixed-1298-invocation.json",
+        "role": "data",
+        "bytes": 8425,
+        "sha256": "0c43f6cd2d29a9c9413d21e6e701547bbe77fd7c9fc8792ec492d6ac6f9b7955",
+        "path": "files/current-postreport-forced-sampler-design-close-fixed-1298-invocation.json"
+      },
+      {
+        "name": "current-postreport-forced-sampler-design-close-fixed-1298-review.json",
+        "role": "data",
+        "bytes": 8814,
+        "sha256": "12ab2c066ee0e53549a5d2559a336c19506190e740a0847058079712f6afe4a2",
+        "path": "files/current-postreport-forced-sampler-design-close-fixed-1298-review.json"
+      },
+      {
+        "name": "current-postreport-forced-sampler-design-fixed-1298-invocation.json",
+        "role": "data",
+        "bytes": 7530,
+        "sha256": "399491d25774a25cc89014d710726bfbe71f3e38766dbbd2d2c75487567b390c",
+        "path": "files/current-postreport-forced-sampler-design-fixed-1298-invocation.json"
+      },
+      {
+        "name": "current-postreport-forced-sampler-design-fixed-1298-review.json",
+        "role": "data",
+        "bytes": 12347,
+        "sha256": "dc54bf28a0505cb08f4441126cdfd77705407f693f3f484b1238e4722945a39c",
+        "path": "files/current-postreport-forced-sampler-design-fixed-1298-review.json"
+      },
+      {
+        "name": "current-postreport-held-writer-design-fixed-1298-invocation.json",
+        "role": "data",
+        "bytes": 6690,
+        "sha256": "b6cd7d53a847879d3fda9c606bb8932b839cd420c1ef922ed22c5422c7c08c68",
+        "path": "files/current-postreport-held-writer-design-fixed-1298-invocation.json"
+      },
+      {
+        "name": "current-postreport-held-writer-design-fixed-1298-review.json",
+        "role": "data",
+        "bytes": 16491,
+        "sha256": "8fb0bc5f7da8afb4a1d61f8c088d7cd1580e5807b352af1000699a6af39b1f63",
+        "path": "files/current-postreport-held-writer-design-fixed-1298-review.json"
+      },
+      {
+        "name": "current-postreport-held-writer-tick-design-1298-invocation.json",
+        "role": "data",
+        "bytes": 3341,
+        "sha256": "6657a2da0d9a075d05bfa6ae99c334f5cea64b5704dce35cf83f51d82bee4b53",
+        "path": "files/current-postreport-held-writer-tick-design-1298-invocation.json"
+      },
+      {
+        "name": "current-postreport-held-writer-tick-design-1298-review.json",
+        "role": "data",
+        "bytes": 9220,
+        "sha256": "129778ae643d08b95b3b77d15099b6aada77cd81bc1ae54b3955a7b206158f6d",
+        "path": "files/current-postreport-held-writer-tick-design-1298-review.json"
+      },
+      {
+        "name": "current-postreport-sample-identity-final-design-1298-review.json",
+        "role": "data",
+        "bytes": 11111,
+        "sha256": "2334ff0d7cb677afa286d6eae395cf12265e87af48d0ba1c4aa97d93d6af5a5e",
+        "path": "files/current-postreport-sample-identity-final-design-1298-review.json"
+      },
+      {
+        "name": "current-postreport-sample-status-design-schema-fixed-1298-invocation.json",
+        "role": "data",
+        "bytes": 4781,
+        "sha256": "7db4a6cc9403a5f90f79872f72926d9b37b567f84859f526c6d135ace383b79b",
+        "path": "files/current-postreport-sample-status-design-schema-fixed-1298-invocation.json"
+      },
+      {
+        "name": "current-postreport-sample-status-design-schema-fixed-1298-review.json",
+        "role": "data",
+        "bytes": 7605,
+        "sha256": "9d09f98296800f54949982d78f310c672e121ecf1bfbc11320730d173f516a67",
+        "path": "files/current-postreport-sample-status-design-schema-fixed-1298-review.json"
+      },
+      {
+        "name": "death-sampler.before-forced.py.txt",
+        "role": "data",
+        "bytes": 8797,
+        "sha256": "84aee8ae91e8621d3782053f38399697ce9d009e942efd9df0606bb71fa04806",
+        "path": "files/death-sampler.before-forced.py.txt"
+      },
+      {
+        "name": "death_sampler.py",
+        "role": "code",
+        "bytes": 7557,
+        "sha256": "103b021816606470e85f5e342ecd49749fd40cbb80d6e930dd599f3b844fb8df",
+        "path": "files/death_sampler.py"
+      },
+      {
+        "name": "design-with-exit-origin.md",
+        "role": "data",
+        "bytes": 18261,
+        "sha256": "29218208806de7bdaf988ac27e35bb40d26804ba0bb3136d59c2695e62a70bdf",
+        "path": "files/design-with-exit-origin.md"
+      },
+      {
+        "name": "design-with-exit-origin.proposed.md",
+        "role": "data",
+        "bytes": 18261,
+        "sha256": "29218208806de7bdaf988ac27e35bb40d26804ba0bb3136d59c2695e62a70bdf",
+        "path": "files/design-with-exit-origin.proposed.md"
+      },
+      {
+        "name": "design.md",
+        "role": "data",
+        "bytes": 17852,
+        "sha256": "5861bcc6b14f8f4e6b3bc46781032e2481492e78638c17006f4b7e10c7a5bc99",
+        "path": "files/design.md"
+      },
+      {
+        "name": "detached_identity.py",
+        "role": "code",
+        "bytes": 5710,
+        "sha256": "099eb37c40bdbb0e7e7ad9394ffc7c331627497db342774b52e3873d6db43692",
+        "path": "files/detached_identity.py"
+      },
+      {
+        "name": "exit-origin-amendment.md",
+        "role": "data",
+        "bytes": 12176,
+        "sha256": "731943efd8ca9e1e9d6420d65a216b8117605bbf757977ac5f46b566e451ad22",
+        "path": "files/exit-origin-amendment.md"
+      },
+      {
+        "name": "exit-origin-design-binding.json",
+        "role": "data",
+        "bytes": 4118,
+        "sha256": "3402b297686d40a94d11088eb2d2dabad8d3a58d95494f2af7d0dd17fcab9600",
+        "path": "files/exit-origin-design-binding.json"
+      },
+      {
+        "name": "exit-origin-design-binding.proposed.json",
+        "role": "data",
+        "bytes": 3588,
+        "sha256": "7958b8ec061d9670a393cedea8ff0b9ee46828bee490490a4f83cc403a8dcd59",
+        "path": "files/exit-origin-design-binding.proposed.json"
+      },
+      {
+        "name": "exit-origin-design-projection.json",
+        "role": "data",
+        "bytes": 2186,
+        "sha256": "95b00d071aa364c32cbb57a0e0fe1283bc51c99ecd4cc91701e6f44549171d02",
+        "path": "files/exit-origin-design-projection.json"
+      },
+      {
+        "name": "exit_notice.py",
+        "role": "code",
+        "bytes": 6994,
+        "sha256": "09eaabd3e6dfa90e523eee6ceb7c4f276b21dbb9eac1803a1f3dafd5e48c42ef",
+        "path": "files/exit_notice.py"
+      },
+      {
+        "name": "exit_window.py",
+        "role": "code",
+        "bytes": 10183,
+        "sha256": "2b311bb6ad6570fb73d55a565a5c9916b1c9b0bb4c3129d36c1966a99a50a653",
+        "path": "files/exit_window.py"
+      },
+      {
+        "name": "fixture-checks.before-alarm.py.txt",
+        "role": "data",
+        "bytes": 10001,
+        "sha256": "e990946a163af307d5ba5ae7ea9605465e3e1b0b43a345fe1dac15cfa5994c46",
+        "path": "files/fixture-checks.before-alarm.py.txt"
+      },
+      {
+        "name": "fixture_checks.py",
+        "role": "code",
+        "bytes": 12980,
+        "sha256": "3edaef38212906a7e793d943c8efccd9ba3691bf06c4ecb616a227b49729f2e8",
+        "path": "files/fixture_checks.py"
+      },
+      {
+        "name": "fixture_protocol.py",
+        "role": "code",
+        "bytes": 14818,
+        "sha256": "7f40699eea091c6a5c56aa07523e073248e92ea16df4872803b96680177a8e72",
+        "path": "files/fixture_protocol.py"
+      },
+      {
+        "name": "forced-sampler-contract-binding.json",
+        "role": "data",
+        "bytes": 1035,
+        "sha256": "e48476233e8b5b79125e6c10f5c05ab511b273a279474c7bd4b4e5d53f55ae35",
+        "path": "files/forced-sampler-contract-binding.json"
+      },
+      {
+        "name": "forced-sampler-contract.before-close-fix.md",
+        "role": "data",
+        "bytes": 13907,
+        "sha256": "a13c8a05e4305100aafbd11f1b57f85237f0d4340a48c12845a1239a5048c045",
+        "path": "files/forced-sampler-contract.before-close-fix.md"
+      },
+      {
+        "name": "forced-sampler-contract.md",
+        "role": "data",
+        "bytes": 15304,
+        "sha256": "130657e853c6e08d458859b5d836039e37ac9789adb006e9756e5ebdb47122fb",
+        "path": "files/forced-sampler-contract.md"
+      },
+      {
+        "name": "forced_sampler.py",
+        "role": "code",
+        "bytes": 15409,
+        "sha256": "1f2c63b44d6b8577a0dd3905865a29c7bd5836079ab628b86fc22b5a0874f325",
+        "path": "files/forced_sampler.py"
+      },
+      {
+        "name": "guard_commands.py",
+        "role": "code",
+        "bytes": 961,
+        "sha256": "6294953aee322351df65f599f8291dcb8b46f9eefd6e420ed790c3ae9dcffa98",
+        "path": "files/guard_commands.py"
+      },
+      {
+        "name": "held-pre-source-pins.json",
+        "role": "data",
+        "bytes": 1254,
+        "sha256": "494f0f7904efa23abe288710a7de929394092cc3c162d7101baa22a681d70321",
+        "path": "files/held-pre-source-pins.json"
+      },
+      {
+        "name": "held-writer-clarifications.md",
+        "role": "data",
+        "bytes": 2046,
+        "sha256": "75923292c78b61cb37fb7fb6030c1b7e53d255a8389913db7235352ad7e71797",
+        "path": "files/held-writer-clarifications.md"
+      },
+      {
+        "name": "held-writer-contract-binding.json",
+        "role": "data",
+        "bytes": 1690,
+        "sha256": "35b81c9abe4de8b1b94e823389dee7e3e801f78c4f2b60ad0b66f392e0c12456",
+        "path": "files/held-writer-contract-binding.json"
+      },
+      {
+        "name": "held-writer-contract.md",
+        "role": "data",
+        "bytes": 16679,
+        "sha256": "4411a340da6842410f75d2f0c4d2aa7307ac216426181d967beadb27a591652d",
+        "path": "files/held-writer-contract.md"
+      },
+      {
+        "name": "held-writer-tick-clarification.md",
+        "role": "data",
+        "bytes": 2151,
+        "sha256": "aa7f9794035353a33dfabab648a54b0020b630bc29369ee14ba7c9c1c4c1f8b9",
+        "path": "files/held-writer-tick-clarification.md"
+      },
+      {
+        "name": "held_writer.py",
+        "role": "code",
+        "bytes": 23712,
+        "sha256": "bfa8427bf666dd9ff479f43a19c07cb026e195c95eb3278bcd0c6d49d43f3465",
+        "path": "files/held_writer.py"
+      },
+      {
+        "name": "identity.before-held.py.txt",
+        "role": "data",
+        "bytes": 16337,
+        "sha256": "f7f8772a2064556a1f00627c804b7ca8faa5648e8892e0ea84a2c4367ffeeec7",
+        "path": "files/identity.before-held.py.txt"
+      },
+      {
+        "name": "identity.py",
+        "role": "code",
+        "bytes": 16970,
+        "sha256": "a139d02c420256991abf439288e49e409fd065e04ffe186cae1a9f2ab361ab00",
+        "path": "files/identity.py"
+      },
+      {
+        "name": "macho_image.py",
+        "role": "code",
+        "bytes": 5087,
+        "sha256": "418d12b839289efe9a23250a13322ccd006d5c493527df00b196ef77732b8e5f",
+        "path": "files/macho_image.py"
+      },
+      {
+        "name": "main_git_context.py",
+        "role": "code",
+        "bytes": 17732,
+        "sha256": "c9a9478bf0be5918ac67a30c6564ea21830a5c1ce12690b46c66ed90b23beb51",
+        "path": "files/main_git_context.py"
+      },
+      {
+        "name": "native-controller.before-held.py.txt",
+        "role": "data",
+        "bytes": 61924,
+        "sha256": "b14f379290e4dc1ed3b649663a7fbef538f00236d0e11e04096c9b9a0d6f5038",
+        "path": "files/native-controller.before-held.py.txt"
+      },
+      {
+        "name": "native_admission.py",
+        "role": "code",
+        "bytes": 6274,
+        "sha256": "41960459cc2ecee75a190983e57219197ca36d0bfedbe160db57196bb94e4327",
+        "path": "files/native_admission.py"
+      },
+      {
+        "name": "native_controller.py",
+        "role": "code",
+        "bytes": 84229,
+        "sha256": "636fef72a1a3ec6afd1ea5c753dc34e5f0654823ea54e6050deef858f1d22551",
+        "path": "files/native_controller.py"
+      },
+      {
+        "name": "observer-file.before-alarm.py.txt",
+        "role": "data",
+        "bytes": 4199,
+        "sha256": "4893d7b692af5e957856cc9bd772cc394dda8056ecd1c0460033d3818951c659",
+        "path": "files/observer-file.before-alarm.py.txt"
+      },
+      {
+        "name": "observer-file.before-forced.py.txt",
+        "role": "data",
+        "bytes": 5630,
+        "sha256": "b4ce636bf7d93785b3f9a3d1fcdabb3760da8e453172572cce10a4bb18f31e38",
+        "path": "files/observer-file.before-forced.py.txt"
+      },
+      {
+        "name": "observer_bootstrap.py",
+        "role": "data",
+        "bytes": 20507,
+        "sha256": "f6446f6e029f19e64c66cd70661fed2ce2d776e96f3b6c80868eba38360fac45",
+        "path": "files/observer_bootstrap.py"
+      },
+      {
+        "name": "observer_entry.py",
+        "role": "data",
+        "bytes": 19568,
+        "sha256": "8043ead104cce8209910d402d4c3a20954e94d77a91531c86fcd64f6d715ee64",
+        "path": "files/observer_entry.py"
+      },
+      {
+        "name": "observer_file.py",
+        "role": "code",
+        "bytes": 6931,
+        "sha256": "9052688264ab1c52d4a2d73d52cbde0f38e8d3ecbf74ede257037aa3aa4ea00e",
+        "path": "files/observer_file.py"
+      },
+      {
+        "name": "observer_run.py",
+        "role": "code",
+        "bytes": 23192,
+        "sha256": "f2477689b0f9847b2fd6ccd7545bf519584c8c877a3b88fb89810d8b0ba5147b",
+        "path": "files/observer_run.py"
+      },
+      {
+        "name": "owned_fixture.c",
+        "role": "data",
+        "bytes": 10200,
+        "sha256": "99793b1f63bec59f0e9ac16acbb36eb8b0a6f056073d11b229fe30ac51ec9667",
+        "path": "files/owned_fixture.c"
+      },
+      {
+        "name": "owned_held_writer.c",
+        "role": "data",
+        "bytes": 4261,
+        "sha256": "f6bac6a68225e3e6ee161628ddfbb7cfaedcce9d470c6e7e5ea265d4eb8aabd1",
+        "path": "files/owned_held_writer.c"
+      },
+      {
+        "name": "phase_window.py",
+        "role": "code",
+        "bytes": 15568,
+        "sha256": "b6f05f895c6699608533fdd1f1c570fb371100268415ce06f77dd18af31a5f9f",
+        "path": "files/phase_window.py"
+      },
+      {
+        "name": "process_pump.py",
+        "role": "code",
+        "bytes": 33006,
+        "sha256": "0816e3f60fefbcef4785a9457912f0fd38f91f74d40fbe636077bd73e0316752",
+        "path": "files/process_pump.py"
+      },
+      {
+        "name": "product-controller.before-alarm-launch.py.txt",
+        "role": "data",
+        "bytes": 24449,
+        "sha256": "368567d8b18d850aa5991c5141f6d56ee1e36736d3859116e346e2f362fe9e18",
+        "path": "files/product-controller.before-alarm-launch.py.txt"
+      },
+      {
+        "name": "product_controller.py",
+        "role": "code",
+        "bytes": 24866,
+        "sha256": "8be5a9fe209c2a68f4d6099a13fe26708d1c23a4886f554fc0d1f7574dd4a104",
+        "path": "files/product_controller.py"
+      },
+      {
+        "name": "provider_binding.py",
+        "role": "code",
+        "bytes": 5950,
+        "sha256": "3b7cf67bef4b8d1b7f785bb0cabf8bda54ab8f5d6e1567fd13e861cc7c05a07a",
+        "path": "files/provider_binding.py"
+      },
+      {
+        "name": "publication.py",
+        "role": "code",
+        "bytes": 5348,
+        "sha256": "a592b5296104a19e07f5f6c0634568ea514ae0bf80476d1948728cc84a01af71",
+        "path": "files/publication.py"
+      },
+      {
+        "name": "query_identity.c",
+        "role": "data",
+        "bytes": 5301,
+        "sha256": "f5a90a5eb1023d682a85a2bf33220935e61f57a515339eaf0926877e59eb2e53",
+        "path": "files/query_identity.c"
+      },
+      {
+        "name": "sample-identity-amendment.md",
+        "role": "data",
+        "bytes": 10275,
+        "sha256": "9df2f628d94837d00d8e1d7f5ff133667283d930fb141fbe766eb7b9b4072622",
+        "path": "files/sample-identity-amendment.md"
+      },
+      {
+        "name": "sample-identity-design-binding.json",
+        "role": "data",
+        "bytes": 1952,
+        "sha256": "83f0c12fcb439c52ffd64053092f89bee82c048d9b5a2dacc856132ef45db6e3",
+        "path": "files/sample-identity-design-binding.json"
+      },
+      {
+        "name": "sample-status-clarifications.md",
+        "role": "data",
+        "bytes": 545,
+        "sha256": "aebbd08708e5ec1e14175c0e05b4ed0d807f86c99a0be33fd17b430780e052b7",
+        "path": "files/sample-status-clarifications.md"
+      },
+      {
+        "name": "sample-status-contract-binding.json",
+        "role": "data",
+        "bytes": 734,
+        "sha256": "a755775701371b3e3ca45dae95e76062cf8a2696341a83a8f1b70c4cffe765f7",
+        "path": "files/sample-status-contract-binding.json"
+      },
+      {
+        "name": "sample-status-contract.md",
+        "role": "data",
+        "bytes": 9553,
+        "sha256": "545b20125e9a5614accaafda4f169911a886268f84c050627a51f139c0f4a1dc",
+        "path": "files/sample-status-contract.md"
+      },
+      {
+        "name": "sample_report.py",
+        "role": "code",
+        "bytes": 16793,
+        "sha256": "6484af99801a226f9584d2a91b178329b13fccfdce932ad8b5ba5afe918a9e85",
+        "path": "files/sample_report.py"
+      },
+      {
+        "name": "sample_status.py",
+        "role": "code",
+        "bytes": 9685,
+        "sha256": "31dbfa8c520e09c91659bc8a0dde54ca9e15f4e156ec9dbc7bcc661eef15e1c0",
+        "path": "files/sample_status.py"
+      },
+      {
+        "name": "sampler_custody.py",
+        "role": "code",
+        "bytes": 1809,
+        "sha256": "d3e0ae63f30881dfa0658001eb0d167c3bb5fc13f66bb45c1d14aa5e85969bf4",
+        "path": "files/sampler_custody.py"
+      },
+      {
+        "name": "verify-exit-origin-binding.py",
+        "role": "code",
+        "bytes": 7304,
+        "sha256": "de99f51576dc8a6441e340fd2693625f4c27f1e820731e1bca74fff2389cc671",
+        "path": "files/verify-exit-origin-binding.py"
+      }
+    ],
+    "complete_transitive_inventory_proved": false,
+    "retained_bootstrap_bytes_bound_to_executing_bootstrap": false
+  },
+  "git_custody": {
+    "kind": "last_checked_effective_git_configuration_custody_only",
+    "fingerprint_algorithm": "private-keyed-BLAKE2b-256",
+    "root_fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "home_fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "environment_fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "job_fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "host_fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "git_tool_fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "query_fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "origin_mapping_fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "option_rows": 0,
+    "origin_files": [],
+    "initial_double_query_checked": true,
+    "collector_trusted": true,
+    "configuration_keys_exported": false,
+    "configuration_values_exported": false,
+    "private_captures_exported": false,
+    "authenticated_host_attestation": false,
+    "git_transitive_tools_qualified": false,
+    "native_controls_qualified": false,
+    "whole_main_approved": false,
+    "release_accepted": false
+  },
+  "native_controls_returned_normally": true,
+  "whole_main_approved": false,
+  "independent_full_reader_checked": false,
+  "retained_bootstrap_bytes_bound_to_executing_bootstrap": false,
+  "descriptive_raw_report_valid": false,
+  "accepted_interior_postreport": false,
+  "accepted_cleanup_cost": false,
+  "accepted_cpu_attribution": false,
+  "accepted_speedup": false,
+  "original_gate_passed": false,
+  "adopted": false,
+  "release_accepted": false
+}

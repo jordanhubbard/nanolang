@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346/check.py", line 101, in <module>
+    try:report=main()
+               ~~~~^^
+  File "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346/check.py", line 92, in main
+    census,independent_schema=source_checks(config);io_model=module('control_publication_fake_io',sources['model_io.py.txt']);owner_model=module('control_publication_owner_models',sources['owner-byte-models.py.txt']);source_model=module('control_publication_source_models',sources['source_models.py.txt']);doc_model=module('control_publication_document_models',sources['document_models.py.txt']);builder=module('control_publication_epoch_builder',sources['epoch_builder.py.txt'])
+                              ~~~~~~~~~~~~~^^^^^^^^
+  File "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346/check.py", line 48, in source_checks
+    for step in reversed(row['replacements']):need('unique inverse '+name,text.count(step['after'])==1);text=text.replace(step['after'],step['before'],1)
+                                              ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346/check.py", line 8, in need
+    if not value:raise AssertionError(label)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: unique inverse publication.py

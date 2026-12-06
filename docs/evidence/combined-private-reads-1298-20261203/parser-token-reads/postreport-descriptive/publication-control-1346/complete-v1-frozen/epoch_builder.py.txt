@@ -1,0 +1,87 @@
+"""I reproduce one pinned static epoch through the unchanged old scanner API."""
+import ast,collections,hashlib,json,re
+from pathlib import Path
+SCANNER_SHA256='9c6aef4cbfb78981d1559d4e809d49769e2b7d0bbd58cf10a05f1bf8adb77074'
+BASELINE_POLICY_SHA256='652f528b5e885531a5086babe2838694648a08e4736b1e7c42a81cc526e170b4'
+EXTRA=('hashlib.sha256(archive).hexdigest','hashlib.sha256(verified_bytes(filename)).hexdigest','sys.modules.get','sys.path_importer_cache.items')
+class EpochRefusal(ValueError):pass
+def need(value):
+    if not value:raise EpochRefusal('I refuse my static source epoch.')
+def sha(raw):return hashlib.sha256(raw).hexdigest()
+def encode(value):return (json.dumps(value,sort_keys=True,indent=2,ensure_ascii=True,allow_nan=False)+'\n').encode()
+def namespace(scanner_raw,baseline_raw):
+    need(type(scanner_raw) is bytes and sha(scanner_raw)==SCANNER_SHA256)
+    need(type(baseline_raw) is bytes and sha(baseline_raw)==BASELINE_POLICY_SHA256)
+    tree=ast.parse(scanner_raw);nodes=[n for n in tree.body if isinstance(n,(ast.Assign,ast.FunctionDef,ast.ClassDef)) and not (isinstance(n,ast.FunctionDef) and n.name=='main')]
+    ns=dict(ast=ast,hashlib=hashlib,json=json,re=re,Path=Path)
+    exec(compile(ast.Module(body=nodes,type_ignores=[]),'<pinned old scanner>','exec',dont_inherit=True,optimize=0),ns)
+    constants={n.targets[0].id:ns[n.targets[0].id] for n in nodes if isinstance(n,ast.Assign)}
+    baseline=json.loads(baseline_raw,object_pairs_hook=ns['unique']);current=baseline['primitive_exclusions']
+    need(type(current) is list and current==sorted(set(current)) and set(current)-set(constants['PRIMITIVE_EXCLUSIONS'])==set(EXTRA) and not set(constants['PRIMITIVE_EXCLUSIONS'])-set(current))
+    ns['PRIMITIVE_EXCLUSIONS']=current
+    return ns,constants,baseline
+
+def census(bodies,roles,ns):
+    rows=[]
+    for name in roles:
+        raw=bodies[name];text=raw.decode();counts=collections.Counter()
+        class Visitor(ast.NodeVisitor):
+            def __init__(self):self.scope=[]
+            def visit_FunctionDef(self,node):
+                self.scope.append(node.name);self.generic_visit(node);self.scope.pop()
+            visit_AsyncFunctionDef=visit_FunctionDef
+            def visit_ClassDef(self,node):
+                self.scope.append(node.name);self.generic_visit(node);self.scope.pop()
+            def visit_Call(self,node):
+                symbol='.'.join(self.scope) or '<module>';counts[symbol]+=1
+                rows.append(dict(file=name,symbol=symbol,occurrence=counts[symbol],ast_sha256=ns['ast_sha'](node),span=[node.lineno,node.col_offset,node.end_lineno,node.end_col_offset],expression=ast.get_source_segment(text,node.func)))
+                self.generic_visit(node)
+        Visitor().visit(ast.parse(raw))
+    return rows
+
+def build(scanner_raw,baseline_raw,before_bodies,bodies,policy_raw,pins_raw,census_raw):
+    ns,constants,baseline=namespace(scanner_raw,baseline_raw);pins=json.loads(pins_raw,object_pairs_hook=ns['unique']);policy=json.loads(policy_raw,object_pairs_hook=ns['unique']);expected_census=json.loads(census_raw,object_pairs_hook=ns['unique'])
+    need(type(before_bodies) is dict and type(bodies) is dict and set(bodies)==set(before_bodies)==set(baseline['files']) and len(bodies)==96)
+    need(pins['scanner_sha256']==SCANNER_SHA256 and pins['baseline_policy_sha256']==BASELINE_POLICY_SHA256 and pins['primitive_exclusions']==ns['PRIMITIVE_EXCLUSIONS']==policy['primitive_exclusions'])
+    need(pins['files']=={n:sha(v) for n,v in bodies.items()})
+    for name,ref in baseline['files'].items():need(type(before_bodies[name]) is bytes and len(before_bodies[name])==ref['bytes'] and sha(before_bodies[name])==ref['sha256'])
+    roles=sorted(n for n,row in baseline['files'].items() if row['role'] in ('code','trusted-data'))
+    excluded=[row for name in roles for row in ns['exclusions'](name,bodies[name])];sites=[row for name in roles for row in ns['sites'](name,bodies[name])]
+    need(ns['encode'](excluded)==ns['encode'](policy['excluded_sites']) and sha(ns['encode'](excluded))==pins['exclusion_sites_sha256'])
+    need(len(sites)==len(policy['sites']))
+    classification=[[row['file'],row['line'],row['column'],row['domain'],row['boundary']] for row in policy['sites']]
+    need(sha(ns['encode'](classification))==pins['classification_sha256'])
+    ns['EXCLUSION_SITES_SHA']=pins['exclusion_sites_sha256'];ns['CLASSIFICATION_SHA']=pins['classification_sha256']
+    # I assert every other scanner constant, not just the small named subset.
+    for name,value in constants.items():
+        if name not in ('EXCLUSION_SITES_SHA','CLASSIFICATION_SHA','PRIMITIVE_EXCLUSIONS'):need(ns[name]==value and type(ns[name]) is type(value))
+    manifest,report=ns['build'](policy,bodies)
+    need(report['files']==96 and report['code_roles']==31 and all(row['closed'] is False for row in report['boundaries']))
+    bootstrap=ast.parse(bodies['observer_bootstrap.py']);exec_tables=[ast.literal_eval(n.value) for n in bootstrap.body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='EXEC_NODES' for t in n.targets)]
+    need(len(exec_tables)==1 and len(exec_tables[0])==6 and pins['execution_ast_pins']==[dict(file=k[0],line=k[1],operation=k[2],sha256=v) for k,v in sorted(exec_tables[0].items())])
+    actual_execution={}
+    for filename in roles:
+        for node in ast.walk(ast.parse(bodies[filename])):
+            if isinstance(node,ast.Call) and isinstance(node.func,ast.Name) and node.func.id in ('exec','compile','eval','__import__'):
+                key=(filename,node.lineno,node.func.id);need(key in exec_tables[0] and key not in actual_execution and ns['ast_sha'](node)==exec_tables[0][key]);actual_execution[key]=ns['ast_sha'](node)
+    need(actual_execution==exec_tables[0])
+    before=census(before_bodies,roles,ns);after=census(bodies,roles,ns);pools=collections.defaultdict(list)
+    for row in before:pools[(row['file'],row['symbol'],row['ast_sha256'])].append(row)
+    delta=[];used=set()
+    for row in after:
+        pool=pools[(row['file'],row['symbol'],row['ast_sha256'])];prior=pool.pop(0) if pool else None
+        if prior:used.add((prior['file'],prior['symbol'],prior['occurrence']))
+        delta.append(dict(status='unchanged' if prior==row else 'relocated' if prior else 'added_or_changed',before=prior,after=row))
+    for row in before:
+        if (row['file'],row['symbol'],row['occurrence']) not in used:delta.append(dict(status='removed_or_changed',before=row,after=None))
+    pools=collections.defaultdict(list)
+    for row in baseline['sites']:pools[(row['file'],row['ast_sha256'])].append(row)
+    site_delta=[]
+    for row,classified in zip(sites,policy['sites']):
+        pool=pools[(row['file'],row['ast_sha256'])];prior=pool.pop(0) if pool else None
+        if prior is not None:need(all(classified[k]==prior[k] for k in ('domain','boundary','note')))
+        else:need(row['file']=='publication.py' and row['method'] in ('lexists','glob','open','fstat','read') and not row['targets'] and row['dispatch'] is None and classified['domain']=='external' and classified['boundary']=='output-artifacts-and-live-private-Git-configuration')
+        site_delta.append(dict(status='relocated' if prior else 'added_strict_publication_read',before=prior,after=classified))
+    need(not any(pools.values()));actual=dict(before=before,after=after,delta=delta,site_delta=site_delta)
+    need(encode(actual)==encode(expected_census))
+    return manifest,ns['encode'](report),encode(actual)

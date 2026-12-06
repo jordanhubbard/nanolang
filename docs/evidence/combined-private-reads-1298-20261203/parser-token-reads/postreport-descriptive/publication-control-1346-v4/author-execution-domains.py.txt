@@ -1,0 +1,16 @@
+"""I author static execution-domain metadata using the pinned old AST hash only."""
+from pathlib import Path
+import ast,hashlib,json
+H=Path(__file__).resolve().parent;B=H.parent;scanner=(B/'build_observer_inventory.py').read_bytes()
+assert hashlib.sha256(scanner).hexdigest()=='9c6aef4cbfb78981d1559d4e809d49769e2b7d0bbd58cf10a05f1bf8adb77074'
+t=ast.parse(scanner);nodes=[n for n in t.body if isinstance(n,ast.FunctionDef) and n.name in ('sha','ast_sha')];ns=dict(ast=ast,hashlib=hashlib,json=json);exec(compile(ast.Module(body=nodes,type_ignores=[]),'<old AST metadata functions>','exec',dont_inherit=True,optimize=0),ns)
+policy=json.loads((H/'policy.json').read_bytes());rows={'code_sites':[],'trusted_sites':[]}
+for name,role in sorted((n,r['role']) for n,r in policy['files'].items() if r['role'] in ('code','trusted-data')):
+    for node in ast.walk(ast.parse((H/'successor'/name).read_bytes())):
+        if isinstance(node,ast.Call) and isinstance(node.func,ast.Name) and node.func.id in ('exec','compile','eval','__import__'):
+            rows['code_sites' if role=='code' else 'trusted_sites'].append(dict(file=name,line=node.lineno,operation=node.func.id,sha256=ns['ast_sha'](node)))
+for key in rows:rows[key].sort(key=lambda r:(r['file'],r['line'],r['operation']))
+rows['trusted_sites_qualified']=False
+with (H/'execution-domain-pins.json').open('x') as out:json.dump(rows,out,sort_keys=True,indent=2);out.write('\n')
+(H/'execution-domain-authoring.json').write_text(json.dumps(dict(authoring_source_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),output_sha256=hashlib.sha256((H/'execution-domain-pins.json').read_bytes()).hexdigest(),code_sites=len(rows['code_sites']),trusted_sites=len(rows['trusted_sites']),candidate_executed=False,source_AST_metadata_only=True),indent=2)+'\n')
+print(json.dumps(dict(code_sites=len(rows['code_sites']),trusted_sites=len(rows['trusted_sites']),trusted_sites_qualified=False,candidate_executed=False)))

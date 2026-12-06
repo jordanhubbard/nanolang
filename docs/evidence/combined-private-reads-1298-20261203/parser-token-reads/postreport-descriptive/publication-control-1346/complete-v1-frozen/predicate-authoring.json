@@ -1,0 +1,8 @@
+{
+  "design_review_sha256": "e7125ddeb641b6442658964267ef9b55af4bce85b69e1dcc2aeabfbbb961850e",
+  "authoring_source_sha256": "74c05452b9538d90777da5fc953ddd169e2f59b027eb0945ac4c81d8dc0479fd",
+  "before": "    require(type(storage['temporary_path']) is str and re.fullmatch(re.escape(str(Path(path).parent))+r'/\\.owned-capture-[A-Za-z0-9_-]{1,128}',storage['temporary_path']) is not None)",
+  "after": "    require(type(storage['temporary_path']) is str)\n    prefix=str(Path(path).parent)+'/'\n    require(storage['temporary_path'].startswith(prefix) and re.fullmatch(r'\\.owned-capture-[A-Za-z0-9_-]{1,128}',storage['temporary_path'][len(prefix):]) is not None)",
+  "output_sha256": "fb3927ed90f398ed53febdd57f7bfe9c9b7bcb945863155b4c41278a2c3c2eb4",
+  "candidate_executed": false
+}

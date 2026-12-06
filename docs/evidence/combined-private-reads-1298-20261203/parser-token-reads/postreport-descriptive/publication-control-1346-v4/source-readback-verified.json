@@ -1,0 +1,62 @@
+{
+  "code_roles": 31,
+  "comparisons": [
+    {
+      "after": "publication-control-1346-v2",
+      "all_other_definitions_and_module_statements_unchanged": true,
+      "before": "publication-control-1346",
+      "changed_definitions": [
+        "source_checks"
+      ]
+    },
+    {
+      "after": "publication-control-1346-v3",
+      "all_other_definitions_and_module_statements_unchanged": true,
+      "before": "publication-control-1346-v2",
+      "changed_definitions": [
+        "source_checks"
+      ]
+    },
+    {
+      "after": "publication-control-1346-v4",
+      "all_other_definitions_and_module_statements_unchanged": true,
+      "before": "publication-control-1346-v3",
+      "changed_definitions": [
+        "epoch_models"
+      ]
+    }
+  ],
+  "complete": true,
+  "failed_epochs": {
+    "publication-control-1346": {
+      "cohort": "77c533c8c37e40ca57d1f717a777328b3ad34e82b8974f35e593b5c367f48f0e",
+      "complete": false,
+      "passed_prefix_controls": 441,
+      "stderr": "dca4e8e39ce94a3a2e65873f02e78a7581f1f402fbe9b724e9de814b768f4fa4",
+      "stdout": "cbf6c0140a5e0fae03edf9fe072fc76ec62b7a22d23964c58fc4ca26d3e13a04"
+    },
+    "publication-control-1346-v2": {
+      "cohort": "b93d835b2b007ae6c0350d88efcec42b90886a223371f905233b6285d62322d1",
+      "complete": false,
+      "passed_prefix_controls": 567,
+      "stderr": "9505efd2e76597d022767faa205591bb7329aeadd393a7e3fe65e70321e21f0f",
+      "stdout": "8410d2eadb238d772685df4609f672dce858493b610b5e3a352a4497f209dc99"
+    },
+    "publication-control-1346-v3": {
+      "cohort": "3ffa5f20557d34d1153942248446f27a3c63e5cf30e9904e2467e83f6316eb3c",
+      "complete": false,
+      "passed_prefix_controls": 4007,
+      "stderr": "52b4f55cbfbd6a811b92ad1a00e3aac85cc0326bce22f88bbd64ea2783c86b61",
+      "stdout": "668eefb288dd08671c348868baef837eb0188b83d3d8789cdbeeb71d05e8fd20"
+    }
+  },
+  "inverse_metadata_authoring_hashes_match": true,
+  "prior_seal_changed": [
+    "docs/ROADMAP.md"
+  ],
+  "prior_seal_inputs": 620,
+  "producer_files_unchanged_from_first_epoch": 96,
+  "protected_module_builder_sha256": "bb1485f6d941ee5357b8cb76c249e4bd6cbfca4545d6934048915c703c3325cc",
+  "reader_files_unchanged_from_first_epoch": 15,
+  "target_replayed": false
+}

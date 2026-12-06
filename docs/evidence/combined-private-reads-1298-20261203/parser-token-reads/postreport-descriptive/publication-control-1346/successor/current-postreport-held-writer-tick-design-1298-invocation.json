@@ -1,0 +1,38 @@
+{
+  "kind": "current-postreport-held-writer-tick-design-1298",
+  "started_at": "2026-12-04T20:52:28.757838+00:00",
+  "seconds": 39.00135052399128,
+  "pid": 298650,
+  "exit_code": 0,
+  "timed_out": false,
+  "tools": [
+    "Read",
+    "Glob",
+    "Grep"
+  ],
+  "restricted": true,
+  "mcp_servers": [],
+  "nested_agents_allowed": false,
+  "source_edits_allowed": false,
+  "user_authorization": "I approve this",
+  "prompt_sha256": "5fc57cdfe244e8ce5468c17341f1a0be0b8f7c70778a99613792972ecbfe4301",
+  "source_before_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/held-writer-tick-clarification.md": "aa7f9794035353a33dfabab648a54b0020b630bc29369ee14ba7c9c1c4c1f8b9",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/held-writer-contract.md": "4411a340da6842410f75d2f0c4d2aa7307ac216426181d967beadb27a591652d",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/held-writer-clarifications.md": "75923292c78b61cb37fb7fb6030c1b7e53d255a8389913db7235352ad7e71797",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/current-postreport-held-writer-design-fixed-1298-review.json": "8fb0bc5f7da8afb4a1d61f8c088d7cd1580e5807b352af1000699a6af39b1f63",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/process_pump.py": "0816e3f60fefbcef4785a9457912f0fd38f91f74d40fbe636077bd73e0316752",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/controller_owner.py": "36dc830ba376e00369032d647271c67f76532af7ff6e81efdcedcc23ee7f0545",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/exit_window.py": "2b311bb6ad6570fb73d55a565a5c9916b1c9b0bb4c3129d36c1966a99a50a653"
+  },
+  "source_after_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/held-writer-tick-clarification.md": "aa7f9794035353a33dfabab648a54b0020b630bc29369ee14ba7c9c1c4c1f8b9",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/held-writer-contract.md": "4411a340da6842410f75d2f0c4d2aa7307ac216426181d967beadb27a591652d",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/held-writer-clarifications.md": "75923292c78b61cb37fb7fb6030c1b7e53d255a8389913db7235352ad7e71797",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/current-postreport-held-writer-design-fixed-1298-review.json": "8fb0bc5f7da8afb4a1d61f8c088d7cd1580e5807b352af1000699a6af39b1f63",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/process_pump.py": "0816e3f60fefbcef4785a9457912f0fd38f91f74d40fbe636077bd73e0316752",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/controller_owner.py": "36dc830ba376e00369032d647271c67f76532af7ff6e81efdcedcc23ee7f0545",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/exit_window.py": "2b311bb6ad6570fb73d55a565a5c9916b1c9b0bb4c3129d36c1966a99a50a653"
+  },
+  "sources_unchanged": true
+}

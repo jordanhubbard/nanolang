@@ -1,0 +1,73 @@
+"""I derive source schemas before consulting reader constants; I run no control body."""
+import ast,hashlib,json
+
+def derive(h):
+    need=h.need;raw=h.sources['successor/native_controller.py'];text=raw.decode();tree=ast.parse(raw)
+    schema=json.loads(h.sources['control-field-schema.json']);phase=ast.parse(h.sources['successor/phase_window.py'])
+    need('whole schema controller source pin',schema['source_sha256']==hashlib.sha256(raw).hexdigest())
+    false_nodes=[n for n in phase.body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='FALSE_CLAIMS' for t in n.targets)]
+    need('one actual false-claims constant',len(false_nodes)==1);false=ast.literal_eval(false_nodes[0].value);need('independent false-claim metadata',list(false)==schema['false_claims'])
+    run_tree=ast.parse(h.sources['successor/observer_run.py']);control=next(n for n in ast.walk(run_tree) if isinstance(n,ast.FunctionDef) and n.name=='_control_result')
+    assignments={n.targets[0].id:n.value for n in control.body if isinstance(n,ast.Assign) and len(n.targets)==1 and isinstance(n.targets[0],ast.Name)}
+    kinds=ast.literal_eval(assignments['kinds']);common=assignments['common'];need('actual common is set',isinstance(common,ast.Set))
+    common_keys=[]
+    for element in common.elts:
+        if isinstance(element,ast.Starred):need('sole common false spread',ast.unparse(element.value)=='self._core.product.phase.FALSE_CLAIMS');common_keys.extend(false)
+        else:common_keys.append(ast.literal_eval(element))
+    extra_node=assignments['extra'];need('actual label keyed extras',isinstance(extra_node,ast.Subscript) and ast.unparse(extra_node.slice)=='label' and isinstance(extra_node.value,ast.Dict));extras={}
+    for key,value in zip(extra_node.value.keys,extra_node.value.values):
+        route=ast.literal_eval(key)
+        if isinstance(value,ast.Set):extras[route]=set(ast.literal_eval(value))
+        else:need('only empty set() extra',isinstance(value,ast.Call) and ast.unparse(value)=='set()');extras[route]=set()
+    derived={}
+    for route,record in schema['controls'].items():
+        function=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name==record['function']);need('function source fragment SHA '+route,hashlib.sha256(ast.get_source_segment(text,function).encode()).hexdigest()==record['function_sha256'])
+        need('canonical function AST pin '+route,h.ast_sha(function)==json.loads(h.sources['control-function-ast-pins.json'])[route])
+        need('single final source return '+route,isinstance(function.body[-1],ast.Return));ret=function.body[-1].value;need('literal source return dict '+route,isinstance(ret,ast.Call) and isinstance(ret.func,ast.Name) and ret.func.id=='dict' and not ret.args)
+        top=[];kind=None;negative=[];literal_values={}
+        for keyword in ret.keywords:
+            if keyword.arg is None:
+                spread=keyword.value;need('exact source false comprehension '+route,isinstance(spread,ast.DictComp) and ast.unparse(spread)=='{name: False for name in product.phase.FALSE_CLAIMS}');top.extend(false)
+            else:
+                top.append(keyword.arg)
+                if keyword.arg=='kind':kind=ast.literal_eval(keyword.value)
+                if isinstance(keyword.value,ast.Constant) and type(keyword.value.value) is bool:
+                    literal_values[keyword.arg]=keyword.value.value
+                    if keyword.value.value is False:negative.append(keyword.arg)
+        expected_negative=[key for key in record['top_keys'] if key in (extras[route]-{'contract'})|{'descriptive_raw_report_valid'}]
+        need('source exact negative polarity/order '+route,negative==expected_negative)
+        need('source exact remaining polarity '+route,literal_values.get('remaining_matrix_not_qualified') is True and set(literal_values)==set(expected_negative)|{'remaining_matrix_not_qualified'})
+        literal_values.update({name:False for name in false})
+        need('source top key metadata '+route,top==record['top_keys'] and len(set(top))==len(top))
+        need('source versus observer result keys '+route,set(top)==set(common_keys)|extras[route] and kind==kinds[route])
+        parents={child:node for node in ast.walk(function) for child in ast.iter_child_nodes(node)};sites=[]
+        def required(node):
+            parent=parents.get(node)
+            while parent is not None and parent is not function:
+                if isinstance(parent,(ast.For,ast.While,ast.ExceptHandler,ast.IfExp)):return False
+                if isinstance(parent,ast.If) and ast.unparse(parent.test)!='primary is None and pump._owner_closed and (pump._pending_signal is None)':
+                    # I compare structure, allowing the unparser's optional parentheses.
+                    expected=ast.parse('primary is None and pump._owner_closed and pump._pending_signal is None',mode='eval').body
+                    if ast.dump(parent.test,include_attributes=False)!=ast.dump(expected,include_attributes=False):return False
+                parent=parents.get(parent)
+            return True
+        for node in ast.walk(function):
+            if isinstance(node,ast.Call) and isinstance(node.func,ast.Attribute) and isinstance(node.func.value,ast.Name) and node.func.value.id=='data' and node.func.attr=='update':
+                need('named data updates only '+route,not node.args and all(k.arg is not None for k in node.keywords))
+                sites.extend(dict(line=node.lineno,key=k.arg,form='data update',success_required=required(node)) for k in node.keywords)
+            if isinstance(node,ast.Assign):
+                for target in (child for assigned in node.targets for child in ast.walk(assigned)):
+                    if isinstance(target,ast.Subscript) and isinstance(target.value,ast.Name) and target.value.id=='data':
+                        need('literal data store key '+route,isinstance(target.slice,ast.Constant) and type(target.slice.value) is str)
+                        sites.append(dict(line=node.lineno,key=target.slice.value,form='data store',success_required=required(node)))
+        sites.sort(key=lambda row:(row['line'],row['key']));need('all source sites success-required '+route,all(row['success_required'] is True for row in sites));need('exact site/line/form/required metadata '+route,sites==record['sites'])
+        if route=='forced':need('forced error gate before return',ast.unparse(function.body[-2])=='_raise_control_error(pump, primary, cleanup, ForcedSamplerUnresolved)')
+        else:need('held final primary raises before return',isinstance(function.body[-2],ast.If) and ast.unparse(function.body[-2].test)=='primary is not None' and isinstance(function.body[-2].body[-1],ast.Raise) and ast.unparse(function.body[-2].body[-1].exc)=='primary')
+        data=sorted({row['key'] for row in sites});need('source data key metadata '+route,data==record['data_keys'])
+        extra=set(top)-set(common_keys)-{'contract'}
+        need('independent metadata versus reader data '+route,set(record['data_keys'])==set(h.document.SCHEMAS[route]))
+        need('independent source versus reader kind/extras '+route,kind==h.document.KINDS[route] and extra==set(h.document.EXTRAS[route]))
+        need('independent source versus reader false flags',tuple(false)==h.roots.FALSE)
+        binding_tree=ast.parse(h.sources['successor/'+('forced_sampler.py' if route=='forced' else 'held_writer.py')]);binding_nodes=[n for n in binding_tree.body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='BINDING_SHA' for t in n.targets)];need('one literal contract binding '+route,len(binding_nodes)==1);binding=ast.literal_eval(binding_nodes[0].value);need('source contract binding versus reader '+route,binding==h.document.BINDINGS[route])
+        derived[route]=dict(kind=kind,binding_sha256=binding,literal_values=literal_values,top_keys=record['top_keys'],data_keys=record['data_keys'],extra_keys=tuple(sorted(extra)),false_claims=tuple(false))
+    return derived

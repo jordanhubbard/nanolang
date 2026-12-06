@@ -1,0 +1,12 @@
+{
+  "previous_epoch": "publication-control-1346-v3",
+  "previous_cohort_sha256": "3ffa5f20557d34d1153942248446f27a3c63e5cf30e9904e2467e83f6316eb3c",
+  "previous_stdout_sha256": "668eefb288dd08671c348868baef837eb0188b83d3d8789cdbeeb71d05e8fd20",
+  "previous_stderr_sha256": "52b4f55cbfbd6a811b92ad1a00e3aac85cc0326bce22f88bbd64ea2783c86b61",
+  "previous_checks": 4007,
+  "previous_complete": false,
+  "previous_timeout": false,
+  "previous_sources_unchanged": true,
+  "current_cohort_consumed": false,
+  "source_package_changed": false
+}

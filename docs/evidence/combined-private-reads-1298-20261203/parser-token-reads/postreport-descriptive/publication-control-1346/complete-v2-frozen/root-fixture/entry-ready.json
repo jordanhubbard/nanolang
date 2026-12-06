@@ -1,0 +1,108 @@
+{
+  "kind": "fixed_observer_entry_ready_for_outer_exit_readback",
+  "classification": "entry_ready_pending_trusted_outer_exit_and_independent_readback",
+  "product": "9d7ce352cabbc374fae0e3d7bfbe5f21908f66c3",
+  "body_authorizations": 1,
+  "controls": [
+    "live",
+    "wrong-parent",
+    "nonfatal",
+    "alarm",
+    "forced",
+    "held-writer"
+  ],
+  "run_envelope": {
+    "path": "run-envelope.json",
+    "bytes": 30789,
+    "sha256": "18d90e7db4860499644af9b6b683ea3a806589951158f99c337a785571e4987a"
+  },
+  "inputs": {
+    "provider.zip": {
+      "path": "entry-inputs/provider.zip",
+      "bytes": 73993603,
+      "sha256": "f2b8ca59e9a943d4f28d46808cb66af62fd2fce5ddd9ea76560ebcfd804cdca3",
+      "original_file_identity": [
+        32,
+        4610196,
+        33152,
+        1,
+        1000,
+        1000,
+        73993603,
+        1796445038034835869,
+        1796445038034835869
+      ],
+      "original_parent_identity": [
+        32,
+        4610195,
+        16832,
+        1000,
+        1000
+      ]
+    },
+    "provider-metadata.json": {
+      "path": "entry-inputs/provider-metadata.json",
+      "bytes": 873,
+      "sha256": "ba473339545f74962cd9330c7b947ed9086b49607165bca5f7ed7acba2d22840",
+      "original_file_identity": [
+        32,
+        4610198,
+        33152,
+        1,
+        1000,
+        1000,
+        873,
+        1796445038140975310,
+        1796445038140975310
+      ],
+      "original_parent_identity": [
+        32,
+        4610195,
+        16832,
+        1000,
+        1000
+      ]
+    },
+    "provider-job.json": {
+      "path": "entry-inputs/provider-job.json",
+      "bytes": 6820,
+      "sha256": "c2e7b66178e72ae753a086edb6c25ed4b23ae40009eb7321feab80803afa29a0",
+      "original_file_identity": [
+        32,
+        4610200,
+        33152,
+        1,
+        1000,
+        1000,
+        6820,
+        1796445038141101920,
+        1796445038141101920
+      ],
+      "original_parent_identity": [
+        32,
+        4610195,
+        16832,
+        1000,
+        1000
+      ]
+    }
+  },
+  "entry_sha256": "8043ead104cce8209910d402d4c3a20954e94d77a91531c86fcd64f6d715ee64",
+  "bootstrap_sha256": "f6446f6e029f19e64c66cd70661fed2ce2d776e96f3b6c80868eba38360fac45",
+  "manifest_sha256": "7ed26dddb408a60a3c98ddd3ceb35eec8fe6473ca2098715e025fe64c8f2132b",
+  "entry_bootstrap_snapshot_matches_verified_bundle": true,
+  "entry_file_snapshot_matches_verified_bundle": true,
+  "zip_claim": "same_file_identity_and_bytes_before_and_after_body",
+  "retained_bootstrap_bytes_bound_to_executing_bootstrap": false,
+  "complete_transitive_inventory_proved": false,
+  "whole_main_approved": false,
+  "independent_full_reader_checked": false,
+  "descriptive_raw_report_valid": false,
+  "accepted_interior_postreport": false,
+  "accepted_cleanup_cost": false,
+  "accepted_cpu_attribution": false,
+  "accepted_speedup": false,
+  "original_gate_passed": false,
+  "adopted": false,
+  "release_accepted": false
+}

@@ -1,0 +1,16 @@
+{
+  "package_files": 96,
+  "code_roles": 31,
+  "changed_previous": [
+    "observer_entry.py",
+    "observer_run.py",
+    "publication.py"
+  ],
+  "changed_original": [
+    "native_controller.py",
+    "observer_entry.py",
+    "observer_run.py",
+    "publication.py"
+  ],
+  "candidate_executed": false
+}

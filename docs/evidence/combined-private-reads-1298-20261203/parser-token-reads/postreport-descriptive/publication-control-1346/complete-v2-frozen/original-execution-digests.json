@@ -1,0 +1,9 @@
+{
+  "commit": "9d7ce352cabbc374fae0e3d7bfbe5f21908f66c3",
+  "sha256": {
+    "scripts/ci_select_capture_clang.py": "5715114a039807f595ce9fb8d0af57a8d19203ec12df07e81522cbeac6c86d41",
+    "scripts/ci_selfhosted_compound_audit.py": "889be5cbbe7fcbdfd05a40dac7076f6f88413f5c253c3f5e205d41972391259b",
+    "scripts/ci_current_emitter_cpu.py": "16d9ce82fb716a60c736e33a7c239ee947d010289db6b3bf702a0fbd0240768a"
+  },
+  "source": "I hash read-only Git blobs during authoring; no source is executed."
+}

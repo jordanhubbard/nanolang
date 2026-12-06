@@ -1,0 +1,22 @@
+{
+  "kind": "held_writer_design_binding_v1",
+  "files": {
+    "held-writer-contract.md": "4411a340da6842410f75d2f0c4d2aa7307ac216426181d967beadb27a591652d",
+    "held-writer-clarifications.md": "75923292c78b61cb37fb7fb6030c1b7e53d255a8389913db7235352ad7e71797",
+    "identity.before-held.py.txt": "f7f8772a2064556a1f00627c804b7ca8faa5648e8892e0ea84a2c4367ffeeec7",
+    "native-controller.before-held.py.txt": "b14f379290e4dc1ed3b649663a7fbef538f00236d0e11e04096c9b9a0d6f5038",
+    "controller-io.before-held.py.txt": "3c2a6f2ec0a36e587e2c3b9e10211ab14169acedd97bfc3f622ed5422f803c81",
+    "held-pre-source-pins.json": "494f0f7904efa23abe288710a7de929394092cc3c162d7101baa22a681d70321",
+    "held-writer-tick-clarification.md": "aa7f9794035353a33dfabab648a54b0020b630bc29369ee14ba7c9c1c4c1f8b9",
+    "current-postreport-held-writer-tick-design-1298-review.json": "129778ae643d08b95b3b77d15099b6aada77cd81bc1ae54b3955a7b206158f6d",
+    "current-postreport-held-writer-tick-design-1298-invocation.json": "6657a2da0d9a075d05bfa6ae99c334f5cea64b5704dce35cf83f51d82bee4b53"
+  },
+  "approved_review": "current-postreport-held-writer-design-fixed-1298-review.json",
+  "approved_review_sha256": "8fb0bc5f7da8afb4a1d61f8c088d7cd1580e5807b352af1000699a6af39b1f63",
+  "approved_invocation": "current-postreport-held-writer-design-fixed-1298-invocation.json",
+  "approved_invocation_sha256": "b6cd7d53a847879d3fda9c606bb8932b839cd420c1ef922ed22c5422c7c08c68",
+  "implementation_approved": false,
+  "native_execution_approved": false,
+  "tick_review": "current-postreport-held-writer-tick-design-1298-review.json",
+  "tick_invocation": "current-postreport-held-writer-tick-design-1298-invocation.json"
+}

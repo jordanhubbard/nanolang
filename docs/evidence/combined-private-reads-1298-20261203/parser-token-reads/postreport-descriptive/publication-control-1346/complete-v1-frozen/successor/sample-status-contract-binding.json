@@ -1,0 +1,12 @@
+{
+  "kind": "reviewed_sampler_status_contract",
+  "files": {
+    "sample-status-contract.md": "545b20125e9a5614accaafda4f169911a886268f84c050627a51f139c0f4a1dc",
+    "sample-status-clarifications.md": "aebbd08708e5ec1e14175c0e05b4ed0d807f86c99a0be33fd17b430780e052b7",
+    "current-postreport-sample-status-design-schema-fixed-1298-review.json": "9d09f98296800f54949982d78f310c672e121ecf1bfbc11320730d173f516a67",
+    "current-postreport-sample-status-design-schema-fixed-1298-invocation.json": "7db4a6cc9403a5f90f79872f72926d9b37b567f84859f526c6d135ace383b79b"
+  },
+  "clarifications": "The approving review explicitly requests these two advisory changes.",
+  "native_execution_approved": false,
+  "implementation_approved": false
+}

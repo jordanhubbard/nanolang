@@ -1,0 +1,28 @@
+{
+  "authoring_source_sha256": "3487c8d34c88e3c7c5174b3751c183c0bdf8bddb284810251f3107099784984e",
+  "candidate_executed": false,
+  "old_scanner_main_called": false,
+  "outputs": {
+    "call-census.json": {
+      "bytes": 9390151,
+      "sha256": "e82821a8e7be79041fec2042510f2cd94eb82802f492b03cd505d0507ba10e41"
+    },
+    "candidate-manifest.json": {
+      "bytes": 15562,
+      "sha256": "7cb3552e73fc57f3afc3f507db64122313461d0f52feafe5e8faec372df22d57"
+    },
+    "epoch-build-pins.json": {
+      "bytes": 15738,
+      "sha256": "6bb1b8f88a0a4fcb5da4e714420c204c018b04c8ac836d2210d40a51109e3413"
+    },
+    "policy.json": {
+      "bytes": 352718,
+      "sha256": "3be09d015e88eb125b39c99100130d15a2e6607ef2aa520fc780aecc38111f52"
+    },
+    "static-inventory.json": {
+      "bytes": 10935,
+      "sha256": "ee9866c0c4a5c27e5cb2929f7cdc2a19be97afa405a7c6c106a61fed90b948a2"
+    }
+  },
+  "scanner_sha256": "9c6aef4cbfb78981d1559d4e809d49769e2b7d0bbd58cf10a05f1bf8adb77074"
+}

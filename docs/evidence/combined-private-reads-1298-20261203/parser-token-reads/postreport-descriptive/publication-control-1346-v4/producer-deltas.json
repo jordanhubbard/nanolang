@@ -1,0 +1,102 @@
+{
+  "anchor": "f3b6425eab797097fbc72b18fa7b1d0eeeb92105",
+  "base": "publication-1346/successor",
+  "changed": {
+    "publication.py": {
+      "before_sha256": "2606fba19a14c5da256d9ce8ed289c77d8f803f447e15b5c1bd1116ddbc59a57",
+      "after_sha256": "fb3927ed90f398ed53febdd57f7bfe9c9b7bcb945863155b4c41278a2c3c2eb4",
+      "replacements": [
+        {
+          "before": "def publish(value,path,storage,*,limit=None):",
+          "after": "def _diagnostic(error):\n    \"\"\"I retain ordinary repr bytes and refuse a diagnostic replacing a primary.\"\"\"\n    try:return repr(error)\n    except BaseException:return 'I cannot retain my exception representation.'\n\n\ndef _attach_secondary(primary,name,error):\n    \"\"\"I drop only an auxiliary diagnostic if its primary rejects attachment.\"\"\"\n    try:\n        text=_diagnostic(error)\n        if name=='publication_readback_close_error':primary.publication_readback_close_error=text\n        elif name=='controller_temporary_cleanup_error':primary.controller_temporary_cleanup_error=text\n        elif name=='controller_post_publication_stat_error':primary.controller_post_publication_stat_error=text\n        else:return False\n        return True\n    except BaseException:return False\n\n\ndef publish(value,path,storage,*,limit=None):"
+        },
+        {
+          "before": "def readback(value,path,storage,*,limit=None):\n    \"\"\"I require actual caller outcome and clean publication, never a file alone.\n\n    Failed post-link cleanup may leave bytes different from a raised packet.\n    Those bytes are explicitly non-authoritative. A future ZIP reader must\n    independently bind the successful whole-main outcome and retained receipt.\n    I establish no directory-fsync or crash-durability guarantee.\n    \"\"\"\n    def require(condition,message):\n        if not condition:raise RuntimeError('I refuse '+message+'.')\n    require(type(storage) is dict and storage.get('published') is True and storage.get('error') is None and\n            storage.get('temporary_removed') is True and type(storage.get('nlink')) is int and storage['nlink']==1 and\n            storage.get('temporary_cleanup_error') is None and storage.get('post_publication_stat_error') is None,\n            'unclean publication readback')\n    payload=(json.dumps(value,indent=2)+'\\n').encode()\n    require(limit is None or (type(limit) is int and limit>0 and len(payload)<=limit),'invalid readback limit')\n    require(storage.get('path')==str(path) and type(storage.get('bytes')) is int and storage['bytes']==len(payload) and\n            storage.get('sha256')==hashlib.sha256(payload).hexdigest(),'caller/publication byte custody mismatch')\n    require(type(storage.get('temporary_path')) is str and not os.path.lexists(storage['temporary_path']),\n            'leftover publication temporary file')\n    require(not list(Path(path).parent.glob('.owned-capture-*')),'leftover capture publication temporaries')\n    descriptor=os.open(path,os.O_RDONLY|os.O_NONBLOCK|os.O_NOFOLLOW|os.O_CLOEXEC)\n    def identity(status):\n        return (status.st_dev,status.st_ino,status.st_mode,status.st_size,status.st_nlink,status.st_mtime_ns,status.st_ctime_ns)\n    try:\n        before=os.fstat(descriptor)\n        require(stat.S_ISREG(before.st_mode) and before.st_nlink==1 and before.st_size==len(payload) and\n                type(storage.get('device')) is int and type(storage.get('inode')) is int and\n                (before.st_dev,before.st_ino)==(storage['device'],storage['inode']),'changed published file identity')\n        chunks=[];left=len(payload)+1\n        while left:\n            chunk=os.read(descriptor,min(left,65536))\n            if not chunk:break\n            chunks.append(chunk);left-=len(chunk)\n        require(b''.join(chunks)==payload and identity(os.fstat(descriptor))==identity(before),\n                'published bytes differing from actual caller outcome')\n    finally:\n        primary=sys.exc_info()[1]\n        try:os.close(descriptor)\n        except BaseException as error:\n            if primary is None:raise\n            primary.publication_readback_close_error=repr(error)\n    return dict(bytes=len(payload),sha256=storage['sha256'],source_host_identity_checked=True,\n                caller_bytes_checked=True,zip_readback_checked=False)",
+          "after": "def readback(value,path,storage,*,limit=None):\n    \"\"\"I require actual caller outcome and clean publication, never a file alone.\n\n    Failed post-link cleanup may leave bytes different from a raised packet.\n    Those bytes are explicitly non-authoritative. A future ZIP reader must\n    independently bind the successful whole-main outcome and retained receipt.\n    I establish no directory-fsync or crash-durability guarantee.\n    \"\"\"\n    def require(condition,message):\n        if not condition:raise RuntimeError('I refuse '+message+'.')\n    require(type(storage) is dict and storage.get('published') is True and storage.get('error') is None and\n            storage.get('temporary_removed') is True and type(storage.get('nlink')) is int and storage['nlink']==1 and\n            storage.get('temporary_cleanup_error') is None and storage.get('post_publication_stat_error') is None,\n            'unclean publication readback')\n    payload=(json.dumps(value,indent=2)+'\\n').encode()\n    require(limit is None or (type(limit) is int and limit>0 and len(payload)<=limit),'invalid readback limit')\n    require(storage.get('path')==str(path) and type(storage.get('bytes')) is int and storage['bytes']==len(payload) and\n            storage.get('sha256')==hashlib.sha256(payload).hexdigest(),'caller/publication byte custody mismatch')\n    require(type(storage.get('temporary_path')) is str and not os.path.lexists(storage['temporary_path']),\n            'leftover publication temporary file')\n    require(not list(Path(path).parent.glob('.owned-capture-*')),'leftover capture publication temporaries')\n    descriptor=os.open(path,os.O_RDONLY|os.O_NONBLOCK|os.O_NOFOLLOW|os.O_CLOEXEC)\n    def identity(status):\n        return (status.st_dev,status.st_ino,status.st_mode,status.st_size,status.st_nlink,status.st_mtime_ns,status.st_ctime_ns)\n    pending=None\n    try:\n        before=os.fstat(descriptor)\n        require(stat.S_ISREG(before.st_mode) and before.st_nlink==1 and before.st_size==len(payload) and\n                type(storage.get('device')) is int and type(storage.get('inode')) is int and\n                (before.st_dev,before.st_ino)==(storage['device'],storage['inode']),'changed published file identity')\n        chunks=[];left=len(payload)+1\n        while left:\n            chunk=os.read(descriptor,min(left,65536))\n            if not chunk:break\n            chunks.append(chunk);left-=len(chunk)\n        require(b''.join(chunks)==payload and identity(os.fstat(descriptor))==identity(before),\n                'published bytes differing from actual caller outcome')\n    except BaseException as error:\n        pending=error\n        raise\n    finally:\n        try:os.close(descriptor)\n        except BaseException as error:\n            if pending is None:raise\n            _attach_secondary(pending,'publication_readback_close_error',error)\n    return dict(bytes=len(payload),sha256=storage['sha256'],source_host_identity_checked=True,\n                caller_bytes_checked=True,zip_readback_checked=False)"
+        },
+        {
+          "before": "storage['error']=repr(error)",
+          "after": "storage['error']=_diagnostic(error)"
+        },
+        {
+          "before": "storage['temporary_cleanup_error']=repr(error)",
+          "after": "storage['temporary_cleanup_error']=_diagnostic(error)"
+        },
+        {
+          "before": "primary.controller_temporary_cleanup_error=repr(error)",
+          "after": "_attach_secondary(primary,'controller_temporary_cleanup_error',error)"
+        },
+        {
+          "before": "storage['post_publication_stat_error']=repr(error)",
+          "after": "storage['post_publication_stat_error']=_diagnostic(error)"
+        },
+        {
+          "before": "primary.controller_post_publication_stat_error=repr(error)",
+          "after": "_attach_secondary(primary,'controller_post_publication_stat_error',error)"
+        },
+        {
+          "before": "pending.publication_readback_close_error=repr(error)",
+          "after": "_attach_secondary(pending,'publication_readback_close_error',error)"
+        },
+        {
+          "before": "    require(type(storage['temporary_path']) is str and re.fullmatch(re.escape(str(Path(path).parent))+r'/\\.owned-capture-[A-Za-z0-9_-]{1,128}',storage['temporary_path']) is not None)",
+          "after": "    require(type(storage['temporary_path']) is str)\n    prefix=str(Path(path).parent)+'/'\n    require(storage['temporary_path'].startswith(prefix) and re.fullmatch(r'\\.owned-capture-[A-Za-z0-9_-]{1,128}',storage['temporary_path'][len(prefix):]) is not None)"
+        }
+      ]
+    },
+    "observer_run.py": {
+      "before_sha256": "2fd2f90b16cb20e52fb95444b47af3d997800a5abc56a83def2c0215f2b7c15c",
+      "after_sha256": "3b6ef305a3d023203a3700a65749e7dde1b44cf9fb4e4c7d013d1628519a86ca",
+      "replacements": [
+        {
+          "before": "class FixedRun:",
+          "after": "def _source_uid_value():\n    value=os.geteuid();require(type(value) is int and 0<=value<=2**32-1,'an invalid fixed-run source UID')\n    return value\n\n\nclass FixedRun:"
+        },
+        {
+          "before": "        self._trace=[];self._documents={};self._resources={};self._product_authorizations=0\n        self._guard()",
+          "after": "        self._trace=[];self._documents={};self._resources={};self._product_authorizations=0\n        self._uid_constructing=True;self._source_uid=None\n        try:\n            self._guard();self._source_uid=_source_uid_value()\n        finally:self._uid_constructing=False"
+        },
+        {
+          "before": "def _guard(self):\n        self._bundle.require_active()\n        controllers=[r for r in self._bundle._modules if r['file']=='native_controller.py' and r['executed'] is True]\n        runs=[r for r in self._bundle._modules if r['file']=='observer_run.py' and r['executed'] is True]\n        require(type(self._core) is types.ModuleType and len(controllers)==1 and controllers[0]['module'] is self._core,\n            'a foreign or ambiguous fixed-run controller')\n        require(len(runs)==1 and runs[0]['module'].FixedRun is type(self),'a foreign or ambiguous fixed-run class')",
+          "after": "def _guard(self):\n        self._bundle.require_active()\n        controllers=[r for r in self._bundle._modules if r['file']=='native_controller.py' and r['executed'] is True]\n        runs=[r for r in self._bundle._modules if r['file']=='observer_run.py' and r['executed'] is True]\n        require(type(self._core) is types.ModuleType and len(controllers)==1 and controllers[0]['module'] is self._core,\n            'a foreign or ambiguous fixed-run controller')\n        require(len(runs)==1 and runs[0]['module'].FixedRun is type(self),'a foreign or ambiguous fixed-run class')\n        if self._uid_constructing is not True:self._require_uid()"
+        },
+        {
+          "before": "    def _stage(self,name,action):",
+          "after": "    def _require_uid(self):\n        require(type(self._source_uid) is int and 0<=self._source_uid<=2**32-1,'an uninitialized fixed-run source UID')\n        require(_source_uid_value()==self._source_uid,'a changed fixed-run source UID')\n\n    def _source_identity(self):\n        self._guard();require(self._uid_constructing is False,'an unfinished fixed-run UID constructor')\n        return dict(kind='reported_fixed_run_effective_uid_v1',effective_uid=self._source_uid,\n            boundary_policy='checked_at_fixed_run_boundaries',host_authenticated=False)\n\n    def _stage(self,name,action):"
+        },
+        {
+          "before": "        self._guard();require(self._active is None,'nested fixed-run boundaries')",
+          "after": "        self._guard();require(self._uid_constructing is False,'an unfinished fixed-run UID constructor');require(self._active is None,'nested fixed-run boundaries')"
+        },
+        {
+          "before": "        self._guard();require(not self._consumed,'a second fixed run attempt')",
+          "after": "        self._guard();require(self._uid_constructing is False,'an unfinished fixed-run UID constructor');require(not self._consumed,'a second fixed run attempt')"
+        },
+        {
+          "before": "        for name in extra-{'control','contract'}:require(value[name] is False,'an inflated negative control claim')\n        return value",
+          "after": "        for name in extra-{'control','contract'}:require(value[name] is False,'an inflated negative control claim')\n        if label in ('forced','held-writer'):\n            data=value['data'];receipt=data.get('owner_manifest_readback')\n            require(type(data) is dict and type(receipt) is dict and type(receipt.get('uid')) is int and\n                type(receipt.get('effective_uid')) is int and receipt['uid']==receipt['effective_uid']==self._source_uid,\n                'a control publication UID differing from its fixed run')\n        return value"
+        },
+        {
+          "before": "verified_bundle=self._inventory,git_custody=self._git_initial,native_controls_returned_normally=True,",
+          "after": "verified_bundle=self._inventory,git_custody=self._git_initial,native_controls_returned_normally=True,\n                source_identity=self._source_identity(),"
+        }
+      ]
+    },
+    "observer_entry.py": {
+      "before_sha256": "05f5195f719adf41163883dd296b96d9fa58f348ce00194a859364ec3c273eea",
+      "after_sha256": "fd1cf46ef038d70a780b31597f3801b1e2821836653f56fc42230de3dd82f897",
+      "replacements": [
+        {
+          "before": "    def _execution_residuals(self,value):",
+          "after": "    def _source_identity(self,value):\n        require(type(value) is dict and all(type(key) is str for key in value) and\n            tuple(value)==('kind','effective_uid','boundary_policy','host_authenticated'))\n        require(type(value['kind']) is str and value['kind']=='reported_fixed_run_effective_uid_v1' and\n            type(value['boundary_policy']) is str and value['boundary_policy']=='checked_at_fixed_run_boundaries' and\n            value['host_authenticated'] is False)\n        current=os.geteuid();require(type(current) is int and 0<=current<=2**32-1)\n        require(type(value['effective_uid']) is int and value['effective_uid']==current)\n\n    def _execution_residuals(self,value):"
+        },
+        {
+          "before": "        self._execution_residuals(e['repo_tree_execution'])",
+          "after": "        self._source_identity(e.get('source_identity'));self._execution_residuals(e['repo_tree_execution'])"
+        }
+      ]
+    }
+  },
+  "source_only": true,
+  "native_execution": false
+}

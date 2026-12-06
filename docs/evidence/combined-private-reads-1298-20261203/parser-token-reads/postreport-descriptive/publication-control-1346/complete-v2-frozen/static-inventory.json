@@ -1,0 +1,491 @@
+{
+  "ast_call_grammar": [
+    "ZipFile",
+    "_initial_snapshot",
+    "_load",
+    "absolute",
+    "absolute_snapshot",
+    "access",
+    "exists",
+    "expanduser",
+    "fdopen",
+    "file",
+    "fopen",
+    "fstat",
+    "fstatvfs",
+    "fwalk",
+    "glob",
+    "group",
+    "is_block_device",
+    "is_char_device",
+    "is_dir",
+    "is_fifo",
+    "is_file",
+    "is_mount",
+    "is_socket",
+    "is_symlink",
+    "iterdir",
+    "lexists",
+    "listdir",
+    "load",
+    "lstat",
+    "open",
+    "owner",
+    "peek",
+    "read",
+    "read1",
+    "read_bytes",
+    "read_descriptor",
+    "read_pipe",
+    "read_text",
+    "readinto",
+    "readinto1",
+    "readline",
+    "readlines",
+    "readlink",
+    "resolve",
+    "rglob",
+    "samefile",
+    "scandir",
+    "sibling",
+    "snapshot",
+    "spec_from_file_location",
+    "stat",
+    "statvfs",
+    "tool_snapshot",
+    "verified_bytes",
+    "walk",
+    "which"
+  ],
+  "boundaries": [
+    {
+      "closed": false,
+      "name": "externally-trusted-entry-bootstrap-python-stdlib"
+    },
+    {
+      "closed": false,
+      "name": "repo-root-selector-provider-guard-and-other-admitted-source"
+    },
+    {
+      "closed": false,
+      "name": "SDK-tools-dependencies-and-host-files"
+    },
+    {
+      "closed": false,
+      "name": "provider-entry-inputs"
+    },
+    {
+      "closed": false,
+      "name": "output-artifacts-and-live-private-Git-configuration"
+    },
+    {
+      "closed": false,
+      "name": "unhooked-bundle-data-reads"
+    },
+    {
+      "closed": false,
+      "name": "native-import-binding"
+    },
+    {
+      "closed": false,
+      "name": "normal-owner-closure-and-latched-interrupt-exit"
+    },
+    {
+      "closed": false,
+      "name": "whole-main-native-security-release"
+    }
+  ],
+  "classified_call_sites": 368,
+  "code_roles": 31,
+  "complete_dynamic_read_closure_established": false,
+  "excluded_call_sites": 582,
+  "excluded_primitives": [
+    "Path",
+    "Path(__file__).with_name",
+    "Path(path).is_absolute",
+    "Path.cwd",
+    "argparse.ArgumentParser",
+    "ast.Module",
+    "ast.dump",
+    "ast.dump(functions[0],include_attributes=False).encode",
+    "ast.get_source_segment",
+    "ast.get_source_segment(controller_source.decode(),functions[0]).encode",
+    "ast.iter_fields",
+    "ast.literal_eval",
+    "ast.parse",
+    "copy.deepcopy",
+    "copy.deepcopy(stream).written",
+    "functools.wraps",
+    "hashlib.blake2b",
+    "hashlib.blake2b(domain.encode('ascii')+b'\\0'+raw,key=self._key,digest_size=32).hexdigest",
+    "hashlib.file_digest",
+    "hashlib.file_digest(stream,'sha256').hexdigest",
+    "hashlib.sha256",
+    "hashlib.sha256((BASE/filename).read_bytes()).hexdigest",
+    "hashlib.sha256(archive).hexdigest",
+    "hashlib.sha256(ast.dump(functions[0],include_attributes=False).encode()).hexdigest",
+    "hashlib.sha256(ast.get_source_segment(controller_source.decode(),functions[0]).encode()).hexdigest",
+    "hashlib.sha256(body).hexdigest",
+    "hashlib.sha256(controller_source).hexdigest",
+    "hashlib.sha256(generated).hexdigest",
+    "hashlib.sha256(guard_source).hexdigest",
+    "hashlib.sha256(json.dumps(env,sort_keys=True,separators=(',',':'),ensure_ascii=True).encode()).hexdigest",
+    "hashlib.sha256(json.dumps(environment,sort_keys=True,separators=(',',':'),ensure_ascii=True).encode()).hexdigest",
+    "hashlib.sha256(line_bytes).hexdigest",
+    "hashlib.sha256(payload).hexdigest",
+    "hashlib.sha256(prefix).hexdigest",
+    "hashlib.sha256(raw).hexdigest",
+    "hashlib.sha256(self.raw).hexdigest",
+    "hashlib.sha256(self.tree).hexdigest",
+    "hashlib.sha256(verified_bytes(filename)).hexdigest",
+    "importlib.machinery.ModuleSpec",
+    "importlib.util.module_from_spec",
+    "io.OwnedFixture",
+    "io.capture.CaptureIncompleteError",
+    "io.capture.now_ns",
+    "io.check_owner_manifest",
+    "io.collect_query",
+    "io.collect_query_after_refusal",
+    "io.healthy",
+    "io.integer",
+    "io.protocol.checks.bind_alarm_lifecycle",
+    "io.protocol.checks.bind_negative_lifecycle",
+    "io.require",
+    "io.wait_for",
+    "io.write_pipe",
+    "json.dumps",
+    "json.dumps(env,sort_keys=True,separators=(',',':'),ensure_ascii=True).encode",
+    "json.dumps(environment,sort_keys=True,separators=(',',':'),ensure_ascii=True).encode",
+    "json.dumps(environment,sort_keys=True,separators=(',',':'),ensure_ascii=True,allow_nan=False).encode",
+    "json.dumps(value(node),ensure_ascii=True,separators=(',',':')).encode",
+    "json.dumps(value,sort_keys=True,ensure_ascii=True,separators=(',',':')).encode",
+    "json.loads",
+    "os._exit",
+    "os.close",
+    "os.dup",
+    "os.environ.get",
+    "os.fchmod",
+    "os.fsdecode",
+    "os.fsencode",
+    "os.fsencode(path.resolve(strict=True)).hex",
+    "os.fspath",
+    "os.fsync",
+    "os.geteuid",
+    "os.getpid",
+    "os.link",
+    "os.mkdir",
+    "os.path.isabs",
+    "os.path.normpath",
+    "os.rmdir",
+    "os.set_blocking",
+    "os.unlink",
+    "os.urandom",
+    "os.urandom(16).hex",
+    "os.write",
+    "platform.mac_ver",
+    "platform.machine",
+    "platform.release",
+    "platform.system",
+    "platform.version",
+    "re.compile",
+    "re.fullmatch",
+    "select.kevent",
+    "select.kqueue",
+    "selectors.DefaultSelector",
+    "shlex.shlex",
+    "signal.getsignal",
+    "signal.pthread_sigmask",
+    "signal.signal",
+    "signal.valid_signals",
+    "stat.S_IMODE",
+    "stat.S_ISDIR",
+    "stat.S_ISREG",
+    "struct.unpack_from",
+    "subprocess.Popen",
+    "subprocess.check_output",
+    "sys._current_frames",
+    "sys.exc_info",
+    "sys.modules.get",
+    "sys.path_importer_cache.items",
+    "sys.version.split",
+    "tempfile.NamedTemporaryFile",
+    "threading.active_count",
+    "threading.current_thread",
+    "threading.main_thread",
+    "time.clock_gettime_ns",
+    "types.ModuleType",
+    "uuid.UUID"
+  ],
+  "files": 96,
+  "kind": "static_package_inventory_only",
+  "literal_loader_arguments_only": true,
+  "loader_dispatches": [
+    {
+      "callers": [
+        [
+          "controller_io.py",
+          25,
+          11,
+          "fixture_protocol.py"
+        ],
+        [
+          "controller_io.py",
+          26,
+          10,
+          "process_pump.py"
+        ],
+        [
+          "controller_owner.py",
+          24,
+          12,
+          "publication.py"
+        ]
+      ],
+      "helper": "controller_io.py::_load",
+      "parameter": "filename",
+      "site": [
+        "controller_io.py",
+        19,
+        11
+      ]
+    },
+    {
+      "callers": [
+        [
+          "exit_window.py",
+          14,
+          6,
+          "phase_window.py"
+        ],
+        [
+          "exit_window.py",
+          15,
+          8,
+          "verify-exit-origin-binding.py"
+        ]
+      ],
+      "helper": "exit_window.py::load",
+      "parameter": "filename",
+      "site": [
+        "exit_window.py",
+        9,
+        9
+      ]
+    },
+    {
+      "callers": [
+        [
+          "forced_sampler.py",
+          21,
+          7,
+          "sample_status.py"
+        ],
+        [
+          "forced_sampler.py",
+          22,
+          7,
+          "fixture_checks.py"
+        ],
+        [
+          "forced_sampler.py",
+          23,
+          8,
+          "sampler_custody.py"
+        ]
+      ],
+      "helper": "forced_sampler.py::load",
+      "parameter": "file",
+      "site": [
+        "forced_sampler.py",
+        17,
+        9
+      ]
+    },
+    {
+      "callers": [
+        [
+          "held_writer.py",
+          28,
+          9,
+          "detached_identity.py"
+        ],
+        [
+          "held_writer.py",
+          31,
+          7,
+          "sample_status.py"
+        ]
+      ],
+      "helper": "held_writer.py::load",
+      "parameter": "file",
+      "site": [
+        "held_writer.py",
+        24,
+        9
+      ]
+    },
+    {
+      "callers": [
+        [
+          "native_controller.py",
+          29,
+          8,
+          "product_controller.py"
+        ],
+        [
+          "native_controller.py",
+          30,
+          10,
+          "native_admission.py"
+        ],
+        [
+          "native_controller.py",
+          31,
+          14,
+          "death_sampler.py"
+        ],
+        [
+          "native_controller.py",
+          32,
+          15,
+          "forced_sampler.py"
+        ],
+        [
+          "native_controller.py",
+          33,
+          12,
+          "held_writer.py"
+        ],
+        [
+          "native_controller.py",
+          34,
+          17,
+          "helper_dependencies.py"
+        ],
+        [
+          "native_controller.py",
+          35,
+          11,
+          "helper_build_argv.py"
+        ],
+        [
+          "native_controller.py",
+          36,
+          17,
+          "helper_command_deadline.py"
+        ],
+        [
+          "native_controller.py",
+          37,
+          15,
+          "helper_capture_policy.py"
+        ]
+      ],
+      "helper": "native_controller.py::load",
+      "parameter": "file",
+      "site": [
+        "native_controller.py",
+        25,
+        9
+      ]
+    },
+    {
+      "callers": [
+        [
+          "process_pump.py",
+          42,
+          14,
+          "exit_notice.py"
+        ],
+        [
+          "process_pump.py",
+          43,
+          12,
+          "exit_window.py"
+        ]
+      ],
+      "helper": "process_pump.py::sibling",
+      "parameter": "filename",
+      "site": [
+        "process_pump.py",
+        37,
+        9
+      ]
+    },
+    {
+      "callers": [
+        [
+          "product_controller.py",
+          24,
+          10,
+          "controller_owner.py"
+        ],
+        [
+          "product_controller.py",
+          29,
+          8,
+          "sample_report.py"
+        ],
+        [
+          "product_controller.py",
+          30,
+          6,
+          "observer_file.py"
+        ],
+        [
+          "product_controller.py",
+          31,
+          7,
+          "sample_status.py"
+        ],
+        [
+          "product_controller.py",
+          32,
+          13,
+          "verify-exit-origin-binding.py"
+        ]
+      ],
+      "helper": "product_controller.py::load",
+      "parameter": "filename",
+      "site": [
+        "product_controller.py",
+        19,
+        9
+      ]
+    },
+    {
+      "callers": [
+        [
+          "sample_report.py",
+          19,
+          11,
+          "identity.py"
+        ],
+        [
+          "sample_report.py",
+          20,
+          8,
+          "macho_image.py"
+        ]
+      ],
+      "helper": "sample_report.py::_load",
+      "parameter": "filename",
+      "site": [
+        "sample_report.py",
+        13,
+        11
+      ]
+    }
+  ],
+  "manifest_bytes": 15562,
+  "manifest_sha256": "7cb3552e73fc57f3afc3f507db64122313461d0f52feafe5e8faec372df22d57",
+  "method_name_overapproximation": true,
+  "native_execution": false,
+  "release_accepted": false,
+  "total_bytes": 1344134,
+  "trusted_data": [
+    "observer_bootstrap.py",
+    "observer_entry.py"
+  ],
+  "whole_main_approved": false
+}

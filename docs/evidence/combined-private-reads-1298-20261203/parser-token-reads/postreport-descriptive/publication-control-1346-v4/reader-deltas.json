@@ -1,0 +1,37 @@
+[
+  {
+    "file": "reader_roots.py",
+    "before": "    supplied_inventory_relations_match:bool=True",
+    "after": "    reported_effective_uid:int\n    supplied_inventory_relations_match:bool=True"
+  },
+  {
+    "file": "reader_roots.py",
+    "before": "'verified_bundle','git_custody','native_controls_returned_normally',*LIMIT_FLAGS}",
+    "after": "'verified_bundle','git_custody','native_controls_returned_normally','repo_tree_execution','source_identity',*LIMIT_FLAGS}"
+  },
+  {
+    "file": "reader_roots.py",
+    "before": "    _false(run,LIMIT_FLAGS);_git(run['git_custody'])",
+    "after": "    _false(run,LIMIT_FLAGS);_git(run['git_custody']);_execution_residual(run['repo_tree_execution'])\n    reported_uid=_source_identity(run['source_identity'])"
+  },
+  {
+    "file": "reader_roots.py",
+    "before": "    _need(len({row['original_file_identity'][4] for row in input_rows})==1)",
+    "after": "    _need(all(row['original_file_identity'][4]==row['original_parent_identity'][3]==reported_uid for row in input_rows))"
+  },
+  {
+    "file": "reader_roots.py",
+    "before": "expected_manifest_sha256,len(declared))",
+    "after": "expected_manifest_sha256,len(declared),reported_uid)"
+  },
+  {
+    "file": "reader_roots.py",
+    "before": "def _identity(row,size):",
+    "after": "def _source_identity(value):\n    _keys(value,('kind','effective_uid','boundary_policy','host_authenticated'))\n    _need(tuple(value)==('kind','effective_uid','boundary_policy','host_authenticated'))\n    _need(value['kind']=='reported_fixed_run_effective_uid_v1' and value['boundary_policy']=='checked_at_fixed_run_boundaries' and value['host_authenticated'] is False)\n    _int(value['effective_uid'],0,2**32-1);return value['effective_uid']\n\ndef _execution_residual(value):\n    _keys(value,('kind','admitted_digests_only','sources','open_boundaries','git_configuration_execution'))\n    _need(tuple(value)==('kind','admitted_digests_only','sources','open_boundaries','git_configuration_execution'))\n    _need(value['kind']=='unqualified_repo_tree_execution_admission' and value['admitted_digests_only'] is True)\n    _need(value['open_boundaries']==['Git configuration-driven execution','transitive tools','stdlib and launcher trust'])\n    plans=(('scripts/ci_select_capture_clang.py','whole_module','5715114a039807f595ce9fb8d0af57a8d19203ec12df07e81522cbeac6c86d41'),\n        ('scripts/ci_selfhosted_compound_audit.py','whole_frozen_guard','889be5cbbe7fcbdfd05a40dac7076f6f88413f5c253c3f5e205d41972391259b'),\n        ('scripts/ci_current_emitter_cpu.py','provider_bytes_ast_only','16d9ce82fb716a60c736e33a7c239ee947d010289db6b3bf702a0fbd0240768a'))\n    rows=value['sources'];_need(type(rows) is list and len(rows)==3)\n    keys=('path','form','admitted_sha256','outside_verified_bundle','bootstrap_ast_scan_checked','executable_closure_qualified')\n    for row,(path,form,digest) in zip(rows,plans):\n        _keys(row,keys);_need(tuple(row)==keys and row['path']==path and row['form']==form and row['admitted_sha256']==digest)\n        _need(row['outside_verified_bundle'] is True and row['bootstrap_ast_scan_checked'] is False and row['executable_closure_qualified'] is False)\n    git=value['git_configuration_execution']\n    false=('configuration_policy_enforced','configuration_child_census_checked','transitive_execution_qualified','absence_of_configuration_execution_established','fingerprints_establish_execution_policy','configuration_keys_exported','configuration_values_exported')\n    keys=('kind','policy','route_inventory','unowned_git_routes_present',*false,'routes')\n    _keys(git,keys);_need(tuple(git)==keys and git['kind']=='unqualified_git_configuration_execution' and git['policy']=='record_only_no_key_policy' and git['route_inventory']=='declared_source_routes_only' and git['unowned_git_routes_present'] is True);_false(git,false)\n    routes=git['routes'];_need(type(routes) is list and len(routes)==3)\n    for row,(file,symbol,owned) in zip(routes,(('native_admission.py','git',False),('guard_commands.py','PinnedCommands.check_output',False),('main_git_context.py','GitContext._query',True))):\n        _keys(row,('file','symbol','argv0','root_process_owned'))\n        _need(tuple(row)==('file','symbol','argv0','root_process_owned') and row['file']==file and row['symbol']==symbol and row['argv0']=='/usr/bin/git' and row['root_process_owned'] is owned)\n\ndef _identity(row,size):"
+  },
+  {
+    "file": "reader_control_capture.py",
+    "before": "    if control in ('forced','held-writer'):_need(storage_raw is None);obligations+=('publication_outcome_unproved_missing_forced_held_projection_1346',)\n    else:\n        _need(type(storage_raw) is bytes and 0<len(storage_raw)<=4096);storage=roots._json(storage_raw);_keys(storage,('path','published','error','temporary_path','temporary_removed','nlink','bytes','sha256','device','inode'))\n        _need(storage['path']==absolute+'manifest.json' and storage['published'] is True and storage['temporary_removed'] is True and storage['error'] is None);_int(storage['nlink'],1,1);_int(storage['bytes'],1,MAX_MANIFEST);roots._hex(storage['sha256']);_need(storage['bytes']==len(manifest_raw) and storage['sha256']==_sha(manifest_raw))\n        _need(type(storage['temporary_path']) is str and storage['temporary_path'].startswith(absolute) and re.fullmatch(r'\\.owned-capture-[A-Za-z0-9_-]{1,128}',storage['temporary_path'][len(absolute):]) is not None);identity=(_int(storage['device']),_int(storage['inode'],1));storage_sha=_sha(storage_raw)\n",
+    "after": "    _need(type(storage_raw) is bytes and 0<len(storage_raw)<=4096);storage=roots._json(storage_raw);_keys(storage,('path','published','error','temporary_path','temporary_removed','nlink','bytes','sha256','device','inode'))\n    _need(storage['path']==absolute+'manifest.json' and storage['published'] is True and storage['temporary_removed'] is True and storage['error'] is None);_int(storage['nlink'],1,1);_int(storage['bytes'],1,MAX_MANIFEST);roots._hex(storage['sha256']);_need(storage['bytes']==len(manifest_raw) and storage['sha256']==_sha(manifest_raw))\n    _need(type(storage['temporary_path']) is str and storage['temporary_path'].startswith(absolute) and re.fullmatch(r'\\.owned-capture-[A-Za-z0-9_-]{1,128}',storage['temporary_path'][len(absolute):]) is not None);identity=(_int(storage['device']),_int(storage['inode'],1));storage_sha=_sha(storage_raw)\n"
+  }
+]

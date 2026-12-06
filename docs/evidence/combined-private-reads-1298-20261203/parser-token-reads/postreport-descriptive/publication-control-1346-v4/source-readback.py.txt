@@ -1,0 +1,24 @@
+"""I re-read source and failed receipts, never import or replay a target."""
+from pathlib import Path
+import ast,hashlib,json
+R=Path.cwd();B=R/'docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive';E=B/'publication-control-1346';F=B/'publication-control-1346-v2';G=B/'publication-control-1346-v3';H=B/'publication-control-1346-v4';D=B/'publication-1346'
+def need(value):
+    if not value:raise RuntimeError('I refuse my source preservation readback.')
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def funcs(tree):return {n.name:ast.dump(n,include_attributes=False) for n in tree.body if isinstance(n,(ast.FunctionDef,ast.ClassDef))}
+def nonfunc(tree):return ast.dump(ast.Module(body=[n for n in tree.body if not isinstance(n,(ast.FunctionDef,ast.ClassDef))],type_ignores=[]),include_attributes=False)
+report=dict(target_replayed=False,comparisons=[],failed_epochs={})
+for earlier,later,expected in [(E,F,{'source_checks'}),(F,G,{'source_checks'}),(G,H,{'epoch_models'})]:
+    a=ast.parse((earlier/'check.py').read_bytes());b=ast.parse((later/'check.py').read_bytes());aa=funcs(a);bb=funcs(b);need(set(aa)==set(bb));changed={n for n in aa if aa[n]!=bb[n]};need(changed==expected and nonfunc(a)==nonfunc(b));report['comparisons'].append(dict(before=earlier.name,after=later.name,changed_definitions=sorted(changed),all_other_definitions_and_module_statements_unchanged=True))
+manifest=json.loads((H/'candidate-manifest.json').read_bytes());need(len(manifest['files'])==96 and len(manifest['python_files'])==31)
+for name in manifest['files']:need((H/'successor'/name).read_bytes()==(E/'successor'/name).read_bytes())
+readers=sorted(p.name for p in (H/'readers').iterdir());need(len(readers)==15)
+for name in readers:need((H/'readers'/name).read_bytes()==(E/'readers'/name).read_bytes())
+for name in ('policy.json','candidate-manifest.json','static-inventory.json','call-census.json','control-field-schema.json','control-function-ast-pins.json','authority-field-counts.json','source_models.py.txt','document_models.py.txt','reader-loader.py.txt'):need((H/name).read_bytes()==(E/name).read_bytes())
+seal=json.loads((D/'final-seal.json').read_bytes());changed=[name for name,pin in seal['sha256'].items() if sha(Path(name) if name.startswith('/') else R/name)!=pin];need(changed==['docs/ROADMAP.md']);report.update(prior_seal_inputs=len(seal['sha256']),prior_seal_changed=changed,producer_files_unchanged_from_first_epoch=96,reader_files_unchanged_from_first_epoch=15,code_roles=31,protected_module_builder_sha256=sha(R/'src/module_builder.c'));need(report['protected_module_builder_sha256']=='bb1485f6d941ee5357b8cb76c249e4bd6cbfca4545d6934048915c703c3325cc')
+for epoch,count in [(E,441),(F,567),(G,4007)]:
+    v=json.loads((epoch/'cohort.json').read_bytes());row=v['runs'][0];out=json.loads((epoch/'315.stdout.json').read_bytes());need(v['complete'] is False and len(v['runs'])==1 and row['exit_code']==1 and row['timed_out'] is False and v['sources_unchanged'] is True and out['count']==count and sha(epoch/'315.stdout.json')==row['stdout_sha256'] and sha(epoch/'315.stderr.txt')==row['stderr_sha256']);report['failed_epochs'][epoch.name]=dict(cohort=sha(epoch/'cohort.json'),stdout=sha(epoch/'315.stdout.json'),stderr=sha(epoch/'315.stderr.txt'),passed_prefix_controls=count,complete=False)
+# I verify the actual metadata author's source/output hashes, without rerunning it.
+receipt=json.loads((H/'inverse-stage-authoring.json').read_bytes());need(sha(H/'author-inverse-stages.py.txt')==receipt['authoring_source_sha256'] and sha(H/'inverse-stages.json')==receipt['stage_file_sha256']);report['inverse_metadata_authoring_hashes_match']=True
+report['complete']=True
+print(json.dumps(report,sort_keys=True,indent=2))

@@ -1,0 +1,16 @@
+"""I apply my approved equivalent filename predicate without executing it."""
+from pathlib import Path
+import json,hashlib
+E=Path(__file__).resolve().parent;B=E.parent;R=Path.cwd();K='controlpub1346-design-v4'
+sha=lambda b:hashlib.sha256(b).hexdigest()
+i=json.loads((B/(K+'-invocation.json')).read_bytes());r=json.loads((B/(K+'-review.json')).read_bytes())['structured_output']
+assert i['exit_code']==0 and not i['timed_out'] and i['sources_unchanged'] and r['verdict']=='approve' and 'control publication integration scanner correction' in r['scope'] and all(f['severity'].lower() in ('low','info','advisory') for f in r['findings'])
+assert i['source_before_sha256']==i['source_after_sha256']=={n:sha((R/n).read_bytes()) for n in i['source_before_sha256']}
+assert i['review_sha256']==sha((B/(K+'-review.json')).read_bytes()) and i['prompt_sha256']==sha((B/(K+'-prompt.txt')).read_bytes())
+p=E/'successor/publication.py';text=p.read_text()
+before="    require(type(storage['temporary_path']) is str and re.fullmatch(re.escape(str(Path(path).parent))+r'/\\.owned-capture-[A-Za-z0-9_-]{1,128}',storage['temporary_path']) is not None)"
+after="    require(type(storage['temporary_path']) is str)\n    prefix=str(Path(path).parent)+'/'\n    require(storage['temporary_path'].startswith(prefix) and re.fullmatch(r'\\.owned-capture-[A-Za-z0-9_-]{1,128}',storage['temporary_path'][len(prefix):]) is not None)"
+assert text.count(before)==1;text=text.replace(before,after);p.write_text(text)
+d=E/'producer-deltas.json';v=json.loads(d.read_bytes());entry=v['changed']['publication.py'];entry['replacements'].append(dict(before=before,after=after));entry['after_sha256']=sha(text.encode());d.write_text(json.dumps(v,indent=2)+'\n')
+(E/'predicate-authoring.json').write_text(json.dumps(dict(design_review_sha256=i['review_sha256'],authoring_source_sha256=sha(Path(__file__).read_bytes()),before=before,after=after,output_sha256=sha(text.encode()),candidate_executed=False),indent=2)+'\n')
+print('I authored the approved equivalent retained-path predicate; no candidate code executed.')

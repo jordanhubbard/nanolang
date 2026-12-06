@@ -1,0 +1,44 @@
+{
+  "review_sha256": "e7125ddeb641b6442658964267ef9b55af4bce85b69e1dcc2aeabfbbb961850e",
+  "kind": "controlpub1346-design-v4",
+  "started_at": "2026-12-06T06:33:42.514501+00:00",
+  "seconds": 24.222395258999313,
+  "pid": 1016632,
+  "exit_code": 0,
+  "timed_out": false,
+  "tools": [
+    "Read",
+    "Glob",
+    "Grep"
+  ],
+  "restricted": true,
+  "mcp_servers": [],
+  "nested_agents_allowed": false,
+  "source_edits_allowed": false,
+  "prompt_sha256": "dd062394ecad42b5afb8b8aecc4f8d692ceac67bab56fcc54fc25b687dcd84cf",
+  "source_before_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346/plan-v2.md": "38ce151cb5c003ffb018de3a20ca765fdeeb258ae77698028d42263938053f8b",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346/plan-v3-addendum.md": "f7cafa8eff897a826e195abe0370f0f6d03595a15b92246f74d426b6ab8bfe3a",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346/plan-v4-clarification.md": "a83cb4f7032bc6f90e85c3eddbad97e7c55112226b7faa5d445f304230a84748",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/controlpub1346-design-v3-review.json": "fd3ffa9cc345f088372e1cf758dc07411d9fea7a58f58f0d75a1222428b1f4c1",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/controlpub1346-design-v3-invocation.json": "fcfff1995b9665a34da9c1ae8968fb28b71517fd0a9d49294fb390e1b32b1473",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/build_observer_inventory.py": "9c6aef4cbfb78981d1559d4e809d49769e2b7d0bbd58cf10a05f1bf8adb77074",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/gitexec-successor-policy.json": "652f528b5e885531a5086babe2838694648a08e4736b1e7c42a81cc526e170b4",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_gitexec.py": "67eab42f8f7c7bc42c9fdb16d47e8796617ec89b2ae57c46d5dec30066516559",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346/successor/publication.py": "cd4c17395df98fb6df1f13c642c7c1b1e59e7190c6cfaf1d9e9e783fb405faac",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346/source-shape.json": "5c3ca8fb38979686afb1fb2be55ce92bd017410856116cb12028e007c09d7ed0"
+  },
+  "source_after_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346/plan-v2.md": "38ce151cb5c003ffb018de3a20ca765fdeeb258ae77698028d42263938053f8b",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346/plan-v3-addendum.md": "f7cafa8eff897a826e195abe0370f0f6d03595a15b92246f74d426b6ab8bfe3a",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346/plan-v4-clarification.md": "a83cb4f7032bc6f90e85c3eddbad97e7c55112226b7faa5d445f304230a84748",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/controlpub1346-design-v3-review.json": "fd3ffa9cc345f088372e1cf758dc07411d9fea7a58f58f0d75a1222428b1f4c1",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/controlpub1346-design-v3-invocation.json": "fcfff1995b9665a34da9c1ae8968fb28b71517fd0a9d49294fb390e1b32b1473",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/build_observer_inventory.py": "9c6aef4cbfb78981d1559d4e809d49769e2b7d0bbd58cf10a05f1bf8adb77074",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/gitexec-successor-policy.json": "652f528b5e885531a5086babe2838694648a08e4736b1e7c42a81cc526e170b4",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_gitexec.py": "67eab42f8f7c7bc42c9fdb16d47e8796617ec89b2ae57c46d5dec30066516559",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346/successor/publication.py": "cd4c17395df98fb6df1f13c642c7c1b1e59e7190c6cfaf1d9e9e783fb405faac",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346/source-shape.json": "5c3ca8fb38979686afb1fb2be55ce92bd017410856116cb12028e007c09d7ed0"
+  },
+  "sources_unchanged": true
+}

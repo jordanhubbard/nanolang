@@ -1,0 +1,21 @@
+{
+  "changed": {
+    "original": [
+      "native_controller.py",
+      "observer_entry.py",
+      "observer_run.py",
+      "publication.py"
+    ],
+    "preceding_publication": [
+      "observer_entry.py",
+      "observer_run.py",
+      "publication.py"
+    ]
+  },
+  "code_roles": 31,
+  "complete": true,
+  "files": 96,
+  "manifest_sha256": "7cb3552e73fc57f3afc3f507db64122313461d0f52feafe5e8faec372df22d57",
+  "policy_sha256": "3be09d015e88eb125b39c99100130d15a2e6607ef2aa520fc780aecc38111f52",
+  "target_replayed": false
+}

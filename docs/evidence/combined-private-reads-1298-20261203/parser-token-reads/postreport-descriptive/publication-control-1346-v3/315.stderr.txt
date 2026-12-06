@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v3/check.py", line 112, in <module>
+    try:report=main()
+               ~~~~^^
+  File "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v3/check.py", line 106, in main
+    source_model.run(h);doc_model.run(h);epoch_models(builder);need('all models and readers no actual IO',hits==[])
+                                         ~~~~~~~~~~~~^^^^^^^^^
+  File "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v3/check.py", line 84, in epoch_models
+    out=builder.build(*arguments);need('reproduced three exact static outputs',out==(sources['candidate-manifest.json'],sources['static-inventory.json'],sources['call-census.json']))
+  File "<control_publication_epoch_builder>", line 66, in build
+  File "<control_publication_epoch_builder>", line 9, in need
+control_publication_epoch_builder.EpochRefusal: I refuse my static source epoch.

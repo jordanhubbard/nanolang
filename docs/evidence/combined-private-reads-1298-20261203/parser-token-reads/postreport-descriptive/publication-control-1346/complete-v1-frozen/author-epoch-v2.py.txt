@@ -1,0 +1,72 @@
+"""I calculate authoring metadata with the pinned, previously reviewed scanner only."""
+from pathlib import Path
+import ast,hashlib,json,re,collections
+E=Path(__file__).resolve().parent;B=E.parent
+sha=lambda b:hashlib.sha256(b).hexdigest()
+encode=lambda v:(json.dumps(v,sort_keys=True,indent=2,ensure_ascii=True)+'\n').encode()
+scanner=(B/'build_observer_inventory.py').read_bytes();assert sha(scanner)=='9c6aef4cbfb78981d1559d4e809d49769e2b7d0bbd58cf10a05f1bf8adb77074'
+tree=ast.parse(scanner);allowed=(ast.Assign,ast.FunctionDef,ast.ClassDef)
+nodes=[n for n in tree.body if isinstance(n,allowed) and not (isinstance(n,ast.FunctionDef) and n.name=='main')]
+ns=dict(ast=ast,hashlib=hashlib,json=json,re=re,Path=Path)
+exec(compile(ast.Module(body=nodes,type_ignores=[]),'<pinned old scanner metadata>','exec',dont_inherit=True,optimize=0),ns)
+policy=json.loads((B/'gitexec-successor-policy.json').read_bytes());original_exclusions=ns['PRIMITIVE_EXCLUSIONS'];current_exclusions=policy['primitive_exclusions'];assert type(current_exclusions) is list and current_exclusions==sorted(set(current_exclusions));assert set(current_exclusions)-set(original_exclusions)=={'sys.modules.get','sys.path_importer_cache.items','hashlib.sha256(archive).hexdigest','hashlib.sha256(verified_bytes(filename)).hexdigest'} and not set(original_exclusions)-set(current_exclusions);ns['PRIMITIVE_EXCLUSIONS']=current_exclusions;old={name:(B/name).read_bytes() for name in policy['files']};new={name:(E/'successor'/name).read_bytes() for name in policy['files']}
+roles=sorted(name for name,row in policy['files'].items() if row['role'] in ('code','trusted-data'))
+# I independently retain full calls with lexical owner, occurrence, AST and source spans.
+def census(bodies):
+    rows=[]
+    for name in roles:
+        raw=bodies[name];text=raw.decode();counts=collections.Counter()
+        class Visitor(ast.NodeVisitor):
+            def __init__(self):self.scope=[]
+            def visit_FunctionDef(self,node):
+                self.scope.append(node.name);self.generic_visit(node);self.scope.pop()
+            visit_AsyncFunctionDef=visit_FunctionDef
+            def visit_ClassDef(self,node):
+                self.scope.append(node.name);self.generic_visit(node);self.scope.pop()
+            def visit_Call(self,node):
+                symbol='.'.join(self.scope) or '<module>';counts[symbol]+=1
+                rows.append(dict(file=name,symbol=symbol,occurrence=counts[symbol],ast_sha256=ns['ast_sha'](node),span=[node.lineno,node.col_offset,node.end_lineno,node.end_col_offset],expression=ast.get_source_segment(text,node.func)))
+                self.generic_visit(node)
+        Visitor().visit(ast.parse(raw))
+    return rows
+oldcalls=census(old);newcalls=census(new)
+# I map exact ASTs within a symbol in source occurrence order, and preserve unmatched sides.
+pools=collections.defaultdict(list)
+for row in oldcalls:pools[(row['file'],row['symbol'],row['ast_sha256'])].append(row)
+call_delta=[];used=set()
+for row in newcalls:
+    key=(row['file'],row['symbol'],row['ast_sha256']);matches=pools[key]
+    prior=matches.pop(0) if matches else None
+    if prior:used.add((prior['file'],prior['symbol'],prior['occurrence']))
+    call_delta.append(dict(status='unchanged' if prior==row else 'relocated' if prior else 'added_or_changed',before=prior,after=row))
+for row in oldcalls:
+    if (row['file'],row['symbol'],row['occurrence']) not in used:call_delta.append(dict(status='removed_or_changed',before=row,after=None))
+oldsites=policy['sites'];newsites=[row for name in roles for row in ns['sites'](name,new[name])]
+byast=collections.defaultdict(list)
+for row in oldsites:byast[(row['file'],row['ast_sha256'])].append(row)
+classified=[];site_delta=[]
+for row in newsites:
+    pool=byast[(row['file'],row['ast_sha256'])];prior=pool.pop(0) if pool else None
+    if prior is not None:extra={key:prior[key] for key in ('domain','boundary','note')}
+    else:
+        # The approved additions are duplicate strict-publication reads only.
+        assert row['file']=='publication.py' and row['method'] in ('lexists','glob','open','fstat','read'),row
+        assert not row['targets'] and row['dispatch'] is None
+        extra=dict(domain='external',boundary='output-artifacts-and-live-private-Git-configuration',note='I retain my added strict publication read as an open output-artifact boundary; I grant no execution authority.')
+    classified.append(dict(row,**extra));site_delta.append(dict(status='relocated' if prior else 'added_strict_publication_read',before=prior,after=dict(row,**extra)))
+removed=[row for pool in byast.values() for row in pool];assert not removed,removed
+excluded=[row for name in roles for row in ns['exclusions'](name,new[name])]
+for name,row in policy['files'].items():row.update(bytes=len(new[name]),sha256=sha(new[name]))
+policy.update(sites=classified,excluded_sites=excluded,dispatches=ns['dispatches'](newsites))
+pins=dict(scanner_sha256=sha(scanner),baseline_policy_sha256=sha((B/'gitexec-successor-policy.json').read_bytes()),primitive_exclusions=current_exclusions,exclusion_sites_sha256=ns['sha'](ns['encode'](excluded)),classification_sha256=ns['sha'](ns['encode']([[r['file'],r['line'],r['column'],r['domain'],r['boundary']] for r in classified])),files={name:sha(raw) for name,raw in new.items()})
+ns['EXCLUSION_SITES_SHA']=pins['exclusion_sites_sha256'];ns['CLASSIFICATION_SHA']=pins['classification_sha256']
+manifest,report=ns['build'](policy,new)
+# I preserve all six literal bootstrap execution digests, allowing no moved or added body here.
+bootstrap=ast.parse(new['observer_bootstrap.py']);exec_nodes=[ast.literal_eval(n.value) for n in bootstrap.body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='EXEC_NODES' for t in n.targets)];assert len(exec_nodes)==1 and len(exec_nodes[0])==6
+pins['execution_ast_pins']=exec_nodes[0]
+outputs={'policy.json':ns['encode'](policy),'candidate-manifest.json':manifest,'static-inventory.json':ns['encode'](report),'call-census.json':encode(dict(before=oldcalls,after=newcalls,delta=call_delta,site_delta=site_delta)),'epoch-build-pins.json':encode(pins)}
+for name,raw in outputs.items():
+    with (E/name).open('xb') as stream:stream.write(raw)
+(E/'author-epoch-receipt.json').write_bytes(encode(dict(authoring_source_sha256=sha(Path(__file__).read_bytes()),scanner_sha256=sha(scanner),outputs={n:dict(bytes=len(r),sha256=sha(r)) for n,r in outputs.items()},candidate_executed=False,old_scanner_main_called=False)))
+(E/'readers/reader_epoch.py').write_text('"""I pin one reviewed static source epoch; I grant no native authority."""\nMANIFEST_SHA256='+repr(sha(manifest))+'\nPOLICY_SHA256='+repr(sha(outputs['policy.json']))+'\n')
+print(json.dumps(dict(files=len(new),code_roles=report['code_roles'],classified=len(classified),excluded=len(excluded),candidate_executed=False)))

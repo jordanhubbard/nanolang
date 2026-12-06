@@ -1,0 +1,15 @@
+{
+  "kind": "forced_sampler_design_binding_v1",
+  "files": {
+    "forced-sampler-contract.md": "130657e853c6e08d458859b5d836039e37ac9789adb006e9756e5ebdb47122fb",
+    "forced-sampler-contract.before-close-fix.md": "a13c8a05e4305100aafbd11f1b57f85237f0d4340a48c12845a1239a5048c045",
+    "current-postreport-forced-sampler-design-fixed-1298-review.json": "dc54bf28a0505cb08f4441126cdfd77705407f693f3f484b1238e4722945a39c",
+    "current-postreport-forced-sampler-design-fixed-1298-invocation.json": "399491d25774a25cc89014d710726bfbe71f3e38766dbbd2d2c75487567b390c"
+  },
+  "approved_review": "current-postreport-forced-sampler-design-close-fixed-1298-review.json",
+  "approved_review_sha256": "12ab2c066ee0e53549a5d2559a336c19506190e740a0847058079712f6afe4a2",
+  "approved_invocation": "current-postreport-forced-sampler-design-close-fixed-1298-invocation.json",
+  "approved_invocation_sha256": "0c43f6cd2d29a9c9413d21e6e701547bbe77fd7c9fc8792ec492d6ac6f9b7955",
+  "implementation_approved": false,
+  "native_execution_approved": false
+}

@@ -1,0 +1,19 @@
+"""I author exact source-edit stage metadata; I execute no candidate or checker API."""
+from pathlib import Path
+import hashlib,json
+F=Path(__file__).resolve().parent;B=F.parent
+sha=lambda text:hashlib.sha256(text.encode()).hexdigest()
+delta=json.loads((F/'producer-deltas.json').read_bytes());all_stages={}
+for name,row in delta['changed'].items():
+    text=(B/'publication-1346/successor'/name).read_text();stages=[]
+    assert sha(text)==row['before_sha256']
+    for number,step in enumerate(row['replacements']):
+        before,after=step['before'],step['after'];assert text.count(before)==1
+        position=text.index(before);result=text[:position]+after+text[position+len(before):]
+        stages.append(dict(number=number,position_chars=position,before_fragment_sha256=sha(before),after_fragment_sha256=sha(after),before_source_sha256=sha(text),after_source_sha256=sha(result)))
+        text=result
+    assert text.encode()==(F/'successor'/name).read_bytes() and sha(text)==row['after_sha256']
+    all_stages[name]=stages
+with (F/'inverse-stages.json').open('x') as stream:json.dump(all_stages,stream,sort_keys=True,indent=2);stream.write('\n')
+(F/'inverse-stage-authoring.json').write_text(json.dumps(dict(authoring_source_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),stage_file_sha256=hashlib.sha256((F/'inverse-stages.json').read_bytes()).hexdigest(),candidate_executed=False,source_edit_metadata_only=True),indent=2)+'\n')
+print('I authored exact edit-stage positions and hashes; I executed no candidate or checker API.')

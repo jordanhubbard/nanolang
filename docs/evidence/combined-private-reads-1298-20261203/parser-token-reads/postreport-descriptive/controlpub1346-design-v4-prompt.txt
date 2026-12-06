@@ -1,0 +1,11 @@
+Review the focused DESIGN correction in /home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346/plan-v4-clarification.md together with plan-v3-addendum.md and the prior approved v3 design review. Return approve only if the corrected list baseline and equivalent predicate meet the stated constraints. REQUIRED: the scope string MUST contain verbatim "control publication integration scanner correction". This is DESIGN only. Use only Read/Glob/Grep; no commands, edits, agents or MCP; no candidate execution. Carry low findings explicitly into COMPLETE review. Inputs:
+docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346/plan-v2.md
+docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346/plan-v3-addendum.md
+docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346/plan-v4-clarification.md
+docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/controlpub1346-design-v3-review.json
+docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/controlpub1346-design-v3-invocation.json
+docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/build_observer_inventory.py
+docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/gitexec-successor-policy.json
+docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_gitexec.py
+docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346/successor/publication.py
+docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346/source-shape.json

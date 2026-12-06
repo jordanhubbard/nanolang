@@ -1,0 +1,61 @@
+"""I model only the IO calls of selected publication ASTs in memory."""
+from pathlib import PurePosixPath
+import types
+class Pathish:
+    def __init__(self,world,value):self.world=world;self.value=str(value)
+    def __str__(self):return self.value
+    @property
+    def parent(self):return Pathish(self.world,str(PurePosixPath(self.value).parent))
+    def glob(self,pattern):
+        self.world.call('glob');return [Pathish(self.world,n) for n in self.world.files if str(PurePosixPath(n).parent)==self.value and PurePosixPath(n).name.startswith('.owned-capture-')]
+    def unlink(self):self.world.call('unlink');del self.world.files[self.value]
+class Stream:
+    def __init__(self,world):self.world=world;self.name=world.parent+'/.owned-capture-model_1';world.files[self.name]=world.blob()
+    def __enter__(self):return self
+    def __exit__(self,*args):return False
+    def write(self,raw):self.world.call('write');self.world.files[self.name]['raw']=raw;return len(raw)
+    def flush(self):self.world.call('flush')
+    def fileno(self):return 41
+class World:
+    def __init__(self,path):
+        self.path=path;self.parent=str(PurePosixPath(path).parent);self.files={};self.fail={};self.calls=[];self.position=0;self.uid=1001;self.after_read=None;self.descriptors={};self.next_descriptor=42;self.next_inode=123
+        self.os=types.SimpleNamespace(path=types.SimpleNamespace(lexists=self.lexists),fsync=lambda fd:self.call('fsync'),fstat=self.fstat,link=self.link,stat=self.stat,open=self.open,read=self.read,close=self.close,geteuid=lambda:self.uid,O_RDONLY=0,O_NONBLOCK=2048,O_NOFOLLOW=131072,O_CLOEXEC=524288)
+        self.tempfile=types.SimpleNamespace(NamedTemporaryFile=self.temporary)
+    def call(self,name):
+        self.calls.append(name)
+        if name in self.fail:raise self.fail[name]
+        numbered=name+'.'+str(self.calls.count(name))
+        if numbered in self.fail:raise self.fail[numbered]
+    def lexists(self,path):self.call('lexists');return str(path) in self.files
+    def blob(self):
+        inode=self.next_inode;self.next_inode+=1;return dict(raw=b'',device=5,inode=inode,mode=0o100600,uid=self.uid,gid=1002,mtime=11,ctime=12)
+    def Path(self,value):return Pathish(self,value)
+    def temporary(self,**kw):
+        self.call('temporary')
+        if set(kw)!={'prefix','dir','delete'} or kw.get('prefix')!='.owned-capture-' or str(kw.get('dir'))!=self.parent or kw.get('delete') is not False:raise AssertionError('I require my exact temporary arguments.')
+        return Stream(self)
+    def status(self,path):
+        b=self.files[str(path)];links=sum(value is b for value in self.files.values())
+        return types.SimpleNamespace(st_dev=b['device'],st_ino=b['inode'],st_mode=b['mode'],st_uid=b['uid'],st_gid=b['gid'],st_nlink=links,st_size=len(b['raw']),st_mtime_ns=b['mtime'],st_ctime_ns=b['ctime'])
+    def fstat(self,fd):
+        self.call('fstat')
+        if fd==41:return self.status(next(n for n in self.files if '.owned-capture-' in n))
+        if fd not in self.descriptors:raise AssertionError('I require my modeled open descriptor.')
+        return self.status(self.path)
+    def link(self,source,destination):self.call('link');self.files[str(destination)]=self.files[str(source)]
+    def stat(self,path,**kw):self.call('stat');return self.status(path)
+    def open(self,path,flags):
+        self.call('open')
+        if str(path)!=self.path or flags!=(self.os.O_RDONLY|self.os.O_NONBLOCK|self.os.O_NOFOLLOW|self.os.O_CLOEXEC):raise AssertionError('I require my exact modeled read-open arguments.')
+        fd=self.next_descriptor;self.next_descriptor+=1;self.descriptors[fd]=0;return fd
+    def read(self,fd,count):
+        self.call('read')
+        if fd not in self.descriptors:raise AssertionError('I require my modeled descriptor.')
+        raw=self.files[self.path]['raw'][self.descriptors[fd]:self.descriptors[fd]+count];self.descriptors[fd]+=len(raw)
+        if self.after_read is not None:
+            callback=self.after_read;self.after_read=None;callback(self.files[self.path])
+        return raw
+    def close(self,fd):
+        self.call('close')
+        if fd not in self.descriptors:raise AssertionError('I require one modeled descriptor close.')
+        del self.descriptors[fd]
