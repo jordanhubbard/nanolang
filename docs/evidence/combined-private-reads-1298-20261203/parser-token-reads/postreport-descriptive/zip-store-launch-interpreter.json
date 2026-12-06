@@ -1,0 +1,8 @@
+{
+  "executable": "/home/jkh/.local/bin/python3",
+  "resolved": "/home/jkh/.mac/lib/python/cpython-3.14.7-linux-aarch64-gnu/bin/python3.14",
+  "sha256": "088ab609cb7433b189a75cc8c355b6b5b91352d3ed4ba3bac8402c3e3bea68d6",
+  "sys_version": "3.14.7 (main, Sep  1 2026, 14:16:03) [Clang 22.1.3 ]",
+  "recorded_at": "2026-12-06T03:12:40.451248+00:00",
+  "scope": "I record the approved launcher/supervisor interpreter externally without editing reviewed sources."
+}

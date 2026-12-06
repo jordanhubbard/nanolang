@@ -1,0 +1,8 @@
+{
+  "baseline_sha256": "0953c558feab8821c02addbfdf77655b754fb02f2396789a5715724edb71fc64",
+  "current_sha256": "9d36624f0db016a2b4915fe45159f89cf00787f1f37abd7b0987ca545ed8a94f",
+  "restored_sha256": "0953c558feab8821c02addbfdf77655b754fb02f2396789a5715724edb71fc64",
+  "exact_byte_inverse": true,
+  "replacements": 10,
+  "target_definitions_executed": false
+}

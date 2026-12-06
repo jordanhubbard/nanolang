@@ -1,0 +1,10 @@
+"""I retain the terminal supervisor status without retrying."""
+from pathlib import Path
+import datetime,hashlib,json,subprocess,sys,time
+B=Path.cwd()/'docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive'
+receipt=B/'zip-store-launch-invocation.json';start=time.monotonic();argv=[sys.executable,'-I','-S','-B','-P',str(B/'zip-store-supervisor.py.txt')]
+with receipt.open('x') as stream:json.dump(dict(complete=False,argv=argv,started_at=datetime.datetime.now(datetime.timezone.utc).isoformat()),stream)
+with (B/'zip-store-launch.stdout.txt').open('x') as out,(B/'zip-store-launch.stderr.txt').open('x') as err:code=subprocess.call(argv,stdout=out,stderr=err)
+record=dict(complete=True,exit_code=code,seconds=time.monotonic()-start,argv=argv)
+for name in ['zip-store-launch.stdout.txt','zip-store-launch.stderr.txt']:record[name+'_sha256']=hashlib.sha256((B/name).read_bytes()).hexdigest()
+receipt.write_text(json.dumps(record,indent=2)+'\n');raise SystemExit(code)

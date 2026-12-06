@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "/home/jkh/.mac/lib/python/cpython-3.14.7-linux-aarch64-gnu/bin/python3.14",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/zip-store-input-author.py.txt"
+  ],
+  "exit_code": 0,
+  "seconds": 0.1414137230021879,
+  "source_sha256": "cb23be8af15654b810bb62858e7fa70ca2cf40234d9512da10b82d113e5586cd",
+  "stdout_sha256": "1063b59e9f3b64f3256f69f4c4ec127434e39e92acbf2e1b036059eb7029f675",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

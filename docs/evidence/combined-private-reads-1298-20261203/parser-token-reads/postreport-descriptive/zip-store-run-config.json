@@ -1,0 +1,215 @@
+{
+  "data": {
+    "archive": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-cache/provider-artifacts/15830416017-f2b8ca59e9a943d4.zip",
+    "archive_bytes": 73993603,
+    "archive_decompressed": false,
+    "archive_sha256": "f2b8ca59e9a943d4f28d46808cb66af62fd2fce5ddd9ea76560ebcfd804cdca3",
+    "artifact_code_executed": false,
+    "cache_mount": "/home/jkh/.local/share/fleet-migration/puck-volume",
+    "interpreters": {
+      "3.12.3": {
+        "build": {
+          "CC": "aarch64-linux-gnu-gcc",
+          "CFLAGS": "-fno-strict-overflow -Wsign-compare -DNDEBUG -g -O2 -Wall",
+          "CONFIG_ARGS": "'--enable-shared' '--prefix=/usr' '--libdir=/usr/lib/aarch64-linux-gnu' '--enable-ipv6' '--enable-loadable-sqlite-extensions' '--with-dbmliborder=bdb:gdbm' '--with-computed-gotos' '--without-ensurepip' '--with-system-expat' '--with-dtrace' '--with-ssl-default-suites=openssl' '--with-wheel-pkg-dir=/usr/share/python-wheels/' 'MKDIR_P=/bin/mkdir -p' 'CC=aarch64-linux-gnu-gcc'",
+          "Py_DEBUG": 0,
+          "Py_ENABLE_SHARED": 1,
+          "Py_GIL_DISABLED": null,
+          "SOABI": "cpython-312-aarch64-linux-gnu"
+        },
+        "cache_tag": "cpython-312",
+        "code_roles": 31,
+        "exec_nodes": [
+          {
+            "file": "native_controller.py",
+            "line": 287,
+            "method": "compile",
+            "sha256": "29e34f5995aefa3e8677e3a1a96dec4037c4f7d1af952ce61710fbe0028b5090"
+          },
+          {
+            "file": "native_controller.py",
+            "line": 287,
+            "method": "exec",
+            "sha256": "924392fe3df0a9739a1d4ed79e57ad008e6f0e7303b26237deca0f6b6d1d56e2"
+          },
+          {
+            "file": "provider_binding.py",
+            "line": 58,
+            "method": "compile",
+            "sha256": "2a095f6b7d4a7f0373b9b353467460b4888aaaee6c724f2e72c70223cce0a39a"
+          },
+          {
+            "file": "provider_binding.py",
+            "line": 58,
+            "method": "exec",
+            "sha256": "8aeb2fd149b306235674cc0408fa0c69e93702c35f4284f91aa3f632af8c86ad"
+          },
+          {
+            "file": "provider_binding.py",
+            "line": 72,
+            "method": "compile",
+            "sha256": "fb085cf3ab4f261339010a71ff1559e7d587e9d2e62db90143c17d36d2f9c2b0"
+          },
+          {
+            "file": "provider_binding.py",
+            "line": 72,
+            "method": "exec",
+            "sha256": "3b544c8e38ec8269a681c11df871eb572650c088699fd2a49667e8f3df77b528"
+          }
+        ],
+        "executable": "/usr/bin/python3.12",
+        "executable_sha256": "c86f21d0da9290ece2d7d49a3f7ed52aed59cb029abdf0ea25c79634f6cbe960",
+        "flags": {
+          "bytes_warning": 0,
+          "debug": 0,
+          "dev_mode": false,
+          "dont_write_bytecode": 1,
+          "hash_randomization": 1,
+          "ignore_environment": 1,
+          "inspect": 0,
+          "int_max_str_digits": 4300,
+          "interactive": 0,
+          "isolated": 1,
+          "n_fields": 18,
+          "n_sequence_fields": 18,
+          "n_unnamed_fields": 0,
+          "no_site": 1,
+          "no_user_site": 1,
+          "optimize": 0,
+          "quiet": 0,
+          "safe_path": true,
+          "utf8_mode": 0,
+          "verbose": 0,
+          "warn_default_encoding": 0
+        },
+        "implementation": "cpython",
+        "kind": "independent_AST_only_preflight_no_target_code",
+        "sys_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "target_definition_executed": false,
+        "version": "3.12.3"
+      },
+      "3.15.2": {
+        "build": {
+          "CC": "gcc",
+          "CFLAGS": "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall",
+          "CONFIG_ARGS": "'--prefix=/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2' '--enable-ipv6' '--datarootdir=/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2/share' '--datadir=/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2/share' '--without-ensurepip' '--enable-loadable-sqlite-extensions' '--with-openssl=/home/linuxbrew/.linuxbrew/opt/openssl@4' '--enable-optimizations' '--with-system-expat' '--with-system-libmpdec' '--with-readline=editline' '--enable-shared' '--with-dbmliborder=' 'CFLAGS_NODIST=-I/home/linuxbrew/.linuxbrew/include' 'LDFLAGS_NODIST=-L/home/linuxbrew/.linuxbrew/lib -Wl,-rpath,/home/linuxbrew/.linuxbrew/lib' 'CPPFLAGS=-I/home/linuxbrew/.linuxbrew/include' 'py_cv_module__tkinter=n/a' 'PKG_CONFIG_PATH=/home/linuxbrew/.linuxbrew/opt/pkgconf/lib/pkgconfig:/home/linuxbrew/.linuxbrew/opt/mpdecimal/lib/pkgconfig:/home/linuxbrew/.linuxbrew/opt/openssl@4/lib/pkgconfig:/home/linuxbrew/.linuxbrew/opt/ncurses/lib/pkgconfig:/home/linuxbrew/.linuxbrew/opt/readline/lib/pkgconfig:/home/linuxbrew/.linuxbrew/opt/zlib-ng-compat/lib/pkgconfig:/home/linuxbrew/.linuxbrew/opt/sqlite/lib/pkgconfig:/home/linuxbrew/.linuxbrew/opt/xz/lib/pkgconfig:/home/linuxbrew/.linuxbrew/opt/lz4/lib/pkgconfig:/home/linuxbrew/.linuxbrew/opt/zstd/lib/pkgconfig:/home/linuxbrew/.linuxbrew/opt/bzip2/lib/pkgconfig:/home/linuxbrew/.linuxbrew/opt/expat/lib/pkgconfig:/home/linuxbrew/.linuxbrew/opt/libedit/lib/pkgconfig:/home/linuxbrew/.linuxbrew/opt/libffi/lib/pkgconfig' 'PKG_CONFIG_LIBDIR=' 'CC=gcc'",
+          "Py_DEBUG": 0,
+          "Py_ENABLE_SHARED": 1,
+          "Py_GIL_DISABLED": 0,
+          "SOABI": "cpython-315-aarch64-linux-gnu"
+        },
+        "cache_tag": "cpython-315",
+        "code_roles": 31,
+        "exec_nodes": [
+          {
+            "file": "native_controller.py",
+            "line": 287,
+            "method": "compile",
+            "sha256": "29e34f5995aefa3e8677e3a1a96dec4037c4f7d1af952ce61710fbe0028b5090"
+          },
+          {
+            "file": "native_controller.py",
+            "line": 287,
+            "method": "exec",
+            "sha256": "924392fe3df0a9739a1d4ed79e57ad008e6f0e7303b26237deca0f6b6d1d56e2"
+          },
+          {
+            "file": "provider_binding.py",
+            "line": 58,
+            "method": "compile",
+            "sha256": "2a095f6b7d4a7f0373b9b353467460b4888aaaee6c724f2e72c70223cce0a39a"
+          },
+          {
+            "file": "provider_binding.py",
+            "line": 58,
+            "method": "exec",
+            "sha256": "8aeb2fd149b306235674cc0408fa0c69e93702c35f4284f91aa3f632af8c86ad"
+          },
+          {
+            "file": "provider_binding.py",
+            "line": 72,
+            "method": "compile",
+            "sha256": "fb085cf3ab4f261339010a71ff1559e7d587e9d2e62db90143c17d36d2f9c2b0"
+          },
+          {
+            "file": "provider_binding.py",
+            "line": 72,
+            "method": "exec",
+            "sha256": "3b544c8e38ec8269a681c11df871eb572650c088699fd2a49667e8f3df77b528"
+          }
+        ],
+        "executable": "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2/bin/python3.15",
+        "executable_sha256": "c3c275111ff82b7513b8cd7fc113516ed60995a5d5dd85d8efef3eab86e31045",
+        "flags": {
+          "bytes_warning": 0,
+          "context_aware_warnings": 0,
+          "debug": 0,
+          "dev_mode": false,
+          "dont_write_bytecode": 1,
+          "gil": 1,
+          "hash_randomization": 1,
+          "ignore_environment": 1,
+          "inspect": 0,
+          "int_max_str_digits": 4300,
+          "interactive": 0,
+          "isolated": 1,
+          "lazy_imports": -1,
+          "n_fields": 22,
+          "n_sequence_fields": 18,
+          "n_unnamed_fields": 0,
+          "no_site": 1,
+          "no_user_site": 1,
+          "optimize": 0,
+          "quiet": 0,
+          "safe_path": true,
+          "thread_inherit_context": 0,
+          "utf8_mode": 1,
+          "verbose": 0,
+          "warn_default_encoding": 0
+        },
+        "implementation": "cpython",
+        "kind": "independent_AST_only_preflight_no_target_code",
+        "sys_version": "3.15.2 (main, Oct 25 2026, 16:57:51) [GCC 13.3.0]",
+        "target_definition_executed": false,
+        "version": "3.15.2"
+      }
+    },
+    "reference": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/zip-transport-reference.json",
+    "reference_sha256": "1e274b1deb1c32107f6fc1a569eb9ffa38d8b0161263dc597c42c47300df9b27",
+    "scratch": "/dev/shm/nanolang-zip-store-20261206-v1",
+    "scratch_mount": "/dev/shm",
+    "selected": [
+      {
+        "bytes": 159675,
+        "path": "nanolang/nanolang/bin/nanoc_bootstrap.json",
+        "sha256": "031ad984074e3508466fbbf8ab277d4e08cefc2b091de7a91777d6a4482045e7"
+      },
+      {
+        "bytes": 63328,
+        "path": "nanolang/nanolang/modules/index.json",
+        "sha256": "8c4632b348792b1cf589b8b98fa963fc4ff52e781f91fc692a8907022ccf3145"
+      },
+      {
+        "bytes": 0,
+        "path": "nanolang/nanolang/.test_output/c-repair-original-gates/emitter-setup-diagnostic.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 118559218,
+        "path": "nanolang/nanolang/.test_output/c-repair-original-gates/source-tree.txt",
+        "sha256": "54a8be6cd022b6267c5bea208c1e3e844612119cadcef13a25015e3a26b58ab4"
+      }
+    ],
+    "target_reader_executed": false,
+    "tree_reference": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-cache/provider-data-inputs-20261206/original-tree.txt",
+    "tree_reference_sha256": "54a8be6cd022b6267c5bea208c1e3e844612119cadcef13a25015e3a26b58ab4"
+  },
+  "sources": {
+    "check_reader_zip_tree.py": "3f67d703f0e2c531dc96c1cdbd8c39e7fbefdf9770721b143ea02ae30e39ffc6",
+    "reader_zip.py": "9d36624f0db016a2b4915fe45159f89cf00787f1f37abd7b0987ca545ed8a94f",
+    "reader_zip_tree.py": "b724297f81d20e1321011724cbda9453001187c658a02695dd68bcbab918c728",
+    "zip-transport-ram-315-opt.stdout.json": "db523844da2f6802575de41cee19bc41a01512e9e1bca446ab21285aca11f721",
+    "zip-transport-ram-check.py.txt": "9c61880f6c5c84cf47ad79160c78bb05102a361e6b71c805bc369dd632ee0020",
+    "zip-transport-ram-supervisor.py.txt": "bb6302a40a394d40c5eef2f788fbdd8e64fa95f9ef42120d70d6f566b29be837"
+  }
+}

@@ -1,0 +1,25 @@
+"""I audit retained outputs only; I never import or replay the candidate."""
+from pathlib import Path
+import hashlib,json
+B=Path(__file__).resolve().parent
+def need(v):
+    if not v:raise RuntimeError('I refuse my ZIP member byte store audit.')
+def sha(v):return hashlib.sha256(v).hexdigest()
+def main():
+    cfg=json.loads((B/'zip-store-run-config.json').read_bytes())['data'];ref=json.loads((B/'zip-transport-reference.json').read_bytes());old=json.loads((B/'zip-transport-ram-315.stdout.json').read_bytes())['actual_scan']['result'];receipt=json.loads((B/'zip-store-actual-invocation.json').read_bytes());readback=json.loads((B/'zip-store-readback.json').read_bytes())
+    need(receipt['complete'] and receipt['sources_unchanged'] and readback['complete'] and readback['replayed_target'] is False and len(receipt['runs'])==4)
+    rows=[]
+    for row in receipt['runs']:
+        out=B/('zip-store-'+row['label']+'.stdout.json');err=B/('zip-store-'+row['label']+'.stderr.txt');need(row['exit_code']==0 and row['timed_out'] is False and sha(out.read_bytes())==row['stdout_sha256'] and sha(err.read_bytes())==row['stderr_sha256'] and err.stat().st_size==0)
+        value=json.loads(out.read_bytes());a=value['actual'];need(value['complete'] and value['legacy_count']==695 and value['count']==len(value['checks']))
+        if not row['optimized']:
+            need(a['full_scans']==2 and a['member_streams']==3828 and a['published_after_normal_context_exit'] is True)
+            need(a['selected']==cfg['selected']);facts=a['transport'];need(facts==old)
+            need(facts['files']==ref['members']==1912 and facts['directories']==0 and facts['implicit_and_explicit_directories']==53 and facts['compressed_bytes']==73371121 and facts['expanded_bytes']==ref['expanded_bytes']==404080109 and facts['archive_bytes']==cfg['archive_bytes'] and facts['archive_sha256']==cfg['archive_sha256'])
+            need([[p,n,h] for p,n,h,d in facts['members'] if not d]==ref['rows'])
+            need(sha((json.dumps(facts['members'],separators=(',',':'))+'\n').encode())==facts['member_table_sha256']=='96bd349714a5bdf6d7f5cfa639d8e10fb89ac72c364f1c533be67096199df7ce')
+            need(facts['zip_transport_checked'] is True and all(v is False for k,v in facts.items() if type(v) is bool and k!='zip_transport_checked'))
+        else:need(a is None)
+        rows.append(dict(label=row['label'],legacy=value['legacy_count'],models=value['model_check_count'],all_new=value['count']))
+    print(json.dumps(dict(complete=True,candidate_replayed=False,output_custody_checked=True,selected_rows_and_scan_budget_checked=True,descriptive_transport_equals_prior_accepted_transport=True,reference_rows_and_counts_checked=True,acceptance_flags_unchanged=True,rows=rows,total_controls=sum(r['legacy']+r['all_new'] for r in rows)),sort_keys=True))
+if __name__=='__main__':main()

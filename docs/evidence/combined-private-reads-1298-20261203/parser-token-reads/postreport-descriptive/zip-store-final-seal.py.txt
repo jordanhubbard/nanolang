@@ -1,0 +1,27 @@
+"""I seal current byte-store custody after actual results review and empty cleanup."""
+from pathlib import Path
+import hashlib,json,os
+R=Path.cwd();B=R/'docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive';K='zip-store-results'
+def need(v):
+    if not v:raise RuntimeError('I refuse my ZIP byte store seal.')
+def sha(p):
+    h=hashlib.sha256()
+    with p.open('rb') as s:
+        while c:=s.read(65536):h.update(c)
+    return h.hexdigest()
+def main():
+    inv=json.loads((B/(K+'-invocation.json')).read_bytes());review=json.loads((B/(K+'-review.json')).read_bytes())['structured_output'];inputs=json.loads((B/(K+'-inputs.json')).read_bytes());current={n:sha(R/n) for n in inputs}
+    need(inv['kind']==K and inv['exit_code']==0 and inv['timed_out'] is False and inv['sources_unchanged'] and inv['tools']==['Read','Glob','Grep'] and inv['restricted'] and inv['mcp_servers']==[] and not inv['nested_agents_allowed'] and not inv['source_edits_allowed'])
+    need(review['verdict']=='approve' and 'ZIP member byte store' in review['scope'] and all(f['severity'].lower() in ('low','info','advisory') for f in review['findings']))
+    need(sha(B/(K+'-review.json'))==inv['review_sha256'] and sha(B/(K+'-prompt.txt'))==inv['prompt_sha256'] and current==inv['source_before_sha256']==inv['source_after_sha256'])
+    cleanup=json.loads((B/'zip-store-cleanup.json').read_bytes());need(cleanup['complete'] and cleanup['count']==13 and cleanup['root_absent'] and not cleanup['recursive_delete'] and not os.path.lexists('/dev/shm/nanolang-zip-store-20261206-v1'))
+    old=json.loads((B/'zip-transport-final-seal.json').read_bytes())['sha256'];allowed={'docs/ROADMAP.md',str((B/'reader_zip.py').relative_to(R))};changed={n for n,h in old.items() if sha(R/n)!=h};need(changed==allowed)
+    need(sha(R/'src/module_builder.c')=='bb1485f6d941ee5357b8cb76c249e4bd6cbfca4545d6934048915c703c3325cc')
+    names=set(old)|set(inputs)|{'docs/ROADMAP.md','src/module_builder.c'}
+    for p in B.glob('zip-store-*'):
+        if p.is_file() and p.name!='zip-store-final-seal.json':names.add(str(p.relative_to(R)))
+    names.update(str((B/n).relative_to(R)) for n in ['reader_zip_tree.py','check_reader_zip_tree.py','zip-transport-final-seal.json'])
+    value=dict(complete=True,files=len(names),sha256={n:sha(R/n) for n in sorted(names)},historical_transport_seal_allowed_changed=sorted(changed),scope='I seal ZIP member byte store custody only; original volume capacity/full reader/native/security/platform/release remain open.')
+    with (B/'zip-store-final-seal.json').open('x') as out:out.write(json.dumps(value,indent=2,sort_keys=True)+'\n')
+    print(json.dumps(dict(complete=True,files=len(names),seal_sha256=sha(B/'zip-store-final-seal.json'))))
+if __name__=='__main__':main()

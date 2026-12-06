@@ -1,0 +1,28 @@
+"""I remove only my thirteen owned empty RAM directories after results review."""
+from pathlib import Path
+import hashlib,json,os,stat
+B=Path(__file__).resolve().parent;R=Path.cwd();K='zip-store-results';root=Path('/dev/shm/nanolang-zip-store-20261206-v1')
+def need(v):
+    if not v:raise RuntimeError('I refuse my ZIP byte store cleanup.')
+def sha(p):
+    h=hashlib.sha256()
+    with p.open('rb') as s:
+        while c:=s.read(65536):h.update(c)
+    return h.hexdigest()
+def main():
+    inv=json.loads((B/(K+'-invocation.json')).read_bytes());review=json.loads((B/(K+'-review.json')).read_bytes())['structured_output']
+    need(inv['kind']==K and inv['exit_code']==0 and not inv['timed_out'] and inv['sources_unchanged'] and inv['restricted'] and inv['tools']==['Read','Glob','Grep'] and inv['mcp_servers']==[] and not inv['nested_agents_allowed'] and not inv['source_edits_allowed'])
+    need(review['verdict']=='approve' and 'ZIP member byte store' in review['scope'] and all(f['severity'].lower() in ('low','info','advisory') for f in review['findings']))
+    need(sha(B/(K+'-review.json'))==inv['review_sha256'] and sha(B/(K+'-prompt.txt'))==inv['prompt_sha256'])
+    current={n:sha(R/n) for n in json.loads((B/(K+'-inputs.json')).read_bytes())};need(current==inv['source_before_sha256']==inv['source_after_sha256'])
+    need(json.loads((B/'zip-store-actual-invocation.json').read_bytes())['complete'] and json.loads((B/'zip-store-post-audit.json').read_bytes())['complete'])
+    labels=['315','312','315-opt','312-opt'];expected={root}|{root/label for label in labels}|{root/label/child for label in labels for child in ['legacy','store']};device=Path('/dev/shm').stat().st_dev;marks={}
+    for p in sorted(expected):
+        s=p.lstat();need(stat.S_ISDIR(s.st_mode) and stat.S_IMODE(s.st_mode)==0o700 and s.st_uid==os.geteuid() and s.st_dev==device);marks[p]=(s.st_dev,s.st_ino)
+        children=set(p.iterdir());need(children=={q for q in expected if q.parent==p})
+    removed=[]
+    for p in sorted(expected,key=lambda p:(-len(p.parts),str(p))):
+        s=p.lstat();need(stat.S_ISDIR(s.st_mode) and (s.st_dev,s.st_ino)==marks[p] and s.st_uid==os.geteuid() and stat.S_IMODE(s.st_mode)==0o700);p.rmdir();removed.append(str(p))
+    need(not os.path.lexists(root))
+    with (B/'zip-store-cleanup.json').open('x') as out:json.dump(dict(complete=True,removed_empty_directories=removed,count=len(removed),root_absent=True,recursive_delete=False),out,indent=2);out.write('\n')
+if __name__=='__main__':main()

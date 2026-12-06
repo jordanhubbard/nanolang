@@ -1,0 +1,23 @@
+"""I read retained byte-store results; I do not replay any target."""
+from pathlib import Path
+import hashlib,json
+B=Path(__file__).resolve().parent;R=Path.cwd()
+def need(ok):
+    if not ok:raise RuntimeError('I refuse my ZIP byte-store readback.')
+def sha(p):
+    h=hashlib.sha256()
+    with p.open('rb') as s:
+        while v:=s.read(65536):h.update(v)
+    return h.hexdigest()
+def main():
+    inv=json.loads((B/'zip-store-actual-invocation.json').read_bytes());need(inv['complete'] and inv['sources_unchanged']);need(inv['input_before_sha256']==inv['input_after_sha256'])
+    for n,h in inv['input_after_sha256'].items():need(sha(R/n)==h)
+    values=[]
+    for r in inv['runs']:
+        out=B/('zip-store-'+r['label']+'.stdout.json');err=B/('zip-store-'+r['label']+'.stderr.txt')
+        need(r['exit_code']==0 and not r['timed_out'] and sha(out)==r['stdout_sha256'] and sha(err)==r['stderr_sha256'] and err.stat().st_size==0)
+        v=json.loads(out.read_bytes());need(v['complete'] and v['legacy_count']==695 and v['count']==len(v['checks']));values.append(v)
+    need(len(values)==4 and values[0]['checks']==values[1]['checks'] and values[2]['checks']==values[3]['checks'])
+    for v in values:need(v['checks'][:v['model_check_count']]==values[2]['checks'] and v['legacy_controls']==values[0]['legacy_controls'])
+    print(json.dumps(dict(complete=True,replayed_target=False,legacy_controls_per_mode=695,model_controls_per_mode=values[2]['count'],total_controls=sum(v['count']+v['legacy_count'] for v in values),normal_actual=[v['actual'] for v in values[:2]],outputs=[dict(label=r['label'],seconds=r['seconds']) for r in inv['runs']]),sort_keys=True))
+if __name__=='__main__':main()

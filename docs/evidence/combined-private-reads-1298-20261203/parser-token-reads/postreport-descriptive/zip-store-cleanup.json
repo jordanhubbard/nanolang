@@ -1,0 +1,21 @@
+{
+  "complete": true,
+  "removed_empty_directories": [
+    "/dev/shm/nanolang-zip-store-20261206-v1/312-opt/legacy",
+    "/dev/shm/nanolang-zip-store-20261206-v1/312-opt/store",
+    "/dev/shm/nanolang-zip-store-20261206-v1/312/legacy",
+    "/dev/shm/nanolang-zip-store-20261206-v1/312/store",
+    "/dev/shm/nanolang-zip-store-20261206-v1/315-opt/legacy",
+    "/dev/shm/nanolang-zip-store-20261206-v1/315-opt/store",
+    "/dev/shm/nanolang-zip-store-20261206-v1/315/legacy",
+    "/dev/shm/nanolang-zip-store-20261206-v1/315/store",
+    "/dev/shm/nanolang-zip-store-20261206-v1/312",
+    "/dev/shm/nanolang-zip-store-20261206-v1/312-opt",
+    "/dev/shm/nanolang-zip-store-20261206-v1/315",
+    "/dev/shm/nanolang-zip-store-20261206-v1/315-opt",
+    "/dev/shm/nanolang-zip-store-20261206-v1"
+  ],
+  "count": 13,
+  "root_absent": true,
+  "recursive_delete": false
+}

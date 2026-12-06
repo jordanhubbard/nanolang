@@ -51,6 +51,13 @@ class Result:
     release_accepted:bool=False
 
 
+@dataclass(frozen=True,slots=True)
+class _Scan:
+    result:Result
+    plans:tuple
+    identity:tuple
+
+
 def _need(value):
     if not value:raise _Invalid('I refuse my ZIP transport.')
 
@@ -209,7 +216,10 @@ def _local(fd,size,row,central,ledger):
     return start,end
 
 
-def _stream(fd,size,start,compressed,expanded,method,crc,total):
+def _stream(fd,size,start,compressed,expanded,method,crc,total,*,collect_limit=None):
+    if collect_limit is not None:
+        _need(type(collect_limit) is int and 0<=collect_limit<=MAX_MEMBER and expanded<=collect_limit)
+    chunks=[] if collect_limit is not None else None
     offset=start;left=compressed;count=0;checksum=0;digest=hashlib.sha256()
     decoder=zlib.decompressobj(-15) if method==8 else None
     _need(method!=0 or compressed==expanded)
@@ -218,6 +228,7 @@ def _stream(fd,size,start,compressed,expanded,method,crc,total):
         count+=len(raw);total[0]+=len(raw)
         _need(count<=expanded and count<=MAX_MEMBER and total[0]<=MAX_EXPANDED)
         checksum=binascii.crc32(raw,checksum);digest.update(raw)
+        if chunks is not None and raw:chunks.append(raw)
     while left:
         raw=_at(fd,offset,min(CHUNK,left),size);offset+=len(raw);left-=len(raw)
         if decoder is None:consume(raw);continue
@@ -234,30 +245,45 @@ def _stream(fd,size,start,compressed,expanded,method,crc,total):
             break
     if decoder is not None:_need(decoder.eof and not decoder.unused_data and not decoder.unconsumed_tail)
     _need(count==expanded and checksum&0xffffffff==crc)
-    return digest.hexdigest()
+    value=digest.hexdigest()
+    return value if chunks is None else (value,b''.join(chunks))
 
 
-def _verify(fd,size,want):
-    flags=fcntl.fcntl(fd,fcntl.F_GETFL)
-    _need(flags&os.O_ACCMODE==os.O_RDONLY and not flags&getattr(os,'O_PATH',0) and not os.get_inheritable(fd))
-    initial=_mark(fd);_need(initial[6]==size and _digest(fd,size)==want and _mark(fd)==initial)
+def _scan(fd,size,want):
+    initial=_admit(fd,size);_need(_digest(fd,size)==want and _mark(fd)==initial)
     count,central,length=_end(fd,size);ledger=[0]
     rows,files,explicit_dirs,all_dirs=_central(fd,size,count,central,length,ledger)
-    previous=0;members=[];total=[0];compressed=0
+    previous=0;members=[];plans=[];total=[0];compressed=0
     for row in sorted(rows,key=lambda r:r[11]):
         _need(row[11]==previous);start,previous=_local(fd,size,row,central,ledger)
         digest=_stream(fd,size,start,row[9],row[10],row[5],row[8],total);compressed+=row[9]
         members.append((row[0],row[10],digest,row[1]))
+        plans.append((row[0],row[1],start,row[9],row[10],row[5],row[8],digest))
     _need(previous==central and _mark(fd)==initial and _digest(fd,size)==want and _mark(fd)==initial)
     members=tuple(sorted(members));encoded=(json.dumps(members,separators=(',',':'))+'\n').encode()
-    return Result(members,files,explicit_dirs,all_dirs,compressed,total[0],size,want,hashlib.sha256(encoded).hexdigest())
+    result=Result(members,files,explicit_dirs,all_dirs,compressed,total[0],size,want,hashlib.sha256(encoded).hexdigest())
+    return _Scan(result,tuple(sorted(plans)),initial)
+
+
+def _arguments(descriptor,size,sha256):
+    _need(type(descriptor) is int and 0<=descriptor<2**31 and type(size) is int and 22<=size<=MAX_ARCHIVE and
+          type(sha256) is str and re.fullmatch('[0-9a-f]{64}',sha256) is not None)
+
+
+def _admit(fd,size):
+    flags=fcntl.fcntl(fd,fcntl.F_GETFL)
+    _need(flags&os.O_ACCMODE==os.O_RDONLY and not flags&getattr(os,'O_PATH',0) and not os.get_inheritable(fd))
+    initial=_mark(fd);_need(initial[6]==size)
+    return initial
+
+
+def _verify(fd,size,want):return _scan(fd,size,want).result
 
 
 def verify(descriptor,*,size,sha256):
     owned=None;value=None;primary=None
     try:
-        _need(type(descriptor) is int and 0<=descriptor<2**31 and type(size) is int and 22<=size<=MAX_ARCHIVE and
-              type(sha256) is str and re.fullmatch('[0-9a-f]{64}',sha256) is not None)
+        _arguments(descriptor,size,sha256)
         owned=os.dup(descriptor)
         value=_verify(owned,size,sha256)
     except BaseException as error:primary=error

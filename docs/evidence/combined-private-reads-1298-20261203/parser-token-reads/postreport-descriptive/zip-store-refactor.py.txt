@@ -1,0 +1,55 @@
+"""I author a reversible shared-scanner/collector refactor without executing it."""
+from pathlib import Path
+import ast,hashlib,json
+B=Path.cwd()/'docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive'
+path=B/'reader_zip.py';old=path.read_text();original=old;changes=[]
+def replace(before,after):
+ global old
+ assert old.count(before)==1,(before[:90],old.count(before))
+ old=old.replace(before,after);changes.append((before,after))
+replace('\ndef _need(value):', '''
+@dataclass(frozen=True,slots=True)
+class _Scan:
+    result:Result
+    plans:tuple
+    identity:tuple
+
+
+def _need(value):''')
+replace('def _stream(fd,size,start,compressed,expanded,method,crc,total):\n    offset=', '''def _stream(fd,size,start,compressed,expanded,method,crc,total,*,collect_limit=None):
+    if collect_limit is not None:
+        _need(type(collect_limit) is int and 0<=collect_limit<=MAX_MEMBER and expanded<=collect_limit)
+    chunks=[] if collect_limit is not None else None
+    offset=''')
+replace('        checksum=binascii.crc32(raw,checksum);digest.update(raw)\n','        checksum=binascii.crc32(raw,checksum);digest.update(raw)\n        if chunks is not None and raw:chunks.append(raw)\n')
+replace('    return digest.hexdigest()\n\n\ndef _verify(fd,size,want):',"    value=digest.hexdigest()\n    return value if chunks is None else (value,b''.join(chunks))\n\n\ndef _scan(fd,size,want):")
+replace("    flags=fcntl.fcntl(fd,fcntl.F_GETFL)\n    _need(flags&os.O_ACCMODE==os.O_RDONLY and not flags&getattr(os,'O_PATH',0) and not os.get_inheritable(fd))\n    initial=_mark(fd);_need(initial[6]==size and _digest(fd,size)==want and _mark(fd)==initial)","    initial=_admit(fd,size);_need(_digest(fd,size)==want and _mark(fd)==initial)")
+replace('    previous=0;members=[];total=[0];compressed=0','    previous=0;members=[];plans=[];total=[0];compressed=0')
+replace('        members.append((row[0],row[10],digest,row[1]))','        members.append((row[0],row[10],digest,row[1]))\n        plans.append((row[0],row[1],start,row[9],row[10],row[5],row[8],digest))')
+replace('    return Result(members,files,explicit_dirs,all_dirs,compressed,total[0],size,want,hashlib.sha256(encoded).hexdigest())','    result=Result(members,files,explicit_dirs,all_dirs,compressed,total[0],size,want,hashlib.sha256(encoded).hexdigest())\n    return _Scan(result,tuple(sorted(plans)),initial)')
+replace('\ndef verify(descriptor,*,size,sha256):', '''
+def _arguments(descriptor,size,sha256):
+    _need(type(descriptor) is int and 0<=descriptor<2**31 and type(size) is int and 22<=size<=MAX_ARCHIVE and
+          type(sha256) is str and re.fullmatch('[0-9a-f]{64}',sha256) is not None)
+
+
+def _admit(fd,size):
+    flags=fcntl.fcntl(fd,fcntl.F_GETFL)
+    _need(flags&os.O_ACCMODE==os.O_RDONLY and not flags&getattr(os,'O_PATH',0) and not os.get_inheritable(fd))
+    initial=_mark(fd);_need(initial[6]==size)
+    return initial
+
+
+def _verify(fd,size,want):return _scan(fd,size,want).result
+
+
+def verify(descriptor,*,size,sha256):''')
+replace("        _need(type(descriptor) is int and 0<=descriptor<2**31 and type(size) is int and 22<=size<=MAX_ARCHIVE and\n              type(sha256) is str and re.fullmatch('[0-9a-f]{64}',sha256) is not None)",'        _arguments(descriptor,size,sha256)')
+restored=old
+for before,after in reversed(changes):
+ assert restored.count(after)==1
+ restored=restored.replace(after,before)
+assert restored==original and hashlib.sha256(original.encode()).hexdigest()=='0953c558feab8821c02addbfdf77655b754fb02f2396789a5715724edb71fc64'
+ast.parse(old);path.write_text(old)
+(B/'zip-store-refactor-inverse.json').write_text(json.dumps(dict(baseline_sha256=hashlib.sha256(original.encode()).hexdigest(),current_sha256=hashlib.sha256(old.encode()).hexdigest(),restored_sha256=hashlib.sha256(restored.encode()).hexdigest(),exact_byte_inverse=True,replacements=len(changes),target_definitions_executed=False),indent=2)+'\n')
+print('I authored and inverted ten explicit source transformations; no target ran.')

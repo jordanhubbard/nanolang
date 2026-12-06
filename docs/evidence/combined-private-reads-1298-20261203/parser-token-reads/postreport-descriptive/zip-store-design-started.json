@@ -1,0 +1,27 @@
+{
+  "kind": "zip-store-design",
+  "started_at": "2026-12-06T02:50:48.639437+00:00",
+  "source_before_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_reader_zip.py": "1665b094962a5162b112b213caac80c372dac7ee55b4f1adb9a582b0c2539da2",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/provider-data-config.json": "a1e1bf273c5079354c5c7758c8d54438b785c15a0ccefb5cc5b15ef2768f2897",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-plan.md": "abc313a7b38a3016add182010b489eb5ed89d6e33d7037a26da90b91f21fae6a",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader_preparation.py": "5d07863aea03e78fcc1f6c55bda641611e3d931f630b7cab2fbfb645e8802fc2",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader_tree.py": "e9aec8a12981a7e9ccfbc6c3fa6cdb38fbbf72357a1d3a6e4d17f34125c8853b",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader_zip.py": "0953c558feab8821c02addbfdf77655b754fb02f2396789a5715724edb71fc64",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/zip-store-baseline.json": "ccdc181d7ed3455e3634982e83eba6634e9f765b380408f5990ce9f66744e1b1",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/zip-store-before.check_reader_zip.py.txt": "1665b094962a5162b112b213caac80c372dac7ee55b4f1adb9a582b0c2539da2",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/zip-store-before.reader_zip.py.txt": "0953c558feab8821c02addbfdf77655b754fb02f2396789a5715724edb71fc64",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/zip-store-design-inputs.json": "00734ae4fea25162ffb87ba49054e72bf00780cac1e5bc63918bbf6c1aae55ab",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/zip-store-design-prompt.txt": "73bb00614014f3f29775f2071bed66cdac7069659652d4cc0a7ce67d0ab4d329",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/zip-store-plan.md": "b92e1bb4ade8561b80560ce6f1ac8b1a5ac5194401dbd90e3fa6d24ff50ca16c",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/zip-transport-ram-retirement-amendment.md": "4bc85ac139a61e630415a4ed55136b5ed5e80469f190cd3a471897da6a0179f6",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/zip-transport-reference.json": "1e274b1deb1c32107f6fc1a569eb9ffa38d8b0161263dc597c42c47300df9b27",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/zip-transport-results-invocation.json": "fc2ac9991df5aa47a667cc0a705335db545b836b3a3da38e43d89aa12f7b83e2",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/zip-transport-results-review.json": "62b2eeed312a9e0a8426be30f6575d147b3e1cdcf4b770fc38f7618f2b451fd0",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/zip-transport-review-driver-v3.py.txt": "38caf463e78175ec1eea85dc19af7e484f7a16a8f9d20e204e3f7fedc1331705"
+  },
+  "prompt_sha256": "73bb00614014f3f29775f2071bed66cdac7069659652d4cc0a7ce67d0ab4d329",
+  "complete": false,
+  "pid": 169994,
+  "pgid": 169994
+}

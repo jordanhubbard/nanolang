@@ -1,0 +1,18 @@
+"""I bind existing archive/reference metadata; I execute no reader or artifact."""
+from pathlib import Path
+import hashlib,json,os
+B=Path.cwd()/'docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive'
+prior=json.loads((B/'provider-data-config.json').read_bytes());reference=json.loads((B/'zip-transport-reference.json').read_bytes())
+rows={r[0]:r for r in reference['rows']};prefix='nanolang/nanolang/'
+names=[prefix+'bin/nanoc_bootstrap.json',prefix+'modules/index.json',next(r[0] for r in reference['rows'] if r[1]==0),prefix+'.test_output/c-repair-original-gates/source-tree.txt']
+selected=[{'path':name,'bytes':rows[name][1],'sha256':rows[name][2]} for name in names]
+assert [r['bytes'] for r in selected]==[159675,63328,0,118559218]
+for name in [prior['archive'],prior['tree']]:
+ with Path(name).open('rb') as stream:assert hashlib.file_digest(stream,'sha256').hexdigest()==prior['pins'][name]
+assert selected[-1]['sha256']==prior['pins'][prior['tree']]
+assert os.statvfs(B).f_favail>1000
+result=dict(archive=prior['archive'],archive_bytes=reference['archive_bytes'],archive_sha256=reference['archive_sha256'],tree_reference=prior['tree'],tree_reference_sha256=prior['pins'][prior['tree']],
+ reference=str(B/'zip-transport-reference.json'),reference_sha256=hashlib.sha256((B/'zip-transport-reference.json').read_bytes()).hexdigest(),selected=selected,
+ interpreters=prior['interpreters'],cache_mount='/home/jkh/.local/share/fleet-migration/puck-volume',scratch_mount='/dev/shm',scratch='/dev/shm/nanolang-zip-store-20261206-v1',
+ target_reader_executed=False,archive_decompressed=False,artifact_code_executed=False)
+print(json.dumps(result,indent=2,sort_keys=True))
