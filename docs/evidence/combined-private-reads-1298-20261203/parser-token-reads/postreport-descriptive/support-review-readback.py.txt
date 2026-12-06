@@ -1,0 +1,55 @@
+"""I inspect actual review/source/cache evidence; I run no target definition."""
+import ast,hashlib,json,os,stat
+from pathlib import Path
+B=Path(__file__).resolve().parent;R=Path.cwd();CHECKS=[]
+def sha(raw):return hashlib.sha256(raw).hexdigest()
+def load(name):return json.loads((B/name).read_bytes())
+def need(value,label):
+    if not value:raise RuntimeError('I refuse '+label+'.')
+    CHECKS.append(label)
+def main():
+    scopes={}
+    for kind,phrase in [('whole-main-renewed','renewed whole-main source audit'),('support-review','remaining support-source audit')]:
+        inv=load(kind+'-invocation.json');started=load(kind+'-started.json');review=load(kind+'-review.json')['structured_output'];names=load(kind+'-inputs.json')
+        need(inv['kind']==kind and inv['exit_code']==0 and inv['timed_out'] is False and inv['sources_unchanged'] is True and inv['source_before_sha256']==inv['source_after_sha256']==started['source_before_sha256'],kind+' actual completed unchanged source receipt')
+        need(set(names)==set(inv['source_after_sha256']) and len(names)==len(set(names)),kind+' exact declared input list')
+        need(inv['tools']==['Read','Glob','Grep'] and inv['restricted'] is True and inv['mcp_servers']==[] and inv['nested_agents_allowed'] is False and inv['source_edits_allowed'] is False,kind+' actual read-only restrictions')
+        need(review['verdict']=='approve' and phrase in review['scope'].lower() and not any(f['severity'].lower() in ('medium','high','blocker') for f in review['findings']),kind+' actual scoped approval without blocker')
+        for name,d in inv['source_after_sha256'].items():need(sha((R/name).read_bytes())==d,kind+' current input '+name)
+        prompt=str((B/(kind+'-prompt.txt')).relative_to(R));need(inv['prompt_sha256']==started['prompt_sha256']==inv['source_before_sha256'][prompt],kind+' exact prompt binding');scopes[kind]=review['scope']
+    coverage=load('support-review-package.json');previous=load('whole-main-renewed-package.json');primary=coverage['primary_review_full_code_roles'];support=coverage['requested_support_full_code_roles'];helpers=coverage['requested_c_helpers']
+    need(len(primary)==11 and len(support)==20 and not set(primary)&set(support) and sorted(primary+support)==previous['code_roles'],'reported11plus20 accounts for all31current code roles')
+    need(all(n in scopes['whole-main-renewed'] for n in primary) and all(n in scopes['support-review'] for n in support+helpers),'reported review scopes name requested roles and helpers')
+    need(len(helpers)==3 and all(n.endswith('.c') and n in previous['files'] for n in helpers),'three retained C source roles')
+    need(coverage['files']==previous['files'] and len(coverage['files'])==96,'same96file source epoch')
+    rows={}
+    for name,row in coverage['files'].items():
+        raw=(B/name).read_bytes();need(len(raw)==row['bytes'] and sha(raw)==row['sha256'],'current package role '+name);rows[name]=dict(bytes=len(raw),sha256=sha(raw))
+    manifest=(json.dumps(dict(schema=1,entry='native_controller.py',python_files=sorted(primary+support),files={n:rows[n] for n in sorted(rows)}),sort_keys=True,indent=2,ensure_ascii=True,allow_nan=False)+'\n').encode()
+    need(manifest==(B/'gitexec-successor-manifest.json').read_bytes() and sha(manifest)==coverage['manifest_sha256'],'independently reconstructed manifest bytes')
+    need(sha((R/'src/module_builder.c').read_bytes())=='bb1485f6d941ee5357b8cb76c249e4bd6cbfca4545d6934048915c703c3325cc','protected Puck source unchanged')
+    constants={}
+    for node in ast.parse((B/'provider_binding.py').read_bytes()).body:
+        if not isinstance(node,ast.Assign) or len(node.targets)!=1:continue
+        try:value=ast.literal_eval(node.value)
+        except (ValueError,TypeError):continue
+        target=node.targets[0]
+        if isinstance(target,ast.Name):constants[target.id]=value
+        elif isinstance(target,ast.Tuple):constants.update(zip([n.id for n in target.elts],value))
+    api=load('native-readiness-github.json');need(api['workflow_dispatched'] is False and api['target_or_native_executed'] is False and api['host_admitted'] is False,'read-only API readiness scope')
+    for row in api['records']:
+        need(row['exit_code']==0 and sha(row['stdout'].encode())==row['stdout_sha256'] and sha(row['stderr'].encode())==row['stderr_sha256'],'actual retained API status/streams '+row['label'])
+    original=json.loads(next(r['stdout'] for r in api['records'] if r['label']=='frozen-provider-artifact'))
+    need(original['id']==constants['ARTIFACT'] and original['expired'] is False and original['size_in_bytes']==constants['ZIP_BYTES'] and original['digest']=='sha256:'+constants['ZIP_SHA'],'original API artifact metadata equals unchanged provider constants')
+    cached=load('native-readiness-provider-download.json');need(cached['artifact']==constants['ARTIFACT'] and cached['exit_code']==0 and cached['stderr_bytes']==0 and cached['reused_existing'] is False and cached['api_record_sha256']==sha((B/'native-readiness-github.json').read_bytes()),'actual provider download bound to API observation')
+    need(cached['extracted'] is False and cached['provider_definition_executed'] is False and cached['host_admitted'] is False and cached['native_accepted'] is False,'compressed cache only no admission or execution')
+    volume=Path.home()/'.local/share/fleet-migration/puck-volume';path=Path(cached['path']);need(os.path.ismount(volume) and path.is_relative_to(volume/'nanolang-qualification-cache'),'cache on mounted project-prefixed fleet storage')
+    descriptor=os.open(path,os.O_RDONLY|os.O_CLOEXEC|os.O_NOFOLLOW|os.O_NONBLOCK)
+    with os.fdopen(descriptor,'rb') as stream:
+        before=os.fstat(stream.fileno());need(stat.S_ISREG(before.st_mode) and stat.S_IMODE(before.st_mode)==0o600 and before.st_uid==os.geteuid() and before.st_nlink==1,'private regular one-link provider cache')
+        digest=hashlib.file_digest(stream,'sha256').hexdigest();after=os.fstat(stream.fileno())
+    keys=('st_dev','st_ino','st_mode','st_uid','st_nlink','st_size','st_mtime_ns','st_ctime_ns');need(all(getattr(before,k)==getattr(after,k) for k in keys) and before.st_size==cached['bytes']==constants['ZIP_BYTES'] and digest==cached['sha256']==constants['ZIP_SHA'],'stable actual compressed bytes equal source/API pins')
+    need(path.lstat().st_ino==after.st_ino and path.lstat().st_dev==after.st_dev,'cache path still names hashed file')
+    result=dict(kind='retained_support_source_review_and_provider_cache_readback_not_target_execution',checks=len(CHECKS),check_labels=CHECKS,reported_primary_full_code_roles=primary,reported_support_full_code_roles=support,reported_c_helpers=helpers,reported_current_code_role_coverage=31,manifest_sha256=sha(manifest),provider_cache=dict(bytes=before.st_size,sha256=digest,extracted=False,members_admitted=False,native_executed=False),runtime_source_edited=False,target_definition_executed=False,whole_main_runtime_approved=False,native_accepted=False,release_accepted=False,limits='Source coverage is the actual reviewers reported full-file coverage at identical bytes, not independently proven semantic/dynamic closure. I reconstruct package/manifest bytes and validate declared receipts and compressed cache hashes, not reviewer reasoning, SDK/ABI behavior, archive members, actual hosted SourceAdmission or native execution.')
+    (B/'support-review-readback.json').write_text(json.dumps(result,sort_keys=True,indent=2)+'\n');print(json.dumps({k:v for k,v in result.items() if k not in ('check_labels','reported_primary_full_code_roles','reported_support_full_code_roles','reported_c_helpers','limits')},sort_keys=True))
+if __name__=='__main__':main()

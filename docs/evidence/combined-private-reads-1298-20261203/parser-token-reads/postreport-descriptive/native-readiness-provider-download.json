@@ -1,0 +1,26 @@
+{
+  "api_record_sha256": "b9104a3cdd9df65fd3c9f60be3ee67683c7cfd2f1fe8f849651d9922674c2948",
+  "argv": [
+    "gh",
+    "api",
+    "repos/jordanhubbard/nanolang/actions/artifacts/15830416017/zip"
+  ],
+  "artifact": 15830416017,
+  "bytes": 73993603,
+  "exit_code": 0,
+  "extracted": false,
+  "host_admitted": false,
+  "kind": "actual_read_only_provider_archive_cache_no_extraction_or_execution",
+  "limits": "I retain only exact API/source-pinned compressed bytes on the mounted fleet volume. This is not provider ZIP member/source admission, supported runtime selection, target/host/job eligibility or native execution. No workflow is dispatched.",
+  "links": 1,
+  "mode": "0o600",
+  "native_accepted": false,
+  "path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-cache/provider-artifacts/15830416017-f2b8ca59e9a943d4.zip",
+  "provider_definition_executed": false,
+  "reused_existing": false,
+  "seconds": 82.80767538600048,
+  "sha256": "f2b8ca59e9a943d4f28d46808cb66af62fd2fce5ddd9ea76560ebcfd804cdca3",
+  "started": "2026-12-06T00:57:20.965047+00:00",
+  "stderr_bytes": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}
