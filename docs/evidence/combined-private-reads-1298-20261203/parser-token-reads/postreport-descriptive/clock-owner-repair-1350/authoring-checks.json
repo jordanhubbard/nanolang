@@ -1,0 +1,125 @@
+{
+  "actual_complete_review_requested": false,
+  "critical_model_leases": 7,
+  "external_entries": {
+    "selected_epoch.py": {
+      "bytes": 3961,
+      "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/selected_epoch.py",
+      "sha256": "49ab72d89e403da33fd551a24214486e6d8b31d572a6dd6ac368a36dd1c4db4e"
+    },
+    "selection.py": {
+      "bytes": 20802,
+      "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-adoption-1349/selection.py",
+      "sha256": "b55bc2b6dfae5f22941eeb3c64f2ccf721c9ed854d3d907142556cdb6d5964fe"
+    }
+  },
+  "metadata_only": true,
+  "new_program_total_bytes": 145763,
+  "new_programs": {
+    "api_models.py": {
+      "bytes": 22920,
+      "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-owner-repair-1350/api_models.py",
+      "sha256": "11cce56f7d35cecd5fe7df9358146cb8a4348ded3efeadf85deb24a3575d298e"
+    },
+    "collect.py": {
+      "bytes": 10111,
+      "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-owner-repair-1350/collect.py",
+      "sha256": "786fc0edb62c4075c26c7c0babe90ce73a270f604975a5c84b33a317a8b923b3"
+    },
+    "effects.py": {
+      "bytes": 19492,
+      "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-owner-repair-1350/effects.py",
+      "sha256": "3c9fcd8c0e3bc5dde4d2c43cbbe43adefb9bdd92ba038161655a893b8173e276"
+    },
+    "legacy-selection-check.py.txt": {
+      "bytes": 17977,
+      "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-owner-repair-1350/legacy-selection-check.py.txt",
+      "sha256": "d7991650c0a31b1c00a5ade64d5e52c5384c83b98c168f2602344d1ff5ff6840"
+    },
+    "owner_boundary_models.py": {
+      "bytes": 24538,
+      "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-owner-repair-1350/owner_boundary_models.py",
+      "sha256": "9527353e6976802c40e055c92d293e9b206f9e13698e606fc100938fb3ab7032"
+    },
+    "readback.py": {
+      "bytes": 19618,
+      "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-owner-repair-1350/readback.py",
+      "sha256": "e2a2641ee24f43b14bb51180ea4a02b9188908769398b42055bbc94c55301bf1"
+    },
+    "runtime.py": {
+      "bytes": 10840,
+      "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-owner-repair-1350/runtime.py",
+      "sha256": "af793a6e6366cbb0fb3b1e65040d6b3d2e02953c968278b43696724e603cf726"
+    },
+    "source_model.py": {
+      "bytes": 20267,
+      "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-owner-repair-1350/source_model.py",
+      "sha256": "4b87271bbfbacb66edcbbd6c21ad03c9c4ed6584444f9c00f5348aec3b3e3d76"
+    }
+  },
+  "new_target_executed": false,
+  "patch_site_count": 35,
+  "selected_bytes": 11438242,
+  "selected_snapshots": 125,
+  "source_body_or_API_or_checker_or_startup_executed": false,
+  "source_domain_bytes": 640384,
+  "source_domain_files": 40,
+  "source_request_keys": 62,
+  "syntax": {
+    "api_models.py": {
+      "bytes": 22920,
+      "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-owner-repair-1350/api_models.py",
+      "sha256": "11cce56f7d35cecd5fe7df9358146cb8a4348ded3efeadf85deb24a3575d298e"
+    },
+    "author-collection.py.txt": {
+      "bytes": 9786,
+      "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-owner-repair-1350/author-collection.py.txt",
+      "sha256": "68b345f1f8d0289902831075620b19f5d7573279ce13565b530c81b2b34b8cde"
+    },
+    "author-metadata.py.txt": {
+      "bytes": 6532,
+      "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-owner-repair-1350/author-metadata.py.txt",
+      "sha256": "70b2b4111a02c773d8807cacf4f9a6512b18d063c5a3381ce5c635cf0f8bd587"
+    },
+    "collect.py": {
+      "bytes": 10111,
+      "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-owner-repair-1350/collect.py",
+      "sha256": "786fc0edb62c4075c26c7c0babe90ce73a270f604975a5c84b33a317a8b923b3"
+    },
+    "effects.py": {
+      "bytes": 19492,
+      "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-owner-repair-1350/effects.py",
+      "sha256": "3c9fcd8c0e3bc5dde4d2c43cbbe43adefb9bdd92ba038161655a893b8173e276"
+    },
+    "legacy-selection-check.py.txt": {
+      "bytes": 17977,
+      "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-owner-repair-1350/legacy-selection-check.py.txt",
+      "sha256": "d7991650c0a31b1c00a5ade64d5e52c5384c83b98c168f2602344d1ff5ff6840"
+    },
+    "owner_boundary_models.py": {
+      "bytes": 24538,
+      "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-owner-repair-1350/owner_boundary_models.py",
+      "sha256": "9527353e6976802c40e055c92d293e9b206f9e13698e606fc100938fb3ab7032"
+    },
+    "readback.py": {
+      "bytes": 19618,
+      "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-owner-repair-1350/readback.py",
+      "sha256": "e2a2641ee24f43b14bb51180ea4a02b9188908769398b42055bbc94c55301bf1"
+    },
+    "runtime.py": {
+      "bytes": 10840,
+      "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-owner-repair-1350/runtime.py",
+      "sha256": "af793a6e6366cbb0fb3b1e65040d6b3d2e02953c968278b43696724e603cf726"
+    },
+    "selected_epoch.py": {
+      "bytes": 3961,
+      "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/selected_epoch.py",
+      "sha256": "49ab72d89e403da33fd551a24214486e6d8b31d572a6dd6ac368a36dd1c4db4e"
+    },
+    "source_model.py": {
+      "bytes": 20267,
+      "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-owner-repair-1350/source_model.py",
+      "sha256": "4b87271bbfbacb66edcbbd6c21ad03c9c4ed6584444f9c00f5348aec3b3e3d76"
+    }
+  }
+}

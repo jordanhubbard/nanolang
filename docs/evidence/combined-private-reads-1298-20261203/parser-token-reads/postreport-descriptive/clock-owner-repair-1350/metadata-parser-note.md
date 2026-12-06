@@ -1,0 +1,1 @@
+I first tried to parse the installed Python3.15 pathlib source with my default Python3.14 metadata author. Its lazy import syntax refused at line20 before I authored the stdlib table or collection config. I then used the pinned Python3.15 interpreter for AST/hash/JSON authoring only. I executed no repair checker, helper, variant, API, rehearsal or startup.

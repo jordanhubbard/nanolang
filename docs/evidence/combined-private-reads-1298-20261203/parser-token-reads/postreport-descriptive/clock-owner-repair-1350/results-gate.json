@@ -1,0 +1,15 @@
+{
+  "actual_results_approved": true,
+  "all_current_inputs_unchanged_before_ledger": true,
+  "allowed_postreview_ledger_changes": [
+    "docs/ROADMAP.md"
+  ],
+  "final_clarification": "RESULTS-final.md",
+  "invocation_sha256": "ae6c6f7d1bc5853446bf94d5900a39adef2316636371ad0381de81af6640a568",
+  "landing_pending": true,
+  "optional_diagnostic_issue": 1351,
+  "review_inputs": 2983,
+  "review_seconds": 80.60837735500536,
+  "review_sha256": "f7468769016cc8b469c9b9cb3f3e53923f2eb9744aeae054c7f9f2f2e0e21803",
+  "reviewed_results_preserved": true
+}

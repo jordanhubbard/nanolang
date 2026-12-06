@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "metadata_only": true,
+  "new_runtime_authored": false,
+  "original_plan_sha256": "9c5d968eac115e746d3d28fedca740240102192a043fb242ad856fb53659df06",
+  "original_roadmap_sha256": "db0e91849a2db29a18771ca0f58cf7deb55e95788004ed369f80b9fd582d0fc3",
+  "prompt_sha256": "33037df43707f95af0308cf9e781ad24d4e18e7521e52931229062e792033fb8",
+  "review_sha256": "a6038dfb68f409c47d8f3fede569ba88f79d9cdfc4b77802e1097f0955941243",
+  "seconds": 272.6884914920083,
+  "timed_out": false,
+  "unchanged_inputs": 2843,
+  "verdict": "reject"
+}

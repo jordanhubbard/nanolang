@@ -1,0 +1,74 @@
+{
+  "archive_manifest": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-sidecars/owner1350-results-approved-20261206/manifest.json",
+  "archive_manifest_sha256": "3949d8995f3377abaab4d7bad0166b72286f2a2924a640a8a6c9bba2fc856d82",
+  "files": [
+    {
+      "archive": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-sidecars/owner1350-results-approved-20261206/nanolang-owner1350-design.stdout",
+      "bytes": 122,
+      "sha256": "b2da6735e0668c340e81272856ee88cb7a261f1321c0cfb9ceecdd6ca9eade1f",
+      "source": "/tmp/nanolang-owner1350-design.stdout"
+    },
+    {
+      "archive": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-sidecars/owner1350-results-approved-20261206/nanolang-owner1350-design.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/tmp/nanolang-owner1350-design.stderr"
+    },
+    {
+      "archive": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-sidecars/owner1350-results-approved-20261206/nanolang-owner1350-design-v2.stdout",
+      "bytes": 125,
+      "sha256": "e2638bfeabaa1394237c522ebeeda69e9059139a978beb50b189aa54a3ee85ee",
+      "source": "/tmp/nanolang-owner1350-design-v2.stdout"
+    },
+    {
+      "archive": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-sidecars/owner1350-results-approved-20261206/nanolang-owner1350-design-v2.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/tmp/nanolang-owner1350-design-v2.stderr"
+    },
+    {
+      "archive": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-sidecars/owner1350-results-approved-20261206/nanolang-owner1350-complete.stdout",
+      "bytes": 124,
+      "sha256": "fa3ff0e38bca13b008b54f69f705be0ef5562716d4a53ffb258ea1156cac30ee",
+      "source": "/tmp/nanolang-owner1350-complete.stdout"
+    },
+    {
+      "archive": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-sidecars/owner1350-results-approved-20261206/nanolang-owner1350-complete.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/tmp/nanolang-owner1350-complete.stderr"
+    },
+    {
+      "archive": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-sidecars/owner1350-results-approved-20261206/nanolang-owner1350-results.stdout",
+      "bytes": 123,
+      "sha256": "66eb7192ede8d94197eec4f6e2e9ffe1788bae49dc1077314fd9b09cc65c402b",
+      "source": "/tmp/nanolang-owner1350-results.stdout"
+    },
+    {
+      "archive": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-sidecars/owner1350-results-approved-20261206/nanolang-owner1350-results.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/tmp/nanolang-owner1350-results.stderr"
+    },
+    {
+      "archive": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-sidecars/owner1350-results-approved-20261206/author-owner1350-metadata.py",
+      "bytes": 6532,
+      "sha256": "70b2b4111a02c773d8807cacf4f9a6512b18d063c5a3381ce5c635cf0f8bd587",
+      "source": "/tmp/author-owner1350-metadata.py"
+    },
+    {
+      "archive": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-sidecars/owner1350-results-approved-20261206/patch-owner1350.py",
+      "bytes": 5885,
+      "sha256": "0dc890e8582f8496f772120bd9dd07ba77c5bdd61860fd3c5e0ede1c0a9fff9d",
+      "source": "/tmp/patch-owner1350.py"
+    },
+    {
+      "archive": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-sidecars/owner1350-results-approved-20261206/extend-owner1350-readback.py",
+      "bytes": 7181,
+      "sha256": "4734ff17573450bb4211cd87459210165752bf3d45df3d9be45a946705704621",
+      "source": "/tmp/extend-owner1350-readback.py"
+    }
+  ],
+  "owned_only": true,
+  "preexisting_stashes_preserved": true
+}

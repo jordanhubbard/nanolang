@@ -1,0 +1,12 @@
+{
+  "approved_at": "2026-12-06T14:42:21.088832+00:00",
+  "current_unchanged_inputs": 2856,
+  "exit_code": 0,
+  "kind": "owner1350-design-v2",
+  "metadata_only": true,
+  "prompt_sha256": "b6f27247cd1a25cf1fea2c6abec745f389b3f47bac8cdf83ad28fd1b6b41c91e",
+  "review_sha256": "8ec9876d0a190c6d720146b0e484ab528f5b92c07e748e312a50bbd94499eef5",
+  "runtime_authored_before_gate": false,
+  "seconds": 135.6792860429996,
+  "timed_out": false
+}

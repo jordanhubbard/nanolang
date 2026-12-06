@@ -1,0 +1,328 @@
+{
+  "actual_binary_audit_dispatch_not_yet_measured": true,
+  "correction": "I preserve the historical table in clock-adoption-1349. My actual3.15 Path.stat/resolve implementation is pathlib/__init__.py; _local.py is a262-byte compatibility shim. Both are pinned. I additionally rehearse Path-shaped private os.open with O_NOFOLLOW|O_NONBLOCK after COMPLETE approval.",
+  "metadata_only": true,
+  "new_target_executed": false,
+  "rehearsal_table": [
+    {
+      "call": "Path.resolve(strict=True) on a canonical private file",
+      "evidence": "Both actual posixpath sources are retained. 3.12 _joinrealpath calls os.lstat/readlink; 3.15 realpath captures those attributes and calls them per path component.",
+      "expected": "allow",
+      "guard": "os.stat/lstat/readlink metadata: private files plus strict private-root ancestors; io.open/read/mutate on ancestors still refuse"
+    },
+    {
+      "call": "PrivateFile.stat()",
+      "evidence": "Both actual pathlib stat sources and safe_rehearsal explicit st_size check.",
+      "expected": "allow",
+      "guard": "private metadata path then original stat"
+    },
+    {
+      "call": "TemporaryDirectory with nested private directories, then cleanup",
+      "evidence": "Both actual shutil/tempfile source versions are retained. 3.12 _rmtree_safe_fd is recursive; 3.15 _rmtree_safe_fd_step uses an explicit stack. Both pass relative names and owned dir_fd.",
+      "expected": "allow",
+      "guard": "absolute private directory -> tracked fd -> scandir -> relative-dirfd os.open ticket -> private unlink/rmdir audit with parent fd"
+    },
+    {
+      "call": "os.open('one/two/data', O_RDONLY|O_CLOEXEC, dir_fd=owned_private_dir)",
+      "evidence": "The safe private rehearsal will record an actual success in each source worker, only after COMPLETE approval.",
+      "expected": "allow",
+      "guard": "wrapper resolves parent fd before effect; audit consumes matching raw path/flags with only CLOEXEC normalization; exactly one event; finally pops ticket"
+    },
+    {
+      "call": "io.open/private Path.write_bytes",
+      "evidence": "safe_rehearsal writes and stats a seven-byte private file.",
+      "expected": "allow",
+      "guard": "absolute private open audit; later private io.open fd metadata is admitted using current /proc/self/fd target"
+    },
+    {
+      "call": "os.fdopen on owned pipe plus selector readiness",
+      "evidence": "safe_rehearsal uses a private byte and zero-time selector poll, without a process or thread.",
+      "expected": "allow",
+      "guard": "owned fd open audit, tracked pipe write, selector read readiness, file object close, final actual fd census"
+    },
+    {
+      "call": "stat/lstat/readlink on strict private-root ancestors",
+      "evidence": "safe_rehearsal checks path policy and actual private resolve exercises real ancestor metadata.",
+      "expected": "allow metadata only",
+      "guard": "exact ancestor membership; no arbitrary sibling metadata"
+    },
+    {
+      "call": "read/open/listdir/scandir/mutate on strict private-root ancestors",
+      "evidence": "safe_rehearsal dispatches synthetic policy/audit negatives without actually reading directory contents or changing an ancestor.",
+      "expected": "deny before effect",
+      "guard": "ancestor metadata exception applies only to stat/lstat/readlink; open uses data-read/write policy; directory audit uses data-read policy"
+    },
+    {
+      "call": "real process/signal/thread/socket/FFI",
+      "evidence": "Only synthetic audit dispatch is used. No dangerous real operation is used to test a refusal.",
+      "expected": "deny before effect",
+      "guard": "installed bindings plus audit event refusals; model replacements require reviewed function/AST/target identities and LIFO restoration"
+    },
+    {
+      "call": "three multi-line with/ExitStack mock.patch.object shapes",
+      "evidence": "I choose the review alternative that removes f_lineno authorization, rather than executing snippets before COMPLETE.",
+      "expected": "exact model lease only",
+      "guard": "loaded source function code identity and exact target/attribute -> unique reviewed AST call index; exact fake class/lambda identity; no raw caller-line dependency"
+    }
+  ],
+  "remaining_execution_gate": "I require fresh actual COMPLETE approval before each fixed source worker runs safe_rehearsal and then the source matrices.",
+  "safe_rehearsal_executed": false,
+  "stdlib_sources": {
+    "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2/lib/python3.15/pathlib/__init__.py": {
+      "bytes": 54405,
+      "sha256": "5aa0c2ede47406f28d38c02c82fc573270fd6fab2744c1d9b3ff9b28d8f0d8fd"
+    },
+    "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2/lib/python3.15/pathlib/_local.py": {
+      "bytes": 262,
+      "sha256": "dd1067a4fc49212d10583e0a340cd87eb638a7d70725203d40834b70272fa675"
+    },
+    "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2/lib/python3.15/posixpath.py": {
+      "bytes": 19088,
+      "sha256": "fb385aa49b97674cd1eb2b71b2407874e4a3579e3bcb7b31e0cb89a00de373df"
+    },
+    "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2/lib/python3.15/selectors.py": {
+      "bytes": 19457,
+      "sha256": "4b8a60cfbb619d080f87dffe1578372e56e8c0ac826f043224a154cf7b77606d"
+    },
+    "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2/lib/python3.15/shutil.py": {
+      "bytes": 60689,
+      "sha256": "98e55751e02872a25e35cc39798accffc272044d7551643a26fcc731470adc44"
+    },
+    "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2/lib/python3.15/tempfile.py": {
+      "bytes": 36141,
+      "sha256": "27d249cdc722ec6a574bd068962a09d50d52976b24a02e59aa4b4033f3d04d07"
+    },
+    "/usr/lib/python3.12/pathlib.py": {
+      "bytes": 51153,
+      "sha256": "b43e134bf7479759838b4ecec3d78e0e67fdfde2d671c5c2d7886a47da93885d"
+    },
+    "/usr/lib/python3.12/posixpath.py": {
+      "bytes": 17623,
+      "sha256": "c443d7b8afad1717e7060ce49b3e04423058de56cd4246ee6bcc1ac962eb5c2b"
+    },
+    "/usr/lib/python3.12/selectors.py": {
+      "bytes": 19671,
+      "sha256": "1eeb102373e18c96311203f30c516e785bd8642275aa0bd66e43a284c9692385"
+    },
+    "/usr/lib/python3.12/shutil.py": {
+      "bytes": 58120,
+      "sha256": "819e518cb7a539d09b2526138015541b34d2646afb9c2f6ae4ffd476d6a0fcf4"
+    },
+    "/usr/lib/python3.12/tempfile.py": {
+      "bytes": 37334,
+      "sha256": "8c8033ed1426ace79e07a6608887d2a1694d817d63d61b04c3d59339f24b4269"
+    }
+  },
+  "versions": {
+    "3.12.3": {
+      "cleanup": "I authorize the absolute private path before os.open and carry that exact path/flags through its audit event under a LIFO ticket; relative audit text alone has no dir_fd meaning.",
+      "dispatch": "I use loaded function code identity plus exact target/attribute mapped to a unique AST patch; caller f_lineno is diagnostic only.",
+      "files": {
+        "pathlib.py": {
+          "bytes": 51153,
+          "path": "/usr/lib/python3.12/pathlib.py",
+          "sha256": "b43e134bf7479759838b4ecec3d78e0e67fdfde2d671c5c2d7886a47da93885d",
+          "symbols": [
+            {
+              "end_line": 842,
+              "line": 837,
+              "name": "stat",
+              "source": "    def stat(self, *, follow_symlinks=True):\n        \"\"\"\n        Return the result of the stat() system call on this path, like\n        os.stat() does.\n        \"\"\"\n        return os.stat(self, follow_symlinks=follow_symlinks)"
+            },
+            {
+              "end_line": 1255,
+              "line": 1230,
+              "name": "resolve",
+              "source": "    def resolve(self, strict=False):\n        \"\"\"\n        Make the path absolute, resolving all symlinks on the way and also\n        normalizing it.\n        \"\"\"\n\n        def check_eloop(e):\n            winerror = getattr(e, 'winerror', 0)\n            if e.errno == ELOOP or winerror == _WINERROR_CANT_RESOLVE_FILENAME:\n                raise RuntimeError(\"Symlink loop from %r\" % e.filename)\n\n        try:\n            s = self._flavour.realpath(self, strict=strict)\n        except OSError as e:\n            check_eloop(e)\n            raise\n        p = self.with_segments(s)\n\n        # In non-strict mode, realpath() doesn't raise on symlink loops.\n        # Ensure we get an exception by calling stat()\n        if not strict:\n            try:\n                p.stat()\n            except OSError as e:\n                check_eloop(e)\n        return p"
+            }
+          ]
+        },
+        "posixpath.py": {
+          "bytes": 17623,
+          "path": "/usr/lib/python3.12/posixpath.py",
+          "sha256": "c443d7b8afad1717e7060ce49b3e04423058de56cd4246ee6bcc1ac962eb5c2b",
+          "symbols": [
+            {
+              "end_line": 433,
+              "line": 428,
+              "name": "realpath",
+              "source": "def realpath(filename, *, strict=False):\n    \"\"\"Return the canonical path of the specified filename, eliminating any\nsymbolic links encountered in the path.\"\"\"\n    filename = os.fspath(filename)\n    path, ok = _joinrealpath(filename[:0], filename, strict, {})\n    return abspath(path)"
+            },
+            {
+              "end_line": 504,
+              "line": 437,
+              "name": "_joinrealpath",
+              "source": "def _joinrealpath(path, rest, strict, seen):\n    if isinstance(path, bytes):\n        sep = b'/'\n        curdir = b'.'\n        pardir = b'..'\n    else:\n        sep = '/'\n        curdir = '.'\n        pardir = '..'\n        getcwd = os.getcwd\n    if strict is ALLOW_MISSING:\n        ignored_error = FileNotFoundError\n    elif strict:\n        ignored_error = ()\n    else:\n        ignored_error = OSError\n\n    maxlinks = None\n\n    if isabs(rest):\n        rest = rest[1:]\n        path = sep\n\n    while rest:\n        name, _, rest = rest.partition(sep)\n        if not name or name == curdir:\n            # current dir\n            continue\n        if name == pardir:\n            # parent dir\n            if path:\n                path, name = split(path)\n                if name == pardir:\n                    path = join(path, pardir, pardir)\n            else:\n                path = pardir\n            continue\n        newpath = join(path, name)\n        try:\n            st = os.lstat(newpath)\n        except ignored_error:\n            is_link = False\n        else:\n            is_link = stat.S_ISLNK(st.st_mode)\n        if not is_link:\n            path = newpath\n            continue\n        # Resolve the symbolic link\n        if newpath in seen:\n            # Already seen this path\n            path = seen[newpath]\n            if path is not None:\n                # use cached value\n                continue\n            # The symlink is not resolved, so we must have a symlink loop.\n            if strict:\n                # Raise OSError(errno.ELOOP)\n                os.stat(newpath)\n            else:\n                # Return already resolved part + rest of the path unchanged.\n                return join(newpath, rest), False\n        seen[newpath] = None # not resolved symlink\n        path, ok = _joinrealpath(path, os.readlink(newpath), strict, seen)\n        if not ok:\n            return join(path, rest), False\n        seen[newpath] = path # resolved symlink\n\n    return path, True"
+            }
+          ]
+        },
+        "selectors.py": {
+          "bytes": 19671,
+          "path": "/usr/lib/python3.12/selectors.py",
+          "sha256": "1eeb102373e18c96311203f30c516e785bd8642275aa0bd66e43a284c9692385",
+          "symbols": [
+            {
+              "end_line": 203,
+              "line": 80,
+              "name": "BaseSelector",
+              "source": "class BaseSelector(metaclass=ABCMeta):\n    \"\"\"Selector abstract base class.\n\n    A selector supports registering file objects to be monitored for specific\n    I/O events.\n\n    A file object is a file descriptor or any object with a `fileno()` method.\n    An arbitrary object can be attached to the file object, which can be used\n    for example to store context information, a callback, etc.\n\n    A selector can use various implementations (select(), poll(), epoll()...)\n    depending on the platform. The default `Selector` class uses the most\n    efficient implementation on the current platform.\n    \"\"\"\n\n    @abstractmethod\n    def register(self, fileobj, events, data=None):\n        \"\"\"Register a file object.\n\n        Parameters:\n        fileobj -- file object or file descriptor\n        events  -- events to monitor (bitwise mask of EVENT_READ|EVENT_WRITE)\n        data    -- attached data\n\n        Returns:\n        SelectorKey instance\n\n        Raises:\n        ValueError if events is invalid\n        KeyError if fileobj is already registered\n        OSError if fileobj is closed or otherwise is unacceptable to\n                the underlying system call (if a system call is made)\n\n        Note:\n        OSError may or may not be raised\n        \"\"\"\n        raise NotImplementedError\n\n    @abstractmethod\n    def unregister(self, fileobj):\n        \"\"\"Unregister a file object.\n\n        Parameters:\n        fileobj -- file object or file descriptor\n\n        Returns:\n        SelectorKey instance\n\n        Raises:\n        KeyError if fileobj is not registered\n\n        Note:\n        If fileobj is registered but has since been closed this does\n        *not* raise OSError (even if the wrapped syscall does)\n        \"\"\"\n        raise NotImplementedError\n\n    def modify(self, fileobj, events, data=None):\n        \"\"\"Change a registered file object monitored events or attached data.\n\n        Parameters:\n        fileobj -- file object or file descriptor\n        events  -- events to monitor (bitwise mask of EVENT_READ|EVENT_WRITE)\n        data    -- attached data\n\n        Returns:\n        SelectorKey instance\n\n        Raises:\n        Anything that unregister() or register() raises\n        \"\"\"\n        self.unregister(fileobj)\n        return self.register(fileobj, events, data)\n\n    @abstractmethod\n    def select(self, timeout=None):\n        \"\"\"Perform the actual selection, until some monitored file objects are\n        ready or a timeout expires.\n\n        Parameters:\n        timeout -- if timeout > 0, this specifies the maximum wait time, in\n                   seconds\n                   if timeout <= 0, the select() call won't block, and will\n                   report the currently ready file objects\n                   if timeout is None, select() will block until a monitored\n                   file object becomes ready\n\n        Returns:\n        list of (key, events) for ready file objects\n        `events` is a bitwise mask of EVENT_READ|EVENT_WRITE\n        \"\"\"\n        raise NotImplementedError\n\n    def close(self):\n        \"\"\"Close the selector.\n\n        This must be called to make sure that any underlying resource is freed.\n        \"\"\"\n        pass\n\n    def get_key(self, fileobj):\n        \"\"\"Return the key associated to a registered file object.\n\n        Returns:\n        SelectorKey for this file object\n        \"\"\"\n        mapping = self.get_map()\n        if mapping is None:\n            raise RuntimeError('Selector is closed')\n        try:\n            return mapping[fileobj]\n        except KeyError:\n            raise KeyError(\"{!r} is not registered\".format(fileobj)) from None\n\n    @abstractmethod\n    def get_map(self):\n        \"\"\"Return a mapping of file objects to selector keys.\"\"\"\n        raise NotImplementedError\n\n    def __enter__(self):\n        return self\n\n    def __exit__(self, *args):\n        self.close()"
+            },
+            {
+              "end_line": 287,
+              "line": 206,
+              "name": "_BaseSelectorImpl",
+              "source": "class _BaseSelectorImpl(BaseSelector):\n    \"\"\"Base selector implementation.\"\"\"\n\n    def __init__(self):\n        # this maps file descriptors to keys\n        self._fd_to_key = {}\n        # read-only mapping returned by get_map()\n        self._map = _SelectorMapping(self)\n\n    def _fileobj_lookup(self, fileobj):\n        \"\"\"Return a file descriptor from a file object.\n\n        This wraps _fileobj_to_fd() to do an exhaustive search in case\n        the object is invalid but we still have it in our map.  This\n        is used by unregister() so we can unregister an object that\n        was previously registered even if it is closed.  It is also\n        used by _SelectorMapping.\n        \"\"\"\n        try:\n            return _fileobj_to_fd(fileobj)\n        except ValueError:\n            # Do an exhaustive search.\n            for key in self._fd_to_key.values():\n                if key.fileobj is fileobj:\n                    return key.fd\n            # Raise ValueError after all.\n            raise\n\n    def register(self, fileobj, events, data=None):\n        if (not events) or (events & ~(EVENT_READ | EVENT_WRITE)):\n            raise ValueError(\"Invalid events: {!r}\".format(events))\n\n        key = SelectorKey(fileobj, self._fileobj_lookup(fileobj), events, data)\n\n        if key.fd in self._fd_to_key:\n            raise KeyError(\"{!r} (FD {}) is already registered\"\n                           .format(fileobj, key.fd))\n\n        self._fd_to_key[key.fd] = key\n        return key\n\n    def unregister(self, fileobj):\n        try:\n            key = self._fd_to_key.pop(self._fileobj_lookup(fileobj))\n        except KeyError:\n            raise KeyError(\"{!r} is not registered\".format(fileobj)) from None\n        return key\n\n    def modify(self, fileobj, events, data=None):\n        try:\n            key = self._fd_to_key[self._fileobj_lookup(fileobj)]\n        except KeyError:\n            raise KeyError(\"{!r} is not registered\".format(fileobj)) from None\n        if events != key.events:\n            self.unregister(fileobj)\n            key = self.register(fileobj, events, data)\n        elif data != key.data:\n            # Use a shortcut to update the data.\n            key = key._replace(data=data)\n            self._fd_to_key[key.fd] = key\n        return key\n\n    def close(self):\n        self._fd_to_key.clear()\n        self._map = None\n\n    def get_map(self):\n        return self._map\n\n    def _key_from_fd(self, fd):\n        \"\"\"Return the key associated to a given file descriptor.\n\n        Parameters:\n        fd -- file descriptor\n\n        Returns:\n        corresponding key, or None if not found\n        \"\"\"\n        try:\n            return self._fd_to_key[fd]\n        except KeyError:\n            return None"
+            },
+            {
+              "end_line": 485,
+              "line": 442,
+              "name": "EpollSelector",
+              "source": "    class EpollSelector(_PollLikeSelector):\n        \"\"\"Epoll-based selector.\"\"\"\n        _selector_cls = select.epoll\n        _EVENT_READ = select.EPOLLIN\n        _EVENT_WRITE = select.EPOLLOUT\n\n        def fileno(self):\n            return self._selector.fileno()\n\n        def select(self, timeout=None):\n            if timeout is None:\n                timeout = -1\n            elif timeout <= 0:\n                timeout = 0\n            else:\n                # epoll_wait() has a resolution of 1 millisecond, round away\n                # from zero to wait *at least* timeout seconds.\n                timeout = math.ceil(timeout * 1e3) * 1e-3\n\n            # epoll_wait() expects `maxevents` to be greater than zero;\n            # we want to make sure that `select()` can be called when no\n            # FD is registered.\n            max_ev = max(len(self._fd_to_key), 1)\n\n            ready = []\n            try:\n                fd_event_list = self._selector.poll(timeout, max_ev)\n            except InterruptedError:\n                return ready\n            for fd, event in fd_event_list:\n                events = 0\n                if event & ~select.EPOLLIN:\n                    events |= EVENT_WRITE\n                if event & ~select.EPOLLOUT:\n                    events |= EVENT_READ\n\n                key = self._key_from_fd(fd)\n                if key:\n                    ready.append((key, events & key.events))\n            return ready\n\n        def close(self):\n            self._selector.close()\n            super().close()"
+            }
+          ]
+        },
+        "shutil.py": {
+          "bytes": 58120,
+          "path": "/usr/lib/python3.12/shutil.py",
+          "sha256": "819e518cb7a539d09b2526138015541b34d2646afb9c2f6ae4ffd476d6a0fcf4",
+          "symbols": [
+            {
+              "end_line": 717,
+              "line": 655,
+              "name": "_rmtree_safe_fd",
+              "source": "def _rmtree_safe_fd(topfd, path, onexc):\n    try:\n        with os.scandir(topfd) as scandir_it:\n            entries = list(scandir_it)\n    except OSError as err:\n        err.filename = path\n        onexc(os.scandir, path, err)\n        return\n    for entry in entries:\n        fullname = os.path.join(path, entry.name)\n        try:\n            is_dir = entry.is_dir(follow_symlinks=False)\n        except OSError:\n            is_dir = False\n        else:\n            if is_dir:\n                try:\n                    orig_st = entry.stat(follow_symlinks=False)\n                    is_dir = stat.S_ISDIR(orig_st.st_mode)\n                except OSError as err:\n                    onexc(os.lstat, fullname, err)\n                    continue\n        if is_dir:\n            try:\n                dirfd = os.open(entry.name, os.O_RDONLY | os.O_NONBLOCK, dir_fd=topfd)\n                dirfd_closed = False\n            except OSError as err:\n                onexc(os.open, fullname, err)\n            else:\n                try:\n                    if os.path.samestat(orig_st, os.fstat(dirfd)):\n                        _rmtree_safe_fd(dirfd, fullname, onexc)\n                        try:\n                            os.close(dirfd)\n                        except OSError as err:\n                            # close() should not be retried after an error.\n                            dirfd_closed = True\n                            onexc(os.close, fullname, err)\n                        dirfd_closed = True\n                        try:\n                            os.rmdir(entry.name, dir_fd=topfd)\n                        except OSError as err:\n                            onexc(os.rmdir, fullname, err)\n                    else:\n                        try:\n                            # This can only happen if someone replaces\n                            # a directory with a symlink after the call to\n                            # os.scandir or stat.S_ISDIR above.\n                            raise OSError(\"Cannot call rmtree on a symbolic \"\n                                          \"link\")\n                        except OSError as err:\n                            onexc(os.path.islink, fullname, err)\n                finally:\n                    if not dirfd_closed:\n                        try:\n                            os.close(dirfd)\n                        except OSError as err:\n                            onexc(os.close, fullname, err)\n        else:\n            try:\n                os.unlink(entry.name, dir_fd=topfd)\n            except OSError as err:\n                onexc(os.unlink, fullname, err)"
+            },
+            {
+              "end_line": 820,
+              "line": 724,
+              "name": "rmtree",
+              "source": "def rmtree(path, ignore_errors=False, onerror=None, *, onexc=None, dir_fd=None):\n    \"\"\"Recursively delete a directory tree.\n\n    If dir_fd is not None, it should be a file descriptor open to a directory;\n    path will then be relative to that directory.\n    dir_fd may not be implemented on your platform.\n    If it is unavailable, using it will raise a NotImplementedError.\n\n    If ignore_errors is set, errors are ignored; otherwise, if onexc or\n    onerror is set, it is called to handle the error with arguments (func,\n    path, exc_info) where func is platform and implementation dependent;\n    path is the argument to that function that caused it to fail; and\n    the value of exc_info describes the exception. For onexc it is the\n    exception instance, and for onerror it is a tuple as returned by\n    sys.exc_info().  If ignore_errors is false and both onexc and\n    onerror are None, the exception is reraised.\n\n    onerror is deprecated and only remains for backwards compatibility.\n    If both onerror and onexc are set, onerror is ignored and onexc is used.\n    \"\"\"\n\n    sys.audit(\"shutil.rmtree\", path, dir_fd)\n    if ignore_errors:\n        def onexc(*args):\n            pass\n    elif onerror is None and onexc is None:\n        def onexc(*args):\n            raise\n    elif onexc is None:\n        if onerror is None:\n            def onexc(*args):\n                raise\n        else:\n            # delegate to onerror\n            def onexc(*args):\n                func, path, exc = args\n                if exc is None:\n                    exc_info = None, None, None\n                else:\n                    exc_info = type(exc), exc, exc.__traceback__\n                return onerror(func, path, exc_info)\n\n    if _use_fd_functions:\n        # While the unsafe rmtree works fine on bytes, the fd based does not.\n        if isinstance(path, bytes):\n            path = os.fsdecode(path)\n        # Note: To guard against symlink races, we use the standard\n        # lstat()/open()/fstat() trick.\n        try:\n            orig_st = os.lstat(path, dir_fd=dir_fd)\n        except Exception as err:\n            onexc(os.lstat, path, err)\n            return\n        try:\n            fd = os.open(path, os.O_RDONLY | os.O_NONBLOCK, dir_fd=dir_fd)\n            fd_closed = False\n        except Exception as err:\n            onexc(os.open, path, err)\n            return\n        try:\n            if os.path.samestat(orig_st, os.fstat(fd)):\n                _rmtree_safe_fd(fd, path, onexc)\n                try:\n                    os.close(fd)\n                except OSError as err:\n                    # close() should not be retried after an error.\n                    fd_closed = True\n                    onexc(os.close, path, err)\n                fd_closed = True\n                try:\n                    os.rmdir(path, dir_fd=dir_fd)\n                except OSError as err:\n                    onexc(os.rmdir, path, err)\n            else:\n                try:\n                    # symlinks to directories are forbidden, see bug #1669\n                    raise OSError(\"Cannot call rmtree on a symbolic link\")\n                except OSError as err:\n                    onexc(os.path.islink, path, err)\n        finally:\n            if not fd_closed:\n                try:\n                    os.close(fd)\n                except OSError as err:\n                    onexc(os.close, path, err)\n    else:\n        if dir_fd is not None:\n            raise NotImplementedError(\"dir_fd unavailable on this platform\")\n        try:\n            if _rmtree_islink(path):\n                # symlinks to directories are forbidden, see bug #1669\n                raise OSError(\"Cannot call rmtree on a symbolic link\")\n        except OSError as err:\n            onexc(os.path.islink, path, err)\n            # can't continue even if onexc hook returns\n            return\n        return _rmtree_unsafe(path, onexc)"
+            }
+          ]
+        },
+        "tempfile.py": {
+          "bytes": 37334,
+          "path": "/usr/lib/python3.12/tempfile.py",
+          "sha256": "8c8033ed1426ace79e07a6608887d2a1694d817d63d61b04c3d59339f24b4269",
+          "symbols": [
+            {
+              "end_line": 1091,
+              "line": 999,
+              "name": "TemporaryDirectory",
+              "source": "class TemporaryDirectory:\n    \"\"\"Create and return a temporary directory.  This has the same\n    behavior as mkdtemp but can be used as a context manager.  For\n    example:\n\n        with TemporaryDirectory() as tmpdir:\n            ...\n\n    Upon exiting the context, the directory and everything contained\n    in it are removed (unless delete=False is passed or an exception\n    is raised during cleanup and ignore_cleanup_errors is not True).\n\n    Optional Arguments:\n        suffix - A str suffix for the directory name.  (see mkdtemp)\n        prefix - A str prefix for the directory name.  (see mkdtemp)\n        dir - A directory to create this temp dir in.  (see mkdtemp)\n        ignore_cleanup_errors - False; ignore exceptions during cleanup?\n        delete - True; whether the directory is automatically deleted.\n    \"\"\"\n\n    def __init__(self, suffix=None, prefix=None, dir=None,\n                 ignore_cleanup_errors=False, *, delete=True):\n        self.name = mkdtemp(suffix, prefix, dir)\n        self._ignore_cleanup_errors = ignore_cleanup_errors\n        self._delete = delete\n        self._finalizer = _weakref.finalize(\n            self, self._cleanup, self.name,\n            warn_message=\"Implicitly cleaning up {!r}\".format(self),\n            ignore_errors=self._ignore_cleanup_errors, delete=self._delete)\n\n    @classmethod\n    def _rmtree(cls, name, ignore_errors=False, repeated=False):\n        def onexc(func, path, exc):\n            if isinstance(exc, PermissionError):\n                if repeated and path == name:\n                    if ignore_errors:\n                        return\n                    raise\n\n                try:\n                    if path != name:\n                        _resetperms(_os.path.dirname(path))\n                    _resetperms(path)\n\n                    try:\n                        _os.unlink(path)\n                    except IsADirectoryError:\n                        cls._rmtree(path, ignore_errors=ignore_errors)\n                    except PermissionError:\n                        # The PermissionError handler was originally added for\n                        # FreeBSD in directories, but it seems that it is raised\n                        # on Windows too.\n                        # bpo-43153: Calling _rmtree again may\n                        # raise NotADirectoryError and mask the PermissionError.\n                        # So we must re-raise the current PermissionError if\n                        # path is not a directory.\n                        if not _os.path.isdir(path) or _os.path.isjunction(path):\n                            if ignore_errors:\n                                return\n                            raise\n                        cls._rmtree(path, ignore_errors=ignore_errors,\n                                    repeated=(path == name))\n                except FileNotFoundError:\n                    pass\n            elif isinstance(exc, FileNotFoundError):\n                pass\n            else:\n                if not ignore_errors:\n                    raise\n\n        _rmtree(name, onexc=onexc)\n\n    @classmethod\n    def _cleanup(cls, name, warn_message, ignore_errors=False, delete=True):\n        if delete:\n            cls._rmtree(name, ignore_errors=ignore_errors)\n            _warnings.warn(warn_message, ResourceWarning)\n\n    def __repr__(self):\n        return \"<{} {!r}>\".format(self.__class__.__name__, self.name)\n\n    def __enter__(self):\n        return self.name\n\n    def __exit__(self, exc, value, tb):\n        if self._delete:\n            self.cleanup()\n\n    def cleanup(self):\n        if self._finalizer.detach() or _os.path.exists(self.name):\n            self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)\n\n    __class_getitem__ = classmethod(_types.GenericAlias)"
+            }
+          ]
+        }
+      },
+      "realpath": "I allow only stat/lstat/readlink metadata on strict private-root ancestors; no ancestor data read, directory listing or mutation."
+    },
+    "3.15.2": {
+      "cleanup": "I authorize the absolute private path before os.open and carry that exact path/flags through its audit event under a LIFO ticket; relative audit text alone has no dir_fd meaning.",
+      "dispatch": "I use loaded function code identity plus exact target/attribute mapped to a unique AST patch; caller f_lineno is diagnostic only.",
+      "files": {
+        "_local.py": {
+          "bytes": 262,
+          "path": "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2/lib/python3.15/pathlib/_local.py",
+          "sha256": "dd1067a4fc49212d10583e0a340cd87eb638a7d70725203d40834b70272fa675",
+          "symbols": []
+        },
+        "pathlib/__init__.py": {
+          "bytes": 54405,
+          "path": "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2/lib/python3.15/pathlib/__init__.py",
+          "sha256": "5aa0c2ede47406f28d38c02c82fc573270fd6fab2744c1d9b3ff9b28d8f0d8fd",
+          "symbols": [
+            {
+              "end_line": 853,
+              "line": 848,
+              "name": "stat",
+              "source": "def stat(self, *, follow_symlinks=True):\n        \"\"\"\n        Return the result of the stat() system call on this path, like\n        os.stat() does.\n        \"\"\"\n        return os.stat(self, follow_symlinks=follow_symlinks)"
+            },
+            {
+              "end_line": 1137,
+              "line": 1131,
+              "name": "resolve",
+              "source": "def resolve(self, strict=False):\n        \"\"\"\n        Make the path absolute, resolving all symlinks on the way and also\n        normalizing it.\n        \"\"\"\n\n        return self.with_segments(os.path.realpath(self, strict=strict))"
+            }
+          ]
+        },
+        "posixpath.py": {
+          "bytes": 19088,
+          "path": "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2/lib/python3.15/posixpath.py",
+          "sha256": "fb385aa49b97674cd1eb2b71b2407874e4a3579e3bcb7b31e0cb89a00de373df",
+          "symbols": [
+            {
+              "end_line": 513,
+              "line": 389,
+              "name": "realpath",
+              "source": "def realpath(filename, /, *, strict=False):\n    \"\"\"Return the canonical path of the specified filename, eliminating any\nsymbolic links encountered in the path.\"\"\"\n    filename = os.fspath(filename)\n    if isinstance(filename, bytes):\n        sep = b'/'\n        curdir = b'.'\n        pardir = b'..'\n        getcwd = os.getcwdb\n    else:\n        sep = '/'\n        curdir = '.'\n        pardir = '..'\n        getcwd = os.getcwd\n    if strict is ALLOW_MISSING:\n        ignored_error = FileNotFoundError\n    elif strict is ALL_BUT_LAST:\n        ignored_error = FileNotFoundError\n    elif strict:\n        ignored_error = ()\n    else:\n        ignored_error = OSError\n\n    lstat = os.lstat\n    readlink = os.readlink\n    maxlinks = None\n\n    # The stack of unresolved path parts. When popped, a special value of None\n    # indicates that a symlink target has been resolved, and that the original\n    # symlink path can be retrieved by popping again. The [::-1] slice is a\n    # very fast way of spelling list(reversed(...)).\n    rest = filename.rstrip(sep).split(sep)[::-1]\n\n    # Number of unprocessed parts in 'rest'. This can differ from len(rest)\n    # later, because 'rest' might contain markers for unresolved symlinks.\n    part_count = len(rest)\n\n    # The resolved path, which is absolute throughout this function.\n    # Note: getcwd() returns a normalized and symlink-free path.\n    path = sep if filename.startswith(sep) else getcwd()\n    trailing_sep = filename.endswith(sep)\n\n    # Mapping from symlink paths to *fully resolved* symlink targets. If a\n    # symlink is encountered but not yet resolved, the value is None. This is\n    # used both to detect symlink loops and to speed up repeated traversals of\n    # the same links.\n    seen = {}\n\n    # Number of symlinks traversed. When the number of traversals is limited\n    # by *maxlinks*, this is used instead of *seen* to detect symlink loops.\n    link_count = 0\n\n    while part_count:\n        name = rest.pop()\n        if name is None:\n            # resolved symlink target\n            seen[rest.pop()] = path\n            continue\n        part_count -= 1\n        if not name or name == curdir:\n            # current dir\n            continue\n        if name == pardir:\n            # parent dir\n            path = path[:path.rindex(sep)] or sep\n            continue\n        if path == sep:\n            newpath = path + name\n        else:\n            newpath = path + sep + name\n        try:\n            st_mode = lstat(newpath).st_mode\n            if not stat.S_ISLNK(st_mode):\n                if (strict and (part_count or trailing_sep)\n                    and not stat.S_ISDIR(st_mode)):\n                    raise OSError(errno.ENOTDIR, os.strerror(errno.ENOTDIR),\n                                  newpath)\n                path = newpath\n                continue\n            elif maxlinks is not None:\n                link_count += 1\n                if link_count > maxlinks:\n                    if strict:\n                        raise OSError(errno.ELOOP, os.strerror(errno.ELOOP),\n                                      newpath)\n                    path = newpath\n                    continue\n            elif newpath in seen:\n                # Already seen this path\n                path = seen[newpath]\n                if path is not None:\n                    # use cached value\n                    continue\n                # The symlink is not resolved, so we must have a symlink loop.\n                if strict:\n                    raise OSError(errno.ELOOP, os.strerror(errno.ELOOP),\n                                  newpath)\n                path = newpath\n                continue\n            target = readlink(newpath)\n        except ignored_error:\n            if strict is ALL_BUT_LAST and part_count:\n                raise\n        else:\n            # Resolve the symbolic link\n            if target.startswith(sep):\n                # Symlink target is absolute; reset resolved path.\n                path = sep\n            if maxlinks is None:\n                # Mark this symlink as seen but not fully resolved.\n                seen[newpath] = None\n                # Push the symlink path onto the stack, and signal its specialness\n                # by also pushing None. When these entries are popped, we'll\n                # record the fully-resolved symlink target in the 'seen' mapping.\n                rest.append(newpath)\n                rest.append(None)\n            # Push the unresolved symlink target parts onto the stack.\n            target_parts = target.split(sep)[::-1]\n            rest.extend(target_parts)\n            part_count += len(target_parts)\n            continue\n        # An error occurred and was ignored.\n        path = newpath\n\n    return path"
+            }
+          ]
+        },
+        "selectors.py": {
+          "bytes": 19457,
+          "path": "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2/lib/python3.15/selectors.py",
+          "sha256": "4b8a60cfbb619d080f87dffe1578372e56e8c0ac826f043224a154cf7b77606d",
+          "symbols": [
+            {
+              "end_line": 207,
+              "line": 84,
+              "name": "BaseSelector",
+              "source": "class BaseSelector(metaclass=ABCMeta):\n    \"\"\"Selector abstract base class.\n\n    A selector supports registering file objects to be monitored for specific\n    I/O events.\n\n    A file object is a file descriptor or any object with a `fileno()` method.\n    An arbitrary object can be attached to the file object, which can be used\n    for example to store context information, a callback, etc.\n\n    A selector can use various implementations (select(), poll(), epoll()...)\n    depending on the platform. The default `Selector` class uses the most\n    efficient implementation on the current platform.\n    \"\"\"\n\n    @abstractmethod\n    def register(self, fileobj, events, data=None):\n        \"\"\"Register a file object.\n\n        Parameters:\n        fileobj -- file object or file descriptor\n        events  -- events to monitor (bitwise mask of EVENT_READ|EVENT_WRITE)\n        data    -- attached data\n\n        Returns:\n        SelectorKey instance\n\n        Raises:\n        ValueError if events is invalid\n        KeyError if fileobj is already registered\n        OSError if fileobj is closed or otherwise is unacceptable to\n                the underlying system call (if a system call is made)\n\n        Note:\n        OSError may or may not be raised\n        \"\"\"\n        raise NotImplementedError\n\n    @abstractmethod\n    def unregister(self, fileobj):\n        \"\"\"Unregister a file object.\n\n        Parameters:\n        fileobj -- file object or file descriptor\n\n        Returns:\n        SelectorKey instance\n\n        Raises:\n        KeyError if fileobj is not registered\n\n        Note:\n        If fileobj is registered but has since been closed this does\n        *not* raise OSError (even if the wrapped syscall does)\n        \"\"\"\n        raise NotImplementedError\n\n    def modify(self, fileobj, events, data=None):\n        \"\"\"Change a registered file object monitored events or attached data.\n\n        Parameters:\n        fileobj -- file object or file descriptor\n        events  -- events to monitor (bitwise mask of EVENT_READ|EVENT_WRITE)\n        data    -- attached data\n\n        Returns:\n        SelectorKey instance\n\n        Raises:\n        Anything that unregister() or register() raises\n        \"\"\"\n        self.unregister(fileobj)\n        return self.register(fileobj, events, data)\n\n    @abstractmethod\n    def select(self, timeout=None):\n        \"\"\"Perform the actual selection, until some monitored file objects are\n        ready or a timeout expires.\n\n        Parameters:\n        timeout -- if timeout > 0, this specifies the maximum wait time, in\n                   seconds\n                   if timeout <= 0, the select() call won't block, and will\n                   report the currently ready file objects\n                   if timeout is None, select() will block until a monitored\n                   file object becomes ready\n\n        Returns:\n        list of (key, events) for ready file objects\n        `events` is a bitwise mask of EVENT_READ|EVENT_WRITE\n        \"\"\"\n        raise NotImplementedError\n\n    def close(self):\n        \"\"\"Close the selector.\n\n        This must be called to make sure that any underlying resource is freed.\n        \"\"\"\n        pass\n\n    def get_key(self, fileobj):\n        \"\"\"Return the key associated to a registered file object.\n\n        Returns:\n        SelectorKey for this file object\n        \"\"\"\n        mapping = self.get_map()\n        if mapping is None:\n            raise RuntimeError('Selector is closed')\n        try:\n            return mapping[fileobj]\n        except KeyError:\n            raise KeyError(\"{!r} is not registered\".format(fileobj)) from None\n\n    @abstractmethod\n    def get_map(self):\n        \"\"\"Return a mapping of file objects to selector keys.\"\"\"\n        raise NotImplementedError\n\n    def __enter__(self):\n        return self\n\n    def __exit__(self, *args):\n        self.close()"
+            },
+            {
+              "end_line": 277,
+              "line": 210,
+              "name": "_BaseSelectorImpl",
+              "source": "class _BaseSelectorImpl(BaseSelector):\n    \"\"\"Base selector implementation.\"\"\"\n\n    def __init__(self):\n        # this maps file descriptors to keys\n        self._fd_to_key = {}\n        # read-only mapping returned by get_map()\n        self._map = _SelectorMapping(self)\n\n    def _fileobj_lookup(self, fileobj):\n        \"\"\"Return a file descriptor from a file object.\n\n        This wraps _fileobj_to_fd() to do an exhaustive search in case\n        the object is invalid but we still have it in our map.  This\n        is used by unregister() so we can unregister an object that\n        was previously registered even if it is closed.  It is also\n        used by _SelectorMapping.\n        \"\"\"\n        try:\n            return _fileobj_to_fd(fileobj)\n        except ValueError:\n            # Do an exhaustive search.\n            for key in self._fd_to_key.values():\n                if key.fileobj is fileobj:\n                    return key.fd\n            # Raise ValueError after all.\n            raise\n\n    def register(self, fileobj, events, data=None):\n        if (not events) or (events & ~(EVENT_READ | EVENT_WRITE)):\n            raise ValueError(\"Invalid events: {!r}\".format(events))\n\n        key = SelectorKey(fileobj, self._fileobj_lookup(fileobj), events, data)\n\n        if key.fd in self._fd_to_key:\n            raise KeyError(\"{!r} (FD {}) is already registered\"\n                           .format(fileobj, key.fd))\n\n        self._fd_to_key[key.fd] = key\n        return key\n\n    def unregister(self, fileobj):\n        try:\n            key = self._fd_to_key.pop(self._fileobj_lookup(fileobj))\n        except KeyError:\n            raise KeyError(\"{!r} is not registered\".format(fileobj)) from None\n        return key\n\n    def modify(self, fileobj, events, data=None):\n        try:\n            key = self._fd_to_key[self._fileobj_lookup(fileobj)]\n        except KeyError:\n            raise KeyError(\"{!r} is not registered\".format(fileobj)) from None\n        if events != key.events:\n            self.unregister(fileobj)\n            key = self.register(fileobj, events, data)\n        elif data != key.data:\n            # Use a shortcut to update the data.\n            key = key._replace(data=data)\n            self._fd_to_key[key.fd] = key\n        return key\n\n    def close(self):\n        self._fd_to_key.clear()\n        self._map = None\n\n    def get_map(self):\n        return self._map"
+            },
+            {
+              "end_line": 467,
+              "line": 426,
+              "name": "EpollSelector",
+              "source": "    class EpollSelector(_PollLikeSelector):\n        \"\"\"Epoll-based selector.\"\"\"\n        _selector_cls = select.epoll\n        _EVENT_READ = select.EPOLLIN\n        _EVENT_WRITE = select.EPOLLOUT\n\n        def fileno(self):\n            return self._selector.fileno()\n\n        def select(self, timeout=None):\n            if timeout is None:\n                timeout = -1\n            elif timeout <= 0:\n                timeout = 0\n            else:\n                # epoll_wait() has a resolution of 1 millisecond, round away\n                # from zero to wait *at least* timeout seconds.\n                timeout = math.ceil(timeout * 1e3) * 1e-3\n\n            # epoll_wait() expects `maxevents` to be greater than zero;\n            # we want to make sure that `select()` can be called when no\n            # FD is registered.\n            max_ev = len(self._fd_to_key) or 1\n\n            ready = []\n            try:\n                fd_event_list = self._selector.poll(timeout, max_ev)\n            except InterruptedError:\n                return ready\n\n            fd_to_key = self._fd_to_key\n            for fd, event in fd_event_list:\n                key = fd_to_key.get(fd)\n                if key:\n                    events = ((event & _NOT_EPOLLIN and EVENT_WRITE)\n                              | (event & _NOT_EPOLLOUT and EVENT_READ))\n                    ready.append((key, events & key.events))\n            return ready\n\n        def close(self):\n            self._selector.close()\n            super().close()"
+            }
+          ]
+        },
+        "shutil.py": {
+          "bytes": 60689,
+          "path": "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2/lib/python3.15/shutil.py",
+          "sha256": "98e55751e02872a25e35cc39798accffc272044d7551643a26fcc731470adc44",
+          "symbols": [
+            {
+              "end_line": 731,
+              "line": 714,
+              "name": "_rmtree_safe_fd",
+              "source": "def _rmtree_safe_fd(path, dir_fd, onexc):\n    # While the unsafe rmtree works fine on bytes, the fd based does not.\n    if isinstance(path, bytes):\n        path = os.fsdecode(path)\n    stack = [(os.lstat, dir_fd, path, None)]\n    try:\n        while stack:\n            _rmtree_safe_fd_step(stack, onexc)\n    finally:\n        # Close any file descriptors still on the stack.\n        while stack:\n            func, fd, path, entry = stack.pop()\n            if func is not os.close:\n                continue\n            try:\n                os.close(fd)\n            except OSError as err:\n                onexc(os.close, path, err)"
+            },
+            {
+              "end_line": 803,
+              "line": 733,
+              "name": "_rmtree_safe_fd_step",
+              "source": "def _rmtree_safe_fd_step(stack, onexc):\n    # Each stack item has four elements:\n    # * func: The first operation to perform: os.lstat, os.close or os.rmdir.\n    #   Walking a directory starts with an os.lstat() to detect symlinks; in\n    #   this case, func is updated before subsequent operations and passed to\n    #   onexc() if an error occurs.\n    # * dirfd: Open file descriptor, or None if we're processing the top-level\n    #   directory given to rmtree() and the user didn't supply dir_fd.\n    # * path: Path of file to operate upon. This is passed to onexc() if an\n    #   error occurs.\n    # * orig_entry: os.DirEntry, or None if we're processing the top-level\n    #   directory given to rmtree(). We used the cached stat() of the entry to\n    #   save a call to os.lstat() when walking subdirectories.\n    func, dirfd, path, orig_entry = stack.pop()\n    name = path if orig_entry is None else orig_entry.name\n    parent_fd = None if func is os.close else dirfd\n    try:\n        if func is os.close:\n            os.close(dirfd)\n            return\n        if func is os.rmdir:\n            os.rmdir(name, dir_fd=dirfd)\n            return\n\n        # Note: To guard against symlink races, we use the standard\n        # lstat()/open()/fstat() trick.\n        assert func is os.lstat\n        if orig_entry is None:\n            orig_st = os.lstat(name, dir_fd=dirfd)\n        else:\n            orig_st = orig_entry.stat(follow_symlinks=False)\n\n        func = os.open  # For error reporting.\n        topfd = os.open(name, os.O_RDONLY | os.O_NONBLOCK, dir_fd=dirfd)\n\n        func = os.path.islink  # For error reporting.\n        try:\n            if not os.path.samestat(orig_st, os.fstat(topfd)):\n                # Symlinks to directories are forbidden, see GH-46010.\n                raise OSError(\"Cannot call rmtree on a symbolic link\")\n            stack.append((os.rmdir, dirfd, path, orig_entry))\n        finally:\n            stack.append((os.close, topfd, path, orig_entry))\n\n        func = os.scandir  # For error reporting.\n        with os.scandir(topfd) as scandir_it:\n            entries = list(scandir_it)\n        for entry in entries:\n            fullname = os.path.join(path, entry.name)\n            try:\n                if entry.is_dir(follow_symlinks=False):\n                    # Traverse into sub-directory.\n                    stack.append((os.lstat, topfd, fullname, entry))\n                    continue\n            except FileNotFoundError:\n                continue\n            except OSError:\n                pass\n            try:\n                os.unlink(entry.name, dir_fd=topfd)\n            except FileNotFoundError:\n                continue\n            except OSError as err:\n                onexc(os.unlink, fullname, err, direntry=entry, dir_fd=topfd)\n    except FileNotFoundError as err:\n        if orig_entry is None or func is os.close:\n            err.filename = path\n            onexc(func, path, err, direntry=orig_entry, dir_fd=parent_fd)\n    except OSError as err:\n        err.filename = path\n        onexc(func, path, err, direntry=orig_entry, dir_fd=parent_fd)"
+            },
+            {
+              "end_line": 859,
+              "line": 811,
+              "name": "rmtree",
+              "source": "def rmtree(path, ignore_errors=False, onerror=None, *, onexc=None, dir_fd=None,\n           _onexc_kwargs=False):\n    \"\"\"Recursively delete a directory tree.\n\n    If dir_fd is not None, it should be a file descriptor open to a directory;\n    path will then be relative to that directory.\n    dir_fd may not be implemented on your platform.\n    If it is unavailable, using it will raise a NotImplementedError.\n\n    If ignore_errors is set, errors are ignored; otherwise, if onexc or\n    onerror is set, it is called to handle the error with arguments (func,\n    path, exc_info) where func is platform and implementation dependent;\n    path is the argument to that function that caused it to fail; and\n    the value of exc_info describes the exception. For onexc it is the\n    exception instance, and for onerror it is a tuple as returned by\n    sys.exc_info().  If ignore_errors is false and both onexc and\n    onerror are None, the exception is reraised.\n\n    onerror is deprecated and only remains for backwards compatibility.\n    If both onerror and onexc are set, onerror is ignored and onexc is used.\n    \"\"\"\n\n    sys.audit(\"shutil.rmtree\", path, dir_fd)\n    if ignore_errors:\n        def onexc(*args, **kwargs):\n            pass\n    elif onerror is None and onexc is None:\n        def onexc(*args, **kwargs):\n            raise\n    elif onexc is None:\n        if onerror is None:\n            def onexc(*args, **kwargs):\n                raise\n        else:\n            # delegate to onerror\n            def onexc(*args, **kwargs):\n                func, path, exc = args\n                if exc is None:\n                    exc_info = None, None, None\n                else:\n                    exc_info = type(exc), exc, exc.__traceback__\n                return onerror(func, path, exc_info)\n    elif not _onexc_kwargs:\n        # Only the internal caller in tempfile asks for the extra arguments.\n        _onexc = onexc\n        def onexc(func, path, err, **kwargs):\n            return _onexc(func, path, err)\n\n    _rmtree_impl(path, dir_fd, onexc)"
+            }
+          ]
+        },
+        "tempfile.py": {
+          "bytes": 36141,
+          "path": "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2/lib/python3.15/tempfile.py",
+          "sha256": "27d249cdc722ec6a574bd068962a09d50d52976b24a02e59aa4b4033f3d04d07",
+          "symbols": [
+            {
+              "end_line": 1057,
+              "line": 939,
+              "name": "TemporaryDirectory",
+              "source": "class TemporaryDirectory:\n    \"\"\"Create and return a temporary directory.  This has the same\n    behavior as mkdtemp but can be used as a context manager.  For\n    example:\n\n        with TemporaryDirectory() as tmpdir:\n            ...\n\n    Upon exiting the context, the directory and everything contained\n    in it are removed (unless delete=False is passed or an exception\n    is raised during cleanup and ignore_cleanup_errors is not True).\n\n    Optional Arguments:\n        suffix - A str suffix for the directory name.  (see mkdtemp)\n        prefix - A str prefix for the directory name.  (see mkdtemp)\n        dir - A directory to create this temp dir in.  (see mkdtemp)\n        ignore_cleanup_errors - False; ignore exceptions during cleanup?\n        delete - True; whether the directory is automatically deleted.\n    \"\"\"\n\n    def __init__(self, suffix=None, prefix=None, dir=None,\n                 ignore_cleanup_errors=False, *, delete=True):\n        self.name = mkdtemp(suffix, prefix, dir)\n        self._ignore_cleanup_errors = ignore_cleanup_errors\n        self._delete = delete\n        self._finalizer = _weakref.finalize(\n            self, self._cleanup, self.name,\n            warn_message=\"Implicitly cleaning up {!r}\".format(self),\n            ignore_errors=self._ignore_cleanup_errors, delete=self._delete)\n\n    @classmethod\n    def _rmtree(cls, name, ignore_errors=False, repeated=False, dir_fd=None,\n                fullname=None):\n        if fullname is None:\n            fullname = name\n\n        def onexc(func, path, exc, direntry=None, dir_fd=None):\n            # On DragonFly BSD, UF_NOUNLINK removal fails with EISDIR, not EPERM.\n            if isinstance(exc, (PermissionError, IsADirectoryError)):\n                if repeated and path == name:\n                    if ignore_errors:\n                        return\n                    raise\n\n                # fullpath is path as seen from the working directory\n                fullpath = fullname + path[len(name):]\n                # base is path relative to dir_fd, the directory rmtree()\n                # reached it through, or the whole path when there is none\n                if dir_fd is None or not _rmtree_use_dir_fd:\n                    base, dir_fd = path, None\n                elif direntry is None:\n                    base = path\n                else:\n                    base = direntry.name\n\n                try:\n                    if path != name:\n                        # The parent directory of path is the one referred to\n                        # by dir_fd.\n                        _resetperms_fd(dir_fd, _os.path.dirname(fullpath))\n                    _resetperms_at(base, dir_fd, fullpath)\n\n                    try:\n                        _os.unlink(base, dir_fd=dir_fd)\n                    except IsADirectoryError:\n                        cls._rmtree(base, ignore_errors=ignore_errors,\n                                    repeated=(path == name),\n                                    dir_fd=dir_fd, fullname=fullpath)\n                    except PermissionError:\n                        # The PermissionError handler was originally added for\n                        # FreeBSD in directories, but it seems that it is raised\n                        # on Windows too.\n                        # bpo-43153: Calling _rmtree again may\n                        # raise NotADirectoryError and mask the PermissionError.\n                        # So we must re-raise the current PermissionError if\n                        # path is not a directory.\n                        if (not _os.path.isdir(fullpath)\n                                or _os.path.isjunction(fullpath)):\n                            if ignore_errors:\n                                return\n                            raise\n                        cls._rmtree(base, ignore_errors=ignore_errors,\n                                    repeated=(path == name),\n                                    dir_fd=dir_fd, fullname=fullpath)\n                except FileNotFoundError:\n                    pass\n                except OSError:\n                    if ignore_errors:\n                        return\n                    raise\n            elif isinstance(exc, FileNotFoundError):\n                pass\n            else:\n                if not ignore_errors:\n                    raise\n\n        _shutil.rmtree(name, onexc=onexc, dir_fd=dir_fd, _onexc_kwargs=True)\n\n    @classmethod\n    def _cleanup(cls, name, warn_message, ignore_errors=False, delete=True):\n        if delete:\n            cls._rmtree(name, ignore_errors=ignore_errors)\n            _warnings.warn(warn_message, ResourceWarning)\n\n    def __repr__(self):\n        return \"<{} {!r}>\".format(self.__class__.__name__, self.name)\n\n    def __enter__(self):\n        return self.name\n\n    def __exit__(self, exc, value, tb):\n        if self._delete:\n            self.cleanup()\n\n    def cleanup(self):\n        if self._finalizer.detach() or _os.path.exists(self.name):\n            self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)\n\n    __class_getitem__ = classmethod(_types.GenericAlias)"
+            }
+          ]
+        }
+      },
+      "realpath": "I allow only stat/lstat/readlink metadata on strict private-root ancestors; no ancestor data read, directory listing or mutation."
+    }
+  }
+}

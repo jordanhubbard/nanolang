@@ -1,0 +1,19 @@
+{
+  "approved_roadmap_snapshot": "ec4ac0948677a28506be4ae2f6a91579f486a6de8c31e4074c675b540faf87e7",
+  "checked_at": "2026-12-06T14:58:14.106333+00:00",
+  "config_paths": 91,
+  "design_changed": [
+    "docs/ROADMAP.md"
+  ],
+  "design_input_count": 2856,
+  "metadata_only": true,
+  "new_program_total_bytes": 145763,
+  "new_target_executed": false,
+  "prior_failed_changes": {
+    "current_input_sha256": [
+      "docs/ROADMAP.md"
+    ],
+    "retained_output_sha256": []
+  },
+  "protected_C_sha256": "bb1485f6d941ee5357b8cb76c249e4bd6cbfca4545d6934048915c703c3325cc"
+}

@@ -1,0 +1,595 @@
+{
+  "cases": [
+    {
+      "args": [],
+      "factory_calls": 1,
+      "kind": "original",
+      "kwargs": {},
+      "notice_with_queue": 1,
+      "ordinal": 1,
+      "route": "live",
+      "source": {
+        "expression": "run_case()",
+        "file": "check_native_live_control.py",
+        "line": 153,
+        "sha256": "99ef61dd54764d5df54a7f0d56f60590a28c096ee03353c0be1ddca22d0908a7"
+      },
+      "view_closes": 1
+    },
+    {
+      "args": [],
+      "factory_calls": 1,
+      "kind": "original",
+      "kwargs": {
+        "evidence_failure": true
+      },
+      "notice_with_queue": 1,
+      "ordinal": 2,
+      "route": "live",
+      "source": {
+        "expression": "run_case(evidence_failure=True)",
+        "file": "check_native_live_control.py",
+        "line": 153,
+        "sha256": "99ef61dd54764d5df54a7f0d56f60590a28c096ee03353c0be1ddca22d0908a7"
+      },
+      "view_closes": 1
+    },
+    {
+      "args": [],
+      "factory_calls": 1,
+      "kind": "original",
+      "kwargs": {
+        "failure": "primary-mid"
+      },
+      "notice_with_queue": 1,
+      "ordinal": 3,
+      "route": "live",
+      "source": {
+        "expression": "run_case(failure=failure)",
+        "file": "check_native_live_control.py",
+        "line": 154,
+        "sha256": "99ef61dd54764d5df54a7f0d56f60590a28c096ee03353c0be1ddca22d0908a7"
+      },
+      "view_closes": 1
+    },
+    {
+      "args": [],
+      "factory_calls": 1,
+      "kind": "original",
+      "kwargs": {
+        "failure": "cancel-mid"
+      },
+      "notice_with_queue": 1,
+      "ordinal": 4,
+      "route": "live",
+      "source": {
+        "expression": "run_case(failure=failure)",
+        "file": "check_native_live_control.py",
+        "line": 154,
+        "sha256": "99ef61dd54764d5df54a7f0d56f60590a28c096ee03353c0be1ddca22d0908a7"
+      },
+      "view_closes": 1
+    },
+    {
+      "args": [],
+      "factory_calls": 1,
+      "kind": "original",
+      "kwargs": {
+        "failure": "late-cancel"
+      },
+      "notice_with_queue": 1,
+      "ordinal": 5,
+      "route": "live",
+      "source": {
+        "expression": "run_case(failure=failure)",
+        "file": "check_native_live_control.py",
+        "line": 154,
+        "sha256": "99ef61dd54764d5df54a7f0d56f60590a28c096ee03353c0be1ddca22d0908a7"
+      },
+      "view_closes": 1
+    },
+    {
+      "args": [],
+      "factory_calls": 1,
+      "kind": "original",
+      "kwargs": {
+        "failure": "final-context"
+      },
+      "notice_with_queue": 1,
+      "ordinal": 6,
+      "route": "live",
+      "source": {
+        "expression": "run_case(failure=failure)",
+        "file": "check_native_live_control.py",
+        "line": 154,
+        "sha256": "99ef61dd54764d5df54a7f0d56f60590a28c096ee03353c0be1ddca22d0908a7"
+      },
+      "view_closes": 1
+    },
+    {
+      "args": [],
+      "factory_calls": 1,
+      "kind": "nearby-positive",
+      "kwargs": {},
+      "notice_with_queue": 1,
+      "ordinal": 7,
+      "route": "live",
+      "source": {
+        "call": "module.run_case()",
+        "file": "source_model.py",
+        "function": "run"
+      },
+      "view_closes": 1
+    },
+    {
+      "args": [],
+      "factory_calls": 1,
+      "kind": "q-write-substitution",
+      "kwargs": {},
+      "notice_with_queue": 1,
+      "ordinal": 8,
+      "route": "live",
+      "source": {
+        "call": "module.run_case()",
+        "file": "source_model.py",
+        "function": "run"
+      },
+      "view_closes": 1
+    },
+    {
+      "args": [
+        "strict"
+      ],
+      "factory_calls": 1,
+      "kind": "original",
+      "kwargs": {},
+      "notice_with_queue": 1,
+      "ordinal": 9,
+      "route": "alarm",
+      "source": {
+        "expression": "run_case('strict')",
+        "file": "check_native_alarm_control.py",
+        "line": 253,
+        "sha256": "9e86a318a93fb2446ccd6bf895fb4ef6ecb564272895d88e6dd97f41e2f25b9a"
+      },
+      "view_closes": 1
+    },
+    {
+      "args": [],
+      "factory_calls": 1,
+      "kind": "original",
+      "kwargs": {},
+      "notice_with_queue": 1,
+      "ordinal": 10,
+      "route": "alarm",
+      "source": {
+        "expression": "run_case()",
+        "file": "check_native_alarm_control.py",
+        "line": 253,
+        "sha256": "9e86a318a93fb2446ccd6bf895fb4ef6ecb564272895d88e6dd97f41e2f25b9a"
+      },
+      "view_closes": 1
+    },
+    {
+      "args": [],
+      "factory_calls": 1,
+      "kind": "original",
+      "kwargs": {
+        "failure": "mid-generation"
+      },
+      "notice_with_queue": 1,
+      "ordinal": 11,
+      "route": "alarm",
+      "source": {
+        "expression": "run_case(failure=failure)",
+        "file": "check_native_alarm_control.py",
+        "line": 255,
+        "sha256": "9e86a318a93fb2446ccd6bf895fb4ef6ecb564272895d88e6dd97f41e2f25b9a"
+      },
+      "view_closes": 1
+    },
+    {
+      "args": [],
+      "factory_calls": 1,
+      "kind": "original",
+      "kwargs": {
+        "failure": "early-sample"
+      },
+      "notice_with_queue": 1,
+      "ordinal": 12,
+      "route": "alarm",
+      "source": {
+        "expression": "run_case(failure=failure)",
+        "file": "check_native_alarm_control.py",
+        "line": 255,
+        "sha256": "9e86a318a93fb2446ccd6bf895fb4ef6ecb564272895d88e6dd97f41e2f25b9a"
+      },
+      "view_closes": 1
+    },
+    {
+      "args": [],
+      "factory_calls": 1,
+      "kind": "original",
+      "kwargs": {
+        "failure": "wait-status"
+      },
+      "notice_with_queue": 1,
+      "ordinal": 13,
+      "route": "alarm",
+      "source": {
+        "expression": "run_case(failure=failure)",
+        "file": "check_native_alarm_control.py",
+        "line": 255,
+        "sha256": "9e86a318a93fb2446ccd6bf895fb4ef6ecb564272895d88e6dd97f41e2f25b9a"
+      },
+      "view_closes": 1
+    },
+    {
+      "args": [],
+      "factory_calls": 1,
+      "kind": "original",
+      "kwargs": {
+        "failure": "post-stopped"
+      },
+      "notice_with_queue": 1,
+      "ordinal": 14,
+      "route": "alarm",
+      "source": {
+        "expression": "run_case(failure=failure)",
+        "file": "check_native_alarm_control.py",
+        "line": 255,
+        "sha256": "9e86a318a93fb2446ccd6bf895fb4ef6ecb564272895d88e6dd97f41e2f25b9a"
+      },
+      "view_closes": 1
+    },
+    {
+      "args": [],
+      "factory_calls": 1,
+      "kind": "original",
+      "kwargs": {
+        "failure": "post-absent"
+      },
+      "notice_with_queue": 1,
+      "ordinal": 15,
+      "route": "alarm",
+      "source": {
+        "expression": "run_case(failure=failure)",
+        "file": "check_native_alarm_control.py",
+        "line": 255,
+        "sha256": "9e86a318a93fb2446ccd6bf895fb4ef6ecb564272895d88e6dd97f41e2f25b9a"
+      },
+      "view_closes": 1
+    },
+    {
+      "args": [],
+      "factory_calls": 1,
+      "kind": "original",
+      "kwargs": {
+        "failure": "early-note"
+      },
+      "notice_with_queue": 1,
+      "ordinal": 16,
+      "route": "alarm",
+      "source": {
+        "expression": "run_case(failure=failure)",
+        "file": "check_native_alarm_control.py",
+        "line": 255,
+        "sha256": "9e86a318a93fb2446ccd6bf895fb4ef6ecb564272895d88e6dd97f41e2f25b9a"
+      },
+      "view_closes": 1
+    },
+    {
+      "args": [],
+      "factory_calls": 1,
+      "kind": "original",
+      "kwargs": {
+        "failure": "late-note"
+      },
+      "notice_with_queue": 1,
+      "ordinal": 17,
+      "route": "alarm",
+      "source": {
+        "expression": "run_case(failure=failure)",
+        "file": "check_native_alarm_control.py",
+        "line": 255,
+        "sha256": "9e86a318a93fb2446ccd6bf895fb4ef6ecb564272895d88e6dd97f41e2f25b9a"
+      },
+      "view_closes": 1
+    },
+    {
+      "args": [],
+      "factory_calls": 1,
+      "kind": "original",
+      "kwargs": {
+        "failure": "late-sample"
+      },
+      "notice_with_queue": 1,
+      "ordinal": 18,
+      "route": "alarm",
+      "source": {
+        "expression": "run_case(failure=failure)",
+        "file": "check_native_alarm_control.py",
+        "line": 255,
+        "sha256": "9e86a318a93fb2446ccd6bf895fb4ef6ecb564272895d88e6dd97f41e2f25b9a"
+      },
+      "view_closes": 1
+    },
+    {
+      "args": [],
+      "factory_calls": 1,
+      "kind": "original",
+      "kwargs": {
+        "failure": "final-context"
+      },
+      "notice_with_queue": 1,
+      "ordinal": 19,
+      "route": "alarm",
+      "source": {
+        "expression": "run_case(failure=failure)",
+        "file": "check_native_alarm_control.py",
+        "line": 255,
+        "sha256": "9e86a318a93fb2446ccd6bf895fb4ef6ecb564272895d88e6dd97f41e2f25b9a"
+      },
+      "view_closes": 1
+    },
+    {
+      "args": [],
+      "factory_calls": 1,
+      "kind": "original",
+      "kwargs": {
+        "failure": "status-file"
+      },
+      "notice_with_queue": 1,
+      "ordinal": 20,
+      "route": "alarm",
+      "source": {
+        "expression": "run_case(failure=failure)",
+        "file": "check_native_alarm_control.py",
+        "line": 255,
+        "sha256": "9e86a318a93fb2446ccd6bf895fb4ef6ecb564272895d88e6dd97f41e2f25b9a"
+      },
+      "view_closes": 1
+    },
+    {
+      "args": [],
+      "factory_calls": 1,
+      "kind": "original",
+      "kwargs": {
+        "failure": "stale-report"
+      },
+      "notice_with_queue": 1,
+      "ordinal": 21,
+      "route": "alarm",
+      "source": {
+        "expression": "run_case(failure=failure)",
+        "file": "check_native_alarm_control.py",
+        "line": 255,
+        "sha256": "9e86a318a93fb2446ccd6bf895fb4ef6ecb564272895d88e6dd97f41e2f25b9a"
+      },
+      "view_closes": 1
+    },
+    {
+      "args": [],
+      "factory_calls": 1,
+      "kind": "original",
+      "kwargs": {
+        "failure": "late-report"
+      },
+      "notice_with_queue": 1,
+      "ordinal": 22,
+      "route": "alarm",
+      "source": {
+        "expression": "run_case(failure=failure)",
+        "file": "check_native_alarm_control.py",
+        "line": 255,
+        "sha256": "9e86a318a93fb2446ccd6bf895fb4ef6ecb564272895d88e6dd97f41e2f25b9a"
+      },
+      "view_closes": 1
+    },
+    {
+      "args": [],
+      "factory_calls": 1,
+      "kind": "original",
+      "kwargs": {
+        "failure": "signalled"
+      },
+      "notice_with_queue": 1,
+      "ordinal": 23,
+      "route": "alarm",
+      "source": {
+        "expression": "run_case(failure=failure)",
+        "file": "check_native_alarm_control.py",
+        "line": 255,
+        "sha256": "9e86a318a93fb2446ccd6bf895fb4ef6ecb564272895d88e6dd97f41e2f25b9a"
+      },
+      "view_closes": 1
+    },
+    {
+      "args": [],
+      "factory_calls": 1,
+      "kind": "original",
+      "kwargs": {
+        "failure": "overflow"
+      },
+      "notice_with_queue": 1,
+      "ordinal": 24,
+      "route": "alarm",
+      "source": {
+        "expression": "run_case(failure=failure)",
+        "file": "check_native_alarm_control.py",
+        "line": 255,
+        "sha256": "9e86a318a93fb2446ccd6bf895fb4ef6ecb564272895d88e6dd97f41e2f25b9a"
+      },
+      "view_closes": 1
+    },
+    {
+      "args": [],
+      "factory_calls": 1,
+      "kind": "original",
+      "kwargs": {
+        "failure": "cancel"
+      },
+      "notice_with_queue": 1,
+      "ordinal": 25,
+      "route": "alarm",
+      "source": {
+        "expression": "run_case(failure=failure)",
+        "file": "check_native_alarm_control.py",
+        "line": 255,
+        "sha256": "9e86a318a93fb2446ccd6bf895fb4ef6ecb564272895d88e6dd97f41e2f25b9a"
+      },
+      "view_closes": 1
+    },
+    {
+      "args": [],
+      "factory_calls": 1,
+      "kind": "original",
+      "kwargs": {
+        "failure": "sample-spawn"
+      },
+      "notice_with_queue": 1,
+      "ordinal": 26,
+      "route": "alarm",
+      "source": {
+        "expression": "run_case(failure=failure)",
+        "file": "check_native_alarm_control.py",
+        "line": 255,
+        "sha256": "9e86a318a93fb2446ccd6bf895fb4ef6ecb564272895d88e6dd97f41e2f25b9a"
+      },
+      "view_closes": 1
+    },
+    {
+      "args": [
+        "strict"
+      ],
+      "factory_calls": 1,
+      "kind": "original",
+      "kwargs": {
+        "failure": "replaced-report"
+      },
+      "notice_with_queue": 1,
+      "ordinal": 27,
+      "route": "alarm",
+      "source": {
+        "expression": "run_case('strict', failure='replaced-report')",
+        "file": "check_native_alarm_control.py",
+        "line": 256,
+        "sha256": "9e86a318a93fb2446ccd6bf895fb4ef6ecb564272895d88e6dd97f41e2f25b9a"
+      },
+      "view_closes": 1
+    },
+    {
+      "args": [],
+      "factory_calls": 1,
+      "kind": "original",
+      "kwargs": {
+        "failure": "primary-undrained"
+      },
+      "notice_with_queue": 1,
+      "ordinal": 28,
+      "route": "alarm",
+      "source": {
+        "expression": "run_case(failure='primary-undrained')",
+        "file": "check_native_alarm_control.py",
+        "line": 257,
+        "sha256": "9e86a318a93fb2446ccd6bf895fb4ef6ecb564272895d88e6dd97f41e2f25b9a"
+      },
+      "view_closes": 1
+    },
+    {
+      "args": [],
+      "factory_calls": 1,
+      "kind": "original",
+      "kwargs": {
+        "failure": "late-cancel"
+      },
+      "notice_with_queue": 1,
+      "ordinal": 29,
+      "route": "alarm",
+      "source": {
+        "expression": "run_case(failure='late-cancel')",
+        "file": "check_native_alarm_control.py",
+        "line": 257,
+        "sha256": "9e86a318a93fb2446ccd6bf895fb4ef6ecb564272895d88e6dd97f41e2f25b9a"
+      },
+      "view_closes": 1
+    },
+    {
+      "args": [],
+      "factory_calls": 1,
+      "kind": "nearby-positive",
+      "kwargs": {},
+      "notice_with_queue": 1,
+      "ordinal": 30,
+      "route": "alarm",
+      "source": {
+        "call": "module.run_case()",
+        "file": "source_model.py",
+        "function": "run"
+      },
+      "view_closes": 1
+    },
+    {
+      "args": [],
+      "factory_calls": 1,
+      "kind": "q-write-substitution",
+      "kwargs": {},
+      "notice_with_queue": 1,
+      "ordinal": 31,
+      "route": "alarm",
+      "source": {
+        "call": "module.run_case()",
+        "file": "source_model.py",
+        "function": "run"
+      },
+      "view_closes": 1
+    }
+  ],
+  "expectation": "I derive each original call from the pinned main AST. Only fixture observation creates the queue; sampler/query spawns retain their false observation policy. Every one of my31cases requires1factory/1notice-with-queue/1view close.",
+  "metadata_only": true,
+  "new_target_executed": false,
+  "source_anchors": [
+    {
+      "expression": "pump.spawn(label, argv, cwd=cwd, env=environment, stdin_pipe=False, start_new_session=True, observe_exit=False, reap_after_finalizers=False, retention_limits=dict(stdout=capture_policy.MAX_STREAM, stderr=capture_policy.MAX_STREAM))",
+      "file": "native_controller.py",
+      "line": 528,
+      "sha256": "b2db4d5fa3bde40f00f4aa70408f6122f00f0607ca97f64dde9e59de3f91ad7e"
+    },
+    {
+      "expression": "io.OwnedFixture(pump, 'fixture', executable, kind='live', cwd=context['source'].root, env=environment, observe_exit=True)",
+      "file": "native_controller.py",
+      "line": 889,
+      "sha256": "b2db4d5fa3bde40f00f4aa70408f6122f00f0607ca97f64dde9e59de3f91ad7e"
+    },
+    {
+      "expression": "io.OwnedFixture(pump, 'fixture', executable, kind='alarm', cwd=context['source'].root, env=environment, observe_exit=True)",
+      "file": "native_controller.py",
+      "line": 1241,
+      "sha256": "b2db4d5fa3bde40f00f4aa70408f6122f00f0607ca97f64dde9e59de3f91ad7e"
+    },
+    {
+      "expression": "io.OwnedFixture(pump, 'fixture', executable, kind='live', cwd=context['source'].root, env=environment, observe_exit=True)",
+      "file": "native_controller.py",
+      "line": 1352,
+      "sha256": "b2db4d5fa3bde40f00f4aa70408f6122f00f0607ca97f64dde9e59de3f91ad7e"
+    },
+    {
+      "expression": "pump.spawn('held-parent', [str(executable)], cwd=context['source'].root, env=environment, stdin_pipe=True, observe_exit=True, retention_limits=dict(stdout=held_writer.LIMIT, stderr=held_writer.LIMIT))",
+      "file": "native_controller.py",
+      "line": 1487,
+      "sha256": "b2db4d5fa3bde40f00f4aa70408f6122f00f0607ca97f64dde9e59de3f91ad7e"
+    },
+    {
+      "expression": "io.OwnedFixture(pump, label, executable, kind='live' if kind == 'wrong-parent' else 'nonfatal', cwd=context['source'].root, env=environment, observe_exit=True)",
+      "file": "native_controller.py",
+      "line": 1135,
+      "sha256": "b2db4d5fa3bde40f00f4aa70408f6122f00f0607ca97f64dde9e59de3f91ad7e"
+    },
+    {
+      "expression": "dict(stdin_pipe=False, start_new_session=True, observe_exit=False, reap_after_finalizers=False, close_fds=True, restore_signals=True)",
+      "file": "native_controller.py",
+      "line": 607,
+      "sha256": "b2db4d5fa3bde40f00f4aa70408f6122f00f0607ca97f64dde9e59de3f91ad7e"
+    }
+  ]
+}

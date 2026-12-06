@@ -1,0 +1,66 @@
+{
+  "extra_cases": 4,
+  "failure_summary_cap_bytes": 65536,
+  "first_failure_latch": "permanent, worker-wide, primitive, checked before next case and at every acceptance boundary",
+  "metadata_only": true,
+  "new_runtime_authored": false,
+  "new_target_executed": false,
+  "original_cases": 27,
+  "original_plan_sha256": "9c5d968eac115e746d3d28fedca740240102192a043fb242ad856fb53659df06",
+  "priority_synthetic_controls": 8,
+  "queue_synthetic_controls": 10,
+  "real_boundary_acknowledgments": 31,
+  "real_boundary_negative_calls": 2,
+  "real_boundary_total": 33,
+  "receipt_cap_bytes": 8388608,
+  "selected_bytes": 11438242,
+  "selected_snapshots": 125,
+  "source_checkpoint": "55ba12f5456b79b383f4ef2ebc69ccfb015cdbf3",
+  "source_files": 40,
+  "source_load_keys": 62,
+  "sources": {
+    "current-entry": {
+      "bytes": 3961,
+      "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/selected_epoch.py",
+      "sha256": "49ab72d89e403da33fd551a24214486e6d8b31d572a6dd6ac368a36dd1c4db4e"
+    },
+    "current-selector": {
+      "bytes": 20802,
+      "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-adoption-1349/selection.py",
+      "sha256": "b55bc2b6dfae5f22941eeb3c64f2ccf721c9ed854d3d907142556cdb6d5964fe"
+    },
+    "effects": {
+      "bytes": 17548,
+      "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-adoption-1349/effects.py",
+      "sha256": "a213f1cc8b72f313515d57e5498dcc619a79df541832290585b43036fa97844a"
+    },
+    "failed-audit": {
+      "bytes": 12375,
+      "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-adoption-1349/failed-v2-audit.json",
+      "sha256": "e2d8779e80ecd4c08467a04c2d125bc2efbb27959dbd5f10885874b33e7bb23a"
+    },
+    "failed-seal": {
+      "bytes": 1257890,
+      "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-adoption-1349/failed-v2-seal.json",
+      "sha256": "fc6de6f8ff45962cc76d0e73dfa667c9533cfbee011f34bc9d720592333cc24b"
+    },
+    "owner": {
+      "bytes": 24947,
+      "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-retention-1349/successor/controller_owner.py",
+      "sha256": "19f196ff1e2db5d8399a72b4fe2494ef02e707e64a01178faf2c2429ecb04f88"
+    },
+    "source-model": {
+      "bytes": 17252,
+      "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-adoption-1349/source_model.py",
+      "sha256": "bd6399844a5c4d5c3004dcfea5adc3f41ea2c920a31651039a0fddf32b5537c5"
+    },
+    "watched-peer": {
+      "bytes": 31632,
+      "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_watched_pump.py",
+      "sha256": "b1ce43a664133281d66a55b10aed4feddb8282dc1be057cc24c490122c7cd97c"
+    }
+  },
+  "startup_children": 16,
+  "worker_count": 20,
+  "worker_seconds": 180
+}

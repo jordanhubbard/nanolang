@@ -1,0 +1,15 @@
+{
+  "runtime_code_unchanged_after_actual_complete": true,
+  "qualification_workers": 20,
+  "qualification_passed": true,
+  "startup_children": 16,
+  "metadata_readback_checks": 8444,
+  "metadata_readback_passed": true,
+  "default_git_whitespace_check": {
+    "passed": false,
+    "only_finding": "owner_boundary_models.py:260 new blank line at EOF",
+    "retained_reason": "I preserve the exact reviewed and qualified program bytes; I do not edit a consumed cohort for whitespace."
+  },
+  "scoped_whitespace_check": "git -c core.whitespace=-blank-at-eof diff --cached --check",
+  "native_or_nanolang_source_changed": false
+}
