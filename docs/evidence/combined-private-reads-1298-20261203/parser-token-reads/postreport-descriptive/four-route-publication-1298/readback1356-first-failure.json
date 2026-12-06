@@ -1,0 +1,13 @@
+{
+  "cohort": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206",
+  "error_message": "I retain every one of my three actual executed source-owner instances.",
+  "error_type": "RuntimeError",
+  "exit_code": 1,
+  "observation": "I record the terminal tool result of my original metadata readback; this is not a new reader execution.",
+  "original_auditor_sha256": "89471747360b52f23f3ea45ccaecea495cdff01441403248903b7e8a5bf12f4e",
+  "original_readback_sha256": "63200b187381a2936117d9c96f4061a3b7b39934d1494afa76dca1e362dc6d1f",
+  "source_file": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/readback_owner.py",
+  "source_line": 53,
+  "tool_session": 75505,
+  "worker_rerun": false
+}
