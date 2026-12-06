@@ -1,0 +1,16 @@
+{
+  "corrections": [
+    "I capture the worker primary before attempting receipt persistence and propagate a receipt error when there is no earlier primary.",
+    "I record launched only after actual Popen returns, retaining the process owner before metadata persistence.",
+    "I sample an existing directory itself; absent files/directories use their actual existing ancestor."
+  ],
+  "findings": [
+    "I captured sys.exception only inside my receipt-error handler, which would always observe that secondary and could suppress a receipt failure after a successful worker.",
+    "I left the prospective launched flag false after successful Popen.",
+    "I sampled an existing directory parent rather than the directory itself for launch admission."
+  ],
+  "metadata_only": true,
+  "new_target_executed": false,
+  "prior_sha256": "fa21b57fd527cf14d86617a8f5dfd1d126d3a10704514be4800036767f6c9367",
+  "prior_source": "collect.authoring-v1.py.txt"
+}

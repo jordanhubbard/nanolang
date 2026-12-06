@@ -1,0 +1,91 @@
+{
+  "active_external_entry_unchanged": true,
+  "admission_write_retry_allowed": false,
+  "collection_reserved": false,
+  "collector_executed": false,
+  "files": {
+    "collect.authoring-v1.py.txt": {
+      "bytes": 17128,
+      "sha256": "fa21b57fd527cf14d86617a8f5dfd1d126d3a10704514be4800036767f6c9367"
+    },
+    "collect.py": {
+      "bytes": 17740,
+      "sha256": "eb2573aa9724d845891e3f6159d53aff47812426113afa93c4e5cbdf9efd9646"
+    },
+    "collector-layout.json": {
+      "bytes": 757,
+      "sha256": "de679782ff67f62e864c244fb67b94b15dd0a6f0425f133e26b264e36da37491"
+    },
+    "collector-static-findings.json": {
+      "bytes": 949,
+      "sha256": "d60fb48199e4c50def3b6c054fedfafd7588c0d555899f72871f15b5d26486bc"
+    },
+    "runtime.before-volume-layout.py.txt": {
+      "bytes": 13369,
+      "sha256": "19dbb7ebab329fbf415b008e3f621f604ec9150e958209de2ee3965b58b68ecd"
+    },
+    "runtime.py": {
+      "bytes": 13847,
+      "sha256": "e95c9dc54b92c73cfda3ce84bb4e0269cd697de4bd9bf9309d6b022554705fb0"
+    },
+    "source_model.py": {
+      "bytes": 29618,
+      "sha256": "a839346cae7045a219f90385e6672e7fd26483565cc9e5f3d2f25ba779c832b3"
+    },
+    "storage_controls.py": {
+      "bytes": 9774,
+      "sha256": "977ee17a30c9fc4ca39cef43f29a7d989ef3bf380e08c1124efe3c1a5286f4b5"
+    }
+  },
+  "limits": {
+    "CAPS": {
+      "stderr": 1048576,
+      "stdout": 33554432
+    },
+    "CLEANUP": 2,
+    "SECONDS": 180,
+    "STAGES": [
+      "baseline-clock",
+      "baseline-entry",
+      "baseline-selector",
+      "source-model",
+      "adopted-api-startup"
+    ]
+  },
+  "metadata_only": true,
+  "new_helper_executed": false,
+  "original_worker_AST_preserved_after_only_admission_bookkeeping_removal": true,
+  "original_worker_AST_sha256": "f1b07c9d4e268156b4aed5305baaf77407b9aded26d080dd20839b676a5901cc",
+  "planned_admissions": 103,
+  "planned_startup_children": 16,
+  "planned_storage_controls": 17,
+  "planned_workers": 20,
+  "protected_C_unchanged": true,
+  "python_AST_parsed": [
+    "collect.py",
+    "collect.authoring-v1.py.txt",
+    "runtime.py",
+    "runtime.before-volume-layout.py.txt",
+    "source_model.py",
+    "storage_controls.py"
+  ],
+  "release_accepted": false,
+  "remaining": [
+    "I finish the complete sensitivity matrix.",
+    "I author independent readback.",
+    "I pin actual interpreter and dependency closures and generate collection inputs.",
+    "I deliberately activate the pending external entry before COMPLETE input pinning.",
+    "I obtain actual COMPLETE before any helper, control or reservation."
+  ],
+  "selected_bytes": 11451583,
+  "selected_snapshots": 125,
+  "source_driver_exact_inverse_checked": true,
+  "unchanged_runtime_AST_components": [
+    "DiagnosticChannel",
+    "baseline",
+    "main",
+    "invoke_main",
+    "load"
+  ],
+  "whole_main_approved": false
+}

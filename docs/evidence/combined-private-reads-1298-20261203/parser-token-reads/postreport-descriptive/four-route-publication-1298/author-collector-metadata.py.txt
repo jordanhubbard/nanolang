@@ -1,0 +1,45 @@
+from pathlib import Path
+import ast,copy,hashlib,json,subprocess
+R=Path.cwd();D=R/'docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298';O=D.parent/'clock-owner-repair-1350'
+def need(ok,message):
+ if not ok:raise AssertionError(message)
+def sha(raw):return hashlib.sha256(raw).hexdigest()
+def tree(raw):return ast.parse(raw)
+def fn(raw,name):return next(n for n in tree(raw).body if isinstance(n,(ast.FunctionDef,ast.ClassDef)) and n.name==name)
+def dump(n):return ast.dump(n,include_attributes=False)
+class RemoveAdmissions(ast.NodeTransformer):
+ def visit_arguments(self,node):node.args=[a for a in node.args if a.arg!='storage'];return node
+ def visit_Assign(self,node):
+  if len(node.targets)==1:
+   target=node.targets[0]
+   if isinstance(target,ast.Name) and target.id in ('admission','launch_admission'):return None
+   if isinstance(target,ast.Subscript) and isinstance(target.value,ast.Name) and target.value.id=='row' and isinstance(target.slice,ast.Constant) and target.slice.value=='launched':return None
+  return node
+ def visit_Expr(self,node):
+  if isinstance(node.value,ast.Call) and isinstance(node.value.func,ast.Attribute) and isinstance(node.value.func.value,ast.Name) and node.value.func.value.id=='storage' and node.value.func.attr=='after':return None
+  return node
+old=(O/'collect.py').read_bytes();new=(D/'collect.py').read_bytes();normalized=RemoveAdmissions().visit(copy.deepcopy(fn(new,'worker')));need(dump(normalized)==dump(fn(old,'worker')),'I preserve my entire original worker AST after removing only new admission steps, ownership bookkeeping and the storage argument.')
+prior=subprocess.check_output(['git','show','HEAD:'+str((D/'runtime.py').relative_to(R))]);runtime=(D/'runtime.py').read_bytes();need((D/'runtime.before-volume-layout.py.txt').read_bytes()==prior,'I preserve the exact prior runtime snapshot.')
+for name in ('DiagnosticChannel','baseline','main','invoke_main','load'):
+ need(dump(fn(runtime,name))==dump(fn(prior,name)),'I preserve original runtime component '+name)
+source=(D/'source_model.py').read_text();source_prior=subprocess.check_output(['git','show','HEAD:'+str((D/'source_model.py').relative_to(R))]).decode();back=source.replace("storage_helper=run.module('storage_controls.py','fourpub1352_storage_controls');",'').replace(';storage_control_rows=storage_helper.run(run,control_root,control_helper)','').replace('storage_admission_controls=storage_control_rows,','');need(back==source_prior,'I preserve source driver bytes except the explicit new storage-control integration.')
+layout=json.loads((D/'collector-layout.json').read_bytes());need(Path(layout['artifact_root']).is_relative_to(Path(layout['workspace_volume'])) and Path(layout['temporary_root']).is_relative_to(Path(layout['workspace_volume'])) and layout['collection_reserved'] is False and layout['collector_executed'] is False,'I author volume paths without allocating or reserving.')
+need(not (D/'collection-reservation.json').exists(),'I have not reserved a new collection.')
+selected=json.loads((D/'selection-inventory.json').read_bytes())
+for row in selected:
+ raw=(R/row['path']).read_bytes();need(len(raw)==row['bytes']<=row['limit'] and sha(raw)==row['sha256'],'I preserve my selected package bytes.')
+need(len(selected)==125 and sum(r['bytes'] for r in selected)==11451583,'I preserve my125snapshot byte sum.')
+need(sha((D.parent/'selected_epoch.py').read_bytes())=='49ab72d89e403da33fd551a24214486e6d8b31d572a6dd6ac368a36dd1c4db4e','I preserve my active external entry.')
+need(sha((R/'src/module_builder.c').read_bytes())=='bb1485f6d941ee5357b8cb76c249e4bd6cbfca4545d6934048915c703c3325cc','I preserve protected C.')
+files=('collect.py','collect.authoring-v1.py.txt','collector-layout.json','collector-static-findings.json','runtime.py','runtime.before-volume-layout.py.txt','source_model.py','storage_controls.py');hashes={};parsed=[]
+for name in files:
+ raw=(D/name).read_bytes();hashes[name]=dict(bytes=len(raw),sha256=sha(raw))
+ if name.endswith(('.py','.py.txt')):ast.parse(raw,filename=name);parsed.append(name)
+ else:json.loads(raw)
+constant_nodes={n.targets[0].id:n.value for n in tree(new).body if isinstance(n,ast.Assign) and len(n.targets)==1 and isinstance(n.targets[0],ast.Name) and n.targets[0].id in ('STAGES','SECONDS','CLEANUP','CAPS')}
+need(dump(constant_nodes['CAPS'])==dump(ast.parse("{'stdout':32*1024**2,'stderr':1024**2}",mode='eval').body),'I preserve my exact original cap expressions without executing them.')
+constants={k:ast.literal_eval(v) for k,v in constant_nodes.items() if k!='CAPS'};constants['CAPS']=dict(stdout=32*1024**2,stderr=1024**2)
+need(constants['SECONDS']==180 and constants['CLEANUP']==2 and len(constants['STAGES'])==5 and constants['CAPS']==dict(stdout=32*1024**2,stderr=1024**2),'I retain all original fixed worker limits.')
+record=dict(metadata_only=True,new_helper_executed=False,collector_executed=False,collection_reserved=False,files=hashes,python_AST_parsed=parsed,original_worker_AST_preserved_after_only_admission_bookkeeping_removal=True,original_worker_AST_sha256=sha(dump(fn(old,'worker')).encode()),unchanged_runtime_AST_components=['DiagnosticChannel','baseline','main','invoke_main','load'],source_driver_exact_inverse_checked=True,limits=constants,planned_workers=20,planned_startup_children=16,planned_admissions=3+20*(2+2+1),planned_storage_controls=17,admission_write_retry_allowed=False,selected_snapshots=125,selected_bytes=11451583,active_external_entry_unchanged=True,protected_C_unchanged=True,whole_main_approved=False,release_accepted=False,remaining=['I finish the complete sensitivity matrix.','I author independent readback.','I pin actual interpreter and dependency closures and generate collection inputs.','I deliberately activate the pending external entry before COMPLETE input pinning.','I obtain actual COMPLETE before any helper, control or reservation.'])
+with (D/'collector-authoring-checks.json').open('x') as out:json.dump(record,out,indent=2,sort_keys=True);out.write('\n')
+print(json.dumps({k:record[k] for k in ('metadata_only','original_worker_AST_preserved_after_only_admission_bookkeeping_removal','planned_admissions','planned_storage_controls','collector_executed','collection_reserved')}))

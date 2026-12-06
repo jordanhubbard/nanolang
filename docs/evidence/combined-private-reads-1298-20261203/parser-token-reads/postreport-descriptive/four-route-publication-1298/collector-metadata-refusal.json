@@ -1,0 +1,9 @@
+{
+  "attempt": "collector-metadata-attempt-v1.py.txt",
+  "attempt_sha256": "7148afb8f936e79ed53871fbec74178297dbe706fcb7837cfbd8e713d316a188",
+  "cause": "I passed the original multiplicative byte-cap AST expressions to ast.literal_eval, which accepts literals but not these BinOp nodes.",
+  "correction": "I compare cap-expression ASTs directly to the exact original expressions and evaluate only literal stage/deadline values. I execute no target or expression compiler.",
+  "error_type": "ValueError",
+  "metadata_only": true,
+  "new_target_executed": false
+}

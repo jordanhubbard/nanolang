@@ -1,0 +1,14 @@
+{
+  "collection_reserved": false,
+  "collector_executed": false,
+  "f_bavail": 19329620,
+  "f_favail": 490703,
+  "f_frsize": 4096,
+  "interpretation": "I record current storage headroom only. The collector must resample immediately at every reviewed allocation point; this earlier observation grants no admission.",
+  "metadata_only": true,
+  "mount_present": true,
+  "qualification_admission": false,
+  "read_only_inventory": true,
+  "sampled_at": "2026-12-06T18:07:37.818039+00:00",
+  "workspace_volume": "/home/jkh/.local/share/fleet-migration/puck-volume"
+}

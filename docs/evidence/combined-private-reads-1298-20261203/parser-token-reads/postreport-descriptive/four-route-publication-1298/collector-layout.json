@@ -1,0 +1,20 @@
+{
+  "artifact_root": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts",
+  "collection_reserved": false,
+  "collector_executed": false,
+  "first_failure_stops_all_later_workers": true,
+  "metadata_only": true,
+  "minimum_available_inodes_exclusive": 1000,
+  "retries": 0,
+  "storage_admission_points": [
+    "exclusive permanent reservation",
+    "artifact cohort root",
+    "temporary cohort root",
+    "each worker artifact directory",
+    "each worker temporary directory",
+    "each stdout and stderr file",
+    "each worker launch"
+  ],
+  "temporary_root": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-temporary",
+  "workspace_volume": "/home/jkh/.local/share/fleet-migration/puck-volume"
+}

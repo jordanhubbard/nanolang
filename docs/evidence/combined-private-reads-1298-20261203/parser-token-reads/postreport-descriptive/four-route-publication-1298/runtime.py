@@ -95,12 +95,13 @@ class DiagnosticChannel:
 class Run:
  def __init__(self):
   need(len(sys.argv)==5);self.stage=sys.argv[1];self.output=Path(sys.argv[2]);self.invocation_sha=sys.argv[3];need(self.stage in ('baseline-clock','baseline-entry','baseline-selector','source-model','adopted-api-startup'))
-  need(self.output.is_absolute() and self.output==self.output.resolve(strict=True) and self.output.is_relative_to(D/'runs'))
+  need(self.output.is_absolute() and self.output==self.output.resolve(strict=True))
   raw=(B/(K+'-invocation.json')).read_bytes();need(sha(raw)==self.invocation_sha);self.invocation=json.loads(raw);i=self.invocation
   need(i['kind']==K and i['exit_code']==0 and i['timed_out'] is False and i['seconds']<900 and i['sources_unchanged'] is True and i['source_before_sha256']==i['source_after_sha256'] and i['tools']==['Read','Glob','Grep'] and i['restricted'] is True and i['mcp_servers']==[] and i['nested_agents_allowed'] is False and i['source_edits_allowed'] is False)
   rr=(B/(K+'-review.json')).read_bytes();p=(B/(K+'-prompt.txt')).read_bytes();v=json.loads(rr)['structured_output'];need(sha(rr)==i['review_sha256'] and sha(p)==i['prompt_sha256'] and v['verdict']=='approve' and 'four-route publication complete' in v['scope'] and all(f['severity'].lower() in ('low','info','advisory') for f in v['findings']))
   self.reviewed=i['source_before_sha256'];self.checks=[];self.records=[];self.serial=0;self.artifacts={};self.first_failure=None
   self.config=json.loads(self.path_raw(D/'collection-inputs.json'));self.raws={}
+  volume=Path(self.config['workspace_volume']);artifact_base=Path(self.config['artifact_root']);need(volume.is_absolute() and volume==volume.resolve(strict=True) and os.path.ismount(volume) and artifact_base.is_relative_to(volume) and artifact_base==artifact_base.resolve(strict=True) and self.output.parent.parent==artifact_base and self.output.parent.name.isascii() and self.output.parent.name.isalnum() and len(self.output.parent.name)<=128,'I require my exact reviewed canonical volume-backed worker output root.')
   self.source_evidence=None
   if self.stage=='adopted-api-startup':
    need(len(sys.argv[4])==64 and all(c in '0123456789abcdef' for c in sys.argv[4]));need(self.output.name.startswith('adopted-api-startup-'))
