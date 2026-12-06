@@ -1,0 +1,32 @@
+{
+  "author_sha256": "e3a08828d4b67407defad2a40e21a023261e29dbf4a6700be262d28a768cd947",
+  "changed_call_nodes": 2,
+  "code_roles": 31,
+  "epoch_builder_build_executed": false,
+  "files": 96,
+  "manifest_sha256": "c3401d014bb21230ac62cbe1becbb85c2fc065b9f9d50bddfd4850bbaafdb906",
+  "metadata_only": true,
+  "new_candidate_checker_model_variant_api_executed": false,
+  "permitted_old_scanner_functions": [
+    "ast_sha",
+    "encode",
+    "exclusions",
+    "imports",
+    "name",
+    "need",
+    "primitive",
+    "sha",
+    "sites"
+  ],
+  "policy_sha256": "27b8e012ae5547abd7ba7a6978bfe67ebfca658f4aac70c69ee7ef34a00d80a7",
+  "producer_changed": [
+    "native_controller.py"
+  ],
+  "reader_changed": [
+    "reader_epoch.py",
+    "reader_query_lifecycle.py"
+  ],
+  "scanner_build_executed": false,
+  "site_exclusion_classification_unchanged": true,
+  "source_calls": 6810
+}

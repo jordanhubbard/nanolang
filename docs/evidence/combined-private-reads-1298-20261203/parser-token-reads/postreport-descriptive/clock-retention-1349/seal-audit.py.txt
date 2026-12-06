@@ -1,0 +1,29 @@
+"""I rehash retained review/source/result bytes; I import or replay no candidate."""
+from pathlib import Path
+import hashlib,json,collections
+R=Path.cwd();D=Path(__file__).resolve().parent;B=D.parent;S=B/'clock-retention-1349-before-complete-v2';K='clock1349-results'
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def get(p):return json.loads(p.read_bytes())
+i=get(B/(K+'-invocation.json'));v=get(B/(K+'-review.json'))['structured_output'];current={n:sha(R/n) for n in get(B/(K+'-inputs.json'))}
+assert len(current)==2577 and current==i['source_before_sha256']==i['source_after_sha256']
+assert i['kind']==K and i['exit_code']==0 and i['timed_out'] is False and i['seconds']<900 and i['sources_unchanged'] is True
+assert i['tools']==['Read','Glob','Grep'] and i['restricted'] is True and i['mcp_servers']==[] and i['nested_agents_allowed'] is False and i['source_edits_allowed'] is False
+assert sha(B/(K+'-review.json'))==i['review_sha256'] and sha(B/(K+'-prompt.txt'))==i['prompt_sha256']
+assert v['verdict']=='approve' and 'original finish-request retention results' in v['scope'] and all(f['severity'].lower() in ('low','info','advisory') for f in v['findings'])
+old=get(B/'clock1349-complete-invocation.json');retained={};locations={}
+for n,h in old['source_before_sha256'].items():
+ p=D/'roadmap-at-first-complete.md' if n=='docs/ROADMAP.md' else S/(R/n).relative_to(D) if (R/n).is_relative_to(D) else R/n
+ assert sha(p)==h==old['source_after_sha256'][n],n
+ retained[n]=sha(p);locations[n]=str(p.relative_to(R)) if p.is_relative_to(R) else str(p)
+assert len(retained)==2408
+prior=get(B/'raw-lifecycle-landing-1298/receipt.json');assert len(prior['sha256'])==2253 and [n for n,h in prior['sha256'].items() if sha(R/n)!=h]==['docs/ROADMAP.md']
+c=get(D/'cohort.json');assert c['complete'] is True and c['sources_unchanged'] is True and c['finalization_failures']==[] and c['new_checks_per_mode']==1201 and c['total_new_checks']==4804 and c['total_preserved_checks']==22508 and c['cases_per_mode']==46 and c['variants_per_mode']==6
+assert c['input_before_sha256']['docs/ROADMAP.md']==sha(D/'roadmap-at-complete-v2.md')
+values=[]
+for row in c['runs']:
+ p=D/(row['label']+'.stdout.json');e=D/(row['label']+'.stderr.txt');assert row['exit_code']==0 and row['timed_out'] is False and row['timeout_seconds']==180 and sha(p)==row['stdout_sha256'] and sha(e)==row['stderr_sha256'] and e.stat().st_size==0
+ out=get(p);values.append(out);assert out['complete'] is True and out['count']==len(out['checks'])==1201 and len(out['preserved_raw_checks'])==1269 and len(out['preserved_source_data_checks'])==4358
+ assert collections.Counter(x['kind'] for x in out['cases'])=={'positive':14,'negative':32} and len(out['cases'])==46 and len(out['variants'])==6 and all(x['inverse_checked'] is True for x in out['variants'])
+for name in ('checks','cases','variants','source_records','preserved_raw_checks','preserved_source_data_checks'):assert all(x[name]==values[0][name] for x in values)
+assert get(D/'readback.json')['complete'] is True and get(D/'readback.json')['count']==2588
+print(json.dumps(dict(complete=True,metadata_only=True,target_replayed=False,results_review_inputs=2577,results_review_current=True,review_sha256=i['review_sha256'],invocation_sha256=sha(B/(K+'-invocation.json')),first_complete_input_count=2408,first_complete_retained_sha256=retained,first_complete_retained_locations=locations,prior_inputs=2253,prior_current_changes=['docs/ROADMAP.md'],cohort_roadmap_snapshot='roadmap-at-complete-v2.md',exact_cases_per_mode=46,positive_cases=14,negative_cases=32,variants=6,new_checks=4804,preserved_checks=22508,reported_flag_and_obligation_evidence='I rely on executed typed-result assertions in tests.py.txt and matching check arrays, not an independent metadata deserialization of Result objects.',production_adopted=False,producer_functions_executed=False,clock_authenticated=False,native_execution=False,independent_full_reader_checked=False,release_accepted=False),indent=2,sort_keys=True))

@@ -1,0 +1,20 @@
+{
+  "code_roles": 31,
+  "cohort_consumed": false,
+  "complete_rejections_preserved": 1,
+  "configured_input_files": 333,
+  "design_review": "clock1349-design-v2",
+  "expected_reader_instances": 25,
+  "final_count_and_identity_assertion": true,
+  "metadata_only": true,
+  "new_checker_model_reader_variant_api_executed": false,
+  "predecessor_arrays_snapshotted_immediately": true,
+  "prior_changed": [
+    "docs/ROADMAP.md"
+  ],
+  "prior_inputs": 2253,
+  "producer_functions_executed": false,
+  "reader_files": 19,
+  "source_package_files": 96,
+  "syntax_only": true
+}

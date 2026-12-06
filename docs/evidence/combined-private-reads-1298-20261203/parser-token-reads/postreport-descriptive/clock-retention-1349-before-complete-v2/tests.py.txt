@@ -1,0 +1,66 @@
+"""I attribute original timestamp constraints without executing a producer body."""
+import ast,copy,dataclasses,json
+from unittest.mock import patch
+
+def run(h,models):
+ k=h.document.raw_lifecycle;need=h.need;cases=h.cases;encode=h.encode
+ def call(c,target=None):return (k if target is None else target).verify(*models.arguments(c))
+ def positive(name,c):
+  v=call(c);route=c['route'];is_clock=route in ('live','alarm');need(name+' exact type and reported flag',type(v) is k.Result and v.reported_original_finish_request_bound is is_clock)
+  trues={'reported_query_relations_match','reported_retained_order_relations_match'}|({'reported_original_finish_request_bound'} if is_clock else set());flags={f.name for f in dataclasses.fields(k.Result) if f.type is bool}
+  need(name+' exact authority flags',flags==h.raw_flags and all(getattr(v,n) is (n in trues) for n in flags))
+  expected=k.PENDING+(('reported_original_finish_request_requires_source_host_clock_authentication',) if is_clock else ())+ (('four_route_publication_readback_not_checked',) if route in ('live','wrong-parent','nonfatal','alarm') else ())
+  need(name+' exact obligations',v.obligations==expected and 'original_live_alarm_finish_request_clock_unretained_1349' not in v.obligations)
+  need(name+' new source pin',v.root.provided_manifest_sha256==k.epoch.MANIFEST_SHA256)
+  k._child(v,k.Result,tuple(trues),'clock_child');wrong=tuple(trues-{'reported_original_finish_request_bound'} if is_clock else trues|{'reported_original_finish_request_bound'});e=h.raised(name+' wrong expected child flag',lambda:k._child(v,k.Result,wrong,'clock_child'),k._Invalid);need(name+' wrong child reason',e.reason=='clock_child_claims')
+  if is_clock:need(name+' exact original reported claim',v.lifecycle_claim_kind=='replayed_under_reported_original_finish_request' and 'finish_request_ns' not in v.unvalidated_data_keys)
+  if route in ('forced','held-writer'):
+   args=models.arguments(c);parent=h.document.verify(*args);need(name+' actual mandatory parent child',parent.lifecycle==v and parent.reported_raw_query_lifecycle_bound is True)
+   with patch.object(k,'verify',return_value=dataclasses.replace(v,reported_original_finish_request_bound=True)) as spy:e=h.raised(name+' actual parent rejects wrong reported flag',lambda:h.document._verify(*args),h.document._Invalid)
+   need(name+' actual parent flag refusal',e.reason=='lifecycle_claims' and spy.call_count==1)
+  cases.append(dict(name=name,kind='positive',control=route));return v
+ def frames(e):
+  out=[];tb=e.__traceback__
+  while tb:out.append([tb.tb_frame.f_code.co_filename.split('/')[-1],tb.tb_frame.f_code.co_name,tb.tb_lineno]);tb=tb.tb_next
+  return out
+ def negative(name,c,reason):
+  args=models.arguments(c);e=h.raised(name+' private',lambda:k._verify(*args),k._Invalid);need(name+' exact private reason',e.reason==reason);f=frames(e);need(name+' own guard attribution',any(x[0]=='reader_query_lifecycle.py' for x in f));e=h.raised(name+' public',lambda:k.verify(*args),k.LifecycleRefusal);need(name+' redaction',e.args==('I refuse my reported raw control lifecycle.',) and e.__cause__ is None and e.__context__ is None)
+  h.diagnostics.append(dict(name=name,frames=f));cases.append(dict(name=name,kind='negative',control=c['route'],reason=reason))
+ def changed(c,value,missing=False):
+  c=copy.deepcopy(c)
+  if missing:del c['control']['data']['finish_request_ns']
+  else:c['control']['data']['finish_request_ns']=value
+  return models.seal(c)
+ def variant(name,before,after):
+  raw=h.sources['reader/reader_query_lifecycle.py'].decode();need(name+' unique source guard',raw.count(before)==1);at=raw.index(before);text=raw[:at]+after+raw[at+len(before):];need(name+' exact inverse',text[:at]+before+text[at+len(after):]==raw);ast.parse(text);m=h.module('clock1349_bad_'+name,text.encode(),'<trusted-clock-variant-'+name+'>');h.variants.append(dict(name=name,before=before,after=after,sha256=h.sha(text.encode()),inverse_checked=True));return m
+ base={route:models.build(route) for route in ('live','wrong-parent','nonfatal','alarm','forced','held-writer')}
+ for route,c in base.items():positive('base '+route,c)
+ for route in ('live','alarm'):
+  c=base[route];data=c['control']['data'];q=models.base.write(models.base.protocol(c),'q')['before_ns'];end=data['absent_context']['outer_end_ns'];terminal=models.base.row(c,'fixture')['terminal_ns']
+  for value in (None,True,False,1.0,'1',-1,2**127):negative('invalid exact stamp '+route+repr(value),changed(c,value),'control_json' if value==2**127 else 'finish_request_integer')
+  negative('missing original stamp '+route,changed(c,None,missing=True),'consumed_data_keys')
+  positive('original equals absence end '+route,changed(c,end));positive('original equals q before '+route,changed(c,q));positive('optional APIs '+route,models.build(route,optional=False))
+  negative('original after q '+route,changed(c,q+1),'finish_request_quit_order');negative('original at terminal '+route,changed(c,terminal),'finish_request_quit_order')
+  decisive=changed(c,end-1);need('decisive all other scalar relations '+route,0<=end-1<end<=q<terminal and q<end-1+2*k.NS)
+  old=models.old.verify(*models.arguments(decisive,historical=True));need('old weaker accepts and names unvalidated stamp '+route,old.reported_retained_order_relations_match is True and 'finish_request_ns' in old.unvalidated_data_keys and old.obligations==k.PENDING+('original_live_alarm_finish_request_clock_unretained_1349','four_route_publication_readback_not_checked'))
+  negative('non-producible original-before-absence differential '+route,decisive,'finish_request_absence_order')
+  bad=variant('q_substitute_'+route,"finish=_int(finish_request_ns,'finish_request_integer')","finish=_int(quit_write_before_ns,'finish_request_integer')")
+  need('bad q substitute accepts identical new bytes '+route,call(decisive,bad).reported_original_finish_request_bound is True)
+  bad=variant('q_upper_'+route,"_need(finish<=quit_write_before_ns<fixture_terminal_ns,'finish_request_quit_order')","_need(quit_write_before_ns<fixture_terminal_ns,'finish_request_quit_order')")
+  need('bad q upper accepts otherwise valid stamp '+route,call(changed(c,q+1),bad).reported_original_finish_request_bound is True)
+  # I rebuild the complete modeled q tail through the original trusted model generator.
+  for offset in (-1,0,1):
+   tail=models.build(route,q_at=end+2*k.NS+offset);tail=changed(tail,end)
+   if offset==-1:positive('q deadline last accepted ns '+route,tail)
+   else:negative('q deadline equality or beyond '+route+str(offset),tail,'finish_request_q_deadline')
+   if offset==0:
+    bad=variant('q_deadline_'+route,"_need(quit_write_before_ns<finish+2*NS,'finish_request_q_deadline')","_need(quit_write_before_ns<=finish+2*NS,'finish_request_q_deadline')");need('bad non-strict deadline accepts same equality bytes '+route,call(tail,bad).reported_original_finish_request_bound is True)
+  # Spies are checked outside the call and catch every exact trusted binder invocation.
+  binder_name='bind_negative_lifecycle' if route=='live' else 'bind_alarm_lifecycle';original=getattr(k.checks,binder_name);calls=[]
+  def spy(*a,**kw):calls.append(kw.copy());return original(*a,**kw)
+  with patch.object(k.checks,binder_name,new=spy):call(c)
+  need('actual unchanged binder receives retained original '+route,len(calls)==1 and calls[0]['finish_request_ns']==data['finish_request_ns'] and calls[0]['finish_request_ns']!=q)
+  invalid=copy.deepcopy(c);invalid['control']['kind']='failed_control';models.seal(invalid);negative('failure kind with original stamp '+route,invalid,'document_kind')
+ for route in ('wrong-parent','nonfatal','forced','held-writer'):
+  c=copy.deepcopy(base[route]);c['control']['data']['finish_request_ns']=1;models.seal(c);negative('stray original stamp '+route,c,'finish_request_unexpected')
+ need('six independently re-rooted positives',{c['control'] for c in cases if c['kind']=='positive'}==set(base));need('nonvacuous new constraints',sum(c['kind']=='negative' for c in cases)>=30 and len(h.variants)==6)

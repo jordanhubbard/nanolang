@@ -1,0 +1,61 @@
+{
+  "differences": [
+    {
+      "after": {
+        "ast_sha256": "8d50861075efb2002316b11bb6eec460d60bc4b06e2b15384bf57634ae5e9347",
+        "expression": "data.update",
+        "file": "native_controller.py",
+        "occurrence": 58,
+        "span": [
+          928,
+          8,
+          931,
+          105
+        ],
+        "symbol": "live_fixture_control"
+      },
+      "before": {
+        "ast_sha256": "0537844337a1274d1063b77f59910702f142a920c0a6c934dedb31d4ee941a84",
+        "expression": "data.update",
+        "file": "native_controller.py",
+        "occurrence": 58,
+        "span": [
+          928,
+          8,
+          931,
+          72
+        ],
+        "symbol": "live_fixture_control"
+      }
+    },
+    {
+      "after": {
+        "ast_sha256": "5ccaeb1d84e5fce4a4ddf1bce1e73e7ee61100a5c8f804cef51e08a03d1ab1a4",
+        "expression": "data.update",
+        "file": "native_controller.py",
+        "occurrence": 66,
+        "span": [
+          1286,
+          8,
+          1289,
+          118
+        ],
+        "symbol": "alarm_fixture_control"
+      },
+      "before": {
+        "ast_sha256": "f1b962b1ad011340234ea5d740c82dcf2818590f6a3438e027d648952a1502be",
+        "expression": "data.update",
+        "file": "native_controller.py",
+        "occurrence": 66,
+        "span": [
+          1286,
+          8,
+          1289,
+          85
+        ],
+        "symbol": "alarm_fixture_control"
+      }
+    }
+  ],
+  "only_two_update_nodes": true
+}

@@ -1,0 +1,145 @@
+{
+  "dynamic_allowlist_additions": [
+    [
+      "forced_strict_status",
+      "sample_status.py"
+    ],
+    [
+      "forced_fixture_checks",
+      "fixture_checks.py"
+    ],
+    [
+      "forced_stream_custody",
+      "sampler_custody.py"
+    ]
+  ],
+  "expected_execution_order": [
+    {
+      "alias": "reader_git_tree",
+      "file": "reader_git_tree.py"
+    },
+    {
+      "alias": "reader_source",
+      "file": "reader_source.py"
+    },
+    {
+      "alias": "reader_roots",
+      "file": "reader_roots.py"
+    },
+    {
+      "alias": "fixture_protocol",
+      "file": "fixture_protocol.py"
+    },
+    {
+      "alias": "protocol_fixture_checks",
+      "file": "fixture_checks.py"
+    },
+    {
+      "alias": "fixture_identity",
+      "file": "identity.py"
+    },
+    {
+      "alias": "identity_phase_boundary",
+      "file": "phase_window.py"
+    },
+    {
+      "alias": "held_writer",
+      "file": "held_writer.py"
+    },
+    {
+      "alias": "held_detached_queries",
+      "file": "detached_identity.py"
+    },
+    {
+      "alias": "held_detached_identity",
+      "file": "identity.py"
+    },
+    {
+      "alias": "identity_phase_boundary",
+      "file": "phase_window.py"
+    },
+    {
+      "alias": "held_status_binding",
+      "file": "sample_status.py"
+    },
+    {
+      "alias": "reader_fixture_protocol",
+      "file": "reader_fixture_protocol.py"
+    },
+    {
+      "alias": "reader_control_capture",
+      "file": "reader_control_capture.py"
+    },
+    {
+      "alias": "reader_publication",
+      "file": "reader_publication.py"
+    },
+    {
+      "alias": "reader_epoch",
+      "file": "reader_epoch.py"
+    },
+    {
+      "alias": "reader_json",
+      "file": "reader_json.py"
+    },
+    {
+      "alias": "forced_sampler",
+      "file": "forced_sampler.py"
+    },
+    {
+      "alias": "forced_strict_status",
+      "file": "sample_status.py"
+    },
+    {
+      "alias": "forced_fixture_checks",
+      "file": "fixture_checks.py"
+    },
+    {
+      "alias": "fixture_identity",
+      "file": "identity.py"
+    },
+    {
+      "alias": "identity_phase_boundary",
+      "file": "phase_window.py"
+    },
+    {
+      "alias": "forced_stream_custody",
+      "file": "sampler_custody.py"
+    },
+    {
+      "alias": "reader_query_lifecycle",
+      "file": "reader_query_lifecycle.py"
+    },
+    {
+      "alias": "reader_control_document",
+      "file": "reader_control_document.py"
+    }
+  ],
+  "expected_files": 19,
+  "expected_instances": 25,
+  "importable_but_forbidden_calls": [
+    "forced_sampler.verify_binding",
+    "forced_sampler.bind_finalized",
+    "sampler_custody.bind_streams",
+    "held_writer.verify_binding",
+    "held_writer.bind_finalized"
+  ],
+  "metadata_only": true,
+  "modules_executed": false,
+  "no_cross_instance_exception_class_identity": true,
+  "static": [
+    "reader_git_tree",
+    "reader_source",
+    "reader_roots",
+    "fixture_protocol",
+    "held_writer",
+    "reader_fixture_protocol",
+    "reader_control_capture",
+    "reader_publication",
+    "reader_epoch",
+    "reader_json",
+    "forced_sampler",
+    "reader_query_lifecycle",
+    "reader_control_document"
+  ]
+}

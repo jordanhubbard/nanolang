@@ -1,0 +1,18 @@
+{
+  "all_rejected_input_bytes_preserved": true,
+  "approved_cohort_inputs": 2557,
+  "approved_cohort_inputs_current": true,
+  "checks_per_mode": 1201,
+  "cohort_retries": 0,
+  "first_complete_rejected_inputs": 2408,
+  "metadata_only": true,
+  "new_checks": 4804,
+  "preserved_checks": 22508,
+  "producer_functions_executed": false,
+  "production_adopted": false,
+  "readback_checks": 2588,
+  "rejected_epoch_snapshot": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-retention-1349-before-complete-v2",
+  "rejected_roadmap_snapshot": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-retention-1349/roadmap-at-first-complete.md",
+  "source_host_clock_authenticated": false,
+  "target_replayed": false
+}

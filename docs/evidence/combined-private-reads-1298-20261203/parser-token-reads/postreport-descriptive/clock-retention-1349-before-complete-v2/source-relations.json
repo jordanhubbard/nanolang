@@ -1,0 +1,23 @@
+{
+  "metadata_only": true,
+  "relations": [
+    {
+      "assignment_line": 919,
+      "binder_line": 920,
+      "function": "live_fixture_control",
+      "original_local_forwarded": true,
+      "q_line": 919,
+      "source_function_executed": false,
+      "successful_update_line": 928
+    },
+    {
+      "assignment_line": 1277,
+      "binder_line": 1278,
+      "function": "alarm_fixture_control",
+      "original_local_forwarded": true,
+      "q_line": 1277,
+      "source_function_executed": false,
+      "successful_update_line": 1286
+    }
+  ]
+}

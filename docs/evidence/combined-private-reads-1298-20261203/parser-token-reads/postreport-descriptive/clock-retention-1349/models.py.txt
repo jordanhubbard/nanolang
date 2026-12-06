@@ -1,0 +1,26 @@
+"""I extend trusted data models and rebind every new source-epoch reference."""
+import copy,json
+from unittest.mock import patch
+class Models:
+ def __init__(self,h,base):self.h=h;self.base=base;self.k=h.document.raw_lifecycle;self.old=h.previous.document.raw_lifecycle
+ def build(self,route,*,q_at=None,**kw):
+  owner=self.base.owner;original=owner.protocol
+  def protocol(p,kind,pid,child,start,writes,**args):
+   if kind in ('live','alarm') and q_at is not None:writes=[(c,q_at if c=='q' else t) for c,t in writes]
+   return original(p,kind,pid,child,start,writes,**args)
+  with patch.object(owner,'protocol',new=protocol):c=self.base.build(route,**kw)
+  if route in ('live','alarm'):
+   end=c['control']['data']['absent_context']['outer_end_ns'];q=self.base.write(self.base.protocol(c),'q')['before_ns'];finish=(end+q)//2
+   self.h.need('source-shaped model original interval '+route,end<=finish<=q<finish+2*self.k.NS);c['control']['data']['finish_request_ns']=finish
+  return self.base.seal(c)
+ def seal(self,c):return self.base.seal(c)
+ def arguments(self,c,*,historical=False):
+  args=list(self.base.arguments(c))
+  if historical:return tuple(args)
+  encode=self.h.encode;sha=self.h.sha;manifest_raw=self.h.sources['candidate-manifest.json'];m=json.loads(manifest_raw);ready=json.loads(args[1]);run=json.loads(args[2]);inventory=json.loads(args[4])
+  inventory.update(manifest_bytes=len(manifest_raw),manifest_sha256=sha(manifest_raw),external_manifest_sha256=sha(manifest_raw),files=[dict(name=n,role='code' if n in m['python_files'] else 'data',bytes=v['bytes'],sha256=v['sha256'],path='files/'+n) for n,v in sorted(m['files'].items())]);run['verified_bundle']=copy.deepcopy(inventory)
+  ready.update(manifest_sha256=sha(manifest_raw),entry_sha256=m['files']['observer_entry.py']['sha256'],bootstrap_sha256=m['files']['observer_bootstrap.py']['sha256']);run_raw=encode(run);ready['run_envelope']=dict(path='run-envelope.json',bytes=len(run_raw),sha256=sha(run_raw));ready_raw=encode(ready);inventory_raw=encode(inventory)
+  index={p:(n,s) for p,n,s in args[-1] if not p.startswith('verified-bundle/files/')}
+  for n,v in m['files'].items():index['verified-bundle/files/'+n]=(v['bytes'],v['sha256'])
+  for p,raw in [('entry-ready.json',ready_raw),('run-envelope.json',run_raw),('verified-bundle/manifest.json',manifest_raw),('verified-bundle/inventory.json',inventory_raw)]:index[p]=(len(raw),sha(raw))
+  args[1:6]=[ready_raw,run_raw,manifest_raw,inventory_raw,self.h.sources['policy.json']];args[-1]=tuple((p,*v) for p,v in sorted(index.items()));return tuple(args)

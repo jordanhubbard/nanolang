@@ -1,0 +1,24 @@
+{
+  "after_sha256": "b2db4d5fa3bde40f00f4aa70408f6122f00f0607ca97f64dde9e59de3f91ad7e",
+  "before_sha256": "48d8f86b8a768fb7334ac1bbc2ec6700e675dcb9d8dc35a1828e21a0fc67ac82",
+  "call_count_unchanged": true,
+  "line_count_unchanged": true,
+  "steps": [
+    {
+      "after": "data.update(ready=ready,policy=policy,pre_context=pre_context,post_context=post_context,sampler_status=status,pair=pair,\n            start_command=start_command,heartbeat=heartbeat,zombie_context=zombie_context,absent_context=absent_context,lifecycle=lifecycle,\n            zombie=zombie_data,absent=absent_data,report=parsed,disk_guard=disk,\n            zombie_refusal=zombie_refusal,absent_refusal=absent_refusal,finish_request_ns=finish_request)",
+      "after_sha256": "188ec34c91eea4013be5897477b9255dfdb0f7b2ab3700f61174a389ebe3a934",
+      "before": "data.update(ready=ready,policy=policy,pre_context=pre_context,post_context=post_context,sampler_status=status,pair=pair,\n            start_command=start_command,heartbeat=heartbeat,zombie_context=zombie_context,absent_context=absent_context,lifecycle=lifecycle,\n            zombie=zombie_data,absent=absent_data,report=parsed,disk_guard=disk,\n            zombie_refusal=zombie_refusal,absent_refusal=absent_refusal)",
+      "before_sha256": "48d8f86b8a768fb7334ac1bbc2ec6700e675dcb9d8dc35a1828e21a0fc67ac82",
+      "function": "live_fixture_control",
+      "position_chars": 67319
+    },
+    {
+      "after": "data.update(ready=ready,policy=policy,start_command=start_command,pre_context=pre_context,mid_context=mid_context,\n            zombie_context=zombie_context,absent_context=absent_context,arm=arm,note=note,reap=reap,lifecycle=lifecycle,\n            negative_sampler=negative_status,zombie_refusal=zombie_refusal,absent_refusal=absent_refusal,\n            report_mode=report_mode,disk_guard=disk,attach_success_established=False,finish_request_ns=finish_request)",
+      "after_sha256": "b2db4d5fa3bde40f00f4aa70408f6122f00f0607ca97f64dde9e59de3f91ad7e",
+      "before": "data.update(ready=ready,policy=policy,start_command=start_command,pre_context=pre_context,mid_context=mid_context,\n            zombie_context=zombie_context,absent_context=absent_context,arm=arm,note=note,reap=reap,lifecycle=lifecycle,\n            negative_sampler=negative_status,zombie_refusal=zombie_refusal,absent_refusal=absent_refusal,\n            report_mode=report_mode,disk_guard=disk,attach_success_established=False)",
+      "before_sha256": "188ec34c91eea4013be5897477b9255dfdb0f7b2ab3700f61174a389ebe3a934",
+      "function": "alarm_fixture_control",
+      "position_chars": 92639
+    }
+  ]
+}
