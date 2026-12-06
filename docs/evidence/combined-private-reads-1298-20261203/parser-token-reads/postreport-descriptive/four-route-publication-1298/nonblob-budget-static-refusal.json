@@ -1,0 +1,19 @@
+{
+  "metadata_only": true,
+  "basis": "I count only required JSON keys and indentation, one-byte lower-bound values, quoted AST hashes, both actual source filenames and a minimum stored binding-kind string. I omit actual other values, structural punctuation and all non-lease observations.",
+  "source_lease_activations": 1638,
+  "key_only_per_record": 525,
+  "insufficient_partial_estimates": [
+    {
+      "included": "keys only",
+      "bytes": 859950
+    },
+    {
+      "included": "keys and AST hashes only",
+      "bytes": 966420
+    }
+  ],
+  "total_lower_bound": 1076890,
+  "previous_nonblob_cap": 1048576,
+  "new_target_executed": false
+}

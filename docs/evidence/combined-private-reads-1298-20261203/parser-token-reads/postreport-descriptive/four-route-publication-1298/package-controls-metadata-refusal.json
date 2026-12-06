@@ -1,0 +1,10 @@
+{
+  "attempt": "package-controls-metadata-attempt-v1.py.txt",
+  "attempt_sha256": "8a10edf164bbbb03326147c53e5816c6305e43012ca8f2b4b1dc19f0e165b2f8",
+  "cause": "I checked an equivalent assumed literal spelling instead of the actual MAX_RECEIPT-MAX_BLOB_TABLE assignment.",
+  "correction": "I check the actual source spelling and unchanged 8*1024**2/7*1024**2 declarations. I change no target source or limit.",
+  "error_type": "AssertionError",
+  "message": "I retain my named observation reserve.",
+  "metadata_only": true,
+  "new_target_executed": false
+}

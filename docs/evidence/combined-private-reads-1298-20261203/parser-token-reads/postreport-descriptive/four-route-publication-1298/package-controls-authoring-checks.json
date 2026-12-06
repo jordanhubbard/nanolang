@@ -1,0 +1,141 @@
+{
+  "all_selected_snapshot_hashes_and_caps_verified": true,
+  "counts_are_predictions_not_results": true,
+  "external_entry_activated": false,
+  "files": {
+    "adoption.json": {
+      "bytes": 41028,
+      "sha256": "af72e00e5c69d8c9bb314e31fd7c0684588d6003619f6c27d4ab47a883b6292a"
+    },
+    "author-package.py.txt": {
+      "bytes": 6451,
+      "sha256": "16e6ec69b58bf6b8244d904bdaed54efaf3c5abf9abd855fb9977b4297d0393e"
+    },
+    "authoring-status-v5.md": {
+      "bytes": 2915,
+      "sha256": "3bc1bea1a8424531f0828919b806f719ff41b38535c886b9a1fe7bee46b7e231"
+    },
+    "binding-and-snapshot-amendment.md": {
+      "bytes": 11246,
+      "sha256": "d54ea38ef46133a6d87b32c76ffc637536d9c011ec08cd68d15895a4a7cc091a"
+    },
+    "budget-allocation-amendment.md": {
+      "bytes": 1762,
+      "sha256": "ee993c48f003f825f0d8288bcf55a8b1d79c765e82a10096ad63be6264afa8fe"
+    },
+    "codec_controls.py": {
+      "bytes": 8242,
+      "sha256": "62234d885adbf056b31ccbe3050b2ed73e1376a4fec9d2c956eea9b2e4a99f3a"
+    },
+    "entry-authoring.json": {
+      "bytes": 1674,
+      "sha256": "44f3e084a830a0f965abe887c4fe205d0c6d858bc48338c93d2bad63baf074c0"
+    },
+    "helper_controls.py": {
+      "bytes": 16318,
+      "sha256": "dfba4897aa522d204502e27be5b89ab76cfef0420a56190aa0a237119b5d1cc5"
+    },
+    "launch-contract.json": {
+      "bytes": 2077,
+      "sha256": "7af95b9a5204bcb644ea79af57d4c174bba14463d3955936f90156a6a631b15e"
+    },
+    "lease_controls.py": {
+      "bytes": 10576,
+      "sha256": "3dfadcd23f81a14fd669ba4a2b10b810bd2a3555d9122f819a25bd123cd20aaf"
+    },
+    "nonblob-budget-static-refusal.json": {
+      "bytes": 647,
+      "sha256": "94e7a71fa2a20d3d9b649f539d33f7fedd66da953d2f6c51dcabe96e556b54a9"
+    },
+    "publication_models.before-budget-allocation.py.txt": {
+      "bytes": 37454,
+      "sha256": "694f45fd778a42659f679b8bacbdff280157dad92d54b39d94233fb65a911285"
+    },
+    "publication_models.py": {
+      "bytes": 37413,
+      "sha256": "859a611097305f3b5a72dadf3121d6a7855a1a7264f826431c114c977d0f5c88"
+    },
+    "selected_epoch.pending.py.txt": {
+      "bytes": 3969,
+      "sha256": "34ace77a3fbc5b7ad732dffd8c85b84292fa18d13b1bc1fd65b6783dbf79047f"
+    },
+    "selection-inventory.json": {
+      "bytes": 41805,
+      "sha256": "2582bd18f1908ed58eee2dc422c96c944451e9fbf17e3e70d6b17ca7e49ecf75"
+    },
+    "selection.py": {
+      "bytes": 20825,
+      "sha256": "c53b4d859a6cf4254accbed6f6cd76e7e10f8b76457928b972f8a1013e9f545e"
+    },
+    "snapshot-representation.md": {
+      "bytes": 2567,
+      "sha256": "74635051cb23bedb70827e55e6f2b5cdfe703c53026af5658b15e19e3ac130b4"
+    },
+    "source_model.py": {
+      "bytes": 29417,
+      "sha256": "b66404e3311ddeb38b417a88b33d9d78b9f7d2a26051021e8aae628189f3baf2"
+    },
+    "trusted_reader.py": {
+      "bytes": 13604,
+      "sha256": "aaff3ac5afb67510584dc3c315b0828832728ae88c6de06eb5940c34036a59a3"
+    }
+  },
+  "lease_record_static_lower_bound": 1076890,
+  "metadata_only": true,
+  "new_target_executed": false,
+  "planned_control_records": {
+    "codec": 12,
+    "diagnostic_channel": 21,
+    "proof_latch": 13,
+    "source_lease": 15
+  },
+  "planned_lease_predicate_sensitivities": 5,
+  "prior_publication_source_preserved_byte_exactly": true,
+  "protected_C_unchanged": true,
+  "python_AST_parsed": [
+    "author-package.py.txt",
+    "codec_controls.py",
+    "helper_controls.py",
+    "lease_controls.py",
+    "publication_models.before-budget-allocation.py.txt",
+    "publication_models.py",
+    "selected_epoch.pending.py.txt",
+    "selection.py",
+    "source_model.py",
+    "trusted_reader.py"
+  ],
+  "release_accepted": false,
+  "required_before_execution": [
+    "I finish all required guard sensitivities.",
+    "I author the collector and independent readback.",
+    "I pin both interpreters and their actual dependency closure.",
+    "I activate the pending external entry deliberately before COMPLETE input pinning.",
+    "I obtain actual COMPLETE approval of every new byte before any helper or reservation."
+  ],
+  "role_counts": {
+    "adoption": 1,
+    "contract": 1,
+    "producer:code": 31,
+    "producer:data": 65,
+    "reader": 19,
+    "reader-entry": 1,
+    "reader-loader": 1,
+    "reference:call-census.json": 1,
+    "reference:candidate-manifest.json": 1,
+    "reference:epoch-build-pins.json": 1,
+    "reference:execution-domain-pins.json": 1,
+    "reference:policy.json": 1,
+    "reference:static-inventory.json": 1
+  },
+  "runtime_qualification_passed": false,
+  "scope": "I check syntax/hash/JSON and source-text metadata only.",
+  "selected_bytes": 11451583,
+  "selected_snapshots": 125,
+  "source_contract": {
+    "cases": 113,
+    "original_cases": 101,
+    "real_verifier_calls": 117,
+    "used_queue_views": 168
+  },
+  "whole_main_approved": false
+}

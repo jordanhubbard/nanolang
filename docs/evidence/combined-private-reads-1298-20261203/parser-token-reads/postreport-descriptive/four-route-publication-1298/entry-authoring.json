@@ -1,0 +1,38 @@
+{
+  "activation": "I retain this source edit pending activation before actual COMPLETE input pinning; no helper may execute or reserve a cohort before actual approval.",
+  "adoption_sha256": "af72e00e5c69d8c9bb314e31fd7c0684588d6003619f6c27d4ab47a883b6292a",
+  "contract_sha256": "7af95b9a5204bcb644ea79af57d4c174bba14463d3955936f90156a6a631b15e",
+  "current_external_entry_sha256": "49ab72d89e403da33fd551a24214486e6d8b31d572a6dd6ac368a36dd1c4db4e",
+  "external_entry_AST_unchanged_except_three_literals": true,
+  "external_entry_activated": false,
+  "interpreter_binary_hashes_verified": true,
+  "inventory_sha256": "2582bd18f1908ed58eee2dc422c96c944451e9fbf17e3e70d6b17ca7e49ecf75",
+  "limits": {
+    "census": 16777216,
+    "ordinary": 1048576,
+    "total": 16777216
+  },
+  "metadata_only": true,
+  "new_entry_selector_wrapper_executed": false,
+  "pending_external_entry_sha256": "34ace77a3fbc5b7ad732dffd8c85b84292fa18d13b1bc1fd65b6783dbf79047f",
+  "role_counts": {
+    "adoption": 1,
+    "contract": 1,
+    "producer:code": 31,
+    "producer:data": 65,
+    "reader": 19,
+    "reader-entry": 1,
+    "reader-loader": 1,
+    "reference:call-census.json": 1,
+    "reference:candidate-manifest.json": 1,
+    "reference:epoch-build-pins.json": 1,
+    "reference:execution-domain-pins.json": 1,
+    "reference:policy.json": 1,
+    "reference:static-inventory.json": 1
+  },
+  "selected_bytes": 11451583,
+  "selected_snapshots": 125,
+  "selector_sha256": "c53b4d859a6cf4254accbed6f6cd76e7e10f8b76457928b972f8a1013e9f545e",
+  "trusted_wrapper_sha256": "aaff3ac5afb67510584dc3c315b0828832728ae88c6de06eb5940c34036a59a3",
+  "wrapper_ownership_and_exception_AST_unchanged": true
+}

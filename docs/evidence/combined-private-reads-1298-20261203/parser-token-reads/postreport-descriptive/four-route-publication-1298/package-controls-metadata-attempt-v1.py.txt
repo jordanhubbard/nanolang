@@ -1,0 +1,29 @@
+from pathlib import Path
+import ast,hashlib,json,subprocess,collections
+R=Path.cwd();B=R/'docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive';D=B/'four-route-publication-1298'
+def sha(raw):return hashlib.sha256(raw).hexdigest()
+def need(ok,message):
+ if not ok:raise AssertionError(message)
+files=['adoption.json','author-package.py.txt','binding-and-snapshot-amendment.md','budget-allocation-amendment.md','codec_controls.py','entry-authoring.json','helper_controls.py','launch-contract.json','lease_controls.py','nonblob-budget-static-refusal.json','publication_models.before-budget-allocation.py.txt','publication_models.py','selected_epoch.pending.py.txt','selection-inventory.json','selection.py','snapshot-representation.md','source_model.py','trusted_reader.py','authoring-status-v5.md']
+hashes={};parsed=[]
+for n in files:
+ raw=(D/n).read_bytes();hashes[n]=dict(bytes=len(raw),sha256=sha(raw))
+ if n.endswith(('.py','.py.txt')):ast.parse(raw,filename=n);parsed.append(n)
+ elif n.endswith('.json'):json.loads(raw)
+rows=json.loads((D/'selection-inventory.json').read_bytes());need(len(rows)==125,'I require125selected snapshots.');need(len({r['path'] for r in rows})==125,'I refuse duplicate selected paths.')
+for row in rows:
+ raw=(R/row['path']).read_bytes();need(len(raw)==row['bytes'] and sha(raw)==row['sha256'] and len(raw)<=row['limit'],'I require each exact selected snapshot and its cap.')
+need(sum(r['bytes'] for r in rows)==11451583<=16*1024**2,'I retain my actual selected total.');roles=dict(collections.Counter(r['role'] for r in rows));need(roles['producer:code']==31 and roles['producer:data']==65 and roles['reader']==19,'I preserve my selected roles.')
+e=json.loads((D/'entry-authoring.json').read_bytes());mapping={'adoption_sha256':'adoption.json','contract_sha256':'launch-contract.json','inventory_sha256':'selection-inventory.json','trusted_wrapper_sha256':'trusted_reader.py','selector_sha256':'selection.py','pending_external_entry_sha256':'selected_epoch.pending.py.txt'}
+for k,n in mapping.items():need(e[k]==hashes[n]['sha256'],'I retain each package metadata pin.')
+need(e['external_entry_activated'] is False and sha((B/'selected_epoch.py').read_bytes())==e['current_external_entry_sha256']=='49ab72d89e403da33fd551a24214486e6d8b31d572a6dd6ac368a36dd1c4db4e','I preserve my active entry.')
+need(sha((R/'src/module_builder.c').read_bytes())=='bb1485f6d941ee5357b8cb76c249e4bd6cbfca4545d6934048915c703c3325cc','I preserve protected C.')
+prior=subprocess.check_output(['git','show','HEAD:'+str((D/'publication_models.py').relative_to(R))]);need((D/'publication_models.before-budget-allocation.py.txt').read_bytes()==prior,'I preserve my exact prior unrun publication helper.')
+old=prior.decode().replace('MAX_NONBLOB','MIN_NONBLOB_RESERVE')
+current=(D/'publication_models.py').read_text();need('MIN_NONBLOB_RESERVE=1024*1024' in current,'I retain my named observation reserve.');need('MAX_NONBLOB' not in current and 'MAX_RECEIPT=8*1024*1024' in current and 'MAX_BLOB_TABLE=7*1024*1024' in current,'I preserve actual total/blob caps.')
+case=json.loads((D/'source-case-table.json').read_bytes());need((case['case_count'],case['original_case_count'],case['real_boundary_total'],case['used_queue_views'])==(113,101,117,168),'I preserve my case/owner/view contract.')
+budget=json.loads((D/'nonblob-budget-static-refusal.json').read_bytes());need(budget['source_lease_activations']==1638 and budget['total_lower_bound']==1076890>1024**2 and budget['new_target_executed'] is False,'I retain my static budget contradiction.')
+source=(D/'source_model.py').read_text();need(all(n in source for n in ('diagnostic_channel_controls=channel_control_rows','proof_latch_controls=proof_control_rows','codec_guard_controls=codec_control_rows','source_lease_controls=lease_control_rows')),'I wire each prospective control array.')
+record=dict(metadata_only=True,new_target_executed=False,scope='I check syntax/hash/JSON and source-text metadata only.',files=hashes,python_AST_parsed=parsed,selected_snapshots=len(rows),selected_bytes=sum(r['bytes'] for r in rows),role_counts=roles,all_selected_snapshot_hashes_and_caps_verified=True,external_entry_activated=False,protected_C_unchanged=True,prior_publication_source_preserved_byte_exactly=True,planned_control_records=dict(proof_latch=13,diagnostic_channel=21,codec=12,source_lease=15),planned_lease_predicate_sensitivities=5,counts_are_predictions_not_results=True,source_contract=dict(cases=113,original_cases=101,real_verifier_calls=117,used_queue_views=168),lease_record_static_lower_bound=budget['total_lower_bound'],required_before_execution=['I finish all required guard sensitivities.','I author the collector and independent readback.','I pin both interpreters and their actual dependency closure.','I activate the pending external entry deliberately before COMPLETE input pinning.','I obtain actual COMPLETE approval of every new byte before any helper or reservation.'],runtime_qualification_passed=False,whole_main_approved=False,release_accepted=False)
+with (D/'package-controls-authoring-checks.json').open('x') as out:json.dump(record,out,indent=2,sort_keys=True);out.write('\n')
+print(json.dumps({k:record[k] for k in ('metadata_only','selected_snapshots','selected_bytes','python_AST_parsed','external_entry_activated','new_target_executed')}))

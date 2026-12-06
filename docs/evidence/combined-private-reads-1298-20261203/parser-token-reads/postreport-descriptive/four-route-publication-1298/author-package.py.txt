@@ -1,0 +1,49 @@
+"""I author hashes, JSON and source literals only; I execute no package/API/helper."""
+from pathlib import Path
+import ast,copy,hashlib,json
+D=Path(__file__).resolve().parent;B=D.parent;A=B/'clock-adoption-1349';R=Path.cwd()
+sha=lambda raw:hashlib.sha256(raw).hexdigest()
+enc=lambda value:(json.dumps(value,indent=2,sort_keys=True)+'\n').encode()
+def ref(path):
+ raw=path.read_bytes();return dict(path=str(path.relative_to(R)),bytes=len(raw),sha256=sha(raw))
+def write(name,raw):
+ with (D/name).open('xb') as out:out.write(raw)
+def constant(text,name,value):
+ nodes=[n for n in ast.parse(text).body if isinstance(n,ast.Assign) and len(n.targets)==1 and isinstance(n.targets[0],ast.Name) and n.targets[0].id==name];assert len(nodes)==1
+ old=ast.get_source_segment(text,nodes[0]);assert text.count(old)==1;return text.replace(old,name+'='+repr(value))
+manifest=json.loads((D/'candidate-manifest.json').read_bytes());plan=json.loads((D/'loader-plan.json').read_bytes());reader_hashes={p.name:sha(p.read_bytes()) for p in sorted((D/'readers').glob('*.py'))};assert len(reader_hashes)==19 and len(manifest['files'])==96 and len(manifest['python_files'])==31
+adoption=dict(kind='trusted_reported_original_clock_epoch_v1',producer={n:ref(D/'successor'/n) for n in manifest['files']},readers={n:ref(D/'readers'/n) for n in reader_hashes},loader=ref(D/'reader-loader.py.txt'),references={n:ref(D/n) for n in ('candidate-manifest.json','policy.json','epoch-build-pins.json','execution-domain-pins.json','call-census.json','static-inventory.json')},code_roles=manifest['python_files'],reader_instances=25,native_execution=False,source_host_authenticated=False,clock_authenticated=False,independent_full_reader_checked=False,whole_main_approved=False,release_accepted=False)
+write('adoption.json',enc(adoption))
+old=(A/'trusted_reader.py').read_text();reader=old
+for name,value in (('ADOPTION_SHA256',sha(enc(adoption))),('LOADER_SHA256',sha((D/'reader-loader.py.txt').read_bytes())),('READER_SHA256',reader_hashes),('EXPECTED_GRAPH',tuple((r['alias'],r['file'],reader_hashes[r['file']]) for r in plan['expected_execution_order']))):reader=constant(reader,name,value)
+ast.parse(reader);write('trusted_reader.py',reader.encode())
+contract=copy.deepcopy(json.loads((A/'launch-contract.json').read_bytes()))
+for name,path in (('adoption',D/'adoption.json'),('reader_entry',D/'trusted_reader.py'),('entry',D/'successor/observer_entry.py'),('bootstrap',D/'successor/observer_bootstrap.py'),('manifest',D/'candidate-manifest.json'),('policy',D/'policy.json')):contract[name]=ref(path)
+write('launch-contract.json',enc(contract))
+rows=[]
+def add(role,row):rows.append(dict(role=role,**row,limit=16*1024**2 if role=='reference:call-census.json' else 1024**2))
+add('contract',ref(D/'launch-contract.json'));add('adoption',ref(D/'adoption.json'));add('reader-entry',ref(D/'trusted_reader.py'))
+for name,row in adoption['producer'].items():add('producer:'+('code' if name in adoption['code_roles'] else 'data'),row)
+for row in adoption['readers'].values():add('reader',row)
+add('reader-loader',adoption['loader'])
+for name,row in adoption['references'].items():add('reference:'+name,row)
+rows.sort(key=lambda r:r['path']);total=sum(r['bytes'] for r in rows);assert len(rows)==len({r['path'] for r in rows})==125 and total<=16*1024**2 and all(r['bytes']<=r['limit'] for r in rows)
+write('selection-inventory.json',enc(rows))
+selector=(A/'selection.py').read_text().replace('clock-adoption-1349/selection.py','four-route-publication-1298/selection.py').replace('clock-adoption-1349/launch-contract.json','four-route-publication-1298/launch-contract.json').replace('/clock-retention-1349/call-census.json','/four-route-publication-1298/call-census.json')
+selector=constant(selector,'CONTRACT_SHA',sha(enc(contract)));selector=constant(selector,'INVENTORY_SHA',sha(enc(rows)));assert selector.count('11438242')==2;selector=selector.replace('11438242',str(total));ast.parse(selector);write('selection.py',selector.encode())
+boot=(B/'selected_epoch.py').read_bytes();assert sha(boot)=='49ab72d89e403da33fd551a24214486e6d8b31d572a6dd6ac368a36dd1c4db4e' and boot==(D/'selected_epoch.before.py.txt').read_bytes()
+pending=boot.decode()
+for name,value in (('SELECTOR',str((D/'selection.py').relative_to(R))),('SELECTOR_SHA256',sha(selector.encode())),('SELECTOR_BYTES',len(selector.encode()))):pending=constant(pending,name,value)
+ast.parse(pending);write('selected_epoch.pending.py.txt',pending.encode())
+# I compare complete ASTs after replacing only the intended metadata literals.
+def normalized(text,names):
+ tree=ast.parse(text)
+ for node in tree.body:
+  if isinstance(node,ast.Assign) and len(node.targets)==1 and isinstance(node.targets[0],ast.Name) and node.targets[0].id in names:node.value=ast.Constant(value='<metadata>')
+ return ast.dump(tree,include_attributes=False)
+assert normalized(old,{'ADOPTION_SHA256','LOADER_SHA256','READER_SHA256','EXPECTED_GRAPH'})==normalized(reader,{'ADOPTION_SHA256','LOADER_SHA256','READER_SHA256','EXPECTED_GRAPH'})
+assert normalized(boot.decode(),{'SELECTOR','SELECTOR_SHA256','SELECTOR_BYTES'})==normalized(pending,{'SELECTOR','SELECTOR_SHA256','SELECTOR_BYTES'})
+interps=next(n.value for n in ast.parse(selector).body if isinstance(n,ast.Assign) and isinstance(n.targets[0],ast.Name) and n.targets[0].id=='INTERPRETERS');interps=ast.literal_eval(interps)
+for row in interps.values():assert sha(Path(row['executable']).read_bytes())==row['executable_sha256']
+record=dict(metadata_only=True,new_entry_selector_wrapper_executed=False,external_entry_activated=False,selected_snapshots=125,selected_bytes=total,inventory_sha256=sha(enc(rows)),contract_sha256=sha(enc(contract)),adoption_sha256=sha(enc(adoption)),trusted_wrapper_sha256=sha(reader.encode()),selector_sha256=sha(selector.encode()),pending_external_entry_sha256=sha(pending.encode()),current_external_entry_sha256=sha(boot),limits=dict(ordinary=1024**2,census=16*1024**2,total=16*1024**2),role_counts={role:sum(r['role']==role for r in rows) for role in sorted({r['role'] for r in rows})},wrapper_ownership_and_exception_AST_unchanged=True,external_entry_AST_unchanged_except_three_literals=True,interpreter_binary_hashes_verified=True,activation='I retain this source edit pending activation before actual COMPLETE input pinning; no helper may execute or reserve a cohort before actual approval.')
+write('entry-authoring.json',enc(record));print(json.dumps(record,indent=2))

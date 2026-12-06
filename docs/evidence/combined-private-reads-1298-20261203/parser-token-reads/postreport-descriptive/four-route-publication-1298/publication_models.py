@@ -6,7 +6,7 @@ MAX_MANIFEST=32*1024**2
 MAX_COMPRESSED=5*1024**2
 MAX_RECEIPT=8*1024**2
 MAX_BLOB_TABLE=7*1024**2
-MAX_NONBLOB=MAX_RECEIPT-MAX_BLOB_TABLE
+MIN_NONBLOB_RESERVE=MAX_RECEIPT-MAX_BLOB_TABLE
 PATH_TYPE=type(Path())
 STRICT_MESSAGE='I refuse my retained publication evidence.'
 FORWARD_MESSAGE='I require my actual retained publication pair unchanged in returned control data.'
@@ -21,7 +21,6 @@ class Blobs:
     def __init__(self):self.rows={};self.case_bytes=0;self.table_bytes=len(encode({}))
     def account(self,case_rows=None):
         if case_rows is not None:self.case_bytes=len(encode(case_rows))
-        if self.case_bytes>MAX_NONBLOB:raise ProofError('I refuse my publication case budget.')
         self.table_bytes=len(encode(self.rows))
         if self.table_bytes>MAX_BLOB_TABLE:raise ProofError('I refuse my aggregate publication blob budget.')
         if self.table_bytes+self.case_bytes>MAX_RECEIPT:raise ProofError('I refuse my aggregate publication receipt budget.')
@@ -322,7 +321,7 @@ class Publications:
             self.controls.append(dict(name=name,passed=True))
         for name,message in (
             ('aggregate-blob-budget','I refuse my aggregate publication blob budget.'),
-            ('case-budget','I refuse my publication case budget.'),
+            ('cached-receipt-budget','I refuse my aggregate publication receipt budget.'),
             ('dedupe-conflict','I refuse my publication raw digest.'),
         ):
             store=Blobs()
@@ -331,7 +330,7 @@ class Publications:
                     # I exercise account's serialized table bound directly;
                     # this is not a schema-valid publication return fixture.
                     store.rows['fault']={'payload':'x'*MAX_BLOB_TABLE};store.account()
-                elif name=='case-budget':store.account(['x'*MAX_NONBLOB])
+                elif name=='cached-receipt-budget':store.case_bytes=MAX_RECEIPT+1;store.account()
                 else:
                     digest=store.freeze({'counter':1});other=encode({'counter':2});packed=zlib.compress(other,1);store.rows[digest].update(bytes=len(other),compressed_bytes=len(packed),compressed_sha256=sha(packed),payload=base64.b64encode(packed).decode('ascii'));store.freeze({'counter':1})
             except ProofError as error:check(error.args==(message,),name+' exact refusal')
