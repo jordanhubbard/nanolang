@@ -10,6 +10,7 @@ MIN_NONBLOB_RESERVE=MAX_RECEIPT-MAX_BLOB_TABLE
 PATH_TYPE=type(Path())
 STRICT_MESSAGE='I refuse my retained publication evidence.'
 FORWARD_MESSAGE='I require my actual retained publication pair unchanged in returned control data.'
+PUBLIC_RECEIPT_FIELDS=('bytes','sha256','source_host_identity_checked','caller_bytes_checked','zip_readback_checked')
 ROUTE_FUNCTION={'live':'live_fixture_control','wrong-parent':'identity_fixture_control','nonfatal':'identity_fixture_control','alarm':'alarm_fixture_control'}
 class ProofError(RuntimeError):pass
 def encode(value):return (json.dumps(value,indent=2,allow_nan=False,ensure_ascii=True)+'\n').encode()
@@ -105,6 +106,8 @@ class Publications:
             try:value=public(*args,**kwargs)
             except BaseException as error:
                 event['error_type']=type(error).__name__;self.owners.latch.capture(error,'public-readback',case['ordinal']);raise
+            self.require(type(value) is dict and set(value)==set(PUBLIC_RECEIPT_FIELDS),'I require my exact five-field public receipt schema.')
+            manifest=self.blobs.rows[clean['manifest']];self.require(type(value['bytes']) is int and value['bytes']==manifest['bytes'] and type(value['sha256']) is str and value['sha256']==manifest['sha256'] and value['source_host_identity_checked'] is True and value['caller_bytes_checked'] is True and value['zip_readback_checked'] is False,'I bind every actual public receipt field to its manifest and authority bounds.')
             event.update(complete=True,return_snapshot=self.freeze(value));return value
         @functools.wraps(retained)
         def record_retained(*args,**kwargs):
@@ -123,7 +126,7 @@ class Publications:
                     raise
                 self.require(not strict,'I require the real retained guard to refuse its extra key.')
                 self.require(type(value) is tuple and len(value)==2 and type(value[0]) is dict and type(value[1]) is dict,'I require the actual retained pair.')
-                self.check_pair(value,clean,event);storage_snapshot=self.freeze(value[0]);receipt_snapshot=self.freeze(value[1]);event.update(complete=True,storage_snapshot=storage_snapshot,receipt_snapshot=receipt_snapshot,public_return_matches_retained=receipt_snapshot==row['public'][0]['return_snapshot']);self.require(event['public_return_matches_retained'],'I require the same actual public and retained receipt bytes.');active['returned_pair']=value;return value
+                self.check_pair(value,clean,event);storage_snapshot=self.freeze(value[0]);receipt_snapshot=self.freeze(value[1]);event.update(complete=True,storage_snapshot=storage_snapshot,receipt_snapshot=receipt_snapshot,public_return_matches_retained_projection=encode({key:value[1][key] for key in PUBLIC_RECEIPT_FIELDS})==self.blobs.read_raw(row['public'][0]['return_snapshot']));self.require(event['public_return_matches_retained_projection'],'I require exact public receipt bytes from all five corresponding retained fields.');active['returned_pair']=value;return value
             finally:
                 if strict:
                     self.require(storage.pop('model_retained_fault',None) is sentinel,'I require removal of only my transient sentinel.','sentinel-restoration')
@@ -345,7 +348,7 @@ class Publications:
         # Stream guard-disabled sensitivities and full-receipt overflow controls
         # remain required authoring before COMPLETE, never claimed by this list.
     def stable_projection(self):
-        return [dict(ordinal=r['ordinal'],route=r['route'],kind=r['kind'],public_calls=len(r['public']),public_passes=sum(e['complete'] for e in r['public']),retained_calls=len(r['retained']),retained_passes=sum(e['complete'] for e in r['retained']),stable_policy=[e['stable_policy_values'] for e in r['retained'] if e['complete']],size_checked_events=sum(e['complete'] for e in r['retained']),size_matches_actual_bytes=(all(e['size_matches_actual_bytes'] for e in r['retained'] if e['complete']) if any(e['complete'] for e in r['retained']) else None),public_return_matches_retained=[e['public_return_matches_retained'] for e in r['retained'] if e['complete']],forward_attempted=r['forward_attempted'],forwarded=r['forwarded'],strict_oracle=r['strict_oracle'],prepared_calls=r['prepared_calls'],forbidden_reaches=r['forbidden_reaches'],complete=r['complete']) for r in self.cases]
+        return [dict(ordinal=r['ordinal'],route=r['route'],kind=r['kind'],public_calls=len(r['public']),public_passes=sum(e['complete'] for e in r['public']),retained_calls=len(r['retained']),retained_passes=sum(e['complete'] for e in r['retained']),stable_policy=[e['stable_policy_values'] for e in r['retained'] if e['complete']],size_checked_events=sum(e['complete'] for e in r['retained']),size_matches_actual_bytes=(all(e['size_matches_actual_bytes'] for e in r['retained'] if e['complete']) if any(e['complete'] for e in r['retained']) else None),public_return_matches_retained_projection=[e['public_return_matches_retained_projection'] for e in r['retained'] if e['complete']],forward_attempted=r['forward_attempted'],forwarded=r['forwarded'],strict_oracle=r['strict_oracle'],prepared_calls=r['prepared_calls'],forbidden_reaches=r['forbidden_reaches'],complete=r['complete']) for r in self.cases]
     def snapshot(self):return primitive(dict(zlib_version=zlib.ZLIB_VERSION,zlib_runtime_version=zlib.ZLIB_RUNTIME_VERSION,cases=self.cases,blobs=self.blobs.snapshot(),stable=self.stable_projection(),leases=self.leases,guards=self.guards,controls=self.controls))
     def close(self,primary=None):
         errors=[]

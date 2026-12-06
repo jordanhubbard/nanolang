@@ -1,0 +1,196 @@
+diff --git a/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/collect.py b/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/collect.py
+index fa76af045be..17402c23439 100644
+--- a/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/collect.py
++++ b/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/collect.py
+@@ -1,7 +1,7 @@
+ """I collect one fixed20-worker source/data cohort after actual complete review."""
+ from pathlib import Path
+ import datetime,hashlib,json,os,selectors,signal,subprocess,sys,time
+-D=Path(__file__).resolve().parent;R=Path.cwd();B=D.parent;K='fourpub1354b-complete'
++D=Path(__file__).resolve().parent;R=Path.cwd();B=D.parent;K='fourpub1355-complete'
+ STAGES=('source-model','baseline-clock','baseline-entry','baseline-selector','adopted-api-startup')
+ SECONDS=180;CLEANUP=2;CAPS={'stdout':32*1024**2,'stderr':1024**2}
+ def need(ok,label):
+@@ -133,7 +133,7 @@ def main():
+  volume=Path(cfg['workspace_volume']);artifact_base=Path(cfg['artifact_root']);temporary_base=Path(cfg['temporary_root']);need(artifact_base.is_absolute() and temporary_base.is_absolute() and artifact_base!=temporary_base and artifact_base.is_relative_to(volume) and temporary_base.is_relative_to(volume) and not artifact_base.is_relative_to(temporary_base) and not temporary_base.is_relative_to(artifact_base),'I require distinct dedicated volume-backed roots.')
+  root=artifact_base/sys.argv[1];temporary=temporary_base/sys.argv[1];storage=Storage(cfg);receipt=dict(kind='fourpub1352_fixed_collection',created_at=datetime.datetime.now(datetime.timezone.utc).isoformat(),review_invocation_sha256=review_sha,configuration_sha256=sha(cfg_raw),input_before=i['source_before_sha256'],stages=list(STAGES),worker_count=20,startup_child_count=16,worker_seconds=SECONDS,retries=0,records=[],storage_admissions=storage.records,artifact_root=str(root),temporary_root=str(temporary),complete=False,native_execution=False,source_host_authenticated=False,clock_authenticated=False,independent_full_reader_checked=False,whole_main_approved=False,release_accepted=False);primary=None;results={}
+  try:
+-  reservation=D/'collection-reservation-1354b.json';a=storage.before(reservation,'exclusive-permanent-reservation',volume_only=False);write(reservation,dict(kind='fourpub1352_single_reservation',label=sys.argv[1],review_invocation_sha256=review_sha,configuration_sha256=sha(cfg_raw),artifact_root=str(root),temporary_root=str(temporary),admission=a,retry_allowed=False));storage.after(a)
++  reservation=D/'collection-reservation-1355.json';a=storage.before(reservation,'exclusive-permanent-reservation',volume_only=False);write(reservation,dict(kind='fourpub1352_single_reservation',label=sys.argv[1],review_invocation_sha256=review_sha,configuration_sha256=sha(cfg_raw),artifact_root=str(root),temporary_root=str(temporary),admission=a,retry_allowed=False));storage.after(a)
+   a=storage.before(root,'artifact-cohort-root');root.mkdir(parents=True,exist_ok=False);storage.root=root;storage.after(a)
+   a=storage.before(temporary,'temporary-cohort-root');temporary.mkdir(parents=True,exist_ok=False);storage.after(a)
+   for stage in STAGES:
+diff --git a/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/collection-inputs.json b/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/collection-inputs.json
+index 5e2b6421e95..ccd8d3216e6 100644
+--- a/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/collection-inputs.json
++++ b/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/collection-inputs.json
+@@ -28,7 +28,7 @@
+     "binding_models.py": "4021d0ab83a53473102a655075059e518240e526ef5a146340c86a8c235af01b",
+     "candidate-manifest.json": "12eab30d9414730c4248d40f87c8755d5b53b874b1e3b25e2e3b07a6bb202739",
+     "codec_controls.py": "9ded034d9a54390bf5e0383085a8e65276ad39207dcfbab0dbeede20fbfa8706",
+-    "collect.py": "2c2db67a4ead13f2bb113097ab9d92698850ddbd78430cbc9604ebfe543c8856",
++    "collect.py": "f9e857a8c9732d2e626e944a7e495a485c0e3fce9ff5e26a3baf8c3eef1a64f1",
+     "collector-layout.json": "de679782ff67f62e864c244fb67b94b15dd0a6f0425f133e26b264e36da37491",
+     "effect-dispositions-v2.json": "cc91e139156005ff1422a11cfa80f97616c97f61835eb8753a1d2d43d81e867e",
+     "effect-dispositions-v3.json": "92b7f5dca441ca36ce0d3d8e50cd87465f0553fada267c963514fbd0f3c1bb03",
+@@ -48,15 +48,15 @@
+     "prior-landing-receipt.json": "74d21fd7f9ce40531a2d824b6e03ba39e0b091c7b01f14b4994f6fd9b9dcb382",
+     "prior-owner-api.json": "d522a17a3dbe10ccdc5eaad8e092ce157da1667e618e5857adbd07f81a0a87e8",
+     "prior-owner-landing.json": "2d4477fb874547a201e99bba4ad77ee71ba79c68ea76ae1806e4d8656b6cefaa",
+-    "publication_models.py": "f541985e549e28759ba3ff71dfafa43ca293f2de9e0e120cd639fb66d6bfca51",
++    "publication_models.py": "a88ca70b82c0ca3a6ed18e36ec661c40ff7ad9d1dd927ab7c8789ca03869dc4f",
+     "readback-api-schema.json": "3c1868ac007e939fb6a32bc3cd7660234d49e4d88cc5ed929c59c2e5e0fa4256",
+     "readback-source-schema.json": "6d1696fc545d0d6d7b93fa301173caae321726d8cb8b67e5b46fb9901640885f",
+-    "readback.py": "2a7a2784731132ef8f9e5dfa7fa2eb4f7a6493a92ce0b6c75b8b16bc9f147c90",
++    "readback.py": "9cdfefeaede53f7547a667d3d36a9e572679ec958c58eb99ceca8fdee2641607",
+     "readback_api.py": "32772f1ef0ad402b341a39c3f13eef1c54df935e8b81d43fab1c14951be73042",
+     "readback_owner.py": "89471747360b52f23f3ea45ccaecea495cdff01441403248903b7e8a5bf12f4e",
+-    "readback_publication.py": "838ab6b45c3ffb933714ee4cd54460fd7fb6312b75ad559cfe2b4196892185af",
++    "readback_publication.py": "aca6f1a5657b4b98c82ab9c5ce19f884a1c02d559f58a08f0fb5b849ae494daa",
+     "readback_source.py": "053109ce8025021621c7ab918806c7a478ae0b4eae2fdea47b330a7806f90a7b",
+-    "readback_storage.py": "fa0becd85203df9fa25400d08ff3d8e97b8b45a68315e68c1de199050e289f20",
++    "readback_storage.py": "c6ef729ed965ff4d54d47f0f8b655109fa8c9fbcdc64fc520296ef1c8b7ca92b",
+     "reader-loader.py.txt": "611801464371a100d4667c42efbaa2753198952196e064fcce98cdde298e7983",
+     "reader/detached_identity.py": "099eb37c40bdbb0e7e7ad9394ffc7c331627497db342774b52e3873d6db43692",
+     "reader/fixture_checks.py": "3edaef38212906a7e793d943c8efccd9ba3691bf06c4ecb616a227b49729f2e8",
+@@ -79,7 +79,7 @@
+     "reader/sampler_custody.py": "d3e0ae63f30881dfa0658001eb0d167c3bb5fc13f66bb45c1d14aa5e85969bf4",
+     "route-schema-plan.json": "f0ad380ee9aa53d17d776049225b1979a02c942ae8ff6069b47c93b23a7ffb7a",
+     "runtime-effect-bindings.json": "f2fb3a18a81f929a938e1fcc2474852f661477f254afb4b6f92ab2a245a95443",
+-    "runtime.py": "9771e10d2489c49930b023524defb4acb8120fca24e05907813173469b0428c8",
++    "runtime.py": "b7ecbc080634b5ecf75e765b7d044e4135d36531dfd0bcd2bd9f024299ffa224",
+     "selected_epoch.py": "34ace77a3fbc5b7ad732dffd8c85b84292fa18d13b1bc1fd65b6783dbf79047f",
+     "selection-inventory.json": "2582bd18f1908ed58eee2dc422c96c944451e9fbf17e3e70d6b17ca7e49ecf75",
+     "selection.py": "c53b4d859a6cf4254accbed6f6cd76e7e10f8b76457928b972f8a1013e9f545e",
+diff --git a/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/publication_models.py b/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/publication_models.py
+index 85ae607780b..a7340f71449 100644
+--- a/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/publication_models.py
++++ b/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/publication_models.py
+@@ -10,6 +10,7 @@ MIN_NONBLOB_RESERVE=MAX_RECEIPT-MAX_BLOB_TABLE
+ PATH_TYPE=type(Path())
+ STRICT_MESSAGE='I refuse my retained publication evidence.'
+ FORWARD_MESSAGE='I require my actual retained publication pair unchanged in returned control data.'
++PUBLIC_RECEIPT_FIELDS=('bytes','sha256','source_host_identity_checked','caller_bytes_checked','zip_readback_checked')
+ ROUTE_FUNCTION={'live':'live_fixture_control','wrong-parent':'identity_fixture_control','nonfatal':'identity_fixture_control','alarm':'alarm_fixture_control'}
+ class ProofError(RuntimeError):pass
+ def encode(value):return (json.dumps(value,indent=2,allow_nan=False,ensure_ascii=True)+'\n').encode()
+@@ -105,6 +106,8 @@ class Publications:
+             try:value=public(*args,**kwargs)
+             except BaseException as error:
+                 event['error_type']=type(error).__name__;self.owners.latch.capture(error,'public-readback',case['ordinal']);raise
++            self.require(type(value) is dict and set(value)==set(PUBLIC_RECEIPT_FIELDS),'I require my exact five-field public receipt schema.')
++            manifest=self.blobs.rows[clean['manifest']];self.require(type(value['bytes']) is int and value['bytes']==manifest['bytes'] and type(value['sha256']) is str and value['sha256']==manifest['sha256'] and value['source_host_identity_checked'] is True and value['caller_bytes_checked'] is True and value['zip_readback_checked'] is False,'I bind every actual public receipt field to its manifest and authority bounds.')
+             event.update(complete=True,return_snapshot=self.freeze(value));return value
+         @functools.wraps(retained)
+         def record_retained(*args,**kwargs):
+@@ -123,7 +126,7 @@ class Publications:
+                     raise
+                 self.require(not strict,'I require the real retained guard to refuse its extra key.')
+                 self.require(type(value) is tuple and len(value)==2 and type(value[0]) is dict and type(value[1]) is dict,'I require the actual retained pair.')
+-                self.check_pair(value,clean,event);storage_snapshot=self.freeze(value[0]);receipt_snapshot=self.freeze(value[1]);event.update(complete=True,storage_snapshot=storage_snapshot,receipt_snapshot=receipt_snapshot,public_return_matches_retained=receipt_snapshot==row['public'][0]['return_snapshot']);self.require(event['public_return_matches_retained'],'I require the same actual public and retained receipt bytes.');active['returned_pair']=value;return value
++                self.check_pair(value,clean,event);storage_snapshot=self.freeze(value[0]);receipt_snapshot=self.freeze(value[1]);event.update(complete=True,storage_snapshot=storage_snapshot,receipt_snapshot=receipt_snapshot,public_return_matches_retained_projection=encode({key:value[1][key] for key in PUBLIC_RECEIPT_FIELDS})==self.blobs.read_raw(row['public'][0]['return_snapshot']));self.require(event['public_return_matches_retained_projection'],'I require exact public receipt bytes from all five corresponding retained fields.');active['returned_pair']=value;return value
+             finally:
+                 if strict:
+                     self.require(storage.pop('model_retained_fault',None) is sentinel,'I require removal of only my transient sentinel.','sentinel-restoration')
+@@ -345,7 +348,7 @@ class Publications:
+         # Stream guard-disabled sensitivities and full-receipt overflow controls
+         # remain required authoring before COMPLETE, never claimed by this list.
+     def stable_projection(self):
+-        return [dict(ordinal=r['ordinal'],route=r['route'],kind=r['kind'],public_calls=len(r['public']),public_passes=sum(e['complete'] for e in r['public']),retained_calls=len(r['retained']),retained_passes=sum(e['complete'] for e in r['retained']),stable_policy=[e['stable_policy_values'] for e in r['retained'] if e['complete']],size_checked_events=sum(e['complete'] for e in r['retained']),size_matches_actual_bytes=(all(e['size_matches_actual_bytes'] for e in r['retained'] if e['complete']) if any(e['complete'] for e in r['retained']) else None),public_return_matches_retained=[e['public_return_matches_retained'] for e in r['retained'] if e['complete']],forward_attempted=r['forward_attempted'],forwarded=r['forwarded'],strict_oracle=r['strict_oracle'],prepared_calls=r['prepared_calls'],forbidden_reaches=r['forbidden_reaches'],complete=r['complete']) for r in self.cases]
++        return [dict(ordinal=r['ordinal'],route=r['route'],kind=r['kind'],public_calls=len(r['public']),public_passes=sum(e['complete'] for e in r['public']),retained_calls=len(r['retained']),retained_passes=sum(e['complete'] for e in r['retained']),stable_policy=[e['stable_policy_values'] for e in r['retained'] if e['complete']],size_checked_events=sum(e['complete'] for e in r['retained']),size_matches_actual_bytes=(all(e['size_matches_actual_bytes'] for e in r['retained'] if e['complete']) if any(e['complete'] for e in r['retained']) else None),public_return_matches_retained_projection=[e['public_return_matches_retained_projection'] for e in r['retained'] if e['complete']],forward_attempted=r['forward_attempted'],forwarded=r['forwarded'],strict_oracle=r['strict_oracle'],prepared_calls=r['prepared_calls'],forbidden_reaches=r['forbidden_reaches'],complete=r['complete']) for r in self.cases]
+     def snapshot(self):return primitive(dict(zlib_version=zlib.ZLIB_VERSION,zlib_runtime_version=zlib.ZLIB_RUNTIME_VERSION,cases=self.cases,blobs=self.blobs.snapshot(),stable=self.stable_projection(),leases=self.leases,guards=self.guards,controls=self.controls))
+     def close(self,primary=None):
+         errors=[]
+diff --git a/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/readback.py b/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/readback.py
+index e0e600138b8..c82719ac672 100644
+--- a/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/readback.py
++++ b/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/readback.py
+@@ -1,7 +1,7 @@
+ """I audit one reviewed collection from bounded metadata; I replay no producer."""
+ from pathlib import Path
+ import hashlib,json,os,sys,types
+-D=Path(__file__).resolve().parent;R=Path.cwd();B=D.parent;K='fourpub1354b-complete';CHECKS={}
++D=Path(__file__).resolve().parent;R=Path.cwd();B=D.parent;K='fourpub1355-complete';CHECKS={}
+ STAGES=('source-model','baseline-clock','baseline-entry','baseline-selector','adopted-api-startup')
+ AUTHORITY=('native_execution','source_host_authenticated','clock_authenticated','independent_full_reader_checked','whole_main_approved','release_accepted')
+ 
+@@ -56,7 +56,7 @@ def main():
+  inventory=read(R/cfg['paths']['selection-inventory.json']);need(len(inventory)==125 and sum(r['bytes'] for r in inventory)==11451583<=16*1024**2,'I require my exact selected125snapshot byte sum.');roles={}
+  for row in inventory:need((R/row['path']).stat().st_size==row['bytes']<=row['limit'] and file_sha(R/row['path'])==row['sha256'],'I verify each selected package size/hash/cap.');roles[row['role']]=roles.get(row['role'],0)+1
+  need(roles.get('producer:code')==31 and roles.get('producer:data')==65 and roles.get('reader')==19 and roles.get('reader-loader')==roles.get('reader-entry')==roles.get('contract')==roles.get('adoption')==1 and sum(n for k,n in roles.items() if k.startswith('reference:'))==6,'I retain the exact selected source/data/reader decomposition.')
+- audits={name:load_metadata('readback_'+name+'.py',before) for name in ('publication','storage','owner','source','api')};admissions={p.name:read(p,65536) for p in root.glob('admission-*.json')};storage_projection=audits['storage'].audit(collection,read(D/'collection-reservation-1354b.json',65536),admissions,cfg,label,str(D),need)
++ audits={name:load_metadata('readback_'+name+'.py',before) for name in ('publication','storage','owner','source','api')};admissions={p.name:read(p,65536) for p in root.glob('admission-*.json')};storage_projection=audits['storage'].audit(collection,read(D/'collection-reservation-1355.json',65536),admissions,cfg,label,str(D),need)
+  def plan(name):return read(R/cfg['paths'][name])
+  adoption=plan('adoption.json');source_map=plan('transitive-load-map.json');specs=plan('source-case-table.json')['cases'];sites=plan('source-lease-sites.json');critical=plan('runtime-effect-bindings.json')['critical_model_leases'];source_contract=plan('readback-source-schema.json');api_contract=plan('readback-api-schema.json');route_plan=plan('route-schema-plan.json')['rows'];loader_plan=plan('loader-plan.json');manifest=bounded(R/cfg['paths']['candidate-manifest.json'],1024**2);native=bounded(R/adoption['producer']['native_controller.py']['path'],1024**2);prior_api=plan('prior-owner-api.json')
+  expected_program_raw=bounded(D/'runtime.py',1024**2);declared=str(D/'runtime.py');expected_program="import sys\n__file__="+repr(declared)+"\nsys.argv=[__file__]+sys.argv[1:]\nexec(compile("+repr(expected_program_raw)+",__file__,'exec',dont_inherit=True,optimize=sys.flags.optimize),globals(),globals())\n";projections={};children=[];source_raw={};source_projection={};artifact_hash={};worker_hashes={}
+diff --git a/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/readback_publication.py b/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/readback_publication.py
+index 6ba2b6d7750..6b69da0e55e 100644
+--- a/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/readback_publication.py
++++ b/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/readback_publication.py
+@@ -6,11 +6,12 @@ MANIFEST_CAP=32*1024**2
+ COMPRESSED_CAP=5*1024**2
+ TABLE_CAP=7*1024**2
+ RECEIPT_CAP=8*1024**2
++PUBLIC_RECEIPT_FIELDS=('bytes','sha256','source_host_identity_checked','caller_bytes_checked','zip_readback_checked')
+ STORAGE_KEYS=frozenset(('path','published','error','temporary_path','temporary_removed','nlink','bytes','sha256','device','inode'))
+ RECEIPT_KEYS=frozenset(('schema','path','bytes','sha256','device','inode','mode','uid','gid','nlink','effective_uid','source_host_identity_checked','caller_bytes_checked','zip_readback_checked'))
+ BASE_CASE_KEYS=frozenset(('ordinal','route','kind','public','retained','forward_attempted','forwarded','strict_oracle','prepared_calls','forbidden_reaches','complete'))
+ STRICT_KEYS=frozenset(('error_attributes','cleanup_snapshot','manifest_snapshot','cached_storage_snapshot','custody','source_already_closed','model_post_yield_skipped','post_propagation_file_reads'))
+-NORMAL_EVENT_KEYS=frozenset(('input','complete','sentinel_inserted','sentinel_removed','stable_policy_values','storage_bytes','receipt_bytes','raw_manifest_bytes','size_matches_actual_bytes','storage_snapshot','receipt_snapshot','public_return_matches_retained'))
++NORMAL_EVENT_KEYS=frozenset(('input','complete','sentinel_inserted','sentinel_removed','stable_policy_values','storage_bytes','receipt_bytes','raw_manifest_bytes','size_matches_actual_bytes','storage_snapshot','receipt_snapshot','public_return_matches_retained_projection'))
+ STRICT_EVENT_KEYS=frozenset(('input','complete','sentinel_inserted','sentinel_removed','error_type','error_message'))
+ CUSTODY_KEYS=frozenset(('owner_closed','pending_signal','model_finalized','model_root','model_root_exists','model_root_absence_errno','prepared_calls','children','used_queues'))
+ POLICY_KEYS=('mode','nlink','uid','gid','effective_uid')
+@@ -83,14 +84,14 @@ def audit(raw,specs,tmpdir,check):
+   check(row['prepared_calls'] is None or integer(row['prepared_calls']),'I retain a typed observed prepared-call count.');check(type(row['public']) is list and type(row['retained']) is list and len(row['public'])==spec['expected_actual_public_calls'] and len(row['retained'])==spec['expected_real_retained_calls'],'I require exact actual public/retained call counts.')
+   policies=[];sizes=[];matches=[]
+   for event in row['public']:
+-   schema(event,('input','complete','return_snapshot'),check,'actual public event');check(event['complete'] is True,'I require an actual public pass.');schema(event['input'],('manifest','path','storage'),check,'public arguments');clean=event['input'];manifest=blobs.ref(clean['manifest']);retained=blobs.value(clean['storage']);storage(retained,clean['path'],manifest,check);result=blobs.value(event['return_snapshot']);receipt(result,retained,clean['path'],manifest,check)
++   schema(event,('input','complete','return_snapshot'),check,'actual public event');check(event['complete'] is True,'I require an actual public pass.');schema(event['input'],('manifest','path','storage'),check,'public arguments');clean=event['input'];manifest=blobs.ref(clean['manifest']);retained=blobs.value(clean['storage']);storage(retained,clean['path'],manifest,check);result=blobs.value(event['return_snapshot']);schema(result,PUBLIC_RECEIPT_FIELDS,check,'actual public readback receipt');check(integer(result['bytes'],1) and result['bytes']==manifest['bytes'] and type(result['sha256']) is str and result['sha256']==manifest['sha256'] and result['source_host_identity_checked'] is True and result['caller_bytes_checked'] is True and result['zip_readback_checked'] is False,'I independently bind all five public receipt fields.')
+   for event in row['retained']:
+    schema(event,STRICT_EVENT_KEYS if strict else NORMAL_EVENT_KEYS,check,'actual retained event');schema(event['input'],('manifest','path','storage'),check,'retained arguments');check(canonical(event['input'])==canonical(row['public'][0]['input']),'I independently bind the exact public/retained input snapshots.');clean=event['input'];manifest=blobs.ref(clean['manifest']);retained=blobs.value(clean['storage']);storage(retained,clean['path'],manifest,check)
+    check(event['complete'] is (not strict) and event['sentinel_inserted'] is strict and event['sentinel_removed'] is strict,'I require the exact retained pass or restored transient-fault sequence.')
+    if strict:check(event['error_type']=='RuntimeError' and event['error_message']==STRICT_MESSAGE,'I retain the exact real strict-refusal type and message.')
+    else:
+-    check(event['storage_snapshot']==clean['storage'] and event['receipt_snapshot']==row['public'][0]['return_snapshot'],'I require exact frozen storage and public/retained return-byte equality.');blobs.ref(event['storage_snapshot']);value=blobs.value(event['receipt_snapshot']);policy=receipt(value,retained,clean['path'],manifest,check)
+-    check(canonical(event['stable_policy_values'])==canonical(policy),'I recompute the retained policy projection from raw receipt values.');actual=(retained['bytes'],value['bytes'],manifest['bytes']);check(all(integer(event[k],1) and event[k]==n for k,n in zip(('storage_bytes','receipt_bytes','raw_manifest_bytes'),actual)),'I independently recompute all three byte lengths.');same=actual[0]==actual[1]==actual[2];check(event['size_matches_actual_bytes'] is same and same and event['public_return_matches_retained'] is True,'I require computed nonvacuous size and return equality.');policies.append(policy);sizes.append(same);matches.append(True)
++    check(event['storage_snapshot']==clean['storage'],'I require exact frozen storage equality.');blobs.ref(event['storage_snapshot']);value=blobs.value(event['receipt_snapshot']);policy=receipt(value,retained,clean['path'],manifest,check);check(encode({key:value[key] for key in PUBLIC_RECEIPT_FIELDS})==blobs.raw(row['public'][0]['return_snapshot']),'I independently require exact public bytes from every corresponding retained field.')
++    check(canonical(event['stable_policy_values'])==canonical(policy),'I recompute the retained policy projection from raw receipt values.');actual=(retained['bytes'],value['bytes'],manifest['bytes']);check(all(integer(event[k],1) and event[k]==n for k,n in zip(('storage_bytes','receipt_bytes','raw_manifest_bytes'),actual)),'I independently recompute all three byte lengths.');same=actual[0]==actual[1]==actual[2];check(event['size_matches_actual_bytes'] is same and same and event['public_return_matches_retained_projection'] is True,'I require computed nonvacuous size and public-field projection equality.');policies.append(policy);sizes.append(same);matches.append(True)
+   unused=owner['unused_outer_queue']
+   if row['route'] in ('wrong-parent','nonfatal'):
+    schema(unused,('raw_counter','calls','events','watched_factory_calls','source_assertions'),check,'unused original identity queue');check(type(unused['raw_counter']) is int and unused['raw_counter']==0 and unused['calls']==[] and unused['events']==[] and type(unused['watched_factory_calls']) is int and unused['watched_factory_calls']==0,'I preserve the actual unused outer queue counter/calls/events.');schema(unused['source_assertions'],('exact_original_queue_type','shared_with_state','distinct_from_used_queues'),check,'unused-queue source identity assertions');check(all(v is True for v in unused['source_assertions'].values()),'I retain explicitly labeled source identity assertions.')
+@@ -106,7 +107,7 @@ def audit(raw,specs,tmpdir,check):
+    queues=custody['used_queues'];check(type(queues) is list and len(queues)==spec['expected_distinct_notice_queues'] and canonical(queues)==canonical(owner['queues']),'I bind strict custody queues to the actual owner boundary records.')
+    for queue in queues:check(type(queue['raw_counter']) is int and type(queue['close_calls']) is int and queue['raw_counter']==queue['close_calls']==1,'I retain one actual close per strict used queue.')
+    strict_stable.append(dict(ordinal=index,**{k:v for k,v in custody.items() if k!='model_root'},cached_storage_matches_input=True,cleanup_matches_observed_path=True))
+-  stable.append(dict(ordinal=index,route=row['route'],kind=row['kind'],public_calls=len(row['public']),public_passes=len(row['public']),retained_calls=len(row['retained']),retained_passes=len(policies),stable_policy=policies,size_checked_events=len(sizes),size_matches_actual_bytes=all(sizes) if sizes else None,public_return_matches_retained=matches,forward_attempted=row['forward_attempted'],forwarded=row['forwarded'],strict_oracle=strict,prepared_calls=row['prepared_calls'],forbidden_reaches=[],complete=True))
++  stable.append(dict(ordinal=index,route=row['route'],kind=row['kind'],public_calls=len(row['public']),public_passes=len(row['public']),retained_calls=len(row['retained']),retained_passes=len(policies),stable_policy=policies,size_checked_events=len(sizes),size_matches_actual_bytes=all(sizes) if sizes else None,public_return_matches_retained_projection=matches,forward_attempted=row['forward_attempted'],forwarded=row['forwarded'],strict_oracle=strict,prepared_calls=row['prepared_calls'],forbidden_reaches=[],complete=True))
+  check(canonical(pub['stable'])==canonical(stable),'I independently recompute the entire closed publication stable projection.');check(blobs.used==set(blobs.rows),'I validate and account for every referenced or extra blob without hidden payloads.')
+  expected_assignments=[dict(route=s['route'],kind=s['kind'],ordinal=s['ordinal'],target=ROUTE_TARGET[s['route']],body_is_original=s['kind']=='post-public-retained-refusal',entered=True,restored=True) for s in specs if s['kind'] in ('q-write-substitution','omitted-receipt','post-public-retained-refusal')];check(len(expected_assignments)==10 and canonical(pub['assignments'])==canonical(expected_assignments),'I require all ten exact restored one-case assignments.')
+  guards=[dict(case=n,target=target,installed=True,restored=True) for n in strict_ordinals for target in ('identity-retained-query','report-final-verification','negative-report-final-verification')];check(len(guards)==12 and canonical(pub['guards'])==canonical(guards),'I require twelve exact restored strict reachability guards.')
+diff --git a/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/readback_storage.py b/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/readback_storage.py
+index d1fa4b10291..84bfc537727 100644
+--- a/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/readback_storage.py
++++ b/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/readback_storage.py
+@@ -17,7 +17,7 @@ def audit(collection,reservation,admission_files,cfg,label,evidence_directory,ch
+  check(artifact_base!=temporary_base and artifact_base.is_relative_to(volume) and temporary_base.is_relative_to(volume) and not artifact_base.is_relative_to(temporary_base) and not temporary_base.is_relative_to(artifact_base),'I require separate exact reviewed volume roots.');root=artifact_base/label;temporary=temporary_base/label
+  check(collection['kind']=='fourpub1352_fixed_collection' and collection['complete'] is True and type(collection['retries']) is int and collection['retries']==0 and collection['artifact_root']==str(root) and collection['temporary_root']==str(temporary),'I require the actual complete unretried volume-backed cohort.')
+  check(cfg['stages']==collection['stages']==list(STAGES) and [m['name'] for m in cfg['modes']]==list(MODES) and collection['worker_count']==20 and collection['startup_child_count']==16 and collection['worker_seconds']==180,'I preserve my reviewed stage order and original mode/worker/startup/deadline contract.')
+- expected=[('exclusive-permanent-reservation',directory/'collection-reservation-1354b.json'),('artifact-cohort-root',root),('temporary-cohort-root',temporary)]
++ expected=[('exclusive-permanent-reservation',directory/'collection-reservation-1355.json'),('artifact-cohort-root',root),('temporary-cohort-root',temporary)]
+  worker_order=[]
+  for stage in STAGES:
+   for mode in MODES:
+diff --git a/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/runtime.py b/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/runtime.py
+index 62a8ae1b0a5..b2521236705 100644
+--- a/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/runtime.py
++++ b/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/runtime.py
+@@ -2,7 +2,7 @@
+ from pathlib import Path
+ import ast,copy,dataclasses,hashlib,importlib.util,io,json,os,signal,subprocess,sys,time,types
+ from contextlib import redirect_stdout
+-D=Path(__file__).resolve().parent;R=Path.cwd();B=D.parent;K='fourpub1354b-complete'
++D=Path(__file__).resolve().parent;R=Path.cwd();B=D.parent;K='fourpub1355-complete'
+ KEYS=('control','ready_raw','run_raw','manifest_raw','inventory_raw','policy_raw','prepared_raw','control_raw','owner_raw','streams','index_rows')
+ def sha(raw):return hashlib.sha256(raw).hexdigest()
+ def encode(value):return (json.dumps(value,sort_keys=True,ensure_ascii=True,allow_nan=False)+'\n').encode()
