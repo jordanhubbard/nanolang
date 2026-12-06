@@ -1,0 +1,27 @@
+{
+  "kind": "proposed_exit_origin_design_projection",
+  "parent_design": "design.md",
+  "parent_design_sha256": "5861bcc6b14f8f4e6b3bc46781032e2481492e78638c17006f4b7e10c7a5bc99",
+  "parent_binding": "sample-identity-design-binding.json",
+  "parent_binding_sha256": "83f0c12fcb439c52ffd64053092f89bee82c048d9b5a2dacc856132ef45db6e3",
+  "parent_identity_amendment_sha256": "9df2f628d94837d00d8e1d7f5ff133667283d930fb141fbe766eb7b9b4072622",
+  "amendment": "exit-origin-amendment.md",
+  "amendment_sha256": "731943efd8ca9e1e9d6420d65a216b8117605bbf757977ac5f46b566e451ad22",
+  "replacements": [
+    {
+      "old": "I am inert before one owned dispatch-start/report-start/report-returned chain, except draining.",
+      "new": "Before one owned dispatch-start/report-start/report-returned chain I only drain and maintain my separate owned-parent exit notification; I launch no sample or identity helper."
+    },
+    {
+      "old": "The controller records every selector/drain iteration stamp; a gap above10ms while the shadow window is active refuses descriptive acceptance. I fully drain final EOF from both pipes within a fixed2second post-command drain budget; incomplete EOF or a partial phase line refuses.",
+      "new": "I bind my independent exit notice and final drain to exit-origin-amendment.md and exit-origin-design-binding.json. I preserve actual per-pipe zero-read and successful EOF-processing clocks, including EOF before exit-notice delivery. The fixed2second observer drain policy starts at that independently observed delivery, never at reap. I require continuous10msdrain/notice-poll coverage from dispatch-start through final capture. Missing or invalid notice, late raw EOF/processing, incomplete EOF or a partial phase line refuses. I claim no physical exit time, bounded kernel delivery lag or cleanup duration."
+    }
+  ],
+  "proposed_design": "design-with-exit-origin.proposed.md",
+  "proposed_design_sha256": "29218208806de7bdaf988ac27e35bb40d26804ba0bb3136d59c2695e62a70bdf",
+  "final_design": "design-with-exit-origin.md",
+  "applied": false,
+  "old_0f_observation_stays_refused": true,
+  "native_execution_approved": false,
+  "observation_accepted": false
+}

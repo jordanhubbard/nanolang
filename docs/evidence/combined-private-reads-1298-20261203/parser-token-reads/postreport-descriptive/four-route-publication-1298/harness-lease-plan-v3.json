@@ -1,0 +1,96 @@
+{
+  "metadata_only": true,
+  "negative_only_reachability_guards": [
+    {
+      "prior": "exact original selected function",
+      "replacement": "reviewed delegate/guard closure over prior and exact current negative token",
+      "rule": "I record any reach, latch/refuse if strict-retained negative is active, otherwise delegate unchanged; restore exactly after case",
+      "scope": "installed before identity run_case; its original retained closure captures this prior",
+      "target": "n._identity_retained_queries"
+    },
+    {
+      "prior": "exact original selected class method",
+      "replacement": "reviewed delegate/guard bound to current negative token",
+      "rule": "I count/latch/refuse any forbidden post-refusal reach; zero expected; restore exact original",
+      "scope": "guard installed around the dedicated strict-negative case only",
+      "target": "n.files.ReportFile.verify_after_finalization"
+    },
+    {
+      "prior": "exact original selected class method",
+      "replacement": "reviewed delegate/guard bound to current negative token",
+      "rule": "I count/latch/refuse any forbidden post-refusal reach; zero expected; restore exact original",
+      "scope": "guard installed around dedicated strict-negative case only",
+      "target": "n.files.NegativeReportFile.verify_negative_after_finalization"
+    },
+    {
+      "prior": "exact original selected class method",
+      "replacement": "reviewed refusal guard",
+      "rule": "I never execute document publication in this worker; any reach records/latches a failure. This is not proof of a whole-main publication outcome.",
+      "scope": "entire method-only/source-body worker",
+      "target": "observer_run.FixedRun._publish"
+    }
+  ],
+  "new_runtime_authored": false,
+  "prepared_gate_observer": "I capture the exact original prepared_unchanged replacement closure at its allowed source patch, code/globals/span bound, and retain its actual prepared list cell. The strict-negative oracle requires len(prepared)==1; no wrapper or fake prepared result replaces the original source callback.",
+  "rows": [
+    {
+      "activation": "one install per loaded native root; one original delegation per actual source retained invocation",
+      "ast_code_pin": "I pin exact authored harness code and body span plus each source edit offset/before/after/SHA/inverse before COMPLETE.",
+      "closure_values": "strong prior function, selected module dictionary, current owners/latch and bounded per-case evidence store only",
+      "prior": "exact original selected function/global dictionary/code and source pin, or the explicitly nested original clock wrapper",
+      "replacement": "exact reviewed harness closure or exact reversible compiled source function",
+      "restore": "exact retained prior object; registry/lease scopes empty before later case",
+      "rule": "I freeze input and return snapshots and preserve strong returned references; in only four scoped strict-negative cases I insert a sentinel into this fresh transient input just before the REAL retained delegate, then restore it in finally.",
+      "target": "n.publication.retained_readback"
+    },
+    {
+      "activation": "one install per loaded native root; identity public wrapper is nested above it",
+      "ast_code_pin": "I pin exact authored harness code and body span plus each source edit offset/before/after/SHA/inverse before COMPLETE.",
+      "closure_values": "strong prior function, selected module dictionary, current owners/latch and bounded per-case evidence store only",
+      "prior": "exact original selected function/global dictionary/code and source pin, or the explicitly nested original clock wrapper",
+      "replacement": "exact reviewed harness closure or exact reversible compiled source function",
+      "restore": "exact retained prior object; registry/lease scopes empty before later case",
+      "rule": "I delegate once to the actual public function and freeze/record success. I never insert the sentinel in this public argument.",
+      "target": "n.publication.readback"
+    },
+    {
+      "activation": "one omitted-receipt case, plus its separately scoped strict-retained-failure case",
+      "ast_code_pin": "I pin exact authored harness code and body span plus each source edit offset/before/after/SHA/inverse before COMPLETE.",
+      "closure_values": "strong prior function, selected module dictionary, current owners/latch and bounded per-case evidence store only",
+      "prior": "exact original selected function/global dictionary/code and source pin, or the explicitly nested original clock wrapper",
+      "replacement": "exact reviewed harness closure or exact reversible compiled source function",
+      "restore": "exact retained prior object; registry/lease scopes empty before later case",
+      "rule": "I require the exact original source/hash/offset/inverse and live globals/defaults/closure; I restore the prior function in finally.",
+      "target": "n.live_fixture_control"
+    },
+    {
+      "activation": "one omitted-receipt case per literal identity route, no overlap; plus one strict-retained-failure per route",
+      "ast_code_pin": "I pin exact authored harness code and body span plus each source edit offset/before/after/SHA/inverse before COMPLETE.",
+      "closure_values": "strong prior function, selected module dictionary, current owners/latch and bounded per-case evidence store only",
+      "prior": "exact original selected function/global dictionary/code and source pin, or the explicitly nested original clock wrapper",
+      "replacement": "exact reviewed harness closure or exact reversible compiled source function",
+      "restore": "exact retained prior object; registry/lease scopes empty before later case",
+      "rule": "I bind the literal kind argument and route/next ordinal/type/message; no shared consumed token is reused.",
+      "target": "n.identity_fixture_control"
+    },
+    {
+      "activation": "one omitted-receipt case, plus its separately scoped strict-retained-failure case",
+      "ast_code_pin": "I pin exact authored harness code and body span plus each source edit offset/before/after/SHA/inverse before COMPLETE.",
+      "closure_values": "strong prior function, selected module dictionary, current owners/latch and bounded per-case evidence store only",
+      "prior": "exact original selected function/global dictionary/code and source pin, or the explicitly nested original clock wrapper",
+      "replacement": "exact reviewed harness closure or exact reversible compiled source function",
+      "restore": "exact retained prior object; registry/lease scopes empty before later case",
+      "rule": "I require the exact original source/hash/offset/inverse and live globals/defaults/closure; I restore in finally.",
+      "target": "n.alarm_fixture_control"
+    }
+  ],
+  "source_mutation_fault": {
+    "after": "real retained_readback exact-key guard refuses; finally remove only sentinel and compare full transient input snapshot",
+    "before": "actual public readback pass marker observed; immutable clean retained-input snapshot frozen",
+    "count": "once per each of four dedicated strict-retained-failure cases",
+    "mutation": "one new model_retained_fault sentinel key immediately before the real retained delegate",
+    "no_owner_custody_inference_from_restore": true,
+    "target": "the fresh transient storage dict passed to retained_readback recorder, not the prior public argument and not owner state"
+  },
+  "unexpected_patch": "I reject any unlisted identity patch target or new direct harness target. Existing qualified instrumentation targets remain explicitly pinned, never granted by a wildcard."
+}

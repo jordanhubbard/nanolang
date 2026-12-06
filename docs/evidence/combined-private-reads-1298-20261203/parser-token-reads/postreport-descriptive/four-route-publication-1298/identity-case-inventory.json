@@ -1,0 +1,1117 @@
+{
+  "cases": [
+    {
+      "args": [
+        "wrong-parent"
+      ],
+      "expected_distinct_notice_queues": 2,
+      "expected_raw_close_per_used_queue": 1,
+      "kwargs": {},
+      "ordinal": 1,
+      "route": "wrong-parent",
+      "source_line": 243,
+      "unused_watched_queue_close_count": 0,
+      "unused_watched_queue_instances": 1
+    },
+    {
+      "args": [
+        "nonfatal"
+      ],
+      "expected_distinct_notice_queues": 1,
+      "expected_raw_close_per_used_queue": 1,
+      "kwargs": {},
+      "ordinal": 2,
+      "route": "nonfatal",
+      "source_line": 243,
+      "unused_watched_queue_close_count": 0,
+      "unused_watched_queue_instances": 1
+    },
+    {
+      "args": [
+        "wrong-parent",
+        "short-mixed"
+      ],
+      "expected_distinct_notice_queues": 2,
+      "expected_raw_close_per_used_queue": 1,
+      "kwargs": {},
+      "ordinal": 3,
+      "route": "wrong-parent",
+      "source_line": 244,
+      "unused_watched_queue_close_count": 0,
+      "unused_watched_queue_instances": 1
+    },
+    {
+      "args": [
+        "wrong-parent",
+        "wrong-second-parent"
+      ],
+      "expected_distinct_notice_queues": 2,
+      "expected_raw_close_per_used_queue": 1,
+      "kwargs": {},
+      "ordinal": 4,
+      "route": "wrong-parent",
+      "source_line": 244,
+      "unused_watched_queue_close_count": 0,
+      "unused_watched_queue_instances": 1
+    },
+    {
+      "args": [
+        "nonfatal",
+        "ack"
+      ],
+      "expected_distinct_notice_queues": 1,
+      "expected_raw_close_per_used_queue": 1,
+      "kwargs": {},
+      "ordinal": 5,
+      "route": "nonfatal",
+      "source_line": 245,
+      "unused_watched_queue_close_count": 0,
+      "unused_watched_queue_instances": 1
+    },
+    {
+      "args": [
+        "nonfatal",
+        "stopped"
+      ],
+      "expected_distinct_notice_queues": 1,
+      "expected_raw_close_per_used_queue": 1,
+      "kwargs": {},
+      "ordinal": 6,
+      "route": "nonfatal",
+      "source_line": 245,
+      "unused_watched_queue_close_count": 0,
+      "unused_watched_queue_instances": 1
+    },
+    {
+      "args": [
+        "nonfatal",
+        "generation"
+      ],
+      "expected_distinct_notice_queues": 1,
+      "expected_raw_close_per_used_queue": 1,
+      "kwargs": {},
+      "ordinal": 7,
+      "route": "nonfatal",
+      "source_line": 245,
+      "unused_watched_queue_close_count": 0,
+      "unused_watched_queue_instances": 1
+    },
+    {
+      "args": [
+        "nonfatal",
+        "cancel"
+      ],
+      "expected_distinct_notice_queues": 1,
+      "expected_raw_close_per_used_queue": 1,
+      "kwargs": {},
+      "ordinal": 8,
+      "route": "nonfatal",
+      "source_line": 245,
+      "unused_watched_queue_close_count": 0,
+      "unused_watched_queue_instances": 1
+    },
+    {
+      "args": [
+        "nonfatal",
+        "manifest"
+      ],
+      "expected_distinct_notice_queues": 1,
+      "expected_raw_close_per_used_queue": 1,
+      "kwargs": {},
+      "ordinal": 9,
+      "route": "nonfatal",
+      "source_line": 245,
+      "unused_watched_queue_close_count": 0,
+      "unused_watched_queue_instances": 1
+    },
+    {
+      "args": [
+        "wrong-parent",
+        "mixed-parent-generation"
+      ],
+      "expected_distinct_notice_queues": 2,
+      "expected_raw_close_per_used_queue": 1,
+      "kwargs": {},
+      "ordinal": 10,
+      "route": "wrong-parent",
+      "source_line": 247,
+      "unused_watched_queue_close_count": 0,
+      "unused_watched_queue_instances": 1
+    },
+    {
+      "args": [
+        "wrong-parent",
+        "mixed-child-generation"
+      ],
+      "expected_distinct_notice_queues": 2,
+      "expected_raw_close_per_used_queue": 1,
+      "kwargs": {},
+      "ordinal": 11,
+      "route": "wrong-parent",
+      "source_line": 247,
+      "unused_watched_queue_close_count": 0,
+      "unused_watched_queue_instances": 1
+    },
+    {
+      "args": [
+        "wrong-parent",
+        "mixed-bracket"
+      ],
+      "expected_distinct_notice_queues": 2,
+      "expected_raw_close_per_used_queue": 1,
+      "kwargs": {},
+      "ordinal": 12,
+      "route": "wrong-parent",
+      "source_line": 247,
+      "unused_watched_queue_close_count": 0,
+      "unused_watched_queue_instances": 1
+    },
+    {
+      "args": [
+        "wrong-parent",
+        "mixed-rc"
+      ],
+      "expected_distinct_notice_queues": 2,
+      "expected_raw_close_per_used_queue": 1,
+      "kwargs": {},
+      "ordinal": 13,
+      "route": "wrong-parent",
+      "source_line": 247,
+      "unused_watched_queue_close_count": 0,
+      "unused_watched_queue_instances": 1
+    },
+    {
+      "args": [
+        "wrong-parent",
+        "wrong-post-generation"
+      ],
+      "expected_distinct_notice_queues": 2,
+      "expected_raw_close_per_used_queue": 1,
+      "kwargs": {},
+      "ordinal": 14,
+      "route": "wrong-parent",
+      "source_line": 247,
+      "unused_watched_queue_close_count": 0,
+      "unused_watched_queue_instances": 1
+    },
+    {
+      "args": [
+        "wrong-parent",
+        "extra-executable"
+      ],
+      "expected_distinct_notice_queues": 2,
+      "expected_raw_close_per_used_queue": 1,
+      "kwargs": {},
+      "ordinal": 15,
+      "route": "wrong-parent",
+      "source_line": 247,
+      "unused_watched_queue_close_count": 0,
+      "unused_watched_queue_instances": 1
+    },
+    {
+      "args": [
+        "wrong-parent",
+        "final-context"
+      ],
+      "expected_distinct_notice_queues": 2,
+      "expected_raw_close_per_used_queue": 1,
+      "kwargs": {},
+      "ordinal": 16,
+      "route": "wrong-parent",
+      "source_line": 247,
+      "unused_watched_queue_close_count": 0,
+      "unused_watched_queue_instances": 1
+    },
+    {
+      "args": [
+        "wrong-parent",
+        "changed-context"
+      ],
+      "expected_distinct_notice_queues": 2,
+      "expected_raw_close_per_used_queue": 1,
+      "kwargs": {},
+      "ordinal": 17,
+      "route": "wrong-parent",
+      "source_line": 247,
+      "unused_watched_queue_close_count": 0,
+      "unused_watched_queue_instances": 1
+    },
+    {
+      "args": [
+        "nonfatal",
+        "invalid-ack"
+      ],
+      "expected_distinct_notice_queues": 1,
+      "expected_raw_close_per_used_queue": 1,
+      "kwargs": {},
+      "ordinal": 18,
+      "route": "nonfatal",
+      "source_line": 248,
+      "unused_watched_queue_close_count": 0,
+      "unused_watched_queue_instances": 1
+    },
+    {
+      "args": [
+        "wrong-parent",
+        "retained-links"
+      ],
+      "expected_distinct_notice_queues": 2,
+      "expected_raw_close_per_used_queue": 1,
+      "kwargs": {},
+      "ordinal": 19,
+      "route": "wrong-parent",
+      "source_line": 251,
+      "unused_watched_queue_close_count": 0,
+      "unused_watched_queue_instances": 1
+    },
+    {
+      "args": [
+        "wrong-parent",
+        "retained-bytes"
+      ],
+      "expected_distinct_notice_queues": 2,
+      "expected_raw_close_per_used_queue": 1,
+      "kwargs": {},
+      "ordinal": 20,
+      "route": "wrong-parent",
+      "source_line": 251,
+      "unused_watched_queue_close_count": 0,
+      "unused_watched_queue_instances": 1
+    },
+    {
+      "args": [
+        "wrong-parent",
+        "retained-path"
+      ],
+      "expected_distinct_notice_queues": 2,
+      "expected_raw_close_per_used_queue": 1,
+      "kwargs": {},
+      "ordinal": 21,
+      "route": "wrong-parent",
+      "source_line": 251,
+      "unused_watched_queue_close_count": 0,
+      "unused_watched_queue_instances": 1
+    },
+    {
+      "args": [
+        "wrong-parent",
+        "retained-count"
+      ],
+      "expected_distinct_notice_queues": 2,
+      "expected_raw_close_per_used_queue": 1,
+      "kwargs": {},
+      "ordinal": 22,
+      "route": "wrong-parent",
+      "source_line": 251,
+      "unused_watched_queue_close_count": 0,
+      "unused_watched_queue_instances": 1
+    },
+    {
+      "args": [
+        "wrong-parent",
+        "retained-digest"
+      ],
+      "expected_distinct_notice_queues": 2,
+      "expected_raw_close_per_used_queue": 1,
+      "kwargs": {},
+      "ordinal": 23,
+      "route": "wrong-parent",
+      "source_line": 251,
+      "unused_watched_queue_close_count": 0,
+      "unused_watched_queue_instances": 1
+    },
+    {
+      "args": [
+        "wrong-parent",
+        "retained-packet-digest"
+      ],
+      "expected_distinct_notice_queues": 2,
+      "expected_raw_close_per_used_queue": 1,
+      "kwargs": {},
+      "ordinal": 24,
+      "route": "wrong-parent",
+      "source_line": 251,
+      "unused_watched_queue_close_count": 0,
+      "unused_watched_queue_instances": 1
+    },
+    {
+      "args": [
+        "wrong-parent",
+        "retained-packet-count"
+      ],
+      "expected_distinct_notice_queues": 2,
+      "expected_raw_close_per_used_queue": 1,
+      "kwargs": {},
+      "ordinal": 25,
+      "route": "wrong-parent",
+      "source_line": 251,
+      "unused_watched_queue_close_count": 0,
+      "unused_watched_queue_instances": 1
+    },
+    {
+      "args": [
+        "wrong-parent",
+        "retained-helper-pid"
+      ],
+      "expected_distinct_notice_queues": 2,
+      "expected_raw_close_per_used_queue": 1,
+      "kwargs": {},
+      "ordinal": 26,
+      "route": "wrong-parent",
+      "source_line": 251,
+      "unused_watched_queue_close_count": 0,
+      "unused_watched_queue_instances": 1
+    },
+    {
+      "args": [
+        "wrong-parent",
+        "retained-helper-bool"
+      ],
+      "expected_distinct_notice_queues": 2,
+      "expected_raw_close_per_used_queue": 1,
+      "kwargs": {},
+      "ordinal": 27,
+      "route": "wrong-parent",
+      "source_line": 251,
+      "unused_watched_queue_close_count": 0,
+      "unused_watched_queue_instances": 1
+    },
+    {
+      "args": [
+        "wrong-parent",
+        "retained-return-bool"
+      ],
+      "expected_distinct_notice_queues": 2,
+      "expected_raw_close_per_used_queue": 1,
+      "kwargs": {},
+      "ordinal": 28,
+      "route": "wrong-parent",
+      "source_line": 251,
+      "unused_watched_queue_close_count": 0,
+      "unused_watched_queue_instances": 1
+    },
+    {
+      "args": [
+        "wrong-parent",
+        "retained-helper-rc"
+      ],
+      "expected_distinct_notice_queues": 2,
+      "expected_raw_close_per_used_queue": 1,
+      "kwargs": {},
+      "ordinal": 29,
+      "route": "wrong-parent",
+      "source_line": 251,
+      "unused_watched_queue_close_count": 0,
+      "unused_watched_queue_instances": 1
+    },
+    {
+      "args": [
+        "wrong-parent",
+        "retained-context-rc"
+      ],
+      "expected_distinct_notice_queues": 2,
+      "expected_raw_close_per_used_queue": 1,
+      "kwargs": {},
+      "ordinal": 30,
+      "route": "wrong-parent",
+      "source_line": 251,
+      "unused_watched_queue_close_count": 0,
+      "unused_watched_queue_instances": 1
+    },
+    {
+      "args": [
+        "wrong-parent",
+        "retained-outer-start"
+      ],
+      "expected_distinct_notice_queues": 2,
+      "expected_raw_close_per_used_queue": 1,
+      "kwargs": {},
+      "ordinal": 31,
+      "route": "wrong-parent",
+      "source_line": 251,
+      "unused_watched_queue_close_count": 0,
+      "unused_watched_queue_instances": 1
+    },
+    {
+      "args": [
+        "wrong-parent",
+        "retained-outer-end"
+      ],
+      "expected_distinct_notice_queues": 2,
+      "expected_raw_close_per_used_queue": 1,
+      "kwargs": {},
+      "ordinal": 32,
+      "route": "wrong-parent",
+      "source_line": 251,
+      "unused_watched_queue_close_count": 0,
+      "unused_watched_queue_instances": 1
+    },
+    {
+      "args": [
+        "wrong-parent",
+        "retained-generations"
+      ],
+      "expected_distinct_notice_queues": 2,
+      "expected_raw_close_per_used_queue": 1,
+      "kwargs": {},
+      "ordinal": 33,
+      "route": "wrong-parent",
+      "source_line": 251,
+      "unused_watched_queue_close_count": 0,
+      "unused_watched_queue_instances": 1
+    },
+    {
+      "args": [
+        "wrong-parent",
+        "retained-bracket"
+      ],
+      "expected_distinct_notice_queues": 2,
+      "expected_raw_close_per_used_queue": 1,
+      "kwargs": {},
+      "ordinal": 34,
+      "route": "wrong-parent",
+      "source_line": 251,
+      "unused_watched_queue_close_count": 0,
+      "unused_watched_queue_instances": 1
+    },
+    {
+      "args": [
+        "wrong-parent",
+        "armed-coverage"
+      ],
+      "expected_distinct_notice_queues": 2,
+      "expected_raw_close_per_used_queue": 1,
+      "kwargs": {},
+      "ordinal": 35,
+      "route": "wrong-parent",
+      "source_line": 251,
+      "unused_watched_queue_close_count": 0,
+      "unused_watched_queue_instances": 1
+    },
+    {
+      "args": [
+        "wrong-parent",
+        "policy-kind"
+      ],
+      "expected_distinct_notice_queues": 1,
+      "expected_raw_close_per_used_queue": 1,
+      "kwargs": {},
+      "ordinal": 36,
+      "route": "wrong-parent",
+      "source_line": 253,
+      "unused_watched_queue_close_count": 0,
+      "unused_watched_queue_instances": 1
+    },
+    {
+      "args": [
+        "wrong-parent",
+        "policy-flag"
+      ],
+      "expected_distinct_notice_queues": 1,
+      "expected_raw_close_per_used_queue": 1,
+      "kwargs": {},
+      "ordinal": 37,
+      "route": "wrong-parent",
+      "source_line": 253,
+      "unused_watched_queue_close_count": 0,
+      "unused_watched_queue_instances": 1
+    },
+    {
+      "args": [
+        "nonfatal",
+        "policy-kind"
+      ],
+      "expected_distinct_notice_queues": 1,
+      "expected_raw_close_per_used_queue": 1,
+      "kwargs": {},
+      "ordinal": 38,
+      "route": "nonfatal",
+      "source_line": 253,
+      "unused_watched_queue_close_count": 0,
+      "unused_watched_queue_instances": 1
+    },
+    {
+      "args": [
+        "nonfatal",
+        "policy-flag"
+      ],
+      "expected_distinct_notice_queues": 1,
+      "expected_raw_close_per_used_queue": 1,
+      "kwargs": {},
+      "ordinal": 39,
+      "route": "nonfatal",
+      "source_line": 253,
+      "unused_watched_queue_close_count": 0,
+      "unused_watched_queue_instances": 1
+    },
+    {
+      "args": [
+        "wrong-parent",
+        "retained-links"
+      ],
+      "expected_distinct_notice_queues": 2,
+      "expected_raw_close_per_used_queue": 1,
+      "kwargs": {
+        "fault_label": "parent-a-pre"
+      },
+      "ordinal": 40,
+      "route": "wrong-parent",
+      "source_line": 257,
+      "unused_watched_queue_close_count": 0,
+      "unused_watched_queue_instances": 1
+    },
+    {
+      "args": [
+        "wrong-parent",
+        "retained-bytes"
+      ],
+      "expected_distinct_notice_queues": 2,
+      "expected_raw_close_per_used_queue": 1,
+      "kwargs": {
+        "fault_label": "parent-a-pre"
+      },
+      "ordinal": 41,
+      "route": "wrong-parent",
+      "source_line": 257,
+      "unused_watched_queue_close_count": 0,
+      "unused_watched_queue_instances": 1
+    },
+    {
+      "args": [
+        "wrong-parent",
+        "retained-generations"
+      ],
+      "expected_distinct_notice_queues": 2,
+      "expected_raw_close_per_used_queue": 1,
+      "kwargs": {
+        "fault_label": "parent-a-pre"
+      },
+      "ordinal": 42,
+      "route": "wrong-parent",
+      "source_line": 257,
+      "unused_watched_queue_close_count": 0,
+      "unused_watched_queue_instances": 1
+    },
+    {
+      "args": [
+        "wrong-parent",
+        "retained-child-generations"
+      ],
+      "expected_distinct_notice_queues": 2,
+      "expected_raw_close_per_used_queue": 1,
+      "kwargs": {
+        "fault_label": "parent-a-pre"
+      },
+      "ordinal": 43,
+      "route": "wrong-parent",
+      "source_line": 257,
+      "unused_watched_queue_close_count": 0,
+      "unused_watched_queue_instances": 1
+    },
+    {
+      "args": [
+        "wrong-parent",
+        "retained-bracket"
+      ],
+      "expected_distinct_notice_queues": 2,
+      "expected_raw_close_per_used_queue": 1,
+      "kwargs": {
+        "fault_label": "parent-a-pre"
+      },
+      "ordinal": 44,
+      "route": "wrong-parent",
+      "source_line": 257,
+      "unused_watched_queue_close_count": 0,
+      "unused_watched_queue_instances": 1
+    },
+    {
+      "args": [
+        "wrong-parent",
+        "retained-links"
+      ],
+      "expected_distinct_notice_queues": 2,
+      "expected_raw_close_per_used_queue": 1,
+      "kwargs": {
+        "fault_label": "parent-b-pre"
+      },
+      "ordinal": 45,
+      "route": "wrong-parent",
+      "source_line": 257,
+      "unused_watched_queue_close_count": 0,
+      "unused_watched_queue_instances": 1
+    },
+    {
+      "args": [
+        "wrong-parent",
+        "retained-bytes"
+      ],
+      "expected_distinct_notice_queues": 2,
+      "expected_raw_close_per_used_queue": 1,
+      "kwargs": {
+        "fault_label": "parent-b-pre"
+      },
+      "ordinal": 46,
+      "route": "wrong-parent",
+      "source_line": 257,
+      "unused_watched_queue_close_count": 0,
+      "unused_watched_queue_instances": 1
+    },
+    {
+      "args": [
+        "wrong-parent",
+        "retained-generations"
+      ],
+      "expected_distinct_notice_queues": 2,
+      "expected_raw_close_per_used_queue": 1,
+      "kwargs": {
+        "fault_label": "parent-b-pre"
+      },
+      "ordinal": 47,
+      "route": "wrong-parent",
+      "source_line": 257,
+      "unused_watched_queue_close_count": 0,
+      "unused_watched_queue_instances": 1
+    },
+    {
+      "args": [
+        "wrong-parent",
+        "retained-child-generations"
+      ],
+      "expected_distinct_notice_queues": 2,
+      "expected_raw_close_per_used_queue": 1,
+      "kwargs": {
+        "fault_label": "parent-b-pre"
+      },
+      "ordinal": 48,
+      "route": "wrong-parent",
+      "source_line": 257,
+      "unused_watched_queue_close_count": 0,
+      "unused_watched_queue_instances": 1
+    },
+    {
+      "args": [
+        "wrong-parent",
+        "retained-bracket"
+      ],
+      "expected_distinct_notice_queues": 2,
+      "expected_raw_close_per_used_queue": 1,
+      "kwargs": {
+        "fault_label": "parent-b-pre"
+      },
+      "ordinal": 49,
+      "route": "wrong-parent",
+      "source_line": 257,
+      "unused_watched_queue_close_count": 0,
+      "unused_watched_queue_instances": 1
+    },
+    {
+      "args": [
+        "wrong-parent",
+        "retained-links"
+      ],
+      "expected_distinct_notice_queues": 2,
+      "expected_raw_close_per_used_queue": 1,
+      "kwargs": {
+        "fault_label": "wrong-parent-query"
+      },
+      "ordinal": 50,
+      "route": "wrong-parent",
+      "source_line": 257,
+      "unused_watched_queue_close_count": 0,
+      "unused_watched_queue_instances": 1
+    },
+    {
+      "args": [
+        "wrong-parent",
+        "retained-bytes"
+      ],
+      "expected_distinct_notice_queues": 2,
+      "expected_raw_close_per_used_queue": 1,
+      "kwargs": {
+        "fault_label": "wrong-parent-query"
+      },
+      "ordinal": 51,
+      "route": "wrong-parent",
+      "source_line": 257,
+      "unused_watched_queue_close_count": 0,
+      "unused_watched_queue_instances": 1
+    },
+    {
+      "args": [
+        "wrong-parent",
+        "retained-generations"
+      ],
+      "expected_distinct_notice_queues": 2,
+      "expected_raw_close_per_used_queue": 1,
+      "kwargs": {
+        "fault_label": "wrong-parent-query"
+      },
+      "ordinal": 52,
+      "route": "wrong-parent",
+      "source_line": 257,
+      "unused_watched_queue_close_count": 0,
+      "unused_watched_queue_instances": 1
+    },
+    {
+      "args": [
+        "wrong-parent",
+        "retained-child-generations"
+      ],
+      "expected_distinct_notice_queues": 2,
+      "expected_raw_close_per_used_queue": 1,
+      "kwargs": {
+        "fault_label": "wrong-parent-query"
+      },
+      "ordinal": 53,
+      "route": "wrong-parent",
+      "source_line": 257,
+      "unused_watched_queue_close_count": 0,
+      "unused_watched_queue_instances": 1
+    },
+    {
+      "args": [
+        "wrong-parent",
+        "retained-bracket"
+      ],
+      "expected_distinct_notice_queues": 2,
+      "expected_raw_close_per_used_queue": 1,
+      "kwargs": {
+        "fault_label": "wrong-parent-query"
+      },
+      "ordinal": 54,
+      "route": "wrong-parent",
+      "source_line": 257,
+      "unused_watched_queue_close_count": 0,
+      "unused_watched_queue_instances": 1
+    },
+    {
+      "args": [
+        "wrong-parent",
+        "retained-links"
+      ],
+      "expected_distinct_notice_queues": 2,
+      "expected_raw_close_per_used_queue": 1,
+      "kwargs": {
+        "fault_label": "parent-a-post"
+      },
+      "ordinal": 55,
+      "route": "wrong-parent",
+      "source_line": 257,
+      "unused_watched_queue_close_count": 0,
+      "unused_watched_queue_instances": 1
+    },
+    {
+      "args": [
+        "wrong-parent",
+        "retained-bytes"
+      ],
+      "expected_distinct_notice_queues": 2,
+      "expected_raw_close_per_used_queue": 1,
+      "kwargs": {
+        "fault_label": "parent-a-post"
+      },
+      "ordinal": 56,
+      "route": "wrong-parent",
+      "source_line": 257,
+      "unused_watched_queue_close_count": 0,
+      "unused_watched_queue_instances": 1
+    },
+    {
+      "args": [
+        "wrong-parent",
+        "retained-generations"
+      ],
+      "expected_distinct_notice_queues": 2,
+      "expected_raw_close_per_used_queue": 1,
+      "kwargs": {
+        "fault_label": "parent-a-post"
+      },
+      "ordinal": 57,
+      "route": "wrong-parent",
+      "source_line": 257,
+      "unused_watched_queue_close_count": 0,
+      "unused_watched_queue_instances": 1
+    },
+    {
+      "args": [
+        "wrong-parent",
+        "retained-child-generations"
+      ],
+      "expected_distinct_notice_queues": 2,
+      "expected_raw_close_per_used_queue": 1,
+      "kwargs": {
+        "fault_label": "parent-a-post"
+      },
+      "ordinal": 58,
+      "route": "wrong-parent",
+      "source_line": 257,
+      "unused_watched_queue_close_count": 0,
+      "unused_watched_queue_instances": 1
+    },
+    {
+      "args": [
+        "wrong-parent",
+        "retained-bracket"
+      ],
+      "expected_distinct_notice_queues": 2,
+      "expected_raw_close_per_used_queue": 1,
+      "kwargs": {
+        "fault_label": "parent-a-post"
+      },
+      "ordinal": 59,
+      "route": "wrong-parent",
+      "source_line": 257,
+      "unused_watched_queue_close_count": 0,
+      "unused_watched_queue_instances": 1
+    },
+    {
+      "args": [
+        "wrong-parent",
+        "retained-links"
+      ],
+      "expected_distinct_notice_queues": 2,
+      "expected_raw_close_per_used_queue": 1,
+      "kwargs": {
+        "fault_label": "parent-b-post"
+      },
+      "ordinal": 60,
+      "route": "wrong-parent",
+      "source_line": 257,
+      "unused_watched_queue_close_count": 0,
+      "unused_watched_queue_instances": 1
+    },
+    {
+      "args": [
+        "wrong-parent",
+        "retained-bytes"
+      ],
+      "expected_distinct_notice_queues": 2,
+      "expected_raw_close_per_used_queue": 1,
+      "kwargs": {
+        "fault_label": "parent-b-post"
+      },
+      "ordinal": 61,
+      "route": "wrong-parent",
+      "source_line": 257,
+      "unused_watched_queue_close_count": 0,
+      "unused_watched_queue_instances": 1
+    },
+    {
+      "args": [
+        "wrong-parent",
+        "retained-generations"
+      ],
+      "expected_distinct_notice_queues": 2,
+      "expected_raw_close_per_used_queue": 1,
+      "kwargs": {
+        "fault_label": "parent-b-post"
+      },
+      "ordinal": 62,
+      "route": "wrong-parent",
+      "source_line": 257,
+      "unused_watched_queue_close_count": 0,
+      "unused_watched_queue_instances": 1
+    },
+    {
+      "args": [
+        "wrong-parent",
+        "retained-child-generations"
+      ],
+      "expected_distinct_notice_queues": 2,
+      "expected_raw_close_per_used_queue": 1,
+      "kwargs": {
+        "fault_label": "parent-b-post"
+      },
+      "ordinal": 63,
+      "route": "wrong-parent",
+      "source_line": 257,
+      "unused_watched_queue_close_count": 0,
+      "unused_watched_queue_instances": 1
+    },
+    {
+      "args": [
+        "wrong-parent",
+        "retained-bracket"
+      ],
+      "expected_distinct_notice_queues": 2,
+      "expected_raw_close_per_used_queue": 1,
+      "kwargs": {
+        "fault_label": "parent-b-post"
+      },
+      "ordinal": 64,
+      "route": "wrong-parent",
+      "source_line": 257,
+      "unused_watched_queue_close_count": 0,
+      "unused_watched_queue_instances": 1
+    },
+    {
+      "args": [
+        "nonfatal",
+        "retained-links"
+      ],
+      "expected_distinct_notice_queues": 1,
+      "expected_raw_close_per_used_queue": 1,
+      "kwargs": {
+        "fault_label": "nonfatal-pre"
+      },
+      "ordinal": 65,
+      "route": "nonfatal",
+      "source_line": 257,
+      "unused_watched_queue_close_count": 0,
+      "unused_watched_queue_instances": 1
+    },
+    {
+      "args": [
+        "nonfatal",
+        "retained-bytes"
+      ],
+      "expected_distinct_notice_queues": 1,
+      "expected_raw_close_per_used_queue": 1,
+      "kwargs": {
+        "fault_label": "nonfatal-pre"
+      },
+      "ordinal": 66,
+      "route": "nonfatal",
+      "source_line": 257,
+      "unused_watched_queue_close_count": 0,
+      "unused_watched_queue_instances": 1
+    },
+    {
+      "args": [
+        "nonfatal",
+        "retained-generations"
+      ],
+      "expected_distinct_notice_queues": 1,
+      "expected_raw_close_per_used_queue": 1,
+      "kwargs": {
+        "fault_label": "nonfatal-pre"
+      },
+      "ordinal": 67,
+      "route": "nonfatal",
+      "source_line": 257,
+      "unused_watched_queue_close_count": 0,
+      "unused_watched_queue_instances": 1
+    },
+    {
+      "args": [
+        "nonfatal",
+        "retained-child-generations"
+      ],
+      "expected_distinct_notice_queues": 1,
+      "expected_raw_close_per_used_queue": 1,
+      "kwargs": {
+        "fault_label": "nonfatal-pre"
+      },
+      "ordinal": 68,
+      "route": "nonfatal",
+      "source_line": 257,
+      "unused_watched_queue_close_count": 0,
+      "unused_watched_queue_instances": 1
+    },
+    {
+      "args": [
+        "nonfatal",
+        "retained-bracket"
+      ],
+      "expected_distinct_notice_queues": 1,
+      "expected_raw_close_per_used_queue": 1,
+      "kwargs": {
+        "fault_label": "nonfatal-pre"
+      },
+      "ordinal": 69,
+      "route": "nonfatal",
+      "source_line": 257,
+      "unused_watched_queue_close_count": 0,
+      "unused_watched_queue_instances": 1
+    },
+    {
+      "args": [
+        "nonfatal",
+        "retained-links"
+      ],
+      "expected_distinct_notice_queues": 1,
+      "expected_raw_close_per_used_queue": 1,
+      "kwargs": {
+        "fault_label": "nonfatal-post"
+      },
+      "ordinal": 70,
+      "route": "nonfatal",
+      "source_line": 257,
+      "unused_watched_queue_close_count": 0,
+      "unused_watched_queue_instances": 1
+    },
+    {
+      "args": [
+        "nonfatal",
+        "retained-bytes"
+      ],
+      "expected_distinct_notice_queues": 1,
+      "expected_raw_close_per_used_queue": 1,
+      "kwargs": {
+        "fault_label": "nonfatal-post"
+      },
+      "ordinal": 71,
+      "route": "nonfatal",
+      "source_line": 257,
+      "unused_watched_queue_close_count": 0,
+      "unused_watched_queue_instances": 1
+    },
+    {
+      "args": [
+        "nonfatal",
+        "retained-generations"
+      ],
+      "expected_distinct_notice_queues": 1,
+      "expected_raw_close_per_used_queue": 1,
+      "kwargs": {
+        "fault_label": "nonfatal-post"
+      },
+      "ordinal": 72,
+      "route": "nonfatal",
+      "source_line": 257,
+      "unused_watched_queue_close_count": 0,
+      "unused_watched_queue_instances": 1
+    },
+    {
+      "args": [
+        "nonfatal",
+        "retained-child-generations"
+      ],
+      "expected_distinct_notice_queues": 1,
+      "expected_raw_close_per_used_queue": 1,
+      "kwargs": {
+        "fault_label": "nonfatal-post"
+      },
+      "ordinal": 73,
+      "route": "nonfatal",
+      "source_line": 257,
+      "unused_watched_queue_close_count": 0,
+      "unused_watched_queue_instances": 1
+    },
+    {
+      "args": [
+        "nonfatal",
+        "retained-bracket"
+      ],
+      "expected_distinct_notice_queues": 1,
+      "expected_raw_close_per_used_queue": 1,
+      "kwargs": {
+        "fault_label": "nonfatal-post"
+      },
+      "ordinal": 74,
+      "route": "nonfatal",
+      "source_line": 257,
+      "unused_watched_queue_close_count": 0,
+      "unused_watched_queue_instances": 1
+    }
+  ],
+  "expected_queue_note": "I derive1/2 from source control flow. I will validate actual per-case counts; I never assume the live/alarm1/1/1table covers identity overrides.",
+  "identity_original_cases": 74,
+  "metadata_only": true,
+  "new_target_executed": false,
+  "nonfatal": 19,
+  "retained_query_matrix_cases": 35,
+  "source_path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-retention-1349/successor/check_native_identity_controls.py",
+  "source_sha256": "0ead10052e636b2f0670ebe5ceb87dc4c4bff83c3738efa3222cb5339f378c8e",
+  "wrong_parent": 55
+}

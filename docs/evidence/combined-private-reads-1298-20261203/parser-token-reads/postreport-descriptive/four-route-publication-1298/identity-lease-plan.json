@@ -1,0 +1,385 @@
+{
+  "metadata_only": true,
+  "new_runtime_authored": false,
+  "new_target_executed": false,
+  "original_patch_object_sites": 13,
+  "outer_sites_per_identity_case": 12,
+  "rows": [
+    {
+      "activations_per_case": "exact predicted query_count",
+      "attribute": "EXE",
+      "closure_status": "I derive these names from source; I require exact runtime closure names/strong values and per-method Process bindings at COMPLETE.",
+      "expected_closure_names": [
+        "executable"
+      ],
+      "lease": 1,
+      "nesting": "I enter12outer rows in source with-item order and restore them in exact reverse order; g.EXE enters/exits inside each actual Process.__init__ query and is never concurrently nested.",
+      "original_identity": "I require getattr(actual resolved target, attribute) is the captured pre-enter object; I retain that strong object in this LIFO lease.",
+      "replacement": "os.fsencode(executable) exact bytes value",
+      "replacement_ast_sha256": "4e129c484bbca892ac1844fd3625816cb8979635b1c7ba6d39d27a8aff92fc09",
+      "replacement_ast_span": [
+        52,
+        50,
+        52,
+        73
+      ],
+      "replacement_code_source": "I require the original pinned run_case code constant, or its original Process.__init__ constant, and original checker globals; I never authorize by line alone.",
+      "replacement_identity": "I require patcher.new is the exact captured replacement object; the make_queue view adapter additionally retains original and installed wrapper identities.",
+      "restoration": "I require the actual target attribute is its retained prior object after exit, with an empty lease stack before owner acknowledgment.",
+      "scope": "Process.__init__",
+      "source_file": "check_native_identity_controls.py",
+      "source_sha256": "0ead10052e636b2f0670ebe5ceb87dc4c4bff83c3738efa3222cb5339f378c8e",
+      "target_expression": "g",
+      "target_identity": "I resolve n/w/g/m from the actual current source module and observed state; I reject an equal-looking or foreign module/object."
+    },
+    {
+      "activations_per_case": 1,
+      "attribute": "Popen",
+      "closure_status": "I derive these names from source; I require exact runtime closure names/strong values and per-method Process bindings at COMPLETE.",
+      "expected_closure_names": [
+        "__class__",
+        "failure",
+        "kind",
+        "m",
+        "parents",
+        "processes",
+        "queries",
+        "queues"
+      ],
+      "lease": 2,
+      "nesting": "I enter12outer rows in source with-item order and restore them in exact reverse order; g.EXE enters/exits inside each actual Process.__init__ query and is never concurrently nested.",
+      "original_identity": "I require getattr(actual resolved target, attribute) is the captured pre-enter object; I retain that strong object in this LIFO lease.",
+      "replacement": "Process",
+      "replacement_ast_sha256": "3f5da0e03713bd18258dc743bd52e37ad93ba428b97612db4196088bac870616",
+      "replacement_ast_span": [
+        41,
+        12,
+        84,
+        82
+      ],
+      "replacement_code_source": "I require the original pinned run_case code constant, or its original Process.__init__ constant, and original checker globals; I never authorize by line alone.",
+      "replacement_identity": "I require patcher.new is the exact captured replacement object; the make_queue view adapter additionally retains original and installed wrapper identities.",
+      "restoration": "I require the actual target attribute is its retained prior object after exit, with an empty lease stack before owner acknowledgment.",
+      "scope": "run_case",
+      "source_file": "check_native_identity_controls.py",
+      "source_sha256": "0ead10052e636b2f0670ebe5ceb87dc4c4bff83c3738efa3222cb5339f378c8e",
+      "target_expression": "n.capture.subprocess",
+      "target_identity": "I resolve n/w/g/m from the actual current source module and observed state; I reject an equal-looking or foreign module/object."
+    },
+    {
+      "activations_per_case": 1,
+      "attribute": "make_exit_notice",
+      "closure_status": "I derive these names from source; I require exact runtime closure names/strong values and per-method Process bindings at COMPLETE.",
+      "expected_closure_names": [
+        "make_notice",
+        "queue_order",
+        "queues"
+      ],
+      "lease": 3,
+      "nesting": "I enter12outer rows in source with-item order and restore them in exact reverse order; g.EXE enters/exits inside each actual Process.__init__ query and is never concurrently nested.",
+      "original_identity": "I require getattr(actual resolved target, attribute) is the captured pre-enter object; I retain that strong object in this LIFO lease.",
+      "replacement": "notice",
+      "replacement_ast_sha256": "ec851cb36fb170ad1a7505ac0bdefc43c1ccc25f4e162315057005c390dd6f80",
+      "replacement_ast_span": [
+        147,
+        12,
+        149,
+        43
+      ],
+      "replacement_code_source": "I require the original pinned run_case code constant, or its original Process.__init__ constant, and original checker globals; I never authorize by line alone.",
+      "replacement_identity": "I require patcher.new is the exact captured replacement object; the make_queue view adapter additionally retains original and installed wrapper identities.",
+      "restoration": "I require the actual target attribute is its retained prior object after exit, with an empty lease stack before owner acknowledgment.",
+      "scope": "run_case",
+      "source_file": "check_native_identity_controls.py",
+      "source_sha256": "0ead10052e636b2f0670ebe5ceb87dc4c4bff83c3738efa3222cb5339f378c8e",
+      "target_expression": "n.capture",
+      "target_identity": "I resolve n/w/g/m from the actual current source module and observed state; I reject an equal-looking or foreign module/object."
+    },
+    {
+      "activations_per_case": 1,
+      "attribute": "make_queue",
+      "closure_status": "I derive these names from source; I require exact runtime closure names/strong values and per-method Process bindings at COMPLETE.",
+      "expected_closure_names": [
+        "queue_order"
+      ],
+      "lease": 4,
+      "nesting": "I enter12outer rows in source with-item order and restore them in exact reverse order; g.EXE enters/exits inside each actual Process.__init__ query and is never concurrently nested.",
+      "original_identity": "I require getattr(actual resolved target, attribute) is the captured pre-enter object; I retain that strong object in this LIFO lease.",
+      "replacement": "lambda: queue_order[-1]",
+      "replacement_ast_sha256": "b7dc88b4a2098c0db35298b21d1e420b82a372098550714983dc90dac11104f0",
+      "replacement_ast_span": [
+        165,
+        71,
+        165,
+        93
+      ],
+      "replacement_code_source": "I require the original pinned run_case code constant, or its original Process.__init__ constant, and original checker globals; I never authorize by line alone.",
+      "replacement_identity": "I require patcher.new is the exact captured replacement object; the make_queue view adapter additionally retains original and installed wrapper identities.",
+      "restoration": "I require the actual target attribute is its retained prior object after exit, with an empty lease stack before owner acknowledgment.",
+      "scope": "run_case",
+      "source_file": "check_native_identity_controls.py",
+      "source_sha256": "0ead10052e636b2f0670ebe5ceb87dc4c4bff83c3738efa3222cb5339f378c8e",
+      "target_expression": "n.capture.notice_module",
+      "target_identity": "I resolve n/w/g/m from the actual current source module and observed state; I reject an equal-looking or foreign module/object."
+    },
+    {
+      "activations_per_case": 1,
+      "attribute": "readback",
+      "closure_status": "I derive these names from source; I require exact runtime closure names/strong values and per-method Process bindings at COMPLETE.",
+      "expected_closure_names": [
+        "failure",
+        "readback"
+      ],
+      "lease": 5,
+      "nesting": "I enter12outer rows in source with-item order and restore them in exact reverse order; g.EXE enters/exits inside each actual Process.__init__ query and is never concurrently nested.",
+      "original_identity": "I require getattr(actual resolved target, attribute) is the captured pre-enter object; I retain that strong object in this LIFO lease.",
+      "replacement": "read_manifest",
+      "replacement_ast_sha256": "36072ab6fcf79dd9dc43345e28ec20b767cf93e8dda86a80206b9ee918b0b997",
+      "replacement_ast_span": [
+        144,
+        12,
+        146,
+        47
+      ],
+      "replacement_code_source": "I require the original pinned run_case code constant, or its original Process.__init__ constant, and original checker globals; I never authorize by line alone.",
+      "replacement_identity": "I require patcher.new is the exact captured replacement object; the make_queue view adapter additionally retains original and installed wrapper identities.",
+      "restoration": "I require the actual target attribute is its retained prior object after exit, with an empty lease stack before owner acknowledgment.",
+      "scope": "run_case",
+      "source_file": "check_native_identity_controls.py",
+      "source_sha256": "0ead10052e636b2f0670ebe5ceb87dc4c4bff83c3738efa3222cb5339f378c8e",
+      "target_expression": "n.publication",
+      "target_identity": "I resolve n/w/g/m from the actual current source module and observed state; I reject an equal-looking or foreign module/object."
+    },
+    {
+      "activations_per_case": 1,
+      "attribute": "finish_owned",
+      "closure_status": "I derive these names from source; I require exact runtime closure names/strong values and per-method Process bindings at COMPLETE.",
+      "expected_closure_names": [
+        "failure",
+        "helper",
+        "original_finish",
+        "parents",
+        "root"
+      ],
+      "lease": 6,
+      "nesting": "I enter12outer rows in source with-item order and restore them in exact reverse order; g.EXE enters/exits inside each actual Process.__init__ query and is never concurrently nested.",
+      "original_identity": "I require getattr(actual resolved target, attribute) is the captured pre-enter object; I retain that strong object in this LIFO lease.",
+      "replacement": "finish",
+      "replacement_ast_sha256": "e32028c3c00af40dcb5d521cf37d99970157484b2d11f1806641b3fa7dc656e2",
+      "replacement_ast_span": [
+        82,
+        16,
+        84,
+        82
+      ],
+      "replacement_code_source": "I require the original pinned run_case code constant, or its original Process.__init__ constant, and original checker globals; I never authorize by line alone.",
+      "replacement_identity": "I require patcher.new is the exact captured replacement object; the make_queue view adapter additionally retains original and installed wrapper identities.",
+      "restoration": "I require the actual target attribute is its retained prior object after exit, with an empty lease stack before owner acknowledgment.",
+      "scope": "run_case",
+      "source_file": "check_native_identity_controls.py",
+      "source_sha256": "0ead10052e636b2f0670ebe5ceb87dc4c4bff83c3738efa3222cb5339f378c8e",
+      "target_expression": "n.product",
+      "target_identity": "I resolve n/w/g/m from the actual current source module and observed state; I reject an equal-looking or foreign module/object."
+    },
+    {
+      "activations_per_case": 1,
+      "attribute": "_identity_retained_queries",
+      "closure_status": "I derive these names from source; I require exact runtime closure names/strong values and per-method Process bindings at COMPLETE.",
+      "expected_closure_names": [
+        "failure",
+        "fault_label",
+        "faults",
+        "kind",
+        "original_retained",
+        "root"
+      ],
+      "lease": 7,
+      "nesting": "I enter12outer rows in source with-item order and restore them in exact reverse order; g.EXE enters/exits inside each actual Process.__init__ query and is never concurrently nested.",
+      "original_identity": "I require getattr(actual resolved target, attribute) is the captured pre-enter object; I retain that strong object in this LIFO lease.",
+      "replacement": "retained",
+      "replacement_ast_sha256": "b80086556f50158f91e2b386b85f31f911fe3435631013c6dfd98a195ab07574",
+      "replacement_ast_span": [
+        94,
+        12,
+        137,
+        88
+      ],
+      "replacement_code_source": "I require the original pinned run_case code constant, or its original Process.__init__ constant, and original checker globals; I never authorize by line alone.",
+      "replacement_identity": "I require patcher.new is the exact captured replacement object; the make_queue view adapter additionally retains original and installed wrapper identities.",
+      "restoration": "I require the actual target attribute is its retained prior object after exit, with an empty lease stack before owner acknowledgment.",
+      "scope": "run_case",
+      "source_file": "check_native_identity_controls.py",
+      "source_sha256": "0ead10052e636b2f0670ebe5ceb87dc4c4bff83c3738efa3222cb5339f378c8e",
+      "target_expression": "n",
+      "target_identity": "I resolve n/w/g/m from the actual current source module and observed state; I reject an equal-looking or foreign module/object."
+    },
+    {
+      "activations_per_case": 1,
+      "attribute": "ready",
+      "closure_status": "I derive these names from source; I require exact runtime closure names/strong values and per-method Process bindings at COMPLETE.",
+      "expected_closure_names": [
+        "failure",
+        "m",
+        "original_ready"
+      ],
+      "lease": 8,
+      "nesting": "I enter12outer rows in source with-item order and restore them in exact reverse order; g.EXE enters/exits inside each actual Process.__init__ query and is never concurrently nested.",
+      "original_identity": "I require getattr(actual resolved target, attribute) is the captured pre-enter object; I retain that strong object in this LIFO lease.",
+      "replacement": "ready",
+      "replacement_ast_sha256": "8831854db1b724ef53e7829601c75b047d76ef708c2609a2789679931c7898c6",
+      "replacement_ast_span": [
+        88,
+        12,
+        93,
+        28
+      ],
+      "replacement_code_source": "I require the original pinned run_case code constant, or its original Process.__init__ constant, and original checker globals; I never authorize by line alone.",
+      "replacement_identity": "I require patcher.new is the exact captured replacement object; the make_queue view adapter additionally retains original and installed wrapper identities.",
+      "restoration": "I require the actual target attribute is its retained prior object after exit, with an empty lease stack before owner acknowledgment.",
+      "scope": "run_case",
+      "source_file": "check_native_identity_controls.py",
+      "source_sha256": "0ead10052e636b2f0670ebe5ceb87dc4c4bff83c3738efa3222cb5339f378c8e",
+      "target_expression": "n.io.OwnedFixture",
+      "target_identity": "I resolve n/w/g/m from the actual current source module and observed state; I reject an equal-looking or foreign module/object."
+    },
+    {
+      "activations_per_case": 1,
+      "attribute": "OwnedPump",
+      "closure_status": "I derive these names from source; I require exact runtime closure names/strong values and per-method Process bindings at COMPLETE.",
+      "expected_closure_names": [
+        "m"
+      ],
+      "lease": 9,
+      "nesting": "I enter12outer rows in source with-item order and restore them in exact reverse order; g.EXE enters/exits inside each actual Process.__init__ query and is never concurrently nested.",
+      "original_identity": "I require getattr(actual resolved target, attribute) is the captured pre-enter object; I retain that strong object in this LIFO lease.",
+      "replacement": "make",
+      "replacement_ast_sha256": "2aae9b6fde83e78cac3b74cfbd782ac22163a784f19bd2467d34d590f6953b1a",
+      "replacement_ast_span": [
+        155,
+        12,
+        155,
+        122
+      ],
+      "replacement_code_source": "I require the original pinned run_case code constant, or its original Process.__init__ constant, and original checker globals; I never authorize by line alone.",
+      "replacement_identity": "I require patcher.new is the exact captured replacement object; the make_queue view adapter additionally retains original and installed wrapper identities.",
+      "restoration": "I require the actual target attribute is its retained prior object after exit, with an empty lease stack before owner acknowledgment.",
+      "scope": "run_case",
+      "source_file": "check_native_identity_controls.py",
+      "source_sha256": "0ead10052e636b2f0670ebe5ceb87dc4c4bff83c3738efa3222cb5339f378c8e",
+      "target_expression": "n.owner",
+      "target_identity": "I resolve n/w/g/m from the actual current source module and observed state; I reject an equal-looking or foreign module/object."
+    },
+    {
+      "activations_per_case": 1,
+      "attribute": "prepared_unchanged",
+      "closure_status": "I derive these names from source; I require exact runtime closure names/strong values and per-method Process bindings at COMPLETE.",
+      "expected_closure_names": [
+        "failure",
+        "prepared"
+      ],
+      "lease": 10,
+      "nesting": "I enter12outer rows in source with-item order and restore them in exact reverse order; g.EXE enters/exits inside each actual Process.__init__ query and is never concurrently nested.",
+      "original_identity": "I require getattr(actual resolved target, attribute) is the captured pre-enter object; I retain that strong object in this LIFO lease.",
+      "replacement": "unchanged",
+      "replacement_ast_sha256": "efb017f63f853d7adf411eef0f31131be455babce3b10caba908b9ea97caf653",
+      "replacement_ast_span": [
+        156,
+        12,
+        159,
+        106
+      ],
+      "replacement_code_source": "I require the original pinned run_case code constant, or its original Process.__init__ constant, and original checker globals; I never authorize by line alone.",
+      "replacement_identity": "I require patcher.new is the exact captured replacement object; the make_queue view adapter additionally retains original and installed wrapper identities.",
+      "restoration": "I require the actual target attribute is its retained prior object after exit, with an empty lease stack before owner acknowledgment.",
+      "scope": "run_case",
+      "source_file": "check_native_identity_controls.py",
+      "source_sha256": "0ead10052e636b2f0670ebe5ceb87dc4c4bff83c3738efa3222cb5339f378c8e",
+      "target_expression": "n",
+      "target_identity": "I resolve n/w/g/m from the actual current source module and observed state; I reject an equal-looking or foreign module/object."
+    },
+    {
+      "activations_per_case": 1,
+      "attribute": "tick",
+      "closure_status": "I derive these names from source; I require exact runtime closure names/strong values and per-method Process bindings at COMPLETE.",
+      "expected_closure_names": [
+        "m",
+        "original_tick"
+      ],
+      "lease": 11,
+      "nesting": "I enter12outer rows in source with-item order and restore them in exact reverse order; g.EXE enters/exits inside each actual Process.__init__ query and is never concurrently nested.",
+      "original_identity": "I require getattr(actual resolved target, attribute) is the captured pre-enter object; I retain that strong object in this LIFO lease.",
+      "replacement": "tick",
+      "replacement_ast_sha256": "dfec5bc1fd10b302e5798ca3b5f5442d82bc9916940be9e9506258992692f044",
+      "replacement_ast_span": [
+        150,
+        12,
+        150,
+        89
+      ],
+      "replacement_code_source": "I require the original pinned run_case code constant, or its original Process.__init__ constant, and original checker globals; I never authorize by line alone.",
+      "replacement_identity": "I require patcher.new is the exact captured replacement object; the make_queue view adapter additionally retains original and installed wrapper identities.",
+      "restoration": "I require the actual target attribute is its retained prior object after exit, with an empty lease stack before owner acknowledgment.",
+      "scope": "run_case",
+      "source_file": "check_native_identity_controls.py",
+      "source_sha256": "0ead10052e636b2f0670ebe5ceb87dc4c4bff83c3738efa3222cb5339f378c8e",
+      "target_expression": "m.pump",
+      "target_identity": "I resolve n/w/g/m from the actual current source module and observed state; I reject an equal-looking or foreign module/object."
+    },
+    {
+      "activations_per_case": 1,
+      "attribute": "select",
+      "closure_status": "I derive these names from source; I require exact runtime closure names/strong values and per-method Process bindings at COMPLETE.",
+      "expected_closure_names": [
+        "selector"
+      ],
+      "lease": 12,
+      "nesting": "I enter12outer rows in source with-item order and restore them in exact reverse order; g.EXE enters/exits inside each actual Process.__init__ query and is never concurrently nested.",
+      "original_identity": "I require getattr(actual resolved target, attribute) is the captured pre-enter object; I retain that strong object in this LIFO lease.",
+      "replacement": "lambda timeout: selector(0)",
+      "replacement_ast_sha256": "836bd51b6c2ba530a74e1ed554ad2933247ba0fe547f83c0ac9764e161d30411",
+      "replacement_ast_span": [
+        169,
+        92,
+        169,
+        118
+      ],
+      "replacement_code_source": "I require the original pinned run_case code constant, or its original Process.__init__ constant, and original checker globals; I never authorize by line alone.",
+      "replacement_identity": "I require patcher.new is the exact captured replacement object; the make_queue view adapter additionally retains original and installed wrapper identities.",
+      "restoration": "I require the actual target attribute is its retained prior object after exit, with an empty lease stack before owner acknowledgment.",
+      "scope": "run_case",
+      "source_file": "check_native_identity_controls.py",
+      "source_sha256": "0ead10052e636b2f0670ebe5ceb87dc4c4bff83c3738efa3222cb5339f378c8e",
+      "target_expression": "m.pump.selector",
+      "target_identity": "I resolve n/w/g/m from the actual current source module and observed state; I reject an equal-looking or foreign module/object."
+    },
+    {
+      "activations_per_case": 1,
+      "attribute": "write_pipe",
+      "closure_status": "I derive these names from source; I require exact runtime closure names/strong values and per-method Process bindings at COMPLETE.",
+      "expected_closure_names": [
+        "processes"
+      ],
+      "lease": 13,
+      "nesting": "I enter12outer rows in source with-item order and restore them in exact reverse order; g.EXE enters/exits inside each actual Process.__init__ query and is never concurrently nested.",
+      "original_identity": "I require getattr(actual resolved target, attribute) is the captured pre-enter object; I retain that strong object in this LIFO lease.",
+      "replacement": "write_command",
+      "replacement_ast_sha256": "481bd03d8b03827e68b66e4e83e9a4000783b1aebe31414e17aed5d8c5e6eac2",
+      "replacement_ast_span": [
+        151,
+        12,
+        154,
+        56
+      ],
+      "replacement_code_source": "I require the original pinned run_case code constant, or its original Process.__init__ constant, and original checker globals; I never authorize by line alone.",
+      "replacement_identity": "I require patcher.new is the exact captured replacement object; the make_queue view adapter additionally retains original and installed wrapper identities.",
+      "restoration": "I require the actual target attribute is its retained prior object after exit, with an empty lease stack before owner acknowledgment.",
+      "scope": "run_case",
+      "source_file": "check_native_identity_controls.py",
+      "source_sha256": "0ead10052e636b2f0670ebe5ceb87dc4c4bff83c3738efa3222cb5339f378c8e",
+      "target_expression": "n.io",
+      "target_identity": "I resolve n/w/g/m from the actual current source module and observed state; I reject an equal-looking or foreign module/object."
+    }
+  ],
+  "unlisted_patch_object": "I refuse every unlisted patch.object target executed from the identity checker, including foreign aliases or an old watched lease used against an identity lambda.",
+  "watched_model_distinct": true
+}

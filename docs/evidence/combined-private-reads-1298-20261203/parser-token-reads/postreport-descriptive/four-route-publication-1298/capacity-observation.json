@@ -1,0 +1,12 @@
+{
+  "f_favail": 698442,
+  "free_bytes": 84588572672,
+  "immediate_collection_admission": false,
+  "issue": 1345,
+  "maintenance_performed": false,
+  "metadata_only": true,
+  "mounted": true,
+  "observed_at": "2026-12-06T15:33:45.208283+00:00",
+  "reclaimed": false,
+  "threshold": 1000
+}

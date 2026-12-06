@@ -1,0 +1,105 @@
+"""I author six-route reader bytes from reviewed schema metadata, never import them."""
+from pathlib import Path
+import ast,hashlib,json
+R=Path.cwd();B=R/'docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive';D=B/'four-route-publication-1298';A=B/'clock-adoption-1349'
+def sha(raw):return hashlib.sha256(raw).hexdigest()
+def encode(v):return (json.dumps(v,indent=2,sort_keys=True)+'\n').encode()
+gate=json.loads((D/'design-v3-gate.json').read_bytes());assert gate['actual_design_approved'] and gate['authoring_only'];ad=json.loads((A/'adoption.json').read_bytes());Q=D/'readers';Q.mkdir(exist_ok=False);before={}
+for name,row in ad['readers'].items():
+ raw=(R/row['path']).read_bytes();assert len(raw)==row['bytes'] and sha(raw)==row['sha256'];before[name]=raw;(Q/name).write_bytes(raw)
+assert len(before)==19
+p=Q/'reader_publication.py';text=p.read_text();old="control in ('forced','held-writer')";new="control in ('live','wrong-parent','nonfatal','alarm','forced','held-writer')";assert text.count(old)==1;pub_at=text.index(old);text=text.replace(old,new,1);assert text[:pub_at]+old+text[pub_at+len(new):]==before[p.name].decode();p.write_text(text)
+plan=json.loads((D/'route-schema-plan.json').read_bytes());rows=plan['rows'];routes=('live','wrong-parent','nonfatal','alarm','forced','held-writer');old_doc=before['reader_control_document.py'].decode();tree=ast.parse(old_doc);cls=next(n for n in tree.body if isinstance(n,ast.ClassDef) and n.name=='Result');class_text=ast.get_source_segment(old_doc,cls);class_text=class_text.replace('    obligations:tuple=PENDING','''    envelope_data_keys:tuple=()
+    raw_child_unvalidated_data_keys:tuple=()
+    raw_child_record_only_fields:tuple=()
+    additionally_relation_bound_keys:tuple=()
+    discharged_child_obligations:tuple=()
+    obligations:tuple=()''');assert 'obligations:tuple=PENDING' not in class_text
+prefix='''"""I compose six reported control envelopes; I authenticate no host or full reader."""
+from dataclasses import dataclass,fields
+import hashlib,json,math
+import reader_roots as roots
+import reader_control_capture as capture
+import reader_publication as publication
+import reader_epoch as epoch
+import reader_json as grammar
+import reader_query_lifecycle as raw_lifecycle
+from reader_json import MAX_DOCUMENT,MAX_DEPTH,MAX_TOKENS,MAX_VALUES,MAX_STRING,_Invalid,_need,_encode,_pairs,_integer,_float,_nonnumber,_json,_same
+'''
+kinds={'live':'native_live_fixture_source_result','wrong-parent':'native_identity_fixture_source_result','nonfatal':'native_identity_fixture_source_result','alarm':'native_alarm_fixture_source_result','forced':'native_forced_fixture_source_result','held-writer':'native_held_writer_source_result'}
+constants=dict(SCHEMAS={r:tuple(rows[r]['data_keys']) for r in routes},OUTER_KEYS={r:tuple(rows[r]['outer_keys']) for r in routes},EXTRAS={r:tuple(x for x in rows[r]['outer_keys'] if x in ('attach_or_suspension_established','kill_causation_established','kernel_delivery_bound_established')) for r in routes},KINDS=kinds,BINDINGS={r:rows[r]['contract_binding_sha256'] for r in routes if rows[r]['contract_binding_sha256'] is not None},PROTOCOL_LABELS={r:tuple(rows[r]['protocol_labels_in_order']) for r in routes},FRONTIERS={r:(tuple(rows[r]['raw_child_expected_unvalidated_data_keys']),tuple(rows[r]['raw_child_expected_record_only_fields'])) for r in routes},OBLIGATIONS={r:tuple(rows[r]['document_obligations']) for r in routes},DISCHARGED={r:tuple((name,tuple(values)) for name,values in sorted(rows[r]['reported_relations_discharged_child_obligations'].items())) for r in routes})
+text=prefix+'\n'+''.join(name+'='+repr(value)+'\n' for name,value in constants.items())+'\nclass DocumentRefusal(RuntimeError):pass\n\n@dataclass(frozen=True,slots=True)\n'+class_text+'\n\n'
+helper_start=old_doc.index('def _sha(raw):');helper_end=old_doc.index('def _verify(',helper_start);text+=old_doc[helper_start:helper_end]
+text+='''def _verify(control,ready_raw,run_raw,manifest_raw,inventory_raw,policy_raw,prepared_raw,control_raw,owner_raw,streams,index_rows):
+    _need(type(control) is str and control in SCHEMAS,'control');index=_index(index_rows)
+    _need(type(policy_raw) is bytes and 0<len(policy_raw)<=roots.MAX_BUNDLE_FILE and _sha(policy_raw)==epoch.POLICY_SHA256,'policy_epoch')
+    _need(type(manifest_raw) is bytes and _sha(manifest_raw)==epoch.MANIFEST_SHA256,'manifest_epoch')
+    _need(type(streams) is tuple,'streams_type');previous=''
+    for stream in streams:
+        _need(type(stream) is tuple and len(stream)==2 and type(stream[0]) is str and type(stream[1]) is bytes,'stream_row')
+        _need(previous<stream[0],'stream_order');previous=stream[0]
+    root=roots.verify(ready_raw,run_raw,manifest_raw,inventory_raw,index_rows,epoch.MANIFEST_SHA256)
+    _child(root,roots.Result,('supplied_inventory_relations_match','root_schema_relations_match'),'root')
+    references={ref.role:ref for ref in root.references}
+    def bind(role,path,raw):
+        _need(type(raw) is bytes and 0<len(raw)<=MAX_DOCUMENT,'bound_bytes');wanted=(len(raw),_sha(raw));_need(index.get(path)==wanted,'document_index')
+        if role is not None:
+            ref=references.get(role);_need(type(ref) is roots.Reference and (ref.path,ref.bytes,ref.sha256)==(path,*wanted),'root_reference')
+        return (path,*wanted)
+    bind('document:prepared','documents/prepared.json',prepared_raw)
+    document_ref=bind('document:'+control,'documents/'+control+'.json',control_raw)
+    owner_ref=bind(None,'controls/'+control+'/manifest.json',owner_raw)
+    prepared=_json(prepared_raw);document=_json(control_raw);_keys(document,OUTER_KEYS[control],'control_keys')
+    _need(document['kind']==KINDS[control] and document['remaining_matrix_not_qualified'] is True,'control_kind')
+    for key in ('descriptive_raw_report_valid',*EXTRAS[control],*roots.FALSE):_need(document[key] is False,'control_claim')
+    if control in ('wrong-parent','nonfatal'):_need(document['control']==control,'identity_control')
+    if control in BINDINGS:
+        contract=document['contract'];_keys(contract,('binding_sha256','implementation_approved','native_execution_approved'),'contract_keys')
+        _need(contract['binding_sha256']==BINDINGS[control] and contract['implementation_approved'] is False and contract['native_execution_approved'] is False,'contract_values')
+    _need(_same(document['prepared_context'],prepared),'prepared_context')
+    data=document['data'];_keys(data,SCHEMAS[control],'data_keys');labels=PROTOCOL_LABELS[control];protocols=[];pid=None
+    if control in ('wrong-parent','nonfatal'):
+        _keys(data['fixture_custody'],labels,'identity_custody_labels');_keys(data['references'],labels,'identity_reference_labels')
+    for label in labels:
+        protocol=data['fixture_custody'][label]['protocol'] if control in ('wrong-parent','nonfatal') else data['protocol'] if control=='held-writer' else data['fixture_custody']
+        _need(type(protocol) is dict,'protocol_object');events=protocol.get('rows' if control=='held-writer' else 'events');_need(type(events) is list and bool(events),'protocol_events')
+        first=events[0];_need(type(first) is dict and type(first.get('row')) is dict,'protocol_first');ready=first['row'];candidate=ready.get('controller')
+        _need(type(candidate) is int and 1<=candidate<=2**31-1,'controller_pid')
+        if pid is None:pid=candidate
+        else:_need(candidate==pid,'controller_pid_consistency')
+        if control in ('wrong-parent','nonfatal'):
+            reference=data['references'][label];_need(type(reference) is dict,'identity_reference');_need(_same(reference.get('ready'),ready),'identity_ready')
+        elif control!='held-writer':_need(_same(data['ready'],ready),'fixture_ready')
+        protocols.append((label,_encode(protocol)))
+    protocols=tuple(protocols);storage_raw=_encode(data['owner_manifest_storage']);readback_raw=_encode(data['owner_manifest_readback'])
+    captured=capture.verify(control,owner_raw,storage_raw,streams,protocols,index_rows,pid)
+    _child(captured,capture.Result,('reported_capture_relations_match','reported_exit_relations_match'),'capture')
+    protocol_children=dict(captured.protocols);_need(set(protocol_children)==set(labels),'captured_protocol_labels')
+    for label in labels:
+        child=protocol_children[label];_child(child,capture.protocols.Result,('reported_protocol_bytes_match',),'protocol')
+        _need(child.controller_pid==pid,'captured_protocol_pid')
+    published=publication.verify(control,owner_raw,storage_raw,readback_raw,index_rows,root.reported_effective_uid)
+    _child(published,publication.Result,('reported_publication_relations_match',),'publication')
+    _need(captured.storage_projection_sha256==published.storage_sha256 and captured.source_publication_identity==published.source_identity[:2],'projection_identity')
+    lifecycle=raw_lifecycle.verify(control,ready_raw,run_raw,manifest_raw,inventory_raw,policy_raw,prepared_raw,control_raw,owner_raw,streams,index_rows)
+    true_lifecycle=('reported_query_relations_match','reported_retained_order_relations_match')+(('reported_original_finish_request_bound',) if control in ('live','alarm') else ())
+    _child(lifecycle,raw_lifecycle.Result,true_lifecycle,'lifecycle')
+    _need(lifecycle.root==root and lifecycle.capture==captured and lifecycle.document_reference==document_ref and
+        lifecycle.owner_reference==owner_ref and lifecycle.controller_pid==pid and lifecycle.manifest_sha256==_sha(owner_raw),'lifecycle_consistency')
+    _need((lifecycle.unvalidated_data_keys,lifecycle.record_only_fields)==FRONTIERS[control],'raw_child_frontier')
+    return Result(control,document_ref,_sha(prepared_raw),owner_ref,root.reported_effective_uid,pid,root,captured,published,lifecycle,
+        envelope_data_keys=SCHEMAS[control],raw_child_unvalidated_data_keys=lifecycle.unvalidated_data_keys,
+        raw_child_record_only_fields=lifecycle.record_only_fields,additionally_relation_bound_keys=('owner_manifest_readback',),
+        discharged_child_obligations=DISCHARGED[control],obligations=OBLIGATIONS[control])
+
+'''
+text+=old_doc[old_doc.index('def _refuse():'):];ast.parse(text);(Q/'reader_control_document.py').write_text(text)
+# I compare authored literal tables to the reviewed metadata without executing the module.
+parsed={}
+for n in ast.parse(text).body:
+ if isinstance(n,ast.Assign) and len(n.targets)==1 and isinstance(n.targets[0],ast.Name) and n.targets[0].id in constants:parsed[n.targets[0].id]=ast.literal_eval(n.value)
+assert parsed==constants
+changed=sorted(n for n,raw in before.items() if (Q/n).read_bytes()!=raw);assert changed==['reader_control_document.py','reader_publication.py']
+for p in Q.glob('*.py'):ast.parse(p.read_bytes(),filename=str(p))
+report=dict(metadata_only=True,actual_design_gate_sha256=sha((D/'design-v3-gate.json').read_bytes()),author_sha256=sha(Path(__file__).read_bytes()),reader_files=19,changed=changed,other17files_identical=True,authored_schema_literals_match_reviewed_table=True,publication_single_control_tuple_delta=dict(position_chars=pub_at,before=old,after=new,complete_inverse_checked=True),reader_epoch_still_original_pending_rebuild=True,loader_graph_expected_instances=25,loader_graph_not_executed=True,reader_snapshots={n:dict(bytes=(Q/n).stat().st_size,sha256=sha((Q/n).read_bytes())) for n in sorted(before)},new_target_executed=False,current_external_entry_unchanged=True)
+(D/'reader-authoring-checks.json').write_bytes(encode(report));print(json.dumps(dict(metadata_only=True,reader_files=19,changed=changed,new_target_executed=False,epoch_still_pending=True)))

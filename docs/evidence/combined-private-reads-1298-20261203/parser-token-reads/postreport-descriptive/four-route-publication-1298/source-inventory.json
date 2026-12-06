@@ -1,0 +1,712 @@
+{
+  "all_original_cases": 101,
+  "checkpoint": "8f1e9a15e8a6da2043d88d0a061810cb1e40d15b",
+  "created_at": "2026-12-06T15:31:41.722295+00:00",
+  "files": {
+    "check_native_alarm_control.py": {
+      "bytes": 22039,
+      "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-retention-1349/successor/check_native_alarm_control.py",
+      "sha256": "9e86a318a93fb2446ccd6bf895fb4ef6ecb564272895d88e6dd97f41e2f25b9a",
+      "symbols": [
+        {
+          "end_line": 15,
+          "line": 13,
+          "name": "load"
+        },
+        {
+          "end_line": 26,
+          "line": 24,
+          "name": "record"
+        },
+        {
+          "end_line": 249,
+          "line": 29,
+          "name": "run_case"
+        },
+        {
+          "end_line": 260,
+          "line": 252,
+          "name": "main"
+        }
+      ]
+    },
+    "check_native_identity_controls.py": {
+      "bytes": 22915,
+      "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-retention-1349/successor/check_native_identity_controls.py",
+      "sha256": "0ead10052e636b2f0670ebe5ceb87dc4c4bff83c3738efa3222cb5339f378c8e",
+      "symbols": [
+        {
+          "end_line": 15,
+          "line": 13,
+          "name": "load"
+        },
+        {
+          "end_line": 31,
+          "line": 29,
+          "name": "record"
+        },
+        {
+          "end_line": 238,
+          "line": 34,
+          "name": "run_case"
+        },
+        {
+          "end_line": 263,
+          "line": 241,
+          "name": "main"
+        }
+      ]
+    },
+    "check_native_live_control.py": {
+      "bytes": 12002,
+      "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-retention-1349/successor/check_native_live_control.py",
+      "sha256": "99ef61dd54764d5df54a7f0d56f60590a28c096ee03353c0be1ddca22d0908a7",
+      "symbols": [
+        {
+          "end_line": 15,
+          "line": 13,
+          "name": "load"
+        },
+        {
+          "end_line": 25,
+          "line": 24,
+          "name": "equal"
+        },
+        {
+          "end_line": 31,
+          "line": 30,
+          "name": "record"
+        },
+        {
+          "end_line": 150,
+          "line": 33,
+          "name": "run_case"
+        },
+        {
+          "end_line": 157,
+          "line": 152,
+          "name": "main"
+        }
+      ]
+    },
+    "macho_image.py": {
+      "bytes": 5087,
+      "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-retention-1349/successor/macho_image.py",
+      "sha256": "418d12b839289efe9a23250a13322ccd006d5c493527df00b196ef77732b8e5f",
+      "symbols": [
+        {
+          "end_line": 76,
+          "line": 20,
+          "name": "image_metadata"
+        },
+        {
+          "end_line": 86,
+          "line": 79,
+          "name": "runtime_ranges"
+        }
+      ]
+    },
+    "native_controller.py": {
+      "bytes": 116489,
+      "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-retention-1349/successor/native_controller.py",
+      "sha256": "b2db4d5fa3bde40f00f4aa70408f6122f00f0607ca97f64dde9e59de3f91ad7e",
+      "symbols": [
+        {
+          "end_line": 26,
+          "line": 24,
+          "name": "load"
+        },
+        {
+          "end_line": 54,
+          "line": 54,
+          "name": "sha"
+        },
+        {
+          "end_line": 65,
+          "line": 57,
+          "name": "verified_bytes"
+        },
+        {
+          "end_line": 92,
+          "line": 68,
+          "name": "observer_paths"
+        },
+        {
+          "end_line": 108,
+          "line": 95,
+          "name": "local_path"
+        },
+        {
+          "end_line": 176,
+          "line": 111,
+          "name": "RestoredFiles"
+        },
+        {
+          "end_line": 185,
+          "line": 179,
+          "name": "provider_entries"
+        },
+        {
+          "end_line": 212,
+          "line": 188,
+          "name": "dependency_resolution"
+        },
+        {
+          "end_line": 217,
+          "line": 215,
+          "name": "dep_paths"
+        },
+        {
+          "end_line": 241,
+          "line": 220,
+          "name": "helper_resolution_value"
+        },
+        {
+          "end_line": 258,
+          "line": 244,
+          "name": "publish_helper_resolution"
+        },
+        {
+          "end_line": 270,
+          "line": 261,
+          "name": "snapshot"
+        },
+        {
+          "end_line": 278,
+          "line": 273,
+          "name": "snapshots"
+        },
+        {
+          "end_line": 354,
+          "line": 281,
+          "name": "Toolchain"
+        },
+        {
+          "end_line": 360,
+          "line": 357,
+          "name": "command_environment"
+        },
+        {
+          "end_line": 366,
+          "line": 363,
+          "name": "command_environment_digest"
+        },
+        {
+          "end_line": 370,
+          "line": 369,
+          "name": "command_environment_sha"
+        },
+        {
+          "end_line": 387,
+          "line": 373,
+          "name": "stream_snapshot"
+        },
+        {
+          "end_line": 400,
+          "line": 390,
+          "name": "publication_failure_metadata"
+        },
+        {
+          "end_line": 418,
+          "line": 403,
+          "name": "construction_failure_metadata"
+        },
+        {
+          "end_line": 422,
+          "line": 421,
+          "name": "bounded_command_failure_text"
+        },
+        {
+          "end_line": 445,
+          "line": 425,
+          "name": "command_failure_custody"
+        },
+        {
+          "end_line": 455,
+          "line": 448,
+          "name": "safe_command_failure_custody"
+        },
+        {
+          "end_line": 474,
+          "line": 458,
+          "name": "completed_capture_reference"
+        },
+        {
+          "end_line": 500,
+          "line": 477,
+          "name": "completed_command_entries"
+        },
+        {
+          "end_line": 512,
+          "line": 503,
+          "name": "helper_commands_public"
+        },
+        {
+          "end_line": 570,
+          "line": 515,
+          "name": "owned_command"
+        },
+        {
+          "end_line": 667,
+          "line": 573,
+          "name": "_build_helpers_for"
+        },
+        {
+          "end_line": 672,
+          "line": 670,
+          "name": "build_helpers"
+        },
+        {
+          "end_line": 677,
+          "line": 675,
+          "name": "build_held_writer"
+        },
+        {
+          "end_line": 719,
+          "line": 680,
+          "name": "retain_inputs"
+        },
+        {
+          "end_line": 791,
+          "line": 722,
+          "name": "prepare"
+        },
+        {
+          "end_line": 858,
+          "line": 794,
+          "name": "prepared_unchanged"
+        },
+        {
+          "end_line": 866,
+          "line": 861,
+          "name": "expected_refusal"
+        },
+        {
+          "end_line": 970,
+          "line": 869,
+          "name": "live_fixture_control"
+        },
+        {
+          "end_line": 979,
+          "line": 973,
+          "name": "ControlUnresolved"
+        },
+        {
+          "end_line": 982,
+          "line": 982,
+          "name": "LiveSamplerUnresolved"
+        },
+        {
+          "end_line": 985,
+          "line": 985,
+          "name": "AlarmSamplerUnresolved"
+        },
+        {
+          "end_line": 992,
+          "line": 988,
+          "name": "_control_error_text"
+        },
+        {
+          "end_line": 1004,
+          "line": 995,
+          "name": "_retain_control_error"
+        },
+        {
+          "end_line": 1029,
+          "line": 1007,
+          "name": "_sampler_control_error"
+        },
+        {
+          "end_line": 1044,
+          "line": 1032,
+          "name": "_raise_control_error"
+        },
+        {
+          "end_line": 1051,
+          "line": 1047,
+          "name": "_control_output"
+        },
+        {
+          "end_line": 1056,
+          "line": 1054,
+          "name": "_created_control_output"
+        },
+        {
+          "end_line": 1063,
+          "line": 1059,
+          "name": "_nonfatal_fixture_policy"
+        },
+        {
+          "end_line": 1070,
+          "line": 1066,
+          "name": "_sampler_report_argv"
+        },
+        {
+          "end_line": 1078,
+          "line": 1073,
+          "name": "_identity_packet_facts"
+        },
+        {
+          "end_line": 1102,
+          "line": 1081,
+          "name": "_identity_retained_queries"
+        },
+        {
+          "end_line": 1110,
+          "line": 1105,
+          "name": "default_alarm_policy"
+        },
+        {
+          "end_line": 1219,
+          "line": 1113,
+          "name": "identity_fixture_control"
+        },
+        {
+          "end_line": 1321,
+          "line": 1222,
+          "name": "alarm_fixture_control"
+        },
+        {
+          "end_line": 1325,
+          "line": 1324,
+          "name": "ForcedSamplerUnresolved"
+        },
+        {
+          "end_line": 1441,
+          "line": 1328,
+          "name": "forced_fixture_control"
+        },
+        {
+          "end_line": 1445,
+          "line": 1444,
+          "name": "HeldWriterUnresolved"
+        },
+        {
+          "end_line": 1595,
+          "line": 1448,
+          "name": "held_writer_control"
+        }
+      ]
+    },
+    "observer_file.py": {
+      "bytes": 6931,
+      "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-retention-1349/successor/observer_file.py",
+      "sha256": "9052688264ab1c52d4a2d73d52cbde0f38e8d3ecbf74ede257037aa3aa4ea00e",
+      "symbols": [
+        {
+          "end_line": 14,
+          "line": 9,
+          "name": "close_descriptor"
+        },
+        {
+          "end_line": 17,
+          "line": 17,
+          "name": "FileRefusal"
+        },
+        {
+          "end_line": 21,
+          "line": 20,
+          "name": "require"
+        },
+        {
+          "end_line": 26,
+          "line": 24,
+          "name": "identity"
+        },
+        {
+          "end_line": 41,
+          "line": 29,
+          "name": "open_regular"
+        },
+        {
+          "end_line": 50,
+          "line": 44,
+          "name": "read_descriptor"
+        },
+        {
+          "end_line": 57,
+          "line": 53,
+          "name": "snapshot"
+        },
+        {
+          "end_line": 99,
+          "line": 60,
+          "name": "ReportFile"
+        },
+        {
+          "end_line": 129,
+          "line": 102,
+          "name": "NegativeReportFile"
+        },
+        {
+          "end_line": 156,
+          "line": 132,
+          "name": "ForcedReportFile"
+        }
+      ]
+    },
+    "observer_run.py": {
+      "bytes": 32651,
+      "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-retention-1349/successor/observer_run.py",
+      "sha256": "3b6ef305a3d023203a3700a65749e7dde1b44cf9fb4e4c7d013d1628519a86ca",
+      "symbols": [
+        {
+          "end_line": 26,
+          "line": 26,
+          "name": "RunRefusal"
+        },
+        {
+          "end_line": 30,
+          "line": 29,
+          "name": "require"
+        },
+        {
+          "end_line": 33,
+          "line": 33,
+          "name": "_environment"
+        },
+        {
+          "end_line": 36,
+          "line": 36,
+          "name": "_nonfinite"
+        },
+        {
+          "end_line": 39,
+          "line": 39,
+          "name": "_sha"
+        },
+        {
+          "end_line": 68,
+          "line": 42,
+          "name": "_raw_shape"
+        },
+        {
+          "end_line": 103,
+          "line": 71,
+          "name": "_equivalent_json"
+        },
+        {
+          "end_line": 108,
+          "line": 106,
+          "name": "_source_uid_value"
+        },
+        {
+          "end_line": 481,
+          "line": 111,
+          "name": "FixedRun"
+        }
+      ]
+    },
+    "product_controller.py": {
+      "bytes": 24866,
+      "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-retention-1349/successor/product_controller.py",
+      "sha256": "854d882e9908f4699e423070f373c10cefa88c87b50a5221598365bd43cb4375",
+      "symbols": [
+        {
+          "end_line": 21,
+          "line": 18,
+          "name": "load"
+        },
+        {
+          "end_line": 46,
+          "line": 43,
+          "name": "ProductCaptureRefusal"
+        },
+        {
+          "end_line": 86,
+          "line": 49,
+          "name": "Phases"
+        },
+        {
+          "end_line": 95,
+          "line": 89,
+          "name": "image_before"
+        },
+        {
+          "end_line": 106,
+          "line": 98,
+          "name": "image_after"
+        },
+        {
+          "end_line": 112,
+          "line": 109,
+          "name": "healthy_product"
+        },
+        {
+          "end_line": 121,
+          "line": 115,
+          "name": "wait_for_report"
+        },
+        {
+          "end_line": 132,
+          "line": 124,
+          "name": "collect"
+        },
+        {
+          "end_line": 235,
+          "line": 135,
+          "name": "finish_owned"
+        },
+        {
+          "end_line": 242,
+          "line": 238,
+          "name": "tool_snapshot"
+        },
+        {
+          "end_line": 256,
+          "line": 245,
+          "name": "start_sample"
+        },
+        {
+          "end_line": 275,
+          "line": 259,
+          "name": "collect_sample"
+        },
+        {
+          "end_line": 424,
+          "line": 278,
+          "name": "capture_product"
+        }
+      ]
+    },
+    "publication.py": {
+      "bytes": 11146,
+      "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-retention-1349/successor/publication.py",
+      "sha256": "fb3927ed90f398ed53febdd57f7bfe9c9b7bcb945863155b4c41278a2c3c2eb4",
+      "symbols": [
+        {
+          "end_line": 16,
+          "line": 13,
+          "name": "_diagnostic"
+        },
+        {
+          "end_line": 28,
+          "line": 19,
+          "name": "_attach_secondary"
+        },
+        {
+          "end_line": 69,
+          "line": 31,
+          "name": "publish"
+        },
+        {
+          "end_line": 119,
+          "line": 73,
+          "name": "readback"
+        },
+        {
+          "end_line": 169,
+          "line": 122,
+          "name": "_readback_strict"
+        },
+        {
+          "end_line": 186,
+          "line": 172,
+          "name": "retained_readback"
+        }
+      ]
+    },
+    "reader_control_document.py": {
+      "bytes": 8613,
+      "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-retention-1349/readers/reader_control_document.py",
+      "sha256": "3bf9085e4ec32a8bd2fbc2e02179cb4d99818c791a5d2737f1b8a954e15a7d55"
+    },
+    "reader_publication.py": {
+      "bytes": 6816,
+      "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-retention-1349/readers/reader_publication.py",
+      "sha256": "59f1ae1d9ee420639237b073c3135f55657365dd6847041c243ec119674b40b1"
+    },
+    "reader_query_lifecycle.py": {
+      "bytes": 37932,
+      "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-retention-1349/readers/reader_query_lifecycle.py",
+      "sha256": "a61d0f8a18a3e7ef6d44f550724a73ef33990596f50fccb42cbb0f1bff4309f3"
+    },
+    "sample_report.py": {
+      "bytes": 17193,
+      "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-retention-1349/successor/sample_report.py",
+      "sha256": "d60b1107ea522f7b2c9d24bd2dc3312d7be86c360022017a5289087dd526f069",
+      "symbols": [
+        {
+          "end_line": 16,
+          "line": 12,
+          "name": "_load"
+        },
+        {
+          "end_line": 39,
+          "line": 33,
+          "name": "_number"
+        },
+        {
+          "end_line": 50,
+          "line": 42,
+          "name": "verified_bytes"
+        },
+        {
+          "end_line": 61,
+          "line": 53,
+          "name": "_contract"
+        },
+        {
+          "end_line": 98,
+          "line": 64,
+          "name": "_inputs"
+        },
+        {
+          "end_line": 108,
+          "line": 101,
+          "name": "_path_kind"
+        },
+        {
+          "end_line": 114,
+          "line": 111,
+          "name": "_one"
+        },
+        {
+          "end_line": 136,
+          "line": 117,
+          "name": "_header"
+        },
+        {
+          "end_line": 167,
+          "line": 139,
+          "name": "_images"
+        },
+        {
+          "end_line": 188,
+          "line": 170,
+          "name": "_pc_lists"
+        },
+        {
+          "end_line": 242,
+          "line": 191,
+          "name": "_tree"
+        },
+        {
+          "end_line": 287,
+          "line": 245,
+          "name": "_read"
+        },
+        {
+          "end_line": 294,
+          "line": 290,
+          "name": "read_product_report"
+        },
+        {
+          "end_line": 301,
+          "line": 297,
+          "name": "read_fixture_report"
+        }
+      ]
+    }
+  },
+  "identity_nonfatal_cases": 19,
+  "identity_original_cases": 74,
+  "identity_wrong_parent_cases": 55,
+  "metadata_only": true,
+  "new_target_executed": false,
+  "selected_code": 31,
+  "selected_instances": 25,
+  "selected_producer": 96,
+  "selected_readers": 19,
+  "source_changes_authored": false
+}

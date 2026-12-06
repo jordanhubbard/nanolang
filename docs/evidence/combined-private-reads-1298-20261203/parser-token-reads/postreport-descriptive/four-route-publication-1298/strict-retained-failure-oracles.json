@@ -1,0 +1,219 @@
+{
+  "metadata_only": true,
+  "new_target_executed": false,
+  "restore_is_not_owner_custody": "I restore only a transient property copy. Actual owner/resource custody is established separately by observed cached state and real verifier, not by sentinel cleanup.",
+  "rows": {
+    "alarm": {
+      "absent_error_attributes": [
+        "secondary_control_errors",
+        "dropped_secondary_control_errors",
+        "pending_control_signal",
+        "replaced_primary"
+      ],
+      "case_returned": false,
+      "document_publish_guard_reaches": 0,
+      "every_owned_process": "actual terminal_ns exact int, process.returncode exact int, original cached resource closures retained and real verifier success",
+      "expected_args": [
+        "I refuse my retained publication evidence."
+      ],
+      "expected_distinct_used_queues": 1,
+      "expected_type": "exact builtins.RuntimeError",
+      "model_exit": "I expect original post-yield body skipped on propagated primary; I do not run it manually. Real source already closed the owner; original ExitStack restores patches. I require observed m.finalized True and real closed/reaped/queue state before real acknowledgment.",
+      "native_control_cleanup_keys": [
+        "manifest_path",
+        "forensic_path",
+        "cleanup_deadlines_ns",
+        "owner_remains_unclosed"
+      ],
+      "native_control_cleanup_values": {
+        "cleanup_deadlines_ns": {},
+        "forensic_path": "str(actual observed producer output / 'forensic.json')",
+        "manifest_path": "str(actual observed producer output / 'manifest.json')",
+        "owner_remains_unclosed": false
+      },
+      "native_control_manifest": "exact value equality to immutable snapshot of the actual observed pump.final_manifest; not object identity because property deep-copies",
+      "owner_closed": true,
+      "pending_signal": null,
+      "post_finalize_report_guard_reaches": 0,
+      "prepared_gate_count": 1,
+      "producer_returned": false,
+      "raw_close_count_per_used_queue": 1,
+      "real_public_passes": 1,
+      "real_retained_calls": 1,
+      "required_order": [
+        "actual public pass",
+        "freeze fresh retained input",
+        "insert transient sentinel",
+        "real retained exact-key refusal",
+        "remove only sentinel and compare restored transient input",
+        "original control error attachments/finally",
+        "original case patch restoration",
+        "per-route custody and reachability oracle",
+        "real owner acknowledgment",
+        "one-shot expected-error acceptance plus clean worker latch"
+      ],
+      "retained_call_result": "raises exact real error after sentinel insertion",
+      "retained_query_guard_reaches": 0,
+      "unclosed_or_interrupted_subclasses": false
+    },
+    "live": {
+      "absent_error_attributes": [
+        "secondary_control_errors",
+        "dropped_secondary_control_errors",
+        "pending_control_signal",
+        "replaced_primary"
+      ],
+      "case_returned": false,
+      "document_publish_guard_reaches": 0,
+      "every_owned_process": "actual terminal_ns exact int, process.returncode exact int, original cached resource closures retained and real verifier success",
+      "expected_args": [
+        "I refuse my retained publication evidence."
+      ],
+      "expected_distinct_used_queues": 1,
+      "expected_type": "exact builtins.RuntimeError",
+      "model_exit": "I expect original post-yield body skipped on propagated primary; I do not run it manually. Real source already closed the owner; original ExitStack restores patches. I require observed m.finalized True and real closed/reaped/queue state before real acknowledgment.",
+      "native_control_cleanup_keys": [
+        "manifest_path",
+        "forensic_path",
+        "cleanup_deadlines_ns",
+        "owner_remains_unclosed"
+      ],
+      "native_control_cleanup_values": {
+        "cleanup_deadlines_ns": {},
+        "forensic_path": "str(actual observed producer output / 'forensic.json')",
+        "manifest_path": "str(actual observed producer output / 'manifest.json')",
+        "owner_remains_unclosed": false
+      },
+      "native_control_manifest": "exact value equality to immutable snapshot of the actual observed pump.final_manifest; not object identity because property deep-copies",
+      "owner_closed": true,
+      "pending_signal": null,
+      "post_finalize_report_guard_reaches": 0,
+      "prepared_gate_count": 1,
+      "producer_returned": false,
+      "raw_close_count_per_used_queue": 1,
+      "real_public_passes": 1,
+      "real_retained_calls": 1,
+      "required_order": [
+        "actual public pass",
+        "freeze fresh retained input",
+        "insert transient sentinel",
+        "real retained exact-key refusal",
+        "remove only sentinel and compare restored transient input",
+        "original control error attachments/finally",
+        "original case patch restoration",
+        "per-route custody and reachability oracle",
+        "real owner acknowledgment",
+        "one-shot expected-error acceptance plus clean worker latch"
+      ],
+      "retained_call_result": "raises exact real error after sentinel insertion",
+      "retained_query_guard_reaches": 0,
+      "unclosed_or_interrupted_subclasses": false
+    },
+    "nonfatal": {
+      "absent_error_attributes": [
+        "secondary_control_errors",
+        "dropped_secondary_control_errors",
+        "pending_control_signal",
+        "replaced_primary"
+      ],
+      "case_returned": false,
+      "document_publish_guard_reaches": 0,
+      "every_owned_process": "actual terminal_ns exact int, process.returncode exact int, original cached resource closures retained and real verifier success",
+      "expected_args": [
+        "I refuse my retained publication evidence."
+      ],
+      "expected_distinct_used_queues": 1,
+      "expected_type": "exact builtins.RuntimeError",
+      "model_exit": "I expect original post-yield body skipped on propagated primary; I do not run it manually. Real source already closed the owner; original ExitStack restores patches. I require observed m.finalized True and real closed/reaped/queue state before real acknowledgment.",
+      "native_control_cleanup_keys": [
+        "manifest_path",
+        "forensic_path",
+        "cleanup_deadlines_ns",
+        "owner_remains_unclosed"
+      ],
+      "native_control_cleanup_values": {
+        "cleanup_deadlines_ns": {},
+        "forensic_path": "str(actual observed producer output / 'forensic.json')",
+        "manifest_path": "str(actual observed producer output / 'manifest.json')",
+        "owner_remains_unclosed": false
+      },
+      "native_control_manifest": "exact value equality to immutable snapshot of the actual observed pump.final_manifest; not object identity because property deep-copies",
+      "owner_closed": true,
+      "pending_signal": null,
+      "post_finalize_report_guard_reaches": 0,
+      "prepared_gate_count": 1,
+      "producer_returned": false,
+      "raw_close_count_per_used_queue": 1,
+      "real_public_passes": 1,
+      "real_retained_calls": 1,
+      "required_order": [
+        "actual public pass",
+        "freeze fresh retained input",
+        "insert transient sentinel",
+        "real retained exact-key refusal",
+        "remove only sentinel and compare restored transient input",
+        "original control error attachments/finally",
+        "original case patch restoration",
+        "per-route custody and reachability oracle",
+        "real owner acknowledgment",
+        "one-shot expected-error acceptance plus clean worker latch"
+      ],
+      "retained_call_result": "raises exact real error after sentinel insertion",
+      "retained_query_guard_reaches": 0,
+      "unclosed_or_interrupted_subclasses": false
+    },
+    "wrong-parent": {
+      "absent_error_attributes": [
+        "secondary_control_errors",
+        "dropped_secondary_control_errors",
+        "pending_control_signal",
+        "replaced_primary"
+      ],
+      "case_returned": false,
+      "document_publish_guard_reaches": 0,
+      "every_owned_process": "actual terminal_ns exact int, process.returncode exact int, original cached resource closures retained and real verifier success",
+      "expected_args": [
+        "I refuse my retained publication evidence."
+      ],
+      "expected_distinct_used_queues": 2,
+      "expected_type": "exact builtins.RuntimeError",
+      "model_exit": "I expect original post-yield body skipped on propagated primary; I do not run it manually. Real source already closed the owner; original ExitStack restores patches. I require observed m.finalized True and real closed/reaped/queue state before real acknowledgment.",
+      "native_control_cleanup_keys": [
+        "manifest_path",
+        "forensic_path",
+        "cleanup_deadlines_ns",
+        "owner_remains_unclosed"
+      ],
+      "native_control_cleanup_values": {
+        "cleanup_deadlines_ns": {},
+        "forensic_path": "str(actual observed producer output / 'forensic.json')",
+        "manifest_path": "str(actual observed producer output / 'manifest.json')",
+        "owner_remains_unclosed": false
+      },
+      "native_control_manifest": "exact value equality to immutable snapshot of the actual observed pump.final_manifest; not object identity because property deep-copies",
+      "owner_closed": true,
+      "pending_signal": null,
+      "post_finalize_report_guard_reaches": 0,
+      "prepared_gate_count": 1,
+      "producer_returned": false,
+      "raw_close_count_per_used_queue": 1,
+      "real_public_passes": 1,
+      "real_retained_calls": 1,
+      "required_order": [
+        "actual public pass",
+        "freeze fresh retained input",
+        "insert transient sentinel",
+        "real retained exact-key refusal",
+        "remove only sentinel and compare restored transient input",
+        "original control error attachments/finally",
+        "original case patch restoration",
+        "per-route custody and reachability oracle",
+        "real owner acknowledgment",
+        "one-shot expected-error acceptance plus clean worker latch"
+      ],
+      "retained_call_result": "raises exact real error after sentinel insertion",
+      "retained_query_guard_reaches": 0,
+      "unclosed_or_interrupted_subclasses": false
+    }
+  }
+}

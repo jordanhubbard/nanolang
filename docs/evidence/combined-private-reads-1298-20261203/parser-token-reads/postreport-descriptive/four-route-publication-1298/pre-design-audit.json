@@ -1,0 +1,19 @@
+{
+  "all_original_source_cases": 101,
+  "all_previous_outputs_unchanged": true,
+  "created_at": "2026-12-06T15:36:29.562536+00:00",
+  "identity_case_table_prediction_only": true,
+  "metadata_only": true,
+  "new_runtime_authored": false,
+  "new_target_executed": false,
+  "plan_sha256": "b6e434de936bc6d17460d7112881fc15f4340a13146adab50277be4bd477789a",
+  "planned_real_boundary_calls": 113,
+  "planned_source_cases": 109,
+  "planned_used_queues": 163,
+  "previous_changed": [
+    "docs/ROADMAP.md"
+  ],
+  "previous_sealed_inputs": 2983,
+  "selected_entry_backup_sha256": "49ab72d89e403da33fd551a24214486e6d8b31d572a6dd6ac368a36dd1c4db4e",
+  "source_checkpoint": "8f1e9a15e8a6da2043d88d0a061810cb1e40d15b"
+}

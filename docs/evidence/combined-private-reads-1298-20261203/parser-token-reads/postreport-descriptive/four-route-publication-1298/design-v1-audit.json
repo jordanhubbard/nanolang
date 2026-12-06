@@ -1,0 +1,13 @@
+{
+  "actual_verdict": "reject",
+  "all_first_review_inputs_unchanged_before_ledger": true,
+  "inputs": 3003,
+  "invocation_sha256": "6ccfb6bce8bd16aadfb508d9a05d8b2d9c93b82c1ee5a95953c9150118e01684",
+  "metadata_only": true,
+  "original_identity_table_preserved": true,
+  "original_plan_preserved": true,
+  "review_sha256": "1063bede3c3673d1fd59b6372ae84cc38f95a8e43f4cfbeab3396515f51d7c1d",
+  "roadmap_snapshot_sha256": "5683986c1e060adddf05d3f32e23a89e75e7da8d14efa61f19b16c128b4af270",
+  "seconds": 259.85911019099876,
+  "successor_runtime_authored": false
+}

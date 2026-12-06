@@ -1,0 +1,76 @@
+{
+  "current_entry_activated": false,
+  "metadata_only": true,
+  "new_epoch_built": false,
+  "new_target_executed": false,
+  "reader_copied": false,
+  "relations": [
+    {
+      "function": "live_fixture_control",
+      "property_accesses_are_distinct_deepcopies": true,
+      "public_call_expression_preserved": true,
+      "public_line": 942,
+      "retained_argument_expression_same": true,
+      "retained_line": 943,
+      "runtime_identity_checked": false,
+      "source_body_executed": false,
+      "storage_and_receipt_expressions": [
+        [
+          "owner_manifest_storage",
+          "publication_storage",
+          946
+        ],
+        [
+          "owner_manifest_readback",
+          "publication_receipt",
+          947
+        ]
+      ]
+    },
+    {
+      "function": "identity_fixture_control",
+      "property_accesses_are_distinct_deepcopies": true,
+      "public_call_expression_preserved": true,
+      "public_line": 1199,
+      "retained_argument_expression_same": true,
+      "retained_line": 1200,
+      "runtime_identity_checked": false,
+      "source_body_executed": false,
+      "storage_and_receipt_expressions": [
+        [
+          "owner_manifest_storage",
+          "publication_storage",
+          1212
+        ],
+        [
+          "owner_manifest_readback",
+          "publication_receipt",
+          1212
+        ]
+      ]
+    },
+    {
+      "function": "alarm_fixture_control",
+      "property_accesses_are_distinct_deepcopies": true,
+      "public_call_expression_preserved": true,
+      "public_line": 1303,
+      "retained_argument_expression_same": true,
+      "retained_line": 1304,
+      "runtime_identity_checked": false,
+      "source_body_executed": false,
+      "storage_and_receipt_expressions": [
+        [
+          "owner_manifest_storage",
+          "publication_storage",
+          1309
+        ],
+        [
+          "owner_manifest_readback",
+          "publication_receipt",
+          1309
+        ]
+      ]
+    }
+  ],
+  "uid_gate_only_change": "FixedRun._control_result: if label in LABELS replaces the forced/held tuple condition; all existing UID/type/false/prepared/schema assertions remain byte-identical."
+}

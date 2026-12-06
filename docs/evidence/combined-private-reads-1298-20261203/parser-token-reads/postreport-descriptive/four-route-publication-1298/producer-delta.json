@@ -1,0 +1,75 @@
+{
+  "changed": [
+    "native_controller.py",
+    "observer_run.py"
+  ],
+  "complete_text_inverses_checked": true,
+  "metadata_only": true,
+  "original_epoch": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-retention-1349",
+  "other94files_identical": true,
+  "steps": [
+    {
+      "after": "publication.readback(manifest,output/'manifest.json',pump.final_manifest_storage)\n            publication_storage,publication_receipt=publication.retained_readback(manifest,output/'manifest.json',pump.final_manifest_storage)",
+      "after_sha256": "cf06d2a6bafafb644df9fe8bf5a5f64a3b8953c003e45a642e1439d6f5e79a2c",
+      "before": "publication.readback(manifest,output/'manifest.json',pump.final_manifest_storage)",
+      "before_sha256": "b2db4d5fa3bde40f00f4aa70408f6122f00f0607ca97f64dde9e59de3f91ad7e",
+      "file": "native_controller.py",
+      "function": "live_fixture_control",
+      "position_chars": 68568
+    },
+    {
+      "after": "data['owner_manifest_storage']=publication_storage\n            data['owner_manifest_readback']=publication_receipt",
+      "after_sha256": "9439287f23cd3d340bb1810db9c1b8c22c31be0b0ac2509f09addc60614a275e",
+      "before": "data['owner_manifest_storage']=pump.final_manifest_storage",
+      "before_sha256": "cf06d2a6bafafb644df9fe8bf5a5f64a3b8953c003e45a642e1439d6f5e79a2c",
+      "file": "native_controller.py",
+      "function": "live_fixture_control",
+      "position_chars": 68919
+    },
+    {
+      "after": "publication.readback(manifest,output/'manifest.json',pump.final_manifest_storage)\n            publication_storage,publication_receipt=publication.retained_readback(manifest,output/'manifest.json',pump.final_manifest_storage)",
+      "after_sha256": "646c4632b0ea7315f2a194ef7fa029a8598e63fadbb7ce6774f0525e65c25bbf",
+      "before": "publication.readback(manifest,output/'manifest.json',pump.final_manifest_storage)",
+      "before_sha256": "9439287f23cd3d340bb1810db9c1b8c22c31be0b0ac2509f09addc60614a275e",
+      "file": "native_controller.py",
+      "function": "identity_fixture_control",
+      "position_chars": 85872
+    },
+    {
+      "after": "owner_manifest_storage=publication_storage,owner_manifest_readback=publication_receipt",
+      "after_sha256": "e39cbb3fc5647fc23c05284979e0d142e87f93a38b0bb6fac6ffe7695689f9e3",
+      "before": "owner_manifest_storage=pump.final_manifest_storage",
+      "before_sha256": "646c4632b0ea7315f2a194ef7fa029a8598e63fadbb7ce6774f0525e65c25bbf",
+      "file": "native_controller.py",
+      "function": "identity_fixture_control",
+      "position_chars": 87057
+    },
+    {
+      "after": "publication.readback(manifest,output/'manifest.json',pump.final_manifest_storage)\n            publication_storage,publication_receipt=publication.retained_readback(manifest,output/'manifest.json',pump.final_manifest_storage)",
+      "after_sha256": "1fb9daae1bc674b292c77454c98c0adc0e380e53c587a247ad4af7c68767ca61",
+      "before": "publication.readback(manifest,output/'manifest.json',pump.final_manifest_storage)",
+      "before_sha256": "e39cbb3fc5647fc23c05284979e0d142e87f93a38b0bb6fac6ffe7695689f9e3",
+      "file": "native_controller.py",
+      "function": "alarm_fixture_control",
+      "position_chars": 94257
+    },
+    {
+      "after": "owner_manifest_storage=publication_storage,owner_manifest_readback=publication_receipt",
+      "after_sha256": "c3c2fdff967608d8291d31e18e3d6f114554bda572e66b7b7830bd1523664e96",
+      "before": "owner_manifest_storage=pump.final_manifest_storage",
+      "before_sha256": "1fb9daae1bc674b292c77454c98c0adc0e380e53c587a247ad4af7c68767ca61",
+      "file": "native_controller.py",
+      "function": "alarm_fixture_control",
+      "position_chars": 94908
+    },
+    {
+      "after": "if label in LABELS:",
+      "after_sha256": "2d8915adeccb0b180c881e6ba7705f064c08bf6c0f1f136af25e536da779ba24",
+      "before": "if label in ('forced','held-writer'):",
+      "before_sha256": "3b6ef305a3d023203a3700a65749e7dde1b44cf9fb4e4c7d013d1628519a86ca",
+      "file": "observer_run.py",
+      "function": "_control_result",
+      "position_chars": 25225
+    }
+  ]
+}

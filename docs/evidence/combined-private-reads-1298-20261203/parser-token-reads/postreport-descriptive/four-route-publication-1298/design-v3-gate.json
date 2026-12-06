@@ -1,0 +1,50 @@
+{
+  "actual_complete_still_required": true,
+  "actual_design_approved": true,
+  "all_current_inputs_unchanged_before_authoring": true,
+  "authoring_f_favail": 654656,
+  "authoring_only": true,
+  "created_at": "2026-12-06T16:03:06.619038+00:00",
+  "findings": [
+    {
+      "file": "four-route-publication-1298/harness-lease-plan-v3.json (rows for n.live_fixture_control, n.identity_fixture_control and n.alarm_fixture_control, 'activation' strings) vs plan-v3.md lines 94 and 100-102",
+      "problem": "The three fixture_control leases say they activate for 'one omitted-receipt case, plus its separately scoped strict-retained-failure case', while plan-v3 says each None-return substitution is 'one case only'. Read literally, the strict cases would run the source-patched function instead of the unchanged production function, so the claim 'real production error path' would be about modified code. The substitution only changes the return expression after the raise point, so behaviour is probably identical, but the table is ambiguous.",
+      "requested_change": "State in the authored design and tables that the four strict-retained cases run with getattr(n, name) being the original unmodified function object. Assert this at case start and refuse if any receipt-substitution lease is active or consumed. State that each substitution is armed only in its own omitted-receipt case. Fix the 'activation' strings accordingly.",
+      "severity": "low"
+    },
+    {
+      "file": "four-route-publication-1298/strict-retained-failure-oracles.json; check_native_identity_controls.py:174-175,209",
+      "problem": "Because the exception propagates out of `with w.model`, the original TemporaryDirectory removes the model root and the capture directory before the harness inspects anything. Every post-propagation check must use only frozen or cached state: the captured m/pump/queues/prepared list, the recorder's observed manifest path (parent/'forensic.json' for the forensic path), and the in-flight manifest snapshot. Nothing may re-read manifest.json or capture files. The oracle JSON does not say this. Separately, identity run_case executes two real `record()` calls (owner closes, processes reaped) that append to the module-level `results` list before it raises, and live and alarm do not. The oracle also lists absent attributes but not the exact attribute set of the error.",
+      "requested_change": "Add to the oracle that all checks run from frozen/cached state and that no file under the removed model root is opened. Require the extra identity records to go to the separate extra-append accounting, not the original `results` arrays. Pin vars(error) to exactly {native_control_cleanup, native_control_manifest}, with no publication_readback_close_error, sampler_* or secondary attributes.",
+      "severity": "low"
+    },
+    {
+      "file": "four-route-publication-1298/identity-lease-plan-v3.json 'direct_assignments'",
+      "problem": "The direct w.p and i.cap rows exist only in the identity lease plan. check_native_live_control.run_case also assigns both (lines 34 and 150). check_native_alarm_control.run_case assigns only w.p (lines 30 and 249) and has no i.cap, so an identity-shaped two-row table cannot be applied to alarm without refusing or inventing a target.",
+      "requested_change": "Add per-checker direct-assignment rows: live w.p and i.cap, identity w.p and i.cap, alarm w.p only. Each row pins the prior object and the finally restoration, and the pinned run_case AST covers it. An i.cap row for alarm must be refused.",
+      "severity": "low"
+    },
+    {
+      "file": "plan-v3.md line 119 (excluded field 'source_host_stat_identity'); revision-v3.md",
+      "problem": "The named exclusion is broader than the worker-local fact. dev, ino, mtime and ctime are local to a worker. mode, nlink, uid, gid and size are the stable, security-relevant source-host fields. mode/uid/nlink drift between modes would be hidden if the whole stat identity were excluded. Also, the API data-only arrays must be exactly equal across modes. They stay possible only if any file-derived value in them (dev/ino/UID) is a fixed synthetic constant, not read from a real worker file.",
+      "requested_change": "Narrow the exclusion to named stat fields (device, inode, mtime_ns, ctime_ns), and still verify and compare the relation verdicts for mode 0o100600, nlink 1, uid==effective_uid and size==bytes per worker and across modes. State that API fixtures for the six-document composition use fixed constants and never real stat/PID/path values; any real-file-derived value belongs to the worker-local rule. Keep refusing unknown projection fields.",
+      "severity": "low"
+    },
+    {
+      "file": "plan-v3.md lines 98-100; source-case-plan-v3.json ordinals 110-113",
+      "problem": "Where the cleanup paths come from is not pinned. The producer output directory is internal to run_case (root/'live-control', root/'control' and so on) and is not otherwise visible to the harness.",
+      "requested_change": "Pin the derivation. manifest_path equals str(the recorder-observed `path` argument of the single real retained call). forensic_path equals str(Path(that path).parent/'forensic.json'). Both are compared with exact str equality to error.native_control_cleanup. The same recorder-observed path must also equal the public recorder's observed path for that case.",
+      "severity": "low"
+    }
+  ],
+  "inputs": 3034,
+  "invocation_sha256": "c60c02ec4ab5bb37ed73962b37912225340b106b1d5b82ac800d7f73d0149a3c",
+  "metadata_only": true,
+  "qualification_reservation": false,
+  "review_sha256": "0ad42cbbd7e852a1e10403f244a94bdf8363ae3078ee33dc29bd52377f21578a",
+  "roadmap_snapshot_sha256": "9e9d9a110c14e7d90d4bf02206b68f7154213abf012f42691f6369074907bb2d",
+  "seconds": 251.46266046600067,
+  "source_entry_backup_sha256": "49ab72d89e403da33fd551a24214486e6d8b31d572a6dd6ac368a36dd1c4db4e",
+  "source_entry_current_sha256": "49ab72d89e403da33fd551a24214486e6d8b31d572a6dd6ac368a36dd1c4db4e",
+  "volume_mounted": true
+}

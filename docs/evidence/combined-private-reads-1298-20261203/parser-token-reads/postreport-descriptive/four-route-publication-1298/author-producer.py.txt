@@ -1,0 +1,46 @@
+"""I author successor bytes and AST/hash metadata; I execute no candidate API."""
+from pathlib import Path
+import ast,hashlib,json,os
+R=Path.cwd();B=R/'docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive';D=B/'four-route-publication-1298';C=B/'clock-retention-1349';A=B/'clock-adoption-1349'
+def sha(raw):return hashlib.sha256(raw).hexdigest()
+def encode(v):return (json.dumps(v,indent=2,sort_keys=True)+'\n').encode()
+def write(n,v):(D/n).write_bytes(encode(v))
+gate=json.loads((D/'design-v3-gate.json').read_bytes());assert gate['actual_design_approved'] and gate['authoring_only'] and gate['actual_complete_still_required'];i=json.loads((B/'fourpub1352-design-v3-invocation.json').read_bytes());assert sha((B/'fourpub1352-design-v3-invocation.json').read_bytes())==gate['invocation_sha256'];assert all(sha((R/p).read_bytes())==h for p,h in i['source_before_sha256'].items())
+volume=Path('/home/jkh/.local/share/fleet-migration/puck-volume');assert os.path.ismount(volume) and os.statvfs(volume).f_favail>1000
+adoption=json.loads((A/'adoption.json').read_bytes());assert len(adoption['producer'])==96;P=D/'successor';P.mkdir(exist_ok=False);before={}
+for name,row in adoption['producer'].items():
+ raw=(R/row['path']).read_bytes();assert len(raw)==row['bytes'] and sha(raw)==row['sha256'];before[name]=raw;(P/name).write_bytes(raw)
+steps=[]
+def change(text,file,function,old,new):
+ tree=ast.parse(text);nodes=[n for n in ast.walk(tree) if isinstance(n,ast.FunctionDef) and n.name==function];assert len(nodes)==1;node=nodes[0];body=ast.get_source_segment(text,node);assert body.count(old)==1,(file,function,old);start=sum(len(l) for l in text.splitlines(keepends=True)[:node.lineno-1])+node.col_offset;position=start+body.index(old);assert text[position:position+len(old)]==old;after=text[:position]+new+text[position+len(old):];assert after[:position]+old+after[position+len(new):]==text;steps.append(dict(file=file,function=function,position_chars=position,before=old,after=new,before_sha256=sha(text.encode()),after_sha256=sha(after.encode())));ast.parse(after);return after
+text=before['native_controller.py'].decode();public="publication.readback(manifest,output/'manifest.json',pump.final_manifest_storage)"
+for function in ('live_fixture_control','identity_fixture_control','alarm_fixture_control'):
+ text=change(text,'native_controller.py',function,public,public+"\n            publication_storage,publication_receipt=publication.retained_readback(manifest,output/'manifest.json',pump.final_manifest_storage)")
+ if function=='live_fixture_control':
+  text=change(text,'native_controller.py',function,"data['owner_manifest_storage']=pump.final_manifest_storage","data['owner_manifest_storage']=publication_storage\n            data['owner_manifest_readback']=publication_receipt")
+ else:text=change(text,'native_controller.py',function,'owner_manifest_storage=pump.final_manifest_storage','owner_manifest_storage=publication_storage,owner_manifest_readback=publication_receipt')
+(P/'native_controller.py').write_text(text)
+text=before['observer_run.py'].decode();text=change(text,'observer_run.py','_control_result',"if label in ('forced','held-writer'):",'if label in LABELS:');(P/'observer_run.py').write_text(text)
+# I invert every recorded edit and compare complete original bytes, not a projection.
+for file in ('native_controller.py','observer_run.py'):
+ text=(P/file).read_text()
+ for row in reversed([s for s in steps if s['file']==file]):
+  assert sha(text.encode())==row['after_sha256'];at=row['position_chars'];assert text[at:at+len(row['after'])]==row['after'];text=text[:at]+row['before']+text[at+len(row['after']):];assert sha(text.encode())==row['before_sha256']
+ assert text.encode()==before[file]
+relations=[];tree=ast.parse((P/'native_controller.py').read_bytes())
+for function in ('live_fixture_control','identity_fixture_control','alarm_fixture_control'):
+ f=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name==function);pub=[n for n in ast.walk(f) if isinstance(n,ast.Call) and ast.unparse(n.func)=='publication.readback'];retained=[n for n in ast.walk(f) if isinstance(n,ast.Call) and ast.unparse(n.func)=='publication.retained_readback'];assert len(pub)==len(retained)==1;assert pub[0].lineno+1==retained[0].lineno;assert ast.dump(pub[0],include_attributes=False).replace('readback','retained_readback',1)==ast.dump(retained[0],include_attributes=False)
+ values=[]
+ for n in ast.walk(f):
+  if isinstance(n,ast.Assign):
+   for target in n.targets:
+    if isinstance(target,ast.Subscript) and isinstance(target.value,ast.Name) and target.value.id=='data' and isinstance(target.slice,ast.Constant) and target.slice.value in ('owner_manifest_storage','owner_manifest_readback'):values.append((target.slice.value,ast.unparse(n.value),n.lineno))
+  if isinstance(n,ast.Call) and ast.unparse(n.func)=='data.update':values.extend((k.arg,ast.unparse(k.value),n.lineno) for k in n.keywords if k.arg in ('owner_manifest_storage','owner_manifest_readback'))
+ assert sorted((k,v) for k,v,line in values)==[('owner_manifest_readback','publication_receipt'),('owner_manifest_storage','publication_storage')];assert all(line>retained[0].lineno for k,v,line in values)
+ relations.append(dict(function=function,public_line=pub[0].lineno,retained_line=retained[0].lineno,storage_and_receipt_expressions=values,public_call_expression_preserved=True,retained_argument_expression_same=True,property_accesses_are_distinct_deepcopies=True,runtime_identity_checked=False,source_body_executed=False))
+changed=sorted(n for n,raw in before.items() if (P/n).read_bytes()!=raw);assert changed==['native_controller.py','observer_run.py'];assert len(list(P.iterdir()))==96
+for p in P.glob('*.py'):ast.parse(p.read_bytes(),filename=str(p))
+write('producer-delta.json',dict(metadata_only=True,original_epoch=str(C.relative_to(R)),steps=steps,complete_text_inverses_checked=True,changed=changed,other94files_identical=True))
+write('producer-relations.json',dict(metadata_only=True,relations=relations,uid_gate_only_change="FixedRun._control_result: if label in LABELS replaces the forced/held tuple condition; all existing UID/type/false/prepared/schema assertions remain byte-identical.",current_entry_activated=False,reader_copied=False,new_epoch_built=False,new_target_executed=False))
+write('authoring-checks.json',dict(metadata_only=True,actual_design_gate_sha256=sha((D/'design-v3-gate.json').read_bytes()),author_sha256=sha(Path(__file__).read_bytes()),source_files=96,source_changed=changed,source_snapshots={n:dict(bytes=(P/n).stat().st_size,sha256=sha((P/n).read_bytes())) for n in sorted(before)},syntax_only=True,original_assertions_preserved_by_exact_inverse=True,candidate_checker_model_helper_api_variant_rehearsal_startup_executed=False,package_selection_runtime_qualified=False))
+print(json.dumps(dict(metadata_only=True,authored_producer_files=96,changed=changed,new_target_executed=False,epoch_built=False)))

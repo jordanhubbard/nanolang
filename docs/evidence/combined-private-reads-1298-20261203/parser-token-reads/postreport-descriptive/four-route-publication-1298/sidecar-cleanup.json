@@ -1,0 +1,57 @@
+{
+  "archive_manifest": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-sidecars/fourpub1352-design-approved-20261206/manifest.json",
+  "archive_manifest_sha256": "6617e54f32ebf4118703f29b551aa7953e77dd154f1c488bd648b9a7e7749110",
+  "files": [
+    {
+      "archive": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-sidecars/fourpub1352-design-approved-20261206/nanolang-fourpub1352-design.stdout",
+      "bytes": 125,
+      "sha256": "a7b4e31e4493b07e91c3a48ed2c9a9b29acd88f49b8813b76f9b15e02ce4c8a9",
+      "source": "/tmp/nanolang-fourpub1352-design.stdout"
+    },
+    {
+      "archive": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-sidecars/fourpub1352-design-approved-20261206/nanolang-fourpub1352-design.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/tmp/nanolang-fourpub1352-design.stderr"
+    },
+    {
+      "archive": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-sidecars/fourpub1352-design-approved-20261206/nanolang-fourpub1352-design-v2.stdout",
+      "bytes": 127,
+      "sha256": "cd99691439ebb6828ab685a132255b9805ab06355ea18d613bd1d89b0838adbc",
+      "source": "/tmp/nanolang-fourpub1352-design-v2.stdout"
+    },
+    {
+      "archive": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-sidecars/fourpub1352-design-approved-20261206/nanolang-fourpub1352-design-v2.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/tmp/nanolang-fourpub1352-design-v2.stderr"
+    },
+    {
+      "archive": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-sidecars/fourpub1352-design-approved-20261206/nanolang-fourpub1352-design-v3.stdout",
+      "bytes": 128,
+      "sha256": "371071e83db2e4bb3cc312b9ebb93943c0a2997465200eff12ecef8f71298a21",
+      "source": "/tmp/nanolang-fourpub1352-design-v3.stdout"
+    },
+    {
+      "archive": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-sidecars/fourpub1352-design-approved-20261206/nanolang-fourpub1352-design-v3.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/tmp/nanolang-fourpub1352-design-v3.stderr"
+    },
+    {
+      "archive": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-sidecars/fourpub1352-design-approved-20261206/nanolang-fourpub1352-revise-design.py",
+      "bytes": 20530,
+      "sha256": "88aa945cc829f7269a185b9d5762635540548832bb18d1127e88cd4472b725ac",
+      "source": "/tmp/nanolang-fourpub1352-revise-design.py"
+    },
+    {
+      "archive": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-sidecars/fourpub1352-design-approved-20261206/nanolang-fourpub1352-design-v3.py",
+      "bytes": 19983,
+      "sha256": "a151d7fb57050fc8e6da5a5e2cd1ee561c2df4bdd0624c8d442c85823cfcd140",
+      "source": "/tmp/nanolang-fourpub1352-design-v3.py"
+    }
+  ],
+  "original_stashes_preserved": true,
+  "owned_only": true,
+  "qualification_outputs_removed": false
+}
