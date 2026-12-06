@@ -1,0 +1,54 @@
+import ast,hashlib,json
+from pathlib import Path
+B=Path('docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive')
+plan={
+'main_git_context.py':['GitContext._project','GitContext.evidence','GitContext._facts'],
+'product_controller.py':['capture_product','tool_snapshot','finish_owned'],
+'native_controller.py':['SourceAdmission.evidence','RestoredFiles.evidence','RestoredFiles.verify','Toolchain.verify','snapshots','_build_helpers_for','retain_inputs','prepared_unchanged','live_fixture_control','identity_fixture_control','alarm_fixture_control','forced_fixture_control','held_writer_control','helper_commands_public'],
+'native_admission.py':['SourceAdmission.evidence','job_identity','host_identity'],
+'observer_file.py':['open_regular','ReportFile.evidence','NegativeReportFile.negative_evidence'],
+'process_pump.py':['ProcessPump.kill_owned','ProcessPump.manifest'],
+'controller_owner.py':['OwnedPump._owner_evidence','OwnedPump.finalized_exit_window'],
+'observer_run.py':['FixedRun._git_projection','FixedRun._publish','FixedRun._prepared_check','FixedRun._preparation_inputs','FixedRun._control_result','FixedRun.execute.finish']}
+# Class names for the real process pump/owner are discovered, not assumed silently.
+def symbols(tree):
+ result={}
+ def visit(n,path=()):
+  if isinstance(n,(ast.FunctionDef,ast.ClassDef)):
+   path=(*path,n.name)
+   if isinstance(n,ast.FunctionDef):result['.'.join(path)]=n
+  for c in ast.iter_child_nodes(n):visit(c,path)
+ visit(tree);return result
+rows=[];missing=[];nonstring=[];dynamic=[]
+for name,wanted in plan.items():
+ raw=(B/name).read_bytes();tree=ast.parse(raw);syms=symbols(tree);selected=[]
+ for symbol in wanted:
+  if symbol=='SourceAdmission.evidence' and name=='native_controller.py':continue
+  if symbol not in syms:
+   candidates=[s for s in syms if s.split('.')[-1]==symbol.split('.')[-1]]
+   if len(candidates)==1:symbol=candidates[0]
+   else:missing.append(dict(file=name,symbol=symbol,candidates=candidates));continue
+  n=syms[symbol]
+  selected.append(dict(symbol=symbol,line=n.lineno,end_line=n.end_lineno,returns=[dict(line=r.lineno,expression=ast.unparse(r.value)) for r in ast.walk(n) if isinstance(r,ast.Return)],constructors=sorted({ast.unparse(r.func) for r in ast.walk(n) if isinstance(r,ast.Call) and isinstance(r.func,ast.Name) and r.func.id in ('dict','list','tuple','str','int','bool','float','bytes','bytearray','set')})))
+ rows.append(dict(file=name,sha256=hashlib.sha256(raw).hexdigest(),selected=selected))
+policy=json.loads((B/'preimport-successor-policy.json').read_bytes())
+for name,entry in policy['files'].items():
+ if entry['role']!='code':continue
+ tree=ast.parse((B/name).read_bytes())
+ for node in ast.walk(tree):
+  if isinstance(node,ast.Dict):
+   for key in node.keys:
+    if isinstance(key,ast.Constant) and type(key.value) is not str:nonstring.append(dict(file=name,line=key.lineno,key=ast.unparse(key)))
+  if isinstance(node,ast.DictComp):dynamic.append(dict(file=name,line=node.lineno,key=ast.unparse(node.key),value=ast.unparse(node.value)))
+# Manual source dispositions follow the inspected builders, not an inferred runtime pass.
+dispositions=[
+ dict(boundary='GitContext._project/evidence',decision='I observe dict keyword keys, string digests, literal bool flags, row counts and origin_files lists. META_KEYS are literal strings; raw metadata marks come from stat integers. Internal Path keys in origins are not exported as a keyed map; origin_files uses values().'),
+ dict(boundary='capture_product packet',decision='I observe dict keyword/string-literal keys, explicit str(path)/repr(error), integer counters/ns values, flags and nested metadata/window/report projections. expected_image/raw stdout bytes stay internal or are retained through references. Dynamic packet.update fields come from selected native readers/owner projections and remain unproved runtime types.'),
+ dict(boundary='six controls',decision='I inspect live/identity(wrong-parent/nonfatal)/alarm/forced/held-writer return dict builders and their data references. They use plain dict/deepcopy and tuple generations/brackets. I find no explicit subclass constructor or literal non-string dict key. Nested packets/owner/report/contract projections remain dynamic boundaries; deepcopy preserves aliasing.'),
+ dict(boundary='prepared source/toolchain/helper/observer/retained projections',decision='SourceAdmission.evidence, Toolchain.verify, RestoredFiles.evidence/verify and prepared_unchanged select dict projections, not the complete live context/provider image objects. Snapshot maps use str(path), helper maps use fixed string names, retained entries use paths/digests/len/mode. File records and command/resource receipts include decoded JSON and syscall metadata; I do not prove their actual types without native execution.'),
+ dict(boundary='owner/pump/signal metadata',decision='kill_owned exports reason=str(reason), bool group/call flags and ns integers, not signal.SIGKILL itself. initial_dispositions keys use str(int(number)); initial_mask uses int(number). _owner_evidence exports a CPython handler number/None as first_signal, not an explicit Signals constant. This depends on the actual host callback contract, still unqualified.'),
+ dict(boundary='run envelope/publication',decision='The envelope uses keyword keys, fixed string LABELS/document/resource/preparation labels, string relative paths and integer counts/hash references. _publish normalizes before its existing publisher; _git_projection retains strict field guards. Shared references and tuple transport are intentional; every _normalize caller receives the stricter new raw rule.'),
+]
+result=dict(kind='static_producer_key_type_inspection_not_dynamic_proof',anchor='0743f3160a778881e65e14a74c27a577bd23fa65',sources=rows,unresolved_symbol_requests=missing,literal_nonstring_keys_across_31_code_roles=nonstring,dynamic_dict_comprehensions=dynamic,dispositions=dispositions,limits='I catalog source builders and boundary transformations, not a whole-program type proof. No actual producer/native/control/product executes. Dynamic returns, decoded external data, callbacks and deepcopy aliases are not qualified. The first real use may intentionally fail closed on a previously coerced shape.',candidate_executed=False,target_module_imported=False)
+(B/'rawshape-producer-audit.json').write_text(json.dumps(result,indent=2)+'\n')
+print('selected producer files',len(rows),'missing requests',missing,'literal nonstring keys',nonstring,'dynamic key sites',len(dynamic))

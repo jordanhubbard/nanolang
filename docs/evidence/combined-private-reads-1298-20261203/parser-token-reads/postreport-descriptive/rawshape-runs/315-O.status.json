@@ -1,0 +1,38 @@
+{
+  "argv": [
+    "/home/linuxbrew/.linuxbrew/bin/python3.15",
+    "-I",
+    "-S",
+    "-B",
+    "-P",
+    "-O",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_rawshape.py"
+  ],
+  "exit_code": 0,
+  "label": "315-O",
+  "pid": 3869069,
+  "retry": false,
+  "seconds": 4.580800656003703,
+  "serializer_recursion_observations": [
+    {
+      "depth": 1032,
+      "dumps_count": 1,
+      "loads_count": 1,
+      "old": false,
+      "outcome": "returned"
+    },
+    {
+      "depth": 1032,
+      "dumps_count": 1,
+      "loads_count": 1,
+      "old": true,
+      "outcome": "returned"
+    }
+  ],
+  "stderr_bytes": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_bytes": 39982,
+  "stdout_sha256": "aa46e6b8aa0be76b5267ea9380c52b5fb2da51746bf0168095fc91d0616c3c8a",
+  "timed_out": false,
+  "timeout_seconds": 180
+}

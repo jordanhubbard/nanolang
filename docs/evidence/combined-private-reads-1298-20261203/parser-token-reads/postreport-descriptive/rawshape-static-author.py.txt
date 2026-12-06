@@ -1,0 +1,69 @@
+import ast,collections,copy,hashlib,json,re,subprocess
+from pathlib import Path
+B=Path('docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive')
+scanner=(B/'build_observer_inventory.py').read_bytes();parsed=ast.parse(scanner);ns=dict(ast=ast,hashlib=hashlib,json=json,Path=Path,re=re)
+body=[n for n in parsed.body if isinstance(n,ast.Assign) or isinstance(n,(ast.FunctionDef,ast.ClassDef)) and n.name!='main']
+exec(compile(ast.Module(body=body,type_ignores=[]),'<unchanged-scanner-authoring>','exec',dont_inherit=True,optimize=0),ns)
+sha=ns['sha'];encode=ns['encode'];ast_sha=ns['ast_sha'];previous=json.loads((B/'preimport-successor-policy.json').read_bytes());policy=copy.deepcopy(previous)
+ns['PRIMITIVE_EXCLUSIONS']=previous['primitive_exclusions']
+old={name:((B/'rawshape-before.observer_run.py.txt').read_bytes() if name=='observer_run.py' else(B/name).read_bytes()) for name in policy['files']};new={name:(B/name).read_bytes() for name in policy['files']}
+assert old['observer_run.py']==subprocess.check_output(['git','show','0743f3160a778881e65e14a74c27a577bd23fa65:'+str(B/'observer_run.py')])
+def calls(raw):
+ result=[]
+ def visit(n,path=()):
+  if isinstance(n,(ast.FunctionDef,ast.ClassDef,ast.AsyncFunctionDef)):path=(*path,n.name)
+  if isinstance(n,ast.Call):result.append(dict(line=n.lineno,column=n.col_offset,owner='.'.join(path),expression=ast.unparse(n.func),ast_sha256=ast_sha(n)))
+  for c in ast.iter_child_nodes(n):visit(c,path)
+ visit(ast.parse(raw));result.sort(key=lambda r:(r['line'],r['column'],r['ast_sha256']));assert len(result)==len({(r['line'],r['column'],r['ast_sha256']) for r in result});return result
+oldcalls=calls(old['observer_run.py']);newcalls=calls(new['observer_run.py']);lookup=collections.defaultdict(collections.deque)
+for row in oldcalls:lookup[(row['owner'],row['ast_sha256'])].append(row)
+paired=[];added=[]
+for row in newcalls:
+ q=lookup[(row['owner'],row['ast_sha256'])]
+ if q:paired.append(dict(before=q.popleft(),after=row))
+ else:added.append(row)
+assert not any(lookup.values())
+# Remove exactly the two helpers and seven individually specified statements.
+tree=ast.parse(new['observer_run.py']);helpers=[n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name in ('_raw_shape','_equivalent_json')];assert len(helpers)==2
+tree.body=[n for n in tree.body if n not in helpers]
+statements=["_raw_shape(value)","require(type(value) is dict,'a non-dict raw control result')","require(type(packet) is dict,'a non-dict raw product result')","require(_equivalent_json(value['observer'],self._context['observer']) and _equivalent_json(value['helpers'],self._context['helpers']),'different exact prepared observer/helper types')","require(_equivalent_json(value,self._prepared),'changed exact prepared run types')","require(_equivalent_json(actual,value),'different exact original preparation types')","require(_equivalent_json(value['prepared_context'],self._prepared),'different exact control prepared types')"]
+expected={ast_sha(ast.parse(s).body[0]):s for s in statements};removed=[]
+class Inverse(ast.NodeTransformer):
+ def visit_Expr(self,node):
+  key=ast_sha(node)
+  if key in expected:removed.append(dict(statement=expected[key],line=node.lineno));return None
+  return self.generic_visit(node)
+Inverse().visit(tree);assert len(removed)==len(expected)==7 and ast_sha(tree)==ast_sha(ast.parse(old['observer_run.py']))
+for name,raw in new.items():policy['files'][name].update(bytes=len(raw),sha256=sha(raw))
+old_syms={(r['line'],r['column'],r['ast_sha256']):r['owner'] for r in oldcalls};new_syms={(r['line'],r['column'],r['ast_sha256']):r['owner'] for r in newcalls}
+def key(row,syms):return (syms[(row['line'],row['column'],row['ast_sha256'])],row['ast_sha256'])
+classified=[];mapped=collections.defaultdict(collections.deque)
+for r in previous['sites']:
+ if r['file']=='observer_run.py':mapped[key(r,old_syms)].append(r)
+unchanged={name:[r for r in previous['sites'] if r['file']==name] for name in previous['files'] if name!='observer_run.py'}
+for name in sorted(policy['files']):
+ if policy['files'][name]['role'] not in ('code','trusted-data'):continue
+ actual=ns['sites'](name,new[name])
+ if name!='observer_run.py':assert actual==[{k:v for k,v in r.items() if k not in ('domain','note','boundary')} for r in unchanged[name]];classified.extend(unchanged[name]);continue
+ for r in actual:
+  q=mapped[key(r,new_syms)];assert q,(name,r);prior=q.popleft();classified.append(dict(r,**{k:prior[k] for k in ('domain','note','boundary')}))
+assert not any(mapped.values())
+excluded=[r for name in sorted(policy['files']) if policy['files'][name]['role'] in ('code','trusted-data') for r in ns['exclusions'](name,new[name])]
+policy.update(sites=classified,excluded_sites=excluded,dispatches=ns['dispatches'](classified))
+classification=[[r['file'],r['line'],r['column'],r['domain'],r['boundary']] for r in classified]
+ns.update(CLASSIFICATION_SHA=sha(encode(classification)),EXCLUSION_SITES_SHA=sha(encode(excluded)))
+manifest,report=ns['build'](policy,new)
+# Compute the six unchanged execution AST digests and role/hash stability explicitly.
+bootstrap=ast.parse(new['observer_bootstrap.py']);execution=ast.literal_eval(next(n.value for n in bootstrap.body if isinstance(n,ast.Assign) and any(isinstance(x,ast.Name) and x.id=='EXEC_NODES' for x in n.targets)))
+assert len(execution)==6;executed=[]
+for (name,line,method),digest in execution.items():
+ nodes=[n for n in ast.walk(ast.parse(new[name])) if isinstance(n,ast.Call) and isinstance(n.func,ast.Name) and n.func.id==method and n.lineno==line]
+ assert len(nodes)==1 and ast_sha(nodes[0])==digest and new[name]==old[name]
+ executed.append(dict(file=name,line=line,method=method,ast_sha256=digest))
+assert len(classified)==len(previous['sites']) and len(excluded)==len(previous['excluded_sites'])
+for name in new:
+ if name!='observer_run.py':assert sha(new[name])==previous['files'][name]['sha256']
+for name,value in [('rawshape-successor-policy.json',policy),('rawshape-successor-inventory.json',report),('rawshape-call-census.json',{name:calls(raw) for name,raw in new.items() if policy['files'][name]['role'] in ('code','trusted-data')}),('rawshape-source-preservation.json',dict(kind='pure_source_AST_and_scanner_authoring_no_candidate',anchor='0743f3160a778881e65e14a74c27a577bd23fa65',before_sha256=sha(old['observer_run.py']),after_sha256=sha(new['observer_run.py']),complete_structural_inverse=True,removed_additions=removed,helpers=[n.name for n in helpers],old_call_count=len(oldcalls),new_call_count=len(newcalls),all_original_calls=paired,new_only_calls=added,execution=executed,scanner_sha256=sha(scanner))),('rawshape-static-pins.json',dict(manifest_sha256=sha(manifest),classification_sha256=ns['CLASSIFICATION_SHA'],exclusion_sha256=ns['EXCLUSION_SITES_SHA'],files={n:sha(b) for n,b in new.items()},primitive_exclusions_unchanged=policy['primitive_exclusions']==previous['primitive_exclusions'],classified=len(classified),excluded=len(excluded),scanner_sha256=sha(scanner)))]:
+ (B/name).write_bytes(encode(value))
+(B/'rawshape-successor-manifest.json').write_bytes(manifest)
+print(json.dumps(dict(files=report['files'],code_roles=report['code_roles'],classified=len(classified),excluded=len(excluded),old_calls=len(oldcalls),new_calls=len(newcalls),new_only=len(added),inverse=True,manifest_sha256=sha(manifest)),sort_keys=True))

@@ -1,0 +1,37 @@
+{
+  "argv": [
+    "/usr/bin/python3.12",
+    "-I",
+    "-S",
+    "-B",
+    "-P",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_rawshape.py"
+  ],
+  "exit_code": 0,
+  "label": "312",
+  "pid": 3870208,
+  "retry": false,
+  "seconds": 5.0308641089941375,
+  "serializer_recursion_observations": [
+    {
+      "depth": 1032,
+      "dumps_count": 1,
+      "loads_count": 0,
+      "old": false,
+      "outcome": "RecursionError"
+    },
+    {
+      "depth": 1032,
+      "dumps_count": 1,
+      "loads_count": 0,
+      "old": true,
+      "outcome": "RecursionError"
+    }
+  ],
+  "stderr_bytes": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_bytes": 39994,
+  "stdout_sha256": "7e01727fe115f20f9e8b5e8803f7a24949b60fe927559e0675aedbcee10ebf1e",
+  "timed_out": false,
+  "timeout_seconds": 180
+}

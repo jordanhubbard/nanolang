@@ -39,6 +39,70 @@ def _nonfinite(value):raise RunRefusal('I refuse nonfinite run data.')
 def _sha(raw):return hashlib.sha256(raw).hexdigest()
 
 
+def _raw_shape(value):
+    infinity=float('inf');active=set();completed={}
+    frames=[(None,value,iter((value,)))]
+    while frames:
+        identity,container,children=frames[-1]
+        try:item=next(children)
+        except StopIteration:
+            frames.pop()
+            if identity is not None:
+                active.remove(identity);completed[identity]=container
+            continue
+        kind=type(item)
+        if item is None or kind is str or kind is int or kind is bool:continue
+        if kind is float:
+            require(item==item and -infinity<item<infinity,'a nonfinite raw run float')
+            continue
+        require(kind is dict or kind is list or kind is tuple,'a non-builtin raw run value')
+        identity=id(item)
+        require(identity not in active,'a cyclic raw run graph')
+        if identity in completed:
+            require(completed[identity] is item,'a changed raw run identity')
+            continue
+        if kind is dict:
+            require(all(type(key) is str for key in item),'a non-string raw run key')
+            children=iter(item.values())
+        else:children=iter(item)
+        active.add(identity);frames.append((identity,item,children))
+
+
+def _equivalent_json(left,right):
+    _raw_shape(left);_raw_shape(right)
+    def dictionary_pairs(first,second):
+        for key in first:yield first[key],second[key]
+    completed={};frames=[(None,left,right,iter(((left,right),)))]
+    while frames:
+        identity,first,second,children=frames[-1]
+        try:a,b=next(children)
+        except StopIteration:
+            frames.pop()
+            if identity is not None:completed[identity]=(first,second)
+            continue
+        ak=type(a);bk=type(b)
+        array_a=ak is list or ak is tuple;array_b=bk is list or bk is tuple
+        if (array_a and array_b) or (ak is dict and bk is dict):
+            identity=(id(a),id(b))
+            if identity in completed:
+                saved=completed[identity]
+                require(saved[0] is a and saved[1] is b,'a changed run comparison identity')
+                continue
+        if array_a or array_b:
+            if not (array_a and array_b) or len(a)!=len(b):return False
+            children=zip(a,b)
+        elif ak is not bk:return False
+        elif ak is dict:
+            if a.keys()!=b.keys():return False
+            children=dictionary_pairs(a,b)
+        else:
+            if a!=b:return False
+            if ak is float and a==0 and float.__repr__(a)!=float.__repr__(b):return False
+            continue
+        frames.append((identity,a,b,children))
+    return True
+
+
 class FixedRun:
     def __init__(self,bundle,core):
         require(not hasattr(self,'_consumed'),'reinitializing a fixed run')
@@ -61,6 +125,7 @@ class FixedRun:
         finally:self._active=None
 
     def _normalize(self,value):
+        _raw_shape(value)
         raw=(json.dumps(value,indent=2,allow_nan=False)+'\n').encode()
         require(len(raw)<=MAX_DOCUMENT,'oversized run JSON')
         return json.loads(raw,object_pairs_hook=self._core.product.phase.unique_object,parse_constant=_nonfinite)
@@ -200,7 +265,11 @@ class FixedRun:
         value=self._normalize(self._core.prepared_unchanged(self._context))
         require(value['observer']==self._normalize(self._context['observer']) and
             value['helpers']==self._normalize(self._context['helpers']),'different prepared observer/helper records')
-        if hasattr(self,'_prepared'):require(value==self._prepared,'changed prepared run context')
+        require(_equivalent_json(value['observer'],self._context['observer']) and
+            _equivalent_json(value['helpers'],self._context['helpers']),'different exact prepared observer/helper types')
+        if hasattr(self,'_prepared'):
+            require(value==self._prepared,'changed prepared run context')
+            require(_equivalent_json(value,self._prepared),'changed exact prepared run types')
         return value
 
     def _json_mode(self,path):
@@ -243,6 +312,7 @@ class FixedRun:
             raw,metadata=self._core.files.snapshot(path,1024*1024);self._json_mode(path)
             actual=json.loads(raw,object_pairs_hook=self._core.product.phase.unique_object,parse_constant=_nonfinite)
             require(self._normalize(actual)==self._normalize(value),'different original preparation input')
+            require(_equivalent_json(actual,value),'different exact original preparation types')
             self._preparation_records[label]=(path,metadata,len(raw),_sha(raw))
 
     def _preparation_readback(self):
@@ -277,6 +347,7 @@ class FixedRun:
             all(value[name] is False for name in self._core.product.phase.FALSE_CLAIMS),'an inflated run component claim')
 
     def _control_result(self,label,value):
+        require(type(value) is dict,'a non-dict raw control result')
         value=self._normalize(value);self._false_claims(value)
         kinds={'live':'native_live_fixture_source_result','wrong-parent':'native_identity_fixture_source_result',
             'nonfatal':'native_identity_fixture_source_result','alarm':'native_alarm_fixture_source_result',
@@ -287,6 +358,7 @@ class FixedRun:
             'held-writer':{'contract','kill_causation_established','kernel_delivery_bound_established'}}[label]
         require(set(value)==common|extra and value['kind']==kinds[label] and type(value['data']) is dict and
             value['remaining_matrix_not_qualified'] is True and value['prepared_context']==self._prepared,'a different fixed control result')
+        require(_equivalent_json(value['prepared_context'],self._prepared),'different exact control prepared types')
         if label in ('wrong-parent','nonfatal'):require(value['control']==label,'a different identity control label')
         if label in ('alarm','forced','held-writer'):require(type(value['contract']) is dict,'a malformed control contract')
         for name in extra-{'control','contract'}:require(value[name] is False,'an inflated negative control claim')
@@ -347,6 +419,7 @@ class FixedRun:
         packet=self._stage('product',lambda:n.product.capture_product(root=n.admission.ROOT,output=target,
             expected_image=c['provider']['images']['nanoc_c'],query_executable=c['helpers']['query_identity']['path'],environment=c['toolchain'].environment))
         def product_result():
+            require(type(packet) is dict,'a non-dict raw product result')
             value=self._normalize(packet);self._false_claims(value)
             require(value['kind']=='single_original_product_capture_data_only' and value['classification']=='product_capture_data_valid' and
                 type(value['attempt_count']) is int and value['attempt_count']==1 and type(value['sample_attempt_count']) is int and

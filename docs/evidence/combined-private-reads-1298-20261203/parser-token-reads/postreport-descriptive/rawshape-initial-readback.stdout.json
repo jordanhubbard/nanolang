@@ -1,0 +1,1 @@
+{"cases_per_mode": 131, "check_invocations_per_mode": 617, "checks": 852, "kind": "independent_retained_source_and_receipt_readback_not_candidate_replay", "manifest_sha256": "564ca478356237f70aedfb7a96aa4358f209145d4643dbd868e4279b5225a4b1", "native_accepted": false, "release_accepted": false, "whole_main_approved": false}

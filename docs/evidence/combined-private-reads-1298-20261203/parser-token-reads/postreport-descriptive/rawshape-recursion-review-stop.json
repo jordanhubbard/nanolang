@@ -1,0 +1,9 @@
+{
+  "kind": "owned_review_stop_for_new_preexecution_harness_finding",
+  "observed": "2026-12-05T23:51:04.357174+00:00",
+  "pid": 3741823,
+  "candidate_executed": false,
+  "reason": "I found JSONSpy.failure retains the injected RecursionError marker into the immediately following real integer-limit ValueError control.",
+  "action": "preserve/reseal corrected cohort; no candidate run permitted by this stopped review",
+  "owned_child_group_SIGTERM_sent": true
+}

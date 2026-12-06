@@ -1,0 +1,45 @@
+{
+  "kind": "static_source_inspection_no_candidate_execution",
+  "anchor": "0743f3160a778881e65e14a74c27a577bd23fa65",
+  "file": "observer_run.py",
+  "sha256": "f6b7e845561ad240babc7ad551d67ea907f260be04b28a8165d0bd629417e225",
+  "functions": [
+    {
+      "symbol": "FixedRun._normalize",
+      "line": 63,
+      "source": "def _normalize(self,value):\n        raw=(json.dumps(value,indent=2,allow_nan=False)+'\\n').encode()\n        require(len(raw)<=MAX_DOCUMENT,'oversized run JSON')\n        return json.loads(raw,object_pairs_hook=self._core.product.phase.unique_object,parse_constant=_nonfinite)"
+    },
+    {
+      "symbol": "FixedRun._prepared_check",
+      "line": 197,
+      "source": "def _prepared_check(self):\n        self._layout_unchanged();self._observer_check(self._context['observer'])\n        require(self._context['observer']==self._observer_initial,'changed initial observer bundle map')\n        value=self._normalize(self._core.prepared_unchanged(self._context))\n        require(value['observer']==self._normalize(self._context['observer']) and\n            value['helpers']==self._normalize(self._context['helpers']),'different prepared observer/helper records')\n        if hasattr(self,'_prepared'):require(value==self._prepared,'changed prepared run context')\n        return value"
+    },
+    {
+      "symbol": "FixedRun._preparation_inputs",
+      "line": 235,
+      "source": "def _preparation_inputs(self):\n        state=self._context['restored'].evidence()\n        intent=dict(root=state['root'],complete=False,files={},plan=state['plan'])\n        expected={'restore-intent':(self._output/'fixed-preparation/restore-intent.json',intent),\n            'original-resources':(self._output/'fixed-preparation/inputs/resource-admission.original.json',\n                self._context['retained']['documents']['resource-admission'])}\n        self._preparation_records={}\n        for label,(path,value) in expected.items():\n            raw,metadata=self._core.files.snapshot(path,1024*1024);self._json_mode(path)\n            actual=json.loads(raw,object_pairs_hook=self._core.product.phase.unique_object,parse_constant=_nonfinite)\n            require(self._normalize(actual)==self._normalize(value),'different original preparation input')\n            self._preparation_records[label]=(path,metadata,len(raw),_sha(raw))"
+    },
+    {
+      "symbol": "FixedRun._control_result",
+      "line": 279,
+      "source": "def _control_result(self,label,value):\n        value=self._normalize(value);self._false_claims(value)\n        kinds={'live':'native_live_fixture_source_result','wrong-parent':'native_identity_fixture_source_result',\n            'nonfatal':'native_identity_fixture_source_result','alarm':'native_alarm_fixture_source_result',\n            'forced':'native_forced_fixture_source_result','held-writer':'native_held_writer_source_result'}\n        common={'kind','data','prepared_context','remaining_matrix_not_qualified','descriptive_raw_report_valid',*self._core.product.phase.FALSE_CLAIMS}\n        extra={'live':set(),'wrong-parent':{'control'},'nonfatal':{'control'},'alarm':{'contract'},\n            'forced':{'contract','attach_or_suspension_established','kill_causation_established'},\n            'held-writer':{'contract','kill_causation_established','kernel_delivery_bound_established'}}[label]\n        require(set(value)==common|extra and value['kind']==kinds[label] and type(value['data']) is dict and\n            value['remaining_matrix_not_qualified'] is True and value['prepared_context']==self._prepared,'a different fixed control result')\n        if label in ('wrong-parent','nonfatal'):require(value['control']==label,'a different identity control label')\n        if label in ('alarm','forced','held-writer'):require(type(value['contract']) is dict,'a malformed control contract')\n        for name in extra-{'control','contract'}:require(value[name] is False,'an inflated negative control claim')\n        return value"
+    },
+    {
+      "symbol": "FixedRun.execute.product_result",
+      "line": 349,
+      "source": "def product_result():\n            value=self._normalize(packet);self._false_claims(value)\n            require(value['kind']=='single_original_product_capture_data_only' and value['classification']=='product_capture_data_valid' and\n                type(value['attempt_count']) is int and value['attempt_count']==1 and type(value['sample_attempt_count']) is int and\n                value['sample_attempt_count']==1 and type(value['command_seconds']) is int and value['command_seconds']==300 and\n                type(value['shadow_seconds']) is int and value['shadow_seconds']==10 and\n                value['provider_and_same_job_native_admission_not_checked'] is True,'a different sole product result')\n            return self._publish('product',value)"
+    }
+  ],
+  "findings": [
+    {
+      "problem": "I serialize raw data before checking exact container/key/scalar types; JSON can coerce integer keys and scalar subclasses.",
+      "status": "source-established not replayed"
+    },
+    {
+      "problem": "I compare prepared/control/preparation contexts with Python equality after normalization; nested True/1, False/0 and int/float aliases can compare equal.",
+      "status": "source-established not replayed"
+    }
+  ],
+  "runtime_edited": false,
+  "target_module_imported": false
+}

@@ -1,0 +1,8 @@
+{
+  "kind": "static_preflight_failure_no_candidate",
+  "exit_code": 1,
+  "error_type": "StopIteration",
+  "site": "I trimmed the parsed FixedRun class before finding its nested product_result node.",
+  "correction": "I copy the selected class before trimming so the full parsed source remains available.",
+  "candidate_executed": false
+}

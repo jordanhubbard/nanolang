@@ -1,0 +1,83 @@
+from pathlib import Path
+import ast,json
+B=Path('docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive')
+assert json.loads((B/'rawshape-design-review.json').read_bytes())['structured_output']['verdict']=='approve'
+p=B/'observer_run.py';archive=B/'rawshape-before.observer_run.py.txt';assert not archive.exists();archive.write_bytes(p.read_bytes());source=p.read_text()
+helpers='''def _raw_shape(value):
+    infinity=float('inf');active=set();completed={}
+    frames=[(None,value,iter((value,)))]
+    while frames:
+        identity,container,children=frames[-1]
+        try:item=next(children)
+        except StopIteration:
+            frames.pop()
+            if identity is not None:
+                active.remove(identity);completed[identity]=container
+            continue
+        kind=type(item)
+        if item is None or kind is str or kind is int or kind is bool:continue
+        if kind is float:
+            require(item==item and -infinity<item<infinity,'a nonfinite raw run float')
+            continue
+        require(kind is dict or kind is list or kind is tuple,'a non-builtin raw run value')
+        identity=id(item)
+        require(identity not in active,'a cyclic raw run graph')
+        if identity in completed:
+            require(completed[identity] is item,'a changed raw run identity')
+            continue
+        if kind is dict:
+            require(all(type(key) is str for key in item),'a non-string raw run key')
+            children=iter(item.values())
+        else:children=iter(item)
+        active.add(identity);frames.append((identity,item,children))
+
+
+def _equivalent_json(left,right):
+    _raw_shape(left);_raw_shape(right)
+    def dictionary_pairs(first,second):
+        for key in first:yield first[key],second[key]
+    completed={};frames=[(None,left,right,iter(((left,right),)))]
+    while frames:
+        identity,first,second,children=frames[-1]
+        try:a,b=next(children)
+        except StopIteration:
+            frames.pop()
+            if identity is not None:completed[identity]=(first,second)
+            continue
+        ak=type(a);bk=type(b)
+        array_a=ak is list or ak is tuple;array_b=bk is list or bk is tuple
+        if array_a or array_b:
+            if not (array_a and array_b) or len(a)!=len(b):return False
+            children=zip(a,b)
+        elif ak is not bk:return False
+        elif ak is dict:
+            if a.keys()!=b.keys():return False
+            children=dictionary_pairs(a,b)
+        else:
+            if a!=b:return False
+            if ak is float and a==0 and float.__repr__(a)!=float.__repr__(b):return False
+            continue
+        identity=(id(a),id(b))
+        if identity in completed:
+            saved=completed[identity]
+            require(saved[0] is a and saved[1] is b,'a changed run comparison identity')
+            continue
+        frames.append((identity,a,b,children))
+    return True
+
+
+'''
+needle='class FixedRun:\n';assert source.count(needle)==1;source=source.replace(needle,helpers+needle)
+source=source.replace('    def _normalize(self,value):\n','    def _normalize(self,value):\n        _raw_shape(value)\n',1)
+needle="            value['helpers']==self._normalize(self._context['helpers']),'different prepared observer/helper records')"
+assert source.count(needle)==1;source=source.replace(needle,needle+"\n        require(_equivalent_json(value['observer'],self._context['observer']) and\n            _equivalent_json(value['helpers'],self._context['helpers']),'different exact prepared observer/helper types')")
+needle="        if hasattr(self,'_prepared'):require(value==self._prepared,'changed prepared run context')"
+assert source.count(needle)==1;source=source.replace(needle,"        if hasattr(self,'_prepared'):\n            require(value==self._prepared,'changed prepared run context')\n            require(_equivalent_json(value,self._prepared),'changed exact prepared run types')")
+needle="            require(self._normalize(actual)==self._normalize(value),'different original preparation input')"
+assert source.count(needle)==1;source=source.replace(needle,needle+"\n            require(_equivalent_json(actual,value),'different exact original preparation types')")
+source=source.replace('    def _control_result(self,label,value):\n','    def _control_result(self,label,value):\n        require(type(value) is dict,\'a non-dict raw control result\')\n',1)
+needle="            value['remaining_matrix_not_qualified'] is True and value['prepared_context']==self._prepared,'a different fixed control result')"
+assert source.count(needle)==1;source=source.replace(needle,needle+"\n        require(_equivalent_json(value['prepared_context'],self._prepared),'different exact control prepared types')")
+source=source.replace('        def product_result():\n','        def product_result():\n            require(type(packet) is dict,\'a non-dict raw product result\')\n',1)
+ast.parse(source);p.write_text(source)
+print('authored two helpers/seven statements; AST parsed only; no candidate executed')

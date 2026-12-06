@@ -1,0 +1,8 @@
+{
+  "kind": "static_authoring_failure_no_candidate_execution",
+  "exit_code": 1,
+  "error_type": "AttributeError",
+  "site": "ast.unparse(r.value) for a bare Return with value=None",
+  "correction": "I retain None as an explicit absent return expression instead of passing it to ast.unparse.",
+  "target_module_imported": false
+}

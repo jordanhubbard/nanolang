@@ -1,0 +1,863 @@
+{
+  "kind": "static_producer_key_type_inspection_not_dynamic_proof",
+  "anchor": "0743f3160a778881e65e14a74c27a577bd23fa65",
+  "sources": [
+    {
+      "file": "main_git_context.py",
+      "sha256": "0c1be165a24206173fd9eda3abe69ad2b219e5bd04c03bcb83e3336cccdba5de",
+      "selected": [
+        {
+          "symbol": "GitContext._project",
+          "line": 284,
+          "end_line": 299,
+          "returns": [
+            {
+              "line": 292,
+              "expression": "dict(kind='last_checked_effective_git_configuration_custody_only', fingerprint_algorithm='private-keyed-BLAKE2b-256', root_fingerprint=self._json_digest('root', [str(facts['root']), facts['root_mark']]), home_fingerprint=self._json_digest('home', [str(facts['home']), facts['home_mark']]), environment_fingerprint=facts['environment'], job_fingerprint=facts['job'], host_fingerprint=facts['host'], git_tool_fingerprint=facts['tool'], query_fingerprint=baseline['query'], origin_mapping_fingerprint=baseline['mapping'], option_rows=baseline['rows'], origin_files=list(origins.values()), initial_double_query_checked=True, configuration_keys_exported=False, configuration_values_exported=False, private_captures_exported=False, collector_trusted=True, authenticated_host_attestation=False, git_transitive_tools_qualified=False, native_controls_qualified=False, whole_main_approved=False, release_accepted=False)"
+            }
+          ],
+          "constructors": [
+            "dict",
+            "list",
+            "str"
+          ]
+        },
+        {
+          "symbol": "GitContext.evidence",
+          "line": 301,
+          "end_line": 301,
+          "returns": [
+            {
+              "line": 301,
+              "expression": "self._operation(self._project)"
+            }
+          ],
+          "constructors": []
+        },
+        {
+          "symbol": "GitContext._facts",
+          "line": 186,
+          "end_line": 197,
+          "returns": [
+            {
+              "line": 197,
+              "expression": "(facts, environment)"
+            }
+          ],
+          "constructors": [
+            "dict",
+            "str"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "product_controller.py",
+      "sha256": "854d882e9908f4699e423070f373c10cefa88c87b50a5221598365bd43cb4375",
+      "selected": [
+        {
+          "symbol": "capture_product",
+          "line": 278,
+          "end_line": 424,
+          "returns": [
+            {
+              "line": 424,
+              "expression": "packet"
+            }
+          ],
+          "constructors": [
+            "dict",
+            "str"
+          ]
+        },
+        {
+          "symbol": "tool_snapshot",
+          "line": 238,
+          "end_line": 242,
+          "returns": [
+            {
+              "line": 242,
+              "expression": "metadata"
+            }
+          ],
+          "constructors": []
+        },
+        {
+          "symbol": "finish_owned",
+          "line": 135,
+          "end_line": 235,
+          "returns": [
+            {
+              "line": 235,
+              "expression": "manifest"
+            },
+            {
+              "line": 144,
+              "expression": "pump.publish_forensics(reason, manifest_path=Path(packet['forensic_path']))"
+            },
+            {
+              "line": 153,
+              "expression": "capture.now_ns()"
+            },
+            {
+              "line": 157,
+              "expression": "pump.done(label)"
+            },
+            {
+              "line": 151,
+              "expression": "pump.final_manifest or {}"
+            },
+            {
+              "line": 155,
+              "expression": "cleanup_clock()"
+            },
+            {
+              "line": 159,
+              "expression": "False"
+            },
+            {
+              "line": 163,
+              "expression": null
+            },
+            {
+              "line": 168,
+              "expression": null
+            }
+          ],
+          "constructors": [
+            "dict",
+            "list"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "native_controller.py",
+      "sha256": "67e0bc50110679980bb6e8cf67b11d49137083c473aa54106f53136c5fec53f6",
+      "selected": [
+        {
+          "symbol": "RestoredFiles.evidence",
+          "line": 131,
+          "end_line": 133,
+          "returns": [
+            {
+              "line": 132,
+              "expression": "dict(root=str(self.root), complete=self.complete, files=copy.deepcopy(self.records), plan=[dict(path=name, bytes=len(body), sha256=sha(body), mode=mode) for name, body, mode in self.entries])"
+            }
+          ],
+          "constructors": [
+            "dict",
+            "str"
+          ]
+        },
+        {
+          "symbol": "RestoredFiles.verify",
+          "line": 169,
+          "end_line": 176,
+          "returns": [
+            {
+              "line": 175,
+              "expression": "dict(kind='exclusive_restored_file_custody', complete=True, files=copy.deepcopy(self.records), source_host_identity_only=True, native_execution_approved=False)"
+            }
+          ],
+          "constructors": [
+            "dict"
+          ]
+        },
+        {
+          "symbol": "Toolchain.verify",
+          "line": 339,
+          "end_line": 354,
+          "returns": [
+            {
+              "line": 353,
+              "expression": "dict(kind='native_selected_tools_and_SDK_custody', tools=copy.deepcopy(self.selected), record=copy.deepcopy(self.record), complete_executed_host_closure=False, native_execution_approved=False)"
+            }
+          ],
+          "constructors": [
+            "dict",
+            "str"
+          ]
+        },
+        {
+          "symbol": "snapshots",
+          "line": 273,
+          "end_line": 278,
+          "returns": [
+            {
+              "line": 278,
+              "expression": "result"
+            }
+          ],
+          "constructors": [
+            "str"
+          ]
+        },
+        {
+          "symbol": "_build_helpers_for",
+          "line": 573,
+          "end_line": 667,
+          "returns": [
+            {
+              "line": 667,
+              "expression": "result"
+            },
+            {
+              "line": 615,
+              "expression": "result"
+            }
+          ],
+          "constructors": [
+            "bool",
+            "dict",
+            "list",
+            "str",
+            "tuple"
+          ]
+        },
+        {
+          "symbol": "retain_inputs",
+          "line": 680,
+          "end_line": 719,
+          "returns": [
+            {
+              "line": 719,
+              "expression": "dict(files=retained, roles=roles, documents=documents, storage=storage, root=str(output))"
+            }
+          ],
+          "constructors": [
+            "dict",
+            "str"
+          ]
+        },
+        {
+          "symbol": "prepared_unchanged",
+          "line": 794,
+          "end_line": 858,
+          "returns": [
+            {
+              "line": 857,
+              "expression": "dict(source=context['source'].evidence(), retained_inputs=context['retained']['files'].verify(), observer=copy.deepcopy(context['observer']), tools=context['toolchain'].verify(), restored=context['restored'].verify(), helpers=copy.deepcopy(context['helpers']), helper_commands=copy.deepcopy(helper_commands))"
+            }
+          ],
+          "constructors": [
+            "dict",
+            "set",
+            "str",
+            "tuple"
+          ]
+        },
+        {
+          "symbol": "live_fixture_control",
+          "line": 869,
+          "end_line": 970,
+          "returns": [
+            {
+              "line": 968,
+              "expression": "dict(kind='native_live_fixture_source_result', data=data, prepared_context=after, remaining_matrix_not_qualified=True, descriptive_raw_report_valid=False, **{name: False for name in product.phase.FALSE_CLAIMS})"
+            }
+          ],
+          "constructors": [
+            "dict",
+            "list",
+            "str",
+            "tuple"
+          ]
+        },
+        {
+          "symbol": "identity_fixture_control",
+          "line": 1113,
+          "end_line": 1219,
+          "returns": [
+            {
+              "line": 1217,
+              "expression": "dict(kind='native_identity_fixture_source_result', control=kind, data=data, prepared_context=after, remaining_matrix_not_qualified=True, descriptive_raw_report_valid=False, **{name: False for name in product.phase.FALSE_CLAIMS})"
+            }
+          ],
+          "constructors": [
+            "dict",
+            "list",
+            "str"
+          ]
+        },
+        {
+          "symbol": "alarm_fixture_control",
+          "line": 1222,
+          "end_line": 1321,
+          "returns": [
+            {
+              "line": 1319,
+              "expression": "dict(kind='native_alarm_fixture_source_result', contract=contract, data=data, prepared_context=after, remaining_matrix_not_qualified=True, descriptive_raw_report_valid=False, **{name: False for name in product.phase.FALSE_CLAIMS})"
+            }
+          ],
+          "constructors": [
+            "dict",
+            "str"
+          ]
+        },
+        {
+          "symbol": "forced_fixture_control",
+          "line": 1328,
+          "end_line": 1441,
+          "returns": [
+            {
+              "line": 1439,
+              "expression": "dict(kind='native_forced_fixture_source_result', contract=contract, data=data, prepared_context=after, remaining_matrix_not_qualified=True, attach_or_suspension_established=False, kill_causation_established=False, descriptive_raw_report_valid=False, **{name: False for name in product.phase.FALSE_CLAIMS})"
+            }
+          ],
+          "constructors": [
+            "bytes",
+            "dict",
+            "set",
+            "str"
+          ]
+        },
+        {
+          "symbol": "held_writer_control",
+          "line": 1448,
+          "end_line": 1595,
+          "returns": [
+            {
+              "line": 1593,
+              "expression": "dict(kind='native_held_writer_source_result', contract=contract, data=data, prepared_context=after, remaining_matrix_not_qualified=True, kill_causation_established=False, kernel_delivery_bound_established=False, descriptive_raw_report_valid=False, **{name: False for name in product.phase.FALSE_CLAIMS})"
+            },
+            {
+              "line": 1484,
+              "expression": null
+            },
+            {
+              "line": 1472,
+              "expression": null
+            }
+          ],
+          "constructors": [
+            "dict",
+            "set",
+            "str"
+          ]
+        },
+        {
+          "symbol": "helper_commands_public",
+          "line": 503,
+          "end_line": 512,
+          "returns": [
+            {
+              "line": 512,
+              "expression": "dict(environment_sha256=environment_digest, commands=copy.deepcopy(command_storage), resources=copy.deepcopy(resource_storage))"
+            }
+          ],
+          "constructors": [
+            "dict",
+            "set"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "native_admission.py",
+      "sha256": "41960459cc2ecee75a190983e57219197ca36d0bfedbe160db57196bb94e4327",
+      "selected": [
+        {
+          "symbol": "SourceAdmission.evidence",
+          "line": 113,
+          "end_line": 119,
+          "returns": [
+            {
+              "line": 114,
+              "expression": "dict(kind='native_controller_source_admission_only', product=PRODUCT, root=str(self.root), job=dict(self.job), host=dict(self.host), environment_sha256=self.environment_sha256, source_tree_sha256=self.source_tree_sha256, sources=self.sources, source_custody_checked=True, job_identity_is_not_host_attestation=True, tools_SDK_admitted=False, provider_restored=False, native_controls_qualified=False, native_execution_approved=False, descriptive_raw_report_valid=False, original_gate_passed=False, adopted=False, release_accepted=False)"
+            }
+          ],
+          "constructors": [
+            "dict",
+            "str"
+          ]
+        },
+        {
+          "symbol": "job_identity",
+          "line": 32,
+          "end_line": 48,
+          "returns": [
+            {
+              "line": 48,
+              "expression": "result"
+            }
+          ],
+          "constructors": []
+        },
+        {
+          "symbol": "host_identity",
+          "line": 58,
+          "end_line": 63,
+          "returns": [
+            {
+              "line": 63,
+              "expression": "value"
+            }
+          ],
+          "constructors": [
+            "dict"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "observer_file.py",
+      "sha256": "9052688264ab1c52d4a2d73d52cbde0f38e8d3ecbf74ede257037aa3aa4ea00e",
+      "selected": [
+        {
+          "symbol": "open_regular",
+          "line": 29,
+          "end_line": 41,
+          "returns": [
+            {
+              "line": 38,
+              "expression": "(descriptor, identity(status))"
+            }
+          ],
+          "constructors": []
+        },
+        {
+          "symbol": "ReportFile.evidence",
+          "line": 88,
+          "end_line": 92,
+          "returns": [
+            {
+              "line": 89,
+              "expression": "dict(path=str(self.path), metadata=self.metadata, sha256=self.digest, reverified_after_owner_finalization=self.verified_after_finalization, descriptor_open=self.descriptor is not None, close_error=self.close_error, full_artifact_readback_not_checked=True)"
+            }
+          ],
+          "constructors": [
+            "dict",
+            "str"
+          ]
+        },
+        {
+          "symbol": "NegativeReportFile.negative_evidence",
+          "line": 127,
+          "end_line": 129,
+          "returns": [
+            {
+              "line": 128,
+              "expression": "dict(mode=self.negative_state, absence_rechecked_after_finalization=self.absence_rechecked_after_finalization, report=self.evidence(), descriptive_raw_report_valid=False)"
+            }
+          ],
+          "constructors": [
+            "dict"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "process_pump.py",
+      "sha256": "0816e3f60fefbcef4785a9457912f0fd38f91f74d40fbe636077bd73e0316752",
+      "selected": [
+        {
+          "symbol": "Pump.kill_owned",
+          "line": 480,
+          "end_line": 513,
+          "returns": [
+            {
+              "line": 513,
+              "expression": "True"
+            },
+            {
+              "line": 482,
+              "expression": "False"
+            }
+          ],
+          "constructors": [
+            "dict",
+            "str"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "controller_owner.py",
+      "sha256": "19f196ff1e2db5d8399a72b4fe2494ef02e707e64a01178faf2c2429ecb04f88",
+      "selected": [
+        {
+          "symbol": "OwnedPump._owner_evidence",
+          "line": 317,
+          "end_line": 324,
+          "returns": [
+            {
+              "line": 318,
+              "expression": "dict(cancellation_signals_deferred=True, interrupted=self._pending_signal is not None, first_signal=self._pending_signal, first_signal_monotonic_ns=self._pending_stamp, signal_clock_failure=self._signal_clock_failure, signal_count=self._pending_count, handler_restoration_errors=restoration_errors, initial_dispositions=copy.deepcopy(self._initial_dispositions), initial_mask=list(self._initial_mask), finalization_complete=False, native_ownership_controls_not_checked=True)"
+            }
+          ],
+          "constructors": [
+            "dict",
+            "list"
+          ]
+        },
+        {
+          "symbol": "OwnedPump.finalized_exit_window",
+          "line": 260,
+          "end_line": 311,
+          "returns": [
+            {
+              "line": 307,
+              "expression": "dict(kind='finalized_exit_window_custody_data_only', window=window, phase_rows=rows, owner_manifest_storage=storage, owner_manifest_checked=True, published_manifest_checked=True, raw_stream_custody_checked=True, native_identity_checked=False, native_notice_source_not_checked=True, full_artifact_readback_not_checked=True, raw_stack_checked=False, descriptive_raw_report_valid=False, **{name: False for name in phase.FALSE_CLAIMS})"
+            }
+          ],
+          "constructors": [
+            "dict",
+            "set",
+            "str"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "observer_run.py",
+      "sha256": "0383f59d4de56f35fd5a19706eecc1a01bb4de8687cebd0a524781221209dcef",
+      "selected": [
+        {
+          "symbol": "FixedRun._git_projection",
+          "line": 200,
+          "end_line": 221,
+          "returns": [
+            {
+              "line": 221,
+              "expression": "value"
+            }
+          ],
+          "constructors": [
+            "bool",
+            "set"
+          ]
+        },
+        {
+          "symbol": "FixedRun._publish",
+          "line": 280,
+          "end_line": 287,
+          "returns": [
+            {
+              "line": 287,
+              "expression": "reference"
+            }
+          ],
+          "constructors": [
+            "dict",
+            "str"
+          ]
+        },
+        {
+          "symbol": "FixedRun._prepared_check",
+          "line": 262,
+          "end_line": 273,
+          "returns": [
+            {
+              "line": 273,
+              "expression": "value"
+            }
+          ],
+          "constructors": []
+        },
+        {
+          "symbol": "FixedRun._preparation_inputs",
+          "line": 304,
+          "end_line": 316,
+          "returns": [],
+          "constructors": [
+            "dict"
+          ]
+        },
+        {
+          "symbol": "FixedRun._control_result",
+          "line": 349,
+          "end_line": 365,
+          "returns": [
+            {
+              "line": 365,
+              "expression": "value"
+            }
+          ],
+          "constructors": [
+            "set"
+          ]
+        },
+        {
+          "symbol": "FixedRun.execute.finish",
+          "line": 433,
+          "end_line": 448,
+          "returns": [
+            {
+              "line": 448,
+              "expression": "dict(envelope=envelope, storage=storage)"
+            }
+          ],
+          "constructors": [
+            "dict",
+            "list",
+            "set",
+            "str",
+            "tuple"
+          ]
+        }
+      ]
+    }
+  ],
+  "unresolved_symbol_requests": [
+    {
+      "file": "process_pump.py",
+      "symbol": "ProcessPump.manifest",
+      "candidates": []
+    }
+  ],
+  "literal_nonstring_keys_across_31_code_roles": [],
+  "dynamic_dict_comprehensions": [
+    {
+      "file": "controller_owner.py",
+      "line": 102,
+      "key": "number",
+      "value": "signal.getsignal(number)"
+    },
+    {
+      "file": "controller_owner.py",
+      "line": 301,
+      "key": "channel",
+      "value": "phase.PhaseStream(channel)"
+    },
+    {
+      "file": "controller_owner.py",
+      "line": 330,
+      "key": "key",
+      "value": "copy.deepcopy(row.get(key))"
+    },
+    {
+      "file": "controller_owner.py",
+      "line": 311,
+      "key": "name",
+      "value": "False"
+    },
+    {
+      "file": "exit_notice.py",
+      "line": 115,
+      "key": "name",
+      "value": "getattr(event, name)"
+    },
+    {
+      "file": "exit_window.py",
+      "line": 170,
+      "key": "name",
+      "value": "False"
+    },
+    {
+      "file": "native_controller.py",
+      "line": 358,
+      "key": "name",
+      "value": "toolchain.environment[name]"
+    },
+    {
+      "file": "native_controller.py",
+      "line": 882,
+      "key": "name",
+      "value": "context['toolchain'].environment[name]"
+    },
+    {
+      "file": "native_controller.py",
+      "line": 1127,
+      "key": "name",
+      "value": "context['toolchain'].environment[name]"
+    },
+    {
+      "file": "native_controller.py",
+      "line": 1234,
+      "key": "name",
+      "value": "context['toolchain'].environment[name]"
+    },
+    {
+      "file": "native_controller.py",
+      "line": 1342,
+      "key": "name",
+      "value": "context['toolchain'].environment[name]"
+    },
+    {
+      "file": "native_controller.py",
+      "line": 1455,
+      "key": "name",
+      "value": "context['toolchain'].environment[name]"
+    },
+    {
+      "file": "native_controller.py",
+      "line": 1012,
+      "key": "name",
+      "value": "{key: state[key] for key in ('end', 'first_read_zero_ns', 'eof_processing_complete_ns')}"
+    },
+    {
+      "file": "native_controller.py",
+      "line": 970,
+      "key": "name",
+      "value": "False"
+    },
+    {
+      "file": "native_controller.py",
+      "line": 1012,
+      "key": "key",
+      "value": "state[key]"
+    },
+    {
+      "file": "native_controller.py",
+      "line": 1102,
+      "key": "key",
+      "value": "copy.deepcopy(row[key])"
+    },
+    {
+      "file": "native_controller.py",
+      "line": 1186,
+      "key": "command",
+      "value": "fixture.command(command, capture.now_ns() + 2 * NS)"
+    },
+    {
+      "file": "native_controller.py",
+      "line": 1207,
+      "key": "fixture.label",
+      "value": "[str(executable), 'live' if kind == 'wrong-parent' else 'nonfatal']"
+    },
+    {
+      "file": "native_controller.py",
+      "line": 1219,
+      "key": "name",
+      "value": "False"
+    },
+    {
+      "file": "native_controller.py",
+      "line": 1321,
+      "key": "name",
+      "value": "False"
+    },
+    {
+      "file": "native_controller.py",
+      "line": 1441,
+      "key": "name",
+      "value": "False"
+    },
+    {
+      "file": "native_controller.py",
+      "line": 1595,
+      "key": "name",
+      "value": "False"
+    },
+    {
+      "file": "observer_run.py",
+      "line": 164,
+      "key": "key",
+      "value": "dict(value)"
+    },
+    {
+      "file": "observer_run.py",
+      "line": 438,
+      "key": "label",
+      "value": "row[3]"
+    },
+    {
+      "file": "observer_run.py",
+      "line": 439,
+      "key": "label",
+      "value": "dict(path=str(row[0].relative_to(self._output)), sha256=row[2])"
+    },
+    {
+      "file": "observer_run.py",
+      "line": 440,
+      "key": "label",
+      "value": "dict(path=str(row[0].relative_to(self._output)), bytes=row[2], sha256=row[3])"
+    },
+    {
+      "file": "observer_run.py",
+      "line": 444,
+      "key": "name",
+      "value": "False"
+    },
+    {
+      "file": "phase_window.py",
+      "line": 309,
+      "key": "name",
+      "value": "False"
+    },
+    {
+      "file": "process_pump.py",
+      "line": 333,
+      "key": "key",
+      "value": "copy.deepcopy(row[key])"
+    },
+    {
+      "file": "process_pump.py",
+      "line": 552,
+      "key": "k",
+      "value": "copy.deepcopy(row[k])"
+    },
+    {
+      "file": "product_controller.py",
+      "line": 306,
+      "key": "name",
+      "value": "environment[name]"
+    },
+    {
+      "file": "product_controller.py",
+      "line": 52,
+      "key": "name",
+      "value": "phase.PhaseStream(name)"
+    },
+    {
+      "file": "product_controller.py",
+      "line": 316,
+      "key": "name",
+      "value": "False"
+    },
+    {
+      "file": "product_controller.py",
+      "line": 326,
+      "key": "name",
+      "value": "env.get(name)"
+    },
+    {
+      "file": "product_controller.py",
+      "line": 331,
+      "key": "name",
+      "value": "lambda raw, name=name: state.feed(name, raw)"
+    },
+    {
+      "file": "product_controller.py",
+      "line": 332,
+      "key": "name",
+      "value": "lambda name=name: state.finish(name)"
+    },
+    {
+      "file": "sample_report.py",
+      "line": 240,
+      "key": "symbol",
+      "value": "[i for i, node in eligible if node['symbol'] == symbol]"
+    }
+  ],
+  "dispositions": [
+    {
+      "boundary": "GitContext._project/evidence",
+      "decision": "I observe dict keyword keys, string digests, literal bool flags, row counts and origin_files lists. META_KEYS are literal strings; raw metadata marks come from stat integers. Internal Path keys in origins are not exported as a keyed map; origin_files uses values()."
+    },
+    {
+      "boundary": "capture_product packet",
+      "decision": "I observe dict keyword/string-literal keys, explicit str(path)/repr(error), integer counters/ns values, flags and nested metadata/window/report projections. expected_image/raw stdout bytes stay internal or are retained through references. Dynamic packet.update fields come from selected native readers/owner projections and remain unproved runtime types."
+    },
+    {
+      "boundary": "six controls",
+      "decision": "I inspect live/identity(wrong-parent/nonfatal)/alarm/forced/held-writer return dict builders and their data references. They use plain dict/deepcopy and tuple generations/brackets. I find no explicit subclass constructor or literal non-string dict key. Nested packets/owner/report/contract projections remain dynamic boundaries; deepcopy preserves aliasing."
+    },
+    {
+      "boundary": "prepared source/toolchain/helper/observer/retained projections",
+      "decision": "SourceAdmission.evidence, Toolchain.verify, RestoredFiles.evidence/verify and prepared_unchanged select dict projections, not the complete live context/provider image objects. Snapshot maps use str(path), helper maps use fixed string names, retained entries use paths/digests/len/mode. File records and command/resource receipts include decoded JSON and syscall metadata; I do not prove their actual types without native execution."
+    },
+    {
+      "boundary": "owner/pump/signal metadata",
+      "decision": "kill_owned exports reason=str(reason), bool group/call flags and ns integers, not signal.SIGKILL itself. initial_dispositions keys use str(int(number)); initial_mask uses int(number). _owner_evidence exports a CPython handler number/None as first_signal, not an explicit Signals constant. This depends on the actual host callback contract, still unqualified."
+    },
+    {
+      "boundary": "run envelope/publication",
+      "decision": "The envelope uses keyword keys, fixed string LABELS/document/resource/preparation labels, string relative paths and integer counts/hash references. _publish normalizes before its existing publisher; _git_projection retains strict field guards. Shared references and tuple transport are intentional; every _normalize caller receives the stricter new raw rule."
+    }
+  ],
+  "limits": "I catalog source builders and boundary transformations, not a whole-program type proof. No actual producer/native/control/product executes. Dynamic returns, decoded external data, callbacks and deepcopy aliases are not qualified. The first real use may intentionally fail closed on a previously coerced shape.",
+  "candidate_executed": false,
+  "target_module_imported": false
+}

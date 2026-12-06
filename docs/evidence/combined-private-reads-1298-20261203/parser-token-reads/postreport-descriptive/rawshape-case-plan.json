@@ -1,0 +1,23 @@
+{
+  "kind": "manual_case_inventory_before_execution",
+  "sections": [
+    {
+      "name": "raw_graph",
+      "expected_cases": 66,
+      "derivation": "21 scalar/container positives +1 shared output +3 cycles +13 raw refusals +4 key refusals +5 callback traps +5 old coercions +2 memo cases +1 deep validator +4 serializer-limit propagation +1 mutation propagation +3 encoder propagation +3 guard propagation"
+    },
+    {
+      "name": "typed_equivalence",
+      "expected_cases": 29,
+      "derivation": "8 positives +12 negatives +3 old aliases +1 cyclic left +4 invalid right +1 pair memo"
+    },
+    {
+      "name": "caller_composition",
+      "expected_cases": 36,
+      "derivation": "12 six-label controls +1 control root +8 prepared/current/cache guard/disabled +1 prepared positive +1 preparation positive +4 preparation guard/disabled +1 disabled control +1 product positive +1 product root +5 product refusals +1 old product enum"
+    }
+  ],
+  "expected_total": 131,
+  "claims": "I require the reviewed finite inventory exactly, not a minimum count. This is an authoring count, not a passing receipt.",
+  "recursion_correction": "I preserve all131labels/counts. Each of the two existing recursion cases records real return/RecursionError and separately injects exact RecursionError identity; no universal1032-level limit is claimed."
+}
