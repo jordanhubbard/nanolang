@@ -1,0 +1,48 @@
+{
+  "actual_source_order": {
+    "check_counts_is_live_CHECKS_alias": true,
+    "final_pin_loop_line": 106,
+    "other_counter_fields_are_eager_call_results": true,
+    "report_construction_line": 105,
+    "serialization_line": 107
+  },
+  "broader_regression_security_product_gates_preserved": true,
+  "corrected_metadata_execution_performed": false,
+  "diagnostic_scope": "I inspect immutable retained JSON and source AST only; I execute no project helper, auditor, source model, target, control, API or worker.",
+  "focused_attribution_checks": {
+    "entire_discrepancy_exactly_equals_final_pin_calls_and_labels": true,
+    "header_count_exactly_equals_pre_final_state": true,
+    "header_label_count_exactly_equals_pre_final_state": true,
+    "header_list_exactly_equals_pre_final_state": true
+  },
+  "full_suite_run": false,
+  "issue": 1357,
+  "kind": "focused_retained_counter_diagnosis",
+  "late_pin_checks": {
+    "calls": 4609,
+    "each_multiplicity_one": true,
+    "labels": 4609
+  },
+  "original_invariants": {
+    "header_check_list_equals_retained_map": false,
+    "header_count_equals_retained_map": false,
+    "header_unique_count_equals_retained_map": false
+  },
+  "parent_commit": "aef1523121afc02852f15e2080b05182431d1887",
+  "production_code_changed": false,
+  "repair_boundary": "I must construct all report views after final pin verification, then freeze the completed counter map before serialization.",
+  "report_preserved_byte_for_byte": true,
+  "reported_header": {
+    "calls": 1559511,
+    "labels": 9843
+  },
+  "retained_map": {
+    "calls": 1564120,
+    "labels": 14452
+  },
+  "retained_report_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/readback.json",
+  "retained_report_sha256": "0fc6384b35ee8019c9e089522db77df6ca920c7c877e9d9c36f150a640cb23f2",
+  "root_cause": "I snapshot scalar/list headers before the final pin loop while retaining a live CHECKS dictionary reference; final pins mutate only the latter view.",
+  "source_path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/readback1356.py",
+  "source_sha256": "293efbf0d399fb2910d1a90bafaad5a402c7646f84c12a27612e3b3ad6d2bb38"
+}
