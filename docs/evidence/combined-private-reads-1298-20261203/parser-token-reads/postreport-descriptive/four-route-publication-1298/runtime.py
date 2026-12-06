@@ -150,7 +150,14 @@ def baseline(run):
  elif run.stage=='baseline-entry':
   m=run.module('baseline-entry/check.py','preserved_entry');value=invoke_main(m);run.check('entry baseline unchanged2119+4358',value['complete'] is True and value['count']==len(value['checks'])==2119 and value['direct_controls']==4358)
  else:
-  original=run.raw('baseline-selector/check.py').decode();adapted=run.raw('legacy-selection-check.py.txt').decode();delta=json.loads(run.raw('legacy-selection-edit.json'));at=delta['position_chars'];run.check('one output relocation input',original.count(delta['before'])==1 and original[at:at+len(delta['before'])]==delta['before']);run.check('one exact output relocation and inverse',adapted==original[:at]+delta['after']+original[at+len(delta['before']):] and adapted[:at]+delta['before']+adapted[at+len(delta['after']):]==original)
+  original=run.raw('baseline-selector/check.py').decode();adapted=run.raw('legacy-selection-check.py.txt').decode();delta=json.loads(run.raw('legacy-selection-edit.json'));expected=original
+  run.check('two output path relocation inputs',delta['assertions_changed'] is False and len(delta['edits'])==2 and sha(original.encode())==delta['original_sha256'])
+  for edit in delta['edits']:
+   need(expected.count(edit['before'])==1);expected=expected.replace(edit['before'],edit['after'])
+  inverse=adapted
+  for edit in reversed(delta['edits']):
+   need(inverse.count(edit['after'])==1);inverse=inverse.replace(edit['after'],edit['before'])
+  run.check('two exact output path relocations and inverse',adapted==expected and inverse==original and sha(adapted.encode())==delta['adapted_sha256'])
   m=run.module('legacy-selection-check.py.txt','preserved_selector',namespace={'OUTPUT_ROOT':str(run.output/'historical-runs')});m.__file__=str(run.path('baseline-selector/check.py'));m.D=run.path('baseline-selector/check.py').parent
   value=invoke_main(m);run.check('selector baseline original205checks',value['complete'] is True and value['count']==len(value['checks'])==205)
  return value
