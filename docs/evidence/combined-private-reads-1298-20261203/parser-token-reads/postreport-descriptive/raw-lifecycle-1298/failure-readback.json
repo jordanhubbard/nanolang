@@ -1,0 +1,16 @@
+{
+  "cases": 146,
+  "cohort_sha256": "01bc76796b5ca6ced93e44492561fa3c694cb7946d78ba109156dcb4f28b0e77",
+  "complete": false,
+  "count": 948,
+  "diagnostics": 129,
+  "first_failure": "variant exact inverse lifecycle_projection",
+  "input_count": 2162,
+  "metadata_only": true,
+  "remaining_lanes_unrun": true,
+  "sources_unchanged": true,
+  "stderr_sha256": "6faca9dc38a01a2f0b9a92d2fea87a3422040025337d9bc14cb6d5efe813fecb",
+  "stdout_sha256": "84f3bd342b845d5f624a42f2fc4b6200dd376e7c531020b2b9229eef006cca21",
+  "target_replayed": false,
+  "variants": 3
+}

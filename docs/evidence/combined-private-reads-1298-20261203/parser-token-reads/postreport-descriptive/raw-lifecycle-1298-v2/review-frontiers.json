@@ -1,0 +1,36 @@
+{
+  "claim": "six-route positives plus selected guard negatives",
+  "findings": [
+    {
+      "file": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/raw-lifecycle-1298/test_cases.py.txt",
+      "problem": "Identified uncovered-guard frontier. Individual resealed-mutation evidence exists for these guards: raw packet parse/live validation (8 mutations \u00d7 6 routes), context types, retained refusal text and expected_refusal type (live 4, alarm 2, wrong-parent 1, nonfatal 1), sampler pid/reap/argv and pipe fields (live, alarm, forced), held row/deadline/classification/slice types, lifecycle projection (forced, held), consumed-key deletion, held group-action flags, retained-q order, plus five sensitivity variants and the isolated capture-helper variant. These kernel guards have NO per-guard mutation negative, only positive coverage: live_schedule, heartbeat_projection and start_command; alarm arm/note/reap projections; identity_exit_projection and identity_notice_policy; finish_command x/r/q, including the three-flag q projection; launched_executables; retained_query_facts; mixed_generations; mixed_query_order; identity_finish_order; nonfatal_ack_order; identity_policies and policy_binding; actual_child_parent and queried_parent; held_slot_window and held_slot_state; the held writer_group shape; and the forced startup/action windows. The positives would fail if a guard over-refused, but a silently deleted guard in these places would not be caught.",
+      "requested_change": "Do not treat the cohort result as per-guard evidence for the listed guards. In the results review, record them as an explicit uncovered frontier, or add resealed single-field mutations with exact private-reason assertions. Do not widen any claim beyond the six-route positive plus selected-guard coverage.",
+      "severity": "low"
+    },
+    {
+      "file": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/raw-lifecycle-1298/model_cases.py.txt",
+      "problem": "model_cases.py.txt:118 hard-codes the nonfatal refusal receipt text 'I refuse a non-default alarm fixture policy'. The matching kernel literal is reader_query_lifecycle.py:94. test_cases.py.txt:196-198 compares helper.default_alarm_policy against k._default_policy only on the positive path, so nothing differentially compares the negative text with the pinned source oracle. I confirmed by reading native_controller.py:1105-1110 that the source text is identical (identity.require emits the message verbatim; native_controller.py:1174 uses the same message as the fragment), so I found no actual defect, but the check is self-confirming for the text.",
+      "requested_change": "Add a differential that runs helper.default_alarm_policy(<nonfatal ready>) and compares its refusal text with k._default_policy's and with the model receipt, or record this literal as source-read only in the results review.",
+      "severity": "low"
+    },
+    {
+      "file": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/raw-lifecycle-1298/check.py",
+      "problem": "The report flag all_six_raw_routes_checked=True is required by supervisor.py and readback.py. It means six positives plus a subset of guard negatives, not every raw guard. The helper-returncode negative covers only zombie 0 to 2 for live and alarm; it has no reverse case (absent or held-absence with returncode 0, or an optional-API-absent zombie with 0).",
+      "requested_change": "Treat the flag as a coverage-scoped statement in the results review. Optionally rename it to six_route_positive_and_selected_guard_negatives_checked, or add the reverse helper-returncode mutations. Keep all authority flags False.",
+      "severity": "low"
+    },
+    {
+      "file": "raw-lifecycle-1298-v2/readback.py.txt",
+      "problem": "Readback checks the cohort, the pins, the child custody, and the 2104-input preservation. It never recomputes the sha256 of rawlife1298-complete-v2-review.json, -invocation.json, or -prompt.txt against the cohort's review_sha256 and review_invocation_sha256. It also does not recheck the authorization predicate: verdict approve, scope phrase, tools Read/Glob/Grep, no MCP, no nested agents, no edits. That predicate is enforced only at supervisor time.",
+      "requested_change": "Optionally add metadata-only readback checks that the current review, invocation, and prompt hashes equal the values stored in cohort.json and that the invocation/review authorization fields match. This is not required for approval, because the supervisor already gates on them. A fresh readback epoch is not required.",
+      "severity": "low"
+    },
+    {
+      "file": "raw-lifecycle-1298-v2/test_cases.py.txt",
+      "problem": "The original COMPLETE lows remain limited frontiers and are carried forward correctly in successor.md: no individual mutation coverage for the long list of listed guards, the nonfatal policy refusal literal verified by source read only, and no reverse helper-returncode negatives. Results must therefore be reported as six-route positives plus selected guard negatives, not every guard. The old 15-reader selector is still current, and there is no changed kernel or production selector.",
+      "requested_change": "When reporting the fresh cohort, state those frontiers and the false flags verbatim. Do not describe the result as full guard, full lifecycle, or original-clock coverage.",
+      "severity": "low"
+    }
+  ],
+  "scope_widened": false
+}

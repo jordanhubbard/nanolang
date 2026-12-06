@@ -1,0 +1,13 @@
+{
+  "body_matches_prior_snapshot": true,
+  "body_sha256": "eb8db5497c5a060167634632989fb850b014758139ee96f8cd1077677868d58c",
+  "comments": 342,
+  "html_url": "https://github.com/jordanhubbard/nanolang/issues/1298",
+  "number": 1298,
+  "prior_snapshot_sha256": "e1a0127e40a752ab62001827b9504997d1ef4f45d49da33b80834999aaf172a0",
+  "recorded_at": "2026-12-06T10:49:15.807404+00:00",
+  "snapshot_scope": "Current complete body and gh-returned comments; no full historical comment audit or issue closure claimed",
+  "state": "open",
+  "title": "Keep my native shadow-emitter setup within the original deadline",
+  "updated_at": "2026-12-06T10:47:40Z"
+}

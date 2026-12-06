@@ -1,0 +1,24 @@
+"""I inventory source ASTs only; I execute no producer, checker or model."""
+from pathlib import Path
+import ast,hashlib,json
+R=Path.cwd();B=R/'docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive';H=B/'publication-control-1346-v4';D=B/'raw-lifecycle-1298';records=[]
+raw=(H/'successor/native_controller.py').read_bytes();text=raw.decode();tree=ast.parse(raw)
+for route,name in [('live','live_fixture_control'),('wrong-parent','identity_fixture_control'),('nonfatal','identity_fixture_control'),('alarm','alarm_fixture_control'),('forced','forced_fixture_control'),('held-writer','held_writer_control')]:
+ f=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name==name);rows=[]
+ class Walk(ast.NodeVisitor):
+  def __init__(self):self.scope=[]
+  def visit_FunctionDef(self,n):self.scope.append(n.name);self.generic_visit(n);self.scope.pop()
+  visit_AsyncFunctionDef=visit_FunctionDef
+  def visit_Call(self,n):
+   label=ast.unparse(n.func)
+   if any(w in label for w in ('query','lifecycle','bind_capture','bind_finalized','data.update','parse_query')):rows.append(dict(scope=list(self.scope),line=n.lineno,end_line=n.end_lineno,call=label,source=ast.get_source_segment(text,n)))
+   self.generic_visit(n)
+  def visit_Return(self,n):
+   if self.scope==[name]:rows.append(dict(scope=list(self.scope),line=n.lineno,end_line=n.end_lineno,outer_return=True,source=ast.get_source_segment(text,n)))
+   self.generic_visit(n)
+ Walk().visit(f);records.append(dict(route=route,function=name,file=str((H/'successor/native_controller.py').relative_to(R)),sha256=hashlib.sha256(raw).hexdigest(),function_sha256=hashlib.sha256(ast.get_source_segment(text,f).encode()).hexdigest(),sites=rows,producer_code_executed=False))
+deps={}
+for name in ['native_controller.py','controller_io.py','controller_owner.py','identity.py','fixture_checks.py','forced_sampler.py','held_writer.py','detached_identity.py','sample_status.py','sampler_custody.py','death_sampler.py','phase_window.py']:
+ p=H/'successor'/name;body=p.read_bytes();deps[name]=dict(path=str(p.relative_to(R)),bytes=len(body),sha256=hashlib.sha256(body).hexdigest())
+(D/'source-inventory-v2.json').write_text(json.dumps(dict(metadata_only=True,producer_code_executed=False,routes=records,producer_dependencies=deps,previous_reader_files={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted((H/'readers').glob('*.py'))}),indent=2,sort_keys=True)+'\n')
+print(json.dumps(dict(metadata_only=True,routes=len(records),dependencies=len(deps),producer_code_executed=False)))

@@ -1,0 +1,247 @@
+"""I mutate independently resealed source/data fixtures and retain exact guard evidence."""
+from contextlib import ExitStack
+from unittest.mock import patch
+import ast,copy,dataclasses,json,sys,types
+
+def run(h,models):
+    m=h.document;k=m.raw_lifecycle;need=h.need;encode=h.encode;sha=h.sha;records=h.cases
+    false_flags=('original_finish_request_clock_observed','original_finish_request_ordering_bound','actual_owner_custody_checked','native_policies_cross_bound','sampler_full_status_checked','caller_outcome_authenticated','source_host_authenticated','clock_authenticated','signal_census_checked','raw_control_semantics_checked','full_artifact_reference_closure_checked','independent_full_reader_checked','whole_main_approved','native_execution','platform_accepted','security_accepted','release_accepted')
+    def call(c,target=None):return (k if target is None else target).verify(*models.arguments(c))
+    def trace(error):
+        rows=[];seen=set()
+        while error is not None and id(error) not in seen:
+            seen.add(id(error));tb=error.__traceback__
+            while tb:
+                rows.append((tb.tb_frame.f_code.co_filename.split('/')[-1],tb.tb_frame.f_code.co_name,tb.tb_lineno));tb=tb.tb_next
+            error=error.__cause__
+        return rows
+    def positive(name,c):
+        v=call(c);need(name+' exact raw result',type(v) is k.Result and v.control==c['route'] and v.reported_query_relations_match is True and v.reported_retained_order_relations_match is True)
+        flags=[f.name for f in dataclasses.fields(k.Result) if f.type is bool];need(name+' nonvacuous exact flags',set(flags)==set(false_flags)|{'reported_query_relations_match','reported_retained_order_relations_match'} and all(getattr(v,n) is False for n in false_flags))
+        need(name+' exact query reference coverage',set(v.query_references)=={('controls/'+c['route']+'/capture/'+label+'.stdout',len(raw),sha(raw)) for label,(_,ctx,raw) in c['queries'].items()})
+        need(name+' protocol-derived PID',v.controller_pid==100 and all(child.controller_pid==v.controller_pid for label,child in v.capture.protocols))
+        if c['route'] in ('live','alarm'):need(name+' precise weaker q claim',v.lifecycle_claim_kind=='replayed_under_retained_q_write_substitute' and 'original_live_alarm_finish_request_clock_unretained_1349' in v.obligations)
+        if c['route'] in ('live','wrong-parent','nonfatal','alarm'):need(name+' four-route publication pending','four_route_publication_readback_not_checked' in v.obligations)
+        if c['route'] in ('forced','held-writer'):
+            result=m.verify(*models.arguments(c));need(name+' mandatory composed typed child',type(result.lifecycle) is k.Result and result.reported_raw_query_lifecycle_bound is True and result.lifecycle.root==result.root and result.lifecycle.capture==result.capture and result.lifecycle.controller_pid==result.controller_pid and result.lifecycle.document_reference==result.document_reference and result.lifecycle.owner_reference==result.owner_reference)
+            need(name+' whole-control false in parent',result.raw_control_semantics_checked is False and result.independent_full_reader_checked is False and result.native_execution is False and result.source_host_authenticated is False)
+        records.append(dict(name=name,kind='positive',control=c['route'],queries=len(v.query_references),claim=v.lifecycle_claim_kind));return v
+    def negative(name,c,reason,fragment=None,*,parent=False):
+        args=models.arguments(c);error=h.raised(name+' private',lambda:k._verify(*args),k._Invalid,exact=True)
+        need(name+' exact private reason',error.reason==reason)
+        frames=trace(error);need(name+' attributed own source site',any(f[0]=='reader_query_lifecycle.py' for f in frames))
+        if fragment is not None:
+            cause=error.__cause__;need(name+' pinned source refusal cause',cause is not None and fragment in str(cause) and any(f[0]=='identity.py' for f in frames))
+        public=h.raised(name+' public',lambda:k.verify(*args),k.LifecycleRefusal,exact=True)
+        need(name+' constant public redaction',public.args==('I refuse my reported raw control lifecycle.',) and public.__cause__ is None and public.__context__ is None and public.__suppress_context__ is True)
+        if parent:
+            e=h.raised(name+' strict parent',lambda:m.verify(*args),m.DocumentRefusal,exact=True);need(name+' strict parent redaction',e.args==('I refuse my reported control document.',) and e.__cause__ is None and e.__context__ is None)
+        h.diagnostics.append(dict(name=name,source_frames=frames))
+        records.append(dict(name=name,kind='negative',control=c['route'],reason=reason,source_functions=sorted({(f[0],f[1]) for f in frames if f[0] in h.config['readers']})))
+    def variant(name,before,after):
+        raw=h.sources['reader/reader_query_lifecycle.py'].decode();need('one variant source edit '+name,raw.count(before)==1);changed=raw.replace(before,after,1)
+        need('variant exact inverse '+name,changed.replace(after,before,1)==raw);ast.parse(changed)
+        result=h.module('rawlife_intentionally_bad_'+name,changed,'<trusted-rawlife-variant-'+name+'>')
+        h.variants.append(dict(name=name,before=before,after=after,source_sha256=sha(changed.encode()),inverse_checked=True));return result
+    def mutate_packet(c,label,fn):
+        value=copy.deepcopy(c);packet=value['queries'][label][0];fn(packet);raw=json.dumps(packet,separators=(',',':'),allow_nan=True).encode()+b'\n';models.rebind(value,label,raw);return models.seal(value)
+
+    # Source-oracle positives first. Unvalidated report/image/policy fields remain explicit.
+    base={route:models.build(route) for route in ('live','wrong-parent','nonfatal','alarm','forced','held-writer')}
+    for route,c in base.items():positive('base '+route,c)
+    for route in ('live','alarm'):positive('optional zombie APIs absent '+route,models.build(route,optional=False))
+    positive('permitted live-post sequential PID reuse',models.build('live',reuse=True))
+    positive('held optional leader lookup absent',models.build('held-writer',leader=True))
+    for states in [('writer_zombie','absent'),('writer_zombie','writer_zombie','absent'),('writer_zombie','writer_zombie','writer_zombie')]:positive('held slots '+','.join(states),models.build('held-writer',states=states))
+
+    contracts=json.loads(h.sources['source-contracts.json'])
+    need('forced source exact schema',set(contracts['record_fields']['forced'])==k.FORCED)
+    need('held source exact schema',set(contracts['record_fields']['held'])==k.HELD)
+    for route in ('live','alarm','forced','held-writer'):
+        c=base[route];data=c['control']['data'];sample=models.row(c,'sample') if route!='held-writer' else models.row(c,'held-parent');rawmap=c['capture']['rawmap'];prefix='controls/'+route+'/capture/'
+        if route=='forced':observed=k._forced_record(json.loads(encode(data['forced_sampler'])),sample,rawmap,prefix,300);oracle=c['oracle_records']['forced']
+        elif route=='held-writer':observed=k._held_record(json.loads(encode(data['guard'])),sample,models.protocol(c),rawmap,prefix,k.identity.validate_query(c['queries']['held-pre'][0],**data['pre_context'])['generations']);oracle=c['oracle_records']['held']
+        elif route=='alarm':observed=k._alarm_record(json.loads(encode(data['negative_sampler'])),sample,rawmap,prefix,300);oracle=c['oracle_records']['alarm']
+        else:
+            observed=data['sampler_status'];oracle=c['oracle_records']['live'];k.held.status.validate(observed)
+        need('actual source-oracle record differential '+route,k.grammar._same(observed,oracle));records.append(dict(name='source differential '+route,kind='differential',control=route))
+    for leader in (False,True):
+        for states in [('absent',),('writer_zombie','absent'),('writer_zombie','writer_zombie','absent'),('writer_zombie','writer_zombie','writer_zombie')]:
+            c=models.build('held-writer',leader=leader,states=states);data=c['control']['data'];observed=k._held_record(json.loads(encode(data['guard'])),models.row(c,'held-parent'),models.protocol(c),c['capture']['rawmap'],'controls/held-writer/capture/',k.identity.validate_query(c['queries']['held-pre'][0],**data['pre_context'])['generations'])
+            need('held differential action/slots '+str(leader)+str(states),k.grammar._same(observed,c['oracle_records']['held']))
+    # Mutate raw packets after rebuilding every stream/owner/storage/document/root digest.
+    packet_mutations=[
+        ('owner',lambda p:p.update(helper_ppid=101),'query_live','foreign identity helper owner'),
+        ('ABI',lambda p:p['state_constants'].update(SRUN=2.0),'query_live','incompatible native state constants'),
+        ('short BSD',lambda p:p['parent']['first_bsd'].update(result=135),'query_live','short or incompatible parent first BSD'),
+        ('parent chain',lambda p:p['parent']['first_bsd'].update(ppid=101),'query_live','wrong parent first BSD parent chain'),
+        ('zombie as live',lambda p:p['child']['first_bsd'].update(status=5),'query_live','zombie, stopped'),
+        ('microseconds',lambda p:p['parent']['first_bsd'].update(start_microseconds=1000000),'query_live','invalid parent first BSD generation'),
+        ('NaN',lambda p:p.update(before_ns=float('nan')),'query_parse:','nonfinite identity JSON'),
+        ('failed clock',lambda p:p.update(before_ok=False),'query_live','failed or foreign query clock'),
+    ]
+    for route,c in base.items():
+        label=next(iter(c['queries']))
+        for name,fn,reason,fragment in packet_mutations:
+            altered=mutate_packet(c,label,fn);negative('raw '+route+' '+name,altered,reason+label if reason.endswith(':') else reason,fragment,parent=route in ('forced','held-writer'))
+        altered=copy.deepcopy(c);models.rebind(altered,label,b'owner-query:'+label.encode()+b'\n');models.seal(altered)
+        negative('old placeholder raw bytes '+route,altered,'query_parse:'+label,'malformed identity JSON',parent=route in ('forced','held-writer'))
+        altered=copy.deepcopy(c);raw=c['queries'][label][2];models.rebind(altered,label,b'{"helper_pid":1,'+raw[1:]);models.seal(altered)
+        negative('duplicate raw key '+route,altered,'query_parse:'+label,parent=route in ('forced','held-writer'))
+        for field,bad in [('helper_pid',True),('outer_start_ns',-1),('helper_returncode',0.0),('parent_pid',False)]:
+            altered=copy.deepcopy(c);altered['queries'][label][1][field]=bad;models.seal(altered)
+            negative('context type '+route+field,altered,'context_integer:'+label+':'+field,parent=route in ('forced','held-writer'))
+    # Exact retained refusal strings are checked against actual validator calls, not substrings.
+    for route,keys in [('live',('zombie_refusal','absent_refusal','path_refusal','generation_refusal')),('alarm',('zombie_refusal','absent_refusal')),('wrong-parent',('refusal',)),('nonfatal',('refusal',))]:
+        for key in keys:
+            altered=copy.deepcopy(base[route]);altered['control']['data'][key]['error']='I model a forged refusal.';models.seal(altered)
+            tag={'wrong-parent':'wrong_parent_refusal','nonfatal':'nonfatal_policy_refusal'}.get(route,key)
+            negative('forged retained refusal '+route+key,altered,'refusal_value:'+tag)
+            altered=copy.deepcopy(base[route]);altered['control']['data'][key]['expected_refusal']=1;models.seal(altered);negative('typed retained refusal '+route+key,altered,'refusal_value:'+tag)
+    # Record reconstruction checks; source model oracles do not become native observations.
+    for route,key in [('live','sampler_status'),('alarm','negative_sampler'),('forced','forced_sampler')]:
+        for field,bad in [('sampler_pid',999),('sampler_reap_observation_ns',1),('argv',['forged'])]:
+            altered=copy.deepcopy(base[route]);altered['control']['data'][key][field]=bad;models.seal(altered)
+            negative('record mismatch '+route+field,altered,'sampler_row:'+field,parent=route=='forced')
+        for field,bad in [('eof',False),('total_bytes',True),('raw_hex','00'),('sha256','0'*64)]:
+            altered=copy.deepcopy(base[route]);altered['control']['data'][key]['pipes']['stdout'][field]=bad;models.seal(altered)
+            negative('record pipe '+route+field,altered,{'eof':'pipe_eof','total_bytes':'pipe_integer:total_bytes'}.get(field,'pipe_bytes'),parent=route=='forced')
+    for field,bad,reason in [('parent_pid',999,'held_row:parent_pid'),('classification','forged','held_classification'),('drain_deadline_ns',1,'held_deadline_value:drain_deadline_ns')]:
+        altered=copy.deepcopy(base['held-writer']);altered['control']['data']['guard'][field]=bad;models.seal(altered);negative('held record '+field,altered,reason,parent=True)
+    for field,bad in [('coverage_start_index',True),('coverage_count',-1)]:
+        altered=copy.deepcopy(base['held-writer']);altered['control']['data'][field]=bad;models.seal(altered);negative('held slice type '+field,altered,'coverage_start' if field=='coverage_start_index' else 'coverage_count',parent=True)
+    for route in ('forced','held-writer'):
+        altered=copy.deepcopy(base[route]);data=altered['control']['data'];data['lifecycle']['generation_and_progress_bound' if route=='forced' else 'held_refusal_and_lifecycle_bound']=False;models.seal(altered)
+        negative('forged lifecycle '+route,altered,'lifecycle_projection' if route=='forced' else 'held_lifecycle_projection',parent=True)
+    # Public/typed child boundaries. Spy counts remain outside normalized exceptions.
+    for route in ('forced','held-writer'):
+        c=base[route];args=models.arguments(c);actual=k.verify(*args)
+        for bad,reason in [(None,'lifecycle_type'),(dataclasses.replace(actual,native_execution=True),'lifecycle_claims')]:
+            with patch.object(k,'verify',return_value=bad) as spy:
+                error=h.raised('parent rejects bad lifecycle child '+route+reason,lambda:m._verify(*args),m._Invalid,exact=True)
+            need('parent typed child private reason '+route+reason,error.reason==reason and spy.call_count==1)
+    # Fixed-guard sensitivity: same otherwise-valid bytes, one reversible source edit.
+    altered=copy.deepcopy(base['forced']);label='forced-pre';packet,ctx,raw=altered['queries'][label];ctx['helper_pid']=7000;packet['helper_pid']=7000;models.rebind(altered,label,json.dumps(packet,separators=(',',':')).encode()+b'\n');models.seal(altered)
+    negative('context PID sensitivity baseline',altered,'context_binding:forced-pre:helper_pid',parent=True)
+    bad=variant('context_pid',"_same(context[k],v,'context_binding:'+label+':'+k)","None if k=='helper_pid' else _same(context[k],v,'context_binding:'+label+':'+k)")
+    need('disabled context binding accepts same resealed bytes',call(altered,bad).reported_query_relations_match is True)
+    altered=copy.deepcopy(base['forced']);altered['control']['data']['forced_sampler']['sampler_pid']=999;models.seal(altered)
+    bad=variant('sampler_pid',"_same(record[k],expected,'sampler_row:'+k)","None if k=='sampler_pid' else _same(record[k],expected,'sampler_row:'+k)")
+    need('disabled sampler binding accepts same resealed bytes',call(altered,bad).reported_query_relations_match is True)
+    altered=copy.deepcopy(base['live']);altered['control']['data']['path_refusal']['error']='forged';models.seal(altered)
+    bad=variant('refusal_text',"_need(receipt['expected_refusal'] is True and type(receipt['error']) is str and receipt['error']==str(error),'refusal_value:'+tag)","_need(True,'refusal_value:'+tag)")
+    need('disabled refusal comparison accepts same resealed bytes',call(altered,bad).reported_query_relations_match is True)
+    altered=copy.deepcopy(base['forced']);altered['control']['data']['lifecycle']['generation_and_progress_bound']=False;models.seal(altered)
+    bad=variant('lifecycle_projection',"_same(data['lifecycle'],replay,'lifecycle_projection')","None")
+    need('disabled lifecycle projection accepts same resealed bytes',call(altered,bad).reported_retained_order_relations_match is True)
+    altered=copy.deepcopy(base['held-writer']);need('nonzero held coverage index for sensitivity',altered['control']['data']['coverage_start_index']>0);altered['control']['data']['coverage_start_index']-=1;models.seal(altered)
+    negative('held original coverage index sensitivity',altered,'held_coverage_slice_bounds',parent=True)
+    bad=variant('coverage_index',"start==row['exit_observation']['exit_coverage_index'] and start<count<=len(iterations)","start<count<=len(iterations)")
+    need('disabled coverage-index binding accepts same resealed bytes',call(altered,bad).reported_retained_order_relations_match is True)
+    # Explicit q wrapper scope: an unauthenticated retained bound is necessary but weaker.
+    stub_calls=[]
+    def stub(**kw):stub_calls.append(kw);return dict(model_only=True)
+    for absent_end,q_before in [(21,20),(20,20),(19,20)]:
+        if absent_end>q_before:
+            e=h.raised('absence-after-q refuses before pure binder',lambda:k._quit_order_replay(stub,{},absent_end_ns=absent_end,quit_write_before_ns=q_before,fixture_terminal_ns=30),k._Invalid,exact=True);need('q guard exact reason and zero binder calls',e.reason=='retained_quit_order' and stub_calls==[])
+        else:
+            k._quit_order_replay(stub,{},absent_end_ns=absent_end,quit_write_before_ns=q_before,fixture_terminal_ns=30);need('retained q wrapper supplies explicitly substituted clock',stub_calls[-1]['finish_request_ns']==20)
+    original_finish,absent_end,q_before=10,15,20;need('unproved converse counterexample remains explicit',original_finish<absent_end<=q_before and not absent_end<=original_finish)
+    # Parser relocation parity, including canonicality and exact reduced byte limit.
+    old=h.old_document;new=m.grammar
+    parser_cases=[encode({'x':1,'f':-0.0}),b'{"x":1,"x":2}\n',b'{"x":NaN}\n',b'\xff',b'[]\n',b'{"x":1}\n',b'['*33+b']'*33]
+    for n,raw in enumerate(parser_cases):
+        outcomes=[]
+        for parser in (old._json,new._json):
+            try:v=parser(raw);outcomes.append(('ok',json.dumps(v,sort_keys=True)))
+            except Exception as error:outcomes.append(('refused',type(error).__name__,error.args))
+        need('exact old/new document parser parity '+str(n),outcomes[0]==outcomes[1])
+    with patch.object(old,'MAX_DOCUMENT',256),patch.object(new,'MAX_DOCUMENT',256):
+        overhead=len(encode({'x':''}));raw=encode({'x':'a'*(256-overhead)});need('exact reduced document byte boundary',len(raw)==256 and old._json(raw)==new._json(raw))
+        for parser in (old._json,new._json):h.raised('one byte beyond reduced document cap',lambda:parser(raw+b' '),Exception)
+    need('six source routes have positives',{r['control'] for r in records if r['kind']=='positive'}==set(base))
+    need('nonvacuous negative and differential coverage',sum(r['kind']=='negative' for r in records)>=100 and sum(r['kind']=='differential' for r in records)==4 and len(h.variants)==5)
+    # A full live/alarm API refuses an absent query completed after q began.
+    for route in ('live','alarm'):
+        altered=copy.deepcopy(base[route]);data=altered['control']['data'];p=models.protocol(altered);ctx=data['absent_context'];ctx['outer_end_ns']=models.write(p,'q')['before_ns']+1
+        if route=='live':data['absent']=k.identity.decode_unlive(altered['queries']['owned-absent'][0],state='absent',expected_generations=k.identity.validate_query(altered['queries']['live-pre'][0],**data['pre_context'])['generations'],**ctx)
+        models.seal(altered);negative('whole API absence beyond retained q '+route,altered,'retained_quit_order')
+    # Bind every consumed key; objects remaining outside this stage stay named as a frontier.
+    for route,c in base.items():
+        for key in k.CONSUMED[route]:
+            altered=copy.deepcopy(c);del altered['control']['data'][key]
+            # Sealing only needs the owner bytes; it must not silently restore the missing storage key.
+            args=list(models.arguments(c));document=json.loads(args[7]);del document['data'][key];raw=encode(document);run=json.loads(args[2]);ready=json.loads(args[1]);run['documents'][route]=dict(path='documents/'+route+'.json',bytes=len(raw),sha256=sha(raw));args[2]=encode(run);ready['run_envelope']=dict(path='run-envelope.json',bytes=len(args[2]),sha256=sha(args[2]));args[1]=encode(ready);args[7]=raw;index={p:(n,s) for p,n,s in args[-1]}
+            for path,body in [('documents/'+route+'.json',raw),('run-envelope.json',args[2]),('entry-ready.json',args[1])]:index[path]=(len(body),sha(body))
+            args[-1]=tuple((p,*v) for p,v in sorted(index.items()));e=h.raised('missing consumed field '+route+key,lambda:k._verify(*args),k._Invalid,exact=True);need('missing consumed field attribution '+route+key,e.reason=='consumed_data_keys')
+    # The held failure action cannot be relabeled successful group cleanup.
+    for field,value in [('reserved_group_absent',True),('error','modeled group error'),('reserved_leader_lookup_absent',False),('reserved_leader_lookup_absent',1)]:
+        altered=copy.deepcopy(base['held-writer']);models.row(altered,'held-parent')['forced_actions'][0][field]=value;altered['control']['data']['guard']['cleanup_action'][field]=value;models.seal(altered);args=models.arguments(altered)
+        e=h.raised('held bad group action public '+field+repr(value),lambda:k.verify(*args),k.LifecycleRefusal,exact=True);need('held group action redacted',e.__context__ is None and e.__cause__ is None)
+        records.append(dict(name='held group action '+field+repr(value),kind='negative_source_guard',control='held-writer'))
+    # Lifecycle helper distinctness: nonoverlap is true, and an isolated bad capture guard accepts.
+    source=h.sources['reader/reader_control_capture.py'].decode();fragment="if control in lifecycle_helpers:_need(len({bylabel[label]['pid'] for label in lifecycle_helpers[control]})==len(lifecycle_helpers[control]))"
+    need('unique capture helper-distinctness source guard',source.count(fragment)==1);changed=source.replace(fragment,"if control in lifecycle_helpers:_need(True)",1)
+    bad_capture=h.module('rawlife_intentionally_bad_capture_helpers',changed,'<trusted-capture-helpers-variant>');h.variants.append(dict(name='isolated_capture_helper_distinctness',before=fragment,after="if control in lifecycle_helpers:_need(True)",source_sha256=sha(changed.encode()),inverse_checked=changed.replace("if control in lifecycle_helpers:_need(True)",fragment,1)==source,scope='capture_only_not_end_to_end_kernel'))
+    for route in ('live','alarm'):
+        altered=copy.deepcopy(base[route]);first=route+'-pre';label='owned-zombie' if route=='live' else 'alarm-zombie';a=models.row(altered,first);b=models.row(altered,label)
+        need('actual nonoverlap before duplicate helper '+route,a['terminal_ns']<=b['spawn_start_ns']);b['pid']=a['pid'];packet,ctx,raw=altered['queries'][label];ctx['helper_pid']=a['pid'];packet['helper_pid']=a['pid'];models.rebind(altered,label,json.dumps(packet,separators=(',',':')).encode()+b'\n');models.seal(altered);args=models.arguments(altered);protocol=models.protocol(altered)
+        cap_args=(route,args[8],encode(altered['capture']['storage']),args[9],(('fixture',encode(protocol)),),args[-1],100)
+        e=h.raised('real capture refuses distinct helper '+route,lambda:m.capture._verify(*cap_args),m.capture._Invalid,exact=True);need('capture helper guard source attribution '+route,any(f[1]=='_verify' and f[0]=='reader_control_capture.py' for f in trace(e)))
+        need('isolated bad capture accepts same nonoverlapping helper bytes '+route,bad_capture.verify(*cap_args).reported_capture_relations_match is True)
+        h.raised('production raw kernel still refuses duplicate lifecycle helper '+route,lambda:k.verify(*args),k.LifecycleRefusal,exact=True)
+        records.append(dict(name='helper distinctness '+route,kind='isolated_guard_variant',control=route,nonoverlap=True,end_to_end_variant=False))
+    # Metadata/oracle helper schemas, policy predicates and quit-command projection.
+    helper=h.helpers
+    for route,c in base.items():
+        if route in ('live','alarm','forced'):
+            ready=models.protocol(c)['events'][0]['row'];need('source default policy differential '+route,helper.default_alarm_policy(ready)==k._default_policy(ready))
+        if route in ('wrong-parent','nonfatal'):
+            for label,ref in c['control']['data']['references'].items():
+                expected=helper.default_alarm_policy(ref['ready']) if route=='wrong-parent' else helper._nonfatal_fixture_policy(ref['ready'])
+                need('source identity policy differential '+route+label,expected==ref['policy'])
+            facts=c['control']['data']['retained_queries']
+            for label,v in facts.items():
+                packet,ctx,raw=c['queries'][label];parent=201 if label=='wrong-parent-query' else ctx['parent_pid'];actual=helper._identity_packet_facts(raw,ctx,parent)
+                need('source retained query facts differential '+route+label,k.grammar._same(actual,dict(generations=v['generations'],brackets=v['brackets'])))
+    # Intentional helper-code changes must alter the exact retained negative receipt.
+    for route in ('live','alarm'):
+        altered=copy.deepcopy(base[route]);altered['control']['data']['zombie_context']['helper_returncode']=2;models.row(altered,'owned-zombie' if route=='live' else 'alarm-zombie')['returncode']=2;models.seal(altered)
+        negative('helper returncode changes retained refusal '+route,altered,'refusal_value:zombie_refusal')
+    # Observe the actual named ordinary identity instance at retained wrong-path/generation calls.
+    args=models.arguments(base['live']);calls=[]
+    original=k.identity.validate_query
+    def spy(*a,**kw):calls.append(kw.copy());return original(*a,**kw)
+    with patch.object(k.identity,'validate_query',new=spy):k.verify(*args)
+    need('wrong-path source validator actually ran outside catches',sum(v.get('executable','').endswith('/wrong-owned_fixture') for v in calls)==1)
+    need('wrong-generation source validator actually ran outside catches',sum(v.get('expected_generations',{}).get('child',(0,0,0,0))[-1] in (1,2) for v in calls)==1)
+    # Relocated document guards keep exact source reasons with nonvacuous reduced limits.
+    for name,limits,raw,reason in [
+        ('depth',{'MAX_DEPTH':2},encode({'x':{'y':{}}}),'depth_limit'),
+        ('tokens',{'MAX_TOKENS':2},encode({'x':1}),'token_limit'),
+        ('values',{'MAX_VALUES':2},encode({'x':[1,2]}),'value_limit'),
+        ('string',{'MAX_STRING':2},encode({'x':'abc'}),'string_length'),
+        ('integer length',{},b'{\n  "x": 10000000000000000000000000000000000000000\n}\n','integer_length'),
+        ('integer range',{},encode({'x':2**127}),'integer_range'),
+    ]:
+        with ExitStack() as stack:
+            for name_,value in limits.items():stack.enter_context(patch.object(new,name_,value));stack.enter_context(patch.object(old,name_,value))
+            for target in (new,old):
+                error=h.raised('exact shared/original parser guard '+name,lambda:target._json(raw),target._Invalid,exact=True);need('parser guard reason '+name,error.reason==reason)
+    # Actual loader ownership and no-exec refusal models, not producer owners.
+    local=h.loader.Pinned(h.pinned.base,h.pinned.sources,h.pinned.hashes)
+    for alias,path,kw in [('foreign',h.pinned.base/'reader_json.py',{}),('reader_json',h.pinned.base.parent/'reader_json.py',{}),('reader_json',h.pinned.base/'reader_json.py',{'unexpected':True})]:
+        h.raised('loader refuses unknown request '+alias+str(kw),lambda:local.spec(alias,path,**kw),RuntimeError)
+    probe='rawlife_cleanup_identity_probe';owned=types.ModuleType(probe);local.owned[probe]=owned;sys.modules[probe]=None
+    local.close();need('loader preserves foreign None alias',probe in sys.modules and sys.modules[probe] is None)
+    sys.modules[probe]=owned;local.close();need('consumed ownership cannot remove a later alias restoration',sys.modules[probe] is owned);sys.modules.pop(probe)
+    other=h.loader.Pinned(h.pinned.base,h.pinned.sources,h.pinned.hashes);other.owned[probe]=owned;sys.modules[probe]=owned;other.close();need('loader removes exact owned alias',probe not in sys.modules);other.close();need('loader close repeat preserves absence',probe not in sys.modules)
+    h.raised('closed loader cannot load',local.load,RuntimeError)
+    h.raised('active loader cannot reinitialize',lambda:h.loader.Pinned.__init__(h.pinned,h.pinned.base,h.pinned.sources,h.pinned.hashes),RuntimeError)
+    blocked=h.loader.Pinned(h.pinned.base,h.pinned.sources,h.pinned.hashes)
+    h.raised('foreign occupied aliases refuse before load',blocked.load,RuntimeError)
+    need('failed loader latches attempt and close without source execution',blocked._attempted is True and blocked._closed is True and blocked.executed==[])
+    h.raised('failed loader cannot retry',blocked.load,RuntimeError)
+    h.raised('failed loader cannot reinitialize',lambda:h.loader.Pinned.__init__(blocked,h.pinned.base,h.pinned.sources,h.pinned.hashes),RuntimeError)
+    need('all six documented raw routes remain covered',{r['control'] for r in records if r['kind']=='positive'}==set(base))
+    need('six qualified sensitivity source variants',len(h.variants)==6)

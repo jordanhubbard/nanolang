@@ -1,0 +1,959 @@
+{
+  "metadata_only": true,
+  "previous_reader_files": {
+    "detached_identity.py": "099eb37c40bdbb0e7e7ad9394ffc7c331627497db342774b52e3873d6db43692",
+    "fixture_checks.py": "3edaef38212906a7e793d943c8efccd9ba3691bf06c4ecb616a227b49729f2e8",
+    "fixture_protocol.py": "7f40699eea091c6a5c56aa07523e073248e92ea16df4872803b96680177a8e72",
+    "held_writer.py": "388c6bcefc24b7527099da17f2fc7538be90a68a8dc0d6edb36ab300d22d7e3b",
+    "identity.py": "a139d02c420256991abf439288e49e409fd065e04ffe186cae1a9f2ab361ab00",
+    "phase_window.py": "b6f05f895c6699608533fdd1f1c570fb371100268415ce06f77dd18af31a5f9f",
+    "reader_control_capture.py": "7a00ec749bcfa563a745369f2516e53ca62cff8e7079e7b15f9ffa7250c45753",
+    "reader_control_document.py": "2721084651583d2b82df60f1bcf1f1348f2640e948d8e73249a85f63b5c1b990",
+    "reader_epoch.py": "539d086ee6d5920825818b8b1563f550d99101170d9f56107ec42df91ff62cc5",
+    "reader_fixture_protocol.py": "8bafc441479ce58a1404b74c167693c00074ce994a13d79db8d24227b6f2dfa7",
+    "reader_git_tree.py": "d3779681bf3f55c2ad42e30230fd85bb5c65da6a9db87f1bd682d64943ec4093",
+    "reader_publication.py": "59f1ae1d9ee420639237b073c3135f55657365dd6847041c243ec119674b40b1",
+    "reader_roots.py": "9f45b51a27b7d10febafb949b06e33ca77b67b542b4d8ecbe514dc07ebbcf3d1",
+    "reader_source.py": "963f163f8004b09480e3bc55be0a2547b5a9477dde10f56e3278eb4cdc0b3e40",
+    "sample_status.py": "d77384c50f079941374127289e695bbfbd02edbfc8cc0d68715c0e9012022ec8"
+  },
+  "producer_code_executed": false,
+  "producer_dependencies": {
+    "controller_io.py": {
+      "bytes": 17088,
+      "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/controller_io.py",
+      "sha256": "54d9602bba1a8a78db1bb46c5023fbef9abdf5569688261a975da8c2f365deed"
+    },
+    "controller_owner.py": {
+      "bytes": 24947,
+      "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/controller_owner.py",
+      "sha256": "19f196ff1e2db5d8399a72b4fe2494ef02e707e64a01178faf2c2429ecb04f88"
+    },
+    "detached_identity.py": {
+      "bytes": 5710,
+      "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/detached_identity.py",
+      "sha256": "099eb37c40bdbb0e7e7ad9394ffc7c331627497db342774b52e3873d6db43692"
+    },
+    "fixture_checks.py": {
+      "bytes": 12980,
+      "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/fixture_checks.py",
+      "sha256": "3edaef38212906a7e793d943c8efccd9ba3691bf06c4ecb616a227b49729f2e8"
+    },
+    "forced_sampler.py": {
+      "bytes": 15800,
+      "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/forced_sampler.py",
+      "sha256": "55a809efc0919a96dffe911264534ed4e4118357d435ec0c210f2adb7d229200"
+    },
+    "held_writer.py": {
+      "bytes": 24094,
+      "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/held_writer.py",
+      "sha256": "388c6bcefc24b7527099da17f2fc7538be90a68a8dc0d6edb36ab300d22d7e3b"
+    },
+    "identity.py": {
+      "bytes": 16970,
+      "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/identity.py",
+      "sha256": "a139d02c420256991abf439288e49e409fd065e04ffe186cae1a9f2ab361ab00"
+    },
+    "native_controller.py": {
+      "bytes": 116423,
+      "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/native_controller.py",
+      "sha256": "48d8f86b8a768fb7334ac1bbc2ec6700e675dcb9d8dc35a1828e21a0fc67ac82"
+    },
+    "phase_window.py": {
+      "bytes": 15568,
+      "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/phase_window.py",
+      "sha256": "b6f05f895c6699608533fdd1f1c570fb371100268415ce06f77dd18af31a5f9f"
+    },
+    "sample_status.py": {
+      "bytes": 10068,
+      "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/sample_status.py",
+      "sha256": "d77384c50f079941374127289e695bbfbd02edbfc8cc0d68715c0e9012022ec8"
+    },
+    "sampler_custody.py": {
+      "bytes": 1809,
+      "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/sampler_custody.py",
+      "sha256": "d3e0ae63f30881dfa0658001eb0d167c3bb5fc13f66bb45c1d14aa5e85969bf4"
+    }
+  },
+  "routes": [
+    {
+      "file": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/native_controller.py",
+      "function": "live_fixture_control",
+      "function_sha256": "aa86d0c2372d282aa3a3020d2d3a011b248bfb4ed1881e0a28879390f3f66520",
+      "producer_code_executed": false,
+      "route": "live",
+      "sha256": "48d8f86b8a768fb7334ac1bbc2ec6700e675dcb9d8dc35a1828e21a0fc67ac82",
+      "sites": [
+        {
+          "call": "fixture.query",
+          "end_line": 893,
+          "line": 893,
+          "scope": [
+            "live_fixture_control"
+          ],
+          "source": "fixture.query('live-pre',helper,capture.now_ns()+product.phase.REACTION_NS)"
+        },
+        {
+          "call": "product.identity.parse_query",
+          "end_line": 894,
+          "line": 894,
+          "scope": [
+            "live_fixture_control"
+          ],
+          "source": "product.identity.parse_query(pre)"
+        },
+        {
+          "call": "product.identity.validate_query",
+          "end_line": 894,
+          "line": 894,
+          "scope": [
+            "live_fixture_control"
+          ],
+          "source": "product.identity.validate_query(pre_packet,**pre_context)"
+        },
+        {
+          "call": "fixture.query",
+          "end_line": 899,
+          "line": 899,
+          "scope": [
+            "live_fixture_control"
+          ],
+          "source": "fixture.query('live-post',helper,sample_end+product.phase.POST_NS)"
+        },
+        {
+          "call": "product.identity.parse_query",
+          "end_line": 900,
+          "line": 900,
+          "scope": [
+            "live_fixture_control"
+          ],
+          "source": "product.identity.parse_query(post)"
+        },
+        {
+          "call": "fixture.query",
+          "end_line": 907,
+          "line": 907,
+          "scope": [
+            "live_fixture_control"
+          ],
+          "source": "fixture.query('owned-zombie',helper,capture.now_ns()+product.phase.REACTION_NS)"
+        },
+        {
+          "call": "product.identity.parse_query",
+          "end_line": 908,
+          "line": 908,
+          "scope": [
+            "live_fixture_control"
+          ],
+          "source": "product.identity.parse_query(zombie)"
+        },
+        {
+          "call": "product.identity.validate_query",
+          "end_line": 910,
+          "line": 910,
+          "scope": [
+            "live_fixture_control"
+          ],
+          "source": "product.identity.validate_query(zombie_packet,**zombie_context)"
+        },
+        {
+          "call": "fixture.query",
+          "end_line": 914,
+          "line": 914,
+          "scope": [
+            "live_fixture_control"
+          ],
+          "source": "fixture.query('owned-absent',helper,capture.now_ns()+product.phase.REACTION_NS)"
+        },
+        {
+          "call": "product.identity.parse_query",
+          "end_line": 915,
+          "line": 915,
+          "scope": [
+            "live_fixture_control"
+          ],
+          "source": "product.identity.parse_query(absent)"
+        },
+        {
+          "call": "product.identity.validate_query",
+          "end_line": 916,
+          "line": 916,
+          "scope": [
+            "live_fixture_control"
+          ],
+          "source": "product.identity.validate_query(absent_packet,**absent_context)"
+        },
+        {
+          "call": "io.protocol.checks.bind_negative_lifecycle",
+          "end_line": 923,
+          "line": 920,
+          "scope": [
+            "live_fixture_control"
+          ],
+          "source": "io.protocol.checks.bind_negative_lifecycle(pre_packet=pre_packet,pre_context=pre_context,\n            zombie_packet=zombie_packet,zombie_context=zombie_context,absent_packet=absent_packet,absent_context=absent_context,\n            ready=ready,request_exit=request_exit,note=notes[0],reap=reap,finished=fixture.stream.finished,\n            fixture_returncode=fixture.row['returncode'],finish_request_ns=finish_request,fixture_terminal_ns=fixture.row['terminal_ns'])"
+        },
+        {
+          "call": "data.update",
+          "end_line": 931,
+          "line": 928,
+          "scope": [
+            "live_fixture_control"
+          ],
+          "source": "data.update(ready=ready,policy=policy,pre_context=pre_context,post_context=post_context,sampler_status=status,pair=pair,\n            start_command=start_command,heartbeat=heartbeat,zombie_context=zombie_context,absent_context=absent_context,lifecycle=lifecycle,\n            zombie=zombie_data,absent=absent_data,report=parsed,disk_guard=disk,\n            zombie_refusal=zombie_refusal,absent_refusal=absent_refusal)"
+        },
+        {
+          "call": "fixture.bind_capture",
+          "end_line": 944,
+          "line": 944,
+          "scope": [
+            "live_fixture_control"
+          ],
+          "source": "fixture.bind_capture(manifest)"
+        },
+        {
+          "call": "product.identity.validate_query",
+          "end_line": 949,
+          "line": 949,
+          "scope": [
+            "live_fixture_control"
+          ],
+          "source": "product.identity.validate_query(pre_packet,**wrong_path)"
+        },
+        {
+          "call": "product.identity.validate_query",
+          "end_line": 953,
+          "line": 952,
+          "scope": [
+            "live_fixture_control"
+          ],
+          "source": "product.identity.validate_query(pre_packet,**pre_context,\n                expected_generations=wrong_generation)"
+        },
+        {
+          "call": "data.update",
+          "end_line": 954,
+          "line": 954,
+          "scope": [
+            "live_fixture_control"
+          ],
+          "source": "data.update(path_refusal=path_refusal,generation_refusal=generation_refusal)"
+        },
+        {
+          "end_line": 970,
+          "line": 968,
+          "outer_return": true,
+          "scope": [
+            "live_fixture_control"
+          ],
+          "source": "return dict(kind='native_live_fixture_source_result',data=data,prepared_context=after,\n                remaining_matrix_not_qualified=True,descriptive_raw_report_valid=False,\n                **{name:False for name in product.phase.FALSE_CLAIMS})"
+        }
+      ]
+    },
+    {
+      "file": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/native_controller.py",
+      "function": "identity_fixture_control",
+      "function_sha256": "734b9fada91838da9089fe12a66f0237b05d6e9d372aaaf1ec657e18a0fa27fe",
+      "producer_code_executed": false,
+      "route": "wrong-parent",
+      "sha256": "48d8f86b8a768fb7334ac1bbc2ec6700e675dcb9d8dc35a1828e21a0fc67ac82",
+      "sites": [
+        {
+          "call": "fixture.query",
+          "end_line": 1141,
+          "line": 1141,
+          "scope": [
+            "identity_fixture_control"
+          ],
+          "source": "fixture.query(label+'-pre',helper,capture.now_ns()+product.phase.REACTION_NS)"
+        },
+        {
+          "call": "product.identity.validate_query",
+          "end_line": 1142,
+          "line": 1142,
+          "scope": [
+            "identity_fixture_control"
+          ],
+          "source": "product.identity.validate_query(product.identity.parse_query(raw),**query_context)"
+        },
+        {
+          "call": "product.identity.parse_query",
+          "end_line": 1142,
+          "line": 1142,
+          "scope": [
+            "identity_fixture_control"
+          ],
+          "source": "product.identity.parse_query(raw)"
+        },
+        {
+          "call": "io.collect_query",
+          "end_line": 1152,
+          "line": 1150,
+          "scope": [
+            "identity_fixture_control"
+          ],
+          "source": "io.collect_query(pump,'wrong-parent-query',helper,parent_pid=a.row['pid'],\n                child_pid=b.stream.ready['child'],executable=executable,cwd=context['source'].root,\n                env=environment,deadline_ns=capture.now_ns()+product.phase.REACTION_NS,watched=list(labels))"
+        },
+        {
+          "call": "product.identity.parse_query",
+          "end_line": 1153,
+          "line": 1153,
+          "scope": [
+            "identity_fixture_control"
+          ],
+          "source": "product.identity.parse_query(raw)"
+        },
+        {
+          "call": "product.identity.validate_query",
+          "end_line": 1154,
+          "line": 1154,
+          "scope": [
+            "identity_fixture_control"
+          ],
+          "source": "product.identity.validate_query(packet,**mixed_context)"
+        },
+        {
+          "call": "product.identity._query_parent",
+          "end_line": 1157,
+          "line": 1157,
+          "scope": [
+            "identity_fixture_control"
+          ],
+          "source": "product.identity._query_parent(packet,**mixed_context)"
+        },
+        {
+          "call": "data.update",
+          "end_line": 1166,
+          "line": 1165,
+          "scope": [
+            "identity_fixture_control"
+          ],
+          "source": "data.update(mixed_context=mixed_context,refusal=refusal,actual_child_parent=b.row['pid'],\n                queried_parent=a.row['pid'],policies=policies,raw_query_rewritten=False)"
+        },
+        {
+          "call": "data.update",
+          "end_line": 1176,
+          "line": 1175,
+          "scope": [
+            "identity_fixture_control"
+          ],
+          "source": "data.update(arm=arm,handler_acknowledgment=acknowledgment,heartbeat=heartbeat,refusal=refusal,\n                policy_incompatible=True,arbitrary_signal_handlers_inspected=False)"
+        },
+        {
+          "call": "fixture.query",
+          "end_line": 1180,
+          "line": 1180,
+          "scope": [
+            "identity_fixture_control"
+          ],
+          "source": "fixture.query(fixture.label+'-post',helper,capture.now_ns()+product.phase.REACTION_NS)"
+        },
+        {
+          "call": "product.identity.validate_query",
+          "end_line": 1182,
+          "line": 1181,
+          "scope": [
+            "identity_fixture_control"
+          ],
+          "source": "product.identity.validate_query(product.identity.parse_query(raw),**query_context,\n                expected_generations=references[fixture.label]['pre_live']['generations'])"
+        },
+        {
+          "call": "product.identity.parse_query",
+          "end_line": 1181,
+          "line": 1181,
+          "scope": [
+            "identity_fixture_control"
+          ],
+          "source": "product.identity.parse_query(raw)"
+        },
+        {
+          "call": "fixture.bind_capture",
+          "end_line": 1205,
+          "line": 1205,
+          "scope": [
+            "identity_fixture_control"
+          ],
+          "source": "fixture.bind_capture(manifest)"
+        },
+        {
+          "call": "data.update",
+          "end_line": 1210,
+          "line": 1209,
+          "scope": [
+            "identity_fixture_control"
+          ],
+          "source": "data.update(references=references,fixture_custody=custody,owner_manifest_storage=pump.final_manifest_storage,\n                retained_queries=retained,launched_executables=inventory)"
+        },
+        {
+          "end_line": 1219,
+          "line": 1217,
+          "outer_return": true,
+          "scope": [
+            "identity_fixture_control"
+          ],
+          "source": "return dict(kind='native_identity_fixture_source_result',control=kind,data=data,prepared_context=after,\n        remaining_matrix_not_qualified=True,descriptive_raw_report_valid=False,\n        **{name:False for name in product.phase.FALSE_CLAIMS})"
+        }
+      ]
+    },
+    {
+      "file": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/native_controller.py",
+      "function": "identity_fixture_control",
+      "function_sha256": "734b9fada91838da9089fe12a66f0237b05d6e9d372aaaf1ec657e18a0fa27fe",
+      "producer_code_executed": false,
+      "route": "nonfatal",
+      "sha256": "48d8f86b8a768fb7334ac1bbc2ec6700e675dcb9d8dc35a1828e21a0fc67ac82",
+      "sites": [
+        {
+          "call": "fixture.query",
+          "end_line": 1141,
+          "line": 1141,
+          "scope": [
+            "identity_fixture_control"
+          ],
+          "source": "fixture.query(label+'-pre',helper,capture.now_ns()+product.phase.REACTION_NS)"
+        },
+        {
+          "call": "product.identity.validate_query",
+          "end_line": 1142,
+          "line": 1142,
+          "scope": [
+            "identity_fixture_control"
+          ],
+          "source": "product.identity.validate_query(product.identity.parse_query(raw),**query_context)"
+        },
+        {
+          "call": "product.identity.parse_query",
+          "end_line": 1142,
+          "line": 1142,
+          "scope": [
+            "identity_fixture_control"
+          ],
+          "source": "product.identity.parse_query(raw)"
+        },
+        {
+          "call": "io.collect_query",
+          "end_line": 1152,
+          "line": 1150,
+          "scope": [
+            "identity_fixture_control"
+          ],
+          "source": "io.collect_query(pump,'wrong-parent-query',helper,parent_pid=a.row['pid'],\n                child_pid=b.stream.ready['child'],executable=executable,cwd=context['source'].root,\n                env=environment,deadline_ns=capture.now_ns()+product.phase.REACTION_NS,watched=list(labels))"
+        },
+        {
+          "call": "product.identity.parse_query",
+          "end_line": 1153,
+          "line": 1153,
+          "scope": [
+            "identity_fixture_control"
+          ],
+          "source": "product.identity.parse_query(raw)"
+        },
+        {
+          "call": "product.identity.validate_query",
+          "end_line": 1154,
+          "line": 1154,
+          "scope": [
+            "identity_fixture_control"
+          ],
+          "source": "product.identity.validate_query(packet,**mixed_context)"
+        },
+        {
+          "call": "product.identity._query_parent",
+          "end_line": 1157,
+          "line": 1157,
+          "scope": [
+            "identity_fixture_control"
+          ],
+          "source": "product.identity._query_parent(packet,**mixed_context)"
+        },
+        {
+          "call": "data.update",
+          "end_line": 1166,
+          "line": 1165,
+          "scope": [
+            "identity_fixture_control"
+          ],
+          "source": "data.update(mixed_context=mixed_context,refusal=refusal,actual_child_parent=b.row['pid'],\n                queried_parent=a.row['pid'],policies=policies,raw_query_rewritten=False)"
+        },
+        {
+          "call": "data.update",
+          "end_line": 1176,
+          "line": 1175,
+          "scope": [
+            "identity_fixture_control"
+          ],
+          "source": "data.update(arm=arm,handler_acknowledgment=acknowledgment,heartbeat=heartbeat,refusal=refusal,\n                policy_incompatible=True,arbitrary_signal_handlers_inspected=False)"
+        },
+        {
+          "call": "fixture.query",
+          "end_line": 1180,
+          "line": 1180,
+          "scope": [
+            "identity_fixture_control"
+          ],
+          "source": "fixture.query(fixture.label+'-post',helper,capture.now_ns()+product.phase.REACTION_NS)"
+        },
+        {
+          "call": "product.identity.validate_query",
+          "end_line": 1182,
+          "line": 1181,
+          "scope": [
+            "identity_fixture_control"
+          ],
+          "source": "product.identity.validate_query(product.identity.parse_query(raw),**query_context,\n                expected_generations=references[fixture.label]['pre_live']['generations'])"
+        },
+        {
+          "call": "product.identity.parse_query",
+          "end_line": 1181,
+          "line": 1181,
+          "scope": [
+            "identity_fixture_control"
+          ],
+          "source": "product.identity.parse_query(raw)"
+        },
+        {
+          "call": "fixture.bind_capture",
+          "end_line": 1205,
+          "line": 1205,
+          "scope": [
+            "identity_fixture_control"
+          ],
+          "source": "fixture.bind_capture(manifest)"
+        },
+        {
+          "call": "data.update",
+          "end_line": 1210,
+          "line": 1209,
+          "scope": [
+            "identity_fixture_control"
+          ],
+          "source": "data.update(references=references,fixture_custody=custody,owner_manifest_storage=pump.final_manifest_storage,\n                retained_queries=retained,launched_executables=inventory)"
+        },
+        {
+          "end_line": 1219,
+          "line": 1217,
+          "outer_return": true,
+          "scope": [
+            "identity_fixture_control"
+          ],
+          "source": "return dict(kind='native_identity_fixture_source_result',control=kind,data=data,prepared_context=after,\n        remaining_matrix_not_qualified=True,descriptive_raw_report_valid=False,\n        **{name:False for name in product.phase.FALSE_CLAIMS})"
+        }
+      ]
+    },
+    {
+      "file": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/native_controller.py",
+      "function": "alarm_fixture_control",
+      "function_sha256": "5d3ece60a05995aa24272fd4c475508243a856c08cce8a67326f8e1de9e2a443",
+      "producer_code_executed": false,
+      "route": "alarm",
+      "sha256": "48d8f86b8a768fb7334ac1bbc2ec6700e675dcb9d8dc35a1828e21a0fc67ac82",
+      "sites": [
+        {
+          "call": "fixture.query",
+          "end_line": 1245,
+          "line": 1245,
+          "scope": [
+            "alarm_fixture_control"
+          ],
+          "source": "fixture.query('alarm-pre',helper,capture.now_ns()+product.phase.REACTION_NS)"
+        },
+        {
+          "call": "product.identity.parse_query",
+          "end_line": 1246,
+          "line": 1246,
+          "scope": [
+            "alarm_fixture_control"
+          ],
+          "source": "product.identity.parse_query(pre)"
+        },
+        {
+          "call": "product.identity.validate_query",
+          "end_line": 1246,
+          "line": 1246,
+          "scope": [
+            "alarm_fixture_control"
+          ],
+          "source": "product.identity.validate_query(pre_packet,**pre_context)"
+        },
+        {
+          "call": "fixture.query",
+          "end_line": 1252,
+          "line": 1252,
+          "scope": [
+            "alarm_fixture_control"
+          ],
+          "source": "fixture.query('alarm-mid',helper,min(deadline,sample['spawn_returned_ns']+product.phase.REACTION_NS))"
+        },
+        {
+          "call": "product.identity.parse_query",
+          "end_line": 1253,
+          "line": 1253,
+          "scope": [
+            "alarm_fixture_control"
+          ],
+          "source": "product.identity.parse_query(mid)"
+        },
+        {
+          "call": "product.identity.validate_query",
+          "end_line": 1254,
+          "line": 1254,
+          "scope": [
+            "alarm_fixture_control"
+          ],
+          "source": "product.identity.validate_query(mid_packet,**mid_context,expected_generations=pre_live['generations'])"
+        },
+        {
+          "call": "fixture.query",
+          "end_line": 1268,
+          "line": 1268,
+          "scope": [
+            "alarm_fixture_control"
+          ],
+          "source": "fixture.query('alarm-zombie',helper,sample_end+product.phase.POST_NS)"
+        },
+        {
+          "call": "product.identity.parse_query",
+          "end_line": 1269,
+          "line": 1269,
+          "scope": [
+            "alarm_fixture_control"
+          ],
+          "source": "product.identity.parse_query(zombie)"
+        },
+        {
+          "call": "product.identity.validate_query",
+          "end_line": 1271,
+          "line": 1271,
+          "scope": [
+            "alarm_fixture_control"
+          ],
+          "source": "product.identity.validate_query(zombie_packet,**zombie_context)"
+        },
+        {
+          "call": "fixture.query",
+          "end_line": 1274,
+          "line": 1274,
+          "scope": [
+            "alarm_fixture_control"
+          ],
+          "source": "fixture.query('alarm-absent',helper,capture.now_ns()+product.phase.REACTION_NS)"
+        },
+        {
+          "call": "product.identity.parse_query",
+          "end_line": 1275,
+          "line": 1275,
+          "scope": [
+            "alarm_fixture_control"
+          ],
+          "source": "product.identity.parse_query(absent)"
+        },
+        {
+          "call": "product.identity.validate_query",
+          "end_line": 1276,
+          "line": 1276,
+          "scope": [
+            "alarm_fixture_control"
+          ],
+          "source": "product.identity.validate_query(absent_packet,**absent_context)"
+        },
+        {
+          "call": "io.protocol.checks.bind_alarm_lifecycle",
+          "end_line": 1283,
+          "line": 1278,
+          "scope": [
+            "alarm_fixture_control"
+          ],
+          "source": "io.protocol.checks.bind_alarm_lifecycle(pre_packet=pre_packet,pre_context=pre_context,\n            mid_packet=mid_packet,mid_context=mid_context,zombie_packet=zombie_packet,zombie_context=zombie_context,\n            absent_packet=absent_packet,absent_context=absent_context,ready=ready,arm=arm,note=note,reap=reap,\n            finished=fixture.stream.finished,fixture_returncode=fixture.row['returncode'],sample_start_ns=sample_start,\n            sampler_spawn_returned_ns=sample['spawn_returned_ns'],sample_end_ns=sample_end,\n            finish_request_ns=finish_request,fixture_terminal_ns=fixture.row['terminal_ns'])"
+        },
+        {
+          "call": "data.update",
+          "end_line": 1289,
+          "line": 1286,
+          "scope": [
+            "alarm_fixture_control"
+          ],
+          "source": "data.update(ready=ready,policy=policy,start_command=start_command,pre_context=pre_context,mid_context=mid_context,\n            zombie_context=zombie_context,absent_context=absent_context,arm=arm,note=note,reap=reap,lifecycle=lifecycle,\n            negative_sampler=negative_status,zombie_refusal=zombie_refusal,absent_refusal=absent_refusal,\n            report_mode=report_mode,disk_guard=disk,attach_success_established=False)"
+        },
+        {
+          "call": "death_sampler.bind_finalized",
+          "end_line": 1303,
+          "line": 1303,
+          "scope": [
+            "alarm_fixture_control"
+          ],
+          "source": "death_sampler.bind_finalized(data['negative_sampler'],manifest,pump.directory)"
+        },
+        {
+          "call": "data.update",
+          "end_line": 1306,
+          "line": 1305,
+          "scope": [
+            "alarm_fixture_control"
+          ],
+          "source": "data.update(fixture_custody=fixture.bind_capture(manifest),owner_manifest_storage=pump.final_manifest_storage,\n                independent_parent_exit=pump.exit_evidence(fixture.row))"
+        },
+        {
+          "call": "fixture.bind_capture",
+          "end_line": 1305,
+          "line": 1305,
+          "scope": [
+            "alarm_fixture_control"
+          ],
+          "source": "fixture.bind_capture(manifest)"
+        },
+        {
+          "end_line": 1321,
+          "line": 1319,
+          "outer_return": true,
+          "scope": [
+            "alarm_fixture_control"
+          ],
+          "source": "return dict(kind='native_alarm_fixture_source_result',contract=contract,data=data,prepared_context=after,\n        remaining_matrix_not_qualified=True,descriptive_raw_report_valid=False,\n        **{name:False for name in product.phase.FALSE_CLAIMS})"
+        }
+      ]
+    },
+    {
+      "file": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/native_controller.py",
+      "function": "forced_fixture_control",
+      "function_sha256": "2001a8b4e809192ca20e2c59a6c96b00009ac7cbe6481864d9cdd3c146719bdc",
+      "producer_code_executed": false,
+      "route": "forced",
+      "sha256": "48d8f86b8a768fb7334ac1bbc2ec6700e675dcb9d8dc35a1828e21a0fc67ac82",
+      "sites": [
+        {
+          "call": "fixture.query",
+          "end_line": 1355,
+          "line": 1355,
+          "scope": [
+            "forced_fixture_control"
+          ],
+          "source": "fixture.query('forced-pre',helper,capture.now_ns()+product.phase.REACTION_NS)"
+        },
+        {
+          "call": "product.identity.parse_query",
+          "end_line": 1356,
+          "line": 1356,
+          "scope": [
+            "forced_fixture_control"
+          ],
+          "source": "product.identity.parse_query(pre)"
+        },
+        {
+          "call": "product.identity.validate_query",
+          "end_line": 1356,
+          "line": 1356,
+          "scope": [
+            "forced_fixture_control"
+          ],
+          "source": "product.identity.validate_query(pre_packet,**pc)"
+        },
+        {
+          "call": "fixture.query",
+          "end_line": 1374,
+          "line": 1374,
+          "scope": [
+            "forced_fixture_control"
+          ],
+          "source": "fixture.query('forced-mid',helper,startup_deadline)"
+        },
+        {
+          "call": "product.identity.parse_query",
+          "end_line": 1375,
+          "line": 1375,
+          "scope": [
+            "forced_fixture_control"
+          ],
+          "source": "product.identity.parse_query(mid)"
+        },
+        {
+          "call": "product.identity.validate_query",
+          "end_line": 1376,
+          "line": 1376,
+          "scope": [
+            "forced_fixture_control"
+          ],
+          "source": "product.identity.validate_query(mid_packet,**mc,expected_generations=pre_live['generations'])"
+        },
+        {
+          "call": "fixture.query",
+          "end_line": 1393,
+          "line": 1393,
+          "scope": [
+            "forced_fixture_control"
+          ],
+          "source": "fixture.query('forced-post',helper,sample['terminal_ns']+product.phase.POST_NS)"
+        },
+        {
+          "call": "product.identity.parse_query",
+          "end_line": 1394,
+          "line": 1394,
+          "scope": [
+            "forced_fixture_control"
+          ],
+          "source": "product.identity.parse_query(post)"
+        },
+        {
+          "call": "product.identity.validate_query",
+          "end_line": 1395,
+          "line": 1395,
+          "scope": [
+            "forced_fixture_control"
+          ],
+          "source": "product.identity.validate_query(post_packet,**poc,expected_generations=pre_live['generations'])"
+        },
+        {
+          "call": "forced_sampler.bind_lifecycle",
+          "end_line": 1401,
+          "line": 1398,
+          "scope": [
+            "forced_fixture_control"
+          ],
+          "source": "forced_sampler.bind_lifecycle(pre_packet=pre_packet,pre_context=pc,mid_packet=mid_packet,mid_context=mc,\n            post_packet=post_packet,post_context=poc,ready=ready,rows=fixture.stream.rows,writes=fixture.stream.writes,\n            finished=fixture.stream.finished,fixture_returncode=fixture.row['returncode'],sampler=forced,\n            spawn_returned_ns=sample['spawn_returned_ns'],fixture_terminal_ns=fixture.row['terminal_ns'])"
+        },
+        {
+          "call": "data.update",
+          "end_line": 1404,
+          "line": 1403,
+          "scope": [
+            "forced_fixture_control"
+          ],
+          "source": "data.update(ready=ready,policy=policy,pre_context=pc,mid_context=mc,post_context=poc,lifecycle=lifecycle,\n            forced_sampler=forced,report_mode=report_mode,disk_guard=disk,observation_refused_before_cleanup=True)"
+        },
+        {
+          "call": "forced_sampler.bind_finalized",
+          "end_line": 1422,
+          "line": 1422,
+          "scope": [
+            "forced_fixture_control"
+          ],
+          "source": "forced_sampler.bind_finalized(data['forced_sampler'],pump,manifest,owner_io=io)"
+        },
+        {
+          "call": "fixture.bind_capture",
+          "end_line": 1425,
+          "line": 1425,
+          "scope": [
+            "forced_fixture_control"
+          ],
+          "source": "fixture.bind_capture(manifest)"
+        },
+        {
+          "end_line": 1441,
+          "line": 1439,
+          "outer_return": true,
+          "scope": [
+            "forced_fixture_control"
+          ],
+          "source": "return dict(kind='native_forced_fixture_source_result',contract=contract,data=data,prepared_context=after,\n        remaining_matrix_not_qualified=True,attach_or_suspension_established=False,kill_causation_established=False,\n        descriptive_raw_report_valid=False,**{name:False for name in product.phase.FALSE_CLAIMS})"
+        }
+      ]
+    },
+    {
+      "file": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/native_controller.py",
+      "function": "held_writer_control",
+      "function_sha256": "70b2d5dc984999a4ea440fa99cc5377a8d6cd251b7bbc699dd8c30fefa18f715",
+      "producer_code_executed": false,
+      "route": "held-writer",
+      "sha256": "48d8f86b8a768fb7334ac1bbc2ec6700e675dcb9d8dc35a1828e21a0fc67ac82",
+      "sites": [
+        {
+          "call": "io.collect_query",
+          "end_line": 1500,
+          "line": 1499,
+          "scope": [
+            "held_writer_control"
+          ],
+          "source": "io.collect_query(pump,'held-pre',helper,parent_pid=row['pid'],child_pid=stream.ready['writer'],executable=executable,\n            cwd=context['source'].root,env=environment,deadline_ns=g_received+product.phase.REACTION_NS,watched=['held-parent'])"
+        },
+        {
+          "call": "product.identity.parse_query",
+          "end_line": 1501,
+          "line": 1501,
+          "scope": [
+            "held_writer_control"
+          ],
+          "source": "product.identity.parse_query(raw)"
+        },
+        {
+          "call": "product.identity.validate_query",
+          "end_line": 1501,
+          "line": 1501,
+          "scope": [
+            "held_writer_control"
+          ],
+          "source": "product.identity.validate_query(pre,**pc)"
+        },
+        {
+          "call": "io.collect_query",
+          "end_line": 1507,
+          "line": 1506,
+          "scope": [
+            "held_writer_control"
+          ],
+          "source": "io.collect_query(pump,'held-detached',helper,parent_pid=row['pid'],child_pid=stream.ready['writer'],executable=executable,\n            cwd=context['source'].root,env=environment,deadline_ns=notice+product.phase.REACTION_NS,watched=['held-parent'])"
+        },
+        {
+          "call": "product.identity.parse_query",
+          "end_line": 1508,
+          "line": 1508,
+          "scope": [
+            "held_writer_control"
+          ],
+          "source": "product.identity.parse_query(raw)"
+        },
+        {
+          "call": "io.collect_query_after_refusal",
+          "end_line": 1556,
+          "line": 1555,
+          "scope": [
+            "held_writer_control"
+          ],
+          "source": "io.collect_query_after_refusal(pump,label,helper,parent_pid=row['pid'],child_pid=stream.ready['writer'],executable=executable,\n                cwd=context['source'].root,env=environment,deadline_ns=deadline)"
+        },
+        {
+          "call": "product.identity.parse_query",
+          "end_line": 1558,
+          "line": 1558,
+          "scope": [
+            "held_writer_control"
+          ],
+          "source": "product.identity.parse_query(raw)"
+        },
+        {
+          "call": "held_writer.bind_lifecycle",
+          "end_line": 1566,
+          "line": 1564,
+          "scope": [
+            "held_writer_control"
+          ],
+          "source": "held_writer.bind_lifecycle(record,pre_packet=pre,pre_context=pc,detached_packet=detached_packet,\n            detached_context=dc,absence_packets=absence_packets,protocol=stream.result,group=group,\n            iterations=copy.deepcopy(row['exit_iterations'][coverage_start:count]))"
+        },
+        {
+          "call": "data.update",
+          "end_line": 1569,
+          "line": 1568,
+          "scope": [
+            "held_writer_control"
+          ],
+          "source": "data.update(guard=record,lifecycle=lifecycle,protocol=stream.result,pre_context=pc,detached_context=dc,\n            writer_group=group,disk_guard=disk,coverage_count=count,coverage_start_index=coverage_start)"
+        },
+        {
+          "call": "held_writer.bind_finalized",
+          "end_line": 1578,
+          "line": 1577,
+          "scope": [
+            "held_writer_control"
+          ],
+          "source": "held_writer.bind_finalized(data['guard'],pump,manifest,owner_io=io,protocol=stream.result,\n                query_packets=packets,argv=[str(executable)])"
+        },
+        {
+          "end_line": 1595,
+          "line": 1593,
+          "outer_return": true,
+          "scope": [
+            "held_writer_control"
+          ],
+          "source": "return dict(kind='native_held_writer_source_result',contract=contract,data=data,prepared_context=after,\n        remaining_matrix_not_qualified=True,kill_causation_established=False,kernel_delivery_bound_established=False,\n        descriptive_raw_report_valid=False,**{name:False for name in product.phase.FALSE_CLAIMS})"
+        }
+      ]
+    }
+  ]
+}

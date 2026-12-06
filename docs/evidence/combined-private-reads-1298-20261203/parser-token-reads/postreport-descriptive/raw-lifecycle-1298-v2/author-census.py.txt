@@ -1,0 +1,40 @@
+"""I check source-only graph declarations and package hashes, without importing them."""
+from pathlib import Path
+import ast,hashlib,json,re
+R=Path.cwd();B=R/'docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive';D=B/'raw-lifecycle-1298-v2';P=D/'readers';plan=json.loads((D/'loader-plan.json').read_bytes());files={p.name:p.read_bytes() for p in P.glob('*.py')};assert len(files)==19
+for name,raw in files.items():ast.parse(raw,filename=name)
+tree=ast.parse((D/'reader-loader.py.txt').read_bytes());static=next(ast.literal_eval(n.value) for n in tree.body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='STATIC' for t in n.targets));assert list(static)==plan['static'];assert {n+'.py' for n in static}<=set(files)
+dynamic=next(ast.literal_eval(n.value) for n in tree.body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='DYNAMIC' for t in n.targets));assert set(map(tuple,plan['dynamic_allowlist_additions']))<=dynamic
+assert len(plan['expected_execution_order'])==25 and {r['file'] for r in plan['expected_execution_order']}==set(files)
+# I inspect exact module-level source call chains, not ast.unparse/raw-string equality.
+edges={'fixture_protocol.py':[('protocol_fixture_checks','fixture_checks.py')],'fixture_checks.py':[('fixture_identity','identity.py')],'identity.py':[('identity_phase_boundary','phase_window.py')],'held_writer.py':[('held_detached_queries','detached_identity.py'),('held_status_binding','sample_status.py')],'detached_identity.py':[('held_detached_identity','identity.py')],'forced_sampler.py':[('forced_strict_status','sample_status.py'),('forced_fixture_checks','fixture_checks.py'),('forced_stream_custody','sampler_custody.py')]}
+observed={}
+for filename in edges:
+ t=ast.parse(files[filename]);calls=[]
+ for node in t.body:
+  for call in ast.walk(node):
+   if not isinstance(call,ast.Call) or isinstance(node,(ast.FunctionDef,ast.ClassDef)):continue
+   func=call.func
+   if isinstance(func,ast.Name) and func.id=='load':
+    calls.append(tuple(ast.literal_eval(a) for a in call.args))
+   elif isinstance(func,ast.Attribute) and func.attr=='spec_from_file_location':
+    alias=ast.literal_eval(call.args[0]);path=call.args[1]
+    file=ast.literal_eval(path.right) if isinstance(path,ast.BinOp) else ast.literal_eval(path.args[0])
+    calls.append((alias,file))
+ assert calls==edges[filename],(filename,calls);observed[filename]=calls
+records=[]
+def walk(alias,filename):
+ records.append(dict(alias=alias,file=filename))
+ for a,f in edges.get(filename,[]):walk(a,f)
+for name in static:walk(name,name+'.py')
+assert records==plan['expected_execution_order']
+for file in (D/'check.py',D/'model_cases.py.txt',D/'test_cases.py.txt',D/'reader-loader.py.txt'):ast.parse(file.read_bytes(),filename=str(file))
+# This is source literal inspection only, not a parser/model/API run.
+lengths=[]
+for n in ast.walk(ast.parse((D/'test_cases.py.txt').read_bytes())):
+ if isinstance(n,ast.Constant) and isinstance(n.value,bytes):
+  m=re.search(rb'"x": ([0-9]{20,})',n.value)
+  if m:lengths.append(len(m[1]))
+assert lengths==[41],lengths
+value=dict(metadata_only=True,producer_checker_model_variant_api_executed=False,files={n:hashlib.sha256(raw).hexdigest() for n,raw in sorted(files.items())},expected_files=19,expected_instances=25,source_module_edges=observed,execution_order=records,integer_length_fixture_digits=lengths)
+(D/'authored-census.json').write_text(json.dumps(value,indent=2,sort_keys=True)+'\n');print(json.dumps(dict(metadata_only=True,files=19,instances=25,integer_length_fixture_digits=lengths)))

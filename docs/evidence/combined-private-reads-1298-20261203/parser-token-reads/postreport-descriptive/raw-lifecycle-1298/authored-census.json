@@ -1,0 +1,182 @@
+{
+  "execution_order": [
+    {
+      "alias": "reader_git_tree",
+      "file": "reader_git_tree.py"
+    },
+    {
+      "alias": "reader_source",
+      "file": "reader_source.py"
+    },
+    {
+      "alias": "reader_roots",
+      "file": "reader_roots.py"
+    },
+    {
+      "alias": "fixture_protocol",
+      "file": "fixture_protocol.py"
+    },
+    {
+      "alias": "protocol_fixture_checks",
+      "file": "fixture_checks.py"
+    },
+    {
+      "alias": "fixture_identity",
+      "file": "identity.py"
+    },
+    {
+      "alias": "identity_phase_boundary",
+      "file": "phase_window.py"
+    },
+    {
+      "alias": "held_writer",
+      "file": "held_writer.py"
+    },
+    {
+      "alias": "held_detached_queries",
+      "file": "detached_identity.py"
+    },
+    {
+      "alias": "held_detached_identity",
+      "file": "identity.py"
+    },
+    {
+      "alias": "identity_phase_boundary",
+      "file": "phase_window.py"
+    },
+    {
+      "alias": "held_status_binding",
+      "file": "sample_status.py"
+    },
+    {
+      "alias": "reader_fixture_protocol",
+      "file": "reader_fixture_protocol.py"
+    },
+    {
+      "alias": "reader_control_capture",
+      "file": "reader_control_capture.py"
+    },
+    {
+      "alias": "reader_publication",
+      "file": "reader_publication.py"
+    },
+    {
+      "alias": "reader_epoch",
+      "file": "reader_epoch.py"
+    },
+    {
+      "alias": "reader_json",
+      "file": "reader_json.py"
+    },
+    {
+      "alias": "forced_sampler",
+      "file": "forced_sampler.py"
+    },
+    {
+      "alias": "forced_strict_status",
+      "file": "sample_status.py"
+    },
+    {
+      "alias": "forced_fixture_checks",
+      "file": "fixture_checks.py"
+    },
+    {
+      "alias": "fixture_identity",
+      "file": "identity.py"
+    },
+    {
+      "alias": "identity_phase_boundary",
+      "file": "phase_window.py"
+    },
+    {
+      "alias": "forced_stream_custody",
+      "file": "sampler_custody.py"
+    },
+    {
+      "alias": "reader_query_lifecycle",
+      "file": "reader_query_lifecycle.py"
+    },
+    {
+      "alias": "reader_control_document",
+      "file": "reader_control_document.py"
+    }
+  ],
+  "expected_files": 19,
+  "expected_instances": 25,
+  "files": {
+    "detached_identity.py": "099eb37c40bdbb0e7e7ad9394ffc7c331627497db342774b52e3873d6db43692",
+    "fixture_checks.py": "3edaef38212906a7e793d943c8efccd9ba3691bf06c4ecb616a227b49729f2e8",
+    "fixture_protocol.py": "7f40699eea091c6a5c56aa07523e073248e92ea16df4872803b96680177a8e72",
+    "forced_sampler.py": "55a809efc0919a96dffe911264534ed4e4118357d435ec0c210f2adb7d229200",
+    "held_writer.py": "388c6bcefc24b7527099da17f2fc7538be90a68a8dc0d6edb36ab300d22d7e3b",
+    "identity.py": "a139d02c420256991abf439288e49e409fd065e04ffe186cae1a9f2ab361ab00",
+    "phase_window.py": "b6f05f895c6699608533fdd1f1c570fb371100268415ce06f77dd18af31a5f9f",
+    "reader_control_capture.py": "7a00ec749bcfa563a745369f2516e53ca62cff8e7079e7b15f9ffa7250c45753",
+    "reader_control_document.py": "3bf9085e4ec32a8bd2fbc2e02179cb4d99818c791a5d2737f1b8a954e15a7d55",
+    "reader_epoch.py": "539d086ee6d5920825818b8b1563f550d99101170d9f56107ec42df91ff62cc5",
+    "reader_fixture_protocol.py": "8bafc441479ce58a1404b74c167693c00074ce994a13d79db8d24227b6f2dfa7",
+    "reader_git_tree.py": "d3779681bf3f55c2ad42e30230fd85bb5c65da6a9db87f1bd682d64943ec4093",
+    "reader_json.py": "2fa0ec23180589f5beb396a55e31abb472f0618c887bdc8e3d5ae0512bb3cfeb",
+    "reader_publication.py": "59f1ae1d9ee420639237b073c3135f55657365dd6847041c243ec119674b40b1",
+    "reader_query_lifecycle.py": "873f2e6dfcf5451a86ee83f8f51d2af0ec6291af0f4d8e0e2c5bf0ee01f8bece",
+    "reader_roots.py": "9f45b51a27b7d10febafb949b06e33ca77b67b542b4d8ecbe514dc07ebbcf3d1",
+    "reader_source.py": "963f163f8004b09480e3bc55be0a2547b5a9477dde10f56e3278eb4cdc0b3e40",
+    "sample_status.py": "d77384c50f079941374127289e695bbfbd02edbfc8cc0d68715c0e9012022ec8",
+    "sampler_custody.py": "d3e0ae63f30881dfa0658001eb0d167c3bb5fc13f66bb45c1d14aa5e85969bf4"
+  },
+  "integer_length_fixture_digits": [
+    41
+  ],
+  "metadata_only": true,
+  "producer_checker_model_variant_api_executed": false,
+  "source_module_edges": {
+    "detached_identity.py": [
+      [
+        "held_detached_identity",
+        "identity.py"
+      ]
+    ],
+    "fixture_checks.py": [
+      [
+        "fixture_identity",
+        "identity.py"
+      ]
+    ],
+    "fixture_protocol.py": [
+      [
+        "protocol_fixture_checks",
+        "fixture_checks.py"
+      ]
+    ],
+    "forced_sampler.py": [
+      [
+        "forced_strict_status",
+        "sample_status.py"
+      ],
+      [
+        "forced_fixture_checks",
+        "fixture_checks.py"
+      ],
+      [
+        "forced_stream_custody",
+        "sampler_custody.py"
+      ]
+    ],
+    "held_writer.py": [
+      [
+        "held_detached_queries",
+        "detached_identity.py"
+      ],
+      [
+        "held_status_binding",
+        "sample_status.py"
+      ]
+    ],
+    "identity.py": [
+      [
+        "identity_phase_boundary",
+        "phase_window.py"
+      ]
+    ]
+  }
+}

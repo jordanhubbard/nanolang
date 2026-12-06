@@ -1,0 +1,23 @@
+"""I inventory source schemas and pure helper definitions; I execute no runtime."""
+from pathlib import Path
+import ast,hashlib,json
+R=Path.cwd();B=R/'docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive';H=B/'publication-control-1346-v4/successor';D=B/'raw-lifecycle-1298';rows=[]
+for filename,names in [('native_controller.py',{'expected_refusal','default_alarm_policy','_nonfatal_fixture_policy','_identity_packet_facts','_identity_retained_queries'}),('controller_io.py',{'OwnedFixture.command'})]:
+ raw=(H/filename).read_bytes();text=raw.decode();tree=ast.parse(raw)
+ for node in tree.body:
+  chosen=[(node.name,node)] if isinstance(node,ast.FunctionDef) else [(node.name+'.'+f.name,f) for f in node.body if isinstance(f,ast.FunctionDef)] if isinstance(node,ast.ClassDef) else []
+  for name,f in chosen:
+   if name in names:
+    source=ast.get_source_segment(text,f);rows.append(dict(file=filename,symbol=name,source=source,source_sha256=hashlib.sha256(source.encode()).hexdigest()))
+assert len(rows)==6
+def assigned(file,name):
+ tree=ast.parse((H/file).read_bytes());return next(n.value for n in tree.body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id==name for t in n.targets))
+def stringset(node):
+ if isinstance(node,ast.Set):return set(ast.literal_eval(node))
+ assert isinstance(node,ast.Call) and isinstance(node.func,ast.Name) and node.func.id=='set'
+ return set(ast.literal_eval(node.args[0].func.value).split())
+status=stringset(assigned('sample_status.py','FIELDS'))
+records=dict(forced=sorted(stringset(assigned('forced_sampler.py','FIELDS'))),held=sorted(stringset(assigned('held_writer.py','FIELDS'))),live=sorted(status),alarm=sorted((status-{'expected_stderr_sha256'})|{'strict_attempt'}))
+contracts=dict(metadata_only=True,producer_code_executed=False,helper_definitions=rows,record_fields=records,context_fields='controller_pid parent_pid child_pid helper_pid executable outer_start_ns outer_end_ns helper_returncode'.split(),retained_query_fields=['bytes','sha256','context','generations','brackets'],retained_facts_fields=['generations','brackets'],bracket_fields=['outer','collection','parent','child'],launched_executable_fields=['label','pid','argv'],reference_fields=['ready','policy','start_command','pre_context','pre_live','post_context','post_live','finish_commands'],refusal_fields=['expected_refusal','error'],quit_protocol_removed_fields=['stdout_custody_checked','owner_manifest_checked','full_artifact_readback_not_checked'])
+(D/'source-contracts.json').write_text(json.dumps(contracts,indent=2,sort_keys=True)+'\n')
+print(json.dumps(dict(metadata_only=True,helpers=len(rows),record_field_counts={k:len(v) for k,v in records.items()},producer_executed=False)))

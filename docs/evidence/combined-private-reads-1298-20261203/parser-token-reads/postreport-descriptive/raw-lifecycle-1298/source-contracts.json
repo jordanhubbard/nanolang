@@ -1,0 +1,165 @@
+{
+  "bracket_fields": [
+    "outer",
+    "collection",
+    "parent",
+    "child"
+  ],
+  "context_fields": [
+    "controller_pid",
+    "parent_pid",
+    "child_pid",
+    "helper_pid",
+    "executable",
+    "outer_start_ns",
+    "outer_end_ns",
+    "helper_returncode"
+  ],
+  "helper_definitions": [
+    {
+      "file": "native_controller.py",
+      "source": "def expected_refusal(action,message):\n    try:action()\n    except product.identity.Refusal as error:\n        require(message in str(error),'a negative control refusing for an unrelated reason')\n        return dict(expected_refusal=True,error=str(error))\n    raise admission.AdmissionRefusal('I refuse a negative control that unexpectedly passed.')",
+      "source_sha256": "33e2dc017f0d70d31334f3acc3443d35c2eaaa6fc1ca01670a9fc836880cdd45",
+      "symbol": "expected_refusal"
+    },
+    {
+      "file": "native_controller.py",
+      "source": "def _nonfatal_fixture_policy(ready):\n    product.identity.require(type(ready) is dict and ready.get('event')=='owned-ready' and\n        ready.get('kind')=='nonfatal' and ready.get('nonfatal_fixture') is True,\n        'I refuse an invalid nonfatal fixture policy')\n    return dict(known_nonfatal_fixture_policy=True,arbitrary_signal_handlers_inspected=False)",
+      "source_sha256": "a5e18fa827703f65601436f61eb9a7499198a16fda387208682be7c4922e970e",
+      "symbol": "_nonfatal_fixture_policy"
+    },
+    {
+      "file": "native_controller.py",
+      "source": "def _identity_packet_facts(raw,context,actual_child_parent):\n    packet=product.identity.parse_query(raw)\n    before,after,start,end,path,parent,pb=product.identity._query_parent(packet,**context)\n    child,cb=product.identity.process_read(packet['child'],context['child_pid'],actual_child_parent,path,'retained child')\n    require(before<=start<=pb[0]<pb[1]<=cb[0]<cb[1]<=end<=after,'out-of-bracket retained identity reads')\n    return dict(generations=dict(parent=parent,child=child),brackets=dict(outer=(before,after),collection=(start,end),parent=pb,child=cb))",
+      "source_sha256": "6bc03e3be87869c3552d031970d08c4c45423afb6619ec3c5dbe7e50a36a6560",
+      "symbol": "_identity_packet_facts"
+    },
+    {
+      "file": "native_controller.py",
+      "source": "def _identity_retained_queries(pump,manifest,queries,helper,fixture_argv):\n    expected=dict(fixture_argv)\n    for label,entry in queries.items():\n        context=entry['context'];expected[label]=[str(helper),str(context['parent_pid']),str(context['child_pid'])]\n    rows=manifest['processes']\n    require(len(rows)==len(expected) and {row['label'] for row in rows}==set(expected),'a different identity-control executable inventory')\n    require(all(row['argv']==expected[row['label']] for row in rows),'changed identity-control executable argv')\n    retained={}\n    for label,entry in queries.items():\n        row=next(row for row in rows if row['label']==label);context=entry['context'];file=row['files']['stdout']\n        path=pump.directory/(label+'.stdout');raw,metadata=snapshot(path,product.identity.MAX_QUERY_BYTES)\n        require(metadata['links']==1 and file['path']==str(path) and raw==entry['raw'] and\n            file['bytes']==len(raw) and file['sha256']==sha(raw) and row['query_packet']==dict(bytes=len(raw),sha256=sha(raw)),\n            'changed retained identity-control query bytes')\n        require(type(row['pid']) is int and row['pid']==context['helper_pid'] and type(row['returncode']) is int and row['returncode']==context['helper_returncode']==0 and\n            all(type(row[key]) is int for key in ('spawn_start_ns','spawn_returned_ns','terminal_ns')) and\n            context['outer_start_ns']<=row['spawn_start_ns']<=row['spawn_returned_ns']<=row['terminal_ns']<=context['outer_end_ns'],\n            'changed retained identity-control helper context')\n        facts=_identity_packet_facts(raw,context,entry['actual_child_parent'])\n        require(facts['generations']==entry['generations'],'changed retained identity-control generations')\n        retained[label]=dict(bytes=len(raw),sha256=sha(raw),context=copy.deepcopy(context),**facts)\n    return retained,[{key:copy.deepcopy(row[key]) for key in ('label','pid','argv')} for row in rows]",
+      "source_sha256": "6b25431b41e64ca7a7c81fdf10ffe8e229741d962d2a80143c9f3a06e67f0628",
+      "symbol": "_identity_retained_queries"
+    },
+    {
+      "file": "native_controller.py",
+      "source": "def default_alarm_policy(ready):\n    \"\"\"I admit only my known default-handler fixture policy, never arbitrary handlers.\"\"\"\n    product.identity.require(type(ready) is dict and ready.get('event')=='owned-ready' and\n        ready.get('kind') in ('live','alarm') and ready.get('nonfatal_fixture') is False,\n        'I refuse a non-default alarm fixture policy')\n    return dict(default_alarm_fixture_policy=True,arbitrary_signal_handlers_inspected=False)",
+      "source_sha256": "2ae2f450ed9313220c00f70818a4658954d35463617a71b55acef74beda3c8d4",
+      "symbol": "default_alarm_policy"
+    },
+    {
+      "file": "controller_io.py",
+      "source": "def command(self, command, deadline_ns):\n        self._guard()\n        integer(deadline_ns, \"owned command deadline\")\n        try:\n            # I service available bytes before choosing the next command.\n            self.pump.tick(0)\n            self._guard()\n            start_row = len(self.stream.rows)\n            while True:\n                before = capture.now_ns()\n                require(before < deadline_ns, \"I refuse an expired owned command write\")\n                # I refuse invalid commands before sending them. A no-I/O copy\n                # checks the same current state; no drain can run during write.\n                preview = copy.deepcopy(self.stream)\n                preview.command_written(command,before_ns=before,after_ns=before,\n                                        write_result=1)\n                before = capture.now_ns()\n                require(before < deadline_ns, \"I refuse an expired owned command write\")\n                try:\n                    wrote = write_pipe(self.row[\"process\"].stdin.fileno(),command.encode(\"ascii\"))\n                except (BlockingIOError, InterruptedError):\n                    wait_left=deadline_ns-capture.now_ns()\n                    require(wait_left > 0, \"I refuse an expired owned command write\")\n                    self.pump.tick(min(.002,wait_left/1_000_000_000))\n                    self._guard()\n                    continue\n                after = capture.now_ns()\n                require(type(wrote) is int and wrote == 1,\n                        \"I refuse an incomplete owned command write\")\n                self.stream.command_written(command,before_ns=before,after_ns=after,\n                                            write_result=wrote)\n                break\n            if command == \"q\":\n                wait_for(self.pump,lambda:self.pump.done(self.label),deadline_ns,watched=[self.label])\n                require(self.result is not None and self.pump.capture_complete(self.label),\n                        \"I refuse incomplete fixture capture\")\n                protocol.checks.clean_finish(self.stream.finished,self.row[\"returncode\"],\n                                            14 if self.stream.kind==\"alarm\" else 0)\n                self.closed = True\n                self.result.update(fixture_returncode_checked=True, stderr_checked=True,\n                              both_capture_EOF_and_termination_checked=True)\n                return copy.deepcopy(self.result)\n            wait_for(self.pump,lambda:self.stream.outstanding is None,deadline_ns,watched=[self.label])\n            records = [row[\"row\"] for row in self.stream.rows[start_row:] if\n                       row[\"row\"].get(\"event\")==\"owned-command\" and row[\"row\"].get(\"command\")==command]\n            require(len(records)==1, \"I refuse an ambiguous command receipt\")\n            return copy.deepcopy(records[0])\n        except BaseException:\n            self.failed = True\n            raise",
+      "source_sha256": "4ba8c07a122681dca8a06da229511da38e2a7d3f7ded22b277e8f54b8de712e7",
+      "symbol": "OwnedFixture.command"
+    }
+  ],
+  "launched_executable_fields": [
+    "label",
+    "pid",
+    "argv"
+  ],
+  "metadata_only": true,
+  "producer_code_executed": false,
+  "quit_protocol_removed_fields": [
+    "stdout_custody_checked",
+    "owner_manifest_checked",
+    "full_artifact_readback_not_checked"
+  ],
+  "record_fields": {
+    "alarm": [
+      "argv",
+      "clock",
+      "forced_cleanup",
+      "kind",
+      "label",
+      "normal_exit",
+      "pipes",
+      "returncode",
+      "sample_start_ns",
+      "sampler_pid",
+      "sampler_reap_observation_ns",
+      "strict_attempt",
+      "target_pid"
+    ],
+    "forced": [
+      "argv",
+      "cleanup_deadline_ns",
+      "clock",
+      "control_deadline_ns",
+      "forced_actions",
+      "forced_cleanup",
+      "kind",
+      "label",
+      "pipes",
+      "refusal_ns",
+      "returncode",
+      "sample_start_ns",
+      "sampler_pid",
+      "sampler_reap_observation_ns",
+      "startup",
+      "strict_refusal_text",
+      "target_pid"
+    ],
+    "held": [
+      "absence_attempts",
+      "classification",
+      "cleanup_action",
+      "cleanup_deadline_ns",
+      "clock",
+      "drain_deadline_ns",
+      "exit_notice_ns",
+      "g_ack_ns",
+      "kind",
+      "parent_generation",
+      "parent_pid",
+      "pipes",
+      "pre_cleanup",
+      "reap_observation_ns",
+      "refusal_messages",
+      "refusal_ns",
+      "returncode",
+      "writer_generation",
+      "writer_pid"
+    ],
+    "live": [
+      "argv",
+      "clock",
+      "expected_stderr_sha256",
+      "forced_cleanup",
+      "kind",
+      "label",
+      "normal_exit",
+      "pipes",
+      "returncode",
+      "sample_start_ns",
+      "sampler_pid",
+      "sampler_reap_observation_ns",
+      "target_pid"
+    ]
+  },
+  "reference_fields": [
+    "ready",
+    "policy",
+    "start_command",
+    "pre_context",
+    "pre_live",
+    "post_context",
+    "post_live",
+    "finish_commands"
+  ],
+  "refusal_fields": [
+    "expected_refusal",
+    "error"
+  ],
+  "retained_facts_fields": [
+    "generations",
+    "brackets"
+  ],
+  "retained_query_fields": [
+    "bytes",
+    "sha256",
+    "context",
+    "generations",
+    "brackets"
+  ]
+}

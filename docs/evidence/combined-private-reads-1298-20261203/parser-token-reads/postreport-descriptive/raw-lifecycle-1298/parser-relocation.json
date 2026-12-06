@@ -1,0 +1,79 @@
+{
+  "fragments": [
+    {
+      "source": "MAX_DOCUMENT=64*1024**2",
+      "source_sha256": "54b75e5f6a9db0f698d266ba95cef23fe6cadddf42c18df57906945c656c48a1",
+      "symbol": "MAX_DOCUMENT"
+    },
+    {
+      "source": "MAX_DEPTH=32",
+      "source_sha256": "cd61e14ae25297e4d82a8899b1682f87a5e7ba5b9f362d43fc4da8cd1c0c102f",
+      "symbol": "MAX_DEPTH"
+    },
+    {
+      "source": "MAX_TOKENS=2000000",
+      "source_sha256": "276bd6be71bd0c5e3382e4f6de0acc3441daad4e3fe871d4e515d76e03c509ce",
+      "symbol": "MAX_TOKENS"
+    },
+    {
+      "source": "MAX_VALUES=1000000",
+      "source_sha256": "6ee3345b2dc046c2b9fa61460df78fb49b68df07565b91227deaf03c2ab639f5",
+      "symbol": "MAX_VALUES"
+    },
+    {
+      "source": "MAX_STRING=16384",
+      "source_sha256": "3fe0f49bb0b11008dc8dbb9eef207806ebed7b88d72d583976dfb993e366e545",
+      "symbol": "MAX_STRING"
+    },
+    {
+      "source": "class _Invalid(RuntimeError):\n    def __init__(self,reason):self.reason=reason;super().__init__(reason)",
+      "source_sha256": "075a1279ea1ee8667053a1c43bccba1921b832785d7e473660521e67292c95f8",
+      "symbol": "_Invalid"
+    },
+    {
+      "source": "def _need(ok,reason):\n    if not ok:raise _Invalid(reason)",
+      "source_sha256": "b1d78a0d359b7cabeb4974c1db5d85bf5b763bc8688fbec35e8f1d1d332ffd98",
+      "symbol": "_need"
+    },
+    {
+      "source": "def _encode(value):return (json.dumps(value,indent=2,ensure_ascii=True,allow_nan=False)+'\\n').encode('utf-8')",
+      "source_sha256": "bf43384c2499e3670b04245ed8b203737388c1e946cc1899ffbbc8e6f1d56e1d",
+      "symbol": "_encode"
+    },
+    {
+      "source": "def _pairs(rows):\n    result={}\n    for key,value in rows:_need(key not in result,'duplicate_key');result[key]=value\n    return result",
+      "source_sha256": "6028eda6e95163b82cbd611249cc6d10c574235ebd7101164360e967572ebd2a",
+      "symbol": "_pairs"
+    },
+    {
+      "source": "def _integer(raw):\n    _need(len(raw)<=40,'integer_length');value=int(raw);_need(-2**127<=value<2**127,'integer_range');return value",
+      "source_sha256": "339c472513a8e0abd0d906bbb575ad262d8cc9984593655d638331e439a425c4",
+      "symbol": "_integer"
+    },
+    {
+      "source": "def _float(raw):\n    _need(len(raw)<=40,'float_length');value=float(raw);_need(math.isfinite(value),'float_finite');return value",
+      "source_sha256": "4de103c1381bd48e903077593d4a18f58dd22df1e510eea5e76cda6cea00b360",
+      "symbol": "_float"
+    },
+    {
+      "source": "def _nonnumber(raw):raise _Invalid('nonfinite_json')",
+      "source_sha256": "abec4e711fd2919420a5004654753728eb3ece0ee342285a14e316d6c6f72e96",
+      "symbol": "_nonnumber"
+    },
+    {
+      "source": "def _json(raw):\n    _need(type(raw) is bytes and 0<len(raw)<=MAX_DOCUMENT,'document_bytes')\n    quoted=False;escape=False;stack=[];tokens=0;start=0\n    for offset,char in enumerate(raw):\n        if quoted:\n            _need(offset-start<=MAX_STRING,'string_length')\n            if escape:escape=False\n            elif char==92:escape=True\n            elif char==34:quoted=False\n        elif char==34:quoted=True;start=offset+1\n        elif char in (123,125,91,93,58,44):\n            tokens+=1;_need(tokens<=MAX_TOKENS,'token_limit')\n            if char in (123,91):stack.append(char);_need(len(stack)<=MAX_DEPTH,'depth_limit')\n            elif char in (125,93):_need(bool(stack) and stack.pop()==(123 if char==125 else 91),'delimiters')\n    _need(not quoted and not stack,'json_end')\n    value=json.loads(raw.decode('utf-8'),object_pairs_hook=_pairs,parse_int=_integer,parse_float=_float,parse_constant=_nonnumber)\n    _need(type(value) is dict,'document_object');pending=[value];count=0\n    while pending:\n        item=pending.pop();count+=1;_need(count<=MAX_VALUES,'value_limit')\n        if type(item) is dict:\n            for key,child in item.items():\n                _need(type(key) is str and len(json.dumps(key,ensure_ascii=True).encode('ascii'))-2<=MAX_STRING,'key_length');pending.append(child)\n        elif type(item) is list:pending.extend(item)\n        elif type(item) is str:_need(len(json.dumps(item,ensure_ascii=True).encode('ascii'))-2<=MAX_STRING,'decoded_string_length')\n        else:_need(item is None or type(item) in (int,float,bool),'json_type')\n    _need(_encode(value)==raw,'canonical_document');return value",
+      "source_sha256": "85dcf3500c7be3ccb1fc02944c37b36a9c85176f89c0b889a803af502bc7b145",
+      "symbol": "_json"
+    },
+    {
+      "source": "def _same(left,right):\n    # I retain JSON numeric types and the sign of floating zero, ignoring object order.\n    return json.dumps(left,sort_keys=True,ensure_ascii=True,allow_nan=False)==json.dumps(right,sort_keys=True,ensure_ascii=True,allow_nan=False)",
+      "source_sha256": "f9db8fabdf2982002784381854f9db83af093648a697a0a743ae817d9edf484e",
+      "symbol": "_same"
+    }
+  ],
+  "metadata_only": true,
+  "new_document_sha256": "3bf9085e4ec32a8bd2fbc2e02179cb4d99818c791a5d2737f1b8a954e15a7d55",
+  "new_json_sha256": "2fa0ec23180589f5beb396a55e31abb472f0618c887bdc8e3d5ae0512bb3cfeb",
+  "old_sha256": "2721084651583d2b82df60f1bcf1f1348f2640e948d8e73249a85f63b5c1b990",
+  "source_code_executed": false
+}

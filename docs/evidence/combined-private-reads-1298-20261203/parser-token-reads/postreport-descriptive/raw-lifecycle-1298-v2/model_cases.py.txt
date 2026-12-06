@@ -1,0 +1,138 @@
+"""I build synthetic raw packets and source-oracle records; I execute no native work."""
+from pathlib import PurePosixPath
+from types import SimpleNamespace
+import copy,json
+
+def process(pid,ppid,start,path):
+    bsd=dict(result=136,errno=0,expected_size=136,pid=pid,ppid=ppid,status=2,start_seconds=12345+pid,start_microseconds=123)
+    return dict(pid=pid,clock='CLOCK_MONOTONIC',before_ok=True,after_ok=True,before_ns=start,after_ns=start+10,first_bsd=bsd,second_bsd=copy.deepcopy(bsd),usage=dict(result=0,errno=0,start_absolute=2**63+pid,exit_absolute=0),path=dict(result=len(path),errno=0,capacity=4096,nul_terminated=True,bytes_hex=path.hex()))
+def absent(p):
+    for k in ('first_bsd','second_bsd'):p[k].update(result=0,errno=3,pid=0,ppid=0,status=0,start_seconds=0,start_microseconds=0)
+    p['usage']=dict(result=-1,errno=3,start_absolute=0,exit_absolute=0);p['path']=dict(result=0,errno=3,capacity=4096,nul_terminated=True,bytes_hex='')
+def zombie(p,*,optional=True):
+    for k in ('first_bsd','second_bsd'):p[k]['status']=5
+    p['usage']['exit_absolute']=99
+    if not optional:
+        p['usage']=dict(result=-1,errno=3,start_absolute=0,exit_absolute=0);p['path']=dict(result=0,errno=3,capacity=4096,nul_terminated=True,bytes_hex='')
+
+class Models:
+    def __init__(self,h):
+        self.h=h;self.m=h.document;self.k=h.document.raw_lifecycle;self.i=self.k.identity;self.owner=h.owner_model;self.oracles=[];self.encode=h.encode;self.sha=h.sha
+    def row(self,c,label):return next(r for r in c['capture']['value']['processes'] if r['label']==label)
+    def protocol(self,c,label=None):
+        label=label or ('held-parent' if c['route']=='held-writer' else 'fixture')
+        return c['protocol_map'][label]
+    def command(self,p,letter):return next(x['row'] for x in p['events'] if x['row'].get('command')==letter)
+    def event(self,p,name):return next(x['row'] for x in p['events'] if x['row']['event']==name)
+    def write(self,p,letter):return next(x for x in p['writes'] if x['command']==letter)
+    def expected_refusal(self,fn):
+        try:fn()
+        except self.i.Refusal as error:return dict(expected_refusal=True,error=str(error))
+        raise AssertionError('I expected my source oracle to refuse.')
+    def native_row(self,c,label):
+        """I model native-only fields for differential tests, never kernel authority."""
+        r=copy.deepcopy(self.row(c,label));base='controls/'+c['route']+'/capture/'
+        r.update(buffers={n:c['capture']['rawmap'][base+label+'.'+n] for n in ('stdout','stderr')},exit_refusals=copy.deepcopy(r['exit_observation']['exit_refusals']),owned_session=True,cleanup_decided=c['route'] in ('forced','held-writer'),forced_cleanup=c['route'] in ('forced','held-writer'),reap_after_finalizers=True,exit_notice_required=c['route']=='held-writer',exit_notice=SimpleNamespace(notice_ns=r['exit_observation']['exit_notice_ns']))
+        return r
+    def query(self,c,label,*,parent,child,path,state='live',optional=True):
+        r=self.row(c,label);before=r['spawn_returned_ns']+1
+        ctx=dict(controller_pid=100,parent_pid=parent,child_pid=child,helper_pid=r['pid'],executable=path,outer_start_ns=r['spawn_start_ns']-1,outer_end_ns=r['terminal_ns']+1,helper_returncode=0)
+        packet=dict(kind='raw_darwin_parent_child_identity',clock='CLOCK_MONOTONIC',helper_pid=r['pid'],helper_ppid=100,before_ok=True,after_ok=True,before_ns=before,after_ns=before+50,state_constants=dict(SRUN=2,SSLEEP=3,SZOMB=5,SSTOP=4),parent=process(parent,100,before+10,path.encode()),child=process(child,1 if state in ('detached','writer_zombie','held_absent') else parent,before+30,path.encode()))
+        if state=='wrong-parent':
+            for key in ('first_bsd','second_bsd'):packet['child'][key]['ppid']=201
+        if state=='zombie':zombie(packet['child'],optional=optional);ctx['helper_returncode']=0 if optional else 2
+        if state=='absent':absent(packet['child']);ctx['helper_returncode']=2
+        if state=='detached':zombie(packet['parent'],optional=optional);ctx['helper_returncode']=0 if optional else 2
+        if state in ('writer_zombie','held_absent'):
+            absent(packet['parent']);ctx['helper_returncode']=2
+            if state=='writer_zombie':zombie(packet['child'],optional=optional)
+            else:absent(packet['child'])
+        raw=json.dumps(packet,separators=(',',':')).encode()+b'\n';r['returncode']=ctx['helper_returncode'];self.rebind(c,label,raw);c['queries'][label]=(packet,ctx,raw)
+        return packet,ctx
+    def rebind(self,c,label,raw):
+        base='controls/'+c['route']+'/capture/';r=self.row(c,label);c['capture']['rawmap'][base+label+'.stdout']=raw
+        r['files']['stdout'].update(bytes=len(raw),sha256=self.sha(raw));r['channels']['stdout'].update(total_bytes=len(raw),retained_bytes=len(raw));r['query_packet']=dict(bytes=len(raw),sha256=self.sha(raw))
+    def seal(self,c):
+        self.owner.seal(c['capture']);owner=c['capture']['manifest'];data=c['control']['data'];data['owner_manifest_storage']=copy.deepcopy(c['capture']['storage'])
+        if c['route'] in ('forced','held-writer'):
+            data['owner_manifest_readback']=dict(schema=1,path=c['capture']['storage']['path'],bytes=len(owner),sha256=self.sha(owner),device=5,inode=123,mode=0o100600,uid=1001,gid=1002,nlink=1,effective_uid=1001,source_host_identity_checked=True,caller_bytes_checked=True,zip_readback_checked=False)
+        return c
+    def arguments(self,c):
+        route=c['route'];seed=list(self.h.base_arguments['forced']);ready=json.loads(seed[1]);run=json.loads(seed[2]);prepared=seed[6];raw=self.encode(c['control']);owner=c['capture']['manifest']
+        run['documents'][route]=dict(path='documents/'+route+'.json',bytes=len(raw),sha256=self.sha(raw));run_raw=self.encode(run);ready['run_envelope']=dict(path='run-envelope.json',bytes=len(run_raw),sha256=self.sha(run_raw));ready_raw=self.encode(ready)
+        index={p:(n,s) for p,n,s in seed[-1] if not p.startswith('controls/'+route+'/')}
+        for p,body in {**c['capture']['rawmap'],**c['capture']['extra'],'controls/'+route+'/manifest.json':owner,'documents/'+route+'.json':raw,'entry-ready.json':ready_raw,'run-envelope.json':run_raw}.items():index[p]=(len(body),self.sha(body))
+        return (route,ready_raw,run_raw,seed[3],seed[4],seed[5],prepared,raw,owner,tuple(sorted(c['capture']['rawmap'].items())),tuple((p,*v) for p,v in sorted(index.items())))
+    def build(self,route,*,states=('absent',),optional=True,leader=False,reuse=False):
+        cap=self.owner.build(self.m.capture.protocols,route,absence=len(states),reuse=reuse)
+        cap['storage']=dict(path=self.m.capture.OUTPUT+'/controls/'+route+'/manifest.json',published=True,error=None,temporary_path=self.m.capture.OUTPUT+'/controls/'+route+'/.owned-capture-model',temporary_removed=True,nlink=1,bytes=0,sha256='0'*64,device=5,inode=123);self.owner.seal(cap)
+        base_control=json.loads(self.h.base_arguments['forced'][7]);kind={'live':'native_live_fixture_source_result','alarm':'native_alarm_fixture_source_result','forced':'native_forced_fixture_source_result','held-writer':'native_held_writer_source_result'}.get(route,'native_identity_fixture_source_result')
+        base_control['kind']=kind
+        if route in ('wrong-parent','nonfatal'):base_control['control']=route
+        if route in ('forced','held-writer'):
+            base_control=json.loads(self.h.base_arguments[route][7]);base_control['data']={k:None for k in self.m.SCHEMAS[route]}
+        else:
+            for k in ('contract','attach_or_suspension_established','kill_causation_established','kernel_delivery_bound_established'):base_control.pop(k,None)
+            base_control['data']={}
+        c=dict(route=route,capture=cap,control=base_control,protocol_map={label:json.loads(raw) for label,raw in cap['protocols']},queries={},oracle_records={})
+        data=base_control['data'];data['owner_manifest_storage']=copy.deepcopy(cap['storage'])
+        if route in ('live','alarm','forced'):
+            p=self.protocol(c);data.update(fixture_custody=p,ready=p['events'][0]['row'],policy=dict(default_alarm_fixture_policy=True,arbitrary_signal_handlers_inspected=False))
+            pre,pc=self.query(c,route+'-pre',parent=200,child=300,path=self.m.capture.FIXTURE);pre_live=self.i.validate_query(pre,**pc);gen=pre_live['generations'];data['pre_context']=pc
+            if route=='live':
+                post,poc=self.query(c,'live-post',parent=200,child=300,path=self.m.capture.FIXTURE)
+                z,zc=self.query(c,'owned-zombie',parent=200,child=300,path=self.m.capture.FIXTURE,state='zombie',optional=optional)
+                a,ac=self.query(c,'owned-absent',parent=200,child=300,path=self.m.capture.FIXTURE,state='absent')
+                native=self.native_row(c,'sample');native.update(cleanup_decided=False,forced_cleanup=False);start=native['spawn_start_ns'];status=self.k.held.status.record_from_row(native,sample_start_ns=start);c['oracle_records']['live']=status
+                pair=self.i.validate_pair(pre,post,pre_context=pc,post_context=poc,sample_start_ns=start,sample_end_ns=native['terminal_ns'])
+                args=dict(pre_packet=pre,pre_context=pc,zombie_packet=z,zombie_context=zc,absent_packet=a,absent_context=ac,ready=data['ready'],request_exit=self.command(p,'x'),note=self.event(p,'owned-exit-note'),reap=self.command(p,'r'),finished=self.event(p,'owned-finished'),fixture_returncode=0,finish_request_ns=self.write(p,'q')['before_ns'],fixture_terminal_ns=self.row(c,'fixture')['terminal_ns'])
+                lifecycle=self.k.checks.bind_negative_lifecycle(**args)
+                wrong_path=dict(pc,executable=str(PurePosixPath(self.m.capture.FIXTURE).with_name('wrong-owned_fixture')));wrong=copy.deepcopy(gen);token=list(wrong['child']);token[-1]=1 if token[-1]!=1 else 2;wrong['child']=tuple(token)
+                data.update(post_context=poc,zombie_context=zc,absent_context=ac,sampler_status=status,pair=pair,zombie=self.i.decode_unlive(z,state='zombie',expected_generations=gen,**zc),absent=self.i.decode_unlive(a,state='absent',expected_generations=gen,**ac),lifecycle=lifecycle,zombie_refusal=self.expected_refusal(lambda:self.i.validate_query(z,**zc)),absent_refusal=self.expected_refusal(lambda:self.i.validate_query(a,**ac)),path_refusal=self.expected_refusal(lambda:self.i.validate_query(pre,**wrong_path)),generation_refusal=self.expected_refusal(lambda:self.i.validate_query(pre,**pc,expected_generations=wrong)),start_command=self.command(p,'g'),heartbeat=self.command(p,'h'),report=None,disk_guard=None)
+            elif route=='alarm':
+                mid,mc=self.query(c,'alarm-mid',parent=200,child=300,path=self.m.capture.FIXTURE)
+                z,zc=self.query(c,'alarm-zombie',parent=200,child=300,path=self.m.capture.FIXTURE,state='zombie',optional=optional)
+                a,ac=self.query(c,'alarm-absent',parent=200,child=300,path=self.m.capture.FIXTURE,state='absent')
+                native=self.native_row(c,'sample');native.update(cleanup_decided=False,forced_cleanup=False);start=native['spawn_start_ns'];negative=self.h.death.record_from_row(native,sample_start_ns=start);c['oracle_records']['alarm']=negative
+                args=dict(pre_packet=pre,pre_context=pc,mid_packet=mid,mid_context=mc,zombie_packet=z,zombie_context=zc,absent_packet=a,absent_context=ac,ready=data['ready'],arm=self.command(p,'z'),note=self.event(p,'owned-exit-note'),reap=self.command(p,'r'),finished=self.event(p,'owned-finished'),fixture_returncode=0,sample_start_ns=start,sampler_spawn_returned_ns=native['spawn_returned_ns'],sample_end_ns=native['terminal_ns'],finish_request_ns=self.write(p,'q')['before_ns'],fixture_terminal_ns=self.row(c,'fixture')['terminal_ns'])
+                lifecycle=self.k.checks.bind_alarm_lifecycle(**args)
+                data.update(mid_context=mc,zombie_context=zc,absent_context=ac,negative_sampler=negative,lifecycle=lifecycle,zombie_refusal=self.expected_refusal(lambda:self.i.validate_query(z,**zc)),absent_refusal=self.expected_refusal(lambda:self.i.validate_query(a,**ac)),start_command=self.command(p,'g'),arm=self.command(p,'z'),note=self.event(p,'owned-exit-note'),reap=self.command(p,'r'),report_mode='present',disk_guard=None)
+            else:
+                mid,mc=self.query(c,'forced-mid',parent=200,child=300,path=self.m.capture.FIXTURE);post,poc=self.query(c,'forced-post',parent=200,child=300,path=self.m.capture.FIXTURE);native=self.native_row(c,'sample');start=native['spawn_start_ns'];first=self.k.forced.status.expected_stderr(native['argv']).splitlines(keepends=True)[0];startup=dict(observed_ns=native['spawn_returned_ns']+100,stdout_bytes=0,stdout_sha256=self.sha(b''),stderr_bytes=len(first),stderr_sha256=self.sha(first))
+                record=self.k.forced.record_from_row(native,sample_start_ns=start,startup=startup,refusal_ns=start+self.k.forced.CONTROL_NS);c['oracle_records']['forced']=record
+                lifecycle=self.k.forced.bind_lifecycle(pre_packet=pre,pre_context=pc,mid_packet=mid,mid_context=mc,post_packet=post,post_context=poc,ready=data['ready'],rows=p['events'],writes=p['writes'],finished=self.event(p,'owned-finished'),fixture_returncode=0,sampler=record,spawn_returned_ns=native['spawn_returned_ns'],fixture_terminal_ns=self.row(c,'fixture')['terminal_ns'])
+                data.update(mid_context=mc,post_context=poc,forced_sampler=record,lifecycle=lifecycle)
+        elif route in ('wrong-parent','nonfatal'):
+            labels=('parent-a','parent-b') if route=='wrong-parent' else ('nonfatal',);refs={};custody={};facts={}
+            for label in labels:
+                p=self.protocol(c,label);parent=200 if label!='parent-b' else 201;child=300 if label!='parent-b' else 301
+                pre,pc=self.query(c,label+'-pre',parent=parent,child=child,path=self.m.capture.FIXTURE);post,poc=self.query(c,label+'-post',parent=parent,child=child,path=self.m.capture.FIXTURE)
+                a=self.i.validate_query(pre,**pc);b=self.i.validate_query(post,**poc,expected_generations=a['generations'])
+                policy=dict(default_alarm_fixture_policy=True,arbitrary_signal_handlers_inspected=False) if route=='wrong-parent' else dict(known_nonfatal_fixture_policy=True,arbitrary_signal_handlers_inspected=False)
+                refs[label]=dict(ready=p['events'][0]['row'],policy=policy,start_command=self.command(p,'g'),pre_context=pc,pre_live=a,post_context=poc,post_live=b,finish_commands=dict(x=self.command(p,'x'),r=self.command(p,'r'),q={k:v for k,v in p.items() if k not in ('stdout_custody_checked','owner_manifest_checked','full_artifact_readback_not_checked')}))
+                custody[label]=dict(protocol=p,disk_guard=None,independent_parent_exit=self.row(c,label)['exit_observation'],exit_data_kind='notice_only_unarmed',coverage_armed=False);facts[label+'-pre']=parent;facts[label+'-post']=parent
+            data.update(references=refs,fixture_custody=custody,launched_executables=[{k:r[k] for k in ('label','pid','argv')} for r in cap['value']['processes']])
+            if route=='wrong-parent':
+                mixed,mc=self.query(c,'wrong-parent-query',parent=200,child=301,path=self.m.capture.FIXTURE,state='wrong-parent');data.update(mixed_context=mc,actual_child_parent=201,queried_parent=200,policies=[refs[label]['policy'] for label in labels],refusal=self.expected_refusal(lambda:self.i.validate_query(mixed,**mc)),raw_query_rewritten=False);facts['wrong-parent-query']=201
+            else:
+                p=self.protocol(c,'nonfatal');data.update(arm=self.command(p,'z'),handler_acknowledgment=self.command(p,'a'),heartbeat=self.command(p,'h'),refusal=dict(expected_refusal=True,error='I refuse a non-default alarm fixture policy'),policy_incompatible=True,arbitrary_signal_handlers_inspected=False)
+            retained={}
+            for label,actual_parent in facts.items():
+                packet,ctx,raw=c['queries'][label];a,b,start,end,path,pg,pb=self.i._query_parent(packet,**ctx);cg,cb=self.i.process_read(packet['child'],ctx['child_pid'],actual_parent,path,'retained child')
+                retained[label]=dict(bytes=len(raw),sha256=self.sha(raw),context=ctx,generations=dict(parent=pg,child=cg),brackets=dict(outer=(a,b),collection=(start,end),parent=pb,child=cb))
+            data['retained_queries']=retained
+            if route=='wrong-parent':data['mixed_query']=retained['wrong-parent-query']
+        else:
+            p=self.protocol(c);pre,pc=self.query(c,'held-pre',parent=200,child=300,path=self.m.capture.HELD);gen=self.i.validate_query(pre,**pc)['generations'];detached,dc=self.query(c,'held-detached',parent=200,child=300,path=self.m.capture.HELD,state='detached',optional=optional)
+            parent=self.row(c,'held-parent')
+            if leader:parent['forced_actions'][0]['reserved_leader_lookup_absent']=True
+            attempts=[]
+            for n,state in enumerate(states):
+                label='held-absence-'+str(n);packet,ctx=self.query(c,label,parent=200,child=300,path=self.m.capture.HELD,state='writer_zombie' if state=='writer_zombie' else 'held_absent',optional=optional);raw=c['queries'][label][2]
+                attempts.append(dict(label=label,scheduled_ns=parent['terminal_ns']+self.k.held.OFFSETS[n],state=state,context=ctx,bytes=len(raw),sha256=self.sha(raw)))
+            refs=copy.deepcopy(parent['exit_observation']['exit_refusals'][:2]);frozen=dict(checked_ns=refs[-1]['monotonic_ns']+1,parent_returncode=None,terminal_ns=None,stdout_end=None,stderr_end=None,stdout_zero_ns=None,stderr_zero_ns=None,stdout_processing_ns=None,stderr_processing_ns=None,exit_refusals=refs);native=self.native_row(c,'held-parent')
+            record=self.k.held.record_from_row(native,generations=gen,g_ack_ns=p['rows'][1]['row']['after_ns'],pre_cleanup=frozen,absence_attempts=attempts);c['oracle_records']['held']=record
+            group=dict(before_ns=dc['outer_end_ns']+1,after_ns=dc['outer_end_ns']+2,pid=300,pgid=200);iterations=parent['exit_observation']['exit_iterations'];start=parent['exit_observation']['exit_coverage_index'];count=sum(item['end_ns']<=frozen['checked_ns'] for item in iterations)
+            lifecycle=self.k.held.bind_lifecycle(record,pre_packet=pre,pre_context=pc,detached_packet=detached,detached_context=dc,absence_packets=[c['queries'][item['label']][2] for item in attempts],protocol=p,group=group,iterations=iterations[start:count])
+            data.update(protocol=p,pre_context=pc,detached_context=dc,guard=record,lifecycle=lifecycle,writer_group=group,coverage_start_index=start,coverage_count=count)
+        return self.seal(c)

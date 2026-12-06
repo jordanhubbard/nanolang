@@ -1,0 +1,27 @@
+"""I audit retained metadata only; I import or replay no reader, model or target."""
+from pathlib import Path
+import hashlib,json
+B=Path(__file__).resolve().parent.parent;D=Path(__file__).resolve().parent;R=Path.cwd();checks=[]
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def get(p):return json.loads(p.read_bytes())
+def need(label,ok):
+    if not ok:raise AssertionError(label)
+    checks.append(label)
+def authorize(kind,cohort=None):
+    i=get(B/(kind+'-invocation.json'));r=get(B/(kind+'-review.json'))['structured_output']
+    need('actual authorization '+kind,i['kind']==kind and i['exit_code']==0 and i['timed_out'] is False and i['seconds']<900 and i['sources_unchanged'] is True and i['tools']==['Read','Glob','Grep'] and i['restricted'] is True and i['mcp_servers']==[] and i['nested_agents_allowed'] is False and i['source_edits_allowed'] is False and r['verdict']=='approve' and 'raw query lifecycle reader complete' in r['scope'] and all(f['severity'].lower() in ('low','info','advisory') for f in r['findings']))
+    need('review/prompt custody '+kind,sha(B/(kind+'-review.json'))==i['review_sha256'] and sha(B/(kind+'-prompt.txt'))==i['prompt_sha256'])
+    if cohort is not None:need('cohort authorization custody '+kind,cohort['review_sha256']==sha(B/(kind+'-review.json')) and cohort['review_invocation_sha256']==sha(B/(kind+'-invocation.json')) and cohort['input_before_sha256']==i['source_before_sha256']==i['source_after_sha256']==cohort['input_after_sha256'])
+    return i
+c=get(D/'cohort.json');i=authorize('rawlife1298-complete-v2',c);authorize('rawlife1298-complete',get(B/'raw-lifecycle-1298/cohort.json'))
+need('readback complete',get(D/'readback.json')['complete'] is True and get(D/'readback.json')['target_replayed'] is False)
+need('fresh complete four-mode cohort',c['complete'] is True and c['finalization_failures']==[] and c['sources_unchanged'] is True and len(c['runs'])==4 and c['new_controls_per_mode']==1269 and c['total_new_controls']==5076 and c['preserved_source_data_controls']==17432 and c['semantic_cases_per_mode']==157 and c['variants_per_mode']==6)
+for n,h in i['source_before_sha256'].items():need('current approved input '+n,sha(R/n)==h)
+f=B/'raw-lifecycle-1298';failed=get(f/'cohort.json');out=get(f/'315.stdout.json')
+need('original failure preserved',failed['complete'] is False and failed['sources_unchanged'] is True and failed['finalization_failures']==[] and len(failed['runs'])==1 and failed['runs'][0]['exit_code']==1 and failed['runs'][0]['timed_out'] is False and out['count']==948 and len(out['cases'])==146 and len(out['variants'])==3 and 'variant exact inverse lifecycle_projection' in (f/'315.stderr.txt').read_text())
+for label in ('312','315-opt','312-opt'):need('original lane never run '+label,not (f/(label+'.stdout.json')).exists() and not (f/(label+'.stderr.txt')).exists())
+for n,h in failed['input_before_sha256'].items():need('original source preserved '+n,sha(f/'roadmap-at-first-cohort.md' if n=='docs/ROADMAP.md' else R/n)==h==failed['input_after_sha256'][n])
+for p in (D/'readers').glob('*.py'):need('all19readerbytes unchanged '+p.name,sha(p)==sha(f/'readers'/p.name))
+prior=get(B/'publication-caller-closure-1346/receipt.json');need('prior2104 preservation',len(prior['sha256'])==2104 and [n for n,h in prior['sha256'].items() if sha(R/n)!=h]==['docs/ROADMAP.md'])
+need('protected C unchanged',sha(R/'src/module_builder.c')=='bb1485f6d941ee5357b8cb76c249e4bd6cbfca4545d6934048915c703c3325cc')
+print(json.dumps(dict(complete=True,count=len(checks),checks=checks,metadata_only=True,target_replayed=False,first_epoch_retry=False,reviewed_inputs=2220,prior_inputs=2104,new_controls=5076,preserved_controls=17432,original_clock_observed=False,native_execution=False,independent_full_reader_checked=False,release_accepted=False),indent=2,sort_keys=True))

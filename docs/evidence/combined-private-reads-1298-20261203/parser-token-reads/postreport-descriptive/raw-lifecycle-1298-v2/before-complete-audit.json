@@ -1,0 +1,18 @@
+{
+  "actual_loader_instances_predicted": 25,
+  "all_inputs_rehashed": true,
+  "changed_old_reader_files": [
+    "reader_control_document.py"
+  ],
+  "configured_inputs": 35,
+  "exact_selected_helper_copies": [
+    "forced_sampler.py",
+    "sampler_custody.py"
+  ],
+  "metadata_only": true,
+  "new_checker_target_model_variant_api_executed": false,
+  "new_reader_files": 19,
+  "original_reader_files": 15,
+  "recorded_at": "2026-12-06T11:25:33.350841+00:00",
+  "source_producer_changed": false
+}
