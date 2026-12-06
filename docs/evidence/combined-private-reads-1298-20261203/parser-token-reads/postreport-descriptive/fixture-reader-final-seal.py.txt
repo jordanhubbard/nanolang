@@ -1,0 +1,26 @@
+"""I seal current fixture-reader evidence after actual results approval."""
+from pathlib import Path
+import hashlib,json
+R=Path.cwd();B=R/'docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive';K='fixture-reader-results'
+def need(v):
+    if not v:raise RuntimeError('I refuse my fixture reader final seal.')
+def sha(p):
+    h=hashlib.sha256()
+    with p.open('rb') as f:
+        while c:=f.read(65536):h.update(c)
+    return h.hexdigest()
+def main():
+    inv=json.loads((B/(K+'-invocation.json')).read_bytes());review=json.loads((B/(K+'-review.json')).read_bytes())['structured_output'];names=json.loads((B/(K+'-inputs.json')).read_bytes());pins={n:sha(R/n) for n in names}
+    need(inv['kind']==K and inv['exit_code']==0 and inv['timed_out'] is False and inv['sources_unchanged'] and inv['tools']==['Read','Glob','Grep'] and inv['restricted'] and inv['mcp_servers']==[] and not inv['nested_agents_allowed'] and not inv['source_edits_allowed'])
+    need(review['verdict']=='approve' and 'raw fixture protocol reader' in review['scope'] and all(f['severity'].lower() in ('low','info','advisory') for f in review['findings']))
+    need(sha(B/(K+'-review.json'))==inv['review_sha256'] and sha(B/(K+'-prompt.txt'))==inv['prompt_sha256'] and pins==inv['source_before_sha256']==inv['source_after_sha256'])
+    for n in ['fixture-reader-actual-invocation.json','fixture-reader-readback.json','fixture-reader-post-audit.json']:need(json.loads((B/n).read_bytes())['complete'])
+    old=json.loads((B/'zip-store-final-seal.json').read_bytes())['sha256'];changed={n for n,h in old.items() if sha(R/n)!=h};need(changed=={'docs/ROADMAP.md'})
+    names=set(names)|set(old)|{'docs/ROADMAP.md',str(B.relative_to(R)/'zip-store-final-seal.json')}
+    for p in B.glob('fixture-reader-*'):
+        if p.is_file() and p.name!='fixture-reader-final-seal.json':names.add(str(p.relative_to(R)))
+    for n in ['reader_fixture_protocol.py','check_reader_fixture_protocol.py']:names.add(str((B/n).relative_to(R)))
+    value=dict(complete=True,files=len(names),sha256={n:sha(R/n) for n in sorted(names)},historical_store_seal_changed=sorted(changed),scope='reported fixture protocol models only; finite fence/load/coverage residuals, raw owner/control/product/full reader/native/platform/security/release remain open')
+    with (B/'fixture-reader-final-seal.json').open('x') as out:out.write(json.dumps(value,indent=2,sort_keys=True)+'\n')
+    print(json.dumps(dict(complete=True,files=len(names),seal_sha256=sha(B/'fixture-reader-final-seal.json'))))
+if __name__=='__main__':main()

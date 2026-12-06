@@ -1,0 +1,1160 @@
+{
+  "target_definitions_executed": false,
+  "kind": "trusted_AST_source_inventory_only",
+  "files": {
+    "native_controller.py": {
+      "sha256": "67e0bc50110679980bb6e8cf67b11d49137083c473aa54106f53136c5fec53f6",
+      "imports": [
+        "import copy",
+        "import hashlib",
+        "import importlib.util",
+        "import json",
+        "import os",
+        "from pathlib import Path",
+        "import re",
+        "import shlex",
+        "import shutil",
+        "import stat",
+        "import sys",
+        "import types"
+      ],
+      "symbols": [
+        {
+          "name": "load",
+          "line": 24,
+          "end": 26
+        },
+        {
+          "name": "sha",
+          "line": 54,
+          "end": 54
+        },
+        {
+          "name": "verified_bytes",
+          "line": 57,
+          "end": 65
+        },
+        {
+          "name": "observer_paths",
+          "line": 68,
+          "end": 92
+        },
+        {
+          "name": "local_path",
+          "line": 95,
+          "end": 108
+        },
+        {
+          "name": "RestoredFiles",
+          "line": 111,
+          "end": 176
+        },
+        {
+          "name": "provider_entries",
+          "line": 179,
+          "end": 185
+        },
+        {
+          "name": "dependency_resolution",
+          "line": 188,
+          "end": 212
+        },
+        {
+          "name": "dep_paths",
+          "line": 215,
+          "end": 217
+        },
+        {
+          "name": "helper_resolution_value",
+          "line": 220,
+          "end": 241
+        },
+        {
+          "name": "publish_helper_resolution",
+          "line": 244,
+          "end": 258
+        },
+        {
+          "name": "snapshot",
+          "line": 261,
+          "end": 270
+        },
+        {
+          "name": "snapshots",
+          "line": 273,
+          "end": 278
+        },
+        {
+          "name": "Toolchain",
+          "line": 281,
+          "end": 354
+        },
+        {
+          "name": "command_environment",
+          "line": 357,
+          "end": 360
+        },
+        {
+          "name": "command_environment_digest",
+          "line": 363,
+          "end": 366
+        },
+        {
+          "name": "command_environment_sha",
+          "line": 369,
+          "end": 370
+        },
+        {
+          "name": "stream_snapshot",
+          "line": 373,
+          "end": 387
+        },
+        {
+          "name": "publication_failure_metadata",
+          "line": 390,
+          "end": 400
+        },
+        {
+          "name": "construction_failure_metadata",
+          "line": 403,
+          "end": 418
+        },
+        {
+          "name": "bounded_command_failure_text",
+          "line": 421,
+          "end": 422
+        },
+        {
+          "name": "command_failure_custody",
+          "line": 425,
+          "end": 445
+        },
+        {
+          "name": "safe_command_failure_custody",
+          "line": 448,
+          "end": 455
+        },
+        {
+          "name": "completed_capture_reference",
+          "line": 458,
+          "end": 474
+        },
+        {
+          "name": "completed_command_entries",
+          "line": 477,
+          "end": 500
+        },
+        {
+          "name": "helper_commands_public",
+          "line": 503,
+          "end": 512
+        },
+        {
+          "name": "owned_command",
+          "line": 515,
+          "end": 570
+        },
+        {
+          "name": "_build_helpers_for",
+          "line": 573,
+          "end": 667
+        },
+        {
+          "name": "build_helpers",
+          "line": 670,
+          "end": 672
+        },
+        {
+          "name": "build_held_writer",
+          "line": 675,
+          "end": 677
+        },
+        {
+          "name": "retain_inputs",
+          "line": 680,
+          "end": 719
+        },
+        {
+          "name": "prepare",
+          "line": 722,
+          "end": 791
+        },
+        {
+          "name": "prepared_unchanged",
+          "line": 794,
+          "end": 858
+        },
+        {
+          "name": "expected_refusal",
+          "line": 861,
+          "end": 866
+        },
+        {
+          "name": "live_fixture_control",
+          "line": 869,
+          "end": 970
+        },
+        {
+          "name": "ControlUnresolved",
+          "line": 973,
+          "end": 979
+        },
+        {
+          "name": "LiveSamplerUnresolved",
+          "line": 982,
+          "end": 982
+        },
+        {
+          "name": "AlarmSamplerUnresolved",
+          "line": 985,
+          "end": 985
+        },
+        {
+          "name": "_control_error_text",
+          "line": 988,
+          "end": 992
+        },
+        {
+          "name": "_retain_control_error",
+          "line": 995,
+          "end": 1004
+        },
+        {
+          "name": "_sampler_control_error",
+          "line": 1007,
+          "end": 1029
+        },
+        {
+          "name": "_raise_control_error",
+          "line": 1032,
+          "end": 1044
+        },
+        {
+          "name": "_control_output",
+          "line": 1047,
+          "end": 1051
+        },
+        {
+          "name": "_created_control_output",
+          "line": 1054,
+          "end": 1056
+        },
+        {
+          "name": "_nonfatal_fixture_policy",
+          "line": 1059,
+          "end": 1063
+        },
+        {
+          "name": "_sampler_report_argv",
+          "line": 1066,
+          "end": 1070
+        },
+        {
+          "name": "_identity_packet_facts",
+          "line": 1073,
+          "end": 1078
+        },
+        {
+          "name": "_identity_retained_queries",
+          "line": 1081,
+          "end": 1102
+        },
+        {
+          "name": "default_alarm_policy",
+          "line": 1105,
+          "end": 1110
+        },
+        {
+          "name": "identity_fixture_control",
+          "line": 1113,
+          "end": 1219
+        },
+        {
+          "name": "alarm_fixture_control",
+          "line": 1222,
+          "end": 1321
+        },
+        {
+          "name": "ForcedSamplerUnresolved",
+          "line": 1324,
+          "end": 1325
+        },
+        {
+          "name": "forced_fixture_control",
+          "line": 1328,
+          "end": 1441
+        },
+        {
+          "name": "HeldWriterUnresolved",
+          "line": 1444,
+          "end": 1445
+        },
+        {
+          "name": "held_writer_control",
+          "line": 1448,
+          "end": 1595
+        }
+      ]
+    },
+    "controller_io.py": {
+      "sha256": "54d9602bba1a8a78db1bb46c5023fbef9abdf5569688261a975da8c2f365deed",
+      "imports": [
+        "import copy",
+        "import hashlib",
+        "import importlib.util",
+        "import json",
+        "import os",
+        "import stat",
+        "from pathlib import Path",
+        "import threading"
+      ],
+      "symbols": [
+        {
+          "name": "_load",
+          "line": 18,
+          "end": 22
+        },
+        {
+          "name": "check_owner_manifest",
+          "line": 33,
+          "end": 69
+        },
+        {
+          "name": "healthy",
+          "line": 72,
+          "end": 80
+        },
+        {
+          "name": "wait_for",
+          "line": 83,
+          "end": 94
+        },
+        {
+          "name": "OwnedFixture",
+          "line": 97,
+          "end": 247
+        },
+        {
+          "name": "_collect_query",
+          "line": 250,
+          "end": 292
+        },
+        {
+          "name": "collect_query",
+          "line": 295,
+          "end": 297
+        },
+        {
+          "name": "collect_query_after_refusal",
+          "line": 300,
+          "end": 303
+        }
+      ]
+    },
+    "fixture_protocol.py": {
+      "sha256": "7f40699eea091c6a5c56aa07523e073248e92ea16df4872803b96680177a8e72",
+      "imports": [
+        "import copy",
+        "import functools",
+        "import hashlib",
+        "import importlib.util",
+        "import json",
+        "from pathlib import Path"
+      ],
+      "symbols": [
+        {
+          "name": "sticky_refusal",
+          "line": 25,
+          "end": 34
+        },
+        {
+          "name": "FixtureStream",
+          "line": 37,
+          "end": 246
+        }
+      ]
+    },
+    "fixture_checks.py": {
+      "sha256": "3edaef38212906a7e793d943c8efccd9ba3691bf06c4ecb616a227b49729f2e8",
+      "imports": [
+        "import importlib.util",
+        "from pathlib import Path"
+      ],
+      "symbols": [
+        {
+          "name": "fixture_bracket",
+          "line": 11,
+          "end": 17
+        },
+        {
+          "name": "death_bound",
+          "line": 20,
+          "end": 78
+        },
+        {
+          "name": "clean_finish",
+          "line": 81,
+          "end": 89
+        },
+        {
+          "name": "bind_negative_lifecycle",
+          "line": 92,
+          "end": 148
+        },
+        {
+          "name": "bind_alarm_lifecycle",
+          "line": 151,
+          "end": 182
+        }
+      ]
+    },
+    "identity.py": {
+      "sha256": "a139d02c420256991abf439288e49e409fd065e04ffe186cae1a9f2ab361ab00",
+      "imports": [
+        "import importlib.util",
+        "import json",
+        "import os",
+        "from pathlib import Path",
+        "import re"
+      ],
+      "symbols": [
+        {
+          "name": "object_keys",
+          "line": 22,
+          "end": 24
+        },
+        {
+          "name": "parse_query",
+          "line": 27,
+          "end": 38
+        },
+        {
+          "name": "clock_bracket",
+          "line": 41,
+          "end": 48
+        },
+        {
+          "name": "bsd_read",
+          "line": 51,
+          "end": 63
+        },
+        {
+          "name": "process_read",
+          "line": 66,
+          "end": 96
+        },
+        {
+          "name": "query_header",
+          "line": 99,
+          "end": 129
+        },
+        {
+          "name": "_query_parent",
+          "line": 132,
+          "end": 141
+        },
+        {
+          "name": "validate_query",
+          "line": 144,
+          "end": 169
+        },
+        {
+          "name": "validate_pair",
+          "line": 172,
+          "end": 194
+        },
+        {
+          "name": "decode_unlive",
+          "line": 197,
+          "end": 284
+        }
+      ]
+    },
+    "phase_window.py": {
+      "sha256": "b6f05f895c6699608533fdd1f1c570fb371100268415ce06f77dd18af31a5f9f",
+      "imports": [
+        "import json",
+        "import re"
+      ],
+      "symbols": [
+        {
+          "name": "Refusal",
+          "line": 27,
+          "end": 28
+        },
+        {
+          "name": "DuplicateKey",
+          "line": 31,
+          "end": 32
+        },
+        {
+          "name": "require",
+          "line": 35,
+          "end": 37
+        },
+        {
+          "name": "integer",
+          "line": 40,
+          "end": 42
+        },
+        {
+          "name": "stamp",
+          "line": 45,
+          "end": 49
+        },
+        {
+          "name": "unique_object",
+          "line": 52,
+          "end": 58
+        },
+        {
+          "name": "PhaseStream",
+          "line": 61,
+          "end": 121
+        },
+        {
+          "name": "phase_chain",
+          "line": 124,
+          "end": 207
+        },
+        {
+          "name": "decode_wait_status",
+          "line": 210,
+          "end": 219
+        },
+        {
+          "name": "live_admission",
+          "line": 222,
+          "end": 231
+        },
+        {
+          "name": "_observation_budgets",
+          "line": 234,
+          "end": 253
+        },
+        {
+          "name": "_late_dispatch",
+          "line": 256,
+          "end": 259
+        },
+        {
+          "name": "validate_product_prefix",
+          "line": 262,
+          "end": 272
+        },
+        {
+          "name": "validate_window",
+          "line": 275,
+          "end": 309
+        },
+        {
+          "name": "receipt_claims",
+          "line": 312,
+          "end": 319
+        },
+        {
+          "name": "validate_claims",
+          "line": 322,
+          "end": 327
+        }
+      ]
+    },
+    "held_writer.py": {
+      "sha256": "388c6bcefc24b7527099da17f2fc7538be90a68a8dc0d6edb36ab300d22d7e3b",
+      "imports": [
+        "import copy",
+        "import importlib.util",
+        "import json",
+        "import os",
+        "from pathlib import Path",
+        "import stat"
+      ],
+      "symbols": [
+        {
+          "name": "load",
+          "line": 23,
+          "end": 25
+        },
+        {
+          "name": "verified_bytes",
+          "line": 35,
+          "end": 43
+        },
+        {
+          "name": "verify_binding",
+          "line": 46,
+          "end": 69
+        },
+        {
+          "name": "HeldStream",
+          "line": 72,
+          "end": 127
+        },
+        {
+          "name": "record_from_row",
+          "line": 130,
+          "end": 188
+        },
+        {
+          "name": "re_hash",
+          "line": 191,
+          "end": 191
+        },
+        {
+          "name": "bind_lifecycle",
+          "line": 194,
+          "end": 236
+        },
+        {
+          "name": "bind_finalized",
+          "line": 239,
+          "end": 295
+        }
+      ]
+    },
+    "detached_identity.py": {
+      "sha256": "099eb37c40bdbb0e7e7ad9394ffc7c331627497db342774b52e3873d6db43692",
+      "imports": [
+        "import importlib.util",
+        "from pathlib import Path",
+        "import re"
+      ],
+      "symbols": [
+        {
+          "name": "negative",
+          "line": 12,
+          "end": 44
+        },
+        {
+          "name": "collection",
+          "line": 47,
+          "end": 51
+        },
+        {
+          "name": "decode_detached",
+          "line": 54,
+          "end": 63
+        },
+        {
+          "name": "decode_after_cleanup",
+          "line": 66,
+          "end": 76
+        }
+      ]
+    },
+    "sample_status.py": {
+      "sha256": "d77384c50f079941374127289e695bbfbd02edbfc8cc0d68715c0e9012022ec8",
+      "imports": [
+        "import hashlib",
+        "import json",
+        "import os",
+        "from pathlib import Path",
+        "import re"
+      ],
+      "symbols": [
+        {
+          "name": "StatusRefusal",
+          "line": 18,
+          "end": 18
+        },
+        {
+          "name": "require",
+          "line": 21,
+          "end": 22
+        },
+        {
+          "name": "sha",
+          "line": 25,
+          "end": 25
+        },
+        {
+          "name": "integer",
+          "line": 28,
+          "end": 30
+        },
+        {
+          "name": "exact",
+          "line": 33,
+          "end": 33
+        },
+        {
+          "name": "unique",
+          "line": 36,
+          "end": 40
+        },
+        {
+          "name": "verified_bytes",
+          "line": 43,
+          "end": 51
+        },
+        {
+          "name": "verify_binding",
+          "line": 54,
+          "end": 72
+        },
+        {
+          "name": "argv_for",
+          "line": 75,
+          "end": 84
+        },
+        {
+          "name": "expected_stderr",
+          "line": 87,
+          "end": 100
+        },
+        {
+          "name": "validate",
+          "line": 103,
+          "end": 143
+        },
+        {
+          "name": "_record_from_row",
+          "line": 146,
+          "end": 169
+        },
+        {
+          "name": "record_from_row",
+          "line": 172,
+          "end": 177
+        }
+      ]
+    },
+    "reader_inputs.py": {
+      "sha256": "0d50d81098a93a36502bb8ddb3bffde3b10dfae30c68c3f4c2b332f8d9d99ef5",
+      "imports": [
+        "from dataclasses import dataclass",
+        "import hashlib",
+        "import json",
+        "import math",
+        "import re",
+        "import stat",
+        "import reader_roots as roots",
+        "import reader_admission as admission",
+        "import helper_build_argv as build_argv",
+        "import helper_capture_policy as capture_policy"
+      ],
+      "symbols": [
+        {
+          "name": "InputsRefusal",
+          "line": 37,
+          "end": 37
+        },
+        {
+          "name": "_Invalid",
+          "line": 38,
+          "end": 38
+        },
+        {
+          "name": "Result",
+          "line": 41,
+          "end": 69
+        },
+        {
+          "name": "_need",
+          "line": 71,
+          "end": 72
+        },
+        {
+          "name": "_sha",
+          "line": 74,
+          "end": 74
+        },
+        {
+          "name": "_same",
+          "line": 75,
+          "end": 75
+        },
+        {
+          "name": "_encode",
+          "line": 76,
+          "end": 76
+        },
+        {
+          "name": "_scan",
+          "line": 78,
+          "end": 91
+        },
+        {
+          "name": "_json",
+          "line": 93,
+          "end": 110
+        },
+        {
+          "name": "_text",
+          "line": 112,
+          "end": 113
+        },
+        {
+          "name": "_absolute",
+          "line": 115,
+          "end": 115
+        },
+        {
+          "name": "_metadata",
+          "line": 117,
+          "end": 122
+        },
+        {
+          "name": "_source",
+          "line": 124,
+          "end": 136
+        },
+        {
+          "name": "_tools",
+          "line": 138,
+          "end": 153
+        },
+        {
+          "name": "_custody",
+          "line": 155,
+          "end": 168
+        },
+        {
+          "name": "_resolution_reference",
+          "line": 170,
+          "end": 179
+        },
+        {
+          "name": "_capture_reference",
+          "line": 181,
+          "end": 185
+        },
+        {
+          "name": "_verify",
+          "line": 188,
+          "end": 288
+        },
+        {
+          "name": "verify",
+          "line": 290,
+          "end": 299
+        }
+      ]
+    },
+    "reader_roots.py": {
+      "sha256": "d1181b41689f4586746910a92ee732c76f70be54f9201750877fff00dd14b64c",
+      "imports": [
+        "from dataclasses import dataclass",
+        "import hashlib",
+        "import json",
+        "import re",
+        "import stat",
+        "import reader_source as source"
+      ],
+      "symbols": [
+        {
+          "name": "RootsRefusal",
+          "line": 43,
+          "end": 43
+        },
+        {
+          "name": "_Invalid",
+          "line": 44,
+          "end": 44
+        },
+        {
+          "name": "Reference",
+          "line": 47,
+          "end": 51
+        },
+        {
+          "name": "Result",
+          "line": 54,
+          "end": 73
+        },
+        {
+          "name": "_need",
+          "line": 75,
+          "end": 76
+        },
+        {
+          "name": "_sha",
+          "line": 78,
+          "end": 78
+        },
+        {
+          "name": "_refuse",
+          "line": 80,
+          "end": 84
+        },
+        {
+          "name": "_integer",
+          "line": 86,
+          "end": 87
+        },
+        {
+          "name": "_nonnumber",
+          "line": 89,
+          "end": 89
+        },
+        {
+          "name": "_scan",
+          "line": 91,
+          "end": 104
+        },
+        {
+          "name": "_strings",
+          "line": 106,
+          "end": 114
+        },
+        {
+          "name": "_json",
+          "line": 116,
+          "end": 119
+        },
+        {
+          "name": "_keys",
+          "line": 121,
+          "end": 121
+        },
+        {
+          "name": "_same",
+          "line": 122,
+          "end": 126
+        },
+        {
+          "name": "_hex",
+          "line": 127,
+          "end": 127
+        },
+        {
+          "name": "_int",
+          "line": 128,
+          "end": 128
+        },
+        {
+          "name": "_path",
+          "line": 130,
+          "end": 135
+        },
+        {
+          "name": "_flat",
+          "line": 137,
+          "end": 138
+        },
+        {
+          "name": "_index",
+          "line": 140,
+          "end": 153
+        },
+        {
+          "name": "_false",
+          "line": 155,
+          "end": 156
+        },
+        {
+          "name": "_git",
+          "line": 158,
+          "end": 169
+        },
+        {
+          "name": "_identity",
+          "line": 171,
+          "end": 178
+        },
+        {
+          "name": "_verify",
+          "line": 180,
+          "end": 258
+        },
+        {
+          "name": "verify",
+          "line": 260,
+          "end": 265
+        }
+      ]
+    },
+    "reader_source.py": {
+      "sha256": "963f163f8004b09480e3bc55be0a2547b5a9477dde10f56e3278eb4cdc0b3e40",
+      "imports": [
+        "from dataclasses import dataclass",
+        "import hashlib",
+        "import json",
+        "import re",
+        "import reader_git_tree as git_tree"
+      ],
+      "symbols": [
+        {
+          "name": "SourceRefusal",
+          "line": 26,
+          "end": 26
+        },
+        {
+          "name": "_Invalid",
+          "line": 27,
+          "end": 27
+        },
+        {
+          "name": "Result",
+          "line": 30,
+          "end": 54
+        },
+        {
+          "name": "_need",
+          "line": 56,
+          "end": 57
+        },
+        {
+          "name": "_sha",
+          "line": 59,
+          "end": 59
+        },
+        {
+          "name": "_refuse",
+          "line": 61,
+          "end": 65
+        },
+        {
+          "name": "_scan",
+          "line": 67,
+          "end": 81
+        },
+        {
+          "name": "_text",
+          "line": 83,
+          "end": 84
+        },
+        {
+          "name": "_pairs",
+          "line": 86,
+          "end": 92
+        },
+        {
+          "name": "_integer",
+          "line": 94,
+          "end": 95
+        },
+        {
+          "name": "_not_number",
+          "line": 97,
+          "end": 97
+        },
+        {
+          "name": "_json",
+          "line": 99,
+          "end": 105
+        },
+        {
+          "name": "_name",
+          "line": 107,
+          "end": 110
+        },
+        {
+          "name": "_digest",
+          "line": 112,
+          "end": 112
+        },
+        {
+          "name": "_records",
+          "line": 114,
+          "end": 122
+        },
+        {
+          "name": "_hashes",
+          "line": 124,
+          "end": 126
+        },
+        {
+          "name": "_listing",
+          "line": 128,
+          "end": 145
+        },
+        {
+          "name": "_original",
+          "line": 147,
+          "end": 173
+        },
+        {
+          "name": "verify_original",
+          "line": 175,
+          "end": 180
+        }
+      ]
+    },
+    "reader_git_tree.py": {
+      "sha256": "d3779681bf3f55c2ad42e30230fd85bb5c65da6a9db87f1bd682d64943ec4093",
+      "imports": [
+        "from dataclasses import dataclass,replace",
+        "import hashlib",
+        "import re"
+      ],
+      "symbols": [
+        {
+          "name": "GitTreeRefusal",
+          "line": 23,
+          "end": 23
+        },
+        {
+          "name": "_Invalid",
+          "line": 24,
+          "end": 24
+        },
+        {
+          "name": "Result",
+          "line": 28,
+          "end": 46
+        },
+        {
+          "name": "_need",
+          "line": 49,
+          "end": 50
+        },
+        {
+          "name": "_refuse",
+          "line": 53,
+          "end": 57
+        },
+        {
+          "name": "_safe",
+          "line": 60,
+          "end": 65
+        },
+        {
+          "name": "_quote",
+          "line": 68,
+          "end": 75
+        },
+        {
+          "name": "_decode",
+          "line": 78,
+          "end": 97
+        },
+        {
+          "name": "_parts",
+          "line": 100,
+          "end": 104
+        },
+        {
+          "name": "_frame",
+          "line": 107,
+          "end": 107
+        },
+        {
+          "name": "_Reducer",
+          "line": 110,
+          "end": 137
+        },
+        {
+          "name": "_derive",
+          "line": 140,
+          "end": 158
+        },
+        {
+          "name": "derive",
+          "line": 161,
+          "end": 162
+        },
+        {
+          "name": "_original",
+          "line": 165,
+          "end": 170
+        },
+        {
+          "name": "verify_original",
+          "line": 173,
+          "end": 174
+        }
+      ]
+    }
+  }
+}

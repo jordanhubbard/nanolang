@@ -1,0 +1,26 @@
+"""I strengthen retained receipt checks without importing or replaying a target."""
+from pathlib import Path
+import hashlib,json
+R=Path.cwd();B=Path(__file__).resolve().parent;K='fixture-reader-complete'
+def need(v):
+    if not v:raise RuntimeError('I refuse my fixture reader post-audit.')
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def main():
+    c=json.loads((B/'fixture-reader-config.json').read_bytes());r=json.loads((B/'fixture-reader-actual-invocation.json').read_bytes());inv=json.loads((B/(K+'-invocation.json')).read_bytes());review=json.loads((B/(K+'-review.json')).read_bytes())['structured_output'];launch=json.loads((B/'fixture-reader-launch-invocation.json').read_bytes());back=json.loads((B/'fixture-reader-readback.json').read_bytes())
+    need(r['complete'] and r['sources_unchanged'] and launch['complete'] and launch['exit_code']==0 and back['complete'] and not back['target_replayed'])
+    need(inv['kind']==K and inv['exit_code']==0 and not inv['timed_out'] and inv['sources_unchanged'] and inv['tools']==['Read','Glob','Grep'] and inv['restricted'] and inv['mcp_servers']==[] and not inv['nested_agents_allowed'] and not inv['source_edits_allowed'])
+    need(review['verdict']=='approve' and 'raw fixture protocol reader' in review['scope'] and all(f['severity'].lower() in ('low','info','advisory') for f in review['findings']))
+    need(sha(B/(K+'-review.json'))==inv['review_sha256'] and sha(B/(K+'-prompt.txt'))==inv['prompt_sha256'] and inv['source_before_sha256']==inv['source_after_sha256']==r['input_before_sha256']==r['input_after_sha256'])
+    for n,h in r['input_after_sha256'].items():need(sha(R/n)==h)
+    for n,h in c['sources'].items():need(sha(B/n)==h)
+    modes=[('315','3.15.2',False),('312','3.12.3',False),('315-opt','3.15.2',True),('312-opt','3.12.3',True)];need(len(r['runs'])==4);all_values=[]
+    for row,(label,version,opt) in zip(r['runs'],modes):
+        need((row['label'],row['version'],row['optimized'])==(label,version,opt));exe=Path(c['interpreters'][version]['executable']);need(sha(exe)==c['interpreters'][version]['executable_sha256'])
+        need(row['argv']==[str(exe),'-I','-S','-B','-P']+(['-O'] if opt else [])+[str(B/'check_reader_fixture_protocol.py'),str(B/'fixture-reader-config.json')]);need(row['timeout_seconds']==180 and row['exit_code']==0 and not row['timed_out'])
+        for capacity in [r['storage_preflight'],row['storage']]:need(capacity['evidence_free_inodes']>1000 and capacity['cache_mount_present'] is True and capacity['scratch_created'] is False)
+        out=B/('fixture-reader-'+label+'.stdout.json');err=B/('fixture-reader-'+label+'.stderr.txt');need(sha(out)==row['stdout_sha256'] and sha(err)==row['stderr_sha256'] and err.stat().st_size==0)
+        value=json.loads(out.read_bytes());need(value['complete'] and value['version'].split()[0]==version and value['optimized']==opt and value['count']==len(value['checks'])==350 and value['project_module_instances']==13 and value['unique_project_files']==11 and value['native_execution'] is False and value['full_reader_checked'] is False);all_values.append(value)
+    need(all(v['checks']==all_values[0]['checks'] and v['variants']==all_values[0]['variants'] for v in all_values) and sum(v['count'] for v in all_values)==r['total_controls']==back['total_controls']==1400)
+    for v in all_values[0]['variants']:need(v['name'].startswith('fixture_reader_bad_') and len(v['sha256'])==64)
+    print(json.dumps(dict(complete=True,target_replayed=False,all_review_source_stream_pins_rehashed=True,exact_modes_flags_storage_checked=True,total_controls=1400,controls_per_mode=350,review_sha256=inv['review_sha256'],review_invocation_sha256=sha(B/(K+'-invocation.json')),interpreter_sha256={v:x['executable_sha256'] for v,x in c['interpreters'].items()},scope='reported protocol models only; finite fences/hash-load race/thin negative coverage and full control/native/release remain open'),sort_keys=True))
+if __name__=='__main__':main()

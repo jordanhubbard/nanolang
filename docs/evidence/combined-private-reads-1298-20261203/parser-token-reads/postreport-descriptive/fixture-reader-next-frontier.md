@@ -1,0 +1,20 @@
+# I retain the next raw-owner seam
+
+This is source inspection, not native observation or owner acceptance. My protocol adapter intentionally leaves these checks open for the full six-control reader. The producer sources remain unchanged.
+
+| Control | Expected process labels from the literal producer | Owner classification I must preserve |
+| --- | --- | --- |
+| live | fixture, sample, live-pre, live-post, owned-zombie, owned-absent | Complete/unforced capture; fixture protocol and four raw queries; successful sample status/report remain separate |
+| wrong-parent | parent-a, parent-b, parent-a-pre, parent-b-pre, wrong-parent-query, parent-a-post, parent-b-post | Two disjoint fixture parent/child generations under one controller; exact mixed parent/foreign-child query; no sampler |
+| nonfatal | nonfatal, nonfatal-pre, nonfatal-post | Exact z/a/h acknowledgments, genuine pre/post identity, explicit policy incompatibility; no sampler |
+| alarm | fixture, sample, alarm-pre, alarm-mid, alarm-zombie, alarm-absent | Complete/unforced negative sampler capture; retain negative status instead of requiring a successful report |
+| forced | fixture, sample, forced-pre, forced-mid, forced-post | Only sample has capture_complete=False and the one declared forced action; that classification does not permit missing EOF/reap or dirty fixture/query captures |
+| held-writer | held-parent, held-pre, held-detached, then 1..3 held-absence-N | Only held-parent has capture_complete=False and the declared group cleanup action; it still has returncode0 and complete retained EOF data; queries have route-specific 0/2 return codes |
+
+controller_io.check_owner_manifest requires the concrete owner and optionally reopens its source-host storage path. OwnedFixture.bind_capture calls that API. death_sampler.bind_finalized calls sampler_custody.bind_streams, which reopens source-host stream paths. forced_sampler.bind_finalized also inspects the live pump's cached cleanup/reap policy and exit evidence. held_writer.bind_finalized combines all of these plus native registration/event/refusal and query-stream readback. An independent reader must not call these APIs on a fabricated owner, map source-host inodes to download inodes, or treat their reported checked flags as new authority.
+
+A future data-only owner counterpart must bind raw manifest bytes and source-host publication records to the independently read inventory/streams while leaving unavailable private cached facts and host authentication explicit. It must validate exact process sets, argv/cwd/returncode, stream hashes/lengths/limits/EOF, allowed forced actions, clean final owner state, signal records, raw query metadata and the report's presence/absence rules. General capture_complete=True or returncode0 for every process would reject valid forced/held/negative producer shapes. General capture_complete=False would conceal failed capture. Both shortcuts are wrong.
+
+Fixture callbacks are another difference from the already implemented preparatory helper parser: native fixture stdout has actual nonempty callback_brackets. The raw owner counterpart must relate each reported protocol receive clock to an enclosing stdout data callback, and its EOF stamp to the stdout EOF callback before eof_processing_complete_ns. The protocol adapter checks complete bytes and causal line/write language; it does not reconstruct missing partial-read chunk boundaries or authenticate the callback clock. Stderr remains independently required. The original two-second drain origin is the independent exit notice, never the later terminal/reap observation.
+
+I will compose the immutable protocol result only after independently deriving its boundary projection from this strict raw-owner view, then bind identity/lifecycle/sample/report/image/held-refusal and all references. The current full-reader roadmap item still requires that work, raw product reconstruction, external trusted launch/outcome, final closure, whole-main/native/platform/security and release gates.
