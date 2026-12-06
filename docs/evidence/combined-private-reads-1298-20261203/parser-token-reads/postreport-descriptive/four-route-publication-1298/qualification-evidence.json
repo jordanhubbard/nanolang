@@ -1,7 +1,8 @@
 {
   "all_four_modes_semantically_equal": true,
   "artifact_root": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206",
-  "bookkeeping_blocking_classification_pending_results_review": true,
+  "bookkeeping_blocking_classification_pending_results_review": false,
+  "bookkeeping_classification": "low nonblocking; issue1357 remains open",
   "bookkeeping_followup_issue": 1357,
   "clock_authenticated": false,
   "cohort": "fourpub1355b20261206",
@@ -811,7 +812,17 @@
   "release_accepted": false,
   "reported_pre_final_pin_check_calls": 1559511,
   "reported_pre_final_pin_unique_labels": 9843,
-  "results_review_pending": true,
+  "results_review": {
+    "invocation_path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/fourpub1356-results-invocation.json",
+    "invocation_sha256": "fbf1d04a8dc68e4b42b5c671bb35d07c17a0abbdd0ccff713427f1c97e3b4188",
+    "kind": "fourpub1356-results",
+    "review_path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/fourpub1356-results-review.json",
+    "review_sha256": "156cfe8a7e8c015754c2023b732bc2818cfa3b57f8d771e8e65d55a7135e1fe5",
+    "scope": "four-route publication results closure",
+    "sources_unchanged": true,
+    "verdict": "approve"
+  },
+  "results_review_pending": false,
   "retained_check_map_calls": 1564120,
   "retained_check_map_unique_labels": 14452,
   "retries_per_candidate": 0,

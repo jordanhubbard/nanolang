@@ -1,0 +1,986 @@
+{
+  "all_four_modes_semantically_equal": true,
+  "artifact_root": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206",
+  "bookkeeping_blocking_classification_pending_results_review": true,
+  "bookkeeping_followup_issue": 1357,
+  "clock_authenticated": false,
+  "cohort": "fourpub1355b20261206",
+  "collection_complete": true,
+  "control_counts": {
+    "binding": 27,
+    "channel": 21,
+    "codec": 23,
+    "focused": 28,
+    "lease": 17,
+    "proof": 13,
+    "storage": 17
+  },
+  "focused_controls_per_mode": 28,
+  "independent_full_reader_checked": false,
+  "kind": "six_route_publication_qualification_evidence",
+  "metadata_check_calls_are_not_independent_assertions": true,
+  "metadata_header_count_excludes_final_pin_calls": true,
+  "metadata_reader": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/readback1356.py",
+  "metadata_review_kind": "fourpub1356-readback",
+  "metadata_reviewed_roadmap_snapshot": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/readback1356-reviewed-roadmap.txt",
+  "minimum_available_inodes": 389860,
+  "modes": 4,
+  "native_execution": false,
+  "original_complete_kind": "fourpub1355b-complete",
+  "original_roadmap_snapshot": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/readback1356-original-roadmap.txt",
+  "outputs": {
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-000.json": {
+      "bytes": 1015,
+      "sha256": "3ea49c3d0bd8eca4036c3cad85f6ff13de3896101bc083b5a222314268656fb1"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-001.json": {
+      "bytes": 784,
+      "sha256": "ab9ec00ae09cc08b6b858e82ed86f1f7bab88b719be067fde3e99114088c8cf0"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-002.json": {
+      "bytes": 785,
+      "sha256": "77b9c2217f4e005bf88a1dc61e53828ded049629585fbb49118f30f2163cffda"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-003.json": {
+      "bytes": 836,
+      "sha256": "0517364d472d3f5ade368a7324aba328c4303303e8fbdab12e62b1108c88d527"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-004.json": {
+      "bytes": 837,
+      "sha256": "ef16cc5ad909be73848aad2d74c9df59c05956a624f53663f146186de0daad4a"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-005.json": {
+      "bytes": 866,
+      "sha256": "e978dd78d00cf87c14c63b009e6e13278c37d2accbedba716623b08db645bbaf"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-006.json": {
+      "bytes": 866,
+      "sha256": "542ecb50d1992f69ad0c5b018e8980f25e8c30a201e2e5e2724a400f9664b389"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-007.json": {
+      "bytes": 850,
+      "sha256": "56a886c34be7fce00b7b0f27e72d296531aafd565e50904b0d0e8b5eb4b078ec"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-008.json": {
+      "bytes": 839,
+      "sha256": "4eba09bcc27b23db34bf64e09fb23cd1b244ee65e2b0205133527aeab73f0e40"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-009.json": {
+      "bytes": 840,
+      "sha256": "2333da3131ca0dfed888b180f615bf74f768b518f77a4f32a4d4d5540f4fa506"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-010.json": {
+      "bytes": 872,
+      "sha256": "a138c07cb47de36658b2f4b97041f2d8477e92fc1cddb3108d8ff7336512da38"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-011.json": {
+      "bytes": 872,
+      "sha256": "05634ec8267e89d3438be22e3bf0baf6732e5a37019e31799002d180d5b7f8bd"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-012.json": {
+      "bytes": 856,
+      "sha256": "44d8a45987b94e8f59b3cf09446de3d8219e7b934cd5385d17c654f54d8037c2"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-013.json": {
+      "bytes": 836,
+      "sha256": "ecdfd1478943b827f4f623227f462ac6e7aa7d98b8876affce0c76ad82e13884"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-014.json": {
+      "bytes": 837,
+      "sha256": "96a94134dc65d3a9353d81c8bce7e80e01b983b917cfecb6e34cb352cc25766e"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-015.json": {
+      "bytes": 866,
+      "sha256": "9c1e9b79e85a6aaecb4380f492f39aabe4159994917a8b8cc4a10a33a75a519e"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-016.json": {
+      "bytes": 866,
+      "sha256": "51d53c3ce3cf430ab578d38f695bef606af743914ce852949bbbdfafdb00fc60"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-017.json": {
+      "bytes": 850,
+      "sha256": "b8ebc9341d69801b827e540de0b1b3d93deb90ccce9a6e199b4340c4096a8943"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-018.json": {
+      "bytes": 839,
+      "sha256": "5ee52c12f0ad6c20a3643744c0030e08c7d6fd8febfd9d70d673b3eb8b34869c"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-019.json": {
+      "bytes": 840,
+      "sha256": "0b0211a4a32031c8c95070be284f99d9323431f57e39c9a9876c57c41d370146"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-020.json": {
+      "bytes": 872,
+      "sha256": "d9b4564b063ca83da8d2da45bb49ba189167c17b75d5fd4a32374044c8a729fd"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-021.json": {
+      "bytes": 872,
+      "sha256": "2131cce9c1b0f2f20a97908f09dd1fd76a17c063d2e170ce8b33939baec5f11e"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-022.json": {
+      "bytes": 856,
+      "sha256": "9524976c98dc470b0aba5dfb45430a06a60b427e4e33e1435e0669785a5a6a8b"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-023.json": {
+      "bytes": 838,
+      "sha256": "505885d4caf9ac3dec8209fba9e8b1cc836a3db616b0cf2f10a0d1422dba17d1"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-024.json": {
+      "bytes": 839,
+      "sha256": "e6b787f4446488750d438b8a410d144778341aefde325a92cf09c2a9b6da59d2"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-025.json": {
+      "bytes": 870,
+      "sha256": "1929e0267e9db42e72a361e91b56706d98197e241c0b422f6339794e1ddb1e05"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-026.json": {
+      "bytes": 870,
+      "sha256": "30186bef1aff8584c8a2aafcef2f79058274c3af5209382a66c8db3fe376e929"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-027.json": {
+      "bytes": 854,
+      "sha256": "0c8234aa4dfc328b341a315a468a9829bb6fa12b0eab47fada46929ea718737c"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-028.json": {
+      "bytes": 841,
+      "sha256": "e3806e784babc9d07f3d9c02582610b2dc9aeeedf47a39b1102fb51456d60427"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-029.json": {
+      "bytes": 842,
+      "sha256": "6c69314f7e95013467ae0cedf9a91cfb88ad7f3cb132e5b5b376b46873968522"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-030.json": {
+      "bytes": 876,
+      "sha256": "9ec2328785a39e360628b30164c97370497a24b42bf21f030a2ac41816010aa6"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-031.json": {
+      "bytes": 876,
+      "sha256": "92f6f1add3b187018d8508204fba07d4079916b7713ad55c58b23108b4362865"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-032.json": {
+      "bytes": 860,
+      "sha256": "fb4720de5a2c3cd6ada07d8401ed3457553f2da524b426da4c9012488b459462"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-033.json": {
+      "bytes": 838,
+      "sha256": "56e0da6048108d00432965ba6274a46a821db73258721c9f3a13f6dfef864f5d"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-034.json": {
+      "bytes": 839,
+      "sha256": "5240243dacd54591b0be82599f0f14a462af4e2f15140391aa271baf25509f39"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-035.json": {
+      "bytes": 870,
+      "sha256": "6dc04ae6a72fd67bfcc97c6f3874c8fc378eb8951ab0013295007293ab306386"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-036.json": {
+      "bytes": 870,
+      "sha256": "7a95152cd1ddaf04fcc82e6e0cf53b09a6883a4ed39163e04d6fdc3e978b1ae6"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-037.json": {
+      "bytes": 854,
+      "sha256": "26ace222c54a57ec28b20945da71f79df3d771b5d28a9dc2f7b9fa464a0c684a"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-038.json": {
+      "bytes": 841,
+      "sha256": "22356934d34d0e76946a97eb7f3e69ff2b613345a61546bc34b3aadd2e9c468c"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-039.json": {
+      "bytes": 842,
+      "sha256": "acd0088a00f08489159af23d26a31243e3570a9149755541dfe9ba7cfb776296"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-040.json": {
+      "bytes": 876,
+      "sha256": "e4c4369a15b5ce483082edaefabf8eb4de0543701bc498573251745ad353488f"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-041.json": {
+      "bytes": 876,
+      "sha256": "ade97ff4bc5477c5b7809c36374c84f38ddb4c5b3e77dc5d0820b2b5539b9aa6"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-042.json": {
+      "bytes": 860,
+      "sha256": "5cbae02836c8c751bf50be42918b720c0c4454f7c28e6eb1beb7b2e75d388859"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-043.json": {
+      "bytes": 838,
+      "sha256": "fb70802ab5ea92cfaf7a7da1bf21d7bb979f810036292b946414845929613495"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-044.json": {
+      "bytes": 839,
+      "sha256": "bf1e8ab84a27455ba59e143e5d58d1e15b92039bb4def89a46d4de606d56836f"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-045.json": {
+      "bytes": 870,
+      "sha256": "88ec6ab1c65ede8d448ea789eea5e05a885966979f0832ec1068cee920ede522"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-046.json": {
+      "bytes": 870,
+      "sha256": "5a283e714b15fa61ea69f8768c11a170dc889b441477f23c908ca8cac80019bb"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-047.json": {
+      "bytes": 854,
+      "sha256": "5425b020fe63d4a5a6a1b864b500e417d3b4f9e282870a9071ba670dd4afad6f"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-048.json": {
+      "bytes": 841,
+      "sha256": "578765dee778c947aca661a3789afefd6bb141e2678f9994ea088a0ce32e154f"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-049.json": {
+      "bytes": 842,
+      "sha256": "dd075df175cf72bf98700d29b936e3dc3a32171ef354d6c2e9cf28351d9b02b3"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-050.json": {
+      "bytes": 876,
+      "sha256": "6d1b824e029bef1a86176f582a40a83ccbeffed8bdc0ace8d586c11dcb745881"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-051.json": {
+      "bytes": 876,
+      "sha256": "b7e7677cc0989aaf3e0ea015edd7e4f1396b78eb6de9303a6f8204f36759e791"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-052.json": {
+      "bytes": 860,
+      "sha256": "c1bf9d06ef1e9dd4d1e9462d7ea05ee599c90b8b69d8a052e0738053cd1c09ff"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-053.json": {
+      "bytes": 838,
+      "sha256": "4ec45d948183ba45a7d8af472b0ae0bdea0eceb09167a38451ed82960eb3a5e2"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-054.json": {
+      "bytes": 839,
+      "sha256": "c0a8ae7f2189852438e9b5500e20ccccf492dc4c40585dd0402103e3f9314c57"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-055.json": {
+      "bytes": 870,
+      "sha256": "75c4fe1e51f1d5279f721ecab79da89f227496cdaa61a4bf74b16d7c1109a37b"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-056.json": {
+      "bytes": 870,
+      "sha256": "b52e16d1dfa1e504b857b81d84706e3a174ebe70a72f2a860d5c017d620d040b"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-057.json": {
+      "bytes": 854,
+      "sha256": "a8e5d7467a4cfc7ed8aa1b8f42d9479e15b51f852dcfdaf31a0c3ba24e77ad8d"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-058.json": {
+      "bytes": 841,
+      "sha256": "a67c082b5ba04b9fbf45c96cc1ea081fdb8913550c82569ece486d13c699faac"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-059.json": {
+      "bytes": 842,
+      "sha256": "1f2cedd8d2f29656ce98abc3937143602e941ad0509e451df20d91ad87e8b6eb"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-060.json": {
+      "bytes": 876,
+      "sha256": "46ec71b2f9eb7e13f1511bc6dc917e5aa74148f99e4a16a100941af1c4ff28e6"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-061.json": {
+      "bytes": 876,
+      "sha256": "d570368de53d26ee4fb5f0ff41b91263e3d7cf38948736ee49e6a2f236700103"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-062.json": {
+      "bytes": 860,
+      "sha256": "a4e2cb11dbf60aa7daccdd80cba4ebf12e7611028e74457a8f3df23a9ecc8cfe"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-063.json": {
+      "bytes": 841,
+      "sha256": "672e1d8ddc0e4fb1f69c4bf8eec20239ad4ad62665143387e9bf3c23838ca87d"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-064.json": {
+      "bytes": 842,
+      "sha256": "988db129d2561947e74e475c08b6d647104b528ff4b9909b1fe40fcd173241ad"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-065.json": {
+      "bytes": 876,
+      "sha256": "24e183ae8027d59c45d3c71ee7ff1143c2fa0d4319d27d449db0bf044b434a47"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-066.json": {
+      "bytes": 876,
+      "sha256": "519f87c25382d7027b108359e5c37ad423a85011a1353dbaddd1d55b84b5999e"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-067.json": {
+      "bytes": 860,
+      "sha256": "fac0fde8418fec4fd4b30492f164ae67377a04c4a0736a473a48b3e9ac637935"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-068.json": {
+      "bytes": 844,
+      "sha256": "08037bf4ed02b9fe217142f8834882646ad30bda2ea55d958ea985ea0a176eb9"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-069.json": {
+      "bytes": 845,
+      "sha256": "df50fbf5b7482d14632bd989348aa86b9c5aa3851bc3615bf038267e2f94774d"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-070.json": {
+      "bytes": 882,
+      "sha256": "8c8be11f70ead456fa8214f603ff8265e205ad59264b6e18573f190f4a54f6f4"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-071.json": {
+      "bytes": 882,
+      "sha256": "1a84ee519013f03a24089a53a2c9c228ffcfad05400f79a28312cf8d37ccb4dd"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-072.json": {
+      "bytes": 866,
+      "sha256": "17640367f8e9701a0729d3f887ccf814f044faa3f200f37ca9a56663d54ad435"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-073.json": {
+      "bytes": 841,
+      "sha256": "e7e6014b01143de73a7af07d95f2105d7dff00829a194b10247d5f3024f1f4c3"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-074.json": {
+      "bytes": 842,
+      "sha256": "4a398d911e578b640c20786f2b08b8dae1b790b4ab8fa63a4c3d0fb0301970c7"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-075.json": {
+      "bytes": 876,
+      "sha256": "e5f1e6b0688264b0e273849ae77ad4b3bb47883267b222760cd5ccd7efbe4348"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-076.json": {
+      "bytes": 876,
+      "sha256": "00d70842046df940f85a7a918ac65a0dda93abe748d5e23b7e0ab72c001d6886"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-077.json": {
+      "bytes": 860,
+      "sha256": "602a25dd10da736b37b473ac60fb66e3768ccb8a0d728697eaa16fa3fda38173"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-078.json": {
+      "bytes": 844,
+      "sha256": "bd7d853a00b44ce7da4b5c44da94586ce93d27d7a147c0e4907e550f964ce744"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-079.json": {
+      "bytes": 845,
+      "sha256": "e9e7513fadaaef1de1acd2129c83c7f10f3c1aa6d629882783f19c4b1592cbe1"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-080.json": {
+      "bytes": 882,
+      "sha256": "8fcb3b49a616ece71995165fe17da8cde23863bd9b8f1d9c0fd37b43d82afdb8"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-081.json": {
+      "bytes": 882,
+      "sha256": "d661ad43131f842fa9b8dd8c486a8993acbffb58f70ff33aac0ebb150128e2c0"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-082.json": {
+      "bytes": 866,
+      "sha256": "346e192991961f2edea2f35e3166090b15c1cef77e7e4e32bb1358e605bf34c8"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-083.json": {
+      "bytes": 843,
+      "sha256": "7e4873163ecbfd94db50f6196ec02ef89d31f2d068e209bc493fecfdc6cc1d18"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-084.json": {
+      "bytes": 844,
+      "sha256": "6512885fd357406a11be46fb99f326676fc66a7f4e12c7fdc208a771a35eec2a"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-085.json": {
+      "bytes": 880,
+      "sha256": "d6c721c60814d02c215f5d8c04e1bbf731018780d661c243624648c579bda364"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-086.json": {
+      "bytes": 880,
+      "sha256": "faec50d31b2e3ed68638b960001ccbbc0884cb9677032c1cb1dff63961c71fd8"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-087.json": {
+      "bytes": 864,
+      "sha256": "2fb9c1c27b923da62ceedaa614f3ee7fb3399cd6c979ba2a293e10d26500cdbc"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-088.json": {
+      "bytes": 846,
+      "sha256": "dd4c2a3e32a408f7eef20450f53f5f98fcff924c271de219403ffc12f4d7275d"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-089.json": {
+      "bytes": 847,
+      "sha256": "c46dc87d261e9049c2d9da75087bb93706657c81742d339a14262b50d1bd32a9"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-090.json": {
+      "bytes": 886,
+      "sha256": "cd70a3f3da2b176278543d8f94e769c41da1eb9cb949fa35b44f50b5ef080f56"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-091.json": {
+      "bytes": 886,
+      "sha256": "3f6aec5fbd454e6ddc7af07c8b8a1d81ebf6d70b263e80c6289d62ef618b6f9f"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-092.json": {
+      "bytes": 870,
+      "sha256": "7d81388aab465878c36a3a87d9c5e4e82b15c5b04424bb06dbcc2959d734a213"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-093.json": {
+      "bytes": 843,
+      "sha256": "433f4e228f509aa270a3a808e164a4b61dc93dbeaf87b8e823dd44d82cffff08"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-094.json": {
+      "bytes": 844,
+      "sha256": "58327d279d9a2c46ecbd2e4e510797e0fcad13fe50fd017b223f4ed58937ba64"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-095.json": {
+      "bytes": 880,
+      "sha256": "d8085143d1f40fb26668c012b732cee095d661c4162afd42aeb45d52330dce35"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-096.json": {
+      "bytes": 880,
+      "sha256": "f13a0bc9b8f75a3d5b03a93f00dede22039050e0a5fcd2a852564afb64c58234"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-097.json": {
+      "bytes": 864,
+      "sha256": "d5c827627b25697b5571f3a0255adf34d3c46026918d3888ae3acc4ff4b181fa"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-098.json": {
+      "bytes": 846,
+      "sha256": "861fc113257258fd487dec5bf51f89ff4b77726f7494a92f358367828e74962c"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-099.json": {
+      "bytes": 847,
+      "sha256": "15b5f0f592397d742ba2cf3efa67c107706c711c675375a7b8ee38e18115de1a"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-100.json": {
+      "bytes": 886,
+      "sha256": "88f583349e66c98d650ae4614bdc8abc487b1dbca1a9fea2a81613e17fcd41ae"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-101.json": {
+      "bytes": 886,
+      "sha256": "6d21f4db6174342c203e0c8de8b944c214ec5f58aa4fdee5c1e6e3069e1ac009"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/admission-102.json": {
+      "bytes": 870,
+      "sha256": "f149cd891022ff5818ff9450398ac16aeec27aa894d80fcd054bde2cf0954b06"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/adopted-api-startup-py312-normal/adopted-api-startup.json": {
+      "bytes": 14971091,
+      "sha256": "43becfd01ed4b85f9ba4cc852369918889fea26bb5a02986b9e951de534a7430"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/adopted-api-startup-py312-normal/receipt.json": {
+      "bytes": 17321,
+      "sha256": "da801e8b19b25f173a19bbeb98b112f663e73ec11293953a3d0117ff03a326bb"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/adopted-api-startup-py312-normal/startup-help.json": {
+      "bytes": 41207,
+      "sha256": "c2b5505813fccfebfb16874ec02ebcdd17c5515e3007e94862e86cfc2e5e5a32"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/adopted-api-startup-py312-normal/startup-invalid_arguments.json": {
+      "bytes": 39971,
+      "sha256": "ffcc4a3bd578e1249ec41ca5923a8a8b698e27de15495f22f43e8f04c907e507"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/adopted-api-startup-py312-normal/stderr.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/adopted-api-startup-py312-normal/stdout.bin": {
+      "bytes": 6169611,
+      "sha256": "adc7be3c7e4300c14013d259af89d88c39a5f4604648aa2adca50b5548a85e99"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/adopted-api-startup-py312-optimized/adopted-api-startup.json": {
+      "bytes": 14968464,
+      "sha256": "d7c89a5eea27624db95711d425c97f168fbe0cbc891853979ceb19c019fdecc1"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/adopted-api-startup-py312-optimized/receipt.json": {
+      "bytes": 17340,
+      "sha256": "5b5ebf40bf26fe2676749692b2297bfbf8dc1fe346f7bbc2ab155c59a44218e9"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/adopted-api-startup-py312-optimized/startup-help.json": {
+      "bytes": 39911,
+      "sha256": "dc006b8481a79c760e866f3af713e0c6d1cca1f636d3a10c948eed959fe441e2"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/adopted-api-startup-py312-optimized/startup-invalid_arguments.json": {
+      "bytes": 39942,
+      "sha256": "85327cd319d2002e425300c7d50bee9609416c1b1abfc2656292f176e25ff88b"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/adopted-api-startup-py312-optimized/stderr.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/adopted-api-startup-py312-optimized/stdout.bin": {
+      "bytes": 6166939,
+      "sha256": "10237adf1c6f80b328142db94dd1614859ce0734009788a62a12db575517aa5f"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/adopted-api-startup-py315-normal/adopted-api-startup.json": {
+      "bytes": 14406481,
+      "sha256": "6f74b10331260911464976141e6049ddafe34c2cde90abc0937928e377f1b232"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/adopted-api-startup-py315-normal/receipt.json": {
+      "bytes": 17416,
+      "sha256": "f1aab9909d17386697e575240294b636a79f70f93283536f6236a66946dbb674"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/adopted-api-startup-py315-normal/startup-help.json": {
+      "bytes": 42170,
+      "sha256": "eec4107a8114785e9e6746c03908bbbb53798a87cd8d06fa1959951c89643a7c"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/adopted-api-startup-py315-normal/startup-invalid_arguments.json": {
+      "bytes": 40882,
+      "sha256": "fc421fcbb4b0932bbb904e1f75675980bc447c8765ce017fb78ed301e31ac761"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/adopted-api-startup-py315-normal/stderr.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/adopted-api-startup-py315-normal/stdout.bin": {
+      "bytes": 5738012,
+      "sha256": "eb7c2d4743fd344015bf1e61d14de8077b1a482bcb98061fb9dc3f95e6075cf0"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/adopted-api-startup-py315-optimized/adopted-api-startup.json": {
+      "bytes": 14403754,
+      "sha256": "1d9171146fa62c8e2c7ba2ff1708a16d3d657514d93f38ba9b70725561a404bd"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/adopted-api-startup-py315-optimized/receipt.json": {
+      "bytes": 17435,
+      "sha256": "4428f5c2cebce8605569c91a3a252a5cd9f77a918e4c1c5d4806cd89160404e2"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/adopted-api-startup-py315-optimized/startup-help.json": {
+      "bytes": 40823,
+      "sha256": "4b91a3f57a02f830c8b164f87d0d85e86c8c64df9bf5f460cf1a7249e15f2068"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/adopted-api-startup-py315-optimized/startup-invalid_arguments.json": {
+      "bytes": 40854,
+      "sha256": "6020799d06f22090c5954575dd1c4bb26c5a9e8103760abe9cfedf97e9a7eb6a"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/adopted-api-startup-py315-optimized/stderr.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/adopted-api-startup-py315-optimized/stdout.bin": {
+      "bytes": 5735240,
+      "sha256": "c6494bd3b7dda270d59cf07f164e5383bf28419dcddd2ed7cc45d6d2a8a6d393"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/baseline-clock-py312-normal/receipt.json": {
+      "bytes": 17181,
+      "sha256": "68551b6c444b1aa543d2888a7239035c1bce46096de8415591942079f0a5ecca"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/baseline-clock-py312-normal/stderr.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/baseline-clock-py312-normal/stdout.bin": {
+      "bytes": 378499,
+      "sha256": "cda693316d916b2356681e722680c7a1f3e8bb0d9c9100517c27df74a3c8c9ff"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/baseline-clock-py312-optimized/receipt.json": {
+      "bytes": 17199,
+      "sha256": "7bf03ea4ef25c166f345ec63446f6225cc7f5193f59e4e37b4391138e6866a39"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/baseline-clock-py312-optimized/stderr.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/baseline-clock-py312-optimized/stdout.bin": {
+      "bytes": 378497,
+      "sha256": "0b8b982f226876983a3d338c80cf621182d68a3c6d1e6a7b03a676de04041b80"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/baseline-clock-py315-normal/receipt.json": {
+      "bytes": 17276,
+      "sha256": "fe3cb5e6ff10c2099c769a2252ae66499077505da18ac94fcacde384147403e3"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/baseline-clock-py315-normal/stderr.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/baseline-clock-py315-normal/stdout.bin": {
+      "bytes": 378595,
+      "sha256": "a72c9931f5996db27abf037b38aab61f79a4c56a2e34de9d680a88889f3df560"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/baseline-clock-py315-optimized/receipt.json": {
+      "bytes": 17294,
+      "sha256": "9211d8d5427ab84311e2b1c26e3b210859bc3b9dcec5fd2ba0d0aa0233c31187"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/baseline-clock-py315-optimized/stderr.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/baseline-clock-py315-optimized/stdout.bin": {
+      "bytes": 378593,
+      "sha256": "524e15e3c06f165207404bdc06a6baf53de7a096ee18e25b7bb9870366754fc3"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/baseline-entry-py312-normal/receipt.json": {
+      "bytes": 17180,
+      "sha256": "8f9cbcc2dddb58e0decdccc51d28626f705ba6b1d0252f85d280e723710120e6"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/baseline-entry-py312-normal/stderr.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/baseline-entry-py312-normal/stdout.bin": {
+      "bytes": 308057,
+      "sha256": "d857aa037f11560d9683589afc8cd2aaa438cee4642b24b6190714a24238f745"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/baseline-entry-py312-optimized/receipt.json": {
+      "bytes": 17199,
+      "sha256": "a2cf810faf2af3a4d3bf7c6c4aeaead7de40f32051dc12176ff37c72be9dc83d"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/baseline-entry-py312-optimized/stderr.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/baseline-entry-py312-optimized/stdout.bin": {
+      "bytes": 308055,
+      "sha256": "3fba68a51d0f4a2c3b7c4200467b8b097ed9280fdbc34ead36fbf3b992704566"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/baseline-entry-py315-normal/receipt.json": {
+      "bytes": 17278,
+      "sha256": "9d9c515b1778a72d5fed7e81cd1e4761335d52261d184cf6fdf1db4adeb74116"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/baseline-entry-py315-normal/stderr.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/baseline-entry-py315-normal/stdout.bin": {
+      "bytes": 114554,
+      "sha256": "c3e200b3b1cee78dd173e40728f41462c68f52ec6a682a23003bdeb55526a6a4"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/baseline-entry-py315-optimized/receipt.json": {
+      "bytes": 17295,
+      "sha256": "fed055b1f683a445d85e92870e80a7a15a4abacefeb49b97ab1c441e8958f7be"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/baseline-entry-py315-optimized/stderr.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/baseline-entry-py315-optimized/stdout.bin": {
+      "bytes": 114552,
+      "sha256": "e95331fa8364f4f88d57b0b8f5f6a4c47c670e208888a0d9d3d109fe923aebc5"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/baseline-selector-py312-normal/historical-runs/312/help.json": {
+      "bytes": 41208,
+      "sha256": "0cbe37f5d8688596fff65b6ff08cdf3d5228acd91b2f968a08f46107cdf905db"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/baseline-selector-py312-normal/historical-runs/312/invalid_arguments.json": {
+      "bytes": 39972,
+      "sha256": "6aba99916eeda21b356e6cc55ed11b83bbec18a9f905ad95117b5a6acdd1a5e9"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/baseline-selector-py312-normal/historical-runs/312/modeled-failure-receipt.json": {
+      "bytes": 179,
+      "sha256": "e4f7842701fd04fa334b54c0e67be1cb64afd00e713048047bfb5079fb75b48f"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/baseline-selector-py312-normal/receipt.json": {
+      "bytes": 17192,
+      "sha256": "4230e8a7c80f51edaac2fcfe879c6042cb4a2fa1eedca923d019ddcd1fd9009c"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/baseline-selector-py312-normal/stderr.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/baseline-selector-py312-normal/stdout.bin": {
+      "bytes": 64342,
+      "sha256": "cb34e16a606a5f3dbb3400e422d9a55bd829e3c750376344be6f2e6b6939b37d"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/baseline-selector-py312-optimized/historical-runs/312-opt/help.json": {
+      "bytes": 39910,
+      "sha256": "c66045c8bc1c3a32cd13e93236bcbda9fbb2f58f31084022edc1f64b7734839a"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/baseline-selector-py312-optimized/historical-runs/312-opt/invalid_arguments.json": {
+      "bytes": 39942,
+      "sha256": "4ed8867d66ac96804dd3d56b9dc96f64eefde777f79e6e76f38742071bb13abf"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/baseline-selector-py312-optimized/historical-runs/312-opt/modeled-failure-receipt.json": {
+      "bytes": 179,
+      "sha256": "e4f7842701fd04fa334b54c0e67be1cb64afd00e713048047bfb5079fb75b48f"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/baseline-selector-py312-optimized/receipt.json": {
+      "bytes": 17210,
+      "sha256": "a8a72a26eb8b0fc2f1b6943d03acebd258f4b042ff51149f7ed7be1af8b12584"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/baseline-selector-py312-optimized/stderr.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/baseline-selector-py312-optimized/stdout.bin": {
+      "bytes": 64351,
+      "sha256": "5fdfb823c25b606f5e0707d726af5ed12e7c722e964f1cade0f22f7abb633b36"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/baseline-selector-py315-normal/historical-runs/315/help.json": {
+      "bytes": 42170,
+      "sha256": "842bf815d6d97f07eb09db4b13bf9b7bb0d59e74b32cb67bffd2bdda62eb0530"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/baseline-selector-py315-normal/historical-runs/315/invalid_arguments.json": {
+      "bytes": 40883,
+      "sha256": "82bdf1858042c7485a19eba6f106642f68e790b45f2d5bfefd5cc411d22047f4"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/baseline-selector-py315-normal/historical-runs/315/modeled-failure-receipt.json": {
+      "bytes": 179,
+      "sha256": "e4f7842701fd04fa334b54c0e67be1cb64afd00e713048047bfb5079fb75b48f"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/baseline-selector-py315-normal/receipt.json": {
+      "bytes": 17289,
+      "sha256": "cc774188ca6872826bf2a0b568b5080413de3bb7bae69e3fd3deef93e8af7fac"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/baseline-selector-py315-normal/stderr.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/baseline-selector-py315-normal/stdout.bin": {
+      "bytes": 64438,
+      "sha256": "d9aefb1b6d7e3ee05437845136f71f66c81e3b4db10fecd7cc889f7cc1f55f8d"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/baseline-selector-py315-optimized/historical-runs/315-opt/help.json": {
+      "bytes": 40822,
+      "sha256": "40ab59584b81c41cc0b3a1058e529a99894ed5f517dc83ed8ad31ad0150268ac"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/baseline-selector-py315-optimized/historical-runs/315-opt/invalid_arguments.json": {
+      "bytes": 40854,
+      "sha256": "d7ef0dfab75ad3fb1b86bbf9134dd03f361d3de8f33441d0cb55969ecbb5fe55"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/baseline-selector-py315-optimized/historical-runs/315-opt/modeled-failure-receipt.json": {
+      "bytes": 179,
+      "sha256": "e4f7842701fd04fa334b54c0e67be1cb64afd00e713048047bfb5079fb75b48f"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/baseline-selector-py315-optimized/receipt.json": {
+      "bytes": 17307,
+      "sha256": "0ae58816622fc453134c7f21b455c55b2ecc37b6df9c8f8344cc9574586e0421"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/baseline-selector-py315-optimized/stderr.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/baseline-selector-py315-optimized/stdout.bin": {
+      "bytes": 64447,
+      "sha256": "ef04b5317f76b5ed3442305f81c103b1d9846087604a07ad5a37b4a84977dfa1"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/collection.json": {
+      "bytes": 2241912,
+      "sha256": "231f67484248b7647212af24d14aaa36bc5e27ce77cb51ffb7f7ed62b8f2526a"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/readback.json": {
+      "bytes": 4431245,
+      "sha256": "0fc6384b35ee8019c9e089522db77df6ca920c7c877e9d9c36f150a640cb23f2"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/source-model-py312-normal/receipt.json": {
+      "bytes": 17175,
+      "sha256": "68da3fe91395782d0d5051d8b7ffb2c127f8ff7b5fb278302a119433357770d0"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/source-model-py312-normal/source-model.json": {
+      "bytes": 4253987,
+      "sha256": "c814e18d820025ce0ceed04508d2c63cc10aeaaaffb91281d4853fc1bce48e99"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/source-model-py312-normal/stderr.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/source-model-py312-normal/stdout.bin": {
+      "bytes": 4088020,
+      "sha256": "47609c63f35acba7e215aed86b6a4ae8cf06d8e28cc0fe6efe9d47032be8e8c6"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/source-model-py312-optimized/receipt.json": {
+      "bytes": 17192,
+      "sha256": "3e7a663d3b6cd0d3b1b0c93bce96e85f3b75b1cc783a2f08c5c2eb459d20f035"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/source-model-py312-optimized/source-model.json": {
+      "bytes": 4256036,
+      "sha256": "6dc69015565656d86f186ed8bec18cbe0e9c714625d4a192b2050f0b4486f18c"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/source-model-py312-optimized/stderr.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/source-model-py312-optimized/stdout.bin": {
+      "bytes": 4090068,
+      "sha256": "0f3269bc3cbbb18c0c6da5dfaaee9bb0e6000384aec6e5d42e4d78d839c29356"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/source-model-py315-normal/receipt.json": {
+      "bytes": 17271,
+      "sha256": "bc8a7586ce9c84b186c70b985a81a6ef2d507e52a3aedeea52954f9c4597ffee"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/source-model-py315-normal/source-model.json": {
+      "bytes": 4225901,
+      "sha256": "5b38bd700a0d04e59f230292067f23ec6477ab0240cb46b4edb4ce824d9cfcc9"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/source-model-py315-normal/stderr.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/source-model-py315-normal/stdout.bin": {
+      "bytes": 4059982,
+      "sha256": "66dc02fb05a4bc9192780392e8fd402f64d81bf29cf43f65628b4516133ed070"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/source-model-py315-optimized/receipt.json": {
+      "bytes": 17289,
+      "sha256": "60151bfa848e49b1518979d4e6a2414d6287f457cf78fb3600ecf6deea4d94db"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/source-model-py315-optimized/source-model.json": {
+      "bytes": 4226758,
+      "sha256": "49c575fc65ed65f5366483bf436ce8a0ded86c9247e3b6770bb23d4269514e45"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/source-model-py315-optimized/stderr.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1355b20261206/source-model-py315-optimized/stdout.bin": {
+      "bytes": 4060838,
+      "sha256": "3a37b68ac8f630d43b199d81f9db6b2056505d0f718bece55b5bdac7d633bf0a"
+    }
+  },
+  "owner_instances_per_mode": 5,
+  "passing_workers_reexecuted": false,
+  "provider_owner_instances_per_mode": 3,
+  "readback_complete": true,
+  "readback_metadata_check_calls": 1559511,
+  "real_owner_calls_per_mode": 117,
+  "release_accepted": false,
+  "reported_pre_final_pin_check_calls": 1559511,
+  "reported_pre_final_pin_unique_labels": 9843,
+  "results_review_pending": true,
+  "retained_check_map_calls": 1564120,
+  "retained_check_map_unique_labels": 14452,
+  "retries_per_candidate": 0,
+  "source_cases_per_mode": 113,
+  "source_host_authenticated": false,
+  "source_lease_activations_per_mode": 1638,
+  "source_lease_events_per_mode": 3276,
+  "source_shape_digests": 16,
+  "source_sites": 32,
+  "startup_children": 16,
+  "startup_cleanup_seconds": 2,
+  "startup_deadline_seconds": 10,
+  "startup_program_limit": 65536,
+  "startup_stdout_limit": 8192,
+  "storage_admissions": 103,
+  "terminal_prior_failed_cohorts": [
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/failed-cohort-1353.json",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/failed-cohort-1354.json",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/failed-cohort-1354b.json",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/failed-cohort-1355.json",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/failed-cohort.json"
+  ],
+  "used_queue_views_per_mode": 168,
+  "watched_critical_leases_per_mode": 565,
+  "whole_main_approved": false,
+  "worker_cleanup_seconds": 2,
+  "worker_deadline_seconds": 180,
+  "worker_source_commit": "3a6f82a9e43",
+  "worker_timings": [
+    {
+      "complete": true,
+      "mode": "py315-normal",
+      "returncode": 0,
+      "seconds": 15.421935364996898,
+      "stage": "source-model"
+    },
+    {
+      "complete": true,
+      "mode": "py315-optimized",
+      "returncode": 0,
+      "seconds": 14.224370282987365,
+      "stage": "source-model"
+    },
+    {
+      "complete": true,
+      "mode": "py312-normal",
+      "returncode": 0,
+      "seconds": 26.507463822999853,
+      "stage": "source-model"
+    },
+    {
+      "complete": true,
+      "mode": "py312-optimized",
+      "returncode": 0,
+      "seconds": 25.85794544700184,
+      "stage": "source-model"
+    },
+    {
+      "complete": true,
+      "mode": "py315-normal",
+      "returncode": 0,
+      "seconds": 47.59967204798886,
+      "stage": "baseline-clock"
+    },
+    {
+      "complete": true,
+      "mode": "py315-optimized",
+      "returncode": 0,
+      "seconds": 46.93621091499517,
+      "stage": "baseline-clock"
+    },
+    {
+      "complete": true,
+      "mode": "py312-normal",
+      "returncode": 0,
+      "seconds": 46.640680876007536,
+      "stage": "baseline-clock"
+    },
+    {
+      "complete": true,
+      "mode": "py312-optimized",
+      "returncode": 0,
+      "seconds": 46.937206781003624,
+      "stage": "baseline-clock"
+    },
+    {
+      "complete": true,
+      "mode": "py315-normal",
+      "returncode": 0,
+      "seconds": 43.351620575005654,
+      "stage": "baseline-entry"
+    },
+    {
+      "complete": true,
+      "mode": "py315-optimized",
+      "returncode": 0,
+      "seconds": 43.29126775500481,
+      "stage": "baseline-entry"
+    },
+    {
+      "complete": true,
+      "mode": "py312-normal",
+      "returncode": 0,
+      "seconds": 39.61181165000016,
+      "stage": "baseline-entry"
+    },
+    {
+      "complete": true,
+      "mode": "py312-optimized",
+      "returncode": 0,
+      "seconds": 39.038023551009246,
+      "stage": "baseline-entry"
+    },
+    {
+      "complete": true,
+      "mode": "py315-normal",
+      "returncode": 0,
+      "seconds": 1.7131129249901278,
+      "stage": "baseline-selector"
+    },
+    {
+      "complete": true,
+      "mode": "py315-optimized",
+      "returncode": 0,
+      "seconds": 1.7924153330095578,
+      "stage": "baseline-selector"
+    },
+    {
+      "complete": true,
+      "mode": "py312-normal",
+      "returncode": 0,
+      "seconds": 1.7823365709919017,
+      "stage": "baseline-selector"
+    },
+    {
+      "complete": true,
+      "mode": "py312-optimized",
+      "returncode": 0,
+      "seconds": 1.9257667329948163,
+      "stage": "baseline-selector"
+    },
+    {
+      "complete": true,
+      "mode": "py315-normal",
+      "returncode": 0,
+      "seconds": 157.526933983012,
+      "stage": "adopted-api-startup"
+    },
+    {
+      "complete": true,
+      "mode": "py315-optimized",
+      "returncode": 0,
+      "seconds": 156.962379323988,
+      "stage": "adopted-api-startup"
+    },
+    {
+      "complete": true,
+      "mode": "py312-normal",
+      "returncode": 0,
+      "seconds": 147.28672341399943,
+      "stage": "adopted-api-startup"
+    },
+    {
+      "complete": true,
+      "mode": "py312-optimized",
+      "returncode": 0,
+      "seconds": 148.94414387601137,
+      "stage": "adopted-api-startup"
+    }
+  ],
+  "workers": 20
+}
