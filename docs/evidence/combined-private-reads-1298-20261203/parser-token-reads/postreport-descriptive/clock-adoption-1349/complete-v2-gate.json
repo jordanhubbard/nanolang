@@ -1,0 +1,21 @@
+{
+  "approved_at": "2026-12-06T14:00:33.580974+00:00",
+  "exit_code": 0,
+  "findings": [
+    "low",
+    "low",
+    "low",
+    "low",
+    "low"
+  ],
+  "kind": "clockadopt1349-complete-v2",
+  "metadata_only": true,
+  "native_execution": false,
+  "new_target_executed_before_gate": false,
+  "prompt_sha256": "dccb583f57127c687e11bf83e9cc2b77a6dff3bb732f9cf66df4fe0f24e39a60",
+  "review_invocation_sha256": "8f904138b3c909856a4d237384f9d06261f747d103b2278dbf1b1aba43c4215c",
+  "review_sha256": "4793bd06d35d407b17c21f5284bfce91f44ed99019ebc6e77d8ac7fa05219365",
+  "seconds": 471.77387611501035,
+  "timed_out": false,
+  "unchanged_current_inputs": 2770
+}

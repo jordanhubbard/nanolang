@@ -1,0 +1,32 @@
+"""I retain terminal failure evidence with JSON/hash/AST only; I replay nothing."""
+from pathlib import Path
+import ast,datetime,hashlib,json
+R=Path.cwd();D=R/'docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-adoption-1349';B=D.parent;C=B/'clock-retention-1349';root=D/'runs/clockadopt1349v2a20261206'
+def sha(raw):return hashlib.sha256(raw).hexdigest()
+def read(p):return json.loads(p.read_bytes())
+def need(ok,label):
+ if not ok:raise RuntimeError(label)
+c=read(root/'collection.json');i=read(B/'clockadopt1349-complete-v2-invocation.json');need(c['complete'] is False and c['retries']==0 and len(c['records'])==13 and c['input_before']==c['input_after']==i['source_before_sha256'] and c['inputs_unchanged'] is True,'I require my frozen failed collection and unchanged inputs.');need(all(sha((R/p).read_bytes())==h for p,h in c['input_before'].items()),'I require current source identity before updating the failure ledger.')
+checks=0;children=[];durations={};output_pins={}
+for n,row in enumerate(c['records']):
+ name=row['stage']+'-'+row['mode'];d=root/name;need(read(d/'receipt.json')==row and row['reaped'] is True and row['group_empty'] is True and row['timed_out'] is False and row['cleanup_errors']==[] and row['execution_seconds']<=180,'I require terminal owned worker evidence.');durations[name]=row['execution_seconds']
+ for stream,v in row['output'].items():
+  raw=(d/(stream+'.bin')).read_bytes();need(len(raw)==v['bytes'] and sha(raw)==v['sha256'],'I require exact retained raw bytes.');output_pins[str((d/(stream+'.bin')).relative_to(R))]=v['sha256']
+ report=read(d/'stdout.bin')
+ if n<12:
+  need(row['complete'] is True and row['returncode']==0 and row['output']['stderr']['bytes']==0 and report['complete'] is True,'I require all twelve predecessor workers to pass.');v=report['baseline'];need(v['count']==len(v['checks']),'I retain complete predecessor assertions.')
+  if row['stage']=='baseline-clock':need(v['count']==1201 and len(v['preserved_raw_checks'])==1269 and len(v['preserved_source_data_checks'])==4358,'I preserve all clock controls.');checks+=1201+1269+4358
+  elif row['stage']=='baseline-entry':need(v['count']==2119 and v['direct_controls']==4358,'I preserve all reusable-entry controls.');checks+=2119+4358
+  else:
+   need(v['count']==205 and len(v['actual_children'])==2,'I preserve original selector controls.');checks+=205
+   for child in v['actual_children']:
+    raw=(R/child['path']).read_bytes();need(sha(raw)==child['sha256'],'I retain exact historical startup custody.');q=json.loads(raw);need(q['complete'] is True and not q['timed_out'] and q['reaped'] is True and q['attempted']==('missing' if row['optimized'] else 'False'),'I retain snapshot-only startup outcomes.');children.append(dict(worker=name,action=q['action'],nonce=q['nonce'],pid=q['pid'],returncode=q['returncode']))
+ else:need(row['stage']=='source-model' and row['mode']=='py315-normal' and row['complete'] is False and row['returncode']==1 and report['complete'] is False,'I require the exact first failed worker.')
+need(checks==54040 and len(children)==8,'I count only executed preserved checks and startup children.');failed=read(root/'source-model-py315-normal/source-model-failure.json');need(failed['primary_type']=='RuntimeError' and failed['primary_message']=='I refuse my standalone owner boundary: too many unacknowledged owners.' and failed['blocked_effects']==[] and failed['secondary_errors']==[] and failed['source_import_refusals']==[] and len(failed['safe_tests'])==4,'I retain the demonstrated model boundary failure and successful safe rehearsal.')
+owner=(C/'successor/controller_owner.py').read_bytes();tree=ast.parse(owner);cap=next(ast.literal_eval(n.value) for n in tree.body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='MAX_STAGE_OWNERS' for t in n.targets));need(cap==2,'I preserve the two-owner cap.');case_sources={}
+for file in ('check_native_live_control.py','check_native_alarm_control.py'):
+ raw=(C/'successor'/file).read_bytes();t=ast.parse(raw);need(not any(isinstance(n,ast.Call) and isinstance(n.func,ast.Attribute) and n.func.attr=='verify_owner_boundary' for n in ast.walk(t)),'I identify the missing modeled owner acknowledgment without execution.');case_sources[file]=sha(raw)
+parent_stderr=(D/'collection-parent.stderr.txt').read_bytes();need(parent_stderr.endswith(b'RuntimeError: I require a successful worker and empty stderr.\n'),'I retain authoritative failed parent output.')
+report=dict(metadata_only=True,created_at=datetime.datetime.now(datetime.timezone.utc).isoformat(),complete=False,collection_complete=False,parent_exec_session=16285,parent_exit_code=1,workers_planned=20,workers_started=13,baseline_workers_passed=12,preserved_assertions_passed=checks,actual_historical_startup_children=children,actual_new_startup_children=0,source_model_workers_passed=0,adopted_api_workers_started=0,unstarted_workers=7,retries=0,worker_deadline_seconds=180,worker_durations=durations,all_started_workers_reaped=True,all_owned_worker_groups_empty=True,review_inputs_unchanged=len(c['input_before']),safe_io_rehearsal_passed_modes=['py315-normal'],source_model_failure=failed,diagnosis=dict(kind='source_model_owner_boundary_acknowledgment_gap',owner_cap=cap,owner_source_sha256=sha(owner),test_sources_sha256=case_sources,explanation='I run the unchanged main against one loaded owner module. Its first two cases register owners; neither test main acknowledges them through verify_owner_boundary. Registration of the third owner therefore refuses before acquisition. I do not reset the registry, raise its cap or weaken the actual boundary.',additional_static_model_mismatch='The watched Queue uses a closed integer counter; the actual owner boundary requires queue.closed is True. A reviewed faithful queue interface must preserve its original close-count oracle and satisfy the real typed boundary, rather than bypass it.'),output_sha256=output_pins,parent_stderr_sha256=sha(parent_stderr),source_model_partial_values_not_retained=True,native_execution=False,source_host_authenticated=False,clock_authenticated=False,independent_full_reader_checked=False,whole_main_approved=False,release_accepted=False)
+with (D/'failed-v2-audit.json').open('x') as out:json.dump(report,out,indent=2,sort_keys=True);out.write('\n')
+print(json.dumps({k:report[k] for k in ('baseline_workers_passed','preserved_assertions_passed','workers_started','unstarted_workers','retries','review_inputs_unchanged','collection_complete')}))

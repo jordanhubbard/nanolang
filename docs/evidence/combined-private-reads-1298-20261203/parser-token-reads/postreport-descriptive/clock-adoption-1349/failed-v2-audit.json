@@ -1,0 +1,189 @@
+{
+  "actual_historical_startup_children": [
+    {
+      "action": "help",
+      "nonce": "29c62055f9819e8f4afc43848d7d069e",
+      "pid": 3872516,
+      "returncode": 0,
+      "worker": "baseline-selector-py315-normal"
+    },
+    {
+      "action": "invalid_arguments",
+      "nonce": "e976302069d8ccfa809bf8fbfad21174",
+      "pid": 3872520,
+      "returncode": 2,
+      "worker": "baseline-selector-py315-normal"
+    },
+    {
+      "action": "help",
+      "nonce": "694088ba518cb1f3746f802d9d32312a",
+      "pid": 3872650,
+      "returncode": 70,
+      "worker": "baseline-selector-py315-optimized"
+    },
+    {
+      "action": "invalid_arguments",
+      "nonce": "a52676387187d3f7b6583ae4a6fc42d0",
+      "pid": 3872654,
+      "returncode": 70,
+      "worker": "baseline-selector-py315-optimized"
+    },
+    {
+      "action": "help",
+      "nonce": "419c93251f548f23617351dea175efba",
+      "pid": 3872762,
+      "returncode": 0,
+      "worker": "baseline-selector-py312-normal"
+    },
+    {
+      "action": "invalid_arguments",
+      "nonce": "9b8a171abedfd70fc995efa4dc64adcc",
+      "pid": 3872766,
+      "returncode": 2,
+      "worker": "baseline-selector-py312-normal"
+    },
+    {
+      "action": "help",
+      "nonce": "40c0e011d46675342ca30ab6868e01a2",
+      "pid": 3872810,
+      "returncode": 70,
+      "worker": "baseline-selector-py312-optimized"
+    },
+    {
+      "action": "invalid_arguments",
+      "nonce": "0138b35fb865751cecbdba96c5df9b84",
+      "pid": 3872829,
+      "returncode": 70,
+      "worker": "baseline-selector-py312-optimized"
+    }
+  ],
+  "actual_new_startup_children": 0,
+  "adopted_api_workers_started": 0,
+  "all_owned_worker_groups_empty": true,
+  "all_started_workers_reaped": true,
+  "baseline_workers_passed": 12,
+  "clock_authenticated": false,
+  "collection_complete": false,
+  "complete": false,
+  "created_at": "2026-12-06T14:10:45.270043+00:00",
+  "diagnosis": {
+    "additional_static_model_mismatch": "The watched Queue uses a closed integer counter; the actual owner boundary requires queue.closed is True. A reviewed faithful queue interface must preserve its original close-count oracle and satisfy the real typed boundary, rather than bypass it.",
+    "explanation": "I run the unchanged main against one loaded owner module. Its first two cases register owners; neither test main acknowledges them through verify_owner_boundary. Registration of the third owner therefore refuses before acquisition. I do not reset the registry, raise its cap or weaken the actual boundary.",
+    "kind": "source_model_owner_boundary_acknowledgment_gap",
+    "owner_cap": 2,
+    "owner_source_sha256": "19f196ff1e2db5d8399a72b4fe2494ef02e707e64a01178faf2c2429ecb04f88",
+    "test_sources_sha256": {
+      "check_native_alarm_control.py": "9e86a318a93fb2446ccd6bf895fb4ef6ecb564272895d88e6dd97f41e2f25b9a",
+      "check_native_live_control.py": "99ef61dd54764d5df54a7f0d56f60590a28c096ee03353c0be1ddca22d0908a7"
+    }
+  },
+  "independent_full_reader_checked": false,
+  "metadata_only": true,
+  "native_execution": false,
+  "output_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-adoption-1349/runs/clockadopt1349v2a20261206/baseline-clock-py312-normal/stderr.bin": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-adoption-1349/runs/clockadopt1349v2a20261206/baseline-clock-py312-normal/stdout.bin": "c2934209406eb221548b33c5aab5c77deb3218280a065b5bfa2889c4c4094e29",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-adoption-1349/runs/clockadopt1349v2a20261206/baseline-clock-py312-optimized/stderr.bin": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-adoption-1349/runs/clockadopt1349v2a20261206/baseline-clock-py312-optimized/stdout.bin": "ab78145d822ead48079db62482eeca539139d8ccc477d335995311c7bfec4091",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-adoption-1349/runs/clockadopt1349v2a20261206/baseline-clock-py315-normal/stderr.bin": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-adoption-1349/runs/clockadopt1349v2a20261206/baseline-clock-py315-normal/stdout.bin": "54542d1aa5c26f2e246582d2328c5bc3ff9a37216eb86f40f967b52d50c8c5b2",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-adoption-1349/runs/clockadopt1349v2a20261206/baseline-clock-py315-optimized/stderr.bin": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-adoption-1349/runs/clockadopt1349v2a20261206/baseline-clock-py315-optimized/stdout.bin": "f6d866ea2d5ad22ccec32f97f413b30facdeac3b0fbd2c7914f5db08b1e6e2b6",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-adoption-1349/runs/clockadopt1349v2a20261206/baseline-entry-py312-normal/stderr.bin": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-adoption-1349/runs/clockadopt1349v2a20261206/baseline-entry-py312-normal/stdout.bin": "0606639f1754afba0738c326bd2bdf239ccb8106287b01edf079d899cb52c042",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-adoption-1349/runs/clockadopt1349v2a20261206/baseline-entry-py312-optimized/stderr.bin": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-adoption-1349/runs/clockadopt1349v2a20261206/baseline-entry-py312-optimized/stdout.bin": "cb270807428789f2db9c8a140611a153241247c0b463bd1b673a6d8f09807307",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-adoption-1349/runs/clockadopt1349v2a20261206/baseline-entry-py315-normal/stderr.bin": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-adoption-1349/runs/clockadopt1349v2a20261206/baseline-entry-py315-normal/stdout.bin": "32f4ad7b4de74f062ca7de64440e520153c341b0d40c32f8abf20e280ba4d810",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-adoption-1349/runs/clockadopt1349v2a20261206/baseline-entry-py315-optimized/stderr.bin": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-adoption-1349/runs/clockadopt1349v2a20261206/baseline-entry-py315-optimized/stdout.bin": "b72b149150f0c2d3a281fddfbe0ac7a3e05def478a0e1a7c75b795c0ab1d9a99",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-adoption-1349/runs/clockadopt1349v2a20261206/baseline-selector-py312-normal/stderr.bin": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-adoption-1349/runs/clockadopt1349v2a20261206/baseline-selector-py312-normal/stdout.bin": "65ca6944a23cd7d6505a9cc48fc2480ffd76b3f9fbe7cb3d1dd47630d194ef66",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-adoption-1349/runs/clockadopt1349v2a20261206/baseline-selector-py312-optimized/stderr.bin": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-adoption-1349/runs/clockadopt1349v2a20261206/baseline-selector-py312-optimized/stdout.bin": "a2d6ca6665e373230c45b9091c2a45b7c81ff07017f64db58c257532ffa48983",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-adoption-1349/runs/clockadopt1349v2a20261206/baseline-selector-py315-normal/stderr.bin": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-adoption-1349/runs/clockadopt1349v2a20261206/baseline-selector-py315-normal/stdout.bin": "b80c1f25e2e804bd3daa1330dcf16485b52b0d6cb7eb4b3fe6cee36bf620a034",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-adoption-1349/runs/clockadopt1349v2a20261206/baseline-selector-py315-optimized/stderr.bin": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-adoption-1349/runs/clockadopt1349v2a20261206/baseline-selector-py315-optimized/stdout.bin": "86461f93663686795c19ea5eca6afe97e0c0835f7daf5a22b808eca71cc9d152",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-adoption-1349/runs/clockadopt1349v2a20261206/source-model-py315-normal/stderr.bin": "c99f46edccaa7f803b2a337fe9efeb4233519a050402ee8f35507c13be531039",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-adoption-1349/runs/clockadopt1349v2a20261206/source-model-py315-normal/stdout.bin": "6db6713442857164093ed74ec47ab98dfff27977d36adce737bbac7cb5a5ba97"
+  },
+  "parent_exec_session": 16285,
+  "parent_exit_code": 1,
+  "parent_stderr_sha256": "b564ec4ff15a88d029c2bc5d253fe0e672c12c333ce24b241f35f364b27a70f0",
+  "preserved_assertions_passed": 54040,
+  "release_accepted": false,
+  "retries": 0,
+  "review_inputs_unchanged": 2770,
+  "safe_io_rehearsal_passed_modes": [
+    "py315-normal"
+  ],
+  "source_host_authenticated": false,
+  "source_model_failure": {
+    "blocked_effects": [],
+    "primary_message": "I refuse my standalone owner boundary: too many unacknowledged owners.",
+    "primary_type": "RuntimeError",
+    "safe_refusals": [
+      "read_path",
+      "write_path",
+      "read_path",
+      "read_path",
+      "write_path",
+      "read_path",
+      "read_path",
+      "write_path",
+      "read_path",
+      "read_path",
+      "write_path",
+      "read_path",
+      "read_path",
+      "write_path",
+      "read_path",
+      "read_path",
+      "write_path",
+      "read_path",
+      "read_path",
+      "write_path",
+      "read_path",
+      "read_path",
+      "write_path",
+      "read_path",
+      "read_path",
+      "write_path",
+      "read_path",
+      "read_path",
+      "write_path",
+      "read_path"
+    ],
+    "safe_tests": [
+      "ancestor metadata allowed; ancestor data reads/mutations/directory contents refused",
+      "private resolve, io.open, stat and authorized relative-dirfd open",
+      "TemporaryDirectory nested fd-traversal cleanup",
+      "owned pipe fdopen, selector and closure"
+    ],
+    "secondary_errors": [],
+    "source_import_refusals": []
+  },
+  "source_model_partial_values_not_retained": true,
+  "source_model_workers_passed": 0,
+  "unstarted_workers": 7,
+  "whole_main_approved": false,
+  "worker_deadline_seconds": 180,
+  "worker_durations": {
+    "baseline-clock-py312-normal": 46.63015211300808,
+    "baseline-clock-py312-optimized": 46.81306662000134,
+    "baseline-clock-py315-normal": 46.98655971199332,
+    "baseline-clock-py315-optimized": 46.58174862898886,
+    "baseline-entry-py312-normal": 38.83533933000581,
+    "baseline-entry-py312-optimized": 39.749392736994196,
+    "baseline-entry-py315-normal": 41.872664111011545,
+    "baseline-entry-py315-optimized": 42.798282144998666,
+    "baseline-selector-py312-normal": 1.3694007379963296,
+    "baseline-selector-py312-optimized": 1.5423652460012818,
+    "baseline-selector-py315-normal": 1.3183903960016323,
+    "baseline-selector-py315-optimized": 1.3939024210121715,
+    "source-model-py315-normal": 0.9178254539874615
+  },
+  "workers_planned": 20,
+  "workers_started": 13
+}

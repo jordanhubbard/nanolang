@@ -1,0 +1,58 @@
+{
+  "argv": [
+    "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2/bin/python3.15",
+    "-I",
+    "-S",
+    "-B",
+    "-P",
+    "-c",
+    "import sys\n__file__='/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-adoption-1349/runtime.py'\nsys.argv=[__file__]+sys.argv[1:]\nexec(compile(b'\"\"\"I run one fixed reviewed worker snapshot; I grant no native acceptance.\"\"\"\\nfrom pathlib import Path\\nimport ast,copy,dataclasses,hashlib,importlib.util,io,json,os,signal,subprocess,sys,time,types\\nfrom contextlib import redirect_stdout\\nD=Path(__file__).resolve().parent;R=Path.cwd();B=D.parent;K=\\'clockadopt1349-complete-v2\\'\\nKEYS=(\\'control\\',\\'ready_raw\\',\\'run_raw\\',\\'manifest_raw\\',\\'inventory_raw\\',\\'policy_raw\\',\\'prepared_raw\\',\\'control_raw\\',\\'owner_raw\\',\\'streams\\',\\'index_rows\\')\\ndef sha(raw):return hashlib.sha256(raw).hexdigest()\\ndef encode(value):return (json.dumps(value,sort_keys=True,ensure_ascii=True,allow_nan=False)+\\'\\\\n\\').encode()\\ndef frozen(value):return json.loads(encode(value))\\ndef need(ok,message=\\'I refuse my reviewed adoption worker.\\'):\\n if not ok:raise RuntimeError(message)\\ndef load(raw,name,path,*,namespace=None):\\n need(name not in sys.modules);m=types.ModuleType(name);m.__file__=str(path)\\n if namespace:m.__dict__.update(namespace)\\n sys.modules[name]=m\\n try:exec(compile(raw,str(path),\\'exec\\',dont_inherit=True,optimize=sys.flags.optimize),m.__dict__)\\n except BaseException:\\n  if sys.modules.get(name) is m:del sys.modules[name]\\n  raise\\n return m\\nclass Run:\\n def __init__(self):\\n  need(len(sys.argv)==5);self.stage=sys.argv[1];self.output=Path(sys.argv[2]);self.invocation_sha=sys.argv[3];need(self.stage in (\\'baseline-clock\\',\\'baseline-entry\\',\\'baseline-selector\\',\\'source-model\\',\\'adopted-api-startup\\'))\\n  need(self.output.is_absolute() and self.output==self.output.resolve(strict=True) and self.output.is_relative_to(D/\\'runs\\'))\\n  raw=(B/(K+\\'-invocation.json\\')).read_bytes();need(sha(raw)==self.invocation_sha);self.invocation=json.loads(raw);i=self.invocation\\n  need(i[\\'kind\\']==K and i[\\'exit_code\\']==0 and i[\\'timed_out\\'] is False and i[\\'seconds\\']<900 and i[\\'sources_unchanged\\'] is True and i[\\'source_before_sha256\\']==i[\\'source_after_sha256\\'] and i[\\'tools\\']==[\\'Read\\',\\'Glob\\',\\'Grep\\'] and i[\\'restricted\\'] is True and i[\\'mcp_servers\\']==[] and i[\\'nested_agents_allowed\\'] is False and i[\\'source_edits_allowed\\'] is False)\\n  rr=(B/(K+\\'-review.json\\')).read_bytes();p=(B/(K+\\'-prompt.txt\\')).read_bytes();v=json.loads(rr)[\\'structured_output\\'];need(sha(rr)==i[\\'review_sha256\\'] and sha(p)==i[\\'prompt_sha256\\'] and v[\\'verdict\\']==\\'approve\\' and \\'clock-aware source reader adoption complete\\' in v[\\'scope\\'] and all(f[\\'severity\\'].lower() in (\\'low\\',\\'info\\',\\'advisory\\') for f in v[\\'findings\\']))\\n  self.reviewed=i[\\'source_before_sha256\\'];self.checks=[];self.records=[];self.serial=0\\n  self.config=json.loads(self.path_raw(D/\\'collection-inputs.json\\'));self.raws={}\\n  self.source_evidence=None\\n  if self.stage==\\'adopted-api-startup\\':\\n   need(len(sys.argv[4])==64 and all(c in \\'0123456789abcdef\\' for c in sys.argv[4]));need(self.output.name.startswith(\\'adopted-api-startup-\\'))\\n   source=self.output.parent/self.output.name.replace(\\'adopted-api-startup-\\',\\'source-model-\\',1)/\\'source-model.json\\';raw=source.read_bytes();need(sha(raw)==sys.argv[4]);self.source_evidence=json.loads(raw)\\n  else:need(sys.argv[4]==\\'none\\')\\n  for p,h in self.reviewed.items():need(sha((R/p).read_bytes())==h,\\'I require my complete review input map before worker execution.\\')\\n  for n,p in self.config[\\'paths\\'].items():self.raws[n]=self.path_raw(R/p)\\n  e=self.config[\\'interpreters\\'][sys.version.split()[0]];need(sys.executable==e[\\'executable\\'] and sys.version==e[\\'sys_version\\'] and sha(Path(sys.executable).read_bytes())==e[\\'executable_sha256\\'])\\n  need(sys.flags.isolated==sys.flags.no_site==sys.flags.no_user_site==sys.flags.ignore_environment==sys.flags.dont_write_bytecode==sys.flags.safe_path==1 and sys.flags.optimize in (0,1) and \\'site\\' not in sys.modules)\\n  need(self.config[\\'external_entries\\']=={n:dict(path=self.config[\\'paths\\'][n],bytes=len(self.raws[n]),sha256=sha(self.raws[n])) for n in (\\'selected_epoch.py\\',\\'selection.py\\')})\\n def path_raw(self,path):\\n  path=Path(path);rel=str(path.relative_to(R));need(rel in self.reviewed);raw=path.read_bytes();need(sha(raw)==self.reviewed[rel]);return raw\\n def raw(self,key):return self.raws[key]\\n def path(self,key):return R/self.config[\\'paths\\'][key]\\n def check(self,label,ok):\\n  need(ok,label);self.checks.append(label)\\n def raised(self,label,action,kind,identity=None):\\n  error=None\\n  try:action()\\n  except BaseException as caught:error=caught\\n  self.check(label,error is identity if identity is not None else type(error) is kind);return error\\n def module(self,key,label,*,path=None,namespace=None):\\n  self.serial+=1;return load(self.raw(key),label+str(self.serial),self.path(key) if path is None else path,namespace=namespace)\\n def final_pins(self):\\n  for p,h in self.reviewed.items():need(sha((R/p).read_bytes())==h,\\'I require my complete review input map after worker execution.\\')\\n  for n,p in self.config[\\'paths\\'].items():self.check(\\'final input \\'+n,sha((R/p).read_bytes())==self.reviewed[p])\\n def summary(self):\\n  return dict(stage=self.stage,version=sys.version,executable=sys.executable,optimized=bool(sys.flags.optimize),flags={n:getattr(sys.flags,n) for n in (\\'isolated\\',\\'no_site\\',\\'dont_write_bytecode\\',\\'safe_path\\',\\'ignore_environment\\',\\'optimize\\')},new_checks=self.checks,producer_source_model_only=self.stage==\\'source-model\\',native_execution=False,source_host_authenticated=False,clock_authenticated=False,independent_full_reader_checked=False,whole_main_approved=False,release_accepted=False)\\n def dump(self,name,value):\\n  p=self.output/name\\n  with p.open(\\'x\\') as out:json.dump(value,out,indent=2,sort_keys=True);out.write(\\'\\\\n\\')\\ndef invoke_main(module,argv=None):\\n saved=sys.argv[:];out=io.StringIO()\\n try:\\n  if argv is not None:sys.argv=argv\\n  with redirect_stdout(out):value=module.main()\\n finally:sys.argv=saved\\n if value is None:\\n  text=out.getvalue();need(bool(text));value=json.loads(text)\\n else:need(out.getvalue()==\\'\\')\\n return frozen(value)\\ndef baseline(run):\\n if run.stage==\\'baseline-clock\\':\\n  m=run.module(\\'baseline-clock/check.py\\',\\'preserved_clock\\');value=invoke_main(m,[str(run.path(\\'baseline-clock/check.py\\')),str(run.path(\\'baseline-clock/pins.json\\'))]);run.check(\\'clock baseline unchanged1201+1269+4358\\',value[\\'complete\\'] is True and value[\\'count\\']==len(value[\\'checks\\'])==1201 and len(value[\\'preserved_raw_checks\\'])==1269 and len(value[\\'preserved_source_data_checks\\'])==4358)\\n elif run.stage==\\'baseline-entry\\':\\n  m=run.module(\\'baseline-entry/check.py\\',\\'preserved_entry\\');value=invoke_main(m);run.check(\\'entry baseline unchanged2119+4358\\',value[\\'complete\\'] is True and value[\\'count\\']==len(value[\\'checks\\'])==2119 and value[\\'direct_controls\\']==4358)\\n else:\\n  original=run.raw(\\'baseline-selector/check.py\\').decode();adapted=run.raw(\\'legacy-selection-check.py.txt\\').decode();delta=json.loads(run.raw(\\'legacy-selection-edit.json\\'));at=delta[\\'position_chars\\'];run.check(\\'one output relocation input\\',original.count(delta[\\'before\\'])==1 and original[at:at+len(delta[\\'before\\'])]==delta[\\'before\\']);run.check(\\'one exact output relocation and inverse\\',adapted==original[:at]+delta[\\'after\\']+original[at+len(delta[\\'before\\']):] and adapted[:at]+delta[\\'before\\']+adapted[at+len(delta[\\'after\\']):]==original)\\n  m=run.module(\\'legacy-selection-check.py.txt\\',\\'preserved_selector\\',namespace={\\'OUTPUT_ROOT\\':str(run.output/\\'historical-runs\\')});m.__file__=str(run.path(\\'baseline-selector/check.py\\'));m.D=run.path(\\'baseline-selector/check.py\\').parent\\n  value=invoke_main(m);run.check(\\'selector baseline original205checks\\',value[\\'complete\\'] is True and value[\\'count\\']==len(value[\\'checks\\'])==205)\\n return value\\ndef main():\\n run=Run();result=run.summary();result[\\'complete\\']=False;primary=None\\n try:\\n  if run.stage.startswith(\\'baseline-\\'):result[\\'baseline\\']=baseline(run)\\n  else:\\n   helper=run.module(\\'source_model.py\\' if run.stage==\\'source-model\\' else \\'api_models.py\\',\\'clock_adoption_worker\\')\\n   result[\\'evidence\\']=helper.run(run)\\n  run.final_pins();result.update(run.summary(),complete=True)\\n except BaseException as error:\\n  primary=error;result[\\'error_type\\']=type(error).__name__;result[\\'source_frames\\']=[]\\n  tb=error.__traceback__\\n  while tb:result[\\'source_frames\\'].append([tb.tb_frame.f_code.co_filename,tb.tb_frame.f_code.co_name,tb.tb_lineno]);tb=tb.tb_next\\n  result.update(run.summary(),complete=False);raise\\n finally:print(json.dumps(result,sort_keys=True,separators=(\\',\\',\\':\\')),flush=True)\\nif __name__==\\'__main__\\':main()\\n',__file__,'exec',dont_inherit=True,optimize=sys.flags.optimize),globals(),globals())\n",
+    "source-model",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-adoption-1349/runs/clockadopt1349v2a20261206/source-model-py315-normal",
+    "8f904138b3c909856a4d237384f9d06261f747d103b2278dbf1b1aba43c4215c",
+    "none"
+  ],
+  "cleanup_errors": [],
+  "cleanup_seconds": 2,
+  "complete": false,
+  "cwd": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204",
+  "environment": {
+    "COLUMNS": "80",
+    "LANG": "C.UTF-8",
+    "LC_ALL": "C.UTF-8",
+    "LINES": "24",
+    "PATH": "/usr/bin:/bin",
+    "TMPDIR": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-clock-adoption-1349/clockadopt1349v2a20261206/source-model-py315-normal"
+  },
+  "error": "I require a successful worker and empty stderr.",
+  "error_type": "RuntimeError",
+  "executable": "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2/bin/python3.15",
+  "execution_seconds": 0.9178254539874615,
+  "group_empty": true,
+  "mode": "py315-normal",
+  "optimized": false,
+  "output": {
+    "stderr": {
+      "bytes": 19677,
+      "sha256": "c99f46edccaa7f803b2a337fe9efeb4233519a050402ee8f35507c13be531039"
+    },
+    "stdout": {
+      "bytes": 1850,
+      "sha256": "6db6713442857164093ed74ec47ab98dfff27977d36adce737bbac7cb5a5ba97"
+    }
+  },
+  "pgid": 3872861,
+  "pid": 3872861,
+  "pipe_closed": [
+    "stdout",
+    "stderr"
+  ],
+  "program_sha256": "bcedaf6c8eb042cc43f27df57a0b754ae380bfecd8b5fa3fba253d64eca0455a",
+  "reaped": true,
+  "returncode": 1,
+  "seconds": 0.9179423349996796,
+  "source_artifact_sha256": "none",
+  "stage": "source-model",
+  "timed_out": false,
+  "timeout_seconds": 180
+}

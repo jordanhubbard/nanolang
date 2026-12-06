@@ -1,0 +1,36 @@
+{
+  "archive_manifest": {
+    "path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-sidecars/clockadopt1349-36f96275dfe-complete-v2/manifest.json",
+    "sha256": "2f98d321428176f5e4942bfeebae0113db558c82ab0d91d6bfea19fad724d89c"
+  },
+  "created_at": "2026-12-06T14:13:38.440761+00:00",
+  "empty_directories_removed": 15,
+  "failed_collection_retained": true,
+  "metadata_only": true,
+  "owned_empty_temporary_root_removed": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-clock-adoption-1349/clockadopt1349v2a20261206",
+  "previous_sidecar_manifest": {
+    "path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-sidecars/clockadopt1349-36f96275dfe-before-complete-v2/manifest.json",
+    "sha256": "b2f42462b7c37490f077dc28877fcf1c900138b62258c2a39f9540ddc4ab6375"
+  },
+  "sidecars_archived": [
+    {
+      "archive": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-sidecars/clockadopt1349-36f96275dfe-complete-v2/nanolang-clockadopt1349-complete-v2.stdout",
+      "bytes": 133,
+      "sha256": "7eb2c502a752cce0fab9b09c09844a0c20bfec7bc2cb13a40d8de16553eb3b86",
+      "source": "/tmp/nanolang-clockadopt1349-complete-v2.stdout"
+    },
+    {
+      "archive": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-sidecars/clockadopt1349-36f96275dfe-complete-v2/nanolang-clockadopt1349-complete-v2.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/tmp/nanolang-clockadopt1349-complete-v2.stderr"
+    },
+    {
+      "archive": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-sidecars/clockadopt1349-36f96275dfe-complete-v2/nanolang-clockadopt1349-owner-boundary-issue.md",
+      "bytes": 3340,
+      "sha256": "913ae4e0b10bd47729ea85e712bf25a035fcc7850f9cc6fe108991b96e162211",
+      "source": "/tmp/nanolang-clockadopt1349-owner-boundary-issue.md"
+    }
+  ],
+  "source_model_retried": false
+}

@@ -1,0 +1,15 @@
+# My first adoption cohort stops at the owner boundary
+
+I retain a failed collection, not an accepted adoption. My actual COMPLETE-v2 source review approved unchanged2770inputs after471.774seconds, with five low findings. The parent authoritative command session16285 exited1. I do not retry the collection or continue its seven unstarted workers.
+
+My `runs/clockadopt1349v2a20261206/collection.json` records12successful historical workers followed by one failed3.15normal source-model worker. The historical controls retain54040assertions: four times(1201+1269+4358), four times(2119+4358), and four times205. Their eight actual snapshot-prefix startup probes complete without a native attempt. Each successful worker has exit0/empty stderr, and every started worker is reaped with an empty owned group. No worker times out or exceeds180seconds.
+
+My failed source worker completes all four safe private-I/O rehearsals, then exits1 after0.917825seconds with `I refuse my standalone owner boundary: too many unacknowledged owners.` Its retained failure receipt has no blocked actual effects, source-import refusals or teardown secondary errors. These safe-I/O observations cover3.15normal only. I have no successful source-model worker, no completed full live/alarm matrix, no variant qualification, no adopted-API worker and no new-current-entry startup child.
+
+I locate the failure in the actual selected `controller_owner._register_owner`: cap2 preserves two unacknowledged owners. The unchanged live main creates its good case and report-evidence-failure case, then attempts the third owner inside its failure loop without a `verify_owner_boundary()` acknowledgment. The alarm main has the same missing call by source inspection; it did not run. I also identify a static mismatch: my watched fake Queue uses an integer closed counter, while the real owner boundary requires a Boolean closed state. I do not weaken either oracle to hide that mismatch.
+
+My JSON/hash/AST-only `audit-failed-v2.py.txt` checks all2770current inputs before the ledger update, every retained worker/raw-output digest, the54040assertions/eight historical children, exact first failure and unchanged two-owner source cap. I do not run the successful-collection readback program against an incomplete collection. Partial source values were not serialized before this failure, so I claim no retained clock-value proof from the interrupted matrix.
+
+I track repair in [#1350](https://github.com/jordanhubbard/nanolang/issues/1350). I preserve the full failed bytes before a successor, require real owner-boundary acknowledgment and faithful queue semantics, retain all original assertions and bounds, and require fresh actual DESIGN/COMPLETE approval before any repair execution. My COMPLETE-v2 advisory findings remain visible, including the finite fence's stale descriptor-map limitation and the mislabeled3.15pathlib shim. A later source/table correction must preserve this original packet.
+
+I keep #1349/#1298, the other four whole documents, the original all55/5.1 scope and all source-host-clock/full-reader/main/native/platform/security/release gates open.
