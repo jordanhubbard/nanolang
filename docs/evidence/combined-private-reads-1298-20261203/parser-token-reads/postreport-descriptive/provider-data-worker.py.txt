@@ -1,0 +1,166 @@
+"""I observe one actual data-only provider read; I write only inherited stdout."""
+import argparse, ast, collections, contextlib, copy, errno, functools, hashlib
+import importlib, importlib.machinery, importlib.util, io, json, math, os
+from pathlib import Path
+import platform, re, resource, select, selectors, shlex, shutil, signal, stat
+import struct, subprocess, sys, sysconfig, tempfile, threading, time, types, unittest, uuid, zipfile
+
+
+def sha(raw): return hashlib.sha256(raw).hexdigest()
+
+def require(ok, text):
+    if not ok: raise AssertionError(text)
+
+
+def denied(event, args):
+    exact = {'subprocess.Popen','os.fork','os.forkpty','os.exec','os.system','os.kill','os.killpg',
+             'os.mkdir','os.rmdir','os.remove','os.rename','os.link','os.symlink','os.chmod',
+             'os.chown','os.truncate','os.utime','os.setxattr','os.removexattr','os.putenv',
+             'os.unsetenv','os.chdir','signal.pthread_kill','pty.spawn'}
+    if event in exact or event.startswith(('os.spawn','os.posix_spawn','socket.','ctypes.','shutil.','tempfile.')):
+        return True
+    if event != 'open': return False
+    if len(args) != 3 or type(args[2]) is not int: return True
+    _, mode, flags = args
+    writes = os.O_CREAT | os.O_TRUNC | os.O_APPEND
+    temporary = getattr(os, 'O_TMPFILE', 0)
+    return bool(flags & os.O_ACCMODE != os.O_RDONLY or flags & writes or
+                temporary and flags & temporary == temporary or
+                type(mode) is str and any(c in mode for c in 'wax+'))
+
+
+def classifier_checks():
+    cases = [('open',('x',None,os.O_RDONLY),False),
+             ('open',('x',None,os.O_RDONLY|os.O_DIRECTORY),False),
+             ('open',('x','r',os.O_RDONLY|os.O_NONBLOCK|os.O_NOFOLLOW|os.O_CLOEXEC),False),
+             ('open',('x',None,os.O_WRONLY),True),('open',('x','r',os.O_CREAT),True),
+             ('open',('x','r+',os.O_RDONLY),True),('open',('x','rb',os.O_RDONLY),False),
+             ('open',('x',None,os.O_APPEND),True),('open',('x',None,os.O_TRUNC),True),
+             ('open',('x',None,os.O_RDWR),True),('open',('x',None,None),True),
+             ('exec',('code',),False),('compile',(b'x','x'),False)]
+    if getattr(os,'O_TMPFILE',0): cases.append(('open',('x',None,os.O_TMPFILE),True))
+    for event in ['subprocess.Popen','os.fork','os.forkpty','os.exec','os.spawn','os.posix_spawn',
+                  'os.system','os.kill','os.killpg','socket.connect','ctypes.dlopen','ctypes.call_function',
+                  'os.mkdir','os.rmdir','os.remove','os.rename','os.link','os.symlink','os.chmod',
+                  'os.chown','os.truncate','os.utime','os.setxattr','os.removexattr','shutil.copyfile',
+                  'os.putenv','os.unsetenv','os.chdir','signal.pthread_kill','pty.spawn','tempfile.mkstemp']:
+        cases.append((event,(),True))
+    for event,args,want in cases: require(denied(event,args) is want,'I refuse a changed audit classifier.')
+    return len(cases)
+
+
+def typed(value):
+    """I preserve exact types, dictionary keys, scalar values and byte digests."""
+    rows=[]; stack=[([],value)]; counts=collections.Counter()
+    while stack:
+        path,item=stack.pop(); kind=type(item); name=kind.__name__; counts[name]+=1
+        row={'path':path,'type':name}
+        if kind is dict:
+            require(all(type(k) is str for k in item),'I require exact string keys.')
+            keys=sorted(item);row['keys']=keys
+            stack.extend((path+[k],item[k]) for k in reversed(keys))
+        elif kind is list:
+            row['length']=len(item);stack.extend((path+[i],item[i]) for i in reversed(range(len(item))))
+        elif kind is bytes: row.update(length=len(item),sha256=sha(item))
+        elif kind is float:
+            require(math.isfinite(item),'I refuse a nonfinite scalar.');row['hex']=item.hex()
+        elif kind in (str,int,bool,type(None)): row['value']=item
+        else: raise AssertionError('I refuse an unexpected returned type: '+name)
+        rows.append(row)
+    return {'nodes':rows,'type_counts':dict(sorted(counts.items()))}
+
+
+def main():
+    config=json.loads(Path(sys.argv[1]).read_bytes()); version=sys.version.split()[0]
+    expected=config['interpreters'][version]
+    require(__debug__ and sys.flags.optimize==0,'I require enabled assertions.')
+    require(sys.version==expected['sys_version'],'I require the pinned interpreter version.')
+    require(str(Path(sys.executable).resolve())==expected['executable'] and
+            sha(Path(sys.executable).read_bytes())==expected['executable_sha256'],'I require the pinned executable.')
+    flags={name:getattr(sys.flags,name) for name in dir(sys.flags)
+           if not name.startswith('_') and type(getattr(sys.flags,name)) in (int,bool,str,type(None))}
+    require(flags==expected['flags'],'I require the pinned interpreter flags.')
+    build={name:sysconfig.get_config_var(name) for name in expected['build']}
+    require(build==expected['build'],'I require the pinned build metadata.')
+    report.update(version=version,sys_version=sys.version,executable=expected['executable'],
+                  executable_sha256=expected['executable_sha256'],flags=flags,build=build)
+    def mark(phase):
+        rss=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+        report['phases'].append(dict(phase=phase,monotonic_seconds=time.monotonic()-start,
+            ru_maxrss=rss,raw_unit='KiB' if sys.platform.startswith('linux') else 'bytes',
+            highwater_bytes=rss*1024 if sys.platform.startswith('linux') else rss))
+    mark('start')
+    def read(name):
+        path=Path(name); before=path.lstat();raw=path.read_bytes();after=path.lstat()
+        require(stat.S_ISREG(before.st_mode) and before.st_nlink==1 and before.st_uid==os.geteuid(),
+                'I require private regular single-link inputs.')
+        require((before.st_dev,before.st_ino,before.st_size,before.st_mtime_ns,before.st_ctime_ns)==
+                (after.st_dev,after.st_ino,after.st_size,after.st_mtime_ns,after.st_ctime_ns),
+                'I refuse changed input custody.')
+        require(sha(raw)==config['pins'][name],'I refuse a changed input digest.')
+        return raw
+    root=Path(config['root']);manifest=Path(config['manifest'])
+    bootstrap=read(str(root/'observer_bootstrap.py'))
+    controller=read(config['controller']);guard=read(config['guard'])
+    def audit(event,args):
+        events[event]+=1
+        if denied(event,args):
+            report['denied_attempts'].append(event)
+            raise PermissionError('I refuse audited effect '+event)
+    sys.addaudithook(audit)
+    module=types.ModuleType('provider_data_verified_bootstrap');module.__file__=str(root/'observer_bootstrap.py')
+    exec(compile(bootstrap,module.__file__,'exec',dont_inherit=True,optimize=0),module.__dict__)
+    mark('post-bootstrap')
+    with module.VerifiedBundle(root,manifest,config['manifest_sha256']) as bundle:
+        provider=bundle.load('qualified_provider_data','provider_binding.py')
+        require(provider.producer_policy()==(version,config['producers'][version]),'I require real producer policy.')
+        binding=provider.ProviderBinding(controller,guard)
+        mark('post-constructor')
+        # I open no archive bytes in this child until the real constructor admits policy.
+        sources=json.loads(read(config['sources']));tree=read(config['tree'])
+        metadata=json.loads(read(config['metadata']));job=json.loads(read(config['job']))
+        archive=read(config['archive'])
+        mark('post-input-load')
+        result=binding.read(archive,metadata,job,sources,expected_source_tree=tree)
+        mark('post-read')
+        require(type(result) is dict and set(result)=={'images','hosts','bootstrap','source_tree','generated_index','custody'},
+                'I require the exact provider result keys.')
+        require(type(result['images']) is dict and len(result['images'])==6 and
+                type(result['hosts']) is dict and len(result['hosts'])==6,'I require six images and six hosts.')
+        require(all(type(v) is bytes for v in list(result['images'].values())+list(result['hosts'].values())) and
+                type(result['source_tree']) is bytes and type(result['generated_index']) is bytes,
+                'I require fourteen exact byte leaves.')
+        require(result['source_tree']==tree and len(sources)==5465,'I require the independent original tree and catalog.')
+        custody=result['custody']; require(custody['ast_fingerprint_python_version']==version and
+            custody['provider_function_ast_sha256']==config['producers'][version],'I require exact policy custody.')
+        for key in ['descriptive_raw_report_valid','original_gate_passed','adopted','release_accepted']:
+            require(custody[key] is False,'I retain the original unaccepted disposition.')
+        report['custody']=custody.copy()
+        report['raw_shape']=typed(result)
+        require(report['raw_shape']['type_counts']['bytes']==14,'I require fourteen byte leaves in my full shape.')
+        common={**result,'custody':{k:v for k,v in custody.items() if k not in
+                ('ast_fingerprint_python_version','provider_function_ast_sha256')}}
+        report['common_data']=typed(common)
+        report['bootstrap_json_sha256']=sha(json.dumps(result['bootstrap'],sort_keys=True,separators=(',',':'),ensure_ascii=True,allow_nan=False).encode())
+        report['original_job_conclusion']=job['conclusion']
+        mark('post-inspection')
+    mark('post-context-exit')
+    require(not report['denied_attempts'],'I refuse swallowed audited effects.')
+    report['complete']=True
+
+
+if __name__=='__main__':
+    if sys.argv[1:] == ['--classifier-checks']:
+        print(json.dumps({'synthetic_cases':classifier_checks(),'target_definition_executed':False}));sys.exit(0)
+    start=time.monotonic();events=collections.Counter()
+    report={'complete':False,'phases':[],'denied_attempts':[],
+            'scope':'actual data-only ProviderBinding constructor/read; no native or hosted admission',
+            'rss_scope':'cumulative process high water; not isolated allocations or product CPU cost',
+            'audit_scope':'Python audit events only; no syscall, preexisting descriptor or native-extension sandbox proof'}
+    try: main()
+    except BaseException as error:
+        report['error_type']=type(error).__name__;report['error_text']=str(error)
+        raise
+    finally:
+        report['audit_event_counts']=dict(sorted(events.items()))
+        print(json.dumps(report,sort_keys=True,separators=(',',':'),ensure_ascii=True,allow_nan=False),flush=True)

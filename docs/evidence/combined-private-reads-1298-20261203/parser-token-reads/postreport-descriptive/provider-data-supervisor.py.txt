@@ -1,0 +1,96 @@
+"""I supervise one no-retry pair of real data-only provider children."""
+import datetime, hashlib, json, os
+from pathlib import Path
+import signal, stat, subprocess, sys, time
+R=Path.cwd();B=R/'docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive'
+K='provider-data-complete'; C=B/'provider-data-config.json'
+
+def sha(raw):return hashlib.sha256(raw).hexdigest()
+
+def require(ok,text):
+    if not ok:raise AssertionError(text)
+
+def seals():
+    names=json.loads((B/(K+'-inputs.json')).read_bytes())
+    return {name:sha((R/name).read_bytes()) for name in names}
+
+def layout(config):
+    root=Path(config['root']);manifest=Path(config['manifest']);record={}
+    require(root.parent==manifest.parent.parent and root!=manifest.parent,'I require the separate declared layout.')
+    for directory in [root,manifest.parent]:
+        st=directory.lstat()
+        require(stat.S_ISDIR(st.st_mode) and stat.S_IMODE(st.st_mode)==0o700 and st.st_uid==os.geteuid(),
+                'I require private owned directories.')
+        record[str(directory)]={'mode':oct(stat.S_IMODE(st.st_mode)),'uid':st.st_uid}
+    raw=manifest.read_bytes();require(sha(raw)==config['manifest_sha256'],'I require the exact external manifest.')
+    document=json.loads(raw);require(len(document['files'])==96,'I require all 96 declared files.')
+    require(set(os.listdir(root))==set(document['files']) and os.listdir(manifest.parent)==['manifest.json'],
+            'I refuse extra or missing layout entries.')
+    for path,row in [(manifest,{'bytes':len(raw),'sha256':config['manifest_sha256']})]+[(root/n,r) for n,r in sorted(document['files'].items())]:
+        st=path.lstat();body=path.read_bytes()
+        require(stat.S_ISREG(st.st_mode) and stat.S_IMODE(st.st_mode)==0o600 and st.st_nlink==1 and st.st_uid==os.geteuid(),
+                'I require owned single-link regular 0600 files.')
+        require(len(body)==st.st_size==row['bytes'] and sha(body)==row['sha256'],'I refuse changed layout bytes.')
+        record[str(path)]={'bytes':len(body),'sha256':sha(body),'uid':st.st_uid,'links':st.st_nlink,'mode':oct(stat.S_IMODE(st.st_mode))}
+    return record
+
+
+def main():
+    # Exclusive receipt reserves this cohort before any candidate; no replay.
+    receipt=B/'provider-data-actual-invocation.json'
+    with receipt.open('x') as out:json.dump({'complete':False,'reserved_at':datetime.datetime.now(datetime.timezone.utc).isoformat()},out)
+    config=json.loads(C.read_bytes());review=json.loads((B/(K+'-review.json')).read_bytes())['structured_output']
+    invocation=json.loads((B/(K+'-invocation.json')).read_bytes())
+    require(invocation['exit_code']==0 and not invocation['timed_out'] and invocation['sources_unchanged'],
+            'I require successful actual complete review custody.')
+    require(review['verdict']=='approve' and 'real provider-data qualification' in review['scope'] and
+            not any(f['severity'].lower() in ('medium','high','critical') for f in review['findings']),
+            'I require scoped approval without unresolved medium/high findings.')
+    require(sha((B/(K+'-prompt.txt')).read_bytes())==invocation['prompt_sha256'],'I require the reviewed prompt.')
+    before=seals();require(before==invocation['source_after_sha256'],'I require the reviewed complete inputs.')
+    report={'complete':False,'started_at':datetime.datetime.now(datetime.timezone.utc).isoformat(),
+            'input_before_sha256':before,'children':[],
+            'preflight_authoring':{'script_sha256':sha((B/'provider-data-preflight.py.txt').read_bytes()),
+                                  'interpreter_as_invoked':'python3 (historical exact resolved binary/exit/streams not retained)',
+                                  'historical_invocation_receipt_missing':True},
+            'tooling_hashes_archive_before_children':True,'target_child_opens_archive_only_after_constructor':True}
+    try:
+        for version in ['3.15.2','3.12.3']:
+            check=layout(config)
+            executable=config['interpreters'][version]['executable']
+            require(sha(Path(executable).read_bytes())==config['interpreters'][version]['executable_sha256'],
+                    'I require the pinned child executable.')
+            argv=[executable,'-I','-S','-B','-P',str(B/'provider-data-worker.py.txt'),str(C)]
+            stem='provider-data-actual-'+version.replace('.','')
+            row={'version':version,'argv':argv,'layout_before':check,'timeout_seconds':180}
+            report['children'].append(row);started=time.monotonic()
+            with (B/(stem+'.stdout.json')).open('x') as out,(B/(stem+'.stderr.txt')).open('x') as err:
+                p=subprocess.Popen(argv,stdout=out,stderr=err,start_new_session=True)
+                row.update(pid=p.pid,pgid=os.getpgid(p.pid));row['timed_out']=False
+                try:row['exit_code']=p.wait(timeout=180)
+                except subprocess.TimeoutExpired:
+                    os.killpg(p.pid,signal.SIGKILL);row['exit_code']=p.wait();row['timed_out']=True
+            row['seconds']=time.monotonic()-started
+            row['stdout_sha256']=sha((B/(stem+'.stdout.json')).read_bytes())
+            row['stderr_sha256']=sha((B/(stem+'.stderr.txt')).read_bytes())
+            row['layout_after']=layout(config)
+            require(row['layout_before']==row['layout_after'],'I refuse changed child layout.')
+            require(row['exit_code']==0 and not row['timed_out'] and (B/(stem+'.stderr.txt')).stat().st_size==0,
+                    'I stop this cohort after a failed child.')
+            result=json.loads((B/(stem+'.stdout.json')).read_bytes())
+            require(result['complete'] and not result['denied_attempts'],'I require a complete effect-free audited read.')
+        a,b=[json.loads((B/('provider-data-actual-'+v+'.stdout.json')).read_bytes()) for v in ['3152','3123']]
+        require(a['common_data']==b['common_data'] and a['bootstrap_json_sha256']==b['bootstrap_json_sha256'],
+                'I require exact cross-version data equality except the two policy fields.')
+        require([r['phase'] for r in a['phases']]==[r['phase'] for r in b['phases']]==
+                ['start','post-bootstrap','post-constructor','post-input-load','post-read','post-inspection','post-context-exit'],
+                'I require every phase observation.')
+        report['cross_version_common_data_equal']=True
+        report['complete']=True
+    finally:
+        report['input_after_sha256']=seals();report['inputs_unchanged']=report['input_after_sha256']==before
+        if not report['inputs_unchanged']:report['complete']=False
+        receipt.write_text(json.dumps(report,indent=2,sort_keys=True)+'\n')
+    require(report['complete'],'I require an unchanged complete cohort.')
+
+if __name__=='__main__':main()

@@ -1,0 +1,31 @@
+"""I author byte-identical source copies and inspect ZIP data, never target code."""
+import ast,hashlib,json,os,stat,zipfile
+from pathlib import Path
+R=Path.cwd();B=R/'docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive'
+author=json.loads((B/'provider-data-input-author-invocation.json').read_bytes());cache=Path(author['cache']);root=cache/'bundle-root';manifest_dir=cache/'manifest-dir';root.mkdir(mode=0o700);manifest_dir.mkdir(mode=0o700);rows={}
+def sha(raw):return hashlib.sha256(raw).hexdigest()
+manifest_raw=(B/'gitexec-successor-manifest.json').read_bytes();manifest=json.loads(manifest_raw)
+for name,row in manifest['files'].items():
+ raw=(B/name).read_bytes();before=(B/name).lstat();assert stat.S_ISREG(before.st_mode) and before.st_nlink==1 and before.st_uid==os.geteuid() and not before.st_mode&0o022;assert len(raw)==row['bytes'] and sha(raw)==row['sha256']
+ path=root/name
+ with path.open('xb') as out:out.write(raw)
+ path.chmod(0o600);status=path.lstat();assert status.st_nlink==1 and status.st_uid==os.geteuid() and stat.S_IMODE(status.st_mode)==0o600 and path.read_bytes()==raw
+ rows[name]=dict(bytes=len(raw),sha256=sha(raw),mode=oct(stat.S_IMODE(status.st_mode)),links=status.st_nlink,uid=status.st_uid)
+external=manifest_dir/'manifest.json'
+with external.open('xb') as out:out.write(manifest_raw)
+external.chmod(0o600);assert external.parent!=root and len(rows)==96
+archive=Path(json.loads((B/'native-readiness-provider-download.json').read_bytes())['path'])
+with archive.open('rb') as stream:digest=hashlib.file_digest(stream,'sha256').hexdigest()
+assert digest=='f2b8ca59e9a943d4f28d46808cb66af62fd2fce5ddd9ea76560ebcfd804cdca3' and archive.stat().st_size==73993603
+with zipfile.ZipFile(archive) as zipped:
+ names=zipped.namelist();markers=[n for n in names if n.endswith('/bin/nanoc_bootstrap.json')];assert len(markers)==1;prefix=markers[0][:-len('bin/nanoc_bootstrap.json')]
+ qraw=zipped.read(markers[0]);q=json.loads(qraw);tree=zipped.read(prefix+'.test_output/c-repair-original-gates/source-tree.txt')
+expected_tree=Path(author['inputs']['tree']['path']).read_bytes();sources=json.loads(Path(author['inputs']['sources']['path']).read_bytes());assert tree==expected_tree
+selected=q['sources'];generated=[]
+for name,value in selected.items():
+ assert not name.startswith('docs/evidence/')
+ if name=='modules/index.json':generated.append(name)
+ else:assert name in sources and sources[name]['sha256']==value
+assert len(selected)==1395 and generated==['modules/index.json']
+record=dict(kind='stdlib_ZIP_and_flat_copy_authoring_preflight_no_target_execution',bundle_root=str(root),external_manifest=str(external),external_manifest_sha256=sha(manifest_raw),manifest_outside_bundle=True,root_mode=oct(stat.S_IMODE(root.stat().st_mode)),manifest_directory_mode=oct(stat.S_IMODE(manifest_dir.stat().st_mode)),copied_files=rows,private_copies_are_not_hardlinks=True,archive_sha256=digest,bootstrap_member=markers[0],bootstrap_member_bytes=len(qraw),bootstrap_member_sha256=sha(qraw),tree_bytes=len(tree),tree_sha256=sha(tree),tree_equals_independent_git=True,bootstrap_source_records=len(selected),bootstrap_non_generated_sources_matched=len(selected)-len(generated),generated_source_names=generated,no_bootstrap_source_under_docs_evidence=True,archive_opened_with_stdlib=True,opened_member_names=[markers[0],prefix+'.test_output/c-repair-original-gates/source-tree.txt'],native_image_member_opened=False,archive_extracted=False,target_definition_executed=False,native_restored=False,native_executed=False,host_admitted=False,limits='I create source/proof copies before any child hook and read two data-only ZIP members using trusted stdlib. This explicitly amends the rejected no-ZIP-authoring proposal. It is not actual ProviderBinding/CRC-all/member/image/native admission; the target constructor still must run policy before the child opens the archive.')
+(B/'provider-data-preflight.json').write_text(json.dumps(record,sort_keys=True,indent=2)+'\n');print(json.dumps({k:record[k] for k in ('kind','manifest_outside_bundle','external_manifest_sha256','tree_bytes','tree_equals_independent_git','bootstrap_non_generated_sources_matched','target_definition_executed','archive_extracted','native_executed')},sort_keys=True))

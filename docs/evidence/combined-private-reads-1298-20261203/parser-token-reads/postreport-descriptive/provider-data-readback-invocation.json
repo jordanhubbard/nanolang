@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "/home/jkh/.mac/lib/python/cpython-3.14.7-linux-aarch64-gnu/bin/python3.14",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/provider-data-readback.py.txt"
+  ],
+  "exit_code": 0,
+  "seconds": 1.0883713820003322,
+  "script_before_sha256": "2fb6aeef6e653951748e5a760893d49084a31072ecb242b1dca139d0684c9b9b",
+  "script_after_sha256": "2fb6aeef6e653951748e5a760893d49084a31072ecb242b1dca139d0684c9b9b",
+  "stdout_sha256": "991389abfc5cdbb34f0359d653d8032515d712d809c23fc2ec7b322f18e4dd46",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "reason": "I repeat only the readback tooling to retain an exact invocation/stream receipt; I never repeat either target child."
+}

@@ -1,0 +1,39 @@
+{
+  "kind": "actual_AST_only_tooling_preflight_no_target_execution",
+  "records": [
+    {
+      "argv": [
+        "/home/linuxbrew/.linuxbrew/bin/python3.15",
+        "-I",
+        "-S",
+        "-B",
+        "-P",
+        "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/provider-data-ast-preflight.py.txt"
+      ],
+      "exit_code": 0,
+      "label": "315",
+      "seconds": 0.13743333999445895,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "dbaa16f7bdfc1509cfdf5bd5d972c362ed8a7c4734d5c2ff3ddadc1e83293fb5",
+      "target_definition_executed": false
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.12",
+        "-I",
+        "-S",
+        "-B",
+        "-P",
+        "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/provider-data-ast-preflight.py.txt"
+      ],
+      "exit_code": 0,
+      "label": "312",
+      "seconds": 0.15024714899482206,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "b4316c06bc9683f4520b7098a8153b8245f7654249a7ca4311e2467347ff551d",
+      "target_definition_executed": false
+    }
+  ]
+}

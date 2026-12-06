@@ -1,0 +1,25 @@
+"""I seal retained provider-data evidence; I execute no target definition."""
+import hashlib,json
+from pathlib import Path
+R=Path.cwd();B=R/'docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive'
+def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
+def main():
+    assert json.loads((B/'provider-data-readback.json').read_bytes())['complete'] is True
+    k='provider-data-results'
+    invocation=json.loads((B/(k+'-invocation.json')).read_bytes())
+    review=json.loads((B/(k+'-review.json')).read_bytes())['structured_output']
+    assert invocation['exit_code']==0 and not invocation['timed_out'] and invocation['sources_unchanged']
+    assert review['verdict']=='approve' and 'real provider-data qualification' in review['scope']
+    assert all(f['severity'].lower() not in ('medium','high','critical') for f in review['findings'])
+    assert sha(B/(k+'-prompt.txt'))==invocation['prompt_sha256']
+    for name,want in invocation['source_after_sha256'].items():assert sha(R/name)==want
+    names=set(invocation['source_after_sha256'])
+    names.update(str(p.relative_to(R)) for p in B.glob('provider-data-*') if p.is_file() and p.name!='provider-data-final-seal.json')
+    names.add('docs/ROADMAP.md')
+    pins={name:sha(R/name) for name in sorted(names)}
+    output={'complete':True,'scope':'I seal actual data-only provider evidence, not native/host/product/release acceptance.',
+            'files':len(pins),'sha256':pins,'original_gate_passed':False,'release_accepted':False}
+    with (B/'provider-data-final-seal.json').open('x') as out:out.write(json.dumps(output,indent=2,sort_keys=True)+'\n')
+    for name,want in pins.items():assert sha(R/name)==want
+    print(json.dumps({'complete':True,'files':len(pins),'seal_sha256':sha(B/'provider-data-final-seal.json')}))
+if __name__=='__main__':main()

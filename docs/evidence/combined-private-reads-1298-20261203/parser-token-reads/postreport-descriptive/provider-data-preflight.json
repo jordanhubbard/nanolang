@@ -1,0 +1,709 @@
+{
+  "archive_extracted": false,
+  "archive_opened_with_stdlib": true,
+  "archive_sha256": "f2b8ca59e9a943d4f28d46808cb66af62fd2fce5ddd9ea76560ebcfd804cdca3",
+  "bootstrap_member": "nanolang/nanolang/bin/nanoc_bootstrap.json",
+  "bootstrap_member_bytes": 159675,
+  "bootstrap_member_sha256": "031ad984074e3508466fbbf8ab277d4e08cefc2b091de7a91777d6a4482045e7",
+  "bootstrap_non_generated_sources_matched": 1394,
+  "bootstrap_source_records": 1395,
+  "bundle_root": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-cache/provider-data-inputs-20261206/bundle-root",
+  "copied_files": {
+    "alarm-control-contract-binding.json": {
+      "bytes": 618,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "d6d13c50ff0fe823de862a3eb7b1802bf6d33e96d5be71125073c75c00e695bf",
+      "uid": 1000
+    },
+    "alarm-control-contract.md": {
+      "bytes": 9822,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "8f0f0a2011dfbdcecc44fbbaa5488fe50ff23a5c34e023d106ebeb22b9857925",
+      "uid": 1000
+    },
+    "check_control_integration.py": {
+      "bytes": 19086,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "3848200ceade45857ca3adce35be98324486659c749f444235065601584f4334",
+      "uid": 1000
+    },
+    "check_control_report_data.py": {
+      "bytes": 6749,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "e22698543d7d91a682dc5e0c2a0dc79f8ffcec30378bd744988e269f9ddb5d13",
+      "uid": 1000
+    },
+    "check_held_data.py": {
+      "bytes": 13678,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "e020a757ed3f104c1c816f8a11657e80900de76111bd7d43683b11f647be4f90",
+      "uid": 1000
+    },
+    "check_held_gates.py": {
+      "bytes": 10083,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "44545dfd2f270977ae74adc36efdfd17fed08823d8718343ec2a923217708853",
+      "uid": 1000
+    },
+    "check_native_alarm_control.py": {
+      "bytes": 22039,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "9e86a318a93fb2446ccd6bf895fb4ef6ecb564272895d88e6dd97f41e2f25b9a",
+      "uid": 1000
+    },
+    "check_native_forced_control.py": {
+      "bytes": 32494,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "218bc3abf590c43bfa921726e6882e7cf723298dd9f7eb5770139a6bda136f54",
+      "uid": 1000
+    },
+    "check_native_identity_controls.py": {
+      "bytes": 22915,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "0ead10052e636b2f0670ebe5ceb87dc4c4bff83c3738efa3222cb5339f378c8e",
+      "uid": 1000
+    },
+    "check_native_live_control.py": {
+      "bytes": 12002,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "99ef61dd54764d5df54a7f0d56f60590a28c096ee03353c0be1ddca22d0908a7",
+      "uid": 1000
+    },
+    "control-integration-before-native.py.txt": {
+      "bytes": 74840,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "664752bbf48b1a6c273cb3dad39415b939c1e989e9ca43ff3b280a39a167966d",
+      "uid": 1000
+    },
+    "control-integration-clarifications.md": {
+      "bytes": 2789,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "1846495fee338a30ba275f3bd0d0ad44515039eee6c8fdf01db455ee74fdf86f",
+      "uid": 1000
+    },
+    "control-integration-plan.md": {
+      "bytes": 5229,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "44e50bcc6737392dd6228ed9d53b560c2b1bbf77adc0f9dc4b57b2990a202d59",
+      "uid": 1000
+    },
+    "control-integration-review-fixes.md": {
+      "bytes": 2932,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "4d6851c4dbe9a6f3f5775e1dac3c5ceb2cf7d1d0f4ef1585c8703a8e04eed9f6",
+      "uid": 1000
+    },
+    "control-integration-source-delta.json": {
+      "bytes": 106203,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "0a3d6aba923580d52cad6ec68b32a9f8bf39134a78fc589bc4bd5adf69efa710",
+      "uid": 1000
+    },
+    "control-integration-source-pins.json": {
+      "bytes": 5849,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "9aef26c3bfb17fdd42a6fcfdde4b6c37b285f44fb034dc7f0741ef70133c737d",
+      "uid": 1000
+    },
+    "control_source_inverse.py": {
+      "bytes": 3158,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "e1ac6c068ab4626e95c619e40be8eb123343af4f02b09ef58b88790c1074ee48",
+      "uid": 1000
+    },
+    "controller-io.before-held.py.txt": {
+      "bytes": 16124,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "3c2a6f2ec0a36e587e2c3b9e10211ab14169acedd97bfc3f622ed5422f803c81",
+      "uid": 1000
+    },
+    "controller_io.py": {
+      "bytes": 17088,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "54d9602bba1a8a78db1bb46c5023fbef9abdf5569688261a975da8c2f365deed",
+      "uid": 1000
+    },
+    "controller_owner.py": {
+      "bytes": 24947,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "19f196ff1e2db5d8399a72b4fe2494ef02e707e64a01178faf2c2429ecb04f88",
+      "uid": 1000
+    },
+    "current-postreport-alarm-control-design-fixed-1298-invocation.json": {
+      "bytes": 5652,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "1b6281d51d4ef54b118815d18be817d1f8b3815f84630bc79257e40e6ad29a21",
+      "uid": 1000
+    },
+    "current-postreport-alarm-control-design-fixed-1298-review.json": {
+      "bytes": 14740,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "59ff39ac6371510402c5807c4fad98e42035dc24a276dec8239db5576ceccdb5",
+      "uid": 1000
+    },
+    "current-postreport-exit-amendment-schema-fixed-1298-invocation.json": {
+      "bytes": 5139,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "017d63d909644327134ed571de9e8a1c8f901cfee62b622fe05b93bb7011b8b5",
+      "uid": 1000
+    },
+    "current-postreport-exit-amendment-schema-fixed-1298-review.json": {
+      "bytes": 14165,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "933ffefc712f5ead9628eae6d6e66d52ecab32d12640661686474ffb6e233d66",
+      "uid": 1000
+    },
+    "current-postreport-forced-sampler-design-close-fixed-1298-invocation.json": {
+      "bytes": 8425,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "0c43f6cd2d29a9c9413d21e6e701547bbe77fd7c9fc8792ec492d6ac6f9b7955",
+      "uid": 1000
+    },
+    "current-postreport-forced-sampler-design-close-fixed-1298-review.json": {
+      "bytes": 8814,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "12ab2c066ee0e53549a5d2559a336c19506190e740a0847058079712f6afe4a2",
+      "uid": 1000
+    },
+    "current-postreport-forced-sampler-design-fixed-1298-invocation.json": {
+      "bytes": 7530,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "399491d25774a25cc89014d710726bfbe71f3e38766dbbd2d2c75487567b390c",
+      "uid": 1000
+    },
+    "current-postreport-forced-sampler-design-fixed-1298-review.json": {
+      "bytes": 12347,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "dc54bf28a0505cb08f4441126cdfd77705407f693f3f484b1238e4722945a39c",
+      "uid": 1000
+    },
+    "current-postreport-held-writer-design-fixed-1298-invocation.json": {
+      "bytes": 6690,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "b6cd7d53a847879d3fda9c606bb8932b839cd420c1ef922ed22c5422c7c08c68",
+      "uid": 1000
+    },
+    "current-postreport-held-writer-design-fixed-1298-review.json": {
+      "bytes": 16491,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "8fb0bc5f7da8afb4a1d61f8c088d7cd1580e5807b352af1000699a6af39b1f63",
+      "uid": 1000
+    },
+    "current-postreport-held-writer-tick-design-1298-invocation.json": {
+      "bytes": 3341,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "6657a2da0d9a075d05bfa6ae99c334f5cea64b5704dce35cf83f51d82bee4b53",
+      "uid": 1000
+    },
+    "current-postreport-held-writer-tick-design-1298-review.json": {
+      "bytes": 9220,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "129778ae643d08b95b3b77d15099b6aada77cd81bc1ae54b3955a7b206158f6d",
+      "uid": 1000
+    },
+    "current-postreport-sample-identity-final-design-1298-review.json": {
+      "bytes": 11111,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "2334ff0d7cb677afa286d6eae395cf12265e87af48d0ba1c4aa97d93d6af5a5e",
+      "uid": 1000
+    },
+    "current-postreport-sample-status-design-schema-fixed-1298-invocation.json": {
+      "bytes": 4781,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "7db4a6cc9403a5f90f79872f72926d9b37b567f84859f526c6d135ace383b79b",
+      "uid": 1000
+    },
+    "current-postreport-sample-status-design-schema-fixed-1298-review.json": {
+      "bytes": 7605,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "9d09f98296800f54949982d78f310c672e121ecf1bfbc11320730d173f516a67",
+      "uid": 1000
+    },
+    "death-sampler.before-forced.py.txt": {
+      "bytes": 8797,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "84aee8ae91e8621d3782053f38399697ce9d009e942efd9df0606bb71fa04806",
+      "uid": 1000
+    },
+    "death_sampler.py": {
+      "bytes": 7940,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "462e3782421a380f7f4ab4ec0b06e6f938d84e0c69c2c43ba1b111a71a31dba3",
+      "uid": 1000
+    },
+    "design-with-exit-origin.md": {
+      "bytes": 18261,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "29218208806de7bdaf988ac27e35bb40d26804ba0bb3136d59c2695e62a70bdf",
+      "uid": 1000
+    },
+    "design-with-exit-origin.proposed.md": {
+      "bytes": 18261,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "29218208806de7bdaf988ac27e35bb40d26804ba0bb3136d59c2695e62a70bdf",
+      "uid": 1000
+    },
+    "design.md": {
+      "bytes": 17852,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "5861bcc6b14f8f4e6b3bc46781032e2481492e78638c17006f4b7e10c7a5bc99",
+      "uid": 1000
+    },
+    "detached_identity.py": {
+      "bytes": 5710,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "099eb37c40bdbb0e7e7ad9394ffc7c331627497db342774b52e3873d6db43692",
+      "uid": 1000
+    },
+    "exit-origin-amendment.md": {
+      "bytes": 12176,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "731943efd8ca9e1e9d6420d65a216b8117605bbf757977ac5f46b566e451ad22",
+      "uid": 1000
+    },
+    "exit-origin-design-binding.json": {
+      "bytes": 4118,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "3402b297686d40a94d11088eb2d2dabad8d3a58d95494f2af7d0dd17fcab9600",
+      "uid": 1000
+    },
+    "exit-origin-design-binding.proposed.json": {
+      "bytes": 3588,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "7958b8ec061d9670a393cedea8ff0b9ee46828bee490490a4f83cc403a8dcd59",
+      "uid": 1000
+    },
+    "exit-origin-design-projection.json": {
+      "bytes": 2186,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "95b00d071aa364c32cbb57a0e0fe1283bc51c99ecd4cc91701e6f44549171d02",
+      "uid": 1000
+    },
+    "exit_notice.py": {
+      "bytes": 6994,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "09eaabd3e6dfa90e523eee6ceb7c4f276b21dbb9eac1803a1f3dafd5e48c42ef",
+      "uid": 1000
+    },
+    "exit_window.py": {
+      "bytes": 10183,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "2b311bb6ad6570fb73d55a565a5c9916b1c9b0bb4c3129d36c1966a99a50a653",
+      "uid": 1000
+    },
+    "fixture-checks.before-alarm.py.txt": {
+      "bytes": 10001,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "e990946a163af307d5ba5ae7ea9605465e3e1b0b43a345fe1dac15cfa5994c46",
+      "uid": 1000
+    },
+    "fixture_checks.py": {
+      "bytes": 12980,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "3edaef38212906a7e793d943c8efccd9ba3691bf06c4ecb616a227b49729f2e8",
+      "uid": 1000
+    },
+    "fixture_protocol.py": {
+      "bytes": 14818,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "7f40699eea091c6a5c56aa07523e073248e92ea16df4872803b96680177a8e72",
+      "uid": 1000
+    },
+    "forced-sampler-contract-binding.json": {
+      "bytes": 1035,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "e48476233e8b5b79125e6c10f5c05ab511b273a279474c7bd4b4e5d53f55ae35",
+      "uid": 1000
+    },
+    "forced-sampler-contract.before-close-fix.md": {
+      "bytes": 13907,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "a13c8a05e4305100aafbd11f1b57f85237f0d4340a48c12845a1239a5048c045",
+      "uid": 1000
+    },
+    "forced-sampler-contract.md": {
+      "bytes": 15304,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "130657e853c6e08d458859b5d836039e37ac9789adb006e9756e5ebdb47122fb",
+      "uid": 1000
+    },
+    "forced_sampler.py": {
+      "bytes": 15800,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "55a809efc0919a96dffe911264534ed4e4118357d435ec0c210f2adb7d229200",
+      "uid": 1000
+    },
+    "guard_commands.py": {
+      "bytes": 961,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "6294953aee322351df65f599f8291dcb8b46f9eefd6e420ed790c3ae9dcffa98",
+      "uid": 1000
+    },
+    "held-pre-source-pins.json": {
+      "bytes": 1254,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "494f0f7904efa23abe288710a7de929394092cc3c162d7101baa22a681d70321",
+      "uid": 1000
+    },
+    "held-writer-clarifications.md": {
+      "bytes": 2046,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "75923292c78b61cb37fb7fb6030c1b7e53d255a8389913db7235352ad7e71797",
+      "uid": 1000
+    },
+    "held-writer-contract-binding.json": {
+      "bytes": 1690,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "35b81c9abe4de8b1b94e823389dee7e3e801f78c4f2b60ad0b66f392e0c12456",
+      "uid": 1000
+    },
+    "held-writer-contract.md": {
+      "bytes": 16679,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "4411a340da6842410f75d2f0c4d2aa7307ac216426181d967beadb27a591652d",
+      "uid": 1000
+    },
+    "held-writer-tick-clarification.md": {
+      "bytes": 2151,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "aa7f9794035353a33dfabab648a54b0020b630bc29369ee14ba7c9c1c4c1f8b9",
+      "uid": 1000
+    },
+    "held_writer.py": {
+      "bytes": 24094,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "388c6bcefc24b7527099da17f2fc7538be90a68a8dc0d6edb36ab300d22d7e3b",
+      "uid": 1000
+    },
+    "helper_build_argv.py": {
+      "bytes": 1847,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "b5021fa7bbb9de8b11b9f0e1cc3431a28eb1ddc03b011e1502d017650e57cdf3",
+      "uid": 1000
+    },
+    "helper_capture_policy.py": {
+      "bytes": 526,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "b7d7f6094f8a56c00b61b2d772fe5e45c050a47ab1b70fdc99859bed3669a6a0",
+      "uid": 1000
+    },
+    "helper_command_deadline.py": {
+      "bytes": 1006,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "64c547c88ac7141146ce76f44b098555a1145743ca5a6d6e0e022c7945bea54a",
+      "uid": 1000
+    },
+    "helper_dependencies.py": {
+      "bytes": 2482,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "de9de8ba0e7741fd192879b3184db38c113d21f28d27ff253f09765b7a343cd9",
+      "uid": 1000
+    },
+    "identity.before-held.py.txt": {
+      "bytes": 16337,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "f7f8772a2064556a1f00627c804b7ca8faa5648e8892e0ea84a2c4367ffeeec7",
+      "uid": 1000
+    },
+    "identity.py": {
+      "bytes": 16970,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "a139d02c420256991abf439288e49e409fd065e04ffe186cae1a9f2ab361ab00",
+      "uid": 1000
+    },
+    "macho_image.py": {
+      "bytes": 5087,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "418d12b839289efe9a23250a13322ccd006d5c493527df00b196ef77732b8e5f",
+      "uid": 1000
+    },
+    "main_git_context.py": {
+      "bytes": 19063,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "0c1be165a24206173fd9eda3abe69ad2b219e5bd04c03bcb83e3336cccdba5de",
+      "uid": 1000
+    },
+    "native-controller.before-held.py.txt": {
+      "bytes": 61924,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "b14f379290e4dc1ed3b649663a7fbef538f00236d0e11e04096c9b9a0d6f5038",
+      "uid": 1000
+    },
+    "native_admission.py": {
+      "bytes": 6274,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "41960459cc2ecee75a190983e57219197ca36d0bfedbe160db57196bb94e4327",
+      "uid": 1000
+    },
+    "native_controller.py": {
+      "bytes": 116279,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "67e0bc50110679980bb6e8cf67b11d49137083c473aa54106f53136c5fec53f6",
+      "uid": 1000
+    },
+    "observer-file.before-alarm.py.txt": {
+      "bytes": 4199,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "4893d7b692af5e957856cc9bd772cc394dda8056ecd1c0460033d3818951c659",
+      "uid": 1000
+    },
+    "observer-file.before-forced.py.txt": {
+      "bytes": 5630,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "b4ce636bf7d93785b3f9a3d1fcdabb3760da8e453172572cce10a4bb18f31e38",
+      "uid": 1000
+    },
+    "observer_bootstrap.py": {
+      "bytes": 25204,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "f712738429b19dfaae860022ba8f12b58010da4ce9215556b070d2e6449fb188",
+      "uid": 1000
+    },
+    "observer_entry.py": {
+      "bytes": 31248,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "05f5195f719adf41163883dd296b96d9fa58f348ce00194a859364ec3c273eea",
+      "uid": 1000
+    },
+    "observer_file.py": {
+      "bytes": 6931,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "9052688264ab1c52d4a2d73d52cbde0f38e8d3ecbf74ede257037aa3aa4ea00e",
+      "uid": 1000
+    },
+    "observer_run.py": {
+      "bytes": 31074,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "2fd2f90b16cb20e52fb95444b47af3d997800a5abc56a83def2c0215f2b7c15c",
+      "uid": 1000
+    },
+    "owned_fixture.c": {
+      "bytes": 10200,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "99793b1f63bec59f0e9ac16acbb36eb8b0a6f056073d11b229fe30ac51ec9667",
+      "uid": 1000
+    },
+    "owned_held_writer.c": {
+      "bytes": 4261,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "f6bac6a68225e3e6ee161628ddfbb7cfaedcce9d470c6e7e5ea265d4eb8aabd1",
+      "uid": 1000
+    },
+    "phase_window.py": {
+      "bytes": 15568,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "b6f05f895c6699608533fdd1f1c570fb371100268415ce06f77dd18af31a5f9f",
+      "uid": 1000
+    },
+    "process_pump.py": {
+      "bytes": 33006,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "0816e3f60fefbcef4785a9457912f0fd38f91f74d40fbe636077bd73e0316752",
+      "uid": 1000
+    },
+    "product-controller.before-alarm-launch.py.txt": {
+      "bytes": 24449,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "368567d8b18d850aa5991c5141f6d56ee1e36736d3859116e346e2f362fe9e18",
+      "uid": 1000
+    },
+    "product_controller.py": {
+      "bytes": 24866,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "854d882e9908f4699e423070f373c10cefa88c87b50a5221598365bd43cb4375",
+      "uid": 1000
+    },
+    "provider_binding.py": {
+      "bytes": 7532,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "313b2458c726c33d3211953f90dc53f8007c60bb07ed7664ebe39642944b13b3",
+      "uid": 1000
+    },
+    "publication.py": {
+      "bytes": 5348,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "a592b5296104a19e07f5f6c0634568ea514ae0bf80476d1948728cc84a01af71",
+      "uid": 1000
+    },
+    "query_identity.c": {
+      "bytes": 5301,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "f5a90a5eb1023d682a85a2bf33220935e61f57a515339eaf0926877e59eb2e53",
+      "uid": 1000
+    },
+    "sample-identity-amendment.md": {
+      "bytes": 10275,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "9df2f628d94837d00d8e1d7f5ff133667283d930fb141fbe766eb7b9b4072622",
+      "uid": 1000
+    },
+    "sample-identity-design-binding.json": {
+      "bytes": 1952,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "83f0c12fcb439c52ffd64053092f89bee82c048d9b5a2dacc856132ef45db6e3",
+      "uid": 1000
+    },
+    "sample-status-clarifications.md": {
+      "bytes": 545,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "aebbd08708e5ec1e14175c0e05b4ed0d807f86c99a0be33fd17b430780e052b7",
+      "uid": 1000
+    },
+    "sample-status-contract-binding.json": {
+      "bytes": 734,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "a755775701371b3e3ca45dae95e76062cf8a2696341a83a8f1b70c4cffe765f7",
+      "uid": 1000
+    },
+    "sample-status-contract.md": {
+      "bytes": 9553,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "545b20125e9a5614accaafda4f169911a886268f84c050627a51f139c0f4a1dc",
+      "uid": 1000
+    },
+    "sample_report.py": {
+      "bytes": 17193,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "d60b1107ea522f7b2c9d24bd2dc3312d7be86c360022017a5289087dd526f069",
+      "uid": 1000
+    },
+    "sample_status.py": {
+      "bytes": 10068,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "d77384c50f079941374127289e695bbfbd02edbfc8cc0d68715c0e9012022ec8",
+      "uid": 1000
+    },
+    "sampler_custody.py": {
+      "bytes": 1809,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "d3e0ae63f30881dfa0658001eb0d167c3bb5fc13f66bb45c1d14aa5e85969bf4",
+      "uid": 1000
+    },
+    "verify-exit-origin-binding.py": {
+      "bytes": 7687,
+      "links": 1,
+      "mode": "0o600",
+      "sha256": "ee1f112dd39fe97b0f7abb07f6c0628527b3fb71a91091be949c4d0838a80113",
+      "uid": 1000
+    }
+  },
+  "external_manifest": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-cache/provider-data-inputs-20261206/manifest-dir/manifest.json",
+  "external_manifest_sha256": "13fb47744465b89fc08c47b8eb08c6256ec6e4865df3c316dda59fdfe627b95e",
+  "generated_source_names": [
+    "modules/index.json"
+  ],
+  "host_admitted": false,
+  "kind": "stdlib_ZIP_and_flat_copy_authoring_preflight_no_target_execution",
+  "limits": "I create source/proof copies before any child hook and read two data-only ZIP members using trusted stdlib. This explicitly amends the rejected no-ZIP-authoring proposal. It is not actual ProviderBinding/CRC-all/member/image/native admission; the target constructor still must run policy before the child opens the archive.",
+  "manifest_directory_mode": "0o700",
+  "manifest_outside_bundle": true,
+  "native_executed": false,
+  "native_image_member_opened": false,
+  "native_restored": false,
+  "no_bootstrap_source_under_docs_evidence": true,
+  "opened_member_names": [
+    "nanolang/nanolang/bin/nanoc_bootstrap.json",
+    "nanolang/nanolang/.test_output/c-repair-original-gates/source-tree.txt"
+  ],
+  "private_copies_are_not_hardlinks": true,
+  "root_mode": "0o700",
+  "target_definition_executed": false,
+  "tree_bytes": 118559218,
+  "tree_equals_independent_git": true,
+  "tree_sha256": "54a8be6cd022b6267c5bea208c1e3e844612119cadcef13a25015e3a26b58ab4"
+}

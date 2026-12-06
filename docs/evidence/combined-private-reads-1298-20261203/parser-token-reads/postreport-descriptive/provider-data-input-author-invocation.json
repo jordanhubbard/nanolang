@@ -1,0 +1,179 @@
+{
+  "cache": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-cache/provider-data-inputs-20261206",
+  "complete": true,
+  "configuration_execution_absence_established": false,
+  "configuration_policy_enforced": false,
+  "inputs": {
+    "artifact_api": {
+      "bytes": 790,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/provider-data-original-artifact.json",
+      "sha256": "1509b89c5ea953ef499379b8f6f8861c03d3792d9b785147b28cb2824de0ccb6"
+    },
+    "controller": {
+      "bytes": 10913,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/provider-data-frozen-controller.py.txt",
+      "sha256": "16d9ce82fb716a60c736e33a7c239ee947d010289db6b3bf702a0fbd0240768a"
+    },
+    "guard": {
+      "bytes": 28413,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/gitexec-frozen-guard.py.txt",
+      "sha256": "889be5cbbe7fcbdfd05a40dac7076f6f88413f5c253c3f5e205d41972391259b"
+    },
+    "job_api": {
+      "bytes": 5323,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/provider-data-original-job.json",
+      "sha256": "d14d11a759515738a865994017495a7e123920ffd1fa5c6589bc3bcf782cc2c1"
+    },
+    "source_blobs": {
+      "bytes": 57493247,
+      "path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-cache/provider-data-inputs-20261206/original-source-blobs.batch",
+      "sha256": "d6a25fa02efbf43d28a7c82eac4850dfba000c8f23b1fa6a47f5f08ce1211661"
+    },
+    "sources": {
+      "bytes": 1128641,
+      "path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-cache/provider-data-inputs-20261206/original-sources.json",
+      "sha256": "96490a3aedf327d77daf0c4d24b514877b8d6c9132447b43b26f0bb9eef8d5ac"
+    },
+    "tree": {
+      "bytes": 118559218,
+      "path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-cache/provider-data-inputs-20261206/original-tree.txt",
+      "sha256": "54a8be6cd022b6267c5bea208c1e3e844612119cadcef13a25015e3a26b58ab4"
+    },
+    "tree_z": {
+      "bytes": 118559066,
+      "path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-cache/provider-data-inputs-20261206/original-tree.z",
+      "sha256": "e45cf875087fa06362acb9f38d46ef7df57cc885ddfcba9f55c31960fbe6f387"
+    }
+  },
+  "kind": "actual_read_only_Git_API_authoring_no_target_execution",
+  "limits": "I derive source records from original Git objects, not a physical hosted checkout. Git/API authoring is actual tooling under inherited configuration/environment, not pure byte-only authoring, SourceAdmission or native qualification. No artifact ZIP is opened here.",
+  "native_executed": false,
+  "original_source_count": 5465,
+  "product": "9d7ce352cabbc374fae0e3d7bfbe5f21908f66c3",
+  "records": [
+    {
+      "argv": [
+        "/usr/bin/git",
+        "show",
+        "9d7ce352cabbc374fae0e3d7bfbe5f21908f66c3:scripts/ci_current_emitter_cpu.py"
+      ],
+      "exit_code": 0,
+      "label": "frozen-controller",
+      "seconds": 0.004058812999574002,
+      "started": "2026-12-06T01:14:01.100098+00:00",
+      "stderr": "",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdin_bytes": 0,
+      "stdin_sha256": null,
+      "stdout_bytes": 10913,
+      "stdout_path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/provider-data-frozen-controller.py.txt",
+      "stdout_sha256": "16d9ce82fb716a60c736e33a7c239ee947d010289db6b3bf702a0fbd0240768a",
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "gh",
+        "api",
+        "repos/jordanhubbard/nanolang/actions/jobs/144958147517"
+      ],
+      "exit_code": 0,
+      "label": "original-job",
+      "seconds": 0.5008784379970166,
+      "started": "2026-12-06T01:14:01.104419+00:00",
+      "stderr": "",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdin_bytes": 0,
+      "stdin_sha256": null,
+      "stdout_bytes": 5323,
+      "stdout_path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/provider-data-original-job.json",
+      "stdout_sha256": "d14d11a759515738a865994017495a7e123920ffd1fa5c6589bc3bcf782cc2c1",
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "gh",
+        "api",
+        "repos/jordanhubbard/nanolang/actions/artifacts/15830416017"
+      ],
+      "exit_code": 0,
+      "label": "original-artifact",
+      "seconds": 0.3473377289992641,
+      "started": "2026-12-06T01:14:01.605607+00:00",
+      "stderr": "",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdin_bytes": 0,
+      "stdin_sha256": null,
+      "stdout_bytes": 790,
+      "stdout_path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/provider-data-original-artifact.json",
+      "stdout_sha256": "1509b89c5ea953ef499379b8f6f8861c03d3792d9b785147b28cb2824de0ccb6",
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "ls-tree",
+        "-r",
+        "9d7ce352cabbc374fae0e3d7bfbe5f21908f66c3"
+      ],
+      "exit_code": 0,
+      "label": "original-tree",
+      "seconds": 4.122093140002107,
+      "started": "2026-12-06T01:14:01.953168+00:00",
+      "stderr": "",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdin_bytes": 0,
+      "stdin_sha256": null,
+      "stdout_bytes": 118559218,
+      "stdout_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-cache/provider-data-inputs-20261206/original-tree.txt",
+      "stdout_sha256": "54a8be6cd022b6267c5bea208c1e3e844612119cadcef13a25015e3a26b58ab4",
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "ls-tree",
+        "-r",
+        "-z",
+        "9d7ce352cabbc374fae0e3d7bfbe5f21908f66c3"
+      ],
+      "exit_code": 0,
+      "label": "original-tree-z",
+      "seconds": 0.3496271549956873,
+      "started": "2026-12-06T01:14:06.075547+00:00",
+      "stderr": "",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdin_bytes": 0,
+      "stdin_sha256": null,
+      "stdout_bytes": 118559066,
+      "stdout_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-cache/provider-data-inputs-20261206/original-tree.z",
+      "stdout_sha256": "e45cf875087fa06362acb9f38d46ef7df57cc885ddfcba9f55c31960fbe6f387",
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "cat-file",
+        "--batch"
+      ],
+      "exit_code": 0,
+      "label": "original-source-blobs",
+      "seconds": 1.995420933002606,
+      "started": "2026-12-06T01:14:06.720360+00:00",
+      "stderr": "",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdin_bytes": 224065,
+      "stdin_sha256": "8abd00bf47bebcc984c152581944405a3110b44fb42792d77aeea0c4601136b7",
+      "stdout_bytes": 57493247,
+      "stdout_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-cache/provider-data-inputs-20261206/original-source-blobs.batch",
+      "stdout_sha256": "d6a25fa02efbf43d28a7c82eac4850dfba000c8f23b1fa6a47f5f08ce1211661",
+      "timeout_seconds": 180
+    }
+  ],
+  "target_definition_executed": false
+}

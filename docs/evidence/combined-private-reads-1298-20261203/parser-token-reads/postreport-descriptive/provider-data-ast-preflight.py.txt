@@ -1,0 +1,28 @@
+"""I parse copied source under this tooling Python; I import no target module."""
+import ast,hashlib,json,sys,sysconfig
+from pathlib import Path
+B=Path(__file__).resolve().parent;layout=json.loads((B/'provider-data-preflight.json').read_bytes());root=Path(layout['bundle_root']);manifest=json.loads(Path(layout['external_manifest']).read_bytes())
+def canonical(n):
+    if isinstance(n,ast.AST):return [type(n).__name__,[[k,canonical(v)] for k,v in ast.iter_fields(n) if v is not None]]
+    if isinstance(n,list):return [canonical(v) for v in n]
+    return n
+boot=ast.parse((root/'observer_bootstrap.py').read_bytes());assign={}
+for node in boot.body:
+    if isinstance(node,ast.Assign) and len(node.targets)==1 and isinstance(node.targets[0],ast.Name):
+        if node.targets[0].id=='EXEC_NODES':assign['exec']=ast.literal_eval(node.value)
+        if node.targets[0].id=='STDLIB_IMPORTS':assign['imports']=set(ast.literal_eval(node.value.args[0]))
+found=[]
+for name in manifest['python_files']:
+    tree=ast.parse((root/name).read_bytes())
+    for node in ast.walk(tree):
+        if isinstance(node,(ast.Import,ast.ImportFrom)):
+            if isinstance(node,ast.ImportFrom):assert node.level==0
+            modules=[a.name for a in node.names] if isinstance(node,ast.Import) else [node.module or '']
+            assert all(n.split('.')[0] in assign['imports'] for n in modules)
+        if isinstance(node,ast.Call) and isinstance(node.func,ast.Name) and node.func.id in ('exec','compile','eval','__import__'):
+            key=(name,node.lineno,node.func.id);digest=hashlib.sha256(json.dumps(canonical(node),ensure_ascii=True,separators=(',',':')).encode()).hexdigest();assert key in assign['exec'] and assign['exec'][key]==digest;found.append(dict(file=name,line=node.lineno,method=node.func.id,sha256=digest))
+assert len(found)==6 and len(manifest['python_files'])==31
+executable=Path(sys.executable).resolve(strict=True)
+with executable.open('rb') as stream:exe_sha=hashlib.file_digest(stream,'sha256').hexdigest()
+flags={key:getattr(sys.flags,key) for key in dir(sys.flags) if not key.startswith('_') and type(getattr(sys.flags,key)) in (int,bool,str,type(None))}
+print(json.dumps(dict(kind='independent_AST_only_preflight_no_target_code',executable=str(executable),executable_sha256=exe_sha,sys_version=sys.version,version=sys.version.split()[0],implementation=sys.implementation.name,cache_tag=sys.implementation.cache_tag,flags=flags,build={k:sysconfig.get_config_var(k) for k in ('Py_DEBUG','Py_GIL_DISABLED','CONFIG_ARGS','SOABI','CC','CFLAGS','Py_ENABLE_SHARED')},exec_nodes=sorted(found,key=lambda r:(r['file'],r['line'],r['method'])),code_roles=31,target_definition_executed=False),sort_keys=True))

@@ -1,0 +1,90 @@
+{
+  "argv": [
+    "/home/jkh/.mac/lib/python/cpython-3.14.7-linux-aarch64-gnu/bin/python3.14",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/provider-data-supervisor.py.txt"
+  ],
+  "cwd": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204",
+  "environment": "inherited unchanged",
+  "environment_key_names": [],
+  "exit_code": 0,
+  "input_custody": {
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-cache/provider-artifacts/15830416017-f2b8ca59e9a943d4.zip": {
+      "bytes": 73993603,
+      "links": 1,
+      "mode": "0o600",
+      "regular": true,
+      "uid": 1000
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-cache/provider-data-inputs-20261206/bundle-root/observer_bootstrap.py": {
+      "bytes": 25204,
+      "links": 1,
+      "mode": "0o600",
+      "regular": true,
+      "uid": 1000
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-cache/provider-data-inputs-20261206/original-sources.json": {
+      "bytes": 1128641,
+      "links": 1,
+      "mode": "0o600",
+      "regular": true,
+      "uid": 1000
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-cache/provider-data-inputs-20261206/original-tree.txt": {
+      "bytes": 118559218,
+      "links": 1,
+      "mode": "0o600",
+      "regular": true,
+      "uid": 1000
+    },
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/gitexec-frozen-guard.py.txt": {
+      "bytes": 28413,
+      "links": 1,
+      "mode": "0o644",
+      "regular": true,
+      "uid": 1000
+    },
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/provider-data-frozen-controller.py.txt": {
+      "bytes": 10913,
+      "links": 1,
+      "mode": "0o600",
+      "regular": true,
+      "uid": 1000
+    },
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/provider-data-original-artifact.json": {
+      "bytes": 790,
+      "links": 1,
+      "mode": "0o600",
+      "regular": true,
+      "uid": 1000
+    },
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/provider-data-original-job.json": {
+      "bytes": 5323,
+      "links": 1,
+      "mode": "0o600",
+      "regular": true,
+      "uid": 1000
+    }
+  },
+  "pgid": 3120405,
+  "pid": 3120405,
+  "seconds": 3.5223224830042454,
+  "source_verified_not_dynamically_traced": [
+    "tooling archive hash precedes children",
+    "child constructor policy precedes child archive open"
+  ],
+  "started_at": "2026-12-06T01:38:57.662243+00:00",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdin": "inherited from launch tooling exec command",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "supervisor_interpreter_sha256": "088ab609cb7433b189a75cc8c355b6b5b91352d3ed4ba3bac8402c3e3bea68d6",
+  "supervisor_interpreter_version": "3.14.7 (main, Sep  1 2026, 14:16:03) [Clang 22.1.3 ]",
+  "sys_platform": "linux",
+  "timed_out": false,
+  "uname": [
+    "Linux",
+    "sparky",
+    "7.0.0-1025-nvidia",
+    "#26~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Tue Nov  3 19:27:25 UTC 2",
+    "aarch64"
+  ]
+}

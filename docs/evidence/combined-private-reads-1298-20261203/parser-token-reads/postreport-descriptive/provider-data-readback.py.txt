@@ -1,0 +1,109 @@
+"""I read back actual data-only evidence without executing target definitions."""
+import hashlib,json,os,stat
+from pathlib import Path
+R=Path.cwd();B=R/'docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive'
+checks=[]
+def check(ok,label):
+    if not ok:raise AssertionError(label)
+    checks.append(label)
+def sha(raw):return hashlib.sha256(raw).hexdigest()
+def doc(name):return json.loads((B/name).read_bytes())
+def pinmap(mapping):
+    for name,want in mapping.items():check(sha((R/name).read_bytes())==want,'I retain input '+name)
+
+def main():
+    c=doc('provider-data-config.json');a=doc('provider-data-actual-invocation.json')
+    check(a['complete'] is True and a['inputs_unchanged'] is True,'I retain the complete unchanged actual batch.')
+    check(a['input_before_sha256']==a['input_after_sha256'],'I retain identical before/after input maps.')
+    pinmap(a['input_after_sha256'])
+    for kind in ['provider-data-layout-design','provider-data-complete']:
+        i=doc(kind+'-invocation.json');r=doc(kind+'-review.json')['structured_output']
+        check(i['exit_code']==0 and not i['timed_out'] and i['sources_unchanged'],'I retain actual '+kind+' custody.')
+        check(r['verdict']=='approve' and 'real provider-data qualification' in r['scope'] and
+              all(f['severity'].lower() not in ('medium','high','critical') for f in r['findings']),
+              'I retain scoped '+kind+' approval.')
+        check(sha((B/(kind+'-prompt.txt')).read_bytes())==i['prompt_sha256'],'I retain '+kind+' prompt.')
+        pinmap(i['source_after_sha256'])
+    rejected=doc('provider-data-design-review.json')['structured_output']
+    check(rejected['verdict']=='reject','I preserve the rejected original design.')
+    manifest=json.loads(Path(c['manifest']).read_bytes())
+    check(len(manifest['files'])==96 and len(manifest['python_files'])==31,'I retain the unchanged 96file31role epoch.')
+    check(sha(Path(c['manifest']).read_bytes())==c['manifest_sha256'],'I retain the external manifest bytes.')
+    for name,row in manifest['files'].items():
+        p=Path(c['root'])/name;st=p.lstat();raw=p.read_bytes()
+        check(stat.S_ISREG(st.st_mode) and stat.S_IMODE(st.st_mode)==0o600 and st.st_uid==os.geteuid() and st.st_nlink==1,
+              'I retain private layout custody '+name)
+        check(len(raw)==row['bytes'] and sha(raw)==row['sha256'] and raw==(B/name).read_bytes(),
+              'I retain exact source/proof copy '+name)
+    check(len(a['children'])==2,'I retain exactly two actual children.')
+    versions=['3.15.2','3.12.3'];results=[]
+    phases=['start','post-bootstrap','post-constructor','post-input-load','post-read','post-inspection','post-context-exit']
+    common_fields={'ast_fingerprint_python_version','provider_function_ast_sha256'}
+    for row,version in zip(a['children'],versions):
+        stem='provider-data-actual-'+version.replace('.','')
+        stdout=(B/(stem+'.stdout.json')).read_bytes();stderr=(B/(stem+'.stderr.txt')).read_bytes()
+        check(row['version']==version and row['exit_code']==0 and not row['timed_out'] and row['timeout_seconds']==180,
+              'I retain actual bounded child '+version)
+        check(sha(stdout)==row['stdout_sha256'] and sha(stderr)==row['stderr_sha256'] and stderr==b'',
+              'I retain exact clean child streams '+version)
+        check(row['layout_before']==row['layout_after'],'I retain exact child layout seals '+version)
+        r=json.loads(stdout);results.append(r)
+        check(r['complete'] is True and r['denied_attempts']==[],'I retain an actual admitted read '+version)
+        check(r['original_job_conclusion']=='failure','I preserve the original failed job '+version)
+        check([p['phase'] for p in r['phases']]==phases,'I retain seven phases '+version)
+        check(all(p['raw_unit']=='KiB' and p['highwater_bytes']==p['ru_maxrss']*1024 for p in r['phases']),
+              'I retain actual Linux cumulative highwater units '+version)
+        check(all(x['monotonic_seconds']<=y['monotonic_seconds'] and x['highwater_bytes']<=y['highwater_bytes']
+                  for x,y in zip(r['phases'],r['phases'][1:])),'I retain monotonic elapsed/highwater observations '+version)
+        check(r['raw_shape']['type_counts']['bytes']==14,'I retain fourteen byte leaves '+version)
+        roots=[n for n in r['raw_shape']['nodes'] if n['path']==[]]
+        check(len(roots)==1 and roots[0]['type']=='dict' and roots[0]['keys']==sorted(['images','hosts','bootstrap','source_tree','generated_index','custody']),
+              'I retain exact top-level keys '+version)
+        check(r['custody']['ast_fingerprint_python_version']==version and
+              r['custody']['provider_function_ast_sha256']==c['producers'][version],'I retain actual policy custody '+version)
+        for key in ['descriptive_raw_report_valid','original_gate_passed','adopted','release_accepted']:
+            check(r['custody'][key] is False,'I preserve false '+key+' '+version)
+        # I independently derive the allowed two-field deletion from the full catalog.
+        normalized=[]
+        for node in r['raw_shape']['nodes']:
+            if len(node['path'])==2 and node['path'][0]=='custody' and node['path'][1] in common_fields:continue
+            new=dict(node)
+            if new['path']==['custody']:new['keys']=[k for k in new['keys'] if k not in common_fields]
+            normalized.append(new)
+        counts=dict(r['raw_shape']['type_counts']);counts['str']-=2
+        check({'nodes':normalized,'type_counts':counts}==r['common_data'],'I independently reconstruct the two-field deletion '+version)
+        check(r['sys_version']==c['interpreters'][version]['sys_version'] and r['flags']==c['interpreters'][version]['flags'] and
+              r['build']==c['interpreters'][version]['build'],'I retain actual startup/build metadata '+version)
+    check(results[0]['common_data']==results[1]['common_data'] and a['cross_version_common_data_equal'],
+          'I retain exact cross-version common data equality.')
+    pre=doc('provider-data-preflight.json');bootstrap=[]
+    for r in results:
+        nodes={tuple(n['path']):n for n in r['raw_shape']['nodes']}
+        check(nodes[('source_tree',)]['sha256']==pre['source_tree_sha256'] if 'source_tree_sha256' in pre else
+              nodes[('source_tree',)]['sha256']==sha(Path(c['tree']).read_bytes()),'I retain independent tree digest.')
+        # The actual returned bootstrap canonical JSON digest is independently reconstructed from typed scalar/container rows.
+        values={}
+        for n in reversed(r['raw_shape']['nodes']):
+            p=tuple(n['path'])
+            if not p or p[0]!='bootstrap':continue
+            t=n['type']
+            if t=='dict':v={k:values[p+(k,)] for k in n['keys']}
+            elif t=='list':v=[values[p+(i,)] for i in range(n['length'])]
+            elif t=='float':v=float.fromhex(n['hex'])
+            else:v=n['value']
+            values[p]=v
+        q=values[('bootstrap',)];bootstrap.append(q)
+        check(sha(json.dumps(q,sort_keys=True,separators=(',',':'),ensure_ascii=True,allow_nan=False).encode())==r['bootstrap_json_sha256'],
+              'I reconstruct the returned bootstrap JSON digest.')
+        sources=json.loads(Path(c['sources']).read_bytes());check(len(sources)==5465,'I retain the independent catalog size.')
+        check(len(q['sources'])==1395 and all(name=='modules/index.json' or q['sources'][name]==sources[name]['sha256'] for name in q['sources']),
+              'I compare all non-generated bootstrap hashes against Git-object-derived records.')
+        check(q['stage_timeout_seconds']==1800 and q['shadow_timeout_seconds']==30 and q['raw_stage1_stage2_equal'] is True and
+              len(q['steps'])==17 and all(s['exit_code']==0 for s in q['steps']),'I retain original bootstrap gate values.')
+    output={'complete':True,'checks':len(checks),'check_labels':checks,'scope':'actual data-only provider reads; no native execution/admission or release acceptance',
+            'versions':versions,'raw_type_counts':[r['raw_shape']['type_counts'] for r in results],
+            'observations':[{'version':r['version'],'phases':r['phases'],'audit_event_counts':r['audit_event_counts']} for r in results],
+            'original_job_conclusion':'failure','original_gate_passed':False,'release_accepted':False}
+    (B/'provider-data-readback.json').write_text(json.dumps(output,indent=2,sort_keys=True)+'\n')
+    print(json.dumps({'complete':True,'checks':len(checks)}))
+if __name__=='__main__':main()

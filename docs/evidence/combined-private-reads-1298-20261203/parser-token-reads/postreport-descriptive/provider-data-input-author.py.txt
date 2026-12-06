@@ -1,0 +1,52 @@
+"""I retain read-only Git/API inputs; I execute no provider or native definition."""
+import datetime,hashlib,json,os,stat,subprocess,tempfile,time
+from pathlib import Path
+R=Path.cwd();B=R/'docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive';V=Path.home()/'.local/share/fleet-migration/puck-volume'
+PRODUCT='9d7ce352cabbc374fae0e3d7bfbe5f21908f66c3';CACHE=V/'nanolang-qualification-cache'/'provider-data-inputs-20261206'
+if not os.path.ismount(V):raise RuntimeError('I require my mounted fleet volume.')
+CACHE.mkdir(parents=True,mode=0o700,exist_ok=False)
+records=[]
+def sha(raw):return hashlib.sha256(raw).hexdigest()
+def command(label,argv,path,*,stdin=None,timeout=60):
+    start=datetime.datetime.now(datetime.timezone.utc).isoformat();begin=time.monotonic()
+    with path.open('xb') as out:r=subprocess.run(argv,input=stdin,stdout=out,stderr=subprocess.PIPE,timeout=timeout)
+    os.chmod(path,0o600)
+    with path.open('rb') as source:digest=hashlib.file_digest(source,'sha256').hexdigest()
+    record=dict(label=label,argv=argv,started=start,seconds=time.monotonic()-begin,exit_code=r.returncode,timeout_seconds=timeout,stdout_path=str(path),stdout_bytes=path.stat().st_size,stdout_sha256=digest,stderr=r.stderr.decode('utf-8',errors='replace'),stderr_bytes=len(r.stderr),stderr_sha256=sha(r.stderr),stdin_bytes=0 if stdin is None else len(stdin),stdin_sha256=None if stdin is None else sha(stdin));records.append(record)
+    (B/'provider-data-input-author-invocation.json').write_text(json.dumps(dict(kind='actual_read_only_Git_API_authoring_no_target_execution',complete=False,cache=str(CACHE),records=records,configuration_policy_enforced=False,configuration_execution_absence_established=False,target_definition_executed=False,native_executed=False),sort_keys=True,indent=2)+'\n')
+    if r.returncode!=0:raise RuntimeError('I refuse failed source/API input authoring: '+label)
+    return path
+controller=command('frozen-controller',['/usr/bin/git','show',PRODUCT+':scripts/ci_current_emitter_cpu.py'],B/'provider-data-frozen-controller.py.txt')
+if sha(controller.read_bytes())!='16d9ce82fb716a60c736e33a7c239ee947d010289db6b3bf702a0fbd0240768a':raise RuntimeError('I refuse different frozen controller bytes.')
+command('original-job',['gh','api','repos/jordanhubbard/nanolang/actions/jobs/144958147517'],B/'provider-data-original-job.json')
+command('original-artifact',['gh','api','repos/jordanhubbard/nanolang/actions/artifacts/15830416017'],B/'provider-data-original-artifact.json')
+tree=command('original-tree',['/usr/bin/git','ls-tree','-r',PRODUCT],CACHE/'original-tree.txt')
+zero=command('original-tree-z',['/usr/bin/git','ls-tree','-r','-z',PRODUCT],CACHE/'original-tree.z')
+objects={}
+with zero.open('rb') as source:raw=source.read()
+for entry in raw.split(b'\0'):
+    if not entry:continue
+    metadata,name=entry.split(b'\t',1);mode,kind,oid=metadata.split()
+    if kind!=b'blob' or name.startswith(b'docs/evidence/'):continue
+    key=name.decode('utf-8');object_id=oid.decode('ascii')
+    if key in objects or len(object_id)!=40 or any(c not in '0123456789abcdef' for c in object_id):raise RuntimeError('I refuse ambiguous original source records.')
+    objects[key]=object_id
+if len(objects)!=5465:raise RuntimeError('I refuse a different original source count.')
+del raw
+requests=b''.join((oid+'\n').encode('ascii') for oid in objects.values());packed=command('original-source-blobs',['/usr/bin/git','cat-file','--batch'],CACHE/'original-source-blobs.batch',stdin=requests,timeout=180)
+sources={}
+with packed.open('rb') as stream:
+    for name,expected in objects.items():
+        header=stream.readline(256);oid,kind,size=header.rstrip(b'\n').split();size=int(size)
+        if oid.decode()!=expected or kind!=b'blob' or not 0<=size<=128*1024**2:raise RuntimeError('I refuse different Git source headers.')
+        body=stream.read(size)
+        if len(body)!=size or stream.read(1)!=b'\n' or hashlib.sha1(b'blob '+str(size).encode()+b'\0'+body).hexdigest()!=expected:raise RuntimeError('I refuse different Git source blob bytes.')
+        sources[name]=dict(git_blob=expected,sha256=sha(body),size=size)
+    if stream.read(1):raise RuntimeError('I refuse extra Git source blob output.')
+catalog=CACHE/'original-sources.json';catalog.write_text(json.dumps(sources,sort_keys=True,indent=2)+'\n');os.chmod(catalog,0o600)
+inputs={}
+for label,path in [('tree',tree),('tree_z',zero),('source_blobs',packed),('sources',catalog),('controller',controller),('guard',B/'gitexec-frozen-guard.py.txt'),('artifact_api',B/'provider-data-original-artifact.json'),('job_api',B/'provider-data-original-job.json')]:
+    with path.open('rb') as stream:digest=hashlib.file_digest(stream,'sha256').hexdigest()
+    inputs[label]=dict(path=str(path),bytes=path.stat().st_size,sha256=digest)
+receipt=dict(kind='actual_read_only_Git_API_authoring_no_target_execution',complete=True,cache=str(CACHE),product=PRODUCT,records=records,inputs=inputs,original_source_count=len(sources),configuration_policy_enforced=False,configuration_execution_absence_established=False,target_definition_executed=False,native_executed=False,limits='I derive source records from original Git objects, not a physical hosted checkout. Git/API authoring is actual tooling under inherited configuration/environment, not pure byte-only authoring, SourceAdmission or native qualification. No artifact ZIP is opened here.')
+(B/'provider-data-input-author-invocation.json').write_text(json.dumps(receipt,sort_keys=True,indent=2)+'\n');print(json.dumps(dict(complete=True,source_count=len(sources),inputs=inputs,target_definition_executed=False),sort_keys=True))
