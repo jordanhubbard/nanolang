@@ -2,7 +2,7 @@
 import datetime,json
 from pathlib import PurePosixPath
 
-STAGES=('baseline-clock','baseline-entry','baseline-selector','source-model','adopted-api-startup')
+STAGES=('source-model','baseline-clock','baseline-entry','baseline-selector','adopted-api-startup')
 MODES=('py315-normal','py315-optimized','py312-normal','py312-optimized')
 ADMISSION_KEYS=frozenset(('kind','path','volume','sampled_at','monotonic_ns','required_f_favail_strictly_greater_than','admitted','allocation_completed','existing_parent','volume_device','target_device','volume_f_favail','target_f_favail','volume_f_bavail','target_f_bavail','volume_f_frsize','target_f_frsize','allocation_finished_ns'))
 
@@ -16,8 +16,8 @@ def audit(collection,reservation,admission_files,cfg,label,evidence_directory,ch
  volume=path(cfg['workspace_volume'],check);artifact_base=path(cfg['artifact_root'],check);temporary_base=path(cfg['temporary_root'],check);directory=path(evidence_directory,check)
  check(artifact_base!=temporary_base and artifact_base.is_relative_to(volume) and temporary_base.is_relative_to(volume) and not artifact_base.is_relative_to(temporary_base) and not temporary_base.is_relative_to(artifact_base),'I require separate exact reviewed volume roots.');root=artifact_base/label;temporary=temporary_base/label
  check(collection['kind']=='fourpub1352_fixed_collection' and collection['complete'] is True and type(collection['retries']) is int and collection['retries']==0 and collection['artifact_root']==str(root) and collection['temporary_root']==str(temporary),'I require the actual complete unretried volume-backed cohort.')
- check(cfg['stages']==collection['stages']==list(STAGES) and [m['name'] for m in cfg['modes']]==list(MODES) and collection['worker_count']==20 and collection['startup_child_count']==16 and collection['worker_seconds']==180,'I preserve the original fixed stage/mode/worker/startup/deadline contract.')
- expected=[('exclusive-permanent-reservation',directory/'collection-reservation-1353.json'),('artifact-cohort-root',root),('temporary-cohort-root',temporary)]
+ check(cfg['stages']==collection['stages']==list(STAGES) and [m['name'] for m in cfg['modes']]==list(MODES) and collection['worker_count']==20 and collection['startup_child_count']==16 and collection['worker_seconds']==180,'I preserve my reviewed stage order and original mode/worker/startup/deadline contract.')
+ expected=[('exclusive-permanent-reservation',directory/'collection-reservation-1354.json'),('artifact-cohort-root',root),('temporary-cohort-root',temporary)]
  worker_order=[]
  for stage in STAGES:
   for mode in MODES:

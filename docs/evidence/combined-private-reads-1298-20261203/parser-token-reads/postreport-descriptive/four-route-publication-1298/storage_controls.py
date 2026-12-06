@@ -37,7 +37,7 @@ def run(run,private,control_module):
  with patch.object(module.os,'statvfs',new=fs()),patch.object(Path,'stat',new=foreign_device):
   error=caught(lambda:module.admission(cfg,target,'synthetic-no-allocation'));need(type(error) is RuntimeError and error.args==('I refuse an allocation ancestor on another filesystem.',),'I refuse my exact foreign device.');need(changed(cfg,target,'synthetic-no-allocation')['admitted'],'I sensitize my actual filesystem relation.')
  rows.append(dict(name='foreign allocation filesystem',passed=True,original_refuses=True,guard_disabled_admits=True,allocation_performed=False,**edit))
- local=run.output/'private-unallocated-reservation.json'
+ local=volume.parent/'fourpub1354-private-unallocated-reservation.json';need(not local.is_relative_to(volume) and not local.exists(),'I require my nonexistent outside-volume fixture without allocating it.')
  with patch.object(module.os,'statvfs',new=fs(1001,1000)):
   error=caught(lambda:module.admission(cfg,local,'synthetic-local-reservation',volume_only=False));need(type(error) is RuntimeError and error.args==('I require more than1000available inodes immediately before allocation.',),'I also require local evidence inode headroom.');need(error.storage_admission['target_f_favail']==1000,'I retain the actual rejected local filesystem count.')
  rows.append(dict(name='local permanent reservation inode floor',passed=True,allocation_performed=False))
