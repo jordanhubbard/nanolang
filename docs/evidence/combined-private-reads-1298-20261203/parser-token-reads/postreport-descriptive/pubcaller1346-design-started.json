@@ -1,0 +1,21 @@
+{
+  "kind": "pubcaller1346-design",
+  "started_at": "2026-12-06T09:41:02.550162+00:00",
+  "source_before_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-caller-1346/plan.md": "e85dfc00bec8146375bc47c56ce6ba43e32c2600fef0358346326649988ad1dd",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-caller-1346/caller-prefix-inventory.json": "9afd4fc546177fab6e6cb5f4067d1602933266c229fe97558317381b7894b310",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-caller-1346/schedule.json": "7c94c2f614c48aec2b52a783b62a8a62c22375778f8881875703051f1557000b",
+    "docs/ROADMAP.md": "fae234f44c06fcc427dd649dd7698dc35f6cebe6002a3a2ad6ffd72abe4639f2",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/launcher-selection-closure-1347-1348/receipt.json": "dce869276900f8377b8d978d04fa193f3fdd15b148ffa42e6bd4366ffc17ea02",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/native_controller.py": "67e0bc50110679980bb6e8cf67b11d49137083c473aa54106f53136c5fec53f6",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/native_controller.py": "48d8f86b8a768fb7334ac1bbc2ec6700e675dcb9d8dc35a1828e21a0fc67ac82",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/publication.py": "fb3927ed90f398ed53febdd57f7bfe9c9b7bcb945863155b4c41278a2c3c2eb4",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/readers/reader_publication.py": "59f1ae1d9ee420639237b073c3135f55657365dd6847041c243ec119674b40b1",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-runtime-1346/runtime_cases.py.txt": "711c9ae2cb11727799d953c893905684760c55ceae3c9150382b22200b234f03",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/source_models.py.txt": "e9ebad1a2ed4376fec808ff6206fe154567cdd3b62743192d371db8390f11e98"
+  },
+  "prompt_sha256": "57aea8b7529b8db6e7c38f7c8a4404b83abe1712f37c4d91d20b9d20950d1ac5",
+  "complete": false,
+  "pid": 3391290,
+  "pgid": 3391290
+}

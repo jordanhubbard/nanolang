@@ -1,0 +1,678 @@
+[
+  {
+    "data_bindings": [
+      {
+        "lineno": 1345,
+        "scope": [
+          "forced_fixture_control"
+        ],
+        "value": "{}"
+      }
+    ],
+    "data_method_calls": [
+      {
+        "keywords": [
+          "ready",
+          "policy",
+          "pre_context",
+          "mid_context",
+          "post_context",
+          "lifecycle",
+          "forced_sampler",
+          "report_mode",
+          "disk_guard",
+          "observation_refused_before_cleanup"
+        ],
+        "lineno": 1403,
+        "method": "update",
+        "positional": 0,
+        "scope": [
+          "forced_fixture_control"
+        ]
+      }
+    ],
+    "data_reference_sites": [
+      {
+        "allowed": true,
+        "lineno": 1403,
+        "parent": "Attribute",
+        "scope": [
+          "forced_fixture_control"
+        ]
+      },
+      {
+        "allowed": true,
+        "lineno": 1420,
+        "parent": "Subscript",
+        "scope": [
+          "forced_fixture_control"
+        ]
+      },
+      {
+        "allowed": true,
+        "lineno": 1422,
+        "parent": "Subscript",
+        "scope": [
+          "forced_fixture_control"
+        ]
+      },
+      {
+        "allowed": true,
+        "lineno": 1422,
+        "parent": "Subscript",
+        "scope": [
+          "forced_fixture_control"
+        ]
+      },
+      {
+        "allowed": true,
+        "lineno": 1423,
+        "parent": "Subscript",
+        "scope": [
+          "forced_fixture_control"
+        ]
+      },
+      {
+        "allowed": true,
+        "lineno": 1425,
+        "parent": "Subscript",
+        "scope": [
+          "forced_fixture_control"
+        ]
+      },
+      {
+        "allowed": true,
+        "lineno": 1426,
+        "parent": "Subscript",
+        "scope": [
+          "forced_fixture_control"
+        ]
+      },
+      {
+        "allowed": true,
+        "lineno": 1436,
+        "parent": "Subscript",
+        "scope": [
+          "forced_fixture_control"
+        ]
+      },
+      {
+        "allowed": true,
+        "lineno": 1439,
+        "parent": "keyword",
+        "scope": [
+          "forced_fixture_control"
+        ]
+      }
+    ],
+    "data_stores": [
+      {
+        "context": "Store",
+        "key": "sampler_custody",
+        "lineno": 1422,
+        "scope": [
+          "forced_fixture_control"
+        ],
+        "tuple_target": false
+      },
+      {
+        "context": "Store",
+        "key": "fixture_custody",
+        "lineno": 1425,
+        "scope": [
+          "forced_fixture_control"
+        ],
+        "tuple_target": false
+      },
+      {
+        "context": "Store",
+        "key": "independent_parent_exit",
+        "lineno": 1426,
+        "scope": [
+          "forced_fixture_control"
+        ],
+        "tuple_target": false
+      },
+      {
+        "context": "Store",
+        "key": "report_custody",
+        "lineno": 1436,
+        "scope": [
+          "forced_fixture_control"
+        ],
+        "tuple_target": false
+      }
+    ],
+    "epoch": "historical",
+    "file": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/native_controller.py",
+    "file_sha256": "67e0bc50110679980bb6e8cf67b11d49137083c473aa54106f53136c5fec53f6",
+    "function": "forced_fixture_control",
+    "function_source_sha256": "bded740a3f396de36e6de641537cd318e0dd6cf6181a29838c08af81556e0f6c",
+    "nested_return_count": 0,
+    "outer_return_count": 1,
+    "producer_code_executed": false,
+    "publication_calls": [
+      {
+        "lineno": 1417,
+        "method": "readback",
+        "scope": [
+          "forced_fixture_control"
+        ]
+      }
+    ],
+    "returns": [
+      {
+        "bare": false,
+        "lineno": 1439,
+        "returns_data": true,
+        "scope": [
+          "forced_fixture_control"
+        ]
+      }
+    ],
+    "route": "forced"
+  },
+  {
+    "data_bindings": [
+      {
+        "lineno": 1457,
+        "scope": [
+          "held_writer_control"
+        ],
+        "value": "{}"
+      }
+    ],
+    "data_method_calls": [
+      {
+        "keywords": [
+          "guard",
+          "lifecycle",
+          "protocol",
+          "pre_context",
+          "detached_context",
+          "writer_group",
+          "disk_guard",
+          "coverage_count",
+          "coverage_start_index"
+        ],
+        "lineno": 1568,
+        "method": "update",
+        "positional": 0,
+        "scope": [
+          "held_writer_control"
+        ]
+      }
+    ],
+    "data_reference_sites": [
+      {
+        "allowed": true,
+        "lineno": 1568,
+        "parent": "Attribute",
+        "scope": [
+          "held_writer_control"
+        ]
+      },
+      {
+        "allowed": true,
+        "lineno": 1577,
+        "parent": "Subscript",
+        "scope": [
+          "held_writer_control"
+        ]
+      },
+      {
+        "allowed": true,
+        "lineno": 1577,
+        "parent": "Subscript",
+        "scope": [
+          "held_writer_control"
+        ]
+      },
+      {
+        "allowed": true,
+        "lineno": 1580,
+        "parent": "Subscript",
+        "scope": [
+          "held_writer_control"
+        ]
+      },
+      {
+        "allowed": true,
+        "lineno": 1593,
+        "parent": "keyword",
+        "scope": [
+          "held_writer_control"
+        ]
+      }
+    ],
+    "data_stores": [
+      {
+        "context": "Store",
+        "key": "final_custody",
+        "lineno": 1577,
+        "scope": [
+          "held_writer_control"
+        ],
+        "tuple_target": false
+      }
+    ],
+    "epoch": "historical",
+    "file": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/native_controller.py",
+    "file_sha256": "67e0bc50110679980bb6e8cf67b11d49137083c473aa54106f53136c5fec53f6",
+    "function": "held_writer_control",
+    "function_source_sha256": "9b1a09c6d2a4f15158a6db8890be819f6a01fcab44e493ad9f8db083deb632d2",
+    "nested_return_count": 2,
+    "outer_return_count": 1,
+    "producer_code_executed": false,
+    "publication_calls": [
+      {
+        "lineno": 1576,
+        "method": "readback",
+        "scope": [
+          "held_writer_control"
+        ]
+      }
+    ],
+    "returns": [
+      {
+        "bare": true,
+        "lineno": 1472,
+        "returns_data": false,
+        "scope": [
+          "held_writer_control",
+          "wait"
+        ]
+      },
+      {
+        "bare": true,
+        "lineno": 1484,
+        "returns_data": false,
+        "scope": [
+          "held_writer_control",
+          "command"
+        ]
+      },
+      {
+        "bare": false,
+        "lineno": 1593,
+        "returns_data": true,
+        "scope": [
+          "held_writer_control"
+        ]
+      }
+    ],
+    "route": "held-writer"
+  },
+  {
+    "data_bindings": [
+      {
+        "lineno": 1345,
+        "scope": [
+          "forced_fixture_control"
+        ],
+        "value": "{}"
+      }
+    ],
+    "data_method_calls": [
+      {
+        "keywords": [
+          "ready",
+          "policy",
+          "pre_context",
+          "mid_context",
+          "post_context",
+          "lifecycle",
+          "forced_sampler",
+          "report_mode",
+          "disk_guard",
+          "observation_refused_before_cleanup"
+        ],
+        "lineno": 1403,
+        "method": "update",
+        "positional": 0,
+        "scope": [
+          "forced_fixture_control"
+        ]
+      }
+    ],
+    "data_reference_sites": [
+      {
+        "allowed": true,
+        "lineno": 1403,
+        "parent": "Attribute",
+        "scope": [
+          "forced_fixture_control"
+        ]
+      },
+      {
+        "allowed": true,
+        "lineno": 1417,
+        "parent": "Subscript",
+        "scope": [
+          "forced_fixture_control"
+        ]
+      },
+      {
+        "allowed": true,
+        "lineno": 1417,
+        "parent": "Subscript",
+        "scope": [
+          "forced_fixture_control"
+        ]
+      },
+      {
+        "allowed": true,
+        "lineno": 1420,
+        "parent": "Subscript",
+        "scope": [
+          "forced_fixture_control"
+        ]
+      },
+      {
+        "allowed": true,
+        "lineno": 1422,
+        "parent": "Subscript",
+        "scope": [
+          "forced_fixture_control"
+        ]
+      },
+      {
+        "allowed": true,
+        "lineno": 1422,
+        "parent": "Subscript",
+        "scope": [
+          "forced_fixture_control"
+        ]
+      },
+      {
+        "allowed": true,
+        "lineno": 1423,
+        "parent": "Subscript",
+        "scope": [
+          "forced_fixture_control"
+        ]
+      },
+      {
+        "allowed": true,
+        "lineno": 1425,
+        "parent": "Subscript",
+        "scope": [
+          "forced_fixture_control"
+        ]
+      },
+      {
+        "allowed": true,
+        "lineno": 1426,
+        "parent": "Subscript",
+        "scope": [
+          "forced_fixture_control"
+        ]
+      },
+      {
+        "allowed": true,
+        "lineno": 1436,
+        "parent": "Subscript",
+        "scope": [
+          "forced_fixture_control"
+        ]
+      },
+      {
+        "allowed": true,
+        "lineno": 1439,
+        "parent": "keyword",
+        "scope": [
+          "forced_fixture_control"
+        ]
+      }
+    ],
+    "data_stores": [
+      {
+        "context": "Store",
+        "key": "owner_manifest_storage",
+        "lineno": 1417,
+        "scope": [
+          "forced_fixture_control"
+        ],
+        "tuple_target": true
+      },
+      {
+        "context": "Store",
+        "key": "owner_manifest_readback",
+        "lineno": 1417,
+        "scope": [
+          "forced_fixture_control"
+        ],
+        "tuple_target": true
+      },
+      {
+        "context": "Store",
+        "key": "sampler_custody",
+        "lineno": 1422,
+        "scope": [
+          "forced_fixture_control"
+        ],
+        "tuple_target": false
+      },
+      {
+        "context": "Store",
+        "key": "fixture_custody",
+        "lineno": 1425,
+        "scope": [
+          "forced_fixture_control"
+        ],
+        "tuple_target": false
+      },
+      {
+        "context": "Store",
+        "key": "independent_parent_exit",
+        "lineno": 1426,
+        "scope": [
+          "forced_fixture_control"
+        ],
+        "tuple_target": false
+      },
+      {
+        "context": "Store",
+        "key": "report_custody",
+        "lineno": 1436,
+        "scope": [
+          "forced_fixture_control"
+        ],
+        "tuple_target": false
+      }
+    ],
+    "epoch": "selected",
+    "file": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/native_controller.py",
+    "file_sha256": "48d8f86b8a768fb7334ac1bbc2ec6700e675dcb9d8dc35a1828e21a0fc67ac82",
+    "function": "forced_fixture_control",
+    "function_source_sha256": "2001a8b4e809192ca20e2c59a6c96b00009ac7cbe6481864d9cdd3c146719bdc",
+    "nested_return_count": 0,
+    "outer_return_count": 1,
+    "producer_code_executed": false,
+    "publication_calls": [
+      {
+        "lineno": 1417,
+        "method": "retained_readback",
+        "scope": [
+          "forced_fixture_control"
+        ]
+      }
+    ],
+    "returns": [
+      {
+        "bare": false,
+        "lineno": 1439,
+        "returns_data": true,
+        "scope": [
+          "forced_fixture_control"
+        ]
+      }
+    ],
+    "route": "forced"
+  },
+  {
+    "data_bindings": [
+      {
+        "lineno": 1457,
+        "scope": [
+          "held_writer_control"
+        ],
+        "value": "{}"
+      }
+    ],
+    "data_method_calls": [
+      {
+        "keywords": [
+          "guard",
+          "lifecycle",
+          "protocol",
+          "pre_context",
+          "detached_context",
+          "writer_group",
+          "disk_guard",
+          "coverage_count",
+          "coverage_start_index"
+        ],
+        "lineno": 1568,
+        "method": "update",
+        "positional": 0,
+        "scope": [
+          "held_writer_control"
+        ]
+      }
+    ],
+    "data_reference_sites": [
+      {
+        "allowed": true,
+        "lineno": 1568,
+        "parent": "Attribute",
+        "scope": [
+          "held_writer_control"
+        ]
+      },
+      {
+        "allowed": true,
+        "lineno": 1576,
+        "parent": "Subscript",
+        "scope": [
+          "held_writer_control"
+        ]
+      },
+      {
+        "allowed": true,
+        "lineno": 1576,
+        "parent": "Subscript",
+        "scope": [
+          "held_writer_control"
+        ]
+      },
+      {
+        "allowed": true,
+        "lineno": 1577,
+        "parent": "Subscript",
+        "scope": [
+          "held_writer_control"
+        ]
+      },
+      {
+        "allowed": true,
+        "lineno": 1577,
+        "parent": "Subscript",
+        "scope": [
+          "held_writer_control"
+        ]
+      },
+      {
+        "allowed": true,
+        "lineno": 1580,
+        "parent": "Subscript",
+        "scope": [
+          "held_writer_control"
+        ]
+      },
+      {
+        "allowed": true,
+        "lineno": 1593,
+        "parent": "keyword",
+        "scope": [
+          "held_writer_control"
+        ]
+      }
+    ],
+    "data_stores": [
+      {
+        "context": "Store",
+        "key": "owner_manifest_storage",
+        "lineno": 1576,
+        "scope": [
+          "held_writer_control"
+        ],
+        "tuple_target": true
+      },
+      {
+        "context": "Store",
+        "key": "owner_manifest_readback",
+        "lineno": 1576,
+        "scope": [
+          "held_writer_control"
+        ],
+        "tuple_target": true
+      },
+      {
+        "context": "Store",
+        "key": "final_custody",
+        "lineno": 1577,
+        "scope": [
+          "held_writer_control"
+        ],
+        "tuple_target": false
+      }
+    ],
+    "epoch": "selected",
+    "file": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/native_controller.py",
+    "file_sha256": "48d8f86b8a768fb7334ac1bbc2ec6700e675dcb9d8dc35a1828e21a0fc67ac82",
+    "function": "held_writer_control",
+    "function_source_sha256": "70b2d5dc984999a4ea440fa99cc5377a8d6cd251b7bbc699dd8c30fefa18f715",
+    "nested_return_count": 2,
+    "outer_return_count": 1,
+    "producer_code_executed": false,
+    "publication_calls": [
+      {
+        "lineno": 1576,
+        "method": "retained_readback",
+        "scope": [
+          "held_writer_control"
+        ]
+      }
+    ],
+    "returns": [
+      {
+        "bare": true,
+        "lineno": 1472,
+        "returns_data": false,
+        "scope": [
+          "held_writer_control",
+          "wait"
+        ]
+      },
+      {
+        "bare": true,
+        "lineno": 1484,
+        "returns_data": false,
+        "scope": [
+          "held_writer_control",
+          "command"
+        ]
+      },
+      {
+        "bare": false,
+        "lineno": 1593,
+        "returns_data": true,
+        "scope": [
+          "held_writer_control"
+        ]
+      }
+    ],
+    "route": "held-writer"
+  }
+]

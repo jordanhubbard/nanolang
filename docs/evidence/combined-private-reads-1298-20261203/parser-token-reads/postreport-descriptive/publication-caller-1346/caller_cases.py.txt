@@ -1,0 +1,192 @@
+"""I qualify guarded source prefixes over real fixture publications, not whole controls."""
+from pathlib import Path
+from unittest.mock import patch
+import ast,copy,json,os,types
+KEYS=('owner_manifest_storage','owner_manifest_readback')
+GUARD='primary is None and pump._owner_closed and pump._pending_signal is None'
+NAMES={'forced':'forced_fixture_control','held-writer':'held_writer_control'}
+
+def prepare(h):
+    prefixes={};inventory=json.loads(h.sources['caller-prefix-inventory.json'])
+    for epoch in ('historical','selected'):
+        raw=h.sources[epoch+'_controller'];tree=ast.parse(raw)
+        for route,name in NAMES.items():
+            function=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name==name)
+            guards=[n for n in ast.walk(function) if isinstance(n,ast.If) and ast.unparse(n.test)==GUARD]
+            h.need('one exact guarded prefix '+epoch+route,len(guards)==1 and not guards[0].orelse)
+            node=copy.deepcopy(guards[0]);node.body=node.body[:2];prefixes[epoch,route]=node
+            h.need('guard has original two statements '+epoch+route,len(node.body)==2 and isinstance(node.body[0],ast.Expr))
+            rows=[r for r in inventory if r['epoch']==epoch and r['route']==route]
+            h.need('prefix source inventory pin '+epoch+route,len(rows)==1 and rows[0]['file_sha256']==h.sha(raw) and rows[0]['guard']==ast.unparse(node.test) and rows[0]['guard_lineno']==node.lineno)
+            for statement,record in zip(node.body,rows[0]['statements']):
+                text=ast.get_source_segment(raw.decode(),statement);h.need('exact inventoried statement '+epoch+route+str(statement.lineno),record==dict(lineno=statement.lineno,end_lineno=statement.end_lineno,text=text,sha256=h.sha(text.encode())))
+    old="publication.readback(manifest,output/'manifest.json',pump.final_manifest_storage)"
+    new="data['owner_manifest_storage'],data['owner_manifest_readback']=publication.retained_readback(manifest,output/'manifest.json',pump.final_manifest_storage)"
+    selected=h.sources['selected_controller'].decode();historical=h.sources['historical_controller'].decode()
+    h.need('exact two whole-file inverse replacements',selected.count(new)==2 and selected.replace(new,old)==historical)
+    # I independently census all lexical scopes, writes, aliases and outer returns.
+    expected=json.loads(h.sources['whole-function-census.json'])
+    actual=[]
+    for epoch in ('historical','selected'):
+        raw=h.sources[epoch+'_controller'];text=raw.decode();tree=ast.parse(raw)
+        for route,name in NAMES.items():
+            f=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name==name);parents={c:n for n in ast.walk(f) for c in ast.iter_child_nodes(n)}
+            class Walk(ast.NodeVisitor):
+                def __init__(self):self.scope=[];self.calls=[];self.writes=[];self.methods=[];self.bindings=[];self.returns=[];self.refs=[]
+                def visit_FunctionDef(self,n):
+                    h.need('no function binding named data '+epoch+route,n.name!='data');self.scope.append(n.name);self.generic_visit(n);self.scope.pop()
+                visit_AsyncFunctionDef=visit_FunctionDef
+                def visit_ClassDef(self,n):
+                    h.need('no class binding named data '+epoch+route,n.name!='data');self.scope.append('class:'+n.name);self.generic_visit(n);self.scope.pop()
+                def visit_ExceptHandler(self,n):
+                    h.need('no exception binding named data '+epoch+route,n.name!='data');self.generic_visit(n)
+                def visit_alias(self,n):
+                    h.need('no import binding named data '+epoch+route,(n.asname or n.name.split('.')[0])!='data');self.generic_visit(n)
+                def row(self,n,**kw):return dict(scope=list(self.scope),lineno=n.lineno,**kw)
+                def visit_Call(self,n):
+                    a=n.func
+                    if isinstance(a,ast.Attribute) and isinstance(a.value,ast.Name):
+                        if a.value.id=='publication':self.calls.append(self.row(n,method=a.attr))
+                        if a.value.id=='data':self.methods.append(self.row(n,method=a.attr,keywords=[k.arg for k in n.keywords],positional=len(n.args)))
+                    self.generic_visit(n)
+                def visit_Subscript(self,n):
+                    root=n
+                    while isinstance(root,ast.Subscript):root=root.value
+                    if isinstance(root,ast.Name) and root.id=='data' and isinstance(n.ctx,(ast.Store,ast.Del)):
+                        h.need('no nested data mutation '+epoch+route,isinstance(n.value,ast.Name))
+                    if isinstance(n.value,ast.Name) and n.value.id=='data' and isinstance(n.ctx,(ast.Store,ast.Del)):
+                        self.writes.append(self.row(n,key=ast.literal_eval(n.slice),context=type(n.ctx).__name__,tuple_target=isinstance(parents[n],ast.Tuple)))
+                    self.generic_visit(n)
+                def visit_Name(self,n):
+                    if n.id=='data':
+                        p=parents[n]
+                        if isinstance(n.ctx,ast.Load):
+                            ok=(isinstance(p,ast.Subscript) and p.value is n) or (isinstance(p,ast.Attribute) and p.value is n)
+                            if isinstance(p,ast.keyword) and p.arg=='data':
+                                c=parents[p];ok=isinstance(c,ast.Call) and isinstance(c.func,ast.Name) and c.func.id=='dict' and isinstance(parents[c],ast.Return)
+                            self.refs.append(self.row(n,parent=type(p).__name__,allowed=ok))
+                        else:h.need('no hidden whole-data rebind or deletion '+epoch+route,isinstance(n.ctx,ast.Store) and isinstance(p,ast.Assign) and len(p.targets)==1 and p.targets[0] is n and isinstance(p.value,ast.Dict) and not p.value.keys)
+                    self.generic_visit(n)
+                def visit_Assign(self,n):
+                    if any(isinstance(t,ast.Name) and t.id=='data' for t in n.targets):self.bindings.append(self.row(n,value=ast.get_source_segment(text,n.value)))
+                    self.generic_visit(n)
+                def visit_Return(self,n):
+                    direct=isinstance(n.value,ast.Call) and isinstance(n.value.func,ast.Name) and n.value.func.id=='dict' and any(k.arg=='data' and isinstance(k.value,ast.Name) and k.value.id=='data' for k in n.value.keywords)
+                    self.returns.append(self.row(n,returns_data=direct,bare=n.value is None));self.generic_visit(n)
+            w=Walk();w.visit(f);outer=[r for r in w.returns if r['scope']==[name]];nested=[r for r in w.returns if r['scope']!=[name]]
+            h.need('complete lexical binding and return proof '+epoch+route,len(w.bindings)==1 and w.bindings[0]['value']=='{}' and w.bindings[0]['scope']==[name] and len(outer)==1 and outer[0]['returns_data'] and all(r['bare'] for r in nested) and len(nested)==(2 if route=='held-writer' else 0) and all(r['allowed'] for r in w.refs))
+            h.need('no data mutation aliases dynamic updates or deletions '+epoch+route,all(r['method']=='update' and r['positional']==0 and all(k is not None and k not in KEYS for k in r['keywords']) for r in w.methods) and all(r['context']=='Store' for r in w.writes))
+            retained=[r for r in w.writes if r['key'] in KEYS]
+            h.need('one sole tuple retention and publication call '+epoch+route,len(retained)==(2 if epoch=='selected' else 0) and all(r['tuple_target'] and r['scope']==[name] for r in retained) and [r['method'] for r in w.calls]==(['retained_readback'] if epoch=='selected' else ['readback']))
+            row=next(r for r in expected if r['epoch']==epoch and r['route']==route)
+            for key,value in dict(publication_calls=w.calls,data_stores=w.writes,data_method_calls=w.methods,data_bindings=w.bindings,data_reference_sites=w.refs,returns=w.returns,outer_return_count=len(outer),nested_return_count=len(nested)).items():h.need('independent census matches '+epoch+route+key,row[key]==value)
+            actual.append(dict(epoch=epoch,route=route,outer_returns=len(outer),nested_returns=len(nested),no_data_alias_or_deletion=True))
+    return prefixes,actual
+
+def code(h,node,variant=None):
+    edited=copy.deepcopy(node);before=ast.dump(node,include_attributes=False)
+    if variant in ('primary','owner','signal'):
+        i=('primary','owner','signal').index(variant);original=copy.deepcopy(edited.test.values[i]);edited.test.values[i]=ast.copy_location(ast.Constant(True),original);inverse=copy.deepcopy(edited);inverse.test.values[i]=original
+    elif variant=='cleanup':
+        original=copy.deepcopy(edited.body[0]);edited.body[0]=ast.copy_location(ast.Pass(),original);inverse=copy.deepcopy(edited);inverse.body[0]=original
+    else:inverse=copy.deepcopy(edited)
+    h.need('single edit inverse '+str(variant),ast.dump(inverse,include_attributes=False)==before and (variant is None or ast.dump(edited,include_attributes=False)!=before))
+    ast.fix_missing_locations(edited)
+    return compile(ast.Module(body=[edited],type_ignores=[]),'<publication-retention::trusted-prefix-model:'+str(variant)+'>','exec',dont_inherit=True,optimize=__import__('sys').flags.optimize),dict(variant=variant,original_source=ast.unparse(node),executed_source=ast.unparse(edited),one_node_inverse_checked=True)
+
+def run(h,helper,prefixes,reader,reader_raw,reader_path):
+    cases=helper.RuntimeCases(h);saved_success=[];variant_reports=[]
+    def execute(core,path,value,storage,data,node,condition=None,variant=None):
+        pump=object.__new__(core.owner.OwnedPump);pump._manifest=value;pump._manifest_storage=storage;pump._owner_closed=condition!='owner_unclosed';pump._pending_signal=15 if condition=='pending_signal' else None
+        # I obtain the cleanup key set from the exact require generator, avoiding a guessed field list.
+        first=node.body[0];generator=next(n for n in ast.walk(first) if isinstance(n,ast.GeneratorExp));names=ast.literal_eval(generator.generators[0].iter);cleanup={n+'_error_count':0 for n in names}
+        if condition=='cleanup_error':cleanup[names[0]+'_error_count']=1
+        ns=dict(primary=ValueError('my modeled primary') if condition=='primary_present' else None,pump=pump,cleanup=cleanup,publication=core.publication,require=core.require,manifest=value,output=path.parent,data=data)
+        c,report=code(h,node,variant);exec(c,ns);return report
+    def attribution(error,core,name,line,args):
+        frames=[];tb=error.__traceback__;strict=False
+        while tb:
+            if tb.tb_frame.f_globals is core.publication.__dict__:
+                if tb.tb_frame.f_code.co_name==name:frames.append(tb.tb_lineno)
+                if tb.tb_frame.f_code.co_name=='_readback_strict':strict=True
+            tb=tb.tb_next
+        h.need('exact publication failure attribution '+name,type(error) is RuntimeError and error.args==args and frames==[line] and not strict)
+    for route in ('forced','held-writer'):
+        original=prefixes['selected',route];historical=prefixes['historical',route]
+        for kind in ('historical_success','retained_success','primary_present','owner_unclosed','pending_signal','cleanup_error','caller_changed'):
+            label=route+'_'+kind
+            if kind=='retained_success':
+                scaffold=h.mode_root/label;scaffold.mkdir(mode=0o700);(scaffold/'controls').mkdir(mode=0o700);label+='/controls/'+route
+            errors=[]
+            def action():
+                with cases.context(label) as (core,path,audit,record):
+                    value,storage=cases.publish(core,path,route);h.need('fixture payload bounded',len(h.encode(value))<=4096);data={'unrelated':'my retained sentinel'};before=audit['opens'];reads=audit['target_read_opens'];snapshot=copy.deepcopy(storage)
+                    h.need('real native admission require binding',core.require is core.admission.require)
+                    if kind=='caller_changed':value=dict(value,changed=True)
+                    try:
+                        report=execute(core,path,value,storage,data,historical if kind=='historical_success' else original,kind)
+                    except BaseException as error:
+                        errors.append(error)
+                        if kind=='cleanup_error':h.need('exact cleanup AdmissionRefusal',type(error) is core.admission.AdmissionRefusal and error.args==('I refuse '+ast.literal_eval(original.body[0].value.args[1])+'.',))
+                        elif kind=='caller_changed':h.need('exact caller custody refusal',type(error) is RuntimeError and error.args==('I refuse caller/publication byte custody mismatch.',))
+                        else:raise
+                        h.need('negative prefix zero descriptor opens and assignments',audit['opens']==before and data=={'unrelated':'my retained sentinel'} and storage==snapshot);record.update(expected_negative=kind,zero_post_publish_opens=True,exact_error_type=type(error).__name__,exact_error_args=list(error.args));raise
+                    h.need('prefix leaves publication storage untouched',storage==snapshot)
+                    if kind in ('primary_present','owner_unclosed','pending_signal'):h.need('clean guard negative skips actual readback',data=={'unrelated':'my retained sentinel'} and audit['opens']==before)
+                    elif kind=='historical_success':h.need('historical statement discards selected library return',data=={'unrelated':'my retained sentinel'} and audit['target_read_opens']==reads+1)
+                    else:
+                        status=path.stat();raw=path.read_bytes();retained,receipt=(data[k] for k in KEYS)
+                        h.need('actual retained bytes storage and copies',retained==storage and retained is not storage and raw==h.encode(value) and audit['target_read_opens']==reads+1 and data['unrelated']=='my retained sentinel' and len(data)==3)
+                        h.need('exact real source descriptor receipt',receipt==dict(schema=1,path=str(path),bytes=len(raw),sha256=h.sha(raw),device=status.st_dev,inode=status.st_ino,mode=status.st_mode,uid=status.st_uid,gid=status.st_gid,nlink=status.st_nlink,effective_uid=os.geteuid(),source_host_identity_checked=True,caller_bytes_checked=True,zip_readback_checked=False))
+                        h.need('actual clean temporary links and modes',tuple(retained)==reader.STORAGE and tuple(receipt)==reader.RECEIPT and status.st_mode==0o100600 and status.st_uid==os.geteuid() and status.st_nlink==1 and not Path(storage['temporary_path']).exists())
+                        saved_success.append((route,path,raw,copy.deepcopy(retained),copy.deepcopy(receipt),os.geteuid()));record.update(storage=retained,receipt=receipt,payload_sha256=h.sha(raw))
+                    record.update(prefix_only=True,modeled_condition=kind)
+            if kind in ('cleanup_error','caller_changed'):caught=h.raised('expected guarded refusal exits context '+route+kind,action,expected=BaseException);h.need('exact expected guarded error occurred without masking',len(errors)==1 and caught is errors[0])
+            else:action()
+        # I retain the actual failed record, then reuse it unchanged in TWO fresh contexts.
+        failed={};failure=OSError('my guarded caller post-link cleanup failure');real_unlink=Path.unlink
+        def fail_publish():
+            with cases.context(route+'_failed_publish') as (core,path,audit,record):
+                owner=object.__new__(core.owner.OwnedPump);value=dict(kind='guarded_caller_failed_fixture',control_label=route,control_semantics_qualified=False);owner._manifest=value
+                def unlink(candidate,*a,**kw):
+                    if str(candidate)==owner._manifest_storage.get('temporary_path'):raise failure
+                    return real_unlink(candidate,*a,**kw)
+                try:
+                    with patch.object(Path,'unlink',new=unlink):owner._publish(path)
+                except BaseException as error:
+                    h.need('exact post-link injected identity',error is failure);storage=owner.final_manifest_storage
+                    h.need('exact eleven key failed publication shape',tuple(storage)==reader.STORAGE+('temporary_cleanup_error',) and storage['published'] is True and storage['error'] is None and storage['temporary_cleanup_error']==repr(failure) and storage['temporary_removed'] is False and storage['nlink']==2 and path.stat().st_nlink==2)
+                    failed.update(value=value,path=path,storage=copy.deepcopy(storage));record.update(failed_storage=storage,error_identity_checked=True);raise
+                raise AssertionError('I expected post-link failure.')
+        h.raised('post-link failure exits bundle '+route,fail_publish,identity=failure)
+        temp=Path(failed['storage']['temporary_path']);h.need('only exact owned temporary cleanup',temp.parent==failed['path'].parent and temp.name.startswith('.owned-capture-'));temp.unlink()
+        for method,kind,line,args in [('readback','failed_public',83,('I refuse unclean publication readback.',)),('retained_readback','failed_retained',176,('I refuse my retained publication evidence.',))]:
+            seen=[]
+            def fail_read():
+                with cases.context(route+'_'+kind) as (core,unused,audit,record):
+                    before=audit['opens'];data={'unrelated':'my retained sentinel'};snapshot=copy.deepcopy(failed['storage'])
+                    try:
+                        if method=='readback':core.publication.readback(failed['value'],failed['path'],failed['storage'])
+                        else:execute(core,failed['path'],failed['value'],failed['storage'],data,original)
+                    except BaseException as error:
+                        seen.append(error);attribution(error,core,method,line,args);h.need('failed packet stays unchanged before descriptor read',audit['opens']==before and data=={'unrelated':'my retained sentinel'} and failed['storage']==snapshot);record.update(failed_storage=snapshot,source_fixture_reused=True,zero_post_load_opens=True,attributed_function=method,attributed_line=line);raise
+                    raise AssertionError('I expected failed publication refusal.')
+            h.raised('failed packet exits fresh context '+route+kind,fail_read,expected=RuntimeError);h.need('failed packet attributed exactly once',len(seen)==1)
+        for variant,condition in [('primary','primary_present'),('owner','owner_unclosed'),('signal','pending_signal'),('cleanup','cleanup_error')]:
+            with cases.context(route+'_variant_'+variant) as (core,path,audit,record):
+                value,storage=cases.publish(core,path,route);before=audit['target_read_opens'];data={'unrelated':'my retained sentinel'};report=execute(core,path,value,storage,data,original,condition,variant)
+                h.need('sensitivity variant kills original negative predicate '+route+variant,set(data)=={'unrelated',*KEYS} and data[KEYS[0]]==storage and audit['target_read_opens']==before+1 and data[KEYS[1]]['path']==str(path));record.update(one_node_variant=variant,original_negative_predicate=False,real_readback_retains=True);variant_reports.append(dict(route=route,**report))
+    # I call data-only readers after every source descriptor and bundle is closed.
+    for route,path,raw,storage,receipt,uid in saved_success:
+        args=(route,raw,h.encode(storage),h.encode(receipt),(('controls/'+route+'/manifest.json',len(raw),h.sha(raw)),),uid)
+        variant=h.module('publication_caller_output_variant_'+route,reader_raw,reader_path);h.need('same reader variant starts in original domain',variant.OUTPUT==reader.OUTPUT);variant.OUTPUT=str(path.parent.parent.parent)
+        with h.reader_fence() as hits:
+            private=h.raised('private exact path-domain refusal '+route,lambda:reader._verify(*args),expected=reader._Invalid)
+            h.need('exact private path reason '+route,type(private) is reader._Invalid and private.reason=='storage_path' and private.args==('storage_path',))
+            public=h.raised('public redacted path-domain refusal '+route,lambda:reader.verify(*args),expected=reader.PublicationRefusal)
+            h.need('public constant redaction '+route,type(public) is reader.PublicationRefusal and public.args==('I refuse my reported publication evidence.',) and public.__cause__ is None and public.__context__ is None and public.__suppress_context__ is True)
+            result=variant.verify(*args);h.need('OUTPUT-only sensitivity accepts unchanged raw record '+route,result.reported_publication_relations_match is True and not any(getattr(result,k) for k in ('actual_owner_custody_checked','caller_outcome_authenticated','source_host_authenticated','independent_full_reader_checked','whole_main_approved','native_execution','release_accepted')) and hits==[])
+    h.need('exact twenty-eight context schedule',[r['label'] for r in h.runtime_reports]==h.schedule['normal_context_labels'] and cases.count==28 and cases.instances==1232)
+    paths=list(h.mode_root.rglob('*'));payloads=[p for p in paths if p.name=='manifest.json'];size=sum(p.stat().st_size for p in paths if p.is_file())
+    h.need('bounded exact retained fixture census',len(paths)==57 and len(payloads)==24 and len(paths)<=80 and size<=1024**2 and all(p.stat().st_size<=4096 for p in payloads) and not any(p.name.startswith('.owned-capture-') for p in paths))
+    return dict(contexts=28,executed_module_instances=1232,graph=cases.first_graph,retained_entries=len(paths),retained_bytes=size,real_publication_fd_operations=True,actual_owner_lifecycle_checked=False,expected_optimized_refusal=False,variants=variant_reports)

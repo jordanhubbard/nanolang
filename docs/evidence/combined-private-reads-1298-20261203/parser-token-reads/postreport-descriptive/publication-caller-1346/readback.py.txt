@@ -1,0 +1,29 @@
+"""I audit retained bytes without replaying a checker, target, model or variant."""
+from pathlib import Path
+import hashlib,json,sys
+R=Path.cwd();D=Path(__file__).resolve().parent;B=D.parent;checks=[]
+def need(label,ok):
+    if not ok:raise AssertionError(label)
+    checks.append(label)
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def get(p):return json.loads(p.read_bytes())
+def main():
+    old=get(B/'launcher-selection-closure-1347-1348/receipt.json');changed=[]
+    for n,digest in old['sha256'].items():
+        if sha(R/n)!=digest:changed.append(n)
+    need('all1934prior inputs preserved except intended roadmap',len(old['sha256'])==1934 and changed==['docs/ROADMAP.md'])
+    cohort=get(D/'cohort.json');need('one complete no-retry cohort',cohort['complete'] is True and cohort['sources_unchanged'] is True and cohort['finalization_failures']==[] and [r['label'] for r in cohort['runs']]==['315','312','315-opt','312-opt'])
+    need('exact cohort context instance and preserved counts',cohort['normal_contexts']==56 and cohort['actual_module_instances']==2464 and cohort['optimized_refusals']==2 and cohort['preserved_source_data_controls']==17432)
+    for n,digest in cohort['input_before_sha256'].items():need('current reviewed input '+n,sha(R/n)==digest==cohort['input_after_sha256'][n])
+    for row in cohort['runs']:
+        label=row['label'];v=get(D/(label+'.stdout.json'));need('retained raw child '+label,sha(D/(label+'.stdout.json'))==row['stdout_sha256'] and sha(D/(label+'.stderr.txt'))==row['stderr_sha256'] and (D/(label+'.stderr.txt')).stat().st_size==0 and row['exit_code']==0 and row['timed_out'] is False and row['timeout_seconds']==180)
+        need('retained report complete '+label,v['complete'] is True and v['count']==len(v['checks']) and v['preserved_source_data_count']==len(v['preserved_source_data_checks'])==4358 and v['source_prefix_only'] is True)
+        if row['optimized']:need('no optimized fixture replay '+label,not (D/'runs'/label).exists() and v['runtime']['expected_optimized_refusal'] is True and v['runtime']['executed_module_instances']==0)
+        else:
+            ledger=[json.loads(line) for line in (D/'runs'/label/'context-ledger.jsonl').read_text().splitlines()];need('retained exact ledger '+label,ledger==v['runtime_reports'] and len(ledger)==28 and [r['label'] for r in ledger]==get(D/'schedule-v2.json')['normal_context_labels'] and all(0<=r['context_seconds']<=4 for r in ledger))
+            paths=list((D/'runs'/label).rglob('*'));need('actual final fixture bounds '+label,len(paths)==57 and sum(p.stat().st_size for p in paths if p.is_file())==v['runtime']['retained_bytes']<=1024**2)
+            for rec in ledger:
+                if 'storage' in rec:
+                    storage=rec['storage'];path=Path(storage['path']);need('real retained fixture digest '+label+rec['label'],path.read_bytes() and len(path.read_bytes())==storage['bytes'] and sha(path)==storage['sha256'] and not Path(storage['temporary_path']).exists())
+    return dict(complete=True,count=len(checks),checks=checks,prior_inputs=1934,prior_changed=changed,target_replayed=False,native_execution=False,independent_full_reader_checked=False,release_accepted=False)
+if __name__=='__main__':print(json.dumps(main(),indent=2,sort_keys=True))

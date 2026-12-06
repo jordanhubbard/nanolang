@@ -1,0 +1,5 @@
+{
+  "kind": "guarded_caller_failed_fixture",
+  "control_label": "held-writer",
+  "control_semantics_qualified": false
+}

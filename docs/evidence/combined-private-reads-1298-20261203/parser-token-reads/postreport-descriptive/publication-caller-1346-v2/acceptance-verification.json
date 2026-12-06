@@ -1,0 +1,22 @@
+{
+  "actual_narrow_issue_closure_approved_after_push": true,
+  "broad_unchecked_roadmap_rows": [
+    "- [ ] Under #1298 I retain the publication acceptance frontier after [my actual runtime-binding/FD and parser coverage](evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-runtime-1346/results.md): original control/nonbytes/grammar/cap/UID/lower-bound checks and real VerifiedBundle/BASE/publication binding now pass, exact unchanged-failed-packet private-cause attribution now passes in the guarded-caller successor, while full positive entry/host/caller/native artifact and complete publication adoption acceptance remain unqualified. I do not turn Linux library fixtures into native Mac artifacts.",
+    "- [ ] Under #1298 I complete full strict-control/reference closure and actual native caller/control-publication acceptance for the now externally selected96file/31role successor and trusted reader, independently of the narrow #1346source/data repair. Source/schema/manifest/policy composition and byte selection are qualified; placeholder raw fields and startup probes cannot establish this remaining complete publication acceptance. Old packets keep their original missing-projection obligations; no native/workflow rerun is authorized.",
+    "- [ ] Under #1298 I implement my independent full artifact reader: bounded byte/ZIP transport, external trusted launch/outcome and observer/provider/source pins, exact producer-reference closure, all raw six-control/product checks and independent final readback. My [reader plan](evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-plan.md) keeps source-host identities separate from download identities, executes no artifact code, and preserves the failed original job and all release gates. I require raw deflate end/compressed-byte-consumption checks against the provider checker's compensated-tail counterexample; declared size and CRC alone do not establish strict generic transport."
+  ],
+  "complete": true,
+  "independent_full_reader_checked": false,
+  "issue_closed": false,
+  "native_execution": false,
+  "post_review_changed_inputs": [
+    "docs/ROADMAP.md"
+  ],
+  "push_verified": false,
+  "recorded_at": "2026-12-06T10:27:19.839333+00:00",
+  "release_accepted": false,
+  "result_invocation_sha256": "b8a5433f83c9c0a9cab69f6834b2fa1629685404501fc6c47fb1519a5f511f02",
+  "result_review_sha256": "23d24f1c2d698049ae1e3b7f25aaaed18496ea9bccd6ab1f647a90a0cf545cfb",
+  "target_replayed": false,
+  "verified_reviewed_inputs": 2093
+}

@@ -1,0 +1,60 @@
+"""I run one approved caller-prefix cohort; I preserve the first failure without retry."""
+from pathlib import Path
+import datetime,hashlib,json,os,signal,subprocess,sys,time
+R=Path.cwd();D=Path(__file__).resolve().parent;B=D.parent;K='pubcaller1346-complete'
+FALSE=('owner_init_executed','owner_lifecycle_executed','whole_control_executed','actual_native_caller_executed','producer_prepare_or_main_executed','native_helper_executed','workflow_or_build_executed','source_host_authenticated','independent_full_reader_checked','whole_main_approved','native_execution','release_accepted')
+def need(ok):
+    if not ok:raise RuntimeError('I refuse my guarded caller cohort.')
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def pins():return {n:sha(R/n) for n in json.loads((B/(K+'-inputs.json')).read_bytes())}
+def authorize(inv,review,current):
+    need(inv['kind']==K and inv['exit_code']==0 and inv['timed_out'] is False and inv['sources_unchanged'] is True and inv['tools']==['Read','Glob','Grep'] and inv['restricted'] is True and inv['mcp_servers']==[] and inv['nested_agents_allowed'] is False and inv['source_edits_allowed'] is False)
+    need(review['verdict']=='approve' and 'publication guarded caller retention complete' in review['scope'] and all(f['severity'].lower() in ('low','info','advisory') for f in review['findings']))
+    need(current==inv['source_before_sha256']==inv['source_after_sha256'] and sha(B/(K+'-review.json'))==inv['review_sha256'] and sha(B/(K+'-prompt.txt'))==inv['prompt_sha256'])
+def capacity(c):
+    need(os.path.ismount(c['mount']));s=os.statvfs(D);need(s.f_favail>1000);return dict(mount_present=True,evidence_free_inodes=s.f_favail,available_bytes=s.f_bavail*s.f_frsize)
+def finalize(report,before,receipt,primary=None):
+    error=None;report['finalization_failures']=[]
+    try:
+        report['input_after_sha256']=pins();report['sources_unchanged']=before==report['input_after_sha256']
+        if not report['sources_unchanged']:report['complete']=False
+    except BaseException as caught:error=caught;report.update(complete=False,input_after_sha256=None,sources_unchanged=False);report['finalization_failures'].append('input_rehash')
+    try:receipt.write_text(json.dumps(report,indent=2,sort_keys=True)+'\n')
+    except BaseException as caught:
+        if error is None:error=caught
+        report['complete']=False;report['finalization_failures'].append('receipt_write')
+        try:sys.stderr.write(json.dumps(dict(qualification_final_report=report),sort_keys=True)+'\n')
+        except BaseException:pass
+    if error is not None:
+        if primary is None:raise error
+        try:primary.add_note('I also fail to finalize my qualification receipt.')
+        except BaseException:pass
+
+def main():
+    c=json.loads((D/'pins.json').read_bytes());entry=c['interpreters']['3.12.3'];need(sys.executable==entry['executable'] and sha(Path(sys.executable))==entry['executable_sha256'] and sys.version==entry['sys_version']);need(not os.path.lexists(D/'runs'));before=pins();authorize(json.loads((B/(K+'-invocation.json')).read_bytes()),json.loads((B/(K+'-review.json')).read_bytes())['structured_output'],before);cap=capacity(c)
+    for n in ['cohort.json',*[label+s for label in ('315','312','315-opt','312-opt') for s in ('.stdout.json','.stderr.txt')]]:need(not os.path.lexists(D/n))
+    receipt=D/'cohort.json'
+    with receipt.open('x') as out:json.dump(dict(complete=False,reserved_at=datetime.datetime.now(datetime.timezone.utc).isoformat()),out)
+    report=dict(complete=False,input_before_sha256=before,runs=[],storage=cap,review_sha256=sha(B/(K+'-review.json')),review_invocation_sha256=sha(B/(K+'-invocation.json')),native_execution=False,full_reader_checked=False);primary=None
+    try:
+        (D/'runs').mkdir(mode=0o700);values=[]
+        for label,version,opt in [('315','3.15.2',False),('312','3.12.3',False),('315-opt','3.15.2',True),('312-opt','3.12.3',True)]:
+            e=c['interpreters'][version];exe=Path(e['executable']);need(sha(exe)==e['executable_sha256']);row=dict(label=label,version=version,optimized=opt,storage=capacity(c),timeout_seconds=180,timed_out=False,interpreter_sha256=sha(exe),started_at=datetime.datetime.now(datetime.timezone.utc).isoformat());report['runs'].append(row)
+            argv=[str(exe),'-I','-S','-B','-P']+(['-O'] if opt else [])+[str(D/'check.py'),str(D/'pins.json')];row['argv']=argv;start=time.monotonic();outpath=D/(label+'.stdout.json');errpath=D/(label+'.stderr.txt')
+            with outpath.open('x') as out,errpath.open('x') as err:
+                p=subprocess.Popen(argv,stdout=out,stderr=err,start_new_session=True);row.update(pid=p.pid,pgid=os.getpgid(p.pid))
+                try:row['exit_code']=p.wait(timeout=180)
+                except subprocess.TimeoutExpired:os.killpg(p.pid,signal.SIGKILL);row['exit_code']=p.wait();row['timed_out']=True
+            row.update(seconds=time.monotonic()-start,stdout_sha256=sha(outpath),stderr_sha256=sha(errpath));need(row['exit_code']==0 and not row['timed_out'] and errpath.stat().st_size==0)
+            v=json.loads(outpath.read_bytes());values.append(v);need(v['complete'] is True and v['count']==len(v['checks']) and v['version']==e['sys_version'] and v['executable']==str(exe) and v['optimized'] is opt and v['source_prefix_only'] is True and v['static_epoch_reproduced'] is True and v['preserved_source_data_count']==len(v['preserved_source_data_checks'])==4358 and all(v[k] is False for k in FALSE))
+            need(v['flags']==dict(isolated=1,no_site=1,dont_write_bytecode=1,safe_path=True,ignore_environment=1,optimize=int(opt)))
+            need(v['runtime']['contexts']==(1 if opt else 28) and v['runtime']['executed_module_instances']==(0 if opt else 1232) and v['runtime']['expected_optimized_refusal'] is opt)
+            need(len(v['runtime_reports'])==(0 if opt else 28))
+        need(all(v['preserved_source_data_checks']==values[0]['preserved_source_data_checks'] for v in values))
+        for a,b in ((0,1),(2,3)):need(values[a]['checks']==values[b]['checks'] and values[a]['whole_function_census']==values[b]['whole_function_census'])
+        need(all(v['runtime']['retained_entries']==57 and len(v['runtime']['variants'])==8 and all(r['context_seconds']<=4 for r in v['runtime_reports']) for v in values[:2]))
+        report.update(complete=True,total_checks=sum(v['count'] for v in values),preserved_source_data_controls=17432,normal_contexts=56,actual_module_instances=2464,optimized_refusals=2)
+    except BaseException as error:primary=error;raise
+    finally:finalize(report,before,receipt,primary)
+    need(report['complete'])
+if __name__=='__main__':main()

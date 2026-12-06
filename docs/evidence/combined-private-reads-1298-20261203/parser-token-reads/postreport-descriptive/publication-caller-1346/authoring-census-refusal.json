@@ -1,0 +1,8 @@
+{
+  "metadata_only": true,
+  "target_executed": false,
+  "reason": "My first unscoped ast.walk counted two bare nested-helper returns as outer held-control returns; I preserve every nested site and classify scopes explicitly.",
+  "runtime_harness_authored": false,
+  "review_cli_started": false,
+  "driver_error_sha256": "e610fa27a630a649ee38784a0ba180ee3bd5fd2c96e9a3d8fad32ab9400b2202"
+}

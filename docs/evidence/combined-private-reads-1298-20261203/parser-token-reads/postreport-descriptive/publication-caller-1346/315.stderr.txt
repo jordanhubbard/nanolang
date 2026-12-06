@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-caller-1346/check.py", line 47, in <module>
+    try:report=main()
+               ~~~~^^
+  File "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-caller-1346/check.py", line 38, in main
+    prefixes,census=caller.prepare(h)
+                    ~~~~~~~~~~~~~~^^^
+  File "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-caller-1346/caller_cases.py.txt", line 16, in prepare
+    h.need('one exact guarded prefix '+epoch+route,len(guards)==1 and not guards[0].orelse)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-caller-1346/check.py", line 6, in need
+    if not value:raise AssertionError(label)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: one exact guarded prefix historicalforced

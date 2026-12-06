@@ -1,0 +1,49 @@
+"""I inventory source ASTs only; I execute no producer or qualification model."""
+from pathlib import Path
+import ast,hashlib,json
+R=Path.cwd();B=R/'docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive';D=B/'publication-caller-1346';records=[]
+for epoch,path in [('historical',B/'native_controller.py'),('selected',B/'publication-control-1346-v4/successor/native_controller.py')]:
+    text=path.read_text();tree=ast.parse(text)
+    for route,name in [('forced','forced_fixture_control'),('held-writer','held_writer_control')]:
+        function=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name==name);parents={child:node for node in ast.walk(function) for child in ast.iter_child_nodes(node)}
+        class Census(ast.NodeVisitor):
+            def __init__(self):self.scope=[];self.calls=[];self.writes=[];self.methods=[];self.bindings=[];self.returns=[];self.whole_refs=[]
+            def visit_FunctionDef(self,node):
+                self.scope.append(node.name);self.generic_visit(node);self.scope.pop()
+            visit_AsyncFunctionDef=visit_FunctionDef
+            def visit_ClassDef(self,node):
+                self.scope.append('class:'+node.name);self.generic_visit(node);self.scope.pop()
+            def row(self,node,**values):return dict(scope=list(self.scope),lineno=node.lineno,**values)
+            def visit_Call(self,node):
+                f=node.func
+                if isinstance(f,ast.Attribute) and isinstance(f.value,ast.Name):
+                    if f.value.id=='publication':self.calls.append(self.row(node,method=f.attr))
+                    if f.value.id=='data':self.methods.append(self.row(node,method=f.attr,keywords=[k.arg for k in node.keywords],positional=len(node.args)))
+                self.generic_visit(node)
+            def visit_Subscript(self,node):
+                if isinstance(node.value,ast.Name) and node.value.id=='data' and isinstance(node.ctx,(ast.Store,ast.Del)):
+                    parent=parents[node];self.writes.append(self.row(node,key=ast.literal_eval(node.slice),context=type(node.ctx).__name__,tuple_target=isinstance(parent,ast.Tuple)))
+                self.generic_visit(node)
+            def visit_Assign(self,node):
+                if any(isinstance(t,ast.Name) and t.id=='data' for t in node.targets):self.bindings.append(self.row(node,value=ast.get_source_segment(text,node.value)))
+                self.generic_visit(node)
+            def visit_Return(self,node):
+                direct=isinstance(node.value,ast.Call) and isinstance(node.value.func,ast.Name) and node.value.func.id=='dict' and any(k.arg=='data' and isinstance(k.value,ast.Name) and k.value.id=='data' for k in node.value.keywords)
+                self.returns.append(self.row(node,returns_data=direct,bare=node.value is None));self.generic_visit(node)
+            def visit_Name(self,node):
+                if node.id=='data' and isinstance(node.ctx,ast.Load):
+                    parent=parents[node];allowed=isinstance(parent,(ast.Subscript,ast.Attribute))
+                    if isinstance(parent,ast.keyword) and parent.arg=='data':
+                        call=parents[parent];allowed=isinstance(call,ast.Call) and isinstance(call.func,ast.Name) and call.func.id=='dict' and isinstance(parents[call],ast.Return)
+                    self.whole_refs.append(self.row(node,parent=type(parent).__name__,allowed=allowed))
+        census=Census();census.visit(function);outer=[r for r in census.returns if r['scope']==[name]];nested=[r for r in census.returns if r['scope']!=[name]]
+        assert [r['method'] for r in census.calls]==(['readback'] if epoch=='historical' else ['retained_readback'])
+        assert len(census.bindings)==1 and census.bindings[0]['value']=='{}' and census.bindings[0]['scope']==[name]
+        assert len(outer)==1 and outer[0]['returns_data'] and all(r['bare'] for r in nested)
+        assert all(r['allowed'] for r in census.whole_refs)
+        assert all(r['method']=='update' and r['positional']==0 and all(k not in (None,'owner_manifest_storage','owner_manifest_readback') for k in r['keywords']) for r in census.methods)
+        retained=[w for w in census.writes if w['key'] in ('owner_manifest_storage','owner_manifest_readback')]
+        assert len(retained)==(0 if epoch=='historical' else 2) and all(w['context']=='Store' and w['tuple_target'] and w['scope']==[name] for w in retained)
+        records.append(dict(epoch=epoch,route=route,file=str(path.relative_to(R)),file_sha256=hashlib.sha256(path.read_bytes()).hexdigest(),function=name,function_source_sha256=hashlib.sha256(ast.get_source_segment(text,function).encode()).hexdigest(),publication_calls=census.calls,data_stores=census.writes,data_method_calls=census.methods,data_bindings=census.bindings,data_reference_sites=census.whole_refs,returns=census.returns,outer_return_count=len(outer),nested_return_count=len(nested),producer_code_executed=False))
+(D/'whole-function-census.json').write_text(json.dumps(records,indent=2,sort_keys=True)+'\n')
+print(json.dumps(dict(metadata_only=True,functions=len(records),nested_return_counts=[r['nested_return_count'] for r in records],producer_code_executed=False)))

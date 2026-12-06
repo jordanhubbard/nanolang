@@ -1,0 +1,102 @@
+[
+  {
+    "epoch": "historical",
+    "file": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/native_controller.py",
+    "file_sha256": "67e0bc50110679980bb6e8cf67b11d49137083c473aa54106f53136c5fec53f6",
+    "function": "forced_fixture_control",
+    "guard": "primary is None and pump._owner_closed and pump._pending_signal is None",
+    "guard_lineno": 1414,
+    "producer_code_executed": false,
+    "route": "forced",
+    "statements": [
+      {
+        "end_lineno": 1416,
+        "lineno": 1415,
+        "sha256": "0afb834ccf896741e7e8b86e3878c90d1b5f18cb51096f6479774bd3bcb0f143",
+        "text": "require(not any(cleanup.get(name+'_error_count',0) for name in ('clock','cleanup','drain','finalization','publication')),\n                'forced-control finalization errors')"
+      },
+      {
+        "end_lineno": 1417,
+        "lineno": 1417,
+        "sha256": "ecd678135fc04c1de3e69caa714a639a5bb3bfc6520aa74864ded2877e43db7e",
+        "text": "publication.readback(manifest,output/'manifest.json',pump.final_manifest_storage)"
+      }
+    ],
+    "whole_control_executed": false
+  },
+  {
+    "epoch": "historical",
+    "file": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/native_controller.py",
+    "file_sha256": "67e0bc50110679980bb6e8cf67b11d49137083c473aa54106f53136c5fec53f6",
+    "function": "held_writer_control",
+    "guard": "primary is None and pump._owner_closed and pump._pending_signal is None",
+    "guard_lineno": 1573,
+    "producer_code_executed": false,
+    "route": "held-writer",
+    "statements": [
+      {
+        "end_lineno": 1575,
+        "lineno": 1574,
+        "sha256": "ae2389ed2b00150ac8883a28d72693f920b8d495973e28a8cea41da4ac1f58c3",
+        "text": "require(not any(cleanup.get(name+'_error_count',0) for name in ('clock','cleanup','drain','finalization','publication')),\n                'held-control finalization errors')"
+      },
+      {
+        "end_lineno": 1576,
+        "lineno": 1576,
+        "sha256": "ecd678135fc04c1de3e69caa714a639a5bb3bfc6520aa74864ded2877e43db7e",
+        "text": "publication.readback(manifest,output/'manifest.json',pump.final_manifest_storage)"
+      }
+    ],
+    "whole_control_executed": false
+  },
+  {
+    "epoch": "selected",
+    "file": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/native_controller.py",
+    "file_sha256": "48d8f86b8a768fb7334ac1bbc2ec6700e675dcb9d8dc35a1828e21a0fc67ac82",
+    "function": "forced_fixture_control",
+    "guard": "primary is None and pump._owner_closed and pump._pending_signal is None",
+    "guard_lineno": 1414,
+    "producer_code_executed": false,
+    "route": "forced",
+    "statements": [
+      {
+        "end_lineno": 1416,
+        "lineno": 1415,
+        "sha256": "0afb834ccf896741e7e8b86e3878c90d1b5f18cb51096f6479774bd3bcb0f143",
+        "text": "require(not any(cleanup.get(name+'_error_count',0) for name in ('clock','cleanup','drain','finalization','publication')),\n                'forced-control finalization errors')"
+      },
+      {
+        "end_lineno": 1417,
+        "lineno": 1417,
+        "sha256": "c35e33d22422f1aca0452aa4fb081c5b80c555cdfd6a554cd72aa84b4d91751c",
+        "text": "data['owner_manifest_storage'],data['owner_manifest_readback']=publication.retained_readback(manifest,output/'manifest.json',pump.final_manifest_storage)"
+      }
+    ],
+    "whole_control_executed": false
+  },
+  {
+    "epoch": "selected",
+    "file": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/native_controller.py",
+    "file_sha256": "48d8f86b8a768fb7334ac1bbc2ec6700e675dcb9d8dc35a1828e21a0fc67ac82",
+    "function": "held_writer_control",
+    "guard": "primary is None and pump._owner_closed and pump._pending_signal is None",
+    "guard_lineno": 1573,
+    "producer_code_executed": false,
+    "route": "held-writer",
+    "statements": [
+      {
+        "end_lineno": 1575,
+        "lineno": 1574,
+        "sha256": "ae2389ed2b00150ac8883a28d72693f920b8d495973e28a8cea41da4ac1f58c3",
+        "text": "require(not any(cleanup.get(name+'_error_count',0) for name in ('clock','cleanup','drain','finalization','publication')),\n                'held-control finalization errors')"
+      },
+      {
+        "end_lineno": 1576,
+        "lineno": 1576,
+        "sha256": "c35e33d22422f1aca0452aa4fb081c5b80c555cdfd6a554cd72aa84b4d91751c",
+        "text": "data['owner_manifest_storage'],data['owner_manifest_readback']=publication.retained_readback(manifest,output/'manifest.json',pump.final_manifest_storage)"
+      }
+    ],
+    "whole_control_executed": false
+  }
+]

@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-caller-1346/supervisor.py.txt", line 60, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-caller-1346/supervisor.py.txt", line 48, in main
+    row.update(seconds=time.monotonic()-start,stdout_sha256=sha(outpath),stderr_sha256=sha(errpath));need(row['exit_code']==0 and not row['timed_out'] and errpath.stat().st_size==0)
+                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-caller-1346/supervisor.py.txt", line 7, in need
+    if not ok:raise RuntimeError('I refuse my guarded caller cohort.')
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: I refuse my guarded caller cohort.

@@ -1,0 +1,60 @@
+{
+  "files": {
+    "caller-prefix-inventory.json": "9afd4fc546177fab6e6cb5f4067d1602933266c229fe97558317381b7894b310",
+    "caller_cases.py.txt": "ccd5c3a8529b2980a7447ad8ae968a4bbccad885d1dae54ec1f9404b58f78ab0",
+    "check.py": "f3302e8fbac9d9cde65cfe295549f64b4aded54d21c6bac1d9a031a46a6801b1",
+    "historical_controller": "67e0bc50110679980bb6e8cf67b11d49137083c473aa54106f53136c5fec53f6",
+    "import-census.json": "d77e4233063bac5fcfac83522d9c19cd8ea365309c2207a1c4f7eb7383ef97e8",
+    "observer_bootstrap.py": "f712738429b19dfaae860022ba8f12b58010da4ce9215556b070d2e6449fb188",
+    "old_check": "7cbf2dbcee386de0019a62352573c0ec4041192742f294b276ccca5aac83a637",
+    "old_config": "43dd684406ce42f3cfc289419d9b5a6cc25adcbc781ce0b94d382a99d6eed14a",
+    "readback.py.txt": "7f1af6c537af62d05dde2d64a9f4e1eb98f7adb909599c2859ee58cb0b50cebe",
+    "reader_publication.py": "59f1ae1d9ee420639237b073c3135f55657365dd6847041c243ec119674b40b1",
+    "runtime_cases": "711c9ae2cb11727799d953c893905684760c55ceae3c9150382b22200b234f03",
+    "runtime_check": "d1b848047dcd4d9a6851ed662b45030f66278908d11abb6ed895777f9da9537d",
+    "schedule-v2.json": "e052a34644b29de10468a777e765a7da47053a60d71b64fe871b4423f64759cf",
+    "selected_controller": "48d8f86b8a768fb7334ac1bbc2ec6700e675dcb9d8dc35a1828e21a0fc67ac82",
+    "supervisor.py.txt": "852ad61e2bd8806300989173d7224b76dc2921c2efb9fd6fb45921b456f7ab24",
+    "whole-function-census.json": "18e1723a156e9da46a7110c79208ca6e985ecbca48c764912a76bf1bf0132f0b"
+  },
+  "interpreters": {
+    "3.12.3": {
+      "executable": "/usr/bin/python3.12",
+      "executable_sha256": "c86f21d0da9290ece2d7d49a3f7ed52aed59cb029abdf0ea25c79634f6cbe960",
+      "sys_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]"
+    },
+    "3.15.2": {
+      "executable": "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2/bin/python3.15",
+      "executable_sha256": "c3c275111ff82b7513b8cd7fc113516ed60995a5d5dd85d8efef3eab86e31045",
+      "sys_version": "3.15.2 (main, Oct 25 2026, 16:57:51) [GCC 13.3.0]"
+    }
+  },
+  "manifest": "../publication-control-1346-v4/candidate-manifest.json",
+  "manifest_sha256": "7cb3552e73fc57f3afc3f507db64122313461d0f52feafe5e8faec372df22d57",
+  "mode_labels": {
+    "3.12.3": "312",
+    "3.12.3-opt": "312-opt",
+    "3.15.2": "315",
+    "3.15.2-opt": "315-opt"
+  },
+  "mount": "/home/jkh/.local/share/fleet-migration/puck-volume",
+  "paths": {
+    "caller-prefix-inventory.json": "caller-prefix-inventory.json",
+    "caller_cases.py.txt": "caller_cases.py.txt",
+    "check.py": "check.py",
+    "historical_controller": "../native_controller.py",
+    "import-census.json": "../publication-runtime-1346/import-census.json",
+    "observer_bootstrap.py": "../publication-control-1346-v4/successor/observer_bootstrap.py",
+    "old_check": "../publication-control-1346-v4/check.py",
+    "old_config": "../publication-control-1346-v4/reader-pins.json",
+    "readback.py.txt": "readback.py.txt",
+    "reader_publication.py": "../publication-control-1346-v4/readers/reader_publication.py",
+    "runtime_cases": "../publication-runtime-1346/runtime_cases.py.txt",
+    "runtime_check": "../publication-runtime-1346/check.py",
+    "schedule-v2.json": "schedule-v2.json",
+    "selected_controller": "../publication-control-1346-v4/successor/native_controller.py",
+    "supervisor.py.txt": "supervisor.py.txt",
+    "whole-function-census.json": "whole-function-census.json"
+  },
+  "source_root": "../publication-control-1346-v4/successor"
+}

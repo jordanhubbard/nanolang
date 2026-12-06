@@ -1,0 +1,54 @@
+{
+  "actual_runtime_contexts": 0,
+  "cohort_sha256": "c1bf07ea65654aa9f0a64f9b33070c15f53a8b0c0b9d1782bf2baa282caea7ef",
+  "complete": false,
+  "current_inputs_match_original_before_after": true,
+  "diagnostic": [
+    {
+      "AST_metadata_only": true,
+      "epoch": "historical",
+      "function": "forced_fixture_control",
+      "line": 1414,
+      "orelse_count": 0,
+      "source_guard": "primary is None and pump._owner_closed and pump._pending_signal is None",
+      "unparsed_guard": "primary is None and pump._owner_closed and (pump._pending_signal is None)"
+    },
+    {
+      "AST_metadata_only": true,
+      "epoch": "historical",
+      "function": "held_writer_control",
+      "line": 1573,
+      "orelse_count": 0,
+      "source_guard": "primary is None and pump._owner_closed and pump._pending_signal is None",
+      "unparsed_guard": "primary is None and pump._owner_closed and (pump._pending_signal is None)"
+    },
+    {
+      "AST_metadata_only": true,
+      "epoch": "selected",
+      "function": "forced_fixture_control",
+      "line": 1414,
+      "orelse_count": 0,
+      "source_guard": "primary is None and pump._owner_closed and pump._pending_signal is None",
+      "unparsed_guard": "primary is None and pump._owner_closed and (pump._pending_signal is None)"
+    },
+    {
+      "AST_metadata_only": true,
+      "epoch": "selected",
+      "function": "held_writer_control",
+      "line": 1573,
+      "orelse_count": 0,
+      "source_guard": "primary is None and pump._owner_closed and pump._pending_signal is None",
+      "unparsed_guard": "primary is None and pump._owner_closed and (pump._pending_signal is None)"
+    }
+  ],
+  "diagnostic_executes_no_checker_model_variant_producer": true,
+  "failure_preserved": true,
+  "later_lanes_started": false,
+  "new_check_prefix": 29,
+  "no_retry": true,
+  "recorded_at": "2026-12-06T10:17:39.769955+00:00",
+  "reviewed_input_count": 1996,
+  "stderr_sha256": "2d6743f4de14b0e188c69df9b8e7b8b75564615ce9254c132d383b8d8418da3e",
+  "stdout_sha256": "3e7924036471d2b6ba3595580c4ade0603991b642c6c9bcd7ed84a02fecfe8b3",
+  "timed_out": false
+}

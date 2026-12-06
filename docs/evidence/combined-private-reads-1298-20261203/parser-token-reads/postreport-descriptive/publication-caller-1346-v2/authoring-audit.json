@@ -1,0 +1,30 @@
+{
+  "all_configured_inputs_rehashed": true,
+  "configured_inputs": 16,
+  "metadata_only": true,
+  "new_checker_target_model_variant_api_executed": false,
+  "old_consumed_epoch_retried": false,
+  "producer_reader_source_changed": false,
+  "syntax": [
+    {
+      "file": "check.py",
+      "sha256": "f3302e8fbac9d9cde65cfe295549f64b4aded54d21c6bac1d9a031a46a6801b1",
+      "syntax_parsed_only": true
+    },
+    {
+      "file": "caller_cases.py.txt",
+      "sha256": "25539a53f686fdd6e08142286ab90ee792cf23902e5bd0b3abe659d559b607f2",
+      "syntax_parsed_only": true
+    },
+    {
+      "file": "supervisor.py.txt",
+      "sha256": "e703e3a397234f0d6e95c8aee0ad6cf29d97014990483f6d478d2554cd7722bc",
+      "syntax_parsed_only": true
+    },
+    {
+      "file": "readback.py.txt",
+      "sha256": "7f1af6c537af62d05dde2d64a9f4e1eb98f7adb909599c2859ee58cb0b50cebe",
+      "syntax_parsed_only": true
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "direct_rocky_ssh_not_retried": true,
+  "evidence_free_inodes": 197253908,
+  "host": "sparky",
+  "local_mac_agent": "active",
+  "local_webmux": "active",
+  "madmax_mac_agent": "active",
+  "madmax_webmux": "active",
+  "observed_at": "2026-12-06T10:00:56.881465+00:00",
+  "prior_mac_heartbeats": "launcher-selection-1346/fleet-preflight.json; historical observation only",
+  "puck_coding_or_unattended_loop_started": false,
+  "puck_health": {
+    "name": "puck",
+    "status": "ok"
+  },
+  "puck_webmux_pid": 74148,
+  "workspace_mount_present": true
+}
