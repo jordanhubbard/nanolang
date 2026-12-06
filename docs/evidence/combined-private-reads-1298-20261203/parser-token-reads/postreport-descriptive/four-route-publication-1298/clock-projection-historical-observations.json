@@ -1,0 +1,23 @@
+{
+  "basis": "I inspect retained old serialized binder arguments only; I execute no new auditor.",
+  "historical_inputs": {
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-owner-repair-1350/runs/owner1350a20261206/source-model-py312-normal/source-model.json": "0a9def036272154533c5fa450d21e84b80b6d7e5b12592e019f50ff558a174cf",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-owner-repair-1350/runs/owner1350a20261206/source-model-py312-optimized/source-model.json": "2361d6b868c8e48f1763226a7ac313132deedc7222de512b82d7e26db4d0b848",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-owner-repair-1350/runs/owner1350a20261206/source-model-py315-normal/source-model.json": "d2f3406616d0b436ecb59bb8ab9770be17cfad1bef165c798f940d1b780d16bc",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-owner-repair-1350/runs/owner1350a20261206/source-model-py315-optimized/source-model.json": "c16d832366503fb51c5ed0b2cdf442f469700dab2525ab41c86a1c42f1379224"
+  },
+  "metadata_only": true,
+  "new_helper_executed": false,
+  "normalization_is_unrun": true,
+  "observed_worker_local_dimensions": [
+    "*_context.controller_pid",
+    "*_context.executable",
+    "ready.controller",
+    "*_packet.helper_ppid",
+    "*_packet.parent.first_bsd.ppid",
+    "*_packet.parent.second_bsd.ppid",
+    "*_packet.parent.path.bytes_hex/result",
+    "pre/mid/zombie_packet.child.path.bytes_hex/result"
+  ],
+  "raw_observations_retained": true
+}

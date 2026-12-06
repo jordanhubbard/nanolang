@@ -1,5 +1,6 @@
 """I inspect complete serialized source reports without replaying their code."""
 import hashlib,json
+from pathlib import PurePosixPath
 
 CLOCK_MESSAGE='I require my captured finish-request clock to pass unchanged through q, binder and returned data.'
 FORWARD_MESSAGE='I require my actual retained publication pair unchanged in returned control data.'
@@ -11,7 +12,7 @@ def canonical(value):return json.dumps(value,sort_keys=True,ensure_ascii=True,al
 def integer(value,minimum=0):return type(value) is int and value>=minimum
 def schema(value,keys,check,label):check(type(value) is dict and set(value)==set(keys),label+' exact schema')
 
-def audit(evidence,source_map,specs,adoption,native_raw,contract,check):
+def audit(evidence,source_map,specs,adoption,native_raw,contract,worker,check):
  schema(evidence,contract['source_fields'],check,'complete source report');check(evidence['kind']=='fourpub1352_source_body_models' and evidence['complete'] is True and evidence['prepared_context_stubbed'] is True and all(evidence[k] is False for k in AUTHORITY_FLAGS),'I preserve the exact modeled-source authority boundary.')
  check(evidence['exit_enforcement_completed'] is True and canonical(evidence['exit_enforcement_markers'])==canonical(dict(owned_fds_restored=True,threads_signals_restored=True,final_guard_bindings_checked=True)) and evidence['exit_marker_interpretation']=='I report invariants enforced by successful Effects.__exit__, not independent measurements.','I distinguish code-enforced exit invariants from independent state measurements.')
  groups={'live':6,'alarm':21,'identity':74};check(set(evidence['original_matrices'])==set(evidence['original_cases'])==set(evidence['original_prefix_sha256'])==set(evidence['original_prefix_observations'])==set(evidence['extra_append_counts'])==set(groups),'I retain the three complete original matrices.')
@@ -28,16 +29,32 @@ def audit(evidence,source_map,specs,adoption,native_raw,contract,check):
  for row in evidence['selected_data_reads']:
   schema(row,('name','bytes','sha256'),check,'selected data read');check(row['name'] in adoption['producer'] and all(row[k]==adoption['producer'][row['name']][k] for k in ('bytes','sha256')),'I bind every modeled data read to the actual selected96file package.')
  effect=evidence['effects'];schema(effect,contract['effect_fields'],check,'source effect observations');check(effect['guard_registered'] is True and effect['blocked']==[] and effect['secondary_errors']==[] and len(effect['safe_tests'])==4 and bool(effect['safe_refusals']) and len(effect['audit_synthetic_refusals'])==11 and integer(effect['clock_calls'],1) and integer(effect['wrapped_clock_classes'],1),'I retain all before-effect refusals and a clean modeled effect exit.')
- proofs=evidence['proofs'];check(set(proofs)=={'live','alarm'},'I retain both actual source clock proofs.');tokens=[]
+ proofs=evidence['proofs'];check(set(proofs)=={'live','alarm'},'I retain both actual source clock proofs.');tokens=[];normalized_proofs=json.loads(canonical(proofs));normalized_paths=[]
  for route,line in (('live',919),('alarm',1280)):
   proof=proofs[route];schema(proof,('calls','successful_forwarding'),check,'source clock proof');planned=[s for s in specs if s['route']==route and s['kind']!='post-public-retained-refusal'];check(len(proof['calls'])==len(planned),'I preserve every selected/nearby/substitution/omission clock-proof call.')
   for row,spec in zip(proof['calls'],planned):
    schema(row,('route','variant','call','success'),check,'actual clock-proof call');variant=spec['kind'] if spec['kind'] in ('q-write-substitution','omitted-receipt') else 'selected';wanted=spec['expected_forwarded'] and spec['kind']!='q-write-substitution';check(row['route']==route and row['variant']==variant and integer(row['call'],1) and row['success'] is wanted,'I retain exact scoped clock-proof outcomes.');tokens.append(row['call'])
   positive=proof['successful_forwarding'];check(len(positive)>=2 and [p['clock_tag']['call'] for p in positive]==[c['call'] for c in proof['calls'] if c['success']],'I require nonvacuous actual tagged positives and no hidden successes.')
-  for good in positive:
+  for good_index,good in enumerate(positive):
    schema(good,('route','variant','clock_tag','q','binder','returned_finish','exact_source_capture_forwarded','source_host_authenticated'),check,'actual clock-forwarding success');tag=good['clock_tag'];schema(tag,('call','route','line','value','file','variant'),check,'actual source clock capture');q=good['q'];binder=good['binder'];schema(q,('call','finish','deadline','write_before'),check,'actual q observation');schema(binder,('call','finish_local','arguments'),check,'actual binder observation');t=tag['value']
    check(tag in effect['clock_tags'] and tag['file']=='native_controller.py' and tag['route']==good['route']==route and tag['line']==line and tag['variant']==good['variant'] and tag['call']==q['call']==binder['call'] and all(type(v) is int for v in (t,good['returned_finish'],q['finish'],q['deadline'],q['write_before'],binder['finish_local'],binder['arguments']['finish_request_ns'])),'I bind actual captured source code/line/call and exact integer clocks.')
    check(t==good['returned_finish']==q['finish']==binder['finish_local']==binder['arguments']['finish_request_ns'] and q['deadline']==t+2*10**9 and q['write_before']>t and good['exact_source_capture_forwarded'] is True and good['source_host_authenticated'] is False,'I independently recompute captured finish/q/binder/return equality within the source model.')
+   # I bind only named worker-local PID/path fields to this actual worker.
+   # I preserve the full raw arguments in the source artifact, including their
+   # original byte length/hash. No other scalar or packet member is removed.
+   args=binder['arguments'];normalized=normalized_proofs[route]['successful_forwarding'][good_index]['binder']['arguments'];pid=worker['pid'];check(integer(pid,1) and type(args['ready']['controller']) is int and args['ready']['controller']==pid,'I bind the actual ready controller to the parent-recorded worker PID.');normalized['ready']['controller']='source_observed_pid'
+   normalized_paths.append(route+':ready.controller')
+   for context_name,context in args.items():
+    if not context_name.endswith('_context'):continue
+    packet_name=context_name[:-8]+'_packet';packet=args[packet_name];target_context=normalized[context_name];target_packet=normalized[packet_name];executable=context['executable'];exe=PurePosixPath(executable);private=PurePosixPath(worker['environment']['TMPDIR'])/'source-model-private'
+    check(type(executable) is str and exe.is_absolute() and exe.parent.parent==private and exe.parent.name.startswith('watched-pump-data-') and exe.name=='owned_fixture' and type(context['controller_pid']) is int and context['controller_pid']==pid,'I bind the exact observed controller/private executable before normalization.');target_context['controller_pid']='source_observed_pid';target_context['executable']='/source_private_paths/owned_fixture';normalized_paths.extend((route+':'+context_name+'.controller_pid',route+':'+context_name+'.executable'))
+    check(type(packet['helper_ppid']) is int and packet['helper_ppid']==pid,'I bind the actual query helper parent to this worker.');target_packet['helper_ppid']='source_observed_pid';normalized_paths.append(route+':'+packet_name+'.helper_ppid')
+    for field in ('first_bsd','second_bsd'):
+     check(type(packet['parent'][field]['ppid']) is int and packet['parent'][field]['ppid']==pid,'I bind both actual parent BSD projections to this worker PID.');target_packet['parent'][field]['ppid']='source_observed_pid';normalized_paths.append(route+':'+packet_name+'.parent.'+field+'.ppid')
+    for role in ('parent','child'):
+     observed=packet[role]['path'];target_path=target_packet[role]['path'];raw_path=executable.encode();check(type(observed['bytes_hex']) is str and type(observed['result']) is int,'I retain exact serialized native-path byte/count types.')
+     if context_name=='absent_context' and role=='child':check(observed['bytes_hex']=='' and observed['result']==0,'I preserve the exact absent child path without normalization.');continue
+     check(observed['bytes_hex']==raw_path.hex() and observed['result']==len(raw_path),'I bind both hex path bytes and their actual reported length before normalization.');fixed=b'/source_private_paths/owned_fixture';target_path['bytes_hex']=fixed.hex();target_path['result']=len(fixed);normalized_paths.extend((route+':'+packet_name+'.'+role+'.path.bytes_hex',route+':'+packet_name+'.'+role+'.path.result'))
  check(sorted(tokens)==list(range(1,len(tokens)+1)) and len(set(tokens))==len(tokens),'I retain every unique actual clock-proof call token.')
  variants=evidence['source_variants'];check(len(variants)==6 and [(r['kind'],r['route']) for r in variants]==[('q-write-substitution','live'),('q-write-substitution','alarm')]+[('omitted-receipt',r) for r in ('live','wrong-parent','nonfatal','alarm')],'I retain both q and all four omitted-receipt sensitivities, separately scoped.')
  for row in variants:
@@ -58,4 +75,4 @@ def audit(evidence,source_map,specs,adoption,native_raw,contract,check):
    if 'sensitivity' in row:
     sensitive=row['name'] in ('foreign-replacement-globals','foreign-failure-cell','foreign-prepared-cell','non-list-prepared','repeated-prepared');check(row['guard_disabled_admission_checked'] is sensitive and (row['sensitivity'] is not None) is sensitive,'I distinguish the five actual attributed sensitivities from remaining negative-only controls.')
     if sensitive:check(row['sensitivity']['guard_disabled_admits_unentered_lease'] is True and row['sensitivity']['inverse_checked'] is True,'I retain a scoped exact-predicate source attribution witness.')
- return dict(original_matrices=evidence['original_matrices'],original_cases=evidence['original_cases'],prefixes=evidence['original_prefix_sha256'],full_prefix_observations=evidence['original_prefix_observations'],extra_appends=evidence['extra_append_counts'],source_requests=requests,source_executions=executions,selected_data_reads=evidence['selected_data_reads'],proofs=proofs,variants=variants,effects=effect,controls={key:evidence[key] for key in CONTROL_COUNTS},exit_enforcement_markers=evidence['exit_enforcement_markers'],exit_marker_interpretation=evidence['exit_marker_interpretation'],source_model_only=True,source_host_authenticated=False,whole_main_approved=False,release_accepted=False)
+ return dict(original_matrices=evidence['original_matrices'],original_cases=evidence['original_cases'],prefixes=evidence['original_prefix_sha256'],full_prefix_observations=evidence['original_prefix_observations'],extra_appends=evidence['extra_append_counts'],source_requests=requests,source_executions=executions,selected_data_reads=evidence['selected_data_reads'],proofs=normalized_proofs,worker_local_normalized_field_paths=normalized_paths,variants=variants,effects=effect,controls={key:evidence[key] for key in CONTROL_COUNTS},exit_enforcement_markers=evidence['exit_enforcement_markers'],exit_marker_interpretation=evidence['exit_marker_interpretation'],source_model_only=True,source_host_authenticated=False,whole_main_approved=False,release_accepted=False)

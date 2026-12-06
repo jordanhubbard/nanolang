@@ -1,0 +1,38 @@
+from pathlib import Path
+import ast,hashlib,json,subprocess
+R=Path.cwd();D=R/'docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298'
+def need(ok,label):
+ if not ok:raise AssertionError(label)
+def sha(raw):return hashlib.sha256(raw).hexdigest()
+def tree(name):return ast.parse((D/name).read_bytes(),filename=name)
+def fn(root,name):return next(n for n in ast.walk(root) if isinstance(n,ast.FunctionDef) and n.name==name)
+prior=subprocess.check_output(['git','show','HEAD:'+str((D/'api_models.py').relative_to(R))]);need((D/'api_models.before-positive-readback.py.txt').read_bytes()==prior,'I retain my exact prior unrun API helper.');current=(D/'api_models.py').read_text()
+new=""" current_public_positives=[]
+ with m.monitored():
+  for route in fixtures_module.ROUTES:
+   for api in ('raw','document'):
+    value=good(api,route);result=semantic(value);values=positives[(api,route)][0];current_public_positives.append(dict(api=api,control=route,request_sha256=sha(encode(token(values))),semantic=result,semantic_sha256=sha(encode(result)),direct_semantic_sha256=sha(encode(positives[(api,route)][1]))))"""
+old=" with m.monitored():\n  for route in fixtures_module.ROUTES:good('raw',route);good('document',route)";need(current.count(new)==1,'I require the exact existing six-route loop retention edit.');back=current.replace(new,old).replace('current_public_positives=current_public_positives,','').replace('api_execution_trace=list(m.executions),','');need(back.encode()==prior,'I prove an exact inverse for only retained positive results and the monitor trace; I add no API or startup call.')
+contract=json.loads((D/'readback-api-schema.json').read_bytes());api=tree('api_models.py');result=next(n.value for n in fn(api,'run').body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='result' for t in n.targets));need(set(contract['evidence_fields'])=={k.arg for k in result.keywords},'I derive all actual API report fields from the writer.')
+for role,row in contract['result_schemas'].items():
+ t=tree('readers/'+row['file']);c=next(n for n in t.body if isinstance(n,ast.ClassDef) and n.name=='Result');fields={n.target.id:ast.unparse(n.annotation) for n in c.body if isinstance(n,ast.AnnAssign)};defaults={n.target.id:ast.literal_eval(n.value) for n in c.body if isinstance(n,ast.AnnAssign) and ast.unparse(n.annotation)=='bool'};need(row['fields']==fields and row['bool_defaults']==defaults,'I match every selected typed semantic field and authority default '+role)
+source_prior=subprocess.check_output(['git','show','HEAD:'+str((D/'readback_source.py').relative_to(R))]);need((D/'readback_source.before-worker-local-normalization.py.txt').read_bytes()==source_prior,'I preserve the exact prior unrun source auditor.')
+main=tree('readback.py');metadata=fn(main,'load_metadata');allow=next(n for n in ast.walk(metadata) if isinstance(n,ast.Compare) and isinstance(n.left,ast.Name) and n.left.id=='name' and isinstance(n.comparators[0],ast.Tuple));names=ast.literal_eval(allow.comparators[0]);need(set(names)=={'readback_publication.py','readback_storage.py','readback_owner.py','readback_source.py','readback_api.py'},'I load only the finite reviewed metadata audit set.')
+text=(D/'readback.py').read_text();need(text.index("review['verdict']=='approve'")<text.index('audits={name:load_metadata') and text.index('current_map(before);')<text.index('audits={name:load_metadata'),'I place actual COMPLETE and full input custody before any new metadata module load.')
+for name in ('readback_api.py','readback_source.py'):
+ for call in (n for n in ast.walk(tree(name)) if isinstance(n,ast.Call)):
+  need(not (isinstance(call.func,ast.Name) and call.func.id in ('exec','eval','compile','open','__import__')),'I author no target loader/open primitive in pure API/source auditors.')
+  need(not (isinstance(call.func,ast.Attribute) and call.func.attr in ('open','read_bytes','read_text','exec_module','load_module','Popen','system')),'I author no producer/filesystem/process replay in pure auditors.')
+plan_names=sorted({n.args[0].value for n in ast.walk(fn(main,'main')) if isinstance(n,ast.Call) and isinstance(n.func,ast.Name) and n.func.id=='plan' and n.args and isinstance(n.args[0],ast.Constant)})
+files=('readback.py','readback.orchestration-v1.py.txt','readback_api.py','readback-api-schema.json','api_models.py','api_models.before-positive-readback.py.txt','readback_source.py','readback_source.before-worker-local-normalization.py.txt','clock-projection-historical-observations.json');hashes={}
+for name in files:
+ raw=(D/name).read_bytes();hashes[name]=dict(bytes=len(raw),sha256=sha(raw))
+ if name.endswith(('.py','.py.txt')):ast.parse(raw,filename=name)
+ else:json.loads(raw)
+selected=json.loads((D/'selection-inventory.json').read_bytes())
+for row in selected:
+ raw=(R/row['path']).read_bytes();need(len(raw)==row['bytes']<=row['limit'] and sha(raw)==row['sha256'],'I preserve every selected source/data snapshot.')
+need(len(selected)==125 and sum(r['bytes'] for r in selected)==11451583,'I preserve my complete selected package.');need(sha((D.parent/'selected_epoch.py').read_bytes())=='49ab72d89e403da33fd551a24214486e6d8b31d572a6dd6ac368a36dd1c4db4e','I leave the external entry unactivated.');need(sha((R/'src/module_builder.c').read_bytes())=='bb1485f6d941ee5357b8cb76c249e4bd6cbfca4545d6934048915c703c3325cc','I preserve protected C.');need(not (D/'collection-reservation.json').exists(),'I reserve no collection before COMPLETE.')
+record=dict(metadata_only=True,new_helper_executed=False,readback_executed=False,collection_reserved=False,files=hashes,api_observation_edit_exact_inverse_checked=True,additional_API_calls=0,additional_startup_children=0,planned_current_positive_semantic_rows=12,typed_result_schemas=sorted(contract['result_schemas']),exact_API_report_fields=contract['evidence_fields'],finite_metadata_auditors=list(names),actual_COMPLETE_custody_precedes_metadata_module_load=True,required_configuration_plan_keys=plan_names,full_readback_orchestration_authored=True,full_readback_qualified=False,worker_local_clock_normalization_is_unrun=True,selected_snapshots=125,selected_bytes=11451583,external_entry_activated=False,whole_main_approved=False,release_accepted=False,remaining=['I finish all required helper/guard sensitivity authoring and audit coverage.','I pin both actual interpreters and the complete stdlib/extension/runtime dependency closure.','I author final collection inputs containing every new helper/plan/reference.','I deliberately activate the pending entry before COMPLETE input pinning.','I obtain actual restricted COMPLETE approval before every new helper, API, readback, control, startup or reservation.','I collect exactly one fresh fixed cohort, audit actual evidence, obtain RESULTS approval, seal and land.'])
+with (D/'api-full-readback-authoring-checks.json').open('x') as f:json.dump(record,f,indent=2,sort_keys=True);f.write('\n')
+print(json.dumps({k:record[k] for k in ('metadata_only','new_helper_executed','additional_API_calls','planned_current_positive_semantic_rows','full_readback_orchestration_authored','full_readback_qualified','external_entry_activated')}))

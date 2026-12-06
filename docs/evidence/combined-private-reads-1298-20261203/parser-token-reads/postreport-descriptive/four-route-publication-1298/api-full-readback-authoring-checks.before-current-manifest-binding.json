@@ -1,0 +1,129 @@
+{
+  "actual_COMPLETE_custody_precedes_metadata_module_load": true,
+  "additional_API_calls": 0,
+  "additional_startup_children": 0,
+  "api_observation_edit_exact_inverse_checked": true,
+  "collection_reserved": false,
+  "exact_API_report_fields": [
+    "api_execution_trace",
+    "api_reader_executions",
+    "baseline_capture",
+    "captured_calls",
+    "clock_authenticated",
+    "current_public_positives",
+    "direct_reader_graphs",
+    "document_composition_controls",
+    "document_domain_controls",
+    "fixed_run_method_controls",
+    "full_control_document_semantics_checked",
+    "graph_instances",
+    "graph_records",
+    "historical_epoch_relations",
+    "independent_full_reader_checked",
+    "isolated_absence_guard",
+    "kind",
+    "native_execution",
+    "observed_probe_paths",
+    "other_four_whole_documents_checked",
+    "ownership_controls",
+    "public_requests",
+    "raw_routes_checked",
+    "reader_files",
+    "release_accepted",
+    "reported_control_documents_checked",
+    "reported_documents_composed",
+    "selection",
+    "selection_tamper_controls",
+    "source_host_authenticated",
+    "source_model_only",
+    "startup",
+    "stat_records",
+    "synthetic_constants",
+    "whole_main_approved"
+  ],
+  "external_entry_activated": false,
+  "files": {
+    "api_models.before-positive-readback.py.txt": {
+      "bytes": 24767,
+      "sha256": "ac62ed435f97349b7e5dcced39bc9217a09a8dfa74c636b572353e7f37e03296"
+    },
+    "api_models.py": {
+      "bytes": 25178,
+      "sha256": "e51632e1cf8d576b231a6097c01b6154a64f8a0dd50c44284f5486039d311699"
+    },
+    "clock-projection-historical-observations.json": {
+      "bytes": 1638,
+      "sha256": "b1d070f1c98ba654aae6bbe7d868734e2e9492b5a932be71f96bca8fe4dd4611"
+    },
+    "readback-api-schema.json": {
+      "bytes": 13539,
+      "sha256": "3c1868ac007e939fb6a32bc3cd7660234d49e4d88cc5ed929c59c2e5e0fa4256"
+    },
+    "readback.orchestration-v1.py.txt": {
+      "bytes": 14503,
+      "sha256": "caee57f17cd823a681d22c54a4187a103cfb324d6f93bb9f349ee8b12ac3dc73"
+    },
+    "readback.py": {
+      "bytes": 16627,
+      "sha256": "03685fd1bcdb9831a10204118066c01499eea962644f569313b9060cec258082"
+    },
+    "readback_api.py": {
+      "bytes": 22124,
+      "sha256": "c0bab11bd8899cfbfac2c35c086e1a776934d75bf02f86e7f9b960fc34dd6d02"
+    },
+    "readback_source.before-worker-local-normalization.py.txt": {
+      "bytes": 12529,
+      "sha256": "810dd61fbbb7c8854e5a5d2dff9406fc23db91756e702be4962ed91bf8234663"
+    },
+    "readback_source.py": {
+      "bytes": 15786,
+      "sha256": "abeb08232f4cd8bf75cc40cad2f4c805a2a80109a95111bf71ea5b36c04cd6d3"
+    }
+  },
+  "finite_metadata_auditors": [
+    "readback_publication.py",
+    "readback_storage.py",
+    "readback_owner.py",
+    "readback_source.py",
+    "readback_api.py"
+  ],
+  "full_readback_orchestration_authored": true,
+  "full_readback_qualified": false,
+  "metadata_only": true,
+  "new_helper_executed": false,
+  "planned_current_positive_semantic_rows": 12,
+  "readback_executed": false,
+  "release_accepted": false,
+  "remaining": [
+    "I finish all required helper/guard sensitivity authoring and audit coverage.",
+    "I pin both actual interpreters and the complete stdlib/extension/runtime dependency closure.",
+    "I author final collection inputs containing every new helper/plan/reference.",
+    "I deliberately activate the pending entry before COMPLETE input pinning.",
+    "I obtain actual restricted COMPLETE approval before every new helper, API, readback, control, startup or reservation.",
+    "I collect exactly one fresh fixed cohort, audit actual evidence, obtain RESULTS approval, seal and land."
+  ],
+  "required_configuration_plan_keys": [
+    "adoption.json",
+    "loader-plan.json",
+    "prior-owner-api.json",
+    "readback-api-schema.json",
+    "readback-source-schema.json",
+    "route-schema-plan.json",
+    "runtime-effect-bindings.json",
+    "source-case-table.json",
+    "source-lease-sites.json",
+    "transitive-load-map.json"
+  ],
+  "selected_bytes": 11451583,
+  "selected_snapshots": 125,
+  "typed_result_schemas": [
+    "capture",
+    "document",
+    "protocol",
+    "publication",
+    "raw",
+    "root"
+  ],
+  "whole_main_approved": false,
+  "worker_local_clock_normalization_is_unrun": true
+}
