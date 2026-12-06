@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "/home/jkh/.mac/lib/python/cpython-3.14.7-linux-aarch64-gnu/bin/python3.14",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/zip-transport-ram-readback.py.txt"
+  ],
+  "exit_code": 0,
+  "seconds": 0.21478708399808966,
+  "source_sha256": "d3c627ba4ab6f637721b6194a97f774035e31951b285bbfd2998975b5abe94fd",
+  "source_after_sha256": "d3c627ba4ab6f637721b6194a97f774035e31951b285bbfd2998975b5abe94fd",
+  "stdout_sha256": "6e8151c03cb718b20a2ade7466f0f27810d362052307be2286b80ce41322f479",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

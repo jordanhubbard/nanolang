@@ -1,0 +1,26 @@
+"""I retain external launch facts without changing the reviewed supervisor."""
+from pathlib import Path
+import hashlib,json,os,signal,subprocess,sys,time
+R=Path.cwd();B=R/'docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive'
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def main():
+    record_path=B/'zip-transport-launch-invocation.json'
+    with record_path.open('x') as out:json.dump({'complete':False},out)
+    source=Path(__file__).resolve();executable=Path(sys.executable).resolve();argv=[str(executable),str(B/'zip-transport-supervisor.py.txt')]
+    report=dict(complete=False,argv=argv,cwd=str(R),supervisor_interpreter_version=sys.version,supervisor_interpreter_sha256=sha(executable),
+                launch_source_sha256=sha(source),sys_platform=sys.platform,uname=list(os.uname()),environment='inherited unchanged',
+                environment_key_filter='name starts with LD_ or PYTHON',environment_key_names=sorted(k for k in os.environ if k.startswith(('LD_','PYTHON'))),
+                stdin='inherited from launch tooling',timed_out=False)
+    start=time.monotonic()
+    try:
+        with (B/'zip-transport-supervisor.stdout.txt').open('x') as out,(B/'zip-transport-supervisor.stderr.txt').open('x') as err:
+            p=subprocess.Popen(argv,stdout=out,stderr=err,start_new_session=True);report.update(pid=p.pid,pgid=os.getpgid(p.pid))
+            try:report['exit_code']=p.wait(timeout=800)
+            except subprocess.TimeoutExpired:os.killpg(p.pid,signal.SIGKILL);report['exit_code']=p.wait();report['timed_out']=True
+        report['complete']=True
+    finally:
+        report.update(seconds=time.monotonic()-start,launch_source_after_sha256=sha(source))
+        for kind in ['stdout','stderr']:report[kind+'_sha256']=sha(B/('zip-transport-supervisor.'+kind+'.txt'))
+        record_path.write_text(json.dumps(report,indent=2,sort_keys=True)+'\n')
+    print(json.dumps({k:report[k] for k in ['exit_code','timed_out','seconds']}))
+if __name__=='__main__':main()

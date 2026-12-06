@@ -1,0 +1,34 @@
+{
+  "action": "one invocation of the unchanged results-reviewed cleanup-v2 helper",
+  "argv": [
+    "/home/jkh/.mac/lib/python/cpython-3.14.7-linux-aarch64-gnu/bin/python3.14",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/zip-transport-ram-cleanup-v2.py.txt"
+  ],
+  "complete": true,
+  "exit_code": 0,
+  "required_pins": [
+    "zip-transport-ram-cleanup-v2.py.txt",
+    "zip-transport-ram-config.json",
+    "zip-transport-ram-supervisor.py.txt",
+    "zip-transport-ram-launch.py.txt",
+    "zip-transport-ram-check.py.txt",
+    "zip-transport-ram-actual-invocation.json",
+    "zip-transport-ram-readback.json",
+    "zip-transport-ram-readback.stdout.json",
+    "reader_zip.py",
+    "zip-transport-ram-315.stdout.json",
+    "zip-transport-ram-315.stderr.txt",
+    "zip-transport-ram-312.stdout.json",
+    "zip-transport-ram-312.stderr.txt",
+    "zip-transport-ram-315-opt.stdout.json",
+    "zip-transport-ram-315-opt.stderr.txt",
+    "zip-transport-ram-312-opt.stdout.json",
+    "zip-transport-ram-312-opt.stderr.txt"
+  ],
+  "scratch_argv_bound": true,
+  "seconds": 0.10057062900159508,
+  "source_after_sha256": "058cbf106f618fb2fb574ce175c39a338fae865fb30d0a98d7848b26ab047d42",
+  "source_sha256": "058cbf106f618fb2fb574ce175c39a338fae865fb30d0a98d7848b26ab047d42",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "8c08611d8c5dbc6b8f7cdf13d335aa34d80652682606de0a8de970c13c66ff34"
+}

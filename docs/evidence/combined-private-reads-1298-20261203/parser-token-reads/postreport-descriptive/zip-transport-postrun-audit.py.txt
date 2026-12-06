@@ -1,0 +1,32 @@
+"""I independently verify launch/storage/argv facts without replaying a reader."""
+from pathlib import Path
+import hashlib,json
+R=Path.cwd();B=R/'docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive';checks=[]
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def need(label,ok):
+    if not ok:raise AssertionError(label)
+    checks.append(label)
+def doc(name):return json.loads((B/name).read_bytes())
+def main():
+    actual=doc('zip-transport-ram-actual-invocation.json');config=doc('zip-transport-ram-config.json');launch=doc('zip-transport-ram-launch-invocation.json');inv=doc('zip-transport-ram-complete-v2-invocation.json')
+    need('actual reviewed output bound',sha(B/'zip-transport-ram-complete-v2-review.json')==inv['review_sha256'])
+    need('actual external launch success',launch['complete'] and launch['exit_code']==0 and not launch['timed_out'])
+    need('retained launch source',sha(B/'zip-transport-ram-launch.py.txt')==launch['launch_source_sha256']==launch['launch_source_after_sha256'])
+    for kind in ['stdout','stderr']:need('external supervisor '+kind,sha(B/('zip-transport-ram-supervisor.'+kind+'.txt'))==launch[kind+'_sha256'] and (B/('zip-transport-ram-supervisor.'+kind+'.txt')).read_bytes()==b'')
+    need('actual tmpfs backing recorded',actual['storage_preflight']['RAM_fstype']=='tmpfs' and actual['storage_preflight']['RAM']['path']=='/dev/shm')
+    need('expected empty residue directories',sorted((r['path'],r['mode']) for r in actual['RAM_residue'])==[(n,0o40700) for n in ['312','312-opt','315','315-opt']])
+    calls=0;counts=[]
+    for run in actual['runs']:
+        label=run['label'];r=doc('zip-transport-ram-'+label+'.stdout.json');expected=[config['interpreters'][run['version']]['executable'],'-I','-S','-B','-P']+(['-O'] if run['optimized'] else [])
+        expected += [str(B/'zip-transport-ram-check.py.txt'),str(Path(config['scratch'])/label)]
+        if not run['optimized']:expected += [config['archive'],str(B/'zip-transport-reference.json')]
+        need('exact argv '+label,run['argv']==expected)
+        need('actual pinned interpreter '+label,sha(Path(expected[0]))==config['interpreters'][run['version']]['executable_sha256'])
+        need('reported interpreter version '+label,r['version']==config['interpreters'][run['version']]['sys_version'])
+        need('preserved scopes '+label,r['complete'] and run['exit_code']==0 and not run['timed_out'] and r['actual_reader_verify_invocations']==(0 if run['optimized'] else 1))
+        calls+=r['actual_reader_verify_invocations'];counts.append(r['count'])
+    need('two recorded real API invocations',calls==2)
+    need('actual check observation counts',counts==[701,701,695,695])
+    result={'complete':True,'checks':len(checks),'labels':checks,'actual_reader_API_invocations':calls,'four_mode_checks':sum(counts),'scope':'launch/storage/argv custody only; no new reader execution'}
+    (B/'zip-transport-postrun-audit.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps({'complete':True,'checks':len(checks)}))
+if __name__=='__main__':main()

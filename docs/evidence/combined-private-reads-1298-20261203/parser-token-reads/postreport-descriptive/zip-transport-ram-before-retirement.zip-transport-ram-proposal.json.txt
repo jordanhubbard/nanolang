@@ -1,0 +1,11 @@
+{
+  "reader_source_sha256": "0953c558feab8821c02addbfdf77655b754fb02f2396789a5715724edb71fc64",
+  "checker_inverse_exact": true,
+  "existing_sources_edited": false,
+  "old_refusal_preserved": true,
+  "old_cohort_reserved": false,
+  "old_candidate_runs": 0,
+  "original_floors_lowered": false,
+  "proposed_scratch": "/dev/shm/nanolang-zip-transport-20261206-v1",
+  "cached_archive_remains_on_original_mount": true
+}

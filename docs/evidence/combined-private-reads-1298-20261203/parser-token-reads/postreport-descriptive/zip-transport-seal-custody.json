@@ -1,0 +1,9 @@
+{
+  "cleanup_record_exists": true,
+  "cleanup_complete": true,
+  "cleanup_sha256": "c7aa3a7dd186fa196e0bcf691ed66981d8f048ff079140043052d2434adca92c",
+  "directories_removed": 5,
+  "cleanup_rerun": false,
+  "roadmap_edited_before_seal": true,
+  "scope": "later custody observations; no claim reviewer observed future actions/bytes"
+}

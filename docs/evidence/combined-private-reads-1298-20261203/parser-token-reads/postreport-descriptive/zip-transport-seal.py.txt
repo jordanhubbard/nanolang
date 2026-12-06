@@ -1,0 +1,20 @@
+"""I seal reviewed ZIP transport evidence; I run no target or artifact code."""
+from pathlib import Path
+import hashlib,json
+R=Path.cwd();B=R/'docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive'
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def main():
+    k='zip-transport-results';inv=json.loads((B/(k+'-invocation.json')).read_bytes());review=json.loads((B/(k+'-review.json')).read_bytes())['structured_output']
+    if not (inv['exit_code']==0 and inv['sources_unchanged'] and not inv['timed_out'] and review['verdict']=='approve' and 'full-reader ZIP transport' in review['scope']):raise RuntimeError('I refuse an unapproved seal.')
+    if any(f['severity'].lower() in ('medium','high','critical') for f in review['findings']):raise RuntimeError('I retain unresolved findings.')
+    for name,want in inv['source_after_sha256'].items():
+        if sha(R/name)!=want:raise RuntimeError('I refuse changed review inputs.')
+    if not json.loads((B/'zip-transport-readback.json').read_bytes())['complete']:raise RuntimeError('I require complete readback.')
+    names=set(inv['source_after_sha256']);names.update(str(p.relative_to(R)) for p in B.glob('zip-transport-*') if p.is_file() and p.name!='zip-transport-final-seal.json')
+    names.update([str((B/f).relative_to(R)) for f in ['reader_zip.py','check_reader_zip.py']]);names.add('docs/ROADMAP.md')
+    pins={n:sha(R/n) for n in sorted(names)};record={'complete':True,'files':len(pins),'sha256':pins,'scope':'transport custody only; full-reader/native/release remain open'}
+    with (B/'zip-transport-final-seal.json').open('x') as out:out.write(json.dumps(record,indent=2,sort_keys=True)+'\n')
+    for name,want in pins.items():
+        if sha(R/name)!=want:raise RuntimeError('I refuse changed sealed inputs.')
+    print(json.dumps({'complete':True,'files':len(pins),'seal_sha256':sha(B/'zip-transport-final-seal.json')}))
+if __name__=='__main__':main()

@@ -1,0 +1,28 @@
+"""I inspect pinned ZIP metadata as trusted authoring tooling, not the new reader."""
+from pathlib import Path
+import collections,hashlib,json,struct,zipfile
+P=Path('/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-cache/provider-artifacts/15830416017-f2b8ca59e9a943d4.zip')
+with P.open('rb') as source:
+ digest=hashlib.file_digest(source,'sha256').hexdigest()
+ assert digest=='f2b8ca59e9a943d4f28d46808cb66af62fd2fce5ddd9ea76560ebcfd804cdca3' and P.stat().st_size==73993603
+ source.seek(0)
+ with zipfile.ZipFile(source) as z:
+  counts=collections.Counter();descriptors=collections.Counter();local_versions=collections.Counter();sizes=[];last_end=0;gaps=[]
+  for item in sorted(z.infolist(),key=lambda row:row.header_offset):
+   if item.header_offset!=last_end:gaps.append([last_end,item.header_offset])
+   source.seek(item.header_offset);header=source.read(30);fields=struct.unpack('<4s5H3I2H',header)
+   _,version,flags,method,clock,date,crc,compressed,expanded,names,extras=fields
+   source.read(names+extras);data_end=item.header_offset+30+names+extras+item.compress_size
+   source.seek(data_end);descriptor=source.read(24)
+   counts[(item.flag_bits,item.compress_type,item.create_system,item.external_attr>>16,item.extract_version)]+=1
+   local_versions[(version,flags,method,compressed==0xffffffff,expanded==0xffffffff)]+=1
+   width=24 if compressed==expanded==0xffffffff else 16
+   if flags&8:descriptors[(descriptor[:4].hex(),width)]+=1;last_end=data_end+width
+   else:last_end=data_end
+   sizes.append(item.file_size)
+  record=dict(kind='trusted_fixed_pin_stdlib_metadata_inspection_not_new_reader',archive_bytes=P.stat().st_size,archive_sha256=digest,
+    members=len(sizes),expanded_declared_bytes=sum(sizes),largest_member=max(sizes),central_offset=z.start_dir,last_local_end=last_end,
+    local_gaps=gaps,central_profiles=[dict(profile=list(k),count=v) for k,v in counts.items()],local_profiles=[dict(profile=list(k),count=v) for k,v in local_versions.items()],
+    descriptor_profiles=[dict(signature=k[0],bytes=k[1],count=v) for k,v in descriptors.items()],
+    compressed_members_opened=False,extracted=False,target_reader_executed=False)
+ print(json.dumps(record,indent=2,sort_keys=True))

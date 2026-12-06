@@ -1,0 +1,31 @@
+{
+  "argv": [
+    "/home/jkh/.mac/lib/python/cpython-3.14.7-linux-aarch64-gnu/bin/python3.14",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/zip-transport-ram-supervisor.py.txt"
+  ],
+  "complete": true,
+  "cwd": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204",
+  "environment": "inherited unchanged",
+  "environment_key_filter": "name starts with LD_ or PYTHON",
+  "environment_key_names": [],
+  "exit_code": 0,
+  "launch_source_after_sha256": "ece45e34540cce218c6b8a07b74b1845e46053bb7c4b92749079f75eb75d9867",
+  "launch_source_sha256": "ece45e34540cce218c6b8a07b74b1845e46053bb7c4b92749079f75eb75d9867",
+  "pgid": 3506804,
+  "pid": 3506804,
+  "seconds": 2.61902865999582,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdin": "inherited from launch tooling",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "supervisor_interpreter_sha256": "088ab609cb7433b189a75cc8c355b6b5b91352d3ed4ba3bac8402c3e3bea68d6",
+  "supervisor_interpreter_version": "3.14.7 (main, Sep  1 2026, 14:16:03) [Clang 22.1.3 ]",
+  "sys_platform": "linux",
+  "timed_out": false,
+  "uname": [
+    "Linux",
+    "sparky",
+    "7.0.0-1025-nvidia",
+    "#26~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Tue Nov  3 19:27:25 UTC 2",
+    "aarch64"
+  ]
+}

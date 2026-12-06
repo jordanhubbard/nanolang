@@ -1,0 +1,36 @@
+"""I profile all compatibility-header facts without executing the new reader."""
+from pathlib import Path
+import collections,hashlib,json,struct,zipfile
+p=Path('/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-cache/provider-artifacts/15830416017-f2b8ca59e9a943d4.zip')
+profiles=collections.Counter();extras=collections.Counter();maxima=collections.Counter();mismatches=[];total_extra=0
+
+def extra_rows(raw,kind):
+ global total_extra
+ total_extra+=len(raw);offset=0;ids=set()
+ while offset<len(raw):
+  key,n=struct.unpack_from('<HH',raw,offset);offset+=4
+  assert n<=len(raw)-offset and key not in ids
+  ids.add(key);extras[(kind,hex(key),n)]+=1;offset+=n
+ assert offset==len(raw)
+
+with p.open('rb') as f:
+ assert hashlib.file_digest(f,'sha256').hexdigest()=='f2b8ca59e9a943d4f28d46808cb66af62fd2fce5ddd9ea76560ebcfd804cdca3'
+ f.seek(0)
+ with zipfile.ZipFile(f) as z:
+  maxima['archive_comment']=len(z.comment);central=z.start_dir
+  for index,info in enumerate(z.infolist()):
+   f.seek(central);h=struct.unpack('<4s6H3I5H2I',f.read(46));sig,made,needed,flags,method,clock,date,crc,c,u,n,e,comment,disk,internal,attrs,local=h
+   assert sig==b'PK\x01\x02';name=f.read(n);extra=f.read(e);f.read(comment);central+=46+n+e+comment
+   f.seek(info.header_offset);l=struct.unpack('<4s5H3I2H',f.read(30));lsig,ln,lf,lm,lt,ld,lcrc,lc,lu,nn,ee=l
+   local_name=f.read(nn);local_extra=f.read(ee)
+   assert lsig==b'PK\x03\x04'
+   if (ln,lf,lm,lt,ld,local_name)!=(needed,flags,method,clock,date,name):mismatches.append(index)
+   assert lcrc in (0,crc) and lc in (0,c) and lu in (0,u)
+   profiles[(made&255,made>>8,internal,attrs&0xffff,disk,lcrc==0,lc==0,lu==0)]+=1
+   extra_rows(extra,'central');extra_rows(local_extra,'local')
+   for key,value in [('name',n),('local_name',nn),('central_extra',e),('local_extra',ee),('file_comment',comment)]:maxima[key]=max(maxima[key],value)
+ record=dict(kind='metadata_only_fixed_pin_compatibility_profile',members=len(z.infolist()),profiles=[dict(fields=list(k),count=v) for k,v in profiles.items()],
+   profile_fields=['made_version','made_host','internal_attrs','DOS_attrs','central_disk','local_crc_zero','local_compressed_zero','local_expanded_zero'],
+   extras=[dict(kind=k[0],id=k[1],bytes=k[2],count=v) for k,v in extras.items()],maxima=dict(maxima),local_central_header_mismatches=mismatches,
+   local_crc_and_size_placeholders_checked=True,total_extra_bytes=total_extra,compressed_members_opened=False,target_reader_executed=False)
+ print(json.dumps(record,indent=2,sort_keys=True))

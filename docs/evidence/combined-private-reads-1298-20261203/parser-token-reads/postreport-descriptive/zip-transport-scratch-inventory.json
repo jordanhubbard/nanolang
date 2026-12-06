@@ -1,0 +1,25 @@
+{
+  "scope": "read-only relevant scratch/cache path inventory; no liveness/age/reclaim authority inferred",
+  "roots": [
+    {
+      "root": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-cache",
+      "command_exit": 0,
+      "seconds": 0.006281654998019803,
+      "regular_path_count": 102,
+      "groups": {
+        "provider-artifacts": 1,
+        "provider-data-inputs-20261206": 101
+      },
+      "stderr": ""
+    },
+    {
+      "root": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/observer-data-temp",
+      "command_exit": 1,
+      "seconds": 0.017013821001455653,
+      "regular_path_count": 0,
+      "groups": {},
+      "stderr": ""
+    }
+  ],
+  "files_removed": false
+}

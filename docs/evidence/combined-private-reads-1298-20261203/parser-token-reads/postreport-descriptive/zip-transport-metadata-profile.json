@@ -1,0 +1,43 @@
+{
+  "compressed_members_opened": false,
+  "extras": [],
+  "kind": "metadata_only_fixed_pin_compatibility_profile",
+  "local_central_header_mismatches": [],
+  "local_crc_and_size_placeholders_checked": true,
+  "maxima": {
+    "archive_comment": 0,
+    "central_extra": 0,
+    "file_comment": 0,
+    "local_extra": 0,
+    "local_name": 152,
+    "name": 152
+  },
+  "members": 1912,
+  "profile_fields": [
+    "made_version",
+    "made_host",
+    "internal_attrs",
+    "DOS_attrs",
+    "central_disk",
+    "local_crc_zero",
+    "local_compressed_zero",
+    "local_expanded_zero"
+  ],
+  "profiles": [
+    {
+      "count": 1912,
+      "fields": [
+        45,
+        3,
+        0,
+        32,
+        0,
+        true,
+        true,
+        true
+      ]
+    }
+  ],
+  "target_reader_executed": false,
+  "total_extra_bytes": 0
+}

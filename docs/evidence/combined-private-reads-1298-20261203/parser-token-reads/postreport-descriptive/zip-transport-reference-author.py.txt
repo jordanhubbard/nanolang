@@ -1,0 +1,23 @@
+"""I independently author reference hashes from a fixed-pinned ZIP using stdlib."""
+from pathlib import Path
+import hashlib,json,zipfile
+P=Path('/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-cache/provider-artifacts/15830416017-f2b8ca59e9a943d4.zip')
+with P.open('rb') as f:
+ digest=hashlib.file_digest(f,'sha256').hexdigest()
+ assert digest=='f2b8ca59e9a943d4f28d46808cb66af62fd2fce5ddd9ea76560ebcfd804cdca3' and P.stat().st_size==73993603
+ f.seek(0);rows=[]
+ with zipfile.ZipFile(f) as z:
+  for info in z.infolist():
+   h=hashlib.sha256();count=0
+   with z.open(info) as member:
+    while True:
+     chunk=member.read(65536)
+     if not chunk:break
+     h.update(chunk);count+=len(chunk)
+   assert count==info.file_size and not info.is_dir()
+   rows.append((info.filename,count,h.hexdigest()))
+ rows.sort();encoded=(json.dumps(rows,separators=(',',':'))+'\n').encode()
+ assert hashlib.sha256(encoded).hexdigest()=='17f1415a2522ba23e49650d187f900124ec7a08b40cf4bc409cc66ca42465e4a'
+ print(json.dumps(dict(kind='trusted_stdlib_reference_authoring_not_new_reader',archive_bytes=P.stat().st_size,archive_sha256=digest,rows=rows,
+   members=len(rows),expanded_bytes=sum(r[1] for r in rows),member_table_sha256=hashlib.sha256(encoded).hexdigest(),
+   compressed_members_opened=True,extracted=False,artifact_code_executed=False,target_reader_executed=False),indent=2,sort_keys=True))

@@ -1,0 +1,23 @@
+{
+  "kind": "zip-transport-design",
+  "started_at": "2026-12-06T01:49:06.632830+00:00",
+  "source_before_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/preimport-review-driver-v2.py.txt": "d003bb72f8e8222f7132f83838c60a2dac071cd610c3c94b9899c93d28e20b1b",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/provider-data-checkpoint.md": "a8715ede93a7c5ae577e616556b33cd24150d25515f6024e280c8a36e2cd92a5",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/provider-data-final-seal.json": "164d495db4d0438820dd33da4ca67aca635c3474c9254dac2e6169efc20dfb2c",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/provider-data-results-clarifications.md": "780c8b20fabab2e69d9ea0003f52cefa5b759314a7d581bd6605d1a984b9ccb5",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-plan.md": "abc313a7b38a3016add182010b489eb5ed89d6e33d7037a26da90b91f21fae6a",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-provider-checkpoint.md": "0efb85a32d7b72fd3c108180d4335d7aed84b5a3bd1c87a5286dbf824a87f280",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-provider-independent-readback.json": "5c56df3ce3ebb70cf123d6042dd2dc1d30b6dcaae15dadbe377ab46b2b6c927e",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-provider-plan.md": "792b3c82a157b21a50c4256a1212ba1ccbec0d88b5a4a8dce1a104bea38b5f54",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader_provider.py": "dcc69069b5fab2634f775c9acc42af2586d4ffeaf48405ec6d40864f99f6c8a4",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader_tree.py": "e9aec8a12981a7e9ccfbc6c3fa6cdb38fbbf72357a1d3a6e4d17f34125c8853b",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/zip-transport-design-inputs.json": "354d6b2621c387b991c4f0f90e57b4e4da0cee0ea59dd36e54bf50214ad119c6",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/zip-transport-design-prompt.txt": "b60df029f145aedc3b7e4183ef2f57bdafde3d0f0a40821bc7028b347b91b751",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/zip-transport-plan.md": "4e3100c6f5531d026ce836edf41e72c0943b2debcbe705af925ca02a242c64a3"
+  },
+  "prompt_sha256": "b60df029f145aedc3b7e4183ef2f57bdafde3d0f0a40821bc7028b347b91b751",
+  "complete": false,
+  "pid": 3179856,
+  "pgid": 3179856
+}

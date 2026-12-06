@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "/home/jkh/.mac/lib/python/cpython-3.14.7-linux-aarch64-gnu/bin/python3.14",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/zip-transport-reference-author.py.txt"
+  ],
+  "exit_code": 0,
+  "seconds": 0.8540154020010959,
+  "script_sha256": "fad2381a31b9f95a28994d2845c6459287a74c50161d59eb8f492b7fcf8a1b6b",
+  "stdout_sha256": "1e274b1deb1c32107f6fc1a569eb9ffa38d8b0161263dc597c42c47300df9b27",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

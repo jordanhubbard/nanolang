@@ -1,0 +1,23 @@
+"""I bind actual ZIP transport results and review custody without a target replay."""
+from pathlib import Path
+import hashlib,json
+R=Path.cwd();B=R/'docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive'
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def need(ok):
+    if not ok:raise RuntimeError('I refuse my ZIP transport final seal.')
+def main():
+    kind='zip-transport-results';inv=json.loads((B/(kind+'-invocation.json')).read_bytes());review=json.loads((B/(kind+'-review.json')).read_bytes())['structured_output']
+    need(inv['kind']==kind and inv['tools']==['Read','Glob','Grep'] and inv['restricted'] is True and inv['mcp_servers']==[] and inv['nested_agents_allowed'] is False and inv['source_edits_allowed'] is False)
+    need(inv['exit_code']==0 and inv['timed_out'] is False and inv['sources_unchanged'] is True and review['verdict']=='approve' and 'full-reader ZIP transport' in review['scope'])
+    need(all(f['severity'].lower() in ('low','info','advisory') for f in review['findings']))
+    need(sha(B/(kind+'-review.json'))==inv['review_sha256'] and sha(B/(kind+'-prompt.txt'))==inv['prompt_sha256'])
+    for name,want in inv['source_after_sha256'].items():need(sha(R/name)==want)
+    need(json.loads((B/'zip-transport-ram-readback.json').read_bytes())['complete'] is True)
+    names=set(inv['source_after_sha256']);names.update(str(p.relative_to(R)) for p in B.glob('zip-transport-*') if p.is_file() and p.name!='zip-transport-final-seal.json')
+    names.update([str((B/f).relative_to(R)) for f in ['reader_zip.py','check_reader_zip.py']]);names.add('docs/ROADMAP.md')
+    pins={n:sha(R/n) for n in sorted(names)}
+    record={'complete':True,'files':len(pins),'sha256':pins,'scope':'generic transport custody only; original volume capacity/full-reader/native/security/release remain open'}
+    with (B/'zip-transport-final-seal.json').open('x') as out:out.write(json.dumps(record,indent=2,sort_keys=True)+'\n')
+    for name,want in pins.items():need(sha(R/name)==want)
+    print(json.dumps({'complete':True,'files':len(pins),'seal_sha256':sha(B/'zip-transport-final-seal.json')}))
+if __name__=='__main__':main()

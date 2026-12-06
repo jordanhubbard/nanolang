@@ -1,0 +1,19 @@
+{
+  "fold_collisions": [],
+  "full_file_and_prefix_names": 1965,
+  "output_paths_checked_absent": [
+    "zip-transport-actual-invocation.json",
+    "zip-transport-launch-invocation.json",
+    "zip-transport-supervisor.stdout.txt",
+    "zip-transport-supervisor.stderr.txt",
+    "zip-transport-315.stdout.json",
+    "zip-transport-315.stderr.txt",
+    "zip-transport-312.stdout.json",
+    "zip-transport-312.stderr.txt",
+    "zip-transport-315-opt.stdout.json",
+    "zip-transport-315-opt.stderr.txt",
+    "zip-transport-312-opt.stdout.json",
+    "zip-transport-312-opt.stderr.txt"
+  ],
+  "scope": "trusted metadata-only prelaunch inspection; no target reader called"
+}

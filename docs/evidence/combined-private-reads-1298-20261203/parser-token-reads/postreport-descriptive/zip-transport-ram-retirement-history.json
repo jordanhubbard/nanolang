@@ -1,0 +1,26 @@
+{
+  "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/zip-transport-ram-supervisor.py.txt": {
+    "archive": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/zip-transport-ram-before-retirement.zip-transport-ram-supervisor.py.txt.txt",
+    "sha256": "de3cba7dd6d0ec0ab6a8e3b61d12fd54b004f10e7725f0550471251be1bb8be7"
+  },
+  "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/zip-transport-ram-config.json": {
+    "archive": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/zip-transport-ram-before-retirement.zip-transport-ram-config.json.txt",
+    "sha256": "a7b42da7f1dc58f9521581e1ea6417929ca746597e8873038370868d7b412f4f"
+  },
+  "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/zip-transport-ram-check.py.txt": {
+    "archive": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/zip-transport-ram-before-retirement.zip-transport-ram-check.py.txt.txt",
+    "sha256": "551d2893e88c58bdb58c3425057f5157a544853b1fb4e29646304ae931f9ee02"
+  },
+  "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/zip-transport-ram-launch.py.txt": {
+    "archive": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/zip-transport-ram-before-retirement.zip-transport-ram-launch.py.txt.txt",
+    "sha256": "ece45e34540cce218c6b8a07b74b1845e46053bb7c4b92749079f75eb75d9867"
+  },
+  "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/zip-transport-ram-readback.py.txt": {
+    "archive": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/zip-transport-ram-before-retirement.zip-transport-ram-readback.py.txt.txt",
+    "sha256": "68c050df965bceb09f618d59ecd4838a4b411669d2f9e9f4db7b32a2a5bf107f"
+  },
+  "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/zip-transport-ram-proposal.json": {
+    "archive": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/zip-transport-ram-before-retirement.zip-transport-ram-proposal.json.txt",
+    "sha256": "b71ff8b0c85967b656e906be96cc7ec128c764ec4be276fe09071144a6144e3f"
+  }
+}

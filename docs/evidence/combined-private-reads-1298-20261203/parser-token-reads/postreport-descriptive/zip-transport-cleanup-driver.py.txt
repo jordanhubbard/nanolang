@@ -1,0 +1,26 @@
+"""I check the review's cleanup advisories, then call the unchanged reviewed helper."""
+from pathlib import Path
+import hashlib,json,subprocess,sys,time
+R=Path.cwd();B=R/'docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive'
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def need(ok):
+    if not ok:raise RuntimeError('I refuse my cleanup preflight.')
+def main():
+    source=Path(__file__).resolve();record={'complete':False,'source_sha256':sha(source),'action':'one invocation of the unchanged results-reviewed cleanup-v2 helper'}
+    inv=json.loads((B/'zip-transport-results-invocation.json').read_bytes());pins=inv['source_after_sha256']
+    names=['zip-transport-ram-cleanup-v2.py.txt','zip-transport-ram-config.json','zip-transport-ram-supervisor.py.txt','zip-transport-ram-launch.py.txt','zip-transport-ram-check.py.txt','zip-transport-ram-actual-invocation.json','zip-transport-ram-readback.json','zip-transport-ram-readback.stdout.json','reader_zip.py']
+    for label in ['315','312','315-opt','312-opt']:names += ['zip-transport-ram-'+label+'.stdout.json','zip-transport-ram-'+label+'.stderr.txt']
+    for name in names:
+        path=B/name;need(pins[str(path.relative_to(R))]==sha(path))
+    actual=json.loads((B/'zip-transport-ram-actual-invocation.json').read_bytes());config=json.loads((B/'zip-transport-ram-config.json').read_bytes());root=Path(config['scratch'])
+    need(root==Path('/dev/shm/nanolang-zip-transport-20261206-v1'))
+    for run in actual['runs']:
+        marker=run['argv'].index(str(B/'zip-transport-ram-check.py.txt'));need(Path(run['argv'][marker+1])==root/run['label'])
+    need(not (B/'zip-transport-ram-cleanup.json').exists())
+    record['required_pins']=names;record['scratch_argv_bound']=True;record['argv']=[str(Path(sys.executable).resolve()),str(B/'zip-transport-ram-cleanup-v2.py.txt')]
+    start=time.monotonic();p=subprocess.run(record['argv'],capture_output=True,timeout=30)
+    (B/'zip-transport-cleanup.stdout.json').write_bytes(p.stdout);(B/'zip-transport-cleanup.stderr.txt').write_bytes(p.stderr)
+    record.update(exit_code=p.returncode,seconds=time.monotonic()-start,stdout_sha256=hashlib.sha256(p.stdout).hexdigest(),stderr_sha256=hashlib.sha256(p.stderr).hexdigest(),source_after_sha256=sha(source),complete=True)
+    with (B/'zip-transport-cleanup-invocation.json').open('x') as out:out.write(json.dumps(record,indent=2,sort_keys=True)+'\n')
+    print(p.stdout.decode());print(p.stderr.decode());need(p.returncode==0 and p.stderr==b'')
+if __name__=='__main__':main()

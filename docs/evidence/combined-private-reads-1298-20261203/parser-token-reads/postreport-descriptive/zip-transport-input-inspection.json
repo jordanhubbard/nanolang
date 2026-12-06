@@ -1,0 +1,85 @@
+{
+  "archive_bytes": 73993603,
+  "archive_sha256": "f2b8ca59e9a943d4f28d46808cb66af62fd2fce5ddd9ea76560ebcfd804cdca3",
+  "central_offset": 73682351,
+  "central_profiles": [
+    {
+      "count": 1845,
+      "profile": [
+        8,
+        8,
+        3,
+        33188,
+        20
+      ]
+    },
+    {
+      "count": 2,
+      "profile": [
+        8,
+        8,
+        3,
+        33216,
+        20
+      ]
+    },
+    {
+      "count": 32,
+      "profile": [
+        8,
+        8,
+        3,
+        33261,
+        20
+      ]
+    },
+    {
+      "count": 32,
+      "profile": [
+        8,
+        8,
+        3,
+        33152,
+        20
+      ]
+    },
+    {
+      "count": 1,
+      "profile": [
+        8,
+        8,
+        3,
+        33024,
+        20
+      ]
+    }
+  ],
+  "compressed_members_opened": false,
+  "descriptor_profiles": [
+    {
+      "bytes": 16,
+      "count": 1912,
+      "signature": "504b0708"
+    }
+  ],
+  "expanded_declared_bytes": 404080109,
+  "extracted": false,
+  "kind": "trusted_fixed_pin_stdlib_metadata_inspection_not_new_reader",
+  "largest_member": 118559218,
+  "last_local_end": 73682351,
+  "local_gaps": [],
+  "local_profiles": [
+    {
+      "count": 1912,
+      "profile": [
+        20,
+        8,
+        8,
+        false,
+        false
+      ]
+    }
+  ],
+  "members": 1912,
+  "target_reader_executed": false
+}

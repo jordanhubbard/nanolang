@@ -1,0 +1,21 @@
+{
+  "observed_at": "2026-12-06T02:17:43.705446+00:00",
+  "observations": [
+    {
+      "path": "/home/jkh/.local/share/fleet-migration/puck-volume",
+      "f_favail": 504,
+      "f_ffree": 504,
+      "available_bytes": 34005282816
+    },
+    {
+      "path": "/dev/shm",
+      "f_favail": 15949799,
+      "f_ffree": 15949799,
+      "available_bytes": 65330184192
+    }
+  ],
+  "cohort_receipt_created": false,
+  "candidate_executed": false,
+  "classification": "actual supervisor preflight resource-floor refusal; no native or reader result",
+  "original_floor_preserved": true
+}

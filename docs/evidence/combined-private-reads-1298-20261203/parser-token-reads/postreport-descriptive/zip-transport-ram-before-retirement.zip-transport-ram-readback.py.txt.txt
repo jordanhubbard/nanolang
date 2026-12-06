@@ -1,0 +1,58 @@
+"""I check retained ZIP transport receipts without executing the reader again."""
+from pathlib import Path
+import hashlib,json,subprocess
+R=Path.cwd();B=R/'docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive';checks=[]
+def sha(raw):return hashlib.sha256(raw).hexdigest()
+def document(name):return json.loads((B/name).read_bytes())
+def need(label,ok):
+    if not ok:raise AssertionError(label)
+    checks.append(label)
+def main():
+    actual=document('zip-transport-ram-actual-invocation.json');reference=document('zip-transport-reference.json')
+    need('complete unchanged one-shot cohort',actual['complete'] and actual['sources_unchanged'] and actual['input_before_sha256']==actual['input_after_sha256'])
+    for name,want in actual['input_after_sha256'].items():need('retained input '+name,sha((R/name).read_bytes())==want)
+    for kind in ['zip-transport-design-revised','zip-transport-ram-complete']:
+        invocation=document(kind+'-invocation.json');review=document(kind+'-review.json')['structured_output']
+        need('actual scoped '+kind,invocation['exit_code']==0 and not invocation['timed_out'] and invocation['sources_unchanged'] and review['verdict']=='approve' and 'full-reader ZIP transport' in review['scope'])
+        need('no unresolved blocker '+kind,all(f['severity'].lower() not in ('medium','high','critical') for f in review['findings']))
+        need('prompt '+kind,sha((B/(kind+'-prompt.txt')).read_bytes())==invocation['prompt_sha256'])
+        for name,want in invocation['source_after_sha256'].items():need('review input '+name,sha((R/name).read_bytes())==want)
+    need('rejected first design preserved',document('zip-transport-design-review.json')['structured_output']['verdict']=='reject')
+    for kind,stem,output in [('metadata inspection','zip-transport-input-inspection','zip-transport-input-inspection.json'),('supplementary metadata','zip-transport-metadata-profile','zip-transport-metadata-profile.json'),('reference author','zip-transport-reference','zip-transport-reference.json')]:
+        inv=document(stem+'-invocation.json');need('actual '+kind,inv['exit_code']==0 and sha((B/output).read_bytes())==inv['stdout_sha256'] and (B/(stem+'.stderr.txt')).read_bytes()==b'')
+    projected=reference['rows'];table=sha((json.dumps(projected,separators=(',',':'))+'\n').encode())
+    prior=document('reader-provider-independent-readback.json')
+    need('full independent reference table',table==reference['member_table_sha256']==prior['member_table_sha256'])
+    need('reference rows/count/bytes derived',len(projected)==reference['members']==1912 and sum(r[1] for r in projected)==reference['expanded_bytes']==404080109)
+    metadata=document('zip-transport-input-inspection.json');profile=document('zip-transport-metadata-profile.json')
+    need('metadata local tiling',metadata['local_gaps']==[] and metadata['last_local_end']==metadata['central_offset'])
+    need('no local or central extras',profile['total_extra_bytes']==0 and profile['extras']==[] and profile['local_central_header_mismatches']==[])
+    parent_dirs=set()
+    for path,size,digest in projected:
+        parts=path.split('/')
+        for n in range(1,len(parts)):parent_dirs.add('/'.join(parts[:n]))
+    outputs=[]
+    for run in actual['runs']:
+        label=run['label'];out=(B/('zip-transport-ram-'+label+'.stdout.json')).read_bytes();err=(B/('zip-transport-ram-'+label+'.stderr.txt')).read_bytes();value=json.loads(out);outputs.append(value)
+        need('actual successful child '+label,run['exit_code']==0 and not run['timed_out'] and run['timeout_seconds']==180 and err==b'')
+        need('streams '+label,sha(out)==run['stdout_sha256'] and sha(err)==run['stderr_sha256'])
+        need('complete controls '+label,value['complete'] and value['count']==len(value['controls']) and value['optimized']==run['optimized'])
+        need('actual scan mode '+label,(value['actual_scan'] is None)==run['optimized'])
+        if value['actual_scan'] is None:continue
+        result=value['actual_scan']['result'];rows=result['members']
+        need('exact full original row projection '+label,[r[:3] for r in rows]==projected and all(r[3] is False for r in rows))
+        need('independent directory derivation '+label,result['files']==1912 and result['directories']==0 and result['implicit_and_explicit_directories']==len(parent_dirs))
+        compressed=metadata['central_offset']-sum(30+len(p.encode('ascii'))+16 for p,_,_ in projected)
+        need('independent compressed/expanded accounting '+label,result['compressed_bytes']==compressed and result['expanded_bytes']==sum(r[1] for r in projected))
+        need('own member table digest '+label,result['member_table_sha256']==sha((json.dumps(rows,separators=(',',':'))+'\n').encode()))
+        need('archive pin '+label,result['archive_bytes']==reference['archive_bytes'] and result['archive_sha256']==reference['archive_sha256'])
+        need('limited result authority '+label,result['zip_transport_checked'] and all(v is False for k,v in result.items() if type(v) is bool and k!='zip_transport_checked'))
+    need('four modes in required order',[r['label'] for r in actual['runs']]==['315','312','315-opt','312-opt'])
+    need('matching normal controls',outputs[0]['controls']==outputs[1]['controls'])
+    need('matching optimized fixture controls',outputs[2]['controls']==outputs[3]['controls']==outputs[0]['controls'][:outputs[0]['fixture_control_count']])
+    need('matching actual transport data',outputs[0]['actual_scan']['result']==outputs[1]['actual_scan']['result'])
+    result={'complete':True,'checks':len(checks),'labels':checks,'counts':[v['count'] for v in outputs],
+            'actual_reader_verify_invocations':2,'actual_original_members':len(projected),'expanded_bytes':sum(r[1] for r in projected),
+            'member_table_sha256':table,'scope':'generic held-FD transport only; full-reader/native/host/security/release acceptance remains open'}
+    (B/'zip-transport-ram-readback.json').write_text(json.dumps(result,indent=2,sort_keys=True)+'\n');print(json.dumps({'complete':True,'checks':len(checks)}))
+if __name__=='__main__':main()

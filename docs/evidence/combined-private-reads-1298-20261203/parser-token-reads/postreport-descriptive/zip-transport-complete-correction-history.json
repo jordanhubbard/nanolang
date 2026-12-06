@@ -1,0 +1,18 @@
+{
+  "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader_zip.py": {
+    "archive": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/zip-transport-before-complete-corrections.reader_zip.py.txt",
+    "sha256": "0953c558feab8821c02addbfdf77655b754fb02f2396789a5715724edb71fc64"
+  },
+  "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_reader_zip.py": {
+    "archive": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/zip-transport-before-complete-corrections.check_reader_zip.py.txt",
+    "sha256": "e3606347dba27e2ecc2f5e00b00a44bb8381c8dab18833f91cf94c1d66df1528"
+  },
+  "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/zip-transport-supervisor.py.txt": {
+    "archive": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/zip-transport-before-complete-corrections.zip-transport-supervisor.py.txt.txt",
+    "sha256": "b528042af00d3f9702c43e8d5905c4e52e814d3a213a58e63dd29bb19597ee06"
+  },
+  "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/zip-transport-config.json": {
+    "archive": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/zip-transport-before-complete-corrections.zip-transport-config.json.txt",
+    "sha256": "983dea861ef60d264fd982db66a7abf821d7ceb9db2755c5464f4b6f9d683f10"
+  }
+}
