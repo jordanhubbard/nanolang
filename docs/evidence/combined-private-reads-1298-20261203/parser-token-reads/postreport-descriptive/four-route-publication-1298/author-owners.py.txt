@@ -1,0 +1,98 @@
+from pathlib import Path
+import ast,json
+R=Path.cwd();B=R/'docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive';D=B/'four-route-publication-1298';O=B/'clock-owner-repair-1350'
+t=(O/'owner_boundary_models.py').read_text();t=t.replace('self.final_census=None','self.final_census=None;self.publications=None;self.observer_module=None')
+a=t.index(' def queue_factory(self,source,module,target):');z=t.index(' def owner_instances(self):',a)
+t=t[:a]+''' def view_for(self,raw,case):
+  self.require(type(raw) is case['module'].w.Queue,'I require my exact original source Queue class.');key=id(raw)
+  if key in self.views:self.require(self.views[key].raw is raw,'I refuse a reused modeled queue identity.')
+  else:
+   view=QueueView(raw,case['module'].w.Queue,self.latch,len(self.view_rows)+1,'source');self.views[key]=view;self.view_rows.append(view)
+  view=self.views[key]
+  if all(v is not view for v in case['views']):case['views'].append(view)
+  return view
+ def queue_factory(self,source,module,target):
+  context=self.watched[id(module)];self.require(context['module'] is module and type(source) is types.FunctionType and source.__globals__ is module.__dict__ and source.__code__ is context['factory_code'] and source.__code__.co_freevars==('q',),'I refuse a foreign watched queue factory.')
+  self.require(source.__closure__ is not None and len(source.__closure__)==1,'I require one original q closure cell.');raw=source.__closure__[0].cell_contents
+  self.require(type(raw) is context['queue_type'] and target is module.p.notice_module,'I require my original watched queue and current target.')
+  @functools.wraps(source)
+  def factory():
+   case=self.current;self.require(case is not None and case['module'].w is module and case['state'] is not None,'I require my observed source model before queue acquisition.')
+   case['watched_factory_calls']+=1;self.require(case['route'] in ('live','alarm'),'I refuse an outer watched queue acquisition in identity.')
+   value=source();case['factory_calls']+=1;self.require(value is raw is case['state'].queue,'I preserve the actual original watched factory result.');return self.view_for(raw,case)
+  factory._owner1350_original=source;return factory
+ def identity_queue_factory(self,source,module,target,metadata):
+  case=self.current;self.require(case is not None and case['module'] is module and case['route'] in ('wrong-parent','nonfatal') and case['state'] is not None,'I require the actual identity queue scope.')
+  original=case['original_case'];codes=[c for c in original.__code__.co_consts if isinstance(c,types.CodeType) and c.co_name=='<lambda>' and c.co_freevars==('queue_order',)]
+  self.require(len(codes)==1 and type(source) is types.FunctionType and source.__code__ is codes[0] and source.__globals__ is module.__dict__ and source.__code__.co_firstlineno==metadata['lambda_span']['line'] and tuple(metadata['lambda_body_span']) in tuple(source.__code__.co_positions()),'I require the exact original identity queue lambda/code/globals/span.')
+  cells=dict(zip(source.__code__.co_freevars,source.__closure__ or ()));self.require(set(cells)=={'queue_order'} and type(cells['queue_order'].cell_contents) is list,'I require the actual identity queue-order list.');order=cells['queue_order'].cell_contents
+  self.require(target is module.n.capture.notice_module and order is case['identity_queue_order'],'I require the observed notice/factory shared queue-order identity.')
+  @functools.wraps(source)
+  def factory():
+   current=self.current;self.require(current is case and case['state'] is not None,'I refuse an identity factory outside its original case.')
+   value=source();case['identity_factory_calls']+=1;case['factory_calls']+=1;self.require(bool(order) and value is order[-1] and value is not case['state'].queue,'I require the original distinct acquired identity queue.');return self.view_for(value,case)
+  factory._owner1350_original=source;return factory
+''' +t[z:]
+a=t.index(' def audit(self,case):');z=t.index(' def claim_primary(self,case,primary):',a)
+t=t[:a]+''' def audit(self,case,primary):
+  self.census(case);state=case['state'];self.require(state is not None,'I require the actual observed source state.');wanted=case['spec']['expected_distinct_notice_queues']
+  rows=[r for r in state.pump.children.values() if r.get('exit_notice') is not None and r['exit_notice'].queue is not None];views=case['views'];self.require(len(rows)==len(views)==case['factory_calls']==wanted,'I require exact per-case acquired queues/notices/factory calls.')
+  self.require(len({id(r['exit_notice'].queue) for r in rows})==wanted and {id(r['exit_notice'].queue) for r in rows}=={id(v) for v in views},'I require one original distinct interface per actual notice.')
+  self.require(all(type(v) is QueueView and v.closed is True and v.close_calls==1 and type(v.raw.closed) is int and v.raw.closed==1 for v in views),'I require each original queue closed exactly once.')
+  if case['route'] in ('wrong-parent','nonfatal'):
+   q=state.queue;self.require(type(q) is case['module'].w.Queue and q is case['outer_queue'] and type(q.closed) is int and q.closed==0 and q.calls==[] and q.events==[] and case['watched_factory_calls']==0 and case['identity_factory_calls']==wanted and all(v.raw is not q for v in views),'I require the untouched, unused original outer identity Queue object.')
+   self.require(case['identity_queue_order'] is not None and len(case['identity_queue_order'])==wanted and {id(q) for q in case['identity_queue_order']}=={id(v.raw) for v in views},'I require all original identity notice queues accounted for.')
+  else:self.require(wanted==case['watched_factory_calls']==1 and case['identity_factory_calls']==0 and views[0].raw is state.queue is case['outer_queue'],'I preserve my original live/alarm1/1/1oracle.')
+  case['notice_with_queue']=len(rows);case['queues']=[v.snapshot() for v in views]
+  self.publications.end_case(case,primary)
+  if case['route_case']==1:
+   notice=rows[0]['exit_notice'];self.negative(case,notice,notice.queue)
+  self.real_call(case,'acknowledgment')
+''' +t[z:]
+a=t.index(' def wrap_case(self,module,route,original):');z=t.index(' def expectation_entry(self,route,ordinal):',a)
+t=t[:a]+''' def wrap_case(self,module,route,original):
+  owner,cls,fn=self.provider(module);registry=owner._STAGE_OWNERS
+  @functools.wraps(original)
+  def wrapped(*args,**kwargs):
+   actual_route=args[0] if route=='identity' and args else route
+   self.latch.check('before-case');self.require(self.current is None,'I refuse reentrant source cases.');ordinal=len(self.cases)+1;self.expectation_entry(actual_route,ordinal)
+   self.require(ordinal<=len(self.table),'I refuse an extra source case.');spec=self.table[ordinal-1];self.require(spec['route']==actual_route and spec['args']==freeze(list(args)) and spec['kwargs']==freeze(kwargs),'I require exact original/extra call order.')
+   direct=[(module.w,'p',module.w.p)]
+   if actual_route in ('live','wrong-parent','nonfatal'):direct.append((module.i,'cap',module.i.cap))
+   case=dict(module=module,route=actual_route,ordinal=ordinal,route_case=1+sum(r['route']==actual_route for r in self.cases),owner=owner,**{'class':cls},verify=fn,registry=registry,original_case=original,state=None,pump_type=None,outer_queue=None,factory_calls=0,watched_factory_calls=0,identity_factory_calls=0,identity_queue_order=None,views=[],spec=spec,direct_priors=direct)
+   self.current=case;primary=None;boundary=None;value=None;start=time.monotonic_ns();record=dict(route=actual_route,ordinal=ordinal,args=freeze(list(args)),kwargs=freeze(kwargs),kind=spec['kind'],complete=False);self.cases.append(record)
+   try:
+    self.census(case,empty=True);self.publications.begin_case(case)
+    try:
+     scope=self.publications.strict_guards(module,self.observer_module) if spec['kind']=='post-public-retained-refusal' else contextlib.nullcontext()
+     with scope:value=original(*args,**kwargs)
+    except BaseException as error:primary=error;record['primary']=dict(type=type(error).__name__,message=self.latch.message(error));self.claim_primary(case,error)
+    body_end=time.monotonic_ns();record['body_seconds']=(body_end-start)/1e9
+    if self.latch.first is not None and self.latch.first['stage']!='case-primary':
+     if primary is not None:self.latch.note(primary);raise primary
+     self.latch.check('after-case')
+    try:
+     self.require(all(getattr(target,name) is previous for target,name,previous in direct),'I require the original checker direct assignments restored before acknowledgment.');self.audit(case,primary)
+    except BaseException as error:boundary=error
+    record.update(boundary_seconds=(time.monotonic_ns()-body_end)/1e9,factory_calls=case['factory_calls'],watched_factory_calls=case['watched_factory_calls'],identity_factory_calls=case['identity_factory_calls'],notice_with_queue=case.get('notice_with_queue'),queues=case.get('queues'),direct_targets=['w.p']+(['i.cap'] if len(direct)==2 else []),direct_bindings_restored=all(getattr(t,n) is p for t,n,p in direct),expected_variant_primary=case.get('expected_variant_primary',False))
+    record['complete']=boundary is None and self.latch.first is None and (primary is None or case.get('expected_variant_primary') is True)
+    return finish(primary,boundary,self.latch,ordinal,value)
+   finally:
+    record['seconds']=(time.monotonic_ns()-start)/1e9;record['registry_remaining']=len(registry);record['registry_identity_retained']=getattr(owner,'_STAGE_OWNERS',None) is registry
+    if record['complete']:self.publications.release_case(case)
+    else:self.publications.abort_case(case)
+    self.current=None
+  return wrapped
+''' +t[z:]
+t=t.replace("case['state']=state;case['pump_type']=kwargs['pump_type'];yield state","case['state']=state;case['outer_queue']=state.queue;case['pump_type']=kwargs['pump_type'];yield state")
+t=t.replace("len(self.cases)==31 and len(self.boundaries)==33 and len(self.probes)==2","len(self.cases)==113 and len(self.boundaries)==117 and len(self.probes)==4 and len(self.view_rows)==168")
+t=t.replace("for r in self.boundaries)==31,'I require thirty-one actual acknowledgments.'","for r in self.boundaries)==113,'I require113actual acknowledgments.'")
+ast.parse(t);(D/'owner_boundary_models.py').write_text(t)
+# I enrich the immutable reviewed prediction with explicit forwarding expectations.
+v=json.loads((D/'source-case-plan-v3.json').read_bytes())
+for row in v['cases']:
+ kind=row['kind'];args=row['args'];kw=row['kwargs'];failure=args[1] if row['route'] in ('wrong-parent','nonfatal') and len(args)>1 else kw.get('failure')
+ success=(kind in ('nearby-positive','q-write-substitution') or kind=='original' and failure is None and not kw.get('evidence_failure',False))
+ row['expected_forward_attempted']=success or kind=='omitted-receipt';row['expected_forwarded']=success
+(D/'source-case-table.json').write_text(json.dumps(v,indent=2,sort_keys=True)+'\n')
+print('I authored the113case/117call/168view owner adapter and explicit forwarding table; AST only.')

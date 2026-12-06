@@ -1,0 +1,54 @@
+"""I load only the externally prehashed19 trusted reader files, never artifact code."""
+from pathlib import Path
+import hashlib,importlib.util,sys,types
+from unittest.mock import patch
+STATIC=('reader_git_tree','reader_source','reader_roots','fixture_protocol','held_writer','reader_fixture_protocol','reader_control_capture','reader_publication','reader_epoch','reader_json','forced_sampler','reader_query_lifecycle','reader_control_document')
+DYNAMIC={('protocol_fixture_checks','fixture_checks.py'),('fixture_identity','identity.py'),('identity_phase_boundary','phase_window.py'),('held_detached_queries','detached_identity.py'),('held_detached_identity','identity.py'),('held_status_binding','sample_status.py'),('forced_strict_status','sample_status.py'),('forced_fixture_checks','fixture_checks.py'),('forced_stream_custody','sampler_custody.py')}
+class Pinned:
+    def __init__(self,base,sources,hashes):
+        if getattr(self,'_initialized',False):raise RuntimeError('I refuse reader-loader reinitialization.')
+        self._initialized=True;self._attempted=False;self._closed=False
+        self.base=base;self.sources=sources;self.hashes=hashes;self.executed=[];self.original=importlib.util.spec_from_file_location;self.owned={}
+        self.need(set(sources)==set(hashes) and len(sources)==19)
+    def need(self,ok):
+        if not ok:raise RuntimeError('I refuse an unpinned raw-reader load.')
+    def spec(self,name,location,**kwargs):
+        path=Path(location);self.need(path.parent==self.base and (name,path.name) in DYNAMIC|{(n,n+'.py') for n in STATIC} and not kwargs)
+        return self.original(name,str(path),loader=Buffer(self,name,path.name))
+    def load(self):
+        self.need(not self._attempted and not self._closed);self._attempted=True
+        try:
+            self.need(not self.executed and not self.owned and all(name not in sys.modules for name in STATIC))
+            with patch.object(importlib.util,'spec_from_file_location',side_effect=self.spec):
+                for name in STATIC:
+                    spec=self.spec(name,self.base/(name+'.py'));module=importlib.util.module_from_spec(spec);self.owned[name]=module;sys.modules[name]=module;spec.loader.exec_module(module)
+            return sys.modules['reader_control_document']
+        except BaseException as primary:
+            try:self.close()
+            except BaseException:
+                try:primary.add_note('I also failed to clean my trusted reader aliases.')
+                except BaseException:pass
+            raise
+    def close(self):
+        owned=self.owned;self.owned={};self._closed=True;first=None
+        for name,module in owned.items():
+            try:
+                if sys.modules.get(name) is module:sys.modules.pop(name)
+            except BaseException as error:
+                if first is None:first=error
+        if first is not None:raise first
+    def graph(self,root):
+        pending=[root];seen={}
+        while pending:
+            module=pending.pop()
+            if id(module) in seen:continue
+            path=Path(module.__file__);self.need(path.parent==self.base and path.name in self.sources and module.__loader__.__class__ is Buffer)
+            seen[id(module)]=(module,path.name)
+            pending.extend(m for m in vars(module).values() if isinstance(m,types.ModuleType) and getattr(m,'__file__',None) and Path(m.__file__).parent==self.base)
+        return seen
+class Buffer:
+    def __init__(self,owner,name,filename):self.owner=owner;self.name=name;self.filename=filename
+    def create_module(self,spec):return None
+    def get_filename(self,fullname):return str(self.owner.base/self.filename)
+    def exec_module(self,module):
+        p=self.owner;p.need(self.filename in p.sources);raw=p.sources[self.filename];digest=hashlib.sha256(raw).hexdigest();p.need(digest==p.hashes[self.filename]);p.executed.append(dict(alias=self.name,file=self.filename,sha256=digest));exec(compile(raw,self.get_filename(self.name),'exec',dont_inherit=True,optimize=sys.flags.optimize),module.__dict__)

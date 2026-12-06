@@ -1,0 +1,60 @@
+{
+  "metadata_only": true,
+  "new_helper_imported": false,
+  "new_helper_executed": false,
+  "new_candidate_executed": false,
+  "collection_reserved": false,
+  "complete_review_obtained": false,
+  "design_amendment": {
+    "verdict": "approve",
+    "seconds": 196.67334810100147,
+    "inputs": 3188,
+    "sources_unchanged": true,
+    "authoring_only": true
+  },
+  "files": {
+    "binding_models.py": {
+      "bytes": 10921,
+      "sha256": "24ff6ec2de91d18e072ab58937f874b1c534cb316f587368013f8098e7423726",
+      "ast_parsed": true,
+      "imported": false,
+      "executed": false
+    },
+    "source_lease_models.py": {
+      "bytes": 10415,
+      "sha256": "0f684299185df56f5e3329321de69b1d5b366899339b26532ab1e97b313c04e4",
+      "ast_parsed": true,
+      "imported": false,
+      "executed": false
+    },
+    "publication_models.py": {
+      "bytes": 31163,
+      "sha256": "7fd8b50d5159b4b4900d73f061b91d7c83fcb1f24bc4070ffa4d3b6e80bcf7bb",
+      "ast_parsed": true,
+      "imported": false,
+      "executed": false
+    },
+    "owner_boundary_models.py": {
+      "bytes": 29008,
+      "sha256": "cb71a2e65bddac144ed4f782e780a1c0444fb7be7889981563b610b86632267f",
+      "ast_parsed": true,
+      "imported": false,
+      "executed": false
+    },
+    "runtime.py": {
+      "bytes": 13369,
+      "sha256": "19dbb7ebab329fbf415b008e3f621f604ec9150e958209de2ee3965b58b68ecd",
+      "ast_parsed": true,
+      "imported": false,
+      "executed": false
+    }
+  },
+  "original_entry_unchanged": true,
+  "protected_C_unchanged": true,
+  "source_lease_counts": {
+    "check_native_alarm_control.py": 10,
+    "check_native_identity_controls.py": 13,
+    "check_native_live_control.py": 9
+  },
+  "remaining": "I still require effect-fence/source/API/collector integration, exact per-row activation/code/global dependency pins, complete guard sensitivities, fresh 125-snapshot wrapper/selection metadata and actual COMPLETE approval before any new helper or reservation."
+}

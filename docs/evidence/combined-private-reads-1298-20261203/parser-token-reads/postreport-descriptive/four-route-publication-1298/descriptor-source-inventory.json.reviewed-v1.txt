@@ -1,0 +1,15 @@
+{
+  "metadata_only": true,
+  "new_target_executed": false,
+  "observed_behavior": "I read get_original and __exit__ in both installed source files; I executed no model or mock behavior probe.",
+  "sources": {
+    "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2/lib/python3.15/unittest/mock.py": {
+      "bytes": 112558,
+      "sha256": "6fb14a6d9516c2b622b02fc29211e302b6efb24eb0044de03c618e97d8f556e1"
+    },
+    "/usr/lib/python3.12/unittest/mock.py": {
+      "bytes": 104961,
+      "sha256": "9b7fb2946f5b9a9db9b80247d235e396abc1654fde898f2c2a215503f45a8145"
+    }
+  }
+}

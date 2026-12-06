@@ -1,0 +1,24 @@
+from pathlib import Path
+import ast,json,hashlib
+p=Path('docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298');rows=[]
+for name in ('check_watched_pump.py','check_native_live_control.py','check_native_alarm_control.py','check_native_identity_controls.py'):
+ raw=(p/'successor'/name).read_bytes();tree=ast.parse(raw);parents={child:node for node in ast.walk(tree) for child in ast.iter_child_nodes(node)}
+ for node in ast.walk(tree):
+  if not isinstance(node,ast.Call) or not isinstance(node.func,ast.Attribute) or node.func.attr!='object' or ast.unparse(node.func.value)!='patch' or len(node.args)<2:continue
+  if not isinstance(node.args[1],ast.Constant) or not isinstance(node.args[1].value,str):raise RuntimeError('I require literal patch attributes.')
+  scopes=[];parent=parents.get(node)
+  while parent:
+   if isinstance(parent,(ast.FunctionDef,ast.ClassDef)):scopes.append(parent)
+   parent=parents.get(parent)
+  scopes.reverse();scope=scopes[-1];outer=next(s for s in scopes if isinstance(s,ast.FunctionDef))
+  replacement=node.args[2] if len(node.args)>2 else None
+  definition=replacement
+  if isinstance(replacement,ast.Name):
+   # I resolve only names assigned in the same lexical function/class scope.
+   choices=[n for n in scope.body if isinstance(n,(ast.FunctionDef,ast.ClassDef)) and n.name==replacement.id]
+   if len(choices)==1:definition=choices[0]
+  rows.append(dict(file=name,source_sha256=hashlib.sha256(raw).hexdigest(),function=outer.name,call_scope=[dict(name=s.name,line=s.lineno,kind=type(s).__name__) for s in scopes],call_line=node.lineno,call_span=[node.lineno,node.col_offset,node.end_lineno,node.end_col_offset],target=ast.unparse(node.args[0]),attribute=node.args[1].value,replacement=None if replacement is None else ast.unparse(replacement),replacement_kind=None if definition is None else type(definition).__name__,replacement_line=None if definition is None else definition.lineno,ast_sha256=hashlib.sha256(ast.dump(node,include_attributes=False).encode()).hexdigest(),keyword_names=[kw.arg for kw in node.keywords]))
+rows.sort(key=lambda r:(r['file'],r['call_span']))
+assert sum(r['file']=='check_native_identity_controls.py' for r in rows)==13
+(p/'source-lease-sites.json').write_text(json.dumps(dict(metadata_only=True,source_executed=False,rows=rows,counts={f:sum(r['file']==f for r in rows) for f in sorted({r['file'] for r in rows})}),indent=2)+'\n')
+print({f:sum(r['file']==f for r in rows) for f in sorted({r['file'] for r in rows})})

@@ -1,0 +1,111 @@
+{
+  "metadata_only": true,
+  "new_target_executed": false,
+  "observed_behavior": "I read get_original and __exit__ in both installed source files; I executed no model or mock behavior probe.",
+  "sources": {
+    "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2/lib/python3.15/unittest/mock.py": {
+      "bytes": 112558,
+      "sha256": "6fb14a6d9516c2b622b02fc29211e302b6efb24eb0044de03c618e97d8f556e1"
+    },
+    "/usr/lib/python3.12/unittest/mock.py": {
+      "bytes": 104961,
+      "sha256": "9b7fb2946f5b9a9db9b80247d235e396abc1654fde898f2c2a215503f45a8145"
+    },
+    "/usr/lib/python3.12/selectors.py": {
+      "bytes": 19671,
+      "sha256": "1eeb102373e18c96311203f30c516e785bd8642275aa0bd66e43a284c9692385",
+      "methods": [
+        {
+          "class_name": "BaseSelector",
+          "name": "select",
+          "line": 155,
+          "end": 171
+        },
+        {
+          "class_name": "SelectSelector",
+          "name": "select",
+          "line": 319,
+          "end": 338
+        },
+        {
+          "class_name": "_PollLikeSelector",
+          "name": "select",
+          "line": 402,
+          "end": 428
+        },
+        {
+          "class_name": "EpollSelector",
+          "name": "select",
+          "line": 451,
+          "end": 481
+        },
+        {
+          "class_name": "KqueueSelector",
+          "name": "select",
+          "line": 558,
+          "end": 581
+        }
+      ]
+    },
+    "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2/lib/python3.15/selectors.py": {
+      "bytes": 19457,
+      "sha256": "4b8a60cfbb619d080f87dffe1578372e56e8c0ac826f043224a154cf7b77606d",
+      "methods": [
+        {
+          "class_name": "BaseSelector",
+          "name": "select",
+          "line": 159,
+          "end": 175
+        },
+        {
+          "class_name": "SelectSelector",
+          "name": "select",
+          "line": 310,
+          "end": 327
+        },
+        {
+          "class_name": "_PollLikeSelector",
+          "name": "select",
+          "line": 385,
+          "end": 409
+        },
+        {
+          "class_name": "EpollSelector",
+          "name": "select",
+          "line": 435,
+          "end": 463
+        },
+        {
+          "class_name": "KqueueSelector",
+          "name": "select",
+          "line": 540,
+          "end": 561
+        }
+      ]
+    },
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/successor/controller_owner.py": {
+      "bytes": 24947,
+      "sha256": "19f196ff1e2db5d8399a72b4fe2494ef02e707e64a01178faf2c2429ecb04f88",
+      "methods": [
+        {
+          "class_name": "OwnedPump",
+          "name": "tick",
+          "line": 184,
+          "end": 189
+        }
+      ]
+    },
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/successor/process_pump.py": {
+      "bytes": 33006,
+      "sha256": "0816e3f60fefbcef4785a9457912f0fd38f91f74d40fbe636077bd73e0316752",
+      "methods": [
+        {
+          "class_name": "Pump",
+          "name": "tick",
+          "line": 384,
+          "end": 395
+        }
+      ]
+    }
+  }
+}

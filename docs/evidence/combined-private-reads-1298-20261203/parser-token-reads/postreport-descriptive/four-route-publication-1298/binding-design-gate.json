@@ -1,0 +1,10 @@
+{
+  "verdict": "approve",
+  "authoring_only": true,
+  "execution_authorized": false,
+  "review_sha256": "6d3e8db175bc976d9483721efb68137c929fd801d6f089657079c8eb31e56137",
+  "seconds": 196.67334810100147,
+  "source_inputs": 3188,
+  "sources_unchanged": true,
+  "conditions": "I resolve findings 1 through 4 in amendment-v2 before expanded lease or codec authoring; all nine remain COMPLETE acceptance criteria."
+}

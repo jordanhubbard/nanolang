@@ -1,3 +1,3 @@
-"""I pin my reported-original-clock source epoch; I grant no native authority."""
-MANIFEST_SHA256='c3401d014bb21230ac62cbe1becbb85c2fc065b9f9d50bddfd4850bbaafdb906'
-POLICY_SHA256='27b8e012ae5547abd7ba7a6978bfe67ebfca658f4aac70c69ee7ef34a00d80a7'
+"""I pin my six-route reported-publication epoch; I grant no native authority."""
+MANIFEST_SHA256='12eab30d9414730c4248d40f87c8755d5b53b874b1e3b25e2e3b07a6bb202739'
+POLICY_SHA256='e63c05a25092c74eaec585a4c48d43ef510b01ff29b8467b7249479255b1214a'

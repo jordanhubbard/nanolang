@@ -1,0 +1,1 @@
+{"metadata_author_only":true,"type":"RuntimeError","message":"I require literal patch attributes.","cause":"I applied my new three-checker literal-site scanner to the external watched model, whose existing finite lease table includes a dynamic loop.","source_executed":false,"source_case_or_collection_started":false}

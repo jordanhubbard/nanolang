@@ -1,0 +1,121 @@
+from pathlib import Path
+import ast
+p=Path('docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/publication_models.py')
+s=p.read_text();p.with_name('publication_models.reviewed-v1.py.txt').write_text(s)
+s=s.replace('MAX_COMPRESSED=8*1024**2','MAX_COMPRESSED=5*1024**2\nMAX_RECEIPT=8*1024**2\nMAX_BLOB_TABLE=7*1024**2\nMAX_NONBLOB=MAX_RECEIPT-MAX_BLOB_TABLE')
+a=s.index('class Blobs:');b=s.index('\nclass Publications:',a)
+s=s[:a]+'''class Blobs:
+    """I preserve the JSON projection; exact type schemas are separate guards."""
+    def __init__(self):self.rows={};self.case_bytes=0;self.table_bytes=len(encode({}))
+    def account(self,case_rows=None):
+        if case_rows is not None:self.case_bytes=len(encode(case_rows))
+        if self.case_bytes>MAX_NONBLOB:raise ProofError('I refuse my publication case budget.')
+        self.table_bytes=len(encode(self.rows))
+        if self.table_bytes>MAX_BLOB_TABLE:raise ProofError('I refuse my aggregate publication blob budget.')
+        if self.table_bytes+self.case_bytes>MAX_RECEIPT:raise ProofError('I refuse my aggregate publication receipt budget.')
+    def freeze(self,value):
+        raw=encode(value)
+        if not 0<len(raw)<=MAX_MANIFEST:raise ProofError('I refuse my modeled publication snapshot cap.')
+        digest=sha(raw)
+        if digest in self.rows:
+            if self.read_raw(digest)!=raw:raise ProofError('I refuse a changed immutable publication snapshot.')
+            self.account();return digest
+        packed=zlib.compress(raw,1)
+        if not 0<len(packed)<=MAX_COMPRESSED:raise ProofError('I refuse my compressed publication snapshot cap.')
+        row=dict(bytes=len(raw),sha256=digest,encoding='zlib-base64',compressed_bytes=len(packed),compressed_sha256=sha(packed),payload=base64.b64encode(packed).decode('ascii'))
+        if len(encode(row))>MAX_BLOB_TABLE:raise ProofError('I refuse my encoded publication row budget.')
+        self.rows[digest]=row
+        # I retain the over-budget row as failure evidence, then fail closed.
+        self.account();return digest
+    def read_raw(self,digest):
+        if type(digest) is not str or len(digest)!=64 or any(c not in '0123456789abcdef' for c in digest) or digest not in self.rows:raise ProofError('I refuse my publication snapshot address.')
+        row=self.rows[digest]
+        if type(row) is not dict or set(row)!={'bytes','sha256','encoding','compressed_bytes','compressed_sha256','payload'} or type(row['bytes']) is not int or not 0<row['bytes']<=MAX_MANIFEST or type(row['compressed_bytes']) is not int or not 0<row['compressed_bytes']<=MAX_COMPRESSED or row['encoding']!='zlib-base64' or row['sha256']!=digest or type(row['payload']) is not str:raise ProofError('I refuse my publication snapshot schema/cap.')
+        if len(row['payload'])>4*((MAX_COMPRESSED+2)//3) or len(encode(row))>MAX_BLOB_TABLE:raise ProofError('I refuse my encoded publication row budget.')
+        try:packed=base64.b64decode(row['payload'],validate=True)
+        except (ValueError,base64.binascii.Error):raise ProofError('I refuse my publication base64 bytes.') from None
+        if base64.b64encode(packed).decode('ascii')!=row['payload']:raise ProofError('I refuse my noncanonical publication base64.')
+        if len(packed)!=row['compressed_bytes'] or sha(packed)!=row['compressed_sha256']:raise ProofError('I refuse changed compressed publication bytes.')
+        inflater=zlib.decompressobj()
+        try:raw=inflater.decompress(packed,row['bytes']+1)
+        except zlib.error:raise ProofError('I refuse my publication zlib bytes.') from None
+        if not inflater.eof:raise ProofError('I refuse my incomplete publication stream.')
+        if inflater.unused_data:raise ProofError('I refuse my trailing publication stream.')
+        if inflater.unconsumed_tail:raise ProofError('I refuse my unconsumed publication stream.')
+        if len(raw)!=row['bytes'] or not 0<len(raw)<=MAX_MANIFEST:raise ProofError('I refuse my publication raw length.')
+        if sha(raw)!=digest:raise ProofError('I refuse my publication raw digest.')
+        return raw
+    def read(self,digest):return json.loads(self.read_raw(digest))
+    def snapshot(self):
+        self.account()
+        # I validate one raw buffer at a time, without retaining a decoded list.
+        for digest in self.rows:self.read_raw(digest)
+        return primitive(self.rows)
+''' +s[b:]
+s=s.replace('self.guards=[];self.controls=[]','self.guards=[];self.controls=[];self.guard_bindings=[]')
+s=s.replace('try:return self.blobs.freeze(value)',"try:\n            self.blobs.account(self.cases);return self.blobs.freeze(value)")
+s=s.replace("self.check_pair(value,clean,event);event.update(complete=True,storage_snapshot=self.freeze(value[0]),receipt_snapshot=self.freeze(value[1]));active['returned_pair']=value;return value", "self.check_pair(value,clean,event);event.update(complete=True,storage_snapshot=self.freeze(value[0]),receipt_snapshot=self.freeze(value[1]));self.require(event['receipt_snapshot']==row['public'][0]['return_snapshot'],'I require the same actual public and retained receipt bytes.');event['public_return_matches_retained']=True;active['returned_pair']=value;return value")
+s=s.replace("event.update(stable_policy_values={n:receipt[n] for n in ('mode','nlink','uid','gid','effective_uid')},size_matches_actual_bytes=True,raw_manifest_bytes=manifest['bytes'])", "event.update(stable_policy_values={n:receipt[n] for n in ('mode','nlink','uid','gid','effective_uid')},storage_bytes=storage['bytes'],receipt_bytes=receipt['bytes'],raw_manifest_bytes=manifest['bytes'],size_matches_actual_bytes=(storage['bytes']==receipt['bytes']==manifest['bytes']))")
+s=s.replace('retained=[],forwarded=False','retained=[],forward_attempted=False,forwarded=False')
+s=s.replace("ctx=self.contexts[id(module.n)];case,row=self.current(ctx);active=self.live[case['ordinal']]", "ctx=self.contexts[id(module.n)];case,row=self.current(ctx);active=self.live[case['ordinal']];self.require(not row['forward_attempted'],'I check returned publication forwarding once.');row['forward_attempted']=True")
+s=s.replace("        else:\n            if primary is None and spec['kind'] in ('nearby-positive','original') and spec.get('producer_expected_return',False):self.require(row['forwarded'],'I require checked publication forwarding on source success.')", "        self.require(type(spec['expected_forward_attempted']) is bool and row['forward_attempted'] is spec['expected_forward_attempted'] and type(spec['expected_forwarded']) is bool and row['forwarded'] is spec['expected_forwarded'],'I require exact nonvacuous publication forwarding outcomes.')")
+s=s.replace("        row['complete']=True\n", "        row['complete']=True\n        try:self.blobs.account(self.cases)\n        except BaseException as error:self.owners.latch.capture(error,'publication-case-budget',case['ordinal']);raise\n")
+s=s.replace("setattr(target,name,guard);installed.append((target,name,original,guard));self.guards.append", "setattr(target,name,guard);installed.append((target,name,original,guard));self.guard_bindings.append((target,name,original,guard));self.guards.append")
+s=s.replace("            if errors:\n                chosen=", "            for entry in installed:\n                self.guard_bindings=[item for item in self.guard_bindings if item is not entry and not all(a is b for a,b in zip(item,entry))]\n            if errors:\n                chosen=")
+a=s.index('    def selftests(self):');b=s.index('    def stable_projection(self):',a)
+s=s[:a]+'''    def guarded_original(self,target,name,value):
+        matches=[original for obj,attr,original,guard in self.guard_bindings if obj is target and attr==name and guard is value]
+        self.require(len(matches)==1,'I require one exact active strict guard binding.')
+        return matches[0]
+    def is_guard(self,target,name,value):
+        return any(obj is target and attr==name and guard is value for obj,attr,original,guard in self.guard_bindings)
+    def selftests(self):
+        self.require(not self.controls,'I run publication codec controls once.')
+        def check(ok,label):self.require(ok,'I retain my codec control: '+label)
+        store=Blobs();value={'literal':[1,None,'é']};digest=store.freeze(value);check(store.read(digest)==value,'roundtrip');self.controls.append(dict(name='lossless JSON projection roundtrip',passed=True))
+        check(store.freeze(value)==digest and len(store.rows)==1,'deduplicate');self.controls.append(dict(name='deduplicate immutable bytes',passed=True))
+        value['literal'][0]=7;check(store.read(digest)=={'literal':[1,None,'é']},'immutable input');self.controls.append(dict(name='input mutation cannot rewrite snapshot',passed=True))
+        faults={
+            'invalid-base64':'I refuse my publication base64 bytes.',
+            'truncated-stream':'I refuse my incomplete publication stream.',
+            'trailing-stream':'I refuse my trailing publication stream.',
+            'long-length':'I refuse my publication raw length.',
+            'short-length':'I refuse my incomplete publication stream.',
+            'wrong-digest':'I refuse my publication snapshot schema/cap.',
+            'over-cap':'I refuse my publication snapshot schema/cap.',
+            'compressed-length':'I refuse changed compressed publication bytes.',
+            'compressed-hash':'I refuse changed compressed publication bytes.',
+            'malformed-schema':'I refuse my publication snapshot schema/cap.',
+            'compressed-over-cap':'I refuse my publication snapshot schema/cap.',
+            'base64-over-cap':'I refuse my encoded publication row budget.',
+            'noncanonical-base64':'I refuse my noncanonical publication base64.',
+        }
+        for name,message in faults.items():
+            store=Blobs();digest=store.freeze({'counter':1});row=store.rows[digest]
+            if name=='invalid-base64':row['payload']='!'
+            elif name in ('truncated-stream','trailing-stream'):
+                packed=base64.b64decode(row['payload']);packed=packed[:-1] if name=='truncated-stream' else packed+b'ignored';row.update(payload=base64.b64encode(packed).decode('ascii'),compressed_bytes=len(packed),compressed_sha256=sha(packed))
+            elif name=='long-length':row['bytes']+=1
+            elif name=='short-length':row['bytes']=1
+            elif name=='wrong-digest':row['sha256']='0'*64
+            elif name=='over-cap':row['bytes']=MAX_MANIFEST+1
+            elif name=='compressed-length':row['compressed_bytes']+=1
+            elif name=='compressed-hash':row['compressed_sha256']='0'*64
+            elif name=='malformed-schema':row['extra']=None
+            elif name=='compressed-over-cap':row['compressed_bytes']=MAX_COMPRESSED+1
+            elif name=='base64-over-cap':row['payload']='A'*(4*((MAX_COMPRESSED+2)//3)+1)
+            else:
+                # A one-byte stream has two padding characters. Only its top
+                # two bits are significant; altered low bits decode equally.
+                packed=b'x';row.update(payload='eB==',compressed_bytes=1,compressed_sha256=sha(packed))
+            try:store.read(digest)
+            except ProofError as error:check(error.args==(message,),name+' exact refusal')
+            else:raise ProofError('I require my codec control refusal: '+name+'.')
+            self.controls.append(dict(name=name,passed=True))
+        # Full aggregate overflow controls and stream-guard disabled witnesses
+        # remain required authoring before COMPLETE, never claimed by this list.
+''' +s[b:]
+s=s.replace("size_matches_actual_bytes=all(e['size_matches_actual_bytes'] for e in r['retained'] if e['complete']),forwarded=", "size_checked_events=sum(e['complete'] for e in r['retained']),size_matches_actual_bytes=(all(e['size_matches_actual_bytes'] for e in r['retained'] if e['complete']) if any(e['complete'] for e in r['retained']) else None),public_return_matches_retained=[e['public_return_matches_retained'] for e in r['retained'] if e['complete']],forward_attempted=r['forward_attempted'],forwarded=")
+s=s.replace('return primitive(dict(cases=self.cases,blobs=self.blobs.snapshot(),stable=', "return primitive(dict(zlib_version=zlib.ZLIB_VERSION,zlib_runtime_version=zlib.ZLIB_RUNTIME_VERSION,cases=self.cases,blobs=self.blobs.snapshot(),stable=")
+ast.parse(s);p.write_text(s)
+print('I authored codec and publication changes; only AST parsing ran.')

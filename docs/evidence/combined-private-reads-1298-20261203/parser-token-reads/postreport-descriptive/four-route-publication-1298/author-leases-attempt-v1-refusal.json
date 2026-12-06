@@ -1,0 +1,8 @@
+{
+  "metadata_author_only": true,
+  "type": "FileNotFoundError",
+  "missing": "successor/check_watched_pump.py",
+  "cause": "I incorrectly looked for my external watched-model peer inside the selected producer tree.",
+  "source_executed": false,
+  "source_case_or_collection_started": false
+}

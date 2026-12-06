@@ -1,0 +1,55 @@
+"""I author AST/hash/JSON epoch metadata; I never run a candidate or builder API."""
+from pathlib import Path
+import ast,collections,copy,hashlib,json,re,shutil
+R=Path.cwd();B=R/'docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive';D=B/'four-route-publication-1298';C=B/'clock-retention-1349';P=D/'successor'
+def sha(raw):return hashlib.sha256(raw).hexdigest()
+def dump(name,value):(D/name).write_bytes(encode(value))
+assert json.loads((D/'design-v3-gate.json').read_bytes())['actual_design_approved']
+scanner=(B/'build_observer_inventory.py').read_bytes();assert sha(scanner)=='9c6aef4cbfb78981d1559d4e809d49769e2b7d0bbd58cf10a05f1bf8adb77074'
+allowed={'need','sha','encode','name','ast_sha','primitive','imports','exclusions','sites'};tree=ast.parse(scanner);nodes=[n for n in tree.body if isinstance(n,ast.Assign) or isinstance(n,ast.ClassDef) and n.name=='InventoryRefusal' or isinstance(n,ast.FunctionDef) and n.name in allowed]
+ns=dict(ast=ast,hashlib=hashlib,json=json,re=re,Path=Path);exec(compile(ast.Module(body=nodes,type_ignores=[]),'<pinned old AST metadata only>','exec',dont_inherit=True,optimize=0),ns);assert 'build' not in ns and 'dispatches' not in ns;encode=ns['encode']
+policy=json.loads((C/'policy.json').read_bytes());ns['PRIMITIVE_EXCLUSIONS']=copy.deepcopy(policy['primitive_exclusions']);bodies={n:(P/n).read_bytes() for n in policy['files']};assert len(bodies)==96;roles=sorted(n for n,row in policy['files'].items() if row['role'] in ('code','trusted-data'));assert sum(row['role']=='code' for row in policy['files'].values())==31
+excluded=[r for n in roles for r in ns['exclusions'](n,bodies[n])];sites=[r for n in roles for r in ns['sites'](n,bodies[n])]
+# I keep every old classification rule and require exactly the same ordered sites,
+# allowing only source line/column relocation. No new domain is guessed.
+old_sites=policy['sites'];assert len(old_sites)==len(sites),(len(old_sites),len(sites));new_sites=[]
+for old,new in zip(old_sites,sites):
+ assert all(old[k]==v for k,v in new.items() if k not in ('line','column')),(old,new)
+ new_sites.append({**new,**{k:old[k] for k in ('domain','boundary','note')}})
+old_excluded=policy['excluded_sites'];assert len(old_excluded)==len(excluded)
+for old,new in zip(old_excluded,excluded):assert all(old[k]==v for k,v in new.items() if k not in ('line','column')),(old,new)
+policy['sites']=new_sites;policy['excluded_sites']=excluded
+for name,raw in bodies.items():policy['files'][name].update(bytes=len(raw),sha256=sha(raw))
+manifest=json.loads((C/'candidate-manifest.json').read_bytes());manifest['files']={n:dict(bytes=len(raw),sha256=sha(raw)) for n,raw in sorted(bodies.items())};assert len(manifest['python_files'])==31
+# I reconstruct the complete call census from ASTs, retaining the original base.
+oldc=json.loads((C/'call-census.json').read_bytes());after=[]
+for name in roles:
+ counts=collections.Counter();text=bodies[name].decode();scope=[]
+ class Visitor(ast.NodeVisitor):
+  def visit_FunctionDef(self,node):scope.append(node.name);self.generic_visit(node);scope.pop()
+  visit_AsyncFunctionDef=visit_FunctionDef
+  def visit_ClassDef(self,node):scope.append(node.name);self.generic_visit(node);scope.pop()
+  def visit_Call(self,node):
+   symbol='.'.join(scope) or '<module>';counts[symbol]+=1;after.append(dict(file=name,symbol=symbol,occurrence=counts[symbol],ast_sha256=ns['ast_sha'](node),span=[node.lineno,node.col_offset,node.end_lineno,node.end_col_offset],expression=ast.get_source_segment(text,node.func)));self.generic_visit(node)
+ Visitor().visit(ast.parse(bodies[name]))
+assert len(after)==len(oldc['after'])+3
+pools=collections.defaultdict(list)
+for row in oldc['before']:pools[(row['file'],row['symbol'],row['ast_sha256'])].append(row)
+delta=[];used=set()
+for row in after:
+ pool=pools[(row['file'],row['symbol'],row['ast_sha256'])];prior=pool.pop(0) if pool else None
+ if prior:used.add((prior['file'],prior['symbol'],prior['occurrence']))
+ delta.append(dict(status='unchanged' if prior==row else 'relocated' if prior else 'added_or_changed',before=prior,after=row))
+for row in oldc['before']:
+ if (row['file'],row['symbol'],row['occurrence']) not in used:delta.append(dict(status='removed_or_changed',before=row,after=None))
+site_delta=[]
+for prior,new in zip(oldc['site_delta'],new_sites):
+ assert prior['after']==old_sites[len(site_delta)];site_delta.append(dict(status=prior['status'],before=prior['before'],after=new))
+assert len(site_delta)==len(new_sites)
+pins=json.loads((C/'epoch-build-pins.json').read_bytes());pins['files']={n:sha(raw) for n,raw in bodies.items()};pins['exclusion_sites_sha256']=sha(encode(excluded));pins['classification_sha256']=sha(encode([[r['file'],r['line'],r['column'],r['domain'],r['boundary']] for r in new_sites]))
+report=json.loads((C/'static-inventory.json').read_bytes());report.update(total_bytes=sum(map(len,bodies.values())),manifest_bytes=len(encode(manifest)),manifest_sha256=sha(encode(manifest)))
+for name,value in [('policy.json',policy),('candidate-manifest.json',manifest),('call-census.json',dict(before=oldc['before'],after=after,delta=delta,site_delta=site_delta)),('epoch-build-pins.json',pins),('static-inventory.json',report)]:dump(name,value)
+for name in ('epoch_builder.py.txt','execution-domain-pins.json','reader-loader.py.txt','loader-plan.json'):shutil.copyfile(C/name,D/name)
+f=D/'readers/reader_epoch.py';backup=D/'reader_epoch.before-1352-build.py.txt';assert not backup.exists();backup.write_bytes(f.read_bytes());f.write_text('"""I pin my six-route reported-publication epoch; I grant no native authority."""\nMANIFEST_SHA256='+repr(sha(encode(manifest)))+'\nPOLICY_SHA256='+repr(sha(encode(policy)))+'\n');ast.parse(f.read_bytes())
+dump('epoch-authoring-checks.json',dict(metadata_only=True,new_target_executed=False,scanner_build_executed=False,epoch_builder_executed=False,permitted_old_metadata_functions=sorted(allowed),author_sha256=sha(Path(__file__).read_bytes()),producer_files=96,code_roles=31,reader_files=19,expected_reader_graph_instances=25,selected_inventory_built=False,source_total_bytes=sum(map(len,bodies.values())),manifest_sha256=sha(encode(manifest)),policy_sha256=sha(encode(policy)),source_calls=len(after),additional_calls=3,classified_sites=len(sites),exclusion_sites=len(excluded),classification_rules_unchanged=True,primitive_exclusions_unchanged=True,old_reader_epoch_backup_sha256=sha(backup.read_bytes()),reader_epoch_sha256=sha(f.read_bytes()),external_entry_unchanged=True))
+print(json.dumps(dict(metadata_only=True,producer_files=96,code_roles=31,source_calls=len(after),classified_sites=len(sites),manifest_sha256=sha(encode(manifest)),policy_sha256=sha(encode(policy)),new_target_executed=False)))
