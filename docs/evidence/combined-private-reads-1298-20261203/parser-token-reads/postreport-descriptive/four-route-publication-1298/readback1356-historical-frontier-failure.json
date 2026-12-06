@@ -1,0 +1,23 @@
+{
+  "all_baseline_audits_passed": true,
+  "all_four_source_audits_passed": true,
+  "error_message": "I preserve the exact standalone raw frontier.",
+  "error_type": "RuntimeError",
+  "exit_code": 1,
+  "failure_site": "readback_api1356.typed historical raw live frontier",
+  "first_api_mode": "py315-normal",
+  "full_live_frontier": [
+    "disk_guard",
+    "independent_parent_exit",
+    "owner_manifest_readback",
+    "report",
+    "report_custody"
+  ],
+  "historical_live_frontier": [
+    "disk_guard",
+    "report"
+  ],
+  "observation": "I record the actual terminal metadata reader result; no worker replay.",
+  "target_reexecuted": false,
+  "tool_session": 69352
+}

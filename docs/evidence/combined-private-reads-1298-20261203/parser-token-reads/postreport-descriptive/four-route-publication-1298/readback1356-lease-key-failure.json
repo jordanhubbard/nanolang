@@ -1,0 +1,14 @@
+{
+  "actual_activations": 1638,
+  "distinct_ast_shapes": 16,
+  "distinct_checker_and_shape_pairs": 32,
+  "error_message": "I require all exact32source sites and1638actual activations.",
+  "error_type": "RuntimeError",
+  "exit_code": 1,
+  "observation": "I record the terminal result of corrected metadata-only execution, not a worker rerun.",
+  "observed_source_sites": 32,
+  "passed_owner_census": true,
+  "planned_activations": 1638,
+  "target_reexecuted": false,
+  "tool_session": 97924
+}
