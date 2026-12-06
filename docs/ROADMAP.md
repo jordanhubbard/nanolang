@@ -19833,3 +19833,5 @@ I retain both original gate failures, artifact identities, commands and scoped l
 - [ ] #1298: I verify native token-stream correspondence, per-function typed AST/capacity and generated-C ownership/copy cost with a strict no-benefit rejection rule, then the sanitized boundary corpus. I do not infer these results from C controls or unchanged original platform jobs.
 
 - [ ] #1352/#1351: I freeze my consolidated six-route receipt candidate, obtain one restricted COMPLETE review, then run my fixed no-retry qualification and focused correctness/sensitivity controls once on those exact inputs. I retain the first failure and keep native/full-reader/main/release gates open.
+
+- [x] #1352: I retain my first COMPLETE review rejection of repeated full receipt serialization inside each publication freeze. I restrict full-state budget accounting to existing case/finish boundaries, retaining every table cap and the final hard receipt cap. This cost diagnosis is source-derived; I have not measured it or run the cohort.

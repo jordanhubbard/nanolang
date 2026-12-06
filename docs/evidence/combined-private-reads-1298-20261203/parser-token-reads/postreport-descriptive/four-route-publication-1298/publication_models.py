@@ -82,7 +82,7 @@ class Publications:
         return self.blobs.account(self.budget_supplier())
     def freeze(self,value):
         try:
-            self.account();digest=self.blobs.freeze(value);self.account();return digest
+            self.blobs.account();return self.blobs.freeze(value)
         except BaseException as error:
             self.owners.latch.capture(error,'publication-snapshot',None if self.owners.current is None else self.owners.current['ordinal']);raise
     def read_blob(self,digest):
