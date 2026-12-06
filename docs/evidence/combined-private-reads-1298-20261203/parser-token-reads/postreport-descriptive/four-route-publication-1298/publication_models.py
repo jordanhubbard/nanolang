@@ -25,6 +25,7 @@ class Blobs:
         self.table_bytes=len(encode(self.rows))
         if self.table_bytes>MAX_BLOB_TABLE:raise ProofError('I refuse my aggregate publication blob budget.')
         if self.table_bytes+self.case_bytes>MAX_RECEIPT:raise ProofError('I refuse my aggregate publication receipt budget.')
+        if case_rows is not None and len(encode(dict(publication_blobs=self.rows,observations=case_rows)))>MAX_RECEIPT:raise ProofError('I refuse my aggregate publication receipt budget.')
     def freeze(self,value):
         raw=encode(value)
         if not 0<len(raw)<=MAX_MANIFEST:raise ProofError('I refuse my modeled publication snapshot cap.')
@@ -66,18 +67,23 @@ class Blobs:
 
 class Publications:
     def __init__(self,owners,loader,queue_view_type):
-        self.owners=owners;self.loader=loader;self.queue_view_type=queue_view_type;self.blobs=Blobs();self.contexts={};self.cases=[];self.live={};self.restore=[];self.leases=[];self.guards=[];self.controls=[];self.guard_bindings=[]
+        self.owners=owners;self.loader=loader;self.queue_view_type=queue_view_type;self.blobs=Blobs();self.contexts={};self.cases=[];self.live={};self.restore=[];self.leases=[];self.guards=[];self.controls=[];self.guard_bindings=[];self.budget_supplier=None;self.observer_module=None;self.document_reaches=[];self.assignments=[];self.active_assignment=None
     def require(self,ok,message,stage='publication-proof',*,expected=False):
         if not ok:
             error=ProofError(message)
             case=self.owners.current
             token=self.owners.expectation
-            scoped=(expected and case is not None and token is not None and not token['used'] and token['route']==case['route'] and token['ordinal']==case['ordinal'] and token['type'] is ProofError and token['message']==message and case['spec']['kind']=='omitted-receipt')
+            scoped=(expected and case is not None and token is not None and not token['used'] and token['route']==case['route'] and token['ordinal']==case['ordinal'] and token['type'] is ProofError and token['message']==message and case['spec']['kind']=='omitted-receipt' and self.active_assignment is not None and self.active_assignment['row']['kind']=='omitted-receipt' and self.active_assignment['row']['ordinal']==case['ordinal'])
             if not scoped:self.owners.latch.capture(error,stage,None if case is None else case['ordinal'])
             raise error
+    def bind_budget(self,supplier):
+        self.require(self.budget_supplier is None and type(supplier) is types.FunctionType,'I bind my complete source receipt budget once.');self.budget_supplier=supplier
+    def account(self):
+        self.require(self.budget_supplier is not None,'I require my full source observations for snapshot accounting.')
+        return self.blobs.account(self.budget_supplier())
     def freeze(self,value):
         try:
-            self.blobs.account(self.cases);return self.blobs.freeze(value)
+            self.account();digest=self.blobs.freeze(value);self.account();return digest
         except BaseException as error:
             self.owners.latch.capture(error,'publication-snapshot',None if self.owners.current is None else self.owners.current['ordinal']);raise
     def read_blob(self,digest):
@@ -86,13 +92,14 @@ class Publications:
             self.owners.latch.capture(error,'publication-snapshot-read',None if self.owners.current is None else self.owners.current['ordinal']);raise
     def selected_function(self,module,name,file):
         fn=getattr(module,name);pin=self.loader.module_pins.get(id(module))
-        self.require(pin is not None and pin['file']==file and type(fn) is types.FunctionType and fn.__globals__ is module.__dict__ and fn.__code__.co_filename==VIRTUAL+'/'+file,'I require my actual selected publication function.')
+        code_pin=self.loader.code_pins.get(id(fn))
+        self.require(pin is not None and pin['file']==file and type(fn) is types.FunctionType and code_pin is not None and code_pin['function'] is fn and code_pin['code'] is fn.__code__ and code_pin['globals'] is module.__dict__ and fn.__globals__ is module.__dict__ and fn.__code__.co_filename==VIRTUAL+'/'+file,'I require my actual selected publication function.')
         return fn
     def install(self,module):
         n=module.n;self.require(id(n) not in self.contexts,'I install my publication recorder once per actual native root.')
         public=self.selected_function(n.publication,'readback','publication.py');retained=self.selected_function(n.publication,'retained_readback','publication.py')
         originals={name:self.selected_function(n,name,'native_controller.py') for name in set(ROUTE_FUNCTION.values())}
-        ctx=dict(module=module,n=n,public=public,retained=retained,originals=originals);self.contexts[id(n)]=ctx
+        ctx=dict(module=module,n=n,public=public,retained=retained,originals=originals,retained_queries=self.selected_function(n,'_identity_retained_queries','native_controller.py'));self.contexts[id(n)]=ctx
         @functools.wraps(public)
         def record_public(*args,**kwargs):
             case,row=self.current(ctx);self.arguments(args,kwargs);self.observe_public_arguments(case,args);manifest,path,storage=args;clean=self.capture_arguments(manifest,path,storage);event=dict(input=clean,complete=False);row['public'].append(event)
@@ -117,14 +124,28 @@ class Publications:
                     raise
                 self.require(not strict,'I require the real retained guard to refuse its extra key.')
                 self.require(type(value) is tuple and len(value)==2 and type(value[0]) is dict and type(value[1]) is dict,'I require the actual retained pair.')
-                self.check_pair(value,clean,event);event.update(complete=True,storage_snapshot=self.freeze(value[0]),receipt_snapshot=self.freeze(value[1]));self.require(event['receipt_snapshot']==row['public'][0]['return_snapshot'],'I require the same actual public and retained receipt bytes.');event['public_return_matches_retained']=True;active['returned_pair']=value;return value
+                self.check_pair(value,clean,event);storage_snapshot=self.freeze(value[0]);receipt_snapshot=self.freeze(value[1]);event.update(complete=True,storage_snapshot=storage_snapshot,receipt_snapshot=receipt_snapshot,public_return_matches_retained=receipt_snapshot==row['public'][0]['return_snapshot']);self.require(event['public_return_matches_retained'],'I require the same actual public and retained receipt bytes.');active['returned_pair']=value;return value
             finally:
                 if strict:
                     self.require(storage.pop('model_retained_fault',None) is sentinel,'I require removal of only my transient sentinel.','sentinel-restoration')
                     self.require(self.freeze(storage)==clean['storage'],'I require my transient retained input restored.','sentinel-restoration');event['sentinel_removed']=True
+        ctx.update(public_recorder=record_public,retained_recorder=record_retained)
         for name,fn in (('readback',record_public),('retained_readback',record_retained)):
             self.lease(n.publication,name,fn,'publication-recorder')
         return ctx
+    def selected_method(self,module,cls,name,file):
+        fn=getattr(cls,name);pin=self.loader.module_pins.get(id(module))
+        code_pin=self.loader.code_pins.get(id(fn))
+        self.require(type(cls) is type and pin is not None and pin['file']==file and type(fn) is types.FunctionType and code_pin is not None and code_pin['function'] is fn and code_pin['code'] is fn.__code__ and code_pin['globals'] is module.__dict__ and fn.__globals__ is module.__dict__ and fn.__code__.co_filename==VIRTUAL+'/'+file,'I require my actual selected guard method.')
+        return fn
+    def install_observer_guard(self,module):
+        self.require(self.observer_module is None,'I install my source-only document guard once.');self.observer_module=module
+        self.selected_method(module,module.FixedRun,'_publish','observer_run.py')
+        def guard(*args,**kwargs):
+            case=self.owners.current;ordinal=None if case is None else case['ordinal'];self.document_reaches.append(dict(case=ordinal,target='document-publication'))
+            if case is not None:self.live[ordinal]['record']['forbidden_reaches'].append('document-publication')
+            self.require(False,'I refuse document publication in my source-only worker.','post-refusal-guard')
+        self.lease(module.FixedRun,'_publish',guard,'source-document-reachability-guard')
     def check_pair(self,pair,clean,event):
         storage,receipt=pair;manifest=self.blobs.rows[clean['manifest']]
         self.require(set(storage)=={'path','published','error','temporary_path','temporary_removed','nlink','bytes','sha256','device','inode'} and set(receipt)=={'schema','path','bytes','sha256','device','inode','mode','uid','gid','nlink','effective_uid','source_host_identity_checked','caller_bytes_checked','zip_readback_checked'},'I require my exact real publication return schemas.')
@@ -138,6 +159,33 @@ class Publications:
     def lease(self,target,name,replacement,kind):
         before=getattr(target,name);self.restore.append((target,name,before,replacement));setattr(target,name,replacement);self.require(getattr(target,name) is replacement,'I require my exact installed publication lease.')
         self.leases.append(dict(target=name,kind=kind,entered=True,restored=False));return self.leases[-1]
+    @contextlib.contextmanager
+    def scoped_assignment(self,module,route,kind,replacement,body):
+        ctx=self.contexts[id(module.n)];name=ROUTE_FUNCTION[route];original=ctx['originals'][name];ordinal=len(self.owners.cases)+1
+        self.require(self.active_assignment is None and self.owners.current is None and ordinal<=len(self.owners.table),'I refuse nested or late producer-assignment scopes.')
+        spec=self.owners.table[ordinal-1];self.require(spec['route']==route and spec['kind']==kind and kind in ('q-write-substitution','omitted-receipt','post-public-retained-refusal'),'I require my exact next-case assignment.')
+        self.require(type(body) is types.FunctionType and body.__globals__ is ctx['n'].__dict__ and body.__code__.co_filename==VIRTUAL+'/native_controller.py' and body.__defaults__ is original.__defaults__ and body.__closure__ is original.__closure__ and body.__kwdefaults__ is original.__kwdefaults__,'I require my source body and live bindings.')
+        self.require((body is original)==(kind=='post-public-retained-refusal'),'I require the raw original only for my strict-negative scope.')
+        prior=getattr(ctx['n'],name);registered=[installed for target,attr,before,installed in self.restore if target is ctx['n'] and attr==name]
+        self.require(len(registered)==1 and prior is registered[0] and type(replacement) is types.FunctionType,'I require my exact existing outer producer observer.')
+        if kind=='post-public-retained-refusal':self.require(replacement is original,'I require my unwrapped production function object.')
+        row=dict(route=route,kind=kind,ordinal=ordinal,target=name,body_is_original=body is original,entered=False,restored=False);self.assignments.append(row);self.active_assignment=dict(module=module,row=row,body=body,replacement=replacement,prior=prior);primary=None
+        try:
+            setattr(ctx['n'],name,replacement);self.require(getattr(ctx['n'],name) is replacement,'I require my exact scoped producer replacement.');row['entered']=True;yield
+        except BaseException as error:primary=error;raise
+        finally:
+            errors=[]
+            try:self.require(getattr(ctx['n'],name) is replacement,'I refuse a changed scoped producer binding.','producer-assignment-restoration')
+            except BaseException as error:errors.append(error)
+            try:
+                setattr(ctx['n'],name,prior);self.require(getattr(ctx['n'],name) is prior,'I require my exact prior producer restored.','producer-assignment-restoration');row['restored']=True
+            except BaseException as error:self.owners.latch.capture(error,'producer-assignment-restoration',ordinal);errors.append(error)
+            self.active_assignment=None
+            if errors:
+                chosen=next((error for error in errors if not isinstance(error,Exception)),None)
+                if chosen is not None:self.owners.latch.note(chosen,primary);raise chosen
+                if primary is None:raise errors[0]
+                self.owners.latch.note(primary,errors[0])
     def current(self,ctx):
         case=self.owners.current;self.require(case is not None and case['module'] is ctx['module'],'I require my actual publication source case.')
         self.require(case['ordinal'] in self.live,'I require publication case admission before source effects.');return case,self.live[case['ordinal']]['record']
@@ -149,7 +197,7 @@ class Publications:
     def begin_case(self,case):
         ordinal=case['ordinal'];self.require(ordinal not in self.live,'I admit each publication case once.');ctx=self.contexts[id(case['module'].n)];row=dict(ordinal=ordinal,route=case['route'],kind=case['spec']['kind'],public=[],retained=[],forward_attempted=False,forwarded=False,strict_oracle=False,prepared_calls=None,forbidden_reaches=[],complete=False);self.cases.append(row);self.live[ordinal]=dict(record=row,ctx=ctx,prepared=None)
         if case['spec']['kind']=='post-public-retained-refusal':
-            name=ROUTE_FUNCTION[case['route']];self.require(getattr(ctx['n'],name) is ctx['originals'][name] and not case.get('source_substitution_active',False),'I refuse a substituted body in my strict-retained negative.')
+            name=ROUTE_FUNCTION[case['route']];self.require(getattr(ctx['n'],name) is ctx['originals'][name] and self.active_assignment is not None and self.active_assignment['module'] is case['module'] and self.active_assignment['body'] is ctx['originals'][name] and self.active_assignment['row']['kind']=='post-public-retained-refusal' and self.active_assignment['row']['ordinal']==ordinal and not case.get('source_substitution_active',False),'I refuse a substituted body in my strict-retained negative.')
     def observe_public_arguments(self,case,args):
         # I keep this strong input reference only for this active case, not in JSON.
         self.live[case['ordinal']]['public_storage']=args[2]
@@ -183,19 +231,21 @@ class Publications:
         self.require(type(spec['expected_forward_attempted']) is bool and row['forward_attempted'] is spec['expected_forward_attempted'] and type(spec['expected_forwarded']) is bool and row['forwarded'] is spec['expected_forwarded'],'I require exact nonvacuous publication forwarding outcomes.')
         if active['prepared'] is not None:row['prepared_calls']=len(active['prepared'])
         row['complete']=True
-        try:self.blobs.account(self.cases)
+        try:self.account()
         except BaseException as error:self.owners.latch.capture(error,'publication-case-budget',case['ordinal']);raise
     def release_case(self,case):
         # I release exception/return/callback references after the primitive oracle.
         active=self.live.pop(case['ordinal']);self.require(active['record']['complete'],'I require publication oracle completion before releasing its case.')
     @contextlib.contextmanager
     def strict_guards(self,module,observer_module):
-        case=self.owners.current;self.require(case is not None and case['module'] is module and case['spec']['kind']=='post-public-retained-refusal','I require the exact strict-negative guard scope.');n=module.n;installed=[]
-        targets=[(n,'_identity_retained_queries','identity-retained-query'),(n.files.ReportFile,'verify_after_finalization','report-final-verification'),(n.files.NegativeReportFile,'verify_negative_after_finalization','negative-report-final-verification'),(observer_module.FixedRun,'_publish','document-publication')]
+        case=self.owners.current;self.require(self.observer_module is observer_module and case is not None and case['module'] is module and case['spec']['kind']=='post-public-retained-refusal','I require the exact strict-negative guard scope.');n=module.n;installed=[]
+        targets=[(n,'_identity_retained_queries','identity-retained-query'),(n.files.ReportFile,'verify_after_finalization','report-final-verification'),(n.files.NegativeReportFile,'verify_negative_after_finalization','negative-report-final-verification')]
         primary=None
         try:
             for target,name,label in targets:
                 original=getattr(target,name)
+                if target is n:self.require(original is self.contexts[id(n)]['retained_queries'],'I require the actual original identity-query function under my strict guard.')
+                else:self.selected_method(n.files,target,name,'observer_file.py')
                 def guard(*args,_label=label,**kwargs):
                     row=self.live[case['ordinal']]['record'];row['forbidden_reaches'].append(_label);self.require(False,'I refuse forbidden strict-negative continuation: '+_label,'post-refusal-guard')
                 setattr(target,name,guard);installed.append((target,name,original,guard));self.guard_bindings.append((target,name,original,guard));self.guards.append(dict(case=case['ordinal'],target=label,installed=True,restored=False))
@@ -294,7 +344,7 @@ class Publications:
     def snapshot(self):return primitive(dict(zlib_version=zlib.ZLIB_VERSION,zlib_runtime_version=zlib.ZLIB_RUNTIME_VERSION,cases=self.cases,blobs=self.blobs.snapshot(),stable=self.stable_projection(),leases=self.leases,guards=self.guards,controls=self.controls))
     def close(self,primary=None):
         errors=[]
-        if self.live:
+        if self.live or self.active_assignment is not None:
             error=ProofError('I retain unfinished publication cases.');self.owners.latch.capture(error,'publication-close');errors.append(error)
         for (target,name,before,installed),row in zip(reversed(self.restore),reversed(self.leases)):
             try:

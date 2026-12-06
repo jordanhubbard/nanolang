@@ -1,0 +1,66 @@
+"""I author source text and parse syntax only; I execute no new helper."""
+from pathlib import Path
+import ast,json
+p=Path('docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298');(p/'scope-author-attempt-v1-refusal.json').write_text(json.dumps(dict(metadata_author_only=True,type='NameError',message="name 'ast' is not defined",cause='I omitted the ast import in my inline syntax-checking author; it stopped before writing runtime source.',runtime_source_written=False,new_target_executed=False),indent=2)+'\n')
+f=p/'publication_models.py';s=f.read_text().replace('self.document_reaches=[]','self.document_reaches=[];self.assignments=[];self.active_assignment=None',1)
+s=s.replace("case['spec']['kind']=='omitted-receipt')", "case['spec']['kind']=='omitted-receipt' and self.active_assignment is not None and self.active_assignment['row']['kind']=='omitted-receipt' and self.active_assignment['row']['ordinal']==case['ordinal'])",1)
+needle='    def current(self,ctx):';assert needle in s
+s=s.replace(needle,'''    @contextlib.contextmanager
+    def scoped_assignment(self,module,route,kind,replacement,body):
+        ctx=self.contexts[id(module.n)];name=ROUTE_FUNCTION[route];original=ctx['originals'][name];ordinal=len(self.owners.cases)+1
+        self.require(self.active_assignment is None and self.owners.current is None and ordinal<=len(self.owners.table),'I refuse nested or late producer-assignment scopes.')
+        spec=self.owners.table[ordinal-1];self.require(spec['route']==route and spec['kind']==kind and kind in ('q-write-substitution','omitted-receipt','post-public-retained-refusal'),'I require my exact next-case assignment.')
+        self.require(type(body) is types.FunctionType and body.__globals__ is ctx['n'].__dict__ and body.__code__.co_filename==VIRTUAL+'/native_controller.py' and body.__defaults__ is original.__defaults__ and body.__closure__ is original.__closure__ and body.__kwdefaults__ is original.__kwdefaults__,'I require my source body and live bindings.')
+        self.require((body is original)==(kind=='post-public-retained-refusal'),'I require the raw original only for my strict-negative scope.')
+        prior=getattr(ctx['n'],name);registered=[installed for target,attr,before,installed in self.restore if target is ctx['n'] and attr==name]
+        self.require(len(registered)==1 and prior is registered[0] and type(replacement) is types.FunctionType,'I require my exact existing outer producer observer.')
+        if kind=='post-public-retained-refusal':self.require(replacement is original,'I require my unwrapped production function object.')
+        row=dict(route=route,kind=kind,ordinal=ordinal,target=name,body_is_original=body is original,entered=False,restored=False);self.assignments.append(row);self.active_assignment=dict(module=module,row=row,body=body,replacement=replacement,prior=prior);primary=None
+        try:
+            setattr(ctx['n'],name,replacement);self.require(getattr(ctx['n'],name) is replacement,'I require my exact scoped producer replacement.');row['entered']=True;yield
+        except BaseException as error:primary=error;raise
+        finally:
+            errors=[]
+            try:self.require(getattr(ctx['n'],name) is replacement,'I refuse a changed scoped producer binding.','producer-assignment-restoration')
+            except BaseException as error:errors.append(error)
+            try:
+                setattr(ctx['n'],name,prior);self.require(getattr(ctx['n'],name) is prior,'I require my exact prior producer restored.','producer-assignment-restoration');row['restored']=True
+            except BaseException as error:self.owners.latch.capture(error,'producer-assignment-restoration',ordinal);errors.append(error)
+            self.active_assignment=None
+            if errors:
+                chosen=next((error for error in errors if not isinstance(error,Exception)),None)
+                if chosen is not None:self.owners.latch.note(chosen,primary);raise chosen
+                if primary is None:raise errors[0]
+                self.owners.latch.note(primary,errors[0])
+'''+needle)
+s=s.replace("self.require(getattr(ctx['n'],name) is ctx['originals'][name] and not case.get('source_substitution_active',False)", "self.require(getattr(ctx['n'],name) is ctx['originals'][name] and self.active_assignment is not None and self.active_assignment['module'] is case['module'] and self.active_assignment['body'] is ctx['originals'][name] and self.active_assignment['row']['kind']=='post-public-retained-refusal' and self.active_assignment['row']['ordinal']==ordinal and not case.get('source_substitution_active',False)",1)
+s=s.replace('        if self.live:\n','        if self.live or self.active_assignment is not None:\n',1);ast.parse(s);f.write_text(s)
+f=p/'owner_boundary_models.py';s=f.read_text().replace('  module.model=observed',"  self.require(self.publications is not None,'I require my publication lease owner before observing source models.');self.publications.lease(module,'model',observed,'watched-state-observer')");ast.parse(s);f.write_text(s)
+f=p/'effects.py';s=f.read_text().replace('   cls.now=now;self.models.watch_model(module)',"   self.put(cls,'now',now);self.models.watch_model(module)");ast.parse(s);f.write_text(s)
+f=p/'source_model.py';s=f.read_text().replace("and token['message']==message)","and token['message']==message and self.publications.active_assignment is not None and self.publications.active_assignment['row']['kind']=='q-write-substitution' and self.publications.active_assignment['row']['ordinal']==case['ordinal'])",1)
+s=s.replace('document_reaches=publications.document_reaches)', 'document_reaches=publications.document_reaches,assignments=publications.assignments)')
+s=s.replace('       module.run_case=counted;out=io.StringIO()',"       publications.lease(module,'run_case',counted,'original-matrix-wrapper');out=io.StringIO()")
+a=s.index("        variant,edit=proof.variant(raws['native_controller.py']);prior=");z=s.index("        owners.latch.check('q-variant-catch')",a)
+s=s[:a]+'''        variant,edit=proof.variant(raws['native_controller.py']);installed=proof.wrap(variant,'q-write-substitution');error=None
+        with publications.scoped_assignment(module,group,'q-write-substitution',installed,variant):
+         with owners.expected_variant(group,SourceProofError,CLOCK_MESSAGE):
+          try:module.run_case()
+          except Exception as caught:error=caught
+'''+s[z:]
+s=s.replace("body,edit=omitted_variant(raws['native_controller.py'],original,route);prior=getattr(module.n,name)","body,edit=omitted_variant(raws['native_controller.py'],original,route)")
+a=s.index('       setattr(module.n,name,installed);error=None;spec=');z=s.index("       owners.latch.check('omission-catch')",a)
+s=s[:a]+'''       error=None;spec=table[len(owners.cases)]
+       with publications.scoped_assignment(module,route,'omitted-receipt',installed,body):
+        with owners.expected_variant(route,pub_module.ProofError,pub_module.FORWARD_MESSAGE):
+         try:module.run_case(*spec['args'],**spec['kwargs'])
+         except Exception as caught:error=caught
+'''+s[z:]
+s=s.replace("original=ctx['originals'][name];prior=getattr(module.n,name);setattr(module.n,name,original);error=None;spec=", "original=ctx['originals'][name];error=None;spec=")
+a=s.index('       try:\n        with owners.expected_variant(route,RuntimeError');z=s.index("       owners.latch.check('strict-negative-catch')",a)
+s=s[:a]+'''       with publications.scoped_assignment(module,route,'post-public-retained-refusal',original,original):
+        with owners.expected_variant(route,RuntimeError,pub_module.STRICT_MESSAGE):
+         try:module.run_case(*spec['args'],**spec['kwargs'])
+         except Exception as caught:error=caught
+'''+s[z:]
+ast.parse(s);f.write_text(s)
+print('I authored exact scoped restoration and permanent observer cleanup; no new helper ran.')

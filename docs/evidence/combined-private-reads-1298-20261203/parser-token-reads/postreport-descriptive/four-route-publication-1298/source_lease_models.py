@@ -1,5 +1,5 @@
 """I authorize finite source patch sites using original code and strong live values."""
-import types
+import selectors,types
 from unittest import mock
 VIRTUAL='/__nanolang_clock_source_models_1349__'
 FILES=frozenset(('check_native_live_control.py','check_native_alarm_control.py','check_native_identity_controls.py'))
@@ -11,8 +11,10 @@ def constants(code):
     return result
 
 class SourceLeases:
-    """I author this enforcer separately; effect-fence wiring is still required."""
+    """I enforce original source leases inside my finite effect fence."""
     def __init__(self,owners,site_table,binding_module):
+        self.owners=owners;self.binding=binding_module
+        self.selector_class=selectors.DefaultSelector;self.selector_walk=binding_module.class_walk(self.selector_class,'select');self.selector_function=self.selector_walk[-1][1];self.require(type(self.selector_function) is types.FunctionType,'I require my exact per-interpreter Python selector function.');self.selector_code=self.selector_function.__code__;self.selector_globals=selectors.__dict__
         self.owners=owners;self.rows=site_table['rows'];self.binding=binding_module;self.contexts={};self.stack=[];self.receipts=[]
     def require(self,ok,message):
         if not ok:
@@ -22,9 +24,20 @@ class SourceLeases:
         self.require(file in FILES and type(module) is types.ModuleType,'I require my finite source lease module.')
         fn=module.run_case
         self.require(type(fn) is types.FunctionType and fn.__globals__ is module.__dict__ and fn.__code__.co_filename==VIRTUAL+'/'+file,'I require my actual selected run_case code.')
+        pin=self.owners.loader.code_pins.get(id(fn));self.require(pin is not None and pin['function'] is fn and pin['code'] is fn.__code__ and pin['globals'] is module.__dict__ and pin['file']==file,'I require my captured Buffer code pin before source wrapping.')
         context=dict(module=module,file=file,root=fn.__code__,codes=constants(fn.__code__))
         for code in context['codes']:
             self.require(id(code) not in self.contexts,'I register each actual code object once.');self.contexts[id(code)]=(code,context)
+    def method_pin(self,binding,role,case):
+        self.require(binding.kind=='inherited','I require the allowlisted inherited method kind.')
+        fn=binding.function
+        if role=='selector':
+            self.require(binding.target_type is self.selector_class and self.binding.same_walk(binding.walk,self.selector_walk) and fn is self.selector_function and fn.__code__ is self.selector_code and fn.__globals__ is self.selector_globals and fn.__code__.co_filename==selectors.__file__,'I require my exact per-interpreter selector code and globals.')
+        else:
+            pin=self.owners.loader.code_pins.get(id(fn));owner=case['owner'];base=case['class'].__bases__[0];base_tick=base.__dict__['tick'];base_pin=self.owners.loader.code_pins.get(id(base_tick))
+            self.require(binding.target_type is case['class'] and pin is not None and pin['function'] is fn and pin['code'] is fn.__code__ and pin['globals'] is fn.__globals__ is owner.__dict__ and pin['file']=='controller_owner.py','I require my selected OwnedPump tick code and globals.')
+            self.require(base is owner.io.capture.Pump and base_pin is not None and base_pin['function'] is base_tick and base_pin['code'] is base_tick.__code__ and base_pin['globals'] is base_tick.__globals__ is owner.io.capture.__dict__ and base_pin['file']=='process_pump.py','I require my selected superclass tick code and globals.')
+        return True
     def resolve(self,expression,local,global_):
         parts=expression.split('.');self.require(all(p.isidentifier() for p in parts),'I refuse an executable lease target expression.')
         self.require(parts[0] in local or parts[0] in global_,'I require my original target root.')
@@ -58,6 +71,7 @@ class SourceLeases:
         n=module.n;m=case['state'];role='pump' if target is m.pump and attribute=='tick' else 'selector' if target is m.pump.selector and attribute=='select' else 'stored'
         try:before=self.binding.Binding(target,attribute,context['file'],role)
         except BaseException as error:self.owners.latch.capture(error,'source-binding-entry',case['ordinal']);raise
+        if role in ('pump','selector'):self.method_pin(before,role,case)
         bound={}
         if attribute in ('tick','select') or any(name in local for name in ('original_tick','selector')):
             for name,obj,attr,kind in (('original_tick',m.pump,'tick','pump'),('selector',m.pump.selector,'select','selector')):
@@ -66,7 +80,8 @@ class SourceLeases:
                 # active LIFO lease; never classify that temporary shadow as a
                 # new allowed inherited method.
                 leases=[lease for lease in self.stack if lease['target'] is obj and lease['attribute']==attr]
-                bound[name]=(leases[-1]['before'],leases[-1]['installed']) if leases else (self.binding.Binding(obj,attr,context['file'],kind),self.binding.ABSENT)
+                binding=leases[-1]['before'] if leases else self.binding.Binding(obj,attr,context['file'],kind);self.method_pin(binding,kind,case)
+                bound[name]=(binding,leases[-1]['installed'] if leases else self.binding.ABSENT)
         value=patcher.new
         if row['replacement'] is None:
             self.require(context['file']=='check_native_live_control.py' and target is n.files.ReportFile and attribute=='evidence' and value is mock.DEFAULT,'I require my one original report-evidence side-effect site.')
@@ -89,6 +104,13 @@ class SourceLeases:
             self.require(type(order) is list and not order and type(queues) is dict and not queues and case.get('identity_queue_order') is None,'I require fresh actual identity queue containers.')
             case['identity_queue_order']=order;case['identity_queues']=queues
         if attribute=='prepared_unchanged':self.owners.publications.observe_prepared_patch(case,module,value)
+        if attribute=='_identity_retained_queries':
+            ctx=self.owners.publications.contexts[id(n)];prior=before.prior
+            if case['spec']['kind']=='post-public-retained-refusal':
+                self.require(self.owners.publications.is_guard(target,attribute,prior),'I require my exact active strict identity-query guard.')
+                self.require(self.owners.publications.guarded_original(target,attribute,prior) is ctx['retained_queries'],'I require my selected identity-query function beneath the strict guard.')
+            else:self.require(prior is ctx['retained_queries'],'I require the actual original identity-query binding.')
+        if attribute=='readback':self.require(before.prior is self.owners.publications.contexts[id(n)]['public_recorder'],'I require the exact actual public recorder beneath the source wrapper.')
         original=value
         if attribute=='make_queue' and context['file']=='check_native_identity_controls.py':
             self.require(target is n.capture.notice_module and local.get('queue_order') is case['identity_queue_order'],'I require my actual identity notice queue order.')
@@ -114,5 +136,10 @@ class SourceLeases:
         self.require(not self.stack,'I require all source leases restored before owner acknowledgment.')
         rows=[r for r in self.receipts if r['case']==case['ordinal']]
         self.require(all(r['entered'] and r['restored'] for r in rows),'I require every admitted source lease completed.')
-        # Exact per-row activation counts, direct w.p/i.cap receipts and the
-        # complete scope/closure negative controls are still required wiring.
+        expected=case['spec']['expected_source_lease_activations']
+        self.require(len({r['ast_sha256'] for r in expected})==len(expected),'I require unique expected source sites.')
+        actual={r['ast_sha256']:0 for r in expected}
+        for row in rows:
+            self.require(row['ast_sha256'] in actual,'I refuse an extra source lease receipt.');actual[row['ast_sha256']]+=1
+        self.require(all(actual[r['ast_sha256']]==r['count'] for r in expected),'I require exact per-site source activation counts.')
+        case['source_lease_counts']=[dict(ast_sha256=r['ast_sha256'],expected=r['count'],actual=actual[r['ast_sha256']]) for r in expected]

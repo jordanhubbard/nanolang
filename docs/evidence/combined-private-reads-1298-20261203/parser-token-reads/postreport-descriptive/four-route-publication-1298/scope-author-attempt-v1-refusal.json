@@ -1,0 +1,8 @@
+{
+  "metadata_author_only": true,
+  "type": "NameError",
+  "message": "name 'ast' is not defined",
+  "cause": "I omitted the ast import in my inline syntax-checking author; it stopped before writing runtime source.",
+  "runtime_source_written": false,
+  "new_target_executed": false
+}

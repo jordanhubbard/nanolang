@@ -1,0 +1,84 @@
+"""I enumerate source paths, hashes and AST sites only; I execute no source model."""
+from pathlib import Path
+import ast,collections,hashlib,json
+D=Path(__file__).resolve().parent;B=D.parent;C=D;sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+manifest=json.loads((C/'candidate-manifest.json').read_bytes());policy=json.loads((C/'policy.json').read_bytes());code=set(manifest['python_files'])
+tests=('check_native_live_control.py','check_native_alarm_control.py','check_native_identity_controls.py','check_watched_pump.py','check_process_pump.py','check_phase_window.py','check_identity.py','check_sample_report.py','check_macho_image.py','check_owner_fixture_integration.py')
+paths={n:C/'successor'/n for n in code};paths.update({n:C/'successor'/n if n in manifest['files'] else B/n for n in tests})
+roles={n:'selected-code' for n in code};roles.update({n:'selected-data-explicit-trusted-test' if n in manifest['files'] else 'external-trusted-test-peer' for n in tests})
+def leaf(node):
+ if isinstance(node,ast.Constant) and type(node.value) is str and node.value.endswith('.py'):return node.value
+ if isinstance(node,ast.BinOp) and isinstance(node.op,ast.Div):return leaf(node.right)
+ if isinstance(node,ast.Call) and isinstance(node.func,ast.Attribute) and node.func.attr=='with_name' and len(node.args)==1:return leaf(node.args[0])
+ return None
+def outcome(target):
+ assert target in paths,('unmapped target',target)
+ p=paths[target];return dict(target=target,path=str(p),bytes=p.stat().st_size,sha256=sha(p),role=roles[target],selected_31=target in code)
+rows=[]
+# The selected scanner's dispatch metadata identifies each variable helper's exact callers.
+dispatch={r['helper']:r for r in policy['dispatches']}
+for row in policy['sites']:
+ if row['file'] not in code or row['method']!='spec_from_file_location':continue
+ if row['targets']:
+  for target in row['targets']:rows.append(dict(requester=row['file'],request_line=row['line'],caller_file=row['file'],caller_line=row['line'],form='selected-literal-spec',**outcome(target)))
+ else:
+  group=dispatch[row['dispatch']]
+  for caller,line,column,target in group['callers']:rows.append(dict(requester=row['file'],request_line=row['line'],caller_file=caller,caller_line=line,form='selected-pinned-dispatch',**outcome(target)))
+for name in tests:
+ tree=ast.parse(paths[name].read_bytes());functions={n.name:n for n in tree.body if isinstance(n,ast.FunctionDef)}
+ for node in ast.walk(tree):
+  if not isinstance(node,ast.Call) or not isinstance(node.func,ast.Attribute) or node.func.attr!='spec_from_file_location' or len(node.args)<2:continue
+  target=leaf(node.args[1])
+  if target is not None:rows.append(dict(requester=name,request_line=node.lineno,caller_file=name,caller_line=node.lineno,form='test-literal-spec',**outcome(target)));continue
+  enclosing=[f for f in functions.values() if f.lineno<=node.lineno<=f.end_lineno];assert len(enclosing)==1,(name,node.lineno)
+  f=enclosing[0];calls=[n for n in ast.walk(tree) if isinstance(n,ast.Call) and isinstance(n.func,ast.Name) and n.func.id==f.name and len(n.args)>=2]
+  assert calls,(name,f.name)
+  for call in calls:
+   target=leaf(call.args[1]);assert target is not None,(name,call.lineno)
+   rows.append(dict(requester=name,request_line=node.lineno,caller_file=name,caller_line=call.lineno,form='test-generic-load-literal-caller',**outcome(target)))
+for name in (*tests[:3],'observer_run.py'):rows.append(dict(requester='<trusted-source-worker>',request_line=0,caller_file='<trusted-source-worker>',caller_line=0,form='fixed-test-entry',**outcome(name)))
+# One unambiguous answer per intercepted (requesting file,line,target) tuple.
+runtime={}
+for row in rows:
+ key=(row['requester'],row['request_line'],row['target']);value=outcome(row['target'])
+ assert key not in runtime or runtime[key]==value
+ runtime[key]=value
+for p in paths.values():assert p.is_file()
+comparisons=[]
+for n in sorted(code):
+ root=B/n
+ comparisons.append(dict(name=n,selected_path=str(paths[n]),selected_sha256=sha(paths[n]),root_path=str(root),root_exists=root.is_file(),root_sha256=sha(root) if root.is_file() else None,byte_identical=root.is_file() and root.read_bytes()==paths[n].read_bytes(),answer='I always execute selected-code bytes; the root counterpart is comparison evidence only.'))
+# Enumerate every os/signal/subprocess/thread attribute, including modeled patch targets.
+forbidden={'kill','killpg','fork','forkpty','system','popen','posix_spawn','posix_spawnp','Popen','run','call','check_call','check_output','raise_signal','pthread_kill','start_new_thread','start_new','start'}
+signal_state={'signal','pthread_sigmask','getsignal','valid_signals'}
+identity={'getpid','getppid','getuid','geteuid','getgid','getegid','getpgrp','cpu_count','active_count','current_thread','get_ident','_count'}
+pure={'fsencode','fsdecode','fspath','strerror','WIFEXITED','WEXITSTATUS','WIFSIGNALED','WTERMSIG','WIFSTOPPED','WSTOPSIG'}
+effects=[];attrs=collections.Counter()
+def category(expression,attr):
+ if attr in forbidden or attr.startswith('exec'):return 'DENY_BEFORE_EFFECT_AUDIT_AND_BINDING'
+ if attr in ('getpgid','getsid'):return 'DENY_REAL_LOOKUP_EXPECT_MODEL_DISPATCH'
+ if attr in signal_state:return 'ALLOW_CURRENT_WORKER_SIGNAL_STATE_WITH_RESTORATION'
+ if attr in identity:return 'ALLOW_READ_CURRENT_WORKER_IDENTITY_NO_AUTHENTICATION'
+ if attr in pure or attr.isupper() or attr=='path':return 'ALLOW_PURE_CONVERSION_OR_CONSTANT'
+ if 'subprocess.' in expression:return 'DENY_UNCLASSIFIED_SUBPROCESS_UNLESS_REVIEWED_CONSTANT'
+ if 'signal.' in expression:return 'DENY_UNCLASSIFIED_SIGNAL'
+ if 'threading.' in expression or '_thread.' in expression:return 'DENY_UNCLASSIFIED_THREAD'
+ return 'PRIVATE_PATH_FD_OR_ENV_REQUIRES_EXPLICIT_IMPLEMENTATION_ALLOWLIST'
+for name,p in sorted(paths.items()):
+ text=p.read_text();tree=ast.parse(text);nodes=[]
+ for node in ast.walk(tree):
+  if isinstance(node,ast.Attribute):
+   expression=ast.get_source_segment(text,node)
+   if expression and any(expression.startswith(prefix+'.') or '.'+prefix+'.' in expression for prefix in ('os','signal','subprocess','threading','_thread')):
+    nodes.append((node,expression,node.attr,'attribute'))
+  if isinstance(node,ast.Call) and isinstance(node.func,ast.Attribute) and node.func.attr in ('object','multiple') and node.args:
+   expression=ast.get_source_segment(text,node.args[0])
+   if expression and any(prefix in expression for prefix in ('os','signal','subprocess','threading','_thread')):
+    patch_name=node.args[1].value if len(node.args)>1 and isinstance(node.args[1],ast.Constant) else '<multiple>'
+    nodes.append((node,expression,str(patch_name),'trusted-model-patch-site'))
+ for node,expression,attr,kind in nodes:
+  disposition=category(expression,attr);attrs[disposition]+=1;effects.append(dict(file=name,path=str(p),line=node.lineno,column=node.col_offset,kind=kind,expression=expression,attribute=attr,disposition=disposition,source_sha256=sha(p)))
+value=dict(metadata_only=True,new_target_executed=False,namespace='I intentionally resolve every peer sibling to selected-code bytes when its name is one of the selected31; every other allowed name is an exact pinned trusted test. Physical old BASE lookup is not preserved or consulted.',files={n:dict(path=str(p),bytes=p.stat().st_size,sha256=sha(p),role=roles[n]) for n,p in sorted(paths.items())},request_rows=sorted(rows,key=lambda r:(r['requester'],r['request_line'],r['target'],r['caller_file'],r['caller_line'])),runtime_request_keys=[dict(requester=f,line=l,**v) for (f,l,n),v in sorted(runtime.items())],root_comparisons=comparisons,selected_manifest_sha256=sha(C/'candidate-manifest.json'),unknown_request='I refuse before code execution; there is no root-copy fallback.')
+(D/'transitive-load-map.json').write_text(json.dumps(value,indent=2,sort_keys=True)+'\n')
+(D/'effect-site-inventory.json').write_text(json.dumps(dict(metadata_only=True,new_target_executed=False,files=len(paths),sites=effects,disposition_counts=dict(attrs),unclassified_means_denied=True,notes='I enumerate syntax even in unexecuted function bodies. COMPLETE must bind each permitted private-file/FD/environment site and every model patch to the actual guards; no default permission follows from this inventory.'),indent=2,sort_keys=True)+'\n')
+print(json.dumps(dict(metadata_only=True,files=len(paths),selected_code=len(code),test_entries=4,test_peers=7,request_rows=len(rows),runtime_keys=len(runtime),effect_sites=len(effects),root_differences=[r['name'] for r in comparisons if not r['byte_identical']])))

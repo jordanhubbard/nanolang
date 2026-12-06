@@ -1,5 +1,5 @@
 """I preserve my queue counter and acknowledge actual modeled owners without waivers."""
-import contextlib,functools,json,signal,threading,time,types
+import contextlib,functools,json,signal,sys,threading,time,types
 VIRTUAL='/__nanolang_clock_source_models_1349__'
 EXPECTED_OPEN='I refuse my standalone owner boundary: an open exit queue.'
 class ModelRefusal(BaseException):pass
@@ -60,7 +60,7 @@ class QueueView:
 
 class Models:
  def __init__(self,case_table,owner_pin):
-  self.latch=Latch();self.table=case_table;self.owner_pin=owner_pin;self.loader=None;self.watched={};self.views={};self.view_rows=[];self.cases=[];self.boundaries=[];self.probes=[];self.current=None;self.expectation=None;self.environment=None;self.priority_controls=[];self.queue_controls=[];self.expectation_controls=[];self.synthetic_done=False;self.final_census=None;self.publications=None;self.observer_module=None
+  self.latch=Latch();self.table=case_table;self.owner_pin=owner_pin;self.loader=None;self.watched={};self.views={};self.view_rows=[];self.cases=[];self.boundaries=[];self.probes=[];self.current=None;self.expectation=None;self.environment=None;self.priority_controls=[];self.queue_controls=[];self.expectation_controls=[];self.synthetic_done=False;self.final_census=None;self.publications=None;self.observer_module=None;self.source_leases=None
  def require(self,ok,label,stage='model'):self.latch.require(ok,label,stage,None if self.current is None else self.current['ordinal'])
  def attach(self,loader):self.require(self.loader is None,'I bind my source loader once.');self.loader=loader
  def environment_baseline(self):
@@ -86,8 +86,9 @@ class Models:
    case=self.current;self.require(case is not None and case['module'].w is module and case['state'] is None,'I require my one original model context for this case.')
    self.require(not args and set(kwargs)=={'pump_type'} and kwargs['pump_type'] is case['class'],'I require the original model pump_type before patching.')
    with original(*args,**kwargs) as state:
-    self.require(type(state.pump) is case['class'] and type(state.queue) is module.Queue,'I require my original model state and pump identities.');case['state']=state;case['outer_queue']=state.queue;case['pump_type']=kwargs['pump_type'];yield state
-  module.model=observed
+    self.require(type(state.pump) is case['class'] and type(state.queue) is module.Queue,'I require my original model state and pump identities.');case['state']=state;case['outer_queue']=state.queue;case['pump_type']=kwargs['pump_type']
+    self.require(not case['direct_entered'] and all(getattr(target,name) is case['module'].n.capture for target,name,prior in case['direct_priors']),'I require my exact source direct assignments before model yield.');case['direct_entered']=True;yield state
+  self.require(self.publications is not None,'I require my publication lease owner before observing source models.');self.publications.lease(module,'model',observed,'watched-state-observer')
  def view_for(self,raw,case):
   self.require(type(raw) is case['module'].w.Queue,'I require my exact original source Queue class.');key=id(raw)
   if key in self.views:self.require(self.views[key].raw is raw,'I refuse a reused modeled queue identity.')
@@ -157,6 +158,7 @@ class Models:
   view.close();self.require(view.closed is True and raw.closed==1,'I close only my independent fake probe queue.')
   self.probes.append(dict(case=case['ordinal'],route=case['route'],refusal=local.snapshot(),registry_retained=True,original_queue_restored=True,probe=view.snapshot()))
  def audit(self,case,primary):
+  self.require(self.source_leases is not None,'I require my wired source lease enforcer.');self.source_leases.end_case(case)
   self.census(case);state=case['state'];self.require(state is not None,'I require the actual observed source state.');wanted=case['spec']['expected_distinct_notice_queues']
   rows=[r for r in state.pump.children.values() if r.get('exit_notice') is not None and r['exit_notice'].queue is not None];views=case['views'];self.require(len(rows)==len(views)==case['factory_calls']==wanted,'I require exact per-case acquired queues/notices/factory calls.')
   self.require(len({id(r['exit_notice'].queue) for r in rows})==wanted and {id(r['exit_notice'].queue) for r in rows}=={id(v) for v in views},'I require one original distinct interface per actual notice.')
@@ -185,7 +187,7 @@ class Models:
    self.require(ordinal<=len(self.table),'I refuse an extra source case.');spec=self.table[ordinal-1];self.require(spec['route']==actual_route and spec['args']==freeze(list(args)) and spec['kwargs']==freeze(kwargs),'I require exact original/extra call order.')
    direct=[(module.w,'p',module.w.p)]
    if actual_route in ('live','wrong-parent','nonfatal'):direct.append((module.i,'cap',module.i.cap))
-   case=dict(module=module,route=actual_route,ordinal=ordinal,route_case=1+sum(r['route']==actual_route for r in self.cases),owner=owner,**{'class':cls},verify=fn,registry=registry,original_case=original,state=None,pump_type=None,outer_queue=None,factory_calls=0,watched_factory_calls=0,identity_factory_calls=0,identity_queue_order=None,views=[],spec=spec,direct_priors=direct)
+   case=dict(module=module,route=actual_route,ordinal=ordinal,route_case=1+sum(r['route']==actual_route for r in self.cases),owner=owner,**{'class':cls},verify=fn,registry=registry,original_case=original,state=None,pump_type=None,outer_queue=None,factory_calls=0,watched_factory_calls=0,identity_factory_calls=0,identity_queue_order=None,views=[],spec=spec,direct_priors=direct,direct_entered=False)
    self.current=case;primary=None;boundary=None;value=None;start=time.monotonic_ns();record=dict(route=actual_route,ordinal=ordinal,args=freeze(list(args)),kwargs=freeze(kwargs),kind=spec['kind'],complete=False);self.cases.append(record)
    try:
     self.census(case,empty=True);self.publications.begin_case(case)
@@ -198,16 +200,24 @@ class Models:
      if primary is not None:self.latch.note(primary);raise primary
      self.latch.check('after-case')
     try:
-     self.require(all(getattr(target,name) is previous for target,name,previous in direct),'I require the original checker direct assignments restored before acknowledgment.');self.audit(case,primary)
+     self.require(case['direct_entered'] and all(getattr(target,name) is previous for target,name,previous in direct),'I require the original checker direct assignments restored before acknowledgment.');self.audit(case,primary)
     except BaseException as error:boundary=error
-    record.update(boundary_seconds=(time.monotonic_ns()-body_end)/1e9,factory_calls=case['factory_calls'],watched_factory_calls=case['watched_factory_calls'],identity_factory_calls=case['identity_factory_calls'],notice_with_queue=case.get('notice_with_queue'),queues=case.get('queues'),direct_targets=['w.p']+(['i.cap'] if len(direct)==2 else []),direct_bindings_restored=all(getattr(t,n) is p for t,n,p in direct),expected_variant_primary=case.get('expected_variant_primary',False))
+    record.update(boundary_seconds=(time.monotonic_ns()-body_end)/1e9,factory_calls=case['factory_calls'],watched_factory_calls=case['watched_factory_calls'],identity_factory_calls=case['identity_factory_calls'],notice_with_queue=case.get('notice_with_queue'),queues=case.get('queues'),direct_targets=['w.p']+(['i.cap'] if len(direct)==2 else []),source_lease_counts=case.get('source_lease_counts'),direct_bindings_entered=case['direct_entered'],direct_bindings_restored=all(getattr(t,n) is p for t,n,p in direct),expected_variant_primary=case.get('expected_variant_primary',False))
     record['complete']=boundary is None and self.latch.first is None and (primary is None or case.get('expected_variant_primary') is True)
     return finish(primary,boundary,self.latch,ordinal,value)
    finally:
     record['seconds']=(time.monotonic_ns()-start)/1e9;record['registry_remaining']=len(registry);record['registry_identity_retained']=getattr(owner,'_STAGE_OWNERS',None) is registry
-    if record['complete']:self.publications.release_case(case)
-    else:self.publications.abort_case(case)
-    self.current=None
+    active_error=sys.exc_info()[1]
+    try:
+     if record['complete']:self.publications.release_case(case)
+     else:self.publications.abort_case(case)
+    except BaseException as error:
+     self.latch.capture(error,'publication-case-release',ordinal)
+     if active_error is not None and isinstance(error,Exception):self.latch.note(active_error,error)
+     else:
+      if active_error is not None:self.latch.note(error,active_error)
+      raise
+    finally:self.current=None
   return wrapped
  def expectation_entry(self,route,ordinal):
   token=self.expectation

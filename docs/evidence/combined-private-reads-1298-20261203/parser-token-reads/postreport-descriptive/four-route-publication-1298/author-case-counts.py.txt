@@ -1,0 +1,27 @@
+"""I derive finite expected source lease counts as metadata, without running cases."""
+from pathlib import Path
+import json,ast
+p=Path('docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298');x=json.loads((p/'source-case-table.json').read_text());sites=json.loads((p/'source-lease-sites.json').read_text())['rows']
+(p/'source-case-table.before-lease-counts.json').write_text(json.dumps(x,indent=2,sort_keys=True)+'\n')
+alarm_counts={'mid-generation':2,'early-sample':2,'wait-status':3,'post-stopped':3,'post-absent':3,'early-note':2,'late-note':2,'late-sample':2,'final-context':4,'status-file':4,'stale-report':1,'late-report':4,'signalled':2,'overflow':2,'cancel':2,'sample-spawn':1,'replaced-report':4,'primary-undrained':2,'late-cancel':4}
+for case in x['cases']:
+ route=case['route'];file='check_native_identity_controls.py' if route in ('wrong-parent','nonfatal') else 'check_native_'+route+'_control.py';failure=case['kwargs'].get('failure')
+ if route=='live':count=1 if failure in ('primary-mid','cancel-mid') else 4
+ elif route=='alarm':count=4 if failure is None else alarm_counts[failure]
+ else:count=case.get('expected_query_exe_patch_activations',5 if route=='wrong-parent' else 2)
+ case['expected_query_exe_patch_activations']=count
+ case['expected_source_lease_activations']=[dict(ast_sha256=r['ast_sha256'],target=r['target'],attribute=r['attribute'],count=count if r['attribute']=='EXE' else int(case['kwargs'].get('evidence_failure',False)) if r['replacement'] is None else 1) for r in sites if r['file']==file]
+case_count=len(x['cases']);assert case_count==113
+x['source_lease_counts_are_predictions']=True;x['source_lease_count_basis']='I retain the reviewed identity query counts. I derive live/alarm query-prefix counts from each unchanged checker injection site and the native body query sequence; actual COMPLETE must inspect these unexecuted predictions. Every source outer row enters once except the conditional live evidence mock.'
+(p/'source-case-table.json').write_text(json.dumps(x,indent=2,sort_keys=True)+'\n')
+f=p/'source_lease_models.py';s=f.read_text().replace('I author this enforcer separately; effect-fence wiring is still required.','I enforce original source leases inside my finite effect fence.')
+s=s.replace("        # Exact per-row activation counts, direct w.p/i.cap receipts and the\n        # complete scope/closure negative controls are still required wiring.",'''        expected=case['spec']['expected_source_lease_activations']
+        self.require(len({r['ast_sha256'] for r in expected})==len(expected),'I require unique expected source sites.')
+        actual={r['ast_sha256']:0 for r in expected}
+        for row in rows:
+            self.require(row['ast_sha256'] in actual,'I refuse an extra source lease receipt.');actual[row['ast_sha256']]+=1
+        self.require(all(actual[r['ast_sha256']]==r['count'] for r in expected),'I require exact per-site source activation counts.')
+        case['source_lease_counts']=[dict(ast_sha256=r['ast_sha256'],expected=r['count'],actual=actual[r['ast_sha256']]) for r in expected]''')
+ast.parse(s);f.write_text(s)
+f=p/'owner_boundary_models.py';s=f.read_text().replace("direct_bindings_entered=case['direct_entered'],", "source_lease_counts=case.get('source_lease_counts'),direct_bindings_entered=case['direct_entered'],");ast.parse(s);f.write_text(s)
+print('I enriched113 planned cases with exact source-site activation predictions; no cases ran.')

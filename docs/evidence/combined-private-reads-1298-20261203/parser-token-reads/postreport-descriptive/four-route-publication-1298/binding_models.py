@@ -28,10 +28,13 @@ def ordinary_access(cls):
 
 def namespace(target):
     if type(target) is types.ModuleType:return types.ModuleType.__getattribute__(target,'__dict__')
-    if isinstance(target,type):return type.__getattribute__(target,'__dict__')
+    if isinstance(target,type):
+        need(type(target) is type,'plain metaclass');return type.__getattribute__(target,'__dict__')
     need(ordinary_access(type(target)),'default attribute access')
-    try:value=object.__getattribute__(target,'__dict__')
-    except AttributeError:raise BindingRefusal('I refuse my binding missing namespace.') from None
+    descriptor=class_walk(type(target),'__dict__')[-1][1]
+    need(descriptor is not ABSENT,'missing namespace')
+    need(type(descriptor) is types.GetSetDescriptorType and descriptor.__name__=='__dict__' and any(descriptor.__objclass__ is cls for cls in type.__getattribute__(type(target),'__mro__')),'namespace descriptor')
+    value=object.__getattribute__(target,'__dict__')
     need(type(value) is dict,'ordinary namespace')
     return value
 
@@ -106,6 +109,9 @@ def selftests():
         def method(self):return 1
         def other(self):return 2
     class Child(Parent):pass
+    class Stored:pass
+    def stored():
+        target=Stored();target.fn=lambda:1;return target
     def make():
         target=Child();return target,Binding(target,'method','synthetic','method',synthetic=True)
     def passed(name):rows.append(dict(name=name,passed=True))
@@ -117,7 +123,7 @@ def selftests():
     with mock.patch.object(target,'method',lambda:9):binding.installed(target.method)
     need('method' not in target.__dict__ and target.method is not prior,'real mock deletes inherited shadow')
     verify_binding(binding);binding.closure(prior);passed('real mock inherited restore creates fresh wrapper')
-    target=types.SimpleNamespace(fn=lambda:1);binding=Binding(target,'fn','synthetic','stored',synthetic=True)
+    target=stored();binding=Binding(target,'fn','synthetic','stored',synthetic=True)
     with mock.patch.object(target,'fn',lambda:2):binding.installed(target.fn)
     verify_binding(binding);passed('real mock stored restore')
     target,binding=make();refuses('closure foreign receiver',lambda:binding.closure(Child().method),'closure receiver')
@@ -127,7 +133,7 @@ def selftests():
     target,binding=make();target.method=target.method
     refuses('leftover original shadow',lambda:verify_binding(binding),'slot presence')
     verify_binding(binding,disabled=frozenset(('slot-presence',)));passed('slot-presence disabled witness')
-    target=types.SimpleNamespace(fn=lambda:1);binding=Binding(target,'fn','synthetic','stored',synthetic=True);target.fn=lambda:2
+    target=stored();binding=Binding(target,'fn','synthetic','stored',synthetic=True);target.fn=lambda:2
     refuses('raw stored slot changed',lambda:verify_binding(binding),'raw slot')
     verify_binding(binding,disabled=frozenset(('raw-slot',)));passed('raw-slot disabled witness')
     # These deliberately mutate the synthetic snapshot's captured references,
@@ -166,6 +172,16 @@ def selftests():
         def __getattribute__(self,name):return object.__getattribute__(self,name)
         def method(self):return 1
     refuses('custom attribute access',lambda:Binding(Custom(),'method','synthetic','method',synthetic=True),'default attribute access')
+    invoked=[]
+    class ForeignNamespace:
+        @property
+        def __dict__(self):invoked.append(True);return {}
+        def method(self):return 1
+    refuses('namespace property not invoked',lambda:Binding(ForeignNamespace(),'method','synthetic','method',synthetic=True),'namespace descriptor')
+    need(not invoked,'non-invoking namespace refusal');passed('namespace getter remains untouched')
+    class Meta(type):pass
+    foreign=Meta('ForeignMeta',(),{'fn':lambda:1})
+    refuses('custom metaclass',lambda:Binding(foreign,'fn','synthetic','stored',synthetic=True),'plain metaclass')
     target=Child()
     refuses('unlisted inherited row',lambda:Binding(target,'method','foreign','method'),'inherited allowlist')
     return rows

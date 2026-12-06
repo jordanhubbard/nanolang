@@ -1,0 +1,59 @@
+"""I author reviewed source text; I import no candidate or runtime helper."""
+from pathlib import Path
+import ast,json,hashlib
+b=Path('docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive');e=b/'four-route-publication-1298';o=b/'clock-owner-repair-1350'
+s=(o/'effects.py').read_text()
+s=s.replace(' def __init__(self,root,lease_table,models):',' def __init__(self,root,lease_table,models,source_sites,binding_module,source_lease_module):')
+needle="  self.ancestors=set();parent=os.path.dirname(self.root)"
+s=s.replace(needle,"  self.source_leases=source_lease_module.SourceLeases(models,source_sites,binding_module);self.source_patch_sites={};self.source_files=source_lease_module.FILES;self.models.source_leases=self.source_leases\n"+needle)
+s=s.replace("   try:p._clock_site=(f.f_code,f.f_lineno)","   try:\n    p._clock_site=(f.f_code,f.f_lineno)\n    p._source_lease_site=(f.f_code,f.f_lineno,dict(f.f_locals),f.f_globals)")
+needle="   if (id(target),attr) in self.guards and not critical:self.refuse('guard_rebind:'+attr)"
+s=s.replace(needle,"""   source_site=getattr(patcher,'_source_lease_site',None);source_lease=None
+   claims_source=source_site is not None and source_site[0].co_filename in {VIRTUAL+'/'+name for name in self.source_files}
+   if claims_source:
+    source_lease=self.source_leases.prepare(patcher,target,attr,source_site)
+   if (id(target),attr) in self.guards and not critical:self.refuse('guard_rebind:'+attr)""")
+s=s.replace('   if critical:\n', '   if critical and source_lease is None:\n')
+s=s.replace('   result=self.old_patch_enter(patcher)\n',"""   try:result=self.old_patch_enter(patcher)
+   except BaseException as error:
+    if source_lease is not None:self.models.latch.capture(error,'source-lease-enter',source_lease['case']['ordinal'])
+    raise
+   if source_lease is not None:
+    self.source_leases.entered(source_lease);self.source_patch_sites[id(patcher)]=source_lease
+""")
+a=s.index('  def exit_(patcher,*args):');z=s.index("  self.put(mock.patch,'object'",a)
+s=s[:a]+'''  def exit_(patcher,*args):
+   record=self.patch_sites.get(id(patcher));source_lease=self.source_patch_sites.get(id(patcher))
+   try:
+    try:result=self.old_patch_exit(patcher,*args)
+    except BaseException as error:
+     if source_lease is not None:self.models.latch.capture(error,'source-lease-exit',source_lease['case']['ordinal'])
+     raise
+    if source_lease is not None:
+     self.source_leases.exited(source_lease);self.source_patch_sites.pop(id(patcher))
+    if record:
+     target,attr=record;key=(id(target),attr);stack=self.leases[key];p,before,after=stack.pop();self.require(p is patcher and getattr(target,attr) is before,'I require LIFO model restoration.');self.patch_sites.pop(id(patcher));self.model_rebinds.append(dict(attribute=attr,kind='exit',restoration_checked=True))
+    return result
+   finally:
+    # I drop the captured caller namespace only after actual mock restoration;
+    # the primitive receipt retains its source and identity verdicts.
+    if hasattr(patcher,'_source_lease_site'):del patcher._source_lease_site
+''' +s[z:]
+s=s.replace(" def post_module(self,module,name):\n", " def post_module(self,module,name):\n  if name in self.source_files:self.source_leases.register(module,name)\n")
+s=s.replace("not self.patch_sites and not self.open_tokens", "not self.patch_sites and not self.source_patch_sites and not self.source_leases.stack and not self.open_tokens")
+ast.parse(s);(e/'effects.py').write_text(s.rstrip()+'\n')
+p=e/'owner_boundary_models.py';s=p.read_text();s=s.replace('self.publications=None;self.observer_module=None','self.publications=None;self.observer_module=None;self.source_leases=None')
+needle="case['state']=state;case['outer_queue']=state.queue;case['pump_type']=kwargs['pump_type'];yield state"
+assert needle in s
+s=s.replace(needle,"""case['state']=state;case['outer_queue']=state.queue;case['pump_type']=kwargs['pump_type']
+    self.require(not case['direct_entered'] and all(getattr(target,name) is case['module'].n.capture for target,name,prior in case['direct_priors']),'I require my exact source direct assignments before model yield.');case['direct_entered']=True;yield state""")
+s=s.replace(' def audit(self,case,primary):\n'," def audit(self,case,primary):\n  self.require(self.source_leases is not None,'I require my wired source lease enforcer.');self.source_leases.end_case(case)\n")
+s=s.replace('spec=spec,direct_priors=direct)', 'spec=spec,direct_priors=direct,direct_entered=False)')
+s=s.replace("self.require(all(getattr(target,name) is previous for target,name,previous in direct)","self.require(case['direct_entered'] and all(getattr(target,name) is previous for target,name,previous in direct)")
+s=s.replace("direct_bindings_restored=all(","direct_bindings_entered=case['direct_entered'],direct_bindings_restored=all(")
+ast.parse(s);p.write_text(s.rstrip()+'\n')
+# I preserve the original seven-row table; the new enforcer supersedes only
+# live/alarm rows and additionally admits the exact identity source sites.
+x=json.loads((o/'runtime-effect-bindings.json').read_text());x.update(source_lease_site_table='source-lease-sites.json',source_lease_helpers=['binding_models.py','source_lease_models.py'],source_lease_boundary='I require all three-checker leases and original direct bindings restored before actual owner acknowledgment.',metadata_only=True,new_target_executed=False)
+(e/'runtime-effect-bindings.json').write_text(json.dumps(x,indent=2,sort_keys=True)+'\n')
+print('I authored effect-fence and direct-assignment wiring; only AST and JSON ran.')

@@ -1,0 +1,33 @@
+{
+  "metadata_only": true,
+  "observed_at": "2026-12-06T17:04:34.773652+00:00",
+  "source_qualification": false,
+  "sparky": {
+    "mac_system_service": "active",
+    "webmux_user_service": "active",
+    "webmux_http": {
+      "name": "webmux",
+      "status": "ok"
+    }
+  },
+  "madmax": {
+    "mac_system_service": "active",
+    "webmux_user_service": "active",
+    "webmux_http": {
+      "name": "webmux",
+      "status": "ok"
+    }
+  },
+  "puck": {
+    "mac_agent_pattern": "[m]ac.agent",
+    "matched_pid": 41882,
+    "matched_comm": "/Users/jkh/.mac/venv/bin/python",
+    "mac_agent_process_confirmed": true,
+    "mac_callback_health_independently_queried": false,
+    "webmux_http": {
+      "name": "puck",
+      "status": "ok"
+    }
+  },
+  "remote_build_or_coding_loop_started": false
+}

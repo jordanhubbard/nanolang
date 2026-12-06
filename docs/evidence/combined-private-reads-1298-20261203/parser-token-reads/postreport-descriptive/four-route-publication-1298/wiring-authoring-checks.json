@@ -1,0 +1,89 @@
+{
+  "metadata_only": true,
+  "files": {
+    "effects.py": {
+      "bytes": 22082,
+      "sha256": "c87acf52136a6fbec09c2767dac759015881e869a203701539a30bbe45597176",
+      "ast_parsed": true,
+      "imported": false,
+      "executed": false
+    },
+    "binding_models.py": {
+      "bytes": 11837,
+      "sha256": "4021d0ab83a53473102a655075059e518240e526ef5a146340c86a8c235af01b",
+      "ast_parsed": true,
+      "imported": false,
+      "executed": false
+    },
+    "source_lease_models.py": {
+      "bytes": 14066,
+      "sha256": "893b1a93fadfbaab28110b98478af043e73e46df84e4203e7bcce9103c69230b",
+      "ast_parsed": true,
+      "imported": false,
+      "executed": false
+    },
+    "source_model.py": {
+      "bytes": 28480,
+      "sha256": "aa49cc3b0e5ddd1be2f66598224a84869e950306fa4e026e582267d3305f2ce2",
+      "ast_parsed": true,
+      "imported": false,
+      "executed": false
+    },
+    "publication_models.py": {
+      "bytes": 37454,
+      "sha256": "694f45fd778a42659f679b8bacbdff280157dad92d54b39d94233fb65a911285",
+      "ast_parsed": true,
+      "imported": false,
+      "executed": false
+    },
+    "owner_boundary_models.py": {
+      "bytes": 30069,
+      "sha256": "f8ec05c1faa65fa3459c7852a9abafd45a83975bde6701b2a1dd11019478641f",
+      "ast_parsed": true,
+      "imported": false,
+      "executed": false
+    },
+    "runtime.py": {
+      "bytes": 13369,
+      "sha256": "19dbb7ebab329fbf415b008e3f621f604ec9150e958209de2ee3965b58b68ecd",
+      "ast_parsed": true,
+      "imported": false,
+      "executed": false
+    }
+  },
+  "source_domain": {
+    "files": 41,
+    "request_keys": 69,
+    "roles": {
+      "external-trusted-test-peer": 7,
+      "selected-data-explicit-trusted-test": 3,
+      "selected-code": 31
+    },
+    "bytes": 663838
+  },
+  "planned_cases": {
+    "count": 113,
+    "kinds": {
+      "original": 101,
+      "nearby-positive": 2,
+      "q-write-substitution": 2,
+      "omitted-receipt": 4,
+      "post-public-retained-refusal": 4
+    },
+    "used_queue_views": 168,
+    "real_verifier_calls": 117
+  },
+  "case_plan_enrichment_preserves_every_prior_value": true,
+  "selected_entry_unchanged": true,
+  "protected_C_unchanged": true,
+  "candidate_and_policy_unchanged": true,
+  "new_helper_imported": false,
+  "new_helper_executed": false,
+  "collection_reserved": false,
+  "complete_review_obtained": false,
+  "remaining": [
+    "I require complete source-lease, proof-latch, channel and codec sensitivity controls.",
+    "I require six-route API fixture integration,125fresh snapshot/selector/wrapper metadata, direct interpreter/dependency pins, guarded collector and independent readback.",
+    "I require actual COMPLETE before ANY new helper/control/API/startup/variant/rehearsal/reservation, then one fixed cohort and actual RESULTS."
+  ]
+}

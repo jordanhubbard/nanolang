@@ -1,0 +1,187 @@
+{
+  "metadata_only": true,
+  "new_target_executed": false,
+  "calls": [
+    {
+      "file": "effects.py",
+      "source_sha256": "c87acf52136a6fbec09c2767dac759015881e869a203701539a30bbe45597176",
+      "scope": [
+        "Effects",
+        "put"
+      ],
+      "call": "setattr(obj, name, value)",
+      "span": [
+        73,
+        60,
+        73,
+        83
+      ],
+      "ast_sha256": "8030aa0743ae31d2d3d81afabc0526f4b77f6808f85e3898ea460204786c14e6",
+      "line_alone_authorizes_nothing": true
+    },
+    {
+      "file": "effects.py",
+      "source_sha256": "c87acf52136a6fbec09c2767dac759015881e869a203701539a30bbe45597176",
+      "scope": [
+        "Effects",
+        "__exit__"
+      ],
+      "call": "setattr(obj, name, old)",
+      "span": [
+        280,
+        8,
+        280,
+        29
+      ],
+      "ast_sha256": "1af0c3035677c3b681c8dcd67a4aa60b887a7d29c1f0a87445fff91230294739",
+      "line_alone_authorizes_nothing": true
+    },
+    {
+      "file": "effects.py",
+      "source_sha256": "c87acf52136a6fbec09c2767dac759015881e869a203701539a30bbe45597176",
+      "scope": [
+        "Effects",
+        "__enter__"
+      ],
+      "call": "setattr(obj, name, old)",
+      "span": [
+        88,
+        8,
+        88,
+        29
+      ],
+      "ast_sha256": "1af0c3035677c3b681c8dcd67a4aa60b887a7d29c1f0a87445fff91230294739",
+      "line_alone_authorizes_nothing": true
+    },
+    {
+      "file": "publication_models.py",
+      "source_sha256": "694f45fd778a42659f679b8bacbdff280157dad92d54b39d94233fb65a911285",
+      "scope": [
+        "Publications",
+        "lease"
+      ],
+      "call": "setattr(target, name, replacement)",
+      "span": [
+        160,
+        90,
+        160,
+        122
+      ],
+      "ast_sha256": "11d3979bb2b808cd78f0b2fd57c8e6bf9a9e35494e624a2792e628a0dd473ba7",
+      "line_alone_authorizes_nothing": true
+    },
+    {
+      "file": "publication_models.py",
+      "source_sha256": "694f45fd778a42659f679b8bacbdff280157dad92d54b39d94233fb65a911285",
+      "scope": [
+        "Publications",
+        "scoped_assignment"
+      ],
+      "call": "setattr(ctx['n'], name, replacement)",
+      "span": [
+        174,
+        12,
+        174,
+        46
+      ],
+      "ast_sha256": "2b27593a5a759a7a97b2e22062575c14b945fc3a5169a4e663969da2f18c8730",
+      "line_alone_authorizes_nothing": true
+    },
+    {
+      "file": "publication_models.py",
+      "source_sha256": "694f45fd778a42659f679b8bacbdff280157dad92d54b39d94233fb65a911285",
+      "scope": [
+        "Publications",
+        "scoped_assignment"
+      ],
+      "call": "setattr(ctx['n'], name, prior)",
+      "span": [
+        181,
+        16,
+        181,
+        44
+      ],
+      "ast_sha256": "cfe937507dc501869aac733b8e3140b98460a2326ae1ee5ee89fdc980f2075fa",
+      "line_alone_authorizes_nothing": true
+    },
+    {
+      "file": "publication_models.py",
+      "source_sha256": "694f45fd778a42659f679b8bacbdff280157dad92d54b39d94233fb65a911285",
+      "scope": [
+        "Publications",
+        "strict_guards"
+      ],
+      "call": "setattr(target, name, guard)",
+      "span": [
+        251,
+        16,
+        251,
+        42
+      ],
+      "ast_sha256": "2febee0df2f04555bd4c3b87872a672356038692178b63984e63c79a8280436b",
+      "line_alone_authorizes_nothing": true
+    },
+    {
+      "file": "publication_models.py",
+      "source_sha256": "694f45fd778a42659f679b8bacbdff280157dad92d54b39d94233fb65a911285",
+      "scope": [
+        "Publications",
+        "close"
+      ],
+      "call": "setattr(target, name, before)",
+      "span": [
+        353,
+        16,
+        353,
+        43
+      ],
+      "ast_sha256": "3c64ed5eb017b5c903d40b21b8f1b281640c7a38354fd60698b6ca52b620ea69",
+      "line_alone_authorizes_nothing": true
+    },
+    {
+      "file": "publication_models.py",
+      "source_sha256": "694f45fd778a42659f679b8bacbdff280157dad92d54b39d94233fb65a911285",
+      "scope": [
+        "Publications",
+        "strict_guards"
+      ],
+      "call": "setattr(target, name, original)",
+      "span": [
+        260,
+        20,
+        260,
+        49
+      ],
+      "ast_sha256": "0b7055d5fe99596ce6287623ff0af20d5820f1db86260bc18092bdf7971cb4f9",
+      "line_alone_authorizes_nothing": true
+    }
+  ],
+  "closed_bindings": [
+    {
+      "owner": "Effects.put",
+      "targets": "I install only my enumerated stdlib effect guards, actual loaded process-pump signal/group guards and actual watched Clock.now observers.",
+      "restore": "I restore every captured strong prior in reverse order, including partial fence entry."
+    },
+    {
+      "owner": "Publications.lease",
+      "targets": "I install public/retained recorders; actual source model/run_case and production observers; exact live/alarm command/binder observers; the selected FixedRun._publish refusal guard.",
+      "restore": "I restore all exact strong priors before fence teardown."
+    },
+    {
+      "owner": "Publications.scoped_assignment",
+      "targets": "I allow only the exact route function in the actual current native root, for the single next q/omission/strict-negative case.",
+      "restore": "I attempt prior restoration even if the installed binding mismatches, with permanent latching and non-Exception priority."
+    },
+    {
+      "owner": "Publications.strict_guards",
+      "targets": "I allow the selected native identity-query and observer-file final-report methods for one strict-negative case.",
+      "restore": "I check each installed guard and attempt every prior restoration before returning or propagating."
+    },
+    {
+      "owner": "original source run_case",
+      "targets": "I preserve original live/identity w.p+i.cap and alarm w.p only.",
+      "restore": "I observe the actual capture bindings at model yield and exact original priors before owner acknowledgment."
+    }
+  ],
+  "unlisted_target": "I refuse unlisted source targets; every trusted helper byte and the remaining negative/sensitivity controls still require actual COMPLETE approval."
+}

@@ -1,0 +1,18 @@
+{
+  "metadata_only": true,
+  "new_target_executed": false,
+  "routes": {
+    "live": {
+      "function": "live_fixture_control",
+      "finish_capture_line": 919,
+      "ast": "Assign(targets=[Name(id='finish_request', ctx=Store())], value=Call(func=Attribute(value=Name(id='capture', ctx=Load()), attr='now_ns', ctx=Load())))"
+    },
+    "alarm": {
+      "function": "alarm_fixture_control",
+      "finish_capture_line": 1280,
+      "ast": "Assign(targets=[Name(id='finish_request', ctx=Store())], value=Call(func=Attribute(value=Name(id='capture', ctx=Load()), attr='now_ns', ctx=Load())))"
+    }
+  },
+  "files": 41,
+  "request_keys": 69
+}

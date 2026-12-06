@@ -1,0 +1,35 @@
+"""I author text and AST metadata only, never a source model or helper run."""
+from pathlib import Path
+import ast,json
+b=Path('docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive');e=b/'four-route-publication-1298';o=b/'clock-owner-repair-1350'
+s=(o/'source_model.py').read_text();s=s[:s.index('\ndef run(run):')]
+s=s.replace('selected live/alarm bodies','selected live/alarm/identity bodies')
+s=s.replace("'alarm_fixture_control',1277,", "'alarm_fixture_control',1280,")
+s=s.replace("==62 and len(source_map['files'])==40", "==69 and len(source_map['files'])==41")
+s=s.replace(" def __init__(self,module,route,effects):", " def __init__(self,module,route,effects,publications):")
+s=s.replace('self.module=module;self.n=module.n;', 'self.publications=publications;self.module=module;self.n=module.n;')
+s=s.replace("  self.n.io.OwnedFixture.command=command;setattr(self.n.io.protocol.checks,self.binder_name,bound)\n  setattr(self.n,self.function,self.wrap(self.original,'selected'))", "  publications.lease(self.n.io.OwnedFixture,'command',command,'clock-command-observer');publications.lease(self.n.io.protocol.checks,self.binder_name,bound,'clock-binder-observer')\n  self.wrapper=self.wrap(self.original,'selected');publications.lease(self.n,self.function,self.wrapper,'clock-production-observer')")
+s=s.replace("value=body(*args,**kw)\n    tags=", "value=body(*args,**kw);self.publications.forward(self.module,value)\n    tags=")
+a=s.index('class Proof:');prefix=s[:a];proof=s[a:].replace('need(', 'self.require(')
+needle=' def local(self):'
+proof=proof.replace(needle,''' def require(self,ok,message):
+  if not ok:
+   error=SourceProofError(message);owners=self.publications.owners;case=owners.current;token=owners.expectation
+   expected=(case is not None and case['spec']['kind']=='q-write-substitution' and token is not None and not token['used'] and token['route']==case['route'] and token['ordinal']==case['ordinal'] and token['type'] is SourceProofError and token['message']==message)
+   if not expected:owners.latch.capture(error,'clock-forwarding-proof',None if case is None else case['ordinal'])
+   raise error
+'''+needle)
+s=prefix+proof
+# I keep the qualified q-edit algorithm present for comparison; the new general
+# utility below supplies the exact omission edit with the same live globals.
+(e/'source_model.py').write_text(s.rstrip()+'\n')
+# I update only the authored domain/pins, not any historical qualified map.
+x=json.loads((e/'runtime-effect-bindings.json').read_text());domain=json.loads((e/'transitive-load-map.json').read_text());x.update(source_files=len(domain['files']),source_total_bytes=sum(r['bytes'] for r in domain['files'].values()),source_snapshots=[dict(name=name,limit=x['source_file_limit'],**row) for name,row in sorted(domain['files'].items())]);assert x['source_total_bytes']<=x['source_total_limit'] and all(r['bytes']<=x['source_file_limit'] for r in domain['files'].values());(e/'runtime-effect-bindings.json').write_text(json.dumps(x,indent=2,sort_keys=True)+'\n')
+raw=(e/'successor/native_controller.py').read_bytes();tree=ast.parse(raw);plan={}
+for route,fnname in (('live','live_fixture_control'),('alarm','alarm_fixture_control')):
+ node=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name==fnname)
+ captures=[n for n in ast.walk(node) if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='finish_request' for t in n.targets)]
+ assert len(captures)==1 and ast.unparse(captures[0].value)=='capture.now_ns()'
+ plan[route]=dict(function=fnname,finish_capture_line=captures[0].lineno,ast=ast.dump(captures[0],include_attributes=False))
+(e/'source-proof-plan.json').write_text(json.dumps(dict(metadata_only=True,new_target_executed=False,routes=plan,files=41,request_keys=69),indent=2)+'\n')
+print('I authored the source model prefix and closed41-file/69-key metadata; no helper ran.')
