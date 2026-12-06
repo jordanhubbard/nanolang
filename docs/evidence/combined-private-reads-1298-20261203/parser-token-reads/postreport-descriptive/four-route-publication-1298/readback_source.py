@@ -4,7 +4,7 @@ from pathlib import PurePosixPath
 
 CLOCK_MESSAGE='I require my captured finish-request clock to pass unchanged through q, binder and returned data.'
 FORWARD_MESSAGE='I require my actual retained publication pair unchanged in returned control data.'
-CONTROL_COUNTS={'inert_binding_controls':27,'diagnostic_channel_controls':21,'proof_latch_controls':13,'codec_guard_controls':23,'source_lease_controls':17,'storage_admission_controls':17}
+CONTROL_COUNTS={'inert_binding_controls':27,'diagnostic_channel_controls':21,'proof_latch_controls':13,'codec_guard_controls':23,'source_lease_controls':17,'storage_admission_controls':17,'focused_controls':28}
 AUTHORITY_FLAGS=('native_execution','source_host_authenticated','clock_authenticated','independent_full_reader_checked','whole_main_approved','release_accepted')
 
 def sha(raw):return hashlib.sha256(raw).hexdigest()
@@ -70,7 +70,7 @@ def audit(evidence,source_map,specs,adoption,native_raw,contract,worker,check):
    check(type(row['name']) is str and row['name'],'I retain a named helper outcome.')
    if 'passed' in row:check(row['passed'] is True,'I retain each original passing helper-control verdict.')
    if 'inverse_checked' in row:check(row['inverse_checked'] is True and row['original_sha256']!=row['variant_sha256'],'I retain an exact nontrivial private helper inverse.')
-   for flag in ('original_latches','original_blocks','guard_disabled_allows_continuation','original_refuses','guard_disabled_admits','guard_disabled_permits_io','second_attempt_observed','original_refuses_retry','guard_disabled_reclassifies_close','guard_disabled_consumes_foreign_lease','guard_disabled_admits_wrong_count','guard_disabled_recompresses','guard_disabled_exposes_decoder_error'):
+   for flag in ('original_latches','original_blocks','guard_disabled_allows_continuation','original_refuses','guard_disabled_admits','guard_disabled_permits_io','second_attempt_observed','original_refuses_retry','guard_disabled_reclassifies_close','guard_disabled_consumes_foreign_lease','guard_disabled_admits_wrong_count','guard_disabled_recompresses','guard_disabled_exposes_decoder_error','guard_disabled_witness'):
     if flag in row:check(row[flag] is True,'I retain the exact original or guard-disabled helper outcome.')
    if 'sensitivity' in row:
     sensitive=row['name'] in ('wrong-line','foreign-globals','foreign-model','foreign-target','wrong-attribute','foreign-replacement-code','foreign-replacement-globals','foreign-failure-cell','foreign-prepared-cell','non-list-prepared','repeated-prepared','registered code-object identity');check(row['guard_disabled_admission_checked'] is sensitive and (row['sensitivity'] is not None) is sensitive,'I distinguish the twelve actual attributed sensitivities from remaining negative-only controls.')

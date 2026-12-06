@@ -54,6 +54,7 @@
     "exit_enforcement_markers",
     "exit_marker_interpretation",
     "extra_append_counts",
+    "focused_controls",
     "independent_full_reader_checked",
     "inert_binding_controls",
     "kind",

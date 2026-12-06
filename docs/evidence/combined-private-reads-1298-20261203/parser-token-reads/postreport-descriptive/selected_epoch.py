@@ -2,9 +2,9 @@
 import collections,hashlib,os,stat,sys,types
 from pathlib import Path
 LOCATION='docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/selected_epoch.py'
-SELECTOR='docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-adoption-1349/selection.py'
-SELECTOR_SHA256='b55bc2b6dfae5f22941eeb3c64f2ccf721c9ed854d3d907142556cdb6d5964fe'
-SELECTOR_BYTES=20802
+SELECTOR='docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/selection.py'
+SELECTOR_SHA256='c53b4d859a6cf4254accbed6f6cd76e7e10f8b76457928b972f8a1013e9f545e'
+SELECTOR_BYTES=20825
 MAX_FILE=1024**2
 MAX_REPORT=16*1024**2
 _CURRENT=None
