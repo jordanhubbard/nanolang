@@ -1,0 +1,5 @@
+# I preserve my first complete rejection
+
+I execute no cohort under pubadopt1346-complete-v1. I preserve its original wrapper/checker/supervisor/pins in before-complete-v2 and its actual reject/invocation before changing runtime bytes. The review caught the direct harness physical-file path: my generic trusted load supplied a new directory, which would misresolve the old relative config. I now pass actual H/check.py as __file__ and assert old.E==H before old.main; all old source/config/model bytes stay unchanged. Direct cleanup records ownership without throwing over a primary failure, then checks after clean return.
+
+My source inspection also catches an installed static alias replaced with None being mistaken for absence by dict.get. I distinguish key absence before testing Buffer-owner identity and add the exact foreign-None preservation/terminal-latch negative. Broken-wrapper tests check both execution and metadata counters stay unchanged. All original no-retry/180second/five-path/paired-positive/semantic-vs-class boundaries remain. No runtime target/checker/variant/API has executed in this new epoch.

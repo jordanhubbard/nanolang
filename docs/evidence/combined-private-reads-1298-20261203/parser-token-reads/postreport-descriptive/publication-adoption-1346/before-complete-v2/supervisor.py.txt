@@ -1,0 +1,39 @@
+"""I run one source-approved publication model cohort and preserve any failure."""
+from pathlib import Path
+import datetime,hashlib,json,os,signal,subprocess,sys,time
+R=Path.cwd();D=Path(__file__).resolve().parent;B=D.parent;K='pubadopt1346-complete-v1'
+def need(ok):
+    if not ok:raise RuntimeError('I refuse my publication model cohort.')
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def pins():return {n:sha(R/n) for n in json.loads((B/(K+'-inputs.json')).read_bytes())}
+def authorize(inv,review,current):
+    need(inv['kind']==K and inv['exit_code']==0 and inv['timed_out'] is False and inv['sources_unchanged'] is True and inv['tools']==['Read','Glob','Grep'] and inv['restricted'] is True and inv['mcp_servers']==[] and inv['nested_agents_allowed'] is False and inv['source_edits_allowed'] is False)
+    need(review['verdict']=='approve' and 'publication trusted reader adoption complete' in review['scope'] and all(f['severity'].lower() in ('low','info','advisory') for f in review['findings']))
+    need(current==inv['source_before_sha256']==inv['source_after_sha256'] and sha(B/(K+'-review.json'))==inv['review_sha256'] and sha(B/(K+'-prompt.txt'))==inv['prompt_sha256'])
+def capacity(c):
+    need(os.path.ismount(c['mount']));s=os.statvfs(D);need(s.f_favail>1000);return dict(mount_present=True,evidence_free_inodes=s.f_favail,available_bytes=s.f_bavail*s.f_frsize,scratch_created=False)
+def main():
+    c=json.loads((D/'pins.json').read_bytes());entry=c['interpreters']['3.12.3'];need(sys.executable==entry['executable'] and sha(Path(sys.executable))==entry['executable_sha256'] and sys.version==entry['sys_version']);before=pins();inv=json.loads((B/(K+'-invocation.json')).read_bytes());review=json.loads((B/(K+'-review.json')).read_bytes())['structured_output'];authorize(inv,review,before);cap=capacity(c)
+    for name in ['cohort.json',*[label+suffix for label in ['315','312','315-opt','312-opt'] for suffix in ['.stdout.json','.stderr.txt']]]:need(not os.path.lexists(D/name))
+    receipt=D/'cohort.json'
+    with receipt.open('x') as out:json.dump(dict(complete=False,reserved_at=datetime.datetime.now(datetime.timezone.utc).isoformat()),out)
+    report=dict(complete=False,input_before_sha256=before,review_sha256=sha(B/(K+'-review.json')),review_invocation_sha256=sha(B/(K+'-invocation.json')),runs=[],storage=cap,parent=dict(executable=sys.executable,version=sys.version,executable_sha256=sha(Path(sys.executable))),native_execution=False,full_reader_checked=False)
+    try:
+        values=[]
+        for label,version,optimized in [('315','3.15.2',False),('312','3.12.3',False),('315-opt','3.15.2',True),('312-opt','3.12.3',True)]:
+            entry=c['interpreters'][version];exe=Path(entry['executable']);need(sha(exe)==entry['executable_sha256']);row=dict(label=label,version=version,optimized=optimized,storage=capacity(c),timeout_seconds=180,timed_out=False,interpreter_sha256=sha(exe),started_at=datetime.datetime.now(datetime.timezone.utc).isoformat());report['runs'].append(row)
+            argv=[str(exe),'-I','-S','-B','-P']+(['-O'] if optimized else [])+[str(D/'check.py'),str(D/'pins.json')];row['argv']=argv;start=time.monotonic();stdout=D/(label+'.stdout.json');stderr=D/(label+'.stderr.txt')
+            with stdout.open('x') as out,stderr.open('x') as err:
+                p=subprocess.Popen(argv,stdout=out,stderr=err,start_new_session=True);row.update(pid=p.pid,pgid=os.getpgid(p.pid))
+                try:row['exit_code']=p.wait(timeout=180)
+                except subprocess.TimeoutExpired:os.killpg(p.pid,signal.SIGKILL);row['exit_code']=p.wait();row['timed_out']=True
+            row.update(seconds=time.monotonic()-start,stdout_sha256=sha(stdout),stderr_sha256=sha(stderr));need(row['exit_code']==0 and row['timed_out'] is False and stderr.stat().st_size==0)
+            v=json.loads(stdout.read_bytes());values.append(v);need(v['complete'] is True and v['count']==len(v['checks']) and v['version']==entry['sys_version'] and v['executable']==str(exe) and v['optimized'] is optimized and v['actual_trusted_reader_entry_checked'] is True and v['static_epoch_reproduced'] is True and v['direct_controls']==4358 and len(v['graph_records'])==17 and len(v['public_requests'])>0 and all(v[k] is False for k in ['artifact_code_executed','native_execution','actual_host_authenticated','independent_full_reader_checked','whole_main_approved','release_accepted']))
+            need(v['flags']==dict(isolated=1,no_site=1,dont_write_bytecode=1,safe_path=True,ignore_environment=1,optimize=int(optimized)))
+        need(all(v['checks']==values[0]['checks'] and v['graph_records']==values[0]['graph_records'] and v['public_requests']==values[0]['public_requests'] and v['observed_probe_paths']==values[0]['observed_probe_paths'] and v['api_reader_executions']==values[0]['api_reader_executions'] for v in values));report.update(complete=True,controls_per_mode=values[0]['count'],total_controls=sum(v['count'] for v in values))
+    finally:
+        report.update(input_after_sha256=pins());report['sources_unchanged']=before==report['input_after_sha256']
+        if not report['sources_unchanged']:report['complete']=False
+        receipt.write_text(json.dumps(report,indent=2,sort_keys=True)+'\n')
+    need(report['complete'])
+if __name__=='__main__':main()

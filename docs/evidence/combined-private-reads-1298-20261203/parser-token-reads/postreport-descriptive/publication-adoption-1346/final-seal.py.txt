@@ -1,0 +1,20 @@
+"""I seal retained evidence after actual results approval; I replay no target."""
+from pathlib import Path
+import hashlib,json
+R=Path.cwd();B=R/'docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive';H=B/'publication-adoption-1346';K='pubadopt1346-results-v1'
+def need(ok):
+    if not ok:raise RuntimeError('I refuse my integration evidence seal.')
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+i=json.loads((B/(K+'-invocation.json')).read_bytes());r=json.loads((B/(K+'-review.json')).read_bytes())['structured_output'];names=json.loads((B/(K+'-inputs.json')).read_bytes());current={n:sha(R/n) for n in names}
+need(i['kind']==K and i['exit_code']==0 and i['timed_out'] is False and i['sources_unchanged'] is True and i['tools']==['Read','Glob','Grep'] and i['restricted'] is True and i['mcp_servers']==[] and i['nested_agents_allowed'] is False and i['source_edits_allowed'] is False)
+need(r['verdict']=='approve' and 'publication trusted reader adoption results' in r['scope'] and all(f['severity'].lower() in ('low','info','advisory') for f in r['findings']))
+need(current==i['source_before_sha256']==i['source_after_sha256'] and sha(B/(K+'-review.json'))==i['review_sha256'] and sha(B/(K+'-prompt.txt'))==i['prompt_sha256'])
+old_path=B/'publication-runtime-1346/final-seal.json';need(sha(old_path)=='76198fa53d2d4c2cae6a90cc976952f2e83f1d85f95d05c0eae5aab31b9d2315');old=json.loads(old_path.read_bytes());changed=[n for n,pin in old['sha256'].items() if sha(Path(n) if n.startswith('/') else R/n)!=pin];need(changed==['docs/ROADMAP.md'])
+readback=json.loads((H/'readback-final.json').read_bytes());cohort=json.loads((H/'cohort.json').read_bytes());need(readback['complete'] is True and readback['target_replayed'] is False and readback['total_entry_assertions']==8476 and readback['count']==53 and cohort['complete'] is True and cohort['total_controls']==8476)
+paths=set(old['sha256']);paths.add(str(old_path.relative_to(R)));paths.add('src/module_builder.c');paths.update(current)
+paths.update(str(p.relative_to(R)) for p in H.rglob('*') if p.is_file() and p!=H/'final-seal.json')
+paths.update(str(p.relative_to(R)) for p in B.glob('pubadopt1346-*') if p.is_file())
+values={n:sha(Path(n) if n.startswith('/') else R/n) for n in sorted(paths)};need(values['src/module_builder.c']=='bb1485f6d941ee5357b8cb76c249e4bd6cbfca4545d6934048915c703c3325cc')
+report=dict(complete=True,scope='actual externally trusted byte-snapshot reader entry on synthetic reported documents; descriptor pins96producer/31roles/15readers; no actual launcher selection/native/fullreader/host acceptance',target_replayed=False,files=len(values),sha256=values,prior_seal_inputs=len(old['sha256']),prior_seal_changed=changed,producer_files=96,code_roles=31,reader_files=15,graph_instances=17,actual_full_graph_calls=1100,actual_partial_graph_calls=12,actual_reader_module_executions=18736,entry_assertions_per_lane=2119,total_entry_assertions=8476,preserved_direct_controls_per_lane=4358,preserved_direct_controls_total=17432,initial_readback_checks=52,final_readback_checks=53,results_review_sha256=sha(B/(K+'-review.json')),results_invocation_sha256=sha(B/(K+'-invocation.json')),same_mapping_mutation_zero_exec_delta_directly_asserted=False,captured_requests_retained_by_reference=True,actual_launcher_adoption_qualified=False,artifact_code_executed=False,native_execution=False,independent_full_reader_checked=False,release_accepted=False)
+with (H/'final-seal.json').open('x') as stream:json.dump(report,stream,sort_keys=True,indent=2);stream.write('\n')
+print(json.dumps(dict(complete=True,files=len(values),total_entry_assertions=8476,prior_seal_changed=changed,target_replayed=False)))

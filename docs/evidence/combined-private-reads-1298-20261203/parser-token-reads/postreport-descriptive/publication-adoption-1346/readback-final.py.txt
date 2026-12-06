@@ -1,0 +1,43 @@
+"""I audit retained adoption receipts and bytes; I execute no target or artifact."""
+from pathlib import Path
+import hashlib,json
+R=Path.cwd();B=R/'docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive';D=B/'publication-adoption-1346';K='pubadopt1346-complete-v3'
+checks=[]
+def need(label,ok):
+    if not ok:raise RuntimeError('I refuse my retained adoption audit: '+label)
+    checks.append(label)
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def read(p):return json.loads(p.read_bytes())
+i=read(B/(K+'-invocation.json'));review=read(B/(K+'-review.json'))['structured_output'];names=read(B/(K+'-inputs.json'));pins={n:sha(R/n) for n in names}
+need('actual complete approval authority',i['kind']==K and i['exit_code']==0 and i['timed_out'] is False and i['sources_unchanged'] is True and i['tools']==['Read','Glob','Grep'] and i['restricted'] is True and i['mcp_servers']==[] and i['nested_agents_allowed'] is False and i['source_edits_allowed'] is False and review['verdict']=='approve' and 'publication trusted reader adoption complete' in review['scope'] and all(f['severity'].lower() in ('low','info','advisory') for f in review['findings']))
+need('actual review prompt invocation hashes',sha(B/(K+'-review.json'))==i['review_sha256'] and sha(B/(K+'-prompt.txt'))==i['prompt_sha256'])
+need('all1813 actual reviewed input pins coherent',len(pins)==1813 and i['source_before_sha256']==i['source_after_sha256'])
+need('only post-cohort roadmap differs from complete review', [n for n,pin in pins.items() if pin!=i['source_before_sha256'][n]]==['docs/ROADMAP.md'])
+c=read(D/'cohort.json');config=read(D/'pins.json');a=read(D/'adoption.json');old=read(B/'publication-runtime-1346/final-seal.json')
+need('actual terminal cohort custody',c['complete'] is True and c['sources_unchanged'] is True and c['input_before_sha256']==c['input_after_sha256']==i['source_before_sha256'] and c['review_sha256']==sha(B/(K+'-review.json')) and c['review_invocation_sha256']==sha(B/(K+'-invocation.json')))
+parent=config['interpreters']['3.12.3'];need('actual supervisor identity',c['parent']['executable']==parent['executable'] and c['parent']['version']==parent['sys_version'] and c['parent']['executable_sha256']==parent['executable_sha256']==sha(Path(parent['executable'])))
+need('terminal storage preflight',c['storage']['mount_present'] is True and c['storage']['evidence_free_inodes']>1000 and c['storage']['scratch_created'] is False)
+values=[];full=partial=executions=0
+for row,(label,version,opt) in zip(c['runs'],[('315','3.15.2',False),('312','3.12.3',False),('315-opt','3.15.2',True),('312-opt','3.12.3',True)],strict=True):
+    exe=config['interpreters'][version];out=D/(label+'.stdout.json');err=D/(label+'.stderr.txt');v=read(out);values.append(v)
+    need(label+' exact interpreter argv',row['label']==label and row['version']==version and row['optimized'] is opt and row['interpreter_sha256']==exe['executable_sha256']==sha(Path(exe['executable'])) and row['argv']==[exe['executable'],'-I','-S','-B','-P']+(['-O'] if opt else [])+[str(D/'check.py'),str(D/'pins.json')])
+    need(label+' actual successful bounded empty-stderr result',row['exit_code']==0 and row['timed_out'] is False and row['timeout_seconds']==180 and row['seconds']<180 and err.read_bytes()==b'' and row['stdout_sha256']==sha(out) and row['stderr_sha256']==sha(err))
+    need(label+' actual identity and checks',v['complete'] is True and v['version']==exe['sys_version'] and v['executable']==exe['executable'] and v['optimized'] is opt and v['flags']==dict(isolated=1,no_site=1,dont_write_bytecode=1,safe_path=True,ignore_environment=1,optimize=int(opt)) and v['count']==len(v['checks'])==2119 and v['direct_controls']==4358)
+    need(label+' closed authority',v['actual_trusted_reader_entry_checked'] is True and v['static_epoch_reproduced'] is True and all(v[k] is False for k in ['artifact_code_executed','native_execution','actual_host_authenticated','independent_full_reader_checked','whole_main_approved','release_accepted']))
+    need(label+'128 captured126 distinct public requests',v['captured_public_calls']==128 and len(v['public_requests'])==126 and len({r['request_sha256'] for r in v['public_requests']})==126 and {r['outcome'] for r in v['public_requests']}=={'success','document'} and all((r['semantic_sha256'] is not None)==(r['outcome']=='success') for r in v['public_requests']))
+    graph=[[r['name'],r['file'],r['sha256']] for r in a['graph']];need(label+' exact adopted graph',v['graph_records']==graph and len(graph)==17 and len({r[1] for r in graph})==15 and v['adoption_sha256']==sha(D/'adoption.json'))
+    stat_files=['/__nanolang_trusted_reader_1346__/readers/'+n for n in ['held_writer.py','detached_identity.py','sample_status.py']]
+    profiles=v['per_call_profiles'];need(label+' per-call bounded exact profile',bool(profiles) and all(p['executions'] in (0,3,17) and p['stat_records']==([[n,'ENOENT'] for n in stat_files] if version=='3.12.3' and p['executions']==17 else []) for p in profiles))
+    lane_full=sum(p['executions']==17 for p in profiles);lane_partial=sum(p['executions']==3 for p in profiles);lane_executions=sum(p['executions'] for p in profiles)
+    need(label+' actual1100 full graph aggregate component',lane_full==275 and lane_partial==3 and lane_executions==v['api_reader_executions']==4684)
+    events=v['stat_monitor_events'];need(label+' deliberate stat faults preserved separately',[e['outcome'] for e in events if e['outcome']!='ENOENT']==['forbidden_success','forbidden_error','forbidden_arguments','forbidden_arguments'] and len(v['stat_records'])==(825 if version=='3.12.3' else 0) and [e['path'] for e in events if e['outcome']=='ENOENT']==[r[0] for r in v['stat_records']])
+    allowed={'/__nanolang_trusted_reader_1346__','/__nanolang_trusted_reader_1346__/readers',*stat_files};need(label+' measured lstat paths within five',set(v['observed_probe_paths'])==allowed and v['probe_count']>0)
+    full+=lane_full;partial+=lane_partial;executions+=lane_executions
+need('cross-mode entry and request graph equivalence',all(v['checks']==values[0]['checks'] and v['public_requests']==values[0]['public_requests'] and v['graph_records']==values[0]['graph_records'] for v in values))
+for left,right in [(0,2),(1,3)]:need('within-version exact probe profile equivalence '+str(left),all(values[left][n]==values[right][n] for n in ['observed_probe_paths','stat_records','stat_monitor_events','per_call_profiles','probe_count']))
+need('aggregate entry counts',c['controls_per_mode']==2119 and c['total_controls']==8476 and full==1100 and partial==12 and executions==18736)
+changed=[n for n,pin in old['sha256'].items() if sha(R/n)!=pin];need('previous1751seal custody',len(old['sha256'])==1751 and changed==['docs/ROADMAP.md'])
+need('trusted snapshots unchanged',all(sha(R/p)==config['files'][n] for n,p in config['paths'].items()))
+report=dict(complete=True,target_replayed=False,count=len(checks),checks=checks,reviewed_inputs=len(pins),entry_assertions_per_lane=2119,total_entry_assertions=8476,preserved_direct_controls_per_lane=4358,preserved_direct_controls_total=17432,actual_full_graph_calls=full,actual_partial_graph_calls=partial,actual_reader_module_executions=executions,captured_public_calls_per_lane=128,distinct_replayed_requests_per_lane=126,prior_seal_inputs=1751,prior_seal_changed=changed,actual_trusted_reader_entry_checked=True,artifact_code_executed=False,actual_host_authenticated=False,independent_full_reader_checked=False,whole_main_approved=False,native_execution=False,release_accepted=False)
+with (D/'readback-final.json').open('x') as stream:json.dump(report,stream,indent=2,sort_keys=True);stream.write('\n')
+print(json.dumps({k:v for k,v in report.items() if k!='checks'}))
