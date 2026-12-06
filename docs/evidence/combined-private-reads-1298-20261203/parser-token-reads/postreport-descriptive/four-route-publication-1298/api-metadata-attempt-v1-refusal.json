@@ -1,0 +1,9 @@
+{
+  "metadata_author_only": true,
+  "type": "FileNotFoundError",
+  "missing": "clock-owner-repair-1350/binder-shapes.json",
+  "cause": "I looked in the owner checkpoint for a metadata reference inherited from clock-adoption-1349.",
+  "preceding_ast_and_source_preservation_checks_passed": true,
+  "new_helper_executed": false,
+  "collection_reserved": false
+}

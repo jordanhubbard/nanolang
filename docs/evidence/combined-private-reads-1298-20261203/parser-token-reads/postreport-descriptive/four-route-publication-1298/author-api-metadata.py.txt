@@ -1,0 +1,36 @@
+"""I inspect source ASTs, JSON and hashes only; I execute no API/helper/control."""
+from pathlib import Path
+import ast,json,hashlib,collections,shutil
+b=Path('docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive');e=b/'four-route-publication-1298';old=(b/'clock-owner-repair-1350/api_models.py').read_text();new=(e/'api_models.py').read_text();sha=lambda raw:hashlib.sha256(raw).hexdigest()
+def functions(text):return {n.name:ast.dump(n,include_attributes=False) for n in ast.parse(text).body if isinstance(n,ast.FunctionDef)}
+a=functions(old);z=functions(new);unchanged=sorted(set(a)-{'run'});assert all(a[n]==z[n] for n in unchanged)
+old_nodes={n.name:n for n in ast.parse(old).body if isinstance(n,ast.FunctionDef)};new_nodes={n.name:n for n in ast.parse(new).body if isinstance(n,ast.FunctionDef)}
+assert all(ast.get_source_segment(old,old_nodes[n])==ast.get_source_segment(new,new_nodes[n]) for n in unchanged)
+start=" values=positives[('raw','live')][0]";end=' # I consume a source-model artifact';ownership_old=old[old.index(start):old.index(end)];ownership_new=new[new.index(start):new.index(end)];assert ownership_old==ownership_new
+start=' # I sensitize every selected trust role';end=" result=dict(kind='current_clock_reader_adoption'";legacy_end=old[old.index(start):old.index(end)];new_end=new[new.index(start):new.index(" document_model=run.module('api_document_models.py'")];assert legacy_end==new_end
+assert new.index('method_model=')>new.index("for action in ('help','invalid_arguments')")
+plan=json.loads((e/'route-schema-plan.json').read_text());assert set(plan['rows'])=={'live','wrong-parent','nonfatal','alarm','forced','held-writer'}
+constants={n.targets[0].id:ast.literal_eval(n.value) for n in ast.parse((e/'readers/reader_control_document.py').read_bytes()).body if isinstance(n,ast.Assign) and len(n.targets)==1 and isinstance(n.targets[0],ast.Name) and n.targets[0].id in ('SCHEMAS','OUTER_KEYS','FRONTIERS','OBLIGATIONS')}
+for route,row in plan['rows'].items():
+ assert list(constants['SCHEMAS'][route])==row['data_keys'] and list(constants['OUTER_KEYS'][route])==row['outer_keys'] and list(constants['OBLIGATIONS'][route])==row['document_obligations']
+ assert [list(v) for v in constants['FRONTIERS'][route]]==[row['raw_child_expected_unvalidated_data_keys'],row['raw_child_expected_record_only_fields']]
+checks=[]
+for file,fn,before in (
+ ('readers/reader_control_document.py','_child',"_need(type(value) is kind,reason+'_type')"),
+ ('readers/reader_control_document.py','_child',"_need(getattr(value,field.name) is (field.name in true_fields),reason+'_claims')"),
+ ('readers/reader_control_document.py','_verify',"_keys(document,OUTER_KEYS[control],'control_keys')"),
+ ('readers/reader_control_document.py','_verify',"_need((lifecycle.unvalidated_data_keys,lifecycle.record_only_fields)==FRONTIERS[control],'raw_child_frontier')"),
+ ('readers/reader_publication.py','_verify',"_need(type(control) is str and control in ('live','wrong-parent','nonfatal','alarm','forced','held-writer'),'control')"),
+ ('successor/observer_run.py','_control_result','if label in LABELS:'),
+ ('successor/observer_run.py','_control_result',"type(receipt.get('uid')) is int"),
+ ('successor/observer_run.py','_control_result',"type(receipt.get('effective_uid')) is int")):
+ text=(e/file).read_text();tree=ast.parse(text);nodes=[n for n in ast.walk(tree) if isinstance(n,ast.FunctionDef) and n.name==fn];assert len(nodes)==1;body=ast.get_source_segment(text,nodes[0]);assert body.count(before)==1;(checks.append(dict(file=file,function=fn,before=before,unique_in_function=True)))
+files={}
+for name in ('api_models.py','api_fixtures.py','api_document_models.py','api_method_models.py'):
+ raw=(e/name).read_bytes();ast.parse(raw);files[name]=dict(bytes=len(raw),sha256=sha(raw),ast_parsed=True,imported=False,executed=False)
+# I materialize an unchanged metadata reference used by the preserved absence control.
+shutil.copyfile(b/'clock-adoption-1349/binder-shapes.json',e/'binder-shapes.json')
+record=dict(metadata_only=True,files=files,unchanged_original_top_level_functions=unchanged,original_helper_source_text_identical=True,old_ownership_control_source_sha256=sha(ownership_old.encode()),old_ownership_control_source_identical=True,old_selection_and_startup_control_source_sha256=sha(legacy_end.encode()),old_selection_and_startup_control_source_identical=True,method_fence_occurs_after_all_startup_children=True,guard_edits=checks,reported_document_routes=list(plan['rows']),reader_files=19,reader_graph_instances=25,synthetic_constants=dict(uid=1001,gid=1002,device=5,inode=123,controller_pid=100),planned_document_sensitivity_rows=25,planned_typed_child_helper_dimensions=30,planned_method_sensitivity_rows=18,new_helper_imported=False,new_helper_executed=False,collection_reserved=False,complete_review_obtained=False,remaining='I require independent COMPLETE inspection and execution of these API bytes plus the remaining source/latch/channel/codec controls, fresh package/selector metadata and collector/readback before qualification.')
+(e/'api-authoring-checks.json').write_text(json.dumps(record,indent=2)+'\n')
+shutil.copyfile('/tmp/nanolang-fourpub1352-api-author.py',e/'author-api-base.py.txt')
+print(json.dumps({k:v for k,v in record.items() if k not in ('files','guard_edits')},indent=2))

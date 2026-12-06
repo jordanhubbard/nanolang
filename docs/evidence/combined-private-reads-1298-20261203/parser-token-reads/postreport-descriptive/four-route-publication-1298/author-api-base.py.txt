@@ -1,0 +1,41 @@
+"""I author the new API stage text; I execute no helper or API."""
+from pathlib import Path
+import ast
+b=Path('docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive');e=b/'four-route-publication-1298';s=(b/'clock-owner-repair-1350/api_models.py').read_text()
+old=" captured=direct(run);requests=captured['requests'];entry="
+assert old in s;s=s.replace(old," captured=direct(run);historical_requests=captured['requests'];entry=",1)
+needle=" def clean(target):need(";at=s.index(needle,s.index('def run(run):'))
+# I replace only the obsolete two-route-positive initialization. All old API
+# ownership/selection/absence/startup controls below remain in their old order.
+a=s.index(' for api,values,outcome,result in requests:',s.index('def run(run):'))
+s=s[:a]+''' fixtures_module=run.module('api_fixtures.py','fourpub1352_api_fixtures');fixtures=fixtures_module.Fixtures(captured,run.raw('candidate-manifest.json'),run.raw('policy.json'),json.loads(run.raw('route-schema-plan.json')));direct_current=fixtures_module.Direct(run,readers);requests=[];fixture_cases={};epoch_relations=[]
+ for api,values,outcome,old_result in historical_requests:
+  rebound=fixtures.rebind(values)
+  with m.monitored():
+   if outcome=='success':
+    current=direct_current.call(api,rebound);wanted=fixtures.expected_previous(api,old_result,rebound);need(current==wanted,'I preserve every historical semantic field except explicit epoch/document additions.');epoch_relations.append(dict(api=api,control=values[0],old_request_sha256=sha(encode(token(values))),new_request_sha256=sha(encode(token(rebound))),old_semantic_sha256=sha(encode(old_result)),new_semantic_sha256=sha(encode(current)),only_declared_epoch_and_document_changes=True))
+   else:direct_current.refuses(api,rebound);current=None
+  requests.append((api,rebound,outcome,current))
+ for route in fixtures_module.ROUTES:
+  case=fixtures.build(route);fixture_cases[route]=case;values=fixtures.arguments(case)
+  for api in ('raw','document'):
+   with m.monitored():result=direct_current.call(api,values)
+   positives[(api,route)]=(values,result)
+ run.check('raw and composed document positives six',set(r for a,r in positives if a=='raw')==set(fixtures_module.ROUTES) and set(r for a,r in positives if a=='document')==set(fixtures_module.ROUTES))
+''' +s[at:]
+s=s.replace(" for route in ('forced','held-writer'):\n  original=positives", " for route in fixtures_module.ROUTES:\n  original=positives",1)
+s=s.replace("refusal(lambda:captured['h'].document.verify(*changed),captured['h'].document.DocumentRefusal);good('document',route)","direct_current.refuses('document',changed);good('document',route)",1)
+a=s.index(" for route in ('live','wrong-parent','nonfatal','alarm'):\n  with m.monitored():good('raw',route)")
+z=s.index(" values=positives[('raw','live')][0]",a)
+s=s[:a]+''' # My old four unsupported-route negatives become explicit current positives;
+ # the independent direct/current comparison above preserves the API boundary.
+ for route in ('live','wrong-parent','nonfatal','alarm'):
+  with m.monitored():good('raw',route);good('document',route)
+  document_controls.append(dict(control=route,case='new composed reported document route',whole_document_qualified=False,reported_envelope_composed=True))
+''' +s[z:]
+s=s.replace(" with m.monitored():good('raw','live');good('raw','alarm');good('document','forced');good('document','held-writer')", " with m.monitored():\n  for route in fixtures_module.ROUTES:good('raw',route);good('document',route)")
+s=s.replace(" result=dict(kind='current_clock_reader_adoption'", " document_model=run.module('api_document_models.py','fourpub1352_document_models');composition=document_model.run(run,fixtures,direct_current,m,call,good,w)\n method_model=run.module('api_method_models.py','fourpub1352_method_models');methods=method_model.run(run,fixture_cases)\n result=dict(kind='current_four_route_publication_adoption'")
+s=s.replace("baseline_capture=captured['baseline'],captured_calls=", "historical_epoch_relations=epoch_relations,direct_reader_graphs=direct_current.executions,document_composition_controls=composition,fixed_run_method_controls=methods,synthetic_constants=dict(uid=1001,gid=1002,device=5,inode=123,controller_pid=100),baseline_capture=captured['baseline'],captured_calls=")
+s=s.replace("whole_documents_checked=['forced','held-writer'],other_four_whole_documents_checked=False", "whole_documents_checked=list(fixtures_module.ROUTES),reported_documents_composed=6,other_four_whole_documents_checked=False,full_control_document_semantics_checked=False")
+ast.parse(s);(e/'api_models.py').write_text(s)
+print('I authored six-route API wiring and retained the old ownership/selection/startup controls; nothing ran.')

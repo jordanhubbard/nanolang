@@ -1,0 +1,126 @@
+{
+  "metadata_only": true,
+  "files": {
+    "api_models.py": {
+      "bytes": 24767,
+      "sha256": "ac62ed435f97349b7e5dcced39bc9217a09a8dfa74c636b572353e7f37e03296",
+      "ast_parsed": true,
+      "imported": false,
+      "executed": false
+    },
+    "api_fixtures.py": {
+      "bytes": 8932,
+      "sha256": "35becaf66ed76737d9e94c823eb75d5bf4a6b7faf47500ac9dc060b82ccb45bf",
+      "ast_parsed": true,
+      "imported": false,
+      "executed": false
+    },
+    "api_document_models.py": {
+      "bytes": 18389,
+      "sha256": "badec966c6eed53ddc264eccade688ee7c9c61c78d783b0b2ac722f7e3b9d455",
+      "ast_parsed": true,
+      "imported": false,
+      "executed": false
+    },
+    "api_method_models.py": {
+      "bytes": 13840,
+      "sha256": "0ce6eab040c79762615f26ebe938656417f527f5604b138498de166ee49fe93f",
+      "ast_parsed": true,
+      "imported": false,
+      "executed": false
+    }
+  },
+  "unchanged_original_top_level_functions": [
+    "direct",
+    "encode",
+    "freeze",
+    "isolated_absence",
+    "monitor",
+    "need",
+    "refusal",
+    "semantic",
+    "sha",
+    "token"
+  ],
+  "original_helper_source_text_identical": true,
+  "old_ownership_control_source_sha256": "80b9231cacea01fa38a081bcb5566985f80a67d631ad86fe69ff3f07dd79a6fe",
+  "old_ownership_control_source_identical": true,
+  "old_selection_and_startup_control_source_sha256": "be74f8a1e2691165ead6b24454554867317340ba49c2f55ee1b390b7db8db70f",
+  "old_selection_and_startup_control_source_identical": true,
+  "method_fence_occurs_after_all_startup_children": true,
+  "guard_edits": [
+    {
+      "file": "readers/reader_control_document.py",
+      "function": "_child",
+      "before": "_need(type(value) is kind,reason+'_type')",
+      "unique_in_function": true
+    },
+    {
+      "file": "readers/reader_control_document.py",
+      "function": "_child",
+      "before": "_need(getattr(value,field.name) is (field.name in true_fields),reason+'_claims')",
+      "unique_in_function": true
+    },
+    {
+      "file": "readers/reader_control_document.py",
+      "function": "_verify",
+      "before": "_keys(document,OUTER_KEYS[control],'control_keys')",
+      "unique_in_function": true
+    },
+    {
+      "file": "readers/reader_control_document.py",
+      "function": "_verify",
+      "before": "_need((lifecycle.unvalidated_data_keys,lifecycle.record_only_fields)==FRONTIERS[control],'raw_child_frontier')",
+      "unique_in_function": true
+    },
+    {
+      "file": "readers/reader_publication.py",
+      "function": "_verify",
+      "before": "_need(type(control) is str and control in ('live','wrong-parent','nonfatal','alarm','forced','held-writer'),'control')",
+      "unique_in_function": true
+    },
+    {
+      "file": "successor/observer_run.py",
+      "function": "_control_result",
+      "before": "if label in LABELS:",
+      "unique_in_function": true
+    },
+    {
+      "file": "successor/observer_run.py",
+      "function": "_control_result",
+      "before": "type(receipt.get('uid')) is int",
+      "unique_in_function": true
+    },
+    {
+      "file": "successor/observer_run.py",
+      "function": "_control_result",
+      "before": "type(receipt.get('effective_uid')) is int",
+      "unique_in_function": true
+    }
+  ],
+  "reported_document_routes": [
+    "alarm",
+    "forced",
+    "held-writer",
+    "live",
+    "nonfatal",
+    "wrong-parent"
+  ],
+  "reader_files": 19,
+  "reader_graph_instances": 25,
+  "synthetic_constants": {
+    "uid": 1001,
+    "gid": 1002,
+    "device": 5,
+    "inode": 123,
+    "controller_pid": 100
+  },
+  "planned_document_sensitivity_rows": 25,
+  "planned_typed_child_helper_dimensions": 30,
+  "planned_method_sensitivity_rows": 18,
+  "new_helper_imported": false,
+  "new_helper_executed": false,
+  "collection_reserved": false,
+  "complete_review_obtained": false,
+  "remaining": "I require independent COMPLETE inspection and execution of these API bytes plus the remaining source/latch/channel/codec controls, fresh package/selector metadata and collector/readback before qualification."
+}
