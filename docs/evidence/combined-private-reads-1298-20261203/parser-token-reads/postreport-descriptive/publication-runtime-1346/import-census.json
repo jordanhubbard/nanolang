@@ -1,0 +1,627 @@
+{
+  "actual_runtime_graph_verified": false,
+  "file_count": 29,
+  "instance_count": 44,
+  "instances": [
+    {
+      "alias": "publication_runtime_core",
+      "file": "native_controller.py",
+      "ordinal": 0,
+      "parent": null,
+      "sha256": "48d8f86b8a768fb7334ac1bbc2ec6700e675dcb9d8dc35a1828e21a0fc67ac82"
+    },
+    {
+      "alias": "native_preparation_product",
+      "file": "product_controller.py",
+      "ordinal": 1,
+      "parent": 0,
+      "sha256": "854d882e9908f4699e423070f373c10cefa88c87b50a5221598365bd43cb4375"
+    },
+    {
+      "alias": "product_capture_ownership",
+      "file": "controller_owner.py",
+      "ordinal": 2,
+      "parent": 1,
+      "sha256": "19f196ff1e2db5d8399a72b4fe2494ef02e707e64a01178faf2c2429ecb04f88"
+    },
+    {
+      "alias": "standalone_controller_io",
+      "file": "controller_io.py",
+      "ordinal": 3,
+      "parent": 2,
+      "sha256": "54d9602bba1a8a78db1bb46c5023fbef9abdf5569688261a975da8c2f365deed"
+    },
+    {
+      "alias": "controller_fixture_protocol",
+      "file": "fixture_protocol.py",
+      "ordinal": 4,
+      "parent": 3,
+      "sha256": "7f40699eea091c6a5c56aa07523e073248e92ea16df4872803b96680177a8e72"
+    },
+    {
+      "alias": "protocol_fixture_checks",
+      "file": "fixture_checks.py",
+      "ordinal": 5,
+      "parent": 4,
+      "sha256": "3edaef38212906a7e793d943c8efccd9ba3691bf06c4ecb616a227b49729f2e8"
+    },
+    {
+      "alias": "fixture_identity",
+      "file": "identity.py",
+      "ordinal": 6,
+      "parent": 5,
+      "sha256": "a139d02c420256991abf439288e49e409fd065e04ffe186cae1a9f2ab361ab00"
+    },
+    {
+      "alias": "identity_phase_boundary",
+      "file": "phase_window.py",
+      "ordinal": 7,
+      "parent": 6,
+      "sha256": "b6f05f895c6699608533fdd1f1c570fb371100268415ce06f77dd18af31a5f9f"
+    },
+    {
+      "alias": "controller_owned_pump",
+      "file": "process_pump.py",
+      "ordinal": 8,
+      "parent": 3,
+      "sha256": "0816e3f60fefbcef4785a9457912f0fd38f91f74d40fbe636077bd73e0316752"
+    },
+    {
+      "alias": "pump_native_exit_notice",
+      "file": "exit_notice.py",
+      "ordinal": 9,
+      "parent": 8,
+      "sha256": "09eaabd3e6dfa90e523eee6ceb7c4f276b21dbb9eac1803a1f3dafd5e48c42ef"
+    },
+    {
+      "alias": "pump_exit_window",
+      "file": "exit_window.py",
+      "ordinal": 10,
+      "parent": 8,
+      "sha256": "2b311bb6ad6570fb73d55a565a5c9916b1c9b0bb4c3129d36c1966a99a50a653"
+    },
+    {
+      "alias": "exit_window_product_phase",
+      "file": "phase_window.py",
+      "ordinal": 11,
+      "parent": 10,
+      "sha256": "b6f05f895c6699608533fdd1f1c570fb371100268415ce06f77dd18af31a5f9f"
+    },
+    {
+      "alias": "exit_window_design_binding",
+      "file": "verify-exit-origin-binding.py",
+      "ordinal": 12,
+      "parent": 10,
+      "sha256": "ee1f112dd39fe97b0f7abb07f6c0628527b3fb71a91091be949c4d0838a80113"
+    },
+    {
+      "alias": "owned_capture_publication",
+      "file": "publication.py",
+      "ordinal": 13,
+      "parent": 2,
+      "sha256": "fb3927ed90f398ed53febdd57f7bfe9c9b7bcb945863155b4c41278a2c3c2eb4"
+    },
+    {
+      "alias": "product_capture_report",
+      "file": "sample_report.py",
+      "ordinal": 14,
+      "parent": 1,
+      "sha256": "d60b1107ea522f7b2c9d24bd2dc3312d7be86c360022017a5289087dd526f069"
+    },
+    {
+      "alias": "sample_identity_boundary",
+      "file": "identity.py",
+      "ordinal": 15,
+      "parent": 14,
+      "sha256": "a139d02c420256991abf439288e49e409fd065e04ffe186cae1a9f2ab361ab00"
+    },
+    {
+      "alias": "identity_phase_boundary",
+      "file": "phase_window.py",
+      "ordinal": 16,
+      "parent": 15,
+      "sha256": "b6f05f895c6699608533fdd1f1c570fb371100268415ce06f77dd18af31a5f9f"
+    },
+    {
+      "alias": "sample_macho_metadata",
+      "file": "macho_image.py",
+      "ordinal": 17,
+      "parent": 14,
+      "sha256": "418d12b839289efe9a23250a13322ccd006d5c493527df00b196ef77732b8e5f"
+    },
+    {
+      "alias": "macho_identity_boundary",
+      "file": "identity.py",
+      "ordinal": 18,
+      "parent": 17,
+      "sha256": "a139d02c420256991abf439288e49e409fd065e04ffe186cae1a9f2ab361ab00"
+    },
+    {
+      "alias": "identity_phase_boundary",
+      "file": "phase_window.py",
+      "ordinal": 19,
+      "parent": 18,
+      "sha256": "b6f05f895c6699608533fdd1f1c570fb371100268415ce06f77dd18af31a5f9f"
+    },
+    {
+      "alias": "product_observer_files",
+      "file": "observer_file.py",
+      "ordinal": 20,
+      "parent": 1,
+      "sha256": "9052688264ab1c52d4a2d73d52cbde0f38e8d3ecbf74ede257037aa3aa4ea00e"
+    },
+    {
+      "alias": "product_sample_status",
+      "file": "sample_status.py",
+      "ordinal": 21,
+      "parent": 1,
+      "sha256": "d77384c50f079941374127289e695bbfbd02edbfc8cc0d68715c0e9012022ec8"
+    },
+    {
+      "alias": "product_exit_binding",
+      "file": "verify-exit-origin-binding.py",
+      "ordinal": 22,
+      "parent": 1,
+      "sha256": "ee1f112dd39fe97b0f7abb07f6c0628527b3fb71a91091be949c4d0838a80113"
+    },
+    {
+      "alias": "native_preparation_admission",
+      "file": "native_admission.py",
+      "ordinal": 23,
+      "parent": 0,
+      "sha256": "41960459cc2ecee75a190983e57219197ca36d0bfedbe160db57196bb94e4327"
+    },
+    {
+      "alias": "native_source_provider_binding",
+      "file": "provider_binding.py",
+      "ordinal": 24,
+      "parent": 23,
+      "sha256": "313b2458c726c33d3211953f90dc53f8007c60bb07ed7664ebe39642944b13b3"
+    },
+    {
+      "alias": "native_pinned_guard_commands",
+      "file": "guard_commands.py",
+      "ordinal": 25,
+      "parent": 23,
+      "sha256": "6294953aee322351df65f599f8291dcb8b46f9eefd6e420ed790c3ae9dcffa98"
+    },
+    {
+      "alias": "native_death_sampler",
+      "file": "death_sampler.py",
+      "ordinal": 26,
+      "parent": 0,
+      "sha256": "462e3782421a380f7f4ab4ec0b06e6f938d84e0c69c2c43ba1b111a71a31dba3"
+    },
+    {
+      "alias": "death_control_strict_status",
+      "file": "sample_status.py",
+      "ordinal": 27,
+      "parent": 26,
+      "sha256": "d77384c50f079941374127289e695bbfbd02edbfc8cc0d68715c0e9012022ec8"
+    },
+    {
+      "alias": "negative_sampler_stream_custody",
+      "file": "sampler_custody.py",
+      "ordinal": 28,
+      "parent": 26,
+      "sha256": "d3e0ae63f30881dfa0658001eb0d167c3bb5fc13f66bb45c1d14aa5e85969bf4"
+    },
+    {
+      "alias": "native_forced_sampler",
+      "file": "forced_sampler.py",
+      "ordinal": 29,
+      "parent": 0,
+      "sha256": "55a809efc0919a96dffe911264534ed4e4118357d435ec0c210f2adb7d229200"
+    },
+    {
+      "alias": "forced_strict_status",
+      "file": "sample_status.py",
+      "ordinal": 30,
+      "parent": 29,
+      "sha256": "d77384c50f079941374127289e695bbfbd02edbfc8cc0d68715c0e9012022ec8"
+    },
+    {
+      "alias": "forced_fixture_checks",
+      "file": "fixture_checks.py",
+      "ordinal": 31,
+      "parent": 29,
+      "sha256": "3edaef38212906a7e793d943c8efccd9ba3691bf06c4ecb616a227b49729f2e8"
+    },
+    {
+      "alias": "fixture_identity",
+      "file": "identity.py",
+      "ordinal": 32,
+      "parent": 31,
+      "sha256": "a139d02c420256991abf439288e49e409fd065e04ffe186cae1a9f2ab361ab00"
+    },
+    {
+      "alias": "identity_phase_boundary",
+      "file": "phase_window.py",
+      "ordinal": 33,
+      "parent": 32,
+      "sha256": "b6f05f895c6699608533fdd1f1c570fb371100268415ce06f77dd18af31a5f9f"
+    },
+    {
+      "alias": "forced_stream_custody",
+      "file": "sampler_custody.py",
+      "ordinal": 34,
+      "parent": 29,
+      "sha256": "d3e0ae63f30881dfa0658001eb0d167c3bb5fc13f66bb45c1d14aa5e85969bf4"
+    },
+    {
+      "alias": "native_held_writer",
+      "file": "held_writer.py",
+      "ordinal": 35,
+      "parent": 0,
+      "sha256": "388c6bcefc24b7527099da17f2fc7538be90a68a8dc0d6edb36ab300d22d7e3b"
+    },
+    {
+      "alias": "held_detached_queries",
+      "file": "detached_identity.py",
+      "ordinal": 36,
+      "parent": 35,
+      "sha256": "099eb37c40bdbb0e7e7ad9394ffc7c331627497db342774b52e3873d6db43692"
+    },
+    {
+      "alias": "held_detached_identity",
+      "file": "identity.py",
+      "ordinal": 37,
+      "parent": 36,
+      "sha256": "a139d02c420256991abf439288e49e409fd065e04ffe186cae1a9f2ab361ab00"
+    },
+    {
+      "alias": "identity_phase_boundary",
+      "file": "phase_window.py",
+      "ordinal": 38,
+      "parent": 37,
+      "sha256": "b6f05f895c6699608533fdd1f1c570fb371100268415ce06f77dd18af31a5f9f"
+    },
+    {
+      "alias": "held_status_binding",
+      "file": "sample_status.py",
+      "ordinal": 39,
+      "parent": 35,
+      "sha256": "d77384c50f079941374127289e695bbfbd02edbfc8cc0d68715c0e9012022ec8"
+    },
+    {
+      "alias": "native_dependency_words",
+      "file": "helper_dependencies.py",
+      "ordinal": 40,
+      "parent": 0,
+      "sha256": "de9de8ba0e7741fd192879b3184db38c113d21f28d27ff253f09765b7a343cd9"
+    },
+    {
+      "alias": "native_helper_build_argv",
+      "file": "helper_build_argv.py",
+      "ordinal": 41,
+      "parent": 0,
+      "sha256": "b5021fa7bbb9de8b11b9f0e1cc3431a28eb1ddc03b011e1502d017650e57cdf3"
+    },
+    {
+      "alias": "native_helper_command_deadline",
+      "file": "helper_command_deadline.py",
+      "ordinal": 42,
+      "parent": 0,
+      "sha256": "64c547c88ac7141146ce76f44b098555a1145743ca5a6d6e0e022c7945bea54a"
+    },
+    {
+      "alias": "native_helper_capture_policy",
+      "file": "helper_capture_policy.py",
+      "ordinal": 43,
+      "parent": 0,
+      "sha256": "b7d7f6094f8a56c00b61b2d772fe5e45c050a47ab1b70fdc99859bed3669a6a0"
+    }
+  ],
+  "kind": "source_initialization_import_prediction_only",
+  "module_level_project_loader_calls": {
+    "controller_io.py": [
+      {
+        "alias": "controller_fixture_protocol",
+        "column": 11,
+        "line": 25,
+        "target": "fixture_protocol.py"
+      },
+      {
+        "alias": "controller_owned_pump",
+        "column": 10,
+        "line": 26,
+        "target": "process_pump.py"
+      }
+    ],
+    "controller_owner.py": [
+      {
+        "alias": "standalone_controller_io",
+        "column": 5,
+        "line": 21,
+        "target": "controller_io.py"
+      },
+      {
+        "alias": "owned_capture_publication",
+        "column": 12,
+        "line": 24,
+        "target": "publication.py"
+      }
+    ],
+    "death_sampler.py": [
+      {
+        "alias": "death_control_strict_status",
+        "column": 6,
+        "line": 10,
+        "target": "sample_status.py"
+      },
+      {
+        "alias": "negative_sampler_stream_custody",
+        "column": 13,
+        "line": 13,
+        "target": "sampler_custody.py"
+      }
+    ],
+    "detached_identity.py": [
+      {
+        "alias": "held_detached_identity",
+        "column": 6,
+        "line": 7,
+        "target": "identity.py"
+      }
+    ],
+    "exit_notice.py": [],
+    "exit_window.py": [
+      {
+        "alias": "exit_window_product_phase",
+        "column": 6,
+        "line": 14,
+        "target": "phase_window.py"
+      },
+      {
+        "alias": "exit_window_design_binding",
+        "column": 8,
+        "line": 15,
+        "target": "verify-exit-origin-binding.py"
+      }
+    ],
+    "fixture_checks.py": [
+      {
+        "alias": "fixture_identity",
+        "column": 8,
+        "line": 5,
+        "target": "identity.py"
+      }
+    ],
+    "fixture_protocol.py": [
+      {
+        "alias": "protocol_fixture_checks",
+        "column": 8,
+        "line": 17,
+        "target": "fixture_checks.py"
+      }
+    ],
+    "forced_sampler.py": [
+      {
+        "alias": "forced_strict_status",
+        "column": 7,
+        "line": 21,
+        "target": "sample_status.py"
+      },
+      {
+        "alias": "forced_fixture_checks",
+        "column": 7,
+        "line": 22,
+        "target": "fixture_checks.py"
+      },
+      {
+        "alias": "forced_stream_custody",
+        "column": 8,
+        "line": 23,
+        "target": "sampler_custody.py"
+      }
+    ],
+    "guard_commands.py": [],
+    "held_writer.py": [
+      {
+        "alias": "held_detached_queries",
+        "column": 9,
+        "line": 28,
+        "target": "detached_identity.py"
+      },
+      {
+        "alias": "held_status_binding",
+        "column": 7,
+        "line": 31,
+        "target": "sample_status.py"
+      }
+    ],
+    "helper_build_argv.py": [],
+    "helper_capture_policy.py": [],
+    "helper_command_deadline.py": [],
+    "helper_dependencies.py": [],
+    "identity.py": [
+      {
+        "alias": "identity_phase_boundary",
+        "column": 8,
+        "line": 8,
+        "target": "phase_window.py"
+      }
+    ],
+    "macho_image.py": [
+      {
+        "alias": "macho_identity_boundary",
+        "column": 8,
+        "line": 14,
+        "target": "identity.py"
+      }
+    ],
+    "main_git_context.py": [],
+    "native_admission.py": [
+      {
+        "alias": "native_source_provider_binding",
+        "column": 5,
+        "line": 17,
+        "target": "provider_binding.py"
+      },
+      {
+        "alias": "native_pinned_guard_commands",
+        "column": 11,
+        "line": 19,
+        "target": "guard_commands.py"
+      }
+    ],
+    "native_controller.py": [
+      {
+        "alias": "native_preparation_product",
+        "column": 8,
+        "line": 29,
+        "target": "product_controller.py"
+      },
+      {
+        "alias": "native_preparation_admission",
+        "column": 10,
+        "line": 30,
+        "target": "native_admission.py"
+      },
+      {
+        "alias": "native_death_sampler",
+        "column": 14,
+        "line": 31,
+        "target": "death_sampler.py"
+      },
+      {
+        "alias": "native_forced_sampler",
+        "column": 15,
+        "line": 32,
+        "target": "forced_sampler.py"
+      },
+      {
+        "alias": "native_held_writer",
+        "column": 12,
+        "line": 33,
+        "target": "held_writer.py"
+      },
+      {
+        "alias": "native_dependency_words",
+        "column": 17,
+        "line": 34,
+        "target": "helper_dependencies.py"
+      },
+      {
+        "alias": "native_helper_build_argv",
+        "column": 11,
+        "line": 35,
+        "target": "helper_build_argv.py"
+      },
+      {
+        "alias": "native_helper_command_deadline",
+        "column": 17,
+        "line": 36,
+        "target": "helper_command_deadline.py"
+      },
+      {
+        "alias": "native_helper_capture_policy",
+        "column": 15,
+        "line": 37,
+        "target": "helper_capture_policy.py"
+      }
+    ],
+    "observer_file.py": [],
+    "observer_run.py": [],
+    "phase_window.py": [],
+    "process_pump.py": [
+      {
+        "alias": "pump_native_exit_notice",
+        "column": 14,
+        "line": 42,
+        "target": "exit_notice.py"
+      },
+      {
+        "alias": "pump_exit_window",
+        "column": 12,
+        "line": 43,
+        "target": "exit_window.py"
+      }
+    ],
+    "product_controller.py": [
+      {
+        "alias": "product_capture_ownership",
+        "column": 10,
+        "line": 24,
+        "target": "controller_owner.py"
+      },
+      {
+        "alias": "product_capture_report",
+        "column": 8,
+        "line": 29,
+        "target": "sample_report.py"
+      },
+      {
+        "alias": "product_observer_files",
+        "column": 6,
+        "line": 30,
+        "target": "observer_file.py"
+      },
+      {
+        "alias": "product_sample_status",
+        "column": 7,
+        "line": 31,
+        "target": "sample_status.py"
+      },
+      {
+        "alias": "product_exit_binding",
+        "column": 13,
+        "line": 32,
+        "target": "verify-exit-origin-binding.py"
+      }
+    ],
+    "provider_binding.py": [],
+    "publication.py": [],
+    "sample_report.py": [
+      {
+        "alias": "sample_identity_boundary",
+        "column": 11,
+        "line": 19,
+        "target": "identity.py"
+      },
+      {
+        "alias": "sample_macho_metadata",
+        "column": 8,
+        "line": 20,
+        "target": "macho_image.py"
+      }
+    ],
+    "sample_status.py": [],
+    "sampler_custody.py": [],
+    "verify-exit-origin-binding.py": []
+  },
+  "producer_code_executed": false,
+  "source_sha256": {
+    "controller_io.py": "54d9602bba1a8a78db1bb46c5023fbef9abdf5569688261a975da8c2f365deed",
+    "controller_owner.py": "19f196ff1e2db5d8399a72b4fe2494ef02e707e64a01178faf2c2429ecb04f88",
+    "death_sampler.py": "462e3782421a380f7f4ab4ec0b06e6f938d84e0c69c2c43ba1b111a71a31dba3",
+    "detached_identity.py": "099eb37c40bdbb0e7e7ad9394ffc7c331627497db342774b52e3873d6db43692",
+    "exit_notice.py": "09eaabd3e6dfa90e523eee6ceb7c4f276b21dbb9eac1803a1f3dafd5e48c42ef",
+    "exit_window.py": "2b311bb6ad6570fb73d55a565a5c9916b1c9b0bb4c3129d36c1966a99a50a653",
+    "fixture_checks.py": "3edaef38212906a7e793d943c8efccd9ba3691bf06c4ecb616a227b49729f2e8",
+    "fixture_protocol.py": "7f40699eea091c6a5c56aa07523e073248e92ea16df4872803b96680177a8e72",
+    "forced_sampler.py": "55a809efc0919a96dffe911264534ed4e4118357d435ec0c210f2adb7d229200",
+    "guard_commands.py": "6294953aee322351df65f599f8291dcb8b46f9eefd6e420ed790c3ae9dcffa98",
+    "held_writer.py": "388c6bcefc24b7527099da17f2fc7538be90a68a8dc0d6edb36ab300d22d7e3b",
+    "helper_build_argv.py": "b5021fa7bbb9de8b11b9f0e1cc3431a28eb1ddc03b011e1502d017650e57cdf3",
+    "helper_capture_policy.py": "b7d7f6094f8a56c00b61b2d772fe5e45c050a47ab1b70fdc99859bed3669a6a0",
+    "helper_command_deadline.py": "64c547c88ac7141146ce76f44b098555a1145743ca5a6d6e0e022c7945bea54a",
+    "helper_dependencies.py": "de9de8ba0e7741fd192879b3184db38c113d21f28d27ff253f09765b7a343cd9",
+    "identity.py": "a139d02c420256991abf439288e49e409fd065e04ffe186cae1a9f2ab361ab00",
+    "macho_image.py": "418d12b839289efe9a23250a13322ccd006d5c493527df00b196ef77732b8e5f",
+    "main_git_context.py": "0c1be165a24206173fd9eda3abe69ad2b219e5bd04c03bcb83e3336cccdba5de",
+    "native_admission.py": "41960459cc2ecee75a190983e57219197ca36d0bfedbe160db57196bb94e4327",
+    "native_controller.py": "48d8f86b8a768fb7334ac1bbc2ec6700e675dcb9d8dc35a1828e21a0fc67ac82",
+    "observer_file.py": "9052688264ab1c52d4a2d73d52cbde0f38e8d3ecbf74ede257037aa3aa4ea00e",
+    "observer_run.py": "3b6ef305a3d023203a3700a65749e7dde1b44cf9fb4e4c7d013d1628519a86ca",
+    "phase_window.py": "b6f05f895c6699608533fdd1f1c570fb371100268415ce06f77dd18af31a5f9f",
+    "process_pump.py": "0816e3f60fefbcef4785a9457912f0fd38f91f74d40fbe636077bd73e0316752",
+    "product_controller.py": "854d882e9908f4699e423070f373c10cefa88c87b50a5221598365bd43cb4375",
+    "provider_binding.py": "313b2458c726c33d3211953f90dc53f8007c60bb07ed7664ebe39642944b13b3",
+    "publication.py": "fb3927ed90f398ed53febdd57f7bfe9c9b7bcb945863155b4c41278a2c3c2eb4",
+    "sample_report.py": "d60b1107ea522f7b2c9d24bd2dc3312d7be86c360022017a5289087dd526f069",
+    "sample_status.py": "d77384c50f079941374127289e695bbfbd02edbfc8cc0d68715c0e9012022ec8",
+    "sampler_custody.py": "d3e0ae63f30881dfa0658001eb0d167c3bb5fc13f66bb45c1d14aa5e85969bf4",
+    "verify-exit-origin-binding.py": "ee1f112dd39fe97b0f7abb07f6c0628527b3fb71a91091be949c4d0838a80113"
+  }
+}

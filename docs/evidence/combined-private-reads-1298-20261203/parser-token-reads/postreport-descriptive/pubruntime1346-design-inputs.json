@@ -1,0 +1,17 @@
+[
+  "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-runtime-1346/plan.md",
+  "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-runtime-1346/author-import-census.py.txt",
+  "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-runtime-1346/import-census.json",
+  "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-runtime-1346/import-census-authoring.json",
+  "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/candidate-manifest.json",
+  "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/final-seal.json",
+  "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/results.md",
+  "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/readers/reader_publication.py",
+  "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/observer_bootstrap.py",
+  "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/native_controller.py",
+  "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/controller_owner.py",
+  "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/controller_io.py",
+  "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/publication.py",
+  "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/process_pump.py",
+  "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/exit_notice.py"
+]

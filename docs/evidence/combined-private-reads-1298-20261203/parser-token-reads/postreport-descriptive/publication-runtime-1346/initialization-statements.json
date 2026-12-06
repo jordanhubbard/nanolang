@@ -1,0 +1,2901 @@
+{
+  "files": {
+    "controller_io.py": {
+      "items": [
+        {
+          "expression": "Path(__file__).resolve",
+          "kind": "initialization_expression_call",
+          "line": 15
+        },
+        {
+          "expression": "Path",
+          "kind": "initialization_expression_call",
+          "line": 15
+        },
+        {
+          "kind": "function_declaration",
+          "line": 18,
+          "name": "_load"
+        },
+        {
+          "expression": "_load",
+          "kind": "initialization_expression_call",
+          "line": 25
+        },
+        {
+          "expression": "_load",
+          "kind": "initialization_expression_call",
+          "line": 26
+        },
+        {
+          "kind": "function_declaration",
+          "line": 33,
+          "name": "check_owner_manifest"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 72,
+          "name": "healthy"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 83,
+          "name": "wait_for"
+        },
+        {
+          "kind": "class_declaration",
+          "line": 97,
+          "name": "OwnedFixture"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 104,
+          "name": "__init__"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 131,
+          "name": "_eof"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 134,
+          "name": "_guard"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 142,
+          "name": "query"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 157,
+          "name": "bind_capture"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 189,
+          "name": "ready"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 198,
+          "name": "command"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 250,
+          "name": "_collect_query"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 295,
+          "name": "collect_query"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 300,
+          "name": "collect_query_after_refusal"
+        }
+      ],
+      "sha256": "54d9602bba1a8a78db1bb46c5023fbef9abdf5569688261a975da8c2f365deed"
+    },
+    "controller_owner.py": {
+      "items": [
+        {
+          "expression": "importlib.util.spec_from_file_location",
+          "kind": "initialization_expression_call",
+          "line": 21
+        },
+        {
+          "expression": "Path(__file__).with_name",
+          "kind": "initialization_expression_call",
+          "line": 21
+        },
+        {
+          "expression": "Path",
+          "kind": "initialization_expression_call",
+          "line": 21
+        },
+        {
+          "expression": "importlib.util.module_from_spec",
+          "kind": "initialization_expression_call",
+          "line": 22
+        },
+        {
+          "expression": "spec.loader.exec_module",
+          "kind": "initialization_expression_call",
+          "line": 23
+        },
+        {
+          "expression": "io._load",
+          "kind": "initialization_expression_call",
+          "line": 24
+        },
+        {
+          "kind": "class_declaration",
+          "line": 27,
+          "name": "ControllerInterrupted"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 28,
+          "name": "__init__"
+        },
+        {
+          "kind": "class_declaration",
+          "line": 33,
+          "name": "UnclosedOwnership"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 34,
+          "name": "__init__"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 44,
+          "name": "_owner_boundary_require"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 48,
+          "name": "_register_owner"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 56,
+          "name": "verify_owner_boundary"
+        },
+        {
+          "kind": "class_declaration",
+          "line": 96,
+          "name": "OwnedPump"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 97,
+          "name": "__init__"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 143,
+          "name": "_receive"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 151,
+          "name": "_open"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 157,
+          "name": "_pending"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 161,
+          "name": "_dispositions"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 167,
+          "name": "spawn"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 184,
+          "name": "tick"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 191,
+          "name": "wait_until"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 196,
+          "name": "kill_owned"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 200,
+          "name": "abandon_capture"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 205,
+          "name": "failure_drain"
+        },
+        {
+          "expression": "contextlib.contextmanager",
+          "kind": "decorator_application",
+          "line": 204
+        },
+        {
+          "kind": "function_declaration",
+          "line": 212,
+          "name": "drain_until"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 223,
+          "name": "cleanup_owned"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 241,
+          "name": "_restore"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 253,
+          "name": "final_manifest"
+        },
+        {
+          "expression": "property",
+          "kind": "decorator_application",
+          "line": 252
+        },
+        {
+          "kind": "function_declaration",
+          "line": 257,
+          "name": "final_manifest_storage"
+        },
+        {
+          "expression": "property",
+          "kind": "decorator_application",
+          "line": 256
+        },
+        {
+          "kind": "function_declaration",
+          "line": 260,
+          "name": "finalized_exit_window"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 314,
+          "name": "forensic_history"
+        },
+        {
+          "expression": "property",
+          "kind": "decorator_application",
+          "line": 313
+        },
+        {
+          "kind": "function_declaration",
+          "line": 317,
+          "name": "_owner_evidence"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 326,
+          "name": "_forensic"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 355,
+          "name": "capture_forensics"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 362,
+          "name": "publish_forensics"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 373,
+          "name": "close_terminal_forensics"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 407,
+          "name": "_publish"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 411,
+          "name": "close"
+        }
+      ],
+      "sha256": "19f196ff1e2db5d8399a72b4fe2494ef02e707e64a01178faf2c2429ecb04f88"
+    },
+    "death_sampler.py": {
+      "items": [
+        {
+          "expression": "Path(__file__).resolve",
+          "kind": "initialization_expression_call",
+          "line": 8
+        },
+        {
+          "expression": "Path",
+          "kind": "initialization_expression_call",
+          "line": 8
+        },
+        {
+          "expression": "importlib.util.spec_from_file_location",
+          "kind": "initialization_expression_call",
+          "line": 10
+        },
+        {
+          "expression": "importlib.util.module_from_spec",
+          "kind": "initialization_expression_call",
+          "line": 11
+        },
+        {
+          "expression": "_spec.loader.exec_module",
+          "kind": "initialization_expression_call",
+          "line": 11
+        },
+        {
+          "expression": "importlib.util.spec_from_file_location",
+          "kind": "initialization_expression_call",
+          "line": 13
+        },
+        {
+          "expression": "importlib.util.module_from_spec",
+          "kind": "initialization_expression_call",
+          "line": 14
+        },
+        {
+          "expression": "_stream_spec.loader.exec_module",
+          "kind": "initialization_expression_call",
+          "line": 14
+        },
+        {
+          "kind": "function_declaration",
+          "line": 18,
+          "name": "verified_bytes"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 29,
+          "name": "verify_binding"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 50,
+          "name": "_raw_record"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 82,
+          "name": "record_from_row"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 95,
+          "name": "bind_finalized"
+        }
+      ],
+      "sha256": "462e3782421a380f7f4ab4ec0b06e6f938d84e0c69c2c43ba1b111a71a31dba3"
+    },
+    "detached_identity.py": {
+      "items": [
+        {
+          "expression": "Path(__file__).resolve",
+          "kind": "initialization_expression_call",
+          "line": 6
+        },
+        {
+          "expression": "Path",
+          "kind": "initialization_expression_call",
+          "line": 6
+        },
+        {
+          "expression": "importlib.util.spec_from_file_location",
+          "kind": "initialization_expression_call",
+          "line": 7
+        },
+        {
+          "expression": "importlib.util.module_from_spec",
+          "kind": "initialization_expression_call",
+          "line": 8
+        },
+        {
+          "expression": "_spec.loader.exec_module",
+          "kind": "initialization_expression_call",
+          "line": 8
+        },
+        {
+          "kind": "function_declaration",
+          "line": 12,
+          "name": "negative"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 47,
+          "name": "collection"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 54,
+          "name": "decode_detached"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 66,
+          "name": "decode_after_cleanup"
+        }
+      ],
+      "sha256": "099eb37c40bdbb0e7e7ad9394ffc7c331627497db342774b52e3873d6db43692"
+    },
+    "exit_notice.py": {
+      "items": [
+        {
+          "expression": "dict",
+          "kind": "initialization_expression_call",
+          "line": 15
+        },
+        {
+          "kind": "lazy_lambda_body_not_executed",
+          "line": 18
+        },
+        {
+          "kind": "lazy_lambda_body_not_executed",
+          "line": 19
+        },
+        {
+          "kind": "lazy_lambda_body_not_executed",
+          "line": 20
+        },
+        {
+          "kind": "function_declaration",
+          "line": 24,
+          "name": "now_ns"
+        },
+        {
+          "kind": "class_declaration",
+          "line": 27,
+          "name": "NoticeRefusal"
+        },
+        {
+          "kind": "class_declaration",
+          "line": 30,
+          "name": "ExitNotice"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 31,
+          "name": "__init__"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 48,
+          "name": "_fail"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 60,
+          "name": "register"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 101,
+          "name": "_poll_raw"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 120,
+          "name": "poll"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 139,
+          "name": "close"
+        }
+      ],
+      "sha256": "09eaabd3e6dfa90e523eee6ceb7c4f276b21dbb9eac1803a1f3dafd5e48c42ef"
+    },
+    "exit_window.py": {
+      "items": [
+        {
+          "expression": "Path(__file__).resolve",
+          "kind": "initialization_expression_call",
+          "line": 5
+        },
+        {
+          "expression": "Path",
+          "kind": "initialization_expression_call",
+          "line": 5
+        },
+        {
+          "kind": "function_declaration",
+          "line": 8,
+          "name": "load"
+        },
+        {
+          "expression": "load",
+          "kind": "initialization_expression_call",
+          "line": 14
+        },
+        {
+          "expression": "load",
+          "kind": "initialization_expression_call",
+          "line": 15
+        },
+        {
+          "kind": "function_declaration",
+          "line": 28,
+          "name": "shape"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 32,
+          "name": "typed_int"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 37,
+          "name": "poll"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 50,
+          "name": "capture_deadline"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 61,
+          "name": "require_active_budget"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 80,
+          "name": "validate_window"
+        }
+      ],
+      "sha256": "2b311bb6ad6570fb73d55a565a5c9916b1c9b0bb4c3129d36c1966a99a50a653"
+    },
+    "fixture_checks.py": {
+      "items": [
+        {
+          "expression": "importlib.util.spec_from_file_location",
+          "kind": "initialization_expression_call",
+          "line": 5
+        },
+        {
+          "expression": "Path(__file__).with_name",
+          "kind": "initialization_expression_call",
+          "line": 5
+        },
+        {
+          "expression": "Path",
+          "kind": "initialization_expression_call",
+          "line": 5
+        },
+        {
+          "expression": "importlib.util.module_from_spec",
+          "kind": "initialization_expression_call",
+          "line": 6
+        },
+        {
+          "expression": "_spec.loader.exec_module",
+          "kind": "initialization_expression_call",
+          "line": 7
+        },
+        {
+          "kind": "function_declaration",
+          "line": 11,
+          "name": "fixture_bracket"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 20,
+          "name": "death_bound"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 81,
+          "name": "clean_finish"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 92,
+          "name": "bind_negative_lifecycle"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 151,
+          "name": "bind_alarm_lifecycle"
+        }
+      ],
+      "sha256": "3edaef38212906a7e793d943c8efccd9ba3691bf06c4ecb616a227b49729f2e8"
+    },
+    "fixture_protocol.py": {
+      "items": [
+        {
+          "expression": "importlib.util.spec_from_file_location",
+          "kind": "initialization_expression_call",
+          "line": 17
+        },
+        {
+          "expression": "Path(__file__).with_name",
+          "kind": "initialization_expression_call",
+          "line": 17
+        },
+        {
+          "expression": "Path",
+          "kind": "initialization_expression_call",
+          "line": 17
+        },
+        {
+          "expression": "importlib.util.module_from_spec",
+          "kind": "initialization_expression_call",
+          "line": 18
+        },
+        {
+          "expression": "_spec.loader.exec_module",
+          "kind": "initialization_expression_call",
+          "line": 19
+        },
+        {
+          "kind": "function_declaration",
+          "line": 25,
+          "name": "sticky_refusal"
+        },
+        {
+          "kind": "class_declaration",
+          "line": 37,
+          "name": "FixtureStream"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 38,
+          "name": "__init__"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 55,
+          "name": "command_written"
+        },
+        {
+          "expression": "sticky_refusal",
+          "kind": "decorator_application",
+          "line": 54
+        },
+        {
+          "kind": "function_declaration",
+          "line": 95,
+          "name": "_native_bracket"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 109,
+          "name": "_row"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 199,
+          "name": "feed"
+        },
+        {
+          "expression": "sticky_refusal",
+          "kind": "decorator_application",
+          "line": 198
+        },
+        {
+          "kind": "function_declaration",
+          "line": 233,
+          "name": "finish"
+        },
+        {
+          "expression": "sticky_refusal",
+          "kind": "decorator_application",
+          "line": 232
+        }
+      ],
+      "sha256": "7f40699eea091c6a5c56aa07523e073248e92ea16df4872803b96680177a8e72"
+    },
+    "forced_sampler.py": {
+      "items": [
+        {
+          "expression": "Path(__file__).resolve",
+          "kind": "initialization_expression_call",
+          "line": 7
+        },
+        {
+          "expression": "Path",
+          "kind": "initialization_expression_call",
+          "line": 7
+        },
+        {
+          "expression": "set",
+          "kind": "initialization_expression_call",
+          "line": 13
+        },
+        {
+          "expression": "'kind clock label sampler_pid target_pid argv sample_start_ns control_deadline_ns refusal_ns cleanup_deadline_ns sampler_reap_observation_ns returncode forced_cleanup forced_actions pipes startup strict_refusal_text'.split",
+          "kind": "initialization_expression_call",
+          "line": 13
+        },
+        {
+          "kind": "function_declaration",
+          "line": 16,
+          "name": "load"
+        },
+        {
+          "expression": "load",
+          "kind": "initialization_expression_call",
+          "line": 21
+        },
+        {
+          "expression": "load",
+          "kind": "initialization_expression_call",
+          "line": 22
+        },
+        {
+          "expression": "load",
+          "kind": "initialization_expression_call",
+          "line": 23
+        },
+        {
+          "kind": "function_declaration",
+          "line": 27,
+          "name": "verified_bytes"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 38,
+          "name": "verify_binding"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 57,
+          "name": "startup_from_row"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 68,
+          "name": "_record"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 108,
+          "name": "record_from_row"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 121,
+          "name": "bind_finalized"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 154,
+          "name": "bind_lifecycle"
+        }
+      ],
+      "sha256": "55a809efc0919a96dffe911264534ed4e4118357d435ec0c210f2adb7d229200"
+    },
+    "guard_commands.py": {
+      "items": [
+        {
+          "kind": "class_declaration",
+          "line": 7,
+          "name": "PinnedCommands"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 8,
+          "name": "check_output"
+        }
+      ],
+      "sha256": "6294953aee322351df65f599f8291dcb8b46f9eefd6e420ed790c3ae9dcffa98"
+    },
+    "held_writer.py": {
+      "items": [
+        {
+          "expression": "Path(__file__).resolve",
+          "kind": "initialization_expression_call",
+          "line": 9
+        },
+        {
+          "expression": "Path",
+          "kind": "initialization_expression_call",
+          "line": 9
+        },
+        {
+          "expression": "set",
+          "kind": "initialization_expression_call",
+          "line": 20
+        },
+        {
+          "expression": "'kind clock parent_pid writer_pid parent_generation writer_generation g_ack_ns exit_notice_ns drain_deadline_ns refusal_ns cleanup_deadline_ns cleanup_action reap_observation_ns returncode pre_cleanup pipes refusal_messages classification absence_attempts'.split",
+          "kind": "initialization_expression_call",
+          "line": 20
+        },
+        {
+          "kind": "function_declaration",
+          "line": 23,
+          "name": "load"
+        },
+        {
+          "expression": "load",
+          "kind": "initialization_expression_call",
+          "line": 28
+        },
+        {
+          "expression": "load",
+          "kind": "initialization_expression_call",
+          "line": 31
+        },
+        {
+          "kind": "function_declaration",
+          "line": 35,
+          "name": "verified_bytes"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 46,
+          "name": "verify_binding"
+        },
+        {
+          "kind": "class_declaration",
+          "line": 72,
+          "name": "HeldStream"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 73,
+          "name": "__init__"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 78,
+          "name": "written"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 86,
+          "name": "feed"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 90,
+          "name": "_feed"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 121,
+          "name": "finish"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 130,
+          "name": "record_from_row"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 191,
+          "name": "re_hash"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 194,
+          "name": "bind_lifecycle"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 239,
+          "name": "bind_finalized"
+        }
+      ],
+      "sha256": "388c6bcefc24b7527099da17f2fc7538be90a68a8dc0d6edb36ab300d22d7e3b"
+    },
+    "helper_build_argv.py": {
+      "items": [
+        {
+          "kind": "class_declaration",
+          "line": 2,
+          "name": "ArgumentRefusal"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 4,
+          "name": "_need"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 7,
+          "name": "_path"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 12,
+          "name": "flags"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 17,
+          "name": "dependency_argv"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 21,
+          "name": "compile_argv"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 29,
+          "name": "verify_compile"
+        }
+      ],
+      "sha256": "b5021fa7bbb9de8b11b9f0e1cc3431a28eb1ddc03b011e1502d017650e57cdf3"
+    },
+    "helper_capture_policy.py": {
+      "items": [
+        {
+          "expression": "tuple",
+          "kind": "initialization_expression_call",
+          "line": 9
+        }
+      ],
+      "sha256": "b7d7f6094f8a56c00b61b2d772fe5e45c050a47ab1b70fdc99859bed3669a6a0"
+    },
+    "helper_command_deadline.py": {
+      "items": [
+        {
+          "kind": "class_declaration",
+          "line": 2,
+          "name": "CommandDeadlineRefusal"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 4,
+          "name": "verify"
+        }
+      ],
+      "sha256": "64c547c88ac7141146ce76f44b098555a1145743ca5a6d6e0e022c7945bea54a"
+    },
+    "helper_dependencies.py": {
+      "items": [
+        {
+          "kind": "class_declaration",
+          "line": 8,
+          "name": "DependencyRefusal"
+        },
+        {
+          "kind": "class_declaration",
+          "line": 9,
+          "name": "_Invalid"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 11,
+          "name": "_need"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 14,
+          "name": "_caps"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 17,
+          "name": "_word"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 20,
+          "name": "_tokenize"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 32,
+          "name": "_raw_path"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 37,
+          "name": "_canonical_path"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 44,
+          "name": "tokenize"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 52,
+          "name": "raw_path"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 59,
+          "name": "canonical_path"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 66,
+          "name": "beneath"
+        }
+      ],
+      "sha256": "de9de8ba0e7741fd192879b3184db38c113d21f28d27ff253f09765b7a343cd9"
+    },
+    "identity.py": {
+      "items": [
+        {
+          "expression": "importlib.util.spec_from_file_location",
+          "kind": "initialization_expression_call",
+          "line": 8
+        },
+        {
+          "expression": "Path(__file__).with_name",
+          "kind": "initialization_expression_call",
+          "line": 8
+        },
+        {
+          "expression": "Path",
+          "kind": "initialization_expression_call",
+          "line": 8
+        },
+        {
+          "expression": "importlib.util.module_from_spec",
+          "kind": "initialization_expression_call",
+          "line": 9
+        },
+        {
+          "expression": "_spec.loader.exec_module",
+          "kind": "initialization_expression_call",
+          "line": 10
+        },
+        {
+          "kind": "function_declaration",
+          "line": 22,
+          "name": "object_keys"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 27,
+          "name": "parse_query"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 41,
+          "name": "clock_bracket"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 51,
+          "name": "bsd_read"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 66,
+          "name": "process_read"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 99,
+          "name": "query_header"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 132,
+          "name": "_query_parent"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 144,
+          "name": "validate_query"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 172,
+          "name": "validate_pair"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 197,
+          "name": "decode_unlive"
+        }
+      ],
+      "sha256": "a139d02c420256991abf439288e49e409fd065e04ffe186cae1a9f2ab361ab00"
+    },
+    "macho_image.py": {
+      "items": [
+        {
+          "expression": "importlib.util.spec_from_file_location",
+          "kind": "initialization_expression_call",
+          "line": 14
+        },
+        {
+          "expression": "Path(__file__).with_name",
+          "kind": "initialization_expression_call",
+          "line": 14
+        },
+        {
+          "expression": "Path",
+          "kind": "initialization_expression_call",
+          "line": 14
+        },
+        {
+          "expression": "importlib.util.module_from_spec",
+          "kind": "initialization_expression_call",
+          "line": 15
+        },
+        {
+          "expression": "_spec.loader.exec_module",
+          "kind": "initialization_expression_call",
+          "line": 16
+        },
+        {
+          "kind": "function_declaration",
+          "line": 20,
+          "name": "image_metadata"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 79,
+          "name": "runtime_ranges"
+        }
+      ],
+      "sha256": "418d12b839289efe9a23250a13322ccd006d5c493527df00b196ef77732b8e5f"
+    },
+    "main_git_context.py": {
+      "items": [
+        {
+          "kind": "class_declaration",
+          "line": 25,
+          "name": "GitContextRefusal"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 28,
+          "name": "require"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 32,
+          "name": "_environment"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 35,
+          "name": "_mark"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 41,
+          "name": "_canonical"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 48,
+          "name": "_directory"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 55,
+          "name": "_disjoint"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 59,
+          "name": "_records"
+        },
+        {
+          "kind": "class_declaration",
+          "line": 80,
+          "name": "_Capture"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 82,
+          "name": "__init__"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 101,
+          "name": "check"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 109,
+          "name": "close"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 116,
+          "name": "clear"
+        },
+        {
+          "kind": "class_declaration",
+          "line": 154,
+          "name": "GitContext"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 157,
+          "name": "__init__"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 162,
+          "name": "_guard"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 169,
+          "name": "_operation"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 180,
+          "name": "_digest"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 183,
+          "name": "_json_digest"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 186,
+          "name": "_facts"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 199,
+          "name": "_origin"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 222,
+          "name": "_query"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 264,
+          "name": "_fresh_origins"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 269,
+          "name": "_clear"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 276,
+          "name": "_initialize"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 284,
+          "name": "_project"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 301,
+          "name": "evidence"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 303,
+          "name": "verify"
+        }
+      ],
+      "sha256": "0c1be165a24206173fd9eda3abe69ad2b219e5bd04c03bcb83e3336cccdba5de"
+    },
+    "native_admission.py": {
+      "items": [
+        {
+          "expression": "Path(__file__).resolve",
+          "kind": "initialization_expression_call",
+          "line": 16
+        },
+        {
+          "expression": "Path",
+          "kind": "initialization_expression_call",
+          "line": 16
+        },
+        {
+          "expression": "importlib.util.spec_from_file_location",
+          "kind": "initialization_expression_call",
+          "line": 17
+        },
+        {
+          "expression": "importlib.util.module_from_spec",
+          "kind": "initialization_expression_call",
+          "line": 18
+        },
+        {
+          "expression": "spec.loader.exec_module",
+          "kind": "initialization_expression_call",
+          "line": 18
+        },
+        {
+          "expression": "importlib.util.spec_from_file_location",
+          "kind": "initialization_expression_call",
+          "line": 19
+        },
+        {
+          "expression": "importlib.util.module_from_spec",
+          "kind": "initialization_expression_call",
+          "line": 20
+        },
+        {
+          "expression": "guard_spec.loader.exec_module",
+          "kind": "initialization_expression_call",
+          "line": 20
+        },
+        {
+          "kind": "class_declaration",
+          "line": 25,
+          "name": "AdmissionRefusal"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 28,
+          "name": "require"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 32,
+          "name": "job_identity"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 51,
+          "name": "admitted_environment"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 58,
+          "name": "host_identity"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 66,
+          "name": "environment_digest"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 70,
+          "name": "git"
+        },
+        {
+          "kind": "class_declaration",
+          "line": 75,
+          "name": "SourceAdmission"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 76,
+          "name": "__init__"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 97,
+          "name": "unchanged"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 107,
+          "name": "read_provider"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 113,
+          "name": "evidence"
+        }
+      ],
+      "sha256": "41960459cc2ecee75a190983e57219197ca36d0bfedbe160db57196bb94e4327"
+    },
+    "native_controller.py": {
+      "items": [
+        {
+          "expression": "Path(__file__).resolve",
+          "kind": "initialization_expression_call",
+          "line": 21
+        },
+        {
+          "expression": "Path",
+          "kind": "initialization_expression_call",
+          "line": 21
+        },
+        {
+          "kind": "function_declaration",
+          "line": 24,
+          "name": "load"
+        },
+        {
+          "expression": "load",
+          "kind": "initialization_expression_call",
+          "line": 29
+        },
+        {
+          "expression": "load",
+          "kind": "initialization_expression_call",
+          "line": 30
+        },
+        {
+          "expression": "load",
+          "kind": "initialization_expression_call",
+          "line": 31
+        },
+        {
+          "expression": "load",
+          "kind": "initialization_expression_call",
+          "line": 32
+        },
+        {
+          "expression": "load",
+          "kind": "initialization_expression_call",
+          "line": 33
+        },
+        {
+          "expression": "load",
+          "kind": "initialization_expression_call",
+          "line": 34
+        },
+        {
+          "expression": "load",
+          "kind": "initialization_expression_call",
+          "line": 35
+        },
+        {
+          "expression": "load",
+          "kind": "initialization_expression_call",
+          "line": 36
+        },
+        {
+          "expression": "load",
+          "kind": "initialization_expression_call",
+          "line": 37
+        },
+        {
+          "kind": "function_declaration",
+          "line": 54,
+          "name": "sha"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 57,
+          "name": "verified_bytes"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 68,
+          "name": "observer_paths"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 95,
+          "name": "local_path"
+        },
+        {
+          "kind": "class_declaration",
+          "line": 111,
+          "name": "RestoredFiles"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 117,
+          "name": "__init__"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 131,
+          "name": "evidence"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 135,
+          "name": "install"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 141,
+          "name": "_install"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 169,
+          "name": "verify"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 179,
+          "name": "provider_entries"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 188,
+          "name": "dependency_resolution"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 215,
+          "name": "dep_paths"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 220,
+          "name": "helper_resolution_value"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 244,
+          "name": "publish_helper_resolution"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 261,
+          "name": "snapshot"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 273,
+          "name": "snapshots"
+        },
+        {
+          "kind": "class_declaration",
+          "line": 281,
+          "name": "Toolchain"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 282,
+          "name": "__init__"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 339,
+          "name": "verify"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 357,
+          "name": "command_environment"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 363,
+          "name": "command_environment_digest"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 369,
+          "name": "command_environment_sha"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 373,
+          "name": "stream_snapshot"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 390,
+          "name": "publication_failure_metadata"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 403,
+          "name": "construction_failure_metadata"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 421,
+          "name": "bounded_command_failure_text"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 425,
+          "name": "command_failure_custody"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 448,
+          "name": "safe_command_failure_custody"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 458,
+          "name": "completed_capture_reference"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 477,
+          "name": "completed_command_entries"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 503,
+          "name": "helper_commands_public"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 515,
+          "name": "owned_command"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 573,
+          "name": "_build_helpers_for"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 670,
+          "name": "build_helpers"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 675,
+          "name": "build_held_writer"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 680,
+          "name": "retain_inputs"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 722,
+          "name": "prepare"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 794,
+          "name": "prepared_unchanged"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 861,
+          "name": "expected_refusal"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 869,
+          "name": "live_fixture_control"
+        },
+        {
+          "kind": "class_declaration",
+          "line": 973,
+          "name": "ControlUnresolved"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 977,
+          "name": "__init__"
+        },
+        {
+          "kind": "class_declaration",
+          "line": 982,
+          "name": "LiveSamplerUnresolved"
+        },
+        {
+          "kind": "class_declaration",
+          "line": 985,
+          "name": "AlarmSamplerUnresolved"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 988,
+          "name": "_control_error_text"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 995,
+          "name": "_retain_control_error"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 1007,
+          "name": "_sampler_control_error"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 1032,
+          "name": "_raise_control_error"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 1047,
+          "name": "_control_output"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 1054,
+          "name": "_created_control_output"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 1059,
+          "name": "_nonfatal_fixture_policy"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 1066,
+          "name": "_sampler_report_argv"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 1073,
+          "name": "_identity_packet_facts"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 1081,
+          "name": "_identity_retained_queries"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 1105,
+          "name": "default_alarm_policy"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 1113,
+          "name": "identity_fixture_control"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 1222,
+          "name": "alarm_fixture_control"
+        },
+        {
+          "kind": "class_declaration",
+          "line": 1324,
+          "name": "ForcedSamplerUnresolved"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 1328,
+          "name": "forced_fixture_control"
+        },
+        {
+          "kind": "class_declaration",
+          "line": 1444,
+          "name": "HeldWriterUnresolved"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 1448,
+          "name": "held_writer_control"
+        }
+      ],
+      "sha256": "48d8f86b8a768fb7334ac1bbc2ec6700e675dcb9d8dc35a1828e21a0fc67ac82"
+    },
+    "observer_file.py": {
+      "items": [
+        {
+          "kind": "function_declaration",
+          "line": 9,
+          "name": "close_descriptor"
+        },
+        {
+          "kind": "class_declaration",
+          "line": 17,
+          "name": "FileRefusal"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 20,
+          "name": "require"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 24,
+          "name": "identity"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 29,
+          "name": "open_regular"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 44,
+          "name": "read_descriptor"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 53,
+          "name": "snapshot"
+        },
+        {
+          "kind": "class_declaration",
+          "line": 60,
+          "name": "ReportFile"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 61,
+          "name": "__init__"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 65,
+          "name": "require_absent"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 68,
+          "name": "open_after_sampler"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 72,
+          "name": "read"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 78,
+          "name": "verify_after_finalization"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 88,
+          "name": "evidence"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 94,
+          "name": "close"
+        },
+        {
+          "kind": "class_declaration",
+          "line": 102,
+          "name": "NegativeReportFile"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 104,
+          "name": "__init__"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 108,
+          "name": "after_negative_sampler"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 116,
+          "name": "read_negative_after_fixture"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 121,
+          "name": "verify_negative_after_finalization"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 127,
+          "name": "negative_evidence"
+        },
+        {
+          "kind": "class_declaration",
+          "line": 132,
+          "name": "ForcedReportFile"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 134,
+          "name": "_open_forced"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 144,
+          "name": "open_after_sampler"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 148,
+          "name": "verify_after_finalization"
+        }
+      ],
+      "sha256": "9052688264ab1c52d4a2d73d52cbde0f38e8d3ecbf74ede257037aa3aa4ea00e"
+    },
+    "observer_run.py": {
+      "items": [
+        {
+          "expression": "frozenset",
+          "kind": "initialization_expression_call",
+          "line": 19
+        },
+        {
+          "kind": "class_declaration",
+          "line": 26,
+          "name": "RunRefusal"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 29,
+          "name": "require"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 33,
+          "name": "_environment"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 36,
+          "name": "_nonfinite"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 39,
+          "name": "_sha"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 42,
+          "name": "_raw_shape"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 71,
+          "name": "_equivalent_json"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 106,
+          "name": "_source_uid_value"
+        },
+        {
+          "kind": "class_declaration",
+          "line": 111,
+          "name": "FixedRun"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 112,
+          "name": "__init__"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 121,
+          "name": "_guard"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 130,
+          "name": "_require_uid"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 134,
+          "name": "_source_identity"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 139,
+          "name": "_stage"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 145,
+          "name": "_normalize"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 151,
+          "name": "_preflight"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 187,
+          "name": "_directory"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 194,
+          "name": "_inodes"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 198,
+          "name": "_layout"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 214,
+          "name": "_layout_unchanged"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 218,
+          "name": "_git_projection"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 241,
+          "name": "_git_check"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 244,
+          "name": "_observer_check"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 265,
+          "name": "execution_residuals"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 288,
+          "name": "_prepared_check"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 301,
+          "name": "_json_mode"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 306,
+          "name": "_publish"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 315,
+          "name": "_retain_bundle"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 325,
+          "name": "_retention_check"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 330,
+          "name": "_preparation_inputs"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 344,
+          "name": "_preparation_readback"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 349,
+          "name": "_resource_policy"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 363,
+          "name": "_refresh"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 371,
+          "name": "_false_claims"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 375,
+          "name": "_control_result"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 398,
+          "name": "_before_native"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 404,
+          "name": "_control"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 410,
+          "name": "_readback"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 418,
+          "name": "execute"
+        }
+      ],
+      "sha256": "3b6ef305a3d023203a3700a65749e7dde1b44cf9fb4e4c7d013d1628519a86ca"
+    },
+    "phase_window.py": {
+      "items": [
+        {
+          "expression": "re.compile",
+          "kind": "initialization_expression_call",
+          "line": 18
+        },
+        {
+          "kind": "class_declaration",
+          "line": 27,
+          "name": "Refusal"
+        },
+        {
+          "kind": "class_declaration",
+          "line": 31,
+          "name": "DuplicateKey"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 35,
+          "name": "require"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 40,
+          "name": "integer"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 45,
+          "name": "stamp"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 52,
+          "name": "unique_object"
+        },
+        {
+          "kind": "class_declaration",
+          "line": 61,
+          "name": "PhaseStream"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 64,
+          "name": "__init__"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 72,
+          "name": "feed"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 117,
+          "name": "finish"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 124,
+          "name": "phase_chain"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 210,
+          "name": "decode_wait_status"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 222,
+          "name": "live_admission"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 234,
+          "name": "_observation_budgets"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 256,
+          "name": "_late_dispatch"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 262,
+          "name": "validate_product_prefix"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 275,
+          "name": "validate_window"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 312,
+          "name": "receipt_claims"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 322,
+          "name": "validate_claims"
+        }
+      ],
+      "sha256": "b6f05f895c6699608533fdd1f1c570fb371100268415ce06f77dd18af31a5f9f"
+    },
+    "process_pump.py": {
+      "items": [
+        {
+          "kind": "function_declaration",
+          "line": 36,
+          "name": "sibling"
+        },
+        {
+          "expression": "sibling",
+          "kind": "initialization_expression_call",
+          "line": 42
+        },
+        {
+          "expression": "sibling",
+          "kind": "initialization_expression_call",
+          "line": 43
+        },
+        {
+          "kind": "function_declaration",
+          "line": 47,
+          "name": "now_ns"
+        },
+        {
+          "kind": "class_declaration",
+          "line": 51,
+          "name": "SpawnSetupError"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 52,
+          "name": "__init__"
+        },
+        {
+          "kind": "class_declaration",
+          "line": 57,
+          "name": "CaptureIncompleteError"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 58,
+          "name": "__init__"
+        },
+        {
+          "kind": "class_declaration",
+          "line": 63,
+          "name": "ExitCaptureRefusal"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 64,
+          "name": "__init__"
+        },
+        {
+          "kind": "class_declaration",
+          "line": 69,
+          "name": "Pump"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 70,
+          "name": "__init__"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 84,
+          "name": "_error"
+        },
+        {
+          "expression": "staticmethod",
+          "kind": "decorator_application",
+          "line": 83
+        },
+        {
+          "kind": "function_declaration",
+          "line": 88,
+          "name": "spawn"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 152,
+          "name": "_callback"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 168,
+          "name": "_close_channel"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 192,
+          "name": "_drain"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 233,
+          "name": "_observe_exit"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 257,
+          "name": "_refuse_exit"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 268,
+          "name": "_retain_exit_exception"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 283,
+          "name": "_exit_budget"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 302,
+          "name": "arm_exit_coverage"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 321,
+          "name": "_long_exit_iteration"
+        },
+        {
+          "expression": "staticmethod",
+          "kind": "decorator_application",
+          "line": 320
+        },
+        {
+          "kind": "function_declaration",
+          "line": 331,
+          "name": "exit_evidence"
+        },
+        {
+          "expression": "staticmethod",
+          "kind": "decorator_application",
+          "line": 330
+        },
+        {
+          "kind": "function_declaration",
+          "line": 345,
+          "name": "build_exit_window"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 384,
+          "name": "tick"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 397,
+          "name": "_tick"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 451,
+          "name": "done"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 456,
+          "name": "capture_complete"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 472,
+          "name": "wait_until"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 480,
+          "name": "kill_owned"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 515,
+          "name": "abandon_capture"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 525,
+          "name": "close"
+        }
+      ],
+      "sha256": "0816e3f60fefbcef4785a9457912f0fd38f91f74d40fbe636077bd73e0316752"
+    },
+    "product_controller.py": {
+      "items": [
+        {
+          "expression": "Path(__file__).resolve",
+          "kind": "initialization_expression_call",
+          "line": 15
+        },
+        {
+          "expression": "Path",
+          "kind": "initialization_expression_call",
+          "line": 15
+        },
+        {
+          "kind": "function_declaration",
+          "line": 18,
+          "name": "load"
+        },
+        {
+          "expression": "load",
+          "kind": "initialization_expression_call",
+          "line": 24
+        },
+        {
+          "expression": "load",
+          "kind": "initialization_expression_call",
+          "line": 29
+        },
+        {
+          "expression": "load",
+          "kind": "initialization_expression_call",
+          "line": 30
+        },
+        {
+          "expression": "load",
+          "kind": "initialization_expression_call",
+          "line": 31
+        },
+        {
+          "expression": "load",
+          "kind": "initialization_expression_call",
+          "line": 32
+        },
+        {
+          "kind": "lazy_lambda_body_not_executed",
+          "line": 36
+        },
+        {
+          "expression": "Path",
+          "kind": "initialization_expression_call",
+          "line": 37
+        },
+        {
+          "kind": "class_declaration",
+          "line": 43,
+          "name": "ProductCaptureRefusal"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 44,
+          "name": "__init__"
+        },
+        {
+          "kind": "class_declaration",
+          "line": 49,
+          "name": "Phases"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 50,
+          "name": "__init__"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 55,
+          "name": "feed"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 82,
+          "name": "finish"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 84,
+          "name": "require_open"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 89,
+          "name": "image_before"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 98,
+          "name": "image_after"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 109,
+          "name": "healthy_product"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 115,
+          "name": "wait_for_report"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 124,
+          "name": "collect"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 135,
+          "name": "finish_owned"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 238,
+          "name": "tool_snapshot"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 245,
+          "name": "start_sample"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 259,
+          "name": "collect_sample"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 278,
+          "name": "capture_product"
+        }
+      ],
+      "sha256": "854d882e9908f4699e423070f373c10cefa88c87b50a5221598365bd43cb4375"
+    },
+    "provider_binding.py": {
+      "items": [
+        {
+          "expression": "Path",
+          "kind": "initialization_expression_call",
+          "line": 21
+        },
+        {
+          "kind": "class_declaration",
+          "line": 27,
+          "name": "ProviderRefusal"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 31,
+          "name": "require"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 35,
+          "name": "producer_policy"
+        },
+        {
+          "kind": "class_declaration",
+          "line": 42,
+          "name": "_ArchiveBytes"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 43,
+          "name": "read_bytes"
+        },
+        {
+          "kind": "class_declaration",
+          "line": 47,
+          "name": "ProviderBinding"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 48,
+          "name": "__init__"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 81,
+          "name": "_admitted_policy"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 90,
+          "name": "read"
+        }
+      ],
+      "sha256": "313b2458c726c33d3211953f90dc53f8007c60bb07ed7664ebe39642944b13b3"
+    },
+    "publication.py": {
+      "items": [
+        {
+          "kind": "function_declaration",
+          "line": 13,
+          "name": "_diagnostic"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 19,
+          "name": "_attach_secondary"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 31,
+          "name": "publish"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 73,
+          "name": "readback"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 122,
+          "name": "_readback_strict"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 172,
+          "name": "retained_readback"
+        }
+      ],
+      "sha256": "fb3927ed90f398ed53febdd57f7bfe9c9b7bcb945863155b4c41278a2c3c2eb4"
+    },
+    "sample_report.py": {
+      "items": [
+        {
+          "expression": "Path(__file__).resolve",
+          "kind": "initialization_expression_call",
+          "line": 9
+        },
+        {
+          "expression": "Path",
+          "kind": "initialization_expression_call",
+          "line": 9
+        },
+        {
+          "kind": "function_declaration",
+          "line": 12,
+          "name": "_load"
+        },
+        {
+          "expression": "_load",
+          "kind": "initialization_expression_call",
+          "line": 19
+        },
+        {
+          "expression": "_load",
+          "kind": "initialization_expression_call",
+          "line": 20
+        },
+        {
+          "expression": "re.compile",
+          "kind": "initialization_expression_call",
+          "line": 25
+        },
+        {
+          "expression": "re.compile",
+          "kind": "initialization_expression_call",
+          "line": 26
+        },
+        {
+          "expression": "re.compile",
+          "kind": "initialization_expression_call",
+          "line": 27
+        },
+        {
+          "expression": "re.compile",
+          "kind": "initialization_expression_call",
+          "line": 28
+        },
+        {
+          "kind": "function_declaration",
+          "line": 33,
+          "name": "_number"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 42,
+          "name": "verified_bytes"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 53,
+          "name": "_contract"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 64,
+          "name": "_inputs"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 101,
+          "name": "_path_kind"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 111,
+          "name": "_one"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 117,
+          "name": "_header"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 139,
+          "name": "_images"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 170,
+          "name": "_pc_lists"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 191,
+          "name": "_tree"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 245,
+          "name": "_read"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 290,
+          "name": "read_product_report"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 297,
+          "name": "read_fixture_report"
+        }
+      ],
+      "sha256": "d60b1107ea522f7b2c9d24bd2dc3312d7be86c360022017a5289087dd526f069"
+    },
+    "sample_status.py": {
+      "items": [
+        {
+          "expression": "Path(__file__).resolve",
+          "kind": "initialization_expression_call",
+          "line": 8
+        },
+        {
+          "expression": "Path",
+          "kind": "initialization_expression_call",
+          "line": 8
+        },
+        {
+          "kind": "class_declaration",
+          "line": 18,
+          "name": "StatusRefusal"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 21,
+          "name": "require"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 25,
+          "name": "sha"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 28,
+          "name": "integer"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 33,
+          "name": "exact"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 36,
+          "name": "unique"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 43,
+          "name": "verified_bytes"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 54,
+          "name": "verify_binding"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 75,
+          "name": "argv_for"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 87,
+          "name": "expected_stderr"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 103,
+          "name": "validate"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 146,
+          "name": "_record_from_row"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 172,
+          "name": "record_from_row"
+        }
+      ],
+      "sha256": "d77384c50f079941374127289e695bbfbd02edbfc8cc0d68715c0e9012022ec8"
+    },
+    "sampler_custody.py": {
+      "items": [
+        {
+          "kind": "function_declaration",
+          "line": 6,
+          "name": "bind_streams"
+        }
+      ],
+      "sha256": "d3e0ae63f30881dfa0658001eb0d167c3bb5fc13f66bb45c1d14aa5e85969bf4"
+    },
+    "verify-exit-origin-binding.py": {
+      "items": [
+        {
+          "expression": "Path(__file__).resolve",
+          "kind": "initialization_expression_call",
+          "line": 8
+        },
+        {
+          "expression": "Path",
+          "kind": "initialization_expression_call",
+          "line": 8
+        },
+        {
+          "kind": "function_declaration",
+          "line": 11,
+          "name": "require"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 15,
+          "name": "sha"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 18,
+          "name": "verified_bytes"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 29,
+          "name": "file"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 36,
+          "name": "unique"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 44,
+          "name": "document"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 47,
+          "name": "same"
+        },
+        {
+          "kind": "function_declaration",
+          "line": 56,
+          "name": "verify"
+        },
+        {
+          "kind": "main_guard_not_executed",
+          "line": 126
+        }
+      ],
+      "sha256": "ee1f112dd39fe97b0f7abb07f6c0628527b3fb71a91091be949c4d0838a80113"
+    }
+  },
+  "kind": "static_source_initialization_inventory_only",
+  "producer_executed": false
+}

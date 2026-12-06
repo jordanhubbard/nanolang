@@ -1,0 +1,58 @@
+"""I exercise synthetic reported projections, never translate real Linux receipts."""
+import copy,dataclasses,json
+from unittest.mock import patch
+
+def run(h,m):
+    checks=[]
+    def need(label,value):h.need(label,value);checks.append(label)
+    def encode(v):return (json.dumps(v,indent=2,ensure_ascii=True)+'\n').encode()
+    def fixture(route='forced',uid=1001):
+        raw=encode(dict(kind='my synthetic reader manifest',acceptance=False));absolute=m.OUTPUT+'/controls/'+route+'/manifest.json'
+        storage=dict(path=absolute,published=True,error=None,temporary_path=absolute.rsplit('/',1)[0]+'/.owned-capture-reader',temporary_removed=True,nlink=1,bytes=len(raw),sha256=h.sha(raw),device=5,inode=123)
+        receipt=dict(schema=1,path=absolute,bytes=len(raw),sha256=h.sha(raw),device=5,inode=123,mode=0o100600,uid=uid,gid=1002,nlink=1,effective_uid=uid,source_host_identity_checked=True,caller_bytes_checked=True,zip_readback_checked=False)
+        return [route,raw,encode(storage),encode(receipt),(('controls/'+route+'/manifest.json',len(raw),h.sha(raw)),),uid]
+    def refuse(label,args,reason):
+        e=h.raised(label+' private',lambda:m._verify(*args),expected=m._Invalid);need(label+' exact private reason',e.reason==reason)
+        e=h.raised(label+' public',lambda:m.verify(*args),expected=m.PublicationRefusal);need(label+' fixed redacted public refusal',e.args==('I refuse my reported publication evidence.',) and e.__cause__ is None and e.__context__ is None and e.__suppress_context__ is True)
+    def json_case(label,raw,reason):
+        e=h.raised(label,lambda:m._json(raw,('x',),'probe'),expected=m._Invalid);need(label+' exact parser reason',e.reason==reason)
+    need('exact production reader bounds',(m.MAX_MANIFEST,m.MAX_PROJECTION)==(32*1024**2,4096))
+    for route in ('forced','held-writer'):
+        base=fixture(route);result=m.verify(*base);flags=[f for f in dataclasses.fields(m.Result) if f.type is bool]
+        need('reported reader positive '+route,type(result) is m.Result and len(flags)==12 and all(getattr(result,f.name) is (f.name=='reported_publication_relations_match') for f in flags))
+        for control in (None,True,0,[],{},'live','FORCED',''):
+            args=list(base);args[0]=control;refuse('control exact type/domain '+route+repr(control),args,'control')
+        for which,reason in ((1,'manifest_bytes'),(2,'projection_bytes'),(3,'projection_bytes')):
+            for value in (None,True,'text',bytearray(b'{}'),memoryview(b'{}'),b''):
+                args=list(base);args[which]=value;refuse('nonbytes/empty '+route+str(which)+type(value).__name__,args,reason)
+        for which in (2,3):
+            args=list(base);args[which]=b' '*4097;refuse('actual projection upper byte cap '+route+str(which),args,'projection_bytes')
+        args=list(base);args[1]=b'x'*(m.MAX_MANIFEST+1);refuse('actual manifest upper byte cap '+route,args,'manifest_bytes');args[1]=args[1][:-1];refuse('exact manifest byte cap reaches next guard '+route,args,'index_manifest');del args
+        for uid in (None,True,-1,2**32,'1001'):
+            args=list(base);args[-1]=uid;refuse('expected UID type/bounds '+route+repr(uid),args,'expected_uid')
+        for uid in (0,2**32-1):need('exact UID endpoints '+route+str(uid),m.verify(*fixture(route,uid)).expected_effective_uid==uid)
+        for which,prefix in ((2,'storage'),(3,'receipt')):
+            for raw,reason,label in [(b'\xff','json_syntax','UTF8'),(b'[]',prefix+'_keys','array'),(b'{}',prefix+'_keys','missing keys'),(b'{"x":NaN}','json_nonnumber','NaN'),(b'{"x":1.0}','json_nonnumber','float')]:
+                args=list(base);args[which]=raw;refuse('projection grammar '+route+prefix+label,args,reason)
+            data=json.loads(base[which]);first=next(iter(data));args=list(base);args[which]=b'{'+json.dumps(first).encode()+b':null,'+base[which][1:];refuse('duplicate valid key '+route+prefix,args,'json_duplicate')
+            args=list(base);args[which]=base[which][:-1];refuse('missing final LF '+route+prefix,args,prefix+'_canonical')
+            args=list(base);args[which]=base[which].replace(b'\n',b'\r\n');refuse('CRLF '+route+prefix,args,prefix+'_canonical')
+        try:raise LookupError('my private ambient path')
+        except LookupError:
+            args=list(base);args[2]=b'bad';refuse('ambient exception redaction '+route,args,'json_syntax')
+        for primary in (KeyboardInterrupt('my reader interrupt'),SystemExit(9)):
+            with patch.object(m,'_json',side_effect=primary):h.raised('reader interrupt identity '+route+type(primary).__name__,lambda:m.verify(*base),identity=primary)
+    neutral=encode({'x':''});fill=4096-len(neutral);at_cap=encode({'x':'a'*fill});need('neutral parser exact4096byte boundary',len(at_cap)==4096 and m._json(at_cap,('x',),'probe')=={'x':'a'*fill})
+    json_case('neutral parser4097byte refusal',at_cap+b' ','projection_bytes')
+    need('neutral parser depth2 positive',m._json(encode({'x':[0]}),('x',),'probe')=={'x':[0]})
+    json_case('neutral parser depth3 refusal',encode({'x':[[0]]}),'json_depth')
+    need('neutral parser128token positive',m._json(encode({'x':[0]*124}),('x',),'probe')=={'x':[0]*124})
+    json_case('neutral parser129token refusal',encode({'x':[0]*125}),'json_tokens')
+    for value in (-2**127,2**127-1):need('neutral parser signed integer endpoint '+str(value),m._json(encode({'x':value}),('x',),'probe')=={'x':value})
+    for raw,label,reason in [(b'{"x":'+b'9'*41+b'}','41integer chars','json_integer'),(b'{"x":'+str(2**127).encode()+b'}','integer upper overflow','json_integer'),(b'{"x":'+str(-2**127-1).encode()+b'}','integer lower overflow','json_integer'),(b'{"x":Infinity}','Infinity','json_nonnumber'),(b'{"x":1e3}','exponent','json_nonnumber'),(b'{"x":+1}','plus integer','json_syntax'),(b'{"x":01}','leading zero','json_syntax'),(b'{"x":"\\x"}','bad escape','json_syntax'),(b'{"x":"unfinished}','unfinished string','json_shape'),(b'}','unmatched close','json_shape'),(b'{"x":0]','mismatched delimiter','json_syntax')]:json_case('neutral parser '+label,raw,reason)
+    magic=[]
+    class Hostile(str):
+        def __eq__(self,other):magic.append('eq');raise AssertionError('I refuse overloaded equality.')
+        def __hash__(self):magic.append('hash');raise AssertionError('I refuse overloaded hashing.')
+    args=fixture();args[0]=Hostile('forced');refuse('hostile control subclass',args,'control');need('control subclass invokes no magic',magic==[])
+    return checks

@@ -1,0 +1,30 @@
+"""I inventory initialization expressions by AST; I execute no producer body."""
+from pathlib import Path
+import ast,hashlib,json
+J=Path(__file__).resolve().parent;H=J.parent/'publication-control-1346-v4';m=json.loads((H/'candidate-manifest.json').read_bytes());report={}
+for filename in m['python_files']:
+    raw=(H/'successor'/filename).read_bytes();items=[]
+    class Initial(ast.NodeVisitor):
+        def visit_FunctionDef(self,n):
+            items.append(dict(line=n.lineno,kind='function_declaration',name=n.name))
+            for d in n.decorator_list:items.append(dict(line=d.lineno,kind='decorator_application',expression=ast.unparse(d)));self.visit(d)
+            for d in list(n.args.defaults)+[x for x in n.args.kw_defaults if x is not None]:self.visit(d)
+            for a in n.args.posonlyargs+n.args.args+n.args.kwonlyargs:
+                if a.annotation is not None:self.visit(a.annotation)
+            if n.returns is not None:self.visit(n.returns)
+        visit_AsyncFunctionDef=visit_FunctionDef
+        def visit_ClassDef(self,n):
+            items.append(dict(line=n.lineno,kind='class_declaration',name=n.name))
+            for d in n.decorator_list:items.append(dict(line=d.lineno,kind='decorator_application',expression=ast.unparse(d)));self.visit(d)
+            for d in n.bases:self.visit(d)
+            for d in n.keywords:self.visit(d.value)
+            for d in n.body:self.visit(d)
+        def visit_Lambda(self,n):
+            items.append(dict(line=n.lineno,kind='lazy_lambda_body_not_executed'))
+            for d in list(n.args.defaults)+[x for x in n.args.kw_defaults if x is not None]:self.visit(d)
+        def visit_If(self,n):
+            if ast.unparse(n.test)=="__name__ == '__main__'":items.append(dict(line=n.lineno,kind='main_guard_not_executed'));return
+            self.generic_visit(n)
+        def visit_Call(self,n):items.append(dict(line=n.lineno,kind='initialization_expression_call',expression=ast.unparse(n.func)));self.generic_visit(n)
+    Initial().visit(ast.parse(raw));report[filename]=dict(sha256=hashlib.sha256(raw).hexdigest(),items=items)
+with (J/'initialization-statements.json').open('x') as out:json.dump(dict(kind='static_source_initialization_inventory_only',producer_executed=False,files=report),out,sort_keys=True,indent=2);out.write('\n')

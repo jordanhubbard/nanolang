@@ -1,0 +1,160 @@
+"""I exercise real pinned loader/publication IO, never controller bodies or owners."""
+from pathlib import Path
+from contextlib import contextmanager
+from collections import Counter
+from unittest.mock import patch
+import copy,errno,hashlib,importlib.util,json,os,stat,time,types
+
+class RuntimeCases:
+    def __init__(self,h):
+        self.h=h;self.boot=h.bootstrap;self.root=h.source_root;self.manifest=h.manifest_path;self.count=0;self.instances=0;self.reports=h.runtime_reports;self.first_graph=None;self.mode_root=h.mode_root
+        self.real_open=os.open;self.real_close=os.close;self.real_fstat=os.fstat
+        self.mode_root.mkdir(mode=0o700);self.ledger=self.mode_root/'context-ledger.jsonl'
+    def graph(self,bundle,core):
+        h=self.h;expected=h.census['instances'];records=bundle._modules
+        h.need('actual ordered44 initialization records',[(r['file'],r['alias']) for r in records]==[(r['file'],r['alias']) for r in expected] and len(records)==44)
+        h.need('actual29files and per-file counts',Counter(r['file'] for r in records)==Counter(r['file'] for r in expected) and len({r['file'] for r in records})==29)
+        result=[]
+        for record,row in zip(records,expected):
+            module=record['module'];reader=record['reader'];filename=record['file'];loader=module.__loader__
+            h.need('actual production loader '+filename,type(module) is types.ModuleType and type(loader) is self.boot.VerifiedLoader and loader.bundle is bundle and loader.name==filename and loader.alias==record['alias'])
+            h.need('actual bound data reader '+filename,type(reader) is self.boot.VerifiedData and reader._bundle is bundle and reader._record is record and module.__dict__.get('_bundle_data') is reader and record['executed'] is True)
+            h.need('actual source filename '+filename,Path(module.__file__)==self.root/filename and Path(module.__file__).resolve(strict=True)==self.root/filename and hashlib.sha256(bundle._raw[filename]).hexdigest()==row['sha256'])
+            if 'BASE' in module.__dict__:h.need('actual source BASE '+filename,module.BASE==self.root)
+            result.append(dict(file=filename,alias=record['alias'],sha256=row['sha256'],executed=True,actual_production_loader=True,actual_data_binding=True))
+        publication=[r for r in records if r['file']=='publication.py'];h.need('one actual publication instance',len(publication)==1)
+        h.need('actual controller-owner-publication identity',core.publication is core.owner.publication is publication[0]['module'] and core.io is core.owner.io is core.product.io and core.io._OWNER_TYPE is core.owner.OwnedPump and core.owner.OwnedPump._publish.__globals__['publication'] is core.publication)
+        h.need('no actual owner construction/registration',core.owner._STAGE_OWNERS==[] and core.owner.OwnedPump.__new__ is object.__new__)
+        if self.first_graph is None:self.first_graph=result
+        else:h.need('exact initialization graph stable across contexts',result==self.first_graph)
+        self.instances+=len(records);return result
+    @contextmanager
+    def context(self,label,*,create=True):
+        h=self.h;self.count+=1;h.need('fixed maximum32contexts',self.count<=32);directory=self.mode_root/label
+        if create:directory.mkdir(mode=0o700)
+        target=directory/'manifest.json';audit=dict(opens=0,target_read_opens=0,last_target_fd=None,events=[]);record=dict(label=label,ordinal=self.count,path=str(target),caller_raised=False);bundle=self.boot.VerifiedBundle(self.root,self.manifest,h.manifest_sha);started=time.monotonic();core=None
+        def observed_open(path,flags,*a,**kw):
+            fd=self.real_open(path,flags,*a,**kw);audit['opens']+=1
+            if str(path)==str(target) and flags&os.O_ACCMODE==os.O_RDONLY:audit['target_read_opens']+=1;audit['last_target_fd']=fd
+            audit['events'].append(dict(kind='open',fd=fd,target=str(path)==str(target)));return fd
+        try:
+            with patch.object(os,'open',new=observed_open):
+                with bundle:
+                    core=bundle.load('publication_runtime_core');self.graph(bundle,core)
+                    try:yield core,target,audit,record
+                    except BaseException as error:record.update(caller_raised=True,error_type=type(error).__name__);raise
+        finally:
+            elapsed=time.monotonic()-started;record['context_seconds']=elapsed;record['open_count']=audit['opens'];record['publication_read_open_count']=audit['target_read_opens']
+            h.need('context restores source loader and root descriptor',self.boot._ACTIVE is None and importlib.util.spec_from_file_location is self.boot.ORIGINAL_SPEC and bundle._root_fd is None and bundle._closed is True)
+            if core is not None:h.need('context owner registry remains empty',core.owner._STAGE_OWNERS==[])
+            h.need('returning context within4seconds',elapsed<=4.0)
+            self.reports.append(record)
+            with self.ledger.open('a',encoding='utf-8') as out:out.write(json.dumps(record,sort_keys=True)+'\n')
+    def publish(self,core,target,route):
+        h=self.h;owner=object.__new__(core.owner.OwnedPump);value=dict(kind='publication_runtime_fd_fixture',control_label=route,control_semantics_qualified=False);owner._manifest=value;owner._publish(target);storage=owner.final_manifest_storage
+        h.need('actual owner publication property copy',storage==owner._manifest_storage and storage is not owner._manifest_storage and owner.final_manifest==value)
+        return value,storage
+    def baseline(self,route):
+        h=self.h
+        with self.context(route+'_baseline') as (core,path,audit,record):
+            value,storage=self.publish(core,path,route);public=core.publication.readback(value,path,storage,limit=4096);retained,receipt=core.publication.retained_readback(value,path,storage,limit=4096);raw=h.encode(value);status=path.stat()
+            h.need('real caller bytes and kernel metadata',path.read_bytes()==raw and receipt==dict(schema=1,path=str(path),bytes=len(raw),sha256=h.sha(raw),device=status.st_dev,inode=status.st_ino,mode=status.st_mode,uid=status.st_uid,gid=status.st_gid,nlink=status.st_nlink,effective_uid=os.geteuid(),source_host_identity_checked=True,caller_bytes_checked=True,zip_readback_checked=False))
+            h.need('actual mode UID links and temporary removal',status.st_mode==0o100600 and status.st_uid==os.geteuid() and status.st_nlink==1 and not Path(storage['temporary_path']).exists() and not list(path.parent.glob('.owned-capture-*')))
+            h.need('real original five-key result',tuple(public)==('bytes','sha256','source_host_identity_checked','caller_bytes_checked','zip_readback_checked') and public['bytes']==len(raw) and public['sha256']==h.sha(raw))
+            h.need('retained property isolation and descriptor reads',retained==storage and retained is not storage and audit['target_read_opens']==2)
+            record.update(storage=storage,receipt=receipt,payload_sha256=h.sha(raw),real_fd_checked=True,actual_owner_lifecycle_checked=False)
+    def lower(self,route,key,bad,suffix):
+        h=self.h
+        def action():
+            with self.context(route+'_lower_'+suffix) as (core,path,audit,record):
+                value,storage=self.publish(core,path,route);record.update(clean_storage=copy.deepcopy(storage),payload_sha256=h.sha(h.encode(value)));storage[key]=bad;record['mutated_storage']=copy.deepcopy(storage);before=audit['target_read_opens']
+                try:core.publication.retained_readback(value,path,storage,limit=4096)
+                except RuntimeError as error:
+                    h.need('retained lower bound exact mutation before FD open',audit['target_read_opens']==before and error.args==('I refuse my retained publication evidence.',))
+                    frames=[];tb=error.__traceback__
+                    while tb is not None:
+                        if tb.tb_frame.f_code.co_name=='retained_readback' and tb.tb_frame.f_globals is core.publication.__dict__:frames.append(tb.tb_frame.f_locals.get('key'))
+                        tb=tb.tb_next
+                    h.need('retained field trace corroborates paired mutation',frames==[key]);record.update(mutated_field=key,mutated_value=bad,zero_publication_read_opens=True);raise
+                raise AssertionError('I expected my retained lower-bound refusal.')
+        h.raised('real retained lower-bound refusal '+route+suffix,action,expected=RuntimeError)
+    def changed_file(self,route,kind):
+        h=self.h
+        def action():
+            with self.context(route+'_file_'+kind) as (core,path,audit,record):
+                value,storage=self.publish(core,path,route);record.update(storage=copy.deepcopy(storage),caller_payload_sha256=h.sha(h.encode(value)))
+                if kind=='mode':path.chmod(0o644)
+                else:
+                    raw=path.read_bytes();path.write_bytes(raw[:-1]+b'!')
+                status=path.stat();record.update(mutated_file_mode=status.st_mode,mutated_file_sha256=h.sha(path.read_bytes()))
+                before=audit['target_read_opens']
+                try:core.publication.retained_readback(value,path,storage,limit=4096)
+                except RuntimeError as error:
+                    h.need('changed file private cause',error.args==('I refuse '+('changed published file identity' if kind=='mode' else 'published bytes differing from actual caller outcome')+'.',))
+                    h.need('changed real file opens exactly once',audit['target_read_opens']==before+1);record.update(real_file_mutation=kind);raise
+                raise AssertionError('I expected changed-file refusal.')
+        h.raised('real changed file refusal '+route+kind,action,expected=RuntimeError)
+    def close_case(self,route,number,method,primary_kind,secondary_kind,ambient):
+        h=self.h;primary=None if primary_kind is None else primary_kind('my body failure');secondary=secondary_kind('my close failure')
+        def action():
+            with self.context(route+'_close_'+str(number)) as (core,path,audit,record):
+                value,storage=self.publish(core,path,route);record.update(storage=copy.deepcopy(storage),caller_payload_sha256=h.sha(h.encode(value)));real_read=os.read;closed=[];close_open_count=[];caught=None
+                def close_then_fail(fd):
+                    h.need('close injection only publication descriptor',fd==audit['last_target_fd']);self.real_close(fd);closed.append(fd);close_open_count.append(audit['opens']);raise secondary
+                def body_read(fd,count):
+                    h.need('body injection only publication descriptor',fd==audit['last_target_fd'])
+                    if primary is not None:raise primary
+                    return real_read(fd,count)
+                def call():return getattr(core.publication,method)(value,path,storage,limit=4096)
+                with patch.object(os,'close',new=close_then_fail),patch.object(os,'read',new=body_read):
+                    try:
+                        if ambient:
+                            try:raise LookupError('my unrelated handled exception')
+                            except LookupError:call()
+                        else:call()
+                    except BaseException as error:caught=error
+                # I do not open or format anything between delegated close and this fstat.
+                try:self.real_fstat(audit['last_target_fd'])
+                except OSError as error:bad_fd=error.errno==errno.EBADF
+                else:bad_fd=False
+                h.need('immediate closed descriptor proof without intervening open',bad_fd and len(closed)==1 and audit['opens']==close_open_count[0])
+                h.need('real close/body priority exact identity',caught is (secondary if primary is None else primary))
+                if primary is not None:h.need('real secondary diagnostic retained',primary.publication_readback_close_error==repr(secondary))
+                record.update(real_close_before_injection=True,immediate_EBADF=True,primary_type=None if primary is None else primary_kind.__name__,secondary_type=secondary_kind.__name__,ambient_exception=ambient,method=method)
+                raise caught
+        h.raised('real close priority '+route+str(number),action,identity=secondary if primary is None else primary)
+    def cleanup_case(self,route):
+        h=self.h;failure=OSError('my post-link temporary cleanup failure');saved={};real_unlink=Path.unlink
+        def action():
+            with self.context(route+'_cleanup') as (core,path,audit,record):
+                owner=object.__new__(core.owner.OwnedPump);value=dict(kind='publication_runtime_failed_fixture',control_label=route,control_semantics_qualified=False);owner._manifest=value
+                def unlink_or_fail(candidate,*a,**kw):
+                    if str(candidate)==owner._manifest_storage.get('temporary_path'):raise failure
+                    return real_unlink(candidate,*a,**kw)
+                try:
+                    with patch.object(Path,'unlink',new=unlink_or_fail):owner._publish(path)
+                except BaseException as error:
+                    h.need('actual post-link caller failure',error is failure);storage=owner.final_manifest_storage;h.need('failed post-link links retained',storage['published'] is True and storage['temporary_removed'] is False and path.stat().st_nlink==2)
+                    saved.update(value=value,storage=storage,path=path);record.update(failed_storage=storage,caller_failure_retained=True);raise
+                raise AssertionError('I expected a post-link publication failure.')
+        h.raised('post-link cleanup failure '+route,action,identity=failure)
+        temporary=Path(saved['storage']['temporary_path']);h.need('cleanup exact owned temporary',temporary.parent==saved['path'].parent and temporary.name.startswith('.owned-capture-'));temporary.unlink()
+        def refuse_failed():
+            with self.context(route+'_failed_packet',create=False) as (core,unused,audit,record):
+                before=audit['opens']
+                try:core.publication.readback(saved['value'],saved['path'],saved['storage'],limit=4096)
+                except RuntimeError:
+                    h.need('failed record never authoritative after cleanup',audit['opens']==before and saved['storage']['temporary_removed'] is False);record.update(failed_record_unchanged=True,zero_readback_opens=True,failed_source_path=str(saved['path']));raise
+                raise AssertionError('I expected my unchanged failed packet to refuse.')
+        h.raised('failed packet refusal in fresh context '+route,refuse_failed,expected=RuntimeError)
+    def run(self):
+        for route in ('forced','held-writer'):
+            self.baseline(route)
+            for key,bad,suffix in [('bytes',0,'bytes_zero'),('bytes',-1,'bytes_negative'),('bytes',True,'bytes_bool'),('inode',0,'inode_zero'),('device',-1,'device_negative'),('nlink',0,'nlink_zero')]:self.lower(route,key,bad,suffix)
+            self.changed_file(route,'mode');self.changed_file(route,'bytes')
+            for n,case in enumerate([('readback',None,OSError,True),('retained_readback',None,KeyboardInterrupt,True),('readback',ValueError,SystemExit,False),('retained_readback',KeyboardInterrupt,OSError,True),('retained_readback',SystemExit,KeyboardInterrupt,False)]):self.close_case(route,n,*case)
+            self.cleanup_case(route)
+        self.h.need('exact independent runtime context schedule',[r['label'] for r in self.reports]==self.h.schedule['normal_context_labels'])
+        self.h.need('exact32contexts and1408real instances',self.count==32 and self.instances==1408)
+        paths=list(self.mode_root.rglob('*'));total=sum(p.stat().st_size for p in paths if p.is_file());self.h.need('bounded owned real filesystem evidence',len(paths)<=80 and total<=1024**2 and not any(p.name.startswith('.owned-capture-') for p in paths))
+        return dict(contexts=self.count,executed_module_instances=self.instances,graph=self.first_graph,retained_entries=len(paths),retained_bytes=total,real_publication_fd_operations=True,actual_owner_lifecycle_checked=False)

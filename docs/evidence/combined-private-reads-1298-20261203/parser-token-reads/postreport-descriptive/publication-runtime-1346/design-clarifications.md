@@ -1,0 +1,15 @@
+# My design-review constraints before harness authoring
+
+I adopt every low finding from actual pubruntime1346-design. I preserve the approved plan and review bytes.
+
+I compare the actual ordered (file,alias) initialization records to the pre-order DFS prediction and independently compare per-file executed counts. Production records have no parent field; I claim no observed parent edge. Source/module inertness is an AST/source inspection finding until the cohort executes, and the finite runtime guards are a backstop, not a sandbox.
+
+Every retained-boundary mutation changes exactly one field from a clean actual publisher record, with a separate passing paired baseline. I measure actual publication-target os.open calls with an observer that always delegates to the real os.open, outside caught exceptions. I do not patch _readback_strict or use a monkeypatched sentinel as evidence it was not reached. The frame's key value and source line are corroboration only.
+
+An os.open observer covers each real context and its immediate close proof. An injected close first invokes real os.close, then raises. When the injection window ends, the next operation is real os.fstat on that descriptor; I require EBADF and unchanged open count since the delegated close, before any receipt/traceback formatting or later bootstrap verification. The expected error then leaves the context. I retain actual open/close observations without assuming descriptor numbers remain permanently unused.
+
+I fix32fresh contexts in each normal lane (1408executed instances total,44per context), and1expected-refusal context in each optimized lane (zero producer instances). Pure reader controls create zero contexts. Per route the32schedule is: baseline1, six retained lower-bound mutations, bad mode1, changed caller bytes1, five close-priority cases, post-link cleanup failure1, unchanged-failed-packet refusal in a new context1. Two routes give32. A new named fixture accompanies each producer publication; failed-packet refusal reuses only the deliberately failed data as a negative check and never retries publication or claims a successful outcome.
+
+Each returning context must finish within a measured4second context budget. This is a post-return assertion, not a signal-based interrupt. At most128seconds of normal returning-context time leaves52seconds inside the unchanged180second hard child limit for reader coverage, startup and receipts. The supervisor's group timeout remains the hard bound for a stuck context. I do no pilot or same-cohort retry. Any count/time excess fails closed and is retained.
+
+I preserve a maximum80retained filesystem entries (including case directories) and1MiB of real fixture payload per normal lane, payload<=4096bytes, and no real fixture allocation in optimized lanes. Cohort stdout/source metadata are separately bounded trusted evidence, not disguised native output. Actual Linux paths are retained and never translated into the pure reader's native Mac contract. The whole observer/entry/owner lifecycle/native/main/host/fullreader/platform/security/release gates remain open.

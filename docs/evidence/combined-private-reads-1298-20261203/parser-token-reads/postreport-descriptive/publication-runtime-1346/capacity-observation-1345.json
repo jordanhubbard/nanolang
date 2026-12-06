@@ -1,0 +1,24 @@
+{
+  "available_bytes": 82700365824,
+  "available_inodes": 1048372,
+  "cause_established": false,
+  "current_floor_satisfied": true,
+  "global_repair_established": false,
+  "historical_failed_free_inodes": [
+    504,
+    486
+  ],
+  "historical_issue_total_inodes": 16777216,
+  "historical_record": "https://github.com/jordanhubbard/nanolang/issues/1345",
+  "maintenance_action_performed": false,
+  "mount_record": "/dev/loop26 ext4 /home/jkh/.local/share/fleet-migration/puck-volume",
+  "mounted": true,
+  "native_or_release_qualification": false,
+  "new_original_volume_files_created": false,
+  "next_collection_requires_fresh_preflight": true,
+  "observed_at": "2026-12-06T07:32:51.734364+00:00",
+  "read_only_observation": true,
+  "required_free_inode_floor_exclusive": 1000,
+  "total_inodes": 17825792,
+  "volume": "/home/jkh/.local/share/fleet-migration/puck-volume"
+}

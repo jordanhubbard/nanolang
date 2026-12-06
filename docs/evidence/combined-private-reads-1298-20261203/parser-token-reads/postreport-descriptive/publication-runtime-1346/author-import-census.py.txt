@@ -1,0 +1,29 @@
+"""I enumerate source-level initialization imports; I execute no producer code."""
+from pathlib import Path
+import ast,hashlib,json
+J=Path(__file__).resolve().parent;H=J.parent/'publication-control-1346-v4';root=H/'successor';policy=json.loads((H/'policy.json').read_bytes());manifest=json.loads((H/'candidate-manifest.json').read_bytes());rows={};sources={};calls={}
+for name in manifest['python_files']:
+    raw=(root/name).read_bytes();sources[name]=hashlib.sha256(raw).hexdigest();sites={(r['line'],r['column']):r for r in policy['sites'] if r['file']==name and r['targets']};found=[]
+    class Initial(ast.NodeVisitor):
+        def visit_FunctionDef(self,n):return
+        def visit_AsyncFunctionDef(self,n):return
+        def visit_ClassDef(self,n):return
+        def visit_Lambda(self,n):return
+        def visit_Call(self,n):
+            row=sites.get((n.lineno,n.col_offset))
+            if row is not None:
+                assert len(row['targets'])==1 and row['targets'][0] in manifest['python_files']
+                assert n.args and isinstance(n.args[0],ast.Constant) and type(n.args[0].value) is str
+                found.append(dict(line=n.lineno,column=n.col_offset,alias=n.args[0].value,target=row['targets'][0]))
+            self.generic_visit(n)
+    Initial().visit(ast.parse(raw));calls[name]=sorted(found,key=lambda r:(r['line'],r['column']))
+instances=[]
+def descend(name,alias,parent,active):
+    assert name not in active and len(instances)<256 and alias!='__main__'
+    number=len(instances);instances.append(dict(ordinal=number,parent=parent,file=name,alias=alias,sha256=sources[name]))
+    for call in calls[name]:descend(call['target'],call['alias'],number,active+(name,))
+descend('native_controller.py','publication_runtime_core',None,())
+report=dict(kind='source_initialization_import_prediction_only',instances=instances,instance_count=len(instances),file_count=len({r['file'] for r in instances}),module_level_project_loader_calls=calls,source_sha256=sources,producer_code_executed=False,actual_runtime_graph_verified=False)
+with (J/'import-census.json').open('x') as out:json.dump(report,out,sort_keys=True,indent=2);out.write('\n')
+(J/'import-census-authoring.json').write_text(json.dumps(dict(authoring_source_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),census_sha256=hashlib.sha256((J/'import-census.json').read_bytes()).hexdigest(),source_AST_only=True),indent=2)+'\n')
+print(json.dumps(dict(predicted_instances=report['instance_count'],predicted_files=report['file_count'],producer_code_executed=False)))
