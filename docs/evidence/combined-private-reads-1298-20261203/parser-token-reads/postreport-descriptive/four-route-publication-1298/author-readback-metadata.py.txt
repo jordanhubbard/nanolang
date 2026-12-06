@@ -1,0 +1,42 @@
+from pathlib import Path
+import ast,hashlib,json,subprocess
+R=Path.cwd();D=R/'docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298'
+def need(ok,message):
+ if not ok:raise AssertionError(message)
+def sha(raw):return hashlib.sha256(raw).hexdigest()
+def tree(name):return ast.parse((D/name).read_bytes(),filename=name)
+def fn(root,name):return next(n for n in ast.walk(root) if isinstance(n,ast.FunctionDef) and n.name==name)
+def literal_set(root,name):
+ node=next(n.value for n in root.body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id==name for t in n.targets));need(isinstance(node,ast.Call) and isinstance(node.func,ast.Name) and node.func.id=='frozenset','I require a literal field set.');return set(ast.literal_eval(node.args[0]))
+def dict_keys(node):
+ need(isinstance(node,ast.Call) and isinstance(node.func,ast.Name) and node.func.id=='dict','I require an explicit dict constructor.');return {k.arg for k in node.keywords}
+def assigned(root,name):return next(n.value for n in ast.walk(root) if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id==name for t in n.targets))
+def updates(root,name):return [n for n in ast.walk(root) if isinstance(n,ast.Call) and isinstance(n.func,ast.Attribute) and isinstance(n.func.value,ast.Name) and n.func.value.id==name and n.func.attr=='update']
+producer=tree('publication_models.py');reader=tree('readback_publication.py');collector=tree('collect.py');storage=tree('readback_storage.py')
+base=dict_keys(assigned(fn(producer,'begin_case'),'row'));strict_updates=next(n for n in updates(fn(producer,'strict_oracle'),'row') if any(k.arg=='strict_oracle' for k in n.keywords));strict_fields={k.arg for k in strict_updates.keywords}-base
+need(base==literal_set(reader,'BASE_CASE_KEYS') and strict_fields==literal_set(reader,'STRICT_KEYS'),'I independently match exact base/strict publication row schemas to their actual writer.')
+retained=fn(producer,'record_retained');event_base=dict_keys(assigned(retained,'event'));return_fields={k.arg for n in updates(retained,'event') if any(k.arg=='storage_snapshot' for k in n.keywords) for k in n.keywords};pair_fields={k.arg for n in updates(fn(producer,'check_pair'),'event') for k in n.keywords};error_fields={k.arg for n in updates(retained,'event') if any(k.arg=='error_type' for k in n.keywords) for k in n.keywords}
+need(event_base|return_fields|pair_fields==literal_set(reader,'NORMAL_EVENT_KEYS') and event_base|error_fields==literal_set(reader,'STRICT_EVENT_KEYS'),'I match exact normal/refusal event schemas without executing either side.')
+need(dict_keys(assigned(fn(producer,'strict_oracle'),'custody'))==literal_set(reader,'CUSTODY_KEYS'),'I retain every raw custody field with a closed readback schema.')
+projection=next(n.value.elt for n in fn(producer,'stable_projection').body if isinstance(n,ast.Return));reader_projection=next(n.args[0] for n in ast.walk(fn(reader,'audit')) if isinstance(n,ast.Call) and isinstance(n.func,ast.Attribute) and isinstance(n.func.value,ast.Name) and n.func.value.id=='stable' and n.func.attr=='append')
+need(dict_keys(projection)==dict_keys(reader_projection),'I independently match every stable projection field; unknown fields cannot be silently discarded.')
+admission=fn(collector,'admission');keys=dict_keys(assigned(admission,'row'))|{k.arg for n in updates(admission,'row') if any(k.arg=='volume_device' for k in n.keywords) for k in n.keywords}|{'allocation_finished_ns'}
+need(keys==literal_set(storage,'ADMISSION_KEYS'),'I match the exact terminal admission schema to the actual collector writer.')
+for name in ('publication_models.py','owner_boundary_models.py'):
+ prior=subprocess.check_output(['git','show','HEAD:'+str((D/name).relative_to(R))]);backup='publication_models.before-custody-observations.py.txt' if name=='publication_models.py' else 'owner_boundary_models.before-unused-queue-observation.py.txt';need((D/backup).read_bytes()==prior,'I preserve each exact prior unrun observation helper.')
+for name in ('readback_publication.py','readback_storage.py'):
+ root=tree(name)
+ for call in (n for n in ast.walk(root) if isinstance(n,ast.Call)):
+  need(not (isinstance(call.func,ast.Name) and call.func.id in ('exec','eval','compile','open','__import__')),'I author no target execution or file-open primitive in my independent metadata helper.')
+  need(not (isinstance(call.func,ast.Attribute) and call.func.attr in ('open','read_bytes','read_text','load_module','exec_module','Popen','system')),'I author no implicit target/file/process loader in my independent metadata helper.')
+selected=json.loads((D/'selection-inventory.json').read_bytes())
+for row in selected:
+ raw=(R/row['path']).read_bytes();need(len(raw)==row['bytes']<=row['limit'] and sha(raw)==row['sha256'],'I preserve each selected package snapshot.')
+need(len(selected)==125 and sum(r['bytes'] for r in selected)==11451583,'I preserve125snapshots and their full byte sum.');need(sha((D.parent/'selected_epoch.py').read_bytes())=='49ab72d89e403da33fd551a24214486e6d8b31d572a6dd6ac368a36dd1c4db4e','I leave the external entry unactivated.');need(sha((R/'src/module_builder.c').read_bytes())=='bb1485f6d941ee5357b8cb76c249e4bd6cbfca4545d6934048915c703c3325cc','I preserve protected C.');need(not (D/'collection-reservation.json').exists(),'I reserve no new collection.')
+files=('readback_publication.py','readback_storage.py','publication_models.py','owner_boundary_models.py','publication_models.before-custody-observations.py.txt','owner_boundary_models.before-unused-queue-observation.py.txt');hashes={}
+for name in files:
+ raw=(D/name).read_bytes();ast.parse(raw,filename=name);hashes[name]=dict(bytes=len(raw),sha256=sha(raw))
+case=json.loads((D/'source-case-table.json').read_bytes());need((case['case_count'],case['original_case_count'],case['real_boundary_total'],case['used_queue_views'])==(113,101,117,168),'I keep the complete original case/owner contract.')
+record=dict(metadata_only=True,new_helper_executed=False,readback_executed=False,collection_reserved=False,files=hashes,exact_base_case_fields=sorted(base),exact_strict_case_additions=sorted(strict_fields),exact_normal_event_fields=sorted(event_base|return_fields|pair_fields),exact_strict_event_fields=sorted(event_base|error_fields),exact_custody_fields=sorted(literal_set(reader,'CUSTODY_KEYS')),exact_stable_projection_fields=sorted(dict_keys(projection)),exact_admission_fields=sorted(keys),original_helpers_preserved=True,readback_has_no_file_open_or_target_loader_calls=True,selected_snapshots=125,selected_bytes=11451583,source_cases=113,original_cases=101,real_owner_calls=117,used_queue_views=168,admissions=103,external_entry_activated=False,protected_C_unchanged=True,whole_readback_integrated=False,whole_main_approved=False,release_accepted=False,remaining=['I author and integrate full readback orchestration for historical/source/API/startup/owner/lease/control arrays and cross-mode projections.','I finish the required helper sensitivities and their controls.','I pin both actual interpreter/dependency closures and final collection inputs.','I deliberately activate the pending external entry before actual COMPLETE input pinning.','I obtain actual COMPLETE before any new helper, control, readback or reservation.'])
+with (D/'readback-components-authoring-checks.json').open('x') as out:json.dump(record,out,indent=2,sort_keys=True);out.write('\n')
+print(json.dumps({k:record[k] for k in ('metadata_only','new_helper_executed','readback_executed','source_cases','real_owner_calls','admissions','whole_readback_integrated')}))

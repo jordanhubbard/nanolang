@@ -166,6 +166,7 @@ class Models:
   if case['route'] in ('wrong-parent','nonfatal'):
    q=state.queue;self.require(type(q) is case['module'].w.Queue and q is case['outer_queue'] and type(q.closed) is int and q.closed==0 and q.calls==[] and q.events==[] and case['watched_factory_calls']==0 and case['identity_factory_calls']==wanted and all(v.raw is not q for v in views),'I require the untouched, unused original outer identity Queue object.')
    self.require(case['identity_queue_order'] is not None and len(case['identity_queue_order'])==wanted and {id(q) for q in case['identity_queue_order']}=={id(v.raw) for v in views},'I require all original identity notice queues accounted for.')
+   case['unused_outer_queue']=dict(raw_counter=q.closed,calls=freeze(q.calls),events=freeze(q.events),watched_factory_calls=case['watched_factory_calls'],source_assertions=dict(exact_original_queue_type=type(q) is case['module'].w.Queue,shared_with_state=q is state.queue,distinct_from_used_queues=all(v.raw is not q for v in views)))
   else:self.require(wanted==case['watched_factory_calls']==1 and case['identity_factory_calls']==0 and views[0].raw is state.queue is case['outer_queue'],'I preserve my original live/alarm1/1/1oracle.')
   case['notice_with_queue']=len(rows);case['queues']=[v.snapshot() for v in views]
   self.publications.end_case(case,primary)
@@ -202,7 +203,7 @@ class Models:
     try:
      self.require(case['direct_entered'] and all(getattr(target,name) is previous for target,name,previous in direct),'I require the original checker direct assignments restored before acknowledgment.');self.audit(case,primary)
     except BaseException as error:boundary=error
-    record.update(boundary_seconds=(time.monotonic_ns()-body_end)/1e9,factory_calls=case['factory_calls'],watched_factory_calls=case['watched_factory_calls'],identity_factory_calls=case['identity_factory_calls'],notice_with_queue=case.get('notice_with_queue'),queues=case.get('queues'),direct_targets=['w.p']+(['i.cap'] if len(direct)==2 else []),source_lease_counts=case.get('source_lease_counts'),direct_bindings_entered=case['direct_entered'],direct_bindings_restored=all(getattr(t,n) is p for t,n,p in direct),expected_variant_primary=case.get('expected_variant_primary',False))
+    record.update(boundary_seconds=(time.monotonic_ns()-body_end)/1e9,factory_calls=case['factory_calls'],watched_factory_calls=case['watched_factory_calls'],identity_factory_calls=case['identity_factory_calls'],notice_with_queue=case.get('notice_with_queue'),queues=case.get('queues'),unused_outer_queue=case.get('unused_outer_queue'),direct_targets=['w.p']+(['i.cap'] if len(direct)==2 else []),source_lease_counts=case.get('source_lease_counts'),direct_bindings_entered=case['direct_entered'],direct_bindings_restored=all(getattr(t,n) is p for t,n,p in direct),expected_variant_primary=case.get('expected_variant_primary',False))
     record['complete']=boundary is None and self.latch.first is None and (primary is None or case.get('expected_variant_primary') is True)
     return finish(primary,boundary,self.latch,ordinal,value)
    finally:

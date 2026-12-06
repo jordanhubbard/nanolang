@@ -1,0 +1,148 @@
+{
+  "admissions": 103,
+  "collection_reserved": false,
+  "exact_admission_fields": [
+    "admitted",
+    "allocation_completed",
+    "allocation_finished_ns",
+    "existing_parent",
+    "kind",
+    "monotonic_ns",
+    "path",
+    "required_f_favail_strictly_greater_than",
+    "sampled_at",
+    "target_device",
+    "target_f_bavail",
+    "target_f_favail",
+    "target_f_frsize",
+    "volume",
+    "volume_device",
+    "volume_f_bavail",
+    "volume_f_favail",
+    "volume_f_frsize"
+  ],
+  "exact_base_case_fields": [
+    "complete",
+    "forbidden_reaches",
+    "forward_attempted",
+    "forwarded",
+    "kind",
+    "ordinal",
+    "prepared_calls",
+    "public",
+    "retained",
+    "route",
+    "strict_oracle"
+  ],
+  "exact_custody_fields": [
+    "children",
+    "model_finalized",
+    "model_root",
+    "model_root_absence_errno",
+    "model_root_exists",
+    "owner_closed",
+    "pending_signal",
+    "prepared_calls",
+    "used_queues"
+  ],
+  "exact_normal_event_fields": [
+    "complete",
+    "input",
+    "public_return_matches_retained",
+    "raw_manifest_bytes",
+    "receipt_bytes",
+    "receipt_snapshot",
+    "sentinel_inserted",
+    "sentinel_removed",
+    "size_matches_actual_bytes",
+    "stable_policy_values",
+    "storage_bytes",
+    "storage_snapshot"
+  ],
+  "exact_stable_projection_fields": [
+    "complete",
+    "forbidden_reaches",
+    "forward_attempted",
+    "forwarded",
+    "kind",
+    "ordinal",
+    "prepared_calls",
+    "public_calls",
+    "public_passes",
+    "public_return_matches_retained",
+    "retained_calls",
+    "retained_passes",
+    "route",
+    "size_checked_events",
+    "size_matches_actual_bytes",
+    "stable_policy",
+    "strict_oracle"
+  ],
+  "exact_strict_case_additions": [
+    "cached_storage_snapshot",
+    "cleanup_snapshot",
+    "custody",
+    "error_attributes",
+    "manifest_snapshot",
+    "model_post_yield_skipped",
+    "post_propagation_file_reads",
+    "source_already_closed"
+  ],
+  "exact_strict_event_fields": [
+    "complete",
+    "error_message",
+    "error_type",
+    "input",
+    "sentinel_inserted",
+    "sentinel_removed"
+  ],
+  "external_entry_activated": false,
+  "files": {
+    "owner_boundary_models.before-unused-queue-observation.py.txt": {
+      "bytes": 30069,
+      "sha256": "f8ec05c1faa65fa3459c7852a9abafd45a83975bde6701b2a1dd11019478641f"
+    },
+    "owner_boundary_models.py": {
+      "bytes": 30454,
+      "sha256": "73cdf84a940a30256823b28a13998df97de4828d9bb513878663273101ce57c6"
+    },
+    "publication_models.before-custody-observations.py.txt": {
+      "bytes": 37413,
+      "sha256": "859a611097305f3b5a72dadf3121d6a7855a1a7264f826431c114c977d0f5c88"
+    },
+    "publication_models.py": {
+      "bytes": 38563,
+      "sha256": "8f557126a96150dfcd05f9be575a636f83d8dc084718581c23f85eca500cf5ab"
+    },
+    "readback_publication.py": {
+      "bytes": 19893,
+      "sha256": "838ab6b45c3ffb933714ee4cd54460fd7fb6312b75ad559cfe2b4196892185af"
+    },
+    "readback_storage.py": {
+      "bytes": 7166,
+      "sha256": "3b3d2277705a9acded76b99720c35d0d7542c47596841e81d77d38287655eebe"
+    }
+  },
+  "metadata_only": true,
+  "new_helper_executed": false,
+  "original_cases": 101,
+  "original_helpers_preserved": true,
+  "protected_C_unchanged": true,
+  "readback_executed": false,
+  "readback_has_no_file_open_or_target_loader_calls": true,
+  "real_owner_calls": 117,
+  "release_accepted": false,
+  "remaining": [
+    "I author and integrate full readback orchestration for historical/source/API/startup/owner/lease/control arrays and cross-mode projections.",
+    "I finish the required helper sensitivities and their controls.",
+    "I pin both actual interpreter/dependency closures and final collection inputs.",
+    "I deliberately activate the pending external entry before actual COMPLETE input pinning.",
+    "I obtain actual COMPLETE before any new helper, control, readback or reservation."
+  ],
+  "selected_bytes": 11451583,
+  "selected_snapshots": 125,
+  "source_cases": 113,
+  "used_queue_views": 168,
+  "whole_main_approved": false,
+  "whole_readback_integrated": false
+}

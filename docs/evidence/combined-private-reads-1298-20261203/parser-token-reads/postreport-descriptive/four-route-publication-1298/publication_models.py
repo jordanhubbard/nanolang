@@ -1,5 +1,5 @@
 """I observe real publication calls in my finite source model, never native custody."""
-import base64,contextlib,functools,hashlib,json,types,zlib
+import base64,contextlib,errno,functools,hashlib,json,types,zlib
 from pathlib import Path,PurePosixPath
 VIRTUAL='/__nanolang_clock_source_models_1349__'
 MAX_MANIFEST=32*1024**2
@@ -221,9 +221,15 @@ class Publications:
         self.require(pump._owner_closed is True and pump._pending_signal is None and case['state'].finalized is True,'I require source-closed ownership before acknowledging the skipped model exit.')
         self.require(all(type(r['terminal_ns']) is int and r['process'] is not None and type(r['process'].returncode) is int for r in pump.children.values()),'I require every actual source child reaped.')
         prepared=active['prepared'];self.require(type(prepared) is list and len(prepared)==1,'I require exactly the original first prepared gate.')
+        cached_storage=pump.final_manifest_storage;self.require(self.freeze(cached_storage)==event['input']['storage'],'I require my actual cached storage unchanged by the transient strict fault.')
+        root=Path(case['state'].root);root_exists=True;root_absence_errno=None
+        try:root.stat()
+        except FileNotFoundError as absent:root_exists=False;root_absence_errno=absent.errno
+        self.require(not root_exists and type(root_absence_errno) is int and root_absence_errno==errno.ENOENT,'I require explicit ENOENT for my removed original model temporary root.')
         views=case['views'];self.require(len(views)==case['spec']['expected_distinct_notice_queues'] and all(type(v) is self.queue_view_type and v.closed is True and type(v.raw.closed) is int and v.raw.closed==v.close_calls==1 for v in views),'I require every strict-negative actual notice queue closed once.')
         self.require(not row['forbidden_reaches'],'I refuse post-refusal query/report/document work.')
-        row.update(strict_oracle=True,error_attributes=sorted(vars(primary)),cleanup_snapshot=self.freeze(primary.native_control_cleanup),manifest_snapshot=self.freeze(primary.native_control_manifest),prepared_calls=1,source_already_closed=True,model_post_yield_skipped=True,post_propagation_file_reads=0)
+        custody=dict(owner_closed=pump._owner_closed,pending_signal=pump._pending_signal,model_finalized=case['state'].finalized,model_root=str(root),model_root_exists=root_exists,model_root_absence_errno=root_absence_errno,prepared_calls=len(prepared),children=[dict(label=label,terminal_ns=child['terminal_ns'],process_present=child['process'] is not None,process_returncode=child['process'].returncode) for label,child in pump.children.items()],used_queues=[view.snapshot() for view in views])
+        row.update(strict_oracle=True,error_attributes=sorted(vars(primary)),cleanup_snapshot=self.freeze(primary.native_control_cleanup),manifest_snapshot=self.freeze(primary.native_control_manifest),cached_storage_snapshot=self.freeze(cached_storage),custody=custody,prepared_calls=1,source_already_closed=True,model_post_yield_skipped=True,post_propagation_file_reads=0)
     def end_case(self,case,primary):
         active=self.live[case['ordinal']];row=active['record'];spec=case['spec'];self.require(len(row['public'])==spec['expected_actual_public_calls'] and len(row['retained'])==spec['expected_real_retained_calls'],'I require exact per-case public/retained real call counts.')
         if spec['kind']=='post-public-retained-refusal':self.strict_oracle(case,primary)
