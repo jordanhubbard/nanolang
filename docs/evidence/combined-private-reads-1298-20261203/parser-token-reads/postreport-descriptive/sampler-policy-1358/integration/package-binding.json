@@ -1,0 +1,16 @@
+{
+  "all_paths_exist": true,
+  "caller_failure_execution_qualified": false,
+  "code_roles": 32,
+  "execution_review_kind": "sampler1358-integration-complete",
+  "external_current_selection_unchanged": true,
+  "input_paths": 123,
+  "metadata_only": true,
+  "package_qualified": false,
+  "producer_files": 97,
+  "project_code_executed": false,
+  "reader_files": 20,
+  "reader_instances": 26,
+  "selected_bytes": 11488520,
+  "selected_snapshots": 127
+}

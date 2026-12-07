@@ -387,7 +387,7 @@
     }
   ],
   "source_file_limit": 1048576,
-  "source_files": 41,
+  "source_files": 42,
   "source_lease_boundary": "I require all three-checker leases and original direct bindings restored before actual owner acknowledgment.",
   "source_lease_helpers": [
     "binding_models.py",
@@ -416,7 +416,7 @@
       "bytes": 22039,
       "limit": 1048576,
       "name": "check_native_alarm_control.py",
-      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/successor/check_native_alarm_control.py",
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/check_native_alarm_control.py",
       "role": "selected-data-explicit-trusted-test",
       "sha256": "9e86a318a93fb2446ccd6bf895fb4ef6ecb564272895d88e6dd97f41e2f25b9a"
     },
@@ -424,7 +424,7 @@
       "bytes": 22915,
       "limit": 1048576,
       "name": "check_native_identity_controls.py",
-      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/successor/check_native_identity_controls.py",
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/check_native_identity_controls.py",
       "role": "selected-data-explicit-trusted-test",
       "sha256": "0ead10052e636b2f0670ebe5ceb87dc4c4bff83c3738efa3222cb5339f378c8e"
     },
@@ -432,7 +432,7 @@
       "bytes": 12002,
       "limit": 1048576,
       "name": "check_native_live_control.py",
-      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/successor/check_native_live_control.py",
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/check_native_live_control.py",
       "role": "selected-data-explicit-trusted-test",
       "sha256": "99ef61dd54764d5df54a7f0d56f60590a28c096ee03353c0be1ddca22d0908a7"
     },
@@ -480,7 +480,7 @@
       "bytes": 17088,
       "limit": 1048576,
       "name": "controller_io.py",
-      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/successor/controller_io.py",
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/controller_io.py",
       "role": "selected-code",
       "sha256": "54d9602bba1a8a78db1bb46c5023fbef9abdf5569688261a975da8c2f365deed"
     },
@@ -488,7 +488,7 @@
       "bytes": 24947,
       "limit": 1048576,
       "name": "controller_owner.py",
-      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/successor/controller_owner.py",
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/controller_owner.py",
       "role": "selected-code",
       "sha256": "19f196ff1e2db5d8399a72b4fe2494ef02e707e64a01178faf2c2429ecb04f88"
     },
@@ -496,7 +496,7 @@
       "bytes": 7940,
       "limit": 1048576,
       "name": "death_sampler.py",
-      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/successor/death_sampler.py",
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/death_sampler.py",
       "role": "selected-code",
       "sha256": "462e3782421a380f7f4ab4ec0b06e6f938d84e0c69c2c43ba1b111a71a31dba3"
     },
@@ -504,7 +504,7 @@
       "bytes": 5710,
       "limit": 1048576,
       "name": "detached_identity.py",
-      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/successor/detached_identity.py",
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/detached_identity.py",
       "role": "selected-code",
       "sha256": "099eb37c40bdbb0e7e7ad9394ffc7c331627497db342774b52e3873d6db43692"
     },
@@ -512,7 +512,7 @@
       "bytes": 6994,
       "limit": 1048576,
       "name": "exit_notice.py",
-      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/successor/exit_notice.py",
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/exit_notice.py",
       "role": "selected-code",
       "sha256": "09eaabd3e6dfa90e523eee6ceb7c4f276b21dbb9eac1803a1f3dafd5e48c42ef"
     },
@@ -520,7 +520,7 @@
       "bytes": 10183,
       "limit": 1048576,
       "name": "exit_window.py",
-      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/successor/exit_window.py",
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/exit_window.py",
       "role": "selected-code",
       "sha256": "2b311bb6ad6570fb73d55a565a5c9916b1c9b0bb4c3129d36c1966a99a50a653"
     },
@@ -528,7 +528,7 @@
       "bytes": 12980,
       "limit": 1048576,
       "name": "fixture_checks.py",
-      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/successor/fixture_checks.py",
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/fixture_checks.py",
       "role": "selected-code",
       "sha256": "3edaef38212906a7e793d943c8efccd9ba3691bf06c4ecb616a227b49729f2e8"
     },
@@ -536,7 +536,7 @@
       "bytes": 14818,
       "limit": 1048576,
       "name": "fixture_protocol.py",
-      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/successor/fixture_protocol.py",
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/fixture_protocol.py",
       "role": "selected-code",
       "sha256": "7f40699eea091c6a5c56aa07523e073248e92ea16df4872803b96680177a8e72"
     },
@@ -544,7 +544,7 @@
       "bytes": 15800,
       "limit": 1048576,
       "name": "forced_sampler.py",
-      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/successor/forced_sampler.py",
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/forced_sampler.py",
       "role": "selected-code",
       "sha256": "55a809efc0919a96dffe911264534ed4e4118357d435ec0c210f2adb7d229200"
     },
@@ -552,7 +552,7 @@
       "bytes": 961,
       "limit": 1048576,
       "name": "guard_commands.py",
-      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/successor/guard_commands.py",
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/guard_commands.py",
       "role": "selected-code",
       "sha256": "6294953aee322351df65f599f8291dcb8b46f9eefd6e420ed790c3ae9dcffa98"
     },
@@ -560,7 +560,7 @@
       "bytes": 24094,
       "limit": 1048576,
       "name": "held_writer.py",
-      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/successor/held_writer.py",
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/held_writer.py",
       "role": "selected-code",
       "sha256": "388c6bcefc24b7527099da17f2fc7538be90a68a8dc0d6edb36ab300d22d7e3b"
     },
@@ -568,7 +568,7 @@
       "bytes": 1847,
       "limit": 1048576,
       "name": "helper_build_argv.py",
-      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/successor/helper_build_argv.py",
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/helper_build_argv.py",
       "role": "selected-code",
       "sha256": "b5021fa7bbb9de8b11b9f0e1cc3431a28eb1ddc03b011e1502d017650e57cdf3"
     },
@@ -576,7 +576,7 @@
       "bytes": 526,
       "limit": 1048576,
       "name": "helper_capture_policy.py",
-      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/successor/helper_capture_policy.py",
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/helper_capture_policy.py",
       "role": "selected-code",
       "sha256": "b7d7f6094f8a56c00b61b2d772fe5e45c050a47ab1b70fdc99859bed3669a6a0"
     },
@@ -584,7 +584,7 @@
       "bytes": 1006,
       "limit": 1048576,
       "name": "helper_command_deadline.py",
-      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/successor/helper_command_deadline.py",
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/helper_command_deadline.py",
       "role": "selected-code",
       "sha256": "64c547c88ac7141146ce76f44b098555a1145743ca5a6d6e0e022c7945bea54a"
     },
@@ -592,7 +592,7 @@
       "bytes": 2482,
       "limit": 1048576,
       "name": "helper_dependencies.py",
-      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/successor/helper_dependencies.py",
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/helper_dependencies.py",
       "role": "selected-code",
       "sha256": "de9de8ba0e7741fd192879b3184db38c113d21f28d27ff253f09765b7a343cd9"
     },
@@ -600,7 +600,7 @@
       "bytes": 16970,
       "limit": 1048576,
       "name": "identity.py",
-      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/successor/identity.py",
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/identity.py",
       "role": "selected-code",
       "sha256": "a139d02c420256991abf439288e49e409fd065e04ffe186cae1a9f2ab361ab00"
     },
@@ -608,7 +608,7 @@
       "bytes": 5087,
       "limit": 1048576,
       "name": "macho_image.py",
-      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/successor/macho_image.py",
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/macho_image.py",
       "role": "selected-code",
       "sha256": "418d12b839289efe9a23250a13322ccd006d5c493527df00b196ef77732b8e5f"
     },
@@ -616,7 +616,7 @@
       "bytes": 19063,
       "limit": 1048576,
       "name": "main_git_context.py",
-      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/successor/main_git_context.py",
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/main_git_context.py",
       "role": "selected-code",
       "sha256": "0c1be165a24206173fd9eda3abe69ad2b219e5bd04c03bcb83e3336cccdba5de"
     },
@@ -624,23 +624,23 @@
       "bytes": 6274,
       "limit": 1048576,
       "name": "native_admission.py",
-      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/successor/native_admission.py",
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/native_admission.py",
       "role": "selected-code",
       "sha256": "41960459cc2ecee75a190983e57219197ca36d0bfedbe160db57196bb94e4327"
     },
     {
-      "bytes": 117046,
+      "bytes": 117740,
       "limit": 1048576,
       "name": "native_controller.py",
-      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/successor/native_controller.py",
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/native_controller.py",
       "role": "selected-code",
-      "sha256": "c3c2fdff967608d8291d31e18e3d6f114554bda572e66b7b7830bd1523664e96"
+      "sha256": "2cba1326d1e0b02d22ccb1be45c441c3fbe67f311c6f01cd22d13b9dfcc8b7c6"
     },
     {
       "bytes": 6931,
       "limit": 1048576,
       "name": "observer_file.py",
-      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/successor/observer_file.py",
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/observer_file.py",
       "role": "selected-code",
       "sha256": "9052688264ab1c52d4a2d73d52cbde0f38e8d3ecbf74ede257037aa3aa4ea00e"
     },
@@ -648,7 +648,7 @@
       "bytes": 32633,
       "limit": 1048576,
       "name": "observer_run.py",
-      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/successor/observer_run.py",
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/observer_run.py",
       "role": "selected-code",
       "sha256": "2d8915adeccb0b180c881e6ba7705f064c08bf6c0f1f136af25e536da779ba24"
     },
@@ -656,7 +656,7 @@
       "bytes": 15568,
       "limit": 1048576,
       "name": "phase_window.py",
-      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/successor/phase_window.py",
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/phase_window.py",
       "role": "selected-code",
       "sha256": "b6f05f895c6699608533fdd1f1c570fb371100268415ce06f77dd18af31a5f9f"
     },
@@ -664,7 +664,7 @@
       "bytes": 33006,
       "limit": 1048576,
       "name": "process_pump.py",
-      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/successor/process_pump.py",
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/process_pump.py",
       "role": "selected-code",
       "sha256": "0816e3f60fefbcef4785a9457912f0fd38f91f74d40fbe636077bd73e0316752"
     },
@@ -672,7 +672,7 @@
       "bytes": 24866,
       "limit": 1048576,
       "name": "product_controller.py",
-      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/successor/product_controller.py",
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/product_controller.py",
       "role": "selected-code",
       "sha256": "854d882e9908f4699e423070f373c10cefa88c87b50a5221598365bd43cb4375"
     },
@@ -680,7 +680,7 @@
       "bytes": 7532,
       "limit": 1048576,
       "name": "provider_binding.py",
-      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/successor/provider_binding.py",
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/provider_binding.py",
       "role": "selected-code",
       "sha256": "313b2458c726c33d3211953f90dc53f8007c60bb07ed7664ebe39642944b13b3"
     },
@@ -688,7 +688,7 @@
       "bytes": 11146,
       "limit": 1048576,
       "name": "publication.py",
-      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/successor/publication.py",
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/publication.py",
       "role": "selected-code",
       "sha256": "fb3927ed90f398ed53febdd57f7bfe9c9b7bcb945863155b4c41278a2c3c2eb4"
     },
@@ -696,7 +696,7 @@
       "bytes": 17193,
       "limit": 1048576,
       "name": "sample_report.py",
-      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/successor/sample_report.py",
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/sample_report.py",
       "role": "selected-code",
       "sha256": "d60b1107ea522f7b2c9d24bd2dc3312d7be86c360022017a5289087dd526f069"
     },
@@ -704,7 +704,7 @@
       "bytes": 10068,
       "limit": 1048576,
       "name": "sample_status.py",
-      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/successor/sample_status.py",
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/sample_status.py",
       "role": "selected-code",
       "sha256": "d77384c50f079941374127289e695bbfbd02edbfc8cc0d68715c0e9012022ec8"
     },
@@ -712,20 +712,28 @@
       "bytes": 1809,
       "limit": 1048576,
       "name": "sampler_custody.py",
-      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/successor/sampler_custody.py",
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/sampler_custody.py",
       "role": "selected-code",
       "sha256": "d3e0ae63f30881dfa0658001eb0d167c3bb5fc13f66bb45c1d14aa5e85969bf4"
+    },
+    {
+      "bytes": 1488,
+      "limit": 1048576,
+      "name": "sampler_policy.py",
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/sampler_policy.py",
+      "role": "selected-code",
+      "sha256": "38cf8c646a203e7b3b16805702c4bb32d28a733b96b1e1cb53ad4c2169494fc4"
     },
     {
       "bytes": 7687,
       "limit": 1048576,
       "name": "verify-exit-origin-binding.py",
-      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/successor/verify-exit-origin-binding.py",
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/verify-exit-origin-binding.py",
       "role": "selected-code",
       "sha256": "ee1f112dd39fe97b0f7abb07f6c0628527b3fb71a91091be949c4d0838a80113"
     }
   ],
-  "source_total_bytes": 663838,
+  "source_total_bytes": 666020,
   "source_total_limit": 1048576,
   "stdlib_imports": [
     "argparse",

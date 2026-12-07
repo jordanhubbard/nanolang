@@ -1,0 +1,25 @@
+{
+  "authored_composition_controls": 48,
+  "candidate_qualified": false,
+  "code_roles": 32,
+  "current_external_selection_changed": false,
+  "execution_plan": "One fixed original20worker cohort: source113case controls first, fixed four modes,180/2and16startup10/2bounds,103immediate storage admissions,one exclusive reservation,no retries,stop first failure.",
+  "issue_1358_complete": false,
+  "metadata_only": true,
+  "packet_bound": true,
+  "producer_files": 97,
+  "project_code_executed": false,
+  "pure_kernel_evidence_reused_for_exact_matching_bytes": true,
+  "pure_kernel_reruns": 0,
+  "reader_files": 20,
+  "reader_instances": 26,
+  "remaining_acceptance_gaps": [
+    "new producer capture-failure injection",
+    "changed forced producer body qualification",
+    "full composed-reader semantic/reference/native/security/product gates",
+    "actual execution/results/closure acceptance"
+  ],
+  "selected_snapshots": 127,
+  "source_map_files": 42,
+  "source_request_keys": 70
+}

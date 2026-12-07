@@ -1,7 +1,7 @@
 """I collect one fixed20-worker source/data cohort after actual complete review."""
 from pathlib import Path
 import datetime,hashlib,json,os,selectors,signal,subprocess,sys,time
-D=Path(__file__).resolve().parent;R=Path.cwd();B=D.parent;K='fourpub1355b-complete'
+D=Path(__file__).resolve().parent;R=Path.cwd();B=D.parent.parent;K='sampler1358-integration-complete'
 STAGES=('source-model','baseline-clock','baseline-entry','baseline-selector','adopted-api-startup')
 SECONDS=180;CLEANUP=2;CAPS={'stdout':32*1024**2,'stderr':1024**2}
 def need(ok,label):
@@ -13,7 +13,7 @@ def write(path,value):
 def review():
  iraw=(B/(K+'-invocation.json')).read_bytes();i=json.loads(iraw);rr=(B/(K+'-review.json')).read_bytes();pr=(B/(K+'-prompt.txt')).read_bytes();v=json.loads(rr)['structured_output']
  need(i['kind']==K and i['exit_code']==0 and i['timed_out'] is False and i['seconds']<900 and i['sources_unchanged'] is True and i['source_before_sha256']==i['source_after_sha256'] and i['tools']==['Read','Glob','Grep'] and i['restricted'] is True and i['mcp_servers']==[] and i['nested_agents_allowed'] is False and i['source_edits_allowed'] is False,'I require my actual restricted COMPLETE invocation.')
- need(sha(rr)==i['review_sha256'] and sha(pr)==i['prompt_sha256'] and v['verdict']=='approve' and 'four-route publication complete' in v['scope'] and all(f['severity'].lower() in ('low','info','advisory') for f in v['findings']),'I require actual COMPLETE approval and unchanged review custody.')
+ need(sha(rr)==i['review_sha256'] and sha(pr)==i['prompt_sha256'] and v['verdict']=='approve' and v['scope']=='sampler policy integration complete' and all(f['severity'].lower() in ('low','info','advisory') for f in v['findings']),'I require actual COMPLETE approval and unchanged review custody.')
  need(pins(i['source_before_sha256'])==i['source_before_sha256'],'I refuse changed review inputs before collection.')
  return i,sha(iraw)
 def worker(argv,directory,env,row,storage):
@@ -133,7 +133,7 @@ def main():
  volume=Path(cfg['workspace_volume']);artifact_base=Path(cfg['artifact_root']);temporary_base=Path(cfg['temporary_root']);need(artifact_base.is_absolute() and temporary_base.is_absolute() and artifact_base!=temporary_base and artifact_base.is_relative_to(volume) and temporary_base.is_relative_to(volume) and not artifact_base.is_relative_to(temporary_base) and not temporary_base.is_relative_to(artifact_base),'I require distinct dedicated volume-backed roots.')
  root=artifact_base/sys.argv[1];temporary=temporary_base/sys.argv[1];storage=Storage(cfg);receipt=dict(kind='fourpub1352_fixed_collection',created_at=datetime.datetime.now(datetime.timezone.utc).isoformat(),review_invocation_sha256=review_sha,configuration_sha256=sha(cfg_raw),input_before=i['source_before_sha256'],stages=list(STAGES),worker_count=20,startup_child_count=16,worker_seconds=SECONDS,retries=0,records=[],storage_admissions=storage.records,artifact_root=str(root),temporary_root=str(temporary),complete=False,native_execution=False,source_host_authenticated=False,clock_authenticated=False,independent_full_reader_checked=False,whole_main_approved=False,release_accepted=False);primary=None;results={}
  try:
-  reservation=D/'collection-reservation-1355b.json';a=storage.before(reservation,'exclusive-permanent-reservation',volume_only=False);write(reservation,dict(kind='fourpub1352_single_reservation',label=sys.argv[1],review_invocation_sha256=review_sha,configuration_sha256=sha(cfg_raw),artifact_root=str(root),temporary_root=str(temporary),admission=a,retry_allowed=False));storage.after(a)
+  reservation=D/'collection-reservation-1358.json';a=storage.before(reservation,'exclusive-permanent-reservation',volume_only=False);write(reservation,dict(kind='fourpub1352_single_reservation',label=sys.argv[1],review_invocation_sha256=review_sha,configuration_sha256=sha(cfg_raw),artifact_root=str(root),temporary_root=str(temporary),admission=a,retry_allowed=False));storage.after(a)
   a=storage.before(root,'artifact-cohort-root');root.mkdir(parents=True,exist_ok=False);storage.root=root;storage.after(a)
   a=storage.before(temporary,'temporary-cohort-root');temporary.mkdir(parents=True,exist_ok=False);storage.after(a)
   for stage in STAGES:

@@ -6,8 +6,8 @@ My -c prefix does not qualify file-script startup or its importer-cache branch.
 import argparse,copy,dataclasses,hashlib,json,os,re,secrets,selectors,stat,subprocess,sys,time,types
 from pathlib import Path
 BASE='docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/'
-LOCATION=BASE+'four-route-publication-1298/selection.py'
-CONTRACT=BASE+'four-route-publication-1298/launch-contract.json'
+LOCATION=BASE+'sampler-policy-1358/integration/selection.py'
+CONTRACT=BASE+'sampler-policy-1358/integration/launch-contract.json'
 MAX_FILE=1024**2
 MAX_REPORT=16*1024**2
 MAX_TOTAL=16*1024**2
@@ -20,8 +20,8 @@ DESCRIPTION='I admit one fixed observer run pending trusted outer exit and readb
 ENV={'PATH':'/usr/bin:/bin','LANG':'C.UTF-8','LC_ALL':'C.UTF-8','COLUMNS':'80','LINES':'24'}
 COOKIE=object()
 # I insert independently reviewed metadata literals here before COMPLETE review.
-CONTRACT_SHA='7af95b9a5204bcb644ea79af57d4c174bba14463d3955936f90156a6a631b15e'
-INVENTORY_SHA='2582bd18f1908ed58eee2dc422c96c944451e9fbf17e3e70d6b17ca7e49ecf75'
+CONTRACT_SHA='0f39ee9c2a462c51e158b0b91cfc8244f7484f0dad7086a729f1e223a42d8cc5'
+INVENTORY_SHA='a6158cd1df6bbdb8672c569cde36c5e4a05413c70e47504e7437422ba2c75f0a'
 INTERPRETERS={'3.12.3': {'executable': '/usr/bin/python3.12', 'executable_sha256': 'c86f21d0da9290ece2d7d49a3f7ed52aed59cb029abdf0ea25c79634f6cbe960', 'sys_version': '3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]'}, '3.15.2': {'executable': '/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2/bin/python3.15', 'executable_sha256': 'c3c275111ff82b7513b8cd7fc113516ed60995a5d5dd85d8efef3eab86e31045', 'sys_version': '3.15.2 (main, Oct 25 2026, 16:57:51) [GCC 13.3.0]'}}
 class SelectionRefusal(RuntimeError):pass
 class _Invalid(Exception):
@@ -37,7 +37,7 @@ def _refuse():
 
 def _root():
     path=Path(__file__);_need(path.is_absolute() and path==path.resolve(strict=True),'selector_location')
-    root=path.parents[6];_need(path==root/LOCATION,'selector_location');return root
+    root=path.parents[7];_need(path==root/LOCATION,'selector_location');return root
 
 def _path(root,relative):
     _need(type(relative) is str and 0<len(relative)<=4096 and all(re.fullmatch('[A-Za-z0-9_.-]{1,200}',p) and p not in ('.','..') for p in relative.split('/')),'selected_path')
@@ -83,15 +83,15 @@ def _inventory(contract,adoption,contract_raw):
         _need(type(ref) is dict and set(ref)=={'path','bytes','sha256'} and type(ref['bytes']) is int and ref['bytes']>=0 and type(ref['sha256']) is str and re.fullmatch('[0-9a-f]{64}',ref['sha256']),'selected_reference')
         rows.append(dict(role=role,**ref,limit=MAX_REPORT if role=='reference:call-census.json' else MAX_FILE))
     add('contract',dict(path=CONTRACT,bytes=len(contract_raw),sha256=CONTRACT_SHA));add('adoption',contract['adoption']);add('reader-entry',contract['reader_entry'])
-    _need(len(adoption['producer'])==96 and len(adoption['readers'])==19 and len(adoption['code_roles'])==31 and len(set(adoption['code_roles']))==31 and set(adoption['code_roles'])<=set(adoption['producer']),'selected_sets')
+    _need(len(adoption['producer'])==97 and len(adoption['readers'])==20 and len(adoption['code_roles'])==32 and len(set(adoption['code_roles']))==32 and set(adoption['code_roles'])<=set(adoption['producer']),'selected_sets')
     _need(set(adoption['references'])=={'call-census.json','candidate-manifest.json','epoch-build-pins.json','execution-domain-pins.json','policy.json','static-inventory.json'},'selected_sets')
     for name,ref in adoption['producer'].items():add('producer:'+('code' if name in adoption['code_roles'] else 'data'),ref)
     for name,ref in adoption['readers'].items():add('reader',ref)
     add('reader-loader',adoption['loader'])
     for name,ref in adoption['references'].items():add('reference:'+name,ref)
     rows.sort(key=lambda row:row['path'])
-    _need(len(rows)==len({r['path'] for r in rows})==len({(r['role'],r['path']) for r in rows})==125,'selected_sets')
-    _need(sum(r['bytes'] for r in rows)==11451583<=MAX_TOTAL and all(r['bytes']<=r['limit'] for r in rows),'selected_total')
+    _need(len(rows)==len({r['path'] for r in rows})==len({(r['role'],r['path']) for r in rows})==127,'selected_sets')
+    _need(sum(r['bytes'] for r in rows)==11488520<=MAX_TOTAL and all(r['bytes']<=r['limit'] for r in rows),'selected_total')
     _need(_sha(_encode(rows))==INVENTORY_SHA,'selected_inventory');return rows
 
 class Selection:
@@ -118,8 +118,8 @@ def _select():
     manifest=json.loads(cache[contract['manifest']['path']].raw)
     _need(contract['entry']==adoption['producer']['observer_entry.py'] and contract['bootstrap']==adoption['producer']['observer_bootstrap.py'] and contract['manifest']==adoption['references']['candidate-manifest.json'] and contract['policy']==adoption['references']['policy.json'],'selected_binding')
     _need(set(manifest['files'])==set(adoption['producer']) and manifest['python_files']==adoption['code_roles'] and all(manifest['files'][n]==dict(bytes=r['bytes'],sha256=r['sha256']) for n,r in adoption['producer'].items()),'manifest_binding')
-    summary=dict(contract_sha256=CONTRACT_SHA,adoption_sha256=contract['adoption']['sha256'],reader_entry_sha256=contract['reader_entry']['sha256'],entry_sha256=contract['entry']['sha256'],bootstrap_sha256=contract['bootstrap']['sha256'],manifest_sha256=contract['manifest']['sha256'],policy_sha256=contract['policy']['sha256'],entry_path=str(root/contract['entry']['path']),selected_files=125,selected_bytes=sum(len(s.raw) for s in cache.values()),producer_files=96,code_roles=31,reader_files=19,selected_source_reader_pair_checked=True,entry_snapshot_prefix_only=True,file_script_importer_cache_branch_checked=False,native_run_authorized=False,independent_full_reader_checked=False,source_host_authenticated=False,whole_main_approved=False,release_accepted=False)
-    _need(summary['selected_bytes']==11451583 and len(cache)==125,'selected_total')
+    summary=dict(contract_sha256=CONTRACT_SHA,adoption_sha256=contract['adoption']['sha256'],reader_entry_sha256=contract['reader_entry']['sha256'],entry_sha256=contract['entry']['sha256'],bootstrap_sha256=contract['bootstrap']['sha256'],manifest_sha256=contract['manifest']['sha256'],policy_sha256=contract['policy']['sha256'],entry_path=str(root/contract['entry']['path']),selected_files=127,selected_bytes=sum(len(s.raw) for s in cache.values()),producer_files=97,code_roles=32,reader_files=20,selected_source_reader_pair_checked=True,entry_snapshot_prefix_only=True,file_script_importer_cache_branch_checked=False,native_run_authorized=False,independent_full_reader_checked=False,source_host_authenticated=False,whole_main_approved=False,release_accepted=False)
+    _need(summary['selected_bytes']==11488520 and len(cache)==127,'selected_total')
     return Selection(COOKIE,tuple(cache[r['path']] for r in rows),summary)
 
 def select():
@@ -131,7 +131,7 @@ def select():
 
 def _recheck(selection):
     for old in selection._snapshots:
-        current=_snapshot(Path(old.path),MAX_REPORT if old.path.endswith('/four-route-publication-1298/call-census.json') else MAX_FILE)
+        current=_snapshot(Path(old.path),MAX_REPORT if old.path.endswith('/sampler-policy-1358/integration/call-census.json') else MAX_FILE)
         _need(current.raw==old.raw and current.identity==old.identity,'selected_continuity')
 
 def _interpreter():

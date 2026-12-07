@@ -1,43 +1,43 @@
 {
   "adoption": {
-    "bytes": 41028,
-    "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/adoption.json",
-    "sha256": "af72e00e5c69d8c9bb314e31fd7c0684588d6003619f6c27d4ab47a883b6292a"
+    "bytes": 42169,
+    "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/adoption.json",
+    "sha256": "f5e17ed3daa2a7258730d8e9b1c827add789cf873faaaa3145f800aeaff9acd5"
   },
   "artifact_code_execution_authorized": false,
   "bootstrap": {
     "bytes": 25204,
-    "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/successor/observer_bootstrap.py",
-    "sha256": "f712738429b19dfaae860022ba8f12b58010da4ce9215556b070d2e6449fb188"
+    "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/observer_bootstrap.py",
+    "sha256": "d7343e0c9b9d63e595b830923cc913c5d991399680b5ba8f08e5c4c4b4282b79"
   },
   "entry": {
     "bytes": 31953,
-    "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/successor/observer_entry.py",
+    "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/observer_entry.py",
     "sha256": "fd1cf46ef038d70a780b31597f3801b1e2821836653f56fc42230de3dd82f897"
   },
   "independent_full_reader_accepted": false,
   "kind": "trusted_publication_launch_selection_v1",
   "manifest": {
-    "bytes": 15562,
-    "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/candidate-manifest.json",
-    "sha256": "12eab30d9414730c4248d40f87c8755d5b53b874b1e3b25e2e3b07a6bb202739"
+    "bytes": 15725,
+    "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/candidate-manifest.json",
+    "sha256": "89f5b5c7674a96c88b4046c7080024f79122b81d667a6814e4434cc35c0b98eb"
   },
   "native_run_authorized": false,
   "original_product_commit": "9d7ce352cabbc374fae0e3d7bfbe5f21908f66c3",
   "original_provider_job": 144958147517,
   "original_provider_outcome": "failure",
   "policy": {
-    "bytes": 352718,
-    "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/policy.json",
-    "sha256": "e63c05a25092c74eaec585a4c48d43ef510b01ff29b8467b7249479255b1214a"
+    "bytes": 353643,
+    "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/policy.json",
+    "sha256": "5870c302a90c577dc63630ee270352e8c8fb3ab04e67fa5f29663a0db2557105"
   },
   "probe_actions": [
     "help",
     "invalid_arguments"
   ],
   "reader_entry": {
-    "bytes": 13604,
-    "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/trusted_reader.py",
-    "sha256": "aaff3ac5afb67510584dc3c315b0828832728ae88c6de06eb5940c34036a59a3"
+    "bytes": 14587,
+    "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/trusted_reader.py",
+    "sha256": "d280fb38068be8e4728394aa257a03a5803ee00129d03f5da6903e0280d1c9c5"
   }
 }

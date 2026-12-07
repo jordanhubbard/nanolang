@@ -21,8 +21,8 @@ class Fixtures:
     def __init__(self,captured,manifest_raw,policy_raw,plan):
         self.base=captured['models'];self.manifest_raw=manifest_raw;self.policy_raw=policy_raw;self.manifest=json.loads(manifest_raw);self.plan=plan['rows']
         self.old_manifest_raw=self.base.h.sources['candidate-manifest.json'];self.old_policy_raw=self.base.h.sources['policy.json'];old=json.loads(self.old_manifest_raw)
-        need(set(old['files'])==set(self.manifest['files']) and old['python_files']==self.manifest['python_files'] and {n for n in old['files'] if old['files'][n]!=self.manifest['files'][n]}=={'native_controller.py','observer_run.py'},'I require only my two declared producer-file changes.')
-        need(set(self.plan)==set(ROUTES) and len(self.manifest['files'])==96 and len(self.manifest['python_files'])==31,'I require my exact six-route fixture epoch.')
+        need(set(self.manifest['files'])==set(old['files'])|{'sampler_policy.py'} and set(self.manifest['python_files'])==set(old['python_files'])|{'sampler_policy.py'} and {n for n in old['files'] if old['files'][n]!=self.manifest['files'][n]}=={'native_controller.py','observer_run.py','observer_bootstrap.py'},'I require only my declared sampler-policy producer changes.')
+        need(set(self.plan)==set(ROUTES) and len(self.manifest['files'])==97 and len(self.manifest['python_files'])==32,'I require my exact six-route fixture epoch.')
     def build(self,route):
         case=self.base.build(route);data=case['control']['data'];schema=self.plan[route]
         # Null placeholders occupy the approved unvalidated frontier only. They
@@ -71,12 +71,20 @@ class Fixtures:
         result=copy.deepcopy(previous);index={p:(n,d) for p,n,d in values[-1]}
         def root(value):
             value['provided_manifest_sha256']=sha(self.manifest_raw)
+            additions=set(self.manifest['files'])-set(json.loads(self.old_manifest_raw)['files'])
+            for name in sorted(additions):
+                path='verified-bundle/files/'+name;size,digest=index[path]
+                value['references'].append(dict(role='bundle:'+name,path=path,bytes=size,sha256=digest))
+            value['references'].sort(key=lambda ref:ref['role'])
+            value['inventory_paths']+=len(additions)
+            value['closed_namespace_paths']+=len(additions)
+            value['declared_bundle_files']=len(self.manifest['files'])
             for ref in value['references']:
                 pair=index[ref['path']];ref['bytes'],ref['sha256']=pair
         root(result['root'])
         if api=='document':
             root(result['lifecycle']['root']);schema=self.plan[values[0]]
-            result.update(envelope_data_keys=schema['data_keys'],raw_child_unvalidated_data_keys=result['lifecycle']['unvalidated_data_keys'],raw_child_record_only_fields=result['lifecycle']['record_only_fields'],additionally_relation_bound_keys=schema['document_additionally_relation_checked_keys'],discharged_child_obligations=[[name,items] for name,items in schema['reported_relations_discharged_child_obligations'].items()],obligations=schema['document_obligations'])
+            result.update(sampler_policy=None,sampler_policy_present=False,reported_sampler_policy_consistent=False,envelope_data_keys=schema['data_keys'],raw_child_unvalidated_data_keys=result['lifecycle']['unvalidated_data_keys'],raw_child_record_only_fields=result['lifecycle']['record_only_fields'],additionally_relation_bound_keys=schema['document_additionally_relation_checked_keys'],discharged_child_obligations=[[name,items] for name,items in schema['reported_relations_discharged_child_obligations'].items()],obligations=schema['document_obligations'])
         return result
 
 class Direct:

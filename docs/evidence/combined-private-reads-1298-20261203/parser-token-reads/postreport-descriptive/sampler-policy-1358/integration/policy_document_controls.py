@@ -50,7 +50,7 @@ def disabled(document, source):
                         variant_sha256=hashlib.sha256(changed.encode()).hexdigest())
 
 
-def run(fixtures, direct, document_source):
+def run(fixtures, direct, document_source, *, public_call, public_refusal):
     """I require the newly pinned fixtures/graph; I launch no process or native code."""
     rows = []
     for route in ROUTES:
@@ -139,6 +139,22 @@ def run(fixtures, direct, document_source):
                     error = caught(lambda: document.verify_policy_document(*current_args), type(primary))
                 need(error is primary, 'I preserve exact cancellation identity through composition.')
                 rows.append(dict(control=route, name='composed cancellation '+type(primary).__name__, kind=type(primary).__name__))
+    for route in ROUTES:
+        sampling = route in ('live', 'alarm', 'forced')
+        args = fixtures.arguments(fixtures.build_policy(route))
+        value = public_call('policy', args)
+        need(value.sampler_policy_present is sampling and
+             value.reported_sampler_policy_consistent is sampling and
+             value.independent_full_reader_checked is False,
+             'I exercise my real bound reader policy entry with a fresh graph.')
+        rows.append(dict(control=route, name='bound policy entry'))
+        if sampling:
+            legacy_args = fixtures.arguments(fixtures.build(route))
+            error = caught(lambda: public_call('policy', legacy_args), public_refusal)
+            need(error.args == ('I refuse my reported control document.',) and
+                 error.__cause__ is error.__context__ is None and error.__suppress_context__,
+                 'I retain exact redaction through my actual bound policy entry.')
+            rows.append(dict(control=route, name='bound mandatory policy refusal'))
     need(len(rows)==len({(r['control'],r['name']) for r in rows}),
          'I require uniquely named composed controls.')
     return dict(complete=True, checks=rows, count=len(rows),

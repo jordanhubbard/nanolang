@@ -120,7 +120,7 @@ def run(run,fixtures,direct,monitor,call,good,wrapper):
                 with patch.object(document.raw_lifecycle,'verify',return_value=changed_frontier):exact(lambda:document._verify(*values),document._Invalid,reason='raw_child_frontier')
                 for function,before,after,child,reason in (
                     ('_child',"_need(getattr(value,field.name) is (field.name in true_fields),reason+'_claims')","_need(True,reason+'_claims')",wrong,'lifecycle_claims'),
-                    ('_verify',"_need((lifecycle.unvalidated_data_keys,lifecycle.record_only_fields)==FRONTIERS[control],'raw_child_frontier')","_need(True,'raw_child_frontier')",changed_frontier,'raw_child_frontier')):
+                    ('_verify',"_need((lifecycle.unvalidated_data_keys,lifecycle.record_only_fields)==(unvalidated,record_only),'raw_child_frontier')","_need(True,'raw_child_frontier')",changed_frontier,'raw_child_frontier')):
                     altered,edit=variant(raw,document,function,before,after)
                     with patch.object(document.raw_lifecycle,'verify',return_value=child):
                         exact(lambda:document._verify(*values),document._Invalid,reason=reason)
