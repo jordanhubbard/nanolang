@@ -19,13 +19,14 @@ document reader requires its new exact row_policy field. This is one integration
 not an independently adopted helper or selected epoch.
 
 I have only parsed this source with the standard AST parser and checked whitespace.
-I have not imported, executed or tested any new project source. My trusted bootstrap/CLI and coherent candidate manifest/policy/call-census/request/
-AST/reader pins are authored. Full positive artifact models, raw-data sensitivity
-controls and runtime qualification remain unfinished.
-The reader epoch and policy pins must be regenerated together; mixing the current
-selected epoch with these changed files is forbidden. I will freeze the whole
-changed-input candidate for one batched CODE/security/COMPLETE review before any
-execution. Actual production provisioning, main/native/platform/security/product/
+I have not imported, executed or tested this changed candidate. My trusted
+bootstrap, coherent source pins, full model capture/projection/assembly and focused
+retention/tool-path controls are authored for one consolidated review. Their
+execution and acceptance remain pending. I preserve raw source captures separately
+from explicitly synthetic model coordinates and never treat them as host evidence.
+My [qualification scope](cold-scope.md) binds the single cold-plus-whole-graph batch.
+The selected epoch remains unchanged; mixing its qualification with changed inputs
+is forbidden. Actual production provisioning, main/native/platform/security/product/
 release qualification and the complete original #1298 goal remain open.
 
 My first cold execution review rejected the batch before execution. I preserve

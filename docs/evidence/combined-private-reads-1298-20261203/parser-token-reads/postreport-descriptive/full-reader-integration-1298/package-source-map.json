@@ -1,7 +1,7 @@
 {
   "bootstrap": {
     "bytes": 15275,
-    "sha256": "dcf54b29f732f3218c30965808c1a187f0f8e643fae7ce25c2078cb5903430d2",
+    "sha256": "602df93f45db79f89916b85b3065e68862eb031bec2b47be46b01924ccd61d66",
     "source": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/full-reader-integration-1298/bootstrap.py"
   },
   "files": {
@@ -141,8 +141,8 @@
       "source": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/full-reader-integration-1298/preparation.py"
     },
     "core/product.py": {
-      "bytes": 19259,
-      "sha256": "d67643bbaf192fdafcba3e723f639c2f08ab424b58815c784aa024a071dc43fe",
+      "bytes": 19377,
+      "sha256": "fafc022c724cf2dc3a9a70039ddc464cd7683d0ecdb80fda873d61f8e9a8b5b1",
       "source": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/full-reader-integration-1298/product.py"
     },
     "core/reports.py": {

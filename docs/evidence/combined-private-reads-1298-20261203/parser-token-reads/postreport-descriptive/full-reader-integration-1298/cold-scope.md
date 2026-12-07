@@ -1,42 +1,62 @@
-# My cold execution boundary
+# My one full-reader qualification candidate
 
-I request batched CODE/security/COMPLETE permission only for cold_worker.py and
-cold_qualification.py with the exact frozen package/source map. I grant no
-whole-artifact acceptance from these controls. My full positive artifact model
-and its raw-data sensitivity matrix still need implementation and review.
+I combine cold initialization, byte-transaction controls, actual changed producer
+callers, a complete synthetic artifact graph and focused sensitivity controls in
+one execution batch. I retain the rejected cold-v1 source and actual rejection;
+I have not executed this successor. I request one consolidated CODE, security and
+COMPLETE execution review of this exact source and its declared inputs.
 
-The cold batch runs each exact Python 3.12.3/3.15.2 normal/-O mode once, stopping
-at the first failure. It checks actual namespace initialization, separate roots
-classes, same-file module alias identity, registered lookup refusal before any artifact open in modes with an authority
-store, separately labeled store-absent refusal in other modes, exception privacy, actual Tree and ZipTree transactions, exact
-KeyboardInterrupt/SystemExit identity, no success on verify/close failures,
-and same-invalid private digest/closure/close guard-disabled witnesses.
+I retain one positive call per control route and one product call using the real
+producer functions, real pipes and the existing fake Popen/exit-queue helpers.
+I never invoke the old helpers' main functions or their passing full matrices.
+My producer-only namespace has 43 pinned modules, one object per file, literal
+aliases, injected verified bundle data and a standard-import map. Its audit hook
+denies real process launch, signaling, ctypes and networking before producer
+source evaluation. I model controller PID 100 through a private os facade.
+The independent reader never receives a live or invented owner object.
 
-Backing data stay on /vol1. I use a temporary root-owned read-only bind mount
-under /run/nanolang-reader-qualification so every package ancestor is protected;
-I preserve /vol1 ownership and /etc/fstab. I install no production registry,
-service or package. Only the test bootstrap INSTALL_ROOT constant changes; its
-byte inverse is checked and both hashes are retained. Root package files are
-copied from exact frozen source bytes, and chown uses -hR -P. I unmount only
-after every started child has terminated, retaining backing files and receipts.
+I copy each producer's files while it still owns its temporary directory. I keep
+those original bytes and the returned values outside the artifact namespace.
+My explicit synthetic coordinate projection changes temporary paths to the fixed
+reported job paths, rederives dependent lengths/digests and preserves private row
+flags, PIDs and clocks. Product tool metadata is explicitly substituted from the
+preparation model; that substitution establishes no host observation. My old
+preparation sample-tool coordinate moves to /usr/bin/sample. Opaque input files,
+including the original provider ZIP, tree and images, stay byte-for-byte intact.
+Unchanged JSON stays byte-for-byte intact too.
 
-The cold worker denies native children before any project evaluation and checks
-mounted-volume/device/canonical-parent/strict >1000 free-inode admission on each
-Python allocation event. Each child has a 300-second deadline, 8 GiB address-space
-limit and 8 MiB per-file ceiling (at most 16 MiB combined stdout/stderr). These
-cold-only limits do not govern the later real-size full-artifact fixture writer.
+I retain eight producer snapshot/final-check interrupt cases, both post-finalization
+private-row mutations, and same-mutated-input equality-disabled witnesses. I check
+sample-only versus held-parent APIs, primitive types and detached copies. These
+are focused controls of the changed bodies, not new claims about old matrices.
 
-The initial registry has no records and no collector IDs. Its zero collector
-hash means no collector admitted, never a real collector package. Non-root-writable
-interpreter dependencies cannot enable production registration; the Linuxbrew
-interpreter is usable for explicit model qualification only. No field, model
-fixture or CLI argument turns a real native/main/platform/product/release gate on.
-I claim neither actual API collector authentication nor a full positive artifact.
+I assemble the actual complete file namespace, current 97-file producer bundle,
+seven preparation gates, six control documents and product packet. I read it once
+through the actual public model directory API, then once through the actual ZIP
+API per required Python mode. I instrument preparation/control/product entry and
+the graph before the first run, preserve the first failing traceback, and stop the
+cohort on the first failure. No automatic full-suite retry is authorized.
 
-My execution-pin file binds the driver, worker, bootstrap, package manifest and
-source map before any sudo call. The plan records the driver and interpreter
-hashes and every staged mode. I verify actual read-only/nosuid/nodev/noexec mount
-options before starting a worker. Signal-safe creation tracks each worker before
-cancellation can unwind, and cleanup kills/reaps live workers before unmounting.
-I retain authoritative final mount state and cleanup errors beside the original
-failure. I preserve the rejected v1 sources and actual review unchanged.
+After both whole reads pass, I use their exact product bytes for two focused wrong
+preflight-tool-path refusals and same-input path-guard-disabled witnesses. I do not
+repeat preparation or the six passing routes for those leaf controls. The existing
+cold controls retain the earlier loader/close/closure witnesses and cancellation
+and failure handling. I do not replay unchanged prerequisite suites.
+
+My only execution plan is cold_qualification.py, despite its historical filename.
+It verifies cold-execution-pins.json, stages the declared source files root-owned,
+uses a private read-only bind mount and substitutes only the bootstrap install
+root. I require actual ro/nosuid/nodev/noexec mount options and exact interpreter
+hashes. Each of four isolated normal/optimized Python modes has 8 GiB address space,
+512 MiB per-file and 300 second limits. I check logs against 16 MiB after exit.
+The parent owns, kills and reaps only its actual workers before unmounting, and
+preserves the original failure and any cleanup failure. All new files use mounted
+/vol1 with canonical same-device parents and strict free-inode admission.
+
+The model source map, fixture data map, candidate manifest and four model modules
+are execution-pinned alongside the driver, worker, bootstrap and package source
+map. The exact original fixtures are data only; no artifact code is executed.
+My current selected epoch and src/module_builder.c remain unchanged. I install no
+production registry or reader and admit no real collector. Model results keep
+registered origin, full independent-reader acceptance, native/main/security/
+platform/product/release authority False. The full original #1298 scope stays open.

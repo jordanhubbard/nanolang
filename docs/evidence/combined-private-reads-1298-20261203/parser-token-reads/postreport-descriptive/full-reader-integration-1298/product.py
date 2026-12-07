@@ -280,6 +280,8 @@ def verify_product(parsers, controls, packet, *, packet_raw, document_raw, owner
          'status_design_checked', 'image_metadata_checked', 'empty_cache_checked')))
     _tool(preflight['query_tool'], prepared['helpers']['query_identity']['image'])
     _tool(preflight['sample_tool'], prepared['tools']['tools']['sample'])
+    need(preflight['query_tool']['path'] == QUERY and
+         preflight['sample_tool']['path'] == '/usr/bin/sample')
     rows = _owner(controls, owner, streams, packet, controller_pid)
     parent = rows['compiler']
     need(parent['pid'] == packet['parent_pid'] and same(owner['controller_owner'], packet['owner_finalization']))

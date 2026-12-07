@@ -122,7 +122,7 @@
   "native_execution": false,
   "package_manifest": {
     "bytes": 61252,
-    "sha256": "fa3efb8e0b5aa3184224558ed87628c9dd2604be64c15899ede26256f48fa00c"
+    "sha256": "731bee4e9c4068d2427bd314640ad8e46ca554374567f2ae672524285b2edb16"
   },
   "policy": {
     "bytes": 354309,

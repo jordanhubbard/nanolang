@@ -113,8 +113,8 @@
       "sha256": "4b6410045faae559f2fccfc4e6a4671e36b4854360f11e4f8e77d27d9944f491"
     },
     "core/product.py": {
-      "bytes": 19259,
-      "sha256": "d67643bbaf192fdafcba3e723f639c2f08ab424b58815c784aa024a071dc43fe"
+      "bytes": 19377,
+      "sha256": "fafc022c724cf2dc3a9a70039ddc464cd7683d0ecdb80fda873d61f8e9a8b5b1"
     },
     "core/reports.py": {
       "bytes": 5470,

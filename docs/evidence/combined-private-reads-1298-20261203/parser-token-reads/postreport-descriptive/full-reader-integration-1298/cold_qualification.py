@@ -84,7 +84,9 @@ def mount_state(target):
 def child_limits():
     signal.pthread_sigmask(signal.SIG_SETMASK, [])
     resource.setrlimit(resource.RLIMIT_AS, (8 * 1024**3, 8 * 1024**3))
-    resource.setrlimit(resource.RLIMIT_FSIZE, (8 * 1024**2, 8 * 1024**2))
+    # My original provider and tree exceed 8 MiB. This bounds each artifact
+    # file; I separately check the two small worker logs below.
+    resource.setrlimit(resource.RLIMIT_FSIZE, (512 * 1024**2, 512 * 1024**2))
 
 
 def interrupted(signum, frame):
@@ -107,7 +109,8 @@ def main():
     need(BASE == ROOT / 'docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/full-reader-integration-1298')
     # The external review receipt pins this file and cold-execution-pins.json.
     # These checks prevent accidentally staging different reviewed inputs.
-    pins = json.loads((BASE / 'cold-execution-pins.json').read_bytes())
+    execution_raw = (BASE / 'cold-execution-pins.json').read_bytes()
+    pins = json.loads(execution_raw)
     own_raw = checked(Path(__file__).resolve(), pins['driver'])
     original = checked(BASE / 'bootstrap.py', pins['bootstrap'])
     worker_raw = checked(BASE / 'cold_worker.py', pins['worker'])
@@ -132,6 +135,20 @@ def main():
         destination.chmod(0o644)
     write(package / 'package-manifest.json', manifest_raw)
     write(package / 'cold_worker.py', worker_raw)
+    write(package / 'qualification-pins.json', execution_raw)
+    for name, pin in sorted(pins['qualification'].items()):
+        need(Path(name).name == name and name not in ('', '.', '..'))
+        raw = checked(BASE / name, pin)
+        relative = 'qualification/' + name
+        package_directories(package, relative)
+        write(package / relative, raw)
+    model_map = json.loads(checked(BASE / 'model-source-map.json', pins['qualification']['model-source-map.json']))
+    for name, ref in sorted(model_map['files'].items()):
+        need(Path(name).name == name and name not in ('', '.', '..'))
+        raw = checked(ROOT / ref['source'], {key: ref[key] for key in ('bytes', 'sha256')})
+        relative = 'model-sources/' + name
+        package_directories(package, relative)
+        write(package / relative, raw)
     target = SYSTEM_BASE / nonce / 'package'
     before = b"INSTALL_ROOT = '/usr/lib/nanolang/independent-reader-v1'"
     after = ('INSTALL_ROOT = ' + repr(str(target))).encode()
@@ -191,7 +208,8 @@ def main():
                           if row['executable'] == os.path.realpath(executable)]
             need(len(identities) == 1 and identities[0]['files'][os.path.realpath(executable)] == executable_pin)
             argv = [executable, '-I', '-S', '-B'] + (['-O'] if optimized else [])
-            argv += [str(target / 'cold_worker.py'), str(target), sha(variant), str(folder)]
+            argv += [str(target / 'cold_worker.py'), str(target), sha(variant), str(folder),
+                     str(len(execution_raw)), sha(execution_raw)]
             env = dict(ENVIRONMENT, TMPDIR=str(folder))
             started = time.monotonic()
             admit(folder)
@@ -218,6 +236,8 @@ def main():
                     stderr.close()
             finally:
                 stdout.close()
+            need((folder / 'stdout.json').stat().st_size <= 16 * 1024**2 and
+                 (folder / 'stderr.txt').stat().st_size <= 16 * 1024**2)
             result = dict(mode=mode, argv=argv, interpreter=executable_pin, exit_code=code,
                           timed_out=timed_out, seconds=time.monotonic()-started,
                           stdout=sha((folder/'stdout.json').read_bytes()), stderr=sha((folder/'stderr.txt').read_bytes()))
@@ -227,7 +247,8 @@ def main():
             if code != 0 or timed_out:
                 break
             body = json.loads((folder / 'stdout.json').read_bytes())
-            need(body['complete'] is True and body['whole_artifact_graph_tested'] is False)
+            need(body['complete'] is True and body['whole_artifact_graph_tested'] is True and
+                 body['whole_artifact']['complete'] is True)
         complete = len(results) == 4 and all(r['exit_code'] == 0 and not r['timed_out'] for r in results)
     except BaseException as error:
         primary = error

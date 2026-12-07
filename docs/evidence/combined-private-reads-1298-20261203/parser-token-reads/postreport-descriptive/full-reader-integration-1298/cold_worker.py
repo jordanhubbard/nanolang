@@ -18,7 +18,7 @@ def require(value, label):
 
 
 def main():
-    install, bootstrap_sha, output = sys.argv[1:]
+    install, bootstrap_sha, output, execution_bytes, execution_sha = sys.argv[1:]
     output = Path(output)
     checks = []
     def check(name, value):
@@ -46,6 +46,8 @@ def main():
             raise RuntimeError('I refuse native child execution in my cold controls.')
         if event not in ('open', 'os.mkdir'):
             return
+        if event == 'open' and type(args[0]) is int:
+            return  # fdopen creates no filesystem object; path allocation is checked separately.
         try:
             normalized = os.fsdecode(os.fspath(args[0]))
         except (TypeError, ValueError, UnicodeError):
@@ -257,11 +259,23 @@ def main():
         'need(self._consumed == set(self._index))', 'need(True)')
     unsafe = unreferenced(no_closure)
     check('same extra file admitted without closure guard', unsafe.indexed_files == 2 and len(unsafe.references) == 1)
-    return dict(kind='full_reader_cold_controls', complete=True, checks=checks,
+    execution_raw = loader_module._safe_file(install, 'qualification-pins.json',
+        int(execution_bytes), execution_sha, 16 * 1024 ** 2)
+    execution = json.loads(execution_raw)
+    full_pin = execution['qualification']['model_worker.py']
+    full_raw = loader_module._safe_file(install, 'qualification/model_worker.py',
+        full_pin['bytes'], full_pin['sha256'], 16 * 1024 ** 2)
+    full = types.ModuleType('_full_reader_whole_model_worker')
+    full.__file__ = install + '/qualification/model_worker.py'
+    sys.modules[full.__name__] = full
+    exec(compile(full_raw, full.__file__, 'exec', dont_inherit=True), full.__dict__)
+    whole = full.qualify(entry, install, output, execution['qualification'])
+    return dict(kind='full_reader_consolidated_controls', complete=True, checks=checks,
                 count=len(checks), package_sha256=runtime.package_sha256,
                 interpreter=sys.version, optimized=sys.flags.optimize,
                 authority_store_present=authority_present, authority_check_scope=authority_scope,
-                whole_artifact_graph_tested=False, native_execution=False,
+                whole_artifact=whole,
+                whole_artifact_graph_tested=True, native_execution=False,
                 independent_full_reader_checked=False, product_accepted=False,
                 release_accepted=False)
 
