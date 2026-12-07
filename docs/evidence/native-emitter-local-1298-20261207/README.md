@@ -96,3 +96,21 @@ worker LaunchAgent is stored as disabled-hub-only; I leave that role unchanged.
 I preserve the historical control-plane last-exit2 and make no API-health claim.
 Native source/SDK/image/tool prerequisites still need verification before native
 Mac execution; no such job has started. This resolves SSH reachability only.
+
+My `cold-prefix.py` successor reuses the exact original seed
+3147eae8c89a908d408dca7164084a17f7d76c70eb17423f70225aee2af4271f,
+fixture, source tree and reviewed runner helper; no checkout/build/versioned GCC
+check matrix repeats. It executes one fresh-cache factory with existing
+NANO_TRACE_BUILD/NANO_SHADOW_PHASE_TRACE and unprivileged child-spawning strace.
+The trace is limited to fsync/fdatasync/flock/rename variants with path/duration
+annotations. I attach to no existing PID. --kill-on-exit follows all tracees even
+when the module builder gives a compiler subprocess its own process group, so
+observer termination does not leave those traced groups running.
+
+I retain both original limits, core0/per-file2GiB, private /vol1 working/cache/tmp
+and original resource/custody guards. Child CPU/block counters include the
+observer and are not pure compiler measurements. Observer overhead can perturb
+any timing. This is exactly one focused cold-start diagnostic, no ordinary gate
+acceptance, source repair, broad test or repeated passing build. Failed ptrace or
+observer setup is not a demonstrated product defect. Exact source approval is
+required before running it.
