@@ -1,0 +1,42 @@
+{
+  "review_sha256": "96e90ff08011c9a36ccbe006732968bc9de5dec6c39247c7425a5b0d33ee0fa3",
+  "kind": "local-emitter-staging-complete-v3",
+  "started_at": "2026-12-07T18:56:17.145331+00:00",
+  "seconds": 38.92521778200171,
+  "pid": 460485,
+  "exit_code": 0,
+  "timed_out": false,
+  "tools": [
+    "Read",
+    "Glob",
+    "Grep"
+  ],
+  "restricted": true,
+  "mcp_servers": [],
+  "nested_agents_allowed": false,
+  "source_edits_allowed": false,
+  "prompt_sha256": "2aadf924a04f08c792cfc47ef0089c4c65b8879b1cb3c854e95d4b69a8d5c404",
+  "source_before_sha256": {
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/native-emitter-local-1298-20261207/run.py": "85cd9fd997e69c9c54228827e9eaf1cb7cae60f7ca9edcdb1f2f20a3317981bf",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/native-emitter-local-1298-20261207/README.md": "d17df885980fff8ff2a5f961b428583d1e2ea5ae289b4fc23438664f3d17573e",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/native-emitter-local-1298-20261207/staging-failure.json": "e2a8bb54396077be2c6ff256f6ecfd7e1eee2fb7b58ffb1fa5dc65d1450d96bd",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/native-emitter-local-1298-20261207/source-identity.json": "e71c89936fd52f2ac779420a1af0bfa2d577dc6eaed656d88dc8e54fa7d94440",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/Makefile.gnu": "2e369204816cda278bf1dfe0c95e7bdb592e5c9ed1f31fe54557f2e2fe1116c5",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/tests/selfhost_shadow_emitter.nano": "0540dbbddf2c22f444be65cd50140932e3b71ffbc0b212bb8eb0fc9aa3435f62",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/tests/test_native_shadow_emitter.py": "220565d5e09692817bb6e0c5346d857b26b9d56c38e7877cf466906d670c78d5",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/local-emitter-complete-v2-review.json": "8b2f84063a33b962c345b9faa4d5656405ad49ec216908ddf66704c1d06c5719",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/local-emitter-complete-v2-invocation.json": "c2cf4d1950f6f1c2fafdf172f48727c9980f8e75d1762aa98a5342a681cb0246"
+  },
+  "source_after_sha256": {
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/native-emitter-local-1298-20261207/run.py": "85cd9fd997e69c9c54228827e9eaf1cb7cae60f7ca9edcdb1f2f20a3317981bf",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/native-emitter-local-1298-20261207/README.md": "d17df885980fff8ff2a5f961b428583d1e2ea5ae289b4fc23438664f3d17573e",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/native-emitter-local-1298-20261207/staging-failure.json": "e2a8bb54396077be2c6ff256f6ecfd7e1eee2fb7b58ffb1fa5dc65d1450d96bd",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/native-emitter-local-1298-20261207/source-identity.json": "e71c89936fd52f2ac779420a1af0bfa2d577dc6eaed656d88dc8e54fa7d94440",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/Makefile.gnu": "2e369204816cda278bf1dfe0c95e7bdb592e5c9ed1f31fe54557f2e2fe1116c5",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/tests/selfhost_shadow_emitter.nano": "0540dbbddf2c22f444be65cd50140932e3b71ffbc0b212bb8eb0fc9aa3435f62",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/tests/test_native_shadow_emitter.py": "220565d5e09692817bb6e0c5346d857b26b9d56c38e7877cf466906d670c78d5",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/local-emitter-complete-v2-review.json": "8b2f84063a33b962c345b9faa4d5656405ad49ec216908ddf66704c1d06c5719",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/local-emitter-complete-v2-invocation.json": "c2cf4d1950f6f1c2fafdf172f48727c9980f8e75d1762aa98a5342a681cb0246"
+  },
+  "sources_unchanged": true
+}

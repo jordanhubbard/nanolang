@@ -65,3 +65,34 @@ shadow, assertion or test. I preserve the original failed cohort unchanged.
 Checkout remains120seconds, build1500, setup300 and child shadow10; I increase
 no limit. Neither ordinary nor trace/native build ran in the failed attempt.
 The new staging path requires fresh exact-input approval before execution.
+
+My staging successor succeeds: checkout3.721seconds and unchanged GCC build52.459.
+The exact ordinary factory then hits its original300second outer limit; it is
+not accepted. I preserve its raw2093-byte stderr and SIGKILL/reap receipt. The
+separately authorized trace variant exits0in88.620seconds. It completes1150shadow
+bodies with zero per-body failures, dispatches in5.590seconds and reports actual
+supervisor completion/reap0within the unchanged10second child deadline. That is
+only a trace observation after prior work, never an ordinary gate replacement.
+The emitted trace product is retained but never executed.
+
+My [frozen execution evidence](execution.json) binds actual image/source/tools,
+raw logs, limits, both outcomes and complete owned-leader cleanup. Tracked source
+and seed bytes stay unchanged. No broad test suite has run or passed here.
+
+Post-run cache metadata retains one unpublished383-file/27405595-byte ordinary
+staging directory and a later published generation with the same count/total.
+This is correlation, not a proof of CPU, I/O or publication-delay cause. My next
+focused diagnosis will reuse the exact passing seed/build, use a fresh cache,
+and enable existing build-evidence tracing with an owned-child strace limited to
+barrier/lock/rename syscalls before any broader rerun. I change no Puck-owned
+module_builder.c and classify no historical Mac failure from these Linux facts.
+
+I also restore a verified route to Puck without editing global SSH settings:
+`puck` names the unreachable overlay100.72.16.110; puck.local resolves to
+10.11.101.171. Connecting via that LAN name while checking the existing overlay
+host key succeeds and reports DarwinARM64. The fallback uses existing /usr/bin/grep and confirms launchctl exits0,
+WebMux is running and the system com.mac.control-plane daemon is running. The
+worker LaunchAgent is stored as disabled-hub-only; I leave that role unchanged.
+I preserve the historical control-plane last-exit2 and make no API-health claim.
+Native source/SDK/image/tool prerequisites still need verification before native
+Mac execution; no such job has started. This resolves SSH reachability only.

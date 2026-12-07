@@ -1,0 +1,472 @@
+{
+  "cache_post_state": [
+    {
+      "current_target": ".nano-gen-8DEcwh",
+      "generations": [
+        {
+          "bytes": 27405595,
+          "files": 383,
+          "files_after_ordinary_interval": 0,
+          "files_in_ordinary_wall_interval": 383,
+          "name": ".nano-build-ITYUPm"
+        },
+        {
+          "bytes": 27405595,
+          "files": 383,
+          "files_after_ordinary_interval": 383,
+          "files_in_ordinary_wall_interval": 0,
+          "name": ".nano-gen-8DEcwh"
+        }
+      ],
+      "key": "v2-4f9f2b7f545b3cd4b23e47db62df92a2821eb4daf8724837ba1fa84bd065233d"
+    },
+    {
+      "current_target": ".nano-gen-pUWyeF",
+      "generations": [
+        {
+          "bytes": 715830,
+          "files": 23,
+          "files_after_ordinary_interval": 0,
+          "files_in_ordinary_wall_interval": 23,
+          "name": ".nano-gen-pUWyeF"
+        }
+      ],
+      "key": "v2-cd31bf2c728f215dd0ee1fab496f08bfbb2d7d94226e6ee2312ac9378aad3fcb"
+    },
+    {
+      "current_target": ".nano-gen-5ry6DY",
+      "generations": [
+        {
+          "bytes": 5398569,
+          "files": 50,
+          "files_after_ordinary_interval": 0,
+          "files_in_ordinary_wall_interval": 50,
+          "name": ".nano-gen-5ry6DY"
+        }
+      ],
+      "key": "v2-d62096a865f8b5a5c5544cdd3547c485bd08eb14b0320490ecfd691ed2353c8b"
+    }
+  ],
+  "cohort": "/vol1/nanolang/qualification-sidecars/original-emitter-local-1796669843181212641",
+  "full_native_platform_accepted": false,
+  "kind": "preserved_original_local_setup_failure_and_trace",
+  "next_focus": "Cold-start module-cache build/publication; existing build trace plus owned-child barrier syscall trace. Cache metadata correlation alone does not establish the timeout cause.",
+  "ordinary_setup_accepted": false,
+  "original_darwin_failure_diagnosed": false,
+  "paired_speedup_claimed": false,
+  "puck_service_check": {
+    "api_health_claimed": false,
+    "dependency_installed": false,
+    "global_ssh_configuration_changed": false,
+    "grep": "/usr/bin/grep",
+    "host_key_verification": "StrictHostKeyChecking=yes and original overlay HostKeyAlias retained on LAN route",
+    "initial_hostname": "puck",
+    "initial_platform": "Darwin arm64",
+    "initial_shell_error": "rg: command not found",
+    "initial_ssh_exit_code": 127,
+    "launchctl": "/bin/launchctl",
+    "launchctl_list_status": 0,
+    "mac_control_plane": {
+      "label": "com.mac.control-plane",
+      "last_exit_code": 2,
+      "last_exit_code_is_historical": true,
+      "pid": 46793,
+      "program": "/Users/jkh/.mac/bin/mac-service",
+      "state": "running"
+    },
+    "mac_control_plane_query_status": 0,
+    "native_source_sdk_image_execution_qualified": false,
+    "remote_rg_available_on_path": false,
+    "webmux": {
+      "label": "com.webmux.server",
+      "pid": 46584,
+      "running": true
+    },
+    "worker_launch_agent": "com.mac.agent.plist.disabled-hub-only-20261011T232055Z",
+    "worker_state_changed": false
+  },
+  "raw": [
+    {
+      "bytes": 1087,
+      "path": "/vol1/nanolang/qualification-sidecars/original-emitter-local-1796669843181212641/plan.json",
+      "sha256": "ff1c14076b2dfe25deed86e175fde8989663c0767f49b1763cc84d7a0711b074"
+    },
+    {
+      "bytes": 0,
+      "path": "/vol1/nanolang/qualification-sidecars/original-emitter-local-1796669843181212641/ordinary.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2093,
+      "path": "/vol1/nanolang/qualification-sidecars/original-emitter-local-1796669843181212641/ordinary.stderr",
+      "sha256": "89f7304ec19b67605d0d115589581720e85c56f0acbda751aec2e90d9bbf374f"
+    },
+    {
+      "bytes": 823,
+      "path": "/vol1/nanolang/qualification-sidecars/original-emitter-local-1796669843181212641/ordinary.json",
+      "sha256": "7356b10440646109244be3de6642edd67ac28a0998b101a54af466eb57d9abbb"
+    },
+    {
+      "bytes": 0,
+      "path": "/vol1/nanolang/qualification-sidecars/original-emitter-local-1796669843181212641/trace.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 548055,
+      "path": "/vol1/nanolang/qualification-sidecars/original-emitter-local-1796669843181212641/trace.stderr",
+      "sha256": "581cb61bdbc8df3e7e1d6719eec4855663fd80d69e0d5b3463d431916beb51b3"
+    },
+    {
+      "bytes": 821,
+      "path": "/vol1/nanolang/qualification-sidecars/original-emitter-local-1796669843181212641/trace.json",
+      "sha256": "6cac2a79bb84d3317aa02260c1a7281d4f09602f4da90452fdaadd88c388ff96"
+    },
+    {
+      "bytes": 2505,
+      "path": "/vol1/nanolang/qualification-sidecars/original-emitter-local-1796669843181212641/trace-summary.json",
+      "sha256": "05c1410fc5b35a4d6ae3f5237fc2152968352c6122d699e683c62b0abe8f2cdb"
+    },
+    {
+      "bytes": 38152,
+      "path": "/vol1/nanolang/qualification-sidecars/original-emitter-local-1796669843181212641/build.stdout",
+      "sha256": "bb08dedca94cc570a383c382ba8660dcc6b0d070d2ebd3885682ad3539893e3d"
+    },
+    {
+      "bytes": 0,
+      "path": "/vol1/nanolang/qualification-sidecars/original-emitter-local-1796669843181212641/build.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 474,
+      "path": "/vol1/nanolang/qualification-sidecars/original-emitter-local-1796669843181212641/seed.json",
+      "sha256": "5c7aca84a15b887dee8ec6c2209c5afa3d4655a42319a567e6fa63f128f82452"
+    },
+    {
+      "bytes": 347,
+      "path": "/vol1/nanolang/qualification-sidecars/original-emitter-local-1796669843181212641/tool.json",
+      "sha256": "46a7de408362968e5129e641f489121a84b2b6bb59bdc27df20c072d127f5440"
+    },
+    {
+      "bytes": 719,
+      "path": "/vol1/nanolang/qualification-sidecars/original-emitter-local-1796669843181212641/cleanup.json",
+      "sha256": "4217124e89337bacb1a6a302ae4996637fa50a21e2c3105a98ca7e1d96f8cb88"
+    },
+    {
+      "bytes": 217,
+      "path": "/vol1/nanolang/qualification-sidecars/original-emitter-local-1796669843181212641/source-layout.json",
+      "sha256": "8cc835c6b6bbd146e9d76e716fde0873bd93f5ab4bf801c7f62a1cfb088b39c8"
+    }
+  ],
+  "release_accepted": false,
+  "result": {
+    "error": null,
+    "full_native_platform_accepted": false,
+    "full_suite_run": false,
+    "kind": "original_emitter_local_diagnostic",
+    "native_compiler_attempted": true,
+    "orchestration_complete": true,
+    "ordinary_setup_passed": false,
+    "output": "/vol1/nanolang/qualification-sidecars/original-emitter-local-1796669843181212641",
+    "records": {
+      "build": {
+        "argv": [
+          "/usr/bin/make",
+          "-f",
+          "Makefile.gnu",
+          "-j2",
+          "CC=/usr/bin/gcc",
+          "bin/nanoc_c"
+        ],
+        "cwd": "/vol1/nanolang/qualification-sidecars/original-emitter-local-1796669843181212641/source",
+        "pid": 464765,
+        "returncode": 0,
+        "seconds": 52.458974040986504,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 38152,
+          "sha256": "bb08dedca94cc570a383c382ba8660dcc6b0d070d2ebd3885682ad3539893e3d"
+        },
+        "timed_out": false,
+        "timeout_seconds": 1500
+      },
+      "checkout": {
+        "argv": [
+          "/usr/bin/git",
+          "checkout",
+          "--detach",
+          "9d7ce352cabbc374fae0e3d7bfbe5f21908f66c3"
+        ],
+        "cwd": "/vol1/nanolang/qualification-sidecars/original-emitter-local-1796669843181212641/source",
+        "pid": 464389,
+        "returncode": 0,
+        "seconds": 3.72058952099178,
+        "stderr": {
+          "bytes": 81,
+          "sha256": "541456695024019998875c3675ebdef413cb6922651569fc04c6d03bf88f57aa"
+        },
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "timed_out": false,
+        "timeout_seconds": 120
+      },
+      "clean_after": {
+        "argv": [
+          "/usr/bin/git",
+          "diff",
+          "--exit-code",
+          "HEAD",
+          "--"
+        ],
+        "cwd": "/vol1/nanolang/qualification-sidecars/original-emitter-local-1796669843181212641/source",
+        "pid": 496794,
+        "returncode": 0,
+        "seconds": 0.8666831179871224,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "timed_out": false,
+        "timeout_seconds": 30
+      },
+      "clean_before": {
+        "argv": [
+          "/usr/bin/git",
+          "diff",
+          "--exit-code",
+          "HEAD",
+          "--"
+        ],
+        "cwd": "/vol1/nanolang/qualification-sidecars/original-emitter-local-1796669843181212641/source",
+        "pid": 464674,
+        "returncode": 0,
+        "seconds": 0.11542905899113975,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "timed_out": false,
+        "timeout_seconds": 30
+      },
+      "clone": {
+        "argv": [
+          "/usr/bin/git",
+          "clone",
+          "--shared",
+          "--no-checkout",
+          "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204",
+          "/vol1/nanolang/qualification-sidecars/original-emitter-local-1796669843181212641/source"
+        ],
+        "cwd": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204",
+        "pid": 464128,
+        "returncode": 0,
+        "seconds": 0.6667847580101807,
+        "stderr": {
+          "bytes": 112,
+          "sha256": "496743e8fcfc5a6681d94d47e691ac92d91d0978b96aa49f7b1ec9ce5283e8eb"
+        },
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "timed_out": false,
+        "timeout_seconds": 120
+      },
+      "compiler": {
+        "argv": [
+          "/usr/bin/gcc",
+          "--version"
+        ],
+        "cwd": "/vol1/nanolang/qualification-sidecars/original-emitter-local-1796669843181212641/source",
+        "pid": 464727,
+        "returncode": 0,
+        "seconds": 0.0025966669782064855,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 246,
+          "sha256": "8497f84b2b8334c413d9c6166bd39d009ba55d2ff60a8f23e66dfa5819c2b048"
+        },
+        "timed_out": false,
+        "timeout_seconds": 20
+      },
+      "git_version": {
+        "argv": [
+          "/usr/bin/git",
+          "--version"
+        ],
+        "cwd": "/vol1/nanolang/qualification-sidecars/original-emitter-local-1796669843181212641/source",
+        "pid": 464716,
+        "returncode": 0,
+        "seconds": 0.0030087530030868948,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 19,
+          "sha256": "25f3602b5caaf92437be1e76b53698e8d73f14a6c71c2e91c8d5875f923ab29f"
+        },
+        "timed_out": false,
+        "timeout_seconds": 20
+      },
+      "ordinary": {
+        "argv": [
+          "/vol1/nanolang/qualification-sidecars/original-emitter-local-1796669843181212641/source/bin/nanoc_c",
+          "/vol1/nanolang/qualification-sidecars/original-emitter-local-1796669843181212641/source/tests/selfhost_shadow_emitter.nano",
+          "-o",
+          "/vol1/nanolang/qualification-sidecars/original-emitter-local-1796669843181212641/ordinary-emitter"
+        ],
+        "cwd": "/vol1/nanolang/qualification-sidecars/original-emitter-local-1796669843181212641/source",
+        "pid": 469415,
+        "returncode": -9,
+        "seconds": 300.81672241698834,
+        "stderr": {
+          "bytes": 2093,
+          "sha256": "89f7304ec19b67605d0d115589581720e85c56f0acbda751aec2e90d9bbf374f"
+        },
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "timed_out": true,
+        "timeout_seconds": 300
+      },
+      "sparse_config": {
+        "argv": [
+          "/usr/bin/git",
+          "config",
+          "core.sparseCheckout",
+          "true"
+        ],
+        "cwd": "/vol1/nanolang/qualification-sidecars/original-emitter-local-1796669843181212641/source",
+        "pid": 464178,
+        "returncode": 0,
+        "seconds": 0.2156264710065443,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "timed_out": false,
+        "timeout_seconds": 20
+      },
+      "sparse_mode": {
+        "argv": [
+          "/usr/bin/git",
+          "config",
+          "core.sparseCheckoutCone",
+          "false"
+        ],
+        "cwd": "/vol1/nanolang/qualification-sidecars/original-emitter-local-1796669843181212641/source",
+        "pid": 464211,
+        "returncode": 0,
+        "seconds": 0.16521760399336927,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "timed_out": false,
+        "timeout_seconds": 20
+      },
+      "trace": {
+        "argv": [
+          "/vol1/nanolang/qualification-sidecars/original-emitter-local-1796669843181212641/source/bin/nanoc_c",
+          "/vol1/nanolang/qualification-sidecars/original-emitter-local-1796669843181212641/source/tests/selfhost_shadow_emitter.nano",
+          "-o",
+          "/vol1/nanolang/qualification-sidecars/original-emitter-local-1796669843181212641/trace-emitter"
+        ],
+        "cwd": "/vol1/nanolang/qualification-sidecars/original-emitter-local-1796669843181212641/source",
+        "pid": 489414,
+        "returncode": 0,
+        "seconds": 88.61969156097621,
+        "stderr": {
+          "bytes": 548055,
+          "sha256": "581cb61bdbc8df3e7e1d6719eec4855663fd80d69e0d5b3463d431916beb51b3"
+        },
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "timed_out": false,
+        "timeout_seconds": 300
+      },
+      "tree": {
+        "argv": [
+          "/usr/bin/git",
+          "rev-parse",
+          "HEAD^{tree}"
+        ],
+        "cwd": "/vol1/nanolang/qualification-sidecars/original-emitter-local-1796669843181212641/source",
+        "pid": 464642,
+        "returncode": 0,
+        "seconds": 0.004905952024273574,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 41,
+          "sha256": "d7b432d90d8ea368ff359858151659c48d169770cc7ab21abb0be74eba5b2bcf"
+        },
+        "timed_out": false,
+        "timeout_seconds": 20
+      }
+    },
+    "release_accepted": false
+  },
+  "runner_sha256": "85cd9fd997e69c9c54228827e9eaf1cb7cae60f7ca9edcdb1f2f20a3317981bf",
+  "source": "9d7ce352cabbc374fae0e3d7bfbe5f21908f66c3",
+  "trace_child_dispatch_seconds": 5.589752097002929,
+  "trace_completed_shadow_failure_counts": {
+    "0": 1150
+  },
+  "trace_event_counts": {
+    "cseed-shadow-phase": 8,
+    "shadow-complete": 1150,
+    "shadow-start": 1150
+  },
+  "trace_supervisor": {
+    "child_pid": 495860,
+    "clock_failure": false,
+    "clock_ok": true,
+    "completed": true,
+    "deadline_seconds": 10,
+    "event": "cseed-shadow-phase",
+    "exit_code": 0,
+    "monotonic_nanoseconds": 320599784,
+    "monotonic_seconds": 201619,
+    "parent_start_clock_ok": true,
+    "parent_start_nanoseconds": 462460509,
+    "parent_start_seconds": 201613,
+    "parent_timeout": false,
+    "phase": "supervisor-status",
+    "pid": 489414,
+    "reaped": true,
+    "signal": 0,
+    "wait_result": 495860,
+    "wait_status": 0
+  },
+  "trace_supervisor_seconds": 5.858139274991117
+}
