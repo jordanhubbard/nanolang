@@ -242,7 +242,7 @@ retained directories. I preserve that [result](native-original-fixture-result.js
 and [stderr](native-original-fixture-assembler-controls-missing-inputs.stderr).
 My complete candidate-bound closure adds gas246-regression-20261121 and
 gas246-identified-x86-20261121. The single remaining control then passes, followed
-by host assembler admission and all13 unrun regressions. Bootstrap is running.
+by host assembler admission and all13 unrun regressions. My continued native result is recorded below.
 I require identical source/tool/image inputs; no passing tool build or control
 repeats. The split receipts remain explicit rather than implying one uninterrupted
 run. Original native and release acceptance remain pending.
@@ -268,3 +268,20 @@ This accepts this candidate's ordinary setup only; I claim no paired factory
 gain from the historical failure or diagnostic timings. Original failures and
 full12/36/Stage2/bootstrap/cache/platform/current-main/security/release gates
 remain distinct.
+
+My [local Linux ARM result](native-original-results.json) now passes the original
+bootstrap-leg workloads at frozen9c1. My [complete result](native-original-result.json)
+and [original bootstrap receipt](native-original-bootstrap.json) bind all17 steps,
+raw Stage1/2 equality and original1800/30 limits. Bootstrap takes1115.294s;
+all36 native-shadow and12 emitter methods pass in257.755s total, with no skips.
+The compiler-line-splitting target passes on Stage2 in43.394s. All13 unrun
+regressions pass; prior tools and individual assembler-control passes retain
+their separate original receipts. I do not rebuild or rerun those passing inputs.
+
+I verify all new raw stream lengths/hashes, final native image hashes, actual
+Stage1/2 bytes, current reviewer pins and empty owned scopes. Raw evidence remains
+in the original native-original-1796681615923501119 cohort on/vol1, with this
+continuation in resume-retained-closure. Historical setup failures remain intact.
+This is a local ARM workload result: hosted CI is false and release acceptance
+is false. Cache/workers, full Darwin bootstrap/suites, remaining platform/matrix,
+paired gain, current-main/security/product and release gates remain open.

@@ -1,0 +1,64 @@
+{
+  "candidate": "9c1aad275c19bfe0f949423d4369d634235189fc",
+  "host": "sparky",
+  "architecture": "aarch64",
+  "local_original_bootstrap_leg_passed": true,
+  "bootstrap_steps": 17,
+  "raw_stage1_stage2_equal": true,
+  "stage_seconds": 1800,
+  "bootstrap_shadow_seconds": 30,
+  "native_cases": 36,
+  "emitter_cases": 12,
+  "line_splitting_stage2_passed": true,
+  "scopes_empty": true,
+  "original_failures_preserved": true,
+  "original_raw_root": "/vol1/nanolang/qualification-sidecars/native-original-1796681615923501119",
+  "resumed_raw_root": "/vol1/nanolang/qualification-sidecars/native-original-1796681615923501119/resume-retained-closure",
+  "result_sha256": "935304c555095dd1fc56833768fa5cd801d508290b77ebf3395ffae4fd41ec96",
+  "bootstrap_receipt_sha256": "9218eb6e41d252831d270a8874b2695c032a5dc59f62924f0bcae1ae8acbd9a5",
+  "prior_tools_reused": true,
+  "prior_14_focused_unit_cases_reused": true,
+  "assembler_controls": "six initial passes, one first-continuation pass, one complete-closure continuation pass",
+  "steps": {
+    "assembler-admission": {
+      "seconds": 0.03733614998054691,
+      "returncode": 0,
+      "timed_out": false
+    },
+    "assembler-control-retained-closure": {
+      "seconds": 0.4691622800019104,
+      "returncode": 0,
+      "timed_out": false
+    },
+    "bootstrap": {
+      "seconds": 1115.293608043983,
+      "returncode": 0,
+      "timed_out": false
+    },
+    "line-regression": {
+      "seconds": 43.394430031010415,
+      "returncode": 0,
+      "timed_out": false
+    },
+    "native-suites": {
+      "seconds": 257.7548458290112,
+      "returncode": 0,
+      "timed_out": false
+    },
+    "regressions": {
+      "seconds": 21.85817403602414,
+      "returncode": 0,
+      "timed_out": false
+    }
+  },
+  "hosted_CI": false,
+  "release_accepted": false,
+  "remaining": [
+    "cache/workers leg",
+    "Darwin full bootstrap/native suites",
+    "other-platform/native matrix",
+    "paired factory gain",
+    "hosted CI",
+    "current-main/security/product/release"
+  ]
+}
