@@ -1,0 +1,93 @@
+{
+  "authority_granted": false,
+  "full_harness_census_claimed": false,
+  "kind": "standard_library_only_source_metadata_readback",
+  "project_code_executed": false,
+  "scope": [
+    "bootstrap.py",
+    "cold_worker.py"
+  ],
+  "sources": [
+    {
+      "actual_sites": [
+        [
+          279,
+          "compile"
+        ],
+        [
+          279,
+          "exec"
+        ]
+      ],
+      "file": "bootstrap.py",
+      "matched": true,
+      "recorded_sites": [
+        [
+          279,
+          "compile"
+        ],
+        [
+          279,
+          "exec"
+        ]
+      ],
+      "source": {
+        "bytes": 16046,
+        "sha256": "5453fa1932242584fd7c2e0c174e9183a53ee79c32a0d7099c7b1f32c5802d9e"
+      }
+    },
+    {
+      "actual_sites": [
+        [
+          31,
+          "compile"
+        ],
+        [
+          31,
+          "exec"
+        ],
+        [
+          90,
+          "compile"
+        ],
+        [
+          90,
+          "exec"
+        ],
+        [
+          244,
+          "compile"
+        ]
+      ],
+      "file": "cold_worker.py",
+      "matched": true,
+      "recorded_sites": [
+        [
+          31,
+          "compile"
+        ],
+        [
+          31,
+          "exec"
+        ],
+        [
+          90,
+          "compile"
+        ],
+        [
+          90,
+          "exec"
+        ],
+        [
+          244,
+          "compile"
+        ]
+      ],
+      "source": {
+        "bytes": 16266,
+        "sha256": "9e7ef917520240778c03f5db3729beb63dbfe61d53fc8a97f28b9057a1128130"
+      }
+    }
+  ],
+  "target_checks_repeated": false
+}

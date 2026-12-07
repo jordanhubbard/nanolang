@@ -71,18 +71,6 @@
       "portable_ast_sha256": "fb085cf3ab4f261339010a71ff1559e7d587e9d2e62db90143c17d36d2f9c2b0"
     },
     {
-      "file": "bootstrap.py",
-      "line": 267,
-      "operation": "exec",
-      "portable_ast_sha256": "1724f9bf438c2b44584004dacdf558d54f38b4c71897a66789a1a88aff84a7e7"
-    },
-    {
-      "file": "bootstrap.py",
-      "line": 267,
-      "operation": "compile",
-      "portable_ast_sha256": "5a99928c6ee3b7c75ecc26a6f91f6066a697bc1e6034255fcad73b2248a0382d"
-    },
-    {
       "file": "loader.py",
       "line": 274,
       "operation": "compile",
@@ -95,20 +83,44 @@
       "portable_ast_sha256": "0cd75576c75066ee64ac23a51488c62aa91584a34ea389ed7492b5600fde96a5"
     },
     {
-      "file": "cold_worker.py",
-      "line": 70,
+      "file": "bootstrap.py",
+      "line": 279,
+      "operation": "compile",
+      "portable_ast_sha256": "5a99928c6ee3b7c75ecc26a6f91f6066a697bc1e6034255fcad73b2248a0382d"
+    },
+    {
+      "file": "bootstrap.py",
+      "line": 279,
       "operation": "exec",
-      "portable_ast_sha256": "724ce581c7d8c89d4f953886b45ee12566d9aa1ef64aca276fff40400df9d285"
+      "portable_ast_sha256": "1724f9bf438c2b44584004dacdf558d54f38b4c71897a66789a1a88aff84a7e7"
     },
     {
       "file": "cold_worker.py",
-      "line": 70,
+      "line": 31,
+      "operation": "compile",
+      "portable_ast_sha256": "e34d94f7be7225011a6ccd1ed40ff93d9fe267725682bfdb17b7a5a1ab50e6cb"
+    },
+    {
+      "file": "cold_worker.py",
+      "line": 31,
+      "operation": "exec",
+      "portable_ast_sha256": "e4cefd6e778a5e2e767f56512c088bc849d30b9ae63a81619420fab6233df418"
+    },
+    {
+      "file": "cold_worker.py",
+      "line": 90,
       "operation": "compile",
       "portable_ast_sha256": "916ffc8a96f14d4db898515be729aac155d10b1c3b8b2190bbca5466af9bbee0"
     },
     {
       "file": "cold_worker.py",
-      "line": 217,
+      "line": 90,
+      "operation": "exec",
+      "portable_ast_sha256": "724ce581c7d8c89d4f953886b45ee12566d9aa1ef64aca276fff40400df9d285"
+    },
+    {
+      "file": "cold_worker.py",
+      "line": 244,
       "operation": "compile",
       "portable_ast_sha256": "549278d336871bd06a886da69a41f6fa954987197d02c1aca3fd27988c46ae48"
     }
@@ -715,6 +727,20 @@
       "bytes": 1809,
       "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/readers/sampler_custody.py",
       "sha256": "d3e0ae63f30881dfa0658001eb0d167c3bb5fc13f66bb45c1d14aa5e85969bf4"
+    }
+  },
+  "refreshed_execution_census_scope": [
+    "bootstrap.py",
+    "cold_worker.py"
+  ],
+  "refreshed_execution_census_sources": {
+    "bootstrap.py": {
+      "bytes": 16046,
+      "sha256": "5453fa1932242584fd7c2e0c174e9183a53ee79c32a0d7099c7b1f32c5802d9e"
+    },
+    "cold_worker.py": {
+      "bytes": 16266,
+      "sha256": "9e7ef917520240778c03f5db3729beb63dbfe61d53fc8a97f28b9057a1128130"
     }
   },
   "request_map": {
