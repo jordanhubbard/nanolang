@@ -1,0 +1,22 @@
+{
+  "kind": "local-emitter-complete-v2",
+  "started_at": "2026-12-07T18:49:08.582087+00:00",
+  "source_before_sha256": {
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/native-emitter-local-1298-20261207/run.py": "7acf0fc5254288a1d1340006b45a1b6bdeb24b14a2e1f9ad5fdd5945f349227a",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/native-emitter-local-1298-20261207/README.md": "57319262cf9dd60afb33e2e5bb7e9b75b0a8be9f21cd7555148377ccaf3ba0be",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/native-emitter-local-1298-20261207/source-identity.json": "e71c89936fd52f2ac779420a1af0bfa2d577dc6eaed656d88dc8e54fa7d94440",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/Makefile.gnu": "2e369204816cda278bf1dfe0c95e7bdb592e5c9ed1f31fe54557f2e2fe1116c5",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/GNUmakefile": "5b0e30a30e733c4fc7171ecd027fc2727809bdb96c8471b3bdee813a7a22dcca",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/src/main.c": "b8591f236f4b1a5ebb8d43446a9ec22176bd586df9b2d8f297f02e040d32a760",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/src/env.c": "24e2235c1165586ac924341c3959b550db53802362e667feae3e217e61582bb2",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/src/eval.c": "559826bd6e9acfbe65242da00c1e846c9e44a54b6bbe5a92084f9437d59d3245",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/src/runtime/shadow_observation.h": "2d8636c7f91e397c041478559b85660c48651e2ccd43a8aa6f9bb742ae67335c",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/tests/test_native_shadow_emitter.py": "220565d5e09692817bb6e0c5346d857b26b9d56c38e7877cf466906d670c78d5",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/local-emitter-and-registered-results-v1-review.json": "f6617c39bda10b681a851841dfcd91d321fc7f0c9ca3b5961f3c537b6f4855d9",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/local-emitter-and-registered-results-v1-invocation.json": "ad52c8f951c0d1c992e53ac914c92b0c70f9335e119c6934f590dd3567ff06b5"
+  },
+  "prompt_sha256": "c749690cfa61d99b1c86cacfb88c165a0d6e93ebba5be4eec02e1a58cb6fe013",
+  "complete": false,
+  "pid": 436170,
+  "pgid": 436170
+}

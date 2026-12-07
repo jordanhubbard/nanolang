@@ -1,0 +1,142 @@
+{
+  "cleanup": {
+    "children": [
+      {
+        "pid": 439931,
+        "returncode": 0
+      },
+      {
+        "pid": 439938,
+        "returncode": -9
+      }
+    ],
+    "live_children": []
+  },
+  "materialized": {
+    "compiler_attempted": false,
+    "counts": {
+      ".": {
+        "bytes": 728487,
+        "files": 18
+      },
+      ".claude": {
+        "bytes": 1897,
+        "files": 2
+      },
+      ".codex": {
+        "bytes": 704,
+        "files": 2
+      },
+      ".cursor": {
+        "bytes": 7162,
+        "files": 6
+      },
+      ".factory": {
+        "bytes": 8448,
+        "files": 1
+      },
+      ".github": {
+        "bytes": 425184,
+        "files": 61
+      },
+      ".literate": {
+        "bytes": 1055,
+        "files": 5
+      },
+      ".mac": {
+        "bytes": 780,
+        "files": 2
+      },
+      ".vscode": {
+        "bytes": 2336,
+        "files": 3
+      },
+      "C-samples": {
+        "bytes": 42796,
+        "files": 4
+      },
+      "agents": {
+        "bytes": 298,
+        "files": 1
+      },
+      "bench": {
+        "bytes": 5137,
+        "files": 6
+      },
+      "catalogs": {
+        "bytes": 6863,
+        "files": 6
+      },
+      "docs": {
+        "bytes": 17006208333,
+        "files": 363871
+      }
+    },
+    "kind": "post_failure_staging_inventory"
+  },
+  "native_or_build_attempted": false,
+  "old_runner_commit": "5f2a8d514fc",
+  "original_failure_root": "/vol1/nanolang/qualification-sidecars/original-emitter-local-1796669419213205012",
+  "original_git_evidence_blob_bytes": 31071517623,
+  "original_git_evidence_files": 673167,
+  "original_git_evidence_size_method": "git ls-tree -r -l 9d7ce352cabbc374fae0e3d7bfbe5f21908f66c3 -- docs/evidence",
+  "result": {
+    "error": "RuntimeError('I refuse my source-pinned local emitter diagnostic.')",
+    "full_native_platform_accepted": false,
+    "full_suite_run": false,
+    "kind": "original_emitter_local_diagnostic",
+    "native_compiler_attempted": false,
+    "orchestration_complete": false,
+    "ordinary_setup_passed": false,
+    "output": "/vol1/nanolang/qualification-sidecars/original-emitter-local-1796669419213205012",
+    "records": {
+      "checkout": {
+        "argv": [
+          "/usr/bin/git",
+          "checkout",
+          "--detach",
+          "9d7ce352cabbc374fae0e3d7bfbe5f21908f66c3"
+        ],
+        "cwd": "/vol1/nanolang/qualification-sidecars/original-emitter-local-1796669419213205012/source",
+        "pid": 439938,
+        "returncode": -9,
+        "seconds": 120.11510240999633,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "timed_out": true,
+        "timeout_seconds": 120
+      },
+      "clone": {
+        "argv": [
+          "/usr/bin/git",
+          "clone",
+          "--shared",
+          "--no-checkout",
+          "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204",
+          "/vol1/nanolang/qualification-sidecars/original-emitter-local-1796669419213205012/source"
+        ],
+        "cwd": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204",
+        "pid": 439931,
+        "returncode": 0,
+        "seconds": 0.0337117449962534,
+        "stderr": {
+          "bytes": 112,
+          "sha256": "066cc343cac905b70ff398bb7c52c7aa18e84720a96f9bb7d5b0551fee001309"
+        },
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "timed_out": false,
+        "timeout_seconds": 120
+      }
+    },
+    "release_accepted": false
+  }
+}

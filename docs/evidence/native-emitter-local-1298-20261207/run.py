@@ -135,6 +135,7 @@ def main():
         ordinary_cache_initially_cold=True, cache=str(output/'cache'), tmpdir=str(output/'tmp'),
         ordinary_attempts=1, trace_attempts_at_most=1, trace_only_after_failure=True,
         source_clone_shared_objects_read_only=True, output_root=str(output),
+        historical_evidence_only_excluded='docs/evidence',
         runner_sha256=sha(Path(__file__).resolve()), full_suite_run=False,
         full_native_platform_accepted=False, release_accepted=False))
     previous = {n: signal.signal(n, interrupt) for n in SIGNALS}
@@ -145,12 +146,28 @@ def main():
             ROOT, env, output, 'clone', 120)
         need(records['clone']['returncode'] == 0 and not records['clone']['timed_out'])
         source = output/'source'
+        # I exclude only historical evidence, not compiler/test/library inputs.
+        patterns = b'/*\n!/docs/evidence/\n'
+        admit(source/'.git/info')
+        with (source/'.git/info/sparse-checkout').open('xb') as stream:
+            stream.write(patterns)
+        records['sparse_config'] = command(['/usr/bin/git','config','core.sparseCheckout','true'],
+            source, env, output, 'sparse-config', 20)
+        records['sparse_mode'] = command(['/usr/bin/git','config','core.sparseCheckoutCone','false'],
+            source, env, output, 'sparse-mode', 20)
+        need(records['sparse_config']['returncode'] == records['sparse_mode']['returncode'] == 0)
+        write(output/'source-layout.json', dict(excluded_only='docs/evidence',
+            patterns=patterns.decode('ascii'), pattern_sha256=hashlib.sha256(patterns).hexdigest(),
+            compiler_test_library_inputs_excluded=False))
         records['checkout'] = command(['/usr/bin/git','checkout','--detach',SOURCE], source, env, output, 'checkout', 120)
         need(records['checkout']['returncode'] == 0 and not records['checkout']['timed_out'])
         records['tree'] = command(['/usr/bin/git','rev-parse','HEAD^{tree}'], source, env, output, 'tree', 20)
         records['clean_before'] = command(['/usr/bin/git','diff','--exit-code','HEAD','--'], source, env, output, 'clean-before', 30)
         need(records['tree']['returncode'] == records['clean_before']['returncode'] == 0)
         need((output/'tree.stdout').read_text().strip() == 'b1c806d7b08aae74c908de94859d82bcddac6c2e')
+        need(not (source/'docs/evidence').exists() and
+             all((source/name).exists() for name in ('src', 'src_nano', 'modules', 'std', 'stdlib',
+                 'tests/selfhost_shadow_emitter.nano', 'Makefile.gnu', 'GNUmakefile', 'scripts')))
         records['git_version'] = command(['/usr/bin/git','--version'], source, env, output, 'git-version', 20)
         need(records['git_version']['returncode'] == 0 and not records['git_version']['timed_out'])
         records['compiler'] = command(['/usr/bin/gcc','--version'], source, env, output, 'compiler', 20)

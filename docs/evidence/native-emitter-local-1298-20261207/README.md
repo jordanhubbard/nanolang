@@ -47,3 +47,21 @@ orphans after a leader exits normally. I never signal a numeric PGID after its
 leader has been reaped, avoiding PGID-reuse harm; the fixed original Make/compiler
 paths are relied upon to join their normal descendants. This is a disclosed
 runner limitation, not a full native lifecycle qualification.
+
+My approved first run stops before build/target execution: whole-tree checkout
+exceeds its120second staging budget. I retain the raw failure, terminated child
+and [post-failure materialization inventory](staging-failure.json). It copied
+363871documentation files/17006208333bytes before reaching source directories.
+Original9d contains673167historical-evidence files totaling31071517623blob bytes.
+This proves excessive historical-data materialization in my staging path; I do
+not label it a compiler defect or infer a general storage failure.
+
+My successor excludes ONLY `docs/evidence` via explicit non-cone sparse-checkout
+patterns before checkout. Compiler/library/runtime/test/Make/scripts and all
+other files remain from the exact same original9d tree. I record the patterns,
+require the excluded directory absent and required source/test roots present,
+and retain original tree and clean-source checks. This omits no product input,
+shadow, assertion or test. I preserve the original failed cohort unchanged.
+Checkout remains120seconds, build1500, setup300 and child shadow10; I increase
+no limit. Neither ordinary nor trace/native build ran in the failed attempt.
+The new staging path requires fresh exact-input approval before execution.
