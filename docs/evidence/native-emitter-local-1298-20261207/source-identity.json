@@ -1,0 +1,59 @@
+{
+  "files": [
+    {
+      "bytes": 110479,
+      "equal_to_git_source": true,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/src/main.c",
+      "phase_call_occurrences": 5,
+      "phase_trace_switch_occurrences": 0,
+      "sha256": "b8591f236f4b1a5ebb8d43446a9ec22176bd586df9b2d8f297f02e040d32a760"
+    },
+    {
+      "bytes": 362092,
+      "equal_to_git_source": true,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/src/eval.c",
+      "phase_call_occurrences": 2,
+      "phase_trace_switch_occurrences": 0,
+      "sha256": "559826bd6e9acfbe65242da00c1e846c9e44a54b6bbe5a92084f9437d59d3245"
+    },
+    {
+      "bytes": 2665,
+      "equal_to_git_source": true,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/src/runtime/shadow_observation.h",
+      "phase_call_occurrences": 1,
+      "phase_trace_switch_occurrences": 1,
+      "sha256": "2d8636c7f91e397c041478559b85660c48651e2ccd43a8aa6f9bb742ae67335c"
+    },
+    {
+      "bytes": 528718,
+      "equal_to_git_source": true,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/Makefile.gnu",
+      "phase_call_occurrences": 0,
+      "phase_trace_switch_occurrences": 0,
+      "sha256": "2e369204816cda278bf1dfe0c95e7bdb592e5c9ed1f31fe54557f2e2fe1116c5"
+    },
+    {
+      "bytes": 9593,
+      "equal_to_git_source": true,
+      "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/tests/test_native_shadow_emitter.py",
+      "phase_call_occurrences": 0,
+      "phase_trace_switch_occurrences": 0,
+      "sha256": "220565d5e09692817bb6e0c5346d857b26b9d56c38e7877cf466906d670c78d5"
+    }
+  ],
+  "nominal_checkout_is_different": true,
+  "project_code_executed": false,
+  "source": "9d7ce352cabbc374fae0e3d7bfbe5f21908f66c3",
+  "tracked_diff_returncode": 0,
+  "tracked_paths": [
+    "src",
+    "src_nano",
+    "modules",
+    "std",
+    "stdlib",
+    "tests",
+    "Makefile.gnu",
+    "GNUmakefile"
+  ],
+  "worktree": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204"
+}
