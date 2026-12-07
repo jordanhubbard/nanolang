@@ -1,0 +1,469 @@
+{
+  "candidate": "9c1aad275c19bfe0f949423d4369d634235189fc",
+  "architecture": "aarch64",
+  "local_original_cache_workers_passed": true,
+  "array_record_cases": 6,
+  "array_record_skipped": 0,
+  "cache_cases": 284,
+  "cache_executed_passed": 250,
+  "cache_original_guarded_skips": 34,
+  "worker_cases": 3,
+  "worker_skipped": 0,
+  "original_array_budget_seconds": 600,
+  "original_cache_workers_budget_seconds": 9000,
+  "cache_workers_elapsed_seconds": 2752.073750540003,
+  "scopes_empty": true,
+  "worker_probe_sha256": "70bd526185d74a942c617ab8de401f0a93427ffba215921355d016aa476e2737",
+  "qualified_producer_reused": true,
+  "passing_bootstrap_native_emitter_and_unit_cohorts_repeated": false,
+  "blocks": [
+    {
+      "modules": [
+        "test_bytecode_shadows"
+      ],
+      "reported": 42,
+      "executed_passed": 42,
+      "skipped": 0,
+      "seconds": 77.4,
+      "summary": "OK",
+      "observed_markers": "..........................................",
+      "verbose": [],
+      "source_declared_skip_guards": []
+    },
+    {
+      "modules": [
+        "test_module_cache_publication"
+      ],
+      "reported": 57,
+      "executed_passed": 48,
+      "skipped": 9,
+      "seconds": 330.671,
+      "summary": "OK (skipped=9)",
+      "observed_markers": ".........s..s........sss.ss.................s..........s.",
+      "verbose": [],
+      "source_declared_skip_guards": [
+        {
+          "name": "tests.test_module_cache_publication.ModuleCachePublication.test_device_sync_order_and_failure_recovery",
+          "skip_sites": [
+            {
+              "line": 305,
+              "expression": "unittest.skipUnless(sys.platform == 'darwin', 'I use F_FULLFSYNC on Darwin')"
+            }
+          ]
+        },
+        {
+          "name": "tests.test_module_cache_publication.ModuleCachePublication.test_failed_final_link_preserves_previous_generation",
+          "skip_sites": [
+            {
+              "line": 1137,
+              "expression": "unittest.skipUnless(sys.platform == 'darwin', 'I have integrated Darwin linker records')"
+            }
+          ]
+        },
+        {
+          "name": "tests.test_module_cache_publication.ModuleCachePublication.test_linker_archive_bytes_and_search_invalidate_reuse",
+          "skip_sites": [
+            {
+              "line": 1063,
+              "expression": "unittest.skipUnless(sys.platform == 'darwin', 'I have integrated Darwin linker records')"
+            }
+          ]
+        },
+        {
+          "name": "tests.test_module_cache_publication.ModuleCachePublication.test_linker_at_sign_paths_reuse_and_invalidate",
+          "skip_sites": [
+            {
+              "line": 119,
+              "expression": "unittest.skipUnless(sys.platform == 'darwin', 'I have integrated Darwin linker records')"
+            }
+          ]
+        },
+        {
+          "name": "tests.test_module_cache_publication.ModuleCachePublication.test_linker_capture_fallback_and_response_file",
+          "skip_sites": [
+            {
+              "line": 1224,
+              "expression": "unittest.skipUnless(sys.platform == 'darwin', 'I have integrated Darwin linker records')"
+            }
+          ]
+        },
+        {
+          "name": "tests.test_module_cache_publication.ModuleCachePublication.test_linker_mutation_does_not_cache_unlinked_bytes",
+          "skip_sites": [
+            {
+              "line": 1079,
+              "expression": "unittest.skipUnless(sys.platform == 'darwin', 'I have integrated Darwin linker records')"
+            }
+          ]
+        },
+        {
+          "name": "tests.test_module_cache_publication.ModuleCachePublication.test_linker_record_boundaries",
+          "skip_sites": [
+            {
+              "line": 1181,
+              "expression": "unittest.skipUnless(sys.platform == 'darwin', 'I have integrated Darwin linker records')"
+            }
+          ]
+        },
+        {
+          "name": "tests.test_module_cache_publication.ModuleCachePublication.test_preprocessing_veto_preserves_original_pch_mode",
+          "skip_sites": [
+            {
+              "line": 1041,
+              "expression": "self.skipTest(\"I exercise Clang's explicit PCH mode here\")"
+            }
+          ]
+        },
+        {
+          "name": "tests.test_module_cache_publication.ModuleCachePublication.test_unsupported_device_sync_fails_closed",
+          "skip_sites": [
+            {
+              "line": 309,
+              "expression": "unittest.skipUnless(sys.platform == 'darwin', 'I use F_FULLFSYNC on Darwin')"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modules": [
+        "test_linux_link_cache"
+      ],
+      "reported": 4,
+      "executed_passed": 4,
+      "skipped": 0,
+      "seconds": 14.084,
+      "summary": "OK",
+      "observed_markers": "....",
+      "verbose": [],
+      "source_declared_skip_guards": []
+    },
+    {
+      "modules": [
+        "test_source_snapshots",
+        "test_response_driver_grammar",
+        "test_gnu_tool_queries"
+      ],
+      "reported": 132,
+      "executed_passed": 108,
+      "skipped": 24,
+      "seconds": 2245.651,
+      "summary": "OK (skipped=24)",
+      "observed_markers": ".......ssssssssss...................ssss..............ss.....................s......s.s...sss............s..s.......................",
+      "verbose": [],
+      "source_declared_skip_guards": [
+        {
+          "name": "tests.test_source_snapshots.SourceSnapshots.test_apple_external_capture_preserves_tool_diagnostics",
+          "skip_sites": [
+            {
+              "line": 2314,
+              "expression": "self.skipTest('I preserve selected Apple capture diagnostics')"
+            }
+          ]
+        },
+        {
+          "name": "tests.test_source_snapshots.SourceSnapshots.test_apple_external_macro_inputs_use_selected_backend_capture",
+          "skip_sites": [
+            {
+              "line": 1480,
+              "expression": "self.skipTest('I exercise the selected Apple external assembler backend')"
+            }
+          ]
+        },
+        {
+          "name": "tests.test_source_snapshots.SourceSnapshots.test_apple_external_macro_nested_changes_and_recovery",
+          "skip_sites": [
+            {
+              "line": 1494,
+              "expression": "self.skipTest('I exercise the selected Apple external assembler backend')"
+            }
+          ]
+        },
+        {
+          "name": "tests.test_source_snapshots.SourceSnapshots.test_apple_external_query_failure_and_recovery",
+          "skip_sites": [
+            {
+              "line": 2192,
+              "expression": "self.skipTest('I exercise selected Apple backend query failures')"
+            }
+          ]
+        },
+        {
+          "name": "tests.test_source_snapshots.SourceSnapshots.test_apple_failed_capture_refuses_uncaptured_cold_output",
+          "skip_sites": [
+            {
+              "line": 2177,
+              "expression": "self.skipTest('I characterize failed Apple capture with restored inputs')"
+            }
+          ]
+        },
+        {
+          "name": "tests.test_source_snapshots.SourceSnapshots.test_apple_lowercase_assembly_is_preprocessed",
+          "skip_sites": [
+            {
+              "line": 496,
+              "expression": "self.skipTest(\"I exercise Apple Clang's lowercase assembler default\")"
+            }
+          ]
+        },
+        {
+          "name": "tests.test_source_snapshots.SourceSnapshots.test_apple_native_unit_capture_debug_identity",
+          "skip_sites": [
+            {
+              "line": 961,
+              "expression": "self.skipTest('I exercise the selected Apple external assembler capture')"
+            }
+          ]
+        },
+        {
+          "name": "tests.test_source_snapshots.SourceSnapshots.test_apple_native_unit_capture_failure_recovery",
+          "skip_sites": [
+            {
+              "line": 826,
+              "expression": "self.skipTest('I exercise the selected Apple native unit capture')"
+            }
+          ]
+        },
+        {
+          "name": "tests.test_source_snapshots.SourceSnapshots.test_apple_native_unit_copy_failure_recovery",
+          "skip_sites": [
+            {
+              "line": 830,
+              "expression": "self.skipTest('I exercise selected Apple native unit transport')"
+            }
+          ]
+        },
+        {
+          "name": "tests.test_source_snapshots.SourceSnapshots.test_apple_selected_external_backend_expands_macro_reads",
+          "skip_sites": [
+            {
+              "line": 2412,
+              "expression": "self.skipTest('I characterize the selected Apple external assembler backend')"
+            }
+          ]
+        },
+        {
+          "name": "tests.test_source_snapshots.SourceSnapshots.test_clang_assembler_cache_restored_inputs",
+          "skip_sites": [
+            {
+              "line": 1450,
+              "expression": "self.skipTest('I exercise GCC literal capture separately')"
+            }
+          ]
+        },
+        {
+          "name": "tests.test_source_snapshots.SourceSnapshots.test_clang_external_assembler_cache_restored_inputs",
+          "skip_sites": [
+            {
+              "line": 1460,
+              "expression": "self.skipTest(\"I need Clang's external assembler selector\")"
+            }
+          ]
+        },
+        {
+          "name": "tests.test_source_snapshots.SourceSnapshots.test_clang_external_assembler_requires_read_capture",
+          "skip_sites": [
+            {
+              "line": 2130,
+              "expression": "self.skipTest(\"I characterize Clang's external assembler boundary\")"
+            }
+          ]
+        },
+        {
+          "name": "tests.test_source_snapshots.SourceSnapshots.test_clang_retained_assembly_expands_external_inputs",
+          "skip_sites": [
+            {
+              "line": 2083,
+              "expression": "self.skipTest('I test the Clang assembly-output candidate here')"
+            }
+          ]
+        },
+        {
+          "name": "tests.test_source_snapshots.SourceSnapshots.test_external_assembler_cache_nested_changes_and_recovery",
+          "skip_sites": [
+            {
+              "line": 1475,
+              "expression": "self.skipTest(\"I need Clang's external assembler selector\")"
+            }
+          ]
+        },
+        {
+          "name": "tests.test_source_snapshots.SourceSnapshots.test_external_unadmitted_flags_keep_the_original_path",
+          "skip_sites": [
+            {
+              "line": 2290,
+              "expression": "self.skipTest(\"I exercise Clang's external assembler selector\")"
+            }
+          ]
+        },
+        {
+          "name": "tests.test_source_snapshots.SourceSnapshots.test_linux_clang_external_macros_replay_captured_reads",
+          "skip_sites": [
+            {
+              "line": 1717,
+              "expression": "self.skipTest('I exercise Clang with the Linux GNU assembler')"
+            },
+            {
+              "line": 1721,
+              "expression": "self.skipTest('I need the selected external assembler')"
+            },
+            {
+              "line": 1725,
+              "expression": "self.skipTest('I need a tested GNU assembler replay version')"
+            }
+          ]
+        },
+        {
+          "name": "tests.test_source_snapshots.SourceSnapshots.test_native_single_source_output",
+          "skip_sites": [
+            {
+              "line": 766,
+              "expression": "self.skipTest('I exercise selected Apple native unit transport')"
+            }
+          ]
+        },
+        {
+          "name": "tests.test_source_snapshots.SourceSnapshots.test_native_unit_post_capture_reads",
+          "skip_sites": [
+            {
+              "line": 691,
+              "expression": "self.skipTest('I exercise selected Apple native unit transport')"
+            }
+          ]
+        },
+        {
+          "name": "tests.test_source_snapshots.SourceSnapshots.test_preprocessed_unit_post_link_validation_deadline",
+          "skip_sites": [
+            {
+              "line": 343,
+              "expression": "self.skipTest('I need the selected Clang assembler query')"
+            }
+          ]
+        },
+        {
+          "name": "tests.test_source_snapshots.SourceSnapshots.test_raw_unit_post_link_validation_deadline",
+          "skip_sites": [
+            {
+              "line": 337,
+              "expression": "self.skipTest('I need the selected Clang assembler query')"
+            }
+          ]
+        },
+        {
+          "name": "tests.test_source_snapshots.SourceSnapshots.test_recovery_parent_allows_slow_capture",
+          "skip_sites": [
+            {
+              "line": 1311,
+              "expression": "self.skipTest('I delay Clang capture discovery')"
+            }
+          ]
+        },
+        {
+          "name": "tests.test_source_snapshots.SourceSnapshots.test_shared_link_preserves_framework_pairs",
+          "skip_sites": [
+            {
+              "line": 2823,
+              "expression": "self.skipTest('I exercise Darwin framework pairs here')"
+            }
+          ]
+        },
+        {
+          "name": "tests.test_source_snapshots.SourceSnapshots.test_slow_production_capture_and_timeout_independent_reuse",
+          "skip_sites": [
+            {
+              "line": 101,
+              "expression": "self.skipTest('I delay Clang capture discovery here')"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modules": [
+        "test_link_argument_transport"
+      ],
+      "reported": 20,
+      "executed_passed": 19,
+      "skipped": 1,
+      "seconds": 46.694,
+      "summary": "OK (skipped=1)",
+      "observed_markers": ".....s..............",
+      "verbose": [],
+      "source_declared_skip_guards": [
+        {
+          "name": "tests.test_link_argument_transport.LinkArgumentAcceptance.test_forwarded_apple_repeated_root_rejects_and_recovers",
+          "skip_sites": [
+            {
+              "line": 165,
+              "expression": "unittest.skipUnless(sys.platform == 'darwin', 'I test Apple repeated-root rejection on Darwin')"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modules": [
+        "test_link_response_graph"
+      ],
+      "reported": 16,
+      "executed_passed": 16,
+      "skipped": 0,
+      "seconds": 12.937,
+      "summary": "OK",
+      "observed_markers": "................",
+      "verbose": [],
+      "source_declared_skip_guards": []
+    },
+    {
+      "modules": [
+        "test_link_response_query"
+      ],
+      "reported": 13,
+      "executed_passed": 13,
+      "skipped": 0,
+      "seconds": 9.748,
+      "summary": "OK",
+      "observed_markers": ".............",
+      "verbose": [],
+      "source_declared_skip_guards": []
+    },
+    {
+      "modules": [
+        "test_module_assembly_workers"
+      ],
+      "reported": 3,
+      "executed_passed": 3,
+      "skipped": 0,
+      "seconds": 0.979,
+      "summary": "OK",
+      "observed_markers": "...",
+      "verbose": [
+        {
+          "name": "tests.test_module_assembly_workers.AssemblyWorkers.test_exit_signal_spawn_and_interrupted_wait",
+          "status": "ok"
+        },
+        {
+          "name": "tests.test_module_assembly_workers.AssemblyWorkers.test_non_c_copy_empty_shared_only_and_invalid_limits",
+          "status": "ok"
+        },
+        {
+          "name": "tests.test_module_assembly_workers.AssemblyWorkers.test_overlap_bounds_tail_and_both_output_phases",
+          "status": "ok"
+        }
+      ],
+      "source_declared_skip_guards": []
+    }
+  ],
+  "skip_mapping_scope": "I map observed progress markers to frozen source unittest order. Guard expressions are source-declared reasons; default unittest output reports skip counts without printing each reason.",
+  "raw_root": "/vol1/nanolang/qualification-sidecars/native-original-1796681615923501119/cache-workers",
+  "hosted_CI": false,
+  "release_accepted": false,
+  "remaining": [
+    "full Darwin bootstrap/native/cache legs",
+    "remaining platform/native matrix",
+    "paired factory gain",
+    "hosted CI",
+    "current-main integration",
+    "security/product/full release acceptance"
+  ]
+}

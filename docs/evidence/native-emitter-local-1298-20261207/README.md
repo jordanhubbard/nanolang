@@ -285,3 +285,22 @@ continuation in resume-retained-closure. Historical setup failures remain intact
 This is a local ARM workload result: hosted CI is false and release acceptance
 is false. Cache/workers, full Darwin bootstrap/suites, remaining platform/matrix,
 paired gain, current-main/security/product and release gates remain open.
+
+My [local cache/workers result](native-cache-results.json) at frozen9c1 now
+passes: all6 array/record methods,250 executed cache methods and3 worker methods.
+I report34 original compiler/platform skips among284 cache methods; I do not
+count them as passes. Eight original command-block totals match their frozen
+source inventory. The34 observed skip markers map to original Darwin/selected
+Clang guards; default unittest output reports their counts, while my mapping
+records their source declarations. No test or assertion changes.
+
+The [raw result](native-cache-result.json) binds54.062s array regression and
+2752.074s original cache/workers, both exit0 without timeout under600/9000
+original budgets. Both raw stream byte counts/hashes, all source/retained
+fixture/tool/qualified producer image hashes, current execution-review pins and
+empty owned scopes verify. Worker probe SHA256 is
+70bd526185d74a942c617ab8de401f0a93427ffba215921355d016aa476e2737.
+Raw streams and original-wrapper verified archives remain in the same native
+cohort's cache-workers directory on/vol1. I reuse the qualified producer and
+repeat no passing bootstrap/native/emitter/unit cohort. Full Darwin/platform,
+paired gain, hosted CI, current-main/security/product and release remain open.
