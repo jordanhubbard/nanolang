@@ -227,3 +227,29 @@ ASan/UBSan dependencies and raw stream/image hashes verify; compiler identity
 and tracked source stay unchanged. The source review covers this batch together,
 not a later descriptive acceptance round. Original native12/36, Stage2/bootstrap,
 paired factory gain, current-main/security/product and release gates stay open.
+
+My original local ARM64 native attempt at9c1 builds all tools in40.793s, then
+stops before bootstrap: two of eight assembler controls cannot read their
+retained fixture because I excluded docs/evidence from sparse checkout. I
+preserve the [original result](native-original-initial-result.json),
+[failing streams](native-original-initial-failure.stderr.txt), and
+[reviewed original controller](native-original-run-v1.py.txt). Raw files and
+unchanged images remain at
+/vol1/nanolang/qualification-sidecars/native-original-1796681615923501119.
+My first correction restores the capture manifest directory: the producer-binding
+control passes, while the archive control exposes references into two other
+retained directories. I preserve that [result](native-original-fixture-result.json)
+and [stderr](native-original-fixture-assembler-controls-missing-inputs.stderr).
+My complete candidate-bound closure adds gas246-regression-20261121 and
+gas246-identified-x86-20261121. The single remaining control then passes, followed
+by host assembler admission and all13 unrun regressions. Bootstrap is running.
+I require identical source/tool/image inputs; no passing tool build or control
+repeats. The split receipts remain explicit rather than implying one uninterrupted
+run. Original native and release acceptance remain pending.
+
+My execution review notes these limits: prior unit reuse binds the selected
+GCC and exact unit image/source, rather than claiming new producer provenance;
+assembler controls fail if a required Python dependency is missing; unexpected
+native tool rebuilds fail my final image guard; the diagnostic clone uses Git
+object alternates. My local run cannot establish hosted CI or full release
+acceptance.

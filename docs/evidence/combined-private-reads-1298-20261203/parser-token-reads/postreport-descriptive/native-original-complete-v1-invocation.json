@@ -1,0 +1,48 @@
+{
+  "review_sha256": "b29990c65d1c00dc508b743639682ba68545b97d4e0064448a20134112e3c02a",
+  "kind": "native-original-complete-v1",
+  "started_at": "2026-12-07T22:12:38.078799+00:00",
+  "seconds": 48.25188136199722,
+  "pid": 1504488,
+  "exit_code": 0,
+  "timed_out": false,
+  "tools": [
+    "Read",
+    "Glob",
+    "Grep"
+  ],
+  "restricted": true,
+  "mcp_servers": [],
+  "nested_agents_allowed": false,
+  "source_edits_allowed": false,
+  "prompt_sha256": "4ea9829201a88d87bf1c8fae13eaa22cfe03373f4216361e7daa3a6f0f6d28a2",
+  "source_before_sha256": {
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/native-emitter-local-1298-20261207/native-original-run.py": "82b71584425019698ee194032bcfe9f1d43ef3766775808c13eadde154983770",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/native-emitter-local-1298-20261207/run.py": "85cd9fd997e69c9c54228827e9eaf1cb7cae60f7ca9edcdb1f2f20a3317981bf",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/native-emitter-local-1298-20261207/lookup-reuse-result.json": "3eee67629a1f7611a2f9842d5e0b2535ec830f8650fa5ca42a1c2ac67998123e",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/Makefile.gnu": "2e369204816cda278bf1dfe0c95e7bdb592e5c9ed1f31fe54557f2e2fe1116c5",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/scripts/bootstrap_nanoisa.py": "d099e1091831c5bcacb426e3c47d90b09c3be8b6ed49f6fd6d584c80b32b7dc7",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/scripts/ci_original_qualification_policy.py": "a6ab7e3b32c900a5145086d0faa93600c69e8efcb99e893142e377d87c367ae1",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/scripts/ci_qualification_storage.py": "e5fea0dac0dce7aa37219d695c4faa9f22ee24c284324bde31031fa47391a28e",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/tests/test_native_shadow_emitter.py": "220565d5e09692817bb6e0c5346d857b26b9d56c38e7877cf466906d670c78d5",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/tests/test_native_shadows.py": "7224647f5494feaf00c6ba07a8555bba1043ef66b191d389435ec4e9a5bf2b5e",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/.github/workflows/c-repair-original-gates.yml": "a09176e45effe138892ea2a9b5b4d8cbf66f8368c534b2236100f107c674a7db",
+    "/vol1/nanolang/qualification-sidecars/native-scope-preflight-1796679475704869704/results.json": "24e8d8d64b3bc915a087fb2242afbcee65013765863c30d34fd37b0992302aa8",
+    "/vol1/nanolang/qualification-sidecars/native-scope-preflight-1796679475704869704/nested.json": "3ab7af6ce284ecd7b5475e021fc060a79f83e8a6603ef4b4cabf26c361ed4c6c"
+  },
+  "source_after_sha256": {
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/native-emitter-local-1298-20261207/native-original-run.py": "82b71584425019698ee194032bcfe9f1d43ef3766775808c13eadde154983770",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/native-emitter-local-1298-20261207/run.py": "85cd9fd997e69c9c54228827e9eaf1cb7cae60f7ca9edcdb1f2f20a3317981bf",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/native-emitter-local-1298-20261207/lookup-reuse-result.json": "3eee67629a1f7611a2f9842d5e0b2535ec830f8650fa5ca42a1c2ac67998123e",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/Makefile.gnu": "2e369204816cda278bf1dfe0c95e7bdb592e5c9ed1f31fe54557f2e2fe1116c5",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/scripts/bootstrap_nanoisa.py": "d099e1091831c5bcacb426e3c47d90b09c3be8b6ed49f6fd6d584c80b32b7dc7",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/scripts/ci_original_qualification_policy.py": "a6ab7e3b32c900a5145086d0faa93600c69e8efcb99e893142e377d87c367ae1",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/scripts/ci_qualification_storage.py": "e5fea0dac0dce7aa37219d695c4faa9f22ee24c284324bde31031fa47391a28e",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/tests/test_native_shadow_emitter.py": "220565d5e09692817bb6e0c5346d857b26b9d56c38e7877cf466906d670c78d5",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/tests/test_native_shadows.py": "7224647f5494feaf00c6ba07a8555bba1043ef66b191d389435ec4e9a5bf2b5e",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/.github/workflows/c-repair-original-gates.yml": "a09176e45effe138892ea2a9b5b4d8cbf66f8368c534b2236100f107c674a7db",
+    "/vol1/nanolang/qualification-sidecars/native-scope-preflight-1796679475704869704/results.json": "24e8d8d64b3bc915a087fb2242afbcee65013765863c30d34fd37b0992302aa8",
+    "/vol1/nanolang/qualification-sidecars/native-scope-preflight-1796679475704869704/nested.json": "3ab7af6ce284ecd7b5475e021fc060a79f83e8a6603ef4b4cabf26c361ed4c6c"
+  },
+  "sources_unchanged": true
+}

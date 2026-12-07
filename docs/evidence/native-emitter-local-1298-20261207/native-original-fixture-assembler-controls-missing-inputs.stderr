@@ -1,0 +1,28 @@
+test_actual_native_archive_and_independent_drift_refusals (tests.test_capture_assembler_profile.CaptureAssemblerProfile.test_actual_native_archive_and_independent_drift_refusals) ... ERROR
+test_changed_producer_binding_never_materializes_or_exports (tests.test_ci_select_capture_assembler.SelectCaptureAssembler.test_changed_producer_binding_never_materializes_or_exports) ... ok
+
+======================================================================
+ERROR: test_actual_native_archive_and_independent_drift_refusals (tests.test_capture_assembler_profile.CaptureAssemblerProfile.test_actual_native_archive_and_independent_drift_refusals)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/vol1/nanolang/qualification-sidecars/native-original-1796681615923501119/source/tests/test_capture_assembler_profile.py", line 42, in test_actual_native_archive_and_independent_drift_refusals
+    fixed_profile(root)
+  File "/vol1/nanolang/qualification-sidecars/native-original-1796681615923501119/source/tests/retained_capture_evidence.py", line 15, in fixed_profile
+    materialize_retained_profile(directory, machine='x86_64')
+  File "/vol1/nanolang/qualification-sidecars/native-original-1796681615923501119/source/scripts/ci_capture_assembler_profile.py", line 111, in materialize_retained_profile
+    path.write_bytes(retained_capture_bytes(RETAINED_PREFIX + name))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/vol1/nanolang/qualification-sidecars/native-original-1796681615923501119/source/scripts/ci_capture_assembler_profile.py", line 73, in retained_capture_bytes
+    path = (RETAINED / entry['artifact']).resolve(strict=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1242, in resolve
+    s = self._flavour.realpath(self, strict=strict)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen posixpath>", line 432, in realpath
+  File "<frozen posixpath>", line 476, in _joinrealpath
+FileNotFoundError: [Errno 2] No such file or directory: '/vol1/nanolang/qualification-sidecars/native-original-1796681615923501119/source/docs/evidence/gas246-regression-20261121'
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.019s
+
+FAILED (errors=1)

@@ -1,0 +1,212 @@
+{
+  "architecture": "aarch64",
+  "candidate": "9c1aad275c19bfe0f949423d4369d634235189fc",
+  "cleanup": [
+    {
+      "pid": 1512804,
+      "returncode": 0
+    },
+    {
+      "pid": 1512812,
+      "returncode": 0
+    },
+    {
+      "pid": 1513092,
+      "returncode": 0
+    },
+    {
+      "pid": 1519763,
+      "returncode": 1
+    }
+  ],
+  "controller_pid": 1512751,
+  "failure": {
+    "message": "",
+    "type": "AssertionError"
+  },
+  "host": "sparky",
+  "hosted_CI": false,
+  "images": {
+    "nano_aot_runtime.o": "7ef3050601adfa0bfb3d4c57c93908ae528ddab75a8d4c62cfa64a9a484a2654",
+    "nano_as_capture.so": "ef801f3a5f594ef4a7caf4809986ada8e8a48cbfd35a73d5e4485722e5823de6",
+    "nano_virt": "a10c7ee6df9167e15773ddf47a9f8d00aa2e596a13057e2ce80f98277fea883c",
+    "nano_vm": "701e037c728a98fe590a6d7ac7a518a6f048b231bc27027fecbabfb18eec0c07",
+    "nanoc_c": "1da4cd459a8bc237b7e8921583d6c862c86cf2eaf09d15f724e8f5943c48e549",
+    "nanoisa": "9df3f8d0be4fb7fe1e178eec3797922fb6755a36d013913da8011cfc25b5041f",
+    "nvm2c": "1c8fd989cc766dc189e7b6e6b01bdfe4868d518a2f16e1338f7b2fd6a91b8725"
+  },
+  "local_worker": true,
+  "original_native_workloads_passed": false,
+  "release_accepted": false,
+  "reused_component": {
+    "cases": 14,
+    "image": "/vol1/nanolang/qualification-sidecars/lookup-reuse-1796678375403975113/source-o3/obj/test_eval_builtin_resolution",
+    "image_sha256": "bff167620649fcf1933ad077ba9dfde21d6764da6f59371efeb709f093b8e68e",
+    "result": "/vol1/nanolang/qualification-sidecars/lookup-reuse-1796678375403975113/result.json",
+    "scope": "I retain its exact prior unit inputs; this is not producer-build provenance.",
+    "sha256": "3eee67629a1f7611a2f9842d5e0b2535ec830f8650fa5ca42a1c2ac67998123e"
+  },
+  "scopes_empty": true,
+  "steps": {
+    "assembler-controls": {
+      "argv": [
+        "/usr/bin/systemd-run",
+        "--user",
+        "--scope",
+        "--quiet",
+        "--collect",
+        "--slice=app.slice",
+        "--unit=nanolang-native-9dca8a1bfa3f49fd-assembler-controls.scope",
+        "--property=RuntimeMaxSec=600s",
+        "--property=TimeoutStopSec=2s",
+        "/usr/bin/env",
+        "-i",
+        "CC=/usr/bin/gcc",
+        "GIT_CONFIG_GLOBAL=/dev/null",
+        "GIT_CONFIG_NOSYSTEM=1",
+        "GIT_TERMINAL_PROMPT=0",
+        "HOME=/home/jkh",
+        "LANG=C.UTF-8",
+        "LC_ALL=C.UTF-8",
+        "NANOLANG_QUALIFICATION_ARCHIVES=/vol1/nanolang/qualification-sidecars/native-original-1796681615923501119/archives",
+        "NANO_BUILD_CACHE=/vol1/nanolang/qualification-sidecars/native-original-1796681615923501119/cache",
+        "PATH=/usr/bin:/bin",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "TMPDIR=/vol1/nanolang/qualification-sidecars/native-original-1796681615923501119/tmp",
+        "/usr/bin/python3",
+        "-m",
+        "unittest",
+        "-v",
+        "tests.test_capture_assembler_profile",
+        "tests.test_ci_select_capture_assembler"
+      ],
+      "cwd": "/vol1/nanolang/qualification-sidecars/native-original-1796681615923501119/source",
+      "observer_deadline_seconds": 615,
+      "pid": 1519763,
+      "returncode": 1,
+      "scope": "nanolang-native-9dca8a1bfa3f49fd-assembler-controls.scope",
+      "scope_empty": true,
+      "seconds": 0.11954885901650414,
+      "stderr": {
+        "bytes": 5998,
+        "sha256": "ed4ca11d05c5dd7c21994a1d9192d312e6fdf90de47b0127a8124858cca697eb"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 615,
+      "worker_argv": [
+        "/usr/bin/python3",
+        "-m",
+        "unittest",
+        "-v",
+        "tests.test_capture_assembler_profile",
+        "tests.test_ci_select_capture_assembler"
+      ],
+      "worker_deadline_seconds": 600,
+      "worker_environment": {
+        "CC": "/usr/bin/gcc",
+        "GIT_CONFIG_GLOBAL": "/dev/null",
+        "GIT_CONFIG_NOSYSTEM": "1",
+        "GIT_TERMINAL_PROMPT": "0",
+        "HOME": "/home/jkh",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "NANOLANG_QUALIFICATION_ARCHIVES": "/vol1/nanolang/qualification-sidecars/native-original-1796681615923501119/archives",
+        "NANO_BUILD_CACHE": "/vol1/nanolang/qualification-sidecars/native-original-1796681615923501119/cache",
+        "PATH": "/usr/bin:/bin",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "TMPDIR": "/vol1/nanolang/qualification-sidecars/native-original-1796681615923501119/tmp"
+      }
+    },
+    "tools": {
+      "argv": [
+        "/usr/bin/systemd-run",
+        "--user",
+        "--scope",
+        "--quiet",
+        "--collect",
+        "--slice=app.slice",
+        "--unit=nanolang-native-1c53887639ab41ef-tools.scope",
+        "--property=RuntimeMaxSec=600s",
+        "--property=TimeoutStopSec=2s",
+        "/usr/bin/env",
+        "-i",
+        "CC=/usr/bin/gcc",
+        "GIT_CONFIG_GLOBAL=/dev/null",
+        "GIT_CONFIG_NOSYSTEM=1",
+        "GIT_TERMINAL_PROMPT=0",
+        "HOME=/home/jkh",
+        "LANG=C.UTF-8",
+        "LC_ALL=C.UTF-8",
+        "NANOLANG_QUALIFICATION_ARCHIVES=/vol1/nanolang/qualification-sidecars/native-original-1796681615923501119/archives",
+        "NANO_BUILD_CACHE=/vol1/nanolang/qualification-sidecars/native-original-1796681615923501119/cache",
+        "PATH=/usr/bin:/bin",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "TMPDIR=/vol1/nanolang/qualification-sidecars/native-original-1796681615923501119/tmp",
+        "/usr/bin/make",
+        "-f",
+        "Makefile.gnu",
+        "-j2",
+        "CC=/usr/bin/gcc",
+        "bin/nanoc_c",
+        "nano_virt",
+        "nano_vm",
+        "nvm2c",
+        "nanoisa_dump",
+        "nvm2c-runtime",
+        "obj/test_module_generation_probe",
+        "bin/nano_as_capture.so"
+      ],
+      "cwd": "/vol1/nanolang/qualification-sidecars/native-original-1796681615923501119/source",
+      "observer_deadline_seconds": 615,
+      "pid": 1513092,
+      "returncode": 0,
+      "scope": "nanolang-native-1c53887639ab41ef-tools.scope",
+      "scope_empty": true,
+      "seconds": 40.79285348398844,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 51020,
+        "sha256": "99fbcc759b36630b55d0d3397b18c1d6a70503b15bb288e09337c3addb65dd91"
+      },
+      "timed_out": false,
+      "timeout_seconds": 615,
+      "worker_argv": [
+        "/usr/bin/make",
+        "-f",
+        "Makefile.gnu",
+        "-j2",
+        "CC=/usr/bin/gcc",
+        "bin/nanoc_c",
+        "nano_virt",
+        "nano_vm",
+        "nvm2c",
+        "nanoisa_dump",
+        "nvm2c-runtime",
+        "obj/test_module_generation_probe",
+        "bin/nano_as_capture.so"
+      ],
+      "worker_deadline_seconds": 600,
+      "worker_environment": {
+        "CC": "/usr/bin/gcc",
+        "GIT_CONFIG_GLOBAL": "/dev/null",
+        "GIT_CONFIG_NOSYSTEM": "1",
+        "GIT_TERMINAL_PROMPT": "0",
+        "HOME": "/home/jkh",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "NANOLANG_QUALIFICATION_ARCHIVES": "/vol1/nanolang/qualification-sidecars/native-original-1796681615923501119/archives",
+        "NANO_BUILD_CACHE": "/vol1/nanolang/qualification-sidecars/native-original-1796681615923501119/cache",
+        "PATH": "/usr/bin:/bin",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "TMPDIR": "/vol1/nanolang/qualification-sidecars/native-original-1796681615923501119/tmp"
+      }
+    }
+  }
+}

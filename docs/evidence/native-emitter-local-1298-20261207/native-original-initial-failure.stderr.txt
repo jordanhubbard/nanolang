@@ -1,0 +1,63 @@
+test_actual_native_archive_and_independent_drift_refusals (tests.test_capture_assembler_profile.CaptureAssemblerProfile.test_actual_native_archive_and_independent_drift_refusals) ... ERROR
+test_existing_native_inputs_are_never_overwritten (tests.test_capture_assembler_profile.CaptureAssemblerProfile.test_existing_native_inputs_are_never_overwritten) ... ok
+test_manifest_drift_refuses_before_returning_a_native_input (tests.test_capture_assembler_profile.CaptureAssemblerProfile.test_manifest_drift_refuses_before_returning_a_native_input) ... ok
+test_other_native_architecture_refuses_before_materialization (tests.test_capture_assembler_profile.CaptureAssemblerProfile.test_other_native_architecture_refuses_before_materialization) ... ok
+test_ambiguous_compiler_command_is_preserved_and_refused (tests.test_ci_select_capture_assembler.SelectCaptureAssembler.test_ambiguous_compiler_command_is_preserved_and_refused) ... ok
+test_changed_producer_binding_never_materializes_or_exports (tests.test_ci_select_capture_assembler.SelectCaptureAssembler.test_changed_producer_binding_never_materializes_or_exports) ... ERROR
+test_missing_supplied_profile_never_repeats_its_producer (tests.test_ci_select_capture_assembler.SelectCaptureAssembler.test_missing_supplied_profile_never_repeats_its_producer) ... ok
+test_unknown_family_never_builds_or_exports_a_profile (tests.test_ci_select_capture_assembler.SelectCaptureAssembler.test_unknown_family_never_builds_or_exports_a_profile) ... ok
+
+======================================================================
+ERROR: test_actual_native_archive_and_independent_drift_refusals (tests.test_capture_assembler_profile.CaptureAssemblerProfile.test_actual_native_archive_and_independent_drift_refusals)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/vol1/nanolang/qualification-sidecars/native-original-1796681615923501119/source/tests/test_capture_assembler_profile.py", line 42, in test_actual_native_archive_and_independent_drift_refusals
+    fixed_profile(root)
+  File "/vol1/nanolang/qualification-sidecars/native-original-1796681615923501119/source/tests/retained_capture_evidence.py", line 15, in fixed_profile
+    materialize_retained_profile(directory, machine='x86_64')
+  File "/vol1/nanolang/qualification-sidecars/native-original-1796681615923501119/source/scripts/ci_capture_assembler_profile.py", line 100, in materialize_retained_profile
+    expected = retained_profile_metadata()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/vol1/nanolang/qualification-sidecars/native-original-1796681615923501119/source/scripts/ci_capture_assembler_profile.py", line 86, in retained_profile_metadata
+    metadata = json.loads(retained_capture_bytes(RETAINED_PREFIX + 'build.json'))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/vol1/nanolang/qualification-sidecars/native-original-1796681615923501119/source/scripts/ci_capture_assembler_profile.py", line 66, in retained_capture_bytes
+    manifest = (RETAINED / 'manifest.json').read_bytes()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1021, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/vol1/nanolang/qualification-sidecars/native-original-1796681615923501119/source/docs/evidence/capture-complete-hosted-20261122/manifest.json'
+
+======================================================================
+ERROR: test_changed_producer_binding_never_materializes_or_exports (tests.test_ci_select_capture_assembler.SelectCaptureAssembler.test_changed_producer_binding_never_materializes_or_exports)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/vol1/nanolang/qualification-sidecars/native-original-1796681615923501119/source/tests/test_ci_select_capture_assembler.py", line 23, in test_changed_producer_binding_never_materializes_or_exports
+    self.refusal('2.46', 'native qualification', foreign_producer=True)
+  File "/vol1/nanolang/qualification-sidecars/native-original-1796681615923501119/source/tests/test_ci_select_capture_assembler.py", line 58, in refusal
+    selector.main()
+  File "/vol1/nanolang/qualification-sidecars/native-original-1796681615923501119/source/scripts/ci_select_capture_assembler.py", line 114, in main
+    retained = retained_profile_metadata()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/vol1/nanolang/qualification-sidecars/native-original-1796681615923501119/source/scripts/ci_capture_assembler_profile.py", line 86, in retained_profile_metadata
+    metadata = json.loads(retained_capture_bytes(RETAINED_PREFIX + 'build.json'))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/vol1/nanolang/qualification-sidecars/native-original-1796681615923501119/source/scripts/ci_capture_assembler_profile.py", line 66, in retained_capture_bytes
+    manifest = (RETAINED / 'manifest.json').read_bytes()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1021, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/vol1/nanolang/qualification-sidecars/native-original-1796681615923501119/source/docs/evidence/capture-complete-hosted-20261122/manifest.json'
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.022s
+
+FAILED (errors=2)
