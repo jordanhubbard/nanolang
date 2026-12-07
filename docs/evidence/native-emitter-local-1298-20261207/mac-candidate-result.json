@@ -1,0 +1,94 @@
+{
+  "after": {
+    "clang_sha256": "1590ac950a3d627817d09ade5cb60b2115f17a72182a3141e010b4bcc482a0c9",
+    "sdk": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+    "sdk_version": "27.0"
+  },
+  "before": {
+    "clang_sha256": "1590ac950a3d627817d09ade5cb60b2115f17a72182a3141e010b4bcc482a0c9",
+    "sdk": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+    "sdk_version": "27.0"
+  },
+  "build": {
+    "argv": [
+      "/usr/bin/make",
+      "-f",
+      "Makefile.gnu",
+      "-j2",
+      "bin/nanoc_c",
+      "CC=/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang"
+    ],
+    "cwd": "/Users/jkh/.worktrees/nanolang/mac-lookup-9c1-20261207",
+    "pid": 71673,
+    "returncode": 0,
+    "seconds": 88.732435417,
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 92166,
+      "sha256": "da540bbff7d796b1583fb507a84d5ef90abedbac9ae7593ef49b5377405ea793"
+    },
+    "timed_out": false,
+    "timeout_seconds": 900
+  },
+  "cleanup": [
+    {
+      "pid": 71673,
+      "returncode": 0
+    },
+    {
+      "pid": 74190,
+      "returncode": 0
+    }
+  ],
+  "environment": {
+    "CC": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang",
+    "DEVELOPER_DIR": "/Applications/Xcode.app/Contents/Developer",
+    "GIT_CONFIG_GLOBAL": "/dev/null",
+    "GIT_CONFIG_NOSYSTEM": "1",
+    "GIT_TERMINAL_PROMPT": "0",
+    "HOME": "/Users/jkh",
+    "LANG": "C",
+    "LC_ALL": "C",
+    "NANO_BUILD_CACHE": "/Users/jkh/.local/state/nanolang/qualification/source-prep.Okuxyq/candidate-lookup-native-sdk-bound/cache",
+    "PATH": "/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "SDKROOT": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+    "TMPDIR": "/Users/jkh/.local/state/nanolang/qualification/source-prep.Okuxyq/candidate-lookup-native-sdk-bound/tmp"
+  },
+  "failure": null,
+  "full_emitter_12_passed": false,
+  "image_reuse": false,
+  "kind": "one_candidate_darwin_seed_setup",
+  "ordinary": {
+    "argv": [
+      "/Users/jkh/.worktrees/nanolang/mac-lookup-9c1-20261207/bin/nanoc_c",
+      "/Users/jkh/.worktrees/nanolang/mac-lookup-9c1-20261207/tests/selfhost_shadow_emitter.nano",
+      "-o",
+      "/Users/jkh/.local/state/nanolang/qualification/source-prep.Okuxyq/candidate-lookup-native-sdk-bound/ordinary-emitter"
+    ],
+    "cwd": "/Users/jkh/.worktrees/nanolang/mac-lookup-9c1-20261207",
+    "pid": 74190,
+    "returncode": 0,
+    "seconds": 83.12703670799999,
+    "stderr": {
+      "bytes": 3450,
+      "sha256": "fee8955cd2b30f87bc17767a4353f831c7eef3477e28b3638acf72753b35702c"
+    },
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "timed_out": false,
+    "timeout_seconds": 300
+  },
+  "ordinary_setup_passed": true,
+  "release_accepted": false,
+  "seed_after_sha256": "5553ba28e314122f599552a837f3b3e949ec5e74bb09458eecfae7b456e93dbe",
+  "seed_before_sha256": "5553ba28e314122f599552a837f3b3e949ec5e74bb09458eecfae7b456e93dbe",
+  "source": "9c1aad275c19bfe0f949423d4369d634235189fc",
+  "source_path": "/Users/jkh/.worktrees/nanolang/mac-lookup-9c1-20261207",
+  "tree": "4a5d97956ef9ae2c720e150c264c45b9cf497ccb"
+}

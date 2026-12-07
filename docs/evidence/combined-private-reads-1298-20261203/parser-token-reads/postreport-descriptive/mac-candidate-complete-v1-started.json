@@ -1,0 +1,19 @@
+{
+  "kind": "mac-candidate-complete-v1",
+  "started_at": "2026-12-07T22:24:25.707877+00:00",
+  "source_before_sha256": {
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/native-emitter-local-1298-20261207/mac-candidate.py": "c24f4c986c53f937701f95a3d325e0a5b6abd9b42418033e1d6a3db83dd2831f",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/native-emitter-local-1298-20261207/run.py": "85cd9fd997e69c9c54228827e9eaf1cb7cae60f7ca9edcdb1f2f20a3317981bf",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/native-emitter-local-1298-20261207/mac-focus.py": "690b8df1c294da5152d472b6dc79e9c7e8c46d22e4c3d481356af64e28f55387",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/native-emitter-local-1298-20261207/mac-sdk-bound/result.json": "3fc7de0c6eebedee47c719afee4ec8d7c28079d37b29470f33fe5496c32e9cc7",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/src/eval.c": "3358445f233dbf906105c01ecb40e3d36afdad053e7bf294bc5ddccfd270a377",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/tests/test_eval_builtin_resolution.c": "6cefa4f493a0e49161c43defc2fe876bcdc06e2f8c6f6daa2b7cf4c3e6a6bd8a",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/native-emitter-local-1298-20261207/lookup-reuse-result.json": "3eee67629a1f7611a2f9842d5e0b2535ec830f8650fa5ca42a1c2ac67998123e",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/Makefile.gnu": "2e369204816cda278bf1dfe0c95e7bdb592e5c9ed1f31fe54557f2e2fe1116c5",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/tests/test_native_shadow_emitter.py": "220565d5e09692817bb6e0c5346d857b26b9d56c38e7877cf466906d670c78d5"
+  },
+  "prompt_sha256": "e5736e65c44499f76b992b533cafc9a05964ce9ec770f73690facb84489b797f",
+  "complete": false,
+  "pid": 1577693,
+  "pgid": 1577693
+}

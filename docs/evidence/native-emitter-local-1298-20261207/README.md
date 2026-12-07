@@ -253,3 +253,18 @@ assembler controls fail if a required Python dependency is missing; unexpected
 native tool rebuilds fail my final image guard; the diagnostic clone uses Git
 object alternates. My local run cannot establish hosted CI or full release
 acceptance.
+
+My [candidate Darwin result](mac-candidate-result.json) now passes the original
+ordinary setup on Puck at9c1: C build88.732s and ordinary setup83.127s, both
+exit0 without timeout. I preserve default10 child/300 outer limits, fresh cache
+and private TMPDIR, source/tree/clang/SDK identity, and unchanged seed
+5553ba28e314122f599552a837f3b3e949ec5e74bb09458eecfae7b456e93dbe.
+Both command streams match their recorded byte counts and SHA256 values. Raw
+logs remain on Puck under source-prep.Okuxyq/candidate-lookup-native-sdk-bound
+and on /vol1/nanolang/qualification-sidecars/mac-candidate-20261207.
+The execution review binds controller
+c24f4c986c53f937701f95a3d325e0a5b6abd9b42418033e1d6a3db83dd2831f.
+This accepts this candidate's ordinary setup only; I claim no paired factory
+gain from the historical failure or diagnostic timings. Original failures and
+full12/36/Stage2/bootstrap/cache/platform/current-main/security/release gates
+remain distinct.
