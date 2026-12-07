@@ -1,0 +1,505 @@
+{
+  "reader_control_document": {
+    "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/readers/reader_control_document.py",
+    "sha256": "0f824d7ee5d06ee39966cf731e3d87ef6c8e4d78617f73ce421346604847c3fc",
+    "literal_constants": {
+      "SCHEMAS": {
+        "live": [
+          "absent",
+          "absent_context",
+          "absent_refusal",
+          "disk_guard",
+          "finish_request_ns",
+          "fixture_custody",
+          "generation_refusal",
+          "heartbeat",
+          "independent_parent_exit",
+          "lifecycle",
+          "owner_manifest_readback",
+          "owner_manifest_storage",
+          "pair",
+          "path_refusal",
+          "policy",
+          "post_context",
+          "pre_context",
+          "ready",
+          "report",
+          "report_custody",
+          "sampler_status",
+          "start_command",
+          "zombie",
+          "zombie_context",
+          "zombie_refusal"
+        ],
+        "wrong-parent": [
+          "actual_child_parent",
+          "fixture_custody",
+          "launched_executables",
+          "mixed_context",
+          "mixed_query",
+          "owner_manifest_readback",
+          "owner_manifest_storage",
+          "policies",
+          "queried_parent",
+          "raw_query_rewritten",
+          "references",
+          "refusal",
+          "retained_queries"
+        ],
+        "nonfatal": [
+          "arbitrary_signal_handlers_inspected",
+          "arm",
+          "fixture_custody",
+          "handler_acknowledgment",
+          "heartbeat",
+          "launched_executables",
+          "owner_manifest_readback",
+          "owner_manifest_storage",
+          "policy_incompatible",
+          "references",
+          "refusal",
+          "retained_queries"
+        ],
+        "alarm": [
+          "absent_context",
+          "absent_refusal",
+          "arm",
+          "attach_success_established",
+          "disk_guard",
+          "finish_request_ns",
+          "fixture_custody",
+          "independent_parent_exit",
+          "lifecycle",
+          "mid_context",
+          "negative_sampler",
+          "note",
+          "owner_manifest_readback",
+          "owner_manifest_storage",
+          "policy",
+          "pre_context",
+          "ready",
+          "reap",
+          "report_custody",
+          "report_mode",
+          "sampler_custody",
+          "start_command",
+          "zombie_context",
+          "zombie_refusal"
+        ],
+        "forced": [
+          "disk_guard",
+          "fixture_custody",
+          "forced_sampler",
+          "independent_parent_exit",
+          "lifecycle",
+          "mid_context",
+          "observation_refused_before_cleanup",
+          "owner_manifest_readback",
+          "owner_manifest_storage",
+          "policy",
+          "post_context",
+          "pre_context",
+          "ready",
+          "report_custody",
+          "report_mode",
+          "sampler_custody"
+        ],
+        "held-writer": [
+          "coverage_count",
+          "coverage_start_index",
+          "detached_context",
+          "disk_guard",
+          "final_custody",
+          "guard",
+          "lifecycle",
+          "owner_manifest_readback",
+          "owner_manifest_storage",
+          "pre_context",
+          "protocol",
+          "writer_group"
+        ]
+      },
+      "OUTER_KEYS": {
+        "live": [
+          "accepted_cleanup_cost",
+          "accepted_cpu_attribution",
+          "accepted_interior_postreport",
+          "accepted_speedup",
+          "adopted",
+          "data",
+          "descriptive_raw_report_valid",
+          "kind",
+          "original_gate_passed",
+          "prepared_context",
+          "release_accepted",
+          "remaining_matrix_not_qualified"
+        ],
+        "wrong-parent": [
+          "accepted_cleanup_cost",
+          "accepted_cpu_attribution",
+          "accepted_interior_postreport",
+          "accepted_speedup",
+          "adopted",
+          "control",
+          "data",
+          "descriptive_raw_report_valid",
+          "kind",
+          "original_gate_passed",
+          "prepared_context",
+          "release_accepted",
+          "remaining_matrix_not_qualified"
+        ],
+        "nonfatal": [
+          "accepted_cleanup_cost",
+          "accepted_cpu_attribution",
+          "accepted_interior_postreport",
+          "accepted_speedup",
+          "adopted",
+          "control",
+          "data",
+          "descriptive_raw_report_valid",
+          "kind",
+          "original_gate_passed",
+          "prepared_context",
+          "release_accepted",
+          "remaining_matrix_not_qualified"
+        ],
+        "alarm": [
+          "accepted_cleanup_cost",
+          "accepted_cpu_attribution",
+          "accepted_interior_postreport",
+          "accepted_speedup",
+          "adopted",
+          "contract",
+          "data",
+          "descriptive_raw_report_valid",
+          "kind",
+          "original_gate_passed",
+          "prepared_context",
+          "release_accepted",
+          "remaining_matrix_not_qualified"
+        ],
+        "forced": [
+          "accepted_cleanup_cost",
+          "accepted_cpu_attribution",
+          "accepted_interior_postreport",
+          "accepted_speedup",
+          "adopted",
+          "attach_or_suspension_established",
+          "contract",
+          "data",
+          "descriptive_raw_report_valid",
+          "kill_causation_established",
+          "kind",
+          "original_gate_passed",
+          "prepared_context",
+          "release_accepted",
+          "remaining_matrix_not_qualified"
+        ],
+        "held-writer": [
+          "accepted_cleanup_cost",
+          "accepted_cpu_attribution",
+          "accepted_interior_postreport",
+          "accepted_speedup",
+          "adopted",
+          "contract",
+          "data",
+          "descriptive_raw_report_valid",
+          "kernel_delivery_bound_established",
+          "kill_causation_established",
+          "kind",
+          "original_gate_passed",
+          "prepared_context",
+          "release_accepted",
+          "remaining_matrix_not_qualified"
+        ]
+      },
+      "EXTRAS": {
+        "live": [],
+        "wrong-parent": [],
+        "nonfatal": [],
+        "alarm": [],
+        "forced": [
+          "attach_or_suspension_established",
+          "kill_causation_established"
+        ],
+        "held-writer": [
+          "kernel_delivery_bound_established",
+          "kill_causation_established"
+        ]
+      },
+      "KINDS": {
+        "live": "native_live_fixture_source_result",
+        "wrong-parent": "native_identity_fixture_source_result",
+        "nonfatal": "native_identity_fixture_source_result",
+        "alarm": "native_alarm_fixture_source_result",
+        "forced": "native_forced_fixture_source_result",
+        "held-writer": "native_held_writer_source_result"
+      },
+      "BINDINGS": {
+        "alarm": "d6d13c50ff0fe823de862a3eb7b1802bf6d33e96d5be71125073c75c00e695bf",
+        "forced": "e48476233e8b5b79125e6c10f5c05ab511b273a279474c7bd4b4e5d53f55ae35",
+        "held-writer": "35b81c9abe4de8b1b94e823389dee7e3e801f78c4f2b60ad0b66f392e0c12456"
+      },
+      "PROTOCOL_LABELS": {
+        "live": [
+          "fixture"
+        ],
+        "wrong-parent": [
+          "parent-a",
+          "parent-b"
+        ],
+        "nonfatal": [
+          "nonfatal"
+        ],
+        "alarm": [
+          "fixture"
+        ],
+        "forced": [
+          "fixture"
+        ],
+        "held-writer": [
+          "held-parent"
+        ]
+      },
+      "FRONTIERS": {
+        "live": [
+          [
+            "disk_guard",
+            "independent_parent_exit",
+            "owner_manifest_readback",
+            "report",
+            "report_custody"
+          ],
+          [
+            "sampler_status.original_start_clock_and_native_row_policy"
+          ]
+        ],
+        "wrong-parent": [
+          [
+            "owner_manifest_readback"
+          ],
+          [
+            "fixture_custody.*.disk_guard"
+          ]
+        ],
+        "nonfatal": [
+          [
+            "owner_manifest_readback"
+          ],
+          [
+            "fixture_custody.*.disk_guard"
+          ]
+        ],
+        "alarm": [
+          [
+            "attach_success_established",
+            "disk_guard",
+            "independent_parent_exit",
+            "owner_manifest_readback",
+            "report_custody",
+            "report_mode",
+            "sampler_custody"
+          ],
+          [
+            "negative_sampler.original_sample_start_clock_and_derived_upper_bound",
+            "negative_sampler.strict_attempt",
+            "negative_sampler.native_row_policy"
+          ]
+        ],
+        "forced": [
+          [
+            "disk_guard",
+            "independent_parent_exit",
+            "observation_refused_before_cleanup",
+            "owner_manifest_readback",
+            "report_custody",
+            "report_mode",
+            "sampler_custody"
+          ],
+          [
+            "forced_sampler.sample_start_ns",
+            "forced_sampler.refusal_ns",
+            "forced_sampler.startup.observed_ns",
+            "forced_sampler.native_owned_cleanup_finalizer_policy"
+          ]
+        ],
+        "held-writer": [
+          [
+            "disk_guard",
+            "final_custody",
+            "owner_manifest_readback"
+          ],
+          [
+            "guard.pre_cleanup.checked_ns",
+            "coverage_count.original_observation",
+            "writer_group.pid_pgid_and_clock_observation",
+            "guard.native_owned_cleanup_notice_and_finalizer_policy"
+          ]
+        ]
+      },
+      "OBLIGATIONS": {
+        "live": [
+          "actual_owner_caller_host_clock_credential_and_outer_provenance",
+          "remaining_sampler_report_image_product_semantics",
+          "complete_reference_closure_and_independent_full_reader",
+          "whole_main_native_security_platform_and_release"
+        ],
+        "wrong-parent": [
+          "actual_owner_caller_host_clock_credential_and_outer_provenance",
+          "remaining_fixture_image_product_semantics",
+          "complete_reference_closure_and_independent_full_reader",
+          "whole_main_native_security_platform_and_release"
+        ],
+        "nonfatal": [
+          "actual_owner_caller_host_clock_credential_and_outer_provenance",
+          "remaining_fixture_image_product_semantics",
+          "complete_reference_closure_and_independent_full_reader",
+          "whole_main_native_security_platform_and_release"
+        ],
+        "alarm": [
+          "actual_owner_caller_host_clock_credential_and_outer_provenance",
+          "remaining_sampler_report_image_product_semantics",
+          "complete_reference_closure_and_independent_full_reader",
+          "whole_main_native_security_platform_and_release"
+        ],
+        "forced": [
+          "actual_owner_caller_host_clock_credential_and_outer_provenance",
+          "remaining_forced_report_sampler_image_product_semantics",
+          "complete_reference_closure_and_independent_full_reader",
+          "whole_main_native_security_platform_and_release"
+        ],
+        "held-writer": [
+          "actual_owner_caller_host_clock_credential_and_outer_provenance",
+          "remaining_full_held_image_product_semantics",
+          "complete_reference_closure_and_independent_full_reader",
+          "whole_main_native_security_platform_and_release"
+        ]
+      },
+      "DISCHARGED": {
+        "live": [
+          [
+            "capture",
+            []
+          ],
+          [
+            "publication",
+            [
+              "projection_bytes_to_actual_control_document_binding",
+              "expected_effective_uid_to_run_host_projection_binding"
+            ]
+          ],
+          [
+            "raw_lifecycle",
+            [
+              "four_route_publication_readback_not_checked"
+            ]
+          ]
+        ],
+        "wrong-parent": [
+          [
+            "capture",
+            []
+          ],
+          [
+            "publication",
+            [
+              "projection_bytes_to_actual_control_document_binding",
+              "expected_effective_uid_to_run_host_projection_binding"
+            ]
+          ],
+          [
+            "raw_lifecycle",
+            [
+              "four_route_publication_readback_not_checked"
+            ]
+          ]
+        ],
+        "nonfatal": [
+          [
+            "capture",
+            []
+          ],
+          [
+            "publication",
+            [
+              "projection_bytes_to_actual_control_document_binding",
+              "expected_effective_uid_to_run_host_projection_binding"
+            ]
+          ],
+          [
+            "raw_lifecycle",
+            [
+              "four_route_publication_readback_not_checked"
+            ]
+          ]
+        ],
+        "alarm": [
+          [
+            "capture",
+            []
+          ],
+          [
+            "publication",
+            [
+              "projection_bytes_to_actual_control_document_binding",
+              "expected_effective_uid_to_run_host_projection_binding"
+            ]
+          ],
+          [
+            "raw_lifecycle",
+            [
+              "four_route_publication_readback_not_checked"
+            ]
+          ]
+        ],
+        "forced": [
+          [
+            "capture",
+            []
+          ],
+          [
+            "publication",
+            [
+              "projection_bytes_to_actual_control_document_binding",
+              "expected_effective_uid_to_run_host_projection_binding"
+            ]
+          ],
+          [
+            "raw_lifecycle",
+            []
+          ]
+        ],
+        "held-writer": [
+          [
+            "capture",
+            []
+          ],
+          [
+            "publication",
+            [
+              "projection_bytes_to_actual_control_document_binding",
+              "expected_effective_uid_to_run_host_projection_binding"
+            ]
+          ],
+          [
+            "raw_lifecycle",
+            []
+          ]
+        ]
+      }
+    }
+  },
+  "reader_sampler_policy": {
+    "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/readers/reader_sampler_policy.py",
+    "sha256": "e7660dd6ffb56c30c4d77b76960354a55331b95f557c01ccc94922a44f602bc8",
+    "literal_constants": {
+      "KINDS": {
+        "live": "owned_sampler_status_v1",
+        "alarm": "death_control_sampler_v1",
+        "forced": "forced_control_sampler_v1"
+      },
+      "FORCED_REASON": "I exercise owned sampler timeout cleanup."
+    }
+  }
+}

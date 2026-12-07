@@ -1,0 +1,572 @@
+{
+  "sample_report": {
+    "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/sample_report.py",
+    "sha256": "d60b1107ea522f7b2c9d24bd2dc3312d7be86c360022017a5289087dd526f069",
+    "bytes": 17193,
+    "edges": [
+      {
+        "kind": "import",
+        "name": "hashlib",
+        "line": 2
+      },
+      {
+        "kind": "import",
+        "name": "importlib.util",
+        "line": 3
+      },
+      {
+        "kind": "import",
+        "name": "json",
+        "line": 4
+      },
+      {
+        "kind": "import",
+        "name": "os",
+        "line": 5
+      },
+      {
+        "kind": "from",
+        "name": "pathlib",
+        "line": 6
+      },
+      {
+        "kind": "import",
+        "name": "re",
+        "line": 7
+      },
+      {
+        "kind": "dynamic_source_expression",
+        "source": "_load('sample_identity_boundary', 'identity.py')",
+        "line": 19
+      },
+      {
+        "kind": "dynamic_source_expression",
+        "source": "_load('sample_macho_metadata', 'macho_image.py')",
+        "line": 20
+      },
+      {
+        "kind": "dynamic_source_expression",
+        "source": "importlib.util.spec_from_file_location(name, BASE / filename)",
+        "line": 13
+      }
+    ],
+    "runtime_import_authorized": false
+  },
+  "sample_status": {
+    "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/sample_status.py",
+    "sha256": "d77384c50f079941374127289e695bbfbd02edbfc8cc0d68715c0e9012022ec8",
+    "bytes": 10068,
+    "edges": [
+      {
+        "kind": "import",
+        "name": "hashlib",
+        "line": 2
+      },
+      {
+        "kind": "import",
+        "name": "json",
+        "line": 3
+      },
+      {
+        "kind": "import",
+        "name": "os",
+        "line": 4
+      },
+      {
+        "kind": "from",
+        "name": "pathlib",
+        "line": 5
+      },
+      {
+        "kind": "import",
+        "name": "re",
+        "line": 6
+      }
+    ],
+    "runtime_import_authorized": false
+  },
+  "phase_window": {
+    "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/phase_window.py",
+    "sha256": "b6f05f895c6699608533fdd1f1c570fb371100268415ce06f77dd18af31a5f9f",
+    "bytes": 15568,
+    "edges": [
+      {
+        "kind": "import",
+        "name": "json",
+        "line": 2
+      },
+      {
+        "kind": "import",
+        "name": "re",
+        "line": 3
+      }
+    ],
+    "runtime_import_authorized": false
+  },
+  "identity": {
+    "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/identity.py",
+    "sha256": "a139d02c420256991abf439288e49e409fd065e04ffe186cae1a9f2ab361ab00",
+    "bytes": 16970,
+    "edges": [
+      {
+        "kind": "import",
+        "name": "importlib.util",
+        "line": 2
+      },
+      {
+        "kind": "import",
+        "name": "json",
+        "line": 3
+      },
+      {
+        "kind": "import",
+        "name": "os",
+        "line": 4
+      },
+      {
+        "kind": "from",
+        "name": "pathlib",
+        "line": 5
+      },
+      {
+        "kind": "import",
+        "name": "re",
+        "line": 6
+      },
+      {
+        "kind": "dynamic_source_expression",
+        "source": "importlib.util.spec_from_file_location('identity_phase_boundary', Path(__file__).with_name('phase_window.py'))",
+        "line": 8
+      },
+      {
+        "kind": "dynamic_source_expression",
+        "source": "Path(__file__).with_name('phase_window.py')",
+        "line": 8
+      }
+    ],
+    "runtime_import_authorized": false
+  },
+  "macho_image": {
+    "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/macho_image.py",
+    "sha256": "418d12b839289efe9a23250a13322ccd006d5c493527df00b196ef77732b8e5f",
+    "bytes": 5087,
+    "edges": [
+      {
+        "kind": "import",
+        "name": "hashlib",
+        "line": 8
+      },
+      {
+        "kind": "import",
+        "name": "importlib.util",
+        "line": 9
+      },
+      {
+        "kind": "from",
+        "name": "pathlib",
+        "line": 10
+      },
+      {
+        "kind": "import",
+        "name": "struct",
+        "line": 11
+      },
+      {
+        "kind": "import",
+        "name": "uuid",
+        "line": 12
+      },
+      {
+        "kind": "dynamic_source_expression",
+        "source": "importlib.util.spec_from_file_location('macho_identity_boundary', Path(__file__).with_name('identity.py'))",
+        "line": 14
+      },
+      {
+        "kind": "dynamic_source_expression",
+        "source": "Path(__file__).with_name('identity.py')",
+        "line": 14
+      }
+    ],
+    "runtime_import_authorized": false
+  },
+  "forced_sampler": {
+    "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/forced_sampler.py",
+    "sha256": "55a809efc0919a96dffe911264534ed4e4118357d435ec0c210f2adb7d229200",
+    "bytes": 15800,
+    "edges": [
+      {
+        "kind": "import",
+        "name": "copy",
+        "line": 2
+      },
+      {
+        "kind": "import",
+        "name": "importlib.util",
+        "line": 3
+      },
+      {
+        "kind": "import",
+        "name": "json",
+        "line": 4
+      },
+      {
+        "kind": "from",
+        "name": "pathlib",
+        "line": 5
+      },
+      {
+        "kind": "dynamic_source_expression",
+        "source": "load('forced_strict_status', 'sample_status.py')",
+        "line": 21
+      },
+      {
+        "kind": "dynamic_source_expression",
+        "source": "load('forced_fixture_checks', 'fixture_checks.py')",
+        "line": 22
+      },
+      {
+        "kind": "dynamic_source_expression",
+        "source": "load('forced_stream_custody', 'sampler_custody.py')",
+        "line": 23
+      },
+      {
+        "kind": "dynamic_source_expression",
+        "source": "importlib.util.spec_from_file_location(name, BASE / file)",
+        "line": 17
+      }
+    ],
+    "runtime_import_authorized": false
+  },
+  "sampler_custody": {
+    "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/sampler_custody.py",
+    "sha256": "d3e0ae63f30881dfa0658001eb0d167c3bb5fc13f66bb45c1d14aa5e85969bf4",
+    "bytes": 1809,
+    "edges": [
+      {
+        "kind": "import",
+        "name": "os",
+        "line": 2
+      },
+      {
+        "kind": "import",
+        "name": "stat",
+        "line": 3
+      }
+    ],
+    "runtime_import_authorized": false
+  },
+  "fixture_checks": {
+    "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/fixture_checks.py",
+    "sha256": "3edaef38212906a7e793d943c8efccd9ba3691bf06c4ecb616a227b49729f2e8",
+    "bytes": 12980,
+    "edges": [
+      {
+        "kind": "import",
+        "name": "importlib.util",
+        "line": 2
+      },
+      {
+        "kind": "from",
+        "name": "pathlib",
+        "line": 3
+      },
+      {
+        "kind": "dynamic_source_expression",
+        "source": "importlib.util.spec_from_file_location('fixture_identity', Path(__file__).with_name('identity.py'))",
+        "line": 5
+      },
+      {
+        "kind": "dynamic_source_expression",
+        "source": "Path(__file__).with_name('identity.py')",
+        "line": 5
+      }
+    ],
+    "runtime_import_authorized": false
+  },
+  "fixture_protocol": {
+    "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/fixture_protocol.py",
+    "sha256": "7f40699eea091c6a5c56aa07523e073248e92ea16df4872803b96680177a8e72",
+    "bytes": 14818,
+    "edges": [
+      {
+        "kind": "import",
+        "name": "copy",
+        "line": 10
+      },
+      {
+        "kind": "import",
+        "name": "functools",
+        "line": 11
+      },
+      {
+        "kind": "import",
+        "name": "hashlib",
+        "line": 12
+      },
+      {
+        "kind": "import",
+        "name": "importlib.util",
+        "line": 13
+      },
+      {
+        "kind": "import",
+        "name": "json",
+        "line": 14
+      },
+      {
+        "kind": "from",
+        "name": "pathlib",
+        "line": 15
+      },
+      {
+        "kind": "dynamic_source_expression",
+        "source": "importlib.util.spec_from_file_location('protocol_fixture_checks', Path(__file__).with_name('fixture_checks.py'))",
+        "line": 17
+      },
+      {
+        "kind": "dynamic_source_expression",
+        "source": "Path(__file__).with_name('fixture_checks.py')",
+        "line": 17
+      }
+    ],
+    "runtime_import_authorized": false
+  },
+  "exit_window": {
+    "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/exit_window.py",
+    "sha256": "2b311bb6ad6570fb73d55a565a5c9916b1c9b0bb4c3129d36c1966a99a50a653",
+    "bytes": 10183,
+    "edges": [
+      {
+        "kind": "import",
+        "name": "importlib.util",
+        "line": 2
+      },
+      {
+        "kind": "from",
+        "name": "pathlib",
+        "line": 3
+      },
+      {
+        "kind": "dynamic_source_expression",
+        "source": "load('exit_window_product_phase', 'phase_window.py')",
+        "line": 14
+      },
+      {
+        "kind": "dynamic_source_expression",
+        "source": "load('exit_window_design_binding', 'verify-exit-origin-binding.py')",
+        "line": 15
+      },
+      {
+        "kind": "dynamic_source_expression",
+        "source": "importlib.util.spec_from_file_location(name, BASE / filename)",
+        "line": 9
+      }
+    ],
+    "runtime_import_authorized": false
+  },
+  "exit_notice": {
+    "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/exit_notice.py",
+    "sha256": "09eaabd3e6dfa90e523eee6ceb7c4f276b21dbb9eac1803a1f3dafd5e48c42ef",
+    "bytes": 6994,
+    "edges": [
+      {
+        "kind": "import",
+        "name": "errno",
+        "line": 8
+      },
+      {
+        "kind": "import",
+        "name": "os",
+        "line": 9
+      },
+      {
+        "kind": "import",
+        "name": "select",
+        "line": 10
+      },
+      {
+        "kind": "import",
+        "name": "subprocess",
+        "line": 11
+      },
+      {
+        "kind": "import",
+        "name": "sys",
+        "line": 12
+      },
+      {
+        "kind": "import",
+        "name": "time",
+        "line": 13
+      }
+    ],
+    "runtime_import_authorized": false
+  },
+  "held_writer": {
+    "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/held_writer.py",
+    "sha256": "388c6bcefc24b7527099da17f2fc7538be90a68a8dc0d6edb36ab300d22d7e3b",
+    "bytes": 24094,
+    "edges": [
+      {
+        "kind": "import",
+        "name": "copy",
+        "line": 2
+      },
+      {
+        "kind": "import",
+        "name": "importlib.util",
+        "line": 3
+      },
+      {
+        "kind": "import",
+        "name": "json",
+        "line": 4
+      },
+      {
+        "kind": "import",
+        "name": "os",
+        "line": 5
+      },
+      {
+        "kind": "from",
+        "name": "pathlib",
+        "line": 6
+      },
+      {
+        "kind": "import",
+        "name": "stat",
+        "line": 7
+      },
+      {
+        "kind": "dynamic_source_expression",
+        "source": "load('held_detached_queries', 'detached_identity.py')",
+        "line": 28
+      },
+      {
+        "kind": "dynamic_source_expression",
+        "source": "load('held_status_binding', 'sample_status.py')",
+        "line": 31
+      },
+      {
+        "kind": "dynamic_source_expression",
+        "source": "importlib.util.spec_from_file_location(name, BASE / file)",
+        "line": 24
+      }
+    ],
+    "runtime_import_authorized": false
+  },
+  "detached_identity": {
+    "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/detached_identity.py",
+    "sha256": "099eb37c40bdbb0e7e7ad9394ffc7c331627497db342774b52e3873d6db43692",
+    "bytes": 5710,
+    "edges": [
+      {
+        "kind": "import",
+        "name": "importlib.util",
+        "line": 2
+      },
+      {
+        "kind": "from",
+        "name": "pathlib",
+        "line": 3
+      },
+      {
+        "kind": "import",
+        "name": "re",
+        "line": 4
+      },
+      {
+        "kind": "dynamic_source_expression",
+        "source": "importlib.util.spec_from_file_location('held_detached_identity', BASE / 'identity.py')",
+        "line": 7
+      }
+    ],
+    "runtime_import_authorized": false
+  },
+  "death_sampler": {
+    "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/death_sampler.py",
+    "sha256": "462e3782421a380f7f4ab4ec0b06e6f938d84e0c69c2c43ba1b111a71a31dba3",
+    "bytes": 7940,
+    "edges": [
+      {
+        "kind": "import",
+        "name": "copy",
+        "line": 2
+      },
+      {
+        "kind": "import",
+        "name": "hashlib",
+        "line": 3
+      },
+      {
+        "kind": "import",
+        "name": "importlib.util",
+        "line": 4
+      },
+      {
+        "kind": "import",
+        "name": "json",
+        "line": 5
+      },
+      {
+        "kind": "from",
+        "name": "pathlib",
+        "line": 6
+      },
+      {
+        "kind": "dynamic_source_expression",
+        "source": "importlib.util.spec_from_file_location('death_control_strict_status', BASE / 'sample_status.py')",
+        "line": 10
+      },
+      {
+        "kind": "dynamic_source_expression",
+        "source": "importlib.util.spec_from_file_location('negative_sampler_stream_custody', BASE / 'sampler_custody.py')",
+        "line": 13
+      },
+      {
+        "kind": "import",
+        "name": "os",
+        "line": 101
+      },
+      {
+        "kind": "import",
+        "name": "stat",
+        "line": 102
+      }
+    ],
+    "runtime_import_authorized": false
+  },
+  "verify-exit-origin-binding": {
+    "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/verify-exit-origin-binding.py",
+    "sha256": "ee1f112dd39fe97b0f7abb07f6c0628527b3fb71a91091be949c4d0838a80113",
+    "bytes": 7687,
+    "edges": [
+      {
+        "kind": "import",
+        "name": "argparse",
+        "line": 2
+      },
+      {
+        "kind": "import",
+        "name": "hashlib",
+        "line": 3
+      },
+      {
+        "kind": "import",
+        "name": "json",
+        "line": 4
+      },
+      {
+        "kind": "from",
+        "name": "pathlib",
+        "line": 5
+      },
+      {
+        "kind": "import",
+        "name": "re",
+        "line": 6
+      }
+    ],
+    "runtime_import_authorized": false
+  }
+}
