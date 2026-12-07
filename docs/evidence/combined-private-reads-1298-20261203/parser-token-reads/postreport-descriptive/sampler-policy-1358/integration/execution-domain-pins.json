@@ -1,0 +1,67 @@
+{
+  "code_sites": [
+    {
+      "file": "native_controller.py",
+      "line": 288,
+      "operation": "compile",
+      "sha256": "29e34f5995aefa3e8677e3a1a96dec4037c4f7d1af952ce61710fbe0028b5090"
+    },
+    {
+      "file": "native_controller.py",
+      "line": 288,
+      "operation": "exec",
+      "sha256": "924392fe3df0a9739a1d4ed79e57ad008e6f0e7303b26237deca0f6b6d1d56e2"
+    },
+    {
+      "file": "provider_binding.py",
+      "line": 58,
+      "operation": "compile",
+      "sha256": "2a095f6b7d4a7f0373b9b353467460b4888aaaee6c724f2e72c70223cce0a39a"
+    },
+    {
+      "file": "provider_binding.py",
+      "line": 58,
+      "operation": "exec",
+      "sha256": "8aeb2fd149b306235674cc0408fa0c69e93702c35f4284f91aa3f632af8c86ad"
+    },
+    {
+      "file": "provider_binding.py",
+      "line": 72,
+      "operation": "compile",
+      "sha256": "fb085cf3ab4f261339010a71ff1559e7d587e9d2e62db90143c17d36d2f9c2b0"
+    },
+    {
+      "file": "provider_binding.py",
+      "line": 72,
+      "operation": "exec",
+      "sha256": "3b544c8e38ec8269a681c11df871eb572650c088699fd2a49667e8f3df77b528"
+    }
+  ],
+  "trusted_sites": [
+    {
+      "file": "observer_bootstrap.py",
+      "line": 214,
+      "operation": "compile",
+      "sha256": "f496dbd2d5dfb54a7e1f2ce6d948fec6ad713a64532785b42fa7a6db3bee1941"
+    },
+    {
+      "file": "observer_bootstrap.py",
+      "line": 214,
+      "operation": "exec",
+      "sha256": "4ef33853457ea2a257aa4e3ff8f4b5238b484be65e26ea4638bb2d6590fe4236"
+    },
+    {
+      "file": "observer_entry.py",
+      "line": 299,
+      "operation": "compile",
+      "sha256": "5b8311dbe653456478994c3fdbfc2640fc719e5b54b6a2a3d9ad8e19b37b7045"
+    },
+    {
+      "file": "observer_entry.py",
+      "line": 299,
+      "operation": "exec",
+      "sha256": "77e0949bf91e6c4fc8c66da1a9470c05fa3b550d2480042a4ed287d8051d96c4"
+    }
+  ],
+  "trusted_sites_qualified": false
+}

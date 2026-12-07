@@ -1,0 +1,17 @@
+{
+  "adapted_sha256": "f4528d4aef9781136ba02372708962c0dd4d32bba85f28ad8875a31828e6102b",
+  "assertions_changed": false,
+  "edits": [
+    {
+      "after": "run=Path(OUTPUT_ROOT)/label",
+      "before": "run=D/'runs'/label"
+    },
+    {
+      "after": "str(run/(action+'.json'))",
+      "before": "str((run/(action+'.json')).relative_to(R))"
+    }
+  ],
+  "metadata_only": true,
+  "original_sha256": "97347c48401d2426526cfadf11b8f30823e1a1ca00166181a3e589a8861fc8c1",
+  "program_executed": false
+}

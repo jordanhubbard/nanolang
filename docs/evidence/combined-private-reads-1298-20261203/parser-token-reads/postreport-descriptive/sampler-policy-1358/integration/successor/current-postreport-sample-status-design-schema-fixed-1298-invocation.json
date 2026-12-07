@@ -1,0 +1,44 @@
+{
+  "kind": "current-postreport-sample-status-design-schema-fixed-1298",
+  "started_at": "2026-12-04T17:34:42.855423+00:00",
+  "seconds": 15.297777529020095,
+  "pid": 2621112,
+  "exit_code": 0,
+  "timed_out": false,
+  "tools": [
+    "Read",
+    "Glob",
+    "Grep"
+  ],
+  "restricted": true,
+  "mcp_servers": [],
+  "nested_agents_allowed": false,
+  "source_edits_allowed": false,
+  "user_authorization": "I approve this",
+  "prompt_sha256": "c4a84921205d6af5975468ae0ad1fee04949168b824e1b37ecf43a77be7d246f",
+  "source_before_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/current-postreport-sample-status-design-order-fixed-1298-review.json": "51f708bb9405ac3e1bea4c3c64f90e6e1b29f65b8aa83a45dfa50b782b50f452",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/current-postreport-sample-status-design-fixed-1298-review.json": "89316fe24a76fe9f707968e2b14e40c9b1b15ef31e4e433ba112388cc6dc26e4",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/current-postreport-sample-status-design-1298-review.json": "078ba3e2972b38ec08b243dc4d11076a20c1ac3dd5b5055f503cc18ca47296b2",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sample-status-contract.md": "545b20125e9a5614accaafda4f169911a886268f84c050627a51f139c0f4a1dc",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/retained-sample-status.json": "5526489b0a52189799999d78e20698fbe891e87d33cb25ca50caebe3da6af0e0",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/retained-sample-status.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/retained-sample-status.stderr": "104d81aff34927c263c129365ea4f036be14a3e9b10956d44b72dd05381f59b7",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/current-postreport-product-controller-1298-review.json": "9aee6143174631481e37ccb14ae427a3c282282c6f1256993da70bd07cd9fe96",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/design-with-exit-origin.md": "29218208806de7bdaf988ac27e35bb40d26804ba0bb3136d59c2695e62a70bdf",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/exit-origin-amendment.md": "731943efd8ca9e1e9d6420d65a216b8117605bbf757977ac5f46b566e451ad22"
+  },
+  "source_after_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/current-postreport-sample-status-design-order-fixed-1298-review.json": "51f708bb9405ac3e1bea4c3c64f90e6e1b29f65b8aa83a45dfa50b782b50f452",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/current-postreport-sample-status-design-fixed-1298-review.json": "89316fe24a76fe9f707968e2b14e40c9b1b15ef31e4e433ba112388cc6dc26e4",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/current-postreport-sample-status-design-1298-review.json": "078ba3e2972b38ec08b243dc4d11076a20c1ac3dd5b5055f503cc18ca47296b2",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sample-status-contract.md": "545b20125e9a5614accaafda4f169911a886268f84c050627a51f139c0f4a1dc",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/retained-sample-status.json": "5526489b0a52189799999d78e20698fbe891e87d33cb25ca50caebe3da6af0e0",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/retained-sample-status.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/retained-sample-status.stderr": "104d81aff34927c263c129365ea4f036be14a3e9b10956d44b72dd05381f59b7",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/current-postreport-product-controller-1298-review.json": "9aee6143174631481e37ccb14ae427a3c282282c6f1256993da70bd07cd9fe96",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/design-with-exit-origin.md": "29218208806de7bdaf988ac27e35bb40d26804ba0bb3136d59c2695e62a70bdf",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/exit-origin-amendment.md": "731943efd8ca9e1e9d6420d65a216b8117605bbf757977ac5f46b566e451ad22"
+  },
+  "sources_unchanged": true
+}

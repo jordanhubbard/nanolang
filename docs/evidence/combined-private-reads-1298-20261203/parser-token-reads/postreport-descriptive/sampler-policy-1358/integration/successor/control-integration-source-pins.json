@@ -1,0 +1,132 @@
+{
+  "kind": "control_integration_source_identity",
+  "baseline_commit": "fc4dd1f4835349e99a0c061885cd44cdff8f9746",
+  "baseline_git_blob": "dad946ffdbef3b617e025efcc37a5aba70251d42",
+  "before_native_sha256": "664752bbf48b1a6c273cb3dad39415b939c1e989e9ca43ff3b280a39a167966d",
+  "after_native_sha256": "636fef72a1a3ec6afd1ea5c753dc34e5f0654823ea54e6050deef858f1d22551",
+  "delta_sha256": "0a3d6aba923580d52cad6ec68b32a9f8bf39134a78fc589bc4bd5adf69efa710",
+  "operations": [
+    {
+      "name": "observer_paths",
+      "node_type": "FunctionDef",
+      "before_sha256": "a5fd96cef25771ce99437e249f007a433bdb4bb891c709bbf175b2ed48e3a61b",
+      "after_sha256": "7a328414f40ed059e8f8a2eb4147adc066123763eacf5f76b991a61f1811597d"
+    },
+    {
+      "name": "live_fixture_control",
+      "node_type": "FunctionDef",
+      "before_sha256": "6ea74a3824d47058f8912bb47fbbae066b10fcec80391f4d718e229e0bfb807a",
+      "after_sha256": "b99493c3dd90a8871dd97635b2f0b0d4aefe5e44c26892686f0ce1f0552a1d0c"
+    },
+    {
+      "name": "ControlUnresolved",
+      "node_type": "ClassDef",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "608fe9cd8b47f8f7248a8492e45756243219a567404f86026bdb971994886703"
+    },
+    {
+      "name": "LiveSamplerUnresolved",
+      "node_type": "ClassDef",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "5955f750e0133fdd2ad9276325d96d28b28b77f066f21148835f0dd43eb0a5a4"
+    },
+    {
+      "name": "AlarmSamplerUnresolved",
+      "node_type": "ClassDef",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "23cfc7fd6f3cc23982b9878b0a0741b3a7c537437409d4b28dcef9ad18d4634b"
+    },
+    {
+      "name": "_control_error_text",
+      "node_type": "FunctionDef",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "cab70b31039e5a9c14b28e087ae94c174f4211816bdec54fcc37a0461a65b747"
+    },
+    {
+      "name": "_retain_control_error",
+      "node_type": "FunctionDef",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "d84563e8bdf1d5577a60db6997ce8e0a257cb5b19c7c3fa319e3a61b1e4964e0"
+    },
+    {
+      "name": "_sampler_control_error",
+      "node_type": "FunctionDef",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "7edd1d300294e8e9748687f66519da5bd97560b742ddc869f61faa15ee2b4d2f"
+    },
+    {
+      "name": "_raise_control_error",
+      "node_type": "FunctionDef",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "ea68b5086a272bb73bcdf151acbc96fc2c9e7bde40785d2bf7464a7528f3b859"
+    },
+    {
+      "name": "_control_output",
+      "node_type": "FunctionDef",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "9c8395441260bd97c1228eb8cb62acdf355ca3afbb28ea78e18e8ab622ae2157"
+    },
+    {
+      "name": "_created_control_output",
+      "node_type": "FunctionDef",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "fe5e772961e8d1341de43aa18e10e660809b1b11152875c215f7972e696fffda"
+    },
+    {
+      "name": "_nonfatal_fixture_policy",
+      "node_type": "FunctionDef",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "281ac431d8abc8e9d3788a0d2aa7b0268274c9d28b9d72e37f9d6a3be06ed175"
+    },
+    {
+      "name": "_sampler_report_argv",
+      "node_type": "FunctionDef",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "e8483434ae7284f93b40ea7600102ce2d1b9931bb75a31be0a6753fe89dd35d4"
+    },
+    {
+      "name": "_identity_packet_facts",
+      "node_type": "FunctionDef",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "f0110cad738c13d393b6b052afeb79899441d4f8a198d2f9e4622b05bc8aa1ba"
+    },
+    {
+      "name": "_identity_retained_queries",
+      "node_type": "FunctionDef",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "2f11f058a7b2aecee7cf4c259efef852705922d9d0ae64adbf6b5045e8272e9a"
+    },
+    {
+      "name": "identity_fixture_control",
+      "node_type": "FunctionDef",
+      "before_sha256": "c2640407f47699dacc53bb6a43cab6305ef5a6987f7ed94f9b5562ee17f46b5a",
+      "after_sha256": "11b689a09cdd4eec39477b29611b4d1ef22b1daa425d4f0ecaf2a26a6a52e874"
+    },
+    {
+      "name": "alarm_fixture_control",
+      "node_type": "FunctionDef",
+      "before_sha256": "a8216489a7012353a6f09636b493571a0d6092a1a9ea3ea78279a0a4daf1c11e",
+      "after_sha256": "e845004f4f2b6f59676d30e6e8fc2144d0db876360aad1196364513adbeda79f"
+    },
+    {
+      "name": "ForcedSamplerUnresolved",
+      "node_type": "ClassDef",
+      "before_sha256": "ead54dd9f97c8a25e44933b459b1f70df0c86e23162b265e616551c663b5b959",
+      "after_sha256": "fc3012fcb555af3e0073328d1b53047444c6f7292c29b1e245c774ea1ea0d259"
+    },
+    {
+      "name": "forced_fixture_control",
+      "node_type": "FunctionDef",
+      "before_sha256": "49b320d5a86c0400ad32ef496c455841900d1deecca9684181a6fe891776e7a4",
+      "after_sha256": "86d55c55974393fa5e0f4034641debbaa04db5aa5aea89f51ffb389ae5b431d8"
+    },
+    {
+      "name": "held_writer_control",
+      "node_type": "FunctionDef",
+      "before_sha256": "643e41143e23ff9d36c5066e7986d6f58f729410042166becf7f9214a2b0a2f4",
+      "after_sha256": "d095601085932ade2fa1f6d725c1bf0371653b68d3d4700ced3d142f6894c5b1"
+    }
+  ],
+  "source_correspondence_only": true,
+  "native_execution": false
+}

@@ -1,0 +1,18 @@
+{
+  "code_roles": 32,
+  "metadata_only": true,
+  "package_complete": false,
+  "producer_files": 97,
+  "project_code_executed": false,
+  "reader_files": 20,
+  "reader_instances": 26,
+  "remaining": [
+    "Selection/adoption/contract inventory and trusted graph final pin refresh",
+    "API semantic projection updates and control hook",
+    "new actual caller failure controls with original assertion prefix retained",
+    "collection/review exact input binding",
+    "focused then full changed-input qualification and results acceptance"
+  ],
+  "source_map_files": 42,
+  "source_runtime_request_keys": 70
+}

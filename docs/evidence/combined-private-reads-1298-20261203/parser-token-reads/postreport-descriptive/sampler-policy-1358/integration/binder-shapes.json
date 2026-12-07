@@ -1,0 +1,59 @@
+{
+  "metadata_only": true,
+  "new_target_executed": false,
+  "producer_sha256": "b2db4d5fa3bde40f00f4aa70408f6122f00f0607ca97f64dde9e59de3f91ad7e",
+  "reader_sha256": "a61d0f8a18a3e7ef6d44f550724a73ef33990596f50fccb42cbb0f1bff4309f3",
+  "routes": {
+    "alarm": {
+      "binder": "bind_alarm_lifecycle",
+      "fields": {
+        "absent_context": "dict",
+        "absent_packet": "dict",
+        "arm": "dict",
+        "finish_request_ns": "int",
+        "finished": "dict",
+        "fixture_returncode": "int",
+        "fixture_terminal_ns": "int",
+        "mid_context": "dict",
+        "mid_packet": "dict",
+        "note": "dict",
+        "pre_context": "dict",
+        "pre_packet": "dict",
+        "ready": "dict",
+        "reap": "dict",
+        "sample_end_ns": "int",
+        "sample_start_ns": "int",
+        "sampler_spawn_returned_ns": "int",
+        "zombie_context": "dict",
+        "zombie_packet": "dict"
+      },
+      "producer_call_line": 1278,
+      "reader_kwargs_line": 245,
+      "reader_kwargs_match_except_forwarded_finish_and_terminal": true,
+      "representation": "I retain JSON-decoded packet/context/event dictionaries and exact integers. No top-level tuple is required by either real binder; the actual bad-wrapper/real-binder positive and negative remain mandatory runtime checks."
+    },
+    "live": {
+      "binder": "bind_negative_lifecycle",
+      "fields": {
+        "absent_context": "dict",
+        "absent_packet": "dict",
+        "finish_request_ns": "int",
+        "finished": "dict",
+        "fixture_returncode": "int",
+        "fixture_terminal_ns": "int",
+        "note": "dict",
+        "pre_context": "dict",
+        "pre_packet": "dict",
+        "ready": "dict",
+        "reap": "dict",
+        "request_exit": "dict",
+        "zombie_context": "dict",
+        "zombie_packet": "dict"
+      },
+      "producer_call_line": 920,
+      "reader_kwargs_line": 230,
+      "reader_kwargs_match_except_forwarded_finish_and_terminal": true,
+      "representation": "I retain JSON-decoded packet/context/event dictionaries and exact integers. No top-level tuple is required by either real binder; the actual bad-wrapper/real-binder positive and negative remain mandatory runtime checks."
+    }
+  }
+}

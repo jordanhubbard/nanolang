@@ -1,0 +1,61 @@
+{
+  "classified_sites": 369,
+  "code_roles": 32,
+  "epoch_builder_executed": false,
+  "excluded_sites": 582,
+  "execution_ast_relocations": [
+    {
+      "after": {
+        "file": "native_controller.py",
+        "line": 288,
+        "operation": "compile",
+        "sha256": "29e34f5995aefa3e8677e3a1a96dec4037c4f7d1af952ce61710fbe0028b5090"
+      },
+      "before": {
+        "file": "native_controller.py",
+        "line": 287,
+        "operation": "compile",
+        "sha256": "29e34f5995aefa3e8677e3a1a96dec4037c4f7d1af952ce61710fbe0028b5090"
+      }
+    },
+    {
+      "after": {
+        "file": "native_controller.py",
+        "line": 288,
+        "operation": "exec",
+        "sha256": "924392fe3df0a9739a1d4ed79e57ad008e6f0e7303b26237deca0f6b6d1d56e2"
+      },
+      "before": {
+        "file": "native_controller.py",
+        "line": 287,
+        "operation": "exec",
+        "sha256": "924392fe3df0a9739a1d4ed79e57ad008e6f0e7303b26237deca0f6b6d1d56e2"
+      }
+    }
+  ],
+  "metadata_only": true,
+  "new_load_site": {
+    "ast_sha256": "227eec3aef7b599e1d155bb098feec241cafe7548d79386b5acc0c6fb98eb1d0",
+    "boundary": "native-import-binding",
+    "column": 15,
+    "dispatch": "native_controller.py::load",
+    "domain": "bundle-code",
+    "file": "native_controller.py",
+    "line": 33,
+    "literals": [
+      "native_sampler_policy",
+      "sampler_policy.py"
+    ],
+    "method": "load",
+    "note": "I bind the exact literal path argument to a local code role.",
+    "targets": [
+      "sampler_policy.py"
+    ]
+  },
+  "new_target_executed": false,
+  "package_complete": false,
+  "primitive_exclusions_unchanged": true,
+  "producer_files": 97,
+  "reader_files": 20,
+  "source_calls": 6846
+}

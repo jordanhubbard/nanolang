@@ -1,0 +1,9 @@
+{
+  "cause": "My existing inventory uses recursive typed AST fields encoded as compact JSON, omitting None; it does not use ast.dump.",
+  "failed_tool_chunk_id": "176b68",
+  "failure": "Execution pin lookup found no match using ast.dump SHA256.",
+  "focused_correction": "I used the exact documented recursive AST representation and required every retained pin/site identity to match before relocation.",
+  "metadata_only": true,
+  "project_code_executed": false,
+  "runtime_checks_repeated": 0
+}

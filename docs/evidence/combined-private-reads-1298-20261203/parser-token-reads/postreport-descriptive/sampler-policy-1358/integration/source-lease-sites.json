@@ -1,0 +1,923 @@
+{
+  "metadata_only": true,
+  "source_executed": false,
+  "rows": [
+    {
+      "file": "check_native_alarm_control.py",
+      "source_sha256": "9e86a318a93fb2446ccd6bf895fb4ef6ecb564272895d88e6dd97f41e2f25b9a",
+      "function": "run_case",
+      "call_scope": [
+        {
+          "name": "run_case",
+          "line": 29,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "Process",
+          "line": 37,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "__init__",
+          "line": 38,
+          "kind": "FunctionDef"
+        }
+      ],
+      "call_line": 48,
+      "call_span": [
+        48,
+        29,
+        48,
+        74
+      ],
+      "target": "g",
+      "attribute": "EXE",
+      "replacement": "os.fsencode(executable)",
+      "replacement_kind": "Call",
+      "replacement_line": 48,
+      "ast_sha256": "41a89c0bcfe7e8e4672fa32035d34048d4db62cce571abb1485393f1ff2dcd49",
+      "keyword_names": []
+    },
+    {
+      "file": "check_native_alarm_control.py",
+      "source_sha256": "9e86a318a93fb2446ccd6bf895fb4ef6ecb564272895d88e6dd97f41e2f25b9a",
+      "function": "run_case",
+      "call_scope": [
+        {
+          "name": "run_case",
+          "line": 29,
+          "kind": "FunctionDef"
+        }
+      ],
+      "call_line": 143,
+      "call_span": [
+        143,
+        21,
+        143,
+        71
+      ],
+      "target": "n.capture.subprocess",
+      "attribute": "Popen",
+      "replacement": "Process",
+      "replacement_kind": "ClassDef",
+      "replacement_line": 37,
+      "ast_sha256": "e2460ab23630382c389aa37536946e74df99be8320a37b3a08951a3e30d503fa",
+      "keyword_names": []
+    },
+    {
+      "file": "check_native_alarm_control.py",
+      "source_sha256": "9e86a318a93fb2446ccd6bf895fb4ef6ecb564272895d88e6dd97f41e2f25b9a",
+      "function": "run_case",
+      "call_scope": [
+        {
+          "name": "run_case",
+          "line": 29,
+          "kind": "FunctionDef"
+        }
+      ],
+      "call_line": 143,
+      "call_span": [
+        143,
+        72,
+        143,
+        110
+      ],
+      "target": "n.owner",
+      "attribute": "OwnedPump",
+      "replacement": "make",
+      "replacement_kind": "FunctionDef",
+      "replacement_line": 134,
+      "ast_sha256": "57d9f4a8375170b89f955127a359976faa93d1e1e95dd3ae23753361af24916b",
+      "keyword_names": []
+    },
+    {
+      "file": "check_native_alarm_control.py",
+      "source_sha256": "9e86a318a93fb2446ccd6bf895fb4ef6ecb564272895d88e6dd97f41e2f25b9a",
+      "function": "run_case",
+      "call_scope": [
+        {
+          "name": "run_case",
+          "line": 29,
+          "kind": "FunctionDef"
+        }
+      ],
+      "call_line": 144,
+      "call_span": [
+        144,
+        21,
+        144,
+        68
+      ],
+      "target": "n.io",
+      "attribute": "OwnedFixture",
+      "replacement": "owned_fixture",
+      "replacement_kind": "FunctionDef",
+      "replacement_line": 91,
+      "ast_sha256": "dfd745a4f8b9237642650469dc0d113a44e89c5f9c8da17c583655549e9ebe9e",
+      "keyword_names": []
+    },
+    {
+      "file": "check_native_alarm_control.py",
+      "source_sha256": "9e86a318a93fb2446ccd6bf895fb4ef6ecb564272895d88e6dd97f41e2f25b9a",
+      "function": "run_case",
+      "call_scope": [
+        {
+          "name": "run_case",
+          "line": 29,
+          "kind": "FunctionDef"
+        }
+      ],
+      "call_line": 145,
+      "call_span": [
+        145,
+        21,
+        145,
+        66
+      ],
+      "target": "n.product",
+      "attribute": "finish_owned",
+      "replacement": "finish",
+      "replacement_kind": "FunctionDef",
+      "replacement_line": 94,
+      "ast_sha256": "e184000f19ccfe55d090a01b23ed89208e4c7558d3cbad2b5e7ae45fd7efd36c",
+      "keyword_names": []
+    },
+    {
+      "file": "check_native_alarm_control.py",
+      "source_sha256": "9e86a318a93fb2446ccd6bf895fb4ef6ecb564272895d88e6dd97f41e2f25b9a",
+      "function": "run_case",
+      "call_scope": [
+        {
+          "name": "run_case",
+          "line": 29,
+          "kind": "FunctionDef"
+        }
+      ],
+      "call_line": 145,
+      "call_span": [
+        145,
+        67,
+        145,
+        145
+      ],
+      "target": "n.files.NegativeReportFile",
+      "attribute": "after_negative_sampler",
+      "replacement": "report_after",
+      "replacement_kind": "FunctionDef",
+      "replacement_line": 102,
+      "ast_sha256": "7c083ba99b14f222f3f7aadf4ab13eb07f6fe781bca9206378a265be9f504a3e",
+      "keyword_names": []
+    },
+    {
+      "file": "check_native_alarm_control.py",
+      "source_sha256": "9e86a318a93fb2446ccd6bf895fb4ef6ecb564272895d88e6dd97f41e2f25b9a",
+      "function": "run_case",
+      "call_scope": [
+        {
+          "name": "run_case",
+          "line": 29,
+          "kind": "FunctionDef"
+        }
+      ],
+      "call_line": 146,
+      "call_span": [
+        146,
+        21,
+        146,
+        67
+      ],
+      "target": "n",
+      "attribute": "prepared_unchanged",
+      "replacement": "unchanged",
+      "replacement_kind": "FunctionDef",
+      "replacement_line": 135,
+      "ast_sha256": "3540fcd78a7d28f2a70e4fa8452b7e497d53b8a57ccd79e9700110a89f54d727",
+      "keyword_names": []
+    },
+    {
+      "file": "check_native_alarm_control.py",
+      "source_sha256": "9e86a318a93fb2446ccd6bf895fb4ef6ecb564272895d88e6dd97f41e2f25b9a",
+      "function": "run_case",
+      "call_scope": [
+        {
+          "name": "run_case",
+          "line": 29,
+          "kind": "FunctionDef"
+        }
+      ],
+      "call_line": 146,
+      "call_span": [
+        146,
+        68,
+        146,
+        100
+      ],
+      "target": "m.pump",
+      "attribute": "tick",
+      "replacement": "tick",
+      "replacement_kind": "FunctionDef",
+      "replacement_line": 107,
+      "ast_sha256": "431c18fcb3c525808715694318a8f03ce334cca988989469d5107b2f53f36f40",
+      "keyword_names": []
+    },
+    {
+      "file": "check_native_alarm_control.py",
+      "source_sha256": "9e86a318a93fb2446ccd6bf895fb4ef6ecb564272895d88e6dd97f41e2f25b9a",
+      "function": "run_case",
+      "call_scope": [
+        {
+          "name": "run_case",
+          "line": 29,
+          "kind": "FunctionDef"
+        }
+      ],
+      "call_line": 147,
+      "call_span": [
+        147,
+        21,
+        147,
+        86
+      ],
+      "target": "m.pump.selector",
+      "attribute": "select",
+      "replacement": "lambda timeout: selector(0)",
+      "replacement_kind": "Lambda",
+      "replacement_line": 147,
+      "ast_sha256": "0a43aebc5fcda165cfa9b5c70b0cf11b49bfbaf3d01c834c42b55745feacf94b",
+      "keyword_names": [],
+      "lambda_span": {
+        "line": 147,
+        "column": 59,
+        "end_line": 147,
+        "end_column": 85
+      },
+      "lambda_body_span": [
+        147,
+        147,
+        74,
+        85
+      ]
+    },
+    {
+      "file": "check_native_alarm_control.py",
+      "source_sha256": "9e86a318a93fb2446ccd6bf895fb4ef6ecb564272895d88e6dd97f41e2f25b9a",
+      "function": "run_case",
+      "call_scope": [
+        {
+          "name": "run_case",
+          "line": 29,
+          "kind": "FunctionDef"
+        }
+      ],
+      "call_line": 147,
+      "call_span": [
+        147,
+        87,
+        147,
+        132
+      ],
+      "target": "n.io",
+      "attribute": "write_pipe",
+      "replacement": "write_command",
+      "replacement_kind": "FunctionDef",
+      "replacement_line": 130,
+      "ast_sha256": "c33dd5111a0b9fd130c908400b820b91c34d4ea13d477e91438be2059660b573",
+      "keyword_names": []
+    },
+    {
+      "file": "check_native_identity_controls.py",
+      "source_sha256": "0ead10052e636b2f0670ebe5ceb87dc4c4bff83c3738efa3222cb5339f378c8e",
+      "function": "run_case",
+      "call_scope": [
+        {
+          "name": "run_case",
+          "line": 34,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "Process",
+          "line": 41,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "__init__",
+          "line": 42,
+          "kind": "FunctionDef"
+        }
+      ],
+      "call_line": 52,
+      "call_span": [
+        52,
+        29,
+        52,
+        74
+      ],
+      "target": "g",
+      "attribute": "EXE",
+      "replacement": "os.fsencode(executable)",
+      "replacement_kind": "Call",
+      "replacement_line": 52,
+      "ast_sha256": "41a89c0bcfe7e8e4672fa32035d34048d4db62cce571abb1485393f1ff2dcd49",
+      "keyword_names": []
+    },
+    {
+      "file": "check_native_identity_controls.py",
+      "source_sha256": "0ead10052e636b2f0670ebe5ceb87dc4c4bff83c3738efa3222cb5339f378c8e",
+      "function": "run_case",
+      "call_scope": [
+        {
+          "name": "run_case",
+          "line": 34,
+          "kind": "FunctionDef"
+        }
+      ],
+      "call_line": 164,
+      "call_span": [
+        164,
+        21,
+        164,
+        71
+      ],
+      "target": "n.capture.subprocess",
+      "attribute": "Popen",
+      "replacement": "Process",
+      "replacement_kind": "ClassDef",
+      "replacement_line": 41,
+      "ast_sha256": "e2460ab23630382c389aa37536946e74df99be8320a37b3a08951a3e30d503fa",
+      "keyword_names": []
+    },
+    {
+      "file": "check_native_identity_controls.py",
+      "source_sha256": "0ead10052e636b2f0670ebe5ceb87dc4c4bff83c3738efa3222cb5339f378c8e",
+      "function": "run_case",
+      "call_scope": [
+        {
+          "name": "run_case",
+          "line": 34,
+          "kind": "FunctionDef"
+        }
+      ],
+      "call_line": 164,
+      "call_span": [
+        164,
+        72,
+        164,
+        121
+      ],
+      "target": "n.capture",
+      "attribute": "make_exit_notice",
+      "replacement": "notice",
+      "replacement_kind": "FunctionDef",
+      "replacement_line": 147,
+      "ast_sha256": "0b480d1fc30278e8cc071b0015e72eaaa8be9cfd4b5609dd5b11c35b5aabb52a",
+      "keyword_names": []
+    },
+    {
+      "file": "check_native_identity_controls.py",
+      "source_sha256": "0ead10052e636b2f0670ebe5ceb87dc4c4bff83c3738efa3222cb5339f378c8e",
+      "function": "run_case",
+      "call_scope": [
+        {
+          "name": "run_case",
+          "line": 34,
+          "kind": "FunctionDef"
+        }
+      ],
+      "call_line": 165,
+      "call_span": [
+        165,
+        21,
+        165,
+        94
+      ],
+      "target": "n.capture.notice_module",
+      "attribute": "make_queue",
+      "replacement": "lambda: queue_order[-1]",
+      "replacement_kind": "Lambda",
+      "replacement_line": 165,
+      "ast_sha256": "328bd0f48a3ec3e3a71c7c27dac7e96696bac9bde3c1d3964740a42c96275615",
+      "keyword_names": [],
+      "lambda_span": {
+        "line": 165,
+        "column": 71,
+        "end_line": 165,
+        "end_column": 93
+      },
+      "lambda_body_span": [
+        165,
+        165,
+        78,
+        93
+      ]
+    },
+    {
+      "file": "check_native_identity_controls.py",
+      "source_sha256": "0ead10052e636b2f0670ebe5ceb87dc4c4bff83c3738efa3222cb5339f378c8e",
+      "function": "run_case",
+      "call_scope": [
+        {
+          "name": "run_case",
+          "line": 34,
+          "kind": "FunctionDef"
+        }
+      ],
+      "call_line": 166,
+      "call_span": [
+        166,
+        21,
+        166,
+        73
+      ],
+      "target": "n.publication",
+      "attribute": "readback",
+      "replacement": "read_manifest",
+      "replacement_kind": "FunctionDef",
+      "replacement_line": 144,
+      "ast_sha256": "d9f955c2db06ee62d0c0be43e84c01ffb54b4cde9c4e03b396df53bc86300be6",
+      "keyword_names": []
+    },
+    {
+      "file": "check_native_identity_controls.py",
+      "source_sha256": "0ead10052e636b2f0670ebe5ceb87dc4c4bff83c3738efa3222cb5339f378c8e",
+      "function": "run_case",
+      "call_scope": [
+        {
+          "name": "run_case",
+          "line": 34,
+          "kind": "FunctionDef"
+        }
+      ],
+      "call_line": 166,
+      "call_span": [
+        166,
+        74,
+        166,
+        119
+      ],
+      "target": "n.product",
+      "attribute": "finish_owned",
+      "replacement": "finish",
+      "replacement_kind": "FunctionDef",
+      "replacement_line": 139,
+      "ast_sha256": "e184000f19ccfe55d090a01b23ed89208e4c7558d3cbad2b5e7ae45fd7efd36c",
+      "keyword_names": []
+    },
+    {
+      "file": "check_native_identity_controls.py",
+      "source_sha256": "0ead10052e636b2f0670ebe5ceb87dc4c4bff83c3738efa3222cb5339f378c8e",
+      "function": "run_case",
+      "call_scope": [
+        {
+          "name": "run_case",
+          "line": 34,
+          "kind": "FunctionDef"
+        }
+      ],
+      "call_line": 167,
+      "call_span": [
+        167,
+        21,
+        167,
+        74
+      ],
+      "target": "n",
+      "attribute": "_identity_retained_queries",
+      "replacement": "retained",
+      "replacement_kind": "FunctionDef",
+      "replacement_line": 94,
+      "ast_sha256": "b83b4da609e7a28632cb766c74331841fb00da559d0999358317522fcfa1c0a5",
+      "keyword_names": []
+    },
+    {
+      "file": "check_native_identity_controls.py",
+      "source_sha256": "0ead10052e636b2f0670ebe5ceb87dc4c4bff83c3738efa3222cb5339f378c8e",
+      "function": "run_case",
+      "call_scope": [
+        {
+          "name": "run_case",
+          "line": 34,
+          "kind": "FunctionDef"
+        }
+      ],
+      "call_line": 167,
+      "call_span": [
+        167,
+        75,
+        167,
+        120
+      ],
+      "target": "n.io.OwnedFixture",
+      "attribute": "ready",
+      "replacement": "ready",
+      "replacement_kind": "FunctionDef",
+      "replacement_line": 88,
+      "ast_sha256": "286bd5b9164c27b5546fc5310bb8243036c4df95012fc599cf10f907c50c3504",
+      "keyword_names": []
+    },
+    {
+      "file": "check_native_identity_controls.py",
+      "source_sha256": "0ead10052e636b2f0670ebe5ceb87dc4c4bff83c3738efa3222cb5339f378c8e",
+      "function": "run_case",
+      "call_scope": [
+        {
+          "name": "run_case",
+          "line": 34,
+          "kind": "FunctionDef"
+        }
+      ],
+      "call_line": 168,
+      "call_span": [
+        168,
+        21,
+        168,
+        59
+      ],
+      "target": "n.owner",
+      "attribute": "OwnedPump",
+      "replacement": "make",
+      "replacement_kind": "FunctionDef",
+      "replacement_line": 155,
+      "ast_sha256": "57d9f4a8375170b89f955127a359976faa93d1e1e95dd3ae23753361af24916b",
+      "keyword_names": []
+    },
+    {
+      "file": "check_native_identity_controls.py",
+      "source_sha256": "0ead10052e636b2f0670ebe5ceb87dc4c4bff83c3738efa3222cb5339f378c8e",
+      "function": "run_case",
+      "call_scope": [
+        {
+          "name": "run_case",
+          "line": 34,
+          "kind": "FunctionDef"
+        }
+      ],
+      "call_line": 168,
+      "call_span": [
+        168,
+        60,
+        168,
+        106
+      ],
+      "target": "n",
+      "attribute": "prepared_unchanged",
+      "replacement": "unchanged",
+      "replacement_kind": "FunctionDef",
+      "replacement_line": 156,
+      "ast_sha256": "3540fcd78a7d28f2a70e4fa8452b7e497d53b8a57ccd79e9700110a89f54d727",
+      "keyword_names": []
+    },
+    {
+      "file": "check_native_identity_controls.py",
+      "source_sha256": "0ead10052e636b2f0670ebe5ceb87dc4c4bff83c3738efa3222cb5339f378c8e",
+      "function": "run_case",
+      "call_scope": [
+        {
+          "name": "run_case",
+          "line": 34,
+          "kind": "FunctionDef"
+        }
+      ],
+      "call_line": 169,
+      "call_span": [
+        169,
+        21,
+        169,
+        53
+      ],
+      "target": "m.pump",
+      "attribute": "tick",
+      "replacement": "tick",
+      "replacement_kind": "FunctionDef",
+      "replacement_line": 150,
+      "ast_sha256": "431c18fcb3c525808715694318a8f03ce334cca988989469d5107b2f53f36f40",
+      "keyword_names": []
+    },
+    {
+      "file": "check_native_identity_controls.py",
+      "source_sha256": "0ead10052e636b2f0670ebe5ceb87dc4c4bff83c3738efa3222cb5339f378c8e",
+      "function": "run_case",
+      "call_scope": [
+        {
+          "name": "run_case",
+          "line": 34,
+          "kind": "FunctionDef"
+        }
+      ],
+      "call_line": 169,
+      "call_span": [
+        169,
+        54,
+        169,
+        119
+      ],
+      "target": "m.pump.selector",
+      "attribute": "select",
+      "replacement": "lambda timeout: selector(0)",
+      "replacement_kind": "Lambda",
+      "replacement_line": 169,
+      "ast_sha256": "0a43aebc5fcda165cfa9b5c70b0cf11b49bfbaf3d01c834c42b55745feacf94b",
+      "keyword_names": [],
+      "lambda_span": {
+        "line": 169,
+        "column": 92,
+        "end_line": 169,
+        "end_column": 118
+      },
+      "lambda_body_span": [
+        169,
+        169,
+        107,
+        118
+      ]
+    },
+    {
+      "file": "check_native_identity_controls.py",
+      "source_sha256": "0ead10052e636b2f0670ebe5ceb87dc4c4bff83c3738efa3222cb5339f378c8e",
+      "function": "run_case",
+      "call_scope": [
+        {
+          "name": "run_case",
+          "line": 34,
+          "kind": "FunctionDef"
+        }
+      ],
+      "call_line": 170,
+      "call_span": [
+        170,
+        21,
+        170,
+        66
+      ],
+      "target": "n.io",
+      "attribute": "write_pipe",
+      "replacement": "write_command",
+      "replacement_kind": "FunctionDef",
+      "replacement_line": 151,
+      "ast_sha256": "c33dd5111a0b9fd130c908400b820b91c34d4ea13d477e91438be2059660b573",
+      "keyword_names": []
+    },
+    {
+      "file": "check_native_live_control.py",
+      "source_sha256": "99ef61dd54764d5df54a7f0d56f60590a28c096ee03353c0be1ddca22d0908a7",
+      "function": "run_case",
+      "call_scope": [
+        {
+          "name": "run_case",
+          "line": 33,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "Process",
+          "line": 40,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "__init__",
+          "line": 41,
+          "kind": "FunctionDef"
+        }
+      ],
+      "call_line": 50,
+      "call_span": [
+        50,
+        29,
+        50,
+        74
+      ],
+      "target": "g",
+      "attribute": "EXE",
+      "replacement": "os.fsencode(executable)",
+      "replacement_kind": "Call",
+      "replacement_line": 50,
+      "ast_sha256": "41a89c0bcfe7e8e4672fa32035d34048d4db62cce571abb1485393f1ff2dcd49",
+      "keyword_names": []
+    },
+    {
+      "file": "check_native_live_control.py",
+      "source_sha256": "99ef61dd54764d5df54a7f0d56f60590a28c096ee03353c0be1ddca22d0908a7",
+      "function": "run_case",
+      "call_scope": [
+        {
+          "name": "run_case",
+          "line": 33,
+          "kind": "FunctionDef"
+        }
+      ],
+      "call_line": 107,
+      "call_span": [
+        107,
+        31,
+        107,
+        134
+      ],
+      "target": "n.files.ReportFile",
+      "attribute": "evidence",
+      "replacement": null,
+      "replacement_kind": null,
+      "replacement_line": null,
+      "ast_sha256": "58d6721691d11699d46978d34c8d084f18ec2cd0a189152988c6b49655a2c16b",
+      "keyword_names": [
+        "side_effect"
+      ]
+    },
+    {
+      "file": "check_native_live_control.py",
+      "source_sha256": "99ef61dd54764d5df54a7f0d56f60590a28c096ee03353c0be1ddca22d0908a7",
+      "function": "run_case",
+      "call_scope": [
+        {
+          "name": "run_case",
+          "line": 33,
+          "kind": "FunctionDef"
+        }
+      ],
+      "call_line": 108,
+      "call_span": [
+        108,
+        36,
+        108,
+        86
+      ],
+      "target": "n.capture.subprocess",
+      "attribute": "Popen",
+      "replacement": "Process",
+      "replacement_kind": "ClassDef",
+      "replacement_line": 40,
+      "ast_sha256": "e2460ab23630382c389aa37536946e74df99be8320a37b3a08951a3e30d503fa",
+      "keyword_names": []
+    },
+    {
+      "file": "check_native_live_control.py",
+      "source_sha256": "99ef61dd54764d5df54a7f0d56f60590a28c096ee03353c0be1ddca22d0908a7",
+      "function": "run_case",
+      "call_scope": [
+        {
+          "name": "run_case",
+          "line": 33,
+          "kind": "FunctionDef"
+        }
+      ],
+      "call_line": 108,
+      "call_span": [
+        108,
+        87,
+        108,
+        125
+      ],
+      "target": "n.owner",
+      "attribute": "OwnedPump",
+      "replacement": "make",
+      "replacement_kind": "FunctionDef",
+      "replacement_line": 103,
+      "ast_sha256": "57d9f4a8375170b89f955127a359976faa93d1e1e95dd3ae23753361af24916b",
+      "keyword_names": []
+    },
+    {
+      "file": "check_native_live_control.py",
+      "source_sha256": "99ef61dd54764d5df54a7f0d56f60590a28c096ee03353c0be1ddca22d0908a7",
+      "function": "run_case",
+      "call_scope": [
+        {
+          "name": "run_case",
+          "line": 33,
+          "kind": "FunctionDef"
+        }
+      ],
+      "call_line": 109,
+      "call_span": [
+        109,
+        21,
+        109,
+        67
+      ],
+      "target": "n",
+      "attribute": "prepared_unchanged",
+      "replacement": "unchanged",
+      "replacement_kind": "FunctionDef",
+      "replacement_line": 83,
+      "ast_sha256": "3540fcd78a7d28f2a70e4fa8452b7e497d53b8a57ccd79e9700110a89f54d727",
+      "keyword_names": []
+    },
+    {
+      "file": "check_native_live_control.py",
+      "source_sha256": "99ef61dd54764d5df54a7f0d56f60590a28c096ee03353c0be1ddca22d0908a7",
+      "function": "run_case",
+      "call_scope": [
+        {
+          "name": "run_case",
+          "line": 33,
+          "kind": "FunctionDef"
+        }
+      ],
+      "call_line": 109,
+      "call_span": [
+        109,
+        68,
+        109,
+        113
+      ],
+      "target": "n.product",
+      "attribute": "finish_owned",
+      "replacement": "finish",
+      "replacement_kind": "FunctionDef",
+      "replacement_line": 79,
+      "ast_sha256": "e184000f19ccfe55d090a01b23ed89208e4c7558d3cbad2b5e7ae45fd7efd36c",
+      "keyword_names": []
+    },
+    {
+      "file": "check_native_live_control.py",
+      "source_sha256": "99ef61dd54764d5df54a7f0d56f60590a28c096ee03353c0be1ddca22d0908a7",
+      "function": "run_case",
+      "call_scope": [
+        {
+          "name": "run_case",
+          "line": 33,
+          "kind": "FunctionDef"
+        }
+      ],
+      "call_line": 110,
+      "call_span": [
+        110,
+        21,
+        110,
+        53
+      ],
+      "target": "m.pump",
+      "attribute": "tick",
+      "replacement": "tick",
+      "replacement_kind": "FunctionDef",
+      "replacement_line": 87,
+      "ast_sha256": "431c18fcb3c525808715694318a8f03ce334cca988989469d5107b2f53f36f40",
+      "keyword_names": []
+    },
+    {
+      "file": "check_native_live_control.py",
+      "source_sha256": "99ef61dd54764d5df54a7f0d56f60590a28c096ee03353c0be1ddca22d0908a7",
+      "function": "run_case",
+      "call_scope": [
+        {
+          "name": "run_case",
+          "line": 33,
+          "kind": "FunctionDef"
+        }
+      ],
+      "call_line": 110,
+      "call_span": [
+        110,
+        54,
+        110,
+        119
+      ],
+      "target": "m.pump.selector",
+      "attribute": "select",
+      "replacement": "lambda timeout: selector(0)",
+      "replacement_kind": "Lambda",
+      "replacement_line": 110,
+      "ast_sha256": "0a43aebc5fcda165cfa9b5c70b0cf11b49bfbaf3d01c834c42b55745feacf94b",
+      "keyword_names": [],
+      "lambda_span": {
+        "line": 110,
+        "column": 92,
+        "end_line": 110,
+        "end_column": 118
+      },
+      "lambda_body_span": [
+        110,
+        110,
+        107,
+        118
+      ]
+    },
+    {
+      "file": "check_native_live_control.py",
+      "source_sha256": "99ef61dd54764d5df54a7f0d56f60590a28c096ee03353c0be1ddca22d0908a7",
+      "function": "run_case",
+      "call_scope": [
+        {
+          "name": "run_case",
+          "line": 33,
+          "kind": "FunctionDef"
+        }
+      ],
+      "call_line": 111,
+      "call_span": [
+        111,
+        21,
+        111,
+        66
+      ],
+      "target": "n.io",
+      "attribute": "write_pipe",
+      "replacement": "write_command",
+      "replacement_kind": "FunctionDef",
+      "replacement_line": 100,
+      "ast_sha256": "c33dd5111a0b9fd130c908400b820b91c34d4ea13d477e91438be2059660b573",
+      "keyword_names": []
+    }
+  ],
+  "counts": {
+    "check_native_alarm_control.py": 10,
+    "check_native_identity_controls.py": 13,
+    "check_native_live_control.py": 9
+  }
+}

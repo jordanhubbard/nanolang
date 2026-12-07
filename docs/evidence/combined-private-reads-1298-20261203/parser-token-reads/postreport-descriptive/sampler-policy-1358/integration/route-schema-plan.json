@@ -1,0 +1,834 @@
+{
+  "alarm_binding_from_actual_source": "d6d13c50ff0fe823de862a3eb7b1802bf6d33e96d5be71125073c75c00e695bf",
+  "envelope_only": "I derive exact schemas and frontier tuples; key/JSON shape checking is not semantic validation. I expose all raw record-only and unvalidated fields, even where another child binds a particular reported relation. I refuse any tuple/schema drift.",
+  "metadata_only": true,
+  "new_runtime_authored": true,
+  "new_target_executed": false,
+  "rows": {
+    "alarm": {
+      "contract_binding_sha256": "d6d13c50ff0fe823de862a3eb7b1802bf6d33e96d5be71125073c75c00e695bf",
+      "contract_implementation_approved": false,
+      "contract_native_execution_approved": false,
+      "data_keys": [
+        "absent_context",
+        "absent_refusal",
+        "arm",
+        "attach_success_established",
+        "disk_guard",
+        "finish_request_ns",
+        "fixture_custody",
+        "independent_parent_exit",
+        "lifecycle",
+        "mid_context",
+        "negative_sampler",
+        "note",
+        "owner_manifest_readback",
+        "owner_manifest_storage",
+        "policy",
+        "pre_context",
+        "ready",
+        "reap",
+        "report_custody",
+        "report_mode",
+        "sampler_custody",
+        "start_command",
+        "zombie_context",
+        "zombie_refusal"
+      ],
+      "discharge_meaning": "I compose reported projection/UID/index relations only; I authenticate no actual readback occurrence, owner, caller, host or clock.",
+      "document_additionally_relation_checked_keys": [
+        "owner_manifest_readback"
+      ],
+      "document_obligations": [
+        "actual_owner_caller_host_clock_credential_and_outer_provenance",
+        "remaining_sampler_report_image_product_semantics",
+        "complete_reference_closure_and_independent_full_reader",
+        "whole_main_native_security_platform_and_release"
+      ],
+      "false_fields": [
+        "actual_owner_custody_checked",
+        "caller_outcome_authenticated",
+        "source_host_authenticated",
+        "raw_control_semantics_checked",
+        "clock_authenticated",
+        "independent_full_reader_checked",
+        "whole_main_approved",
+        "native_execution",
+        "security_accepted",
+        "platform_accepted",
+        "release_accepted"
+      ],
+      "legacy_data_keys": [
+        "absent_context",
+        "absent_refusal",
+        "arm",
+        "attach_success_established",
+        "disk_guard",
+        "finish_request_ns",
+        "fixture_custody",
+        "independent_parent_exit",
+        "lifecycle",
+        "mid_context",
+        "negative_sampler",
+        "note",
+        "owner_manifest_readback",
+        "owner_manifest_storage",
+        "policy",
+        "pre_context",
+        "ready",
+        "reap",
+        "report_custody",
+        "report_mode",
+        "sampler_custody",
+        "start_command",
+        "zombie_context",
+        "zombie_refusal"
+      ],
+      "missing_or_extra_protocol_labels": "refuse",
+      "native_row_policy_authenticated": false,
+      "outer_keys": [
+        "accepted_cleanup_cost",
+        "accepted_cpu_attribution",
+        "accepted_interior_postreport",
+        "accepted_speedup",
+        "adopted",
+        "contract",
+        "data",
+        "descriptive_raw_report_valid",
+        "kind",
+        "original_gate_passed",
+        "prepared_context",
+        "release_accepted",
+        "remaining_matrix_not_qualified"
+      ],
+      "policy_data_keys": [
+        "absent_context",
+        "absent_refusal",
+        "arm",
+        "attach_success_established",
+        "disk_guard",
+        "finish_request_ns",
+        "fixture_custody",
+        "independent_parent_exit",
+        "lifecycle",
+        "mid_context",
+        "negative_sampler",
+        "note",
+        "owner_manifest_readback",
+        "owner_manifest_storage",
+        "policy",
+        "pre_context",
+        "ready",
+        "reap",
+        "report_custody",
+        "report_mode",
+        "sampler_custody",
+        "sampler_row_policy",
+        "start_command",
+        "zombie_context",
+        "zombie_refusal"
+      ],
+      "policy_document_additionally_relation_checked_keys": [
+        "owner_manifest_readback",
+        "sampler_row_policy"
+      ],
+      "policy_raw_child_unvalidated_data_keys": [
+        "attach_success_established",
+        "disk_guard",
+        "independent_parent_exit",
+        "owner_manifest_readback",
+        "report_custody",
+        "report_mode",
+        "sampler_custody",
+        "sampler_row_policy"
+      ],
+      "policy_required_by_current_entry": true,
+      "protocol_events_key": "events",
+      "protocol_labels_in_order": [
+        "fixture"
+      ],
+      "protocol_source": "data.fixture_custody",
+      "raw_child_consumed_top_level_keys": [
+        "absent_context",
+        "absent_refusal",
+        "arm",
+        "finish_request_ns",
+        "fixture_custody",
+        "lifecycle",
+        "mid_context",
+        "negative_sampler",
+        "note",
+        "owner_manifest_storage",
+        "policy",
+        "pre_context",
+        "ready",
+        "reap",
+        "start_command",
+        "zombie_context",
+        "zombie_refusal"
+      ],
+      "raw_child_expected_record_only_fields": [
+        "negative_sampler.original_sample_start_clock_and_derived_upper_bound",
+        "negative_sampler.strict_attempt",
+        "negative_sampler.native_row_policy"
+      ],
+      "raw_child_expected_unvalidated_data_keys": [
+        "attach_success_established",
+        "disk_guard",
+        "independent_parent_exit",
+        "owner_manifest_readback",
+        "report_custody",
+        "report_mode",
+        "sampler_custody"
+      ],
+      "ready_source": "data.ready",
+      "reported_pid": "I require every first ready/controller PID is the same exact int, matches all parsed protocol children, and is passed unchanged to both capture and raw lifecycle.",
+      "reported_relations_discharged_child_obligations": {
+        "capture": [],
+        "publication": [
+          "projection_bytes_to_actual_control_document_binding",
+          "expected_effective_uid_to_run_host_projection_binding"
+        ],
+        "raw_lifecycle": [
+          "four_route_publication_readback_not_checked"
+        ]
+      }
+    },
+    "forced": {
+      "contract_binding_sha256": "e48476233e8b5b79125e6c10f5c05ab511b273a279474c7bd4b4e5d53f55ae35",
+      "contract_implementation_approved": false,
+      "contract_native_execution_approved": false,
+      "data_keys": [
+        "disk_guard",
+        "fixture_custody",
+        "forced_sampler",
+        "independent_parent_exit",
+        "lifecycle",
+        "mid_context",
+        "observation_refused_before_cleanup",
+        "owner_manifest_readback",
+        "owner_manifest_storage",
+        "policy",
+        "post_context",
+        "pre_context",
+        "ready",
+        "report_custody",
+        "report_mode",
+        "sampler_custody"
+      ],
+      "discharge_meaning": "I compose reported projection/UID/index relations only; I authenticate no actual readback occurrence, owner, caller, host or clock.",
+      "document_additionally_relation_checked_keys": [
+        "owner_manifest_readback"
+      ],
+      "document_obligations": [
+        "actual_owner_caller_host_clock_credential_and_outer_provenance",
+        "remaining_forced_report_sampler_image_product_semantics",
+        "complete_reference_closure_and_independent_full_reader",
+        "whole_main_native_security_platform_and_release"
+      ],
+      "false_fields": [
+        "actual_owner_custody_checked",
+        "caller_outcome_authenticated",
+        "source_host_authenticated",
+        "raw_control_semantics_checked",
+        "clock_authenticated",
+        "independent_full_reader_checked",
+        "whole_main_approved",
+        "native_execution",
+        "security_accepted",
+        "platform_accepted",
+        "release_accepted"
+      ],
+      "legacy_data_keys": [
+        "disk_guard",
+        "fixture_custody",
+        "forced_sampler",
+        "independent_parent_exit",
+        "lifecycle",
+        "mid_context",
+        "observation_refused_before_cleanup",
+        "owner_manifest_readback",
+        "owner_manifest_storage",
+        "policy",
+        "post_context",
+        "pre_context",
+        "ready",
+        "report_custody",
+        "report_mode",
+        "sampler_custody"
+      ],
+      "missing_or_extra_protocol_labels": "refuse",
+      "native_row_policy_authenticated": false,
+      "outer_keys": [
+        "accepted_cleanup_cost",
+        "accepted_cpu_attribution",
+        "accepted_interior_postreport",
+        "accepted_speedup",
+        "adopted",
+        "attach_or_suspension_established",
+        "contract",
+        "data",
+        "descriptive_raw_report_valid",
+        "kill_causation_established",
+        "kind",
+        "original_gate_passed",
+        "prepared_context",
+        "release_accepted",
+        "remaining_matrix_not_qualified"
+      ],
+      "policy_data_keys": [
+        "disk_guard",
+        "fixture_custody",
+        "forced_sampler",
+        "independent_parent_exit",
+        "lifecycle",
+        "mid_context",
+        "observation_refused_before_cleanup",
+        "owner_manifest_readback",
+        "owner_manifest_storage",
+        "policy",
+        "post_context",
+        "pre_context",
+        "ready",
+        "report_custody",
+        "report_mode",
+        "sampler_custody",
+        "sampler_row_policy"
+      ],
+      "policy_document_additionally_relation_checked_keys": [
+        "owner_manifest_readback",
+        "sampler_row_policy"
+      ],
+      "policy_raw_child_unvalidated_data_keys": [
+        "disk_guard",
+        "independent_parent_exit",
+        "observation_refused_before_cleanup",
+        "owner_manifest_readback",
+        "report_custody",
+        "report_mode",
+        "sampler_custody",
+        "sampler_row_policy"
+      ],
+      "policy_required_by_current_entry": true,
+      "protocol_events_key": "events",
+      "protocol_labels_in_order": [
+        "fixture"
+      ],
+      "protocol_source": "data.fixture_custody",
+      "raw_child_consumed_top_level_keys": [
+        "fixture_custody",
+        "forced_sampler",
+        "lifecycle",
+        "mid_context",
+        "owner_manifest_storage",
+        "policy",
+        "post_context",
+        "pre_context",
+        "ready"
+      ],
+      "raw_child_expected_record_only_fields": [
+        "forced_sampler.sample_start_ns",
+        "forced_sampler.refusal_ns",
+        "forced_sampler.startup.observed_ns",
+        "forced_sampler.native_owned_cleanup_finalizer_policy"
+      ],
+      "raw_child_expected_unvalidated_data_keys": [
+        "disk_guard",
+        "independent_parent_exit",
+        "observation_refused_before_cleanup",
+        "owner_manifest_readback",
+        "report_custody",
+        "report_mode",
+        "sampler_custody"
+      ],
+      "ready_source": "data.ready",
+      "reported_pid": "I require every first ready/controller PID is the same exact int, matches all parsed protocol children, and is passed unchanged to both capture and raw lifecycle.",
+      "reported_relations_discharged_child_obligations": {
+        "capture": [],
+        "publication": [
+          "projection_bytes_to_actual_control_document_binding",
+          "expected_effective_uid_to_run_host_projection_binding"
+        ],
+        "raw_lifecycle": []
+      }
+    },
+    "held-writer": {
+      "contract_binding_sha256": "35b81c9abe4de8b1b94e823389dee7e3e801f78c4f2b60ad0b66f392e0c12456",
+      "contract_implementation_approved": false,
+      "contract_native_execution_approved": false,
+      "data_keys": [
+        "coverage_count",
+        "coverage_start_index",
+        "detached_context",
+        "disk_guard",
+        "final_custody",
+        "guard",
+        "lifecycle",
+        "owner_manifest_readback",
+        "owner_manifest_storage",
+        "pre_context",
+        "protocol",
+        "writer_group"
+      ],
+      "discharge_meaning": "I compose reported projection/UID/index relations only; I authenticate no actual readback occurrence, owner, caller, host or clock.",
+      "document_additionally_relation_checked_keys": [
+        "owner_manifest_readback"
+      ],
+      "document_obligations": [
+        "actual_owner_caller_host_clock_credential_and_outer_provenance",
+        "remaining_full_held_image_product_semantics",
+        "complete_reference_closure_and_independent_full_reader",
+        "whole_main_native_security_platform_and_release"
+      ],
+      "false_fields": [
+        "actual_owner_custody_checked",
+        "caller_outcome_authenticated",
+        "source_host_authenticated",
+        "raw_control_semantics_checked",
+        "clock_authenticated",
+        "independent_full_reader_checked",
+        "whole_main_approved",
+        "native_execution",
+        "security_accepted",
+        "platform_accepted",
+        "release_accepted"
+      ],
+      "missing_or_extra_protocol_labels": "refuse",
+      "outer_keys": [
+        "accepted_cleanup_cost",
+        "accepted_cpu_attribution",
+        "accepted_interior_postreport",
+        "accepted_speedup",
+        "adopted",
+        "contract",
+        "data",
+        "descriptive_raw_report_valid",
+        "kernel_delivery_bound_established",
+        "kill_causation_established",
+        "kind",
+        "original_gate_passed",
+        "prepared_context",
+        "release_accepted",
+        "remaining_matrix_not_qualified"
+      ],
+      "protocol_events_key": "rows",
+      "protocol_labels_in_order": [
+        "held-parent"
+      ],
+      "protocol_source": "data.protocol",
+      "raw_child_consumed_top_level_keys": [
+        "coverage_count",
+        "coverage_start_index",
+        "detached_context",
+        "guard",
+        "lifecycle",
+        "owner_manifest_storage",
+        "pre_context",
+        "protocol",
+        "writer_group"
+      ],
+      "raw_child_expected_record_only_fields": [
+        "guard.pre_cleanup.checked_ns",
+        "coverage_count.original_observation",
+        "writer_group.pid_pgid_and_clock_observation",
+        "guard.native_owned_cleanup_notice_and_finalizer_policy"
+      ],
+      "raw_child_expected_unvalidated_data_keys": [
+        "disk_guard",
+        "final_custody",
+        "owner_manifest_readback"
+      ],
+      "ready_source": "first data.protocol.rows event row",
+      "reported_pid": "I require every first ready/controller PID is the same exact int, matches all parsed protocol children, and is passed unchanged to both capture and raw lifecycle.",
+      "reported_relations_discharged_child_obligations": {
+        "capture": [],
+        "publication": [
+          "projection_bytes_to_actual_control_document_binding",
+          "expected_effective_uid_to_run_host_projection_binding"
+        ],
+        "raw_lifecycle": []
+      }
+    },
+    "live": {
+      "contract_binding_sha256": null,
+      "contract_implementation_approved": null,
+      "contract_native_execution_approved": null,
+      "data_keys": [
+        "absent",
+        "absent_context",
+        "absent_refusal",
+        "disk_guard",
+        "finish_request_ns",
+        "fixture_custody",
+        "generation_refusal",
+        "heartbeat",
+        "independent_parent_exit",
+        "lifecycle",
+        "owner_manifest_readback",
+        "owner_manifest_storage",
+        "pair",
+        "path_refusal",
+        "policy",
+        "post_context",
+        "pre_context",
+        "ready",
+        "report",
+        "report_custody",
+        "sampler_status",
+        "start_command",
+        "zombie",
+        "zombie_context",
+        "zombie_refusal"
+      ],
+      "discharge_meaning": "I compose reported projection/UID/index relations only; I authenticate no actual readback occurrence, owner, caller, host or clock.",
+      "document_additionally_relation_checked_keys": [
+        "owner_manifest_readback"
+      ],
+      "document_obligations": [
+        "actual_owner_caller_host_clock_credential_and_outer_provenance",
+        "remaining_sampler_report_image_product_semantics",
+        "complete_reference_closure_and_independent_full_reader",
+        "whole_main_native_security_platform_and_release"
+      ],
+      "false_fields": [
+        "actual_owner_custody_checked",
+        "caller_outcome_authenticated",
+        "source_host_authenticated",
+        "raw_control_semantics_checked",
+        "clock_authenticated",
+        "independent_full_reader_checked",
+        "whole_main_approved",
+        "native_execution",
+        "security_accepted",
+        "platform_accepted",
+        "release_accepted"
+      ],
+      "legacy_data_keys": [
+        "absent",
+        "absent_context",
+        "absent_refusal",
+        "disk_guard",
+        "finish_request_ns",
+        "fixture_custody",
+        "generation_refusal",
+        "heartbeat",
+        "independent_parent_exit",
+        "lifecycle",
+        "owner_manifest_readback",
+        "owner_manifest_storage",
+        "pair",
+        "path_refusal",
+        "policy",
+        "post_context",
+        "pre_context",
+        "ready",
+        "report",
+        "report_custody",
+        "sampler_status",
+        "start_command",
+        "zombie",
+        "zombie_context",
+        "zombie_refusal"
+      ],
+      "missing_or_extra_protocol_labels": "refuse",
+      "native_row_policy_authenticated": false,
+      "outer_keys": [
+        "accepted_cleanup_cost",
+        "accepted_cpu_attribution",
+        "accepted_interior_postreport",
+        "accepted_speedup",
+        "adopted",
+        "data",
+        "descriptive_raw_report_valid",
+        "kind",
+        "original_gate_passed",
+        "prepared_context",
+        "release_accepted",
+        "remaining_matrix_not_qualified"
+      ],
+      "policy_data_keys": [
+        "absent",
+        "absent_context",
+        "absent_refusal",
+        "disk_guard",
+        "finish_request_ns",
+        "fixture_custody",
+        "generation_refusal",
+        "heartbeat",
+        "independent_parent_exit",
+        "lifecycle",
+        "owner_manifest_readback",
+        "owner_manifest_storage",
+        "pair",
+        "path_refusal",
+        "policy",
+        "post_context",
+        "pre_context",
+        "ready",
+        "report",
+        "report_custody",
+        "sampler_row_policy",
+        "sampler_status",
+        "start_command",
+        "zombie",
+        "zombie_context",
+        "zombie_refusal"
+      ],
+      "policy_document_additionally_relation_checked_keys": [
+        "owner_manifest_readback",
+        "sampler_row_policy"
+      ],
+      "policy_raw_child_unvalidated_data_keys": [
+        "disk_guard",
+        "independent_parent_exit",
+        "owner_manifest_readback",
+        "report",
+        "report_custody",
+        "sampler_row_policy"
+      ],
+      "policy_required_by_current_entry": true,
+      "protocol_events_key": "events",
+      "protocol_labels_in_order": [
+        "fixture"
+      ],
+      "protocol_source": "data.fixture_custody",
+      "raw_child_consumed_top_level_keys": [
+        "absent",
+        "absent_context",
+        "absent_refusal",
+        "finish_request_ns",
+        "fixture_custody",
+        "generation_refusal",
+        "heartbeat",
+        "lifecycle",
+        "owner_manifest_storage",
+        "pair",
+        "path_refusal",
+        "policy",
+        "post_context",
+        "pre_context",
+        "ready",
+        "sampler_status",
+        "start_command",
+        "zombie",
+        "zombie_context",
+        "zombie_refusal"
+      ],
+      "raw_child_expected_record_only_fields": [
+        "sampler_status.original_start_clock_and_native_row_policy"
+      ],
+      "raw_child_expected_unvalidated_data_keys": [
+        "disk_guard",
+        "independent_parent_exit",
+        "owner_manifest_readback",
+        "report",
+        "report_custody"
+      ],
+      "ready_source": "data.ready",
+      "reported_pid": "I require every first ready/controller PID is the same exact int, matches all parsed protocol children, and is passed unchanged to both capture and raw lifecycle.",
+      "reported_relations_discharged_child_obligations": {
+        "capture": [],
+        "publication": [
+          "projection_bytes_to_actual_control_document_binding",
+          "expected_effective_uid_to_run_host_projection_binding"
+        ],
+        "raw_lifecycle": [
+          "four_route_publication_readback_not_checked"
+        ]
+      }
+    },
+    "nonfatal": {
+      "contract_binding_sha256": null,
+      "contract_implementation_approved": null,
+      "contract_native_execution_approved": null,
+      "data_keys": [
+        "arbitrary_signal_handlers_inspected",
+        "arm",
+        "fixture_custody",
+        "handler_acknowledgment",
+        "heartbeat",
+        "launched_executables",
+        "owner_manifest_readback",
+        "owner_manifest_storage",
+        "policy_incompatible",
+        "references",
+        "refusal",
+        "retained_queries"
+      ],
+      "discharge_meaning": "I compose reported projection/UID/index relations only; I authenticate no actual readback occurrence, owner, caller, host or clock.",
+      "document_additionally_relation_checked_keys": [
+        "owner_manifest_readback"
+      ],
+      "document_obligations": [
+        "actual_owner_caller_host_clock_credential_and_outer_provenance",
+        "remaining_fixture_image_product_semantics",
+        "complete_reference_closure_and_independent_full_reader",
+        "whole_main_native_security_platform_and_release"
+      ],
+      "false_fields": [
+        "actual_owner_custody_checked",
+        "caller_outcome_authenticated",
+        "source_host_authenticated",
+        "raw_control_semantics_checked",
+        "clock_authenticated",
+        "independent_full_reader_checked",
+        "whole_main_approved",
+        "native_execution",
+        "security_accepted",
+        "platform_accepted",
+        "release_accepted"
+      ],
+      "missing_or_extra_protocol_labels": "refuse",
+      "outer_keys": [
+        "accepted_cleanup_cost",
+        "accepted_cpu_attribution",
+        "accepted_interior_postreport",
+        "accepted_speedup",
+        "adopted",
+        "control",
+        "data",
+        "descriptive_raw_report_valid",
+        "kind",
+        "original_gate_passed",
+        "prepared_context",
+        "release_accepted",
+        "remaining_matrix_not_qualified"
+      ],
+      "protocol_events_key": "events",
+      "protocol_labels_in_order": [
+        "nonfatal"
+      ],
+      "protocol_source": "data.fixture_custody[label].protocol",
+      "raw_child_consumed_top_level_keys": [
+        "arbitrary_signal_handlers_inspected",
+        "arm",
+        "fixture_custody",
+        "handler_acknowledgment",
+        "heartbeat",
+        "launched_executables",
+        "owner_manifest_storage",
+        "policy_incompatible",
+        "references",
+        "refusal",
+        "retained_queries"
+      ],
+      "raw_child_expected_record_only_fields": [
+        "fixture_custody.*.disk_guard"
+      ],
+      "raw_child_expected_unvalidated_data_keys": [
+        "owner_manifest_readback"
+      ],
+      "ready_source": "data.references[label].ready",
+      "reported_pid": "I require every first ready/controller PID is the same exact int, matches all parsed protocol children, and is passed unchanged to both capture and raw lifecycle.",
+      "reported_relations_discharged_child_obligations": {
+        "capture": [],
+        "publication": [
+          "projection_bytes_to_actual_control_document_binding",
+          "expected_effective_uid_to_run_host_projection_binding"
+        ],
+        "raw_lifecycle": [
+          "four_route_publication_readback_not_checked"
+        ]
+      }
+    },
+    "wrong-parent": {
+      "contract_binding_sha256": null,
+      "contract_implementation_approved": null,
+      "contract_native_execution_approved": null,
+      "data_keys": [
+        "actual_child_parent",
+        "fixture_custody",
+        "launched_executables",
+        "mixed_context",
+        "mixed_query",
+        "owner_manifest_readback",
+        "owner_manifest_storage",
+        "policies",
+        "queried_parent",
+        "raw_query_rewritten",
+        "references",
+        "refusal",
+        "retained_queries"
+      ],
+      "discharge_meaning": "I compose reported projection/UID/index relations only; I authenticate no actual readback occurrence, owner, caller, host or clock.",
+      "document_additionally_relation_checked_keys": [
+        "owner_manifest_readback"
+      ],
+      "document_obligations": [
+        "actual_owner_caller_host_clock_credential_and_outer_provenance",
+        "remaining_fixture_image_product_semantics",
+        "complete_reference_closure_and_independent_full_reader",
+        "whole_main_native_security_platform_and_release"
+      ],
+      "false_fields": [
+        "actual_owner_custody_checked",
+        "caller_outcome_authenticated",
+        "source_host_authenticated",
+        "raw_control_semantics_checked",
+        "clock_authenticated",
+        "independent_full_reader_checked",
+        "whole_main_approved",
+        "native_execution",
+        "security_accepted",
+        "platform_accepted",
+        "release_accepted"
+      ],
+      "missing_or_extra_protocol_labels": "refuse",
+      "outer_keys": [
+        "accepted_cleanup_cost",
+        "accepted_cpu_attribution",
+        "accepted_interior_postreport",
+        "accepted_speedup",
+        "adopted",
+        "control",
+        "data",
+        "descriptive_raw_report_valid",
+        "kind",
+        "original_gate_passed",
+        "prepared_context",
+        "release_accepted",
+        "remaining_matrix_not_qualified"
+      ],
+      "protocol_events_key": "events",
+      "protocol_labels_in_order": [
+        "parent-a",
+        "parent-b"
+      ],
+      "protocol_source": "data.fixture_custody[label].protocol",
+      "raw_child_consumed_top_level_keys": [
+        "actual_child_parent",
+        "fixture_custody",
+        "launched_executables",
+        "mixed_context",
+        "mixed_query",
+        "owner_manifest_storage",
+        "policies",
+        "queried_parent",
+        "raw_query_rewritten",
+        "references",
+        "refusal",
+        "retained_queries"
+      ],
+      "raw_child_expected_record_only_fields": [
+        "fixture_custody.*.disk_guard"
+      ],
+      "raw_child_expected_unvalidated_data_keys": [
+        "owner_manifest_readback"
+      ],
+      "ready_source": "data.references[label].ready",
+      "reported_pid": "I require every first ready/controller PID is the same exact int, matches all parsed protocol children, and is passed unchanged to both capture and raw lifecycle.",
+      "reported_relations_discharged_child_obligations": {
+        "capture": [],
+        "publication": [
+          "projection_bytes_to_actual_control_document_binding",
+          "expected_effective_uid_to_run_host_projection_binding"
+        ],
+        "raw_lifecycle": [
+          "four_route_publication_readback_not_checked"
+        ]
+      }
+    }
+  },
+  "sampler_policy_component_only": true,
+  "source_native_controller_sha256": "2cba1326d1e0b02d22ccb1be45c441c3fbe67f311c6f01cd22d13b9dfcc8b7c6"
+}
