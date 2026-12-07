@@ -1,0 +1,51 @@
+{
+  "clang": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang",
+  "cpu": "Apple M4 Pro",
+  "current_sdk_matches_image_build_sdk": false,
+  "data_volume_free_1024_blocks": 225726040,
+  "dependency_installed": false,
+  "git_version": "2.54.0 (Apple Git-157)",
+  "hardware": "Mac16,11",
+  "host": "puck",
+  "image": {
+    "executable_permission": false,
+    "image_bytes": 12894648,
+    "image_path": "/vol1/nanolang/qualification-sidecars/macos-seed-metadata-1796672221287976755/seed.data",
+    "image_sha256": "8c5ed9432b9a9378a236e5e6319f4983e8d2931a5c7be7c052e429bd597ff5c5",
+    "kind": "download_bound_original_image_metadata_only",
+    "member": "nanolang/nanolang/bin/nanoc_c",
+    "native_execution": false,
+    "production_registration": false,
+    "provider_zip_sha256": "f2b8ca59e9a943d4f28d46808cb66af62fd2fce5ddd9ea76560ebcfd804cdca3",
+    "source_host_authenticated": false
+  },
+  "image_build_sdk": "27.2",
+  "image_dylibs": [
+    "/usr/lib/libSystem.B.dylib",
+    "/opt/homebrew/opt/openssl@4/lib/libcrypto.4.dylib",
+    "/usr/lib/libffi.dylib"
+  ],
+  "image_executed": false,
+  "image_minos": "27.0",
+  "image_record": {
+    "bytes": 555,
+    "path": "/vol1/nanolang/qualification-sidecars/macos-seed-metadata-1796672221287976755/image.json",
+    "sha256": "5710eb77d3b799cb24aab132332d6b7439dac0c53963763e44e3962a48a9886f"
+  },
+  "kind": "nonexecuting_mac_prerequisite_inventory",
+  "libcrypto4_present": true,
+  "native_job_started": false,
+  "original9d_object_status": 128,
+  "original_checkout_or_ssh_configuration_changed": false,
+  "os_version": "27.2.1",
+  "platform": "Darwin arm64",
+  "release_accepted": false,
+  "remote_image": "/Users/jkh/.local/state/nanolang/qualification/seed-metadata.1olrU1/seed.data",
+  "remote_image_sha256": "8c5ed9432b9a9378a236e5e6319f4983e8d2931a5c7be7c052e429bd597ff5c5",
+  "remote_mode": "600",
+  "selected_developer": "/Applications/Xcode.app/Contents/Developer",
+  "selected_sdk": "27.0",
+  "source_checkout": "/Users/jkh/Src/nanolang",
+  "source_checkout_head": "3405117b9a9d62fb84db3cb6da03d3a7b4a29d9b",
+  "source_or_sdk_qualification_claimed": false
+}

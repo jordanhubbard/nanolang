@@ -1,0 +1,318 @@
+{
+  "cohort": "/vol1/nanolang/qualification-sidecars/cold-prefix-1796671480753805185",
+  "dispatch_seconds": 5.800604540010681,
+  "full_suite_run": false,
+  "kind": "focused_cold_start_observations_only",
+  "largest_finished_calls": [
+    [
+      0.751667,
+      "611910 1796671532.190760 fsync(5</vol1/nanolang/qualification-sidecars/cold-prefix-1796671480753805185/cache/v2-4f9f2b7f545b3cd4b23e47db62df92a2821eb4daf8724837ba1fa84bd065233d/.nano-build-CFTRhY/__snapshot_0_30.s>) = 0 <0.751667>"
+    ],
+    [
+      0.709429,
+      "611910 1796671504.359261 fsync(5</vol1/nanolang/qualification-sidecars/cold-prefix-1796671480753805185/cache/v2-d62096a865f8b5a5c5544cdd3547c485bd08eb14b0320490ecfd691ed2353c8b/.nano-build-Puq7Jd/compiler_support_1.d>) = 0 <0.709429>"
+    ],
+    [
+      0.608682,
+      "611910 1796671501.836386 fsync(5</vol1/nanolang/qualification-sidecars/cold-prefix-1796671480753805185/cache/v2-d62096a865f8b5a5c5544cdd3547c485bd08eb14b0320490ecfd691ed2353c8b/.nano-build-Puq7Jd/__shared_0.d.includes>) = 0 <0.608682>"
+    ]
+  ],
+  "no_long_lock_wait_observed": true,
+  "ordinary_gate_accepted": false,
+  "ordinary_timeout_reproduced": false,
+  "original_timeout_cause_established": false,
+  "paired_speedup_claimed": false,
+  "phase_records": [
+    {
+      "clock_ok": true,
+      "event": "cseed-shadow-phase",
+      "monotonic_nanoseconds": 448417227,
+      "monotonic_seconds": 202869,
+      "phase": "dispatch-start",
+      "pid": 619949,
+      "value": 10
+    },
+    {
+      "clock_ok": true,
+      "event": "cseed-shadow-phase",
+      "monotonic_nanoseconds": 529480395,
+      "monotonic_seconds": 202874,
+      "phase": "report-start",
+      "pid": 619949,
+      "value": 1150
+    },
+    {
+      "clock_ok": true,
+      "event": "cseed-shadow-phase",
+      "monotonic_nanoseconds": 529537467,
+      "monotonic_seconds": 202874,
+      "phase": "report-returned",
+      "pid": 619949,
+      "value": 1
+    },
+    {
+      "clock_ok": true,
+      "event": "cseed-shadow-phase",
+      "monotonic_nanoseconds": 249021767,
+      "monotonic_seconds": 202875,
+      "phase": "dispatch-returned",
+      "pid": 619949,
+      "value": 1
+    },
+    {
+      "clock_ok": true,
+      "event": "cseed-shadow-phase",
+      "monotonic_nanoseconds": 249115144,
+      "monotonic_seconds": 202875,
+      "phase": "completion-written",
+      "pid": 619949,
+      "value": 1
+    },
+    {
+      "clock_ok": true,
+      "event": "cseed-shadow-phase",
+      "monotonic_nanoseconds": 249145032,
+      "monotonic_seconds": 202875,
+      "phase": "flush-start",
+      "pid": 619949,
+      "value": 0
+    },
+    {
+      "clock_ok": true,
+      "event": "cseed-shadow-phase",
+      "monotonic_nanoseconds": 249174344,
+      "monotonic_seconds": 202875,
+      "phase": "flush-end",
+      "pid": 619949,
+      "value": 0
+    },
+    {
+      "child_pid": 619949,
+      "clock_failure": false,
+      "clock_ok": true,
+      "completed": true,
+      "deadline_seconds": 10,
+      "event": "cseed-shadow-phase",
+      "exit_code": 0,
+      "monotonic_nanoseconds": 507627653,
+      "monotonic_seconds": 202875,
+      "parent_start_clock_ok": true,
+      "parent_start_nanoseconds": 448319274,
+      "parent_start_seconds": 202869,
+      "parent_timeout": false,
+      "phase": "supervisor-status",
+      "pid": 611910,
+      "reaped": true,
+      "signal": 0,
+      "wait_result": 619949,
+      "wait_status": 0
+    }
+  ],
+  "publish_records": [
+    "I checked build evidence: phase=publish-preprocessing expected=14000832182417039070 observed=14000832182417039070 accepted=1",
+    "I checked build evidence: phase=publish-context expected=13501790956718207855 observed=13501790956718207855 accepted=1",
+    "I checked build evidence: phase=publish-preprocessing expected=14638257869063645380 observed=14638257869063645380 accepted=1",
+    "I checked build evidence: phase=publish-context expected=16324460923258626369 observed=16324460923258626369 accepted=1",
+    "I checked build evidence: phase=publish-preprocessing expected=10648905667297073590 observed=10648905667297073590 accepted=1",
+    "I checked build evidence: phase=publish-context expected=13501790956718207855 observed=13501790956718207855 accepted=1"
+  ],
+  "raw": [
+    {
+      "bytes": 1328,
+      "path": "/vol1/nanolang/qualification-sidecars/cold-prefix-1796671480753805185/plan.json",
+      "sha256": "0f66f360932ca227594b955c8274a7663cdf4858c6714a8ab03a75394812c7b1"
+    },
+    {
+      "bytes": 1083,
+      "path": "/vol1/nanolang/qualification-sidecars/cold-prefix-1796671480753805185/probe.json",
+      "sha256": "ec278ab359bdcd6dce97d3ae8892f287544e230ed42a2735cea835cad265e4c6"
+    },
+    {
+      "bytes": 0,
+      "path": "/vol1/nanolang/qualification-sidecars/cold-prefix-1796671480753805185/probe.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 63942,
+      "path": "/vol1/nanolang/qualification-sidecars/cold-prefix-1796671480753805185/probe.stderr",
+      "sha256": "ab274bb38a4a5a6bddddec60f0acdbe8d97cb40a3c0c7358a2da35aaabc17324"
+    },
+    {
+      "bytes": 509942,
+      "path": "/vol1/nanolang/qualification-sidecars/cold-prefix-1796671480753805185/barriers.strace",
+      "sha256": "f2fb1bf9147ccadaf6f8e636701a98da87a638d5a49b99c558f1484d547fc248"
+    },
+    {
+      "bytes": 160,
+      "path": "/vol1/nanolang/qualification-sidecars/cold-prefix-1796671480753805185/usage.json",
+      "sha256": "d8045decd94988552844dc00dd055f197465c9b4df9b701c537114b25915fd49"
+    },
+    {
+      "bytes": 361,
+      "path": "/vol1/nanolang/qualification-sidecars/cold-prefix-1796671480753805185/cleanup.json",
+      "sha256": "678a2aa66cb1575f70d6bac7349d2ca0b1f93d889d937a15568ab0dae4126102"
+    },
+    {
+      "bytes": 577,
+      "path": "/vol1/nanolang/qualification-sidecars/cold-prefix-1796671480753805185/source-before.json",
+      "sha256": "4e62cc5788bba5211be4fd257a109f36cbcb98bf95745561ce7278812d67114d"
+    },
+    {
+      "bytes": 577,
+      "path": "/vol1/nanolang/qualification-sidecars/cold-prefix-1796671480753805185/source-after.json",
+      "sha256": "2155ae3908d54eea6d904e46cc92e44d096c9d2dc44903af4ad6bb05aaf223b0"
+    }
+  ],
+  "release_accepted": false,
+  "result": {
+    "error": null,
+    "full_suite_run": false,
+    "kind": "focused_cold_prefix_diagnostic",
+    "native_platform_accepted": false,
+    "orchestration_complete": true,
+    "ordinary_setup_accepted": false,
+    "output": "/vol1/nanolang/qualification-sidecars/cold-prefix-1796671480753805185",
+    "probe_returned_zero": true,
+    "records": {
+      "observer_version": {
+        "argv": [
+          "/usr/bin/strace",
+          "-V"
+        ],
+        "cwd": "/vol1/nanolang/qualification-sidecars/original-emitter-local-1796669843181212641/source",
+        "pid": 611903,
+        "returncode": 0,
+        "seconds": 0.0024731529993005097,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 281,
+          "sha256": "d10ff252b2e146ed4126780101515fd86cf8e76772df78f5ce04c76518bb7952"
+        },
+        "timed_out": false,
+        "timeout_seconds": 20
+      },
+      "probe": {
+        "argv": [
+          "/usr/bin/strace",
+          "--kill-on-exit",
+          "-f",
+          "-ttt",
+          "-T",
+          "-y",
+          "-e",
+          "trace=fsync,fdatasync,flock,rename,renameat,renameat2",
+          "-o",
+          "/vol1/nanolang/qualification-sidecars/cold-prefix-1796671480753805185/barriers.strace",
+          "--",
+          "/vol1/nanolang/qualification-sidecars/original-emitter-local-1796669843181212641/source/bin/nanoc_c",
+          "/vol1/nanolang/qualification-sidecars/original-emitter-local-1796669843181212641/source/tests/selfhost_shadow_emitter.nano",
+          "-o",
+          "/vol1/nanolang/qualification-sidecars/cold-prefix-1796671480753805185/observed-emitter"
+        ],
+        "cwd": "/vol1/nanolang/qualification-sidecars/original-emitter-local-1796669843181212641/source",
+        "pid": 611906,
+        "returncode": 0,
+        "seconds": 76.53687847699621,
+        "stderr": {
+          "bytes": 63942,
+          "sha256": "ab274bb38a4a5a6bddddec60f0acdbe8d97cb40a3c0c7358a2da35aaabc17324"
+        },
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "timed_out": false,
+        "timeout_seconds": 300
+      },
+      "source_after": {
+        "argv": [
+          "/usr/bin/git",
+          "diff",
+          "--exit-code",
+          "9d7ce352cabbc374fae0e3d7bfbe5f21908f66c3",
+          "--"
+        ],
+        "cwd": "/vol1/nanolang/qualification-sidecars/original-emitter-local-1796669843181212641/source",
+        "pid": 620668,
+        "returncode": 0,
+        "seconds": 0.11543000099482015,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "timed_out": false,
+        "timeout_seconds": 30
+      },
+      "source_before": {
+        "argv": [
+          "/usr/bin/git",
+          "diff",
+          "--exit-code",
+          "9d7ce352cabbc374fae0e3d7bfbe5f21908f66c3",
+          "--"
+        ],
+        "cwd": "/vol1/nanolang/qualification-sidecars/original-emitter-local-1796669843181212641/source",
+        "pid": 611881,
+        "returncode": 0,
+        "seconds": 0.11522754401084967,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "timed_out": false,
+        "timeout_seconds": 30
+      }
+    },
+    "release_accepted": false
+  },
+  "source_changed": false,
+  "source_execution_approval": "cold-prefix-complete-v1-review.json",
+  "source_pins": [
+    {
+      "bytes": 6216,
+      "path": "docs/evidence/native-emitter-local-1298-20261207/cold-prefix.py",
+      "sha256": "24afc54a45efe08b9e3f2b03df5cc5333154c4359dc84b3c64d2f4ee5fa8133b"
+    },
+    {
+      "bytes": 12170,
+      "path": "docs/evidence/native-emitter-local-1298-20261207/run.py",
+      "sha256": "85cd9fd997e69c9c54228827e9eaf1cb7cae60f7ca9edcdb1f2f20a3317981bf"
+    }
+  ],
+  "syscall_timings": {
+    "flock": {
+      "count": 3,
+      "max_observed_seconds": 1.5e-05,
+      "total_observed_seconds": 3.2e-05
+    },
+    "fsync": {
+      "count": 480,
+      "max_observed_seconds": 0.751667,
+      "total_observed_seconds": 33.42690499999999
+    },
+    "renameat": {
+      "count": 43,
+      "max_observed_seconds": 0.000962,
+      "total_observed_seconds": 0.011496999999999997
+    }
+  },
+  "unfinished_trace_lines": 0,
+  "usage": {
+    "input_blocks": 0,
+    "output_blocks": 408848,
+    "scope": "waited children including observer",
+    "system_seconds": 16.824538,
+    "user_seconds": 25.886875
+  }
+}

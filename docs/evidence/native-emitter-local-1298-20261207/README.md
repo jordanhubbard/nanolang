@@ -114,3 +114,29 @@ any timing. This is exactly one focused cold-start diagnostic, no ordinary gate
 acceptance, source repair, broad test or repeated passing build. Failed ptrace or
 observer setup is not a demonstrated product defect. Exact source approval is
 required before running it.
+
+My [single fresh-cache syscall probe](cold-prefix-results.json) completes76.537s
+with the same seed and original10/300limits. It observes480fsync calls totaling
+33.427s (maximum0.752s),3flock calls totaling0.000032s and43renames totaling0.011497s.
+No traced call is unfinished, and all three publication input/context pairs
+match. These are observer-affected syscall durations, not a paired speedup or
+proof of why the original untraced attempt reached300. The old timeout does not
+reproduce; I keep it unaccepted and unexplained, and stop unchanged retries.
+All source/image checks and owned-leader cleanup complete. No passing build or
+broad suite repeats. The observation motivates no unproved Puck-owned C edit.
+
+My [Mac prerequisites](macos-preflight.json) are data-only: Puck is M4Pro/macOS27.2.1
+with selected XcodeSDK27.0. I copy the exact original download-bound seed as a
+non-executable0600data file and inspect it using native otool only. Its checksum
+matches, minimumOS is27.0, buildSDK27.2 and required Homebrew libcrypto4 exists.
+The selected SDK differs from the image's build SDK; I reuse no old SDK/host
+qualification. Original9d is absent from Puck's current repository, so source
+preparation is still required. No retained image, compiler or native test runs
+on Puck, and its working checkout remains unchanged.
+
+The independent release blocker #1252 still reserves load_hash_cache to Puck
+under its explicit owner instruction. Its reviewed proposal aa4b68ca...still
+applies to the unchangedbb1485f...source. I request a narrow ownership decision
+while retaining that boundary; I do not edit or test a replacement C function
+without the handoff. Original full normal/O3/strictSAN42method, damage/recovery,
+capture/native/platform and release requirements stay intact.

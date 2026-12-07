@@ -1,0 +1,19 @@
+{
+  "kind": "cold-prefix-complete-v1",
+  "started_at": "2026-12-07T19:23:23.238708+00:00",
+  "source_before_sha256": {
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/native-emitter-local-1298-20261207/cold-prefix.py": "24afc54a45efe08b9e3f2b03df5cc5333154c4359dc84b3c64d2f4ee5fa8133b",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/native-emitter-local-1298-20261207/run.py": "85cd9fd997e69c9c54228827e9eaf1cb7cae60f7ca9edcdb1f2f20a3317981bf",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/native-emitter-local-1298-20261207/README.md": "53bc2a80addb511a4d5328e4e48adf4eaa694a4a5b1f5fef9f472b845d7702e3",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/native-emitter-local-1298-20261207/execution.json": "fba3d27a6a8a3f38f8d6c2f44550b46264b9810069811c9366eb98cd66a9ce97",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/src/module_builder.c": "bb1485f6d941ee5357b8cb76c249e4bd6cbfca4545d6934048915c703c3325cc",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/src/runtime/shadow_observation.h": "2d8636c7f91e397c041478559b85660c48651e2ccd43a8aa6f9bb742ae67335c",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/local-emitter-staging-complete-v3-review.json": "96e90ff08011c9a36ccbe006732968bc9de5dec6c39247c7425a5b0d33ee0fa3",
+    "/vol1/nanolang/qualification-sidecars/original-emitter-local-1796669843181212641/seed.json": "5c7aca84a15b887dee8ec6c2209c5afa3d4655a42319a567e6fa63f128f82452",
+    "/vol1/nanolang/qualification-sidecars/original-emitter-local-1796669843181212641/tool.json": "46a7de408362968e5129e641f489121a84b2b6bb59bdc27df20c072d127f5440"
+  },
+  "prompt_sha256": "28fb16f0b2da7e9bc828b337cfc0bf9dc1afa9f8c3bec2f7a2341ef6f9172761",
+  "complete": false,
+  "pid": 607804,
+  "pgid": 607804
+}
