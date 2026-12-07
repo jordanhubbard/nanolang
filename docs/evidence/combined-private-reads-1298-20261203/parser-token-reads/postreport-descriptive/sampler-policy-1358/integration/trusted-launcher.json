@@ -1,0 +1,20 @@
+{
+  "cwd": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204",
+  "command": "python3 /home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/collect.py sampler1358a20261207",
+  "review_invocation_sha256": "c7321e25c65e6c98ceaa64cafe9a6847e824eaacd9b1715d282d0c35074188b7",
+  "initial_input_count": 4486,
+  "current_input_count": 4495,
+  "unchanged_original_paths": 4484,
+  "byte_identical_original_gate_documents_retained_under_archived_names": {
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler1358-integration-complete-prompt.txt": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler1358-integration-complete-initial-prompt.txt",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler1358-integration-complete-inputs.json": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler1358-integration-complete-initial-inputs.json"
+  },
+  "all_original_4486_byte_values_preserved": true,
+  "current_gate_documents_pinned": true,
+  "required_pin_subset_verified": true,
+  "all_4495_current_hashes_verified": true,
+  "workers_started_at_admission": 0,
+  "reservation_existed": false,
+  "actual_tool_session_id": 97209,
+  "actual_tool_launch_chunk_id": "d7e077"
+}

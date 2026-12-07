@@ -1,0 +1,15 @@
+{
+  "kind": "sampler_policy_monitor_coverage_gap",
+  "metadata_only": true,
+  "project_code_executed": false,
+  "source_path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/api_models.py",
+  "source_sha256": "e7dd26de95e01dddde9432312524890beefe28840767381119a7806c91913e21",
+  "call_line": 271,
+  "call_ancestor_with_count": 0,
+  "observation": "The48new composition controls run outside monitor.monitored; actual behavior passes do not supply the existing finite I/O monitor trace for these calls.",
+  "implementation_changed": false,
+  "behavioral_results_invalidated": false,
+  "io_monitor_coverage_accepted": false,
+  "issue": 1358,
+  "required": "Run the new controls inside the existing monitor and retain actual delegation/I/O traces with focused validation; preserve all passing frozen workers."
+}
