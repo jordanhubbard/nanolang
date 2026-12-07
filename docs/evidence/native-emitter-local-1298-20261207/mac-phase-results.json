@@ -1,0 +1,251 @@
+{
+  "causal_mechanism": "unproved; cache cohorts and observers differ, and no host-load or native CPU attribution was captured",
+  "cold": {
+    "cache": "initially empty",
+    "case_is_not_proved_cause": true,
+    "completed": 780,
+    "failing_stage": "shadow dispatch before reporting/environment cleanup/completion/flush",
+    "failure_reproduced": true,
+    "historical_uninstrumented_failure_phase_proved": false,
+    "last_started": {
+      "elapsed_seconds": 0.0,
+      "event": "shadow-start",
+      "failures": 0,
+      "line": 452,
+      "name": "nb_layout_field",
+      "source": "/Users/jkh/.worktrees/nanolang/mac-original-9d-Okuxyq/src_nano/compiler/nanoisa_borrows.nano"
+    },
+    "outer_timeout": false,
+    "parent_start_to_reap_seconds": 10.052276,
+    "phases": [
+      {
+        "clock_ok": true,
+        "event": "cseed-shadow-phase",
+        "monotonic_nanoseconds": 299847000,
+        "monotonic_seconds": 33887,
+        "phase": "dispatch-start",
+        "pid": 68970,
+        "value": 10
+      },
+      {
+        "child_pid": 68970,
+        "clock_failure": false,
+        "clock_ok": true,
+        "completed": false,
+        "deadline_seconds": 10,
+        "event": "cseed-shadow-phase",
+        "exit_code": -1,
+        "monotonic_nanoseconds": 351172000,
+        "monotonic_seconds": 33897,
+        "parent_start_clock_ok": true,
+        "parent_start_nanoseconds": 298896000,
+        "parent_start_seconds": 33887,
+        "parent_timeout": true,
+        "phase": "supervisor-status",
+        "pid": 65529,
+        "reaped": true,
+        "signal": 9,
+        "wait_result": 68970,
+        "wait_status": 9
+      }
+    ],
+    "raw_directory": "/vol1/nanolang/qualification-sidecars/mac-shadow-cold-phase-20261207",
+    "raw_result": "mac-phase-cold-result.json",
+    "runner_and_helper_post_hashes_match": true,
+    "runner_sha256": "0f4b533599e3a058421d518194f4c74cfe3bbeb4368e45c66a3d0650b2a18b71",
+    "runner_source": "mac-focus.py",
+    "seconds": 260.865597792,
+    "seed_source_clang_sdk_and_original_cache_unchanged": true,
+    "started": 781,
+    "zero_recorded_failures_in_completed_cases": true
+  },
+  "downloaded_image_executed": false,
+  "full_suite_repeated": false,
+  "kind": "focused_native_child_phase_diagnosis",
+  "matched_prefix_analysis": {
+    "completed_cases": 780,
+    "sums_seconds": {
+      "cold_seconds": 8.750491,
+      "delta_seconds": 6.928169,
+      "warm_seconds": 1.822322
+    },
+    "top_deltas": [
+      {
+        "cold_seconds": 0.725519,
+        "delta_seconds": 0.605221,
+        "line": 6096,
+        "name": "parse_block_recursive",
+        "source": "/Users/jkh/.worktrees/nanolang/mac-original-9d-Okuxyq/src_nano/parser.nano",
+        "warm_seconds": 0.120298
+      },
+      {
+        "cold_seconds": 0.727894,
+        "delta_seconds": 0.60456,
+        "line": 6260,
+        "name": "parse_unsafe_block_recursive",
+        "source": "/Users/jkh/.worktrees/nanolang/mac-original-9d-Okuxyq/src_nano/parser.nano",
+        "warm_seconds": 0.123334
+      },
+      {
+        "cold_seconds": 0.309187,
+        "delta_seconds": 0.239635,
+        "line": 8875,
+        "name": "tc_validate_layouts",
+        "source": "/Users/jkh/.worktrees/nanolang/mac-original-9d-Okuxyq/src_nano/typecheck.nano",
+        "warm_seconds": 0.069552
+      },
+      {
+        "cold_seconds": 0.259998,
+        "delta_seconds": 0.20150200000000001,
+        "line": 5281,
+        "name": "check_constructor_argument",
+        "source": "/Users/jkh/.worktrees/nanolang/mac-original-9d-Okuxyq/src_nano/typecheck.nano",
+        "warm_seconds": 0.058496
+      },
+      {
+        "cold_seconds": 0.236374,
+        "delta_seconds": 0.180633,
+        "line": 7013,
+        "name": "check_expr_node",
+        "source": "/Users/jkh/.worktrees/nanolang/mac-original-9d-Okuxyq/src_nano/typecheck.nano",
+        "warm_seconds": 0.055741
+      },
+      {
+        "cold_seconds": 0.149422,
+        "delta_seconds": 0.120708,
+        "line": 258,
+        "name": "resource_concrete_payload_fact",
+        "source": "/Users/jkh/.worktrees/nanolang/mac-original-9d-Okuxyq/src_nano/typecheck.nano",
+        "warm_seconds": 0.028714
+      },
+      {
+        "cold_seconds": 0.11222,
+        "delta_seconds": 0.088505,
+        "line": 422,
+        "name": "resource_type_is_declared",
+        "source": "/Users/jkh/.worktrees/nanolang/mac-original-9d-Okuxyq/src_nano/typecheck.nano",
+        "warm_seconds": 0.023715
+      },
+      {
+        "cold_seconds": 0.116587,
+        "delta_seconds": 0.08541599999999999,
+        "line": 337,
+        "name": "nb_owner_field_tag",
+        "source": "/Users/jkh/.worktrees/nanolang/mac-original-9d-Okuxyq/src_nano/compiler/nanoisa_borrows.nano",
+        "warm_seconds": 0.031171
+      }
+    ]
+  },
+  "next_diagnostic": "One bounded native CPU/stack sample of the owned cold shadow child during dispatch, retaining this exact seed, fixture, all assertions and original10/300; examine the existing520-statement parser cases without treating the interrupted nb_layout_field as the cause.",
+  "release_accepted": false,
+  "warm": {
+    "cache": "warm content-matched clone",
+    "events": {
+      "shadow-complete": 1150,
+      "shadow-start": 1150
+    },
+    "failure_reproduced": false,
+    "ordinary_gate_accepted": false,
+    "original_failure_stage_proved": false,
+    "phases": [
+      {
+        "clock_ok": true,
+        "event": "cseed-shadow-phase",
+        "monotonic_nanoseconds": 300367000,
+        "monotonic_seconds": 33486,
+        "phase": "dispatch-start",
+        "pid": 63654,
+        "value": 10
+      },
+      {
+        "clock_ok": true,
+        "event": "cseed-shadow-phase",
+        "monotonic_nanoseconds": 41651000,
+        "monotonic_seconds": 33493,
+        "phase": "report-start",
+        "pid": 63654,
+        "value": 1150
+      },
+      {
+        "clock_ok": true,
+        "event": "cseed-shadow-phase",
+        "monotonic_nanoseconds": 41657000,
+        "monotonic_seconds": 33493,
+        "phase": "report-returned",
+        "pid": 63654,
+        "value": 1
+      },
+      {
+        "clock_ok": true,
+        "event": "cseed-shadow-phase",
+        "monotonic_nanoseconds": 843680000,
+        "monotonic_seconds": 33493,
+        "phase": "dispatch-returned",
+        "pid": 63654,
+        "value": 1
+      },
+      {
+        "clock_ok": true,
+        "event": "cseed-shadow-phase",
+        "monotonic_nanoseconds": 843746000,
+        "monotonic_seconds": 33493,
+        "phase": "completion-written",
+        "pid": 63654,
+        "value": 1
+      },
+      {
+        "clock_ok": true,
+        "event": "cseed-shadow-phase",
+        "monotonic_nanoseconds": 843755000,
+        "monotonic_seconds": 33493,
+        "phase": "flush-start",
+        "pid": 63654,
+        "value": 0
+      },
+      {
+        "clock_ok": true,
+        "event": "cseed-shadow-phase",
+        "monotonic_nanoseconds": 843765000,
+        "monotonic_seconds": 33493,
+        "phase": "flush-end",
+        "pid": 63654,
+        "value": 0
+      },
+      {
+        "child_pid": 63654,
+        "clock_failure": false,
+        "clock_ok": true,
+        "completed": true,
+        "deadline_seconds": 10,
+        "event": "cseed-shadow-phase",
+        "exit_code": 0,
+        "monotonic_nanoseconds": 920959000,
+        "monotonic_seconds": 33493,
+        "parent_start_clock_ok": true,
+        "parent_start_nanoseconds": 299972000,
+        "parent_start_seconds": 33486,
+        "parent_timeout": false,
+        "phase": "supervisor-status",
+        "pid": 61392,
+        "reaped": true,
+        "signal": 0,
+        "wait_result": 63654,
+        "wait_status": 0
+      }
+    ],
+    "raw_directory": "/vol1/nanolang/qualification-sidecars/mac-shadow-phase-20261207",
+    "raw_result": "mac-phase-warm-result.json",
+    "returncode": 0,
+    "runner_sha256": "e8dd9a81232320baa3be26e42017294dd54a2bdd7297f4e8d61bb78abacd40e4",
+    "runner_source": "mac-focus-warm-phase.py.txt",
+    "seconds": 191.8570275,
+    "seed_and_original_cache_unchanged": true,
+    "timings_seconds": {
+      "dispatch_to_report": 6.741284,
+      "flush": 1e-05,
+      "parent_start_to_reap": 7.620987,
+      "post_flush_to_reap": 0.077194,
+      "post_report_cleanup": 0.802023
+    }
+  }
+}

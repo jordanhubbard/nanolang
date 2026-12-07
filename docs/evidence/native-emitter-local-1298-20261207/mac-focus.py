@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import platform
 import signal
+import stat
 import subprocess
 import sys
 
@@ -18,7 +19,9 @@ DEVELOPER = '/Applications/Xcode.app/Contents/Developer'
 
 
 def main():
-    assert len(sys.argv) == 1 and platform.system() == 'Darwin' and platform.machine() == 'arm64'
+    cold = sys.argv[1:] == ['--cold-phase-diagnostic']
+    phase = cold or sys.argv[1:] == ['--phase-diagnostic']
+    assert (len(sys.argv) == 1 or phase) and platform.system() == 'Darwin' and platform.machine() == 'arm64'
     assert Path.cwd() == SOURCE and TASK == TASK.resolve(strict=True)
     helper = TASK / 'run.py'
     assert hashlib.sha256(helper.read_bytes()).hexdigest() == '85cd9fd997e69c9c54228827e9eaf1cb7cae60f7ca9edcdb1f2f20a3317981bf'
@@ -46,9 +49,10 @@ def main():
             h.need(os.statvfs(parent).f_bavail * os.statvfs(parent).f_frsize >= 8 * 1024**3)
     h.admit = admit
     h.admit(TASK, headroom=True)
-    out = TASK / 'focused-native-sdk-bound'
+    out = TASK / ('focused-shadow-phase-cold' if cold else
+                  'focused-shadow-phase' if phase else 'focused-native-sdk-bound')
     out.mkdir(mode=0o700)  # Refuse a second invocation; retain every first outcome.
-    for name in ('tmp', 'cache'):
+    for name in (('tmp',) if phase else ('tmp', 'cache')):
         (out / name).mkdir(mode=0o700)
     env = dict(HOME=str(Path.home()), PATH='/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin',
                LANG='C', LC_ALL='C', DEVELOPER_DIR=DEVELOPER, CC=CLANG,
@@ -71,41 +75,81 @@ def main():
                     sdk=read(['/usr/bin/xcrun', '--sdk', 'macosx', '--show-sdk-path']),
                     sdk_version=read(['/usr/bin/xcrun', '--sdk', 'macosx', '--show-sdk-version']))
 
+    def cache_identity(root):
+        rows = []
+        for p in sorted(root.rglob('*')):
+            mode = p.lstat().st_mode
+            if stat.S_ISLNK(mode):
+                target = os.readlink(p)
+                assert not Path(target).is_absolute() and root in p.resolve(strict=True).parents
+                rows.append([str(p.relative_to(root)), 'symlink', target])
+            elif stat.S_ISREG(mode):
+                rows.append([str(p.relative_to(root)), 'file', h.sha(p)])
+            else:
+                assert stat.S_ISDIR(mode)
+                rows.append([str(p.relative_to(root)), 'directory'])
+        return hashlib.sha256(json.dumps(rows, sort_keys=True).encode()).hexdigest()
+
+    old_cache = TASK / 'focused-native-sdk-bound/cache'
     for sig in h.SIGNALS:
         signal.signal(sig, h.interrupt)
-    result = dict(kind='one_original_darwin_seed_setup', source=COMMIT, tree=TREE,
+    result = dict(kind=('one_original_darwin_shadow_phase_probe' if phase else
+                        'one_original_darwin_seed_setup'), source=COMMIT, tree=TREE,
                   source_path=str(SOURCE), environment=env, full_emitter_12_passed=False,
-                  release_accepted=False, image_reuse=False, failure=None)
+                  release_accepted=False, image_reuse=phase, failure=None,
+                  phase_diagnostic=phase, build_repeated=False)
     primary = None
     try:
-        assert not (SOURCE / 'bin/nanoc_c').exists()
         result['before'] = identity()
         assert result['before']['sdk_version'] == '27.0'
         assert result['before']['sdk'] == env['SDKROOT']
-        result['build'] = h.command(['/usr/bin/make', '-f', 'Makefile.gnu', '-j2',
-                                    'bin/nanoc_c', 'CC=' + CLANG],
-                                   SOURCE, env, out, 'build', 900)
-        if result['build']['returncode'] == 0 and not result['build']['timed_out']:
-            seed = SOURCE / 'bin/nanoc_c'
+        seed = SOURCE / 'bin/nanoc_c'
+        if phase:
+            assert h.sha(seed) == '5ee698720cad83d84885b7cb0ae9b446bc1509e95dbebef4cc344e99bd00ef58'
+            h.admit(old_cache)
+            result['original_cache_before_sha256'] = cache_identity(old_cache)
+            if cold:
+                (out / 'cache').mkdir(mode=0o700)
+                assert list((out / 'cache').iterdir()) == []
+            else:
+                result['cache_clone'] = h.command(['/bin/cp', '-cR', old_cache, out / 'cache'],
+                                                  SOURCE, env, out, 'cache-clone', 30)
+                assert result['cache_clone']['returncode'] == 0 and not result['cache_clone']['timed_out']
+                assert cache_identity(out / 'cache') == result['original_cache_before_sha256']
+            env.update(NANO_SHADOW_PHASE_TRACE='1', NANO_SHADOW_TRACE='1')
+            result['cache_is_warm_clone'] = not cold
+            result['cache_initially_empty'] = cold
+        else:
+            assert not seed.exists()
+            result['build'] = h.command(['/usr/bin/make', '-f', 'Makefile.gnu', '-j2',
+                                        'bin/nanoc_c', 'CC=' + CLANG],
+                                       SOURCE, env, out, 'build', 900)
+        if phase or (result['build']['returncode'] == 0 and not result['build']['timed_out']):
             result['seed_before_sha256'] = h.sha(seed)
-            result['ordinary'] = h.command([seed, SOURCE / 'tests/selfhost_shadow_emitter.nano',
-                                             '-o', out / 'ordinary-emitter'],
-                                            SOURCE, env, out, 'ordinary', 300)
+            name = 'phase-probe' if phase else 'ordinary'
+            h.admit(out, headroom=True)
+            result[name] = h.command([seed, SOURCE / 'tests/selfhost_shadow_emitter.nano',
+                                      '-o', out / ('observed-emitter' if phase else 'ordinary-emitter')],
+                                     SOURCE, env, out, name, 300)
             result['seed_after_sha256'] = h.sha(seed)
             assert result['seed_before_sha256'] == result['seed_after_sha256']
     except BaseException as exc:
         primary = exc
         result['failure'] = dict(type=type(exc).__name__, message=str(exc))
     finally:
+        signal.pthread_sigmask(signal.SIG_BLOCK, h.SIGNALS)
         result['cleanup'] = h.stop_owned()
         try:
+            if phase and 'original_cache_before_sha256' in result:
+                result['original_cache_after_sha256'] = cache_identity(old_cache)
+                assert result['original_cache_before_sha256'] == result['original_cache_after_sha256']
             result['after'] = identity()
             assert result['before'] == result['after']
         except BaseException as exc:
             result['identity_failure'] = dict(type=type(exc).__name__, message=str(exc))
             if primary is None:
                 primary = exc
-        result['ordinary_setup_passed'] = (primary is None and
+        result['ordinary_setup_passed'] = (not phase and primary is None and
             result.get('ordinary', {}).get('returncode') == 0 and
             result.get('ordinary', {}).get('timed_out') is False)
         h.write(out / 'result.json', result)
@@ -113,6 +157,8 @@ def main():
                           ordinary_setup_passed=result['ordinary_setup_passed'])), flush=True)
     if primary is not None:
         raise primary
+    if phase:
+        raise SystemExit(0 if result.get('phase-probe', {}).get('returncode') == 0 else 1)
     if not result['ordinary_setup_passed']:
         raise SystemExit(1)
 

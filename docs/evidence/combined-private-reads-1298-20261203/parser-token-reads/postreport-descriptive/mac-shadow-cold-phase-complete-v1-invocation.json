@@ -1,0 +1,32 @@
+{
+  "review_sha256": "f6d2ae85235d38502d68f0af3540e23dbc3fe89f9252f61888ae3cb1f9f37ff8",
+  "kind": "mac-shadow-cold-phase-complete-v1",
+  "started_at": "2026-12-07T20:30:09.754464+00:00",
+  "seconds": 24.158481938007753,
+  "pid": 900154,
+  "exit_code": 0,
+  "timed_out": false,
+  "tools": [
+    "Read",
+    "Glob",
+    "Grep"
+  ],
+  "restricted": true,
+  "mcp_servers": [],
+  "nested_agents_allowed": false,
+  "source_edits_allowed": false,
+  "prompt_sha256": "a17150cf8b26b99208eb3573404be486a159452dbea6df77d5e8f1045e1f5918",
+  "source_before_sha256": {
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/native-emitter-local-1298-20261207/mac-focus.py": "0f4b533599e3a058421d518194f4c74cfe3bbeb4368e45c66a3d0650b2a18b71",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/native-emitter-local-1298-20261207/run.py": "85cd9fd997e69c9c54228827e9eaf1cb7cae60f7ca9edcdb1f2f20a3317981bf",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/mac-shadow-phase-complete-v1-review.json": "6c3c4f19ecc75aa92d278c8ea54dd62be3db5f1db8c218c4cd215dd39a54c8b6",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/src/runtime/shadow_observation.h": "2d8636c7f91e397c041478559b85660c48651e2ccd43a8aa6f9bb742ae67335c"
+  },
+  "source_after_sha256": {
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/native-emitter-local-1298-20261207/mac-focus.py": "0f4b533599e3a058421d518194f4c74cfe3bbeb4368e45c66a3d0650b2a18b71",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/native-emitter-local-1298-20261207/run.py": "85cd9fd997e69c9c54228827e9eaf1cb7cae60f7ca9edcdb1f2f20a3317981bf",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/mac-shadow-phase-complete-v1-review.json": "6c3c4f19ecc75aa92d278c8ea54dd62be3db5f1db8c218c4cd215dd39a54c8b6",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/src/runtime/shadow_observation.h": "2d8636c7f91e397c041478559b85660c48651e2ccd43a8aa6f9bb742ae67335c"
+  },
+  "sources_unchanged": true
+}

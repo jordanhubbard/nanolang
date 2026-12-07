@@ -191,3 +191,18 @@ timeout and the resolved rg/mount/SDK invocation failures. I repeat no passing
 build or ordinary attempt and start no broader suite; the next necessary
 action is focused existing shadow-child phase instrumentation. Full12/36/
 Stage2/bootstrap/current-main/security/product/release gates remain unmet.
+
+My [focused child-phase controls](mac-phase-results.json) reuse the exact native
+seed without a rebuild: one content-matched warm cache clone completes1150
+shadows and reap at7.620987s; one empty-cache control reproduces the deadline
+failure during dispatch, with781starts/780completions and no report/cleanup/
+flush phase. The parent kills/reaps at10.052276s; outer300 does not fire.
+The interrupted nb_layout_field shadow is not established as the cause.
+The matched780-case prefix takes8.750491s cold versus1.822322s warm; the largest
+individual differences are the two original520-statement parser shadows.
+I retain both full raw traces on /vol1 and Puck and their hash-bound native
+results here. Source/seed/clang/SDK and original failure-cache hashes remain
+unchanged. These observations localize the reproduced failure, not its causal
+mechanism or the uninstrumented historical phase. My next diagnostic is a
+bounded native CPU/stack sample during cold dispatch, not another unchanged
+build or broad suite. I accept no original emitter, platform or release gate.
