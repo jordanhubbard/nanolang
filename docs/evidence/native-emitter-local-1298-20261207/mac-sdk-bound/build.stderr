@@ -1,0 +1,1 @@
+ld: warning: object file (/Users/jkh/.worktrees/nanolang/mac-original-9d-Okuxyq/lib/libnano_compiler_inputs.a[3](websocket_codec.o)) was built for newer 'macOS' version (27.2) than being linked (27.0)

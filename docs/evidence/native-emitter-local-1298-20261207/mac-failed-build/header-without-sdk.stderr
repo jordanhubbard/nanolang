@@ -1,0 +1,4 @@
+<built-in>:1:10: fatal error: 'stdlib.h' file not found
+    1 | #include "stdlib.h"
+      |          ^~~~~~~~~~
+1 error generated.

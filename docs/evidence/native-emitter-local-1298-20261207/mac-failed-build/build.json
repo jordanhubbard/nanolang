@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "/usr/bin/make",
+    "-f",
+    "Makefile.gnu",
+    "-j2",
+    "bin/nanoc_c",
+    "CC=/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang"
+  ],
+  "cwd": "/Users/jkh/.worktrees/nanolang/mac-original-9d-Okuxyq",
+  "pid": 50913,
+  "returncode": 2,
+  "seconds": 3.4413482500000003,
+  "stderr": {
+    "bytes": 324,
+    "sha256": "ad7313656b3fef3a68bbadb1d6793f40d01ab4e9804af9aca33d782103c430a1"
+  },
+  "stdout": {
+    "bytes": 1410,
+    "sha256": "ccddedefbbebe8188c7b634a8fd7f33a8ef8b2c06a6a5f747fd6d0270b4123cf"
+  },
+  "timed_out": false,
+  "timeout_seconds": 900
+}

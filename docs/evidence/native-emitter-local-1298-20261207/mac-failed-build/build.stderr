@@ -1,0 +1,7 @@
+In file included from src/nanoisa/websocket_flow.c:5:
+src/nanoisa/service_flow.inc:6:10: fatal error: 'stdlib.h' file not found
+    6 | #include <stdlib.h>
+      |          ^~~~~~~~~~
+1 error generated.
+make: *** [obj/nanoisa/websocket_flow.o] Error 1
+make: INTERNAL: Exiting with 3 jobserver tokens available; should be 2!

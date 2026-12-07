@@ -1,0 +1,19 @@
+{
+  "kind": "mac-focus-complete-v1",
+  "started_at": "2026-12-07T20:08:30.799313+00:00",
+  "source_before_sha256": {
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/native-emitter-local-1298-20261207/mac-focus.py": "708974ee7ad308bc2ee2a713e74a583b1728e9411ddbd722038f76927f775258",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/native-emitter-local-1298-20261207/run.py": "85cd9fd997e69c9c54228827e9eaf1cb7cae60f7ca9edcdb1f2f20a3317981bf",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/native-emitter-local-1298-20261207/macos-preflight.json": "6df95eb175b6bbab40ae7ed93f0a329c0fd8408c5281bd65b161afcf1b0269b9",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/native-emitter-local-1298-20261207/README.md": "09b8db9330127af6889a02b61cbdd91faa60e4c6f0709bbf39e275acc09cc6b3",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/local-emitter-complete-v2-review.json": "8b2f84063a33b962c345b9faa4d5656405ad49ec216908ddf66704c1d06c5719",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/local-emitter-staging-complete-v3-review.json": "96e90ff08011c9a36ccbe006732968bc9de5dec6c39247c7425a5b0d33ee0fa3",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/Makefile.gnu": "2e369204816cda278bf1dfe0c95e7bdb592e5c9ed1f31fe54557f2e2fe1116c5",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/src/main.c": "b8591f236f4b1a5ebb8d43446a9ec22176bd586df9b2d8f297f02e040d32a760",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/src/module_builder.c": "bb1485f6d941ee5357b8cb76c249e4bd6cbfca4545d6934048915c703c3325cc"
+  },
+  "prompt_sha256": "768b913457987b20511529171c2124756a00121385404e688b94677b4fbb1b78",
+  "complete": false,
+  "pid": 814358,
+  "pgid": 814358
+}

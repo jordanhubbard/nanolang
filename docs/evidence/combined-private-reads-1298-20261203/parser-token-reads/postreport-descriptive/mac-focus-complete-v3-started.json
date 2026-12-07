@@ -1,0 +1,14 @@
+{
+  "kind": "mac-focus-complete-v3",
+  "started_at": "2026-12-07T20:12:26.428855+00:00",
+  "source_before_sha256": {
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/native-emitter-local-1298-20261207/mac-focus.py": "28f475873c0913777aaf3910a9fec50c4a1bd3c0e71bafbaac898870f55018aa",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/native-emitter-local-1298-20261207/run.py": "85cd9fd997e69c9c54228827e9eaf1cb7cae60f7ca9edcdb1f2f20a3317981bf",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/native-emitter-local-1298-20261207/mac-header-diagnosis.json": "8fdc2588ed7d75117c62eca42bc2e5ab052d87b15de55abbdb7c2e9aec03b433",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/mac-focus-complete-v2-review.json": "2dc333b1248a0826c76455e88f9cd012abf392725955be5abc649d5035262789"
+  },
+  "prompt_sha256": "9ca3e52c776e14418b300b52a40ecb54c0ca1fae96ef2d6abd46d1b7334634c6",
+  "complete": false,
+  "pid": 828309,
+  "pgid": 828309
+}

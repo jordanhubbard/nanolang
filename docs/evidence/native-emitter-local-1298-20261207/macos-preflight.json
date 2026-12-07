@@ -32,6 +32,21 @@
     "path": "/vol1/nanolang/qualification-sidecars/macos-seed-metadata-1796672221287976755/image.json",
     "sha256": "5710eb77d3b799cb24aab132332d6b7439dac0c53963763e44e3962a48a9886f"
   },
+  "isolated_original_source_preparation": {
+    "active_checkout_unchanged": true,
+    "bare_repository": "/Users/jkh/.local/state/nanolang/qualification/source-prep.Okuxyq/source.git",
+    "build_or_test_executed": false,
+    "commit": "9d7ce352cabbc374fae0e3d7bfbe5f21908f66c3",
+    "fetch": "depth=1 filter=blob:none exact original commit; native Git; bounded 120s",
+    "history_only_exclusion": "docs/evidence/",
+    "host_key_verification": "StrictHostKeyChecking=yes; HostKeyAlias=100.72.16.110; Hostname=puck.local",
+    "installed_openssl_pkgconfig_version": "4.1.1",
+    "selected_sdk_ffi_header_present": true,
+    "task_root": "/Users/jkh/.local/state/nanolang/qualification/source-prep.Okuxyq",
+    "tracked_diff_empty": true,
+    "tree": "b1c806d7b08aae74c908de94859d82bcddac6c2e",
+    "worktree": "/Users/jkh/.worktrees/nanolang/mac-original-9d-Okuxyq"
+  },
   "kind": "nonexecuting_mac_prerequisite_inventory",
   "libcrypto4_present": true,
   "native_job_started": false,

@@ -1,0 +1,27 @@
+{
+  "kind": "unmodified_standard_tool_stdout_retention",
+  "reason": "I retain native preprocessor stdout on the work volume and Puck instead of publishing system-header expansions. Failure stderr and status remain in Git.",
+  "files": [
+    {
+      "name": "clang-search.stdout",
+      "bytes": 136,
+      "sha256": "353db377114b8300627707912a379cc0185b135240d89e9c6d0f2568ec826761",
+      "local_path": "/vol1/nanolang/qualification-sidecars/mac-header-stdout-4z2q_l3w/clang-search.stdout",
+      "remote_path": "/Users/jkh/.local/state/nanolang/qualification/source-prep.Okuxyq/focused-native/clang-search.stdout"
+    },
+    {
+      "name": "header-with-sdk.stdout",
+      "bytes": 72112,
+      "sha256": "65ab9c8c263c6581246173f2428f49d2cea7c583954d6ed9494668e9286a2297",
+      "local_path": "/vol1/nanolang/qualification-sidecars/mac-header-stdout-4z2q_l3w/header-with-sdk.stdout",
+      "remote_path": "/Users/jkh/.local/state/nanolang/qualification/source-prep.Okuxyq/focused-native/header-with-sdk.stdout"
+    },
+    {
+      "name": "header-without-sdk.stdout",
+      "bytes": 136,
+      "sha256": "353db377114b8300627707912a379cc0185b135240d89e9c6d0f2568ec826761",
+      "local_path": "/vol1/nanolang/qualification-sidecars/mac-header-stdout-4z2q_l3w/header-without-sdk.stdout",
+      "remote_path": "/Users/jkh/.local/state/nanolang/qualification/source-prep.Okuxyq/focused-native/header-without-sdk.stdout"
+    }
+  ]
+}

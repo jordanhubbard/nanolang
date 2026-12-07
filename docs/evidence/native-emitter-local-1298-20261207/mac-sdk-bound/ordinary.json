@@ -1,0 +1,22 @@
+{
+  "argv": [
+    "/Users/jkh/.worktrees/nanolang/mac-original-9d-Okuxyq/bin/nanoc_c",
+    "/Users/jkh/.worktrees/nanolang/mac-original-9d-Okuxyq/tests/selfhost_shadow_emitter.nano",
+    "-o",
+    "/Users/jkh/.local/state/nanolang/qualification/source-prep.Okuxyq/focused-native-sdk-bound/ordinary-emitter"
+  ],
+  "cwd": "/Users/jkh/.worktrees/nanolang/mac-original-9d-Okuxyq",
+  "pid": 53990,
+  "returncode": 1,
+  "seconds": 256.464094542,
+  "stderr": {
+    "bytes": 3515,
+    "sha256": "7265d9ebee332d832cd193b54da26386b5984e345decec22950f8f11c2f05e0c"
+  },
+  "stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "timed_out": false,
+  "timeout_seconds": 300
+}

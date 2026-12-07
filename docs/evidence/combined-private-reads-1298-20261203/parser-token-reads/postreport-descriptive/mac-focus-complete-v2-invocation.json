@@ -1,0 +1,34 @@
+{
+  "review_sha256": "2dc333b1248a0826c76455e88f9cd012abf392725955be5abc649d5035262789",
+  "kind": "mac-focus-complete-v2",
+  "started_at": "2026-12-07T20:10:36.639085+00:00",
+  "seconds": 30.212423640012275,
+  "pid": 821544,
+  "exit_code": 0,
+  "timed_out": false,
+  "tools": [
+    "Read",
+    "Glob",
+    "Grep"
+  ],
+  "restricted": true,
+  "mcp_servers": [],
+  "nested_agents_allowed": false,
+  "source_edits_allowed": false,
+  "prompt_sha256": "a598f1b3520b8090bb0e765411cfb03bda37e251d98717176660b4fbf3cb8f29",
+  "source_before_sha256": {
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/native-emitter-local-1298-20261207/mac-focus.py": "55a67828dec6141659c9b0591209d6e2e236881c569b4c3f20a91cb4172efb6b",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/native-emitter-local-1298-20261207/run.py": "85cd9fd997e69c9c54228827e9eaf1cb7cae60f7ca9edcdb1f2f20a3317981bf",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/native-emitter-local-1298-20261207/mac-admission-failure.json": "0b23171e256cc845788b348a1104795f2101fee901da8a981d341c62da422b40",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/mac-focus-complete-v1-review.json": "0d89f58882ca16f3bb9658f3a27e6fd3d32da2eec8f024b159e9ca56ddae1d6f",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/native-emitter-local-1298-20261207/README.md": "438b833ae9c0c6432c19c99fcb0a8c538b9d3f8022acbcd862beb815d9f80ce1"
+  },
+  "source_after_sha256": {
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/native-emitter-local-1298-20261207/mac-focus.py": "55a67828dec6141659c9b0591209d6e2e236881c569b4c3f20a91cb4172efb6b",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/native-emitter-local-1298-20261207/run.py": "85cd9fd997e69c9c54228827e9eaf1cb7cae60f7ca9edcdb1f2f20a3317981bf",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/native-emitter-local-1298-20261207/mac-admission-failure.json": "0b23171e256cc845788b348a1104795f2101fee901da8a981d341c62da422b40",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/mac-focus-complete-v1-review.json": "0d89f58882ca16f3bb9658f3a27e6fd3d32da2eec8f024b159e9ca56ddae1d6f",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/native-emitter-local-1298-20261207/README.md": "438b833ae9c0c6432c19c99fcb0a8c538b9d3f8022acbcd862beb815d9f80ce1"
+  },
+  "sources_unchanged": true
+}

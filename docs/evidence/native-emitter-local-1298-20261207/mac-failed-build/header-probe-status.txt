@@ -1,0 +1,2 @@
+without_sdk=1
+with_sdk=0

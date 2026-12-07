@@ -1,0 +1,25 @@
+{
+  "kind": "focused_original_darwin_build_failure",
+  "build_exit_code": 2,
+  "build_seconds": 3.4413482500000003,
+  "seed_produced": false,
+  "ordinary_started": false,
+  "failure": "src/nanoisa/service_flow.inc:6:10: fatal error: 'stdlib.h' file not found",
+  "sdk_header_present": true,
+  "same_compiler_preprocess_controls": {
+    "command_suffix": [
+      "-E",
+      "-x",
+      "c",
+      "-include",
+      "stdlib.h",
+      "/dev/null"
+    ],
+    "scrubbed_environment_without_SDKROOT": 1,
+    "only_selected_SDKROOT_added": 0
+  },
+  "sdkroot": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+  "source_changed": false,
+  "failed_raw_directory": "/Users/jkh/.local/state/nanolang/qualification/source-prep.Okuxyq/focused-native",
+  "qualification_claimed": false
+}

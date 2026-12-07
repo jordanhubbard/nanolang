@@ -1,0 +1,20 @@
+{
+  "broad_suite_run": false,
+  "build_seconds": 104.090972833,
+  "exact_child_failure_phase_demonstrated": false,
+  "full_emitter_or_release_accepted": false,
+  "helper_sha256": "85cd9fd997e69c9c54228827e9eaf1cb7cae60f7ca9edcdb1f2f20a3317981bf",
+  "kind": "retained_original_darwin_setup_failure",
+  "next_step": "Focused shadow-child phase diagnosis; no unchanged build or ordinary retry, no broader suite before failure diagnosis.",
+  "ordinary_seconds": 256.464094542,
+  "outer_300_timed_out": false,
+  "owned_leaders_reaped": true,
+  "raw_directory": "mac-sdk-bound",
+  "remote_runner_and_helper_post_hashes_match": true,
+  "reported_failure": "shadow child stopped at original10s",
+  "runner_sha256": "28f475873c0913777aaf3910a9fec50c4a1bd3c0e71bafbaac898870f55018aa",
+  "seed_sha256": "5ee698720cad83d84885b7cb0ae9b446bc1509e95dbebef4cc344e99bd00ef58",
+  "source": "9d7ce352cabbc374fae0e3d7bfbe5f21908f66c3",
+  "tracked_source_clang_sdk_and_seed_unchanged": true,
+  "tree": "b1c806d7b08aae74c908de94859d82bcddac6c2e"
+}

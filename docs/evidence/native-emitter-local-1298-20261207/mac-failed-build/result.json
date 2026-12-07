@@ -1,0 +1,65 @@
+{
+  "after": {
+    "clang_sha256": "1590ac950a3d627817d09ade5cb60b2115f17a72182a3141e010b4bcc482a0c9",
+    "sdk": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+    "sdk_version": "27.0"
+  },
+  "before": {
+    "clang_sha256": "1590ac950a3d627817d09ade5cb60b2115f17a72182a3141e010b4bcc482a0c9",
+    "sdk": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+    "sdk_version": "27.0"
+  },
+  "build": {
+    "argv": [
+      "/usr/bin/make",
+      "-f",
+      "Makefile.gnu",
+      "-j2",
+      "bin/nanoc_c",
+      "CC=/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang"
+    ],
+    "cwd": "/Users/jkh/.worktrees/nanolang/mac-original-9d-Okuxyq",
+    "pid": 50913,
+    "returncode": 2,
+    "seconds": 3.4413482500000003,
+    "stderr": {
+      "bytes": 324,
+      "sha256": "ad7313656b3fef3a68bbadb1d6793f40d01ab4e9804af9aca33d782103c430a1"
+    },
+    "stdout": {
+      "bytes": 1410,
+      "sha256": "ccddedefbbebe8188c7b634a8fd7f33a8ef8b2c06a6a5f747fd6d0270b4123cf"
+    },
+    "timed_out": false,
+    "timeout_seconds": 900
+  },
+  "cleanup": [
+    {
+      "pid": 50913,
+      "returncode": 2
+    }
+  ],
+  "environment": {
+    "CC": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang",
+    "DEVELOPER_DIR": "/Applications/Xcode.app/Contents/Developer",
+    "GIT_CONFIG_GLOBAL": "/dev/null",
+    "GIT_CONFIG_NOSYSTEM": "1",
+    "GIT_TERMINAL_PROMPT": "0",
+    "HOME": "/Users/jkh",
+    "LANG": "C",
+    "LC_ALL": "C",
+    "NANO_BUILD_CACHE": "/Users/jkh/.local/state/nanolang/qualification/source-prep.Okuxyq/focused-native/cache",
+    "PATH": "/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "/Users/jkh/.local/state/nanolang/qualification/source-prep.Okuxyq/focused-native/tmp"
+  },
+  "failure": null,
+  "full_emitter_12_passed": false,
+  "image_reuse": false,
+  "kind": "one_original_darwin_seed_setup",
+  "ordinary_setup_passed": false,
+  "release_accepted": false,
+  "source": "9d7ce352cabbc374fae0e3d7bfbe5f21908f66c3",
+  "source_path": "/Users/jkh/.worktrees/nanolang/mac-original-9d-Okuxyq",
+  "tree": "b1c806d7b08aae74c908de94859d82bcddac6c2e"
+}

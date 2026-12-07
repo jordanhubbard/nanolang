@@ -140,3 +140,54 @@ applies to the unchangedbb1485f...source. I request a narrow ownership decision
 while retaining that boundary; I do not edit or test a replacement C function
 without the handoff. Original full normal/O3/strictSAN42method, damage/recovery,
 capture/native/platform and release requirements stay intact.
+
+I prepare my missing original source in a new private Puck bare repository and
+linked worktree `~/.worktrees/nanolang/mac-original-9d-Okuxyq`. Native Git fetches
+exact9d with depth1/blob filtering under a120s bound; checkout excludes only
+historical docs/evidence. HEAD/tree, fixture/cache-loader hashes and tracked
+source match; Puck's existing checkout and owner reservation stay unchanged.
+Installed OpenSSL4.1.1 and the active SDK's libffi header are available.
+No dependency installation, retained-image execution or source build occurs
+during preparation. The original missing-rg failure remains in the session;
+native grep completes the same service query with host-key verification.
+
+My minimal `mac-focus.py` reuses the unchanged approved process/resource helper,
+with private Data-volume output and a fresh empty cache. After exact source,
+compiler and SDK identity checks, it permits one bounded-j2 native C seed build
+and one original300/default10 setup. It never retries, runs the emitted product,
+changes source/deadlines, or substitutes for Stage2/full12/36/bootstrap/current
+candidate gates. I require one consolidated exact-source independent approval
+before transferring and invoking it.
+
+My first approved Mac invocation refuses before creating output or starting a
+build. I preserve [the admission failure](mac-admission-failure.json):
+Path.is_mount reports false for Data while native /sbin/mount identifies its
+APFS root-data mount. Data and its apparent parent have the same device and
+different inodes; every other resource predicate passes. I correct only this
+Darwin predicate to require the unique exact writable APFS Data mount-table row,
+retaining canonical/private/same-device/inode/free-space checks and the unchanged
+process helper. This relevant platform correction needs focused review before
+its first build; no successful build, setup or suite is repeated.
+
+My corrected mount admission reaches the original native build, which exits2
+after3.441s before producing a seed or running shadows: clang cannot find
+stdlib.h. I retain all raw build/result files in Puck's focused-native directory.
+The selected SDK header exists. One standard-tool preprocessing control fails
+with the same missing header in the scrubbed environment; its sensitivity pair
+passes with only the selected SDKROOT added. Direct clang does not infer the
+sysroot merely from DEVELOPER_DIR. I bind SDKROOT to the already selected27.0
+path and assert xcrun agrees, preserving compiler/source/flags and all deadlines.
+A new output name retains the failed cohort. No passing build or suite repeats.
+
+My [source-built Darwin result](mac-results.json) retains the complete
+[raw result](mac-sdk-bound/result.json), build streams and ordinary stderr.
+The corrected native C build passes104.091s. The one ordinary setup exits1
+after256.464s, before its outer300s limit, reporting that shadow execution
+stopped at the original10s limit. I demonstrate no specific child-body/flush/
+exit/reap phase from this uninstrumented stderr. Source/clang/SDK and seed hashes
+remain unchanged and both owned leaders are reaped. No emitted product runs.
+This is the original Darwin failure, distinct from the preserved Linux outer
+timeout and the resolved rg/mount/SDK invocation failures. I repeat no passing
+build or ordinary attempt and start no broader suite; the next necessary
+action is focused existing shadow-child phase instrumentation. Full12/36/
+Stage2/bootstrap/current-main/security/product/release gates remain unmet.

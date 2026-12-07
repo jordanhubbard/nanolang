@@ -1,0 +1,24 @@
+{
+  "kind": "preserved_darwin_admission_refusal",
+  "review": "mac-focus-complete-v1",
+  "runner_sha256": "708974ee7ad308bc2ee2a713e74a583b1728e9411ddbd722038f76927f775258",
+  "exit_code": 1,
+  "failure": "RuntimeError: I refuse my source-pinned local emitter diagnostic.",
+  "location": "h.admit(TASK, headroom=True); run.py:42; first predicate VOLUME.is_mount()",
+  "build_or_test_started": false,
+  "output_directory_created": false,
+  "focused_diagnosis": {
+    "is_mount": false,
+    "canonical": true,
+    "parent_device": 16777229,
+    "volume_device": 16777229,
+    "parent_free_inodes": 2253426880,
+    "volume_free_inodes": 2253426880,
+    "free_bytes": 230750912512,
+    "volume_inode": 1152921500311879682,
+    "volume_parent_inode": 1152921500312584489,
+    "volume_parent_device": 16777229,
+    "native_mount_row": "/dev/disk3s1 on /System/Volumes/Data (apfs, local, journaled, nobrowse, protect, root data)",
+    "demonstrated_cause": "Path.is_mount device/inode heuristic does not identify this APFS mount whose apparent parent has the same device; native mount table does."
+  }
+}
