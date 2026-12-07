@@ -1,0 +1,14 @@
+{
+  "kind": "trusted_launcher_admission_failure",
+  "tool_chunk_id": "09bcb4",
+  "missing_required_pin_keys": [
+    "/usr/bin/env",
+    "/usr/bin/timeout"
+  ],
+  "error_type": "RuntimeError",
+  "error": "I require the launcher pin coverage stated by my actual reviewer before reservation.",
+  "workers_started": 0,
+  "reservation_created": false,
+  "implementation_changed": false,
+  "initial_actual_review_retained": true
+}
