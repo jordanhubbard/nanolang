@@ -1,0 +1,1081 @@
+{
+  "complete_runtime_closure_qualified": false,
+  "kind": "full_reader_candidate_source_requests",
+  "namespaces": {
+    "controls": {
+      "aliases": [
+        [
+          "fixture_identity",
+          "controls/identity.py",
+          "identity"
+        ],
+        [
+          "forced_fixture_checks",
+          "controls/fixture_checks.py",
+          "fixture_checks"
+        ],
+        [
+          "forced_stream_custody",
+          "controls/sampler_custody.py",
+          "sampler_custody"
+        ],
+        [
+          "forced_strict_status",
+          "controls/sample_status.py",
+          "sample_status"
+        ],
+        [
+          "held_detached_identity",
+          "controls/identity.py",
+          "identity"
+        ],
+        [
+          "held_detached_queries",
+          "controls/detached_identity.py",
+          "detached_identity"
+        ],
+        [
+          "held_status_binding",
+          "controls/sample_status.py",
+          "sample_status"
+        ],
+        [
+          "identity_phase_boundary",
+          "controls/phase_window.py",
+          "phase_window"
+        ],
+        [
+          "protocol_fixture_checks",
+          "controls/fixture_checks.py",
+          "fixture_checks"
+        ]
+      ],
+      "data": {
+        "alarm-control-contract-binding.json": "producer/alarm-control-contract-binding.json",
+        "alarm-control-contract.md": "producer/alarm-control-contract.md",
+        "check_control_integration.py": "producer/check_control_integration.py",
+        "check_control_report_data.py": "producer/check_control_report_data.py",
+        "check_held_data.py": "producer/check_held_data.py",
+        "check_held_gates.py": "producer/check_held_gates.py",
+        "check_native_alarm_control.py": "producer/check_native_alarm_control.py",
+        "check_native_forced_control.py": "producer/check_native_forced_control.py",
+        "check_native_identity_controls.py": "producer/check_native_identity_controls.py",
+        "check_native_live_control.py": "producer/check_native_live_control.py",
+        "control-integration-before-native.py.txt": "producer/control-integration-before-native.py.txt",
+        "control-integration-clarifications.md": "producer/control-integration-clarifications.md",
+        "control-integration-plan.md": "producer/control-integration-plan.md",
+        "control-integration-review-fixes.md": "producer/control-integration-review-fixes.md",
+        "control-integration-source-delta.json": "producer/control-integration-source-delta.json",
+        "control-integration-source-pins.json": "producer/control-integration-source-pins.json",
+        "control_source_inverse.py": "producer/control_source_inverse.py",
+        "controller-io.before-held.py.txt": "producer/controller-io.before-held.py.txt",
+        "controller_io.py": "producer/controller_io.py",
+        "controller_owner.py": "producer/controller_owner.py",
+        "current-postreport-alarm-control-design-fixed-1298-invocation.json": "producer/current-postreport-alarm-control-design-fixed-1298-invocation.json",
+        "current-postreport-alarm-control-design-fixed-1298-review.json": "producer/current-postreport-alarm-control-design-fixed-1298-review.json",
+        "current-postreport-exit-amendment-schema-fixed-1298-invocation.json": "producer/current-postreport-exit-amendment-schema-fixed-1298-invocation.json",
+        "current-postreport-exit-amendment-schema-fixed-1298-review.json": "producer/current-postreport-exit-amendment-schema-fixed-1298-review.json",
+        "current-postreport-forced-sampler-design-close-fixed-1298-invocation.json": "producer/current-postreport-forced-sampler-design-close-fixed-1298-invocation.json",
+        "current-postreport-forced-sampler-design-close-fixed-1298-review.json": "producer/current-postreport-forced-sampler-design-close-fixed-1298-review.json",
+        "current-postreport-forced-sampler-design-fixed-1298-invocation.json": "producer/current-postreport-forced-sampler-design-fixed-1298-invocation.json",
+        "current-postreport-forced-sampler-design-fixed-1298-review.json": "producer/current-postreport-forced-sampler-design-fixed-1298-review.json",
+        "current-postreport-held-writer-design-fixed-1298-invocation.json": "producer/current-postreport-held-writer-design-fixed-1298-invocation.json",
+        "current-postreport-held-writer-design-fixed-1298-review.json": "producer/current-postreport-held-writer-design-fixed-1298-review.json",
+        "current-postreport-held-writer-tick-design-1298-invocation.json": "producer/current-postreport-held-writer-tick-design-1298-invocation.json",
+        "current-postreport-held-writer-tick-design-1298-review.json": "producer/current-postreport-held-writer-tick-design-1298-review.json",
+        "current-postreport-sample-identity-final-design-1298-review.json": "producer/current-postreport-sample-identity-final-design-1298-review.json",
+        "current-postreport-sample-status-design-schema-fixed-1298-invocation.json": "producer/current-postreport-sample-status-design-schema-fixed-1298-invocation.json",
+        "current-postreport-sample-status-design-schema-fixed-1298-review.json": "producer/current-postreport-sample-status-design-schema-fixed-1298-review.json",
+        "death-sampler.before-forced.py.txt": "producer/death-sampler.before-forced.py.txt",
+        "death_sampler.py": "producer/death_sampler.py",
+        "design-with-exit-origin.md": "producer/design-with-exit-origin.md",
+        "design-with-exit-origin.proposed.md": "producer/design-with-exit-origin.proposed.md",
+        "design.md": "producer/design.md",
+        "detached_identity.py": "producer/detached_identity.py",
+        "exit-origin-amendment.md": "producer/exit-origin-amendment.md",
+        "exit-origin-design-binding.json": "producer/exit-origin-design-binding.json",
+        "exit-origin-design-binding.proposed.json": "producer/exit-origin-design-binding.proposed.json",
+        "exit-origin-design-projection.json": "producer/exit-origin-design-projection.json",
+        "exit_notice.py": "producer/exit_notice.py",
+        "exit_window.py": "producer/exit_window.py",
+        "fixture-checks.before-alarm.py.txt": "producer/fixture-checks.before-alarm.py.txt",
+        "fixture_checks.py": "producer/fixture_checks.py",
+        "fixture_protocol.py": "producer/fixture_protocol.py",
+        "forced-sampler-contract-binding.json": "producer/forced-sampler-contract-binding.json",
+        "forced-sampler-contract.before-close-fix.md": "producer/forced-sampler-contract.before-close-fix.md",
+        "forced-sampler-contract.md": "producer/forced-sampler-contract.md",
+        "forced_sampler.py": "producer/forced_sampler.py",
+        "guard_commands.py": "producer/guard_commands.py",
+        "held-pre-source-pins.json": "producer/held-pre-source-pins.json",
+        "held-writer-clarifications.md": "producer/held-writer-clarifications.md",
+        "held-writer-contract-binding.json": "producer/held-writer-contract-binding.json",
+        "held-writer-contract.md": "producer/held-writer-contract.md",
+        "held-writer-tick-clarification.md": "producer/held-writer-tick-clarification.md",
+        "held_writer.py": "producer/held_writer.py",
+        "helper_build_argv.py": "producer/helper_build_argv.py",
+        "helper_capture_policy.py": "producer/helper_capture_policy.py",
+        "helper_command_deadline.py": "producer/helper_command_deadline.py",
+        "helper_dependencies.py": "producer/helper_dependencies.py",
+        "identity.before-held.py.txt": "producer/identity.before-held.py.txt",
+        "identity.py": "producer/identity.py",
+        "macho_image.py": "producer/macho_image.py",
+        "main_git_context.py": "producer/main_git_context.py",
+        "native-controller.before-held.py.txt": "producer/native-controller.before-held.py.txt",
+        "native_admission.py": "producer/native_admission.py",
+        "native_controller.py": "producer/native_controller.py",
+        "observer-file.before-alarm.py.txt": "producer/observer-file.before-alarm.py.txt",
+        "observer-file.before-forced.py.txt": "producer/observer-file.before-forced.py.txt",
+        "observer_bootstrap.py": "producer/observer_bootstrap.py",
+        "observer_entry.py": "producer/observer_entry.py",
+        "observer_file.py": "producer/observer_file.py",
+        "observer_run.py": "producer/observer_run.py",
+        "owned_fixture.c": "producer/owned_fixture.c",
+        "owned_held_writer.c": "producer/owned_held_writer.c",
+        "phase_window.py": "producer/phase_window.py",
+        "process_pump.py": "producer/process_pump.py",
+        "product-controller.before-alarm-launch.py.txt": "producer/product-controller.before-alarm-launch.py.txt",
+        "product_controller.py": "producer/product_controller.py",
+        "provider_binding.py": "producer/provider_binding.py",
+        "publication.py": "producer/publication.py",
+        "query_identity.c": "producer/query_identity.c",
+        "sample-identity-amendment.md": "producer/sample-identity-amendment.md",
+        "sample-identity-design-binding.json": "producer/sample-identity-design-binding.json",
+        "sample-status-clarifications.md": "producer/sample-status-clarifications.md",
+        "sample-status-contract-binding.json": "producer/sample-status-contract-binding.json",
+        "sample-status-contract.md": "producer/sample-status-contract.md",
+        "sample_report.py": "producer/sample_report.py",
+        "sample_status.py": "producer/sample_status.py",
+        "sampler_custody.py": "producer/sampler_custody.py",
+        "sampler_policy.py": "producer/sampler_policy.py",
+        "verify-exit-origin-binding.py": "producer/verify-exit-origin-binding.py"
+      },
+      "exports": {
+        "reader_control_capture": [
+          "_notice",
+          "_owner",
+          "_owner_json",
+          "_plain_exit"
+        ],
+        "reader_control_document": [
+          "Result",
+          "_json",
+          "verify_policy_document"
+        ],
+        "reader_roots": [
+          "Reference",
+          "Result",
+          "verify"
+        ],
+        "reader_sampler_policy": [
+          "verify"
+        ]
+      },
+      "imports": [
+        "bisect",
+        "copy",
+        "dataclasses",
+        "functools",
+        "hashlib",
+        "importlib",
+        "importlib.util",
+        "json",
+        "math",
+        "os",
+        "pathlib",
+        "re",
+        "stat"
+      ],
+      "modules": {
+        "detached_identity": "controls/detached_identity.py",
+        "fixture_checks": "controls/fixture_checks.py",
+        "fixture_protocol": "controls/fixture_protocol.py",
+        "forced_sampler": "controls/forced_sampler.py",
+        "held_writer": "controls/held_writer.py",
+        "identity": "controls/identity.py",
+        "phase_window": "controls/phase_window.py",
+        "reader_control_capture": "controls/reader_control_capture.py",
+        "reader_control_document": "controls/reader_control_document.py",
+        "reader_epoch": "controls/reader_epoch.py",
+        "reader_fixture_protocol": "controls/reader_fixture_protocol.py",
+        "reader_git_tree": "controls/reader_git_tree.py",
+        "reader_json": "controls/reader_json.py",
+        "reader_publication": "controls/reader_publication.py",
+        "reader_query_lifecycle": "controls/reader_query_lifecycle.py",
+        "reader_roots": "controls/reader_roots.py",
+        "reader_sampler_policy": "controls/reader_sampler_policy.py",
+        "reader_source": "controls/reader_source.py",
+        "sample_status": "controls/sample_status.py",
+        "sampler_custody": "controls/sampler_custody.py"
+      }
+    },
+    "parsers": {
+      "aliases": [
+        [
+          "death_control_strict_status",
+          "parsers/sample_status.py",
+          "sample_status"
+        ],
+        [
+          "exit_window_design_binding",
+          "parsers/verify-exit-origin-binding.py",
+          "verify_exit_origin_binding"
+        ],
+        [
+          "exit_window_product_phase",
+          "parsers/phase_window.py",
+          "phase_window"
+        ],
+        [
+          "fixture_identity",
+          "parsers/identity.py",
+          "identity"
+        ],
+        [
+          "forced_fixture_checks",
+          "parsers/fixture_checks.py",
+          "fixture_checks"
+        ],
+        [
+          "forced_stream_custody",
+          "parsers/sampler_custody.py",
+          "sampler_custody"
+        ],
+        [
+          "forced_strict_status",
+          "parsers/sample_status.py",
+          "sample_status"
+        ],
+        [
+          "held_detached_identity",
+          "parsers/identity.py",
+          "identity"
+        ],
+        [
+          "held_detached_queries",
+          "parsers/detached_identity.py",
+          "detached_identity"
+        ],
+        [
+          "held_status_binding",
+          "parsers/sample_status.py",
+          "sample_status"
+        ],
+        [
+          "identity_phase_boundary",
+          "parsers/phase_window.py",
+          "phase_window"
+        ],
+        [
+          "macho_identity_boundary",
+          "parsers/identity.py",
+          "identity"
+        ],
+        [
+          "negative_sampler_stream_custody",
+          "parsers/sampler_custody.py",
+          "sampler_custody"
+        ],
+        [
+          "sample_identity_boundary",
+          "parsers/identity.py",
+          "identity"
+        ],
+        [
+          "sample_macho_metadata",
+          "parsers/macho_image.py",
+          "macho_image"
+        ]
+      ],
+      "data": {
+        "alarm-control-contract-binding.json": "producer/alarm-control-contract-binding.json",
+        "alarm-control-contract.md": "producer/alarm-control-contract.md",
+        "check_control_integration.py": "producer/check_control_integration.py",
+        "check_control_report_data.py": "producer/check_control_report_data.py",
+        "check_held_data.py": "producer/check_held_data.py",
+        "check_held_gates.py": "producer/check_held_gates.py",
+        "check_native_alarm_control.py": "producer/check_native_alarm_control.py",
+        "check_native_forced_control.py": "producer/check_native_forced_control.py",
+        "check_native_identity_controls.py": "producer/check_native_identity_controls.py",
+        "check_native_live_control.py": "producer/check_native_live_control.py",
+        "control-integration-before-native.py.txt": "producer/control-integration-before-native.py.txt",
+        "control-integration-clarifications.md": "producer/control-integration-clarifications.md",
+        "control-integration-plan.md": "producer/control-integration-plan.md",
+        "control-integration-review-fixes.md": "producer/control-integration-review-fixes.md",
+        "control-integration-source-delta.json": "producer/control-integration-source-delta.json",
+        "control-integration-source-pins.json": "producer/control-integration-source-pins.json",
+        "control_source_inverse.py": "producer/control_source_inverse.py",
+        "controller-io.before-held.py.txt": "producer/controller-io.before-held.py.txt",
+        "controller_io.py": "producer/controller_io.py",
+        "controller_owner.py": "producer/controller_owner.py",
+        "current-postreport-alarm-control-design-fixed-1298-invocation.json": "producer/current-postreport-alarm-control-design-fixed-1298-invocation.json",
+        "current-postreport-alarm-control-design-fixed-1298-review.json": "producer/current-postreport-alarm-control-design-fixed-1298-review.json",
+        "current-postreport-exit-amendment-schema-fixed-1298-invocation.json": "producer/current-postreport-exit-amendment-schema-fixed-1298-invocation.json",
+        "current-postreport-exit-amendment-schema-fixed-1298-review.json": "producer/current-postreport-exit-amendment-schema-fixed-1298-review.json",
+        "current-postreport-forced-sampler-design-close-fixed-1298-invocation.json": "producer/current-postreport-forced-sampler-design-close-fixed-1298-invocation.json",
+        "current-postreport-forced-sampler-design-close-fixed-1298-review.json": "producer/current-postreport-forced-sampler-design-close-fixed-1298-review.json",
+        "current-postreport-forced-sampler-design-fixed-1298-invocation.json": "producer/current-postreport-forced-sampler-design-fixed-1298-invocation.json",
+        "current-postreport-forced-sampler-design-fixed-1298-review.json": "producer/current-postreport-forced-sampler-design-fixed-1298-review.json",
+        "current-postreport-held-writer-design-fixed-1298-invocation.json": "producer/current-postreport-held-writer-design-fixed-1298-invocation.json",
+        "current-postreport-held-writer-design-fixed-1298-review.json": "producer/current-postreport-held-writer-design-fixed-1298-review.json",
+        "current-postreport-held-writer-tick-design-1298-invocation.json": "producer/current-postreport-held-writer-tick-design-1298-invocation.json",
+        "current-postreport-held-writer-tick-design-1298-review.json": "producer/current-postreport-held-writer-tick-design-1298-review.json",
+        "current-postreport-sample-identity-final-design-1298-review.json": "producer/current-postreport-sample-identity-final-design-1298-review.json",
+        "current-postreport-sample-status-design-schema-fixed-1298-invocation.json": "producer/current-postreport-sample-status-design-schema-fixed-1298-invocation.json",
+        "current-postreport-sample-status-design-schema-fixed-1298-review.json": "producer/current-postreport-sample-status-design-schema-fixed-1298-review.json",
+        "death-sampler.before-forced.py.txt": "producer/death-sampler.before-forced.py.txt",
+        "death_sampler.py": "producer/death_sampler.py",
+        "design-with-exit-origin.md": "producer/design-with-exit-origin.md",
+        "design-with-exit-origin.proposed.md": "producer/design-with-exit-origin.proposed.md",
+        "design.md": "producer/design.md",
+        "detached_identity.py": "producer/detached_identity.py",
+        "exit-origin-amendment.md": "producer/exit-origin-amendment.md",
+        "exit-origin-design-binding.json": "producer/exit-origin-design-binding.json",
+        "exit-origin-design-binding.proposed.json": "producer/exit-origin-design-binding.proposed.json",
+        "exit-origin-design-projection.json": "producer/exit-origin-design-projection.json",
+        "exit_notice.py": "producer/exit_notice.py",
+        "exit_window.py": "producer/exit_window.py",
+        "fixture-checks.before-alarm.py.txt": "producer/fixture-checks.before-alarm.py.txt",
+        "fixture_checks.py": "producer/fixture_checks.py",
+        "fixture_protocol.py": "producer/fixture_protocol.py",
+        "forced-sampler-contract-binding.json": "producer/forced-sampler-contract-binding.json",
+        "forced-sampler-contract.before-close-fix.md": "producer/forced-sampler-contract.before-close-fix.md",
+        "forced-sampler-contract.md": "producer/forced-sampler-contract.md",
+        "forced_sampler.py": "producer/forced_sampler.py",
+        "guard_commands.py": "producer/guard_commands.py",
+        "held-pre-source-pins.json": "producer/held-pre-source-pins.json",
+        "held-writer-clarifications.md": "producer/held-writer-clarifications.md",
+        "held-writer-contract-binding.json": "producer/held-writer-contract-binding.json",
+        "held-writer-contract.md": "producer/held-writer-contract.md",
+        "held-writer-tick-clarification.md": "producer/held-writer-tick-clarification.md",
+        "held_writer.py": "producer/held_writer.py",
+        "helper_build_argv.py": "producer/helper_build_argv.py",
+        "helper_capture_policy.py": "producer/helper_capture_policy.py",
+        "helper_command_deadline.py": "producer/helper_command_deadline.py",
+        "helper_dependencies.py": "producer/helper_dependencies.py",
+        "identity.before-held.py.txt": "producer/identity.before-held.py.txt",
+        "identity.py": "producer/identity.py",
+        "macho_image.py": "producer/macho_image.py",
+        "main_git_context.py": "producer/main_git_context.py",
+        "native-controller.before-held.py.txt": "producer/native-controller.before-held.py.txt",
+        "native_admission.py": "producer/native_admission.py",
+        "native_controller.py": "producer/native_controller.py",
+        "observer-file.before-alarm.py.txt": "producer/observer-file.before-alarm.py.txt",
+        "observer-file.before-forced.py.txt": "producer/observer-file.before-forced.py.txt",
+        "observer_bootstrap.py": "producer/observer_bootstrap.py",
+        "observer_entry.py": "producer/observer_entry.py",
+        "observer_file.py": "producer/observer_file.py",
+        "observer_run.py": "producer/observer_run.py",
+        "owned_fixture.c": "producer/owned_fixture.c",
+        "owned_held_writer.c": "producer/owned_held_writer.c",
+        "phase_window.py": "producer/phase_window.py",
+        "process_pump.py": "producer/process_pump.py",
+        "product-controller.before-alarm-launch.py.txt": "producer/product-controller.before-alarm-launch.py.txt",
+        "product_controller.py": "producer/product_controller.py",
+        "provider_binding.py": "producer/provider_binding.py",
+        "publication.py": "producer/publication.py",
+        "query_identity.c": "producer/query_identity.c",
+        "sample-identity-amendment.md": "producer/sample-identity-amendment.md",
+        "sample-identity-design-binding.json": "producer/sample-identity-design-binding.json",
+        "sample-status-clarifications.md": "producer/sample-status-clarifications.md",
+        "sample-status-contract-binding.json": "producer/sample-status-contract-binding.json",
+        "sample-status-contract.md": "producer/sample-status-contract.md",
+        "sample_report.py": "producer/sample_report.py",
+        "sample_status.py": "producer/sample_status.py",
+        "sampler_custody.py": "producer/sampler_custody.py",
+        "sampler_policy.py": "producer/sampler_policy.py",
+        "verify-exit-origin-binding.py": "producer/verify-exit-origin-binding.py"
+      },
+      "exports": {
+        "death_sampler": [
+          "record_from_row"
+        ],
+        "exit_window": [
+          "validate_window"
+        ],
+        "forced_sampler": [
+          "record_from_row"
+        ],
+        "held_writer": [
+          "record_from_row"
+        ],
+        "phase_window": [
+          "PhaseStream",
+          "phase_chain"
+        ],
+        "sample_report": [
+          "read_fixture_report",
+          "read_product_report"
+        ],
+        "sample_status": [
+          "record_from_row",
+          "validate"
+        ]
+      },
+      "imports": [
+        "argparse",
+        "copy",
+        "hashlib",
+        "importlib",
+        "importlib.util",
+        "json",
+        "os",
+        "pathlib",
+        "re",
+        "stat",
+        "struct",
+        "uuid"
+      ],
+      "modules": {
+        "death_sampler": "parsers/death_sampler.py",
+        "detached_identity": "parsers/detached_identity.py",
+        "exit_window": "parsers/exit_window.py",
+        "fixture_checks": "parsers/fixture_checks.py",
+        "forced_sampler": "parsers/forced_sampler.py",
+        "held_writer": "parsers/held_writer.py",
+        "identity": "parsers/identity.py",
+        "macho_image": "parsers/macho_image.py",
+        "phase_window": "parsers/phase_window.py",
+        "sample_report": "parsers/sample_report.py",
+        "sample_status": "parsers/sample_status.py",
+        "sampler_custody": "parsers/sampler_custody.py",
+        "verify_exit_origin_binding": "parsers/verify-exit-origin-binding.py"
+      }
+    },
+    "prep": {
+      "aliases": [
+        [
+          "identity_phase_boundary",
+          "prep/phase_window.py",
+          "phase_window"
+        ],
+        [
+          "macho_identity_boundary",
+          "prep/identity.py",
+          "identity"
+        ]
+      ],
+      "data": {
+        "alarm-control-contract-binding.json": "producer/alarm-control-contract-binding.json",
+        "alarm-control-contract.md": "producer/alarm-control-contract.md",
+        "check_control_integration.py": "producer/check_control_integration.py",
+        "check_control_report_data.py": "producer/check_control_report_data.py",
+        "check_held_data.py": "producer/check_held_data.py",
+        "check_held_gates.py": "producer/check_held_gates.py",
+        "check_native_alarm_control.py": "producer/check_native_alarm_control.py",
+        "check_native_forced_control.py": "producer/check_native_forced_control.py",
+        "check_native_identity_controls.py": "producer/check_native_identity_controls.py",
+        "check_native_live_control.py": "producer/check_native_live_control.py",
+        "control-integration-before-native.py.txt": "producer/control-integration-before-native.py.txt",
+        "control-integration-clarifications.md": "producer/control-integration-clarifications.md",
+        "control-integration-plan.md": "producer/control-integration-plan.md",
+        "control-integration-review-fixes.md": "producer/control-integration-review-fixes.md",
+        "control-integration-source-delta.json": "producer/control-integration-source-delta.json",
+        "control-integration-source-pins.json": "producer/control-integration-source-pins.json",
+        "control_source_inverse.py": "producer/control_source_inverse.py",
+        "controller-io.before-held.py.txt": "producer/controller-io.before-held.py.txt",
+        "controller_io.py": "producer/controller_io.py",
+        "controller_owner.py": "producer/controller_owner.py",
+        "current-postreport-alarm-control-design-fixed-1298-invocation.json": "producer/current-postreport-alarm-control-design-fixed-1298-invocation.json",
+        "current-postreport-alarm-control-design-fixed-1298-review.json": "producer/current-postreport-alarm-control-design-fixed-1298-review.json",
+        "current-postreport-exit-amendment-schema-fixed-1298-invocation.json": "producer/current-postreport-exit-amendment-schema-fixed-1298-invocation.json",
+        "current-postreport-exit-amendment-schema-fixed-1298-review.json": "producer/current-postreport-exit-amendment-schema-fixed-1298-review.json",
+        "current-postreport-forced-sampler-design-close-fixed-1298-invocation.json": "producer/current-postreport-forced-sampler-design-close-fixed-1298-invocation.json",
+        "current-postreport-forced-sampler-design-close-fixed-1298-review.json": "producer/current-postreport-forced-sampler-design-close-fixed-1298-review.json",
+        "current-postreport-forced-sampler-design-fixed-1298-invocation.json": "producer/current-postreport-forced-sampler-design-fixed-1298-invocation.json",
+        "current-postreport-forced-sampler-design-fixed-1298-review.json": "producer/current-postreport-forced-sampler-design-fixed-1298-review.json",
+        "current-postreport-held-writer-design-fixed-1298-invocation.json": "producer/current-postreport-held-writer-design-fixed-1298-invocation.json",
+        "current-postreport-held-writer-design-fixed-1298-review.json": "producer/current-postreport-held-writer-design-fixed-1298-review.json",
+        "current-postreport-held-writer-tick-design-1298-invocation.json": "producer/current-postreport-held-writer-tick-design-1298-invocation.json",
+        "current-postreport-held-writer-tick-design-1298-review.json": "producer/current-postreport-held-writer-tick-design-1298-review.json",
+        "current-postreport-sample-identity-final-design-1298-review.json": "producer/current-postreport-sample-identity-final-design-1298-review.json",
+        "current-postreport-sample-status-design-schema-fixed-1298-invocation.json": "producer/current-postreport-sample-status-design-schema-fixed-1298-invocation.json",
+        "current-postreport-sample-status-design-schema-fixed-1298-review.json": "producer/current-postreport-sample-status-design-schema-fixed-1298-review.json",
+        "death-sampler.before-forced.py.txt": "producer/death-sampler.before-forced.py.txt",
+        "death_sampler.py": "producer/death_sampler.py",
+        "design-with-exit-origin.md": "producer/design-with-exit-origin.md",
+        "design-with-exit-origin.proposed.md": "producer/design-with-exit-origin.proposed.md",
+        "design.md": "producer/design.md",
+        "detached_identity.py": "producer/detached_identity.py",
+        "exit-origin-amendment.md": "producer/exit-origin-amendment.md",
+        "exit-origin-design-binding.json": "producer/exit-origin-design-binding.json",
+        "exit-origin-design-binding.proposed.json": "producer/exit-origin-design-binding.proposed.json",
+        "exit-origin-design-projection.json": "producer/exit-origin-design-projection.json",
+        "exit_notice.py": "producer/exit_notice.py",
+        "exit_window.py": "producer/exit_window.py",
+        "fixture-checks.before-alarm.py.txt": "producer/fixture-checks.before-alarm.py.txt",
+        "fixture_checks.py": "producer/fixture_checks.py",
+        "fixture_protocol.py": "producer/fixture_protocol.py",
+        "forced-sampler-contract-binding.json": "producer/forced-sampler-contract-binding.json",
+        "forced-sampler-contract.before-close-fix.md": "producer/forced-sampler-contract.before-close-fix.md",
+        "forced-sampler-contract.md": "producer/forced-sampler-contract.md",
+        "forced_sampler.py": "producer/forced_sampler.py",
+        "guard_commands.py": "producer/guard_commands.py",
+        "held-pre-source-pins.json": "producer/held-pre-source-pins.json",
+        "held-writer-clarifications.md": "producer/held-writer-clarifications.md",
+        "held-writer-contract-binding.json": "producer/held-writer-contract-binding.json",
+        "held-writer-contract.md": "producer/held-writer-contract.md",
+        "held-writer-tick-clarification.md": "producer/held-writer-tick-clarification.md",
+        "held_writer.py": "producer/held_writer.py",
+        "helper_build_argv.py": "producer/helper_build_argv.py",
+        "helper_capture_policy.py": "producer/helper_capture_policy.py",
+        "helper_command_deadline.py": "producer/helper_command_deadline.py",
+        "helper_dependencies.py": "producer/helper_dependencies.py",
+        "identity.before-held.py.txt": "producer/identity.before-held.py.txt",
+        "identity.py": "producer/identity.py",
+        "macho_image.py": "producer/macho_image.py",
+        "main_git_context.py": "producer/main_git_context.py",
+        "native-controller.before-held.py.txt": "producer/native-controller.before-held.py.txt",
+        "native_admission.py": "producer/native_admission.py",
+        "native_controller.py": "producer/native_controller.py",
+        "observer-file.before-alarm.py.txt": "producer/observer-file.before-alarm.py.txt",
+        "observer-file.before-forced.py.txt": "producer/observer-file.before-forced.py.txt",
+        "observer_bootstrap.py": "producer/observer_bootstrap.py",
+        "observer_entry.py": "producer/observer_entry.py",
+        "observer_file.py": "producer/observer_file.py",
+        "observer_run.py": "producer/observer_run.py",
+        "owned_fixture.c": "producer/owned_fixture.c",
+        "owned_held_writer.c": "producer/owned_held_writer.c",
+        "phase_window.py": "producer/phase_window.py",
+        "process_pump.py": "producer/process_pump.py",
+        "product-controller.before-alarm-launch.py.txt": "producer/product-controller.before-alarm-launch.py.txt",
+        "product_controller.py": "producer/product_controller.py",
+        "provider_binding.py": "producer/provider_binding.py",
+        "publication.py": "producer/publication.py",
+        "query_identity.c": "producer/query_identity.c",
+        "sample-identity-amendment.md": "producer/sample-identity-amendment.md",
+        "sample-identity-design-binding.json": "producer/sample-identity-design-binding.json",
+        "sample-status-clarifications.md": "producer/sample-status-clarifications.md",
+        "sample-status-contract-binding.json": "producer/sample-status-contract-binding.json",
+        "sample-status-contract.md": "producer/sample-status-contract.md",
+        "sample_report.py": "producer/sample_report.py",
+        "sample_status.py": "producer/sample_status.py",
+        "sampler_custody.py": "producer/sampler_custody.py",
+        "sampler_policy.py": "producer/sampler_policy.py",
+        "verify-exit-origin-binding.py": "producer/verify-exit-origin-binding.py"
+      },
+      "exports": {
+        "reader_inputs": [
+          "_json"
+        ],
+        "reader_preparation": [
+          "Result",
+          "verify"
+        ],
+        "reader_roots": [
+          "Reference"
+        ],
+        "reader_zip_tree": [
+          "ZipTree"
+        ]
+      },
+      "imports": [
+        "_thread",
+        "binascii",
+        "dataclasses",
+        "datetime",
+        "fcntl",
+        "hashlib",
+        "importlib",
+        "importlib.util",
+        "io",
+        "json",
+        "math",
+        "os",
+        "pathlib",
+        "re",
+        "shlex",
+        "stat",
+        "struct",
+        "uuid",
+        "zipfile",
+        "zlib"
+      ],
+      "modules": {
+        "helper_build_argv": "prep/helper_build_argv.py",
+        "helper_capture_policy": "prep/helper_capture_policy.py",
+        "helper_command_deadline": "prep/helper_command_deadline.py",
+        "helper_dependencies": "prep/helper_dependencies.py",
+        "identity": "prep/identity.py",
+        "macho_image": "prep/macho_image.py",
+        "phase_window": "prep/phase_window.py",
+        "reader_admission": "prep/reader_admission.py",
+        "reader_dependency_resolution": "prep/reader_dependency_resolution.py",
+        "reader_git_tree": "prep/reader_git_tree.py",
+        "reader_helper_capture": "prep/reader_helper_capture.py",
+        "reader_helper_commands": "prep/reader_helper_commands.py",
+        "reader_helper_resolutions": "prep/reader_helper_resolutions.py",
+        "reader_inputs": "prep/reader_inputs.py",
+        "reader_preparation": "prep/reader_preparation.py",
+        "reader_provider": "prep/reader_provider.py",
+        "reader_roots": "prep/reader_roots.py",
+        "reader_source": "prep/reader_source.py",
+        "reader_tree": "prep/reader_tree.py",
+        "reader_zip": "prep/reader_zip.py",
+        "reader_zip_tree": "prep/reader_zip_tree.py"
+      }
+    }
+  },
+  "one_instance_per_namespace_file": true,
+  "requests": [
+    {
+      "kind": "static_local",
+      "namespace": "prep",
+      "requester": "reader_zip_tree.py",
+      "target": "reader_zip.py"
+    },
+    {
+      "kind": "static_local",
+      "namespace": "prep",
+      "requester": "reader_preparation.py",
+      "target": "reader_helper_commands.py"
+    },
+    {
+      "kind": "static_local",
+      "namespace": "prep",
+      "requester": "reader_preparation.py",
+      "target": "reader_helper_resolutions.py"
+    },
+    {
+      "kind": "static_local",
+      "namespace": "prep",
+      "requester": "reader_preparation.py",
+      "target": "reader_inputs.py"
+    },
+    {
+      "kind": "static_local",
+      "namespace": "prep",
+      "requester": "reader_preparation.py",
+      "target": "reader_provider.py"
+    },
+    {
+      "kind": "static_local",
+      "namespace": "prep",
+      "requester": "reader_preparation.py",
+      "target": "reader_source.py"
+    },
+    {
+      "kind": "static_local",
+      "namespace": "prep",
+      "requester": "reader_source.py",
+      "target": "reader_git_tree.py"
+    },
+    {
+      "kind": "static_local",
+      "namespace": "prep",
+      "requester": "reader_provider.py",
+      "target": "reader_inputs.py"
+    },
+    {
+      "kind": "static_local",
+      "namespace": "prep",
+      "requester": "reader_inputs.py",
+      "target": "helper_build_argv.py"
+    },
+    {
+      "kind": "static_local",
+      "namespace": "prep",
+      "requester": "reader_inputs.py",
+      "target": "helper_capture_policy.py"
+    },
+    {
+      "kind": "static_local",
+      "namespace": "prep",
+      "requester": "reader_inputs.py",
+      "target": "reader_admission.py"
+    },
+    {
+      "kind": "static_local",
+      "namespace": "prep",
+      "requester": "reader_inputs.py",
+      "target": "reader_roots.py"
+    },
+    {
+      "kind": "static_local",
+      "namespace": "prep",
+      "requester": "reader_roots.py",
+      "target": "reader_source.py"
+    },
+    {
+      "kind": "static_local",
+      "namespace": "prep",
+      "requester": "reader_admission.py",
+      "target": "reader_roots.py"
+    },
+    {
+      "kind": "static_local",
+      "namespace": "prep",
+      "requester": "reader_helper_resolutions.py",
+      "target": "reader_dependency_resolution.py"
+    },
+    {
+      "kind": "static_local",
+      "namespace": "prep",
+      "requester": "reader_helper_resolutions.py",
+      "target": "reader_inputs.py"
+    },
+    {
+      "kind": "static_local",
+      "namespace": "prep",
+      "requester": "reader_dependency_resolution.py",
+      "target": "helper_dependencies.py"
+    },
+    {
+      "kind": "static_local",
+      "namespace": "prep",
+      "requester": "reader_helper_commands.py",
+      "target": "macho_image.py"
+    },
+    {
+      "kind": "static_local",
+      "namespace": "prep",
+      "requester": "reader_helper_commands.py",
+      "target": "reader_helper_capture.py"
+    },
+    {
+      "kind": "static_local",
+      "namespace": "prep",
+      "requester": "reader_helper_commands.py",
+      "target": "reader_helper_resolutions.py"
+    },
+    {
+      "kind": "static_local",
+      "namespace": "prep",
+      "requester": "reader_helper_commands.py",
+      "target": "reader_inputs.py"
+    },
+    {
+      "kind": "static_local",
+      "namespace": "prep",
+      "requester": "reader_helper_capture.py",
+      "target": "helper_command_deadline.py"
+    },
+    {
+      "kind": "static_local",
+      "namespace": "prep",
+      "requester": "reader_helper_capture.py",
+      "target": "reader_inputs.py"
+    },
+    {
+      "alias": "macho_identity_boundary",
+      "kind": "literal_dynamic",
+      "line": 14,
+      "namespace": "prep",
+      "requester": "macho_image.py",
+      "target": "identity.py"
+    },
+    {
+      "alias": "identity_phase_boundary",
+      "kind": "literal_dynamic",
+      "line": 8,
+      "namespace": "prep",
+      "requester": "identity.py",
+      "target": "phase_window.py"
+    },
+    {
+      "kind": "static_local",
+      "namespace": "controls",
+      "requester": "reader_source.py",
+      "target": "reader_git_tree.py"
+    },
+    {
+      "kind": "static_local",
+      "namespace": "controls",
+      "requester": "reader_roots.py",
+      "target": "reader_source.py"
+    },
+    {
+      "kind": "static_local",
+      "namespace": "controls",
+      "requester": "reader_query_lifecycle.py",
+      "target": "forced_sampler.py"
+    },
+    {
+      "kind": "static_local",
+      "namespace": "controls",
+      "requester": "reader_query_lifecycle.py",
+      "target": "reader_control_capture.py"
+    },
+    {
+      "kind": "static_local",
+      "namespace": "controls",
+      "requester": "reader_query_lifecycle.py",
+      "target": "reader_epoch.py"
+    },
+    {
+      "kind": "static_local",
+      "namespace": "controls",
+      "requester": "reader_query_lifecycle.py",
+      "target": "reader_json.py"
+    },
+    {
+      "kind": "static_local",
+      "namespace": "controls",
+      "requester": "reader_query_lifecycle.py",
+      "target": "reader_roots.py"
+    },
+    {
+      "kind": "static_local",
+      "namespace": "controls",
+      "requester": "reader_control_capture.py",
+      "target": "reader_fixture_protocol.py"
+    },
+    {
+      "kind": "static_local",
+      "namespace": "controls",
+      "requester": "reader_control_capture.py",
+      "target": "reader_roots.py"
+    },
+    {
+      "kind": "static_local",
+      "namespace": "controls",
+      "requester": "reader_fixture_protocol.py",
+      "target": "fixture_protocol.py"
+    },
+    {
+      "kind": "static_local",
+      "namespace": "controls",
+      "requester": "reader_fixture_protocol.py",
+      "target": "held_writer.py"
+    },
+    {
+      "kind": "static_local",
+      "namespace": "controls",
+      "requester": "reader_fixture_protocol.py",
+      "target": "reader_roots.py"
+    },
+    {
+      "alias": "held_detached_queries",
+      "kind": "literal_dynamic",
+      "line": 28,
+      "namespace": "controls",
+      "requester": "held_writer.py",
+      "target": "detached_identity.py"
+    },
+    {
+      "alias": "held_status_binding",
+      "kind": "literal_dynamic",
+      "line": 31,
+      "namespace": "controls",
+      "requester": "held_writer.py",
+      "target": "sample_status.py"
+    },
+    {
+      "alias": "held_detached_identity",
+      "kind": "literal_dynamic",
+      "line": 7,
+      "namespace": "controls",
+      "requester": "detached_identity.py",
+      "target": "identity.py"
+    },
+    {
+      "alias": "identity_phase_boundary",
+      "kind": "literal_dynamic",
+      "line": 8,
+      "namespace": "controls",
+      "requester": "identity.py",
+      "target": "phase_window.py"
+    },
+    {
+      "alias": "protocol_fixture_checks",
+      "kind": "literal_dynamic",
+      "line": 17,
+      "namespace": "controls",
+      "requester": "fixture_protocol.py",
+      "target": "fixture_checks.py"
+    },
+    {
+      "alias": "fixture_identity",
+      "kind": "literal_dynamic",
+      "line": 5,
+      "namespace": "controls",
+      "requester": "fixture_checks.py",
+      "target": "identity.py"
+    },
+    {
+      "alias": "forced_strict_status",
+      "kind": "literal_dynamic",
+      "line": 21,
+      "namespace": "controls",
+      "requester": "forced_sampler.py",
+      "target": "sample_status.py"
+    },
+    {
+      "alias": "forced_fixture_checks",
+      "kind": "literal_dynamic",
+      "line": 22,
+      "namespace": "controls",
+      "requester": "forced_sampler.py",
+      "target": "fixture_checks.py"
+    },
+    {
+      "alias": "forced_stream_custody",
+      "kind": "literal_dynamic",
+      "line": 23,
+      "namespace": "controls",
+      "requester": "forced_sampler.py",
+      "target": "sampler_custody.py"
+    },
+    {
+      "kind": "static_local",
+      "namespace": "controls",
+      "requester": "reader_control_document.py",
+      "target": "reader_control_capture.py"
+    },
+    {
+      "kind": "static_local",
+      "namespace": "controls",
+      "requester": "reader_control_document.py",
+      "target": "reader_epoch.py"
+    },
+    {
+      "kind": "static_local",
+      "namespace": "controls",
+      "requester": "reader_control_document.py",
+      "target": "reader_json.py"
+    },
+    {
+      "kind": "static_local",
+      "namespace": "controls",
+      "requester": "reader_control_document.py",
+      "target": "reader_publication.py"
+    },
+    {
+      "kind": "static_local",
+      "namespace": "controls",
+      "requester": "reader_control_document.py",
+      "target": "reader_query_lifecycle.py"
+    },
+    {
+      "kind": "static_local",
+      "namespace": "controls",
+      "requester": "reader_control_document.py",
+      "target": "reader_roots.py"
+    },
+    {
+      "kind": "static_local",
+      "namespace": "controls",
+      "requester": "reader_control_document.py",
+      "target": "reader_sampler_policy.py"
+    },
+    {
+      "alias": "exit_window_product_phase",
+      "kind": "literal_dynamic",
+      "line": 14,
+      "namespace": "parsers",
+      "requester": "exit_window.py",
+      "target": "phase_window.py"
+    },
+    {
+      "alias": "exit_window_design_binding",
+      "kind": "literal_dynamic",
+      "line": 15,
+      "namespace": "parsers",
+      "requester": "exit_window.py",
+      "target": "verify-exit-origin-binding.py"
+    },
+    {
+      "alias": "held_detached_queries",
+      "kind": "literal_dynamic",
+      "line": 28,
+      "namespace": "parsers",
+      "requester": "held_writer.py",
+      "target": "detached_identity.py"
+    },
+    {
+      "alias": "held_status_binding",
+      "kind": "literal_dynamic",
+      "line": 31,
+      "namespace": "parsers",
+      "requester": "held_writer.py",
+      "target": "sample_status.py"
+    },
+    {
+      "alias": "held_detached_identity",
+      "kind": "literal_dynamic",
+      "line": 7,
+      "namespace": "parsers",
+      "requester": "detached_identity.py",
+      "target": "identity.py"
+    },
+    {
+      "alias": "identity_phase_boundary",
+      "kind": "literal_dynamic",
+      "line": 8,
+      "namespace": "parsers",
+      "requester": "identity.py",
+      "target": "phase_window.py"
+    },
+    {
+      "alias": "forced_strict_status",
+      "kind": "literal_dynamic",
+      "line": 21,
+      "namespace": "parsers",
+      "requester": "forced_sampler.py",
+      "target": "sample_status.py"
+    },
+    {
+      "alias": "forced_fixture_checks",
+      "kind": "literal_dynamic",
+      "line": 22,
+      "namespace": "parsers",
+      "requester": "forced_sampler.py",
+      "target": "fixture_checks.py"
+    },
+    {
+      "alias": "forced_stream_custody",
+      "kind": "literal_dynamic",
+      "line": 23,
+      "namespace": "parsers",
+      "requester": "forced_sampler.py",
+      "target": "sampler_custody.py"
+    },
+    {
+      "alias": "fixture_identity",
+      "kind": "literal_dynamic",
+      "line": 5,
+      "namespace": "parsers",
+      "requester": "fixture_checks.py",
+      "target": "identity.py"
+    },
+    {
+      "alias": "death_control_strict_status",
+      "kind": "literal_dynamic",
+      "line": 10,
+      "namespace": "parsers",
+      "requester": "death_sampler.py",
+      "target": "sample_status.py"
+    },
+    {
+      "alias": "negative_sampler_stream_custody",
+      "kind": "literal_dynamic",
+      "line": 13,
+      "namespace": "parsers",
+      "requester": "death_sampler.py",
+      "target": "sampler_custody.py"
+    },
+    {
+      "alias": "macho_identity_boundary",
+      "kind": "literal_dynamic",
+      "line": 14,
+      "namespace": "parsers",
+      "requester": "macho_image.py",
+      "target": "identity.py"
+    },
+    {
+      "alias": "sample_identity_boundary",
+      "kind": "literal_dynamic",
+      "line": 19,
+      "namespace": "parsers",
+      "requester": "sample_report.py",
+      "target": "identity.py"
+    },
+    {
+      "alias": "sample_macho_metadata",
+      "kind": "literal_dynamic",
+      "line": 20,
+      "namespace": "parsers",
+      "requester": "sample_report.py",
+      "target": "macho_image.py"
+    }
+  ]
+}

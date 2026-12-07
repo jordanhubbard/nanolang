@@ -14,8 +14,8 @@ TREE = 'b1c806d7b08aae74c908de94859d82bcddac6c2e'
 ORIGINAL_RUN = 47308684183
 ORIGINAL_JOB = 144958147517
 ORIGINAL_ARTIFACT = 15830416017
-OBSERVER_MANIFEST = '89f5b5c7674a96c88b4046c7080024f79122b81d667a6814e4434cc35c0b98eb'
-OBSERVER_POLICY = '5870c302a90c577dc63630ee270352e8c8fb3ab04e67fa5f29663a0db2557105'
+OBSERVER_MANIFEST = 'ddc009e50d1cfe8d852223c306d80f52a2a2d6a6945a86e933aca9a52afec21e'
+OBSERVER_POLICY = '9b5a09c456c600849abde90329760cb1bc6993f2d97612b8e6156e94f1e580ae'
 REGISTRY_KEYS = ('schema', 'reader_package_sha256', 'interpreter_policy_sha256',
                  'collector_package_sha256', 'records')
 RECORD_KEYS = ('registration_id', 'repository', 'product_commit', 'product_tree',

@@ -1,0 +1,151 @@
+"""I run one bounded cold-control batch on /vol1 after actual COMPLETE approval."""
+import ast
+import hashlib
+import json
+import os
+import resource
+from pathlib import Path
+import shutil
+import signal
+import subprocess
+import sys
+import time
+
+BASE = Path(__file__).resolve().parent
+ROOT = BASE.parents[5]
+VOLUME = Path('/vol1')
+OUTPUT = VOLUME / 'nanolang/qualification-sidecars'
+SYSTEM_BASE = Path('/run/nanolang-reader-qualification')
+MODES = (('py312-normal', '/usr/bin/python3.12', False),
+         ('py315-normal', '/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2/bin/python3.15', False),
+         ('py312-optimized', '/usr/bin/python3.12', True),
+         ('py315-optimized', '/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2/bin/python3.15', True))
+
+
+def need(value):
+    if not value:
+        raise RuntimeError('I refuse my cold-control orchestration.')
+
+
+def sha(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+
+def admit(parent):
+    need(VOLUME.is_mount() and parent.is_absolute() and parent == parent.resolve(strict=True) and
+         (parent == OUTPUT or OUTPUT in parent.parents) and
+         parent.stat().st_dev == VOLUME.stat().st_dev)
+    need(os.statvfs(VOLUME).f_favail > 1000 and os.statvfs(parent).f_favail > 1000 and
+         os.statvfs(ROOT).f_favail > 1000)
+
+
+def write(path, raw):
+    admit(path.parent)
+    with path.open('xb') as stream:
+        stream.write(raw)
+        stream.flush()
+        os.fsync(stream.fileno())
+
+
+def record(path, value):
+    write(path, (json.dumps(value, sort_keys=True, indent=2) + '\n').encode())
+
+
+def sudo(*args):
+    subprocess.run(['sudo', '-n', *map(str, args)], check=True, timeout=30,
+                   env={'PATH': '/usr/bin:/bin', 'LANG': 'C.UTF-8', 'LC_ALL': 'C.UTF-8'})
+
+
+def child_limits():
+    resource.setrlimit(resource.RLIMIT_AS, (8 * 1024**3, 8 * 1024**3))
+    resource.setrlimit(resource.RLIMIT_FSIZE, (8 * 1024**2, 8 * 1024**2))
+
+
+def main():
+    need(BASE == ROOT / 'docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/full-reader-integration-1298')
+    source_map = json.loads((BASE / 'package-source-map.json').read_bytes())
+    nonce = 'cold-' + str(time.time_ns())
+    admit(OUTPUT)
+    cohort = OUTPUT / ('fullreader-' + nonce)
+    cohort.mkdir(mode=0o700)
+    package = cohort / 'package'
+    admit(cohort)
+    package.mkdir(mode=0o755)
+    for relative, ref in sorted(source_map['files'].items()):
+        raw = (ROOT / ref['source']).read_bytes()
+        need(len(raw) == ref['bytes'] and sha(raw) == ref['sha256'])
+        destination = package / relative
+        if not destination.parent.exists():
+            admit(package)
+            destination.parent.mkdir(parents=True, mode=0o755)
+        write(destination, raw)
+        destination.chmod(0o644)
+    manifest_raw = (BASE / 'package-manifest.json').read_bytes()
+    write(package / 'package-manifest.json', manifest_raw)
+    write(package / 'cold_worker.py', (BASE / 'cold_worker.py').read_bytes())
+    target = SYSTEM_BASE / nonce / 'package'
+    original = (BASE / 'bootstrap.py').read_bytes()
+    before = b"INSTALL_ROOT = '/usr/lib/nanolang/independent-reader-v1'"
+    after = ('INSTALL_ROOT = ' + repr(str(target))).encode()
+    need(original.count(before) == 1)
+    variant = original.replace(before, after, 1)
+    need(variant.replace(after, before, 1) == original)
+    ast.parse(variant)
+    write(package / 'bootstrap.py', variant)
+    record(cohort / 'plan.json', dict(kind='full_reader_cold_plan', package_sha256=sha(manifest_raw),
+           bootstrap_original_sha256=sha(original), bootstrap_variant_sha256=sha(variant),
+           only_bootstrap_install_root_substituted=True, mount_target=str(target),
+           source_package=str(package), modes=MODES, max_mode_seconds=300,
+           whole_artifact_acceptance=False, native_execution=False))
+    mounted = False
+    results = []
+    try:
+        # A root-owned read-only bind target preserves the protected ancestor
+        # rule while all backing data remain on the user's /vol1 filesystem.
+        sudo('chown', '-hR', '-P', 'root:root', '--', package)
+        sudo('install', '-d', '-m', '0755', target)
+        sudo('mount', '--bind', package, target)
+        mounted = True
+        sudo('mount', '-o', 'remount,bind,ro,nosuid,nodev,noexec', target)
+        for mode, executable, optimized in MODES:
+            admit(cohort)
+            folder = cohort / mode
+            folder.mkdir(mode=0o700)
+            argv = [executable, '-I', '-S', '-B'] + (['-O'] if optimized else [])
+            argv += [str(target / 'cold_worker.py'), str(target), sha(variant), str(folder)]
+            env = {'PATH': '/usr/bin:/bin', 'LANG': 'C.UTF-8', 'LC_ALL': 'C.UTF-8', 'TMPDIR': str(folder)}
+            started = time.monotonic()
+            admit(folder)
+            with (folder / 'stdout.json').open('xb') as stdout, (folder / 'stderr.txt').open('xb') as stderr:
+                worker = subprocess.Popen(argv, stdout=stdout, stderr=stderr, env=env,
+                                          cwd=folder, start_new_session=True, preexec_fn=child_limits)
+                timed_out = False
+                try:
+                    code = worker.wait(timeout=300)
+                except subprocess.TimeoutExpired:
+                    timed_out = True
+                    os.killpg(worker.pid, signal.SIGKILL)
+                    code = worker.wait()
+            result = dict(mode=mode, argv=argv, exit_code=code, timed_out=timed_out,
+                          seconds=time.monotonic()-started, stdout=sha((folder/'stdout.json').read_bytes()),
+                          stderr=sha((folder/'stderr.txt').read_bytes()))
+            record(folder / 'receipt.json', result)
+            results.append(result)
+            record(cohort / ('progress-' + mode + '.json'), dict(results=results, complete=False))
+            if code != 0 or timed_out:
+                break
+            body = json.loads((folder / 'stdout.json').read_bytes())
+            need(body['complete'] is True and body['whole_artifact_graph_tested'] is False)
+        complete = len(results) == 4 and all(r['exit_code'] == 0 and not r['timed_out'] for r in results)
+        record(cohort / 'result.json', dict(kind='full_reader_cold_batch', complete=complete,
+               results=results, whole_artifact_graph_tested=False, native_execution=False))
+        print(json.dumps(dict(cohort=str(cohort), complete=complete, results=results)))
+        return 0 if complete else 1
+    finally:
+        if mounted:
+            sudo('umount', target)
+        sudo('rmdir', target, target.parent)
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

@@ -19,11 +19,17 @@ document reader requires its new exact row_policy field. This is one integration
 not an independently adopted helper or selected epoch.
 
 I have only parsed this source with the standard AST parser and checked whitespace.
-I have not imported, executed or tested any new project source. Trusted installed
-bootstrap/CLI, complete candidate manifest/policy/call-census/request/AST/reader
-pins, literal source/schema audit and the bounded model controls remain unfinished.
+I have not imported, executed or tested any new project source. My trusted bootstrap/CLI and coherent candidate manifest/policy/call-census/request/
+AST/reader pins are authored. Full positive artifact models, raw-data sensitivity
+controls and runtime qualification remain unfinished.
 The reader epoch and policy pins must be regenerated together; mixing the current
 selected epoch with these changed files is forbidden. I will freeze the whole
 changed-input candidate for one batched CODE/security/COMPLETE review before any
 execution. Actual production provisioning, main/native/platform/security/product/
 release qualification and the complete original #1298 goal remain open.
+
+My first cold execution review rejected the batch before execution. I preserve
+its reviewed source in rejected-cold-v1 and address execution pins, worker/mount
+cleanup, witness bytes, path normalization and per-mode authority reporting before
+resubmission. A cold batch is initialization/transaction diagnosis only, never
+full-artifact acceptance or qualification of the copied producer bodies.
