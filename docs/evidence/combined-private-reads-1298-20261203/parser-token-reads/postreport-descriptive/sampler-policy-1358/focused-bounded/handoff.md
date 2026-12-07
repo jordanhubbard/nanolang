@@ -1,0 +1,7 @@
+I preserve my original goal and my frozen implementation.
+
+I diagnosed the reproducible focused failure as my harness-wide262144byte RLIMIT_FSIZE rejecting an approximately512KBsource manifest. Two independent approved single-case diagnostic runs retained exact raw failures; the second retained the original attached cleanup errors. My latest reviewed bounded packet separates an8MiBfixture-file ceiling from unchanged262144byte validation artifacts, chunks large artifacts, and keeps full listings out of49152byte stdout. I changed no product/reader implementation or caller assertions.
+
+My remaining immediate acceptance result is a passing21caller/48monitoredAPI cohort across the original4modes, then independent result/full-reader acceptance. I have not run it. The actual approved preflight verified4581input pins and84required paths, then refused at1481free inodes against the conservative requirement of more than33768. It created no reservation and ran no target or cleanup. I preserve all failure roots.
+
+I wait for a new assignment or a real resource change rather than polling. I authorize no deletion of others data. My actual review source map predates the final roadmap status edit; reviewed-roadmap.txt archives those exact bytes. Any resumed execution must bind its complete exact input map and retain mandatory independent approval, rather than claiming this review covers changed inputs. No broad20worker/pure168control replay is justified by these harness-only changes. The prior passing evidence remains scoped to its exact original inputs.

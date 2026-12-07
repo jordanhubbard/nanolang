@@ -1,0 +1,1185 @@
+{
+  "artifact_parent": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-sidecars",
+  "artifacts_per_mode": "27 logical artifacts, large payloads in 65536-byte hex chunks",
+  "broad_suites_reexecuted": false,
+  "caller_domain": {
+    "files": {
+      "check_identity.py": {
+        "bytes": 13837,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_identity.py",
+        "role": "external-trusted-test-peer",
+        "sha256": "108719a83e3ae69b873d66b497dc2e70da0e670dd45a1558562e5aed31ede610"
+      },
+      "check_macho_image.py": {
+        "bytes": 7096,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_macho_image.py",
+        "role": "external-trusted-test-peer",
+        "sha256": "5f0a348b9c845c8909684685dfef2d4edcfdef89767d1b89266a55b99adc6036"
+      },
+      "check_native_alarm_control.py": {
+        "bytes": 22039,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/check_native_alarm_control.py",
+        "role": "selected-data-explicit-trusted-test",
+        "sha256": "9e86a318a93fb2446ccd6bf895fb4ef6ecb564272895d88e6dd97f41e2f25b9a"
+      },
+      "check_native_forced_control.py": {
+        "bytes": 32494,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/check_native_forced_control.py",
+        "role": "selected-data-explicit-trusted-test",
+        "sha256": "218bc3abf590c43bfa921726e6882e7cf723298dd9f7eb5770139a6bda136f54"
+      },
+      "check_native_identity_controls.py": {
+        "bytes": 22915,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/check_native_identity_controls.py",
+        "role": "selected-data-explicit-trusted-test",
+        "sha256": "0ead10052e636b2f0670ebe5ceb87dc4c4bff83c3738efa3222cb5339f378c8e"
+      },
+      "check_native_live_control.py": {
+        "bytes": 12002,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/check_native_live_control.py",
+        "role": "selected-data-explicit-trusted-test",
+        "sha256": "99ef61dd54764d5df54a7f0d56f60590a28c096ee03353c0be1ddca22d0908a7"
+      },
+      "check_owner_fixture_integration.py": {
+        "bytes": 11551,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_owner_fixture_integration.py",
+        "role": "external-trusted-test-peer",
+        "sha256": "c94c591954991fa33b3927c28be800ac0667adb87445e919094ee340ff1047fa"
+      },
+      "check_phase_window.py": {
+        "bytes": 22034,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_phase_window.py",
+        "role": "external-trusted-test-peer",
+        "sha256": "65ef0fa995f39a700d6a380ab14f30f859cb46c3d9ebdd7452c443d698c3b041"
+      },
+      "check_process_pump.py": {
+        "bytes": 20122,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_process_pump.py",
+        "role": "external-trusted-test-peer",
+        "sha256": "1830afb29c58a054e143b5016d7cc90da86df855995bbaaf1de983da666b00a6"
+      },
+      "check_sample_report.py": {
+        "bytes": 20355,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_sample_report.py",
+        "role": "external-trusted-test-peer",
+        "sha256": "d75c127b33a899a6fde1af03ba94ff8f169b240fe4a0450e5905a87d41fdde8e"
+      },
+      "check_watched_pump.py": {
+        "bytes": 31632,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_watched_pump.py",
+        "role": "external-trusted-test-peer",
+        "sha256": "b1ce43a664133281d66a55b10aed4feddb8282dc1be057cc24c490122c7cd97c"
+      },
+      "controller_io.py": {
+        "bytes": 17088,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/controller_io.py",
+        "role": "selected-code",
+        "sha256": "54d9602bba1a8a78db1bb46c5023fbef9abdf5569688261a975da8c2f365deed"
+      },
+      "controller_owner.py": {
+        "bytes": 24947,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/controller_owner.py",
+        "role": "selected-code",
+        "sha256": "19f196ff1e2db5d8399a72b4fe2494ef02e707e64a01178faf2c2429ecb04f88"
+      },
+      "death_sampler.py": {
+        "bytes": 7940,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/death_sampler.py",
+        "role": "selected-code",
+        "sha256": "462e3782421a380f7f4ab4ec0b06e6f938d84e0c69c2c43ba1b111a71a31dba3"
+      },
+      "detached_identity.py": {
+        "bytes": 5710,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/detached_identity.py",
+        "role": "selected-code",
+        "sha256": "099eb37c40bdbb0e7e7ad9394ffc7c331627497db342774b52e3873d6db43692"
+      },
+      "exit_notice.py": {
+        "bytes": 6994,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/exit_notice.py",
+        "role": "selected-code",
+        "sha256": "09eaabd3e6dfa90e523eee6ceb7c4f276b21dbb9eac1803a1f3dafd5e48c42ef"
+      },
+      "exit_window.py": {
+        "bytes": 10183,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/exit_window.py",
+        "role": "selected-code",
+        "sha256": "2b311bb6ad6570fb73d55a565a5c9916b1c9b0bb4c3129d36c1966a99a50a653"
+      },
+      "fixture_checks.py": {
+        "bytes": 12980,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/fixture_checks.py",
+        "role": "selected-code",
+        "sha256": "3edaef38212906a7e793d943c8efccd9ba3691bf06c4ecb616a227b49729f2e8"
+      },
+      "fixture_protocol.py": {
+        "bytes": 14818,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/fixture_protocol.py",
+        "role": "selected-code",
+        "sha256": "7f40699eea091c6a5c56aa07523e073248e92ea16df4872803b96680177a8e72"
+      },
+      "forced_sampler.py": {
+        "bytes": 15800,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/forced_sampler.py",
+        "role": "selected-code",
+        "sha256": "55a809efc0919a96dffe911264534ed4e4118357d435ec0c210f2adb7d229200"
+      },
+      "guard_commands.py": {
+        "bytes": 961,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/guard_commands.py",
+        "role": "selected-code",
+        "sha256": "6294953aee322351df65f599f8291dcb8b46f9eefd6e420ed790c3ae9dcffa98"
+      },
+      "held_writer.py": {
+        "bytes": 24094,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/held_writer.py",
+        "role": "selected-code",
+        "sha256": "388c6bcefc24b7527099da17f2fc7538be90a68a8dc0d6edb36ab300d22d7e3b"
+      },
+      "helper_build_argv.py": {
+        "bytes": 1847,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/helper_build_argv.py",
+        "role": "selected-code",
+        "sha256": "b5021fa7bbb9de8b11b9f0e1cc3431a28eb1ddc03b011e1502d017650e57cdf3"
+      },
+      "helper_capture_policy.py": {
+        "bytes": 526,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/helper_capture_policy.py",
+        "role": "selected-code",
+        "sha256": "b7d7f6094f8a56c00b61b2d772fe5e45c050a47ab1b70fdc99859bed3669a6a0"
+      },
+      "helper_command_deadline.py": {
+        "bytes": 1006,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/helper_command_deadline.py",
+        "role": "selected-code",
+        "sha256": "64c547c88ac7141146ce76f44b098555a1145743ca5a6d6e0e022c7945bea54a"
+      },
+      "helper_dependencies.py": {
+        "bytes": 2482,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/helper_dependencies.py",
+        "role": "selected-code",
+        "sha256": "de9de8ba0e7741fd192879b3184db38c113d21f28d27ff253f09765b7a343cd9"
+      },
+      "identity.py": {
+        "bytes": 16970,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/identity.py",
+        "role": "selected-code",
+        "sha256": "a139d02c420256991abf439288e49e409fd065e04ffe186cae1a9f2ab361ab00"
+      },
+      "macho_image.py": {
+        "bytes": 5087,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/macho_image.py",
+        "role": "selected-code",
+        "sha256": "418d12b839289efe9a23250a13322ccd006d5c493527df00b196ef77732b8e5f"
+      },
+      "main_git_context.py": {
+        "bytes": 19063,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/main_git_context.py",
+        "role": "selected-code",
+        "sha256": "0c1be165a24206173fd9eda3abe69ad2b219e5bd04c03bcb83e3336cccdba5de"
+      },
+      "native_admission.py": {
+        "bytes": 6274,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/native_admission.py",
+        "role": "selected-code",
+        "sha256": "41960459cc2ecee75a190983e57219197ca36d0bfedbe160db57196bb94e4327"
+      },
+      "native_controller.py": {
+        "bytes": 117740,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/native_controller.py",
+        "role": "selected-code",
+        "sha256": "2cba1326d1e0b02d22ccb1be45c441c3fbe67f311c6f01cd22d13b9dfcc8b7c6"
+      },
+      "observer_file.py": {
+        "bytes": 6931,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/observer_file.py",
+        "role": "selected-code",
+        "sha256": "9052688264ab1c52d4a2d73d52cbde0f38e8d3ecbf74ede257037aa3aa4ea00e"
+      },
+      "observer_run.py": {
+        "bytes": 32633,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/observer_run.py",
+        "role": "selected-code",
+        "sha256": "2d8915adeccb0b180c881e6ba7705f064c08bf6c0f1f136af25e536da779ba24"
+      },
+      "phase_window.py": {
+        "bytes": 15568,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/phase_window.py",
+        "role": "selected-code",
+        "sha256": "b6f05f895c6699608533fdd1f1c570fb371100268415ce06f77dd18af31a5f9f"
+      },
+      "process_pump.py": {
+        "bytes": 33006,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/process_pump.py",
+        "role": "selected-code",
+        "sha256": "0816e3f60fefbcef4785a9457912f0fd38f91f74d40fbe636077bd73e0316752"
+      },
+      "product_controller.py": {
+        "bytes": 24866,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/product_controller.py",
+        "role": "selected-code",
+        "sha256": "854d882e9908f4699e423070f373c10cefa88c87b50a5221598365bd43cb4375"
+      },
+      "provider_binding.py": {
+        "bytes": 7532,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/provider_binding.py",
+        "role": "selected-code",
+        "sha256": "313b2458c726c33d3211953f90dc53f8007c60bb07ed7664ebe39642944b13b3"
+      },
+      "publication.py": {
+        "bytes": 11146,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/publication.py",
+        "role": "selected-code",
+        "sha256": "fb3927ed90f398ed53febdd57f7bfe9c9b7bcb945863155b4c41278a2c3c2eb4"
+      },
+      "sample_report.py": {
+        "bytes": 17193,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/sample_report.py",
+        "role": "selected-code",
+        "sha256": "d60b1107ea522f7b2c9d24bd2dc3312d7be86c360022017a5289087dd526f069"
+      },
+      "sample_status.py": {
+        "bytes": 10068,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/sample_status.py",
+        "role": "selected-code",
+        "sha256": "d77384c50f079941374127289e695bbfbd02edbfc8cc0d68715c0e9012022ec8"
+      },
+      "sampler_custody.py": {
+        "bytes": 1809,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/sampler_custody.py",
+        "role": "selected-code",
+        "sha256": "d3e0ae63f30881dfa0658001eb0d167c3bb5fc13f66bb45c1d14aa5e85969bf4"
+      },
+      "sampler_policy.py": {
+        "bytes": 1488,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/sampler_policy.py",
+        "role": "selected-code",
+        "sha256": "38cf8c646a203e7b3b16805702c4bb32d28a733b96b1e1cb53ad4c2169494fc4"
+      },
+      "verify-exit-origin-binding.py": {
+        "bytes": 7687,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/verify-exit-origin-binding.py",
+        "role": "selected-code",
+        "sha256": "ee1f112dd39fe97b0f7abb07f6c0628527b3fb71a91091be949c4d0838a80113"
+      }
+    },
+    "metadata_only": true,
+    "namespace": "I intentionally resolve every peer sibling to selected-code bytes when its name is one of the selected31; every other allowed name is an exact pinned trusted test. Physical old BASE lookup is not preserved or consulted.",
+    "new_target_executed": false,
+    "runtime_request_keys": [
+      {
+        "bytes": 22039,
+        "line": 0,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/check_native_alarm_control.py",
+        "requester": "<trusted-source-worker>",
+        "role": "selected-data-explicit-trusted-test",
+        "selected_31": false,
+        "sha256": "9e86a318a93fb2446ccd6bf895fb4ef6ecb564272895d88e6dd97f41e2f25b9a",
+        "target": "check_native_alarm_control.py"
+      },
+      {
+        "bytes": 22915,
+        "line": 0,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/check_native_identity_controls.py",
+        "requester": "<trusted-source-worker>",
+        "role": "selected-data-explicit-trusted-test",
+        "selected_31": false,
+        "sha256": "0ead10052e636b2f0670ebe5ceb87dc4c4bff83c3738efa3222cb5339f378c8e",
+        "target": "check_native_identity_controls.py"
+      },
+      {
+        "bytes": 12002,
+        "line": 0,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/check_native_live_control.py",
+        "requester": "<trusted-source-worker>",
+        "role": "selected-data-explicit-trusted-test",
+        "selected_31": false,
+        "sha256": "99ef61dd54764d5df54a7f0d56f60590a28c096ee03353c0be1ddca22d0908a7",
+        "target": "check_native_live_control.py"
+      },
+      {
+        "bytes": 32633,
+        "line": 0,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/observer_run.py",
+        "requester": "<trusted-source-worker>",
+        "role": "selected-code",
+        "selected_31": true,
+        "sha256": "2d8915adeccb0b180c881e6ba7705f064c08bf6c0f1f136af25e536da779ba24",
+        "target": "observer_run.py"
+      },
+      {
+        "bytes": 16970,
+        "line": 10,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/identity.py",
+        "requester": "check_identity.py",
+        "role": "selected-code",
+        "selected_31": true,
+        "sha256": "a139d02c420256991abf439288e49e409fd065e04ffe186cae1a9f2ab361ab00",
+        "target": "identity.py"
+      },
+      {
+        "bytes": 5087,
+        "line": 11,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/macho_image.py",
+        "requester": "check_macho_image.py",
+        "role": "selected-code",
+        "selected_31": true,
+        "sha256": "418d12b839289efe9a23250a13322ccd006d5c493527df00b196ef77732b8e5f",
+        "target": "macho_image.py"
+      },
+      {
+        "bytes": 13837,
+        "line": 14,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_identity.py",
+        "requester": "check_native_alarm_control.py",
+        "role": "external-trusted-test-peer",
+        "selected_31": false,
+        "sha256": "108719a83e3ae69b873d66b497dc2e70da0e670dd45a1558562e5aed31ede610",
+        "target": "check_identity.py"
+      },
+      {
+        "bytes": 7096,
+        "line": 14,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_macho_image.py",
+        "requester": "check_native_alarm_control.py",
+        "role": "external-trusted-test-peer",
+        "selected_31": false,
+        "sha256": "5f0a348b9c845c8909684685dfef2d4edcfdef89767d1b89266a55b99adc6036",
+        "target": "check_macho_image.py"
+      },
+      {
+        "bytes": 31632,
+        "line": 14,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_watched_pump.py",
+        "requester": "check_native_alarm_control.py",
+        "role": "external-trusted-test-peer",
+        "selected_31": false,
+        "sha256": "b1ce43a664133281d66a55b10aed4feddb8282dc1be057cc24c490122c7cd97c",
+        "target": "check_watched_pump.py"
+      },
+      {
+        "bytes": 117740,
+        "line": 14,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/native_controller.py",
+        "requester": "check_native_alarm_control.py",
+        "role": "selected-code",
+        "selected_31": true,
+        "sha256": "2cba1326d1e0b02d22ccb1be45c441c3fbe67f311c6f01cd22d13b9dfcc8b7c6",
+        "target": "native_controller.py"
+      },
+      {
+        "bytes": 13837,
+        "line": 14,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_identity.py",
+        "requester": "check_native_identity_controls.py",
+        "role": "external-trusted-test-peer",
+        "selected_31": false,
+        "sha256": "108719a83e3ae69b873d66b497dc2e70da0e670dd45a1558562e5aed31ede610",
+        "target": "check_identity.py"
+      },
+      {
+        "bytes": 7096,
+        "line": 14,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_macho_image.py",
+        "requester": "check_native_identity_controls.py",
+        "role": "external-trusted-test-peer",
+        "selected_31": false,
+        "sha256": "5f0a348b9c845c8909684685dfef2d4edcfdef89767d1b89266a55b99adc6036",
+        "target": "check_macho_image.py"
+      },
+      {
+        "bytes": 11551,
+        "line": 14,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_owner_fixture_integration.py",
+        "requester": "check_native_identity_controls.py",
+        "role": "external-trusted-test-peer",
+        "selected_31": false,
+        "sha256": "c94c591954991fa33b3927c28be800ac0667adb87445e919094ee340ff1047fa",
+        "target": "check_owner_fixture_integration.py"
+      },
+      {
+        "bytes": 31632,
+        "line": 14,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_watched_pump.py",
+        "requester": "check_native_identity_controls.py",
+        "role": "external-trusted-test-peer",
+        "selected_31": false,
+        "sha256": "b1ce43a664133281d66a55b10aed4feddb8282dc1be057cc24c490122c7cd97c",
+        "target": "check_watched_pump.py"
+      },
+      {
+        "bytes": 117740,
+        "line": 14,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/native_controller.py",
+        "requester": "check_native_identity_controls.py",
+        "role": "selected-code",
+        "selected_31": true,
+        "sha256": "2cba1326d1e0b02d22ccb1be45c441c3fbe67f311c6f01cd22d13b9dfcc8b7c6",
+        "target": "native_controller.py"
+      },
+      {
+        "bytes": 13837,
+        "line": 14,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_identity.py",
+        "requester": "check_native_live_control.py",
+        "role": "external-trusted-test-peer",
+        "selected_31": false,
+        "sha256": "108719a83e3ae69b873d66b497dc2e70da0e670dd45a1558562e5aed31ede610",
+        "target": "check_identity.py"
+      },
+      {
+        "bytes": 11551,
+        "line": 14,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_owner_fixture_integration.py",
+        "requester": "check_native_live_control.py",
+        "role": "external-trusted-test-peer",
+        "selected_31": false,
+        "sha256": "c94c591954991fa33b3927c28be800ac0667adb87445e919094ee340ff1047fa",
+        "target": "check_owner_fixture_integration.py"
+      },
+      {
+        "bytes": 20355,
+        "line": 14,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_sample_report.py",
+        "requester": "check_native_live_control.py",
+        "role": "external-trusted-test-peer",
+        "selected_31": false,
+        "sha256": "d75c127b33a899a6fde1af03ba94ff8f169b240fe4a0450e5905a87d41fdde8e",
+        "target": "check_sample_report.py"
+      },
+      {
+        "bytes": 31632,
+        "line": 14,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_watched_pump.py",
+        "requester": "check_native_live_control.py",
+        "role": "external-trusted-test-peer",
+        "selected_31": false,
+        "sha256": "b1ce43a664133281d66a55b10aed4feddb8282dc1be057cc24c490122c7cd97c",
+        "target": "check_watched_pump.py"
+      },
+      {
+        "bytes": 117740,
+        "line": 14,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/native_controller.py",
+        "requester": "check_native_live_control.py",
+        "role": "selected-code",
+        "selected_31": true,
+        "sha256": "2cba1326d1e0b02d22ccb1be45c441c3fbe67f311c6f01cd22d13b9dfcc8b7c6",
+        "target": "native_controller.py"
+      },
+      {
+        "bytes": 20122,
+        "line": 14,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_process_pump.py",
+        "requester": "check_owner_fixture_integration.py",
+        "role": "external-trusted-test-peer",
+        "selected_31": false,
+        "sha256": "1830afb29c58a054e143b5016d7cc90da86df855995bbaaf1de983da666b00a6",
+        "target": "check_process_pump.py"
+      },
+      {
+        "bytes": 24947,
+        "line": 14,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/controller_owner.py",
+        "requester": "check_owner_fixture_integration.py",
+        "role": "selected-code",
+        "selected_31": true,
+        "sha256": "19f196ff1e2db5d8399a72b4fe2494ef02e707e64a01178faf2c2429ecb04f88",
+        "target": "controller_owner.py"
+      },
+      {
+        "bytes": 15568,
+        "line": 9,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/phase_window.py",
+        "requester": "check_phase_window.py",
+        "role": "selected-code",
+        "selected_31": true,
+        "sha256": "b6f05f895c6699608533fdd1f1c570fb371100268415ce06f77dd18af31a5f9f",
+        "target": "phase_window.py"
+      },
+      {
+        "bytes": 33006,
+        "line": 12,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/process_pump.py",
+        "requester": "check_process_pump.py",
+        "role": "selected-code",
+        "selected_31": true,
+        "sha256": "0816e3f60fefbcef4785a9457912f0fd38f91f74d40fbe636077bd73e0316752",
+        "target": "process_pump.py"
+      },
+      {
+        "bytes": 13837,
+        "line": 17,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_identity.py",
+        "requester": "check_sample_report.py",
+        "role": "external-trusted-test-peer",
+        "selected_31": false,
+        "sha256": "108719a83e3ae69b873d66b497dc2e70da0e670dd45a1558562e5aed31ede610",
+        "target": "check_identity.py"
+      },
+      {
+        "bytes": 7096,
+        "line": 17,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_macho_image.py",
+        "requester": "check_sample_report.py",
+        "role": "external-trusted-test-peer",
+        "selected_31": false,
+        "sha256": "5f0a348b9c845c8909684685dfef2d4edcfdef89767d1b89266a55b99adc6036",
+        "target": "check_macho_image.py"
+      },
+      {
+        "bytes": 17193,
+        "line": 17,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/sample_report.py",
+        "requester": "check_sample_report.py",
+        "role": "selected-code",
+        "selected_31": true,
+        "sha256": "d60b1107ea522f7b2c9d24bd2dc3312d7be86c360022017a5289087dd526f069",
+        "target": "sample_report.py"
+      },
+      {
+        "bytes": 22034,
+        "line": 15,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_phase_window.py",
+        "requester": "check_watched_pump.py",
+        "role": "external-trusted-test-peer",
+        "selected_31": false,
+        "sha256": "65ef0fa995f39a700d6a380ab14f30f859cb46c3d9ebdd7452c443d698c3b041",
+        "target": "check_phase_window.py"
+      },
+      {
+        "bytes": 20122,
+        "line": 15,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_process_pump.py",
+        "requester": "check_watched_pump.py",
+        "role": "external-trusted-test-peer",
+        "selected_31": false,
+        "sha256": "1830afb29c58a054e143b5016d7cc90da86df855995bbaaf1de983da666b00a6",
+        "target": "check_process_pump.py"
+      },
+      {
+        "bytes": 24947,
+        "line": 15,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/controller_owner.py",
+        "requester": "check_watched_pump.py",
+        "role": "selected-code",
+        "selected_31": true,
+        "sha256": "19f196ff1e2db5d8399a72b4fe2494ef02e707e64a01178faf2c2429ecb04f88",
+        "target": "controller_owner.py"
+      },
+      {
+        "bytes": 33006,
+        "line": 15,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/process_pump.py",
+        "requester": "check_watched_pump.py",
+        "role": "selected-code",
+        "selected_31": true,
+        "sha256": "0816e3f60fefbcef4785a9457912f0fd38f91f74d40fbe636077bd73e0316752",
+        "target": "process_pump.py"
+      },
+      {
+        "bytes": 14818,
+        "line": 19,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/fixture_protocol.py",
+        "requester": "controller_io.py",
+        "role": "selected-code",
+        "selected_31": true,
+        "sha256": "7f40699eea091c6a5c56aa07523e073248e92ea16df4872803b96680177a8e72",
+        "target": "fixture_protocol.py"
+      },
+      {
+        "bytes": 33006,
+        "line": 19,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/process_pump.py",
+        "requester": "controller_io.py",
+        "role": "selected-code",
+        "selected_31": true,
+        "sha256": "0816e3f60fefbcef4785a9457912f0fd38f91f74d40fbe636077bd73e0316752",
+        "target": "process_pump.py"
+      },
+      {
+        "bytes": 11146,
+        "line": 19,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/publication.py",
+        "requester": "controller_io.py",
+        "role": "selected-code",
+        "selected_31": true,
+        "sha256": "fb3927ed90f398ed53febdd57f7bfe9c9b7bcb945863155b4c41278a2c3c2eb4",
+        "target": "publication.py"
+      },
+      {
+        "bytes": 17088,
+        "line": 21,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/controller_io.py",
+        "requester": "controller_owner.py",
+        "role": "selected-code",
+        "selected_31": true,
+        "sha256": "54d9602bba1a8a78db1bb46c5023fbef9abdf5569688261a975da8c2f365deed",
+        "target": "controller_io.py"
+      },
+      {
+        "bytes": 10068,
+        "line": 10,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/sample_status.py",
+        "requester": "death_sampler.py",
+        "role": "selected-code",
+        "selected_31": true,
+        "sha256": "d77384c50f079941374127289e695bbfbd02edbfc8cc0d68715c0e9012022ec8",
+        "target": "sample_status.py"
+      },
+      {
+        "bytes": 1809,
+        "line": 13,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/sampler_custody.py",
+        "requester": "death_sampler.py",
+        "role": "selected-code",
+        "selected_31": true,
+        "sha256": "d3e0ae63f30881dfa0658001eb0d167c3bb5fc13f66bb45c1d14aa5e85969bf4",
+        "target": "sampler_custody.py"
+      },
+      {
+        "bytes": 16970,
+        "line": 7,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/identity.py",
+        "requester": "detached_identity.py",
+        "role": "selected-code",
+        "selected_31": true,
+        "sha256": "a139d02c420256991abf439288e49e409fd065e04ffe186cae1a9f2ab361ab00",
+        "target": "identity.py"
+      },
+      {
+        "bytes": 15568,
+        "line": 9,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/phase_window.py",
+        "requester": "exit_window.py",
+        "role": "selected-code",
+        "selected_31": true,
+        "sha256": "b6f05f895c6699608533fdd1f1c570fb371100268415ce06f77dd18af31a5f9f",
+        "target": "phase_window.py"
+      },
+      {
+        "bytes": 7687,
+        "line": 9,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/verify-exit-origin-binding.py",
+        "requester": "exit_window.py",
+        "role": "selected-code",
+        "selected_31": true,
+        "sha256": "ee1f112dd39fe97b0f7abb07f6c0628527b3fb71a91091be949c4d0838a80113",
+        "target": "verify-exit-origin-binding.py"
+      },
+      {
+        "bytes": 16970,
+        "line": 5,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/identity.py",
+        "requester": "fixture_checks.py",
+        "role": "selected-code",
+        "selected_31": true,
+        "sha256": "a139d02c420256991abf439288e49e409fd065e04ffe186cae1a9f2ab361ab00",
+        "target": "identity.py"
+      },
+      {
+        "bytes": 12980,
+        "line": 17,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/fixture_checks.py",
+        "requester": "fixture_protocol.py",
+        "role": "selected-code",
+        "selected_31": true,
+        "sha256": "3edaef38212906a7e793d943c8efccd9ba3691bf06c4ecb616a227b49729f2e8",
+        "target": "fixture_checks.py"
+      },
+      {
+        "bytes": 12980,
+        "line": 17,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/fixture_checks.py",
+        "requester": "forced_sampler.py",
+        "role": "selected-code",
+        "selected_31": true,
+        "sha256": "3edaef38212906a7e793d943c8efccd9ba3691bf06c4ecb616a227b49729f2e8",
+        "target": "fixture_checks.py"
+      },
+      {
+        "bytes": 10068,
+        "line": 17,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/sample_status.py",
+        "requester": "forced_sampler.py",
+        "role": "selected-code",
+        "selected_31": true,
+        "sha256": "d77384c50f079941374127289e695bbfbd02edbfc8cc0d68715c0e9012022ec8",
+        "target": "sample_status.py"
+      },
+      {
+        "bytes": 1809,
+        "line": 17,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/sampler_custody.py",
+        "requester": "forced_sampler.py",
+        "role": "selected-code",
+        "selected_31": true,
+        "sha256": "d3e0ae63f30881dfa0658001eb0d167c3bb5fc13f66bb45c1d14aa5e85969bf4",
+        "target": "sampler_custody.py"
+      },
+      {
+        "bytes": 5710,
+        "line": 24,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/detached_identity.py",
+        "requester": "held_writer.py",
+        "role": "selected-code",
+        "selected_31": true,
+        "sha256": "099eb37c40bdbb0e7e7ad9394ffc7c331627497db342774b52e3873d6db43692",
+        "target": "detached_identity.py"
+      },
+      {
+        "bytes": 10068,
+        "line": 24,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/sample_status.py",
+        "requester": "held_writer.py",
+        "role": "selected-code",
+        "selected_31": true,
+        "sha256": "d77384c50f079941374127289e695bbfbd02edbfc8cc0d68715c0e9012022ec8",
+        "target": "sample_status.py"
+      },
+      {
+        "bytes": 15568,
+        "line": 8,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/phase_window.py",
+        "requester": "identity.py",
+        "role": "selected-code",
+        "selected_31": true,
+        "sha256": "b6f05f895c6699608533fdd1f1c570fb371100268415ce06f77dd18af31a5f9f",
+        "target": "phase_window.py"
+      },
+      {
+        "bytes": 16970,
+        "line": 14,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/identity.py",
+        "requester": "macho_image.py",
+        "role": "selected-code",
+        "selected_31": true,
+        "sha256": "a139d02c420256991abf439288e49e409fd065e04ffe186cae1a9f2ab361ab00",
+        "target": "identity.py"
+      },
+      {
+        "bytes": 7532,
+        "line": 17,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/provider_binding.py",
+        "requester": "native_admission.py",
+        "role": "selected-code",
+        "selected_31": true,
+        "sha256": "313b2458c726c33d3211953f90dc53f8007c60bb07ed7664ebe39642944b13b3",
+        "target": "provider_binding.py"
+      },
+      {
+        "bytes": 961,
+        "line": 19,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/guard_commands.py",
+        "requester": "native_admission.py",
+        "role": "selected-code",
+        "selected_31": true,
+        "sha256": "6294953aee322351df65f599f8291dcb8b46f9eefd6e420ed790c3ae9dcffa98",
+        "target": "guard_commands.py"
+      },
+      {
+        "bytes": 7940,
+        "line": 25,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/death_sampler.py",
+        "requester": "native_controller.py",
+        "role": "selected-code",
+        "selected_31": true,
+        "sha256": "462e3782421a380f7f4ab4ec0b06e6f938d84e0c69c2c43ba1b111a71a31dba3",
+        "target": "death_sampler.py"
+      },
+      {
+        "bytes": 15800,
+        "line": 25,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/forced_sampler.py",
+        "requester": "native_controller.py",
+        "role": "selected-code",
+        "selected_31": true,
+        "sha256": "55a809efc0919a96dffe911264534ed4e4118357d435ec0c210f2adb7d229200",
+        "target": "forced_sampler.py"
+      },
+      {
+        "bytes": 24094,
+        "line": 25,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/held_writer.py",
+        "requester": "native_controller.py",
+        "role": "selected-code",
+        "selected_31": true,
+        "sha256": "388c6bcefc24b7527099da17f2fc7538be90a68a8dc0d6edb36ab300d22d7e3b",
+        "target": "held_writer.py"
+      },
+      {
+        "bytes": 1847,
+        "line": 25,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/helper_build_argv.py",
+        "requester": "native_controller.py",
+        "role": "selected-code",
+        "selected_31": true,
+        "sha256": "b5021fa7bbb9de8b11b9f0e1cc3431a28eb1ddc03b011e1502d017650e57cdf3",
+        "target": "helper_build_argv.py"
+      },
+      {
+        "bytes": 526,
+        "line": 25,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/helper_capture_policy.py",
+        "requester": "native_controller.py",
+        "role": "selected-code",
+        "selected_31": true,
+        "sha256": "b7d7f6094f8a56c00b61b2d772fe5e45c050a47ab1b70fdc99859bed3669a6a0",
+        "target": "helper_capture_policy.py"
+      },
+      {
+        "bytes": 1006,
+        "line": 25,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/helper_command_deadline.py",
+        "requester": "native_controller.py",
+        "role": "selected-code",
+        "selected_31": true,
+        "sha256": "64c547c88ac7141146ce76f44b098555a1145743ca5a6d6e0e022c7945bea54a",
+        "target": "helper_command_deadline.py"
+      },
+      {
+        "bytes": 2482,
+        "line": 25,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/helper_dependencies.py",
+        "requester": "native_controller.py",
+        "role": "selected-code",
+        "selected_31": true,
+        "sha256": "de9de8ba0e7741fd192879b3184db38c113d21f28d27ff253f09765b7a343cd9",
+        "target": "helper_dependencies.py"
+      },
+      {
+        "bytes": 6274,
+        "line": 25,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/native_admission.py",
+        "requester": "native_controller.py",
+        "role": "selected-code",
+        "selected_31": true,
+        "sha256": "41960459cc2ecee75a190983e57219197ca36d0bfedbe160db57196bb94e4327",
+        "target": "native_admission.py"
+      },
+      {
+        "bytes": 24866,
+        "line": 25,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/product_controller.py",
+        "requester": "native_controller.py",
+        "role": "selected-code",
+        "selected_31": true,
+        "sha256": "854d882e9908f4699e423070f373c10cefa88c87b50a5221598365bd43cb4375",
+        "target": "product_controller.py"
+      },
+      {
+        "bytes": 1488,
+        "line": 25,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/sampler_policy.py",
+        "requester": "native_controller.py",
+        "role": "selected-code",
+        "selected_31": true,
+        "sha256": "38cf8c646a203e7b3b16805702c4bb32d28a733b96b1e1cb53ad4c2169494fc4",
+        "target": "sampler_policy.py"
+      },
+      {
+        "bytes": 6994,
+        "line": 37,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/exit_notice.py",
+        "requester": "process_pump.py",
+        "role": "selected-code",
+        "selected_31": true,
+        "sha256": "09eaabd3e6dfa90e523eee6ceb7c4f276b21dbb9eac1803a1f3dafd5e48c42ef",
+        "target": "exit_notice.py"
+      },
+      {
+        "bytes": 10183,
+        "line": 37,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/exit_window.py",
+        "requester": "process_pump.py",
+        "role": "selected-code",
+        "selected_31": true,
+        "sha256": "2b311bb6ad6570fb73d55a565a5c9916b1c9b0bb4c3129d36c1966a99a50a653",
+        "target": "exit_window.py"
+      },
+      {
+        "bytes": 24947,
+        "line": 19,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/controller_owner.py",
+        "requester": "product_controller.py",
+        "role": "selected-code",
+        "selected_31": true,
+        "sha256": "19f196ff1e2db5d8399a72b4fe2494ef02e707e64a01178faf2c2429ecb04f88",
+        "target": "controller_owner.py"
+      },
+      {
+        "bytes": 6931,
+        "line": 19,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/observer_file.py",
+        "requester": "product_controller.py",
+        "role": "selected-code",
+        "selected_31": true,
+        "sha256": "9052688264ab1c52d4a2d73d52cbde0f38e8d3ecbf74ede257037aa3aa4ea00e",
+        "target": "observer_file.py"
+      },
+      {
+        "bytes": 17193,
+        "line": 19,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/sample_report.py",
+        "requester": "product_controller.py",
+        "role": "selected-code",
+        "selected_31": true,
+        "sha256": "d60b1107ea522f7b2c9d24bd2dc3312d7be86c360022017a5289087dd526f069",
+        "target": "sample_report.py"
+      },
+      {
+        "bytes": 10068,
+        "line": 19,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/sample_status.py",
+        "requester": "product_controller.py",
+        "role": "selected-code",
+        "selected_31": true,
+        "sha256": "d77384c50f079941374127289e695bbfbd02edbfc8cc0d68715c0e9012022ec8",
+        "target": "sample_status.py"
+      },
+      {
+        "bytes": 7687,
+        "line": 19,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/verify-exit-origin-binding.py",
+        "requester": "product_controller.py",
+        "role": "selected-code",
+        "selected_31": true,
+        "sha256": "ee1f112dd39fe97b0f7abb07f6c0628527b3fb71a91091be949c4d0838a80113",
+        "target": "verify-exit-origin-binding.py"
+      },
+      {
+        "bytes": 16970,
+        "line": 13,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/identity.py",
+        "requester": "sample_report.py",
+        "role": "selected-code",
+        "selected_31": true,
+        "sha256": "a139d02c420256991abf439288e49e409fd065e04ffe186cae1a9f2ab361ab00",
+        "target": "identity.py"
+      },
+      {
+        "bytes": 5087,
+        "line": 13,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/macho_image.py",
+        "requester": "sample_report.py",
+        "role": "selected-code",
+        "selected_31": true,
+        "sha256": "418d12b839289efe9a23250a13322ccd006d5c493527df00b196ef77732b8e5f",
+        "target": "macho_image.py"
+      },
+      {
+        "bytes": 32494,
+        "line": 0,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/check_native_forced_control.py",
+        "requester": "<trusted-source-worker>",
+        "role": "selected-data-explicit-trusted-test",
+        "selected_31": false,
+        "sha256": "218bc3abf590c43bfa921726e6882e7cf723298dd9f7eb5770139a6bda136f54",
+        "target": "check_native_forced_control.py"
+      },
+      {
+        "bytes": 117740,
+        "line": 15,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/native_controller.py",
+        "requester": "check_native_forced_control.py",
+        "role": "selected-code",
+        "selected_31": true,
+        "sha256": "2cba1326d1e0b02d22ccb1be45c441c3fbe67f311c6f01cd22d13b9dfcc8b7c6",
+        "target": "native_controller.py"
+      },
+      {
+        "bytes": 31632,
+        "line": 15,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_watched_pump.py",
+        "requester": "check_native_forced_control.py",
+        "role": "external-trusted-test-peer",
+        "selected_31": false,
+        "sha256": "b1ce43a664133281d66a55b10aed4feddb8282dc1be057cc24c490122c7cd97c",
+        "target": "check_watched_pump.py"
+      },
+      {
+        "bytes": 13837,
+        "line": 15,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_identity.py",
+        "requester": "check_native_forced_control.py",
+        "role": "external-trusted-test-peer",
+        "selected_31": false,
+        "sha256": "108719a83e3ae69b873d66b497dc2e70da0e670dd45a1558562e5aed31ede610",
+        "target": "check_identity.py"
+      },
+      {
+        "bytes": 7096,
+        "line": 15,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_macho_image.py",
+        "requester": "check_native_forced_control.py",
+        "role": "external-trusted-test-peer",
+        "selected_31": false,
+        "sha256": "5f0a348b9c845c8909684685dfef2d4edcfdef89767d1b89266a55b99adc6036",
+        "target": "check_macho_image.py"
+      },
+      {
+        "bytes": 11551,
+        "line": 15,
+        "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_owner_fixture_integration.py",
+        "requester": "check_native_forced_control.py",
+        "role": "external-trusted-test-peer",
+        "selected_31": false,
+        "sha256": "c94c591954991fa33b3927c28be800ac0667adb87445e919094ee340ff1047fa",
+        "target": "check_owner_fixture_integration.py"
+      }
+    ],
+    "unknown_request": "I refuse before code execution; there is no root-copy fallback."
+  },
+  "cleanup_seconds": 2,
+  "cpu_seconds": [
+    75,
+    77
+  ],
+  "current_external_selection_changed": false,
+  "file_cap": 262144,
+  "frozen_input_aliases": {
+    "docs/ROADMAP.md": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/focused-acceptance/frozen-roadmap.txt"
+  },
+  "inputs": {
+    "adoption": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/adoption.json",
+    "api_controls": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/focused-acceptance/api_controls.py",
+    "api_fixtures": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/api_fixtures.py",
+    "api_models": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/api_models.py",
+    "api_monitor": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-adoption-1346/check.py",
+    "caller_controls": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/focused-corrected/caller_controls.py",
+    "clock_models": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-retention-1349/models.py.txt",
+    "death_sampler": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/death_sampler.py",
+    "frozen_roadmap": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/focused-acceptance/frozen-roadmap.txt",
+    "loader_plan": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/loader-plan.json",
+    "manifest": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/candidate-manifest.json",
+    "old_collection": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/sampler1358a20261207/collection.json",
+    "old_execution": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/execution-results.json",
+    "old_review": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler1358-integration-complete-invocation.json",
+    "owner_models": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/owner-byte-models.py.txt",
+    "policy": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/policy.json",
+    "policy_controls": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/policy_document_controls.py",
+    "raw_models": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/raw-lifecycle-1298-v2/model_cases.py.txt",
+    "reader_document": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/readers/reader_control_document.py",
+    "reader_loader": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/reader-loader.py.txt",
+    "reader_policy": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/readers/reader_sampler_policy.py",
+    "route_plan": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/route-schema-plan.json",
+    "seed_digests": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/original-execution-digests.json",
+    "seed_manifest": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-retention-1349/candidate-manifest.json",
+    "seed_models": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/document_models.py.txt",
+    "seed_observer": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/successor/observer_run.py",
+    "seed_policy": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/clock-retention-1349/policy.json",
+    "seed_root_index": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/root-fixture/source-index.json",
+    "seed_root_inventory": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/root-fixture/verified-bundle/inventory.json",
+    "seed_root_manifest": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/root-fixture/verified-bundle/manifest.json",
+    "seed_root_ready": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/root-fixture/entry-ready.json",
+    "seed_root_run": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/root-fixture/run-envelope.json",
+    "seed_schema": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-control-1346-v4/control-field-schema.json",
+    "selected_epoch": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/selected_epoch.py",
+    "source_model": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/source_model.py"
+  },
+  "interpreters": {
+    "3.12.3": {
+      "executable": "/usr/bin/python3.12",
+      "executable_sha256": "c86f21d0da9290ece2d7d49a3f7ed52aed59cb029abdf0ea25c79634f6cbe960",
+      "sys_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]"
+    },
+    "3.15.2": {
+      "executable": "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2/bin/python3.15",
+      "executable_sha256": "c3c275111ff82b7513b8cd7fc113516ed60995a5d5dd85d8efef3eab86e31045",
+      "sys_version": "3.15.2 (main, Oct 25 2026, 16:57:51) [GCC 13.3.0]"
+    }
+  },
+  "kind": "sampler1358_corrected_focused_controls",
+  "modes": [
+    {
+      "executable": "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2/bin/python3.15",
+      "name": "py315-normal",
+      "optimized": false,
+      "version": "3.15.2"
+    },
+    {
+      "executable": "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2/bin/python3.15",
+      "name": "py315-optimized",
+      "optimized": true,
+      "version": "3.15.2"
+    },
+    {
+      "executable": "/usr/bin/python3.12",
+      "name": "py312-normal",
+      "optimized": false,
+      "version": "3.12.3"
+    },
+    {
+      "executable": "/usr/bin/python3.12",
+      "name": "py312-optimized",
+      "optimized": true,
+      "version": "3.12.3"
+    }
+  ],
+  "report_cap": 49152,
+  "retries": 0,
+  "seed_sources": {
+    "candidate-manifest.json": "seed_manifest",
+    "original-execution-digests.json": "seed_digests",
+    "policy.json": "seed_policy",
+    "root-fixture/entry-ready.json": "seed_root_ready",
+    "root-fixture/run-envelope.json": "seed_root_run",
+    "root-fixture/source-index.json": "seed_root_index",
+    "root-fixture/verified-bundle/inventory.json": "seed_root_inventory",
+    "root-fixture/verified-bundle/manifest.json": "seed_root_manifest",
+    "successor/observer_run.py": "seed_observer"
+  },
+  "stdlib_preload": [
+    "_thread",
+    "argparse",
+    "ast",
+    "asyncio",
+    "bisect",
+    "builtins",
+    "collections",
+    "contextlib",
+    "copy",
+    "copyreg",
+    "dataclasses",
+    "dis",
+    "errno",
+    "functools",
+    "hashlib",
+    "importlib",
+    "inspect",
+    "io",
+    "json",
+    "logging",
+    "math",
+    "os",
+    "pathlib",
+    "platform",
+    "re",
+    "resource",
+    "select",
+    "selectors",
+    "shlex",
+    "shutil",
+    "signal",
+    "socket",
+    "ssl",
+    "stat",
+    "struct",
+    "subprocess",
+    "sys",
+    "tempfile",
+    "threading",
+    "time",
+    "traceback",
+    "types",
+    "typing",
+    "unittest",
+    "uuid",
+    "weakref",
+    "zipfile"
+  ],
+  "wall_seconds": 90,
+  "worker_count": 4,
+  "workspace_volume": "/home/jkh/.local/share/fleet-migration/puck-volume",
+  "fixture_file_cap": 8388608
+}

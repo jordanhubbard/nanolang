@@ -1,0 +1,16 @@
+{
+  "original_failure_preserved": true,
+  "diagnostic_runs": 2,
+  "case": "live-success-none",
+  "captures": 1,
+  "final_checks": 0,
+  "actual_cleanup_errors": [
+    "finalization: OSError(27, File too large)",
+    "forensic publication: OSError(27, File too large)"
+  ],
+  "retained_manifest_compact_bytes": 285278,
+  "retained_manifest_indent2_bytes": 512065,
+  "cause": "I applied a 262144-byte validation artifact ceiling as RLIMIT_FSIZE to unchanged source fixture publication.",
+  "correction": "I keep validation artifacts <=262144 bytes through bounded chunks and give original source fixture files a separate 8 MiB process ceiling. I change no source implementation or assertions.",
+  "original_product_source_caps_changed": false
+}

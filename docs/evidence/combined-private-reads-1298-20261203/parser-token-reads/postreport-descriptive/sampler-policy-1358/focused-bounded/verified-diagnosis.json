@@ -1,0 +1,149 @@
+{
+  "artifact_root": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-sidecars/sampler1358cleanupdiagnostic-1796622280590010138/py315-normal",
+  "stdout_sha256": "74596768a68d1c98ab91bcf4bb3ab8df54c614a63434243e905a0ea791aca75c",
+  "stderr_sha256": "3369d3f0892a0e2fba98983d97c5cc7da03d62b9cba2b15be8a51a22b139a32b",
+  "context_bytes": 1144698,
+  "context_sha256": "3ed79ae42b47afafd903c4386c1b1980f5eafc9aa3fb556c7358f62d7af3f5d9",
+  "manifest_compact_bytes": 285278,
+  "manifest_indent2_bytes": 512065,
+  "arithmetic_check": true,
+  "observations": {
+    "body_cleanup": {
+      "cleanup_deadlines_ns": {},
+      "finalization_error_count": 1,
+      "finalization_errors": [
+        {
+          "error": "OSError(27, 'File too large')",
+          "label": null
+        }
+      ],
+      "forensic_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-sidecars/sampler1358cleanupdiagnostic-1796622280590010138/py315-normal/private/watched-pump-data-vllwvy2z/live-control/forensic.json",
+      "forensic_publication_failed": true,
+      "manifest_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-sidecars/sampler1358cleanupdiagnostic-1796622280590010138/py315-normal/private/watched-pump-data-vllwvy2z/live-control/manifest.json",
+      "owner_remains_unclosed": false,
+      "publication_error_count": 1,
+      "publication_errors": [
+        {
+          "error": "OSError(27, 'File too large')",
+          "label": null
+        }
+      ]
+    },
+    "body_error": {
+      "frames": [
+        "Traceback (most recent call last):\n",
+        "  File \"/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/focused-diagnostic-cleanup/caller_controls.py\", line 309, in invoke\n    result = body(*args, **kw)\n",
+        "  File \"/__nanolang_clock_source_models_1349__/native_controller.py\", line 972, in live_fixture_control\n",
+        "  File \"/__nanolang_clock_source_models_1349__/native_controller.py\", line 1049, in _raise_control_error\n",
+        "  File \"/__nanolang_clock_source_models_1349__/native_controller.py\", line 939, in live_fixture_control\n",
+        "  File \"/__nanolang_clock_source_models_1349__/native_admission.py\", line 29, in require\n",
+        "native_preparation_admission.AdmissionRefusal: I refuse native fixture finalization errors.\n"
+      ],
+      "message": "I refuse native fixture finalization errors.",
+      "type": "AdmissionRefusal"
+    },
+    "body_error_is_injected": false,
+    "body_error_type": "AdmissionRefusal",
+    "direct_captures": 1,
+    "final_checks": 0,
+    "outer_error": {
+      "frames": [
+        "Traceback (most recent call last):\n",
+        "  File \"/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/focused-diagnostic-cleanup/caller_controls.py\", line 331, in run\n    root.run_case()\n    ~~~~~~~~~~~~~^^\n",
+        "  File \"/__nanolang_clock_source_models_1349__/check_native_live_control.py\", line 113, in run_case\n",
+        "  File \"/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/focused-diagnostic-cleanup/caller_controls.py\", line 309, in invoke\n    result = body(*args, **kw)\n",
+        "  File \"/__nanolang_clock_source_models_1349__/native_controller.py\", line 972, in live_fixture_control\n",
+        "  File \"/__nanolang_clock_source_models_1349__/native_controller.py\", line 1049, in _raise_control_error\n",
+        "  File \"/__nanolang_clock_source_models_1349__/native_controller.py\", line 939, in live_fixture_control\n",
+        "  File \"/__nanolang_clock_source_models_1349__/native_admission.py\", line 29, in require\n",
+        "native_preparation_admission.AdmissionRefusal: I refuse native fixture finalization errors.\n"
+      ],
+      "message": "I refuse native fixture finalization errors.",
+      "type": "AdmissionRefusal"
+    },
+    "pre_fixture_boundary_checked": true,
+    "returns": 0,
+    "snapshot": {
+      "cleanup_decided": false,
+      "label": "sample",
+      "owned_session": true,
+      "pid": 20013,
+      "reap_after_finalizers": true,
+      "schema": 1
+    }
+  },
+  "chunk_artifacts": [
+    {
+      "path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-sidecars/sampler1358cleanupdiagnostic-1796622280590010138/py315-normal/failure-chunk-0.json",
+      "sha256": "f280c2652fbb2be4e22b751c59f28d1a0105cc35fa5df0b66715ec1d014a0d84"
+    },
+    {
+      "path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-sidecars/sampler1358cleanupdiagnostic-1796622280590010138/py315-normal/failure-chunk-1.json",
+      "sha256": "fbeb7a4a4b30aa4216ac140113f9c5b535af8ea386b0872612eb5e88d622221c"
+    },
+    {
+      "path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-sidecars/sampler1358cleanupdiagnostic-1796622280590010138/py315-normal/failure-chunk-2.json",
+      "sha256": "80dc8915e3d8bf839da8aa137262dcdf697ad1d3a58a4de7b50991402ddb7d9e"
+    },
+    {
+      "path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-sidecars/sampler1358cleanupdiagnostic-1796622280590010138/py315-normal/failure-chunk-3.json",
+      "sha256": "d82e5b0c2704b5a1b39f73334936d8fb0d65ec7cc45c84827b8c1ad51b5611fe"
+    },
+    {
+      "path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-sidecars/sampler1358cleanupdiagnostic-1796622280590010138/py315-normal/failure-chunk-4.json",
+      "sha256": "6c92b42eb3d9e67ef8d1d64ff3e847c061f91f7dfad2a2e180da3650f561f815"
+    },
+    {
+      "path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-sidecars/sampler1358cleanupdiagnostic-1796622280590010138/py315-normal/failure-chunk-5.json",
+      "sha256": "9ada64f881192f33414e23e596da4be2295625b40cd28b9bd1680037e3fd52c3"
+    },
+    {
+      "path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-sidecars/sampler1358cleanupdiagnostic-1796622280590010138/py315-normal/failure-chunk-6.json",
+      "sha256": "84d50a5d3d235d62e0136db4074009ed15369b20fde743cb0496230dcea1fef1"
+    },
+    {
+      "path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-sidecars/sampler1358cleanupdiagnostic-1796622280590010138/py315-normal/failure-chunk-7.json",
+      "sha256": "759f1ffee4d7124b55eb2bef76f6997e821eda6ec295d5c77f582e81d95ed517"
+    },
+    {
+      "path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-sidecars/sampler1358cleanupdiagnostic-1796622280590010138/py315-normal/failure-chunk-8.json",
+      "sha256": "68dda290c6f9f6bf745d32616993a12e20b0348909858f4168fcd28833ab04f9"
+    },
+    {
+      "path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-sidecars/sampler1358cleanupdiagnostic-1796622280590010138/py315-normal/failure-chunk-9.json",
+      "sha256": "e0da4f789347f8d3594b6d071b5d5bfda12aed2f75fba3fc74fdc6b00c086039"
+    },
+    {
+      "path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-sidecars/sampler1358cleanupdiagnostic-1796622280590010138/py315-normal/failure-chunk-10.json",
+      "sha256": "cc8f4481b9f5b39542961c24cfd8075bf2c16924b02118b26fee7d191a177fc9"
+    },
+    {
+      "path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-sidecars/sampler1358cleanupdiagnostic-1796622280590010138/py315-normal/failure-chunk-11.json",
+      "sha256": "1c3d187fa47f9c455706747a5457a5243f8c7b5eca8a769eb37064e825ada34d"
+    },
+    {
+      "path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-sidecars/sampler1358cleanupdiagnostic-1796622280590010138/py315-normal/failure-chunk-12.json",
+      "sha256": "6a0cc4636a69e3f61a3fb8e2798c4ad7412233045621b5a59858a6fb14b0f24a"
+    },
+    {
+      "path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-sidecars/sampler1358cleanupdiagnostic-1796622280590010138/py315-normal/failure-chunk-13.json",
+      "sha256": "9a3b08bd88537f1ac1459577e93a4f5467e53376ccf8bd1e198570a005b41216"
+    },
+    {
+      "path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-sidecars/sampler1358cleanupdiagnostic-1796622280590010138/py315-normal/failure-chunk-14.json",
+      "sha256": "1469d835bf82c57a12dd7f3358655c03875111959c54f8b266b3a88080c82c29"
+    },
+    {
+      "path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-sidecars/sampler1358cleanupdiagnostic-1796622280590010138/py315-normal/failure-chunk-15.json",
+      "sha256": "5836c8ec11c6e8e13d98191131966051b8ec2f2f2d33f9f574e33b4936fbc3c8"
+    },
+    {
+      "path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-sidecars/sampler1358cleanupdiagnostic-1796622280590010138/py315-normal/failure-chunk-16.json",
+      "sha256": "916252a853f8f2950c43a665cb6d3e4843128a1080e6674b443f05d7f105b52c"
+    },
+    {
+      "path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-sidecars/sampler1358cleanupdiagnostic-1796622280590010138/py315-normal/failure-chunk-17.json",
+      "sha256": "0374e0806130b772469dd41786d24271df78f8d252069677ec56ab5f3c6768af"
+    }
+  ]
+}

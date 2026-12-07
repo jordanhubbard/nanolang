@@ -1,0 +1,8 @@
+{
+  "case": "live-success-none",
+  "observed_captures": 1,
+  "observed_final_checks": 0,
+  "refusal": "I refuse native fixture finalization errors.",
+  "retained_context_bytes": 1143204,
+  "implementation_changed": false
+}

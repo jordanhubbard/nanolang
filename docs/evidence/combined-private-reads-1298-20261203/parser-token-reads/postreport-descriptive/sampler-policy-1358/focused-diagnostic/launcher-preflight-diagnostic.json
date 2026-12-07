@@ -1,0 +1,6 @@
+{
+  "original_preflight_refused_before_allocation": true,
+  "project_execution": false,
+  "reservation_consumed": false,
+  "cause": "I compared absolute in-repository paths to relative review-map keys. All bytes matched; I normalize those keys before the unchanged exact-input subset check. A second preflight refused before reservation because I applied the output-volume device requirement to the repository metadata directory. I retain strict inode checks on both actual filesystems and same-device checks for all qualification output allocations."
+}

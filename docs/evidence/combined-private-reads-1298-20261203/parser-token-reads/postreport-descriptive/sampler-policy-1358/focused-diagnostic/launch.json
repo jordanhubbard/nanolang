@@ -1,0 +1,61 @@
+{
+  "review_invocation_sha256": "5855d75a7e100d82a66008723cc2e70d1811ca05a288fe40eeeb67d4bfae381a",
+  "artifact_root": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-sidecars/sampler1358diagnostic-1796622145785575415",
+  "all_pins_verified": 4524,
+  "required_subset_verified": 82,
+  "old_focused_inputs_verified": 4510,
+  "admissions": [
+    {
+      "kind": "exclusive reservation",
+      "volume_free_inodes": 1948,
+      "parent_free_inodes": 197115303,
+      "monotonic_ns": 153468580840690
+    },
+    {
+      "kind": "root",
+      "volume_free_inodes": 1948,
+      "parent_free_inodes": 1948,
+      "monotonic_ns": 153468580996244
+    },
+    {
+      "kind": "mode",
+      "volume_free_inodes": 1947,
+      "parent_free_inodes": 1947,
+      "monotonic_ns": 153468581132966
+    },
+    {
+      "kind": "stdout",
+      "volume_free_inodes": 1946,
+      "parent_free_inodes": 1946,
+      "monotonic_ns": 153468581180374
+    },
+    {
+      "kind": "stderr",
+      "volume_free_inodes": 1945,
+      "parent_free_inodes": 1945,
+      "monotonic_ns": 153468581202343
+    }
+  ],
+  "retries": 0,
+  "cwd": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204",
+  "argv": [
+    "/usr/bin/env",
+    "-i",
+    "PATH=/usr/bin:/bin",
+    "LANG=C.UTF-8",
+    "LC_ALL=C.UTF-8",
+    "TMPDIR=/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-sidecars/sampler1358diagnostic-1796622145785575415/py315-normal/private",
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "90s",
+    "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2/bin/python3.15",
+    "-I",
+    "-S",
+    "-B",
+    "-P",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/focused-diagnostic/check.py",
+    "py315-normal",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-sidecars/sampler1358diagnostic-1796622145785575415/py315-normal"
+  ]
+}

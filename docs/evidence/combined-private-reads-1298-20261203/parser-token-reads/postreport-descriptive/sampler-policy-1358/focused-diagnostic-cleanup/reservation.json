@@ -1,0 +1,16 @@
+{
+  "review_invocation_sha256": "22ddb4f32ef03074378b55087f0a9018e7ce3bec281957606a923bb7bbc12a50",
+  "artifact_root": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-sidecars/sampler1358cleanupdiagnostic-1796622280590010138",
+  "all_pins_verified": 4538,
+  "required_subset_verified": 82,
+  "old_focused_inputs_verified": 4510,
+  "admissions": [
+    {
+      "kind": "exclusive reservation",
+      "volume_free_inodes": 1676,
+      "parent_free_inodes": 197115284,
+      "monotonic_ns": 153603385243653
+    }
+  ],
+  "retries": 0
+}

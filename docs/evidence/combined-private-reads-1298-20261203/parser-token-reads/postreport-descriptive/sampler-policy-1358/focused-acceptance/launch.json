@@ -1,0 +1,52 @@
+{
+  "cwd": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204",
+  "artifact_root": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-sidecars/sampler1358focused-1796621354024705588",
+  "review_invocation_sha256": "a3ef501e9de53c4b8b8f09f5566bac5bd6dacccc918e18e2ff9c08b66c838cbb",
+  "required_inputs_verified": 157,
+  "all_pins_verified": 4510,
+  "frozen_qualified_input_bytes_verified": 4495,
+  "frozen_input_aliases": {
+    "docs/ROADMAP.md": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/focused-acceptance/frozen-roadmap.txt"
+  },
+  "admissions": [
+    {
+      "kind": "exclusive reservation",
+      "parent": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/focused-acceptance",
+      "volume_free_inodes": 2025,
+      "parent_free_inodes": 197115355,
+      "monotonic_ns": 152676819105845
+    },
+    {
+      "kind": "artifact root",
+      "parent": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-sidecars",
+      "volume_free_inodes": 2025,
+      "parent_free_inodes": 2025,
+      "monotonic_ns": 152676827339566
+    },
+    {
+      "kind": "mode directory",
+      "mode": "py315-normal",
+      "parent": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-sidecars/sampler1358focused-1796621354024705588",
+      "volume_free_inodes": 2024,
+      "parent_free_inodes": 2024,
+      "monotonic_ns": 152705115780887
+    },
+    {
+      "kind": "stdout file",
+      "mode": "py315-normal",
+      "parent": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-sidecars/sampler1358focused-1796621354024705588/py315-normal",
+      "volume_free_inodes": 2023,
+      "parent_free_inodes": 2023,
+      "monotonic_ns": 152705141208282
+    },
+    {
+      "kind": "stderr file",
+      "mode": "py315-normal",
+      "parent": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-sidecars/sampler1358focused-1796621354024705588/py315-normal",
+      "volume_free_inodes": 2022,
+      "parent_free_inodes": 2022,
+      "monotonic_ns": 152705166074261
+    }
+  ],
+  "worker_tools": []
+}

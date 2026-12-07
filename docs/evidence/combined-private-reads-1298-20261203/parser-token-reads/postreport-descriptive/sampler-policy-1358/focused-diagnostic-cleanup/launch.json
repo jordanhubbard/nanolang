@@ -1,0 +1,61 @@
+{
+  "review_invocation_sha256": "22ddb4f32ef03074378b55087f0a9018e7ce3bec281957606a923bb7bbc12a50",
+  "artifact_root": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-sidecars/sampler1358cleanupdiagnostic-1796622280590010138",
+  "all_pins_verified": 4538,
+  "required_subset_verified": 82,
+  "old_focused_inputs_verified": 4510,
+  "admissions": [
+    {
+      "kind": "exclusive reservation",
+      "volume_free_inodes": 1676,
+      "parent_free_inodes": 197115284,
+      "monotonic_ns": 153603385243653
+    },
+    {
+      "kind": "root",
+      "volume_free_inodes": 1676,
+      "parent_free_inodes": 1676,
+      "monotonic_ns": 153603385478392
+    },
+    {
+      "kind": "mode",
+      "volume_free_inodes": 1675,
+      "parent_free_inodes": 1675,
+      "monotonic_ns": 153603385619882
+    },
+    {
+      "kind": "stdout",
+      "volume_free_inodes": 1674,
+      "parent_free_inodes": 1674,
+      "monotonic_ns": 153603385664602
+    },
+    {
+      "kind": "stderr",
+      "volume_free_inodes": 1673,
+      "parent_free_inodes": 1673,
+      "monotonic_ns": 153603385685403
+    }
+  ],
+  "retries": 0,
+  "cwd": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204",
+  "argv": [
+    "/usr/bin/env",
+    "-i",
+    "PATH=/usr/bin:/bin",
+    "LANG=C.UTF-8",
+    "LC_ALL=C.UTF-8",
+    "TMPDIR=/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-sidecars/sampler1358cleanupdiagnostic-1796622280590010138/py315-normal/private",
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "90s",
+    "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2/bin/python3.15",
+    "-I",
+    "-S",
+    "-B",
+    "-P",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/focused-diagnostic-cleanup/check.py",
+    "py315-normal",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-sidecars/sampler1358cleanupdiagnostic-1796622280590010138/py315-normal"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "worker_count": 4,
+  "per_mode_inode_upper_bound": 8192,
+  "cohort_reserve_inodes": 32768,
+  "mandatory_free_inodes": 1000,
+  "minimum_admitted_free_inodes_exclusive": 33768,
+  "components": {
+    "logical_artifacts": 27,
+    "maximum_chunks_per_logical_artifact": 128,
+    "logical_artifacts_and_chunks": 3483,
+    "failure_context_and_chunks": 129,
+    "report_index_and_chunks": 129,
+    "fixture_peak_reserve": 4096,
+    "mode_private_and_capture_directories_reserve": 256
+  },
+  "source_fixture_process_limit": 64,
+  "files_per_process_reserve": 32,
+  "fixture_misc_reserve": 2048,
+  "artifact_count_cap": 4096,
+  "admission_count_cap": 8192,
+  "derivation": "I reserve4096 peak transient fixture inodes (64simulatedprocesses x32files +2048fixture/helper/query/publication entries). I reserve3483 logical artifact/chunk inodes,129failure context,129report index and256directories. Their sum8093 is below8192. Four modes reserve32768 without credit for transient cleanup. The launcher refuses before reservation/output allocation unless actual mountedvolume andoutputparent free_inodes-1000>32768. I keep every immediate >1000 worker admission unchanged."
+}

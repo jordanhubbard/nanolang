@@ -1,0 +1,23 @@
+{
+  "kind": "focused_resource_preflight_refusal",
+  "monotonic_ns": 153952106190653,
+  "volume": "/home/jkh/.local/share/fleet-migration/puck-volume",
+  "output_parent": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-sidecars",
+  "mounted": true,
+  "volume_free_inodes": 1481,
+  "output_parent_free_inodes": 1481,
+  "minimum_free_inodes_exclusive": 33768,
+  "projection_sha256": "b37521159c0178ccf637f4b79eff30c3dc48b084a8a16c145ff4ea19d4bbce13",
+  "review_invocation_sha256": "191399c4561638389d2ceb25b3c7ef5cf34f2c5a56c0cefa4f98e091f1786f9b",
+  "actual_approval": true,
+  "all_input_pins_verified": 4581,
+  "required_subset_verified": 84,
+  "manifest_arithmetic_verified": true,
+  "reservation_created": false,
+  "target_executed": false,
+  "cleanup_performed": false,
+  "product_failure": false,
+  "implementation_changed": false,
+  "issue_complete": false,
+  "retries": 0
+}
