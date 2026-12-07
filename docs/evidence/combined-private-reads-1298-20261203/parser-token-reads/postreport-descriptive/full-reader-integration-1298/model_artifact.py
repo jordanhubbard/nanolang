@@ -7,7 +7,11 @@ host, clock, main or release authority, even when every reported relation passes
 import copy
 import hashlib
 import json
+import os
 from pathlib import Path
+import sys
+import types
+from unittest.mock import patch
 
 LABELS = ('live', 'wrong-parent', 'nonfatal', 'alarm', 'forced', 'held-writer')
 
@@ -71,8 +75,94 @@ def execution_residual():
                          'stdlib and launcher trust'], git_configuration_execution=git)
 
 
+def current_preparation(core, runtime, install, inputs, base):
+    """I reuse the qualified 190-file Packet constructor, never its old suites.
+
+    Its trusted method serializer constructs DATA with modeled IO. I preserve
+    the three original image byte inputs so completed producer cases still match.
+    No simulated owner object is passed to the independent reader.
+    """
+    install = Path(install)
+    names = ('helper_caller_model.py', 'command-producer-capture-model.py.txt',
+             'process_pump.py', 'controller_owner.py')
+    spec = inputs['preparation_sources']['files']
+    need(set(spec) == set(names), 'I require my exact qualified preparation source set.')
+    source = {name: core._safe_file(str(install), 'preparation-model-sources/' + name,
+        spec[name]['bytes'], spec[name]['sha256'], 16 * 1024 ** 2) for name in names}
+    folder = install / 'preparation-model-sources'
+    reads = {str(Path(inputs['preparation']['root']) / name): raw for name, raw in base.items()}
+    reads.update({str(folder / name): raw for name, raw in source.items()})
+    reads[str(folder / 'reader-admission-restore-policy.json')] = runtime.data.verified_bytes('reader-admission-restore-policy.json')
+    original = Path.read_bytes
+    def sealed(path):
+        name = os.fspath(path)
+        need(type(name) is str and os.path.abspath(name) == name and name in reads,
+             'I refuse an undeclared preparation constructor read.')
+        return reads[name]
+    model = types.ModuleType('_qualified_preparation_packet')
+    model.__file__ = str(folder / names[0])
+    sys.modules[model.__name__] = model
+    serializer = dict(__file__=str(folder / names[1]), __name__='_qualified_preparation_serializer')
+    inputs_module = runtime.prep._load('reader_inputs')
+    images = {name: base['fixed-preparation/' +
+        ('held-helper/' if name == 'owned_held_writer' else 'helpers/') + name]
+        for name in inputs_module.HELPERS}
+    def image(number=1):
+        need(type(number) is int and 1 <= number <= len(inputs_module.HELPERS),
+             'I require a declared helper image role.')
+        return images[inputs_module.HELPERS[number - 1]]
+    def check(name, condition):
+        need(type(condition) is bool and condition, 'I refuse my preparation data input: ' + name)
+    with patch.object(Path, 'read_bytes', sealed):
+        exec(compile(source[names[0]], model.__file__, 'exec', dont_inherit=True), model.__dict__)
+        exec(compile(source[names[1]], serializer['__file__'], 'exec', dont_inherit=True), serializer)
+        with patch.object(model, 'image', image):
+            packet = model.Packet(inputs['preparation'], runtime.prep._load('reader_helper_commands'),
+                                  serializer['model'], check)
+            packet.arguments()
+    need(Path.read_bytes is original and len(packet.data) == 190,
+         'I require restored read adapters and the complete current preparation data.')
+    need(all(packet.data['fixed-preparation/' +
+         ('held-helper/' if name == 'owned_held_writer' else 'helpers/') + name] == raw
+         for name, raw in images.items()), 'I preserve exact producer image inputs.')
+    return packet.data
+
+
+def normalize_preparation(files, projection_module):
+    projection = projection_module.Projection('product', dict(
+        source_root='/__unused_source__', output_root='/__unused_output__',
+        physical_root='/__unused_root__', query_path='/__unused_query__',
+        sample_tool='/__unused_tool__'))
+    projection.mapping = ((projection_module.SOURCE + '/sample', '/usr/bin/sample'),)
+    opaque = tuple(name for name in files if not name.endswith('.json'))
+    return projection.files(files, opaque=opaque), projection
+
+
+def project_publication(route, value):
+    """I name distinct synthetic owners; I never authenticate source filesystem IDs."""
+    routes = (*LABELS, 'product')
+    need(route in routes, 'I require one fixed model owner route.')
+    result = copy.deepcopy(value)
+    data = result['finalized_window'] if route == 'product' else result['data']
+    storage = data['owner_manifest_storage']
+    before = (storage['device'], storage['inode'])
+    need(all(type(item) is int for item in before) and before[0] >= 0 and before[1] > 0,
+         'I require a valid original reported source identity.')
+    after = (0, routes.index(route) + 1)
+    storage['device'], storage['inode'] = after
+    if route != 'product':
+        readback = data['owner_manifest_readback']
+        need((readback['device'], readback['inode']) == before,
+             'I preserve original storage/readback identity agreement before projection.')
+        readback['device'], readback['inode'] = after
+    receipt = dict(kind='synthetic_model_publication_identity_v1', route=route,
+        original=list(before), projected=list(after), source_host_authenticated=False,
+        source_captures_preserved=True, native_execution=False)
+    return result, receipt
+
+
 def build(*, runtime, package, manifest_raw, inputs, captures, output, io, projection_module,
-          preparation_files):
+          preparation_files, capture_files=None):
     """I write one immutable full graph, leaving its source captures untouched."""
     output, captures, package = Path(output), Path(captures), Path(package)
     io.admit(output, output)
@@ -80,13 +170,7 @@ def build(*, runtime, package, manifest_raw, inputs, captures, output, io, proje
     templates = checked_files(inputs['roots'])
     # These old preparation fixtures are data, including their failed original
     # provider outcome. Only the explicit modeled sample tool coordinate moves.
-    prep_projection = projection_module.Projection('product', dict(
-        source_root='/__unused_source__', output_root='/__unused_output__',
-        physical_root='/__unused_root__', query_path='/__unused_query__',
-        sample_tool='/__unused_tool__'))
-    prep_projection.mapping = ((projection_module.SOURCE + '/sample', '/usr/bin/sample'),)
-    opaque = tuple(name for name in files if not name.endswith('.json'))
-    files = prep_projection.files(files, opaque=opaque)
+    files, prep_projection = normalize_preparation(files, projection_module)
     prepared_raw = files['documents/prepared.json']
     prepared = json.loads(prepared_raw)
     tree = {}
@@ -102,20 +186,22 @@ def build(*, runtime, package, manifest_raw, inputs, captures, output, io, proje
             retain(name, raw)
     receipts = []
     uids = set()
+    def capture_read(name):
+        return capture_files[name] if capture_files is not None else (captures / name).read_bytes()
     for route in (*LABELS, 'product'):
-        capture_root = captures / route
-        capture = json.loads((capture_root / 'capture.json').read_bytes())
+        capture = json.loads(capture_read(route + '/capture.json'))
         need(capture['route'] == route and capture['calls'] == 1 and
              capture['returned'] is True and capture['owner_closed'] is True,
              'I require a single finalized positive source capture.')
         originals = {}
         for row in capture['snapshot']['files']:
             name = row['path']
-            raw = (capture_root / 'files' / name).read_bytes()
+            raw = capture_read(route + '/files/' + name)
             need(len(raw) == row['bytes'] and sha(raw) == row['sha256'],
                  'I refuse a changed producer model capture.')
             originals[name] = raw
-        value = json.loads((capture_root / 'returned.json').read_bytes())
+        value = json.loads(capture_read(route + '/returned.json'))
+        value, publication_projection = project_publication(route, value)
         projection = projection_module.Projection(route, capture)
         # The preparation tool metadata is a modeled host projection. I declare
         # its substitution; it is never used as proof of source-host identity.
@@ -160,6 +246,7 @@ def build(*, runtime, package, manifest_raw, inputs, captures, output, io, proje
                  'I require the captured controller UID to match its publication readback.')
         uids.add(capture['effective_uid'])
         receipt = projection.receipt()
+        receipt['publication_identity_projection'] = publication_projection
         receipt['tool_metadata_substituted_from_preparation_model'] = route == 'product'
         receipts.append(receipt)
     need(len(uids) == 1, 'I require one reported model UID across all seven owners.')

@@ -1,0 +1,136 @@
+{
+  "cleanup": {
+    "children": [
+      {
+        "pid": 3155613,
+        "returncode": 0
+      },
+      {
+        "pid": 3157262,
+        "returncode": 0
+      },
+      {
+        "pid": 3159676,
+        "returncode": 0
+      },
+      {
+        "pid": 3162418,
+        "returncode": 0
+      }
+    ],
+    "errors": [],
+    "live_children": [],
+    "mount": {
+      "mounted": false,
+      "target": "/run/nanolang-reader-qualification/cold-1796646110526239490/package"
+    }
+  },
+  "complete": true,
+  "kind": "full_reader_cold_batch",
+  "native_execution": false,
+  "owner_focus_only": false,
+  "preparation_focus_only": false,
+  "primary_error": null,
+  "projection_focus_only": false,
+  "results": [
+    {
+      "argv": [
+        "/usr/bin/python3.12",
+        "-I",
+        "-S",
+        "-B",
+        "/run/nanolang-reader-qualification/cold-1796646110526239490/package/cold_worker.py",
+        "/run/nanolang-reader-qualification/cold-1796646110526239490/package",
+        "28a46ad95b2386c9ff28c1882f1de26cb8a71f80e8e86e6be5bb4ffdc3fea176",
+        "/vol1/nanolang/qualification-sidecars/fullreader-cold-1796646110526239490/py312-normal",
+        "1762",
+        "8f0d8ef6f58d6b5a39cfbb0d8c1ba8ecd7eee78895707a10a726349c0e9baf9e"
+      ],
+      "exit_code": 0,
+      "interpreter": {
+        "bytes": 7845048,
+        "sha256": "c86f21d0da9290ece2d7d49a3f7ed52aed59cb029abdf0ea25c79634f6cbe960"
+      },
+      "mode": "py312-normal",
+      "seconds": 33.576222798001254,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "f546e78b0812360c6fb1aa4f2047b924c96a6c386eb19571b128bed4cf3253b2",
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2/bin/python3.15",
+        "-I",
+        "-S",
+        "-B",
+        "/run/nanolang-reader-qualification/cold-1796646110526239490/package/cold_worker.py",
+        "/run/nanolang-reader-qualification/cold-1796646110526239490/package",
+        "28a46ad95b2386c9ff28c1882f1de26cb8a71f80e8e86e6be5bb4ffdc3fea176",
+        "/vol1/nanolang/qualification-sidecars/fullreader-cold-1796646110526239490/py315-normal",
+        "1762",
+        "8f0d8ef6f58d6b5a39cfbb0d8c1ba8ecd7eee78895707a10a726349c0e9baf9e"
+      ],
+      "exit_code": 0,
+      "interpreter": {
+        "bytes": 198800,
+        "sha256": "c3c275111ff82b7513b8cd7fc113516ed60995a5d5dd85d8efef3eab86e31045"
+      },
+      "mode": "py315-normal",
+      "seconds": 53.35388032600167,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "7f7e6b1705ee0328de1b52b29e374ff86c578d11bfefba7e7f747056316911b4",
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.12",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "/run/nanolang-reader-qualification/cold-1796646110526239490/package/cold_worker.py",
+        "/run/nanolang-reader-qualification/cold-1796646110526239490/package",
+        "28a46ad95b2386c9ff28c1882f1de26cb8a71f80e8e86e6be5bb4ffdc3fea176",
+        "/vol1/nanolang/qualification-sidecars/fullreader-cold-1796646110526239490/py312-optimized",
+        "1762",
+        "8f0d8ef6f58d6b5a39cfbb0d8c1ba8ecd7eee78895707a10a726349c0e9baf9e"
+      ],
+      "exit_code": 0,
+      "interpreter": {
+        "bytes": 7845048,
+        "sha256": "c86f21d0da9290ece2d7d49a3f7ed52aed59cb029abdf0ea25c79634f6cbe960"
+      },
+      "mode": "py312-optimized",
+      "seconds": 59.87646928700269,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "a8a4276881311f1b8a37f0a655b3bc1dd3844bf2e1de0672d9f34e6f5f6ceda1",
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2/bin/python3.15",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "/run/nanolang-reader-qualification/cold-1796646110526239490/package/cold_worker.py",
+        "/run/nanolang-reader-qualification/cold-1796646110526239490/package",
+        "28a46ad95b2386c9ff28c1882f1de26cb8a71f80e8e86e6be5bb4ffdc3fea176",
+        "/vol1/nanolang/qualification-sidecars/fullreader-cold-1796646110526239490/py315-optimized",
+        "1762",
+        "8f0d8ef6f58d6b5a39cfbb0d8c1ba8ecd7eee78895707a10a726349c0e9baf9e"
+      ],
+      "exit_code": 0,
+      "interpreter": {
+        "bytes": 198800,
+        "sha256": "c3c275111ff82b7513b8cd7fc113516ed60995a5d5dd85d8efef3eab86e31045"
+      },
+      "mode": "py315-optimized",
+      "seconds": 52.261069154017605,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "4f2818de88fec1182a5013ecfa732920fc97abfb0f1beb4c8c6287c0908b0a2f",
+      "timed_out": false
+    }
+  ],
+  "whole_artifact_graph_tested": true
+}

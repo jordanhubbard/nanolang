@@ -1,7 +1,7 @@
 {
   "bootstrap": {
-    "bytes": 15275,
-    "sha256": "602df93f45db79f89916b85b3065e68862eb031bec2b47be46b01924ccd61d66",
+    "bytes": 16046,
+    "sha256": "5453fa1932242584fd7c2e0c174e9183a53ee79c32a0d7099c7b1f32c5802d9e",
     "source": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/full-reader-integration-1298/bootstrap.py"
   },
   "files": {

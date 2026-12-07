@@ -1,0 +1,152 @@
+{
+  "kind": "focused_model_publication_projection",
+  "complete": true,
+  "count": 4,
+  "checks": [
+    "exact original captured identity tuple fails the actual cardinality predicate",
+    "seven projected primitive identities pass exact predicate without changing any other field",
+    "all six duplicate-owner sensitivity controls remain refused",
+    "all original source values unchanged and storage/readback identity bindings retained"
+  ],
+  "original_identities": [
+    [
+      2065,
+      228591324
+    ],
+    [
+      2065,
+      228591347
+    ],
+    [
+      2065,
+      228591321
+    ],
+    [
+      2065,
+      228591383
+    ],
+    [
+      2065,
+      228591383
+    ],
+    [
+      2065,
+      228591383
+    ],
+    [
+      2065,
+      228591445
+    ]
+  ],
+  "projections": [
+    {
+      "kind": "synthetic_model_publication_identity_v1",
+      "route": "live",
+      "original": [
+        2065,
+        228591324
+      ],
+      "projected": [
+        0,
+        1
+      ],
+      "source_host_authenticated": false,
+      "source_captures_preserved": true,
+      "native_execution": false
+    },
+    {
+      "kind": "synthetic_model_publication_identity_v1",
+      "route": "wrong-parent",
+      "original": [
+        2065,
+        228591347
+      ],
+      "projected": [
+        0,
+        2
+      ],
+      "source_host_authenticated": false,
+      "source_captures_preserved": true,
+      "native_execution": false
+    },
+    {
+      "kind": "synthetic_model_publication_identity_v1",
+      "route": "nonfatal",
+      "original": [
+        2065,
+        228591321
+      ],
+      "projected": [
+        0,
+        3
+      ],
+      "source_host_authenticated": false,
+      "source_captures_preserved": true,
+      "native_execution": false
+    },
+    {
+      "kind": "synthetic_model_publication_identity_v1",
+      "route": "alarm",
+      "original": [
+        2065,
+        228591383
+      ],
+      "projected": [
+        0,
+        4
+      ],
+      "source_host_authenticated": false,
+      "source_captures_preserved": true,
+      "native_execution": false
+    },
+    {
+      "kind": "synthetic_model_publication_identity_v1",
+      "route": "forced",
+      "original": [
+        2065,
+        228591383
+      ],
+      "projected": [
+        0,
+        5
+      ],
+      "source_host_authenticated": false,
+      "source_captures_preserved": true,
+      "native_execution": false
+    },
+    {
+      "kind": "synthetic_model_publication_identity_v1",
+      "route": "held-writer",
+      "original": [
+        2065,
+        228591383
+      ],
+      "projected": [
+        0,
+        6
+      ],
+      "source_host_authenticated": false,
+      "source_captures_preserved": true,
+      "native_execution": false
+    },
+    {
+      "kind": "synthetic_model_publication_identity_v1",
+      "route": "product",
+      "original": [
+        2065,
+        228591445
+      ],
+      "projected": [
+        0,
+        7
+      ],
+      "source_host_authenticated": false,
+      "source_captures_preserved": true,
+      "native_execution": false
+    }
+  ],
+  "full_suite_run": false,
+  "producer_cases_run": false,
+  "native_execution": false,
+  "independent_full_reader_checked": false
+}

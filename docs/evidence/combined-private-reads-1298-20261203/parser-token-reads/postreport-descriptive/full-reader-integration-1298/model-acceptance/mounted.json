@@ -1,0 +1,20 @@
+{
+  "device": "8:17",
+  "fstype": "ext4",
+  "mount_id": "6250",
+  "mounted": true,
+  "options": [
+    "ro",
+    "nosuid",
+    "nodev",
+    "noexec",
+    "noatime"
+  ],
+  "raw": "6250 33 8:17 /nanolang/qualification-sidecars/fullreader-cold-1796646110526239490/package /run/nanolang-reader-qualification/cold-1796646110526239490/package ro,nosuid,nodev,noexec,noatime shared:2645 - ext4 /dev/sdb1 rw",
+  "root": "/nanolang/qualification-sidecars/fullreader-cold-1796646110526239490/package",
+  "source": "/dev/sdb1",
+  "super_options": [
+    "rw"
+  ],
+  "target": "/run/nanolang-reader-qualification/cold-1796646110526239490/package"
+}

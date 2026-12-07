@@ -1,0 +1,20 @@
+{
+  "kind": "focused_current_preparation_data",
+  "complete": true,
+  "checks": [
+    "old allowlist denies the actual timestamp implicit import",
+    "declared pinned standard module parses the exact timestamp",
+    "invalid calendar date remains refused",
+    "undeclared standard module remains denied",
+    "exact old missing-reference refusal with no result",
+    "190-file packet passes all seven actual preparation gates and closure"
+  ],
+  "old_files": 142,
+  "current_files": 190,
+  "helper_commands": 10,
+  "tree_operations_checked": false,
+  "full_suite_run": false,
+  "producer_cases_run": false,
+  "native_execution": false,
+  "independent_full_reader_checked": false
+}

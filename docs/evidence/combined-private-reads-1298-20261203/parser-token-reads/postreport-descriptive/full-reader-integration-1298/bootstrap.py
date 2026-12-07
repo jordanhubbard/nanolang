@@ -4,6 +4,7 @@ My own installation/launcher is the external trust root. CODE freeze replaces th
 unfrozen constants. I am not executable qualification until its actual review.
 """
 import argparse
+import _strptime
 import hashlib
 import importlib
 import json
@@ -14,9 +15,9 @@ import sys
 import types
 
 INSTALL_ROOT = '/usr/lib/nanolang/independent-reader-v1'
-MANIFEST_SHA256 = '731bee4e9c4068d2427bd314640ad8e46ca554374567f2ae672524285b2edb16'
+MANIFEST_SHA256 = 'c37861236f60451f659bb0da340e7c82e8dbb1c24f8118985deaf29d66e43d97'
 REGISTRY_BYTES = 327
-REGISTRY_SHA256 = '3fef72088709e540ccc2e25d853c3057cace035988d694dd75be6e0030c755ca'
+REGISTRY_SHA256 = '111db29cfbb1962bf763d163ba963238e885c566b288522a96503f8d0d3f64ee'
 PACKAGE_NAME = '_nanolang_independent_reader_v1'
 ADDRESS_LIMIT = 8 * 1024 ** 3
 MAX_FILE = 16 * 1024 ** 2
@@ -212,6 +213,17 @@ def _origins(interpreter, owned):
     permitted = set(interpreter['files'])
     for name, module in tuple(sys.modules.items()):
         if module is None or id(module) in owned or name == '__main__':
+            continue
+        if name in ('typing.io', 'typing.re') and sys.version_info[:2] == (3, 12):
+            # CPython 3.12 registers these two deprecated class objects as
+            # modules. They have no ModuleSpec. I admit only the exact objects
+            # exported by my already pinned typing module, never a prefix.
+            typing = sys.modules.get('typing')
+            _need(type(typing) is types.ModuleType)
+            parent_origin = getattr(getattr(typing, '__spec__', None), 'origin', None)
+            _need(type(parent_origin) is str and os.path.realpath(parent_origin) in permitted)
+            _need(module is vars(typing).get(name.split('.')[1]) and
+                  type(module) is vars(typing).get('_DeprecatedType'))
             continue
         spec = getattr(module, '__spec__', None)
         origin = getattr(spec, 'origin', None)

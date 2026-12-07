@@ -198,6 +198,118 @@ def model_loader(loader_module, install, manifest):
     return instance
 
 
+def owner_queue_type(original):
+    class Queue(original):
+        def __init__(self):
+            super().__init__()
+            self.closed = False
+            self.close_calls = 0
+
+        def close(self):
+            self.close_calls += 1
+            self.closed = True
+    return Queue
+
+
+@contextlib.contextmanager
+def owner_model(original, owner, state, *args, **kwargs):
+    active = None
+    primary = None
+    try:
+        with original(*args, **kwargs) as active:
+            need(state['active'] is None, 'I require one active model owner.')
+            active.clock.value = state['clock']
+            state['active'] = active
+            try:
+                yield active
+            finally:
+                state['clock'] = active.clock.value + 10 ** 9
+                state['active'] = None
+    except BaseException as error:
+        primary = error
+        raise
+    finally:
+        if active is not None:
+            try:
+                # The old fake used an integer close counter as .closed. The
+                # real queue API exposes a bool; I keep both observations.
+                notices = sum(row.get('exit_notice') is not None and
+                              row['exit_notice'].queue is active.queue
+                              for row in active.pump.children.values())
+                need(type(active.queue.closed) is bool and
+                     active.queue.close_calls == notices and
+                     active.queue.closed is (notices > 0),
+                     'I require exact modeled queue close calls and boolean state.')
+                owner.verify_owner_boundary()
+            except BaseException as error:
+                state['boundary_errors'].append(dict(type=type(error).__name__, error=str(error)))
+                if primary is None:
+                    raise
+                primary.add_note('I also failed my modeled owner boundary: ' + repr(error))
+
+
+def owner_probe(loader_module, install, manifest, output):
+    """I reproduce registry exhaustion and check actual guarded acknowledgment."""
+    output = Path(output)
+    admit(output, output)
+    audit_models(output)
+    loader = model_loader(loader_module, install, manifest)
+    watched = loader._load('check_watched_pump')
+    owner = loader._load('controller_owner')
+    original = watched.model
+    checks = []
+    def check(name, condition):
+        need(condition, name)
+        checks.append(name)
+    for number in range(2):
+        with original(pump_type=owner.OwnedPump):
+            pass
+        check('closed owner remains registered ' + str(number + 1),
+              len(owner._STAGE_OWNERS) == number + 1 and
+              all(pump._owner_closed for pump in owner._STAGE_OWNERS))
+    try:
+        with original(pump_type=owner.OwnedPump):
+            raise RuntimeError('I unexpectedly entered my third unacknowledged owner.')
+    except RuntimeError as error:
+        check('exact original third-owner failure', str(error) ==
+              'I refuse my standalone owner boundary: too many unacknowledged owners.')
+    else:
+        raise RuntimeError('I require the reproduced owner registry failure.')
+    owner.verify_owner_boundary()
+    check('real boundary verifier acknowledges both closed owners', owner._STAGE_OWNERS == [])
+    with original(pump_type=owner.OwnedPump):
+        try:
+            owner.verify_owner_boundary()
+        except RuntimeError as error:
+            check('real boundary verifier refuses unclosed owner without clearing it',
+                  str(error) == 'I refuse my standalone owner boundary: an unclosed owner.' and
+                  len(owner._STAGE_OWNERS) == 1)
+        else:
+            raise RuntimeError('I require an unclosed owner refusal.')
+    owner.verify_owner_boundary()
+    state = dict(active=None, clock=99 * 10 ** 9, boundary_errors=[])
+    with patch.object(watched, 'Queue', owner_queue_type(watched.Queue)):
+        for number in range(3):
+            with owner_model(original, owner, state, pump_type=owner.OwnedPump) as active:
+                if number == 0:
+                    row = watched.spawn(active)
+                    process = row['process']
+                    if process.stdin is not None and not process.stdin.closed:
+                        process.stdin.close()
+                    process.finish()
+                    watched.emit(active, row)
+                    active.pump.tick(0)
+                    check('actual fake-process pipe capture finishes', active.pump.done('parent'))
+            check('corrected model acknowledges stage ' + str(number + 1),
+                  owner._STAGE_OWNERS == [] and not state['boundary_errors'])
+    check('source owner capacity remains two', owner.MAX_STAGE_OWNERS == 2)
+    result = dict(kind='focused_model_owner_boundary_repair', complete=True,
+        count=len(checks), checks=checks, full_suite_run=False, native_execution=False,
+        independent_full_reader_checked=False, release_accepted=False)
+    write(output / 'owner-probe.json', encoded(result), output)
+    return result
+
+
 def retention_controls(loader, state, images, output):
     """I check the changed policy APIs and both actual producer call sites."""
     policy = loader._load('sampler_policy')
@@ -329,6 +441,7 @@ def retention_controls(loader, state, images, output):
                         raise
             check('one closed producer caller ' + name,
                   observed['calls'] == 1 and observed['closed'] is True and observed['policy_calls'] == 1)
+            check('real modeled boundary passes ' + name, not state['boundary_errors'])
             if injected is not None:
                 check('actual policy interrupt reached caller ' + name,
                       len(caught) == 1 and caught[0] is injected and not observed['returned'])
@@ -372,20 +485,13 @@ def capture(loader_module, install, manifest, output, *, image_bytes, audit_outp
     parser = loader._load('macho_image')
     original_model = watched.model
     original_report = reports.report
-    state = dict(active=None, clock=99 * 10 ** 9, image=None)
+    state = dict(active=None, clock=99 * 10 ** 9, image=None, boundary_errors=[])
     receipts = []
 
     @contextlib.contextmanager
     def owned_model(*args, **kwargs):
-        with original_model(*args, **kwargs) as active:
-            need(state['active'] is None, 'I require one active model owner.')
-            active.clock.value = state['clock']
-            state['active'] = active
-            try:
-                yield active
-            finally:
-                state['clock'] = active.clock.value + 10 ** 9
-                state['active'] = None
+        with owner_model(original_model, loader._load('controller_owner'), state, *args, **kwargs) as active:
+            yield active
 
     def report(*args, **kwargs):
         # I generate reports for the actual retained image, before the producer
@@ -400,7 +506,8 @@ def capture(loader_module, install, manifest, output, *, image_bytes, audit_outp
         raw = raw.replace(b'0x102811fff', ('0x%x' % end).encode('ascii'))
         return raw
 
-    with patch.object(watched, 'model', owned_model), patch.object(mach, 'fixture', lambda: state['image']), \
+    with patch.object(watched, 'Queue', owner_queue_type(watched.Queue)), \
+         patch.object(watched, 'model', owned_model), patch.object(mach, 'fixture', lambda: state['image']), \
          patch.object(reports, 'report', report):
         for route, helper_name, target_name, arguments in ROUTES:
             helper = loader._load(helper_name)
@@ -462,6 +569,7 @@ def capture(loader_module, install, manifest, output, *, image_bytes, audit_outp
                 result = helper.run_case(*arguments)
             need(invocation['calls'] == 1 and invocation['returned'] and invocation['owner_closed'],
                  'I require one returned positive with finalized modeled ownership.')
+            need(not state['boundary_errors'], 'I require every modeled owner boundary to pass.')
             if route == 'product':
                 need(result['error'] is None and result['packet'] == result['packet_disk'],
                      'I require the actual positive product packet and its disk publication.')

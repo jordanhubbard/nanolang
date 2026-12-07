@@ -17,8 +17,26 @@ def require(value, label):
         raise RuntimeError(label)
 
 
+def full_worker(entry, install, execution_bytes, execution_sha):
+    loader = sys.modules[entry.__package__ + '.loader']
+    raw = loader._safe_file(install, 'qualification-pins.json', int(execution_bytes),
+                            execution_sha, 16 * 1024 ** 2)
+    execution = json.loads(raw)
+    pin = execution['qualification']['model_worker.py']
+    raw = loader._safe_file(install, 'qualification/model_worker.py',
+                            pin['bytes'], pin['sha256'], 16 * 1024 ** 2)
+    module = types.ModuleType('_full_reader_whole_model_worker')
+    module.__file__ = install + '/qualification/model_worker.py'
+    sys.modules[module.__name__] = module
+    exec(compile(raw, module.__file__, 'exec', dont_inherit=True), module.__dict__)
+    return module, execution
+
+
 def main():
-    install, bootstrap_sha, output, execution_bytes, execution_sha = sys.argv[1:]
+    require(len(sys.argv) in (6, 7) and
+            (len(sys.argv) == 6 or sys.argv[6] in ('owner-focus', 'projection-focus', 'preparation-focus')),
+            'I require my fixed worker argument shapes.')
+    install, bootstrap_sha, output, execution_bytes, execution_sha = sys.argv[1:6]
     output = Path(output)
     checks = []
     def check(name, value):
@@ -71,6 +89,13 @@ def main():
     sys.modules[bootstrap.__name__] = bootstrap
     exec(compile(raw, bootstrap.__file__, 'exec', dont_inherit=True), bootstrap.__dict__)
     entry = bootstrap.initialize()
+    if len(sys.argv) == 7:
+        full, execution = full_worker(entry, install, execution_bytes, execution_sha)
+        if sys.argv[6] == 'owner-focus':
+            return full.qualify_owner(entry, install, output, execution['qualification'])
+        if sys.argv[6] == 'projection-focus':
+            return full.qualify_projection(entry, install, output, execution['qualification'])
+        return full.qualify_preparation(entry, install, output, execution['qualification'])
     runtime = entry._runtime()
     manifest = json.loads((package_path / 'package-manifest.json').read_bytes())
     for name in ('prep', 'controls', 'parsers'):
@@ -259,16 +284,7 @@ def main():
         'need(self._consumed == set(self._index))', 'need(True)')
     unsafe = unreferenced(no_closure)
     check('same extra file admitted without closure guard', unsafe.indexed_files == 2 and len(unsafe.references) == 1)
-    execution_raw = loader_module._safe_file(install, 'qualification-pins.json',
-        int(execution_bytes), execution_sha, 16 * 1024 ** 2)
-    execution = json.loads(execution_raw)
-    full_pin = execution['qualification']['model_worker.py']
-    full_raw = loader_module._safe_file(install, 'qualification/model_worker.py',
-        full_pin['bytes'], full_pin['sha256'], 16 * 1024 ** 2)
-    full = types.ModuleType('_full_reader_whole_model_worker')
-    full.__file__ = install + '/qualification/model_worker.py'
-    sys.modules[full.__name__] = full
-    exec(compile(full_raw, full.__file__, 'exec', dont_inherit=True), full.__dict__)
+    full, execution = full_worker(entry, install, execution_bytes, execution_sha)
     whole = full.qualify(entry, install, output, execution['qualification'])
     return dict(kind='full_reader_consolidated_controls', complete=True, checks=checks,
                 count=len(checks), package_sha256=runtime.package_sha256,

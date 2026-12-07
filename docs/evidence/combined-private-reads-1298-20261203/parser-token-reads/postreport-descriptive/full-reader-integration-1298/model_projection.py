@@ -70,7 +70,8 @@ class Projection:
                 raw = bytes.fromhex(value[key])
                 # Query packets are one compact LF JSON record. Their embedded
                 # path result lengths must describe the projected bytes too.
-                if key == 'raw_hex' and raw.startswith(b'{'):
+                if (key == 'raw_hex' and raw.startswith(b'{') and
+                        raw.endswith(b'\n') and raw.count(b'\n') == 1):
                     raw = encode(self.value(json.loads(raw)), compact=True)
                 else:
                     raw = self.raw(raw)
@@ -147,3 +148,53 @@ class Projection:
                     source_captures_preserved=True, byte_relations_rederived=True,
                     private_row_flags_projected=False, clocks_projected=False,
                     source_host_authenticated=False, native_execution=False)
+
+
+def focused_probe(previous, capture, control):
+    """I test the exact failed NDJSON payload without any producer execution."""
+    node = control['data']['guard']['pipes']['stdout']
+    raw = bytes.fromhex(node['raw_hex'])
+    need(len(raw) == 354 and sha(raw) ==
+         'c826f6e0169a15ac7bf132de1965ff70a1f594fea6d01575e6a3d76be1869d9b',
+         'I require my exact retained failing protocol payload.')
+    checks = []
+    old = previous('held-writer', capture)
+    try:
+        old.value(node)
+    except json.JSONDecodeError as error:
+        need(error.msg == 'Extra data', 'I require the actual original JSON failure.')
+        checks.append('old source reproduces exact Extra data failure')
+    else:
+        raise RuntimeError('I require the retained projector failure.')
+    current = Projection('held-writer', capture)
+    projected = current.value(node)
+    need(encode(projected) == encode(node), 'I preserve the complete protocol buffer and its metadata.')
+    checks.append('repaired projection preserves exact protocol bytes and metadata')
+    lines = bytes.fromhex(projected['raw_hex']).splitlines(keepends=True)
+    need(len(lines) == 3 and all(line.endswith(b'\n') for line in lines) and
+         all(type(json.loads(line)) is dict for line in lines),
+         'I preserve all three separately framed protocol records.')
+    checks.append('three original LF records remain independently parseable')
+    physical = capture['query_path'].encode()
+    packet = dict(path=dict(bytes_hex=physical.hex(), result=len(physical)))
+    single = encode(packet, compact=True)
+    wrapped = dict(raw_hex=single.hex(), retained_bytes=len(single),
+                   total_bytes=len(single), sha256=sha(single))
+    result = current.value(wrapped)
+    expected_path = (OUTPUT + '/fixed-preparation/helpers/query_identity').encode()
+    decoded = json.loads(bytes.fromhex(result['raw_hex']))
+    need(decoded == dict(path=dict(bytes_hex=expected_path.hex(), result=len(expected_path))),
+         'I still bind the single query packet path length to projected bytes.')
+    need(result['retained_bytes'] == result['total_bytes'] == len(bytes.fromhex(result['raw_hex'])) and
+         result['sha256'] == sha(bytes.fromhex(result['raw_hex'])),
+         'I rederive the projected single packet byte relations.')
+    checks.append('single LF query packet retains path and byte bindings')
+    for name, body in (('missing LF', single[:-1]), ('extra LF', single + b'\n')):
+        value = dict(raw_hex=body.hex(), retained_bytes=len(body), total_bytes=len(body), sha256=sha(body))
+        result = current.value(value)
+        need(bytes.fromhex(result['raw_hex']) == body,
+             'I do not repair an invalid query framing into a valid packet.')
+        checks.append(name + ' remains byte-for-byte unnormalized')
+    return dict(kind='focused_model_projection_repair', complete=True, count=len(checks),
+                checks=checks, full_suite_run=False, producer_cases_run=False,
+                native_execution=False, independent_full_reader_checked=False)

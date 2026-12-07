@@ -574,6 +574,1161 @@
     },
     "root": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-reader-preparation-model-1298-20261205"
   },
+  "preparation_sources": {
+    "files": {
+      "command-producer-capture-model.py.txt": {
+        "bytes": 4997,
+        "sha256": "bb766bd18150368bca314cc7c38cbecb3fd1bc3e11ecf97c01566696d023d502",
+        "source": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/command-producer-capture-model.py.txt"
+      },
+      "controller_owner.py": {
+        "bytes": 21343,
+        "sha256": "36dc830ba376e00369032d647271c67f76532af7ff6e81efdcedcc23ee7f0545",
+        "source": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/full-reader-integration-1298/preparation-before-controller-owner.py.txt"
+      },
+      "helper_caller_model.py": {
+        "bytes": 11452,
+        "sha256": "288415640a6a7f3986838e20a2b27d950c66a79d3faa7b33d270d76ba22a0276",
+        "source": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/helper_caller_model.py"
+      },
+      "process_pump.py": {
+        "bytes": 33006,
+        "sha256": "0816e3f60fefbcef4785a9457912f0fd38f91f74d40fbe636077bd73e0316752",
+        "source": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/process_pump.py"
+      }
+    },
+    "kind": "qualified_current_preparation_constructor",
+    "native_execution": false,
+    "prior_checkpoint": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/current-tree-fd-checkpoint.md"
+  },
+  "producer_capture_reuse": {
+    "evidence": {
+      "completed_substage_only": true,
+      "executable": "/usr/bin/python3.12",
+      "images": {
+        "nanoc_c": {
+          "bytes": 12894648,
+          "sha256": "8c5ed9432b9a9378a236e5e6319f4983e8d2931a5c7be7c052e429bd597ff5c5"
+        },
+        "owned_fixture": {
+          "bytes": 12288,
+          "sha256": "ab1dc6679d942552a57c362810b20f64da434a5f06014f96f1b7ae06d1d432ea"
+        },
+        "owned_held_writer": {
+          "bytes": 12288,
+          "sha256": "ab1dc6679d942552a57c362810b20f64da434a5f06014f96f1b7ae06d1d432ea"
+        }
+      },
+      "interpreter_policy": {
+        "bytes": 1199839,
+        "sha256": "caf91b29585dbdea07e5bfd364ea62476b21d70ceac0f330f30a1072bd358079"
+      },
+      "loader": {
+        "bytes": 11237,
+        "sha256": "88e4e803694ee55691eaee93c057119c39a2278b43f96dd352165bcd6d7c39c7"
+      },
+      "model_capture": {
+        "bytes": 29696,
+        "sha256": "5aaf691443df233cad9c4d15de937ba36eb91a9f6660f2e93975f6ae1644732f"
+      },
+      "optimized": 0,
+      "overall_batch_passed": false,
+      "source_cohort": "/vol1/nanolang/qualification-sidecars/fullreader-cold-1796640725452333965",
+      "source_map": {
+        "bytes": 53666,
+        "sha256": "8bcdaf393737c4ac8a5c145d8c5dd85d17e7aedc49553acf2d957c0dfd442ae7"
+      },
+      "version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]"
+    },
+    "files": {
+      "alarm/capture.json": {
+        "bytes": 3465,
+        "sha256": "2695ce5f071c4b0125fe1dd5afcabd3436b686623d2b2a8bc2dd6b104d133cfd"
+      },
+      "alarm/files/control/capture/alarm-absent.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "alarm/files/control/capture/alarm-absent.stdout": {
+        "bytes": 1621,
+        "sha256": "2a5560b7e5c9bd85ac612e46134f5350f579d296adaeb8f7d7766b5c270a0d89"
+      },
+      "alarm/files/control/capture/alarm-mid.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "alarm/files/control/capture/alarm-mid.stdout": {
+        "bytes": 1934,
+        "sha256": "4232f6235a7adbf1b522af70d24f0db2118a4d549e587c46980394ece7178dca"
+      },
+      "alarm/files/control/capture/alarm-pre.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "alarm/files/control/capture/alarm-pre.stdout": {
+        "bytes": 1934,
+        "sha256": "b35b9a8a634b2795b48bb8f91f7663828a0044a7960257d5a7249d76ef84bbe4"
+      },
+      "alarm/files/control/capture/alarm-zombie.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "alarm/files/control/capture/alarm-zombie.stdout": {
+        "bytes": 1935,
+        "sha256": "cc1ca3a3ea8ce200b4dfa0eaacc2d7b4ed0ac727dfae2852196657a1309b9522"
+      },
+      "alarm/files/control/capture/fixture.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "alarm/files/control/capture/fixture.stdout": {
+        "bytes": 923,
+        "sha256": "4f52fa036f40943237c0c6e21bc534bd07f41660b9ec01587c08bd6a4fe6ea0c"
+      },
+      "alarm/files/control/capture/sample.stderr": {
+        "bytes": 36,
+        "sha256": "a018ba27a1a252bda5c2a8a997bc08c99112fa08c93a57760e6563cbcc77f12e"
+      },
+      "alarm/files/control/capture/sample.stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "alarm/files/control/manifest.json": {
+        "bytes": 549740,
+        "sha256": "6e242cc3453cf2767c9c534192260c5325c42b51d09ffceceae197ccfaee81b6"
+      },
+      "alarm/files/owned_fixture": {
+        "bytes": 12288,
+        "sha256": "ab1dc6679d942552a57c362810b20f64da434a5f06014f96f1b7ae06d1d432ea"
+      },
+      "alarm/files/query_identity": {
+        "bytes": 16,
+        "sha256": "868bdc555c25b3e61924aeda956b6012b4ea710ab4fc5da5c0055ecdd0fb5738"
+      },
+      "alarm/returned.json": {
+        "bytes": 470602,
+        "sha256": "7daefa2e644856ee579304d5449aa2d4a8bd6cd6fdf5e08eee428d22a96602eb"
+      },
+      "captures.json": {
+        "bytes": 25483,
+        "sha256": "7ba9d87d8b5a67d57ca8a3568d60f7778562b72ce92869d65203ffda8606f2a2"
+      },
+      "forced/capture.json": {
+        "bytes": 3113,
+        "sha256": "16519cead27697400c1041e259b53c9d8d3b193e4eedbe95ab0029884e1b4d8e"
+      },
+      "forced/files/control/capture/fixture.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "forced/files/control/capture/fixture.stdout": {
+        "bytes": 1079,
+        "sha256": "d058911e1af6801cb1fb2413b99403f7f24f7595107b670ed29c32d354293392"
+      },
+      "forced/files/control/capture/forced-mid.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "forced/files/control/capture/forced-mid.stdout": {
+        "bytes": 1934,
+        "sha256": "bc3eccd55fce2ef38a253e3c4ea13301c8368045122c3e933e89e3a5323b367f"
+      },
+      "forced/files/control/capture/forced-post.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "forced/files/control/capture/forced-post.stdout": {
+        "bytes": 1934,
+        "sha256": "38b8706e64af847b3ef42f636282bc17a370bc118f9cd97d623b663724831598"
+      },
+      "forced/files/control/capture/forced-pre.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "forced/files/control/capture/forced-pre.stdout": {
+        "bytes": 1934,
+        "sha256": "353866d4a00a6f606461aef26b723403b5793d875f2ae8a19611946bbee57046"
+      },
+      "forced/files/control/capture/sample.stderr": {
+        "bytes": 85,
+        "sha256": "bc33c23c380dacd31bb533999fd213ac0c3143a7a9984cb839c1019b7fb6d57d"
+      },
+      "forced/files/control/capture/sample.stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "forced/files/control/manifest.json": {
+        "bytes": 158864,
+        "sha256": "36780303416e876418323192d70f617e7c70b51da5f9e800dc32239b24d4dfaf"
+      },
+      "forced/files/owned_fixture": {
+        "bytes": 12288,
+        "sha256": "ab1dc6679d942552a57c362810b20f64da434a5f06014f96f1b7ae06d1d432ea"
+      },
+      "forced/files/query_identity": {
+        "bytes": 16,
+        "sha256": "868bdc555c25b3e61924aeda956b6012b4ea710ab4fc5da5c0055ecdd0fb5738"
+      },
+      "forced/returned.json": {
+        "bytes": 134756,
+        "sha256": "067bd266ca06b1182c5241b58c2b91b143972cd9a531126350f5e942128f6537"
+      },
+      "held-writer/capture.json": {
+        "bytes": 2793,
+        "sha256": "6bc41c4cf8e980f5f85d98623eec57d0547f86cb4265586d136c9b486bddaff2"
+      },
+      "held-writer/files/control/capture/held-absence-0.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "held-writer/files/control/capture/held-absence-0.stdout": {
+        "bytes": 1312,
+        "sha256": "fa41df8a619437e93a30276f3c6805594f893000839e590a692164d8e0afb230"
+      },
+      "held-writer/files/control/capture/held-detached.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "held-writer/files/control/capture/held-detached.stdout": {
+        "bytes": 1943,
+        "sha256": "82c8fe465ee8da77fbc3d1ddc5aa1ae0d5185c486c00edaeab7df09810d41f01"
+      },
+      "held-writer/files/control/capture/held-parent.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "held-writer/files/control/capture/held-parent.stdout": {
+        "bytes": 354,
+        "sha256": "c826f6e0169a15ac7bf132de1965ff70a1f594fea6d01575e6a3d76be1869d9b"
+      },
+      "held-writer/files/control/capture/held-pre.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "held-writer/files/control/capture/held-pre.stdout": {
+        "bytes": 1950,
+        "sha256": "7979a3a0e093b360e4b53a26abbd9836e3538e2e28f9169660ed329c47516c8d"
+      },
+      "held-writer/files/control/manifest.json": {
+        "bytes": 1061828,
+        "sha256": "807cb439bfa04a9609b5e77eecfcb7f0048b68b9c1bd438eceb35cdfa9a6beab"
+      },
+      "held-writer/files/owned_held_writer": {
+        "bytes": 12288,
+        "sha256": "ab1dc6679d942552a57c362810b20f64da434a5f06014f96f1b7ae06d1d432ea"
+      },
+      "held-writer/files/query_identity": {
+        "bytes": 16,
+        "sha256": "868bdc555c25b3e61924aeda956b6012b4ea710ab4fc5da5c0055ecdd0fb5738"
+      },
+      "held-writer/returned.json": {
+        "bytes": 10512,
+        "sha256": "91a448f8fd0f27d81830f7ed33b08795e3be7a9deb9abc998099d99ef5921a20"
+      },
+      "live/capture.json": {
+        "bytes": 3701,
+        "sha256": "e89a39f02c2cdd74c172792262f1b3c15b97d9ab9d08de0e4bf40f87fe781f46"
+      },
+      "live/files/live-control/capture/fixture.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "live/files/live-control/capture/fixture.stdout": {
+        "bytes": 1077,
+        "sha256": "89cc460ff622a65def0a77b3222b6d065336b49aaab62b5935477b494f82c195"
+      },
+      "live/files/live-control/capture/live-post.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "live/files/live-control/capture/live-post.stdout": {
+        "bytes": 1934,
+        "sha256": "b0f1272ecab1c2bdf84873fa71787532c0cda50f178d68454f8e19c17d61fc2f"
+      },
+      "live/files/live-control/capture/live-pre.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "live/files/live-control/capture/live-pre.stdout": {
+        "bytes": 1928,
+        "sha256": "5f59a6dfcfce05b72f7cb414ea1ff86882e1b58f9195be2c7d3bf37cd5e547a5"
+      },
+      "live/files/live-control/capture/owned-absent.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "live/files/live-control/capture/owned-absent.stdout": {
+        "bytes": 1621,
+        "sha256": "30d7eb88372e126514d16faf5183fb44881fa87ada7d8b1068cb1a5c3e4f978d"
+      },
+      "live/files/live-control/capture/owned-zombie.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "live/files/live-control/capture/owned-zombie.stdout": {
+        "bytes": 1935,
+        "sha256": "e5b869d8306886e2ca7481e0512f73396a3414689f030927bd7fcbefeb4b9f71"
+      },
+      "live/files/live-control/capture/sample.stderr": {
+        "bytes": 318,
+        "sha256": "914f7208ed8be5f525aa289cf32eba0d99ae401ac12995ebb4ec15d89d86cf24"
+      },
+      "live/files/live-control/capture/sample.stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "live/files/live-control/manifest.json": {
+        "bytes": 544973,
+        "sha256": "f71d8d17cba4bd64c3b2cb067286b9ed5da735d996a5dde1bb5d02cdc81a386a"
+      },
+      "live/files/live-control/sample.txt": {
+        "bytes": 1450,
+        "sha256": "5584868ed2ae7ece7b44390fc6478bf35511f09fa94a1a3481c0bf38c341e66e"
+      },
+      "live/files/owned_fixture": {
+        "bytes": 12288,
+        "sha256": "ab1dc6679d942552a57c362810b20f64da434a5f06014f96f1b7ae06d1d432ea"
+      },
+      "live/files/query_identity": {
+        "bytes": 13,
+        "sha256": "c3b8e6e7d80c611d2d73a5d5449b810c143a3deb0c0404ec436c031ff904eb10"
+      },
+      "live/returned.json": {
+        "bytes": 472341,
+        "sha256": "1af06a8daf602d1f004c4e45fa80479eb42f760b0da86e0862cc9c4895e72c72"
+      },
+      "nonfatal/capture.json": {
+        "bytes": 2429,
+        "sha256": "79bdd2f265bff2c422d82eb4b5027c0051d62d0eeed5e6d66aec5a6bdbee26d9"
+      },
+      "nonfatal/files/control/capture/nonfatal-post.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "nonfatal/files/control/capture/nonfatal-post.stdout": {
+        "bytes": 1934,
+        "sha256": "9c633e90be8b327daa8edf0be6d692ccf4688cb9cbc94186261f4a6bc5e2dbc5"
+      },
+      "nonfatal/files/control/capture/nonfatal-pre.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "nonfatal/files/control/capture/nonfatal-pre.stdout": {
+        "bytes": 1934,
+        "sha256": "9fda6f31b4ffa9d64d6dfdaf30c4622a4f80607e650924461471b5c42343acea"
+      },
+      "nonfatal/files/control/capture/nonfatal.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "nonfatal/files/control/capture/nonfatal.stdout": {
+        "bytes": 1400,
+        "sha256": "e522f9e9e97ac100d850465ff48e5ffd1f9aebbdc8cbd4cde8391116f83cdc7b"
+      },
+      "nonfatal/files/control/manifest.json": {
+        "bytes": 23897,
+        "sha256": "189dfddde4ee5cb7ff0cef57d026a93be1056baa0a4792d6c2e714b2fb25865e"
+      },
+      "nonfatal/files/owned_fixture": {
+        "bytes": 12288,
+        "sha256": "ab1dc6679d942552a57c362810b20f64da434a5f06014f96f1b7ae06d1d432ea"
+      },
+      "nonfatal/files/query_identity": {
+        "bytes": 16,
+        "sha256": "868bdc555c25b3e61924aeda956b6012b4ea710ab4fc5da5c0055ecdd0fb5738"
+      },
+      "nonfatal/returned.json": {
+        "bytes": 36679,
+        "sha256": "1f186f46152fee386e13cffd8e017689308d6ede8c4b2f13db385a8185c22d28"
+      },
+      "product/capture.json": {
+        "bytes": 3410,
+        "sha256": "e14ad5acf60d9de3c52f2b3b77e1bcbfd2ab05ac7407caef2fb68ddda4a44e72"
+      },
+      "product/files/observer/capture-manifest.json": {
+        "bytes": 2675068,
+        "sha256": "b9283c34bde133c81f5406785ace4f91bc964d1d18cd76587468286347d41b7d"
+      },
+      "product/files/observer/capture/compiler.stderr": {
+        "bytes": 890,
+        "sha256": "0ae49a65638a16b7b8334ca42dece34b1f7243dc4ee7db94a24c617bac1b9b12"
+      },
+      "product/files/observer/capture/compiler.stdout": {
+        "bytes": 16,
+        "sha256": "90e7024ba2d6c7217b1ff3660f0b6930815daccd19f8672e9f13b06010f083ad"
+      },
+      "product/files/observer/capture/post-query.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "product/files/observer/capture/post-query.stdout": {
+        "bytes": 1946,
+        "sha256": "ea941c903df6a7a5a568fd9a29a16af42f19b8107dfd91752f3027fd8c7348cd"
+      },
+      "product/files/observer/capture/pre-query.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "product/files/observer/capture/pre-query.stdout": {
+        "bytes": 1946,
+        "sha256": "a42ffa338a9d287586a92566f0f02862ba12acd8eebeac6836e169aa46af1287"
+      },
+      "product/files/observer/capture/sample.stderr": {
+        "bytes": 314,
+        "sha256": "97270492867464eeea05cee10a05ead345c653c90056c38047a0e130456aaa71"
+      },
+      "product/files/observer/capture/sample.stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "product/files/observer/product-packet.json": {
+        "bytes": 1143143,
+        "sha256": "21890eb9be9b4d2dc6d7b83da273274f492788f3eef9e16730c332d9b8f14798"
+      },
+      "product/files/observer/sample.txt": {
+        "bytes": 1402,
+        "sha256": "2ffa4991d0c5bcd4d422ea7a6b84cf6e2fef649aaad40afd6813d8a90aa4bdfe"
+      },
+      "product/files/query_identity": {
+        "bytes": 14,
+        "sha256": "1753589df5624d48834b450d0b77efcabaaab0f431def1fc699382ec7630a4cf"
+      },
+      "product/files/repo/bin/nanoc_c": {
+        "bytes": 12894648,
+        "sha256": "8c5ed9432b9a9378a236e5e6319f4983e8d2931a5c7be7c052e429bd597ff5c5"
+      },
+      "product/files/sample": {
+        "bytes": 14,
+        "sha256": "5a66c882b3df717404526e7e26d769633a4485bd1bf83f8aacf3ba553ebcf16c"
+      },
+      "product/returned.json": {
+        "bytes": 1143143,
+        "sha256": "21890eb9be9b4d2dc6d7b83da273274f492788f3eef9e16730c332d9b8f14798"
+      },
+      "retention-cases/held-writer-capture_held-KeyboardInterrupt/case.json": {
+        "bytes": 2089,
+        "sha256": "35e2aeeb1e37c2366755ede87bd1165c7106ccf21db229fa8a74deff3ae4e994"
+      },
+      "retention-cases/held-writer-capture_held-KeyboardInterrupt/files/control/capture/held-absence-0.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "retention-cases/held-writer-capture_held-KeyboardInterrupt/files/control/capture/held-absence-0.stdout": {
+        "bytes": 1312,
+        "sha256": "7f2a4ba18524da3a189d89e62acafad16007fe1ad8a21fffa7e548a38ab0d1cb"
+      },
+      "retention-cases/held-writer-capture_held-KeyboardInterrupt/files/control/capture/held-detached.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "retention-cases/held-writer-capture_held-KeyboardInterrupt/files/control/capture/held-detached.stdout": {
+        "bytes": 1943,
+        "sha256": "adf88272b4825211642f12eeea8254aacbe59809bd348ec1b4a274e695ca761e"
+      },
+      "retention-cases/held-writer-capture_held-KeyboardInterrupt/files/control/capture/held-parent.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "retention-cases/held-writer-capture_held-KeyboardInterrupt/files/control/capture/held-parent.stdout": {
+        "bytes": 354,
+        "sha256": "25683b5d6cf465662748ed520c4c91652ba453e7d49eb801b3021ae547d21ded"
+      },
+      "retention-cases/held-writer-capture_held-KeyboardInterrupt/files/control/capture/held-pre.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "retention-cases/held-writer-capture_held-KeyboardInterrupt/files/control/capture/held-pre.stdout": {
+        "bytes": 1950,
+        "sha256": "212be3f3bce9a905514aaabeb2b7a804989171bba79faec75582448604aae818"
+      },
+      "retention-cases/held-writer-capture_held-KeyboardInterrupt/files/control/manifest.json": {
+        "bytes": 1061828,
+        "sha256": "b6c29cb49bf2154eea1044fe63d370b33b0519112c8d4c5560f61b315d4cfe09"
+      },
+      "retention-cases/held-writer-capture_held-KeyboardInterrupt/files/owned_held_writer": {
+        "bytes": 12288,
+        "sha256": "ab1dc6679d942552a57c362810b20f64da434a5f06014f96f1b7ae06d1d432ea"
+      },
+      "retention-cases/held-writer-capture_held-KeyboardInterrupt/files/query_identity": {
+        "bytes": 16,
+        "sha256": "868bdc555c25b3e61924aeda956b6012b4ea710ab4fc5da5c0055ecdd0fb5738"
+      },
+      "retention-cases/held-writer-capture_held-SystemExit/case.json": {
+        "bytes": 2082,
+        "sha256": "c539ab99178370c601393ae5a707c031ef7c78333d81ed4d18faad85a0ab463f"
+      },
+      "retention-cases/held-writer-capture_held-SystemExit/files/control/capture/held-absence-0.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "retention-cases/held-writer-capture_held-SystemExit/files/control/capture/held-absence-0.stdout": {
+        "bytes": 1312,
+        "sha256": "11a2f2b42ec7e52390f0d18576c016c23fa92616e1fd24e0d4f5c8623c9cf64a"
+      },
+      "retention-cases/held-writer-capture_held-SystemExit/files/control/capture/held-detached.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "retention-cases/held-writer-capture_held-SystemExit/files/control/capture/held-detached.stdout": {
+        "bytes": 1943,
+        "sha256": "5d539ddb4b07f527239bf6f71e8b9335d594cbd74901ac1a898222ed9dcc0db6"
+      },
+      "retention-cases/held-writer-capture_held-SystemExit/files/control/capture/held-parent.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "retention-cases/held-writer-capture_held-SystemExit/files/control/capture/held-parent.stdout": {
+        "bytes": 354,
+        "sha256": "073eb89f5ca912a32fcf2ad045452b17c509b0e294f343378ce6de4923ba7cc8"
+      },
+      "retention-cases/held-writer-capture_held-SystemExit/files/control/capture/held-pre.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "retention-cases/held-writer-capture_held-SystemExit/files/control/capture/held-pre.stdout": {
+        "bytes": 1950,
+        "sha256": "06b943acd193dcf0ee0c9489948ceb3eca05f52d2d33560b690648783199bbcc"
+      },
+      "retention-cases/held-writer-capture_held-SystemExit/files/control/manifest.json": {
+        "bytes": 1061828,
+        "sha256": "ecc8e2dd43334e4104b6738963ec632f5f231fa9c6b434ada2f3edfc186bd6b8"
+      },
+      "retention-cases/held-writer-capture_held-SystemExit/files/owned_held_writer": {
+        "bytes": 12288,
+        "sha256": "ab1dc6679d942552a57c362810b20f64da434a5f06014f96f1b7ae06d1d432ea"
+      },
+      "retention-cases/held-writer-capture_held-SystemExit/files/query_identity": {
+        "bytes": 16,
+        "sha256": "868bdc555c25b3e61924aeda956b6012b4ea710ab4fc5da5c0055ecdd0fb5738"
+      },
+      "retention-cases/held-writer-mutation-row/case.json": {
+        "bytes": 2085,
+        "sha256": "805f439f2d8bd60a94c06fdb8acb03c84b681309b70ccafb98d65943bd3289b1"
+      },
+      "retention-cases/held-writer-mutation-row/files/control/capture/held-absence-0.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "retention-cases/held-writer-mutation-row/files/control/capture/held-absence-0.stdout": {
+        "bytes": 1312,
+        "sha256": "6dc9120557596f19dbb614d5cd6b4ac16b27efa69ef9bf5558ec4a22918f6a6e"
+      },
+      "retention-cases/held-writer-mutation-row/files/control/capture/held-detached.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "retention-cases/held-writer-mutation-row/files/control/capture/held-detached.stdout": {
+        "bytes": 1943,
+        "sha256": "3e50f4fee020fc4d09bba24a2723a281270211d301cc5ff2df67dd773ea55c10"
+      },
+      "retention-cases/held-writer-mutation-row/files/control/capture/held-parent.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "retention-cases/held-writer-mutation-row/files/control/capture/held-parent.stdout": {
+        "bytes": 354,
+        "sha256": "bc46cde6ab8df4472fb389b6cc1ca95110732f1c885617df01bd14f568171e9f"
+      },
+      "retention-cases/held-writer-mutation-row/files/control/capture/held-pre.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "retention-cases/held-writer-mutation-row/files/control/capture/held-pre.stdout": {
+        "bytes": 1950,
+        "sha256": "d9f10322687a591e89c1dc059da9fac46cbc0bf9ed2a8951dcd08699148331da"
+      },
+      "retention-cases/held-writer-mutation-row/files/control/manifest.json": {
+        "bytes": 1061828,
+        "sha256": "db9a167a8eb9237cd80989bfb8f6b47c5e597cb59537b85771ec6703780c934b"
+      },
+      "retention-cases/held-writer-mutation-row/files/owned_held_writer": {
+        "bytes": 12288,
+        "sha256": "ab1dc6679d942552a57c362810b20f64da434a5f06014f96f1b7ae06d1d432ea"
+      },
+      "retention-cases/held-writer-mutation-row/files/query_identity": {
+        "bytes": 16,
+        "sha256": "868bdc555c25b3e61924aeda956b6012b4ea710ab4fc5da5c0055ecdd0fb5738"
+      },
+      "retention-cases/held-writer-verify_unchanged_held-KeyboardInterrupt/case.json": {
+        "bytes": 2089,
+        "sha256": "3b74c8203aff3b2696c2dd7ae12adc5ddb551eb43bfbd389af3bde8d0fde3d36"
+      },
+      "retention-cases/held-writer-verify_unchanged_held-KeyboardInterrupt/files/control/capture/held-absence-0.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "retention-cases/held-writer-verify_unchanged_held-KeyboardInterrupt/files/control/capture/held-absence-0.stdout": {
+        "bytes": 1312,
+        "sha256": "acf6bca9eb5b80b6cc20c6015b4e0da489f594627c49fd7edb95879ade06ab94"
+      },
+      "retention-cases/held-writer-verify_unchanged_held-KeyboardInterrupt/files/control/capture/held-detached.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "retention-cases/held-writer-verify_unchanged_held-KeyboardInterrupt/files/control/capture/held-detached.stdout": {
+        "bytes": 1943,
+        "sha256": "11610fe15b5804b1f8643f1155bdd329bfc0849c2d4566464e662f58e526f247"
+      },
+      "retention-cases/held-writer-verify_unchanged_held-KeyboardInterrupt/files/control/capture/held-parent.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "retention-cases/held-writer-verify_unchanged_held-KeyboardInterrupt/files/control/capture/held-parent.stdout": {
+        "bytes": 354,
+        "sha256": "ef8280577d4680ff098110308f4badc896be7680b9029648674f199423be2d34"
+      },
+      "retention-cases/held-writer-verify_unchanged_held-KeyboardInterrupt/files/control/capture/held-pre.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "retention-cases/held-writer-verify_unchanged_held-KeyboardInterrupt/files/control/capture/held-pre.stdout": {
+        "bytes": 1950,
+        "sha256": "8c68f2b694d1ead80fb39a9c70565bb0e0f8c5a0bea66f25f2c880bbdc957c66"
+      },
+      "retention-cases/held-writer-verify_unchanged_held-KeyboardInterrupt/files/control/manifest.json": {
+        "bytes": 1061828,
+        "sha256": "7ce27dbaf4fbed3f87b255e6e75ed240b53ec091fd551cb204bcbffe50dbcf1f"
+      },
+      "retention-cases/held-writer-verify_unchanged_held-KeyboardInterrupt/files/owned_held_writer": {
+        "bytes": 12288,
+        "sha256": "ab1dc6679d942552a57c362810b20f64da434a5f06014f96f1b7ae06d1d432ea"
+      },
+      "retention-cases/held-writer-verify_unchanged_held-KeyboardInterrupt/files/query_identity": {
+        "bytes": 16,
+        "sha256": "868bdc555c25b3e61924aeda956b6012b4ea710ab4fc5da5c0055ecdd0fb5738"
+      },
+      "retention-cases/held-writer-verify_unchanged_held-SystemExit/case.json": {
+        "bytes": 2082,
+        "sha256": "71c0e400e9e7bda8af7c85c34449b360a1acbb33ae3d9203523f5cd7c344dcb4"
+      },
+      "retention-cases/held-writer-verify_unchanged_held-SystemExit/files/control/capture/held-absence-0.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "retention-cases/held-writer-verify_unchanged_held-SystemExit/files/control/capture/held-absence-0.stdout": {
+        "bytes": 1312,
+        "sha256": "d08ed70b13fbdb69d76dbb8b3b14392438f733451de936736b77126cc077bc2d"
+      },
+      "retention-cases/held-writer-verify_unchanged_held-SystemExit/files/control/capture/held-detached.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "retention-cases/held-writer-verify_unchanged_held-SystemExit/files/control/capture/held-detached.stdout": {
+        "bytes": 1943,
+        "sha256": "3466cb04b60c0475c56812e496bb4e91aacadeac2e76376558deeaed428e00f2"
+      },
+      "retention-cases/held-writer-verify_unchanged_held-SystemExit/files/control/capture/held-parent.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "retention-cases/held-writer-verify_unchanged_held-SystemExit/files/control/capture/held-parent.stdout": {
+        "bytes": 354,
+        "sha256": "ff722f971a368f0906c638b355432411dcf5f969528afc9f0bc66cb5745d7e53"
+      },
+      "retention-cases/held-writer-verify_unchanged_held-SystemExit/files/control/capture/held-pre.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "retention-cases/held-writer-verify_unchanged_held-SystemExit/files/control/capture/held-pre.stdout": {
+        "bytes": 1950,
+        "sha256": "33f1ace03ce2311c042d30bb927d3e66abb10b17e899b5b086eb4ac6a2653e36"
+      },
+      "retention-cases/held-writer-verify_unchanged_held-SystemExit/files/control/manifest.json": {
+        "bytes": 1061828,
+        "sha256": "5b4067e389e65f6e6eacf65122ff2b5399cbe3618c052db7ed88ae5159875e24"
+      },
+      "retention-cases/held-writer-verify_unchanged_held-SystemExit/files/owned_held_writer": {
+        "bytes": 12288,
+        "sha256": "ab1dc6679d942552a57c362810b20f64da434a5f06014f96f1b7ae06d1d432ea"
+      },
+      "retention-cases/held-writer-verify_unchanged_held-SystemExit/files/query_identity": {
+        "bytes": 16,
+        "sha256": "868bdc555c25b3e61924aeda956b6012b4ea710ab4fc5da5c0055ecdd0fb5738"
+      },
+      "retention-cases/held-writer-witness-row/case.json": {
+        "bytes": 2051,
+        "sha256": "89f1c71dfd92f7e20bb57b9b714ac36132ed453c1a4810d44e6467fdd9763a8c"
+      },
+      "retention-cases/held-writer-witness-row/files/control/capture/held-absence-0.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "retention-cases/held-writer-witness-row/files/control/capture/held-absence-0.stdout": {
+        "bytes": 1312,
+        "sha256": "d1a4260769258700758dbf0840925a49de047896799de617c1481a7be850408b"
+      },
+      "retention-cases/held-writer-witness-row/files/control/capture/held-detached.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "retention-cases/held-writer-witness-row/files/control/capture/held-detached.stdout": {
+        "bytes": 1943,
+        "sha256": "612d16c2cffabc4ccf20c22d81278353c8d242df379f1aa2eeeeb16e6c0b1853"
+      },
+      "retention-cases/held-writer-witness-row/files/control/capture/held-parent.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "retention-cases/held-writer-witness-row/files/control/capture/held-parent.stdout": {
+        "bytes": 354,
+        "sha256": "87f405822b14504e0dc91235c5bc94d6aec9aa8fb9c7bc95bc7786aba01b7684"
+      },
+      "retention-cases/held-writer-witness-row/files/control/capture/held-pre.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "retention-cases/held-writer-witness-row/files/control/capture/held-pre.stdout": {
+        "bytes": 1950,
+        "sha256": "5d75808a65b1e6898bb99473b73098c73a3f794be8d937b258c95876696d3b6d"
+      },
+      "retention-cases/held-writer-witness-row/files/control/manifest.json": {
+        "bytes": 1061828,
+        "sha256": "80796cb5b097225bd158f7ee4ebbdec76f132c5379458ed7a70f8c8260bbd185"
+      },
+      "retention-cases/held-writer-witness-row/files/owned_held_writer": {
+        "bytes": 12288,
+        "sha256": "ab1dc6679d942552a57c362810b20f64da434a5f06014f96f1b7ae06d1d432ea"
+      },
+      "retention-cases/held-writer-witness-row/files/query_identity": {
+        "bytes": 16,
+        "sha256": "868bdc555c25b3e61924aeda956b6012b4ea710ab4fc5da5c0055ecdd0fb5738"
+      },
+      "retention-cases/product-capture-KeyboardInterrupt/case.json": {
+        "bytes": 2214,
+        "sha256": "e3b962d88546ecc10c09ab08439eb464b07a3be70b28451671ecfb798c974ed5"
+      },
+      "retention-cases/product-capture-KeyboardInterrupt/files/observer/capture-manifest.json": {
+        "bytes": 2672063,
+        "sha256": "890e8ba74d234df8e195acfbe593b480ac01adc30350b38da9cf87c2bb5bceac"
+      },
+      "retention-cases/product-capture-KeyboardInterrupt/files/observer/capture/compiler.stderr": {
+        "bytes": 890,
+        "sha256": "bab46a1ee3804fc94e27de9622bba1afa75f0593aea9623277afa8a879b1f69d"
+      },
+      "retention-cases/product-capture-KeyboardInterrupt/files/observer/capture/compiler.stdout": {
+        "bytes": 16,
+        "sha256": "90e7024ba2d6c7217b1ff3660f0b6930815daccd19f8672e9f13b06010f083ad"
+      },
+      "retention-cases/product-capture-KeyboardInterrupt/files/observer/capture/pre-query.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "retention-cases/product-capture-KeyboardInterrupt/files/observer/capture/pre-query.stdout": {
+        "bytes": 1946,
+        "sha256": "20fd4302feeec56f1c042e4d7d538b115e6b919e00c8bfe8107a430ef719f755"
+      },
+      "retention-cases/product-capture-KeyboardInterrupt/files/observer/capture/sample.stderr": {
+        "bytes": 314,
+        "sha256": "141f94810756497f97ded30f318b36d748082c8d9c5de85f4807edd3daefb82c"
+      },
+      "retention-cases/product-capture-KeyboardInterrupt/files/observer/capture/sample.stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "retention-cases/product-capture-KeyboardInterrupt/files/observer/product-packet.json": {
+        "bytes": 6782,
+        "sha256": "410082e826f507e73e5844ce6a913e4252d4ab4e3c418fa2e660c3eebfc9a970"
+      },
+      "retention-cases/product-capture-KeyboardInterrupt/files/observer/sample.txt": {
+        "bytes": 1402,
+        "sha256": "30d9a0dc6cc9667e6185e4aa5b42d8ce0ac1e81a7bdb578fe8577f4a94bcf27b"
+      },
+      "retention-cases/product-capture-KeyboardInterrupt/files/query_identity": {
+        "bytes": 14,
+        "sha256": "1753589df5624d48834b450d0b77efcabaaab0f431def1fc699382ec7630a4cf"
+      },
+      "retention-cases/product-capture-KeyboardInterrupt/files/repo/bin/nanoc_c": {
+        "bytes": 12894648,
+        "sha256": "8c5ed9432b9a9378a236e5e6319f4983e8d2931a5c7be7c052e429bd597ff5c5"
+      },
+      "retention-cases/product-capture-KeyboardInterrupt/files/sample": {
+        "bytes": 14,
+        "sha256": "5a66c882b3df717404526e7e26d769633a4485bd1bf83f8aacf3ba553ebcf16c"
+      },
+      "retention-cases/product-capture-SystemExit/case.json": {
+        "bytes": 2207,
+        "sha256": "54d82a24b2d051b6c2db99e375e4222ff3dd5ae414972587619047853c075347"
+      },
+      "retention-cases/product-capture-SystemExit/files/observer/capture-manifest.json": {
+        "bytes": 2672063,
+        "sha256": "274071a89e340b48c2c60036dcc3375acc76f4f4bb9b7039ba65d023b11a68fb"
+      },
+      "retention-cases/product-capture-SystemExit/files/observer/capture/compiler.stderr": {
+        "bytes": 890,
+        "sha256": "069133465933cee82251e8d82d8b316ff0fb1aa279937c9602e516dbd04a3deb"
+      },
+      "retention-cases/product-capture-SystemExit/files/observer/capture/compiler.stdout": {
+        "bytes": 16,
+        "sha256": "90e7024ba2d6c7217b1ff3660f0b6930815daccd19f8672e9f13b06010f083ad"
+      },
+      "retention-cases/product-capture-SystemExit/files/observer/capture/pre-query.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "retention-cases/product-capture-SystemExit/files/observer/capture/pre-query.stdout": {
+        "bytes": 1946,
+        "sha256": "a4ec40df5c409c29aa616a30965f9b1447923cf3ad4a69a72bc3e3726409b479"
+      },
+      "retention-cases/product-capture-SystemExit/files/observer/capture/sample.stderr": {
+        "bytes": 314,
+        "sha256": "bd7ca80dbbfb81a4a883a763d32aca7e9e244f3e8e60111ced53c8c16272bd35"
+      },
+      "retention-cases/product-capture-SystemExit/files/observer/capture/sample.stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "retention-cases/product-capture-SystemExit/files/observer/product-packet.json": {
+        "bytes": 6751,
+        "sha256": "3337a43781d4bf7384048dc09c5b2c9722ecb5b62eaa3559437600e9ec262b8b"
+      },
+      "retention-cases/product-capture-SystemExit/files/observer/sample.txt": {
+        "bytes": 1402,
+        "sha256": "84aff68540f50b6c8b130254753ad837a005564db83d902f3417e5a210d2a434"
+      },
+      "retention-cases/product-capture-SystemExit/files/query_identity": {
+        "bytes": 14,
+        "sha256": "1753589df5624d48834b450d0b77efcabaaab0f431def1fc699382ec7630a4cf"
+      },
+      "retention-cases/product-capture-SystemExit/files/repo/bin/nanoc_c": {
+        "bytes": 12894648,
+        "sha256": "8c5ed9432b9a9378a236e5e6319f4983e8d2931a5c7be7c052e429bd597ff5c5"
+      },
+      "retention-cases/product-capture-SystemExit/files/sample": {
+        "bytes": 14,
+        "sha256": "5a66c882b3df717404526e7e26d769633a4485bd1bf83f8aacf3ba553ebcf16c"
+      },
+      "retention-cases/product-mutation-row/case.json": {
+        "bytes": 2576,
+        "sha256": "bf93e707bbb8c948a566feeb1e4acba81d2bfb8711cc467ed2e3f0f4c6331a61"
+      },
+      "retention-cases/product-mutation-row/files/observer/capture-manifest.json": {
+        "bytes": 2675068,
+        "sha256": "891959989712f71bcf2806a94c912eaae7070e011c10a10f8a327b0502e68fbe"
+      },
+      "retention-cases/product-mutation-row/files/observer/capture/compiler.stderr": {
+        "bytes": 889,
+        "sha256": "9da22505a1726b545ef603226a1b367c9b93839f9bedb27d789c70ca5e067b37"
+      },
+      "retention-cases/product-mutation-row/files/observer/capture/compiler.stdout": {
+        "bytes": 16,
+        "sha256": "90e7024ba2d6c7217b1ff3660f0b6930815daccd19f8672e9f13b06010f083ad"
+      },
+      "retention-cases/product-mutation-row/files/observer/capture/post-query.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "retention-cases/product-mutation-row/files/observer/capture/post-query.stdout": {
+        "bytes": 1946,
+        "sha256": "cde5c590cbb2d5692d060dd27fb798c40eb8d3fdb93abddc3c7a095b32e7d2ef"
+      },
+      "retention-cases/product-mutation-row/files/observer/capture/pre-query.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "retention-cases/product-mutation-row/files/observer/capture/pre-query.stdout": {
+        "bytes": 1946,
+        "sha256": "cf0dea65fefe7d9ede92a11527abb0092ec9992ff2624f688fdf1b3d6c805f9a"
+      },
+      "retention-cases/product-mutation-row/files/observer/capture/sample.stderr": {
+        "bytes": 314,
+        "sha256": "01845489537dd7af2408d02e5ffea90076c9a4aadc2dc6bb6a645b067d30c4cc"
+      },
+      "retention-cases/product-mutation-row/files/observer/capture/sample.stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "retention-cases/product-mutation-row/files/observer/product-packet.json": {
+        "bytes": 2890423,
+        "sha256": "89f8389020e9d174bf5eb8f7a4e131a43203fe6aa5f92a5616e55cf7f3e17dd6"
+      },
+      "retention-cases/product-mutation-row/files/observer/sample.txt": {
+        "bytes": 1402,
+        "sha256": "be5c6b14655affa57621b8a96166c0336f71f8a6e86c17a219ebeb8c9ec50c50"
+      },
+      "retention-cases/product-mutation-row/files/query_identity": {
+        "bytes": 14,
+        "sha256": "1753589df5624d48834b450d0b77efcabaaab0f431def1fc699382ec7630a4cf"
+      },
+      "retention-cases/product-mutation-row/files/repo/bin/nanoc_c": {
+        "bytes": 12894648,
+        "sha256": "8c5ed9432b9a9378a236e5e6319f4983e8d2931a5c7be7c052e429bd597ff5c5"
+      },
+      "retention-cases/product-mutation-row/files/sample": {
+        "bytes": 14,
+        "sha256": "5a66c882b3df717404526e7e26d769633a4485bd1bf83f8aacf3ba553ebcf16c"
+      },
+      "retention-cases/product-verify_unchanged-KeyboardInterrupt/case.json": {
+        "bytes": 2572,
+        "sha256": "6e0d79e0026a496fb41f81ad923991afafd48fbf4cab81bb65183d4394f0f333"
+      },
+      "retention-cases/product-verify_unchanged-KeyboardInterrupt/files/observer/capture-manifest.json": {
+        "bytes": 2675068,
+        "sha256": "335f25c8d9483e3aeabbc9dabeba688ed6294f0a6720458702595b2594c3acbb"
+      },
+      "retention-cases/product-verify_unchanged-KeyboardInterrupt/files/observer/capture/compiler.stderr": {
+        "bytes": 888,
+        "sha256": "47457fc8564ee9584a204c7c4309d36dd8e2951fc6383eb346378cec34e43358"
+      },
+      "retention-cases/product-verify_unchanged-KeyboardInterrupt/files/observer/capture/compiler.stdout": {
+        "bytes": 16,
+        "sha256": "90e7024ba2d6c7217b1ff3660f0b6930815daccd19f8672e9f13b06010f083ad"
+      },
+      "retention-cases/product-verify_unchanged-KeyboardInterrupt/files/observer/capture/post-query.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "retention-cases/product-verify_unchanged-KeyboardInterrupt/files/observer/capture/post-query.stdout": {
+        "bytes": 1946,
+        "sha256": "ab75d69819c6e87b97fc671c150226ac225bdffc238bc9fd93db8c3721a7a203"
+      },
+      "retention-cases/product-verify_unchanged-KeyboardInterrupt/files/observer/capture/pre-query.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "retention-cases/product-verify_unchanged-KeyboardInterrupt/files/observer/capture/pre-query.stdout": {
+        "bytes": 1946,
+        "sha256": "cc9b0faf54ef63ae0fa101b977a4b3fc070fed7c9648f6b54f840af6f4dd5578"
+      },
+      "retention-cases/product-verify_unchanged-KeyboardInterrupt/files/observer/capture/sample.stderr": {
+        "bytes": 314,
+        "sha256": "d439567613eb7b38ae6f40c76316265780b18d990766a753fdbef39332a01b0b"
+      },
+      "retention-cases/product-verify_unchanged-KeyboardInterrupt/files/observer/capture/sample.stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "retention-cases/product-verify_unchanged-KeyboardInterrupt/files/observer/product-packet.json": {
+        "bytes": 2890415,
+        "sha256": "c64be9eb07e4aad72f18839346e83288906901dc939b4fc5a049c62f087235f3"
+      },
+      "retention-cases/product-verify_unchanged-KeyboardInterrupt/files/observer/sample.txt": {
+        "bytes": 1402,
+        "sha256": "9812a6c3d0281c242499ecff7ea12585d55c419e32352651af34945cfc7efef0"
+      },
+      "retention-cases/product-verify_unchanged-KeyboardInterrupt/files/query_identity": {
+        "bytes": 14,
+        "sha256": "1753589df5624d48834b450d0b77efcabaaab0f431def1fc699382ec7630a4cf"
+      },
+      "retention-cases/product-verify_unchanged-KeyboardInterrupt/files/repo/bin/nanoc_c": {
+        "bytes": 12894648,
+        "sha256": "8c5ed9432b9a9378a236e5e6319f4983e8d2931a5c7be7c052e429bd597ff5c5"
+      },
+      "retention-cases/product-verify_unchanged-KeyboardInterrupt/files/sample": {
+        "bytes": 14,
+        "sha256": "5a66c882b3df717404526e7e26d769633a4485bd1bf83f8aacf3ba553ebcf16c"
+      },
+      "retention-cases/product-verify_unchanged-SystemExit/case.json": {
+        "bytes": 2565,
+        "sha256": "a86c316984afa29532c84e0aa752e4b8bb5a294a6f5db1ca1f5eac6f91d0c889"
+      },
+      "retention-cases/product-verify_unchanged-SystemExit/files/observer/capture-manifest.json": {
+        "bytes": 2675068,
+        "sha256": "9256e2dc641bb6c227c0e1f761ef0f46f02a362a7445bb3afccd467abf69415d"
+      },
+      "retention-cases/product-verify_unchanged-SystemExit/files/observer/capture/compiler.stderr": {
+        "bytes": 889,
+        "sha256": "e40382139a52f822c8c81a84e9754807b7339913506e1a7b49b02be227ea60f8"
+      },
+      "retention-cases/product-verify_unchanged-SystemExit/files/observer/capture/compiler.stdout": {
+        "bytes": 16,
+        "sha256": "90e7024ba2d6c7217b1ff3660f0b6930815daccd19f8672e9f13b06010f083ad"
+      },
+      "retention-cases/product-verify_unchanged-SystemExit/files/observer/capture/post-query.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "retention-cases/product-verify_unchanged-SystemExit/files/observer/capture/post-query.stdout": {
+        "bytes": 1946,
+        "sha256": "2d080aecd8ca9edc95a4145b98ec3756e222eac34a8d991f1f033b37b11bbb04"
+      },
+      "retention-cases/product-verify_unchanged-SystemExit/files/observer/capture/pre-query.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "retention-cases/product-verify_unchanged-SystemExit/files/observer/capture/pre-query.stdout": {
+        "bytes": 1946,
+        "sha256": "52e902c9e372482c00ac667d87576896418ef75264568e94a6bccf4d84186c71"
+      },
+      "retention-cases/product-verify_unchanged-SystemExit/files/observer/capture/sample.stderr": {
+        "bytes": 314,
+        "sha256": "1f580c1aec2ba3f937befabc1fa95f34a3629070969649108c6615c8d2f25a22"
+      },
+      "retention-cases/product-verify_unchanged-SystemExit/files/observer/capture/sample.stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "retention-cases/product-verify_unchanged-SystemExit/files/observer/product-packet.json": {
+        "bytes": 2890380,
+        "sha256": "a413b9ddccdb778ff0290b48401338c1481835639b03362d8f5d1854aa23d7de"
+      },
+      "retention-cases/product-verify_unchanged-SystemExit/files/observer/sample.txt": {
+        "bytes": 1402,
+        "sha256": "f2dc2c50713b93561e52c537df964fb4b1dd8297e26dc974adac84c8a808c3e4"
+      },
+      "retention-cases/product-verify_unchanged-SystemExit/files/query_identity": {
+        "bytes": 14,
+        "sha256": "1753589df5624d48834b450d0b77efcabaaab0f431def1fc699382ec7630a4cf"
+      },
+      "retention-cases/product-verify_unchanged-SystemExit/files/repo/bin/nanoc_c": {
+        "bytes": 12894648,
+        "sha256": "8c5ed9432b9a9378a236e5e6319f4983e8d2931a5c7be7c052e429bd597ff5c5"
+      },
+      "retention-cases/product-verify_unchanged-SystemExit/files/sample": {
+        "bytes": 14,
+        "sha256": "5a66c882b3df717404526e7e26d769633a4485bd1bf83f8aacf3ba553ebcf16c"
+      },
+      "retention-cases/product-witness-row/case.json": {
+        "bytes": 2534,
+        "sha256": "a21a53bc0395ec60b67678c7f0a45437ff94af1ad3b8e3b97c058eda9abaaa84"
+      },
+      "retention-cases/product-witness-row/files/observer/capture-manifest.json": {
+        "bytes": 2675068,
+        "sha256": "00d2a79625542cbd3ec7f5bcaef013528cb46954dd9857d2f7b18c86cedde052"
+      },
+      "retention-cases/product-witness-row/files/observer/capture/compiler.stderr": {
+        "bytes": 889,
+        "sha256": "9e7c7e4ab233e055d1929ff78a87bd26a276f69111b789661be53be9cbba2102"
+      },
+      "retention-cases/product-witness-row/files/observer/capture/compiler.stdout": {
+        "bytes": 16,
+        "sha256": "90e7024ba2d6c7217b1ff3660f0b6930815daccd19f8672e9f13b06010f083ad"
+      },
+      "retention-cases/product-witness-row/files/observer/capture/post-query.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "retention-cases/product-witness-row/files/observer/capture/post-query.stdout": {
+        "bytes": 1946,
+        "sha256": "f263a745cb6416a733adc25ec0fcdd1201cc82af0262d60ab6e2fb68510e46a8"
+      },
+      "retention-cases/product-witness-row/files/observer/capture/pre-query.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "retention-cases/product-witness-row/files/observer/capture/pre-query.stdout": {
+        "bytes": 1946,
+        "sha256": "89b4b3d76e874ca4c30bf57f6b6a210fafd1af1dc8fa116a73c0b66f78ddacfd"
+      },
+      "retention-cases/product-witness-row/files/observer/capture/sample.stderr": {
+        "bytes": 314,
+        "sha256": "87e1e5bd2997e50cc441333840eabf8eb3ba95d98b816744bc65f6d29c999e67"
+      },
+      "retention-cases/product-witness-row/files/observer/capture/sample.stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "retention-cases/product-witness-row/files/observer/product-packet.json": {
+        "bytes": 1143142,
+        "sha256": "c1ca7ccfd810fb9ac511b0e843c79d5df0f2612c658e7ed87ec5981932a5133f"
+      },
+      "retention-cases/product-witness-row/files/observer/sample.txt": {
+        "bytes": 1402,
+        "sha256": "6036dda85402c1bc00d9dcffc4a3b66d84bbcecdc313331a8b24fd5cfde198c7"
+      },
+      "retention-cases/product-witness-row/files/query_identity": {
+        "bytes": 14,
+        "sha256": "1753589df5624d48834b450d0b77efcabaaab0f431def1fc699382ec7630a4cf"
+      },
+      "retention-cases/product-witness-row/files/repo/bin/nanoc_c": {
+        "bytes": 12894648,
+        "sha256": "8c5ed9432b9a9378a236e5e6319f4983e8d2931a5c7be7c052e429bd597ff5c5"
+      },
+      "retention-cases/product-witness-row/files/sample": {
+        "bytes": 14,
+        "sha256": "5a66c882b3df717404526e7e26d769633a4485bd1bf83f8aacf3ba553ebcf16c"
+      },
+      "retention-controls.json": {
+        "bytes": 5269,
+        "sha256": "0b9055e5d926c956de6341b7c801bbb5c08488e6b2e099a03e7edda117f430c0"
+      },
+      "wrong-parent/capture.json": {
+        "bytes": 3865,
+        "sha256": "04bfa8c07a6dbbf816467a950a290f4d1158529ebbcc649888b6b6b8bea810a8"
+      },
+      "wrong-parent/files/control/capture/parent-a-post.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wrong-parent/files/control/capture/parent-a-post.stdout": {
+        "bytes": 1934,
+        "sha256": "3bc433d16b153156c2c1d8a1d4eb0432c3793e1162d0c0fc767f0cfb877be838"
+      },
+      "wrong-parent/files/control/capture/parent-a-pre.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wrong-parent/files/control/capture/parent-a-pre.stdout": {
+        "bytes": 1934,
+        "sha256": "f29608c8cc05afc1f6e4d7f3bb85e737ce5075918fda9835cc751631708ec01a"
+      },
+      "wrong-parent/files/control/capture/parent-a.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wrong-parent/files/control/capture/parent-a.stdout": {
+        "bytes": 920,
+        "sha256": "52fdb1fe89983843d45b90eb1f8cdb3f6019595e2be5bd0d132587bf315a953a"
+      },
+      "wrong-parent/files/control/capture/parent-b-post.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wrong-parent/files/control/capture/parent-b-post.stdout": {
+        "bytes": 1934,
+        "sha256": "4256436998c71f1dcd5969aeeb288974bc92b15fbf6ec45c1dbd0b50cc06cfe9"
+      },
+      "wrong-parent/files/control/capture/parent-b-pre.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wrong-parent/files/control/capture/parent-b-pre.stdout": {
+        "bytes": 1934,
+        "sha256": "bce2c589a71d691b7c5d4cf29da97ea599e2bbcb813ee3d4034f7e84cbf63ba8"
+      },
+      "wrong-parent/files/control/capture/parent-b.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wrong-parent/files/control/capture/parent-b.stdout": {
+        "bytes": 920,
+        "sha256": "9e7fc08429ea084392557a2ece9e08ebf6f7d2825b579a338288daa883a6f3d4"
+      },
+      "wrong-parent/files/control/capture/wrong-parent-query.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wrong-parent/files/control/capture/wrong-parent-query.stdout": {
+        "bytes": 1934,
+        "sha256": "8c2dfd6978ca45d6ffcc3a557111ce44f954fe12ea972b05d016de4021dee586"
+      },
+      "wrong-parent/files/control/manifest.json": {
+        "bytes": 51349,
+        "sha256": "b73215d2259513730e7fe85e1d758bb3cbf2f7175da9fdb1f856ce117ec854b5"
+      },
+      "wrong-parent/files/owned_fixture": {
+        "bytes": 12288,
+        "sha256": "ab1dc6679d942552a57c362810b20f64da434a5f06014f96f1b7ae06d1d432ea"
+      },
+      "wrong-parent/files/query_identity": {
+        "bytes": 16,
+        "sha256": "868bdc555c25b3e61924aeda956b6012b4ea710ab4fc5da5c0055ecdd0fb5738"
+      },
+      "wrong-parent/returned.json": {
+        "bytes": 68476,
+        "sha256": "3012c21318c46097f5725cd3480854cfbb3a05c8d78b82b6c8741331ec02e489"
+      }
+    },
+    "root": "/vol1/nanolang/qualification-sidecars/fullreader-cold-1796640725452333965/py312-normal/producer-captures"
+  },
+  "projection_before": {
+    "files": {
+      "model_projection.py": {
+        "bytes": 6838,
+        "sha256": "4d4df5815a4edb12932ae9ecd5389eca74e90b755d5c1f0ba6e85795ca6fb8da"
+      }
+    },
+    "root": "/vol1/nanolang/qualification-sidecars/fullreader-cold-1796640725452333965/package/qualification"
+  },
   "roots": {
     "files": {
       "entry-ready.json": {

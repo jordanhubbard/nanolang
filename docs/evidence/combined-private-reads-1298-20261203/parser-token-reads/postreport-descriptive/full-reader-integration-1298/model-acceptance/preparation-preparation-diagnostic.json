@@ -1,0 +1,8 @@
+{
+  "instrumented": false,
+  "need_exceptions": [],
+  "events_seen": 0,
+  "dropped": 0,
+  "returned": true,
+  "error_type": null
+}

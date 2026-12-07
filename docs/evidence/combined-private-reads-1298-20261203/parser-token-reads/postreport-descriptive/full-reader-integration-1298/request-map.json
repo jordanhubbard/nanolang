@@ -569,6 +569,7 @@
         ]
       },
       "imports": [
+        "_strptime",
         "_thread",
         "binascii",
         "dataclasses",

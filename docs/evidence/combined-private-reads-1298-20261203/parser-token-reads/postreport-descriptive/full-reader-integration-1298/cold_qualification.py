@@ -7,6 +7,7 @@ from pathlib import Path
 import resource
 import signal
 import subprocess
+import sys
 import time
 
 BASE = Path(__file__).resolve().parent
@@ -106,6 +107,13 @@ def package_directories(package, relative):
 
 
 def main():
+    owner_focus = sys.argv[1:] == ['--owner-focus']
+    projection_focus = sys.argv[1:] == ['--projection-focus']
+    preparation_focus = sys.argv[1:] == ['--preparation-focus']
+    focus = owner_focus or projection_focus or preparation_focus
+    focus_name = 'owner' if owner_focus else 'projection' if projection_focus else 'preparation'
+    need(focus or not sys.argv[1:])
+    modes_to_run = MODES[:1] if focus else MODES
     need(BASE == ROOT / 'docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/full-reader-integration-1298')
     # The external review receipt pins this file and cold-execution-pins.json.
     # These checks prevent accidentally staging different reviewed inputs.
@@ -118,7 +126,7 @@ def main():
     source_raw = checked(BASE / 'package-source-map.json', pins['source_map'])
     source_map = json.loads(source_raw)
     need(source_map['bootstrap']['bytes'] == len(original) and source_map['bootstrap']['sha256'] == sha(original))
-    nonce = 'cold-' + str(time.time_ns())
+    nonce = (focus_name + '-focus-' if focus else 'cold-') + str(time.time_ns())
     admit(OUTPUT)
     cohort = OUTPUT / ('fullreader-' + nonce)
     cohort.mkdir(mode=0o700)
@@ -149,6 +157,13 @@ def main():
         relative = 'model-sources/' + name
         package_directories(package, relative)
         write(package / relative, raw)
+    preparation_map = json.loads(checked(BASE / 'model-inputs.json', pins['qualification']['model-inputs.json']))['preparation_sources']
+    for name, ref in sorted(preparation_map['files'].items()):
+        need(Path(name).name == name and name not in ('', '.', '..'))
+        raw = checked(ROOT / ref['source'], {key: ref[key] for key in ('bytes', 'sha256')})
+        relative = 'preparation-model-sources/' + name
+        package_directories(package, relative)
+        write(package / relative, raw)
     target = SYSTEM_BASE / nonce / 'package'
     before = b"INSTALL_ROOT = '/usr/lib/nanolang/independent-reader-v1'"
     after = ('INSTALL_ROOT = ' + repr(str(target))).encode()
@@ -175,7 +190,9 @@ def main():
            driver_sha256=sha(own_raw), worker_sha256=sha(worker_raw),
            bootstrap_original_sha256=sha(original), bootstrap_variant_sha256=sha(variant),
            only_bootstrap_install_root_substituted=True, mount_target=str(target),
-           source_package=str(package), modes=MODES, package_modes=modes, volume=volume,
+           source_package=str(package), modes=modes_to_run, package_modes=modes, volume=volume,
+           owner_focus_only=owner_focus, projection_focus_only=projection_focus,
+           preparation_focus_only=preparation_focus,
            max_mode_seconds=300, cleanup_seconds=CLEANUP_SECONDS,
            whole_artifact_acceptance=False, native_execution=False))
     primary = None
@@ -197,7 +214,7 @@ def main():
         need(mounted['mounted'] and mounted['fstype'] == 'ext4' and
              {'ro', 'nosuid', 'nodev', 'noexec'} <= set(mounted['options']))
         record(cohort / 'mounted.json', mounted)
-        for mode, executable, optimized in MODES:
+        for mode, executable, optimized in modes_to_run:
             admit(cohort)
             folder = cohort / mode
             folder.mkdir(mode=0o700)
@@ -210,6 +227,8 @@ def main():
             argv = [executable, '-I', '-S', '-B'] + (['-O'] if optimized else [])
             argv += [str(target / 'cold_worker.py'), str(target), sha(variant), str(folder),
                      str(len(execution_raw)), sha(execution_raw)]
+            if focus:
+                argv.append(focus_name + '-focus')
             env = dict(ENVIRONMENT, TMPDIR=str(folder))
             started = time.monotonic()
             admit(folder)
@@ -247,9 +266,13 @@ def main():
             if code != 0 or timed_out:
                 break
             body = json.loads((folder / 'stdout.json').read_bytes())
-            need(body['complete'] is True and body['whole_artifact_graph_tested'] is True and
-                 body['whole_artifact']['complete'] is True)
-        complete = len(results) == 4 and all(r['exit_code'] == 0 and not r['timed_out'] for r in results)
+            if focus:
+                need(body['complete'] is True and body[focus_name + '_probe_checked'] is True and
+                     body['whole_artifact_graph_tested'] is False)
+            else:
+                need(body['complete'] is True and body['whole_artifact_graph_tested'] is True and
+                     body['whole_artifact']['complete'] is True)
+        complete = len(results) == len(modes_to_run) and all(r['exit_code'] == 0 and not r['timed_out'] for r in results)
     except BaseException as error:
         primary = error
     finally:
@@ -302,7 +325,9 @@ def main():
             signal.signal(number, handler)
     result = dict(kind='full_reader_cold_batch', complete=complete and not cleanup_errors and primary is None,
         results=results, cleanup=cleanup, primary_error=None if primary is None else repr(primary),
-        whole_artifact_graph_tested=False, native_execution=False)
+        owner_focus_only=owner_focus, projection_focus_only=projection_focus,
+        preparation_focus_only=preparation_focus,
+        whole_artifact_graph_tested=complete and not focus, native_execution=False)
     try:
         record(cohort / 'result.json', result)
     except BaseException as error:

@@ -1,0 +1,26 @@
+{
+  "children": [
+    {
+      "pid": 3155613,
+      "returncode": 0
+    },
+    {
+      "pid": 3157262,
+      "returncode": 0
+    },
+    {
+      "pid": 3159676,
+      "returncode": 0
+    },
+    {
+      "pid": 3162418,
+      "returncode": 0
+    }
+  ],
+  "errors": [],
+  "live_children": [],
+  "mount": {
+    "mounted": false,
+    "target": "/run/nanolang-reader-qualification/cold-1796646110526239490/package"
+  }
+}
