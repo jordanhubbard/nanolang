@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/api-schema-acceptance/check.py", line 265, in <module>
+    main()
+    ~~~~^^
+  File "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/api-schema-acceptance/check.py", line 201, in main
+    result['api'] = api.run(worker)
+                    ~~~~~~~^^^^^^^^
+  File "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/api-schema-acceptance/api_controls.py", line 114, in run
+    with monitor.monitored() as seed_hits:
+         ~~~~~~~~~~~~~~~~~^^
+  File "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2/lib/python3.15/contextlib.py", line 210, in __exit__
+    next(self.gen)
+    ~~~~^^^^^^^^^^
+  File "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-adoption-1346/check.py", line 113, in monitored
+    need('API no first stdlib imports',set(sys.modules)-set(STATIC+DYNAMIC)<=before)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication-adoption-1346/check.py", line 16, in need
+    if not ok:raise AssertionError(label)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: API no first stdlib imports

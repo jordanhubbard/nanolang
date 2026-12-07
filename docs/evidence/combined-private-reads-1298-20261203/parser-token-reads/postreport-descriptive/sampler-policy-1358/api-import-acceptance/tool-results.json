@@ -1,0 +1,233 @@
+{
+  "review_invocation_sha256": "0f6cf5053d7567188f3480a76dd28a32cbbf865739ba4b9ea5b1cc3980da91d6",
+  "artifact_root": "/vol1/nanolang/qualification-sidecars/sampler1358apiinit-1796627040846174044",
+  "all_input_pins_verified": 4626,
+  "required_subset_verified": 91,
+  "prior_schema_inputs_verified": 4610,
+  "prior_caller_evidence_sha256": "41f088e729713ac718e9b3751c1a53194191a9a596224c7cd16f6fcde6a59646",
+  "prior_caller_count_verified": 21,
+  "prior_caller_dependency_domain_unchanged": true,
+  "old_ledger_alias": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/api-import-acceptance/reviewed-roadmap.txt",
+  "projection_sha256": "b37521159c0178ccf637f4b79eff30c3dc48b084a8a16c145ff4ea19d4bbce13",
+  "volume_free_inodes": 244195206,
+  "output_parent_free_inodes": 244195206,
+  "mount": {
+    "source": "/dev/sdb1",
+    "target": "/vol1",
+    "fstype": "ext4",
+    "options": "rw,nosuid,nodev,noatime"
+  },
+  "retries": 0,
+  "admissions": [
+    {
+      "kind": "exclusive reservation",
+      "volume_free_inodes": 244195206,
+      "parent_free_inodes": 197045722,
+      "monotonic_ns": 158363641605797
+    },
+    {
+      "kind": "cohort root",
+      "volume_free_inodes": 244195206,
+      "parent_free_inodes": 244195206,
+      "monotonic_ns": 158363641744070
+    },
+    {
+      "kind": "mode py315-normal",
+      "volume_free_inodes": 244195205,
+      "parent_free_inodes": 244195205,
+      "monotonic_ns": 158363641812583
+    },
+    {
+      "kind": "stdout py315-normal",
+      "volume_free_inodes": 244195204,
+      "parent_free_inodes": 244195204,
+      "monotonic_ns": 158363641850375
+    },
+    {
+      "kind": "stderr py315-normal",
+      "volume_free_inodes": 244195203,
+      "parent_free_inodes": 244195203,
+      "monotonic_ns": 158363641870248
+    },
+    {
+      "kind": "mode py315-optimized",
+      "volume_free_inodes": 244195197,
+      "parent_free_inodes": 244195197,
+      "monotonic_ns": 158367804930210
+    },
+    {
+      "kind": "stdout py315-optimized",
+      "volume_free_inodes": 244195196,
+      "parent_free_inodes": 244195196,
+      "monotonic_ns": 158367805019555
+    },
+    {
+      "kind": "stderr py315-optimized",
+      "volume_free_inodes": 244195195,
+      "parent_free_inodes": 244195195,
+      "monotonic_ns": 158367805039347
+    },
+    {
+      "kind": "mode py312-normal",
+      "volume_free_inodes": 244195095,
+      "parent_free_inodes": 244195095,
+      "monotonic_ns": 158376202564246
+    },
+    {
+      "kind": "stdout py312-normal",
+      "volume_free_inodes": 244195094,
+      "parent_free_inodes": 244195094,
+      "monotonic_ns": 158376202647527
+    },
+    {
+      "kind": "stderr py312-normal",
+      "volume_free_inodes": 244195093,
+      "parent_free_inodes": 244195093,
+      "monotonic_ns": 158376202677895
+    },
+    {
+      "kind": "mode py312-optimized",
+      "volume_free_inodes": 244194993,
+      "parent_free_inodes": 244194993,
+      "monotonic_ns": 158384886182146
+    },
+    {
+      "kind": "stdout py312-optimized",
+      "volume_free_inodes": 244194992,
+      "parent_free_inodes": 244194992,
+      "monotonic_ns": 158384886247619
+    },
+    {
+      "kind": "stderr py312-optimized",
+      "volume_free_inodes": 244194991,
+      "parent_free_inodes": 244194991,
+      "monotonic_ns": 158384886267555
+    }
+  ],
+  "workers": [
+    {
+      "mode": "py315-normal",
+      "run_callers": false,
+      "cwd": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204",
+      "argv": [
+        "/usr/bin/env",
+        "-i",
+        "PATH=/usr/bin:/bin",
+        "LANG=C.UTF-8",
+        "LC_ALL=C.UTF-8",
+        "TMPDIR=/vol1/nanolang/qualification-sidecars/sampler1358apiinit-1796627040846174044/py315-normal/private",
+        "/usr/bin/timeout",
+        "--signal=TERM",
+        "--kill-after=2s",
+        "90s",
+        "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2/bin/python3.15",
+        "-I",
+        "-S",
+        "-B",
+        "-P",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/api-import-acceptance/check.py",
+        "py315-normal",
+        "/vol1/nanolang/qualification-sidecars/sampler1358apiinit-1796627040846174044/py315-normal"
+      ],
+      "pid": 1601568,
+      "exit_code": 0,
+      "seconds": 4.16266234300565,
+      "stdout_sha256": "a734fa5ae823008eb5d417a08e97ddf51f6bdbebe6db085934f509b5422f15e5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "mode": "py315-optimized",
+      "run_callers": true,
+      "cwd": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204",
+      "argv": [
+        "/usr/bin/env",
+        "-i",
+        "PATH=/usr/bin:/bin",
+        "LANG=C.UTF-8",
+        "LC_ALL=C.UTF-8",
+        "TMPDIR=/vol1/nanolang/qualification-sidecars/sampler1358apiinit-1796627040846174044/py315-optimized/private",
+        "/usr/bin/timeout",
+        "--signal=TERM",
+        "--kill-after=2s",
+        "90s",
+        "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2/bin/python3.15",
+        "-I",
+        "-S",
+        "-B",
+        "-P",
+        "-O",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/api-import-acceptance/check.py",
+        "py315-optimized",
+        "/vol1/nanolang/qualification-sidecars/sampler1358apiinit-1796627040846174044/py315-optimized"
+      ],
+      "pid": 1601855,
+      "exit_code": 0,
+      "seconds": 8.397060607996536,
+      "stdout_sha256": "a694e71fc8ea13cd5208a074e79a2ee983135e354f0ef5a8723dc3a109ea0871",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "mode": "py312-normal",
+      "run_callers": true,
+      "cwd": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204",
+      "argv": [
+        "/usr/bin/env",
+        "-i",
+        "PATH=/usr/bin:/bin",
+        "LANG=C.UTF-8",
+        "LC_ALL=C.UTF-8",
+        "TMPDIR=/vol1/nanolang/qualification-sidecars/sampler1358apiinit-1796627040846174044/py312-normal/private",
+        "/usr/bin/timeout",
+        "--signal=TERM",
+        "--kill-after=2s",
+        "90s",
+        "/usr/bin/python3.12",
+        "-I",
+        "-S",
+        "-B",
+        "-P",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/api-import-acceptance/check.py",
+        "py312-normal",
+        "/vol1/nanolang/qualification-sidecars/sampler1358apiinit-1796627040846174044/py312-normal"
+      ],
+      "pid": 1602309,
+      "exit_code": 0,
+      "seconds": 8.683072535990505,
+      "stdout_sha256": "63e0fd1b5178eb170a0697978f612a514779fe8c6e99689d02870df9f1d67b4e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "mode": "py312-optimized",
+      "run_callers": true,
+      "cwd": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204",
+      "argv": [
+        "/usr/bin/env",
+        "-i",
+        "PATH=/usr/bin:/bin",
+        "LANG=C.UTF-8",
+        "LC_ALL=C.UTF-8",
+        "TMPDIR=/vol1/nanolang/qualification-sidecars/sampler1358apiinit-1796627040846174044/py312-optimized/private",
+        "/usr/bin/timeout",
+        "--signal=TERM",
+        "--kill-after=2s",
+        "90s",
+        "/usr/bin/python3.12",
+        "-I",
+        "-S",
+        "-B",
+        "-P",
+        "-O",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/api-import-acceptance/check.py",
+        "py312-optimized",
+        "/vol1/nanolang/qualification-sidecars/sampler1358apiinit-1796627040846174044/py312-optimized"
+      ],
+      "pid": 1603001,
+      "exit_code": 0,
+      "seconds": 8.723881712998264,
+      "stdout_sha256": "ed492a53b8854a73564f1ce33de846399e0be40ae6851116118a4bbfb629887d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "all_input_pins_unchanged_after": true,
+  "cohort_complete": true
+}

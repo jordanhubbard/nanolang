@@ -1,0 +1,30 @@
+{
+  "review_invocation_sha256": "0f6cf5053d7567188f3480a76dd28a32cbbf865739ba4b9ea5b1cc3980da91d6",
+  "artifact_root": "/vol1/nanolang/qualification-sidecars/sampler1358apiinit-1796627040846174044",
+  "all_input_pins_verified": 4626,
+  "required_subset_verified": 91,
+  "prior_schema_inputs_verified": 4610,
+  "prior_caller_evidence_sha256": "41f088e729713ac718e9b3751c1a53194191a9a596224c7cd16f6fcde6a59646",
+  "prior_caller_count_verified": 21,
+  "prior_caller_dependency_domain_unchanged": true,
+  "old_ledger_alias": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/api-import-acceptance/reviewed-roadmap.txt",
+  "projection_sha256": "b37521159c0178ccf637f4b79eff30c3dc48b084a8a16c145ff4ea19d4bbce13",
+  "volume_free_inodes": 244195206,
+  "output_parent_free_inodes": 244195206,
+  "mount": {
+    "source": "/dev/sdb1",
+    "target": "/vol1",
+    "fstype": "ext4",
+    "options": "rw,nosuid,nodev,noatime"
+  },
+  "retries": 0,
+  "admissions": [
+    {
+      "kind": "exclusive reservation",
+      "volume_free_inodes": 244195206,
+      "parent_free_inodes": 197045722,
+      "monotonic_ns": 158363641605797
+    }
+  ],
+  "workers": []
+}

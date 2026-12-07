@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/vol1-acceptance/check.py", line 262, in <module>
+    main()
+    ~~~~^^
+  File "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/vol1-acceptance/check.py", line 198, in main
+    result['api'] = api.run(worker)
+                    ~~~~~~~^^^^^^^^
+  File "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/focused-acceptance/api_controls.py", line 108, in run
+    arguments = make_seeds(base)
+  File "<sampler1358-fixture-construction>", line 1, in fixture_arguments
+  File "<sampler1358-fixture-construction>", line 32, in case
+KeyError: 'literal_values'
