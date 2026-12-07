@@ -1,0 +1,16 @@
+{
+  "kind": "mac-shadow-cpu-complete-v1",
+  "started_at": "2026-12-07T20:45:28.238442+00:00",
+  "source_before_sha256": {
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/native-emitter-local-1298-20261207/mac-focus.py": "690b8df1c294da5152d472b6dc79e9c7e8c46d22e4c3d481356af64e28f55387",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/native-emitter-local-1298-20261207/run.py": "85cd9fd997e69c9c54228827e9eaf1cb7cae60f7ca9edcdb1f2f20a3317981bf",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/native-emitter-local-1298-20261207/mac-phase-results.json": "26f57ab55a481da952e2938952726a403870939ab627a952add5aeb86c162240",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/mac-shadow-cold-phase-complete-v1-review.json": "f6d2ae85235d38502d68f0af3540e23dbc3fe89f9252f61888ae3cb1f9f37ff8",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/src/runtime/shadow_observation.h": "2d8636c7f91e397c041478559b85660c48651e2ccd43a8aa6f9bb742ae67335c",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/src/main.c": "b8591f236f4b1a5ebb8d43446a9ec22176bd586df9b2d8f297f02e040d32a760"
+  },
+  "prompt_sha256": "288d5ad33e37b8b4e73281d46eec4f02f0cca1e593eda49c98971fc441a79f33",
+  "complete": false,
+  "pid": 966819,
+  "pgid": 966819
+}

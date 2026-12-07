@@ -1,0 +1,20 @@
+{
+  "kind": "lookup-reuse-complete-v1",
+  "started_at": "2026-12-07T21:15:54.308573+00:00",
+  "source_before_sha256": {
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/src/eval.c": "3358445f233dbf906105c01ecb40e3d36afdad053e7bf294bc5ddccfd270a377",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/src/env.c": "24e2235c1165586ac924341c3959b550db53802362e667feae3e217e61582bb2",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/tests/test_eval_builtin_resolution.c": "6cefa4f493a0e49161c43defc2fe876bcdc06e2f8c6f6daa2b7cf4c3e6a6bd8a",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/tests/test_eval.c": "512e06766146827bb20083b7ff7cd7d823cb867fe78bdfddcca36a0e82d411b6",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/Makefile.gnu": "2e369204816cda278bf1dfe0c95e7bdb592e5c9ed1f31fe54557f2e2fe1116c5",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/native-emitter-local-1298-20261207/lookup-reuse-run.py": "dd9cc49336bc9b95879a121ef339b9bbd924afed026dd6cccee0cffa518c3349",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/native-emitter-local-1298-20261207/run.py": "85cd9fd997e69c9c54228827e9eaf1cb7cae60f7ca9edcdb1f2f20a3317981bf",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/native-emitter-local-1298-20261207/mac-cpu-analysis.json": "2ce22edc55f6658f88e59ad80e8c14ef3953958d2fb39a66acbb179d09907c37",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/native-emitter-local-1298-20261207/mac-cpu-result.json": "06630256ce8711b185e23ab8115cacab5f8c358d1efbda4c0c207ffaed854e30",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/native-emitter-local-1298-20261207/mac-cpu-sample.json": "5049406a59f856c08a2f43d20d4d2c63565262e8175980d44610e2f67d7d5b6d"
+  },
+  "prompt_sha256": "748b4bfcd15940758f77d4a2e60d4322c8448673ce1413e59b6b6e64ad9f4121",
+  "complete": false,
+  "pid": 1136191,
+  "pgid": 1136191
+}

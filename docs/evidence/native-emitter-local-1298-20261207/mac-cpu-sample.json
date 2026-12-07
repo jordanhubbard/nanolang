@@ -1,0 +1,41 @@
+{
+  "argv": [
+    "/usr/bin/sample",
+    "78499",
+    "3",
+    "10",
+    "-mayDie",
+    "-fullPaths",
+    "-file",
+    "/Users/jkh/.local/state/nanolang/qualification/source-prep.Okuxyq/focused-shadow-cpu-cold/sample.txt"
+  ],
+  "collected": true,
+  "dispatch_event": {
+    "clock_ok": true,
+    "event": "cseed-shadow-phase",
+    "monotonic_nanoseconds": 152185000,
+    "monotonic_seconds": 34726,
+    "phase": "dispatch-start",
+    "pid": 78499,
+    "value": 10
+  },
+  "error": null,
+  "pid": 78501,
+  "returncode": 0,
+  "started": true,
+  "stderr": {
+    "bytes": 278,
+    "sha256": "ffe3dc4669acf3fc6eb250b6df36d2dfa3235ac0d38fe05a854740eae56c1733"
+  },
+  "stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "target_pid": 78499,
+  "timed_out": false,
+  "txt": {
+    "bytes": 3662113,
+    "sha256": "2101be74ac23eef323212c0e8c0ed7eb878f478327a949aa4c5bc117c26b6e0e"
+  },
+  "verified_parent_pid": 76507
+}

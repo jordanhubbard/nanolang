@@ -19,7 +19,8 @@ DEVELOPER = '/Applications/Xcode.app/Contents/Developer'
 
 
 def main():
-    cold = sys.argv[1:] == ['--cold-phase-diagnostic']
+    sampling = sys.argv[1:] == ['--cold-cpu-diagnostic']
+    cold = sampling or sys.argv[1:] == ['--cold-phase-diagnostic']
     phase = cold or sys.argv[1:] == ['--phase-diagnostic']
     assert (len(sys.argv) == 1 or phase) and platform.system() == 'Darwin' and platform.machine() == 'arm64'
     assert Path.cwd() == SOURCE and TASK == TASK.resolve(strict=True)
@@ -49,7 +50,8 @@ def main():
             h.need(os.statvfs(parent).f_bavail * os.statvfs(parent).f_frsize >= 8 * 1024**3)
     h.admit = admit
     h.admit(TASK, headroom=True)
-    out = TASK / ('focused-shadow-phase-cold' if cold else
+    out = TASK / ('focused-shadow-cpu-cold' if sampling else
+                  'focused-shadow-phase-cold' if cold else
                   'focused-shadow-phase' if phase else 'focused-native-sdk-bound')
     out.mkdir(mode=0o700)  # Refuse a second invocation; retain every first outcome.
     for name in (('tmp',) if phase else ('tmp', 'cache')):
@@ -71,9 +73,13 @@ def main():
         assert not (SOURCE / 'docs/evidence').exists()
         assert h.sha(SOURCE / 'tests/selfhost_shadow_emitter.nano') == '0540dbbddf2c22f444be65cd50140932e3b71ffbc0b212bb8eb0fc9aa3435f62'
         assert h.sha(SOURCE / 'src/module_builder.c') == 'bb1485f6d941ee5357b8cb76c249e4bd6cbfca4545d6934048915c703c3325cc'
-        return dict(clang_sha256=h.sha(Path(CLANG)),
-                    sdk=read(['/usr/bin/xcrun', '--sdk', 'macosx', '--show-sdk-path']),
-                    sdk_version=read(['/usr/bin/xcrun', '--sdk', 'macosx', '--show-sdk-version']))
+        value = dict(clang_sha256=h.sha(Path(CLANG)),
+                     sdk=read(['/usr/bin/xcrun', '--sdk', 'macosx', '--show-sdk-path']),
+                     sdk_version=read(['/usr/bin/xcrun', '--sdk', 'macosx', '--show-sdk-version']))
+        if sampling:
+            value.update(sampler_sha256=h.sha(Path('/usr/bin/sample')),
+                         ps_sha256=h.sha(Path('/bin/ps')))
+        return value
 
     def cache_identity(root):
         rows = []
@@ -89,6 +95,113 @@ def main():
                 assert stat.S_ISDIR(mode)
                 rows.append([str(p.relative_to(root)), 'directory'])
         return hashlib.sha256(json.dumps(rows, sort_keys=True).encode()).hexdigest()
+
+    def sampled_command(argv, cwd, environment, output, name, timeout):
+        assert sampling and name == 'phase-probe' and timeout == 300
+        h.admit(output, headroom=True)
+        started = h.time.monotonic()
+        observer = dict(started=False, timed_out=False, error=None)
+        sampler = None
+        seen_dispatch = False
+        position = 0
+        pending = b''
+
+        def spawn(args, stdout, stderr):
+            mask = signal.pthread_sigmask(signal.SIG_BLOCK, h.SIGNALS)
+            try:
+                process = subprocess.Popen(list(map(str, args)), cwd=cwd,
+                    env=environment, stdin=subprocess.DEVNULL, stdout=stdout,
+                    stderr=stderr, start_new_session=True, preexec_fn=h.child_start)
+                h.OWNED.append(process)
+                return process
+            finally:
+                signal.pthread_sigmask(signal.SIG_SETMASK, mask)
+
+        def stop(process):
+            if process.poll() is None:
+                try:
+                    os.killpg(process.pid, signal.SIGKILL)
+                except ProcessLookupError:
+                    pass
+            return process.wait(timeout=2)
+
+        with (output / (name + '.stdout')).open('xb') as stdout, \
+             (output / (name + '.stderr')).open('xb') as stderr, \
+             (output / 'sample.stdout').open('xb') as sample_stdout, \
+             (output / 'sample.stderr').open('xb') as sample_stderr:
+            parent = spawn(argv, stdout, stderr)
+            deadline = started + timeout
+            expired = False
+            while parent.poll() is None:
+                if h.time.monotonic() >= deadline:
+                    expired = True
+                    stop(parent)
+                    break
+                with (output / (name + '.stderr')).open('rb') as stream:
+                    stream.seek(position)
+                    pending += stream.read(65536)
+                    position = stream.tell()
+                assert len(pending) <= 1024 * 1024
+                while b'\n' in pending:
+                    line, pending = pending.split(b'\n', 1)
+                    if not line.startswith(b'{"event":"cseed-shadow-phase"'):
+                        continue
+                    event = json.loads(line)
+                    if event['phase'] != 'dispatch-start':
+                        continue
+                    assert not seen_dispatch
+                    seen_dispatch = True
+                    try:
+                        target = event['pid']
+                        assert type(target) is int and target > 0 and target != parent.pid
+                        assert event['clock_ok'] and event['value'] == 10
+                        check = subprocess.run(['/bin/ps', '-p', str(target), '-o', 'ppid='],
+                            env={'PATH': '/usr/bin:/bin', 'LC_ALL': 'C'},
+                            stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                            stderr=subprocess.PIPE, timeout=1, text=True, check=True)
+                        assert check.stdout.strip() == str(parent.pid) and parent.poll() is None
+                        observer.update(target_pid=target, verified_parent_pid=parent.pid,
+                                        dispatch_event=event)
+                        args = ['/usr/bin/sample', str(target), '3', '10', '-mayDie',
+                                '-fullPaths', '-file', str(output / 'sample.txt')]
+                        sampler = spawn(args, sample_stdout, sample_stderr)
+                        observer.update(started=True, argv=args, pid=sampler.pid)
+                        sample_deadline = h.time.monotonic() + 8
+                    except Exception as exc:
+                        observer['error'] = dict(type=type(exc).__name__, message=str(exc))
+                if sampler is not None and sampler.poll() is None and h.time.monotonic() >= sample_deadline:
+                    observer['timed_out'] = True
+                    stop(sampler)
+                try:
+                    parent.wait(timeout=min(0.01, max(0.0001, deadline - h.time.monotonic())))
+                except subprocess.TimeoutExpired:
+                    pass
+            product_seconds = h.time.monotonic() - started
+            expired = expired or product_seconds >= timeout
+            if sampler is not None:
+                try:
+                    sampler.wait(timeout=max(0.0001, sample_deadline - h.time.monotonic()))
+                except subprocess.TimeoutExpired:
+                    observer['timed_out'] = True
+                    stop(sampler)
+                observer['returncode'] = sampler.returncode
+        for stream_name in ('stdout', 'stderr', 'txt'):
+            p = output / ('sample.' + stream_name)
+            if p.exists():
+                observer[stream_name] = dict(bytes=p.stat().st_size, sha256=h.sha(p))
+        observer['collected'] = (observer['started'] and observer['error'] is None and
+            not observer['timed_out'] and observer.get('returncode') == 0 and
+            observer.get('txt', {}).get('bytes', 0) > 0)
+        h.write(output / 'sample.json', observer)
+        record = dict(argv=list(map(str, argv)), cwd=str(cwd), pid=parent.pid,
+            returncode=parent.returncode, timed_out=expired, seconds=product_seconds,
+            timeout_seconds=timeout, sample_collected=observer['collected'])
+        for stream_name in ('stdout', 'stderr'):
+            p = output / (name + '.' + stream_name)
+            record[stream_name] = dict(bytes=p.stat().st_size, sha256=h.sha(p))
+        h.write(output / (name + '.json'), record)
+        print(json.dumps(dict(event='sampled-command-completed', **record)), flush=True)
+        return record
 
     old_cache = TASK / 'focused-native-sdk-bound/cache'
     for sig in h.SIGNALS:
@@ -128,11 +241,14 @@ def main():
             result['seed_before_sha256'] = h.sha(seed)
             name = 'phase-probe' if phase else 'ordinary'
             h.admit(out, headroom=True)
-            result[name] = h.command([seed, SOURCE / 'tests/selfhost_shadow_emitter.nano',
+            command = sampled_command if sampling else h.command
+            result[name] = command([seed, SOURCE / 'tests/selfhost_shadow_emitter.nano',
                                       '-o', out / ('observed-emitter' if phase else 'ordinary-emitter')],
                                      SOURCE, env, out, name, 300)
             result['seed_after_sha256'] = h.sha(seed)
             assert result['seed_before_sha256'] == result['seed_after_sha256']
+            if sampling:
+                assert result[name]['sample_collected']
     except BaseException as exc:
         primary = exc
         result['failure'] = dict(type=type(exc).__name__, message=str(exc))

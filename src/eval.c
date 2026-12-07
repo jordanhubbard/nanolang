@@ -5028,7 +5028,9 @@ static Value eval_evaluated_call(ASTNode *node, Environment *env, const char *na
     }
 
     /* Get user-defined function */
-    Function *func = env_get_function(env, name);
+    /* I reuse only the positive selection made after argument evaluation. */
+    Function *func = call_name == EVAL_CALL_unknown && named_func
+        ? named_func : env_get_function(env, name);
 
     /* HashMap<K,V> core built-ins (only when not shadowed by a user-defined function) */
     if (!func) {

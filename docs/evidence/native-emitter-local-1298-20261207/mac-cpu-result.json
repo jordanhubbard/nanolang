@@ -1,0 +1,83 @@
+{
+  "after": {
+    "clang_sha256": "1590ac950a3d627817d09ade5cb60b2115f17a72182a3141e010b4bcc482a0c9",
+    "ps_sha256": "d0e7b30250a9b1bd2afd1d6462a10d8a2d10ca448d9ce76be067db8a9bf459e0",
+    "sampler_sha256": "95da047d9db37b6d09881058746261215564a4608ad5f8f5c2c1b4f2d1cc0234",
+    "sdk": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+    "sdk_version": "27.0"
+  },
+  "before": {
+    "clang_sha256": "1590ac950a3d627817d09ade5cb60b2115f17a72182a3141e010b4bcc482a0c9",
+    "ps_sha256": "d0e7b30250a9b1bd2afd1d6462a10d8a2d10ca448d9ce76be067db8a9bf459e0",
+    "sampler_sha256": "95da047d9db37b6d09881058746261215564a4608ad5f8f5c2c1b4f2d1cc0234",
+    "sdk": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+    "sdk_version": "27.0"
+  },
+  "build_repeated": false,
+  "cache_initially_empty": true,
+  "cache_is_warm_clone": false,
+  "cleanup": [
+    {
+      "pid": 76507,
+      "returncode": 0
+    },
+    {
+      "pid": 78501,
+      "returncode": 0
+    }
+  ],
+  "environment": {
+    "CC": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang",
+    "DEVELOPER_DIR": "/Applications/Xcode.app/Contents/Developer",
+    "GIT_CONFIG_GLOBAL": "/dev/null",
+    "GIT_CONFIG_NOSYSTEM": "1",
+    "GIT_TERMINAL_PROMPT": "0",
+    "HOME": "/Users/jkh",
+    "LANG": "C",
+    "LC_ALL": "C",
+    "NANO_BUILD_CACHE": "/Users/jkh/.local/state/nanolang/qualification/source-prep.Okuxyq/focused-shadow-cpu-cold/cache",
+    "NANO_SHADOW_PHASE_TRACE": "1",
+    "NANO_SHADOW_TRACE": "1",
+    "PATH": "/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "SDKROOT": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+    "TMPDIR": "/Users/jkh/.local/state/nanolang/qualification/source-prep.Okuxyq/focused-shadow-cpu-cold/tmp"
+  },
+  "failure": null,
+  "full_emitter_12_passed": false,
+  "image_reuse": true,
+  "kind": "one_original_darwin_shadow_phase_probe",
+  "ordinary_setup_passed": false,
+  "original_cache_after_sha256": "fed089625aedf49cfe90991cadf7e62cf02f9d1969e949ed0f78fe76f8d82112",
+  "original_cache_before_sha256": "fed089625aedf49cfe90991cadf7e62cf02f9d1969e949ed0f78fe76f8d82112",
+  "phase-probe": {
+    "argv": [
+      "/Users/jkh/.worktrees/nanolang/mac-original-9d-Okuxyq/bin/nanoc_c",
+      "/Users/jkh/.worktrees/nanolang/mac-original-9d-Okuxyq/tests/selfhost_shadow_emitter.nano",
+      "-o",
+      "/Users/jkh/.local/state/nanolang/qualification/source-prep.Okuxyq/focused-shadow-cpu-cold/observed-emitter"
+    ],
+    "cwd": "/Users/jkh/.worktrees/nanolang/mac-original-9d-Okuxyq",
+    "pid": 76507,
+    "returncode": 0,
+    "sample_collected": true,
+    "seconds": 164.976156833,
+    "stderr": {
+      "bytes": 469839,
+      "sha256": "36601aa9a9ba231d42702a7160512d3c52ed3220c30526b7cb0da24b649a2017"
+    },
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "timed_out": false,
+    "timeout_seconds": 300
+  },
+  "phase_diagnostic": true,
+  "release_accepted": false,
+  "seed_after_sha256": "5ee698720cad83d84885b7cb0ae9b446bc1509e95dbebef4cc344e99bd00ef58",
+  "seed_before_sha256": "5ee698720cad83d84885b7cb0ae9b446bc1509e95dbebef4cc344e99bd00ef58",
+  "source": "9d7ce352cabbc374fae0e3d7bfbe5f21908f66c3",
+  "source_path": "/Users/jkh/.worktrees/nanolang/mac-original-9d-Okuxyq",
+  "tree": "b1c806d7b08aae74c908de94859d82bcddac6c2e"
+}

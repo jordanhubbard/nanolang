@@ -1,0 +1,33 @@
+{
+  "cause_of_historical_failure_proved": false,
+  "kind": "one_native_owned_child_stack_sample",
+  "leaf_samples": 244,
+  "observer_perturbs_timing": true,
+  "original_deadline_failure_accepted": false,
+  "pid_based_attach_atomic": false,
+  "pid_validation": "own compiler dispatch-start plus immediate direct-PPID check",
+  "raw_directory": "/vol1/nanolang/qualification-sidecars/mac-shadow-cpu-20261207",
+  "sample_bytes": 3662113,
+  "sample_milliseconds": 10,
+  "sample_seconds": 3,
+  "sample_sha256": "2101be74ac23eef323212c0e8c0ed7eb878f478327a949aa4c5bc117c26b6e0e",
+  "sampled_child": 78499,
+  "selected_investigation": "Positive ordinary-function selection is repeated after argument evaluation; retain pre/post-argument lookup and prove a two-lookup budget with runtime mutation before adopting reuse.",
+  "strcmp_callers": {
+    "env_get_enum  (in nanoc_c) + 692  [0x10216e760]  /Users/jkh/.worktrees/nanolang/mac-original-9d-Okuxyq/src/env.c:2549": 1,
+    "env_get_struct  (in nanoc_c) + 320  [0x10216e210]  /Users/jkh/.worktrees/nanolang/mac-original-9d-Okuxyq/src/env.c:2426": 1,
+    "env_get_struct  (in nanoc_c) + 340  [0x10216e224]  /Users/jkh/.worktrees/nanolang/mac-original-9d-Okuxyq/src/env.c:2426": 1,
+    "eval_call  (in nanoc_c) + 1496  [0x10217b204]  /Users/jkh/.worktrees/nanolang/mac-original-9d-Okuxyq/src/eval.c:3680": 1,
+    "eval_evaluated_call  (in nanoc_c) + 656  [0x10217ea64]  /Users/jkh/.worktrees/nanolang/mac-original-9d-Okuxyq/src/eval.c:4556": 1,
+    "eval_evaluated_call  (in nanoc_c) + 8468  [0x1021808e8]  /Users/jkh/.worktrees/nanolang/mac-original-9d-Okuxyq/src/eval.c:0": 1,
+    "eval_expression_impl  (in nanoc_c) + 11220  [0x1021798e0]  /Users/jkh/.worktrees/nanolang/mac-original-9d-Okuxyq/src/eval.c:6373": 1,
+    "eval_expression_impl  (in nanoc_c) + 5348  [0x1021781f0]  /Users/jkh/.worktrees/nanolang/mac-original-9d-Okuxyq/src/eval.c:6288": 3,
+    "eval_expression_impl  (in nanoc_c) + 5672  [0x102178334]  /Users/jkh/.worktrees/nanolang/mac-original-9d-Okuxyq/src/eval.c:5892": 2,
+    "eval_expression_impl  (in nanoc_c) + 9796  [0x102179350]  /Users/jkh/.worktrees/nanolang/mac-original-9d-Okuxyq/src/eval.c:6357": 2,
+    "eval_record_field_value  (in nanoc_c) + 108  [0x10217c89c]  /Users/jkh/.worktrees/nanolang/mac-original-9d-Okuxyq/src/eval/record_fields.inc:20": 3,
+    "symbol_lookup  (in nanoc_c) + 236  [0x10216b7d4]  /Users/jkh/.worktrees/nanolang/mac-original-9d-Okuxyq/src/env.c:120": 4,
+    "symbol_lookup  (in nanoc_c) + 272  [0x10216b7f8]  /Users/jkh/.worktrees/nanolang/mac-original-9d-Okuxyq/src/env.c:122": 10,
+    "symbol_lookup  (in nanoc_c) + 352  [0x10216b848]  /Users/jkh/.worktrees/nanolang/mac-original-9d-Okuxyq/src/env.c:120": 2
+  },
+  "verified_parent": 76507
+}
