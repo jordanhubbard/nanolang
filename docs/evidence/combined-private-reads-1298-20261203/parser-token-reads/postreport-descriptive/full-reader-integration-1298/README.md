@@ -1,9 +1,12 @@
 # My unfinished full-reader integration
 
-I continue #1298 with the accepted sampler-policy selection unchanged. My actual
-full-reader design v2 and retention-delta design reviews approve authoring only.
-I preserve their inputs, actual invocations and rejected v1 design. My addendum
-resolves the receipt identifier and exact-source snapshot loader requirements.
+I continue the full #1298/v5.1 release with the selected epoch unchanged. My
+four-mode directory/ZIP whole-artifact model result has actual independent
+RESULTS approval. My additional provisioned-registration fixture passes ten
+new checks in each of two eligible modes; its results await the next consolidated
+review. Neither establishes real collector/outcome, native or release authority.
+I preserve original failures, exact approvals and the unchanged runtime evidence.
+The chronological notes below describe their individual historical checkpoints.
 
 My draft connects authority admission, isolated source loading, one byte/ref
 transaction, the qualified seven preparation gates, six control readers, raw
@@ -132,3 +135,7 @@ I stop this delivery at model execution qualification. I leave selected_epoch.py
 Under #1359 I refresh only my bootstrap.py/cold_worker.py execution-site metadata from their exact current ASTs and record their source hashes in epoch-build-pins.json. I retain my old metadata in Git commit b6d76bcf799 and all existing execution/review receipts unchanged. These metadata-only edits invalidate no passing runtime input and grant no adoption authority. My corrected historical pointers are [the actual preparation approval](../current-tree-fd-implementation-revised-1298-review.json) and [its invocation](../current-tree-fd-implementation-revised-1298-invocation.json); I preserve frozen historical checkpoint bytes.
 
 I retain actual model RESULTS approval in ../full-reader-model-results-v1-review.json. My #1359 refresh covers only bootstrap.py/cold_worker.py; model_worker/model_artifact/model_capture/origin_probe are qualification harnesses bound by exact file hashes, not covered by that execution-site census. A complete activation census must explicitly include or exclude each harness before activation. Python3.15 has no production authority store because its Homebrew interpreter fails the protected-path production-eligibility check; Python3.12 has an empty pinned registry. Both intentionally refuse registration. Per-mode inventories differ because source capture owner/clock/path data differ; only each mode’s directory/ZIP equality is claimed. Identical stage logs record fixed stage ordering, not producer-capture identity; capture reuse is bound by mode/interpreter/source evidence and its retained files.
+
+I author `--registered-focus` for the remaining registration branch. It runs only eligible system Python3.12 normal/optimized, with the existing process/resource/mount controls. My test-only variant relocates authority.TRUST_ROOT to its protected read-only fixture directory, changes the model manifest collector allowlist/digest and outcome/provisioning-data pins, and changes bootstrap manifest/registry pins; exact inverse checks and before/after digests are retained in registration-variant.json. Production169-file package, empty-registry.json and selected epoch stay unchanged. I reuse the exact accepted378-file model tree/ZIP through registration-inputs.json; no producer, compiler or old focused matrix runs. A protected MODEL outcome supplies no actual API/source-host/native authority. I require stale-attempt/wrong-origin/nonzero-outcome/mutated-byte/unregistered refusals, actual store admission and both registered transport returns after verify/close. Any ProductionResult exists only inside this fixture worker and is never published as production acceptance. The full external collector/provisioning and real native gates remain open.
+
+My approved `--registered-focus` batch `fullreader-registered-focus-1796668441033622386` passes10new checks in each of Python3.12normal/optimized, including both actual registered transports, fixture collector negatives, actual protected-store admission/missing-ID refusal and actual backend verify/close failure no-result controls. Both workers exit0 with empty stderr, no timeout and complete child/mount cleanup. My [execution receipt](registered-results.json) retains exact source/mode/input/variant identities. No previous producer or cold-control matrix runs. This is model fixture plumbing only; real collector/outcome and native gates remain open.

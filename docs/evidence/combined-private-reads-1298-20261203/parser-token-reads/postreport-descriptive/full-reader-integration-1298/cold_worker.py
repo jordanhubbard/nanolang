@@ -34,7 +34,7 @@ def full_worker(entry, install, execution_bytes, execution_sha):
 
 def main():
     require(len(sys.argv) in (6, 7) and
-            (len(sys.argv) == 6 or sys.argv[6] in ('owner-focus', 'projection-focus', 'preparation-focus')),
+            (len(sys.argv) == 6 or sys.argv[6] in ('owner-focus', 'projection-focus', 'preparation-focus', 'registered-focus')),
             'I require my fixed worker argument shapes.')
     install, bootstrap_sha, output, execution_bytes, execution_sha = sys.argv[1:6]
     output = Path(output)
@@ -89,6 +89,17 @@ def main():
     sys.modules[bootstrap.__name__] = bootstrap
     exec(compile(raw, bootstrap.__file__, 'exec', dont_inherit=True), bootstrap.__dict__)
     entry = bootstrap.initialize()
+    if len(sys.argv) == 7 and sys.argv[6] == 'registered-focus':
+        core = sys.modules[entry.__package__ + '.loader']
+        execution = json.loads(core._safe_file(install, 'qualification-pins.json', int(execution_bytes),
+            execution_sha, 16 * 1024**2))
+        probe_pin = execution['qualification']['registration_probe.py']
+        probe_raw = core._safe_file(install, 'qualification/registration_probe.py',
+            probe_pin['bytes'], probe_pin['sha256'], 16 * 1024**2)
+        probe = types.ModuleType('_registration_fixture_probe')
+        exec(compile(probe_raw, str(package_path / 'qualification/registration_probe.py'),
+            'exec', dont_inherit=True), probe.__dict__)
+        return probe.qualify(entry, install, output, execution)
     if len(sys.argv) == 7:
         full, execution = full_worker(entry, install, execution_bytes, execution_sha)
         if sys.argv[6] == 'owner-focus':

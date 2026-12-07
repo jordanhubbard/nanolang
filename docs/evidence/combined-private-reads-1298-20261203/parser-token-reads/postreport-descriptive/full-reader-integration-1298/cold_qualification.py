@@ -9,6 +9,7 @@ import signal
 import subprocess
 import sys
 import time
+import types
 
 BASE = Path(__file__).resolve().parent
 ROOT = BASE.parents[5]
@@ -110,10 +111,12 @@ def main():
     owner_focus = sys.argv[1:] == ['--owner-focus']
     projection_focus = sys.argv[1:] == ['--projection-focus']
     preparation_focus = sys.argv[1:] == ['--preparation-focus']
-    focus = owner_focus or projection_focus or preparation_focus
-    focus_name = 'owner' if owner_focus else 'projection' if projection_focus else 'preparation'
+    registered_focus = sys.argv[1:] == ['--registered-focus']
+    focus = owner_focus or projection_focus or preparation_focus or registered_focus
+    focus_name = ('registered' if registered_focus else 'owner' if owner_focus else
+                  'projection' if projection_focus else 'preparation')
     need(focus or not sys.argv[1:])
-    modes_to_run = MODES[:1] if focus else MODES
+    modes_to_run = (MODES[0], MODES[2]) if registered_focus else MODES[:1] if focus else MODES
     need(BASE == ROOT / 'docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/full-reader-integration-1298')
     # The external review receipt pins this file and cold-execution-pins.json.
     # These checks prevent accidentally staging different reviewed inputs.
@@ -170,6 +173,31 @@ def main():
     need(original.count(before) == 1)
     variant = original.replace(before, after, 1)
     need(variant.replace(after, before, 1) == original)
+    registration_variant = None
+    if registered_focus:
+        probe_pin = pins['qualification']['registration_probe.py']
+        probe_raw = checked(BASE / 'registration_probe.py', probe_pin)
+        probe = types.ModuleType('_registration_fixture_author')
+        exec(compile(probe_raw, str(BASE / 'registration_probe.py'), 'exec', dont_inherit=True), probe.__dict__)
+        fixture_inputs = json.loads(checked(BASE / 'registration-inputs.json',
+            pins['qualification']['registration-inputs.json']))
+        original_authority = checked(package / 'core/authority.py',
+            {key: source_map['files']['core/authority.py'][key] for key in ('bytes', 'sha256')})
+        need(source_map['files']['core/authority.py']['sha256'] == sha(original_authority))
+        fixture = probe.prepare(manifest_raw, original_authority, variant, fixture_inputs, probe_pin, target)
+        registration_variant = fixture['receipt']
+        for relative, raw in (('package-manifest.json', fixture['manifest']), ('core/authority.py', fixture['authority'])):
+            admit((package / relative).parent)
+            with (package / relative).open('wb') as stream:
+                stream.write(raw)
+                stream.flush()
+                os.fsync(stream.fileno())
+        for relative, raw in fixture['files'].items():
+            package_directories(package, relative)
+            write(package / relative, raw)
+        manifest_raw = fixture['manifest']
+        variant = fixture['bootstrap']
+        record(cohort / 'registration-variant.json', registration_variant)
     ast.parse(variant)
     write(package / 'bootstrap.py', variant)
     modes = {}
@@ -189,10 +217,11 @@ def main():
     record(cohort / 'plan.json', dict(kind='full_reader_cold_plan', package_sha256=sha(manifest_raw),
            driver_sha256=sha(own_raw), worker_sha256=sha(worker_raw),
            bootstrap_original_sha256=sha(original), bootstrap_variant_sha256=sha(variant),
-           only_bootstrap_install_root_substituted=True, mount_target=str(target),
+           only_bootstrap_install_root_substituted=not registered_focus,
+           registration_variant=registration_variant, mount_target=str(target),
            source_package=str(package), modes=modes_to_run, package_modes=modes, volume=volume,
            owner_focus_only=owner_focus, projection_focus_only=projection_focus,
-           preparation_focus_only=preparation_focus,
+           preparation_focus_only=preparation_focus, registered_focus_only=registered_focus,
            max_mode_seconds=300, cleanup_seconds=CLEANUP_SECONDS,
            whole_artifact_acceptance=False, native_execution=False))
     primary = None
@@ -326,7 +355,7 @@ def main():
     result = dict(kind='full_reader_cold_batch', complete=complete and not cleanup_errors and primary is None,
         results=results, cleanup=cleanup, primary_error=None if primary is None else repr(primary),
         owner_focus_only=owner_focus, projection_focus_only=projection_focus,
-        preparation_focus_only=preparation_focus,
+        preparation_focus_only=preparation_focus, registered_focus_only=registered_focus,
         whole_artifact_graph_tested=complete and not focus, native_execution=False)
     try:
         record(cohort / 'result.json', result)

@@ -1,0 +1,190 @@
+{
+  "cohort": "/vol1/nanolang/qualification-sidecars/fullreader-registered-focus-1796668441033622386",
+  "independent_production_full_reader_accepted": false,
+  "kind": "reported_test_only_registered_path_execution",
+  "model_only": true,
+  "modes": [
+    {
+      "checks": 10,
+      "complete": true,
+      "mode": "py312-normal",
+      "receipt": {
+        "bytes": 937,
+        "path": "/vol1/nanolang/qualification-sidecars/fullreader-registered-focus-1796668441033622386/py312-normal/receipt.json",
+        "sha256": "38aef4c2225faf7e3052bf763489ed36671dcdb711fd8f30e442bc770bfb026c"
+      },
+      "report": {
+        "bytes": 1726,
+        "path": "/vol1/nanolang/qualification-sidecars/fullreader-registered-focus-1796668441033622386/py312-normal/registration-probe.json",
+        "sha256": "0fb5ea2728d6ff7568019a750a1bd47e4ec5daf281de2850c8d0298647dd3e1a"
+      },
+      "stderr": {
+        "bytes": 0,
+        "path": "/vol1/nanolang/qualification-sidecars/fullreader-registered-focus-1796668441033622386/py312-normal/stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 173,
+        "path": "/vol1/nanolang/qualification-sidecars/fullreader-registered-focus-1796668441033622386/py312-normal/stdout.json",
+        "sha256": "25b38bcd1ede299f371fe404e27b9fa293197286d6d192fb1d60beba23ed6e4c"
+      }
+    },
+    {
+      "checks": 10,
+      "complete": true,
+      "mode": "py312-optimized",
+      "receipt": {
+        "bytes": 952,
+        "path": "/vol1/nanolang/qualification-sidecars/fullreader-registered-focus-1796668441033622386/py312-optimized/receipt.json",
+        "sha256": "dbb8d8cd9571a80f2822ac89f2d7d42eaec5405eb8b677b2b7a1f17e3745b07f"
+      },
+      "report": {
+        "bytes": 1726,
+        "path": "/vol1/nanolang/qualification-sidecars/fullreader-registered-focus-1796668441033622386/py312-optimized/registration-probe.json",
+        "sha256": "0fb5ea2728d6ff7568019a750a1bd47e4ec5daf281de2850c8d0298647dd3e1a"
+      },
+      "stderr": {
+        "bytes": 0,
+        "path": "/vol1/nanolang/qualification-sidecars/fullreader-registered-focus-1796668441033622386/py312-optimized/stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 173,
+        "path": "/vol1/nanolang/qualification-sidecars/fullreader-registered-focus-1796668441033622386/py312-optimized/stdout.json",
+        "sha256": "25b38bcd1ede299f371fe404e27b9fa293197286d6d192fb1d60beba23ed6e4c"
+      }
+    }
+  ],
+  "real_collector_authenticated": false,
+  "real_native_executed": false,
+  "release_accepted": false,
+  "result": {
+    "cleanup": {
+      "children": [
+        {
+          "pid": 387248,
+          "returncode": 0
+        },
+        {
+          "pid": 389731,
+          "returncode": 0
+        }
+      ],
+      "errors": [],
+      "live_children": [],
+      "mount": {
+        "mounted": false,
+        "target": "/run/nanolang-reader-qualification/registered-focus-1796668441033622386/package"
+      }
+    },
+    "complete": true,
+    "kind": "full_reader_cold_batch",
+    "native_execution": false,
+    "owner_focus_only": false,
+    "preparation_focus_only": false,
+    "primary_error": null,
+    "projection_focus_only": false,
+    "registered_focus_only": true,
+    "results": [
+      {
+        "argv": [
+          "/usr/bin/python3.12",
+          "-I",
+          "-S",
+          "-B",
+          "/run/nanolang-reader-qualification/registered-focus-1796668441033622386/package/cold_worker.py",
+          "/run/nanolang-reader-qualification/registered-focus-1796668441033622386/package",
+          "4eb8f3f2734939ab21c926994a4d4810ff74d8c81a88f1f6208652071b9e2a30",
+          "/vol1/nanolang/qualification-sidecars/fullreader-registered-focus-1796668441033622386/py312-normal",
+          "2051",
+          "4c8ec452ff9a3b1b6295364ef2d423acf86567d3e8deff6677dd58614c6f538b",
+          "registered-focus"
+        ],
+        "exit_code": 0,
+        "interpreter": {
+          "bytes": 7845048,
+          "sha256": "c86f21d0da9290ece2d7d49a3f7ed52aed59cb029abdf0ea25c79634f6cbe960"
+        },
+        "mode": "py312-normal",
+        "seconds": 49.295823952998035,
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout": "25b38bcd1ede299f371fe404e27b9fa293197286d6d192fb1d60beba23ed6e4c",
+        "timed_out": false
+      },
+      {
+        "argv": [
+          "/usr/bin/python3.12",
+          "-I",
+          "-S",
+          "-B",
+          "-O",
+          "/run/nanolang-reader-qualification/registered-focus-1796668441033622386/package/cold_worker.py",
+          "/run/nanolang-reader-qualification/registered-focus-1796668441033622386/package",
+          "4eb8f3f2734939ab21c926994a4d4810ff74d8c81a88f1f6208652071b9e2a30",
+          "/vol1/nanolang/qualification-sidecars/fullreader-registered-focus-1796668441033622386/py312-optimized",
+          "2051",
+          "4c8ec452ff9a3b1b6295364ef2d423acf86567d3e8deff6677dd58614c6f538b",
+          "registered-focus"
+        ],
+        "exit_code": 0,
+        "interpreter": {
+          "bytes": 7845048,
+          "sha256": "c86f21d0da9290ece2d7d49a3f7ed52aed59cb029abdf0ea25c79634f6cbe960"
+        },
+        "mode": "py312-optimized",
+        "seconds": 49.49641833102214,
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout": "25b38bcd1ede299f371fe404e27b9fa293197286d6d192fb1d60beba23ed6e4c",
+        "timed_out": false
+      }
+    ],
+    "whole_artifact_graph_tested": false
+  },
+  "scope_note": {
+    "bytes": 1598,
+    "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/full-reader-integration-1298/registration-scope.md",
+    "sha256": "b221d41e56c299a14bd1eaae9aed0351c5ca4f799e078cab04c69bdefc48e391"
+  },
+  "selected_epoch_changed": false,
+  "source_execution_pins": {
+    "bytes": 2051,
+    "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/full-reader-integration-1298/cold-execution-pins.json",
+    "sha256": "4c8ec452ff9a3b1b6295364ef2d423acf86567d3e8deff6677dd58614c6f538b"
+  },
+  "variant": {
+    "authority_change_only_fixed_fixture_registry_root": true,
+    "bootstrap_after": {
+      "bytes": 16087,
+      "sha256": "4eb8f3f2734939ab21c926994a4d4810ff74d8c81a88f1f6208652071b9e2a30"
+    },
+    "bootstrap_before": {
+      "bytes": 16086,
+      "sha256": "809c25671b7d0246b71925b98f71a0ae5e06d6326ec3afcf979e4da5fdfa14cd"
+    },
+    "bootstrap_change_only_manifest_and_registry_pins": true,
+    "fixture_authority": {
+      "bytes": 6936,
+      "sha256": "761c4cdd014b3153439762df804a31f815eaad338aa5f5277f2996f7a52f0027"
+    },
+    "fixture_manifest": {
+      "bytes": 61591,
+      "sha256": "8dcafa79df8c9397508255a7badff5906a8f956a91f4bea37ab08b96282bf94d"
+    },
+    "kind": "explicit_synthetic_registration_package_variant",
+    "model_only": true,
+    "native_execution": false,
+    "original_authority": {
+      "bytes": 6875,
+      "sha256": "1f074f12ec419d890cf43b354690b783b183433bb0dc5797b08eeb57a165cfc6"
+    },
+    "original_manifest": {
+      "bytes": 61273,
+      "sha256": "c37861236f60451f659bb0da340e7c82e8dbb1c24f8118985deaf29d66e43d97"
+    },
+    "registry": {
+      "bytes": 1823,
+      "sha256": "53c70c3246492fd6175a6b60d07252951c0eff26847f079b5caa88cc996dc7ac"
+    },
+    "source_host_authenticated": false
+  }
+}
