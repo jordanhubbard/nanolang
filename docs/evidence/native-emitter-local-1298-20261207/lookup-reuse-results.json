@@ -1,0 +1,24 @@
+{
+  "baseline_make_exit": 2,
+  "baseline_observed_target_lookups": 3,
+  "candidate": "9c1aad275c19bfe0f949423d4369d634235189fc",
+  "candidate_observed_target_lookups": 2,
+  "compiler_unchanged": true,
+  "counter_reduction_is_not_factory_gain": true,
+  "focused_cases_per_profile": 14,
+  "focused_controls_passed": true,
+  "full_native_gate_passed": false,
+  "mutation_case_is_guard_not_tested_preargument_mutant": true,
+  "original_interpreter_cases_per_profile": 134,
+  "profiles": [
+    "gcc-o3",
+    "gcc-o1-asan-ubsan-detect-leaks"
+  ],
+  "raw_directory": "/vol1/nanolang/qualification-sidecars/lookup-reuse-1796678375403975113",
+  "raw_stream_hashes_match": true,
+  "release_accepted": false,
+  "sanitizer_runtime_dependencies_verified": [
+    "libasan",
+    "libubsan"
+  ]
+}

@@ -1,0 +1,295 @@
+{
+  "baseline": "9d7ce352cabbc374fae0e3d7bfbe5f21908f66c3",
+  "baseline_eval_sha256": "559826bd6e9acfbe65242da00c1e846c9e44a54b6bbe5a92084f9437d59d3245",
+  "baseline_image_sha256": "b7fbd7525280a488da9a04cdcf8c670b5b98a233a0334d855485f1dfc6a0022c",
+  "baseline_refusal": {
+    "argv": [
+      "/usr/bin/make",
+      "-f",
+      "Makefile.gnu",
+      "-j2",
+      "CC=/usr/bin/gcc",
+      "test-eval-builtin-resolution"
+    ],
+    "cwd": "/vol1/nanolang/qualification-sidecars/lookup-reuse-1796678375403975113/source-o3",
+    "pid": 1150757,
+    "returncode": 2,
+    "seconds": 19.751520040998003,
+    "stderr": {
+      "bytes": 202,
+      "sha256": "082c8ff3faf13cdff1f177efbcd25a13b8fcb0d0c87872aa6b8dd4682ff17b7b"
+    },
+    "stdout": {
+      "bytes": 24785,
+      "sha256": "d1883045e0fe03c2181df03e65b0b0845ccfcf5e367b0f89df0289024c83c15f"
+    },
+    "timed_out": false,
+    "timeout_seconds": 600
+  },
+  "candidate": "9c1aad275c19bfe0f949423d4369d634235189fc",
+  "cleanup": [
+    {
+      "pid": 1150390,
+      "returncode": 0
+    },
+    {
+      "pid": 1150427,
+      "returncode": 0
+    },
+    {
+      "pid": 1150757,
+      "returncode": 2
+    },
+    {
+      "pid": 1153149,
+      "returncode": 0
+    },
+    {
+      "pid": 1153422,
+      "returncode": 0
+    },
+    {
+      "pid": 1153435,
+      "returncode": 0
+    },
+    {
+      "pid": 1153601,
+      "returncode": 0
+    },
+    {
+      "pid": 1156534,
+      "returncode": 0
+    },
+    {
+      "pid": 1157026,
+      "returncode": 0
+    }
+  ],
+  "compiler_unchanged": true,
+  "focused_controls_passed": true,
+  "gcc_after_sha256": "a20520ee21543f243d40636a9181a142c45ecd989de31ab86b99a8ea5ada870d",
+  "gcc_before_sha256": "a20520ee21543f243d40636a9181a142c45ecd989de31ab86b99a8ea5ada870d",
+  "profiles": {
+    "o3": {
+      "environment": {
+        "CC": "/usr/bin/gcc",
+        "GIT_CONFIG_GLOBAL": "/dev/null",
+        "GIT_CONFIG_NOSYSTEM": "1",
+        "GIT_TERMINAL_PROMPT": "0",
+        "HOME": "/home/jkh",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "NANO_BUILD_CACHE": "/vol1/nanolang/qualification-sidecars/lookup-reuse-1796678375403975113/o3-cache",
+        "PATH": "/usr/bin:/bin",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "TMPDIR": "/vol1/nanolang/qualification-sidecars/lookup-reuse-1796678375403975113/o3-tmp"
+      },
+      "flags": [],
+      "focused_cases": [
+        {
+          "case": "string-length",
+          "evaluator_lookups": 1,
+          "side_effects": 0,
+          "value": 4
+        },
+        {
+          "case": "byte-access",
+          "evaluator_lookups": 1,
+          "side_effects": 0,
+          "value": 98
+        },
+        {
+          "case": "absolute-value",
+          "evaluator_lookups": 1,
+          "side_effects": 0,
+          "value": 9
+        },
+        {
+          "case": "array-length",
+          "evaluator_lookups": 1,
+          "side_effects": 0,
+          "value": 3
+        },
+        {
+          "case": "integer-text",
+          "evaluator_lookups": 1,
+          "side_effects": 0,
+          "value": 4
+        },
+        {
+          "case": "empty-print",
+          "evaluator_lookups": 1,
+          "side_effects": 0,
+          "value": 1
+        },
+        {
+          "case": "ordinary-function",
+          "evaluator_lookups": 2,
+          "side_effects": 0,
+          "value": 19
+        },
+        {
+          "case": "declared-builder",
+          "evaluator_lookups": 2,
+          "side_effects": 0,
+          "value": 12
+        },
+        {
+          "case": "declared-push",
+          "evaluator_lookups": 2,
+          "side_effects": 0,
+          "value": 13
+        },
+        {
+          "case": "bstring-prefixed-function",
+          "evaluator_lookups": 2,
+          "side_effects": 0,
+          "value": 14
+        },
+        {
+          "case": "ordinary-builtin-suffix",
+          "evaluator_lookups": 2,
+          "side_effects": 0,
+          "value": 42
+        },
+        {
+          "case": "bstring-provider",
+          "evaluator_lookups": 2,
+          "side_effects": 0,
+          "value": 3
+        },
+        {
+          "case": "argument-order-once",
+          "evaluator_lookups": 2,
+          "side_effects": 2,
+          "value": 3
+        },
+        {
+          "case": "argument-time-function-table-growth",
+          "evaluator_lookups": 2,
+          "side_effects": 0,
+          "value": 42
+        }
+      ],
+      "focused_image_sha256": "bff167620649fcf1933ad077ba9dfde21d6764da6f59371efeb709f093b8e68e",
+      "original_interpreter_cases": 134
+    },
+    "san": {
+      "environment": {
+        "ASAN_OPTIONS": "detect_leaks=1:abort_on_error=1",
+        "CC": "/usr/bin/gcc",
+        "GIT_CONFIG_GLOBAL": "/dev/null",
+        "GIT_CONFIG_NOSYSTEM": "1",
+        "GIT_TERMINAL_PROMPT": "0",
+        "HOME": "/home/jkh",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "NANO_BUILD_CACHE": "/vol1/nanolang/qualification-sidecars/lookup-reuse-1796678375403975113/san-cache",
+        "PATH": "/usr/bin:/bin",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "TMPDIR": "/vol1/nanolang/qualification-sidecars/lookup-reuse-1796678375403975113/san-tmp",
+        "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+      },
+      "flags": [
+        "CFLAGS=-Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer",
+        "LDFLAGS=-lm -lcrypto -fsanitize=address,undefined"
+      ],
+      "focused_cases": [
+        {
+          "case": "string-length",
+          "evaluator_lookups": 1,
+          "side_effects": 0,
+          "value": 4
+        },
+        {
+          "case": "byte-access",
+          "evaluator_lookups": 1,
+          "side_effects": 0,
+          "value": 98
+        },
+        {
+          "case": "absolute-value",
+          "evaluator_lookups": 1,
+          "side_effects": 0,
+          "value": 9
+        },
+        {
+          "case": "array-length",
+          "evaluator_lookups": 1,
+          "side_effects": 0,
+          "value": 3
+        },
+        {
+          "case": "integer-text",
+          "evaluator_lookups": 1,
+          "side_effects": 0,
+          "value": 4
+        },
+        {
+          "case": "empty-print",
+          "evaluator_lookups": 1,
+          "side_effects": 0,
+          "value": 1
+        },
+        {
+          "case": "ordinary-function",
+          "evaluator_lookups": 2,
+          "side_effects": 0,
+          "value": 19
+        },
+        {
+          "case": "declared-builder",
+          "evaluator_lookups": 2,
+          "side_effects": 0,
+          "value": 12
+        },
+        {
+          "case": "declared-push",
+          "evaluator_lookups": 2,
+          "side_effects": 0,
+          "value": 13
+        },
+        {
+          "case": "bstring-prefixed-function",
+          "evaluator_lookups": 2,
+          "side_effects": 0,
+          "value": 14
+        },
+        {
+          "case": "ordinary-builtin-suffix",
+          "evaluator_lookups": 2,
+          "side_effects": 0,
+          "value": 42
+        },
+        {
+          "case": "bstring-provider",
+          "evaluator_lookups": 2,
+          "side_effects": 0,
+          "value": 3
+        },
+        {
+          "case": "argument-order-once",
+          "evaluator_lookups": 2,
+          "side_effects": 2,
+          "value": 3
+        },
+        {
+          "case": "argument-time-function-table-growth",
+          "evaluator_lookups": 2,
+          "side_effects": 0,
+          "value": 42
+        }
+      ],
+      "focused_image_sha256": "fb56189ea4ecf7ac58c96d1ead36b6996fc19a7aa9f2b1b3bc98cfa82429d7c9",
+      "original_interpreter_cases": 134
+    }
+  },
+  "qualification": false,
+  "release_accepted": false,
+  "source_pins": {
+    "Makefile.gnu": "2e369204816cda278bf1dfe0c95e7bdb592e5c9ed1f31fe54557f2e2fe1116c5",
+    "src/eval.c": "3358445f233dbf906105c01ecb40e3d36afdad053e7bf294bc5ddccfd270a377",
+    "src/module_builder.c": "bb1485f6d941ee5357b8cb76c249e4bd6cbfca4545d6934048915c703c3325cc",
+    "tests/test_eval_builtin_resolution.c": "6cefa4f493a0e49161c43defc2fe876bcdc06e2f8c6f6daa2b7cf4c3e6a6bd8a"
+  }
+}

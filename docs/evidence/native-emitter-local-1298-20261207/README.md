@@ -206,3 +206,24 @@ unchanged. These observations localize the reproduced failure, not its causal
 mechanism or the uninstrumented historical phase. My next diagnostic is a
 bounded native CPU/stack sample during cold dispatch, not another unchanged
 build or broad suite. I accept no original emitter, platform or release gate.
+
+My [one owned-child stack sample](mac-cpu-analysis.json) retains244 leaf samples
+and the full3.66MB report on /vol1/Puck. Trace writes are prominent, so I claim
+no exclusive CPU attribution or historical cause. The observed cold child
+completes under10; it does not replace the failed ordinary result.
+
+At candidate9c1aad275c19bfe0f949423d4369d634235189fc I reuse only the positive
+ordinary-function selection already made after argument evaluation. The earlier
+contextual lookup and every NULL/builtin/fallback route remain. I extend the
+existing resolver observer and Make target, retaining all13 original cases.
+My [single qualified local batch](lookup-reuse-results.json), with its
+[raw result](lookup-reuse-result.json), first rejects unchanged9d source for
+three ordinary evaluator lookups, then observes two with the candidate. All14
+focused cases pass under O3 and O1 ASan/UBSan with leak detection enabled; the
+argument-time owner/table-growth guard returns42 with two lookups. It is a
+staleness guard, not a tested pre-argument-cache mutant. All134 original
+interpreter methods pass once per profile at the original600s limit. Native
+ASan/UBSan dependencies and raw stream/image hashes verify; compiler identity
+and tracked source stay unchanged. The source review covers this batch together,
+not a later descriptive acceptance round. Original native12/36, Stage2/bootstrap,
+paired factory gain, current-main/security/product and release gates stay open.
