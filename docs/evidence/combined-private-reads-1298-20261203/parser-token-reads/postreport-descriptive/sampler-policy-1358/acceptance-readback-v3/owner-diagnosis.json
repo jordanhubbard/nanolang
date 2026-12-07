@@ -1,0 +1,234 @@
+{
+  "cause": "I used the unqualified draft readback_owner.py, which conflates three provider instances with all five actual owner instances. Both the sealed predecessor and current cohort have three providers and two auxiliaries. I reuse the actual qualified1356 successor, including per-phase census and composite file/AST site keys. Its qualified API companion also preserves historical frontier and pre-checker owner checks; the new policy import shifts the auxiliary pre-checker ordinal88to89.",
+  "cohorts": {
+    "fourpub1355b20261206": {
+      "owners": [
+        {
+          "bytes": 24947,
+          "file": "controller_owner.py",
+          "name": "product_capture_ownership",
+          "ordinal": 13,
+          "role": "selected-code",
+          "sha256": "19f196ff1e2db5d8399a72b4fe2494ef02e707e64a01178faf2c2429ecb04f88"
+        },
+        {
+          "bytes": 24947,
+          "file": "controller_owner.py",
+          "name": "integrated_standalone_owner",
+          "ordinal": 88,
+          "role": "selected-code",
+          "sha256": "19f196ff1e2db5d8399a72b4fe2494ef02e707e64a01178faf2c2429ecb04f88"
+        },
+        {
+          "bytes": 24947,
+          "file": "controller_owner.py",
+          "name": "product_capture_ownership",
+          "ordinal": 108,
+          "role": "selected-code",
+          "sha256": "19f196ff1e2db5d8399a72b4fe2494ef02e707e64a01178faf2c2429ecb04f88"
+        },
+        {
+          "bytes": 24947,
+          "file": "controller_owner.py",
+          "name": "product_capture_ownership",
+          "ordinal": 174,
+          "role": "selected-code",
+          "sha256": "19f196ff1e2db5d8399a72b4fe2494ef02e707e64a01178faf2c2429ecb04f88"
+        },
+        {
+          "bytes": 24947,
+          "file": "controller_owner.py",
+          "name": "integrated_standalone_owner",
+          "ordinal": 239,
+          "role": "selected-code",
+          "sha256": "19f196ff1e2db5d8399a72b4fe2494ef02e707e64a01178faf2c2429ecb04f88"
+        }
+      ],
+      "requests": [
+        {
+          "line": 19,
+          "requester": "product_controller.py",
+          "sha256": "19f196ff1e2db5d8399a72b4fe2494ef02e707e64a01178faf2c2429ecb04f88",
+          "target": "controller_owner.py"
+        },
+        {
+          "line": 14,
+          "requester": "check_owner_fixture_integration.py",
+          "sha256": "19f196ff1e2db5d8399a72b4fe2494ef02e707e64a01178faf2c2429ecb04f88",
+          "target": "controller_owner.py"
+        },
+        {
+          "line": 19,
+          "requester": "product_controller.py",
+          "sha256": "19f196ff1e2db5d8399a72b4fe2494ef02e707e64a01178faf2c2429ecb04f88",
+          "target": "controller_owner.py"
+        },
+        {
+          "line": 19,
+          "requester": "product_controller.py",
+          "sha256": "19f196ff1e2db5d8399a72b4fe2494ef02e707e64a01178faf2c2429ecb04f88",
+          "target": "controller_owner.py"
+        },
+        {
+          "line": 14,
+          "requester": "check_owner_fixture_integration.py",
+          "sha256": "19f196ff1e2db5d8399a72b4fe2494ef02e707e64a01178faf2c2429ecb04f88",
+          "target": "controller_owner.py"
+        }
+      ],
+      "final_census": [
+        {
+          "instance": 13,
+          "name": "product_capture_ownership",
+          "provider": false,
+          "registry_count": 0,
+          "sha256": "19f196ff1e2db5d8399a72b4fe2494ef02e707e64a01178faf2c2429ecb04f88"
+        },
+        {
+          "instance": 88,
+          "name": "integrated_standalone_owner",
+          "provider": false,
+          "registry_count": 0,
+          "sha256": "19f196ff1e2db5d8399a72b4fe2494ef02e707e64a01178faf2c2429ecb04f88"
+        },
+        {
+          "instance": 108,
+          "name": "product_capture_ownership",
+          "provider": false,
+          "registry_count": 0,
+          "sha256": "19f196ff1e2db5d8399a72b4fe2494ef02e707e64a01178faf2c2429ecb04f88"
+        },
+        {
+          "instance": 174,
+          "name": "product_capture_ownership",
+          "provider": false,
+          "registry_count": 0,
+          "sha256": "19f196ff1e2db5d8399a72b4fe2494ef02e707e64a01178faf2c2429ecb04f88"
+        },
+        {
+          "instance": 239,
+          "name": "integrated_standalone_owner",
+          "provider": false,
+          "registry_count": 0,
+          "sha256": "19f196ff1e2db5d8399a72b4fe2494ef02e707e64a01178faf2c2429ecb04f88"
+        }
+      ]
+    },
+    "sampler1358a20261207": {
+      "owners": [
+        {
+          "bytes": 24947,
+          "file": "controller_owner.py",
+          "name": "product_capture_ownership",
+          "ordinal": 13,
+          "role": "selected-code",
+          "sha256": "19f196ff1e2db5d8399a72b4fe2494ef02e707e64a01178faf2c2429ecb04f88"
+        },
+        {
+          "bytes": 24947,
+          "file": "controller_owner.py",
+          "name": "integrated_standalone_owner",
+          "ordinal": 89,
+          "role": "selected-code",
+          "sha256": "19f196ff1e2db5d8399a72b4fe2494ef02e707e64a01178faf2c2429ecb04f88"
+        },
+        {
+          "bytes": 24947,
+          "file": "controller_owner.py",
+          "name": "product_capture_ownership",
+          "ordinal": 109,
+          "role": "selected-code",
+          "sha256": "19f196ff1e2db5d8399a72b4fe2494ef02e707e64a01178faf2c2429ecb04f88"
+        },
+        {
+          "bytes": 24947,
+          "file": "controller_owner.py",
+          "name": "product_capture_ownership",
+          "ordinal": 176,
+          "role": "selected-code",
+          "sha256": "19f196ff1e2db5d8399a72b4fe2494ef02e707e64a01178faf2c2429ecb04f88"
+        },
+        {
+          "bytes": 24947,
+          "file": "controller_owner.py",
+          "name": "integrated_standalone_owner",
+          "ordinal": 242,
+          "role": "selected-code",
+          "sha256": "19f196ff1e2db5d8399a72b4fe2494ef02e707e64a01178faf2c2429ecb04f88"
+        }
+      ],
+      "requests": [
+        {
+          "line": 19,
+          "requester": "product_controller.py",
+          "sha256": "19f196ff1e2db5d8399a72b4fe2494ef02e707e64a01178faf2c2429ecb04f88",
+          "target": "controller_owner.py"
+        },
+        {
+          "line": 14,
+          "requester": "check_owner_fixture_integration.py",
+          "sha256": "19f196ff1e2db5d8399a72b4fe2494ef02e707e64a01178faf2c2429ecb04f88",
+          "target": "controller_owner.py"
+        },
+        {
+          "line": 19,
+          "requester": "product_controller.py",
+          "sha256": "19f196ff1e2db5d8399a72b4fe2494ef02e707e64a01178faf2c2429ecb04f88",
+          "target": "controller_owner.py"
+        },
+        {
+          "line": 19,
+          "requester": "product_controller.py",
+          "sha256": "19f196ff1e2db5d8399a72b4fe2494ef02e707e64a01178faf2c2429ecb04f88",
+          "target": "controller_owner.py"
+        },
+        {
+          "line": 14,
+          "requester": "check_owner_fixture_integration.py",
+          "sha256": "19f196ff1e2db5d8399a72b4fe2494ef02e707e64a01178faf2c2429ecb04f88",
+          "target": "controller_owner.py"
+        }
+      ],
+      "final_census": [
+        {
+          "instance": 13,
+          "name": "product_capture_ownership",
+          "provider": false,
+          "registry_count": 0,
+          "sha256": "19f196ff1e2db5d8399a72b4fe2494ef02e707e64a01178faf2c2429ecb04f88"
+        },
+        {
+          "instance": 89,
+          "name": "integrated_standalone_owner",
+          "provider": false,
+          "registry_count": 0,
+          "sha256": "19f196ff1e2db5d8399a72b4fe2494ef02e707e64a01178faf2c2429ecb04f88"
+        },
+        {
+          "instance": 109,
+          "name": "product_capture_ownership",
+          "provider": false,
+          "registry_count": 0,
+          "sha256": "19f196ff1e2db5d8399a72b4fe2494ef02e707e64a01178faf2c2429ecb04f88"
+        },
+        {
+          "instance": 176,
+          "name": "product_capture_ownership",
+          "provider": false,
+          "registry_count": 0,
+          "sha256": "19f196ff1e2db5d8399a72b4fe2494ef02e707e64a01178faf2c2429ecb04f88"
+        },
+        {
+          "instance": 242,
+          "name": "integrated_standalone_owner",
+          "provider": false,
+          "registry_count": 0,
+          "sha256": "19f196ff1e2db5d8399a72b4fe2494ef02e707e64a01178faf2c2429ecb04f88"
+        }
+      ]
+    }
+  },
+  "qualified_owner_sha256": "387ddc173ab99ecb4a6552d7f8d9b8f6ea064e710aa2d1b8e3865faf74d891e9",
+  "qualified_api_sha256": "b733ad8754eaac349d2e21c31fc9ed025fe0f148702c310da243c871c1287f51",
+  "target_reexecuted": false
+}

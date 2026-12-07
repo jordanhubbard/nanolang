@@ -1,0 +1,132 @@
+{
+  "acceptance_criteria": {
+    "actual_design_before_authoring": true,
+    "complete_changed_source_api_package_qualification": true,
+    "focused_controls_and_attributable_sensitivity_before_broad": true,
+    "producer_and_independent_reader_contracts": true,
+    "push_verification_required_before_issue_closure": true,
+    "review_results_seal_and_qualified_selection": true
+  },
+  "adoption": {
+    "launcher_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "launcher_stdout_sha256": "d8b6dd5f2b9bae9d1c57713552c21c98bf3fc1903588951ce34b98ed6f1a6cf9",
+    "modes": [
+      {
+        "complete": true,
+        "mode": "py315-normal",
+        "native_execution": false,
+        "seconds": 1.4165135590010323,
+        "startup_children": 2,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "df2551ea46f8a5190a7c3b26b9b52b6b81d38f8906fe8f5769cb10989138143c"
+      },
+      {
+        "complete": true,
+        "mode": "py315-optimized",
+        "native_execution": false,
+        "seconds": 1.5163437139999587,
+        "startup_children": 2,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "e91fc15b77cff450594d30d054c4068074049cb9ecd38546bd82efc986610088"
+      },
+      {
+        "complete": true,
+        "mode": "py312-normal",
+        "native_execution": false,
+        "seconds": 1.416302169993287,
+        "startup_children": 2,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "cb5183f9bcfce8527edb00f0f743f006061d97e9255ed0ce5090f235f5ae4f66"
+      },
+      {
+        "complete": true,
+        "mode": "py312-optimized",
+        "native_execution": false,
+        "seconds": 1.5663794729916845,
+        "startup_children": 2,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "2423ad86d1a4b2aca0266cffe185cd232c09e9c8c900857af895368a55e1265a"
+      }
+    ],
+    "path": "/vol1/nanolang/qualification-sidecars/sampler1358metadata3-1796629244300861063/adoption/result.json",
+    "rollback_needed": false,
+    "sha256": "a01448ba5116f7fe0e405725b4ac191daa0e557996709e3a73759d932f988220",
+    "startup_children": 8
+  },
+  "caller_controls": 84,
+  "clock_authenticated": false,
+  "current_entry": {
+    "bytes": 3973,
+    "changed_assignments": [
+      "SELECTOR",
+      "SELECTOR_SHA256",
+      "SELECTOR_BYTES"
+    ],
+    "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/selected_epoch.py",
+    "previous_sha256": "34ace77a3fbc5b7ad732dffd8c85b84292fa18d13b1bc1fd65b6783dbf79047f",
+    "sha256": "2510095bd5246fb9c7c56012fb76c35fc67add57a47186d6c75e3e27f066eab6"
+  },
+  "current_selection_activated": true,
+  "entry_smoke_passed": true,
+  "final_roadmap_sha256": "b974dcb1bf0c7bb8ebac39e6a61aba07aa3a973e82a17a3da791801e40b6936a",
+  "independent_full_reader_checked": false,
+  "independent_results_accepted": true,
+  "issue_closed_at_seal_creation": false,
+  "issue_ready_for_closure_after_push": true,
+  "kind": "sampler1358_reported_policy_selection_seal",
+  "metadata": {
+    "bytes": 2252126,
+    "count": 1571564,
+    "count_map_frozen_after_final_checks": true,
+    "metadata_operations_not_independent_tests": true,
+    "path": "/vol1/nanolang/qualification-sidecars/sampler1358metadata3-1796629244300861063/readback.json",
+    "sha256": "c3d18045c27297c19ae130b38c8836aed961e8613318313849404eaed64f7625"
+  },
+  "monitored_api_controls": 192,
+  "native_execution": false,
+  "original_broad_cohort": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/sampler1358a20261207",
+  "original_cases_per_mode": 101,
+  "original_scope_preserved": [
+    "#1298",
+    "all55",
+    "all3#1322",
+    "original9d",
+    "33-20-1-1",
+    "Puck-C",
+    "300-10-2",
+    "native",
+    "full-reader",
+    "outer",
+    "main",
+    "platform",
+    "security",
+    "product",
+    "release"
+  ],
+  "original_startup_children": 16,
+  "protected_module_builder_sha256": "bb1485f6d941ee5357b8cb76c249e4bd6cbfca4545d6934048915c703c3325cc",
+  "qualification_complete": true,
+  "queue_views_per_mode": 168,
+  "real_owner_calls_per_mode": 117,
+  "release_accepted": false,
+  "reviews": {
+    "metadata_complete_invocation_sha256": "def031a7dded7aeec8156762aee346d33007d60059e5f95dfeadd5f46a859d18",
+    "results_invocation_sha256": "71d1453e9c74a43f004f0a011d7b145238eb65af75151e5f14d2c97ed995a55a",
+    "results_review_sha256": "e90b2738b97d98477be4f756faf936556e630791ae645bde3721df543140b510"
+  },
+  "selector": {
+    "code_roles": 32,
+    "data_roles": 65,
+    "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/selection.py",
+    "producer_files": 97,
+    "reader_files": 20,
+    "reader_instances": 26,
+    "selected_bytes": 11488520,
+    "sha256": "2f95652bb7e380710420b946c0e5a284c314960fe2c9dd658122fcefd1061350",
+    "snapshots": 127
+  },
+  "source_cases_per_mode": 113,
+  "source_host_authenticated": false,
+  "source_implementation_frozen_commit": "07cccef50a5",
+  "whole_main_approved": false
+}

@@ -1,0 +1,31 @@
+{
+  "metadata_report_path": "/vol1/nanolang/qualification-sidecars/sampler1358metadata3-1796629244300861063/readback.json",
+  "metadata_report_sha256": "c3d18045c27297c19ae130b38c8836aed961e8613318313849404eaed64f7625",
+  "metadata_only": true,
+  "metadata_operation_count": 1571564,
+  "metadata_operation_count_is_not_independent_test_count": true,
+  "workers": 20,
+  "startup_children": 16,
+  "source_original_cases_per_mode": 101,
+  "source_cases_per_mode": 113,
+  "real_owner_calls_per_mode": 117,
+  "queue_views_per_mode": 168,
+  "caller_controls": 84,
+  "monitored_api_controls": 192,
+  "source_readers_frozen": true,
+  "original_broad_reexecuted": false,
+  "native_execution": false,
+  "source_host_authenticated": false,
+  "clock_authenticated": false,
+  "independent_full_reader_checked": false,
+  "whole_main_approved": false,
+  "release_accepted": false,
+  "external_entry_changed": false,
+  "remaining_before_issue_closure": [
+    "Actual independent RESULTS approval",
+    "Reviewed atomic external adoption and four-mode safe startup smoke, eight child receipts",
+    "Seal, commit/push, exact remote synchronization and issue criteria audit"
+  ],
+  "qualified_owner_source": "four-route-publication-1298/readback_owner1356.py",
+  "authoring_metadata_note": "I preserve inherited historical authoring snapshots. The v3owner source/hash and successful full audit are authoritative; the earlier unchanged_helpers array described the first draft, not a claim that v3owner equals that draft."
+}

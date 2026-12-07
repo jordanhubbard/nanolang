@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/acceptance-readback-v2/readback.py", line 105, in <module>
+    try:main()
+        ^^^^^^
+  File "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/acceptance-readback-v2/readback.py", line 93, in main
+    publication=audits['publication'].audit(raw,specs,row['environment']['TMPDIR'],need);owner=audits['owner'].audit(evidence,specs,sites,source_map,critical,need);source=audits['source'].audit(evidence,source_map,specs,adoption,native,source_contract,row,need);source_projection[row['mode']]=source;normalized=dict(publication=publication,owner=owner,source=source)
+                                                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/acceptance-readback-v2/readback_owner.py", line 53, in audit
+    pin=source_map['files']['controller_owner.py']['sha256'];instances={r['ordinal']:r for r in evidence['source_executions'] if r['file']=='controller_owner.py'};check(len(instances)==3,'I retain every one of my three actual executed source-owner instances.')
+                                                                                                                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/acceptance-readback-v2/readback.py", line 9, in need
+    if not ok:raise RuntimeError(label)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: I retain every one of my three actual executed source-owner instances.

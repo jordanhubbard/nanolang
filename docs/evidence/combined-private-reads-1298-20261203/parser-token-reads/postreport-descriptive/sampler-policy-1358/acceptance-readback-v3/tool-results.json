@@ -1,0 +1,63 @@
+{
+  "artifact_root": "/vol1/nanolang/qualification-sidecars/sampler1358metadata3-1796629244300861063",
+  "review_invocation_sha256": "def031a7dded7aeec8156762aee346d33007d60059e5f95dfeadd5f46a859d18",
+  "all_input_pins_verified": 5307,
+  "required_subset_verified": 23,
+  "qualified_owner_sha256": "387ddc173ab99ecb4a6552d7f8d9b8f6ea064e710aa2d1b8e3865faf74d891e9",
+  "retry_allowed": false,
+  "admissions": [
+    {
+      "kind": "exclusive metadata reservation",
+      "volume_free_inodes": 244194888,
+      "parent_free_inodes": 196887729,
+      "monotonic_ns": 160567096201446
+    },
+    {
+      "kind": "metadata output root",
+      "volume_free_inodes": 244194888,
+      "parent_free_inodes": 244194888,
+      "monotonic_ns": 160567096339064
+    },
+    {
+      "kind": "metadata stdout",
+      "volume_free_inodes": 244194887,
+      "parent_free_inodes": 244194887,
+      "monotonic_ns": 160567096403145
+    },
+    {
+      "kind": "metadata stderr",
+      "volume_free_inodes": 244194886,
+      "parent_free_inodes": 244194886,
+      "monotonic_ns": 160567096431065
+    }
+  ],
+  "target_reexecuted": false,
+  "argv": [
+    "/usr/bin/env",
+    "-i",
+    "PATH=/usr/bin:/bin",
+    "LANG=C.UTF-8",
+    "LC_ALL=C.UTF-8",
+    "TMPDIR=/vol1/nanolang/tmp",
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180s",
+    "/usr/bin/python3.12",
+    "-I",
+    "-S",
+    "-B",
+    "-P",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/acceptance-readback-v3/readback.py",
+    "sampler1358a20261207",
+    "/vol1/nanolang/qualification-sidecars/sampler1358metadata3-1796629244300861063"
+  ],
+  "cwd": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204",
+  "pid": 1851266,
+  "exit_code": 0,
+  "timed_out": false,
+  "seconds": 6.011571812996408,
+  "stdout_sha256": "591796e034dcedab154fb28f01f4ef51bb71c88755d8373a417dec18c713102f",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "all_inputs_unchanged_after": true
+}

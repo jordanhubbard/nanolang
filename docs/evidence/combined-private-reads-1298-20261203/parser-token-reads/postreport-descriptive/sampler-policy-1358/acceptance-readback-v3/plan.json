@@ -1,0 +1,43 @@
+{
+  "original_cohort": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/sampler1358a20261207",
+  "cohort_label": "sampler1358a20261207",
+  "focused_directory": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/api-import-acceptance",
+  "focused_root": "/vol1/nanolang/qualification-sidecars/sampler1358apiinit-1796627040846174044",
+  "prior_callers": {
+    "path": "/vol1/nanolang/qualification-sidecars/sampler1358vol1-1796626429462558726/py315-normal/stdout.json",
+    "sha256": "41f088e729713ac718e9b3751c1a53194191a9a596224c7cd16f6fcde6a59646",
+    "mode": "py315-normal",
+    "count": 21,
+    "claim": "I keep the original passing evidence on its exact frozen inputs; I do not claim these callers ran again."
+  },
+  "metadata_output_parent": "/vol1/nanolang/qualification-sidecars",
+  "current_external_sha256": "34ace77a3fbc5b7ad732dffd8c85b84292fa18d13b1bc1fd65b6783dbf79047f",
+  "pending_external_sha256": "2510095bd5246fb9c7c56012fb76c35fc67add57a47186d6c75e3e27f066eab6",
+  "selector_sha256": "2f95652bb7e380710420b946c0e5a284c314960fe2c9dd658122fcefd1061350",
+  "original_broad_review": "sampler1358-integration-complete",
+  "focused_review": "sampler1358-api-import-complete",
+  "old_broad_ledger_alias": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/focused-acceptance/frozen-roadmap.txt",
+  "focused_ledger_alias": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/api-import-acceptance/postrun-reviewed-roadmap.txt",
+  "inventory_count": 127,
+  "inventory_bytes": 11488520,
+  "source_files": 42,
+  "source_requests": 70,
+  "reader_files": 20,
+  "reader_instances": 26,
+  "roles": {
+    "producer_code": 32,
+    "producer_data": 65
+  },
+  "target_reexecution": false,
+  "activation_requires_independent_results_approval": true,
+  "current_ledger_alias": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/acceptance-readback-v3/current-reviewed-roadmap.txt",
+  "results_ledger_alias": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/acceptance-readback-v3/results-reviewed-roadmap.txt",
+  "metadata_result_record": "metadata-result.json",
+  "metadata_review_kind": "sampler1358-metadata-v3-complete",
+  "results_review_kind": "sampler1358-results-v3",
+  "results_review_scope": "sampler policy results seal and selection",
+  "adoption_helper": "adopt.py",
+  "results_gate": "adoption_gate.py",
+  "qualified_predecessor_owner_auditor": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/readback_owner1356.py",
+  "qualified_predecessor_api_auditor": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/readback_api1356.py"
+}

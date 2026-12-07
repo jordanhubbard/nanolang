@@ -1,0 +1,649 @@
+{
+  "actual_startup_children": 16,
+  "document_additions": [
+    "envelope_data_keys",
+    "raw_child_unvalidated_data_keys",
+    "raw_child_record_only_fields",
+    "additionally_relation_bound_keys",
+    "discharged_child_obligations",
+    "sampler_policy",
+    "sampler_policy_present",
+    "reported_sampler_policy_consistent"
+  ],
+  "evidence_fields": [
+    "api_execution_trace",
+    "api_reader_executions",
+    "baseline_capture",
+    "captured_calls",
+    "clock_authenticated",
+    "current_public_positives",
+    "direct_reader_graphs",
+    "document_composition_controls",
+    "document_domain_controls",
+    "fixed_run_method_controls",
+    "full_control_document_semantics_checked",
+    "graph_instances",
+    "graph_records",
+    "historical_epoch_relations",
+    "independent_full_reader_checked",
+    "isolated_absence_guard",
+    "kind",
+    "native_execution",
+    "observed_probe_paths",
+    "other_four_whole_documents_checked",
+    "ownership_controls",
+    "public_requests",
+    "raw_routes_checked",
+    "reader_files",
+    "release_accepted",
+    "reported_control_documents_checked",
+    "reported_documents_composed",
+    "selection",
+    "selection_tamper_controls",
+    "source_host_authenticated",
+    "source_model_only",
+    "startup",
+    "stat_records",
+    "synthetic_constants",
+    "whole_main_approved",
+    "sampler_policy_composition"
+  ],
+  "metadata_only": true,
+  "new_helper_executed": false,
+  "result_schemas": {
+    "capture": {
+      "bool_defaults": {
+        "actual_owner_custody_checked": false,
+        "caller_publication_outcome_checked": false,
+        "clock_authenticated": false,
+        "control_document_projection_bound": false,
+        "full_artifact_reference_closure_checked": false,
+        "full_held_semantics_checked": false,
+        "independent_full_reader_checked": false,
+        "native_execution": false,
+        "native_session_checked": false,
+        "original_callback_chunk_identity_checked": false,
+        "raw_query_lifecycle_report_image_semantics_checked": false,
+        "release_accepted": false,
+        "reported_capture_relations_match": true,
+        "reported_exit_relations_match": true,
+        "signal_census_checked": false,
+        "source_host_authenticated": false,
+        "trusted_launch_checked": false,
+        "whole_main_approved": false
+      },
+      "fields": {
+        "actual_owner_custody_checked": "bool",
+        "callback_witnesses": "tuple",
+        "caller_publication_outcome_checked": "bool",
+        "clock_authenticated": "bool",
+        "control": "str",
+        "control_document_projection_bound": "bool",
+        "full_artifact_reference_closure_checked": "bool",
+        "full_held_semantics_checked": "bool",
+        "independent_full_reader_checked": "bool",
+        "manifest_sha256": "str",
+        "native_execution": "bool",
+        "native_session_checked": "bool",
+        "original_callback_chunk_identity_checked": "bool",
+        "pending_reports": "tuple",
+        "processes": "tuple",
+        "protocol_projection_sha256": "tuple",
+        "protocols": "tuple",
+        "raw_query_lifecycle_report_image_semantics_checked": "bool",
+        "references": "tuple",
+        "release_accepted": "bool",
+        "reported_capture_relations_match": "bool",
+        "reported_exit_relations_match": "bool",
+        "semantic_obligations": "tuple",
+        "signal_census_checked": "bool",
+        "source_host_authenticated": "bool",
+        "source_publication_identity": "tuple",
+        "storage_projection_sha256": "str | None",
+        "stream_bytes": "int",
+        "stream_count": "int",
+        "tick_count": "int",
+        "trusted_launch_checked": "bool",
+        "whole_main_approved": "bool"
+      },
+      "file": "reader_control_capture.py"
+    },
+    "document": {
+      "bool_defaults": {
+        "actual_owner_custody_checked": false,
+        "caller_outcome_authenticated": false,
+        "clock_authenticated": false,
+        "credential_history_checked": false,
+        "independent_full_reader_checked": false,
+        "native_execution": false,
+        "platform_accepted": false,
+        "raw_control_semantics_checked": false,
+        "release_accepted": false,
+        "reported_control_document_relations_match": true,
+        "reported_protocol_projection_bound": true,
+        "reported_publication_projection_bound": true,
+        "reported_raw_query_lifecycle_bound": true,
+        "reported_run_uid_bound": true,
+        "security_accepted": false,
+        "source_host_authenticated": false,
+        "whole_main_approved": false,
+        "sampler_policy_present": false,
+        "reported_sampler_policy_consistent": false
+      },
+      "fields": {
+        "actual_owner_custody_checked": "bool",
+        "additionally_relation_bound_keys": "tuple",
+        "caller_outcome_authenticated": "bool",
+        "capture": "capture.Result",
+        "clock_authenticated": "bool",
+        "control": "str",
+        "controller_pid": "int",
+        "credential_history_checked": "bool",
+        "discharged_child_obligations": "tuple",
+        "document_reference": "tuple",
+        "envelope_data_keys": "tuple",
+        "independent_full_reader_checked": "bool",
+        "lifecycle": "raw_lifecycle.Result",
+        "native_execution": "bool",
+        "obligations": "tuple",
+        "owner_reference": "tuple",
+        "platform_accepted": "bool",
+        "prepared_sha256": "str",
+        "publication": "publication.Result",
+        "raw_child_record_only_fields": "tuple",
+        "raw_child_unvalidated_data_keys": "tuple",
+        "raw_control_semantics_checked": "bool",
+        "release_accepted": "bool",
+        "reported_control_document_relations_match": "bool",
+        "reported_effective_uid": "int",
+        "reported_protocol_projection_bound": "bool",
+        "reported_publication_projection_bound": "bool",
+        "reported_raw_query_lifecycle_bound": "bool",
+        "reported_run_uid_bound": "bool",
+        "root": "roots.Result",
+        "security_accepted": "bool",
+        "source_host_authenticated": "bool",
+        "whole_main_approved": "bool",
+        "sampler_policy": "object",
+        "sampler_policy_present": "bool",
+        "reported_sampler_policy_consistent": "bool"
+      },
+      "file": "reader_control_document.py"
+    },
+    "protocol": {
+      "bool_defaults": {
+        "callback_chunk_identity_checked": false,
+        "clock_authenticated": false,
+        "cross_label_ownership_checked": false,
+        "full_artifact_reference_closure_checked": false,
+        "independent_full_reader_checked": false,
+        "native_execution": false,
+        "owner_manifest_bound": false,
+        "raw_control_semantics_checked": false,
+        "release_accepted": false,
+        "reported_protocol_bytes_match": true,
+        "source_host_authenticated": false,
+        "trusted_launch_checked": false,
+        "whole_main_approved": false,
+        "write_syscall_identity_checked": false
+      },
+      "fields": {
+        "boundary_sha256": "str",
+        "callback_chunk_identity_checked": "bool",
+        "child_pid": "int",
+        "clock_authenticated": "bool",
+        "control": "str",
+        "controller_pid": "int",
+        "cross_label_ownership_checked": "bool",
+        "eof_observation_ns": "int",
+        "events": "tuple",
+        "fixture_label": "str",
+        "full_artifact_reference_closure_checked": "bool",
+        "independent_full_reader_checked": "bool",
+        "kind": "str",
+        "native_execution": "bool",
+        "owner_manifest_bound": "bool",
+        "parent_pid": "int",
+        "protocol_sha256": "str",
+        "raw_control_semantics_checked": "bool",
+        "release_accepted": "bool",
+        "reported_protocol_bytes_match": "bool",
+        "semantic_obligations": "tuple",
+        "source_host_authenticated": "bool",
+        "stdout_bytes": "int",
+        "stdout_sha256": "str",
+        "trusted_launch_checked": "bool",
+        "whole_main_approved": "bool",
+        "write_syscall_identity_checked": "bool",
+        "writes": "tuple"
+      },
+      "file": "reader_fixture_protocol.py"
+    },
+    "publication": {
+      "bool_defaults": {
+        "actual_owner_custody_checked": false,
+        "caller_outcome_authenticated": false,
+        "capture_semantics_checked": false,
+        "control_document_projection_bound": false,
+        "expected_uid_bound_to_host": false,
+        "independent_full_reader_checked": false,
+        "native_execution": false,
+        "observer_package_admitted": false,
+        "release_accepted": false,
+        "reported_publication_relations_match": true,
+        "source_host_authenticated": false,
+        "whole_main_approved": false
+      },
+      "fields": {
+        "actual_owner_custody_checked": "bool",
+        "caller_outcome_authenticated": "bool",
+        "capture_semantics_checked": "bool",
+        "control": "str",
+        "control_document_projection_bound": "bool",
+        "expected_effective_uid": "int",
+        "expected_uid_bound_to_host": "bool",
+        "independent_full_reader_checked": "bool",
+        "native_execution": "bool",
+        "obligations": "tuple",
+        "observer_package_admitted": "bool",
+        "readback_sha256": "str",
+        "reference": "tuple",
+        "release_accepted": "bool",
+        "reported_publication_relations_match": "bool",
+        "source_host_authenticated": "bool",
+        "source_identity": "tuple",
+        "storage_sha256": "str",
+        "whole_main_approved": "bool"
+      },
+      "file": "reader_publication.py"
+    },
+    "raw": {
+      "bool_defaults": {
+        "actual_owner_custody_checked": false,
+        "caller_outcome_authenticated": false,
+        "clock_authenticated": false,
+        "full_artifact_reference_closure_checked": false,
+        "independent_full_reader_checked": false,
+        "native_execution": false,
+        "native_policies_cross_bound": false,
+        "original_finish_request_clock_observed": false,
+        "original_finish_request_ordering_bound": false,
+        "platform_accepted": false,
+        "raw_control_semantics_checked": false,
+        "release_accepted": false,
+        "reported_original_finish_request_bound": false,
+        "reported_query_relations_match": true,
+        "reported_retained_order_relations_match": true,
+        "sampler_full_status_checked": false,
+        "security_accepted": false,
+        "signal_census_checked": false,
+        "source_host_authenticated": false,
+        "whole_main_approved": false
+      },
+      "fields": {
+        "actual_owner_custody_checked": "bool",
+        "caller_outcome_authenticated": "bool",
+        "capture": "capture.Result",
+        "clock_authenticated": "bool",
+        "control": "str",
+        "controller_pid": "int",
+        "document_reference": "tuple",
+        "full_artifact_reference_closure_checked": "bool",
+        "independent_full_reader_checked": "bool",
+        "lifecycle_claim_kind": "str",
+        "manifest_sha256": "str",
+        "native_execution": "bool",
+        "native_policies_cross_bound": "bool",
+        "obligations": "tuple",
+        "original_finish_request_clock_observed": "bool",
+        "original_finish_request_ordering_bound": "bool",
+        "owner_reference": "tuple",
+        "platform_accepted": "bool",
+        "query_references": "tuple",
+        "raw_control_semantics_checked": "bool",
+        "recomputed_refusals": "tuple",
+        "record_only_fields": "tuple",
+        "release_accepted": "bool",
+        "replayed_lifecycle_projection": "tuple",
+        "reported_original_finish_request_bound": "bool",
+        "reported_query_relations_match": "bool",
+        "reported_retained_order_relations_match": "bool",
+        "root": "roots.Result",
+        "sampler_full_status_checked": "bool",
+        "security_accepted": "bool",
+        "signal_census_checked": "bool",
+        "source_host_authenticated": "bool",
+        "unvalidated_data_keys": "tuple",
+        "whole_main_approved": "bool"
+      },
+      "file": "reader_query_lifecycle.py"
+    },
+    "root": {
+      "bool_defaults": {
+        "descendant_document_semantics_checked": false,
+        "full_artifact_reference_closure_checked": false,
+        "host_attestation_checked": false,
+        "independent_full_reader_checked": false,
+        "manifest_pin_authenticated": false,
+        "native_execution": false,
+        "provider_packet_checked": false,
+        "raw_control_product_checked": false,
+        "release_accepted": false,
+        "root_schema_relations_match": true,
+        "supplied_inventory_relations_match": true,
+        "trusted_outcome_checked": false,
+        "whole_main_approved": false
+      },
+      "fields": {
+        "closed_namespace_paths": "int",
+        "declared_bundle_files": "int",
+        "descendant_document_semantics_checked": "bool",
+        "full_artifact_reference_closure_checked": "bool",
+        "host_attestation_checked": "bool",
+        "independent_full_reader_checked": "bool",
+        "inventory_paths": "int",
+        "manifest_pin_authenticated": "bool",
+        "native_execution": "bool",
+        "provided_manifest_sha256": "str",
+        "provider_packet_checked": "bool",
+        "raw_control_product_checked": "bool",
+        "references": "tuple",
+        "release_accepted": "bool",
+        "reported_effective_uid": "int",
+        "root_schema_relations_match": "bool",
+        "supplied_inventory_relations_match": "bool",
+        "trusted_outcome_checked": "bool",
+        "unresolved_paths": "tuple",
+        "whole_main_approved": "bool"
+      },
+      "file": "reader_roots.py"
+    }
+  },
+  "routes": [
+    "live",
+    "wrong-parent",
+    "nonfatal",
+    "alarm",
+    "forced",
+    "held-writer"
+  ],
+  "synthetic_constants": {
+    "controller_pid": 100,
+    "device": 5,
+    "gid": 1002,
+    "inode": 123,
+    "uid": 1001
+  },
+  "monitored_policy_checks": [
+    {
+      "after": "_need(True,'sampler_policy_required')",
+      "before": "_need(not (sampling and require_sampler_policy) or present,'sampler_policy_required')",
+      "control": "live",
+      "identical_invalid_packet": true,
+      "inverse_checked": true,
+      "name": "mandatory capsule sensitivity",
+      "source_sha256": "9c05458165cb2cb1d0a349cdafb09ef30e38ada04c9eac38a515964b17f7665d",
+      "variant_sha256": "96c6ce6b464f67cf549ce39ff0677f2460261fe5d611f456d1ea2e01c6dbbcce"
+    },
+    {
+      "control": "live",
+      "delegated_calls": 7,
+      "name": "real fresh composed entry",
+      "policy_present": true
+    },
+    {
+      "control": "live",
+      "key": "pid",
+      "name": "composed capsule refusal pid=True",
+      "value": true
+    },
+    {
+      "control": "live",
+      "key": "pid",
+      "name": "composed capsule refusal pid=0",
+      "value": 0
+    },
+    {
+      "control": "live",
+      "key": "schema",
+      "name": "composed capsule refusal schema=True",
+      "value": true
+    },
+    {
+      "control": "live",
+      "key": "label",
+      "name": "composed capsule refusal label='fixture'",
+      "value": "fixture"
+    },
+    {
+      "control": "live",
+      "key": "owned_session",
+      "name": "composed capsule refusal owned_session=False",
+      "value": false
+    },
+    {
+      "control": "live",
+      "key": "reap_after_finalizers",
+      "name": "composed capsule refusal reap_after_finalizers=False",
+      "value": false
+    },
+    {
+      "control": "live",
+      "key": "cleanup_decided",
+      "name": "composed capsule refusal cleanup_decided=True",
+      "value": true
+    },
+    {
+      "control": "live",
+      "kind": "KeyboardInterrupt",
+      "name": "composed cancellation KeyboardInterrupt"
+    },
+    {
+      "control": "live",
+      "kind": "SystemExit",
+      "name": "composed cancellation SystemExit"
+    },
+    {
+      "control": "wrong-parent",
+      "delegated_calls": 6,
+      "name": "real fresh composed entry",
+      "policy_present": false
+    },
+    {
+      "control": "wrong-parent",
+      "name": "nonsampler capsule forbidden"
+    },
+    {
+      "control": "nonfatal",
+      "delegated_calls": 6,
+      "name": "real fresh composed entry",
+      "policy_present": false
+    },
+    {
+      "control": "nonfatal",
+      "name": "nonsampler capsule forbidden"
+    },
+    {
+      "after": "_need(True,'sampler_policy_required')",
+      "before": "_need(not (sampling and require_sampler_policy) or present,'sampler_policy_required')",
+      "control": "alarm",
+      "identical_invalid_packet": true,
+      "inverse_checked": true,
+      "name": "mandatory capsule sensitivity",
+      "source_sha256": "9c05458165cb2cb1d0a349cdafb09ef30e38ada04c9eac38a515964b17f7665d",
+      "variant_sha256": "96c6ce6b464f67cf549ce39ff0677f2460261fe5d611f456d1ea2e01c6dbbcce"
+    },
+    {
+      "control": "alarm",
+      "delegated_calls": 7,
+      "name": "real fresh composed entry",
+      "policy_present": true
+    },
+    {
+      "control": "alarm",
+      "key": "pid",
+      "name": "composed capsule refusal pid=True",
+      "value": true
+    },
+    {
+      "control": "alarm",
+      "key": "pid",
+      "name": "composed capsule refusal pid=0",
+      "value": 0
+    },
+    {
+      "control": "alarm",
+      "key": "schema",
+      "name": "composed capsule refusal schema=True",
+      "value": true
+    },
+    {
+      "control": "alarm",
+      "key": "label",
+      "name": "composed capsule refusal label='fixture'",
+      "value": "fixture"
+    },
+    {
+      "control": "alarm",
+      "key": "owned_session",
+      "name": "composed capsule refusal owned_session=False",
+      "value": false
+    },
+    {
+      "control": "alarm",
+      "key": "reap_after_finalizers",
+      "name": "composed capsule refusal reap_after_finalizers=False",
+      "value": false
+    },
+    {
+      "control": "alarm",
+      "key": "cleanup_decided",
+      "name": "composed capsule refusal cleanup_decided=True",
+      "value": true
+    },
+    {
+      "control": "alarm",
+      "kind": "KeyboardInterrupt",
+      "name": "composed cancellation KeyboardInterrupt"
+    },
+    {
+      "control": "alarm",
+      "kind": "SystemExit",
+      "name": "composed cancellation SystemExit"
+    },
+    {
+      "after": "_need(True,'sampler_policy_required')",
+      "before": "_need(not (sampling and require_sampler_policy) or present,'sampler_policy_required')",
+      "control": "forced",
+      "identical_invalid_packet": true,
+      "inverse_checked": true,
+      "name": "mandatory capsule sensitivity",
+      "source_sha256": "9c05458165cb2cb1d0a349cdafb09ef30e38ada04c9eac38a515964b17f7665d",
+      "variant_sha256": "96c6ce6b464f67cf549ce39ff0677f2460261fe5d611f456d1ea2e01c6dbbcce"
+    },
+    {
+      "control": "forced",
+      "delegated_calls": 7,
+      "name": "real fresh composed entry",
+      "policy_present": true
+    },
+    {
+      "control": "forced",
+      "key": "pid",
+      "name": "composed capsule refusal pid=True",
+      "value": true
+    },
+    {
+      "control": "forced",
+      "key": "pid",
+      "name": "composed capsule refusal pid=0",
+      "value": 0
+    },
+    {
+      "control": "forced",
+      "key": "schema",
+      "name": "composed capsule refusal schema=True",
+      "value": true
+    },
+    {
+      "control": "forced",
+      "key": "label",
+      "name": "composed capsule refusal label='fixture'",
+      "value": "fixture"
+    },
+    {
+      "control": "forced",
+      "key": "owned_session",
+      "name": "composed capsule refusal owned_session=False",
+      "value": false
+    },
+    {
+      "control": "forced",
+      "key": "reap_after_finalizers",
+      "name": "composed capsule refusal reap_after_finalizers=False",
+      "value": false
+    },
+    {
+      "control": "forced",
+      "key": "cleanup_decided",
+      "name": "composed capsule refusal cleanup_decided=False",
+      "value": false
+    },
+    {
+      "control": "forced",
+      "kind": "KeyboardInterrupt",
+      "name": "composed cancellation KeyboardInterrupt"
+    },
+    {
+      "control": "forced",
+      "kind": "SystemExit",
+      "name": "composed cancellation SystemExit"
+    },
+    {
+      "control": "held-writer",
+      "delegated_calls": 6,
+      "name": "real fresh composed entry",
+      "policy_present": false
+    },
+    {
+      "control": "held-writer",
+      "name": "nonsampler capsule forbidden"
+    },
+    {
+      "control": "live",
+      "name": "bound policy entry"
+    },
+    {
+      "control": "live",
+      "name": "bound mandatory policy refusal"
+    },
+    {
+      "control": "wrong-parent",
+      "name": "bound policy entry"
+    },
+    {
+      "control": "nonfatal",
+      "name": "bound policy entry"
+    },
+    {
+      "control": "alarm",
+      "name": "bound policy entry"
+    },
+    {
+      "control": "alarm",
+      "name": "bound mandatory policy refusal"
+    },
+    {
+      "control": "forced",
+      "name": "bound policy entry"
+    },
+    {
+      "control": "forced",
+      "name": "bound mandatory policy refusal"
+    },
+    {
+      "control": "held-writer",
+      "name": "bound policy entry"
+    }
+  ]
+}

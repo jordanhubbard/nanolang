@@ -1,0 +1,11 @@
+{
+  "exit_code": 0,
+  "timed_out": false,
+  "report_path": "/vol1/nanolang/qualification-sidecars/sampler1358metadata3-1796629244300861063/readback.json",
+  "report_bytes": 2252126,
+  "report_sha256": "c3d18045c27297c19ae130b38c8836aed961e8613318313849404eaed64f7625",
+  "review_invocation_sha256": "def031a7dded7aeec8156762aee346d33007d60059e5f95dfeadd5f46a859d18",
+  "metadata_only": true,
+  "counts": 1571564,
+  "unique_check_labels": 6605
+}

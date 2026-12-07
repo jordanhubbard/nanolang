@@ -1,0 +1,56 @@
+{
+  "artifact_root": "/vol1/nanolang/qualification-sidecars/sampler1358metadata-1796628920675224017",
+  "review_invocation_sha256": "5a1cb37fac904689617dbac603bd21af7723eae951825ca30c37c6127a719d4c",
+  "all_input_pins_verified": 5275,
+  "required_subset_verified": 20,
+  "retry_allowed": false,
+  "admissions": [
+    {
+      "kind": "exclusive metadata reservation",
+      "volume_free_inodes": 244194891,
+      "parent_free_inodes": 196892122,
+      "monotonic_ns": 160243470561762
+    },
+    {
+      "kind": "metadata output root",
+      "volume_free_inodes": 244194891,
+      "parent_free_inodes": 244194891,
+      "monotonic_ns": 160243470705429
+    },
+    {
+      "kind": "metadata stdout",
+      "volume_free_inodes": 244194890,
+      "parent_free_inodes": 244194890,
+      "monotonic_ns": 160243470772326
+    },
+    {
+      "kind": "metadata stderr",
+      "volume_free_inodes": 244194889,
+      "parent_free_inodes": 244194889,
+      "monotonic_ns": 160243470796294
+    }
+  ],
+  "target_reexecuted": false,
+  "argv": [
+    "/usr/bin/env",
+    "-i",
+    "PATH=/usr/bin:/bin",
+    "LANG=C.UTF-8",
+    "LC_ALL=C.UTF-8",
+    "TMPDIR=/vol1/nanolang/tmp",
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180s",
+    "/usr/bin/python3.12",
+    "-I",
+    "-S",
+    "-B",
+    "-P",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/acceptance-readback-v2/readback.py",
+    "sampler1358a20261207",
+    "/vol1/nanolang/qualification-sidecars/sampler1358metadata-1796628920675224017"
+  ],
+  "cwd": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204",
+  "pid": 1830434
+}

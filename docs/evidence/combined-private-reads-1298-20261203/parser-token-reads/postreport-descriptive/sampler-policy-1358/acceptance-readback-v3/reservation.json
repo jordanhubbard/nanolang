@@ -1,0 +1,17 @@
+{
+  "artifact_root": "/vol1/nanolang/qualification-sidecars/sampler1358metadata3-1796629244300861063",
+  "review_invocation_sha256": "def031a7dded7aeec8156762aee346d33007d60059e5f95dfeadd5f46a859d18",
+  "all_input_pins_verified": 5307,
+  "required_subset_verified": 23,
+  "qualified_owner_sha256": "387ddc173ab99ecb4a6552d7f8d9b8f6ea064e710aa2d1b8e3865faf74d891e9",
+  "retry_allowed": false,
+  "admissions": [
+    {
+      "kind": "exclusive metadata reservation",
+      "volume_free_inodes": 244194888,
+      "parent_free_inodes": 196887729,
+      "monotonic_ns": 160567096201446
+    }
+  ],
+  "target_reexecuted": false
+}

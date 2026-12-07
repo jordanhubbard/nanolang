@@ -1,0 +1,36 @@
+{
+  "metadata_only": true,
+  "new_helper_executed": false,
+  "unchanged_helpers": [
+    "readback_publication.py",
+    "readback_owner.py"
+  ],
+  "changed_helpers": {
+    "storage": "I bind the actual1358reservation filename.",
+    "source": "I retain every predicate and bind42/70 and actualclocksites921/1284.",
+    "api": "I retain every prior predicate and bind26/20, exactonepolicyfileaddition, legacyNone/false resultfields, and exact48monitoredcontrolarray.",
+    "driver": "I bind actualoldbroadapproval/configuration/runtime, currentcodeapproval, immutableledgeraliases, pre-adoptionexternalE,127snapshotbytes11488520, focusedreceipts and freshvol1metadataoutput; I freeze counters after finalchecks.",
+    "focused": "I audit existing84caller/192APIreceipts/chunks/typedcapsules/exceptions/graphs/statprofiles without executing a target."
+  },
+  "pending_external_changed_assignments": [
+    "SELECTOR",
+    "SELECTOR_SHA256",
+    "SELECTOR_BYTES"
+  ],
+  "actual_external_changed": false,
+  "activation_requires_independent_results_approval": true,
+  "predecessor_rejected": true,
+  "predecessor_preserved": true,
+  "findings_resolved": [
+    "I bind current and RESULTS ledger aliases to their respective reviewed hashes.",
+    "I match each emitted monitored48row array to the exact contract, with all3inverse witnesses and6exactdelegation positives.",
+    "I enforce actual RESULTS and acceptedmetadata hash before atomicadoption, with reviewed rollback and smoke evidence."
+  ],
+  "new_reviewed_helpers": [
+    "adoption_gate.py",
+    "adopt.py"
+  ],
+  "actual_v2_metadata_failed": true,
+  "qualified_owner_reused_byte_identically": true,
+  "qualified_api_fixes_carried": true
+}
