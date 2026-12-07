@@ -1,0 +1,73 @@
+{
+  "artifact_parent": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-sidecars",
+  "broader_regression_required_after_wiring": true,
+  "candidate_native_controller_execution_authorized": false,
+  "cleanup_seconds": 2,
+  "cpu_seconds": [
+    20,
+    22
+  ],
+  "dependency_pins_path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/runtime-dependency-pins.json",
+  "interpreters": {
+    "3.12.3": {
+      "executable": "/usr/bin/python3.12",
+      "executable_sha256": "c86f21d0da9290ece2d7d49a3f7ed52aed59cb029abdf0ea25c79634f6cbe960",
+      "sys_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]"
+    },
+    "3.15.2": {
+      "executable": "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2/bin/python3.15",
+      "executable_sha256": "c3c275111ff82b7513b8cd7fc113516ed60995a5d5dd85d8efef3eab86e31045",
+      "sys_version": "3.15.2 (main, Oct 25 2026, 16:57:51) [GCC 13.3.0]"
+    }
+  },
+  "kind": "sampler1358_focused_pure_controls",
+  "modes": [
+    {
+      "executable": "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2/bin/python3.15",
+      "name": "py315-normal",
+      "optimized": false,
+      "version": "3.15.2"
+    },
+    {
+      "executable": "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2/bin/python3.15",
+      "name": "py315-optimized",
+      "optimized": true,
+      "version": "3.15.2"
+    },
+    {
+      "executable": "/usr/bin/python3.12",
+      "name": "py312-normal",
+      "optimized": false,
+      "version": "3.12.3"
+    },
+    {
+      "executable": "/usr/bin/python3.12",
+      "name": "py312-optimized",
+      "optimized": true,
+      "version": "3.12.3"
+    }
+  ],
+  "report_bytes_cap": 49152,
+  "reservation_path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/focused-reservation.json",
+  "retries": 0,
+  "stdout_stderr_file_cap": 65536,
+  "utilities": {
+    "/usr/bin/env": {
+      "needed": [
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "sha256": "d38fa7db8452a564868961fd5e9a0aa787095676b0fd6e497b766ac40ec65c8b"
+    },
+    "/usr/bin/timeout": {
+      "needed": [
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "sha256": "e9019c0a2fc634096cc1237f68b015fa8eb72f80cfc7d3fe69a1a4e2d9a24980"
+    }
+  },
+  "wall_seconds": 30,
+  "worker_count": 4,
+  "workspace_volume": "/home/jkh/.local/share/fleet-migration/puck-volume"
+}

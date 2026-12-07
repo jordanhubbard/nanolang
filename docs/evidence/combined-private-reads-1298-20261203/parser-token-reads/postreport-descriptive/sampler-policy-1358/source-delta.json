@@ -1,0 +1,84 @@
+{
+  "candidate_executed": false,
+  "candidate_path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/candidate/native_controller.py",
+  "candidate_sha256": "2cba1326d1e0b02d22ccb1be45c441c3fbe67f311c6f01cd22d13b9dfcc8b7c6",
+  "edits": [
+    {
+      "after": "forced_sampler=load('native_forced_sampler','forced_sampler.py')\nsampler_policy=load('native_sampler_policy','sampler_policy.py')",
+      "before": "forced_sampler=load('native_forced_sampler','forced_sampler.py')",
+      "name": "register pure observation module",
+      "scope": "module"
+    },
+    {
+      "after": "RUNTIME_FILES=('sampler_policy.py',",
+      "before": "RUNTIME_FILES=(",
+      "name": "retain observation module as runtime input",
+      "scope": "module"
+    },
+    {
+      "after": "status=product.collect_sample(pump,label='sample',target_pid=ready['child'],report=report,\n            root=context['source'].root,environment=environment,deadline_ns=capture.now_ns()+product.phase.SAMPLE_NS,\n            watched=['fixture'],allow_stderr=[])\n        retained_sample_policy=sampler_policy.capture(pump.children['sample'])",
+      "before": "status=product.collect_sample(pump,label='sample',target_pid=ready['child'],report=report,\n            root=context['source'].root,environment=environment,deadline_ns=capture.now_ns()+product.phase.SAMPLE_NS,\n            watched=['fixture'],allow_stderr=[])",
+      "name": "capture actual sampler policy after status",
+      "scope": "live_fixture_control"
+    },
+    {
+      "after": "sampler_status=status,sampler_row_policy=retained_sample_policy,",
+      "before": "sampler_status=status,",
+      "name": "retain policy in successful data",
+      "scope": "live_fixture_control"
+    },
+    {
+      "after": "            sampler_policy.verify_unchanged(retained_sample_policy,pump.children['sample'])\n            report.verify_after_finalization()",
+      "before": "            report.verify_after_finalization()",
+      "name": "compare finalized cached policy",
+      "scope": "live_fixture_control"
+    },
+    {
+      "after": "negative_status=death_sampler.record_from_row(sample,sample_start_ns=sample_start)\n            retained_sample_policy=sampler_policy.capture(sample)",
+      "before": "negative_status=death_sampler.record_from_row(sample,sample_start_ns=sample_start)",
+      "name": "capture actual sampler policy after status",
+      "scope": "alarm_fixture_control"
+    },
+    {
+      "after": "negative_sampler=negative_status,sampler_row_policy=retained_sample_policy,",
+      "before": "negative_sampler=negative_status,",
+      "name": "retain policy in successful data",
+      "scope": "alarm_fixture_control"
+    },
+    {
+      "after": "            sampler_policy.verify_unchanged(retained_sample_policy,pump.children['sample'])\n            data['sampler_custody']=death_sampler.bind_finalized",
+      "before": "            data['sampler_custody']=death_sampler.bind_finalized",
+      "name": "compare finalized cached policy",
+      "scope": "alarm_fixture_control"
+    },
+    {
+      "after": "forced=forced_sampler.record_from_row(sample,sample_start_ns=start,startup=startup,refusal_ns=refusal)\n        retained_sample_policy=sampler_policy.capture(sample)",
+      "before": "forced=forced_sampler.record_from_row(sample,sample_start_ns=start,startup=startup,refusal_ns=refusal)",
+      "name": "capture actual sampler policy after status",
+      "scope": "forced_fixture_control"
+    },
+    {
+      "after": "forced_sampler=forced,sampler_row_policy=retained_sample_policy,",
+      "before": "forced_sampler=forced,",
+      "name": "retain policy in successful data",
+      "scope": "forced_fixture_control"
+    },
+    {
+      "after": "            sampler_policy.verify_unchanged(retained_sample_policy,pump.children['sample'])\n            report.verify_negative_after_finalization();data['fixture_custody']",
+      "before": "            report.verify_negative_after_finalization();data['fixture_custody']",
+      "name": "compare finalized cached policy",
+      "scope": "forced_fixture_control"
+    }
+  ],
+  "exact_inverse_checked": true,
+  "kind": "sampler_policy_authoring_delta",
+  "original_path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/successor/native_controller.py",
+  "original_sha256": "c3c2fdff967608d8291d31e18e3d6f114554bda572e66b7b7830bd1523664e96",
+  "original_tests_changed": false,
+  "package_registration_status": "I register the module in the candidate native runtime list; full bundle roles/load map/schema/API/package registration remains unqualified and must precede candidate execution.",
+  "product_collect_sample_caller_unchanged": {
+    "path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/successor/product_controller.py",
+    "sha256": "854d882e9908f4699e423070f373c10cefa88c87b50a5221598365bd43cb4375"
+  },
+  "selected_epoch_changed": false
+}

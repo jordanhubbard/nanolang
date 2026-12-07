@@ -34,3 +34,9 @@ In the eventual composed successor, live/alarm/forced current producer results M
 4. I obtain independent actual results/closure review, retain old/new raw artifacts and seal, commit/rebase/push and verify delivery before narrow closure or selecting the composed new epoch. #1358 remains open through caller/package qualification. Full #1298/all55/all3#1322paths/original9d/33-20-1-1/failed-provider-Puck-C/original300-10-2bounds/native/full-reader/outer/main/platform/security/release stay open.
 
 I request one complete DESIGN review of these boundaries and source-derived policy expectations. It authorizes authoring only, never runtime execution. A located gap needs a precise correction; I create no descriptive adoption/status rounds in place of the implementation and its mandatory validation.
+
+## My resolved authoring conditions
+
+Actual DESIGN approval allows authoring only. For live, my exact capture point is the FIRST statement after product.collect_sample returns in native_controller.live_fixture_control (original line895); report.open_after_sampler has already returned, and no pump tick/kill intervenes after status construction. Every capsule write stays inside the original primary-error try. The separate product_controller.capture_product collect_sample caller (original line339) is UNCHANGED and receives no capsule. My source pins/inverse cover that unchanged file too.
+
+I compare the retained capsule with a fresh primitive snapshot of the finalized cached sampler row: live immediately before report.verify_after_finalization, alarm adjacent to its existing death_sampler.record_from_row rederivation, and forced adjacent to its forced_sampler.record_from_row rederivation. A named post-capture-change negative and exact predicate-disabled twin on identical inert data are mandatory focused controls. This tests consistency only, not authenticated native policy.
