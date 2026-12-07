@@ -1,0 +1,866 @@
+{
+  "actual_caller_priority_executed": false,
+  "candidate_native_controller_executed": false,
+  "checks": [
+    {
+      "name": "live reported relation",
+      "native_policy_authenticated": false,
+      "partial_fixture_only": true,
+      "passed": true
+    },
+    {
+      "name": "live unchanged cached copy",
+      "passed": true
+    },
+    {
+      "name": "live immutable result",
+      "passed": true
+    },
+    {
+      "name": "live fresh primitive snapshot",
+      "passed": true
+    },
+    {
+      "exact_reason": "changed_cached_policy",
+      "name": "live cached mutation",
+      "passed": true
+    },
+    {
+      "name": "alarm reported relation",
+      "native_policy_authenticated": false,
+      "partial_fixture_only": true,
+      "passed": true
+    },
+    {
+      "name": "alarm unchanged cached copy",
+      "passed": true
+    },
+    {
+      "name": "alarm immutable result",
+      "passed": true
+    },
+    {
+      "name": "alarm fresh primitive snapshot",
+      "passed": true
+    },
+    {
+      "exact_reason": "changed_cached_policy",
+      "name": "alarm cached mutation",
+      "passed": true
+    },
+    {
+      "name": "forced reported relation",
+      "native_policy_authenticated": false,
+      "partial_fixture_only": true,
+      "passed": true
+    },
+    {
+      "name": "forced unchanged cached copy",
+      "passed": true
+    },
+    {
+      "name": "forced immutable result",
+      "passed": true
+    },
+    {
+      "name": "forced fresh primitive snapshot",
+      "passed": true
+    },
+    {
+      "exact_reason": "changed_cached_policy",
+      "name": "forced cached mutation",
+      "passed": true
+    },
+    {
+      "exact_reason": "row_type",
+      "name": "producer row type None",
+      "passed": true
+    },
+    {
+      "exact_reason": "capsule_schema",
+      "name": "reader capsule type None",
+      "passed": true
+    },
+    {
+      "exact_reason": "row_schema",
+      "name": "reader row type None",
+      "passed": true
+    },
+    {
+      "exact_reason": "status_schema",
+      "name": "reader status type None",
+      "passed": true
+    },
+    {
+      "exact_reason": "row_type",
+      "name": "producer row type []",
+      "passed": true
+    },
+    {
+      "exact_reason": "capsule_schema",
+      "name": "reader capsule type []",
+      "passed": true
+    },
+    {
+      "exact_reason": "row_schema",
+      "name": "reader row type []",
+      "passed": true
+    },
+    {
+      "exact_reason": "status_schema",
+      "name": "reader status type []",
+      "passed": true
+    },
+    {
+      "exact_reason": "row_fields",
+      "name": "producer missing label",
+      "passed": true
+    },
+    {
+      "exact_reason": "row_fields",
+      "name": "producer missing pid",
+      "passed": true
+    },
+    {
+      "exact_reason": "row_fields",
+      "name": "producer missing owned_session",
+      "passed": true
+    },
+    {
+      "exact_reason": "row_fields",
+      "name": "producer missing cleanup_decided",
+      "passed": true
+    },
+    {
+      "exact_reason": "row_fields",
+      "name": "producer missing reap_after_finalizers",
+      "passed": true
+    },
+    {
+      "exact_reason": "capsule_schema",
+      "name": "reader missing schema",
+      "passed": true
+    },
+    {
+      "exact_reason": "capsule_schema",
+      "name": "producer snapshot missing schema",
+      "passed": true
+    },
+    {
+      "exact_reason": "capsule_schema",
+      "name": "reader missing label",
+      "passed": true
+    },
+    {
+      "exact_reason": "capsule_schema",
+      "name": "producer snapshot missing label",
+      "passed": true
+    },
+    {
+      "exact_reason": "capsule_schema",
+      "name": "reader missing pid",
+      "passed": true
+    },
+    {
+      "exact_reason": "capsule_schema",
+      "name": "producer snapshot missing pid",
+      "passed": true
+    },
+    {
+      "exact_reason": "capsule_schema",
+      "name": "reader missing owned_session",
+      "passed": true
+    },
+    {
+      "exact_reason": "capsule_schema",
+      "name": "producer snapshot missing owned_session",
+      "passed": true
+    },
+    {
+      "exact_reason": "capsule_schema",
+      "name": "reader missing cleanup_decided",
+      "passed": true
+    },
+    {
+      "exact_reason": "capsule_schema",
+      "name": "producer snapshot missing cleanup_decided",
+      "passed": true
+    },
+    {
+      "exact_reason": "capsule_schema",
+      "name": "reader missing reap_after_finalizers",
+      "passed": true
+    },
+    {
+      "exact_reason": "capsule_schema",
+      "name": "producer snapshot missing reap_after_finalizers",
+      "passed": true
+    },
+    {
+      "exact_reason": "row_schema",
+      "name": "row missing label",
+      "passed": true
+    },
+    {
+      "exact_reason": "row_schema",
+      "name": "row missing pid",
+      "passed": true
+    },
+    {
+      "exact_reason": "row_schema",
+      "name": "row missing returncode",
+      "passed": true
+    },
+    {
+      "exact_reason": "row_schema",
+      "name": "row missing forced_actions",
+      "passed": true
+    },
+    {
+      "exact_reason": "row_schema",
+      "name": "row missing exit_observation",
+      "passed": true
+    },
+    {
+      "exact_reason": "status_schema",
+      "name": "status missing kind",
+      "passed": true
+    },
+    {
+      "exact_reason": "status_schema",
+      "name": "status missing clock",
+      "passed": true
+    },
+    {
+      "exact_reason": "status_schema",
+      "name": "status missing label",
+      "passed": true
+    },
+    {
+      "exact_reason": "status_schema",
+      "name": "status missing sampler_pid",
+      "passed": true
+    },
+    {
+      "exact_reason": "status_schema",
+      "name": "status missing target_pid",
+      "passed": true
+    },
+    {
+      "exact_reason": "status_schema",
+      "name": "status missing returncode",
+      "passed": true
+    },
+    {
+      "exact_reason": "status_schema",
+      "name": "status missing forced_cleanup",
+      "passed": true
+    },
+    {
+      "exact_reason": "capsule_schema",
+      "name": "reader extra key",
+      "passed": true
+    },
+    {
+      "exact_reason": "schema_version",
+      "name": "reader schema True",
+      "passed": true
+    },
+    {
+      "exact_reason": "schema_version",
+      "name": "reader schema False",
+      "passed": true
+    },
+    {
+      "exact_reason": "schema_version",
+      "name": "reader schema 0",
+      "passed": true
+    },
+    {
+      "exact_reason": "schema_version",
+      "name": "reader schema 2",
+      "passed": true
+    },
+    {
+      "exact_reason": "schema_version",
+      "name": "reader schema None",
+      "passed": true
+    },
+    {
+      "exact_reason": "schema_version",
+      "name": "reader schema '1'",
+      "passed": true
+    },
+    {
+      "exact_reason": "pid",
+      "name": "producer pid 0",
+      "passed": true
+    },
+    {
+      "exact_reason": "capsule_pid",
+      "name": "reader pid 0",
+      "passed": true
+    },
+    {
+      "exact_reason": "pid",
+      "name": "producer pid -1",
+      "passed": true
+    },
+    {
+      "exact_reason": "capsule_pid",
+      "name": "reader pid -1",
+      "passed": true
+    },
+    {
+      "exact_reason": "pid",
+      "name": "producer pid True",
+      "passed": true
+    },
+    {
+      "exact_reason": "capsule_pid",
+      "name": "reader pid True",
+      "passed": true
+    },
+    {
+      "exact_reason": "pid",
+      "name": "producer pid 2147483648",
+      "passed": true
+    },
+    {
+      "exact_reason": "capsule_pid",
+      "name": "reader pid 2147483648",
+      "passed": true
+    },
+    {
+      "exact_reason": "pid",
+      "name": "producer pid 1.0",
+      "passed": true
+    },
+    {
+      "exact_reason": "capsule_pid",
+      "name": "reader pid 1.0",
+      "passed": true
+    },
+    {
+      "exact_reason": "pid",
+      "name": "producer pid '11'",
+      "passed": true
+    },
+    {
+      "exact_reason": "capsule_pid",
+      "name": "reader pid '11'",
+      "passed": true
+    },
+    {
+      "exact_reason": "pid",
+      "name": "producer pid None",
+      "passed": true
+    },
+    {
+      "exact_reason": "capsule_pid",
+      "name": "reader pid None",
+      "passed": true
+    },
+    {
+      "exact_reason": "flag_types",
+      "name": "producer flag owned_session0",
+      "passed": true
+    },
+    {
+      "exact_reason": "flag_types",
+      "name": "reader flag owned_session0",
+      "passed": true
+    },
+    {
+      "exact_reason": "flag_types",
+      "name": "producer flag owned_session1",
+      "passed": true
+    },
+    {
+      "exact_reason": "flag_types",
+      "name": "reader flag owned_session1",
+      "passed": true
+    },
+    {
+      "exact_reason": "flag_types",
+      "name": "producer flag owned_sessionNone",
+      "passed": true
+    },
+    {
+      "exact_reason": "flag_types",
+      "name": "reader flag owned_sessionNone",
+      "passed": true
+    },
+    {
+      "exact_reason": "flag_types",
+      "name": "producer flag cleanup_decided0",
+      "passed": true
+    },
+    {
+      "exact_reason": "flag_types",
+      "name": "reader flag cleanup_decided0",
+      "passed": true
+    },
+    {
+      "exact_reason": "flag_types",
+      "name": "producer flag cleanup_decided1",
+      "passed": true
+    },
+    {
+      "exact_reason": "flag_types",
+      "name": "reader flag cleanup_decided1",
+      "passed": true
+    },
+    {
+      "exact_reason": "flag_types",
+      "name": "producer flag cleanup_decidedNone",
+      "passed": true
+    },
+    {
+      "exact_reason": "flag_types",
+      "name": "reader flag cleanup_decidedNone",
+      "passed": true
+    },
+    {
+      "exact_reason": "flag_types",
+      "name": "producer flag reap_after_finalizers0",
+      "passed": true
+    },
+    {
+      "exact_reason": "flag_types",
+      "name": "reader flag reap_after_finalizers0",
+      "passed": true
+    },
+    {
+      "exact_reason": "flag_types",
+      "name": "producer flag reap_after_finalizers1",
+      "passed": true
+    },
+    {
+      "exact_reason": "flag_types",
+      "name": "reader flag reap_after_finalizers1",
+      "passed": true
+    },
+    {
+      "exact_reason": "flag_types",
+      "name": "producer flag reap_after_finalizersNone",
+      "passed": true
+    },
+    {
+      "exact_reason": "flag_types",
+      "name": "reader flag reap_after_finalizersNone",
+      "passed": true
+    },
+    {
+      "exact_reason": "label",
+      "name": "producer label 'foreign'",
+      "passed": true
+    },
+    {
+      "exact_reason": "label",
+      "name": "reader label 'foreign'",
+      "passed": true
+    },
+    {
+      "exact_reason": "label",
+      "name": "producer label ''",
+      "passed": true
+    },
+    {
+      "exact_reason": "label",
+      "name": "reader label ''",
+      "passed": true
+    },
+    {
+      "exact_reason": "label",
+      "name": "producer label 1",
+      "passed": true
+    },
+    {
+      "exact_reason": "label",
+      "name": "reader label 1",
+      "passed": true
+    },
+    {
+      "exact_reason": "label",
+      "name": "producer label None",
+      "passed": true
+    },
+    {
+      "exact_reason": "label",
+      "name": "reader label None",
+      "passed": true
+    },
+    {
+      "exact_reason": "control",
+      "name": "non sampler 'wrong-parent'",
+      "passed": true
+    },
+    {
+      "exact_reason": "control",
+      "name": "non sampler 'nonfatal'",
+      "passed": true
+    },
+    {
+      "exact_reason": "control",
+      "name": "non sampler 'held-writer'",
+      "passed": true
+    },
+    {
+      "exact_reason": "control",
+      "name": "non sampler ''",
+      "passed": true
+    },
+    {
+      "exact_reason": "control",
+      "name": "non sampler None",
+      "passed": true
+    },
+    {
+      "exact_reason": "owned_session",
+      "name": "live wrong policy owned_session",
+      "passed": true
+    },
+    {
+      "exact_reason": "finalizer_policy",
+      "name": "live wrong policy reap_after_finalizers",
+      "passed": true
+    },
+    {
+      "exact_reason": "cleanup_policy",
+      "name": "live wrong policy cleanup_decided",
+      "passed": true
+    },
+    {
+      "exact_reason": "owned_session",
+      "name": "alarm wrong policy owned_session",
+      "passed": true
+    },
+    {
+      "exact_reason": "finalizer_policy",
+      "name": "alarm wrong policy reap_after_finalizers",
+      "passed": true
+    },
+    {
+      "exact_reason": "cleanup_policy",
+      "name": "alarm wrong policy cleanup_decided",
+      "passed": true
+    },
+    {
+      "exact_reason": "owned_session",
+      "name": "forced wrong policy owned_session",
+      "passed": true
+    },
+    {
+      "exact_reason": "finalizer_policy",
+      "name": "forced wrong policy reap_after_finalizers",
+      "passed": true
+    },
+    {
+      "exact_reason": "cleanup_policy",
+      "name": "forced wrong policy cleanup_decided",
+      "passed": true
+    },
+    {
+      "exact_reason": "row_pid",
+      "name": "row typed pidTrue",
+      "passed": true
+    },
+    {
+      "exact_reason": "row_pid",
+      "name": "row typed pid0",
+      "passed": true
+    },
+    {
+      "exact_reason": "row_pid",
+      "name": "row typed pid'11'",
+      "passed": true
+    },
+    {
+      "exact_reason": "status_pid",
+      "name": "status typed sampler_pidTrue",
+      "passed": true
+    },
+    {
+      "exact_reason": "status_pid",
+      "name": "status typed sampler_pid0",
+      "passed": true
+    },
+    {
+      "exact_reason": "status_pid",
+      "name": "status typed sampler_pid'11'",
+      "passed": true
+    },
+    {
+      "exact_reason": "target_pid",
+      "name": "status typed target_pidTrue",
+      "passed": true
+    },
+    {
+      "exact_reason": "target_pid",
+      "name": "status typed target_pid0",
+      "passed": true
+    },
+    {
+      "exact_reason": "target_pid",
+      "name": "status typed target_pid'11'",
+      "passed": true
+    },
+    {
+      "exact_reason": "identity",
+      "name": "identity",
+      "passed": true
+    },
+    {
+      "exact_reason": "target_collision",
+      "name": "target collision",
+      "passed": true
+    },
+    {
+      "exact_reason": "status_identity",
+      "name": "wrong kind",
+      "passed": true
+    },
+    {
+      "exact_reason": "status_identity",
+      "name": "wrong clock",
+      "passed": true
+    },
+    {
+      "exact_reason": "forced_cleanup",
+      "name": "exit bool-as-int",
+      "passed": true
+    },
+    {
+      "exact_reason": "exit_refusals",
+      "name": "exit refusal",
+      "passed": true
+    },
+    {
+      "exact_reason": "returncode_binding",
+      "name": "returncode bool-as-int",
+      "passed": true
+    },
+    {
+      "exact_reason": "natural_exit",
+      "name": "normal flag bool-as-int",
+      "passed": true
+    },
+    {
+      "exact_reason": "natural_returncode",
+      "name": "natural nonzero",
+      "passed": true
+    },
+    {
+      "exact_reason": "row_status_label",
+      "name": "row label",
+      "passed": true
+    },
+    {
+      "exact_reason": "row_status_label",
+      "name": "status label",
+      "passed": true
+    },
+    {
+      "exact_reason": "exit_schema",
+      "name": "exit schema",
+      "passed": true
+    },
+    {
+      "exact_reason": "exit_schema",
+      "name": "missing exit flag",
+      "passed": true
+    },
+    {
+      "exact_reason": "exit_schema",
+      "name": "missing exit refusals",
+      "passed": true
+    },
+    {
+      "exact_reason": "action_list",
+      "name": "untyped action list",
+      "passed": true
+    },
+    {
+      "exact_reason": "natural_actions",
+      "name": "unexpected natural action",
+      "passed": true
+    },
+    {
+      "exact_reason": "forced_action_count",
+      "name": "missing action",
+      "passed": true
+    },
+    {
+      "exact_reason": "action_policy",
+      "name": "unowned action",
+      "passed": true
+    },
+    {
+      "exact_reason": "action_policy",
+      "name": "action time bool-as-int",
+      "passed": true
+    },
+    {
+      "exact_reason": "action_binding",
+      "name": "different status action",
+      "passed": true
+    },
+    {
+      "exact_reason": "forced_returncode",
+      "name": "wrong forced return",
+      "passed": true
+    },
+    {
+      "exact_reason": "forced_action_count",
+      "name": "untyped status actions",
+      "passed": true
+    },
+    {
+      "exact_reason": "action_schema",
+      "name": "untyped action",
+      "passed": true
+    },
+    {
+      "exact_reason": "action_schema",
+      "name": "action extra key",
+      "passed": true
+    },
+    {
+      "exact_reason": "action_policy",
+      "name": "action reason",
+      "passed": true
+    },
+    {
+      "exact_reason": "action_policy",
+      "name": "action completed bool-as-int",
+      "passed": true
+    },
+    {
+      "exact_reason": "action_policy",
+      "name": "negative action clock",
+      "passed": true
+    },
+    {
+      "name": "alarm natural maximum",
+      "passed": true
+    },
+    {
+      "exact_reason": "natural_returncode",
+      "name": "alarm natural boundary -1",
+      "passed": true
+    },
+    {
+      "exact_reason": "natural_returncode",
+      "name": "alarm natural boundary 256",
+      "passed": true
+    },
+    {
+      "after": "_need(True, 'changed_cached_policy')",
+      "before": "_need(capsule == current, 'changed_cached_policy')",
+      "function": "verify_unchanged",
+      "guard_disabled_admits_identical_bad_data": true,
+      "inverse_checked": true,
+      "name": "cached mutation guard-disabled witness",
+      "original_source_sha256": "0e7af1fffdf53731e0309e70121940ce4ea63793de6ce3bc0d4d514d3106a6a2",
+      "passed": true,
+      "variant_source_sha256": "1d48868b9271772779492e5ad9e91e57c81e5c901ce94b0adc8a1784018c27f7"
+    },
+    {
+      "after": "_need(True, 'identity')",
+      "before": "_need(capsule['pid'] == row['pid'] == status['sampler_pid'], 'identity')",
+      "function": "verify",
+      "guard_disabled_admits_identical_bad_data": true,
+      "inverse_checked": true,
+      "name": "identity guard-disabled witness",
+      "original_source_sha256": "eebd4dc26ffe83823f48c6d65ebc295f3f1132b4843410e105ba8311fcb1f8a5",
+      "passed": true,
+      "variant_source_sha256": "787cb74b72293204335d2e8d3072b233aaa4f64d6c79164cbb464be753270dfc"
+    },
+    {
+      "after": "_need(True, 'cleanup_policy')",
+      "before": "_need(capsule['cleanup_decided'] is forced, 'cleanup_policy')",
+      "function": "verify",
+      "guard_disabled_admits_identical_bad_data": true,
+      "inverse_checked": true,
+      "name": "cleanup policy guard-disabled witness",
+      "original_source_sha256": "eebd4dc26ffe83823f48c6d65ebc295f3f1132b4843410e105ba8311fcb1f8a5",
+      "passed": true,
+      "variant_source_sha256": "cba708f125ffd25eb29b8d9a3ab843ed1bc4742581fca7ace0152b28e1c3421d"
+    },
+    {
+      "callee_only": true,
+      "name": "sampler1358_producer interrupt KeyboardInterrupt",
+      "passed": true
+    },
+    {
+      "callee_only": true,
+      "name": "sampler1358_producer interrupt SystemExit",
+      "passed": true
+    },
+    {
+      "callee_only": true,
+      "name": "sampler1358_reader interrupt KeyboardInterrupt",
+      "passed": true
+    },
+    {
+      "callee_only": true,
+      "name": "sampler1358_reader interrupt SystemExit",
+      "passed": true
+    },
+    {
+      "candidate_executed": false,
+      "name": "exact eleven-edit caller inverse (static)",
+      "passed": true
+    },
+    {
+      "name": "product caller unchanged (static)",
+      "passed": true
+    },
+    {
+      "name": "candidate observation module matches tested producer",
+      "passed": true
+    },
+    {
+      "actual_caller_execution": false,
+      "name": "live_fixture_control original error handlers (static)",
+      "passed": true
+    },
+    {
+      "actual_caller_execution": false,
+      "name": "live_fixture_control original primary guard (static)",
+      "passed": true
+    },
+    {
+      "actual_caller_execution": false,
+      "name": "alarm_fixture_control original error handlers (static)",
+      "passed": true
+    },
+    {
+      "actual_caller_execution": false,
+      "name": "alarm_fixture_control original primary guard (static)",
+      "passed": true
+    },
+    {
+      "actual_caller_execution": false,
+      "name": "forced_fixture_control original error handlers (static)",
+      "passed": true
+    },
+    {
+      "actual_caller_execution": false,
+      "name": "forced_fixture_control original primary guard (static)",
+      "passed": true
+    }
+  ],
+  "clock_authenticated": false,
+  "complete": true,
+  "count": 168,
+  "independent_full_reader_checked": false,
+  "inputs_unchanged": true,
+  "native_execution": false,
+  "release_accepted": false,
+  "review_invocation_sha256": "4c6eeb6f17667241bb6978453f0d97974fb45411032c21c3f40b24641bf89d49",
+  "source_case_regression_executed": false,
+  "source_host_authenticated": false,
+  "whole_main_approved": false
+}

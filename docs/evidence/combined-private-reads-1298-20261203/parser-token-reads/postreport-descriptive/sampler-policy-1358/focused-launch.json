@@ -1,0 +1,125 @@
+{
+  "cwd": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204",
+  "artifact_root": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-sidecars/sampler1358-1796608115773521538",
+  "reservation": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/focused-reservation.json",
+  "review_invocation_sha256": "4c6eeb6f17667241bb6978453f0d97974fb45411032c21c3f40b24641bf89d49",
+  "input_count": 1246,
+  "pins_verified": true,
+  "required_input_coverage": true,
+  "dependency_authority": "actual COMPLETE invocation pin map; dependency_pins_path informational only",
+  "admissions": [
+    {
+      "kind": "exclusive reservation",
+      "parent": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358",
+      "parent_device": 66306,
+      "volume_free_inodes": 359249,
+      "parent_free_inodes": 197147497,
+      "monotonic_ns": 139438567549806
+    },
+    {
+      "kind": "fresh artifact root",
+      "parent": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-sidecars",
+      "parent_device": 1818,
+      "volume_free_inodes": 359249,
+      "parent_free_inodes": 359249,
+      "monotonic_ns": 139438567877938
+    },
+    {
+      "kind": "mode directory",
+      "mode": "py315-normal",
+      "parent": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-sidecars/sampler1358-1796608115773521538",
+      "volume_free_inodes": 359248,
+      "parent_free_inodes": 359248,
+      "monotonic_ns": 139468765108143
+    },
+    {
+      "kind": "stdout file",
+      "mode": "py315-normal",
+      "parent": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-sidecars/sampler1358-1796608115773521538/py315-normal",
+      "volume_free_inodes": 359247,
+      "parent_free_inodes": 359247,
+      "monotonic_ns": 139468790288971
+    },
+    {
+      "kind": "stderr file",
+      "mode": "py315-normal",
+      "parent": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-sidecars/sampler1358-1796608115773521538/py315-normal",
+      "volume_free_inodes": 359246,
+      "parent_free_inodes": 359246,
+      "monotonic_ns": 139468815044225
+    },
+    {
+      "kind": "mode directory",
+      "mode": "py315-optimized",
+      "parent": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-sidecars/sampler1358-1796608115773521538",
+      "volume_free_inodes": 359245,
+      "parent_free_inodes": 359245,
+      "monotonic_ns": 139469281691023
+    },
+    {
+      "kind": "stdout file",
+      "mode": "py315-optimized",
+      "parent": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-sidecars/sampler1358-1796608115773521538/py315-optimized",
+      "volume_free_inodes": 359244,
+      "parent_free_inodes": 359244,
+      "monotonic_ns": 139469305713197
+    },
+    {
+      "kind": "stderr file",
+      "mode": "py315-optimized",
+      "parent": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-sidecars/sampler1358-1796608115773521538/py315-optimized",
+      "volume_free_inodes": 359243,
+      "parent_free_inodes": 359243,
+      "monotonic_ns": 139469320718953
+    },
+    {
+      "kind": "mode directory",
+      "mode": "py312-normal",
+      "parent": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-sidecars/sampler1358-1796608115773521538",
+      "volume_free_inodes": 359242,
+      "parent_free_inodes": 359242,
+      "monotonic_ns": 139469796032804
+    },
+    {
+      "kind": "stdout file",
+      "mode": "py312-normal",
+      "parent": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-sidecars/sampler1358-1796608115773521538/py312-normal",
+      "volume_free_inodes": 359241,
+      "parent_free_inodes": 359241,
+      "monotonic_ns": 139469819690684
+    },
+    {
+      "kind": "stderr file",
+      "mode": "py312-normal",
+      "parent": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-sidecars/sampler1358-1796608115773521538/py312-normal",
+      "volume_free_inodes": 359240,
+      "parent_free_inodes": 359240,
+      "monotonic_ns": 139469833507514
+    },
+    {
+      "kind": "mode directory",
+      "mode": "py312-optimized",
+      "parent": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-sidecars/sampler1358-1796608115773521538",
+      "volume_free_inodes": 359239,
+      "parent_free_inodes": 359239,
+      "monotonic_ns": 139470241761051
+    },
+    {
+      "kind": "stdout file",
+      "mode": "py312-optimized",
+      "parent": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-sidecars/sampler1358-1796608115773521538/py312-optimized",
+      "volume_free_inodes": 359238,
+      "parent_free_inodes": 359238,
+      "monotonic_ns": 139470266511281
+    },
+    {
+      "kind": "stderr file",
+      "mode": "py312-optimized",
+      "parent": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-sidecars/sampler1358-1796608115773521538/py312-optimized",
+      "volume_free_inodes": 359237,
+      "parent_free_inodes": 359237,
+      "monotonic_ns": 139470281673392
+    }
+  ],
+  "worker_invocations": []
+}

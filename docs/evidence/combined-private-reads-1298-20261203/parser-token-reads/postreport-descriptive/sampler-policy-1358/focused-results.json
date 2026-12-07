@@ -1,0 +1,108 @@
+{
+  "kind": "sampler1358_focused_results",
+  "complete": true,
+  "review_invocation_sha256": "4c6eeb6f17667241bb6978453f0d97974fb45411032c21c3f40b24641bf89d49",
+  "frozen_implementation_commit": "5078823ca7e",
+  "workers": [
+    {
+      "mode": "py315-normal",
+      "pid": 3305237,
+      "count": 168,
+      "wall_time_seconds": 0.360241031,
+      "stdout_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-sidecars/sampler1358-1796608115773521538/py315-normal/stdout.json",
+      "stdout_bytes": 16099,
+      "stdout_sha256": "1dfc977cd4bd0993ba2d9dca77dff99e3f1b4678e711db8b930b78e79d583f93",
+      "stderr_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-sidecars/sampler1358-1796608115773521538/py315-normal/stderr.txt",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tool_chunk_id": "8b3d89"
+    },
+    {
+      "mode": "py315-optimized",
+      "pid": 3305349,
+      "count": 168,
+      "wall_time_seconds": 0.346279944,
+      "stdout_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-sidecars/sampler1358-1796608115773521538/py315-optimized/stdout.json",
+      "stdout_bytes": 16101,
+      "stdout_sha256": "f08f07353be76d9fe6448de93e61a3d1217fa5c11b37cc7f00094659980fc69c",
+      "stderr_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-sidecars/sampler1358-1796608115773521538/py315-optimized/stderr.txt",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tool_chunk_id": "9687be"
+    },
+    {
+      "mode": "py312-normal",
+      "pid": 3305388,
+      "count": 168,
+      "wall_time_seconds": 0.279116205,
+      "stdout_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-sidecars/sampler1358-1796608115773521538/py312-normal/stdout.json",
+      "stdout_bytes": 16051,
+      "stdout_sha256": "1504147566e4f60ba3caae282977d7f599ccaee8a2fab43152ef4c3a9f5da0c3",
+      "stderr_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-sidecars/sampler1358-1796608115773521538/py312-normal/stderr.txt",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tool_chunk_id": "e4cc4e"
+    },
+    {
+      "mode": "py312-optimized",
+      "pid": 3305414,
+      "count": 168,
+      "wall_time_seconds": 0.35256527,
+      "stdout_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-sidecars/sampler1358-1796608115773521538/py312-optimized/stdout.json",
+      "stdout_bytes": 16053,
+      "stdout_sha256": "4ff217bcdffc309570610ed0a5687ae42bceec2a5fc22ea217fa8cd96158b4f8",
+      "stderr_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-qualification-sidecars/sampler1358-1796608115773521538/py312-optimized/stderr.txt",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tool_chunk_id": "57c3bd"
+    }
+  ],
+  "worker_count": 4,
+  "checks_per_mode": 168,
+  "identical_semantics_after_five_named_mode_fields": true,
+  "sensitivity_witnesses": [
+    {
+      "after": "_need(True, 'changed_cached_policy')",
+      "before": "_need(capsule == current, 'changed_cached_policy')",
+      "function": "verify_unchanged",
+      "guard_disabled_admits_identical_bad_data": true,
+      "inverse_checked": true,
+      "name": "cached mutation guard-disabled witness",
+      "original_source_sha256": "0e7af1fffdf53731e0309e70121940ce4ea63793de6ce3bc0d4d514d3106a6a2",
+      "passed": true,
+      "variant_source_sha256": "1d48868b9271772779492e5ad9e91e57c81e5c901ce94b0adc8a1784018c27f7"
+    },
+    {
+      "after": "_need(True, 'identity')",
+      "before": "_need(capsule['pid'] == row['pid'] == status['sampler_pid'], 'identity')",
+      "function": "verify",
+      "guard_disabled_admits_identical_bad_data": true,
+      "inverse_checked": true,
+      "name": "identity guard-disabled witness",
+      "original_source_sha256": "eebd4dc26ffe83823f48c6d65ebc295f3f1132b4843410e105ba8311fcb1f8a5",
+      "passed": true,
+      "variant_source_sha256": "787cb74b72293204335d2e8d3072b233aaa4f64d6c79164cbb464be753270dfc"
+    },
+    {
+      "after": "_need(True, 'cleanup_policy')",
+      "before": "_need(capsule['cleanup_decided'] is forced, 'cleanup_policy')",
+      "function": "verify",
+      "guard_disabled_admits_identical_bad_data": true,
+      "inverse_checked": true,
+      "name": "cleanup policy guard-disabled witness",
+      "original_source_sha256": "eebd4dc26ffe83823f48c6d65ebc295f3f1132b4843410e105ba8311fcb1f8a5",
+      "passed": true,
+      "variant_source_sha256": "cba708f125ffd25eb29b8d9a3ab843ed1bc4742581fca7ace0152b28e1c3421d"
+    }
+  ],
+  "all_approved_inputs_unchanged": true,
+  "dependency_authority": "actual COMPLETE invocation pin map; dependency_pins_path informational only",
+  "minimum_volume_free_inodes": 359237,
+  "minimum_parent_free_inodes": 359237,
+  "retries": 0,
+  "broader_suites_run": 0,
+  "candidate_executed": false,
+  "independent_full_reader_checked": false,
+  "issue_1358_complete": false,
+  "remaining": "Actual caller priority/cancellation, schema/API/package/source regression and composed full-reader/security/product qualification remain required."
+}
