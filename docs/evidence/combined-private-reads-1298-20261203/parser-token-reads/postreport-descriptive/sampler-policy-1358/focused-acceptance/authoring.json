@@ -1,0 +1,49 @@
+{
+  "actual_open_queue_refusals": 3,
+  "actual_owner_acknowledgments": 21,
+  "artifact_cap": 262144,
+  "artifacts_per_mode": 27,
+  "caller_cases": 21,
+  "caller_files": 43,
+  "caller_runtime_requests": 76,
+  "cpu_seconds": [
+    75,
+    77
+  ],
+  "expected_reader_executions": 416,
+  "fixture_baseline_assertions_selected": false,
+  "fixture_recipe_positions": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    25,
+    26
+  ],
+  "immutable_cache_bytes": 10130690,
+  "metadata_only": true,
+  "monitored_api_cases": 48,
+  "pre_fixture_resource_probe": true,
+  "project_code_executed": false,
+  "report_cap": 49152,
+  "source_bytes_unchanged": true,
+  "source_files": {
+    "api_controls.py": "ed3bc80aba05326938f5d28b0d1da1c727cf4dbcd59e0658e12ce3e57ed5466e",
+    "caller_controls.py": "b117745f7d168db0eea2654bdb5a4bfad427b421bba6335a704177a0c083306c",
+    "check.py": "a0b7477185e1a001b7338380e0d6483a27d2dc48efca8b67aa435b0128b30050"
+  },
+  "wall_seconds": 90
+}
