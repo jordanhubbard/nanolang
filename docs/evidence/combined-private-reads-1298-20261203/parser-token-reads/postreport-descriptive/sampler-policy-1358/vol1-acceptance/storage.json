@@ -1,0 +1,14 @@
+{
+  "device": "/dev/sdb1",
+  "stable_disk": "/dev/disk/by-id/usb-Seagate_Expansion_HDD_00000000NT1G4RL5-0:0",
+  "uuid": "8e86a881-0cee-42c7-8101-faf89b377f8a",
+  "filesystem": "ext4",
+  "mountpoint": "/vol1",
+  "fstab_entry": "UUID=8e86a881-0cee-42c7-8101-faf89b377f8a /vol1 ext4 defaults,nofail,nosuid,nodev,noatime,x-systemd.device-timeout=10s 0 2",
+  "fstab_sha256": "2fbc1481cb9fb70ac41b03f04988b4a95e4c6460382ebcd73ce60f5d58c4e4f0",
+  "write_fsync_rename_readback_verified": true,
+  "available_bytes": 3896794136576,
+  "free_inodes": 244195313,
+  "work_outputs": "/vol1/nanolang",
+  "prior_workspace_preserved": true
+}

@@ -1,0 +1,82 @@
+{
+  "review_invocation_sha256": "2599ac2be8b509e376a693637af952a6a2b5a3d25f8a035e9bfe752363e1816f",
+  "artifact_root": "/vol1/nanolang/qualification-sidecars/sampler1358vol1-1796626429462558726",
+  "all_input_pins_verified": 4592,
+  "required_subset_verified": 84,
+  "prior_bounded_inputs_verified": 4581,
+  "projection_sha256": "b37521159c0178ccf637f4b79eff30c3dc48b084a8a16c145ff4ea19d4bbce13",
+  "volume_free_inodes": 244195312,
+  "output_parent_free_inodes": 244195312,
+  "mount": {
+    "source": "/dev/sdb1",
+    "target": "/vol1",
+    "fstype": "ext4",
+    "options": "rw,nosuid,nodev,noatime"
+  },
+  "retries": 0,
+  "admissions": [
+    {
+      "kind": "exclusive reservation",
+      "volume_free_inodes": 244195312,
+      "parent_free_inodes": 197050271,
+      "monotonic_ns": 157752257886008
+    },
+    {
+      "kind": "cohort root",
+      "volume_free_inodes": 244195312,
+      "parent_free_inodes": 244195312,
+      "monotonic_ns": 157752258060520
+    },
+    {
+      "kind": "mode py315-normal",
+      "volume_free_inodes": 244195311,
+      "parent_free_inodes": 244195311,
+      "monotonic_ns": 157752258139993
+    },
+    {
+      "kind": "stdout py315-normal",
+      "volume_free_inodes": 244195310,
+      "parent_free_inodes": 244195310,
+      "monotonic_ns": 157752258176265
+    },
+    {
+      "kind": "stderr py315-normal",
+      "volume_free_inodes": 244195309,
+      "parent_free_inodes": 244195309,
+      "monotonic_ns": 157752258197033
+    }
+  ],
+  "workers": [
+    {
+      "mode": "py315-normal",
+      "cwd": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204",
+      "argv": [
+        "/usr/bin/env",
+        "-i",
+        "PATH=/usr/bin:/bin",
+        "LANG=C.UTF-8",
+        "LC_ALL=C.UTF-8",
+        "TMPDIR=/vol1/nanolang/qualification-sidecars/sampler1358vol1-1796626429462558726/py315-normal/private",
+        "/usr/bin/timeout",
+        "--signal=TERM",
+        "--kill-after=2s",
+        "90s",
+        "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2/bin/python3.15",
+        "-I",
+        "-S",
+        "-B",
+        "-P",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/vol1-acceptance/check.py",
+        "py315-normal",
+        "/vol1/nanolang/qualification-sidecars/sampler1358vol1-1796626429462558726/py315-normal"
+      ],
+      "pid": 1549405,
+      "exit_code": 1,
+      "seconds": 4.683053460001247,
+      "stdout_sha256": "41f088e729713ac718e9b3751c1a53194191a9a596224c7cd16f6fcde6a59646",
+      "stderr_sha256": "e25e385d143a55feb3acb416ec3cff6518a581a997cc66c98fb8ac63848fc7e3"
+    }
+  ],
+  "all_input_pins_unchanged_after": true,
+  "cohort_complete": false
+}

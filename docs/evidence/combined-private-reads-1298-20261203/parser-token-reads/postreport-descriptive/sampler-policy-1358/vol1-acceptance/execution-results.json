@@ -1,0 +1,26 @@
+{
+  "artifact_root": "/vol1/nanolang/qualification-sidecars/sampler1358vol1-1796626429462558726",
+  "mode": "py315-normal",
+  "caller_controls_passed": 21,
+  "owner_acknowledgments": 21,
+  "open_queue_refusals": 3,
+  "source_bodies_executed": true,
+  "api_complete": false,
+  "api_failure": {
+    "type": "KeyError",
+    "key": "literal_values",
+    "stage": "fixture construction before policy controls",
+    "cause": "I passed the raw control-field-schema controls to fixture construction. The original document_models requires the independently derived schema (including literal_values, kind and binding_sha256) constructed by schema_models.derive in the original check.py."
+  },
+  "other_modes_started": false,
+  "all_review_inputs_unchanged": true,
+  "indexed_artifacts_verified": 94,
+  "minimum_worker_admitted_free_inodes": 244195214,
+  "stdout_sha256": "41f088e729713ac718e9b3751c1a53194191a9a596224c7cd16f6fcde6a59646",
+  "stderr_sha256": "e25e385d143a55feb3acb416ec3cff6518a581a997cc66c98fb8ac63848fc7e3",
+  "implementation_changed": false,
+  "independent_results_accepted": false,
+  "independent_full_reader_checked": false,
+  "native_execution": false,
+  "issue_complete": false
+}
