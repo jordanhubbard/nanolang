@@ -1,0 +1,19 @@
+[
+  "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/full-reader-integration-1298/design-addendum.md",
+  "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/full-reader-integration-1298/design.md",
+  "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/full-reader-integration-1298/producer-retention-design.md",
+  "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/full-reader-integration-design-v2-review.json",
+  "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/full-reader-retention-design-v1-prompt.txt",
+  "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/readers/reader_control_capture.py",
+  "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/readers/reader_control_document.py",
+  "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/readers/reader_query_lifecycle.py",
+  "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/readers/reader_sampler_policy.py",
+  "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/controller_owner.py",
+  "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/death_sampler.py",
+  "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/held_writer.py",
+  "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/native_controller.py",
+  "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/process_pump.py",
+  "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/product_controller.py",
+  "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/sample_status.py",
+  "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/sampler_policy.py"
+]

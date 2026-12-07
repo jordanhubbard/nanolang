@@ -1,0 +1,27 @@
+{
+  "kind": "full-reader-retention-design-v1",
+  "started_at": "2026-12-07T08:37:00.170626+00:00",
+  "source_before_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/full-reader-integration-1298/design-addendum.md": "ecd011750a0a30c9de2a63145926aac2051fdb3366d62c036ae554a7ad144c75",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/full-reader-integration-1298/design.md": "7fc7cd543596765f96e38530d009875f4de9db07e3b8806f46673ca534d16f4f",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/full-reader-integration-1298/producer-retention-design.md": "5b9ec7af1ecb2865ff1c16db98b0f4231c2502c379e81b25739347048dc95ffe",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/full-reader-integration-design-v2-review.json": "390f4da2a8b358f91aa2cdd0ca76e3a76077b332ac7274842092857a94a33d92",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/full-reader-retention-design-v1-prompt.txt": "7e9b17e2f95c2aa0423ce55ff92bc43e0b13c64fdb43f0370a9b3d3b12a862cf",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/readers/reader_control_capture.py": "7a00ec749bcfa563a745369f2516e53ca62cff8e7079e7b15f9ffa7250c45753",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/readers/reader_control_document.py": "0f824d7ee5d06ee39966cf731e3d87ef6c8e4d78617f73ce421346604847c3fc",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/readers/reader_query_lifecycle.py": "a61d0f8a18a3e7ef6d44f550724a73ef33990596f50fccb42cbb0f1bff4309f3",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/readers/reader_sampler_policy.py": "e7660dd6ffb56c30c4d77b76960354a55331b95f557c01ccc94922a44f602bc8",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/controller_owner.py": "19f196ff1e2db5d8399a72b4fe2494ef02e707e64a01178faf2c2429ecb04f88",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/death_sampler.py": "462e3782421a380f7f4ab4ec0b06e6f938d84e0c69c2c43ba1b111a71a31dba3",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/held_writer.py": "388c6bcefc24b7527099da17f2fc7538be90a68a8dc0d6edb36ab300d22d7e3b",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/native_controller.py": "2cba1326d1e0b02d22ccb1be45c441c3fbe67f311c6f01cd22d13b9dfcc8b7c6",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/process_pump.py": "0816e3f60fefbcef4785a9457912f0fd38f91f74d40fbe636077bd73e0316752",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/product_controller.py": "854d882e9908f4699e423070f373c10cefa88c87b50a5221598365bd43cb4375",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/sample_status.py": "d77384c50f079941374127289e695bbfbd02edbfc8cc0d68715c0e9012022ec8",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler-policy-1358/integration/successor/sampler_policy.py": "38cf8c646a203e7b3b16805702c4bb32d28a733b96b1e1cb53ad4c2169494fc4"
+  },
+  "prompt_sha256": "7e9b17e2f95c2aa0423ce55ff92bc43e0b13c64fdb43f0370a9b3d3b12a862cf",
+  "complete": false,
+  "pid": 2172019,
+  "pgid": 2172019
+}
