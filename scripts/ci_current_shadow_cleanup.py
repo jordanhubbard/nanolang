@@ -11,17 +11,19 @@ import sys
 import ci_darwin_shadow_lifecycle as lifecycle
 import ci_shadow_cleanup_phases as phases
 
-REVISION = 'faeddf3e1baa6804102c7fce94421ad8d021808c'
-RUN = 46575133287
-ARTIFACT = 15452934749
-ZIP_BYTES = 72817275
-ZIP_SHA256 = '398f7824b7487d673c2ed71d6fdd089cff821ae0a470bf18adc756e4cb302c77'
+REVISION = '180f8a52c37bf2c0f99cdad4938fd8441705e24c'
+RUN = 47976547797
+ARTIFACT = 16131529512
+ZIP_BYTES = 74193743
+ZIP_SHA256 = '43ae1738873c0d7d8085f89326aea6fbf29721647cff25cc9aa5bfa008a80f4d'
+CREDENTIAL_KEYS = ('GH_TOKEN', 'GITHUB_TOKEN', 'ACTIONS_RUNTIME_TOKEN',
+                   'ACTIONS_ID_TOKEN_REQUEST_TOKEN')
 OBSERVERS = {'.github/workflows/cseed-current-shadow-cleanup.yml',
              'scripts/ci_current_shadow_cleanup.py',
              'tests/test_current_shadow_cleanup.py'}
 CHANGED = ('src/env.c', 'src/main.c')
 EXPECTED_DERIVATIVE = {
-    'src/env.c': '53ab4bf50b25bbf2040d8f13c4f369b87ad65280af2c62b6b68f245375ce7778',
+    'src/env.c': '0420a33d23251e8ed3bc4338ce7a83cac0062607c151780c4761c4c863858b57',
     'src/main.c': '88b9f2eccb9dee0fb7a4d6e3b82d83a25c147eab5f858ffe80a700cecb0f2689',
 }
 GC_READER = r'''static void observer_cleanup_gc_stats(void) {
@@ -133,6 +135,12 @@ def instrument(root):
     text = replace_once(text, '    observer_cleanup_phase("cleanup-journal-start", journal->count);',
                         '    observer_cleanup_phase("cleanup-journal-start", journal->count);\n'
                         '    observer_cleanup_gc_stats();')
+    text = replace_once(text, '    JournalResourceChunk *chunk = journal->resource_chunks;',
+                        '    observer_cleanup_phase("cleanup-journal-handles-done", journal->count);\n'
+                        '    JournalResourceChunk *chunk = journal->resource_chunks;')
+    text = replace_once(text, '    record_storage_detach(journal->record_arena);',
+                        '    observer_cleanup_phase("cleanup-journal-chunks-done", 0);\n'
+                        '    record_storage_detach(journal->record_arena);')
     path.write_text(text)
     path = root / 'src/main.c'
     main = replace_once(path.read_text(),
@@ -171,7 +179,8 @@ def phase_readback(stderr, parent=None, *, calibration=False):
     assert not any('census' in name for name in names)
     ordered = ['dispatch-start', 'report-start', 'report-returned', 'cleanup-start',
                'cleanup-index-done', 'cleanup-arrays-done', 'cleanup-bindings-done',
-               'cleanup-journal-start', 'cleanup-journal-retire-done', 'cleanup-journal-free-done',
+               'cleanup-journal-start', 'cleanup-journal-handles-done',
+               'cleanup-journal-chunks-done', 'cleanup-journal-retire-done', 'cleanup-journal-free-done',
                'cleanup-end', 'dispatch-returned', 'completion-written']
     assert all(names.count(name) <= 1 for name in ordered)
     positions = [names.index(name) for name in ordered if name in names]
@@ -193,7 +202,8 @@ def phase_readback(stderr, parent=None, *, calibration=False):
         gc_position = own.index(gc_rows[0])
         assert own.index(journal_start) < gc_position
         for row in child:
-            if row['phase'] in ('cleanup-journal-progress', 'cleanup-journal-retire-done',
+            if row['phase'] in ('cleanup-journal-progress', 'cleanup-journal-handles-done',
+                                'cleanup-journal-chunks-done', 'cleanup-journal-retire-done',
                                 'cleanup-journal-free-done'):
                 assert gc_position < own.index(row)
     if calibration:
@@ -202,6 +212,7 @@ def phase_readback(stderr, parent=None, *, calibration=False):
         assert status['exit_code'] == 0 and status['signal'] == 0
         if 'cleanup-journal-start' in names:
             assert len(gc_rows) == 1
+            assert 'cleanup-journal-handles-done' in names and 'cleanup-journal-chunks-done' in names
             assert 'cleanup-journal-retire-done' in names and 'cleanup-journal-free-done' in names
     return {'child_pid': status['child_pid'], 'supervisor': status, 'phases': child,
             'gc_rows': gc_rows, 'other_phase_rows': len(rows) - len(child) - 1,
@@ -211,6 +222,23 @@ def phase_readback(stderr, parent=None, *, calibration=False):
             'parent_start_to_reap_seconds': (ns(status) - start) / 1e9,
             'dispatch_minus_parent_start_seconds': (times[0] - start) / 1e9,
             'reap_is_kill_timestamp': False, 'whole_release': False}
+
+
+def observe_without_credentials(root, target, exports):
+    """I retain parent credentials while excluding them from this child path."""
+    saved = {name: os.environ.get(name) for name in CREDENTIAL_KEYS}
+    clean_exports = dict(exports)
+    try:
+        for name in CREDENTIAL_KEYS:
+            os.environ.pop(name, None)
+            clean_exports.pop(name, None)
+        return phases.observe(root, target, clean_exports, census_required=False)
+    finally:
+        for name, value in saved.items():
+            if value is None:
+                os.environ.pop(name, None)
+            else:
+                os.environ[name] = value
 
 
 def cache_snapshot(root):
@@ -239,7 +267,7 @@ def main():
     toolchain = root / '.test_output/retirement/capture-toolchain.json'
     selected = json.loads(toolchain.read_text())
     lifecycle.save(out / 'selected-toolchain-before-restore.json', selected)
-    lifecycle.restore(root, out, download_timeout=60)
+    lifecycle.restore(root, out, download_timeout=300)
     assert (out / 'original-artifact.zip').stat().st_size == ZIP_BYTES
     assert json.loads(toolchain.read_text()) == selected
     phases.product_guard(root, out)
@@ -266,7 +294,7 @@ def main():
     for name in ('obj/env.o', 'obj/main.o'):
         (root / name).unlink(missing_ok=True)
     environment = dict(os.environ)
-    for name in ('GH_TOKEN', 'GITHUB_TOKEN'):
+    for name in CREDENTIAL_KEYS:
         environment.pop(name, None)
     command = ['make', '-f', 'Makefile.gnu', '-j2', 'CC=' + environment.get('CC', 'cc'), 'bin/nanoc_c']
     lifecycle.captured(command, out, 'build-observed', cwd=root, env=environment, timeout=120)
@@ -294,7 +322,7 @@ def main():
         lifecycle.save(out / 'cache-before-emitter.json', cache_snapshot(root))
         target = out / 'emitter'
         target.mkdir()
-        result = phases.observe(root, target, exports, census_required=False)
+        result = observe_without_credentials(root, target, exports)
         assert result['terminal'] and result['command_timeout_seconds'] == 300 and result['shadow_seconds'] == 10
         result['matching_child_readback'] = phase_readback(target / 'compiler.stderr', result['pid'])
         result['whole_release'] = False

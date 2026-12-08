@@ -1,0 +1,127 @@
+{
+  "independent_review": {
+    "duration_api_ms": 70195,
+    "stop_reason": "end_turn",
+    "session_id": "4bd1e139-f3f5-4ed4-96d5-26bb28eef5d2",
+    "total_cost_usd": 0.3453831700000001,
+    "usage": {
+      "input_tokens": 16,
+      "cache_creation_input_tokens": 52693,
+      "cache_read_input_tokens": 123307,
+      "output_tokens": 9085,
+      "output_tokens_details": {
+        "thinking_tokens": 5615
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 52693,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "us",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 6931,
+          "cache_read_input_tokens": 38512,
+          "cache_creation_input_tokens": 16837,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 16837
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 16,
+        "outputTokens": 9085,
+        "cacheReadInputTokens": 123307,
+        "cacheCreationInputTokens": 52693,
+        "webSearchRequests": 0,
+        "costUSD": 0.3453831700000001,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 5615,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 52693,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [
+      {
+        "tool_name": "Read",
+        "tool_use_id": "toolu_01Xqi2UiVHFCMh3nrfNfbcxr",
+        "tool_input": {
+          "file_path": "/vol1/nanolang/release-gate-audit-1796704645421136286/scripts/ci_current_shadow_cleanup.py"
+        }
+      }
+    ],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 19,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "**Verdict: APPROVE.** This covers committing the three-file observer and running ONE focused hosted original-deadline diagnostic on 180f. The approval is conditional on the two parent-side checks below. Neither requires editing the pinned files.\n\n**What I read:** `manifest.json`, `patch.diff`, `after/` (the observer script, workflow and test) and `unchanged/` (`ci_shadow_cleanup_phases.py`, `ci_darwin_shadow_lifecycle.py`, `src/eval/value_journal.inc`). I did not read `src/env.c`, `src/main.c` or `ci_select_capture_clang.py`, so I did not independently check the `EXPECTED_DERIVATIVE` env.c hash or that the new insertion anchors are unique in env.c. That depends on `replace_once` and the `SourceEquivalence` unit test, which the workflow runs first on Darwin. I also did not read the \"before\" files and relied on `patch.diff` for the delta.\n\n**Checks that passed**\n- **Artifact binding:** the run, artifact, head SHA, size and digest constants are asserted against the `gh api` metadata. The zip is re-hashed on restore and the size is checked again afterwards.\n- **Subphase insertions:** `cleanup-journal-handles-done` goes before the chunk loop and `cleanup-journal-chunks-done` before `record_storage_detach`, in `observer_journal_clear` only. The ordinary `env_journal_clear` and the journal include stay byte-identical.\n- **Clone audit:** the new lines are single-line `observer_cleanup_phase(` calls, so the existing line-stripping normalisation still compares the clone equal to the ordinary body.\n- **Readback:** the new names are in the ordered list and in the after-GC set. Calibration requires both new boundaries whenever `cleanup-journal-start` is present. The partial-failure path stays permissive.\n- **Tests:** the reversed and missing boundary cases are refused. The credential test spawns a real child, checks the parent environment is restored after success and after error, and checks `exports` is not mutated.\n- **Credentials:**\n  - Build and calibrations use `environment` with all four keys removed.\n  - The product child goes through `observe_without_credentials`, which restores `os.environ` in `finally`.\n  - The copied exports are only `NANO_BUILD_CACHE`, `LDFLAGS` and `CC`.\n  - The checkout uses `persist-credentials: false` and the workflow keeps `contents: read` and `actions: read` only.\n- **Budgets and cleanup:** the 10 s child deadline and the 300/120/30 s budgets are retained. The download timeout goes from 60 to 300 s. Artifact upload runs under `if: always()`.\n\n**Conditions before push**\n1. **Verify the pinned checkout SHA.** I can't tell from the files whether `actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803` is a commit on a real `actions/checkout` release tag. A SHA that only exists in the repo's fork network would still resolve. Confirm with `gh api repos/actions/checkout/git/ref/tags/<tag>` or the equivalent before pushing. If it can't be tied to a release tag, pin to a SHA that can.\n2. **Run only once.** The workflow still has `on: push` for `work/5.1-default-value-journal-1149`, filtered to these three paths, plus `workflow_dispatch`.\n   - Pushing this commit will itself start a run.\n   - Do not also dispatch manually, or you get two runs.\n   - Don't push further changes to those paths on that branch until the result is read.\n   - If you would rather dispatch manually, the push trigger has to come out first. That changes the workflow hash pin, so it needs a re-review.\n\n**Non-blocking notes**\n- `phases.original_test_environment` only strips `GH_TOKEN` and `GITHUB_TOKEN` from its 15 s `make` and reporter child. `ACTIONS_RUNTIME_TOKEN` and `ACTIONS_ID_TOKEN_REQUEST_TOKEN` are inherited there. That is outside your build, calibration and product-child claim and is probably not exposed to `run:` steps on hosted runners anyway. Don't treat it as a four-key guarantee for that stage.\n- The worst-case budget is about 810 s of timeouts against the 15-minute step limit. A pathological slow download could therefore kill the step. Artifact upload still runs.\n- `actions/upload-artifact@v4` is still a floating tag, as it was before this change.\n\nThis is source approval for the diagnostic only. It is not product, release or gain acceptance. Whether the Darwin slowness sits in handles, chunks, `record_storage_detach`, or after the retire boundary is for the run to show.",
+    "ttft_ms": 867,
+    "type": "result",
+    "duration_ms": 70521,
+    "uuid": "a0cd1fa0-806f-4ab8-9451-da25e3e66f4b",
+    "ttft_stream_ms": 728,
+    "time_to_request_ms": 243,
+    "first_content_frame_ms": 728,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-26T03:56:56.109Z"
+  },
+  "parent_conditions": {
+    "checkout_commit": "d23441a48e516b6c34aea4fa41551a30e30af803",
+    "official_release_tags": [
+      "refs/tags/v6",
+      "refs/tags/v6.1.0"
+    ],
+    "official_ref_api": "https://api.github.com/repos/actions/checkout/git/matching-refs/tags/v6",
+    "current_branch": "work/5.1-parser-query-callers-1298-20261204",
+    "workflow_push_branch": "work/5.1-default-value-journal-1149",
+    "push_matches_workflow_branch": false,
+    "manual_dispatch_count_authorized": 1,
+    "saved_wip_inputs_exact_match": true,
+    "local11controls_reused_without_repeat": true
+  },
+  "diagnostic_not_release_acceptance": true
+}

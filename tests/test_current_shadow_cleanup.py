@@ -1,10 +1,13 @@
 """I keep failed observations distinct from completed original-deadline controls."""
 import copy
 import json
+import os
 from pathlib import Path
 import sys
+import subprocess
 import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
@@ -16,6 +19,7 @@ def trace(*, journal=False, complete=True):
              'cleanup-index-done', 'cleanup-arrays-done', 'cleanup-bindings-done']
     if journal:
         names += ['cleanup-journal-start', 'cleanup-journal-progress',
+                  'cleanup-journal-handles-done', 'cleanup-journal-chunks-done',
                   'cleanup-journal-retire-done', 'cleanup-journal-free-done']
     names += ['cleanup-end', 'dispatch-returned', 'completion-written']
     if not complete:
@@ -108,6 +112,46 @@ class ObservationReader(unittest.TestCase):
     def test_truncated_event_refused(self):
         with self.assertRaises(AssertionError):
             self.read(trace(), calibration=True, suffix='{"event":"cseed-shadow-phase"')
+
+    def test_journal_subphase_order_and_missing_boundary_refused(self):
+        for label in ('reversed', 'missing'):
+            with self.subTest(label=label):
+                rows = trace(journal=True)
+                a = next(r for r in rows if r.get('phase') == 'cleanup-journal-handles-done')
+                b = next(r for r in rows if r.get('phase') == 'cleanup-journal-chunks-done')
+                if label == 'missing':
+                    rows.remove(a)
+                else:
+                    a['phase'], b['phase'] = b['phase'], a['phase']
+                with self.assertRaises(AssertionError):
+                    self.read(rows, calibration=True)
+
+
+class ChildCredentials(unittest.TestCase):
+    def test_child_excludes_credentials_and_parent_restores_after_success_or_error(self):
+        keys = observer.CREDENTIAL_KEYS
+        for fails in (False, True):
+            with self.subTest(fails=fails), patch.dict(os.environ, dict.fromkeys(keys, 'observer-test-only')):
+                before = {name: os.environ[name] for name in keys}
+                def observed(root, target, exports, *, census_required):
+                    self.assertFalse(census_required)
+                    self.assertTrue(all(name not in exports and name not in os.environ for name in keys))
+                    child = subprocess.check_output([sys.executable, '-c',
+                        'import json,os,sys; print(json.dumps([k for k in sys.argv[1:] if k in os.environ]))',
+                        *keys], text=True)
+                    self.assertEqual(json.loads(child), [])
+                    if fails:
+                        raise RuntimeError('I preserve this diagnostic failure.')
+                    return {'terminal': True}
+                exports = dict.fromkeys(keys, 'export-test-only')
+                with patch.object(observer.phases, 'observe', side_effect=observed):
+                    if fails:
+                        with self.assertRaises(RuntimeError):
+                            observer.observe_without_credentials(None, None, exports)
+                    else:
+                        self.assertEqual(observer.observe_without_credentials(None, None, exports), {'terminal': True})
+                self.assertEqual({name: os.environ[name] for name in keys}, before)
+                self.assertEqual(exports, dict.fromkeys(keys, 'export-test-only'))
 
 
 class SourceEquivalence(unittest.TestCase):
