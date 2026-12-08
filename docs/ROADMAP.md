@@ -1,5 +1,10 @@
 # My 5.1 compiler architecture and release order
 
+## My scalar current-token type reads
+
+- [ ] Under #1298 I retain native failures 48043132577/48045755402 and reject the cold pooled-export header path. One local ABBA root-only query probe gives 6.524–7.020 ms per 1,500 current-token type reads versus 4.316–4.354 ms through my existing scalar peek helper at offset zero. All six probe shadows pass, including EOF/logical-bound equivalence. This is no whole-factory or Darwin gain.
+- [ ] I replace only the 49 identifier-receiver current-token calls whose result is immediately projected to token_type with my existing parser_token_read_peek at offset zero. My schema fixes TOKEN_EOF at zero, preserving current-token sentinel and logical-bound behavior. I retain whole-token callers and both helper implementations, add boundary-equivalence shadows, run the focused control and changed first factory once, and obtain one consolidated source/security review before native execution. My five focused shadows pass; the zero-result mutant completes them and fails both scalar-query shadows. My changed original local first-factory command passes in 23.457 seconds at 10/300 with unchanged source/compiler guards, without establishing a wall-time gain. Controls remain under /vol1/nanolang/qualification-sidecars/current-token-type-1796729815734105127. Original deadlines, surviving assertions and all native/platform/corpus/SAN/release acceptance remain required.
+
 ## My rejected transient export-header experiment
 
 - [x] Under #1298 I preserve original-root ordinary failure 48043132577 and traced failure 48045755402 for frozen product 0d9208dbd38fe5e1f7cfccb4a6b3feeafa0dc38d. Official artifact 16161430916 verifies at SHA 85d99a1c3ee0f0c5fc14d11b7200ccb049b93202eb298435c4adc443b4e2648d: 1,117 zero-failure cases completed, then nisa_emit_function was interrupted before report/cleanup by the original ten-second child deadline. Root restoration did not repair it; acceptance remains open.
