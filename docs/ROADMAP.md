@@ -1,5 +1,10 @@
 # My 5.1 compiler architecture and release order
 
+## My original-root candidate control
+
+- [ ] Under #1298 I preserve failed ordinary run 48039593404 and official artifact 16159140292 (46,407,252 bytes; SHA 85f5ec5211d4960891fd703f2225d8368bd28b407a78187dda5b4838d8a21a86). Frozen product 0d9208dbd38fe5e1f7cfccb4a6b3feeafa0dc38d still timed out at the original ten-second child bound; its corrected local compile does not clear that failure.
+- [ ] I verify the original retained qualification root /Users/runner/work/nanolang/nanolang and the diagnostic comparison root ending .test_output/native-emitter-pair/modified. I preserve that concrete profile difference without declaring a performance cause. I keep product/image/source/deadlines unchanged, put the product back at the original root and the observer in a separate nested checkout, preserve every source/SDK/tool/image/credential/cleanup guard, and review only the staging delta before one original-profile command. No further product change or full suite precedes its official artifact readback.
+
 ## My frozen measured token-copy candidate
 
 - [ ] Under #1298 I preserve the rejected ordinary record-mutation and unsupported borrow fixtures, the corrected four-shadow pass, both intended semantic mutant refusals, and the corrected local first-factory pass at original 10/300. I qualify frozen product 0d9208dbd38fe5e1f7cfccb4a6b3feeafa0dc38d with one unchanged retained baseline Cseed; only src_nano/parser.nano differs outside documentation, with no Cseed build-input or SDK/tool change.

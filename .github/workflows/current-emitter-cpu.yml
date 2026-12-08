@@ -1,7 +1,7 @@
-name: My frozen token-copy candidate
+name: My frozen candidate at the original qualification root
 on:
   push:
-    branches: [work/5.1-token-copies-native-1298-20261208]
+    branches: [work/5.1-token-copies-root-1298-20261208]
     paths:
       - '.github/workflows/current-emitter-cpu.yml'
       - 'scripts/ci_retained_emitter_trace.py'
@@ -16,25 +16,26 @@ jobs:
     timeout-minutes: 45
     defaults:
       run:
-        working-directory: .test_output/native-emitter-pair/modified
+        working-directory: .
     steps:
       - name: Require my hosted worker
         working-directory: .
         run: test '${{ runner.environment }}' = github-hosted
-      - name: Check out my trace controller
-        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
-        with:
-          persist-credentials: false
-          sparse-checkout-cone-mode: false
-          sparse-checkout: |
-            /*
-            !/docs/evidence/
-      - name: Check out my exact retained product
+      - name: Check out my exact retained product at the original root
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
           ref: 0d9208dbd38fe5e1f7cfccb4a6b3feeafa0dc38d
-          path: .test_output/native-emitter-pair/modified
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/
+      - name: Check out my separate observation controller
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+          path: .test_output/observer
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /*
@@ -52,17 +53,17 @@ jobs:
         run: ./scripts/ci-brew-install.sh pkg-config openssl libffi
       - name: Select my qualified compiler and SDK
         working-directory: .
-        run: python3 scripts/ci_select_capture_clang.py
+        run: python3 .test_output/observer/scripts/ci_select_capture_clang.py
       - name: Check my frozen copy candidate once without tracing
         timeout-minutes: 20
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 -u "$GITHUB_WORKSPACE/scripts/ci_retained_emitter_trace.py" --observer '${{ github.sha }}'
+        run: python3 -u "$GITHUB_WORKSPACE/.test_output/observer/scripts/ci_retained_emitter_trace.py" --observer '${{ github.sha }}'
       - name: Retain my actual trace and any refusal
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: retained-emitter-copy-candidate-0d9208dbd38fe5e1f7cfccb4a6b3feeafa0dc38d-${{ github.sha }}
+          name: retained-emitter-root-candidate-0d9208dbd38fe5e1f7cfccb4a6b3feeafa0dc38d-${{ github.sha }}
           path: .test_output/current-emitter-trace/
           include-hidden-files: true
           if-no-files-found: error

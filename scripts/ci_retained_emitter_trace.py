@@ -68,13 +68,14 @@ def main():
     assert platform.system() == 'Darwin' and platform.machine() == 'arm64'
     observer = Path(__file__).resolve().parents[1]
     root = Path.cwd().resolve()
-    assert root == observer / '.test_output/native-emitter-pair/modified'
+    workspace = Path(os.environ['GITHUB_WORKSPACE']).resolve()
+    assert root == workspace and observer == workspace / '.test_output/observer'
     assert subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=root, text=True).strip() == PRODUCT
     assert subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=observer, text=True).strip() == args.observer
     forbidden = ('NANO_SHADOW_TIMEOUT_SECONDS', 'NANO_SHADOW_TRACE', 'NANO_SHADOW_PHASE_TRACE',
                  'NANO_SHADOW_ROOT_ONLY', 'NANO_CFLAGS', 'NANO_LDFLAGS', 'CFLAGS', 'CPPFLAGS', 'LDFLAGS')
     assert not any(n in os.environ for n in forbidden)
-    out = observer / '.test_output/current-emitter-trace'
+    out = workspace / '.test_output/current-emitter-trace'
     out.mkdir(parents=True)  # I refuse to overwrite a previous observation.
     guard.admission(root, out)
     guard.PRODUCT = PRODUCT
@@ -87,13 +88,13 @@ def main():
     job = guard.api(f'repos/jordanhubbard/nanolang/actions/jobs/{JOB}')
     guard.save(out/'provider-artifact.json', metadata)
     guard.save(out/'provider-job.json', job)
-    archive = observer / '.test_output/trace-provider.zip.partial'
+    archive = workspace / '.test_output/trace-provider.zip.partial'
     with archive.open('xb') as stream:
         subprocess.run(['gh', 'api', f'repos/jordanhubbard/nanolang/actions/artifacts/{ARTIFACT}/zip'],
                        stdout=stream, check=True, timeout=339)
     body, config = provider_bytes(archive, metadata, job, sources)
     archive.rename(archive.with_suffix(''))
-    consumer = json.loads((observer/'.test_output/retirement/capture-toolchain.json').read_text())
+    consumer = json.loads((workspace/'.test_output/retirement/capture-toolchain.json').read_text())
     assert config == consumer, 'I require the exact producer compiler, SDK and wrapper bindings.'
     guard.save(out/'capture-toolchain.json', config)
     selected = {n: Path(shutil.which(n)).resolve(strict=True) for n in ('cc', 'make', 'python3', 'as', 'ld')}
