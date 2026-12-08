@@ -13,11 +13,12 @@ import zipfile
 
 import ci_selfhosted_compound_audit as guard
 import ci_darwin_emitter_cpu as cpu
+import ci_shadow_cleanup_phases as phases
 
-PRODUCT = '7d424be711cc212d96fd546442e5f3f825daabe9'
-RUN, JOB, ARTIFACT = 47947068618, 147075214135, 16119412573
-ZIP_BYTES = 74190585
-ZIP_SHA = 'afba4adc958f47d4cecad23aa0d4b768790046b2e4a86b02f37415a9f8a6a846'
+PRODUCT = '180f8a52c37bf2c0f99cdad4938fd8441705e24c'
+RUN, JOB, ARTIFACT = 47976547797, 147175225654, 16131529512
+ZIP_BYTES = 74193743
+ZIP_SHA = '43ae1738873c0d7d8085f89326aea6fbf29721647cff25cc9aa5bfa008a80f4d'
 IMAGES = {'nanoc_c', 'nano_virt', 'nano_vm', 'nvm2c', 'nanoisa', 'nano_aot_runtime.o'}
 
 
@@ -140,12 +141,17 @@ def main():
         shutil.copyfile(p, out / 'selected-tools' / n)
     result = dict(product=PRODUCT, observer=args.observer, provider_artifact=ARTIFACT,
         provider_zip_bytes=ZIP_BYTES, provider_zip_sha256=ZIP_SHA, command_seconds=300, shadow_seconds=10,
-        cpu_sample_window_milliseconds=9000, blocked_control_ready_handshake=True, run_count=0, observation_passed=False, original_release_gate_passed=False,
+        cpu_sample_window_milliseconds=9000, phase_windows=['dispatch-start', 'report-returned'], stack_sample_seconds=1, blocked_control_ready_handshake=True, run_count=0, observation_passed=False, original_release_gate_passed=False,
         paired_speedup_accepted=False, complete_sdk_or_executed_host_closure=False)
+    # I finish provider API access before compiling or running any observer/product.
+    for name in ('GH_TOKEN', 'GITHUB_TOKEN', 'ACTIONS_RUNTIME_TOKEN', 'ACTIONS_ID_TOKEN_REQUEST_TOKEN'):
+        os.environ.pop(name, None)
     try:
+        test_environment = phases.original_test_environment(root, out)
         cpu.prepare(root, out, sample_window_ms=9000)
         cache = root / 'obj/module_cache'; cache.mkdir(parents=True, exist_ok=True)
-        env = dict(os.environ, NANO_SHADOW_PHASE_TRACE='1', NANO_BUILD_CACHE=str(cache), TMPDIR=str(out))
+        env = dict(os.environ, NANO_SHADOW_PHASE_TRACE='1', TMPDIR=str(out))
+        env.update(test_environment)
         for name in ('GH_TOKEN', 'GITHUB_TOKEN', 'ACTIONS_RUNTIME_TOKEN', 'ACTIONS_ID_TOKEN_REQUEST_TOKEN'):
             env.pop(name, None)
         command = [str(root / 'bin/nanoc_c'), str(root / 'tests/selfhost_shadow_emitter.nano'), '-o', str(out / 'emitter')]
@@ -158,7 +164,7 @@ def main():
         result['run_count'] = 1
         result['parent_pid'] = process.pid
         try:
-            cpu.communicate_observed(process, root, out, timeout=300, body_only=True)
+            cpu.communicate_observed(process, root, out, timeout=300, body_only=False, sample_seconds=1)
             result['observation_passed'] = True
         finally:
             if process.poll() is None:

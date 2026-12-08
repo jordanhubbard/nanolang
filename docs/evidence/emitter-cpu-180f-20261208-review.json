@@ -1,0 +1,163 @@
+{
+  "review": {
+    "duration_api_ms": 26157,
+    "stop_reason": "end_turn",
+    "session_id": "316d0237-2331-4717-87e6-3c7eac870b6a",
+    "total_cost_usd": 0.1476233,
+    "usage": {
+      "input_tokens": 10,
+      "cache_creation_input_tokens": 23544,
+      "cache_read_input_tokens": 60970,
+      "output_tokens": 3391,
+      "output_tokens_details": {
+        "thinking_tokens": 1501
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 23544,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "us",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1819,
+          "cache_read_input_tokens": 22802,
+          "cache_creation_input_tokens": 3398,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 3398
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 10,
+        "outputTokens": 3391,
+        "cacheReadInputTokens": 60970,
+        "cacheCreationInputTokens": 23544,
+        "webSearchRequests": 0,
+        "costUSD": 0.1476233,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 1501,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 23544,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 10,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "**APPROVE**, with two things I could not check. Neither is a blocker; both would fail quickly rather than give wrong results.\n\n**What I checked**\n- **Fidelity:** the diff does what plan.txt says.\n  - It changes the provider pins (product, run, job and artifact IDs, ZIP size and SHA-256), the workflow branch and checkout ref, and the artifact name.\n  - It adds `phase_windows` and `stack_sample_seconds` to the result record.\n  - It calls the existing `original_test_environment` helper and layers its exports onto the product environment.\n  - It switches the observer from `body_only=True` to `body_only=False` with one-second samples.\n  - `NANO_BUILD_CACHE` now comes from the Make exports instead of a hand-set path. The helper asserts that value equals `root/obj/module_cache`.\n- **Sampler window:** `communicate_observed` only accepts an int from 1 to 8, so `bool`, float, string and `None` are rejected. The default stays 8, so other callers are unaffected. The listed negative controls cover 0, 9, `True`, `1.0`, `'1'` and `None`.\n- **Credentials:** `GH_TOKEN`, `GITHUB_TOKEN`, `ACTIONS_RUNTIME_TOKEN` and `ACTIONS_ID_TOKEN_REQUEST_TOKEN` are popped from `os.environ` after the provider work and before the helper runs Make. They are stripped again from the product environment. The helper runs Make with a 15-second timeout and only the three exports (`NANO_BUILD_CACHE`, `LDFLAGS`, `CC`) are read back. It writes its files into `out`, and it only touches the unchanged Makefile, so I see no new execution surface.\n- **Expected failure:** if the product still times out before `dispatch-returned`, `validate()` fails as before. That is the failure mode the plan states, and `observation_passed` and the release-gate flags stay False.\n\n**Not verified**\n1. I could not confirm that `scripts/ci_shadow_cleanup_phases.py` and `scripts/ci_darwin_shadow_lifecycle.py` exist in the 180f checkout and are covered by the workflow's sparse-checkout list. The diff doesn't show that list, and I have no access to the 180f tree. If either is missing, `import ci_shadow_cleanup_phases` fails immediately, before any measurement.\n2. I did not check whether `cpu.prepare` or `validate()` rejects extra files in `out`, such as `original-test-environment.*`, or a repository state changed by the earlier Make call. Please confirm both before pushing. The helper runs before `cpu.prepare` and writes `original-test-environment.py`, `original-test-environment.mk`, `original-test-environment.json` and the captured stdout and stderr into `out`.\n\nYour plan says native runtime behavior is untested, so a quick local import and dry run of the helper against the 180f tree would settle both points before the single push.",
+    "ttft_ms": 1117,
+    "type": "result",
+    "duration_ms": 26415,
+    "uuid": "f9cc8319-953c-40dd-b612-542245f7e1c0",
+    "ttft_stream_ms": 731,
+    "time_to_request_ms": 188,
+    "first_content_frame_ms": 732,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-26T03:56:56.109Z"
+  },
+  "focused_controls": {
+    "provider": 16131529512,
+    "source": "180f8a52c37bf2c0f99cdad4938fd8441705e24c",
+    "source_files_verified_against_git": 1394,
+    "archive_bytes": 74193743,
+    "archive_sha256": "43ae1738873c0d7d8085f89326aea6fbf29721647cff25cc9aa5bfa008a80f4d",
+    "provider_images": 6,
+    "provider_hosts": 6,
+    "positive_reader_passed": true,
+    "negative_controls": [
+      "wrong-artifact",
+      "wrong-digest",
+      "wrong-job",
+      "invalid-window-0",
+      "invalid-window-9",
+      "invalid-window-True",
+      "invalid-window-1.0",
+      "invalid-window-'1'",
+      "invalid-window-None"
+    ],
+    "default_stack_seconds_unchanged": 8,
+    "all_existing_cpu_validation_unchanged": true,
+    "original_make_environment_helper_unchanged": true,
+    "qualification": false
+  },
+  "parent_verification": {
+    "reviewed_source_pins": {
+      ".github/workflows/current-emitter-cpu.yml": "3a4423052c223e746b93f01ab7fb823fe6f22d82f8739b60dcad41e1c9bdaeef",
+      "scripts/ci_current_emitter_cpu.py": "3bf3ccc3c4f5623adb30327a28da7a25e6fc7a432a36d9b16b4a9f397100c6d6",
+      "scripts/ci_darwin_emitter_cpu.py": "0d310da4df0759922c3a5e552ecb7d0bc86ce8296ff521d40e39f9f03d032203"
+    },
+    "original_helpers_git_blobs": {
+      "scripts/ci_shadow_cleanup_phases.py": "a2c053a44b43e35294bd94936d879b6a5c258096",
+      "scripts/ci_darwin_shadow_lifecycle.py": "a07d9a904d9d9690e491cff1e252c17c8ee3d283"
+    },
+    "sparse_checkout_excludes_only": "docs/evidence",
+    "extra_reporter_files_not_enumerated_by_cpu_helpers": true,
+    "source_guard_unchanged": true,
+    "product_deadlines_unchanged": true,
+    "execution_limit": "one existing observer job; native execution untested; strict validation may refuse missing completion",
+    "qualification": false
+  },
+  "plan_sha256": "cfe85ebd8fe9c457dbab17706f819e03fc41e8ce707bac375fee87ec18afd215",
+  "review_packet_pins": {
+    "plan.txt": "cfe85ebd8fe9c457dbab17706f819e03fc41e8ce707bac375fee87ec18afd215",
+    "candidate.diff": "758433b26e0b87677783f56ab95a02d80a046b84c2ce0dbfff42448ae0b139bb",
+    "original-guard.py.txt": "889be5cbbe7fcbdfd05a40dac7076f6f88413f5c253c3f5e205d41972391259b",
+    "2-before.txt": "439e59026346a6f5df75f0f90320960c7bda50833414d4bb062dc6429dbb07b5",
+    "controls.json": "1b2cba62d23dde1eb8b255e55e1764750474408759fd3c63239a9b732d692fba",
+    "2-candidate.txt": "0d310da4df0759922c3a5e552ecb7d0bc86ce8296ff521d40e39f9f03d032203",
+    "0-candidate.txt": "3a4423052c223e746b93f01ab7fb823fe6f22d82f8739b60dcad41e1c9bdaeef",
+    "darwin-bootstrap.artifact.json": "7c5fdac65fa3df159454a88e49aefbf61e17a395a0e8a8f8d24f928c9c1f9192",
+    "darwin-bootstrap.job.json": "bf02f2df49f523df53ab17dbfe6d87ec261f4189dbba33f5dc462f61c9c4be04",
+    "original-phases.py.txt": "a5af77ebc1f8154bb09caca433b292d89326a83224f2cd281437e3cfe43d4434",
+    "darwin-diagnostic-phase-readback.json": "952a25355c0cfa802f8368ab9f17f62dc0d85c32de531ff62a83be0f1dde41d6",
+    "1-before.txt": "e88e3fa0831637b9919427001309adb327412fbf1d6b73952c9c02b5a32f845c",
+    "1-candidate.txt": "3bf3ccc3c4f5623adb30327a28da7a25e6fc7a432a36d9b16b4a9f397100c6d6",
+    "0-before.txt": "29c770a545bf5edb547ee6a7e15735fd54622ed7d3e0608d289c448bff54a03d"
+  }
+}

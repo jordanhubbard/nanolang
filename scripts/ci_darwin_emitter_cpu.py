@@ -79,8 +79,10 @@ def identity(pid, parent, executable):
     return result.stdout
 
 
-def communicate_observed(process, root, directory, timeout=300, body_only=False):
+def communicate_observed(process, root, directory, timeout=300, body_only=False, sample_seconds=8):
     """I drain both original pipes, preserving bytes, while observing phases."""
+    if type(sample_seconds) is not int or not 1 <= sample_seconds <= 8:
+        raise ValueError('I require an observer stack window from one to eight seconds.')
     begin = time.monotonic()
     buffers = {process.stdout: bytearray(), process.stderr: bytearray()}
     incoming = queue.Queue()
@@ -157,7 +159,7 @@ def communicate_observed(process, root, directory, timeout=300, body_only=False)
         out = (directory / (phase + '.sample.stdout')).open('wb')
         err = (directory / (phase + '.sample.stderr')).open('wb')
         handles.extend([out, err])
-        argv = ['/usr/bin/sample', str(child_pid), '8', '10', '-file',
+        argv = ['/usr/bin/sample', str(child_pid), str(sample_seconds), '10', '-file',
                 str(directory / (phase + '.sample.txt'))]
         started = time.clock_gettime_ns(time.CLOCK_MONOTONIC)
         sampler = subprocess.Popen(argv, stdout=out, stderr=err, start_new_session=True)

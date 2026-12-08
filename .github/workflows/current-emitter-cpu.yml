@@ -1,7 +1,7 @@
 name: My current retained C-seed CPU observation
 on:
   push:
-    branches: [work/5.1-parser-query-callers-1298-20261204]
+    branches: [work/5.1-emitter-cpu-180f-1298-20261208]
     paths:
       - '.github/workflows/current-emitter-cpu.yml'
       - 'scripts/ci_current_emitter_cpu.py'
@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
-          ref: 7d424be711cc212d96fd546442e5f3f825daabe9
+          ref: 180f8a52c37bf2c0f99cdad4938fd8441705e24c
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /*
@@ -66,7 +66,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: current-emitter-cpu-7d424be711cc212d96fd546442e5f3f825daabe9-${{ github.sha }}
+          name: current-emitter-cpu-180f8a52c37bf2c0f99cdad4938fd8441705e24c-${{ github.sha }}
           path: .test_output/current-emitter-cpu/
           include-hidden-files: true
           if-no-files-found: error
