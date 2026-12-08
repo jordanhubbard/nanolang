@@ -1299,6 +1299,12 @@ test-binary64-bits-eval: $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(OBJ_DIR)/test_in
 	@./tests/test_binary64_bits_eval
 	@rm -f tests/test_binary64_bits_eval
 
+# I preserve a host/caller-selected POSIX feature level in both evaluator units.
+.PHONY: test-eval-io-features
+test-eval-io-features:
+	python3 -m unittest -v tests.test_eval_io_features
+
+test-eval: test-eval-io-features
 test-eval: $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(OBJ_DIR)/test_interpreter_ffi_native.so $(OBJ_DIR)/eval_io_faults.o $(OBJ_DIR)/eval_clock_test.o
 	@echo "Running interpreter (eval.c) unit tests..."
 	$(CC) $(CFLAGS) -o tests/test_eval tests/test_eval.c $(filter-out $(OBJ_DIR)/eval.o $(OBJ_DIR)/eval/eval_io.o,$(COMMON_OBJECTS)) $(OBJ_DIR)/eval_clock_test.o $(OBJ_DIR)/eval_io_faults.o $(RUNTIME_OBJECTS) $(LDFLAGS)
