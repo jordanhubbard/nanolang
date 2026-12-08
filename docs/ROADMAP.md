@@ -1,5 +1,10 @@
 # My 5.1 compiler architecture and release order
 
+## My frozen original-root failure progress
+
+- [ ] Under #1298 I preserve authoritative completed/failure run 48043132577, independent of the unrelated PR 1362 state event or a local wait exit. Its official artifact 16159383853 (46,407,048 bytes; SHA 7c794038357bcf20b6b4124fcb6700e0fce94ad0f936f2440dad6b625cf01c0b) verifies every source/SDK/tool/image guard and confirms the ten-second child timeout at the original qualification root. Root restoration did not establish a repair or a performance cause.
+- [ ] I keep product 0d9208dbd38fe5e1f7cfccb4a6b3feeafa0dc38d and every controller/helper byte unchanged, selecting its existing reviewed --trace mode once at that root. I reuse only the unchanged code/component controls and reviews; I do not repeat predicate tests, rebuild, alter deadlines/assertions or launch a full suite. I independently read the trace before another product change; a trace-only pass clears no ordinary failure.
+
 ## My original-root candidate control
 
 - [ ] Under #1298 I preserve failed ordinary run 48039593404 and official artifact 16159140292 (46,407,252 bytes; SHA 85f5ec5211d4960891fd703f2225d8368bd28b407a78187dda5b4838d8a21a86). Frozen product 0d9208dbd38fe5e1f7cfccb4a6b3feeafa0dc38d still timed out at the original ten-second child bound; its corrected local compile does not clear that failure.

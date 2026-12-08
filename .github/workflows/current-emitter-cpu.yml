@@ -1,7 +1,7 @@
-name: My frozen candidate at the original qualification root
+name: My frozen candidate progress at the original root
 on:
   push:
-    branches: [work/5.1-token-copies-root-1298-20261208]
+    branches: [work/5.1-token-copies-trace-root-1298-20261208]
     paths:
       - '.github/workflows/current-emitter-cpu.yml'
       - 'scripts/ci_retained_emitter_trace.py'
@@ -58,12 +58,12 @@ jobs:
         timeout-minutes: 20
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 -u "$GITHUB_WORKSPACE/.test_output/observer/scripts/ci_retained_emitter_trace.py" --observer '${{ github.sha }}'
+        run: python3 -u "$GITHUB_WORKSPACE/.test_output/observer/scripts/ci_retained_emitter_trace.py" --observer '${{ github.sha }}' --trace
       - name: Retain my actual trace and any refusal
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: retained-emitter-root-candidate-0d9208dbd38fe5e1f7cfccb4a6b3feeafa0dc38d-${{ github.sha }}
+          name: retained-emitter-root-trace-0d9208dbd38fe5e1f7cfccb4a6b3feeafa0dc38d-${{ github.sha }}
           path: .test_output/current-emitter-trace/
           include-hidden-files: true
           if-no-files-found: error
