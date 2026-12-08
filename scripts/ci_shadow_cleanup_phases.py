@@ -131,11 +131,14 @@ def original_test_environment(root, out):
 
 
 def observe(root, out, test_environment, *, census_required=True, build_evidence_trace=False,
-            per_shadow_trace=False, absolute_fixture=False):
+            per_shadow_trace=False, absolute_fixture=False, phase_trace=True):
+    assert phase_trace or (not census_required and not per_shadow_trace and not build_evidence_trace)
     assert os.environ.get('NANO_SHADOW_TIMEOUT_SECONDS', '10') == '10'
     environment = dict(os.environ, NANO_SHADOW_PHASE_TRACE='1',
                        TMPDIR=str(out / 'scratch'))
     environment.update(test_environment)
+    if not phase_trace:
+        environment.pop('NANO_SHADOW_PHASE_TRACE', None)
     if build_evidence_trace:
         environment['NANO_TRACE_BUILD'] = '1'
     else:
@@ -149,7 +152,7 @@ def observe(root, out, test_environment, *, census_required=True, build_evidence
     command = [str(root / 'bin/nanoc_c'), str(root / fixture) if absolute_fixture else fixture,
                '-o', str(out / 'emitter-diagnostic')]
     result = {'argv': command, 'qualification': False, 'command_timeout_seconds': 300,
-              'shadow_seconds': 10, 'terminal': False, 'phase_trace': True,
+              'shadow_seconds': 10, 'terminal': False, 'phase_trace': phase_trace,
               'per_shadow_trace': per_shadow_trace, 'module_build_evidence_trace': build_evidence_trace,
               'original_test_make_exports': test_environment,
               'census_required_for_observer': census_required,
@@ -199,7 +202,8 @@ def observe(root, out, test_environment, *, census_required=True, build_evidence
         assert len(rows) == summary['rows']
         assert sum(row['entries'] for row in rows) + summary['shared_handles_excluded'] == summary['entries']
     required = 'journal-prefix-census-start' if census_required else 'dispatch-start'
-    assert any(row.get('phase') == required for row in records), result
+    if phase_trace:
+        assert any(row.get('phase') == required for row in records), result
     return result
 
 

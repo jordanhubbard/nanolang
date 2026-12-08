@@ -1,5 +1,10 @@
 # My 5.1 compiler architecture and release order
 
+## My ordinary token predicate candidate check
+
+- [ ] Under #1298 I qualify product 17dbcf9ef84210c1511d559dcb6fdac76a9958b7, whose only non-documentation delta from 74f613c604215736f66bcc6915d5a97eaddff2b0 removes two whole-token predicate bindings. I preserve the local first-factory pass, existing predicate shadows and both rejected semantic mutants.
+- [ ] I reuse the exact baseline Cseed image 25174029896d3b6991297b43ef221bcdbbb6c7e45bf46b616d71fe707384ef96 from official artifact 16149461740: all Cseed build inputs and selected compiler/SDK bindings are unchanged; the newly loaded parser is intentionally different and gets its own frozen Git source guards. I run one untraced original 10/300 factory command, retain and independently read the official artifact, and claim no paired gain, complete factory/platform or release acceptance from this one check. Source/security review precedes native execution.
+
 ## My retained failing-candidate trace
 
 - [ ] Under #1298 I preserve comparison 48016920376: all three baseline and all three leaf-candidate commands hit the original ten-second child deadline. The actual Apple 52-byte leaf uses vector/scalar copies, but no complete fix or paired speedup is accepted. I reuse candidate 262fe6944a02b27374479bb318270d342be3e6c6 image b1edf1e7e5b9a582a1963179f56684efe6cd41e7bd816831c0fa50f45fb36d9c from official artifact 16149461740 instead of rebuilding or repeating the six samples.

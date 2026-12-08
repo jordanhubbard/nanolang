@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""I trace one retained failing first C seed; I do not qualify a release."""
+"""I check one parser candidate with my retained C seed, at the original limits."""
 import argparse
 import json
 import os
@@ -15,12 +15,13 @@ import ci_selfhosted_compound_audit as guard
 import ci_shadow_cleanup_phases as phases
 import ci_select_capture_clang as pins
 
-PRODUCT = '262fe6944a02b27374479bb318270d342be3e6c6'
+PRODUCT = '17dbcf9ef84210c1511d559dcb6fdac76a9958b7'
+BASELINE = '74f613c604215736f66bcc6915d5a97eaddff2b0'
 PRODUCER = 'f7f79a5cccf8c6274892fdae51b190404e4fff9e'
 RUN, JOB, ARTIFACT = 48016920376, 147308110738, 16149461740
 ZIP_BYTES = 48812530
 ZIP_SHA = '26c86fc2dd143411dab5df8ae16c776ab0c1b53237fbc3df5a1cea58798e33f7'
-IMAGE_SHA = 'b1edf1e7e5b9a582a1963179f56684efe6cd41e7bd816831c0fa50f45fb36d9c'
+IMAGE_SHA = '25174029896d3b6991297b43ef221bcdbbb6c7e45bf46b616d71fe707384ef96'
 TOKENS = ('GH_TOKEN', 'GITHUB_TOKEN', 'ACTIONS_RUNTIME_TOKEN', 'ACTIONS_ID_TOKEN_REQUEST_TOKEN')
 
 
@@ -42,14 +43,19 @@ def provider_bytes(archive, metadata, job, sources):
         load = lambda n: json.loads(z.read(prefix + n))
         result, plan = load('summary.json'), load('plan.json')
         assert result['terminal'] and result['guards_match'] and result['plan'] == plan
-        assert plan['candidate'] == PRODUCT and plan['observer'] == PRODUCER
+        assert plan['baseline'] == BASELINE and plan['observer'] == PRODUCER
         assert (plan['shadow_seconds'], plan['command_seconds']) == (10, 300)
         assert not plan['qualification'] and not plan['release_accepted']
-        assert load('sources-before.json')['modified'] == sources == load('sources-after.json')['modified']
+        original = load('sources-before.json')['original']
+        assert original == load('sources-after.json')['original']
+        # My C-seed build inputs are unchanged; only loaded parser source differs.
+        delta = {n for n in original.keys() | sources.keys()
+                 if not n.startswith('docs/') and original.get(n) != sources.get(n)}
+        assert delta == {'src_nano/parser.nano'}
         images = load('images-before.json')
-        assert images == load('images-after.json') and images['modified'] == IMAGE_SHA
-        body = z.read(prefix + 'builds/modified/nanoc_c')
-        assert guard.sha(body) == result['builds']['modified']['image_sha256'] == IMAGE_SHA
+        assert images == load('images-after.json') and images['original'] == IMAGE_SHA
+        body = z.read(prefix + 'builds/original/nanoc_c')
+        assert guard.sha(body) == result['builds']['original']['image_sha256'] == IMAGE_SHA
         guard.native_image(body, True)
         return body, load('capture-toolchain.json')
 
@@ -122,7 +128,9 @@ def main():
         guard.admission(root, out)
         result['run_count'] = 1
         result['observation'] = phases.observe(root, out, exports, census_required=False,
-                                               per_shadow_trace=True, absolute_fixture=True)
+                                               per_shadow_trace=False, absolute_fixture=True, phase_trace=False)
+        if result['observation']['exit_code'] == 0:
+            guard.native_image((out/'emitter-diagnostic').read_bytes(), True)
     except BaseException as error:
         result['error'] = repr(error)
         raise

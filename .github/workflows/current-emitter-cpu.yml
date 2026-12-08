@@ -1,7 +1,7 @@
-name: My retained failing C-seed phase trace
+name: My retained C-seed parser candidate
 on:
   push:
-    branches: [work/5.1-emitter-leaf-trace-1298-20261208]
+    branches: [work/5.1-token-query-native-1298-20261208]
     paths:
       - '.github/workflows/current-emitter-cpu.yml'
       - 'scripts/ci_retained_emitter_trace.py'
@@ -11,7 +11,7 @@ permissions:
   actions: read
 jobs:
   observe:
-    name: My exact retained failing C seed at original limits
+    name: My unchanged C seed with token predicate projections
     runs-on: xcode-27
     timeout-minutes: 45
     defaults:
@@ -33,7 +33,7 @@ jobs:
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
-          ref: 262fe6944a02b27374479bb318270d342be3e6c6
+          ref: 17dbcf9ef84210c1511d559dcb6fdac76a9958b7
           path: .test_output/native-emitter-pair/modified
           sparse-checkout-cone-mode: false
           sparse-checkout: |
@@ -53,7 +53,7 @@ jobs:
       - name: Select my qualified compiler and SDK
         working-directory: .
         run: python3 scripts/ci_select_capture_clang.py
-      - name: Trace my retained failing image once without changing original limits
+      - name: Check my candidate once without tracing or changing original limits
         timeout-minutes: 20
         env:
           GH_TOKEN: ${{ github.token }}
@@ -62,7 +62,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: retained-emitter-trace-262fe6944a02b27374479bb318270d342be3e6c6-${{ github.sha }}
+          name: retained-emitter-candidate-17dbcf9ef84210c1511d559dcb6fdac76a9958b7-${{ github.sha }}
           path: .test_output/current-emitter-trace/
           include-hidden-files: true
           if-no-files-found: error
