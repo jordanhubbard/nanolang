@@ -6,6 +6,8 @@ import os
 from pathlib import Path
 import platform
 import shutil
+import signal
+import time
 import stat
 import subprocess
 import sys
@@ -14,6 +16,7 @@ import zipfile
 import ci_selfhosted_compound_audit as guard
 import ci_shadow_cleanup_phases as phases
 import ci_select_capture_clang as pins
+import ci_darwin_emitter_cpu as cpu
 
 PRODUCT = '6147e876832708ee85c79d601ca8d0ca6970297f'
 BASELINE = '74f613c604215736f66bcc6915d5a97eaddff2b0'
@@ -60,10 +63,60 @@ def provider_bytes(archive, metadata, job, sources):
         return body, load('capture-toolchain.json')
 
 
+def observe_cpu(root, observer, out, exports):
+    """I reuse my guarded CPU sampler for this failing dispatch only."""
+    assert os.environ.get('NANO_SHADOW_TIMEOUT_SECONDS', '10') == '10'
+    cpu.prepare(observer, out, sample_window_ms=9000)
+    environment = dict(os.environ, **exports)
+    for name in TOKENS + ('NANO_SHADOW_TRACE',):
+        environment.pop(name, None)
+    environment['NANO_SHADOW_PHASE_TRACE'] = '1'
+    environment['TMPDIR'] = str(out/'scratch')
+    (out/'scratch').mkdir()
+    command = [str(root/'bin/nanoc_c'), str(root/'tests/selfhost_shadow_emitter.nano'),
+               '-o', str(out/'emitter-diagnostic')]
+    result = dict(argv=command, qualification=False, command_timeout_seconds=300,
+                  shadow_seconds=10, terminal=False, phase_trace=True,
+                  per_shadow_trace=False, module_build_evidence_trace=False,
+                  census_required_for_observer=False, cpu_sampled=True,
+                  original_test_make_exports=exports,
+                  image_sha256=guard.sha((root/'bin/nanoc_c').read_bytes()))
+    start = time.monotonic()
+    process = subprocess.Popen(command, cwd=root, env=environment, start_new_session=True,
+                               stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    try:
+        result['pid'] = process.pid
+        try:
+            cpu.communicate_observed(process, root, out, timeout=300,
+                                     body_only=True, sample_seconds=1)
+        finally:
+            try:
+                os.killpg(process.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+            process.wait(timeout=5)
+            result.update(terminal=True, elapsed_seconds=time.monotonic()-start,
+                          exit_code=process.returncode, leader_exit=process.returncode)
+            guard.save(out/'result.json', result)
+    finally:
+        process.stdout.close()
+        process.stderr.close()
+    for name in ('stdout', 'stderr'):
+        shutil.copyfile(out/('command.'+name+'.raw'), out/('compiler.'+name))
+    events = []
+    for line in (out/'compiler.stderr').read_text().splitlines():
+        if line.startswith('{"event":"cseed-shadow-phase"') or line.startswith('{"event":"cseed-shadow-supervisor"'):
+            events.append(json.loads(line))
+    guard.save(out/'phases.json', events)
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--observer', required=True)
-    parser.add_argument('--trace', action='store_true', help='I retain per-case and phase progress; this is diagnostic only.')
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument('--trace', action='store_true', help='I retain per-case and phase progress; this is diagnostic only.')
+    modes.add_argument('--cpu', action='store_true', help='I sample the failing dispatch with my existing guarded CPU observer.')
     args = parser.parse_args()
     assert platform.system() == 'Darwin' and platform.machine() == 'arm64'
     observer = Path(__file__).resolve().parents[1]
@@ -100,6 +153,8 @@ def main():
     selected = {n: Path(shutil.which(n)).resolve(strict=True) for n in ('cc', 'make', 'python3', 'as', 'ld')}
     selected.update({'compiler-'+n: Path(r['path']) for n,r in config['tools'].items()})
     selected['sdk-settings'] = Path(config['sdk_root'])/'SDKSettings.json'
+    if args.cpu:
+        selected.update({'sample': Path('/usr/bin/sample'), 'ps': Path('/bin/ps')})
     tools = lambda: {n: dict(path=str(p), sha256=guard.sha(p.read_bytes())) for n,p in selected.items()}
     before = tools()
     assert config['sdk_root'] == str(pins.SDK) and config['sdk_version'] == pins.SDK_VERSION
@@ -129,8 +184,11 @@ def main():
         exports = phases.original_test_environment(root, out)
         guard.admission(root, out)
         result['run_count'] = 1
-        result['observation'] = phases.observe(root, out, exports, census_required=False,
-                                               per_shadow_trace=args.trace, absolute_fixture=True, phase_trace=args.trace)
+        if args.cpu:
+            result['observation'] = observe_cpu(root, observer, out, exports)
+        else:
+            result['observation'] = phases.observe(root, out, exports, census_required=False,
+                                                   per_shadow_trace=args.trace, absolute_fixture=True, phase_trace=args.trace)
         if result['observation']['exit_code'] == 0:
             guard.native_image((out/'emitter-diagnostic').read_bytes(), True)
     except BaseException as error:

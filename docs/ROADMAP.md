@@ -1,5 +1,9 @@
 # My 5.1 compiler architecture and release order
 
+## My retained scalar-query deadline diagnosis
+
+- [ ] Under #1298 I preserve ordinary failure 48052031601 at frozen product6147e876832708ee85c79d601ca8d0ca6970297f and official artifact16163187722,46407043bytes,SHA234f19b480024bda3606fed4c41af35107c1a02f5105a0f6e2c03a66abd1a861. Source/SDK/tool/image guards pass; the original ten-second child deadline still fails. I preserve the separate gh escape-sequence log refusal and recover only that log into a file. I reuse my existing guarded Darwin CPU helper for one interior dispatch sample at the same product/image/root and10/300 limits, rather than changing more product code or repeating broader qualification. The new adapter must preserve token removal, owned-process cleanup and final guards; actual-child adapter controls and one consolidated diagnostic source/security review precede hosted use. Local query controls and historical CPU samples do not establish current native acceptance.
+
 ## My frozen original-root failure progress
 
 - [ ] Under #1298 I preserve authoritative completed/failure run 48043132577, independent of the unrelated PR 1362 state event or a local wait exit. Its official artifact 16159383853 (46,407,048 bytes; SHA 7c794038357bcf20b6b4124fcb6700e0fce94ad0f936f2440dad6b625cf01c0b) verifies every source/SDK/tool/image guard and confirms the ten-second child timeout at the original qualification root. Root restoration did not establish a repair or a performance cause.

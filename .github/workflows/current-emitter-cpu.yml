@@ -1,7 +1,7 @@
-name: My scalar current-token candidate at the original root
+name: My failing scalar-query dispatch CPU sample
 on:
   push:
-    branches: [work/5.1-current-token-type-native-1298-20261208]
+    branches: [work/5.1-current-token-cpu-1298-20261208]
     paths:
       - '.github/workflows/current-emitter-cpu.yml'
       - 'scripts/ci_retained_emitter_trace.py'
@@ -54,16 +54,16 @@ jobs:
       - name: Select my qualified compiler and SDK
         working-directory: .
         run: python3 .test_output/observer/scripts/ci_select_capture_clang.py
-      - name: Check my scalar current-token candidate once without tracing
+      - name: Sample my failing scalar-query dispatch once
         timeout-minutes: 20
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 -u "$GITHUB_WORKSPACE/.test_output/observer/scripts/ci_retained_emitter_trace.py" --observer '${{ github.sha }}'
+        run: python3 -u "$GITHUB_WORKSPACE/.test_output/observer/scripts/ci_retained_emitter_trace.py" --observer '${{ github.sha }}' --cpu
       - name: Retain my actual result and any refusal
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: retained-emitter-current-type-6147e876832708ee85c79d601ca8d0ca6970297f-${{ github.sha }}
+          name: retained-emitter-current-cpu-6147e876832708ee85c79d601ca8d0ca6970297f-${{ github.sha }}
           path: .test_output/current-emitter-trace/
           include-hidden-files: true
           if-no-files-found: error
