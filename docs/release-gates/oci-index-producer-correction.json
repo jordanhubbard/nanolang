@@ -1,0 +1,222 @@
+{
+  "review": {
+    "duration_api_ms": 28743,
+    "stop_reason": "end_turn",
+    "session_id": "8c0b98b7-1dda-4545-a22f-90d1c14ba9a6",
+    "total_cost_usd": 0.21620830000000002,
+    "usage": {
+      "input_tokens": 10,
+      "cache_creation_input_tokens": 37596,
+      "cache_read_input_tokens": 70090,
+      "output_tokens": 3914,
+      "output_tokens_details": {
+        "thinking_tokens": 1706
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 37596,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "us",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1445,
+          "cache_read_input_tokens": 28151,
+          "cache_creation_input_tokens": 12101,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 12101
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 10,
+        "outputTokens": 3914,
+        "cacheReadInputTokens": 70090,
+        "cacheCreationInputTokens": 37596,
+        "webSearchRequests": 0,
+        "costUSD": 0.21620830000000002,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 1706,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 37596,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 13,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "**APPROVE**\n\nI found no blockers. I read the diff, plan, controls and failure excerpt first. I also read `ci.yml.txt`, the full candidate `ci_container.py` and smoke script, the replay and result JSON, and the pins. I could not run anything. I have no execution tool here, so the seven passing test methods and the replay results are taken from your retained receipts, not re-run.\n\n**Source correctness**\n- **Diagnosis matches the log.** Docker exported manifest list `sha256:649c\u2026` with config `b218\u2026`, and the log's last line is a bare `'config'`. The image ID is therefore the index digest, not the config digest. That sends `verify_archive` into the OCI branch, where the old code indexed `descriptor['config']` on an index and raised `KeyError`.\n- **The fix follows one platform child.** It is selected by the exact os and architecture from the requested platform, and it must be a single match. The attestation child is `unknown/unknown`, so it is never selected. The code also rejects an attestation annotation or a nested index on the chosen child.\n- **Every hash edge is checked.** The code verifies the index bytes against the image digest, then the child's digest, size and bytes, then the child's `schemaVersion` and `mediaType`. It then checks the config digest and size against the config actually read.\n- **Smoke change is consistent with `ci.yml.txt`.** That file has no `coverage-bootstrap` or `coverage` jobs, so the old `KeyError('coverage-bootstrap')` fixture failure is real. The loop over `sanitizers-stage1` and `sanitizers`, and every assertion in it, is preserved. So are the read-only-root, output, failure-propagation and checkpoint checks.\n\n**Security**\n- **Bounds hold.** Child list is capped at 32 and each manifest at 1 MiB. Digests are regex-pinned, and a symlink or other non-regular member is refused. Nothing is extracted to disk, and the archive SHA is verified before loading.\n- **Behaviour is unchanged elsewhere.** No bounds are loosened, provenance is not disabled, and `inspect_image` is untouched.\n\n**Execution fidelity**\n- **Only 5.1 code is reused.** `0-candidate.txt` hashes to `ac8eacce\u2026`, matching the plan's pinned blob.\n- **The replay is disclosed honestly.** It is a fixture around a native arm64 image, not the hosted archive, and it makes no sanitizer or qualification claim. Real hosted qualification still has to come from the existing CI gates.\n\n**Non-blocking notes**\n1. **Malformed `platform`.** A child where `platform` or `annotations` is not a dict raises `AttributeError`. `main()` doesn't catch that, so you get a traceback instead of a clean message. It still fails closed with exit 1.\n2. **Weak refusal assertions.** The refusal test accepts any `ValueError` or `KeyError`, so a variant could pass for the wrong reason. Asserting the message substring would be tighter.\n3. **Unverified hosted layout.** I can't confirm from here that the hosted `docker save` has the child at `blobs/sha256/<digest>`. Your fixture mirrors that layout, and a miss would fail closed with a clear diagnostic.",
+    "ttft_ms": 1024,
+    "type": "result",
+    "duration_ms": 29020,
+    "uuid": "cfea9df0-9c6f-4951-9cde-4241c7da64ca",
+    "ttft_stream_ms": 635,
+    "time_to_request_ms": 192,
+    "first_content_frame_ms": 635,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-26T03:56:56.109Z"
+  },
+  "focused_controls": {
+    "actual_retained_workflow_contract_passed": true,
+    "unchanged_sanitizer_assertion_bodies": true,
+    "negative_controls": [
+      "dependency",
+      "identity",
+      "shell"
+    ],
+    "retired_coverage_probes_removed": true,
+    "ci_container_unittest_methods_passed": 7,
+    "oci_index_accepted_architectures": [
+      "amd64",
+      "arm64"
+    ],
+    "oci_refusal_variants": 11,
+    "ported_exact_source_sha256": "ac8eacce590fb28dedf67638e7d43d99d2bc91da1ff23b584dfffd0fb1c2e6a5",
+    "matching_existing_5_1_source": true,
+    "full_image_or_sanitizer_retry": false,
+    "qualification": false
+  },
+  "native_replay": {
+    "scope": "I wrap the actual tiny native Docker image in the supported nested OCI-index shape; this is a retained replay fixture, not the unavailable hosted archive.",
+    "image": "sha256:0c573a1d4dd6c0564296ddb0ca19062138aa46b3a6c8788a4b9b7029c7cbf183",
+    "archive_sha256": "340b0a1186ff2c12278899774601233e914a4a4da75dd815aa002b2415213104",
+    "bytes": 20480,
+    "original_archive_sha256": "59068d772e1a76652df55356ab9f697c65c461d03e88b7a9e40530d7bfc2d73f",
+    "main": {
+      "passed": false,
+      "error": "KeyError('config')"
+    },
+    "existing-5.1": {
+      "passed": true,
+      "config_digest": "sha256:b71ba4285e49c3093a40c8a12a07d9c509db9f30f91db3006dfae59a47bd0b30"
+    },
+    "native_docker_load_proof": {
+      "archive_sha256": "340b0a1186ff2c12278899774601233e914a4a4da75dd815aa002b2415213104",
+      "config_id": "sha256:b71ba4285e49c3093a40c8a12a07d9c509db9f30f91db3006dfae59a47bd0b30",
+      "image_id": "sha256:0c573a1d4dd6c0564296ddb0ca19062138aa46b3a6c8788a4b9b7029c7cbf183",
+      "platform": "linux/arm64",
+      "version": 1
+    }
+  },
+  "original_config_id_control": {
+    "purpose": "tiny native Docker archive diagnosis; no container execution or dependency install",
+    "platform": "linux/arm64",
+    "nonce": "59d67b3b04cc490cb1c028b8740f81d7",
+    "out": "/vol1/nanolang/qualification-sidecars/oci-index-diagnosis-1796717567052068816",
+    "commands": [
+      {
+        "argv": [
+          "docker",
+          "build",
+          "--platform",
+          "linux/arm64",
+          "--iidfile",
+          "/vol1/nanolang/qualification-sidecars/oci-index-diagnosis-1796717567052068816/probe.id",
+          "/vol1/nanolang/qualification-sidecars/oci-index-diagnosis-1796717567052068816/context"
+        ],
+        "code": 0,
+        "seconds": 0.6148380810045637
+      },
+      {
+        "argv": [
+          "docker",
+          "save",
+          "--output",
+          "/vol1/nanolang/qualification-sidecars/oci-index-diagnosis-1796717567052068816/probe.tar",
+          "sha256:b71ba4285e49c3093a40c8a12a07d9c509db9f30f91db3006dfae59a47bd0b30"
+        ],
+        "code": 0,
+        "seconds": 0.36438879498746246
+      }
+    ],
+    "image": "sha256:b71ba4285e49c3093a40c8a12a07d9c509db9f30f91db3006dfae59a47bd0b30",
+    "archive_bytes": 11776,
+    "archive_sha256": "59068d772e1a76652df55356ab9f697c65c461d03e88b7a9e40530d7bfc2d73f",
+    "image_descriptor_keys": [
+      "architecture",
+      "config",
+      "created",
+      "history",
+      "os",
+      "rootfs"
+    ],
+    "image_descriptor_media_type": null,
+    "main": {
+      "passed": true,
+      "config_digest": "sha256:b71ba4285e49c3093a40c8a12a07d9c509db9f30f91db3006dfae59a47bd0b30",
+      "source_sha256": "a45112a6831b2b00e318f62a7a65a703ca9a06580b21bd591ee6500dfafa3a7a"
+    },
+    "existing-5.1": {
+      "passed": true,
+      "config_digest": "sha256:b71ba4285e49c3093a40c8a12a07d9c509db9f30f91db3006dfae59a47bd0b30",
+      "source_sha256": "ac8eacce590fb28dedf67638e7d43d99d2bc91da1ff23b584dfffd0fb1c2e6a5"
+    }
+  },
+  "original_log_receipt": {
+    "job": 147262591992,
+    "run": 48002728424,
+    "requested_range": "bytes=-131072",
+    "maximum_bytes": 16777216,
+    "deadline_seconds": 120,
+    "reason": "My prior128KiB assertion rejected a longer response before retaining its tail; this bounded read handles a server that ignores Range without confusing it with the image-build failure.",
+    "http_status": 200,
+    "content_range": null,
+    "content_length": "294900",
+    "bytes": 294900,
+    "sha256": "f4d91b47395877895b35d3d4f0a1b345cda48eb62e02d2bee14aa1764a4f9e26",
+    "response_complete": true,
+    "seconds": 1.3293311650049873
+  },
+  "source_pins": {
+    "scripts/ci_container.py": "ac8eacce590fb28dedf67638e7d43d99d2bc91da1ff23b584dfffd0fb1c2e6a5",
+    "scripts/ci_container_smoke.py": "6e88f4a9fb7f975826f9e736473cd86601eda056f38f74cef28f8cb3121226b9",
+    "tests/test_ci_container.py": "1ab034221207d28040f2d2a48563ebe2ce7b1aaaac2f2c44e8053f92a3142d38"
+  },
+  "full_image_or_sanitizer_qualification": false,
+  "comparison_run_preserved": 48016920376
+}
