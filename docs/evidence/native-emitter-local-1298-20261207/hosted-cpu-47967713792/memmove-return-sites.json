@@ -1,0 +1,37 @@
+[
+  {
+    "symbol": "create_struct_owned_impl",
+    "offset": 720,
+    "observations": 64
+  },
+  {
+    "symbol": "create_struct_owned_impl",
+    "offset": 864,
+    "observations": 3
+  },
+  {
+    "symbol": "struct_carrier_initialize",
+    "offset": 168,
+    "observations": 3
+  },
+  {
+    "symbol": "env_define_var_impl",
+    "offset": 460,
+    "observations": 1
+  },
+  {
+    "symbol": "create_string",
+    "offset": 72,
+    "observations": 1
+  },
+  {
+    "symbol": "create_struct_owned_impl",
+    "offset": 1040,
+    "observations": 2
+  },
+  {
+    "symbol": "env_define_var_impl",
+    "offset": 408,
+    "observations": 1
+  }
+]

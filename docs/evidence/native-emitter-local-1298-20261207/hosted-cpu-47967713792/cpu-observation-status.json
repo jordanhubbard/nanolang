@@ -1,0 +1,6 @@
+{
+  "error": null,
+  "qualification": false,
+  "original_release_gate_passed": false,
+  "context": "I sample a fresh worker/cache/SDK with the exact retained failed seed. Sampling perturbs timing; CPU snapshots are bracketed, not atomic."
+}

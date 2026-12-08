@@ -1,0 +1,21 @@
+{
+  "repository": "apple-oss-distributions/xnu",
+  "commit": "f6217f891ac0bb64f3d375211650a4c1ff8ca1ea",
+  "interpretation": "I follow fill_task_rusage through task_power_info_locked: ri_user_time and ri_system_time carry Mach time counters. I apply the observed host timebase only to these deltas, not monotonic nanoseconds. This source inspection is supporting API evidence, not an exact hosted-kernel build identity.",
+  "sources": [
+    {
+      "path": "osfmk/kern/bsd_kern.c",
+      "url": "https://github.com/apple-oss-distributions/xnu/blob/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/osfmk/kern/bsd_kern.c",
+      "sha256": "670dcdf6feb73845b102965c8dfab6175f87893bf0b7ca9fa450f38cc83ba19c",
+      "start_line": 1248,
+      "excerpt": "\nfill_task_rusage(task_t task, rusage_info_current *ri)\n{\n\tstruct task_power_info powerinfo;\n\n\tassert(task != TASK_NULL);\n\ttask_lock(task);\n\n\tstruct task_power_info_extra extra = { 0 };\n\ttask_power_info_locked(task, &powerinfo, NULL, NULL, &extra);\n\tri->ri_pkg_idle_wkups = powerinfo.task_platform_idle_wakeups;\n\tri->ri_interrupt_wkups = powerinfo.task_interrupt_wakeups;\n\tri->ri_user_time = powerinfo.total_user;\n\tri->ri_system_time = powerinfo.total_system;\n\tri->ri_runnable_time = extra.runnable_time;\n\tri->ri_cycles = extra.cycles;\n\tri->ri_instructions = extra.instructions;\n\tri->ri_pcycles = extra.pcycles;\n\tri->ri_pinstructions = extra.pinstructions;\n\tri->ri_user_ptime = extra.user_ptime;\n\tri->ri_system_ptime = extra.system_ptime;\n\tri->ri_energy_nj = extra.energy;\n\tri->ri_penergy_nj = extra.penergy;\n\tri->ri_secure_time_in_system = extra.secure_time;\n\tri->ri_secure_ptime_in_system = extra.secure_ptime;\n\n\tri->ri_phys_footprint = get_task_phys_footprint(task);\n\tledger_get_balance(task->ledger, task_ledgers.phys_mem,\n\t    (ledger_amount_t *)&ri->ri_resident_size);\n\tri->ri_wired_size = get_task_wired_mem(task);\n\n\tledger_get_balance(task->ledger, task_ledgers.neural_nofootprint_total,\n\t    (ledger_amount_t *)&ri->ri_neural_footprint);\n\tri->ri_pageins = counter_load(&task->pageins);\n\n\ttask_unlock(task);\n\treturn 0;\n}"
+    },
+    {
+      "path": "osfmk/kern/task.c",
+      "url": "https://github.com/apple-oss-distributions/xnu/blob/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/osfmk/kern/task.c",
+      "sha256": "f5ea4822b15aca636c4d940679e878904729b88acf312821d2ebacbf69312f71",
+      "start_line": 6784,
+      "excerpt": "\ntask_power_info_locked(\n\ttask_t                        task,\n\ttask_power_info_t             info,\n\tgpu_energy_data_t             ginfo,\n\ttask_power_info_v2_t          infov2,\n\tstruct task_power_info_extra *extra_info)\n{\n\tthread_t                thread;\n\tledger_amount_t         tmp;\n\n\tuint64_t                runnable_time_sum = 0;\n\n\ttask_lock_assert_owned(task);\n\n\tledger_get_entries(task->ledger, task_ledgers.interrupt_wakeups,\n\t    (ledger_amount_t *)&info->task_interrupt_wakeups, &tmp);\n\tledger_get_entries(task->ledger, task_ledgers.platform_idle_wakeups,\n\t    (ledger_amount_t *)&info->task_platform_idle_wakeups, &tmp);\n\n\tinfo->task_timer_wakeups_bin_1 = task->task_timer_wakeups_bin_1;\n\tinfo->task_timer_wakeups_bin_2 = task->task_timer_wakeups_bin_2;\n\n\tstruct recount_usage usage = { 0 };\n\tstruct recount_usage usage_perf = { 0 };\n\trecount_task_usage_perf_only(task, &usage, &usage_perf);\n\n\tinfo->total_user = usage.ru_metrics[RCT_LVL_USER].rm_time_mach;\n\tinfo->total_system = recount_usage_system_time_mach(&usage);\n\trunnable_time_sum = task->total_runnable_time;\n"
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "parsed_nodes": 31152,
+  "leaf_observations": 599,
+  "top_leaf_observations": [
+    {
+      "symbol": "_platform_memmove",
+      "image": "libsystem_platform.dylib",
+      "count": 75
+    },
+    {
+      "symbol": "_platform_strcmp$VARIANT$Base",
+      "image": "libsystem_platform.dylib",
+      "count": 54
+    },
+    {
+      "symbol": "_xzm_xzone_malloc_freelist_outlined",
+      "image": "libsystem_malloc.dylib",
+      "count": 48
+    },
+    {
+      "symbol": "symbol_lookup",
+      "image": "nanoc_c",
+      "count": 41
+    },
+    {
+      "symbol": "eval_expression_impl",
+      "image": "nanoc_c",
+      "count": 40
+    },
+    {
+      "symbol": "create_struct_owned_impl",
+      "image": "nanoc_c",
+      "count": 32
+    },
+    {
+      "symbol": "journal_new_handle",
+      "image": "nanoc_c",
+      "count": 30
+    },
+    {
+      "symbol": "env_journal_record_storage",
+      "image": "nanoc_c",
+      "count": 28
+    },
+    {
+      "symbol": "_xzm_xzone_thread_cache_fill_and_malloc",
+      "image": "libsystem_malloc.dylib",
+      "count": 16
+    },
+    {
+      "symbol": "DYLD-STUB$$strcmp",
+      "image": "nanoc_c",
+      "count": 15
+    },
+    {
+      "symbol": "eval_evaluated_call",
+      "image": "nanoc_c",
+      "count": 15
+    },
+    {
+      "symbol": "eval_expression_with_record_origin",
+      "image": "nanoc_c",
+      "count": 14
+    },
+    {
+      "symbol": "DYLD-STUB$$_platform_strcmp",
+      "image": "libsystem_platform.dylib",
+      "count": 13
+    },
+    {
+      "symbol": "eval_statement_impl",
+      "image": "nanoc_c",
+      "count": 12
+    },
+    {
+      "symbol": "function_named",
+      "image": "nanoc_c",
+      "count": 11
+    },
+    {
+      "symbol": "_platform_strlen",
+      "image": "libsystem_platform.dylib",
+      "count": 10
+    },
+    {
+      "symbol": "_xzm_free_tc",
+      "image": "libsystem_malloc.dylib",
+      "count": 10
+    },
+    {
+      "symbol": "symbol_index_sync",
+      "image": "nanoc_c",
+      "count": 10
+    }
+  ],
+  "sampling": [
+    {
+      "phase": "dispatch-start",
+      "event": {
+        "event": "cseed-shadow-phase",
+        "phase": "dispatch-start",
+        "pid": 5069,
+        "clock_ok": true,
+        "monotonic_seconds": 240,
+        "monotonic_nanoseconds": 429775000,
+        "value": 10
+      },
+      "child_identity": " 2092 /Users/runner/work/nanolang/nanolang/bin/nanoc_c\n",
+      "sampler_pid": 5086,
+      "argv": [
+        "/usr/bin/sample",
+        "5069",
+        "8",
+        "10",
+        "-file",
+        "/Users/runner/work/nanolang/nanolang/.test_output/current-emitter-cpu/dispatch-start.sample.txt"
+      ],
+      "before_launch_ns": 240493930000,
+      "after_launch_ns": 240500757000
+    }
+  ]
+}

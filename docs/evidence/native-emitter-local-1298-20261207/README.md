@@ -332,3 +332,42 @@ rejected narrow review remains preserved; its missing baseline is now readable
 with parent-verified pins, and the stable amended candidate has actual approval.
 This observation cannot clear the original emitter, paired gain, current-main,
 security/product/all69/publication or full release gates.
+
+
+My [focused hosted observation47967713792](hosted-cpu-47967713792/readback.json)
+uses product7d42 and approved observer96c9 exactly once. I verify the official
+83,463,549-byte artifact SHA-256 f926fb36f50a70a03de6033050bafde1510ba635e5dfdc3dab420912b12c7405,
+all82 member hashes/CRCs and the exact journal;5466 product Git blobs,
+three API-delivered observer helpers, six retained images, six hosts, eight
+selected tools and before/after guards match. The complete recorded producer
+and consumer compiler/SDK records match before execution. Success, late and
+blocked observer controls pass. I replay the retained child-identity/clock
+validator on data only; I execute no retained Mach-O on my Linux reader.
+
+The observation succeeds; the product command exits1 and its child still
+fails the original10-second deadline. No report-start exists. The incomplete
+dispatch-to-supervisor interval includes the kill/reap tail. My742 usable
+identity-stable observations contain an8.993353-second interior window with
+4.620871458 user seconds and2.697804 system seconds. I confirm the Mach-counter
+conversion against [pinned Apple implementation excerpts](hosted-cpu-47967713792/cpu-counter-units.json).
+I infer neither complete-phase CPU nor an exclusive scheduler/CPU cause.
+
+My one8-second Apple stack sample contains599 leaf observations. Memmove has75,
+strcmp54, allocator freelist48 and symbol_lookup41. In the retained image,
+64 memmove observations return to create_struct_owned_impl+720: disassembly
+maps that site to the packed metadata-name copy. Only3 return to its private
+Value-array bulk copy at+864. Allocation and lookup remain other measured
+costs; I do not infer that optimizing one category will meet the deadline.
+I retain compressed original counters, stderr and stack sample with their
+member hashes. The official ZIP and data-only disassembly remain in
+/vol1/nanolang/qualification-sidecars/hosted-cpu-96c9-20261207.
+
+I preserve the rejected v1 review and its processing failure. The final v2
+review reads the permitted baseline/current/delta paths and approves the
+credential-removal change against the prior full approval. Parent-verified
+pre/post and pushed-blob pins match. Its23.35-second approval is distinct from
+the rejected44.9-second tool completion; neither establishes product timing.
+The next product step is a focused test of the measured packed-name-copy cost
+while preserving independent metadata ownership and all original assertions.
+The Darwin emitter, paired gain, current-main/security/product/all69 and full
+release acceptance remain open. I repeat no passing suite or full matrix.

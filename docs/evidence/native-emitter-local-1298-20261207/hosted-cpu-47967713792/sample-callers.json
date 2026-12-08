@@ -1,0 +1,194 @@
+{
+  "_xzm_xzone_malloc_freelist_outlined": [
+    {
+      "caller": "create_struct_owned_impl",
+      "count": 18
+    },
+    {
+      "caller": "allocate_struct_carrier",
+      "count": 17
+    },
+    {
+      "caller": "env_journal_record_storage",
+      "count": 13
+    }
+  ],
+  "_platform_strcmp$VARIANT$Base": [
+    {
+      "caller": "symbol_lookup",
+      "count": 17
+    },
+    {
+      "caller": "eval_record_field_value",
+      "count": 10
+    },
+    {
+      "caller": "eval_call",
+      "count": 8
+    },
+    {
+      "caller": "eval_expression_impl",
+      "count": 7
+    },
+    {
+      "caller": "function_named",
+      "count": 4
+    },
+    {
+      "caller": "env_get_struct",
+      "count": 3
+    }
+  ],
+  "_platform_memmove": [
+    {
+      "caller": "create_struct_owned_impl",
+      "count": 69
+    },
+    {
+      "caller": "struct_carrier_initialize",
+      "count": 3
+    },
+    {
+      "caller": "env_define_var_impl",
+      "count": 2
+    },
+    {
+      "caller": "create_string",
+      "count": 1
+    }
+  ],
+  "DYLD-STUB$$_platform_strcmp": [
+    {
+      "caller": "symbol_lookup",
+      "count": 9
+    },
+    {
+      "caller": "eval_expression_impl",
+      "count": 1
+    },
+    {
+      "caller": "env_get_enum",
+      "count": 1
+    },
+    {
+      "caller": "env_get_function_at",
+      "count": 1
+    },
+    {
+      "caller": "env_get_struct",
+      "count": 1
+    }
+  ],
+  "_xzm_xzone_thread_cache_fill_and_malloc": [
+    {
+      "caller": "create_struct_owned_impl",
+      "count": 6
+    },
+    {
+      "caller": "env_define_var_impl",
+      "count": 4
+    },
+    {
+      "caller": "allocate_struct_carrier",
+      "count": 3
+    },
+    {
+      "caller": "gc_alloc",
+      "count": 3
+    }
+  ],
+  "_xzm_free_tc": [
+    {
+      "caller": "eval_evaluated_call",
+      "count": 4
+    },
+    {
+      "caller": "eval_expression_impl",
+      "count": 2
+    },
+    {
+      "caller": "env_export_c_value",
+      "count": 2
+    },
+    {
+      "caller": "eval_scoped_block",
+      "count": 1
+    },
+    {
+      "caller": "eval_call",
+      "count": 1
+    }
+  ],
+  "DYLD-STUB$$strcmp": [
+    {
+      "caller": "symbol_lookup",
+      "count": 10
+    },
+    {
+      "caller": "eval_expression_impl",
+      "count": 2
+    },
+    {
+      "caller": "env_get_enum",
+      "count": 1
+    },
+    {
+      "caller": "eval_record_field_value",
+      "count": 1
+    },
+    {
+      "caller": "env_get_struct",
+      "count": 1
+    }
+  ],
+  "_xzm_xzone_malloc_tiny": [
+    {
+      "caller": "eval_expression_impl",
+      "count": 2
+    },
+    {
+      "caller": "env_transfer_shadow_graph",
+      "count": 1
+    }
+  ],
+  "DYLD-STUB$$free": [
+    {
+      "caller": "eval_evaluated_call",
+      "count": 1
+    }
+  ],
+  "_malloc_zone_malloc": [
+    {
+      "caller": "gc_alloc",
+      "count": 4
+    },
+    {
+      "caller": "create_struct_owned_impl",
+      "count": 1
+    }
+  ],
+  "_xzm_malloc_tc": [
+    {
+      "caller": "gc_alloc",
+      "count": 4
+    },
+    {
+      "caller": "env_define_var_impl",
+      "count": 2
+    },
+    {
+      "caller": "create_struct_owned_impl",
+      "count": 1
+    },
+    {
+      "caller": "eval_expression_impl",
+      "count": 1
+    }
+  ],
+  "xzm_malloc_zone_malloc_type_malloc_tc": [
+    {
+      "caller": "env_define_var_impl",
+      "count": 1
+    }
+  ]
+}
