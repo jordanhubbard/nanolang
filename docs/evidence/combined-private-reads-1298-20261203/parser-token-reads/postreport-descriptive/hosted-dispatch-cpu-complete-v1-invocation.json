@@ -1,0 +1,44 @@
+{
+  "review_sha256": "f178186a336950bb2b8cd85bbd334412b3276cce082b363068ca34f6fbc8d67b",
+  "kind": "hosted-dispatch-cpu-complete-v1",
+  "started_at": "2026-12-08T01:54:27.865350+00:00",
+  "seconds": 65.9109649680031,
+  "pid": 2800206,
+  "exit_code": 0,
+  "timed_out": false,
+  "tools": [
+    "Read",
+    "Glob",
+    "Grep"
+  ],
+  "restricted": true,
+  "mcp_servers": [],
+  "nested_agents_allowed": false,
+  "source_edits_allowed": false,
+  "prompt_sha256": "46e6aee2d4ff20e1be6a891511bd1056e98542b9000aafdf36d30385ff20fa70",
+  "source_before_sha256": {
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/.github/workflows/current-emitter-cpu.yml": "29c770a545bf5edb547ee6a7e15735fd54622ed7d3e0608d289c448bff54a03d",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/scripts/ci_current_emitter_cpu.py": "5a753430941ae785541f2554055f5f55275292e0ed118e33db29eb7967c4a679",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/scripts/ci_darwin_emitter_cpu.py": "439e59026346a6f5df75f0f90320960c7bda50833414d4bb062dc6429dbb07b5",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/scripts/ci_darwin_shadow_lifecycle.c": "c75d7381a0cd835c381356a386d49f40a05a080e35f2a5c5244ab66887eb4278",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/scripts/ci_selfhosted_compound_audit.py": "889be5cbbe7fcbdfd05a40dac7076f6f88413f5c253c3f5e205d41972391259b",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/scripts/ci_select_capture_clang.py": "5715114a039807f595ce9fb8d0af57a8d19203ec12df07e81522cbeac6c86d41",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/native-emitter-local-1298-20261207/hosted-47947068618/darwin-bootstrap-failure-readback.json": "6cbc770bd921f82dcb131441cbbe29fea199066579fa7f53c36638e9e3cb3ee0",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/native-emitter-local-1298-20261207/hosted-47947068618/candidate-diagnostic-phase-data.json": "21a461a56394b60b1d1eeda5685ec2cbcd3273613877e4d63a0d19b71b3e0c0a",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/native-emitter-local-1298-20261207/hosted-47947068618/results.json": "4f1b62eae7a16b9fcf88ff4e46911a9453e5db205f1238980ab36c9ee93ea500",
+    "/vol1/nanolang/qualification-sidecars/original-platform-7d42-20261207/dispatch-plan.json": "f6a8d5050246b9ddf1ea037246d2bd555f86b4c29f8e8c0ee099252331e5b6f4"
+  },
+  "source_after_sha256": {
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/.github/workflows/current-emitter-cpu.yml": "29c770a545bf5edb547ee6a7e15735fd54622ed7d3e0608d289c448bff54a03d",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/scripts/ci_current_emitter_cpu.py": "5a753430941ae785541f2554055f5f55275292e0ed118e33db29eb7967c4a679",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/scripts/ci_darwin_emitter_cpu.py": "439e59026346a6f5df75f0f90320960c7bda50833414d4bb062dc6429dbb07b5",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/scripts/ci_darwin_shadow_lifecycle.c": "c75d7381a0cd835c381356a386d49f40a05a080e35f2a5c5244ab66887eb4278",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/scripts/ci_selfhosted_compound_audit.py": "889be5cbbe7fcbdfd05a40dac7076f6f88413f5c253c3f5e205d41972391259b",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/scripts/ci_select_capture_clang.py": "5715114a039807f595ce9fb8d0af57a8d19203ec12df07e81522cbeac6c86d41",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/native-emitter-local-1298-20261207/hosted-47947068618/darwin-bootstrap-failure-readback.json": "6cbc770bd921f82dcb131441cbbe29fea199066579fa7f53c36638e9e3cb3ee0",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/native-emitter-local-1298-20261207/hosted-47947068618/candidate-diagnostic-phase-data.json": "21a461a56394b60b1d1eeda5685ec2cbcd3273613877e4d63a0d19b71b3e0c0a",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/native-emitter-local-1298-20261207/hosted-47947068618/results.json": "4f1b62eae7a16b9fcf88ff4e46911a9453e5db205f1238980ab36c9ee93ea500",
+    "/vol1/nanolang/qualification-sidecars/original-platform-7d42-20261207/dispatch-plan.json": "f6a8d5050246b9ddf1ea037246d2bd555f86b4c29f8e8c0ee099252331e5b6f4"
+  },
+  "sources_unchanged": true
+}

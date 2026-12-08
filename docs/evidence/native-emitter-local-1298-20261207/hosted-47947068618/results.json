@@ -1,0 +1,30 @@
+{
+  "product": "7d424be711cc212d96fd546442e5f3f825daabe9",
+  "source_epoch": "9c1aad275c19bfe0f949423d4369d634235189fc",
+  "run": 47947068618,
+  "url": "https://github.com/jordanhubbard/nanolang/actions/runs/47947068618",
+  "verified_passes": [
+    "linux-bootstrap",
+    "linux-cache",
+    "darwin-cache"
+  ],
+  "darwin_bootstrap_steps_passed": 17,
+  "darwin_native_methods_passed": 36,
+  "darwin_emitter_methods_ran": 0,
+  "darwin_stage2_emitter_setup_reached": false,
+  "darwin_failure": "I stop C-seed emitter setup at its unchanged 10-second child deadline; outer 300 seconds did not expire.",
+  "diagnostic_stage": "dispatch",
+  "diagnostic_starts": 1127,
+  "diagnostic_completions": 1126,
+  "diagnostic_completed_failures": 0,
+  "report_cleanup_flush_reached": false,
+  "original_logs_and_official_archives": "/vol1/nanolang/qualification-sidecars/original-platform-7d42-20261207",
+  "all_six_official_zip_digests_verified": true,
+  "readback_assertions_preserved": true,
+  "retained_provider_data_validation": true,
+  "source_tool_image_guards_verified": true,
+  "original_full_matrix_accepted": false,
+  "paired_gain_accepted": false,
+  "release_accepted": false,
+  "next": "I observe one exact retained hosted seed with the existing bounded dispatch CPU/wall and Apple stack observer, at matching producer compiler/SDK bindings; I rerun no build/bootstrap/suite."
+}

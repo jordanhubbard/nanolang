@@ -1,0 +1,15 @@
+{
+  "kind": "hosted-cpu-token-control-v1",
+  "started_at": "2026-12-08T01:57:53.405870+00:00",
+  "source_before_sha256": {
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/scripts/ci_current_emitter_cpu.py": "2a144998c222cf5985b639478b3fdd5f0a2175bec8b15f3ea2721a3d802a2be8",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/.github/workflows/current-emitter-cpu.yml": "29c770a545bf5edb547ee6a7e15735fd54622ed7d3e0608d289c448bff54a03d",
+    "/vol1/nanolang/qualification-sidecars/original-platform-7d42-20261207/cpu-observer-before-token-fix.py.txt": "5a753430941ae785541f2554055f5f55275292e0ed118e33db29eb7967c4a679",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/hosted-dispatch-cpu-complete-v1-invocation.json": "0244c584ae04789fa77e85bb2cd695f8e4311614124f4d666c0b8c7c10fd7cde",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/hosted-dispatch-cpu-complete-v1-review.json": "f178186a336950bb2b8cd85bbd334412b3276cce082b363068ca34f6fbc8d67b"
+  },
+  "prompt_sha256": "4e82ada0ce0fc5c71c8dde437583d75d2d31ccb14e0569c3b50fdf7d42967748",
+  "complete": false,
+  "pid": 2814488,
+  "pgid": 2814488
+}

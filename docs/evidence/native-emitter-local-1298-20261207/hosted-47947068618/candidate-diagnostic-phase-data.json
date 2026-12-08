@@ -1,0 +1,116 @@
+{
+  "product": "7d424be711cc212d96fd546442e5f3f825daabe9",
+  "run": 47947068618,
+  "artifact": 16119412573,
+  "diagnostic": {
+    "exit_code": 1,
+    "command_timeout": false,
+    "elapsed_seconds": 121.87667945799967,
+    "qualification": false,
+    "shadow_seconds": 10
+  },
+  "stderr_bytes": 420636,
+  "stderr_sha256": "e735d82d010d2cfdfcd8f81a94eb1b53c0fa7becdd611adee914584f4a240a18",
+  "starts": 1127,
+  "completions": 1126,
+  "completed_failures": 0,
+  "active_shadow": {
+    "event": "shadow-start",
+    "name": "nanoisa_emit_nasm",
+    "source": "/Users/runner/work/nanolang/nanolang/src_nano/compiler/nanoisa_codegen.nano",
+    "line": 10347,
+    "elapsed_seconds": 0.0,
+    "failures": 0
+  },
+  "active_shadow_is_not_established_cause": true,
+  "phase": "dispatch",
+  "report_cleanup_flush_reached": false,
+  "phases": [
+    {
+      "event": "cseed-shadow-phase",
+      "phase": "dispatch-start",
+      "pid": 76941,
+      "clock_ok": true,
+      "monotonic_seconds": 2401,
+      "monotonic_nanoseconds": 960299000,
+      "value": 10
+    },
+    {
+      "event": "cseed-shadow-phase",
+      "phase": "supervisor-status",
+      "pid": 73012,
+      "child_pid": 76941,
+      "clock_ok": true,
+      "monotonic_seconds": 2412,
+      "monotonic_nanoseconds": 309193000,
+      "wait_result": 76941,
+      "wait_status": 9,
+      "reaped": true,
+      "signal": 9,
+      "exit_code": -1,
+      "parent_timeout": true,
+      "clock_failure": false,
+      "completed": false,
+      "deadline_seconds": 10,
+      "parent_start_clock_ok": true,
+      "parent_start_seconds": 2401,
+      "parent_start_nanoseconds": 959622000
+    }
+  ],
+  "matched_prefix_cases": 1126,
+  "candidate_prefix_body_seconds": "9.667632",
+  "original_9d_prefix_body_seconds": "7.244106",
+  "largest_observed_body_deltas": [
+    {
+      "name": "nisa_emit_function",
+      "source": "/Users/runner/work/nanolang/nanolang/src_nano/compiler/nanoisa_codegen.nano",
+      "line": 9707,
+      "candidate_body_seconds": 0.432445,
+      "original_body_seconds": 0.248252,
+      "delta_seconds": 0.184193
+    },
+    {
+      "name": "nisa_emit_stmt",
+      "source": "/Users/runner/work/nanolang/nanolang/src_nano/compiler/nanoisa_codegen.nano",
+      "line": 9344,
+      "candidate_body_seconds": 0.252015,
+      "original_body_seconds": 0.118697,
+      "delta_seconds": 0.133318
+    },
+    {
+      "name": "nisa_emit_array_search",
+      "source": "/Users/runner/work/nanolang/nanolang/src_nano/compiler/nanoisa_codegen.nano",
+      "line": 6579,
+      "candidate_body_seconds": 0.221819,
+      "original_body_seconds": 0.102789,
+      "delta_seconds": 0.11903
+    },
+    {
+      "name": "nb_owner_array_mutation_fixture",
+      "source": "/Users/runner/work/nanolang/nanolang/src_nano/compiler/nanoisa_borrows.nano",
+      "line": 3611,
+      "candidate_body_seconds": 0.242815,
+      "original_body_seconds": 0.163344,
+      "delta_seconds": 0.079471
+    },
+    {
+      "name": "nisa_emit_expected_expr",
+      "source": "/Users/runner/work/nanolang/nanolang/src_nano/compiler/nanoisa_codegen.nano",
+      "line": 5920,
+      "candidate_body_seconds": 0.286521,
+      "original_body_seconds": 0.213614,
+      "delta_seconds": 0.072907
+    },
+    {
+      "name": "nisa_emit_host_call",
+      "source": "/Users/runner/work/nanolang/nanolang/src_nano/compiler/nanoisa_codegen.nano",
+      "line": 4823,
+      "candidate_body_seconds": 0.133513,
+      "original_body_seconds": 0.077743,
+      "delta_seconds": 0.05577
+    }
+  ],
+  "paired_timing_or_causal_attribution_accepted": false,
+  "emitter_qualification": false,
+  "native_execution": false
+}

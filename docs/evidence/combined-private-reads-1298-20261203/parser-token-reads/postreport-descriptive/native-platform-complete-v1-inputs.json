@@ -1,0 +1,18 @@
+[
+  "/vol1/nanolang/qualification-sidecars/original-platform-7d42-20261207/dispatch-plan.json",
+  "/vol1/nanolang/qualification-sidecars/original-platform-7d42-20261207/original-9d-darwin-failure.log",
+  "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/.github/workflows/c-repair-original-gates.yml",
+  "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/.github/actions/setup-capture-assembler/action.yml",
+  "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/scripts/ci_select_capture_clang.py",
+  "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/scripts/ci_select_capture_assembler.py",
+  "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/scripts/ci_capture_assembler_profile.py",
+  "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/scripts/ci_qualification_storage.py",
+  "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/Makefile.gnu",
+  "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/src/eval.c",
+  "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/tests/test_eval_builtin_resolution.c",
+  "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/native-emitter-local-1298-20261207/lookup-reuse-result.json",
+  "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/native-emitter-local-1298-20261207/native-original-result.json",
+  "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/native-emitter-local-1298-20261207/native-original-bootstrap.json",
+  "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/native-emitter-local-1298-20261207/native-cache-result.json",
+  "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/native-emitter-local-1298-20261207/mac-candidate-result.json"
+]

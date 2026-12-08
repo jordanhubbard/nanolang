@@ -1,0 +1,33 @@
+{
+  "repo": "jordanhubbard/nanolang",
+  "workflow": ".github/workflows/c-repair-original-gates.yml",
+  "expected_head": "7d424be711cc212d96fd546442e5f3f825daabe9",
+  "ref": "work/5.1-parser-query-callers-1298-20261204",
+  "source_epoch": "9c1aad275c19bfe0f949423d4369d634235189fc",
+  "dispatch": [
+    "gh",
+    "workflow",
+    "run",
+    "c-repair-original-gates.yml",
+    "--repo",
+    "jordanhubbard/nanolang",
+    "--ref",
+    "work/5.1-parser-query-callers-1298-20261204"
+  ],
+  "jobs": [
+    "C repair original gates (ubuntu-latest, bootstrap)",
+    "C repair original gates (ubuntu-latest, cache)",
+    "C repair original gates (xcode-27, bootstrap)",
+    "C repair original gates (xcode-27, cache)"
+  ],
+  "attempts": 1,
+  "workflow_edits": false,
+  "local_qualified_cohorts_repeated": false,
+  "source_or_tests_changed": false,
+  "release_accepted": false,
+  "parent_preflight": "I require the remote branch exact expected_head and exact reviewer before/after hashes before a single dispatch. No branch retarget, workflow edit, timeout override or permissions change.",
+  "completion": "I capture the created exact-head run ID once, then one quiet completion watcher. I retain terminal source/tool/image/corpus artifacts before accepting native coverage. I do not retry, rerun unchanged jobs or bypass guards/security/approvals.",
+  "prior_run": "https://github.com/jordanhubbard/nanolang/actions/runs/47308684183",
+  "prior_source": "9d7ce352cabbc374fae0e3d7bfbe5f21908f66c3",
+  "prior_darwin_failure_log": "/vol1/nanolang/qualification-sidecars/original-platform-7d42-20261207/original-9d-darwin-failure.log"
+}

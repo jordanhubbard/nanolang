@@ -1,0 +1,50 @@
+[
+  {
+    "id": 16125195770,
+    "name": "c-repair-original-xcode-27-cache-7d424be711cc212d96fd546442e5f3f825daabe9",
+    "path": "/vol1/nanolang/qualification-sidecars/original-platform-7d42-20261207/official-artifacts/16125195770.zip",
+    "bytes": 38402500,
+    "sha256": "e3d6ce686e69778444e31f587fa95821a60e952099e8a39e5884b813d5093577",
+    "official_digest_matches": true
+  },
+  {
+    "id": 16120027534,
+    "name": "c-repair-original-ubuntu-latest-bootstrap-7d424be711cc212d96fd546442e5f3f825daabe9",
+    "path": "/vol1/nanolang/qualification-sidecars/original-platform-7d42-20261207/official-artifacts/16120027534.zip",
+    "bytes": 129570129,
+    "sha256": "1bf363f27b2b0ce092d61cce92611277592e32fc806d11fc5d16859c8e5dcb89",
+    "official_digest_matches": true
+  },
+  {
+    "id": 16119865729,
+    "name": "c-repair-original-ubuntu-latest-cache-7d424be711cc212d96fd546442e5f3f825daabe9",
+    "path": "/vol1/nanolang/qualification-sidecars/original-platform-7d42-20261207/official-artifacts/16119865729.zip",
+    "bytes": 75753986,
+    "sha256": "052c092ebe29fccfdf794be3a69827dcaa02f0f0e82f2d3a0110890f1af2a182",
+    "official_digest_matches": true
+  },
+  {
+    "id": 16119412573,
+    "name": "c-repair-original-xcode-27-bootstrap-7d424be711cc212d96fd546442e5f3f825daabe9",
+    "path": "/vol1/nanolang/qualification-sidecars/original-platform-7d42-20261207/official-artifacts/16119412573.zip",
+    "bytes": 74190585,
+    "sha256": "afba4adc958f47d4cecad23aa0d4b768790046b2e4a86b02f37415a9f8a6a846",
+    "official_digest_matches": true
+  },
+  {
+    "id": 16117811713,
+    "name": "capture-assembler-original-gates-Linux-X64-dee39acc210e",
+    "path": "/vol1/nanolang/qualification-sidecars/original-platform-7d42-20261207/official-artifacts/16117811713.zip",
+    "bytes": 5675200,
+    "sha256": "a6c43ab9826d1addfffdd051f4f863cd8303299804d55bac6c55446bfc247808",
+    "official_digest_matches": true
+  },
+  {
+    "id": 16115509425,
+    "name": "capture-assembler-original-gates-Linux-X64-961b964f9b08",
+    "path": "/vol1/nanolang/qualification-sidecars/original-platform-7d42-20261207/official-artifacts/16115509425.zip",
+    "bytes": 5675201,
+    "sha256": "93e2b6db66b5f254e0d20055134b961e2403a1aff6e0446a3cf435c46c9e1798",
+    "official_digest_matches": true
+  }
+]

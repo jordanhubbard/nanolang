@@ -1,0 +1,26 @@
+{
+  "kind": "native-platform-complete-v1",
+  "started_at": "2026-12-07T23:41:40.134515+00:00",
+  "source_before_sha256": {
+    "/vol1/nanolang/qualification-sidecars/original-platform-7d42-20261207/dispatch-plan.json": "f6a8d5050246b9ddf1ea037246d2bd555f86b4c29f8e8c0ee099252331e5b6f4",
+    "/vol1/nanolang/qualification-sidecars/original-platform-7d42-20261207/original-9d-darwin-failure.log": "d5ee24a002ab22e7a2b6b59fa034b0927e0f1c70c1cbf8084e2ad4a0382cfd74",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/.github/workflows/c-repair-original-gates.yml": "a09176e45effe138892ea2a9b5b4d8cbf66f8368c534b2236100f107c674a7db",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/.github/actions/setup-capture-assembler/action.yml": "c7160eabe9bb352fcce815d4922c7ed84de60e4bcdc45003227c136792f022ce",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/scripts/ci_select_capture_clang.py": "5715114a039807f595ce9fb8d0af57a8d19203ec12df07e81522cbeac6c86d41",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/scripts/ci_select_capture_assembler.py": "32f01a383741ec86a32fc7cfbe06fce2488eea7de0a88016488404deaf8f23bc",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/scripts/ci_capture_assembler_profile.py": "a4ec1eadf4a2754a64080a90e9dcd699b5c36559cec0c6d5ee182107230e7202",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/scripts/ci_qualification_storage.py": "e5fea0dac0dce7aa37219d695c4faa9f22ee24c284324bde31031fa47391a28e",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/Makefile.gnu": "2e369204816cda278bf1dfe0c95e7bdb592e5c9ed1f31fe54557f2e2fe1116c5",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/src/eval.c": "3358445f233dbf906105c01ecb40e3d36afdad053e7bf294bc5ddccfd270a377",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/tests/test_eval_builtin_resolution.c": "6cefa4f493a0e49161c43defc2fe876bcdc06e2f8c6f6daa2b7cf4c3e6a6bd8a",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/native-emitter-local-1298-20261207/lookup-reuse-result.json": "3eee67629a1f7611a2f9842d5e0b2535ec830f8650fa5ca42a1c2ac67998123e",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/native-emitter-local-1298-20261207/native-original-result.json": "935304c555095dd1fc56833768fa5cd801d508290b77ebf3395ffae4fd41ec96",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/native-emitter-local-1298-20261207/native-original-bootstrap.json": "9218eb6e41d252831d270a8874b2695c032a5dc59f62924f0bcae1ae8acbd9a5",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/native-emitter-local-1298-20261207/native-cache-result.json": "036e1d61eeafb4f470ef3c1afc596137b40b0f3339ada01f5b6545c4f560e148",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/native-emitter-local-1298-20261207/mac-candidate-result.json": "beb0b8670d0d694ce26b23e7e1562df700fd208e1513c16fdce583f341a0a411"
+  },
+  "prompt_sha256": "db8c67edb4fed88b16b085660a9d08e98f807e83b06a22a4becfda5a191b02a5",
+  "complete": false,
+  "pid": 2118450,
+  "pgid": 2118450
+}

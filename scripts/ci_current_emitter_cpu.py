@@ -14,10 +14,10 @@ import zipfile
 import ci_selfhosted_compound_audit as guard
 import ci_darwin_emitter_cpu as cpu
 
-PRODUCT = 'af4c62e10e2559c49494c393586d046fce39ca8d'
-RUN, JOB, ARTIFACT = 47043201704, 144036453853, 15690877120
-ZIP_BYTES = 73683092
-ZIP_SHA = '59cbdb4c057afb59f321fcb3e9477c14c268d36189890e6afc96c1494d3c8683'
+PRODUCT = '7d424be711cc212d96fd546442e5f3f825daabe9'
+RUN, JOB, ARTIFACT = 47947068618, 147075214135, 16119412573
+ZIP_BYTES = 74190585
+ZIP_SHA = 'afba4adc958f47d4cecad23aa0d4b768790046b2e4a86b02f37415a9f8a6a846'
 IMAGES = {'nanoc_c', 'nano_virt', 'nano_vm', 'nvm2c', 'nanoisa', 'nano_aot_runtime.o'}
 
 
@@ -100,6 +100,15 @@ def main():
                        stdout=stream, check=True, timeout=900)
     images, hosts, receipt, tree = provider_bytes(archive, metadata, job, root, sources)
     assert tree == subprocess.check_output(['git', 'ls-tree', '-r', PRODUCT])
+    # I admit retained images only with their exact recorded producer toolchain.
+    with zipfile.ZipFile(archive) as retained:
+        marker, = [name for name in retained.namelist() if name.endswith('/bin/nanoc_bootstrap.json')]
+        prefix = marker[:-len('bin/nanoc_bootstrap.json')]
+        producer_toolchain = json.loads(retained.read(prefix + '.test_output/retirement/capture-toolchain.json'))
+    consumer_toolchain = json.loads((root / '.test_output/retirement/capture-toolchain.json').read_text())
+    guard.save(out / 'provider-capture-toolchain.json', producer_toolchain)
+    guard.save(out / 'consumer-capture-toolchain.json', consumer_toolchain)
+    assert producer_toolchain == consumer_toolchain, 'I require the exact producer compiler, SDK and wrapper bindings.'
     guard.save(out / 'provider-bootstrap.json', receipt)
     (out / 'provider-source-tree.txt').write_bytes(tree)
     for folder in ('images', 'hosts', 'selected-tools', 'present-hosts'):
@@ -137,6 +146,8 @@ def main():
         cpu.prepare(root, out, sample_window_ms=9000)
         cache = root / 'obj/module_cache'; cache.mkdir(parents=True, exist_ok=True)
         env = dict(os.environ, NANO_SHADOW_PHASE_TRACE='1', NANO_BUILD_CACHE=str(cache), TMPDIR=str(out))
+        for name in ('GH_TOKEN', 'GITHUB_TOKEN', 'ACTIONS_RUNTIME_TOKEN', 'ACTIONS_ID_TOKEN_REQUEST_TOKEN'):
+            env.pop(name, None)
         command = [str(root / 'bin/nanoc_c'), str(root / 'tests/selfhost_shadow_emitter.nano'), '-o', str(out / 'emitter')]
         guard.save(out / 'invocation.json', dict(argv=command, cwd=str(root),
             environment={n: env.get(n) for n in ('CC', 'PATH', 'SDKROOT', 'DEVELOPER_DIR', 'NANO_SHADOW_TIMEOUT_SECONDS',

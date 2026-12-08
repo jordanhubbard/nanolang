@@ -304,3 +304,31 @@ Raw streams and original-wrapper verified archives remain in the same native
 cohort's cache-workers directory on/vol1. I reuse the qualified producer and
 repeat no passing bootstrap/native/emitter/unit cohort. Full Darwin/platform,
 paired gain, hosted CI, current-main/security/product and release remain open.
+
+My [original hosted matrix47947068618](hosted-47947068618/results.json) at
+published7d42/source epoch9c1 is terminal and remains unaccepted as a whole.
+Exact-source retained readers accept Linux bootstrap/native36/emitter12/line
+and both cache legs. Linux cache reports284/34 original skips; Darwin reports
+284/26, each with all3 workers and6 array methods. Official ZIP digests and
+original source/tool/image/corpus assertions verify; no passing leg repeats.
+
+Darwin passes all17 bootstrap steps/raw equality and36 native methods, then
+fails C-seed emitter setup at the unchanged10s child deadline (0/12; Stage2
+emitter setup unreached), not outer300. My retained automatic diagnostic has
+1127starts/1126completions, zero completed failures and no report/cleanup/flush.
+The active nanoisa_emit_nasm shadow is not an established cause. A matched
+1126-case historical prefix takes7.244106s versus9.667632s here, across separate
+unmatched runs; I infer no paired gain, regression cause or CPU attribution.
+Original full logs, phase bytes and all six official archives remain under
+/vol1/nanolang/qualification-sidecars/original-platform-7d42-20261207.
+
+I next rebind my existing bounded dispatch CPU/wall and Apple stack observer
+to this exact retained image, with original10/300, original controls and no
+product build/bootstrap/suite. Strict admission compares the entire recorded
+producer and selected consumer compiler/SDK record before any image restore
+or execution. Product GitHub credential variables are removed from the child
+copy; the parent retains read-only artifact API authority. The initially
+rejected narrow review remains preserved; its missing baseline is now readable
+with parent-verified pins, and the stable amended candidate has actual approval.
+This observation cannot clear the original emitter, paired gain, current-main,
+security/product/all69/publication or full release gates.

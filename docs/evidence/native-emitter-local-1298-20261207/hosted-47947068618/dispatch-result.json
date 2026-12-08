@@ -1,0 +1,19 @@
+{
+  "started_at": "2026-12-07T23:43:13.778125+00:00",
+  "remote_head": "7d424be711cc212d96fd546442e5f3f825daabe9",
+  "expected_head": "7d424be711cc212d96fd546442e5f3f825daabe9",
+  "argv": [
+    "gh",
+    "workflow",
+    "run",
+    "c-repair-original-gates.yml",
+    "--repo",
+    "jordanhubbard/nanolang",
+    "--ref",
+    "work/5.1-parser-query-callers-1298-20261204"
+  ],
+  "attempts": 1,
+  "exit_code": 0,
+  "stdout": "https://github.com/jordanhubbard/nanolang/actions/runs/47947068618\n",
+  "stderr": ""
+}

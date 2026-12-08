@@ -1,0 +1,40 @@
+{
+  "review_sha256": "bc8d69fca20ec6d0978f827a7c793349707bf411558d533b7798608bf6dd1319",
+  "kind": "hosted-cpu-token-control-v2",
+  "started_at": "2026-12-08T01:59:51.317594+00:00",
+  "seconds": 23.35071249800967,
+  "pid": 2822576,
+  "exit_code": 0,
+  "timed_out": false,
+  "tools": [
+    "Read",
+    "Glob",
+    "Grep"
+  ],
+  "restricted": true,
+  "mcp_servers": [],
+  "nested_agents_allowed": false,
+  "source_edits_allowed": false,
+  "prompt_sha256": "625601896f5b2d913c16cd77371d4037d2f560849e70c2a76a576301997b5a3d",
+  "source_before_sha256": {
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/scripts/ci_current_emitter_cpu.py": "e88e3fa0831637b9919427001309adb327412fbf1d6b73952c9c02b5a32f845c",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/.github/workflows/current-emitter-cpu.yml": "29c770a545bf5edb547ee6a7e15735fd54622ed7d3e0608d289c448bff54a03d",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/native-emitter-local-1298-20261207/hosted-47947068618/cpu-observer-before-token-fix.py.txt": "5a753430941ae785541f2554055f5f55275292e0ed118e33db29eb7967c4a679",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/native-emitter-local-1298-20261207/hosted-47947068618/cpu-credential-delta.diff": "8096beb1fa8f790974b0d1e9325a9208b476ce2d5c4a725eb925d6cb67b8469f",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/native-emitter-local-1298-20261207/hosted-47947068618/cpu-credential-delta.json": "2d1a4f00b28e143921491c182f3820e91750c5365d580c53d8b9f0db7872d348",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/hosted-dispatch-cpu-complete-v1-invocation.json": "0244c584ae04789fa77e85bb2cd695f8e4311614124f4d666c0b8c7c10fd7cde",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/hosted-dispatch-cpu-complete-v1-review.json": "f178186a336950bb2b8cd85bbd334412b3276cce082b363068ca34f6fbc8d67b",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/hosted-cpu-token-control-v1-review.json": "6e997a50ff5fa7b6569d06bc142f35c947a548873b2a7ba0bffaf60d3c12b711"
+  },
+  "source_after_sha256": {
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/scripts/ci_current_emitter_cpu.py": "e88e3fa0831637b9919427001309adb327412fbf1d6b73952c9c02b5a32f845c",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/.github/workflows/current-emitter-cpu.yml": "29c770a545bf5edb547ee6a7e15735fd54622ed7d3e0608d289c448bff54a03d",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/native-emitter-local-1298-20261207/hosted-47947068618/cpu-observer-before-token-fix.py.txt": "5a753430941ae785541f2554055f5f55275292e0ed118e33db29eb7967c4a679",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/native-emitter-local-1298-20261207/hosted-47947068618/cpu-credential-delta.diff": "8096beb1fa8f790974b0d1e9325a9208b476ce2d5c4a725eb925d6cb67b8469f",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/native-emitter-local-1298-20261207/hosted-47947068618/cpu-credential-delta.json": "2d1a4f00b28e143921491c182f3820e91750c5365d580c53d8b9f0db7872d348",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/hosted-dispatch-cpu-complete-v1-invocation.json": "0244c584ae04789fa77e85bb2cd695f8e4311614124f4d666c0b8c7c10fd7cde",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/hosted-dispatch-cpu-complete-v1-review.json": "f178186a336950bb2b8cd85bbd334412b3276cce082b363068ca34f6fbc8d67b",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/hosted-cpu-token-control-v1-review.json": "6e997a50ff5fa7b6569d06bc142f35c947a548873b2a7ba0bffaf60d3c12b711"
+  },
+  "sources_unchanged": true
+}
