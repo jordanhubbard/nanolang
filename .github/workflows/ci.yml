@@ -68,7 +68,8 @@ jobs:
     name: Build and Test (${{ matrix.os }}, ${{ matrix.arch || 'x64' }})
     needs: changes
     if: needs.changes.outputs.code == 'true'
-    runs-on: ${{ matrix.os }}
+    # I retain this context identity and use my admitted GNU-as2.42 image.
+    runs-on: ubuntu-24.04
     continue-on-error: ${{ matrix.allow_failure || false }}
     # I budget bootstrap and both service generations separately from the general suite. Hosted run
     # 38394591256 cancelled both Linux jobs at exactly 240 minutes: setup about 18, bootstrap about 70,
@@ -302,7 +303,8 @@ jobs:
 
   examples:
     name: Strict examples (${{ matrix.arch }})
-    runs-on: ${{ matrix.os }}
+    # I retain this context identity and use my admitted GNU-as2.42 image.
+    runs-on: ubuntu-24.04
     timeout-minutes: 75
     permissions:
       contents: read

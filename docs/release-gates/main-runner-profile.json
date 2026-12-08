@@ -1,0 +1,154 @@
+{
+  "review": {
+    "duration_api_ms": 17322,
+    "stop_reason": "end_turn",
+    "session_id": "1d241a04-832e-43c8-a142-9847c1bc53e5",
+    "total_cost_usd": 0.12183831,
+    "usage": {
+      "input_tokens": 6,
+      "cache_creation_input_tokens": 21028,
+      "cache_read_input_tokens": 27581,
+      "output_tokens": 2388,
+      "output_tokens_details": {
+        "thinking_tokens": 453
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 21028,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "us",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1462,
+          "cache_read_input_tokens": 20250,
+          "cache_creation_input_tokens": 3434,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 3434
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 6,
+        "outputTokens": 2388,
+        "cacheReadInputTokens": 27581,
+        "cacheCreationInputTokens": 21028,
+        "webSearchRequests": 0,
+        "costUSD": 0.12183831,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 453,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 21028,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 9,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "**Verdict: APPROVE.** This covers only the two `runs-on` edits in `patch.diff`, not a CI result or a native release pass.\n\n**What I checked**\n- **Scope of the change.** `patch.diff` changes two lines of `ci.yml`, `runs-on: ${{ matrix.os }}` to `runs-on: ubuntu-24.04` for `build-and-test` and `examples`, and adds two comments. No source, guard, flag, assertion, timeout, permission, `needs` or `if` line changes. The other lines in the hunks match the `ci-after.yml` I read.\n- **Context names don't change.** Each job has exactly one matrix leg, `os: ubuntu-latest, arch: x64`. The job names use `matrix.os` and `matrix.arch`, so the required check names stay identical. The macOS steps are unreachable on both before and after, because `runner.os` is Linux either way.\n- **No other platform is dropped.** Hardcoding the runner does not remove a matrix leg or a platform, because there was only the one Linux x64 leg to begin with.\n- **The toolchain fit is documented.**\n  - `actual-ubuntu2604.md` shows binutils 2.46-3ubuntu2.1 on the failing image.\n  - `supported-ubuntu2404.md` shows binutils 2.42-4ubuntu2.11.\n  - `predicate-controls.json` shows the unchanged `module_builder.c` accepting 2.40 and 2.42 and rejecting 2.46 and the malformed 2.420. All four returned the expected code, and `probe-build.json` shows the build succeeded.\n  - The refusal is therefore the intended unsupported-toolchain behaviour, and the patch doesn't widen the admitted set.\n- **Not a bypass.** This isn't a weakened check, because the product guard stays strict and the job moves to an image where the existing guard is satisfied. The required-context set and the ruleset are untouched.\n\n**Limits (not blockers)**\n1. **The label is misleading.** `matrix.os` still says `ubuntu-latest` while the job runs on 24.04, so the check name no longer describes the runner. The comments and your PR text are the only record of this, and I'd keep both.\n2. **Ubuntu 26.04 is untested.** Nothing here supports claiming native acceptance on 26.04. The same refusal will recur once any required job runs on `ubuntu-latest`, which now resolves to 26.04 according to the announcement in both snapshots.\n3. **`ubuntu-24.04` can still move.** It is a maintained label, so image updates can change it. The 2.42 pin rests on the image snapshot, and a later binutils bump would fail loudly at the guard.\n4. **Other dependencies on 24.04 are unverified.** The dependency installs (`libbullet-dev`, `libutf8proc-dev`, and so on) are not covered by the evidence I was given. The remaining CI run will show whether they resolve.\n5. **Earlier failures stay open.** Pre-existing native, SDK and SAN failures and #1298's emitter deadline are unaffected and shouldn't be reported as accepted.\n6. **Evidence I couldn't confirm.** I could not recompute the SHA-256 pins or the YAML equivalence of the two job definitions with Read only. I'm relying on the parent's verification for both, and the diff I read is consistent with it.",
+    "ttft_ms": 1839,
+    "type": "result",
+    "duration_ms": 17953,
+    "uuid": "b17416bd-9186-4e64-af74-986db733510b",
+    "ttft_stream_ms": 1457,
+    "time_to_request_ms": 594,
+    "first_content_frame_ms": 1457,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-26T03:56:56.109Z"
+  },
+  "source_manifest": {
+    "parent": "a67efdddfca075f8762f1c000c703060ab1da5f6",
+    "ci_before_sha256": "7a3f553f20518b943a437183062073e719da0a62260a7adb5b07f293dd33d922",
+    "ci_after_sha256": "162f4dcdebb8df937ff42070674e0df10b73e906b83f8678c4adb87c9ee44cae",
+    "unchanged_module_builder_sha256": "dd0696e2213b19d901fe7b1cc9a3dcb86f03f54ea0d8a1c56bea9ac4f6f6f110",
+    "actual_failing_image": "https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md",
+    "supported_profile_observation": "https://github.com/actions/runner-images/blob/main/images/ubuntu/Ubuntu2404-Readme.md",
+    "image_readme_git_blobs": {
+      "26.04": "628f068ef36c9069f3c37340a42c7efbf5ef9ebb",
+      "24.04": "d8d8a04be2bed68f5856f7dcf4fe59bdb8a174bb"
+    }
+  },
+  "predicate_controls": {
+    "probe": "actual main module_builder.c compiled without source changes",
+    "cases": [
+      {
+        "version": "2.40",
+        "expected_returncode": 0,
+        "actual_returncode": 0
+      },
+      {
+        "version": "2.42",
+        "expected_returncode": 0,
+        "actual_returncode": 0
+      },
+      {
+        "version": "2.46",
+        "expected_returncode": 1,
+        "actual_returncode": 1
+      },
+      {
+        "version": "2.420",
+        "expected_returncode": 1,
+        "actual_returncode": 1
+      }
+    ]
+  },
+  "actual_failing_image": {
+    "label": "ubuntu-26.04",
+    "image_tag": "ubuntu26/20261129.15",
+    "binutils": "2.46-3ubuntu2.1"
+  },
+  "selected_supported_profile": {
+    "label": "ubuntu-24.04",
+    "binutils": "2.42-4ubuntu2.11"
+  },
+  "required_context_identifiers_changed": false,
+  "capture_guard_changed": false,
+  "CI_accepted": false,
+  "release_accepted": false
+}

@@ -162,3 +162,16 @@ its historical prose. I preserve that signed/pinned plan rather than changing
 its identity; the owner's #1360 direction supersedes that mechanical command.
 My current skill, Make targets, release script and narrative generator remove
 it. Historical roadmap and QA-ledger observations remain provenance.
+
+## My main CI toolchain correction
+
+The retained PR#1361 run uses Ubuntu26.04 with GNU binutils2.46. My unchanged
+production admission accepts only GNU assembler2.40/2.42, so both required
+checks refuse module capture after the POSIX build fix. Focused controls of
+the compiled production predicate accept2.40/2.42 and reject2.46 and malformed
+2.420. I pin only these two productive CI jobs to the existing supported
+Ubuntu24.04/binutils2.42 profile. Their historical required context names remain
+stable; those names are identifiers, not claims to run Ubuntu26.04. No capture
+guard, compiler flag, assertion or deadline is relaxed. This main-policy
+prerequisite does not qualify or replace separate5.1 native/current-platform
+or Darwin emitter acceptance.
