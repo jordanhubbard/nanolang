@@ -1,5 +1,11 @@
 # My 5.1 compiler architecture and release order
 
+## My retained failing-candidate trace
+
+- [ ] Under #1298 I preserve comparison 48016920376: all three baseline and all three leaf-candidate commands hit the original ten-second child deadline. The actual Apple 52-byte leaf uses vector/scalar copies, but no complete fix or paired speedup is accepted. I reuse candidate 262fe6944a02b27374479bb318270d342be3e6c6 image b1edf1e7e5b9a582a1963179f56684efe6cd41e7bd816831c0fa50f45fb36d9c from official artifact 16149461740 instead of rebuilding or repeating the six samples.
+- [ ] I retain exact source/provider/SDK/tool/image checks, use my existing phase observer with explicitly enabled per-case tracing and an absolute original fixture path, and run one diagnostic command at the original 10/300 bounds. I change no product code or acceptance assertion. Tracing can perturb timing; it identifies observed progress, not an ordinary pass or paired gain.
+- [ ] Under #1360 I carry the reviewed retired-coverage fixture cleanup onto this future branch, preserving its additional translator controls and all sanitizer assertions. I obtain one consolidated source/security review of the diagnostic/fixture changes, then independently read the official-digest-verified trace before selecting another product correction. The full two-provider factory, twelve methods and all 33 release commitments remain open.
+
 ## My frozen native emitter comparison
 
 - [ ] Under #1298 I reuse my existing source-comparison workflow with an explicit first-C-seed-emitter mode. I check out frozen baseline74f613c604215736f66bcc6915d5a97eaddff2b0 and candidate262fe6944a02b27374479bb318270d342be3e6c6 separately, excluding only historical evidence. I require their only non-documentation source difference to be src/env.c and preserve all original factory inputs and Make exports.

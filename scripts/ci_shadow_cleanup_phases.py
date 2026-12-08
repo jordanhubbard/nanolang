@@ -130,7 +130,8 @@ def original_test_environment(root, out):
     return selected
 
 
-def observe(root, out, test_environment, *, census_required=True, build_evidence_trace=False):
+def observe(root, out, test_environment, *, census_required=True, build_evidence_trace=False,
+            per_shadow_trace=False, absolute_fixture=False):
     assert os.environ.get('NANO_SHADOW_TIMEOUT_SECONDS', '10') == '10'
     environment = dict(os.environ, NANO_SHADOW_PHASE_TRACE='1',
                        TMPDIR=str(out / 'scratch'))
@@ -139,14 +140,17 @@ def observe(root, out, test_environment, *, census_required=True, build_evidence
         environment['NANO_TRACE_BUILD'] = '1'
     else:
         environment.pop('NANO_TRACE_BUILD', None)
-    for name in ('GH_TOKEN', 'GITHUB_TOKEN', 'NANO_SHADOW_TRACE'):
+    for name in ('GH_TOKEN', 'GITHUB_TOKEN', 'ACTIONS_RUNTIME_TOKEN', 'ACTIONS_ID_TOKEN_REQUEST_TOKEN', 'NANO_SHADOW_TRACE'):
         environment.pop(name, None)
+    if per_shadow_trace:
+        environment['NANO_SHADOW_TRACE'] = '1'
     (out / 'scratch').mkdir()
-    command = [str(root / 'bin/nanoc_c'), 'tests/selfhost_shadow_emitter.nano',
+    fixture = 'tests/selfhost_shadow_emitter.nano'
+    command = [str(root / 'bin/nanoc_c'), str(root / fixture) if absolute_fixture else fixture,
                '-o', str(out / 'emitter-diagnostic')]
     result = {'argv': command, 'qualification': False, 'command_timeout_seconds': 300,
               'shadow_seconds': 10, 'terminal': False, 'phase_trace': True,
-              'per_shadow_trace': False, 'module_build_evidence_trace': build_evidence_trace,
+              'per_shadow_trace': per_shadow_trace, 'module_build_evidence_trace': build_evidence_trace,
               'original_test_make_exports': test_environment,
               'census_required_for_observer': census_required,
               'image_sha256': lifecycle.digest(root / 'bin/nanoc_c')}
