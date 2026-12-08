@@ -112,15 +112,24 @@ static Symbol *symbol_lookup(Environment *env, const char *name, bool same_file)
     struct EnvSymbolIndex *index = symbol_index_sync(env);
     uint64_t hash = symbol_name_hash(name);
     int next = index ? index->heads[hash & (index->bucket_count - 1)] : env->symbol_count;
+    const char *file = env->current_file, *compared_file = NULL;
+    bool file_equal = false;
     while (next) {
         int slot = next - 1;
         Symbol *sym = &env->symbols[slot];
         next = index ? index->links[slot].previous : slot;
         if (index && index->links[slot].hash != hash) continue;
-        if (!sym->name || safe_strcmp(sym->name, name) != 0) continue;
-        if (!same_file || sym->def_file == env->current_file ||
-            (sym->def_file && env->current_file && strcmp(sym->def_file, env->current_file) == 0))
-            return sym;
+        if (!sym->name) continue;
+        if (same_file && sym->def_file != file) {
+            if (!sym->def_file || !file) continue;
+            /* I reuse only this query's comparison of the same live pointer. */
+            if (sym->def_file != compared_file) {
+                compared_file = sym->def_file;
+                file_equal = strcmp(compared_file, file) == 0;
+            }
+            if (!file_equal) continue;
+        }
+        if (safe_strcmp(sym->name, name) == 0) return sym;
     }
     return NULL;
 }

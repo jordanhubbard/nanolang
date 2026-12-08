@@ -8,6 +8,7 @@
 
 static int fail_index_allocation, index_allocation_number;
 static size_t name_comparisons;
+static size_t file_comparisons;
 static void *index_calloc(size_t n, size_t size) {
     if (fail_index_allocation && ++index_allocation_number == fail_index_allocation) return NULL;
     return calloc(n, size);
@@ -20,15 +21,21 @@ static int compare_name(const char *a, const char *b) {
     ++name_comparisons;
     return strcmp(a, b);
 }
+static int compare_file(const char *a, const char *b) {
+    ++file_comparisons;
+    return strcmp(a, b);
+}
 
 /* I inject failures only in this test translation unit, with no runtime mode. */
 #define calloc index_calloc
 #define realloc index_realloc
 #define safe_strcmp compare_name
+#define strcmp compare_file
 #include "../src/env.c"
 #undef calloc
 #undef realloc
 #undef safe_strcmp
+#undef strcmp
 #include "../src/eval/record_carrier_cleanup.inc"
 
 int g_argc;
@@ -420,8 +427,57 @@ static void check_string_self_assignment(void) {
     free_environment(env);
 }
 
+/* I compare live files on every query, but only once for a repeated pointer
+ * within that query. I never inherit metadata from a different file. */
+static void check_same_file_lookup(void) {
+    Environment *env = create_environment();
+    char home[] = "home.nano", equal_home[] = "home.nano";
+    char foreign[32] = "foreign.nano";
+    env_set_current_file(env, home);
+    env_define_var(env, "probe", TYPE_INT, false, create_int(1));
+    int home_slot = env->symbol_count - 1;
+    env->symbols[home_slot].struct_type_name = strdup("HomeOwner");
+    env_set_current_file(env, foreign);
+    for (int i = 0; i < 256; ++i)
+        env_define_var(env, "probe", TYPE_INT, false, create_int(i + 2));
+    int last = env->symbol_count - 1;
+    env_set_current_file(env, equal_home);
+    name_comparisons = file_comparisons = 0;
+    assert(env_get_var_same_file(env, "probe") == &env->symbols[home_slot]);
+    printf("I search 256 foreign bindings with %zu name/%zu file comparisons.\n",
+           name_comparisons, file_comparisons);
+    fflush(stdout);
+    assert(name_comparisons == 1 && file_comparisons == 2);
+    assert(env_get_var(env, "probe") == &env->symbols[last]);
+
+    /* Pointer-stable contents and direct slot metadata remain live facts. */
+    strcpy(foreign, "home.nano");
+    assert(env_get_var_same_file(env, "probe") == &env->symbols[last]);
+    strcpy(foreign, "foreign.nano");
+    assert(env_get_var_same_file(env, "probe") == &env->symbols[home_slot]);
+    env->symbols[last].def_file = equal_home;
+    assert(env_get_var_same_file(env, "probe") == &env->symbols[last]);
+    env->symbols[last].def_file = NULL;
+    env_set_current_file(env, NULL);
+    assert(env_get_var_same_file(env, "probe") == &env->symbols[last]);
+    env->symbols[last].def_file = foreign;
+    assert(env_get_var_same_file(env, "probe") == NULL);
+    env_set_current_file(env, equal_home);
+
+    /* My optional index can fail; the original reverse-scan result remains. */
+    env_symbol_index_invalidate(env);
+    index_allocation_number = 0;
+    fail_index_allocation = 1;
+    assert(env_get_var_same_file(env, "probe") == &env->symbols[home_slot]);
+    fail_index_allocation = 0;
+    env_define_var(env, "probe", TYPE_INT, false, create_int(999));
+    assert(strcmp(env->symbols[env->symbol_count - 1].struct_type_name, "HomeOwner") == 0);
+    free_environment(env);
+}
+
 int main(void) {
     gc_init();
+    check_same_file_lookup();
     check_function_index();
     check_evaluated_string_bindings();
     check_record_carriers();

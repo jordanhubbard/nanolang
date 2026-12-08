@@ -1,5 +1,9 @@
 # My 5.1 compiler architecture and release order
 
+## My same-file binding lookup
+
+- [ ] Under #1298 I use the verified602-sample native dispatch profile to test same-file metadata lookup without changing name, file, shadowing or allocation-fallback semantics. I reject foreign files before name comparison and retain file-comparison reuse only within one lookup; live file changes between calls must remain visible. I require the exhaustive-scan and original lookup oracles, focused sensitivity/normal/strict sanitizer controls, one matched original10/300 local factory comparison and one consolidated source/security review before any selected native candidate. My new repeated-foreign-file control drops257name/257file comparisons to1/2; original indexed/scoping controls,60Cscoping checks and10lexical-scope tests pass. A wrong-file mutant refuses; focused Clang ASan/UBSan/leak controls pass. One matched local original10/300 pair completes1154shadows in both roles, with dispatch4.539610→4.058282s; total command22.504431→23.256144s does not improve. This is no native or universal gain. Full native/platform/SAN and all approved release commitments remain open.
+
 ## My direct parser-advance snapshot
 
 - [ ] Under #1298 I preserve failed ordinary6147e876 run48052031601 and its independently verified CPU diagnostic48054002579: original10-second child timeout before report/cleanup, with5.697368user+2.572880system seconds inside an8.999677s counter interval. I preserve the raw artifacts and rejected small C-scratch/position-update trials outside the checkout rather than selecting isolated timing gains. A local actual-call census observes38517 parser_advance and38522 parser_with_position calls; the changed source reaches those calls. The original C return path recognizes only a direct top-level constructor or proven forwarding call as a fresh return; a constructor behind the outer if still takes its normal snapshot copy.
