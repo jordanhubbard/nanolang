@@ -506,23 +506,37 @@ static char *hash_cache_path(const char *module_dir) {
 static cJSON *load_hash_cache(const char *module_dir) {
     char *path = hash_cache_path(module_dir);
     if (!path) return NULL;
-    FILE *fp = fopen(path, "r");
+    /* I admit only a regular file, judged on the descriptor I read, and size the
+     * buffer from that descriptor before allocating. O_NONBLOCK keeps a FIFO
+     * from blocking open(); it is irrelevant for regular files. */
+    int fd;
+    do fd = open(path, O_RDONLY | O_CLOEXEC | O_NONBLOCK);
+    while (fd < 0 && errno == EINTR);
     free(path);
-    if (!fp) return NULL;
-    fseek(fp, 0, SEEK_END);
-    long sz = ftell(fp);
-    fseek(fp, 0, SEEK_SET);
-    if (sz <= 0) { fclose(fp); return NULL; }
-    char *buf = malloc((size_t)sz + 1);
-    if (!buf) { fclose(fp); return NULL; }
-    size_t read_size = fread(buf, 1, (size_t)sz, fp);
-    if (read_size != (size_t)sz || ferror(fp)) {
-        fclose(fp);
-        free(buf);
+    if (fd < 0) return NULL;
+    struct stat st;
+    if (fstat(fd, &st) != 0 || !S_ISREG(st.st_mode) || st.st_size <= 0 ||
+        (uint64_t)st.st_size >= (uint64_t)(size_t)-1) {   /* length+1 must not wrap */
+        close(fd);
         return NULL;
     }
-    buf[sz] = '\0';
-    fclose(fp);
+    size_t length = (size_t)st.st_size, used = 0;
+    char *buf = malloc(length + 1);
+    if (!buf) { close(fd); return NULL; }
+    bool ok = true;
+    while (used <= length) {
+        size_t want = length + 1 - used;
+        if (want > (size_t)SSIZE_MAX) want = (size_t)SSIZE_MAX;   /* optional */
+        ssize_t n = read(fd, buf + used, want);
+        if (n < 0 && errno == EINTR) continue;
+        if (n < 0) { ok = false; break; }
+        if (n == 0) break;
+        used += (size_t)n;
+        if (used > length) { ok = false; break; }   /* observed growth only */
+    }
+    if (close(fd) != 0) ok = false;
+    if (!ok || used != length) { free(buf); return NULL; }
+    buf[used] = '\0';
     cJSON *root = cJSON_Parse(buf);
     free(buf);
     return root;

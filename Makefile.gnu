@@ -3862,7 +3862,7 @@ MODULE_GENERATION_PROBE_OBJECTS = $(OBJ_DIR)/cJSON.o $(OBJ_DIR)/utf8.o $(OBJ_DIR
 $(OBJ_DIR)/test_module_generation_probe: tests/test_module_generation_probe.c $(SRC_DIR)/module_builder.c $(SRC_DIR)/module_builder.h $(SRC_DIR)/module_link_response.h $(RUNTIME_DIR)/module_build_dir.h $(HEADERS) $(MODULE_GENERATION_PROBE_OBJECTS)
 	$(CC) $(CFLAGS) -o $@ tests/test_module_generation_probe.c $(MODULE_GENERATION_PROBE_OBJECTS) $(LDFLAGS) -pthread $(if $(filter Linux,$(UNAME_S)),-ldl)
 
-test-bytecode-shadows: nano_virt nano_vm nanoisa_dump $(COMPILER_C) $(OBJ_DIR)/test_module_generation_probe
+test-bytecode-shadows: nano_virt nano_vm nanoisa_dump $(COMPILER_C) $(OBJ_DIR)/test_module_generation_probe test-hash-cache-input
 	@python3 tests/test_bytecode_shadows.py
 	@python3 -m unittest tests.test_module_cache_publication
 	@python3 -m unittest tests.test_linux_link_cache
@@ -9056,3 +9056,9 @@ test-combined-private-records: $(OBJ_DIR)/test_private_value_copy_supplement $(O
 test-units: test-release-scope
 test-release-scope:
 	@$(TIMEOUT_CMD) python3 -m unittest tests.test_release_scope tests.test_check_markdown_links tests.test_document_pair
+
+# I admit cache files through their opened descriptor before reading them.
+.PHONY: test-hash-cache-input
+test-hash-cache-input: $(OBJ_DIR)/cJSON.o $(OBJ_DIR)/utf8.o $(OBJ_DIR)/runtime/module_build_dir.o
+	$(CC) $(CFLAGS) -UNDEBUG -o $(OBJ_DIR)/test_hash_cache_input tests/test_hash_cache_input.c $^ $(LDFLAGS)
+	@python3 -c 'import sys; from tests.native_process import run_captured; r=run_captured([sys.argv[1]],timeout=15); sys.stdout.buffer.write(r.stdout); sys.stderr.buffer.write(r.stderr); sys.exit(r.returncode)' $(OBJ_DIR)/test_hash_cache_input
