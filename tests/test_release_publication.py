@@ -180,7 +180,7 @@ class PublicationShellTest(unittest.TestCase):
                             if r.get("primary_gate") is True and r.get("delivery") == "v5.1.0"]
         self.state = dict(candidate=self.candidate, issues=[], prs=[], calls=[], actions=[],
                           validations=0, rules=[dict(type="required_status_checks", parameters={
-                              "required_status_checks": [{"context": "Fast gate (GCC and clang)",
+                              "required_status_checks": [{"context": "Memory Sanitizers",
                                                           "integration_id": 15368}]})],
                           checks=[], suites=[], statuses=[])
         for index, name in enumerate(sorted(ACTION_CHECKS | {"GitGuardian Security Checks"})):
@@ -417,12 +417,17 @@ class PublicationShellTest(unittest.TestCase):
         for status, conclusion in (("queued", None), ("completed", "failure"),
                                    ("completed", "neutral"), ("completed", "skipped")):
             with self.subTest(status=status, conclusion=conclusion):
-                row = next(r for r in self.state["checks"] if r["name"] == "Fast gate (GCC and clang)")
+                row = next(r for r in self.state["checks"] if r["name"] == "Memory Sanitizers")
                 row.update(status=status, conclusion=conclusion)
                 self.refuse("successful latest checks")
 
     def test_missing_fixed_check_refuses_despite_live_rule_subset(self):
-        self.state["checks"] = [r for r in self.state["checks"] if r["name"] != "Immutable instrumented toolchain"]
+        self.state["checks"] = [r for r in self.state["checks"] if r["name"] != "Strict examples (x64)"]
+        self.refuse("every live and fixed check")
+
+    def test_retired_check_still_required_live_is_not_silently_ignored(self):
+        self.state["rules"][0]["parameters"]["required_status_checks"].append(
+            {"context": "Code Quality", "integration_id": 15368})
         self.refuse("every live and fixed check")
 
     def test_empty_required_set_refuses(self):

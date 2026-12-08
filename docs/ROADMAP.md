@@ -1,4 +1,14 @@
 # My 5.1 compiler architecture and release order
+
+## My current release-gate simplification
+
+My owner directs me to remove duplicate release gates and gates with no documented product-bug discovery. Missing history counts as zero. I preserve surviving regression assertions, historical failures and authorization boundaries. I track this work in [#1360](https://github.com/jordanhubbard/nanolang/issues/1360).
+
+- [x] I inventory every effective, proposed and documented release gate, its enforcement, input/profile and covered commands in [my consolidated inventory](release-gates/README.md):82candidate jobs/151declared possible legs,21main jobs/35legs; aliases and diagnostics are explicit.
+- [x] I link documented discoveries to specific gates, distinguish product failures from gate machinery, and classify missing documented discovery as zero. Original mandatory product/security acceptance remains required.
+- [ ] I remove duplicate and zero-value gates from live policy, workflows, scripts and current instructions, preserving unrelated protections and productive regression coverage.
+- [ ] I verify the changed wiring, obtain one consolidated independent review, push the change and finish any concrete external enforcement approval.
+
 - [ ] Under #1252 I obtain the explicit narrow cache-loader handoff or the owner’s reviewed repair, then qualify the unchanged original42method normal/O3/strictSAN and full invalid-input/prior-output/recovery/capture/native/platform requirements. The existing source-only proposal applies unchanged; I preserve Puck’s reserved C file while the ownership question is pending.
 - [x] Under #1298 I collect one focused fresh-cache probe of my preserved local300second factory timeout:76.537s/480fsync calls totaling33.427s/negligible lock waits, unchanged source/image and original10/300limits. The old timeout does not reproduce and its cause remains unproved; I preserve it unaccepted, make no ordinary-pass or speedup claim and stop unchanged retries. This is focused diagnostic completion, not native/release acceptance.
 - [x] Under #1298 I repair only my native diagnostic source staging after checkout times out copying17GBof historical documentation before reaching source. Original9dcontains31GB/673167evidence files. I preserve the stopped attempt and exclude only docs/evidence from the diagnostic clone, keeping every compiler/library/test input and every original limit; source review precedes the changed staging run.
