@@ -178,3 +178,37 @@ time.sleep(30)
                            stdout=subprocess.PIPE, stderr=subprocess.PIPE)
             (target/'shared.txt').write_text('I changed only my clone.\n')
             self.assertEqual((repository/'shared.txt').read_text(), 'I retain independent data.\n')
+
+
+class NativeEmitterPairInputs(unittest.TestCase):
+    def inputs(self):
+        return {name: 'original' for name in ('src/env.c', 'src/main.c',
+            'src/runtime/shadow_timeout.h', 'Makefile.gnu',
+            'tests/test_native_shadow_emitter.py', 'tests/selfhost_shadow_emitter.nano')}
+
+    def test_frozen_copy_delta_preserves_original_factory(self):
+        original = self.inputs(); modified = dict(original, **{'src/env.c': 'leaf'})
+        comparison.require_emitter_delta(original, modified)
+
+    def test_bstring_factory_cannot_substitute_for_emitter(self):
+        original = self.inputs(); del original['tests/selfhost_shadow_emitter.nano']
+        original['tests/test_bstring_source_vm.py'] = 'original'
+        with self.assertRaisesRegex(ValueError, 'every original native-emitter'):
+            comparison.require_emitter_delta(original, dict(original, **{'src/env.c': 'leaf'}))
+
+    def test_changed_build_or_deadline_source_is_refused(self):
+        for name in ('Makefile.gnu', 'src/main.c', 'src/runtime/shadow_timeout.h'):
+            with self.subTest(name=name):
+                original = self.inputs()
+                modified = dict(original, **{'src/env.c': 'leaf', name: 'changed'})
+                with self.assertRaisesRegex(ValueError, 'only the frozen'):
+                    comparison.require_emitter_delta(original, modified)
+
+    def test_relaxed_limit_and_trace_environment_are_refused(self):
+        comparison.require_emitter_environment({})
+        comparison.require_emitter_environment({'NANO_SHADOW_TIMEOUT_SECONDS': '10'})
+        for environment in ({'NANO_SHADOW_TIMEOUT_SECONDS': '120'},
+                {'NANO_SHADOW_TRACE': '0'}, {'NANO_SHADOW_PHASE_TRACE': '0'}):
+            with self.subTest(environment=environment):
+                with self.assertRaisesRegex(ValueError, 'ordinary ten-second'):
+                    comparison.require_emitter_environment(environment)

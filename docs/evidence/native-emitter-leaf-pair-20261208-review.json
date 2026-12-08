@@ -1,0 +1,149 @@
+{
+  "review": {
+    "duration_api_ms": 165853,
+    "stop_reason": "end_turn",
+    "session_id": "e9aaec34-3fa7-4edf-8c8a-af4289a076da",
+    "total_cost_usd": 0.6731219000000002,
+    "usage": {
+      "input_tokens": 10,
+      "cache_creation_input_tokens": 94947,
+      "cache_read_input_tokens": 153610,
+      "output_tokens": 21676,
+      "output_tokens_details": {
+        "thinking_tokens": 18767
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 94947,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "us",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 5533,
+          "cache_read_input_tokens": 84808,
+          "cache_creation_input_tokens": 12795,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 12795
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 10,
+        "outputTokens": 21676,
+        "cacheReadInputTokens": 153610,
+        "cacheCreationInputTokens": 94947,
+        "webSearchRequests": 0,
+        "costUSD": 0.6731219000000002,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 18767,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 94947,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 15,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "**APPROVE**, with no source, security or fidelity blockers. I read the permitted files only and could not run anything, so this is a static review. `emitter_pair` is macOS-only and none of the four controls call it, so its first real execution will be the native job.\n\n**What I checked and found sound**\n- **Frozen-delta guard:** `require_emitter_delta` compares blob, sha256 and size across the whole tree except `docs/`. It requires exactly `{src/env.c}` to differ and fails closed if any of the six factory inputs is missing. `source_guard` verifies each blob against its git OID, and `sources()` re-pins `HEAD` to the expected SHA. Unlike the sibling guard, it does not follow symlinked checkout roots.\n- **Execution fidelity against `NativeShadowEmitter.setUpClass`:** the argv is identical (`bin/nanoc_c tests/selfhost_shadow_emitter.nano -o <out>`). It uses an absolute path, `cwd=root`, `TMPDIR` set, a 300 s whole-command bound, a new session and `killpg` on timeout. The 10 s child bound is left to the product, and the environment guard rejects any override of `NANO_SHADOW_TIMEOUT_SECONDS`, `NANO_SHADOW_TRACE` and `NANO_SHADOW_PHASE_TRACE`. Make exports come from the unchanged Makefile via `original_test_environment`, which asserts the per-role `NANO_BUILD_CACHE`.\n- **Samples:** failures and timeouts are recorded as planned samples, not retried. The guards are re-checked after every sample. The `finally` block re-guards sources, tools and images and retains host dylibs.\n- **Toolchain binding:** `pins.SDK`, `SDK_VERSION`, `PINS` and `wrapper_source` match `ci_select_capture_clang.py`. The `cc` wrapper, SDK settings, `SDKROOT` and `DEVELOPER_DIR` are bound to `capture-toolchain.json`.\n- **Workflow:** `permissions: contents: read` is set. All three checkouts use `persist-credentials: false`, and none fetches full history. The matrix on push is just `xcode-27`, so no Linux leg hits the Darwin refusal. The upload step runs under `always()` and the new evidence path is added. The default Bstring path is untouched and gated off only on this branch.\n\n**Non-blocking items (fix now or accept)**\n1. **Checkout pin:** I can't verify from the review files that `actions/checkout@d23441a4\u2026` is a real release commit. Before pushing, confirm it maps to a published tag. A SHA that exists only in a fork would be a security problem, since this action receives the token. An unknown SHA otherwise just fails closed.\n2. **Environment denylist:** `require_emitter_environment` doesn't refuse variables that `ci_selfhosted_compound_audit` blocks: `NANO_SHADOW_ROOT_ONLY`, `NANO_CFLAGS`, `NANO_LDFLAGS`, `CFLAGS`, `LDFLAGS`. The plan says no source-only or no-shadows mode is set. That holds on a clean hosted runner, but the code doesn't enforce it. It is cheap to add, and recording the full child environment keys in `plan.json` would also help.\n3. **Finalizer fragility:** in `finally`, an assertion from `sources()` or `native_image()` on a stray dylib propagates before `sources-after.json`, the host list, `tools-after.json` and the terminal `summary.json` are written. That is the failure case where the evidence matters most. Wrapping each step, or writing the evidence files first and asserting after, would fix it.\n4. **Credential scrubbing:** popping four tokens covers `GH_TOKEN`-style leaks. It does not remove `GITHUB_ENV`, `GITHUB_PATH`, `ACTIONS_CACHE_URL` or `ACTIONS_RESULTS_URL` from the child environment. That is acceptable for reviewed first-party frozen source, but the plan's \"credentials removed\" claim is narrower than it sounds.\n5. **Control coverage:** the \"build/deadline\" controls only prove that `Makefile.gnu`, `src/main.c` and `shadow_timeout.h` are unchanged. They do not exercise the 300 s or 1500 s bounds.",
+    "ttft_ms": 983,
+    "type": "result",
+    "duration_ms": 166334,
+    "uuid": "fbaed51a-355c-44d3-873b-450f6ddfe007",
+    "ttft_stream_ms": 758,
+    "time_to_request_ms": 240,
+    "first_content_frame_ms": 758,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-26T03:56:56.109Z"
+  },
+  "controls": {
+    "focused_unittest_methods_passed": 4,
+    "unchanged_existing_functions": [
+      "digest",
+      "write",
+      "clone_operation",
+      "clone_file",
+      "git_tree",
+      "prepare_worktree",
+      "shared_inputs",
+      "require_same_inputs",
+      "health",
+      "process_snapshot",
+      "command",
+      "shadow_trace",
+      "check_selection",
+      "shadow_phases",
+      "run"
+    ],
+    "pinned_native_checkouts": 3,
+    "persist_credentials": false,
+    "original_job_timeout_minutes": 120,
+    "product_source_candidate": "262fe6944a02b27374479bb318270d342be3e6c6",
+    "baseline": "74f613c604215736f66bcc6915d5a97eaddff2b0",
+    "qualification": false
+  },
+  "source_pins": {
+    "scripts/compare_cseed_source_creation.py": "aa81eebebffc8702e66d477b762dc8d05c3d81bb9b1f90e7100c50886d3e685f",
+    ".github/workflows/cseed-source-comparison.yml": "437e9de9de8a44d6ec6eda276ba31dc3b4019a96e13b28f156fce19c8ed2cb2e",
+    "tests/test_cseed_source_comparison.py": "ab82da2008f8fd6668877d69c578f97aa5165ace25c92ad44edaf178e142a7ea"
+  },
+  "parent_verification": {
+    "unchanged_reviewed_sources": true,
+    "checkout_official_refs_sha256": "ab77508bfa7857a54138f46316b4ed20e3b0fdeb4534c942fe187296d11852dd",
+    "native_workflow_explicit_env_keys": [
+      "CC"
+    ],
+    "scope": "one diagnostic first-C-seed comparison on a fresh hosted worker; never complete-native or release acceptance",
+    "nonblocking_caveats_retained": [
+      "Additional inherited flag denial is not added in this frozen diagnostic; full native acceptance remains separate.",
+      "A final guard exception can leave a nonterminal summary; missing final guards must reject artifact acceptance.",
+      "The four focused methods validate input routing, not native timing or physical timeout enforcement.",
+      "Only the four named credentials are removed; this is reviewed source on a hosted worker, not a security sandbox."
+    ]
+  }
+}

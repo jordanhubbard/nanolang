@@ -2,7 +2,7 @@ name: Diagnostic alternating C-seed source creation
 
 on:
   push:
-    branches: [fix/5.1-stage-source-contracts]
+    branches: [fix/5.1-stage-source-contracts, work/5.1-emitter-leaf-pair-1298-20261208]
     paths:
       - '.github/workflows/cseed-source-comparison.yml'
       - 'scripts/compare_cseed_source_creation.py'
@@ -50,9 +50,44 @@ jobs:
     env:
       CC: ${{ matrix.worker == 'xcode-27' && 'cc' || inputs.compiler || 'clang' }}
     steps:
+      - name: Require my hosted native comparison worker
+        if: github.ref_name == 'work/5.1-emitter-leaf-pair-1298-20261208'
+        run: test '${{ runner.environment }}' = github-hosted
       - uses: actions/checkout@v4
+        if: github.ref_name != 'work/5.1-emitter-leaf-pair-1298-20261208'
         with:
           fetch-depth: 0
+      - name: Check out my native comparison controller
+        if: github.ref_name == 'work/5.1-emitter-leaf-pair-1298-20261208'
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/
+      - name: Check out my frozen original emitter source
+        if: github.ref_name == 'work/5.1-emitter-leaf-pair-1298-20261208'
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          ref: 74f613c604215736f66bcc6915d5a97eaddff2b0
+          path: .test_output/native-emitter-pair/original
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/
+      - name: Check out my frozen leaf candidate source
+        if: github.ref_name == 'work/5.1-emitter-leaf-pair-1298-20261208'
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          ref: 262fe6944a02b27374479bb318270d342be3e6c6
+          path: .test_output/native-emitter-pair/modified
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/
       - name: Require one diagnostic observation mode
         if: inputs.sample_shadows && (inputs.observe_processes || inputs.observe_shadow_phases)
         run: |
@@ -80,7 +115,7 @@ jobs:
         if: inputs.observe_shadow_phases
         run: make -f Makefile.gnu -j2 CC="$CC" test-shadow-completion-observation
       - name: Retain all six planned actual factory attempts
-        if: ${{ !inputs.sample_shadows }}
+        if: ${{ !inputs.sample_shadows && github.ref_name != 'work/5.1-emitter-leaf-pair-1298-20261208' }}
         env:
           BASELINE_SHA: ${{ inputs.baseline || '9baeba459e6ea4c7ebd6c0694cb05fef4d36f401' }}
         run: |
@@ -94,6 +129,14 @@ jobs:
           fi
           python3 scripts/compare_cseed_source_creation.py run \
             --baseline "$BASELINE_SHA" --output .test_output/cseed-source-comparison "${observation[@]}"
+      - name: Compare my exact original first C-seed emitter factory
+        if: github.ref_name == 'work/5.1-emitter-leaf-pair-1298-20261208'
+        run: |
+          ulimit -c 0
+          python3 scripts/compare_cseed_source_creation.py emitter-pair \
+            --baseline 74f613c604215736f66bcc6915d5a97eaddff2b0 \
+            --candidate 262fe6944a02b27374479bb318270d342be3e6c6 \
+            --output .test_output/native-emitter-pair/evidence
       - name: Sample one actual Apple shadow child without native publication
         if: inputs.sample_shadows
         run: |
@@ -107,6 +150,7 @@ jobs:
           name: cseed-source-comparison-${{ runner.os }}-${{ env.CC }}-${{ github.sha }}
           path: |
             .test_output/cseed-source-comparison/
+            .test_output/native-emitter-pair/evidence/
             .test_output/shadow-completion-*/
             .test_output/retirement/capture-toolchain.json
             .test_output/retirement/selected-tools/

@@ -1,5 +1,11 @@
 # My 5.1 compiler architecture and release order
 
+## My frozen native emitter comparison
+
+- [ ] Under #1298 I reuse my existing source-comparison workflow with an explicit first-C-seed-emitter mode. I check out frozen baseline74f613c604215736f66bcc6915d5a97eaddff2b0 and candidate262fe6944a02b27374479bb318270d342be3e6c6 separately, excluding only historical evidence. I require their only non-documentation source difference to be src/env.c and preserve all original factory inputs and Make exports.
+- [ ] I run focused wrong-fixture/source/environment controls once, obtain one consolidated review of this diagnostic runner delta, then compare six ordinary original/modified/modified/original/original/modified first-factory commands on the qualified Darwin worker. I preserve10-second child/300-second command bounds, no per-case tracing, strict source/SDK/tool/image/resource/cleanup guards and all failed samples without retries. I keep the complete two-provider factory and twelve native-emitter methods required later.
+- [ ] I independently read the official-digest-verified comparison artifact before adopting or rejecting the leaf candidate. I do not infer a speedup from isolated stacks or Linux timing, and I do not run another full platform suite before this focused result.
+
 ## My original-image emitter diagnosis
 
 - [x] Under #1298 I sample my unchanged original 180f retained Darwin seed, separately from my cleanup-instrumented derivative and my unadopted fixed-span candidate. My original retained run completed 1,150 shadows and reached report-returned before its original 10-second child deadline; the derivative stopped earlier. I reuse my existing CPU observer, original Make exports and exact provider/tool/source/image guards; I request both existing phase boundaries with one-second observer stack windows: the retained post-report interval is only 2.726 seconds, so an eight-second observer window cannot fit. I preserve product limits and existing validation: a missing dispatch-returned marker still fails observation validation; I retain raw samples for diagnosis without asserting a pass.

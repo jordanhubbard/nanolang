@@ -471,6 +471,145 @@ def run(output, baseline, *, observe_processes=False, observe_shadow_phases=Fals
                (observe_shadow_phases and not summary['phase_observation_valid']))
 
 
+def require_emitter_delta(original, modified):
+    required = {'src/env.c', 'src/main.c', 'src/runtime/shadow_timeout.h',
+                'Makefile.gnu', 'tests/test_native_shadow_emitter.py',
+                'tests/selfhost_shadow_emitter.nano'}
+    if not required <= original.keys() or not required <= modified.keys():
+        raise ValueError('I require every original native-emitter factory input.')
+    changed = {n for n in original.keys() | modified.keys()
+               if not n.startswith('docs/') and original.get(n) != modified.get(n)}
+    if changed != {'src/env.c'}:
+        raise ValueError('I require only the frozen interpreter-copy source delta.')
+
+
+def require_emitter_environment(environment):
+    if (environment.get('NANO_SHADOW_TIMEOUT_SECONDS') not in (None, '10') or
+            any(n in environment for n in ('NANO_SHADOW_TRACE', 'NANO_SHADOW_PHASE_TRACE'))):
+        raise ValueError('I require the ordinary ten-second emitter environment.')
+
+
+def emitter_pair(output, baseline, candidate):
+    """I compare only the exact first C-seed factory, not Bstring or Stage2."""
+    import ci_selfhosted_compound_audit as guard
+    import ci_shadow_cleanup_phases as phases
+    import ci_darwin_shadow_lifecycle as lifecycle
+    import ci_select_capture_clang as pins
+    if sys.platform != 'darwin' or os.uname().machine != 'arm64':
+        raise ValueError('I require my qualified native Darwin ARM64 worker.')
+    if not all(re.fullmatch('[0-9a-f]{40}', s) for s in (baseline, candidate)):
+        raise ValueError('I require both complete frozen product commit SHAs.')
+    require_emitter_environment(os.environ)
+    for n in ('GH_TOKEN', 'GITHUB_TOKEN', 'ACTIONS_RUNTIME_TOKEN', 'ACTIONS_ID_TOKEN_REQUEST_TOKEN'):
+        os.environ.pop(n, None)
+    parent = (ROOT/'.test_output/native-emitter-pair').resolve()
+    if output != parent/'evidence' or (output/'plan.json').exists():
+        raise ValueError('I require one new owned emitter comparison output.')
+    output.mkdir(parents=True, exist_ok=True)
+    roots = {n: parent/n for n in ('original', 'modified')}
+    revisions = dict(original=baseline, modified=candidate)
+    def sources(name):
+        root = roots[name]
+        if root != root.resolve() or subprocess.check_output(
+                ['git', 'rev-parse', 'HEAD'], cwd=root, text=True).strip() != revisions[name]:
+            raise ValueError('I refuse a different frozen product checkout.')
+        guard.PRODUCT = revisions[name]
+        return guard.source_guard(root)
+    before = {n: sources(n) for n in roots}
+    require_emitter_delta(before['original'], before['modified'])
+    write(output/'sources-before.json', before)
+    config = json.loads((ROOT/'.test_output/retirement/capture-toolchain.json').read_text())
+    paths = {n: Path(shutil.which(n)).resolve(strict=True) for n in ('cc', 'make', 'python3', 'as', 'ld')}
+    paths.update({'compiler-'+n: Path(r['path']) for n, r in config['tools'].items()})
+    paths['sdk-settings'] = Path(config['sdk_root'])/'SDKSettings.json'
+    def tools():
+        return {n: dict(path=str(p), sha256=digest(p)) for n, p in paths.items()}
+    tools_before = tools()
+    if (config['sdk_root'] != str(pins.SDK) or config['sdk_version'] != pins.SDK_VERSION or
+            tools_before['sdk-settings']['sha256'] != config['sdk_settings_sha256'] or
+            paths['cc'] != Path(config['wrappers']['cc']['path']) or
+            tools_before['cc']['sha256'] != config['wrappers']['cc']['sha256'] or
+            paths['cc'].read_text() != pins.wrapper_source(Path(config['tools']['clang']['path'])) or
+            os.environ.get('CC', 'cc') not in ('cc', str(paths['cc'])) or
+            os.environ.get('SDKROOT') != config['sdk_root'] or
+            os.environ.get('DEVELOPER_DIR') != config['developer_dir']):
+        raise ValueError('I refuse a changed qualified SDK or compiler wrapper.')
+    for n, expected in pins.PINS.items():
+        if tools_before['compiler-'+n]['sha256'] != expected:
+            raise ValueError('I refuse a changed qualified native tool.')
+    write(output/'tools-before.json', tools_before)
+    write(output/'capture-toolchain.json', config)
+    (output/'selected-tools').mkdir()
+    for n, p in paths.items():
+        shutil.copyfile(p, output/'selected-tools'/n)
+    plan = dict(observer=subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(),
+                baseline=baseline, candidate=candidate, order=ORDER, factory='first-native-emitter-cseed',
+                shadow_seconds=10, command_seconds=300, build_seconds=1500,
+                qualification=False, complete_factory_accepted=False, release_accepted=False)
+    write(output/'plan.json', plan)
+    result = dict(plan=plan, builds={}, samples=[], terminal=False)
+    images, environments = {}, {}
+    try:
+        for n, root in roots.items():
+            health(output, 'before-build-'+n)
+            directory = output/'builds'/n; directory.mkdir(parents=True)
+            environments[n] = dict(os.environ, **phases.original_test_environment(root, directory))
+            started = time.monotonic()
+            lifecycle.captured(['make', '-f', 'Makefile.gnu', '-j2', 'CC='+environments[n]['CC'], 'bin/nanoc_c'],
+                               directory, 'build', cwd=root, env=environments[n], timeout=1500)
+            image = root/'bin/nanoc_c'; guard.native_image(image.read_bytes(), True)
+            images[n] = digest(image); shutil.copyfile(image, directory/'nanoc_c')
+            result['builds'][n] = dict(seconds=time.monotonic()-started, image_sha256=images[n])
+        write(output/'images-before.json', images)
+        for i, n in enumerate(ORDER):
+            health(output, 'before-sample-'+str(i))
+            directory = output/'samples'/(str(i)+'-'+n); directory.mkdir(parents=True)
+            scratch = directory/'tmp'; scratch.mkdir()
+            argv = [str(roots[n]/'bin/nanoc_c'), str(roots[n]/'tests/selfhost_shadow_emitter.nano'),
+                    '-o', str(scratch/'nanoc_c')]
+            started = time.monotonic(); code = 0; expired = False
+            try:
+                lifecycle.captured(argv, directory, 'factory', cwd=roots[n],
+                                   env=dict(environments[n], TMPDIR=str(scratch)), timeout=300)
+            except subprocess.CalledProcessError as error:
+                code = error.returncode
+            except subprocess.TimeoutExpired:
+                code = None; expired = True
+            seconds = time.monotonic()-started
+            product = scratch/'nanoc_c'
+            if code == 0 and not expired:
+                guard.native_image(product.read_bytes(), True)
+            result['samples'].append(dict(index=i, variant=n, argv=argv, returncode=code,
+                timed_out=expired, wall_seconds=seconds,
+                product_sha256=digest(product) if product.is_file() else None))
+            if sources(n) != before[n] or digest(roots[n]/'bin/nanoc_c') != images[n] or tools() != tools_before:
+                raise ValueError('I refuse changed comparison source, image or tool inputs.')
+            write(output/'summary.json', result)
+        result['all_first_factories_passed'] = all(s['returncode'] == 0 and not s['timed_out'] for s in result['samples'])
+        return int(not result['all_first_factories_passed'])
+    except BaseException as error:
+        result['error'] = repr(error)
+        raise
+    finally:
+        after = {n: sources(n) for n in roots}; tools_after = tools()
+        images_after = {n: digest(roots[n]/'bin/nanoc_c') for n in images}
+        hosts = {}; (output/'present-hosts').mkdir()
+        for n, root in roots.items():
+            for base in (root/'modules', root/'obj/module_cache'):
+                for path in sorted(base.rglob('*.dylib')):
+                    body = path.read_bytes(); guard.native_image(body, True)
+                    key = n+'-'+digest(path)+'-'+path.name
+                    (output/'present-hosts'/key).write_bytes(body)
+                    hosts[n+':'+str(path.relative_to(root))] = dict(retained=key, sha256=digest(path))
+        write(output/'present-host-libraries.json', hosts)
+        write(output/'sources-after.json', after); write(output/'tools-after.json', tools_after)
+        write(output/'images-after.json', images_after)
+        result.update(terminal=True, guards_match=before == after and tools_before == tools_after and images == images_after)
+        write(output/'summary.json', result)
+        if not result['guards_match']:
+            raise ValueError('I refuse changed final comparison guards.')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest='mode', required=True)
@@ -480,7 +619,13 @@ def main():
     compare.add_argument('--observe-processes', action='store_true')
     compare.add_argument('--observe-shadow-phases', action='store_true')
     sample = sub.add_parser('sample'); sample.add_argument('root', type=Path)
+    emitter = sub.add_parser('emitter-pair')
+    emitter.add_argument('--output', type=Path, required=True)
+    emitter.add_argument('--baseline', required=True)
+    emitter.add_argument('--candidate', required=True)
     args = parser.parse_args()
+    if args.mode == 'emitter-pair':
+        return emitter_pair(args.output.resolve(), args.baseline, args.candidate)
     if args.mode == 'sample':
         sys.path.insert(0, str(args.root.resolve()))
         os.chdir(args.root)
