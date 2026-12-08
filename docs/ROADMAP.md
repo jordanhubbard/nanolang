@@ -1,3 +1,12 @@
+## My current release-gate simplification
+
+My owner directs me to remove duplicate release gates and gates with no documented product-bug discovery. Missing history counts as zero. I preserve surviving regression assertions, historical failures and authorization boundaries. I track this work in [#1360](https://github.com/jordanhubbard/nanolang/issues/1360).
+
+- [x] I inventory every effective, proposed and documented release gate, its enforcement, input/profile and covered commands in [my consolidated inventory](release-gates/README.md):82candidate jobs/151declared possible legs,21main jobs/35legs; aliases and diagnostics are explicit.
+- [x] I link documented discoveries to specific gates, distinguish product failures from gate machinery, and classify missing documented discovery as zero. Original mandatory product/security acceptance remains required.
+- [ ] I remove duplicate and zero-value gates from live policy, workflows, scripts and current instructions, preserving unrelated protections and productive regression coverage.
+- [ ] I verify the changed wiring, obtain one consolidated independent review, push the change and finish any concrete external enforcement approval.
+
 # My Roadmap
 
 - [ ] Under #976 I repair the private map preparation harness link ordering from hosted39693111839/job119543866810: I retain GCC strict syntax success and object/archive symbol dependencies, keep every selected input/flag while placing COMMON archives after ordinary users, qualify an actual single-pass link control and the preparation harness, then require exact hosted confirmation. [My local preparation and GNU single-pass controls](evidence/map-harness-link-order-20261021/README.md) pass; hosted confirmation remains pending. I own `fix/5.1-map-harness-link-order` from5188d6214; no frontend rebuild or runtime admission changes.

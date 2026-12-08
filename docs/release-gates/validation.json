@@ -1,0 +1,20 @@
+{
+  "scope": "gate wiring and policy only; no product qualification or settings application",
+  "reviewed_parent": "82c0f4f8097bfe41f4fc64f8f887865a43d85fa4",
+  "pinned_files_unchanged": true,
+  "retained_ci_definitions": "exact semantic equality after fast-gate -> changes dependency rename",
+  "workflow_dependencies": "all resolve",
+  "shell_syntax": "passed",
+  "diff_whitespace": "passed",
+  "product_source_changed": false,
+  "focused_controls": {
+    "source": "candidate",
+    "tests": 66,
+    "seconds": 103.435,
+    "result": "PASS",
+    "log_sha256": "1302178e550565bd57388447fa09737480be4c2cdbc243004cb529b73d9028be"
+  },
+  "historical_failure_log_sha256": "c0609327d5200ed0b5b1124e882ab7e9e2807a23e2a0484b629587ea742df8a2",
+  "release_accepted": false,
+  "settings_applied": false
+}
