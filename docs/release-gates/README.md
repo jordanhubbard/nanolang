@@ -136,21 +136,26 @@ records hashes and sizes for the retained inputs under
 
 ## My enforcement state
 
-The local workflow/script/instruction changes retire the gates above. My
-[observed ruleset](observed-ruleset.json) remains the 11-context live snapshot.
-The exact [retirement-only payload](retirement-only-ruleset.json) preserves
-unrelated protections and retains two live contexts. The separate
-[5.1 proposal](proposed-ruleset.json) retains eleven future contexts; applying
-its nine additions is outside this removal operation. [My consolidated correction review](review-final.json) approves both patches
-and the retirement-only proposal after the [initial review](review-initial.json)
-finds the bundled scope-test deletion. I correct its minor main-side branch
-wording here. The parent verifies the two retained check rows against the live
-snapshot: neither had an integration_id, and both are preserved exactly.
-[My focused controls](validation.json) record105passes and one existing optional
-authoring skip, not release acceptance. I do not claim remote retirement until settings are
-approved/applied and the relevant source changes land. I keep #1360 open until
-that work is complete. I do not merge the unqualified 5.1 product stack into
-main to deliver a gate-only change.
+My owner approves the exact retirement-only payload. I apply it to ruleset
+21250292 and read back the live settings: eleven required contexts become two,
+nine are removed and none are added. Every editable field matches the approved
+payload. The deletion, non-fast-forward, PR, Copilot, branch-condition and bypass
+settings, and both retained producer rows are unchanged. My
+[application receipt](ruleset-application-receipt.json) records that result.
+
+My [observed ruleset](observed-ruleset.json) remains the historical eleven-context
+snapshot; it is not the current live state. The exact
+[retirement-only payload](retirement-only-ruleset.json) is now applied. My separate
+[5.1 proposal](proposed-ruleset.json) retains eleven future contexts; its nine
+additions remain outside this removal operation. I retain my
+[initial review](review-initial.json) and [consolidated correction approval](review-final.json),
+with [focused controls](validation.json):105passes/one optional authoring skip.
+The earlier report's main-side scope-test wording is corrected above.
+
+Main landing and application to the active 5.1 integration branch remain pending.
+I keep #1360 open until the source changes land. I do not merge the unqualified
+5.1 product stack into main to deliver a gate-only policy change, and I do not
+count this settings operation as native, emitter or full-release acceptance.
 
 The approved delivery-plan archive still contains the old freshness command in
 its historical prose. I preserve that signed/pinned plan rather than changing

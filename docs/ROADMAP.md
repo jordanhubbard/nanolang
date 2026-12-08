@@ -7,7 +7,8 @@ My owner directs me to remove duplicate release gates and gates with no document
 - [ ] I evaluate each OS/compiler matrix leg separately under my owner’s explicit answer, then remove duplicate and zero-value gates from live policy, workflows, scripts and current instructions, preserving unrelated protections and productive regression coverage.
 - [x] I restore the exact original scope-refusal class after independent review finds it bundled with the retired freshness tests, and retain the existing developer-tool unit controls. My final focused controls give105passes/one optional authoring skip, with exact sparse-fixture recovery rerunning only the failed test.
 - [x] I obtain consolidated correction approval for both frozen source patches and the removal-only payload, after preserving the original scope class and applying my owner’s per-leg answer. I retain the initial rejection and final approval; the two live retained producer rows match exactly.
-- [ ] I push both reviewed patches and obtain exact #1051 settings approval before coordinated live retirement and main landing. My retirement-only payload removes9live contexts, retains2andadds0; the separate eleven-context 5.1 restoration proposal stays unapplied.
+- [x] I push both reviewed patches and apply my owner-approved exact removal-only payload to ruleset21250292. Readback verifies11required contexts become2,9removed/0added, with unrelated protections and retained producer rows unchanged. The separate eleven-context 5.1 restoration proposal stays unapplied.
+- [ ] I land the reviewed gate-only main patch through the remaining required checks and integrate the candidate-only policy without disturbing existing work or accepting the unresolved native deadline.
 
 # My Roadmap
 
