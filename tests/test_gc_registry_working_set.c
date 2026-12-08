@@ -55,8 +55,52 @@ static bool epoch(size_t count) {
     gc_shutdown(); gc_shutdown();
     return compact;
 }
+static void *finalizer_spawned[80];
+static size_t finalizer_calls;
+static void release_finalizer(void *owner) {
+    assert(!gc_is_managed(owner));
+    assert(*(unsigned char *)owner == 73);
+    assert(gc_get_stats().num_objects == 0);
+    ++finalizer_calls;
+    for (size_t i = 0; i < 80; ++i) {
+        finalizer_spawned[i] = gc_alloc(1, GC_TYPE_STRING);
+        assert(finalizer_spawned[i]);
+        *(unsigned char *)finalizer_spawned[i] = (unsigned char)i;
+    }
+}
+static void retained_foreign_and_finalizer(void) {
+    int foreign_stack = 19;
+    void *foreign_heap = malloc(31); assert(foreign_heap);
+    gc_release(NULL); gc_release(&foreign_stack); gc_release(foreign_heap);
+    gc_init();
+    void *owner = gc_alloc_opaque(1, release_finalizer); assert(owner);
+    *(unsigned char *)owner = 73;
+    GCStats live = gc_get_stats();
+    gc_release(&foreign_stack); gc_release(foreign_heap);
+    gc_release((unsigned char *)owner + 1);
+    gc_release(gc_get_header(owner));
+    assert(gc_get_stats().num_objects == live.num_objects);
+    assert(gc_get_stats().current_usage == live.current_usage);
+    gc_retain(owner); gc_release(owner);
+    assert(gc_is_managed(owner) && gc_get_header(owner)->ref_count == 1);
+    assert(finalizer_calls == 0 && *(unsigned char *)owner == 73);
+    gc_release(owner);
+    assert(finalizer_calls == 1 && !gc_is_managed(owner));
+    assert(gc_state.hash_bucket_count > GC_HASH_INITIAL_SIZE);
+    for (size_t i = 0; i < 80; ++i) {
+        assert(gc_is_managed(finalizer_spawned[i]));
+        assert(*(unsigned char *)finalizer_spawned[i] == (unsigned char)i);
+        gc_release(finalizer_spawned[i]);
+    }
+    GCStats empty = gc_get_stats();
+    assert(empty.num_objects == 0 && empty.current_usage == 0);
+    assert(empty.total_allocated == empty.total_freed);
+    gc_shutdown();
+    gc_release(owner); gc_release(foreign_heap); free(foreign_heap);
+}
 int main(void) {
     setvbuf(stdout, NULL, _IOLBF, 0);
+    retained_foreign_and_finalizer();
     const size_t counts[] = {16, 64, 256, 1024, 4096, 16};
     bool compact = true;
     for (size_t i = 0; i < sizeof counts / sizeof *counts; ++i)

@@ -110,19 +110,20 @@ static bool gc_hash_add(void* ptr) {
     return false;
 }
 
+/* I retain a live registry slot only until the next registry mutation. */
+static GCHashEntry **gc_hash_slot(void *ptr) {
+    GCHashEntry **slot = &gc_state.hash_table[gc_hash_ptr(ptr)];
+    while (*slot && (*slot)->ptr != ptr) slot = &(*slot)->next;
+    return slot;
+}
+
 /* Remove pointer from hash table */
 static void gc_hash_remove(void* ptr) {
-    size_t idx = gc_hash_ptr(ptr);
-    GCHashEntry** current = &gc_state.hash_table[idx];
-    
-    while (*current != NULL) {
-        if ((*current)->ptr == ptr) {
-            GCHashEntry* to_free = *current;
-            *current = (*current)->next;
-            free(to_free);
-            return;
-        }
-        current = &(*current)->next;
+    GCHashEntry **slot = gc_hash_slot(ptr);
+    if (*slot) {
+        GCHashEntry *entry = *slot;
+        *slot = entry->next;
+        free(entry);
     }
 }
 
@@ -314,13 +315,14 @@ void gc_retain(void* ptr) {
 
 /* Decrement reference count and potentially free */
 void gc_release(void* ptr) {
-    if (ptr == NULL) {
+    if (ptr == NULL || !gc_state.initialized) {
         return;
     }
 
     /* Safety check: only release GC-managed pointers */
     /* This allows safe release of potentially borrowed references */
-    if (!gc_is_managed(ptr)) {
+    GCHashEntry **slot = gc_hash_slot(ptr);
+    if (!*slot) {
         return;  /* Not GC-managed - nothing to release */
     }
 
@@ -346,7 +348,10 @@ void gc_release(void* ptr) {
         }
         
         /* Remove from hash table - O(1) average */
-        gc_hash_remove(ptr);
+        /* I unlink before any finalizer can allocate or resize my registry. */
+        GCHashEntry *entry = *slot;
+        *slot = entry->next;
+        free(entry);
         
         /* Update statistics */
         gc_state.stats.total_freed += header->size;
