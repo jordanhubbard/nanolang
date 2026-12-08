@@ -1,0 +1,9 @@
+{
+  "test_record_name_copy.c": "0674fbf966e80bc691b8fd4ad58823ff1da736366dc03904f6f14d03665b475c",
+  "candidate.diff": "89e1ad8198e07c5a86b2b46b83d4cb43a3a323109c8a01ee0b0484894d75afe9",
+  "controls.json": "bcf8de2e63d7a41a6abf9011c2a504a4eb9d36deab65476108e4984d503642ab",
+  "candidate-env.c": "5fbc75dce5030a4b5d2d536e90a9c38c89ecd50ac82617f79f4c236541033683",
+  "test_packed_record_copy.c": "0b864917e401e8b8648a7fc9e6d771b81a7abe087b2d3dcebbe66cbf6339cea3",
+  "test_native_shadow_emitter.py": "220565d5e09692817bb6e0c5346d857b26b9d56c38e7877cf466906d670c78d5",
+  "baseline-env.c": "fb1626a99995db550b53d1748fc933ac02c7cfb6f12b844cfbc4f78e09276f29"
+}

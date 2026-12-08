@@ -1,5 +1,15 @@
 # My 5.1 compiler architecture and release order
 
+## My current exact-copy implementation correction
+
+My source/security review and focused control receipts are [retained together](evidence/packed-copy-leaves-1298-20261208/README.md). My Darwin emitter result remains a failure.
+
+- [x] Under #1298 I preserve the verified focused Darwin timeout: original 10-second child, signal 9/reaped, only dispatch-start/no per-case progress, no report/cleanup attribution. My actual original 180f and observed ARM64 binaries both fold the 1..64 constant-copy switch back into a dynamic `memcpy` call. I retain that code-generation evidence without calling it runtime-frequency or causal proof.
+- [x] I keep fixed-span copies constant through separate non-inlined private leaves for 1..64 bytes, preserving the SDK `memcpy` operation, zero-span behavior, exact single copy, large-span fallback, allocations and lifetime/alias rules. I change no product deadline or native/SDK guard.
+- [x] I run the existing focused copy/interpreter correctness controls and an overcopy sensitivity control once for the corrected source, check emitted code, then obtain one consolidated source/security review. I reuse only exact matching unchanged inputs.
+- [x] I retain one six-sample local first-C-seed-stage comparison under the original bounds: all pass, baseline median61.7273seconds/candidate62.1809seconds, overlapping ranges and no established local speedup. I do not count this as Darwin or complete-factory acceptance.
+- [ ] Only after those controls pass, I measure the unchanged complete factory with its original 10/300 bounds and paired inputs before any new full native/platform suite. I keep unsuccessful comparisons and all 33 release commitments open until their original acceptance is proved.
+
 ## My current release-gate simplification
 
 My owner directs me to remove duplicate release gates and gates with no documented product-bug discovery. Missing history counts as zero. I preserve surviving regression assertions, historical failures and authorization boundaries. I track this work in [#1360](https://github.com/jordanhubbard/nanolang/issues/1360).

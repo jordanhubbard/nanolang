@@ -1,0 +1,31 @@
+{
+  "samples_seconds": {
+    "original": [
+      62.88071468699491,
+      60.82712005398935,
+      61.727293068979634
+    ],
+    "modified": [
+      62.18086218900862,
+      62.481078331999015,
+      61.62837318901438
+    ]
+  },
+  "medians_seconds": {
+    "original": 61.727293068979634,
+    "modified": 62.18086218900862
+  },
+  "means_seconds": {
+    "original": 61.811709269987965,
+    "modified": 62.09677123667401
+  },
+  "observed_local_speedup_established": false,
+  "darwin_emitter_accepted": false,
+  "full_factory_or_release_accepted": false,
+  "source_sha256": "5fbc75dce5030a4b5d2d536e90a9c38c89ecd50ac82617f79f4c236541033683",
+  "baseline": "74f613c604215736f66bcc6915d5a97eaddff2b0",
+  "child_seconds": 10,
+  "whole_command_seconds": 300,
+  "all_six_first_cseed_factory_commands_passed": true,
+  "qualification": false
+}

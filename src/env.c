@@ -2200,34 +2200,48 @@ StructValue *allocate_struct_carrier(const char *name, char **fields, int field_
 #define NANO_PACKED_RECORD_COPY 1
 #define NANO_PRIVATE_VALUE_COPY 1
 #define NANO_PACKED_NAME_SPANS 1
+#ifndef NANO_DISABLE_PACKED_NAME_SPANS
+/* I keep each size constant in its own leaf; optimizers merge switch-arm
+ * memcpy calls back into one variable-size call before lowering them. */
+#define NANO_FOR_EACH_PACKED_SPAN(F) \
+    F(1) F(2) F(3) F(4) F(5) F(6) F(7) F(8) \
+    F(9) F(10) F(11) F(12) F(13) F(14) F(15) F(16) \
+    F(17) F(18) F(19) F(20) F(21) F(22) F(23) F(24) \
+    F(25) F(26) F(27) F(28) F(29) F(30) F(31) F(32) \
+    F(33) F(34) F(35) F(36) F(37) F(38) F(39) F(40) \
+    F(41) F(42) F(43) F(44) F(45) F(46) F(47) F(48) \
+    F(49) F(50) F(51) F(52) F(53) F(54) F(55) F(56) \
+    F(57) F(58) F(59) F(60) F(61) F(62) F(63) F(64)
+#if defined(__GNUC__) || defined(__clang__)
+#define NANO_PACKED_COPY_NOINLINE __attribute__((noinline))
+#else
+#define NANO_PACKED_COPY_NOINLINE
+#endif
+#define NANO_DEFINE_PACKED_SPAN(n) \
+    static NANO_PACKED_COPY_NOINLINE void copy_struct_packed_span_##n( \
+            char *destination, const char *source) { \
+        memcpy(destination, source, n); \
+    }
+NANO_FOR_EACH_PACKED_SPAN(NANO_DEFINE_PACKED_SPAN)
+#undef NANO_DEFINE_PACKED_SPAN
+#undef NANO_PACKED_COPY_NOINLINE
+#endif
 static inline void copy_struct_packed_name_bytes(char *destination, const char *source, size_t bytes) {
 #ifndef NANO_DISABLE_PACKED_NAME_SPANS
-    /* I keep one exact copy while exposing small spans to my compiler. */
-#define NANO_COPY_NAME_SPAN(n) case n: memcpy(destination, source, n); return;
+    /* I retain one exact SDK copy, including the terminator. */
+#define NANO_COPY_NAME_SPAN(n) case n: copy_struct_packed_span_##n(destination, source); return;
     switch (bytes) {
         case 0: return;
-        NANO_COPY_NAME_SPAN(1) NANO_COPY_NAME_SPAN(2) NANO_COPY_NAME_SPAN(3) NANO_COPY_NAME_SPAN(4)
-        NANO_COPY_NAME_SPAN(5) NANO_COPY_NAME_SPAN(6) NANO_COPY_NAME_SPAN(7) NANO_COPY_NAME_SPAN(8)
-        NANO_COPY_NAME_SPAN(9) NANO_COPY_NAME_SPAN(10) NANO_COPY_NAME_SPAN(11) NANO_COPY_NAME_SPAN(12)
-        NANO_COPY_NAME_SPAN(13) NANO_COPY_NAME_SPAN(14) NANO_COPY_NAME_SPAN(15) NANO_COPY_NAME_SPAN(16)
-        NANO_COPY_NAME_SPAN(17) NANO_COPY_NAME_SPAN(18) NANO_COPY_NAME_SPAN(19) NANO_COPY_NAME_SPAN(20)
-        NANO_COPY_NAME_SPAN(21) NANO_COPY_NAME_SPAN(22) NANO_COPY_NAME_SPAN(23) NANO_COPY_NAME_SPAN(24)
-        NANO_COPY_NAME_SPAN(25) NANO_COPY_NAME_SPAN(26) NANO_COPY_NAME_SPAN(27) NANO_COPY_NAME_SPAN(28)
-        NANO_COPY_NAME_SPAN(29) NANO_COPY_NAME_SPAN(30) NANO_COPY_NAME_SPAN(31) NANO_COPY_NAME_SPAN(32)
-        NANO_COPY_NAME_SPAN(33) NANO_COPY_NAME_SPAN(34) NANO_COPY_NAME_SPAN(35) NANO_COPY_NAME_SPAN(36)
-        NANO_COPY_NAME_SPAN(37) NANO_COPY_NAME_SPAN(38) NANO_COPY_NAME_SPAN(39) NANO_COPY_NAME_SPAN(40)
-        NANO_COPY_NAME_SPAN(41) NANO_COPY_NAME_SPAN(42) NANO_COPY_NAME_SPAN(43) NANO_COPY_NAME_SPAN(44)
-        NANO_COPY_NAME_SPAN(45) NANO_COPY_NAME_SPAN(46) NANO_COPY_NAME_SPAN(47) NANO_COPY_NAME_SPAN(48)
-        NANO_COPY_NAME_SPAN(49) NANO_COPY_NAME_SPAN(50) NANO_COPY_NAME_SPAN(51) NANO_COPY_NAME_SPAN(52)
-        NANO_COPY_NAME_SPAN(53) NANO_COPY_NAME_SPAN(54) NANO_COPY_NAME_SPAN(55) NANO_COPY_NAME_SPAN(56)
-        NANO_COPY_NAME_SPAN(57) NANO_COPY_NAME_SPAN(58) NANO_COPY_NAME_SPAN(59) NANO_COPY_NAME_SPAN(60)
-        NANO_COPY_NAME_SPAN(61) NANO_COPY_NAME_SPAN(62) NANO_COPY_NAME_SPAN(63) NANO_COPY_NAME_SPAN(64)
+        NANO_FOR_EACH_PACKED_SPAN(NANO_COPY_NAME_SPAN)
         default: break;
     }
 #undef NANO_COPY_NAME_SPAN
 #endif
     memcpy(destination, source, bytes);
 }
+#ifndef NANO_DISABLE_PACKED_NAME_SPANS
+#undef NANO_FOR_EACH_PACKED_SPAN
+#endif
 static void struct_carrier_initialize_packed(StructValue *record, char *storage, Value *values,
         const StructValue *source, StructCarrierLayout layout) {
     size_t pointers = (size_t)source->field_count * sizeof(char *);

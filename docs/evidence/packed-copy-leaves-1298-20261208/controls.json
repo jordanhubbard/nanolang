@@ -1,0 +1,312 @@
+{
+  "baseline": "74f613c604215736f66bcc6915d5a97eaddff2b0",
+  "candidate_sha256": {
+    "src/env.c": "5fbc75dce5030a4b5d2d536e90a9c38c89ecd50ac82617f79f4c236541033683",
+    "tests/test_record_name_copy.c": "0674fbf966e80bc691b8fd4ad58823ff1da736366dc03904f6f14d03665b475c"
+  },
+  "focused_controls_passed": true,
+  "owned_cleanup": [
+    {
+      "pid": 161534,
+      "returncode": 0
+    },
+    {
+      "pid": 161562,
+      "returncode": 0
+    },
+    {
+      "pid": 161822,
+      "returncode": 0
+    },
+    {
+      "pid": 161833,
+      "returncode": 0
+    },
+    {
+      "pid": 161958,
+      "returncode": 0
+    },
+    {
+      "pid": 161969,
+      "returncode": 0
+    },
+    {
+      "pid": 162228,
+      "returncode": 0
+    },
+    {
+      "pid": 165147,
+      "returncode": 0
+    },
+    {
+      "pid": 170389,
+      "returncode": 0
+    },
+    {
+      "pid": 172191,
+      "returncode": 2
+    }
+  ],
+  "qualification": false,
+  "scopes_terminal": true,
+  "steps": {
+    "correctness-clang-o3": {
+      "argv": [
+        "systemd-run",
+        "--user",
+        "--scope",
+        "--quiet",
+        "--collect",
+        "--slice=app.slice",
+        "--unit=nanolang-packed-leaves-680973052ef647b7.scope",
+        "--property=RuntimeMaxSec=600s",
+        "--property=TimeoutStopSec=2s",
+        "/usr/bin/env",
+        "-i",
+        "CC=/usr/local/bin/clang-23",
+        "GIT_CONFIG_GLOBAL=/dev/null",
+        "GIT_CONFIG_NOSYSTEM=1",
+        "GIT_TERMINAL_PROMPT=0",
+        "HOME=/home/jkh",
+        "LANG=C.UTF-8",
+        "LC_ALL=C.UTF-8",
+        "NANO_BUILD_CACHE=/vol1/nanolang/qualification-sidecars/packed-leaves-1298-1796712124246186644/controls/clang-cache",
+        "PATH=/usr/bin:/bin",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "TMPDIR=/vol1/nanolang/qualification-sidecars/packed-leaves-1298-1796712124246186644/controls/clang-tmp",
+        "make",
+        "-f",
+        "Makefile.gnu",
+        "-j2",
+        "CC=/usr/local/bin/clang-23",
+        "test-record-name-copy",
+        "test-packed-record-copy",
+        "test-private-value-copy",
+        "test-env-record-storage",
+        "test-eval"
+      ],
+      "cwd": "/vol1/nanolang/qualification-sidecars/packed-leaves-1298-1796712124246186644/controls/source-clang",
+      "expected_refusal": false,
+      "pid": 170389,
+      "returncode": 0,
+      "scope": "nanolang-packed-leaves-680973052ef647b7.scope",
+      "seconds": 12.587325872998917,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 50104,
+        "sha256": "b2734b14425622f5e8fd83a3f02b805a1fc027dbfcb69be38e8b30f53943fc26"
+      },
+      "timed_out": false,
+      "timeout_seconds": 615,
+      "worker_argv": [
+        "make",
+        "-f",
+        "Makefile.gnu",
+        "-j2",
+        "CC=/usr/local/bin/clang-23",
+        "test-record-name-copy",
+        "test-packed-record-copy",
+        "test-private-value-copy",
+        "test-env-record-storage",
+        "test-eval"
+      ],
+      "worker_deadline_seconds": 600
+    },
+    "correctness-o3": {
+      "argv": [
+        "systemd-run",
+        "--user",
+        "--scope",
+        "--quiet",
+        "--collect",
+        "--slice=app.slice",
+        "--unit=nanolang-packed-leaves-0dba0092ca544fe3.scope",
+        "--property=RuntimeMaxSec=600s",
+        "--property=TimeoutStopSec=2s",
+        "/usr/bin/env",
+        "-i",
+        "CC=/usr/bin/gcc",
+        "GIT_CONFIG_GLOBAL=/dev/null",
+        "GIT_CONFIG_NOSYSTEM=1",
+        "GIT_TERMINAL_PROMPT=0",
+        "HOME=/home/jkh",
+        "LANG=C.UTF-8",
+        "LC_ALL=C.UTF-8",
+        "NANO_BUILD_CACHE=/vol1/nanolang/qualification-sidecars/packed-leaves-1298-1796712124246186644/controls/o3-cache",
+        "PATH=/usr/bin:/bin",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "TMPDIR=/vol1/nanolang/qualification-sidecars/packed-leaves-1298-1796712124246186644/controls/o3-tmp",
+        "make",
+        "-f",
+        "Makefile.gnu",
+        "-j2",
+        "CC=/usr/bin/gcc",
+        "test-record-name-copy",
+        "test-packed-record-copy",
+        "test-private-value-copy",
+        "test-env-record-storage",
+        "test-eval"
+      ],
+      "cwd": "/vol1/nanolang/qualification-sidecars/packed-leaves-1298-1796712124246186644/controls/source-o3",
+      "expected_refusal": false,
+      "pid": 162228,
+      "returncode": 0,
+      "scope": "nanolang-packed-leaves-0dba0092ca544fe3.scope",
+      "seconds": 24.508136043004924,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 48586,
+        "sha256": "17af9058ddc225a5766760e1fdfb7b43ec62a1d7ffe8e000e704eacc97d7fb75"
+      },
+      "timed_out": false,
+      "timeout_seconds": 615,
+      "worker_argv": [
+        "make",
+        "-f",
+        "Makefile.gnu",
+        "-j2",
+        "CC=/usr/bin/gcc",
+        "test-record-name-copy",
+        "test-packed-record-copy",
+        "test-private-value-copy",
+        "test-env-record-storage",
+        "test-eval"
+      ],
+      "worker_deadline_seconds": 600
+    },
+    "correctness-san": {
+      "argv": [
+        "systemd-run",
+        "--user",
+        "--scope",
+        "--quiet",
+        "--collect",
+        "--slice=app.slice",
+        "--unit=nanolang-packed-leaves-6b6e88a089354d8c.scope",
+        "--property=RuntimeMaxSec=600s",
+        "--property=TimeoutStopSec=2s",
+        "/usr/bin/env",
+        "-i",
+        "ASAN_OPTIONS=detect_leaks=1:abort_on_error=1",
+        "CC=/usr/bin/gcc",
+        "GIT_CONFIG_GLOBAL=/dev/null",
+        "GIT_CONFIG_NOSYSTEM=1",
+        "GIT_TERMINAL_PROMPT=0",
+        "HOME=/home/jkh",
+        "LANG=C.UTF-8",
+        "LC_ALL=C.UTF-8",
+        "NANO_BUILD_CACHE=/vol1/nanolang/qualification-sidecars/packed-leaves-1298-1796712124246186644/controls/san-cache",
+        "PATH=/usr/bin:/bin",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "TMPDIR=/vol1/nanolang/qualification-sidecars/packed-leaves-1298-1796712124246186644/controls/san-tmp",
+        "UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1",
+        "make",
+        "-f",
+        "Makefile.gnu",
+        "-j2",
+        "CC=/usr/bin/gcc",
+        "CFLAGS=-Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer",
+        "LDFLAGS=-lm -lcrypto -fsanitize=address,undefined",
+        "test-record-name-copy",
+        "test-packed-record-copy",
+        "test-private-value-copy",
+        "test-env-record-storage",
+        "test-eval"
+      ],
+      "cwd": "/vol1/nanolang/qualification-sidecars/packed-leaves-1298-1796712124246186644/controls/source-san",
+      "expected_refusal": false,
+      "pid": 165147,
+      "returncode": 0,
+      "scope": "nanolang-packed-leaves-6b6e88a089354d8c.scope",
+      "seconds": 39.38285933199222,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 53844,
+        "sha256": "9ce25be7b3397a851999936abe2b218413f8274f16fd6be082720450fc2612ee"
+      },
+      "timed_out": false,
+      "timeout_seconds": 615,
+      "worker_argv": [
+        "make",
+        "-f",
+        "Makefile.gnu",
+        "-j2",
+        "CC=/usr/bin/gcc",
+        "CFLAGS=-Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer",
+        "LDFLAGS=-lm -lcrypto -fsanitize=address,undefined",
+        "test-record-name-copy",
+        "test-packed-record-copy",
+        "test-private-value-copy",
+        "test-env-record-storage",
+        "test-eval"
+      ],
+      "worker_deadline_seconds": 600
+    },
+    "overcopy-sensitivity": {
+      "argv": [
+        "systemd-run",
+        "--user",
+        "--scope",
+        "--quiet",
+        "--collect",
+        "--slice=app.slice",
+        "--unit=nanolang-packed-leaves-143bbd405eb94d82.scope",
+        "--property=RuntimeMaxSec=600s",
+        "--property=TimeoutStopSec=2s",
+        "/usr/bin/env",
+        "-i",
+        "CC=/usr/bin/gcc",
+        "GIT_CONFIG_GLOBAL=/dev/null",
+        "GIT_CONFIG_NOSYSTEM=1",
+        "GIT_TERMINAL_PROMPT=0",
+        "HOME=/home/jkh",
+        "LANG=C.UTF-8",
+        "LC_ALL=C.UTF-8",
+        "NANO_BUILD_CACHE=/vol1/nanolang/qualification-sidecars/packed-leaves-1298-1796712124246186644/controls/o3-cache",
+        "PATH=/usr/bin:/bin",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "TMPDIR=/vol1/nanolang/qualification-sidecars/packed-leaves-1298-1796712124246186644/controls/o3-tmp",
+        "make",
+        "-f",
+        "Makefile.gnu",
+        "-j2",
+        "CC=/usr/bin/gcc",
+        "test-record-name-copy"
+      ],
+      "cwd": "/vol1/nanolang/qualification-sidecars/packed-leaves-1298-1796712124246186644/controls/source-o3",
+      "expected_refusal": true,
+      "pid": 172191,
+      "returncode": 2,
+      "scope": "nanolang-packed-leaves-143bbd405eb94d82.scope",
+      "seconds": 3.2219150089949835,
+      "stderr": {
+        "bytes": 185,
+        "sha256": "57f896d8ccdf3ef297b080e451aac96e9327e1274e72d5fd158ce10be2fd7fc4"
+      },
+      "stdout": {
+        "bytes": 2888,
+        "sha256": "2cd4b4313d49ad3e4fad4dde90f66e017c1c98cf98c366043c7a318dbf53ecd5"
+      },
+      "timed_out": false,
+      "timeout_seconds": 615,
+      "worker_argv": [
+        "make",
+        "-f",
+        "Makefile.gnu",
+        "-j2",
+        "CC=/usr/bin/gcc",
+        "test-record-name-copy"
+      ],
+      "worker_deadline_seconds": 600
+    }
+  }
+}

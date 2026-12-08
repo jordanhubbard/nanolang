@@ -1,0 +1,10 @@
+{
+  "source_sha256": "5fbc75dce5030a4b5d2d536e90a9c38c89ecd50ac82617f79f4c236541033683",
+  "test_unchanged": true,
+  "baseline_intent": "My 5.1 product branch includes reviewed policy changes; older main is not a substitute for this source.",
+  "plan_sha256": "35acc88f1e73a831d6cfd65e030f34eea9c67d6f54984c4d7ec0c18383c3c5f2",
+  "factory_runner_sha256": "f69e8eed2e389569772744c27967694060dde295a814294cc9033208c7809b08",
+  "helper_sha256": "85cd9fd997e69c9c54228827e9eaf1cb7cae60f7ca9edcdb1f2f20a3317981bf",
+  "review_scope": "source/security and bounded local experiment only; Darwin unresolved",
+  "deadline_source": "src/main.c:571 calls nl_shadow_timeout_seconds(10); my clean experiment environment has no override"
+}

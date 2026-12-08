@@ -1,0 +1,83 @@
+"""I reuse bounded local command custody for one packed-span candidate."""
+import os,sys,json,time,signal,importlib.util,subprocess,hashlib,uuid,re,shutil
+from pathlib import Path
+root=Path('/home/jkh/.worktrees/nanolang/release-gate-value-20261207')
+base=Path(__file__).parent;out=base/'factory';out.mkdir(mode=0o700)
+helper=base/'run-helper.py'
+assert hashlib.sha256(helper.read_bytes()).hexdigest()=='85cd9fd997e69c9c54228827e9eaf1cb7cae60f7ca9edcdb1f2f20a3317981bf'
+spec=importlib.util.spec_from_file_location('h',helper);h=importlib.util.module_from_spec(spec);spec.loader.exec_module(h)
+for sig in h.SIGNALS:signal.signal(sig,h.interrupt)
+h.admit(out,headroom=True)
+head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=root).decode().strip()
+files={'src/env.c':(base/'candidate-env.c').read_bytes(),'tests/test_record_name_copy.c':(base/'candidate-test.c').read_bytes()}
+assert all((root/n).read_bytes()==b for n,b in files.items())
+env=dict(HOME=str(Path.home()),PATH='/usr/bin:/bin',LANG='C.UTF-8',LC_ALL='C.UTF-8',CC='/usr/bin/gcc',GIT_CONFIG_NOSYSTEM='1',GIT_CONFIG_GLOBAL='/dev/null',GIT_TERMINAL_PROMPT='0',PYTHONDONTWRITEBYTECODE='1')
+client=dict(env,XDG_RUNTIME_DIR='/run/user/'+str(os.getuid()),DBUS_SESSION_BUS_ADDRESS='unix:path=/run/user/'+str(os.getuid())+'/bus')
+units=[];result=dict(baseline=head,candidate_sha256={n:hashlib.sha256(b).hexdigest() for n,b in files.items()},qualification=False,steps={})
+def git(source,*a):return subprocess.check_output(['git',*a],cwd=source,env=env,timeout=60).decode().strip()
+def direct(name,args,cwd,limit):
+ rec=h.command(args,cwd,env,out,name,limit);assert rec['returncode']==0 and not rec['timed_out'];return rec
+def run(name,args,source,exports,limit=600,refusal=False):
+ unit='nanolang-packed-leaves-'+uuid.uuid4().hex[:16]+'.scope';units.append(unit)
+ argv=['systemd-run','--user','--scope','--quiet','--collect','--slice=app.slice','--unit='+unit,'--property=RuntimeMaxSec='+str(limit)+'s','--property=TimeoutStopSec=2s','/usr/bin/env','-i',*[k+'='+v for k,v in sorted(exports.items())],*map(str,args)]
+ before=state(source)
+ rec=h.command(argv,source,client,out,name,limit+15);rec.update(scope=unit,worker_argv=list(map(str,args)),worker_deadline_seconds=limit,expected_refusal=refusal);result['steps'][name]=rec
+ assert not rec['timed_out'] and rec['seconds']<limit
+ assert (rec['returncode']!=0 if refusal else rec['returncode']==0)
+ assert state(source)==before
+ return rec
+def clone(label,candidate):
+ source=out/label
+ direct(label+'-clone',['git','clone','--shared','--no-checkout',str(root),str(source)],root,120)
+ git(source,'config','core.sparseCheckout','true');git(source,'config','core.sparseCheckoutCone','false');(source/'.git/info/sparse-checkout').write_text('/*\n!/docs/evidence/\n')
+ direct(label+'-checkout',['git','checkout','--detach',head],source,120)
+ assert not git(source,'diff','--name-only')
+ if candidate:
+  for n,b in files.items():(source/n).write_bytes(b)
+ return source
+def state(source):
+ names=git(source,'ls-files','-z').split('\0')
+ return {n:h.sha(source/n) for n in names if n and not n.startswith('docs/evidence/') and (source/n).is_file()}
+def exports(label,san=False):
+ e=dict(env)
+ for key,suffix in [('TMPDIR','tmp'),('NANO_BUILD_CACHE','cache')]:
+  d=out/(label+'-'+suffix);d.mkdir(mode=0o700);e[key]=str(d)
+ if san:e.update(ASAN_OPTIONS='detect_leaks=1:abort_on_error=1',UBSAN_OPTIONS='halt_on_error=1:print_stacktrace=1')
+ return e
+
+try:
+ original=clone('source-original',False); modified=clone('source-modified',True)
+ sources={'original':original,'modified':modified}
+ # I require exactly one product-source delta and otherwise identical tracked inputs.
+ original_state=state(original); modified_state=state(modified)
+ assert {n for n in original_state if original_state[n]!=modified_state[n]}=={'src/env.c'}
+ tools={str(Path(shutil.which(n)).resolve()):h.sha(Path(shutil.which(n)).resolve()) for n in ['gcc','make','as','ld','git']}
+ h.write(out/'inputs.json',dict(baseline=head,original=original_state,modified=modified_state,tools=tools,order=['original','modified','modified','original','original','modified'],shadow_seconds=10,command_seconds=300,qualification=False))
+ images={}
+ for label,source in sources.items():
+  e=exports('build-'+label)
+  run('build-'+label,['make','-f','Makefile.gnu','-j2','CC=/usr/bin/gcc','bin/nanoc_c'],source,e,1500)
+  images[label]=h.sha(source/'bin/nanoc_c')
+ h.write(out/'images-before.json',images)
+ for i,label in enumerate(['original','modified','modified','original','original','modified']):
+  name='sample-'+str(i)+'-'+label;source=sources[label];e=exports(name)
+  # I obtain exports through the actual original Makefile before the factory.
+  reporter=out/(name+'-report.py');reporter.write_text('import os,json\nprint(json.dumps({k:os.environ[k] for k in ("NANO_BUILD_CACHE","LDFLAGS","CC")}))\n')
+  extension=out/(name+'.mk');extension.write_text('.PHONY: __nano_factory_environment\n__nano_factory_environment:\n\t@python3 '+str(reporter)+'\n')
+  run(name+'-environment',['make','--no-print-directory','-f','Makefile.gnu','-f',str(extension),'CC=/usr/bin/gcc','__nano_factory_environment'],source,e,15)
+  selected=json.loads((out/(name+'-environment.stdout')).read_text());assert selected['NANO_BUILD_CACHE']==e['NANO_BUILD_CACHE'] and selected['CC']==e['CC'];e.update(selected)
+  assert not any(k in e for k in ('GH_TOKEN','GITHUB_TOKEN','GH_ENTERPRISE_TOKEN','GITHUB_ENTERPRISE_TOKEN','NANO_SHADOW_TIMEOUT_SECONDS','NANO_SHADOW_TRACE','NANO_SHADOW_PHASE_TRACE'))
+  run(name,[source/'bin/nanoc_c',source/'tests/selfhost_shadow_emitter.nano','-o',out/(name+'-emitter')],source,e,300)
+  assert h.sha(source/'bin/nanoc_c')==images[label]
+ assert original_state==state(original) and modified_state==state(modified)
+ assert tools=={n:h.sha(Path(n)) for n in tools}
+ assert all((root/n).read_bytes()==b for n,b in files.items())
+ result['local_first_factory_comparison_completed']=True
+except BaseException as e:
+ result['failure']={'type':type(e).__name__,'message':str(e)};raise
+finally:
+ result['owned_cleanup']=h.stop_owned()
+ for u in units:
+  subprocess.run(['systemctl','--user','stop',u],env=client,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=6)
+  active=subprocess.run(['systemctl','--user','is-active',u],env=client,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=6);assert active.returncode!=0
+ result['scopes_terminal']=True;h.write(out/'result.json',result)

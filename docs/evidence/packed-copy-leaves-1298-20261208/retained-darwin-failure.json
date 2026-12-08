@@ -1,0 +1,91 @@
+{
+  "run": 47998216030,
+  "artifact_id": 16141010479,
+  "retained_emitter_files": [
+    "emitter/compiler.stderr",
+    "emitter/compiler.stdout",
+    "emitter/journal-census.json",
+    "emitter/phases.json",
+    "emitter/readback.json",
+    "emitter/result.json"
+  ],
+  "product_exit": 1,
+  "outer_command_elapsed_seconds": 174.25373995899997,
+  "outer_command_timeout_seconds": 300,
+  "child_deadline_seconds": 10,
+  "parent_start_to_reap_seconds": 10.487992,
+  "dispatch_to_reap_upper_bound_seconds": 10.487514,
+  "dispatch_after_parent_start_seconds": 0.000478,
+  "supervisor": {
+    "event": "cseed-shadow-phase",
+    "phase": "supervisor-status",
+    "pid": 9764,
+    "child_pid": 14288,
+    "clock_ok": true,
+    "monotonic_seconds": 529,
+    "monotonic_nanoseconds": 199329000,
+    "wait_result": 14288,
+    "wait_status": 9,
+    "reaped": true,
+    "signal": 9,
+    "exit_code": -1,
+    "parent_timeout": true,
+    "clock_failure": false,
+    "completed": false,
+    "deadline_seconds": 10,
+    "parent_start_clock_ok": true,
+    "parent_start_seconds": 518,
+    "parent_start_nanoseconds": 711337000
+  },
+  "all_retained_phase_rows": [
+    {
+      "event": "cseed-shadow-phase",
+      "phase": "dispatch-start",
+      "pid": 14288,
+      "clock_ok": true,
+      "monotonic_seconds": 518,
+      "monotonic_nanoseconds": 711815000,
+      "value": 10
+    },
+    {
+      "event": "cseed-shadow-phase",
+      "phase": "supervisor-status",
+      "pid": 9764,
+      "child_pid": 14288,
+      "clock_ok": true,
+      "monotonic_seconds": 529,
+      "monotonic_nanoseconds": 199329000,
+      "wait_result": 14288,
+      "wait_status": 9,
+      "reaped": true,
+      "signal": 9,
+      "exit_code": -1,
+      "parent_timeout": true,
+      "clock_failure": false,
+      "completed": false,
+      "deadline_seconds": 10,
+      "parent_start_clock_ok": true,
+      "parent_start_seconds": 518,
+      "parent_start_nanoseconds": 711337000
+    }
+  ],
+  "stdout_bytes": 0,
+  "per_shadow_trace_enabled": false,
+  "retained_per_case_event_count": 0,
+  "journal_census_events": [],
+  "report_markers_seen": false,
+  "cleanup_markers_seen": false,
+  "last_observed_child_boundary": "dispatch-start",
+  "last_completed_shadow_case": "not observable in this trace",
+  "failure_localization": "after dispatch entry, before any recorded reporting/cleanup progress; check_callback_shadows and ordinary shadow-scope selection/evaluation are inside this interval",
+  "cleanup_attribution_established": false,
+  "ordinary_emitter_pass": false,
+  "rerun_authorized_by_this_readback": false,
+  "source_hooks": [
+    {
+      "line": 594,
+      "source": "        /* I isolate compiler state, not host authority. */\n        signal(SIGALRM, SIG_DFL);\n        alarm((unsigned)shadow_seconds);\n        if (dup2(STDERR_FILENO, STDOUT_FILENO) < 0) _exit(1);\n        nl_shadow_observe_phase(observe, \"dispatch-start\", shadow_seconds);\n\n        int callback_status = check_callback_shadows(program, env, modules, input,\n                                                     opts->test_imports);\n        bool passed = callback_status != 0 ? callback_status > 0 :\n            run_shadow_tests_scope(program, env, modules, input,\n                                   opts->test_imports, opts->verbose);\n        /* I retire ordinary shadow arrays before publishing child completion. */"
+    }
+  ],
+  "specific_function_or_case_established": false
+}
