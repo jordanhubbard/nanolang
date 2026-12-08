@@ -480,87 +480,7 @@ shadow parser_is_at_end {
 
 /* Helper: Copy parser with new position */
 fn parser_with_position(p: Parser, new_position: int) -> Parser {
-    return Parser {
-        tokens: p.tokens, file_name: p.file_name, 
-        position: new_position,
-        token_count: p.token_count,
-        has_error: p.has_error,
-        diagnostics: p.diagnostics,
-        numbers: p.numbers,
-        floats: p.floats,
-        strings: p.strings,
-        bools: p.bools,
-        identifiers: p.identifiers,
-        binary_ops: p.binary_ops,
-        calls: p.calls,
-        module_qualified_calls: p.module_qualified_calls,
-        call_args: p.call_args,
-        array_elements: p.array_elements,
-        array_literals: p.array_literals,
-        lets: p.lets,
-        sets: p.sets,
-        ifs: p.ifs,
-        whiles: p.whiles,
-        fors: p.fors,
-        returns: p.returns,
-        blocks: p.blocks,
-        unsafe_blocks: p.unsafe_blocks,
-        prints: p.prints,
-        asserts: p.asserts,
-        functions: p.functions,
-        shadows: p.shadows,
-        structs: p.structs,
-        struct_literals: p.struct_literals,
-        field_accesses: p.field_accesses,
-        enums: p.enums,
-        unions: p.unions,
-        union_constructs: p.union_constructs,
-        matches: p.matches,
-        imports: p.imports,
-        services: p.services,
-        effects: p.effects,
-        performs: p.performs,
-        handlers: p.handlers,
-        opaque_types: p.opaque_types,
-        tuple_literals: p.tuple_literals,
-        tuple_indices: p.tuple_indices,
-        numbers_count: p.numbers_count,
-        floats_count: p.floats_count,
-        strings_count: p.strings_count,
-        bools_count: p.bools_count,
-        identifiers_count: p.identifiers_count,
-        binary_ops_count: p.binary_ops_count,
-        calls_count: p.calls_count,
-        module_qualified_calls_count: p.module_qualified_calls_count,
-        array_literals_count: p.array_literals_count,
-        lets_count: p.lets_count,
-        sets_count: p.sets_count,
-        ifs_count: p.ifs_count,
-        whiles_count: p.whiles_count,
-        fors_count: p.fors_count,
-        returns_count: p.returns_count,
-        blocks_count: p.blocks_count,
-        unsafe_blocks_count: p.unsafe_blocks_count,
-        prints_count: p.prints_count,
-        asserts_count: p.asserts_count,
-        functions_count: p.functions_count,
-        shadows_count: p.shadows_count,
-        structs_count: p.structs_count,
-        struct_literals_count: p.struct_literals_count,
-        field_accesses_count: p.field_accesses_count,
-        enums_count: p.enums_count,
-        unions_count: p.unions_count,
-        union_constructs_count: p.union_constructs_count,
-        matches_count: p.matches_count,
-        imports_count: p.imports_count,
-        services_count: p.services_count,
-        opaque_types_count: p.opaque_types_count,
-        tuple_literals_count: p.tuple_literals_count,
-        tuple_indices_count: p.tuple_indices_count,
-        next_node_id: p.next_node_id,
-        last_expr_node_id: p.last_expr_node_id,
-        last_expr_node_type: p.last_expr_node_type
-    }
+    return { ..p, position: new_position }
 }
 
 shadow parser_with_position {
@@ -775,93 +695,30 @@ shadow parser_peek {
 
 /* Helper: Copy parser with error flag set */
 fn parser_with_error(p: Parser, error: bool) -> Parser {
-    return Parser {
-        tokens: p.tokens, file_name: p.file_name,
-
-        position: p.position,
-        token_count: p.token_count,
-        has_error: error,
-        diagnostics: p.diagnostics,
-        numbers: p.numbers,
-        floats: p.floats,
-        strings: p.strings,
-        bools: p.bools,
-        identifiers: p.identifiers,
-        binary_ops: p.binary_ops,
-        calls: p.calls,
-        module_qualified_calls: p.module_qualified_calls,
-        call_args: p.call_args,
-        array_elements: p.array_elements,
-        array_literals: p.array_literals,
-        lets: p.lets,
-        sets: p.sets,
-        ifs: p.ifs,
-        whiles: p.whiles,
-        fors: p.fors,
-        returns: p.returns,
-        blocks: p.blocks,
-        unsafe_blocks: p.unsafe_blocks,
-        prints: p.prints,
-        asserts: p.asserts,
-        functions: p.functions,
-        shadows: p.shadows,
-        structs: p.structs,
-        struct_literals: p.struct_literals,
-        field_accesses: p.field_accesses,
-        enums: p.enums,
-        unions: p.unions,
-        union_constructs: p.union_constructs,
-        matches: p.matches,
-        imports: p.imports,
-        services: p.services,
-        effects: p.effects,
-        performs: p.performs,
-        handlers: p.handlers,
-        opaque_types: p.opaque_types,
-        tuple_literals: p.tuple_literals,
-        tuple_indices: p.tuple_indices,
-        numbers_count: p.numbers_count,
-        floats_count: p.floats_count,
-        strings_count: p.strings_count,
-        bools_count: p.bools_count,
-        identifiers_count: p.identifiers_count,
-        binary_ops_count: p.binary_ops_count,
-        calls_count: p.calls_count,
-        module_qualified_calls_count: p.module_qualified_calls_count,
-        array_literals_count: p.array_literals_count,
-        lets_count: p.lets_count,
-        sets_count: p.sets_count,
-        ifs_count: p.ifs_count,
-        whiles_count: p.whiles_count,
-        fors_count: p.fors_count,
-        returns_count: p.returns_count,
-        blocks_count: p.blocks_count,
-        unsafe_blocks_count: p.unsafe_blocks_count,
-        prints_count: p.prints_count,
-        asserts_count: p.asserts_count,
-        functions_count: p.functions_count,
-        shadows_count: p.shadows_count,
-        structs_count: p.structs_count,
-        struct_literals_count: p.struct_literals_count,
-        field_accesses_count: p.field_accesses_count,
-        enums_count: p.enums_count,
-        unions_count: p.unions_count,
-        union_constructs_count: p.union_constructs_count,
-        matches_count: p.matches_count,
-        imports_count: p.imports_count,
-        services_count: p.services_count,
-        opaque_types_count: p.opaque_types_count,
-        tuple_literals_count: p.tuple_literals_count,
-        tuple_indices_count: p.tuple_indices_count,
-        next_node_id: p.next_node_id,
-        last_expr_node_id: p.last_expr_node_id,
-        last_expr_node_type: p.last_expr_node_type
-    }
+    return { ..p, has_error: error }
 }
 
 shadow parser_with_error {
     /* Tested via integration tests in parse_program */
     assert (== 1 1)
+    let tokens: List<LexerToken> = (list_LexerToken_new)
+    let original: Parser = (parser_new tokens 0 "error-é.nano")
+    let positioned: Parser = (parser_with_position original -3)
+    let source: Parser = { ..positioned, token_count: 7, next_node_id: 19, last_expr_node_id: 17 }
+    let changed: Parser = (parser_with_error source true)
+    assert changed.has_error
+    assert (not source.has_error)
+    assert (not original.has_error)
+    assert (== changed.position -3)
+    assert (== changed.token_count 7)
+    assert (== changed.next_node_id 19)
+    assert (== changed.last_expr_node_id 17)
+    assert (== changed.file_name "error-é.nano")
+    assert (not (parser_with_error changed false).has_error)
+    (list_ASTNumber_push changed.numbers (create_number_node "73" 1 2))
+    assert (== (list_ASTNumber_length source.numbers) 1)
+    assert (== (list_ASTNumber_length original.numbers) 1)
+    assert (== (list_ASTNumber_get source.numbers 0).value "73")
 }
 
 /* Check if parser has encountered an error */
