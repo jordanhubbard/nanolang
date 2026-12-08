@@ -271,8 +271,7 @@ fn parser_token_read_at_end(tokens: List<LexerToken>, position: int, token_count
     if (>= position token_count) {
         return true
     } else {
-        let tok: LexerToken = (list_LexerToken_get tokens position)
-        return (== tok.token_type LexerTokenType.TOKEN_EOF)
+        return (== (list_LexerToken_get tokens position).token_type LexerTokenType.TOKEN_EOF)
     }
 }
 
@@ -393,8 +392,7 @@ fn parser_token_read_match(tokens: List<LexerToken>, position: int, token_count:
     if (parser_token_read_at_end tokens position token_count) {
         return false
     } else {
-        let tok: LexerToken = (parser_token_read_current tokens position token_count)
-        return (== tok.token_type token_type)
+        return (== (list_LexerToken_get tokens position).token_type token_type)
     }
 }
 

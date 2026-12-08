@@ -1,5 +1,11 @@
 # My 5.1 compiler architecture and release order
 
+## My token predicate projections
+
+- [ ] Under #1298 I preserve run 48030635540 and official artifact 16153902365: the unchanged leaf image completed 1,127 zero-failure shadows, then timed out during nanoisa_emit_parser_nasm before reporting or cleanup. Completed intervals total 9.402393 seconds; tracing perturbs timing and does not establish an ordinary pass. I retain the original native comparison and decline the inconsistent local endpoint-copy alternative.
+- [x] I preserve my first local staging refusal before shadows: I copied nanoc_c without its required nano_as_capture.so sibling. I restore the exact unchanged baseline helper, guard both images and retry only this failed focused command; this is no product finding or native acceptance.
+- [ ] I test the smaller parser predicate correction from frozen baseline 74f613c604215736f66bcc6915d5a97eaddff2b0: read token_type directly from the existing list getter in parser_token_read_at_end and parser_token_read_match, retaining guards, getter order, defaults and every existing shadow. I change neither current-token return semantics nor interpreter ownership. My original local first-emitter command passed in 62.318 seconds with the exact baseline Cseed/helper, and my three focused root shadows passed. Boundary/comparison mutants were rejected; I preserve the boundary mutant’s incomplete failure report and the corrected reader expectation without repeating a passing command. I obtain one consolidated source/security review and qualify one unchanged native candidate before another full platform run. Original ten-second child and 300-second factory limits, all required security/native gates and all 33 release commitments remain open.
+
 ## My current release-gate simplification
 
 My owner directs me to remove duplicate release gates and gates with no documented product-bug discovery. Missing history counts as zero. I preserve surviving regression assertions, historical failures and authorization boundaries. I track this work in [#1360](https://github.com/jordanhubbard/nanolang/issues/1360).
