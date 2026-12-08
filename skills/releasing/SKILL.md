@@ -37,7 +37,7 @@ discoveries, retired checks and counting assumptions.
 
 ## My merge contexts
 
-I declare fourteen proposed productive/native contexts in
+I declare eleven proposed productive/native contexts in
 `.github/merge-gates.json`. Toolchain construction and sanitizer Stage 1 remain
 prerequisites of the sanitizer consumer; they are not extra required statuses.
 My existing exporter removes only the named retired statuses, adds the declared
@@ -46,8 +46,10 @@ contexts, and preserves unrelated rules and retained producer bindings.
 Issue #1051 requires owner approval of the exact settings payload. I prepare it
 with `scripts/ci_merge_gate_policy.py --observed-ruleset <snapshot.json>
 --payload <proposal.json>`. The exporter never applies settings. The inventory
-includes the concrete payload; the live ruleset remains distinct until approved
-and applied. #1049 and #1053 still track native and sanitizer blocking restoration.
+includes a retirement-only payload that removes nine live contexts and adds
+none. Its separate eleven-context proposal includes still-pending 5.1 native
+and sanitizer restoration; I do not apply those nine additions in this audit.
+The live ruleset remains distinct until approved and applied. #1049 and #1053 still track native and sanitizer blocking restoration.
 Missing, failed, skipped, neutral or conditional documentation aliases do not
 establish native execution. I do not tag an unfinished release.
 

@@ -9050,3 +9050,9 @@ test-combined-private-records: $(OBJ_DIR)/test_private_value_copy_supplement $(O
 	@python3 -c 'import sys; from tests.native_process import run_captured; r=run_captured([sys.argv[1]],timeout=60); sys.stdout.buffer.write(r.stdout); sys.stderr.buffer.write(r.stderr); sys.exit(r.returncode)' $(OBJ_DIR)/test_prebound_record_supplement_counts
 	@python3 -c 'import sys; from tests.native_process import run_captured; r=run_captured([sys.argv[1]],timeout=60); sys.stdout.buffer.write(r.stdout); sys.stderr.buffer.write(r.stderr); sys.exit(r.returncode)' $(OBJ_DIR)/test_prebound_record_supplement_trace
 	@python3 -c 'import sys; from tests.native_process import run_captured; r=run_captured([sys.argv[1]],timeout=60); sys.stdout.buffer.write(r.stdout); sys.stderr.buffer.write(r.stderr); sys.exit(r.returncode)' $(OBJ_DIR)/test_prebound_record_supplement_trace_counts
+
+# I retain my original scope and developer-tool controls after freshness removal.
+.PHONY: test-release-scope
+test-units: test-release-scope
+test-release-scope:
+	@$(TIMEOUT_CMD) python3 -m unittest tests.test_release_scope tests.test_check_markdown_links tests.test_document_pair

@@ -79,8 +79,8 @@ class MergeGatePolicy(unittest.TestCase):
         self.assertTrue(gates.audit(self.observed, self.policy, complete)['all_declared_head_checks_succeeded'])
         partial = dict(complete, total_count=100)
         self.assertFalse(gates.audit(self.observed, self.policy, partial)['all_declared_head_checks_succeeded'])
-        pages = [{'total_count': 14, 'check_runs': complete['check_runs'][:10]},
-                 {'total_count': 14, 'check_runs': complete['check_runs'][10:]}]
+        pages = [{'total_count': 11, 'check_runs': complete['check_runs'][:10]},
+                 {'total_count': 11, 'check_runs': complete['check_runs'][10:]}]
         self.assertTrue(gates.audit(self.observed, self.policy, pages)['all_declared_head_checks_succeeded'])
         for conclusion in ['failure', 'skipped', 'neutral', None]:
             checks = copy.deepcopy(complete)
@@ -97,7 +97,7 @@ class MergeGatePolicy(unittest.TestCase):
                                     capture_output=True, text=True, timeout=30)
             self.assertEqual(result.returncode, 1, result.stderr)
             self.assertFalse(json.loads(result.stdout)['ruleset_matches_declared_minimum'])
-            self.assertEqual(len(gates.contexts(json.loads(payload.read_text()))), 14)
+            self.assertEqual(len(gates.contexts(json.loads(payload.read_text()))), 11)
         self.assertEqual(source.read_bytes(), before)
 
     def test_qualification_contexts_exist_for_both_native_and_prose_paths(self):

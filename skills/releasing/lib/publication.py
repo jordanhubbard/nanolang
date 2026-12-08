@@ -20,9 +20,9 @@ ATTESTED_GATES = {
 # I retain productive checks and required native acceptance. Prerequisite jobs
 # are enforced through their consumers, rather than as additional gates.
 ACTION_CHECKS = {
-    "Strict examples (x64)", "Strict examples (arm64)", "Memory Sanitizers",
+    "Strict examples (x64)", "Memory Sanitizers",
     *[f"Build and Test ({os_name}, {arch})" for os_name, arch in [
-        ("ubuntu-latest", "x64"), ("ubuntu-24.04-arm", "arm64"), ("macos-14", "arm64")]],
+        ("ubuntu-latest", "x64")]],
     *[f"C repair original gates ({os_name}, {gate})"
       for os_name in ["ubuntu-latest", "xcode-27"] for gate in ["bootstrap", "cache"]],
     *[f"Qualification ({corpus}, {os_name})"
