@@ -1,5 +1,10 @@
 # My 5.1 compiler architecture and release order
 
+## My frozen token candidate failure diagnosis
+
+- [ ] Under #1298 I preserve ordinary run 48033975165 and official artifact 16154703987 (46,407,276 bytes; SHA c807828db6f7f6ab07b868fa977480adbfc81a30f75a0ac667d5f8b4fc4ff86b). Product 17dbcf9ef84210c1511d559dcb6fdac76a9958b7 still reaches the original ten-second child deadline with source/SDK/tool/image guards intact. My parser correction remains unadopted; its local pass is no Darwin acceptance.
+- [ ] I keep that product and compiler image unchanged, select the already controlled phase/per-case mode once through an explicit --trace switch, review only the new invocation/profile selection, and independently read its official artifact before another product change or platform run. I repeat no passing predicate, child-mode or provider check whose inputs are unchanged. Original 10/300 bounds, process cleanup, security and full release acceptance remain required.
+
 ## My ordinary token predicate candidate check
 
 - [ ] Under #1298 I qualify product 17dbcf9ef84210c1511d559dcb6fdac76a9958b7, whose only non-documentation delta from 74f613c604215736f66bcc6915d5a97eaddff2b0 removes two whole-token predicate bindings. I preserve the local first-factory pass, existing predicate shadows and both rejected semantic mutants.

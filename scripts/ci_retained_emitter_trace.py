@@ -63,6 +63,7 @@ def provider_bytes(archive, metadata, job, sources):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--observer', required=True)
+    parser.add_argument('--trace', action='store_true', help='I retain per-case and phase progress; this is diagnostic only.')
     args = parser.parse_args()
     assert platform.system() == 'Darwin' and platform.machine() == 'arm64'
     observer = Path(__file__).resolve().parents[1]
@@ -128,7 +129,7 @@ def main():
         guard.admission(root, out)
         result['run_count'] = 1
         result['observation'] = phases.observe(root, out, exports, census_required=False,
-                                               per_shadow_trace=False, absolute_fixture=True, phase_trace=False)
+                                               per_shadow_trace=args.trace, absolute_fixture=True, phase_trace=args.trace)
         if result['observation']['exit_code'] == 0:
             guard.native_image((out/'emitter-diagnostic').read_bytes(), True)
     except BaseException as error:

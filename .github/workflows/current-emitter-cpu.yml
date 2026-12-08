@@ -1,7 +1,7 @@
-name: My retained C-seed parser candidate
+name: My frozen parser candidate progress trace
 on:
   push:
-    branches: [work/5.1-token-query-native-1298-20261208]
+    branches: [work/5.1-token-query-trace-1298-20261208]
     paths:
       - '.github/workflows/current-emitter-cpu.yml'
       - 'scripts/ci_retained_emitter_trace.py'
@@ -53,16 +53,16 @@ jobs:
       - name: Select my qualified compiler and SDK
         working-directory: .
         run: python3 scripts/ci_select_capture_clang.py
-      - name: Check my candidate once without tracing or changing original limits
+      - name: Trace my frozen candidate once at unchanged original limits
         timeout-minutes: 20
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 -u "$GITHUB_WORKSPACE/scripts/ci_retained_emitter_trace.py" --observer '${{ github.sha }}'
+        run: python3 -u "$GITHUB_WORKSPACE/scripts/ci_retained_emitter_trace.py" --observer '${{ github.sha }}' --trace
       - name: Retain my actual trace and any refusal
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: retained-emitter-candidate-17dbcf9ef84210c1511d559dcb6fdac76a9958b7-${{ github.sha }}
+          name: retained-emitter-candidate-trace-17dbcf9ef84210c1511d559dcb6fdac76a9958b7-${{ github.sha }}
           path: .test_output/current-emitter-trace/
           include-hidden-files: true
           if-no-files-found: error
