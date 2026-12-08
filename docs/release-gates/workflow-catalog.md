@@ -1,6 +1,6 @@
 # My complete workflow catalog
 
-I record jobs and possible OS/compiler/profile legs separately. These are structural counts, not executed checks or independent bug discoveries. My JSON inventory retains every trigger, condition, dependency, command, permission, matrix and workflow environment. Dynamic expressions retain their source and use the union of their literal alternatives. User-supplied arbitrary matrix values are not additional static legs.
+I record jobs and possible OS/compiler/profile legs separately. [My matrix-leg decisions](matrix-leg-decisions.md) apply my owner's explicit per-leg value rule; family labels in this structural catalog do not transfer discovery credit between legs. These are structural counts, not executed checks or independent bug discoveries. My JSON inventory retains every trigger, condition, dependency, command, permission, matrix and workflow environment. Dynamic expressions retain their source and use the union of their literal alternatives. User-supplied arbitrary matrix values are not additional static legs.
 
 | Workflow | Job definitions | Declared possible legs | Disposition |
 |---|---:|---:|---|

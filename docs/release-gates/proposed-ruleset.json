@@ -52,16 +52,7 @@
             "context": "Build and Test (ubuntu-latest, x64)"
           },
           {
-            "context": "Build and Test (ubuntu-24.04-arm, arm64)"
-          },
-          {
-            "context": "Build and Test (macos-14, arm64)"
-          },
-          {
             "context": "Strict examples (x64)"
-          },
-          {
-            "context": "Strict examples (arm64)"
           },
           {
             "context": "Memory Sanitizers"

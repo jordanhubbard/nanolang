@@ -1,20 +1,41 @@
 {
-  "scope": "gate wiring and policy only; no product qualification or settings application",
-  "reviewed_parent": "82c0f4f8097bfe41f4fc64f8f887865a43d85fa4",
-  "pinned_files_unchanged": true,
-  "retained_ci_definitions": "exact semantic equality after fast-gate -> changes dependency rename",
+  "scope": "gate wiring/removals only; product and release acceptance remain open",
+  "matrix_value_rule": "each OS/compiler matrix leg evaluated separately",
+  "retained_ci_definitions": "semantic equality after dependency rename and explicitly retired matrix entries only",
   "workflow_dependencies": "all resolve",
   "shell_syntax": "passed",
   "diff_whitespace": "passed",
   "product_source_changed": false,
   "focused_controls": {
     "source": "candidate",
-    "tests": 66,
-    "seconds": 103.435,
-    "result": "PASS",
-    "log_sha256": "1302178e550565bd57388447fa09737480be4c2cdbc243004cb529b73d9028be"
+    "initial_final_run": {
+      "tests": 106,
+      "passes": 104,
+      "errors": 1,
+      "skips": 1,
+      "seconds": 107.514
+    },
+    "error": "missing exact historical fixture in sparse checkout; unchanged scope test",
+    "recovery": {
+      "tests": 1,
+      "passes": 1,
+      "seconds": 0.195,
+      "fixture_sha256": "8e1870ffc106a2f6d01b948f0672cb91e88d4efd16a361fb6879671b559f3b76"
+    },
+    "combined_result": "105 pass, one unchanged optional real-authoring skip; no passing test repeated for fixture recovery",
+    "scope_class_original_source_sha256": "09d7dfd0a1b5135a01fbe27d938ee21bf16d764244504c120264022df7ea6055",
+    "log_sha256": "79c237473073a891c30f12b794c5119f2a1fdb599451b61fc77a6b9bbf6b2a2d",
+    "recovery_log_sha256": "318ec69ad274c1b592cd10204f636e100a95e1381414afd7e5525d0236770a64"
   },
-  "historical_failure_log_sha256": "c0609327d5200ed0b5b1124e882ab7e9e2807a23e2a0484b629587ea742df8a2",
+  "retirement_payload": {
+    "required_contexts_before": 11,
+    "required_contexts_after": 2,
+    "added": 0,
+    "removed": 9,
+    "sha256": "adf16786229703d87a7f0ae707741121a8ca0086bece26b9af25fc09d0907cc0",
+    "unrelated_rules_preserved": true,
+    "owner_approval_required": true
+  },
   "release_accepted": false,
   "settings_applied": false
 }
