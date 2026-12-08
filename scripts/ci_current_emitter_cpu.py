@@ -15,10 +15,10 @@ import ci_selfhosted_compound_audit as guard
 import ci_darwin_emitter_cpu as cpu
 import ci_shadow_cleanup_phases as phases
 
-PRODUCT = '0fa0613050074e5c49360155d4569b39beef74c1'
-RUN, JOB, ARTIFACT = 48098892002, 147592463780, 16189385523
-ZIP_BYTES = 76256650
-ZIP_SHA = '5e425c7691a58ddcd85e50b5606490ef1eaa68c81a7d91c1714dbb445e521df4'
+PRODUCT = '89936172064145111a89beac2abc313ab03e80a6'
+RUN, JOB, ARTIFACT = 48166048611, 147831110480, 16223526625
+ZIP_BYTES = 74234177
+ZIP_SHA = '8f1f7b86f40ab153bb47be8ce9057815c4bc1f968904e03398f6798ebc881079'
 IMAGES = {'nanoc_c', 'nano_virt', 'nano_vm', 'nvm2c', 'nanoisa', 'nano_aot_runtime.o'}
 
 
@@ -141,7 +141,7 @@ def main():
         shutil.copyfile(p, out / 'selected-tools' / n)
     result = dict(product=PRODUCT, observer=args.observer, provider_artifact=ARTIFACT,
         provider_zip_bytes=ZIP_BYTES, provider_zip_sha256=ZIP_SHA, command_seconds=300, shadow_seconds=10,
-        cpu_sample_window_milliseconds=9000, phase_windows=['dispatch-start'], stack_sample_seconds=1, blocked_control_ready_handshake=True, run_count=0, observation_passed=False, original_release_gate_passed=False,
+        cpu_sample_window_milliseconds=9000, phase_windows=['report-returned'], stack_sample_seconds=1, blocked_control_ready_handshake=True, run_count=0, observation_passed=False, original_release_gate_passed=False,
         paired_speedup_accepted=False, complete_sdk_or_executed_host_closure=False)
     # I finish provider API access before compiling or running any observer/product.
     for name in ('GH_TOKEN', 'GITHUB_TOKEN', 'ACTIONS_RUNTIME_TOKEN', 'ACTIONS_ID_TOKEN_REQUEST_TOKEN'):
@@ -164,7 +164,7 @@ def main():
         result['run_count'] = 1
         result['parent_pid'] = process.pid
         try:
-            cpu.communicate_observed(process, root, out, timeout=300, body_only=True, sample_seconds=1)
+            cpu.communicate_observed(process, root, out, timeout=300, cleanup_only=True, sample_seconds=1)
             result['observation_passed'] = True
         finally:
             if process.poll() is None:

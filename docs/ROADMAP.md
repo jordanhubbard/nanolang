@@ -1,5 +1,9 @@
 # My 5.1 compiler architecture and release order
 
+## My retained current-image shutdown diagnosis
+
+- [ ] Under #1298 I preserve product89936172064145111a89beac2abc313ab03e80a6 and digest-verified artifact16223526625: all1154cases complete and report-returned occurs7.496870seconds after dispatch, but no dispatch-returned precedes the unchanged10-second parent timeout. I sample only the post-report interval once with my existing guarded observer, one-second Apple stack window and original10/300limits. I verify backward compatibility on retained actual data, reject wrong-phase evidence, obtain one consolidated source/security review, and independently read the official artifact. A supervisor boundary includes the kill/reap tail and establishes no completed cleanup cost or emitter pass; every required release gate remains open.
+
 ## My retained current-image dispatch diagnosis
 
 - [ ] Under #1298/#1363 I preserve run48098892002 at0fa06130: both original17-step bootstraps and native36pass, Linux emitter12passes, and Darwin ordinary first C-seed emitter setup fails its unchanged10-second child limit before any emitter method. My separate traced diagnostic completes1154shadows, dispatch-to-report7.221435seconds and post-report dispatch return1.093082seconds; it does not clear the ordinary failure. Before another qualification or product correction, I bind my existing guarded CPU observer to exact retained Darwin artifact16189385523, collect one original-limit dispatch sample and retain source/tool/image/host/child-identity guards, focused provider controls and consolidated source/security review. No unchanged passing gate is rerun.

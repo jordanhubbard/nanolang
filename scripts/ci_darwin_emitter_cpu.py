@@ -79,10 +79,14 @@ def identity(pid, parent, executable):
     return result.stdout
 
 
-def communicate_observed(process, root, directory, timeout=300, body_only=False, sample_seconds=8):
+def communicate_observed(process, root, directory, timeout=300, body_only=False, sample_seconds=8, cleanup_only=False):
     """I drain both original pipes, preserving bytes, while observing phases."""
     if type(sample_seconds) is not int or not 1 <= sample_seconds <= 8:
         raise ValueError('I require an observer stack window from one to eight seconds.')
+    if body_only and cleanup_only:
+        raise ValueError('I require one observation mode.')
+    sample_phases = (['report-returned'] if cleanup_only else
+                     ['dispatch-start'] if body_only else ['dispatch-start', 'report-returned'])
     begin = time.monotonic()
     buffers = {process.stdout: bytearray(), process.stderr: bytearray()}
     incoming = queue.Queue()
@@ -125,12 +129,12 @@ def communicate_observed(process, root, directory, timeout=300, body_only=False,
         nonlocal child_pid
         if event['pid'] <= 1 or not event['clock_ok']:
             raise RuntimeError('I refuse an invalid shadow phase.')
-        if phase == 'dispatch-start':
+        if child_pid is None:
             child_pid = event['pid']
         if event['pid'] != child_pid:
             raise RuntimeError('I refuse a changed shadow child.')
         found = identity(child_pid, process.pid, root / 'bin/nanoc_c')
-        if phase == 'dispatch-start':
+        if not workers:
             out = (directory / 'cpu-helper.stdout').open('wb')
             err = (directory / 'cpu-helper.stderr').open('wb')
             handles.extend([out, err])
@@ -196,7 +200,7 @@ def communicate_observed(process, root, directory, timeout=300, body_only=False,
                             except json.JSONDecodeError:
                                 break
                             offset = position + size
-                            if row['phase'] in (['dispatch-start'] if body_only else ['dispatch-start', 'report-returned']):
+                            if row['phase'] in sample_phases:
                                 launch_sample(row['phase'], row)
             for worker, kind, started, argv in workers:
                 if worker.poll() is not None and worker.pid not in terminal_seen:
@@ -259,12 +263,15 @@ def communicate_observed(process, root, directory, timeout=300, body_only=False,
             context='I sample a fresh worker/cache/SDK with the exact retained failed seed. Sampling perturbs timing; CPU snapshots are bracketed, not atomic.'))
     if error is not None:
         raise error
-    if [row['phase'] for row in observations] != (['dispatch-start'] if body_only else ['dispatch-start', 'report-returned']):
-        raise RuntimeError('I require both actual sampling windows.')
+    if [row['phase'] for row in observations] != sample_phases:
+        raise RuntimeError('I require the selected actual sampling windows.')
     if any(row['returncode'] != 0 or row['forced_stop'] for row in results):
         raise RuntimeError('I require terminal successful observer processes.')
     try:
-        (validate_body if body_only else validate)(directory, process.pid, child_pid)
+        if cleanup_only:
+            validate_body(directory, process.pid, child_pid, cleanup=True)
+        else:
+            (validate_body if body_only else validate)(directory, process.pid, child_pid)
     except BaseException as caught:
         save(directory/'cpu-validation.json',dict(passed=False,error=repr(caught)))
         raise
@@ -360,8 +367,8 @@ def validate(directory, parent, child):
         limits='I report counter deltas for interior bracketed observations, not complete phase CPU. Apple sampling perturbs timing.'))
 
 
-def validate_body(directory, parent, child):
-    """I validate one interior dispatch observation, including a failed product."""
+def validate_body(directory, parent, child, cleanup=False):
+    """I validate one interior phase observation, including a failed product."""
     samples, usable, numer, denom = cpu_identity_records(directory, parent, child)
     text = (directory / 'command.stderr').read_text()
     decoder = json.JSONDecoder(); phases = {}; offset = 0
@@ -373,8 +380,10 @@ def validate_body(directory, parent, child):
         if row['phase'] in phases:
             raise RuntimeError('I refuse duplicate phase events.')
         phases[row['phase']] = row
-    start = phases['dispatch-start']; supervisor = phases['supervisor-status']
-    end = phases.get('report-start', supervisor)
+    phase = 'report-returned' if cleanup else 'dispatch-start'
+    end_phase = 'dispatch-returned' if cleanup else 'report-start'
+    start = phases[phase]; supervisor = phases['supervisor-status']
+    end = phases.get(end_phase, supervisor)
     if (start['pid'] != child or not start['clock_ok'] or
             supervisor['pid'] != parent or supervisor['child_pid'] != child or
             not supervisor['reaped'] or supervisor['deadline_seconds'] != 10 or
@@ -389,10 +398,10 @@ def validate_body(directory, parent, child):
         raise RuntimeError('I require interior body CPU readings.')
     observations = json.loads((directory/'cpu-sampling.json').read_text())
     workers = json.loads((directory/'cpu-workers.json').read_text())
-    if len(observations) != 1 or observations[0]['phase'] != 'dispatch-start':
-        raise RuntimeError('I require exactly one dispatch stack observation.')
+    if len(observations) != 1 or observations[0]['phase'] != phase:
+        raise RuntimeError('I require exactly one selected-phase stack observation.')
     row = observations[0]
-    sample = (directory/'dispatch-start.sample.txt').read_text()
+    sample = (directory/(phase+'.sample.txt')).read_text()
     if (not re.search(r'(?m)^Process:\s+nanoc_c \['+str(child)+r'\]', sample) or
             'Call graph:' not in sample or
             not re.search(r'(?m)^\s+\d+\s', sample.partition('Call graph:')[2])):
@@ -410,4 +419,5 @@ def validate_body(directory, parent, child):
         observed_system_seconds=((last['system_time']-first['system_time'])*numer//denom)/1e9,
         mach_timebase=dict(numer=numer,denom=denom),descendants_cpu_included=False,
         qualification=False,original_release_gate_passed=False,
-        limits='I observe only interior dispatch counters and one perturbed stack window. If no report-start exists, supervisor exit bounds an incomplete body and includes the kill/reap tail. I infer no cleanup cost or paired speedup.'))
+        limits=('I observe only interior post-report counters and one perturbed stack window. If no dispatch-returned exists, supervisor exit bounds incomplete shutdown and includes the kill/reap tail. I infer no complete cleanup cost or paired speedup.' if cleanup else
+                'I observe only interior dispatch counters and one perturbed stack window. If no report-start exists, supervisor exit bounds an incomplete body and includes the kill/reap tail. I infer no cleanup cost or paired speedup.')))

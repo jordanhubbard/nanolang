@@ -1,7 +1,7 @@
-name: My retained emitter dispatch CPU window
+name: My retained emitter cleanup CPU window
 on:
   push:
-    branches: [work/5.1-advance-cpu-window-1298-20261208]
+    branches: [work/5.1-advance-cpu-window-1298-20261208, work/5.1-cleanup-cpu-window-1298-20261208]
     paths:
       - '.github/workflows/current-emitter-cpu.yml'
       - 'scripts/ci_current_emitter_cpu.py'
@@ -25,7 +25,7 @@ jobs:
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
-          ref: 0fa0613050074e5c49360155d4569b39beef74c1
+          ref: 89936172064145111a89beac2abc313ab03e80a6
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /*
@@ -54,7 +54,7 @@ jobs:
       - name: Select my qualified compiler and SDK
         working-directory: .
         run: python3 .test_output/observer/scripts/ci_select_capture_clang.py
-      - name: Sample my retained current dispatch once
+      - name: Sample my retained current cleanup once
         timeout-minutes: 20
         env:
           GH_TOKEN: ${{ github.token }}
@@ -63,7 +63,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: retained-emitter-current-cpu-0fa0613050074e5c49360155d4569b39beef74c1-${{ github.sha }}
+          name: retained-emitter-current-cpu-89936172064145111a89beac2abc313ab03e80a6-${{ github.sha }}
           path: .test_output/current-emitter-cpu/
           include-hidden-files: true
           if-no-files-found: error
