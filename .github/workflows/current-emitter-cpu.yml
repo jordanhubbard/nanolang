@@ -1,7 +1,7 @@
-name: My frozen parser candidate progress trace
+name: My frozen token-copy candidate
 on:
   push:
-    branches: [work/5.1-token-query-trace-1298-20261208]
+    branches: [work/5.1-token-copies-native-1298-20261208]
     paths:
       - '.github/workflows/current-emitter-cpu.yml'
       - 'scripts/ci_retained_emitter_trace.py'
@@ -33,7 +33,7 @@ jobs:
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
-          ref: 17dbcf9ef84210c1511d559dcb6fdac76a9958b7
+          ref: 0d9208dbd38fe5e1f7cfccb4a6b3feeafa0dc38d
           path: .test_output/native-emitter-pair/modified
           sparse-checkout-cone-mode: false
           sparse-checkout: |
@@ -53,16 +53,16 @@ jobs:
       - name: Select my qualified compiler and SDK
         working-directory: .
         run: python3 scripts/ci_select_capture_clang.py
-      - name: Trace my frozen candidate once at unchanged original limits
+      - name: Check my frozen copy candidate once without tracing
         timeout-minutes: 20
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 -u "$GITHUB_WORKSPACE/scripts/ci_retained_emitter_trace.py" --observer '${{ github.sha }}' --trace
+        run: python3 -u "$GITHUB_WORKSPACE/scripts/ci_retained_emitter_trace.py" --observer '${{ github.sha }}'
       - name: Retain my actual trace and any refusal
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: retained-emitter-candidate-trace-17dbcf9ef84210c1511d559dcb6fdac76a9958b7-${{ github.sha }}
+          name: retained-emitter-copy-candidate-0d9208dbd38fe5e1f7cfccb4a6b3feeafa0dc38d-${{ github.sha }}
           path: .test_output/current-emitter-trace/
           include-hidden-files: true
           if-no-files-found: error

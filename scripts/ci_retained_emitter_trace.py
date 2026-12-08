@@ -15,7 +15,7 @@ import ci_selfhosted_compound_audit as guard
 import ci_shadow_cleanup_phases as phases
 import ci_select_capture_clang as pins
 
-PRODUCT = '17dbcf9ef84210c1511d559dcb6fdac76a9958b7'
+PRODUCT = '0d9208dbd38fe5e1f7cfccb4a6b3feeafa0dc38d'
 BASELINE = '74f613c604215736f66bcc6915d5a97eaddff2b0'
 PRODUCER = 'f7f79a5cccf8c6274892fdae51b190404e4fff9e'
 RUN, JOB, ARTIFACT = 48016920376, 147308110738, 16149461740

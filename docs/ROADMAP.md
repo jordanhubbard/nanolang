@@ -1,5 +1,10 @@
 # My 5.1 compiler architecture and release order
 
+## My frozen measured token-copy candidate
+
+- [ ] Under #1298 I preserve the rejected ordinary record-mutation and unsupported borrow fixtures, the corrected four-shadow pass, both intended semantic mutant refusals, and the corrected local first-factory pass at original 10/300. I qualify frozen product 0d9208dbd38fe5e1f7cfccb4a6b3feeafa0dc38d with one unchanged retained baseline Cseed; only src_nano/parser.nano differs outside documentation, with no Cseed build-input or SDK/tool change.
+- [ ] My existing controller changes only its product pin and workflow profile selection to ordinary untraced mode. I reuse unchanged provider/child-mode controls, obtain one consolidated source/security review of the real product and pin/invocation delta, and independently read the official native artifact before acceptance. The earlier nisa_emit_typed_let deadline failure stays open until the relevant run verifies otherwise; isolated local timings establish no native/whole-factory speedup. No full platform rerun precedes this focused result.
+
 ## My frozen token candidate failure diagnosis
 
 - [ ] Under #1298 I preserve ordinary run 48033975165 and official artifact 16154703987 (46,407,276 bytes; SHA c807828db6f7f6ab07b868fa977480adbfc81a30f75a0ac667d5f8b4fc4ff86b). Product 17dbcf9ef84210c1511d559dcb6fdac76a9958b7 still reaches the original ten-second child deadline with source/SDK/tool/image guards intact. My parser correction remains unadopted; its local pass is no Darwin acceptance.
