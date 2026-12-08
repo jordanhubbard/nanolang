@@ -33,7 +33,7 @@ sys.path.insert(0, '/workspace/scripts')
 import ci_bootstrap_checkpoint as checkpoint
 import yaml
 jobs = yaml.safe_load(Path('/workspace/.github/workflows/ci.yml').read_text())['jobs']
-for name in ('sanitizers-stage1', 'sanitizers', 'coverage-bootstrap', 'coverage'):
+for name in ('sanitizers-stage1', 'sanitizers'):
     job = jobs[name]
     assert 'instrumented-image' in job['needs']
     assert job['defaults']['run']['shell'] == 'python3 scripts/ci_container.py shell {0}'
@@ -48,10 +48,6 @@ root = Path('/ci-temp/container-checkpoint-probe')
 subprocess.run(['cc','-O1','-g','-fsanitize=address,undefined',str(root/'tiny.c'),'-o',str(root/'bin/nanoc_stage1')],check=True)
 (root/'bin/probe').write_bytes((root/'bin/nanoc_stage1').read_bytes()); (root/'bin/probe').chmod(0o755)
 subprocess.run([str(root/'bin/probe')],check=True)
-subprocess.run(['cc','--coverage',str(root/'tiny.c'),'-o',str(root/'coverage')],check=True)
-subprocess.run([str(root/'coverage')],check=True)
-assert list(root.glob('*.gcda'))
-subprocess.run(['lcov','--capture','--directory',str(root),'--output-file',str(root/'coverage.info')],check=True)
 checkpoint.ROOT = root
 receipt = {'tools':['probe'],'hosts':[]}
 identity = checkpoint.environment(receipt)
@@ -59,7 +55,7 @@ assert 'ImageVersion' not in identity['image']
 manifest = checkpoint.write_archive(root,['bin/probe','bin/nanoc_stage1'],{'environment':identity},root/'checkpoint.tar.gz')
 (root/'environment.json').write_text(json.dumps(identity,sort_keys=True))
 assert not os.access('/usr/bin/cc',os.W_OK) or os.getuid() == 0
-print('I compiled and executed sanitizer and coverage probes in the verified image.')
+print('I compiled and executed sanitizer probes in the verified image.')
 INNER
 if touch /etc/nanolang-forbidden-write 2>/dev/null; then
   echo 'I require a read-only image root.' >&2

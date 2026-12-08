@@ -1,3 +1,12 @@
+## My sanitizer image-producer correction
+
+- [x] Under #1053 I preserve run48002728424's image-build log: Docker exports and unpacks an OCI manifest list, then my archive inspector raises KeyError(config). I distinguish this gate-machinery source failure from a compiler/sanitizer product failure or an infrastructure build failure; my prior log-reader AssertionError was only a bounded-transfer inspection failure.
+- [x] I preserve the passing native config-ID archive control and reproduce the old inspector against its retained nested-index replay fixture and reuse my existing 5.1 OCI index-to-runnable-manifest-to-config repair, retaining digest/size/platform/attestation refusal checks. Under #1360 I remove only stale retired-coverage assertions/probes from the image smoke fixture; sanitizer transport/provenance and product assertions stay required.
+- [x] I run seven focused image methods, including two accepted architectures and eleven index refusal variants, preserve all sanitizer fixture assertion bodies, and verify three bad workflow bindings still refuse. One consolidated independent source/security review approves the frozen correction.
+- [ ] I recheck invalidated CI validation after pushing the corrected candidate. I preserve the independent frozen Darwin comparison and its approved review. I do not retry downstream sanitizers before the producer is corrected and qualified.
+
+My [retained diagnosis, controls and review](release-gates/oci-index-producer-correction.json) establish gate-machinery source/fixture repairs, not a compiler product finding or sanitizer pass. Docker build itself succeeded in the original run. The original hosted archive was not retained before failure; my replay is explicitly a fixture around an actual tiny native image.
+
 ## My current release-gate simplification
 
 My owner directs me to remove duplicate release gates and gates with no documented product-bug discovery. Missing history counts as zero. I preserve surviving regression assertions, historical failures and authorization boundaries. I track this work in [#1360](https://github.com/jordanhubbard/nanolang/issues/1360).
