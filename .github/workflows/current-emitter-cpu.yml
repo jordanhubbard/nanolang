@@ -1,7 +1,7 @@
-name: My failing scalar-query dispatch CPU sample
+name: My failing advance dispatch CPU window
 on:
   push:
-    branches: [work/5.1-current-token-cpu-1298-20261208]
+    branches: [work/5.1-advance-cpu-window-1298-20261208]
     paths:
       - '.github/workflows/current-emitter-cpu.yml'
       - 'scripts/ci_retained_emitter_trace.py'
@@ -11,7 +11,7 @@ permissions:
   actions: read
 jobs:
   observe:
-    name: My unchanged C seed with scalar current-token reads
+    name: My unchanged C seed with direct parser advance
     runs-on: xcode-27
     timeout-minutes: 45
     defaults:
@@ -25,7 +25,7 @@ jobs:
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
-          ref: 6147e876832708ee85c79d601ca8d0ca6970297f
+          ref: 213498ff13bd4f1ca263e4389d128b805a1b8ebb
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /*
@@ -54,7 +54,7 @@ jobs:
       - name: Select my qualified compiler and SDK
         working-directory: .
         run: python3 .test_output/observer/scripts/ci_select_capture_clang.py
-      - name: Sample my failing scalar-query dispatch once
+      - name: Sample my failing advance dispatch once
         timeout-minutes: 20
         env:
           GH_TOKEN: ${{ github.token }}
@@ -63,7 +63,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: retained-emitter-current-cpu-6147e876832708ee85c79d601ca8d0ca6970297f-${{ github.sha }}
+          name: retained-emitter-advance-cpu-213498ff13bd4f1ca263e4389d128b805a1b8ebb-${{ github.sha }}
           path: .test_output/current-emitter-trace/
           include-hidden-files: true
           if-no-files-found: error
