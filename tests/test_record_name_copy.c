@@ -23,6 +23,11 @@ static void copy_checked(char *destination, const char *source, size_t size) {
 #else
     memcpy(destination, source, size);
 #endif
+    assert(memcmp(destination, source, size) == 0);
+#ifdef NANO_PACKED_NAME_SPANS
+    memset(destination, 0x5a, size);
+    copy_struct_packed_name_bytes(destination, source, size);
+#endif
 }
 static void fill_name(char *text, size_t size) {
     assert(size > 0);
@@ -55,6 +60,8 @@ static void protected_boundaries(void) {
     assert(source != MAP_FAILED && destination != MAP_FAILED);
     assert(mprotect(source + page, page, PROT_NONE) == 0);
     assert(mprotect(destination + page, page, PROT_NONE) == 0);
+    /* I allow an empty span at an inaccessible page without touching it. */
+    copy_checked(destination + page, source + page, 0);
     for (size_t size = 1; size <= 129; ++size) {
         char *from = source + page - size, *to = destination + page - size;
         fill_name(from, size); memset(to, 0x5a, size); to[-1] = 0x5a;

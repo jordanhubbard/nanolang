@@ -1,0 +1,97 @@
+"""I reuse bounded local command custody for one packed-span candidate."""
+import os,sys,json,time,signal,importlib.util,subprocess,hashlib,uuid,re,shutil
+from pathlib import Path
+root=Path('/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204')
+base=Path(__file__).parent;out=base/'controls';out.mkdir(mode=0o700)
+helper=root/'docs/evidence/native-emitter-local-1298-20261207/run.py'
+assert hashlib.sha256(helper.read_bytes()).hexdigest()=='85cd9fd997e69c9c54228827e9eaf1cb7cae60f7ca9edcdb1f2f20a3317981bf'
+spec=importlib.util.spec_from_file_location('h',helper);h=importlib.util.module_from_spec(spec);spec.loader.exec_module(h)
+for sig in h.SIGNALS:signal.signal(sig,h.interrupt)
+h.admit(out,headroom=True)
+head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=root).decode().strip()
+files={'src/env.c':(base/'candidate-env.c').read_bytes(),'tests/test_record_name_copy.c':(base/'candidate-test.c').read_bytes()}
+assert all((root/n).read_bytes()==b for n,b in files.items())
+env=dict(HOME=str(Path.home()),PATH='/usr/bin:/bin',LANG='C.UTF-8',LC_ALL='C.UTF-8',CC='/usr/bin/gcc',GIT_CONFIG_NOSYSTEM='1',GIT_CONFIG_GLOBAL='/dev/null',GIT_TERMINAL_PROMPT='0',PYTHONDONTWRITEBYTECODE='1')
+client=dict(env,XDG_RUNTIME_DIR='/run/user/'+str(os.getuid()),DBUS_SESSION_BUS_ADDRESS='unix:path=/run/user/'+str(os.getuid())+'/bus')
+units=[];result=dict(baseline=head,candidate_sha256={n:hashlib.sha256(b).hexdigest() for n,b in files.items()},qualification=False,steps={})
+def git(source,*a):return subprocess.check_output(['git',*a],cwd=source,env=env,timeout=60).decode().strip()
+def direct(name,args,cwd,limit):
+ rec=h.command(args,cwd,env,out,name,limit);assert rec['returncode']==0 and not rec['timed_out'];return rec
+def run(name,args,source,exports,limit=600,refusal=False):
+ unit='nanolang-span-'+uuid.uuid4().hex[:16]+'.scope';units.append(unit)
+ argv=['systemd-run','--user','--scope','--quiet','--collect','--slice=app.slice','--unit='+unit,'--property=RuntimeMaxSec='+str(limit)+'s','--property=TimeoutStopSec=2s','/usr/bin/env','-i',*[k+'='+v for k,v in sorted(exports.items())],*map(str,args)]
+ before=state(source)
+ rec=h.command(argv,source,client,out,name,limit+15);rec.update(scope=unit,worker_argv=list(map(str,args)),worker_deadline_seconds=limit,expected_refusal=refusal);result['steps'][name]=rec
+ assert not rec['timed_out'] and rec['seconds']<limit
+ assert (rec['returncode']!=0 if refusal else rec['returncode']==0)
+ assert state(source)==before
+ return rec
+def clone(label,candidate):
+ source=out/label
+ direct(label+'-clone',['git','clone','--shared','--no-checkout',str(root),str(source)],root,120)
+ git(source,'config','core.sparseCheckout','true');git(source,'config','core.sparseCheckoutCone','false');(source/'.git/info/sparse-checkout').write_text('/*\n!/docs/evidence/\n')
+ direct(label+'-checkout',['git','checkout','--detach',head],source,120)
+ assert not git(source,'diff','--name-only')
+ if candidate:
+  for n,b in files.items():(source/n).write_bytes(b)
+ return source
+def state(source):
+ names=git(source,'ls-files','-z').split('\0')
+ return {n:h.sha(source/n) for n in names if n and not n.startswith('docs/evidence/') and (source/n).is_file()}
+def exports(label,san=False):
+ e=dict(env)
+ for key,suffix in [('TMPDIR','tmp'),('NANO_BUILD_CACHE','cache')]:
+  d=out/(label+'-'+suffix);d.mkdir(mode=0o700);e[key]=str(d)
+ if san:e.update(ASAN_OPTIONS='detect_leaks=1:abort_on_error=1',UBSAN_OPTIONS='halt_on_error=1:print_stacktrace=1')
+ return e
+make=['make','-f','Makefile.gnu','-j2','CC=/usr/bin/gcc']
+sanflags=['CFLAGS=-Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer','LDFLAGS=-lm -lcrypto -fsanitize=address,undefined']
+targets=['test-record-name-copy','test-packed-record-copy','test-private-value-copy','test-env-record-storage','test-eval']
+images=['test_record_name_copy','test_packed_record_copy','test_private_value_copy','test_env_record_storage']
+tools={str(Path('/usr/bin/'+n).resolve()):h.sha(Path('/usr/bin/'+n).resolve()) for n in ['gcc','make','as','ld']}
+try:
+ o3=clone('source-o3',True);oe=exports('o3')
+ san=clone('source-san',True);se=exports('san',True)
+ h.write(out/'candidate-inputs.json',dict(source=head,files=result['candidate_sha256'],tools=tools,tracked_candidate=state(o3)))
+ for label,source,e,flags in [('o3',o3,oe,[]),('san',san,se,sanflags)]:
+  run('correctness-'+label,make+flags+targets,source,e)
+  text=(out/('correctness-'+label+'.stdout')).read_text()
+  expected=re.findall(r'\bTEST\((\w+)\)',(source/'tests/test_eval.c').read_text().rsplit('int main(void)',1)[1])
+  observed=re.findall(r'^  Testing (\w+)\.\.\.',text,re.M);assert len(expected)==134 and expected==observed
+  assert '"alignment_cases":33024' in text and '"protected_page_cases":129' in text
+  d=out/('images-'+label);d.mkdir()
+  for name in images:shutil.copyfile(source/'obj'/name,d/name)
+  h.write(out/('images-'+label+'.json'),{n:h.sha(d/n) for n in images})
+ p=o3/'src/env.c';candidate=p.read_bytes()
+ bad=candidate.replace(b'NANO_COPY_NAME_SPAN(52)',b'case 52: memcpy(destination, source, 53); return;',1);assert bad!=candidate
+ p.write_bytes(bad)
+ run('overcopy-sensitivity',make+['test-record-name-copy'],o3,oe,refusal=True)
+ assert 'destination[i] == 0x5a' in (out/'overcopy-sensitivity.stderr').read_text()
+ p.write_bytes(candidate)
+ run('build-candidate',make+['bin/nanoc_c'],o3,oe)
+ baseline=clone('source-baseline',False);be=exports('baseline')
+ run('build-baseline',make+['bin/nanoc_c'],baseline,be)
+ for label,source,e in [('baseline',baseline,be),('candidate',o3,oe)]:
+  e=dict(e,NANO_SHADOW_PHASE_TRACE='1')
+  before=h.sha(source/'bin/nanoc_c')
+  run('emitter-'+label,[source/'bin/nanoc_c',source/'tests/selfhost_shadow_emitter.nano','-o',out/('emitter-'+label)],source,e,300)
+  assert before==h.sha(source/'bin/nanoc_c')
+  rows=[];text=(out/('emitter-'+label+'.stderr')).read_text();decoder=json.JSONDecoder();offset=0
+  while (pos:=text.find('{"event":"cseed-shadow-phase"',offset))>=0:
+   row,n=decoder.raw_decode(text[pos:]);rows.append(row);offset=pos+n
+  h.write(out/('phases-'+label+'.json'),rows)
+  phases={r['phase']:r for r in rows}
+  assert phases['supervisor-status']['completed'] and not phases['supervisor-status']['parent_timeout']
+  result[label]=dict(seed_sha256=before,phases=phases)
+ assert tools=={n:h.sha(Path(n)) for n in tools}
+ assert all((root/n).read_bytes()==b for n,b in files.items())
+ result['focused_controls_passed']=True
+except BaseException as e:
+ result['failure']={'type':type(e).__name__,'message':str(e)};raise
+finally:
+ result['owned_cleanup']=h.stop_owned()
+ for u in units:
+  subprocess.run(['systemctl','--user','stop',u],env=client,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=6)
+  active=subprocess.run(['systemctl','--user','is-active',u],env=client,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=6)
+  assert active.returncode!=0
+ result['scopes_terminal']=True;h.write(out/'result.json',result)

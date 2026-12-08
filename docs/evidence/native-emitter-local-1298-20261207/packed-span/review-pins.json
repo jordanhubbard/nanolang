@@ -1,0 +1,12 @@
+{
+  "parent": "afb2a6401148a624f8dd6001558da8d815c90736",
+  "files": {
+    "src/env.c": "fb1626a99995db550b53d1748fc933ac02c7cfb6f12b844cfbc4f78e09276f29",
+    "tests/test_record_name_copy.c": "0674fbf966e80bc691b8fd4ad58823ff1da736366dc03904f6f14d03665b475c",
+    ".github/workflows/c-repair-original-gates.yml": "e06328002bb2c7a9f18ae4460cd985ef923b05de7ff5e00b119c4170ec739035",
+    "src/module_builder.c": "bb1485f6d941ee5357b8cb76c249e4bd6cbfca4545d6934048915c703c3325cc",
+    "Makefile.gnu": "2e369204816cda278bf1dfe0c95e7bdb592e5c9ed1f31fe54557f2e2fe1116c5",
+    "docs/evidence/native-emitter-local-1298-20261207/packed-span/baseline-env.c.txt": "24e2235c1165586ac924341c3959b550db53802362e667feae3e217e61582bb2",
+    "docs/evidence/native-emitter-local-1298-20261207/packed-span/baseline-test.c.txt": "535de716096cf3775ec3b948ae11ed2f37bd0ff4471d52ff051ddc25ceb8d18f"
+  }
+}

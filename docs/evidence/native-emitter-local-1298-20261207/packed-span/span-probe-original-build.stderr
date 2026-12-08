@@ -1,0 +1,32 @@
+src/main.c: In function ‘check_interpreted_shadows’:
+src/main.c:623:29: error: missing terminating " character [-Werror]
+  623 |             fprintf(stderr, "PACKED-SPAN %u %llu
+      |                             ^
+src/main.c:623:29: error: missing terminating " character
+  623 |             fprintf(stderr, "PACKED-SPAN %u %llu
+      |                             ^~~~~~~~~~~~~~~~~~~~
+src/main.c:624:1: error: missing terminating " character [-Werror]
+  624 | ", i, nano_packed_span_counts[i]);
+      | ^
+src/main.c:624:1: error: missing terminating " character
+  624 | ", i, nano_packed_span_counts[i]);
+      | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/main.c:625:30: error: expected ‘)’ before ‘;’ token
+  625 |         _exit(passed ? 0 : 1);
+      |                              ^
+      |                              )
+src/main.c:623:20: note: to match this ‘(’
+  623 |             fprintf(stderr, "PACKED-SPAN %u %llu
+      |                    ^
+src/main.c:625:9: error: invalid use of void expression
+  625 |         _exit(passed ? 0 : 1);
+      |         ^~~~~~~~~~~~~~~~~~~~~
+src/main.c:625:31: error: expected ‘;’ before ‘}’ token
+  625 |         _exit(passed ? 0 : 1);
+      |                               ^
+      |                               ;
+  626 |     }
+      |     ~                          
+cc1: all warnings being treated as errors
+make: *** [Makefile.gnu:4669: obj/main.o] Error 1
+make: *** Waiting for unfinished jobs....

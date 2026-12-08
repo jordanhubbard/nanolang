@@ -371,3 +371,26 @@ The next product step is a focused test of the measured packed-name-copy cost
 while preserving independent metadata ownership and all original assertions.
 The Darwin emitter, paired gain, current-main/security/product/all69 and full
 release acceptance remain open. I repeat no passing suite or full matrix.
+
+
+My [packed-span experiment](packed-span/summary.json) changes only the packed
+metadata-name copy call and an internal exact-size helper for1..64 bytes.
+All larger spans retain the original memcpy. Allocations, layout, independent
+metadata, pointer rebasing, journal/lifetime/destructor behavior and public
+constructors stay intact. My extended existing boundary test and unchanged
+packed/Value/storage/interpreter controls pass GCC O3 and strict ASan/UBSan/LSan,
+including all134 original interpreter methods/profile. A one-byte-overcopy
+mutant fails the original canary. The probe's escaped-newline build failure
+is retained separately from its corrected diagnostic; no product ran from it.
+
+The one Linux timing pair is neutral:4.280954286s baseline versus4.293037366s
+candidate dispatch. I claim no speedup or Darwin acceptance. The consolidated
+[independent review](packed-span/independent-review.json) approves only this
+fixed source experiment and one prospective exact-candidate original hosted
+matrix. Its stated limits include reliance on parent pin/delta enforcement
+and summarized local results; it does not attest raw evidence or release
+acceptance. Parent rechecks every reviewed input and the actual correctness
+stream/image bytes. I append four existing copy/storage targets to the
+original workflow's regression command; no original target, assertion,
+permission, matrix or budget changes. I require terminal native artifact
+readback and every remaining full-release gate before accepting this source.

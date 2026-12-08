@@ -158,6 +158,7 @@ jobs:
         run: |
           set -o pipefail
           make -f Makefile.gnu -j1 CC="${CC:-cc}" test-env-string-binding-hint test-env-symbol-index test-eval-builtin-resolution \
+            test-record-name-copy test-packed-record-copy test-private-value-copy test-env-record-storage \
             test-checker-rejected-declarations test-checker-rejected-declaration-cli test-function-depth-batch test-eval-string-split \
             test-gc-registry-working-set test-gc-registry-working-set-sanitizers test-gc-shutdown-sanitizers test-eval-caller-root-handoff test-native-root-insertion test-shape-flow-scaling test-nvm2c-shapes \
             2>&1 | tee .test_output/c-repair-original-gates/string-binding-regression.log

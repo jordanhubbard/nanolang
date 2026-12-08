@@ -1,0 +1,115 @@
+{
+  "diagnostic_only": true,
+  "owned_cleanup": [
+    {
+      "pid": 3110429,
+      "returncode": 0
+    },
+    {
+      "pid": 3113302,
+      "returncode": 0
+    }
+  ],
+  "qualification": false,
+  "scopes_terminal": true,
+  "seed_after_sha256": "fcae59605524dcd823d8c5e04a60080a08bf0a86d2d0d877c62cad46fb6e3018",
+  "seed_sha256": "fcae59605524dcd823d8c5e04a60080a08bf0a86d2d0d877c62cad46fb6e3018",
+  "source": "afb2a6401148a624f8dd6001558da8d815c90736",
+  "source_tool_unchanged": true,
+  "steps": {
+    "build": {
+      "argv": [
+        "systemd-run",
+        "--user",
+        "--scope",
+        "--quiet",
+        "--collect",
+        "--slice=app.slice",
+        "--unit=nanolang-span-552d5f5583674bc6.scope",
+        "--property=RuntimeMaxSec=1500s",
+        "--property=TimeoutStopSec=2s",
+        "/usr/bin/env",
+        "-i",
+        "CC=/usr/bin/gcc",
+        "GIT_CONFIG_GLOBAL=/dev/null",
+        "GIT_CONFIG_NOSYSTEM=1",
+        "GIT_TERMINAL_PROMPT=0",
+        "HOME=/home/jkh",
+        "LANG=C.UTF-8",
+        "LC_ALL=C.UTF-8",
+        "NANO_BUILD_CACHE=/vol1/nanolang/qualification-sidecars/packed-span-1796698409725641918/resume-quoted-print/cache",
+        "PATH=/usr/bin:/bin",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "TMPDIR=/vol1/nanolang/qualification-sidecars/packed-span-1796698409725641918/resume-quoted-print/tmp",
+        "make",
+        "-f",
+        "Makefile.gnu",
+        "-j2",
+        "CC=/usr/bin/gcc",
+        "bin/nanoc_c"
+      ],
+      "cwd": "/vol1/nanolang/qualification-sidecars/packed-span-1796698409725641918/source",
+      "pid": 3110429,
+      "returncode": 0,
+      "scope": "nanolang-span-552d5f5583674bc6.scope",
+      "seconds": 26.918331156979548,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 25276,
+        "sha256": "780bab7b20cec56ee786704562db82501be448463f57f9a0f0b562beb98979d8"
+      },
+      "timed_out": false,
+      "timeout_seconds": 1515,
+      "worker_deadline_seconds": 1500
+    },
+    "ordinary": {
+      "argv": [
+        "systemd-run",
+        "--user",
+        "--scope",
+        "--quiet",
+        "--collect",
+        "--slice=app.slice",
+        "--unit=nanolang-span-75c8a99cb3dc4ac3.scope",
+        "--property=RuntimeMaxSec=300s",
+        "--property=TimeoutStopSec=2s",
+        "/usr/bin/env",
+        "-i",
+        "CC=/usr/bin/gcc",
+        "GIT_CONFIG_GLOBAL=/dev/null",
+        "GIT_CONFIG_NOSYSTEM=1",
+        "GIT_TERMINAL_PROMPT=0",
+        "HOME=/home/jkh",
+        "LANG=C.UTF-8",
+        "LC_ALL=C.UTF-8",
+        "NANO_BUILD_CACHE=/vol1/nanolang/qualification-sidecars/packed-span-1796698409725641918/resume-quoted-print/cache",
+        "PATH=/usr/bin:/bin",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "TMPDIR=/vol1/nanolang/qualification-sidecars/packed-span-1796698409725641918/resume-quoted-print/tmp",
+        "/vol1/nanolang/qualification-sidecars/packed-span-1796698409725641918/source/bin/nanoc_c",
+        "/vol1/nanolang/qualification-sidecars/packed-span-1796698409725641918/source/tests/selfhost_shadow_emitter.nano",
+        "-o",
+        "/vol1/nanolang/qualification-sidecars/packed-span-1796698409725641918/resume-quoted-print/emitter"
+      ],
+      "cwd": "/vol1/nanolang/qualification-sidecars/packed-span-1796698409725641918/source",
+      "pid": 3113302,
+      "returncode": 0,
+      "scope": "nanolang-span-75c8a99cb3dc4ac3.scope",
+      "seconds": 62.57085870599258,
+      "stderr": {
+        "bytes": 4508,
+        "sha256": "ae39a6a4207ffe8c1d3e497501e2c0de435ac6338e8b75efd2ff883df79d0796"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 315,
+      "worker_deadline_seconds": 300
+    }
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "baseline": {
+    "phases": {
+      "completion-written": {
+        "clock_ok": true,
+        "event": "cseed-shadow-phase",
+        "monotonic_nanoseconds": 903200137,
+        "monotonic_seconds": 230234,
+        "phase": "completion-written",
+        "pid": 3155045,
+        "value": 1
+      },
+      "dispatch-returned": {
+        "clock_ok": true,
+        "event": "cseed-shadow-phase",
+        "monotonic_nanoseconds": 903174009,
+        "monotonic_seconds": 230234,
+        "phase": "dispatch-returned",
+        "pid": 3155045,
+        "value": 1
+      },
+      "dispatch-start": {
+        "clock_ok": true,
+        "event": "cseed-shadow-phase",
+        "monotonic_nanoseconds": 955494846,
+        "monotonic_seconds": 230229,
+        "phase": "dispatch-start",
+        "pid": 3155045,
+        "value": 10
+      },
+      "flush-end": {
+        "clock_ok": true,
+        "event": "cseed-shadow-phase",
+        "monotonic_nanoseconds": 903214633,
+        "monotonic_seconds": 230234,
+        "phase": "flush-end",
+        "pid": 3155045,
+        "value": 0
+      },
+      "flush-start": {
+        "clock_ok": true,
+        "event": "cseed-shadow-phase",
+        "monotonic_nanoseconds": 903212857,
+        "monotonic_seconds": 230234,
+        "phase": "flush-start",
+        "pid": 3155045,
+        "value": 0
+      },
+      "report-returned": {
+        "clock_ok": true,
+        "event": "cseed-shadow-phase",
+        "monotonic_nanoseconds": 236471100,
+        "monotonic_seconds": 230234,
+        "phase": "report-returned",
+        "pid": 3155045,
+        "value": 1
+      },
+      "report-start": {
+        "clock_ok": true,
+        "event": "cseed-shadow-phase",
+        "monotonic_nanoseconds": 236449132,
+        "monotonic_seconds": 230234,
+        "phase": "report-start",
+        "pid": 3155045,
+        "value": 1150
+      },
+      "supervisor-status": {
+        "child_pid": 3155045,
+        "clock_failure": false,
+        "clock_ok": true,
+        "completed": true,
+        "deadline_seconds": 10,
+        "event": "cseed-shadow-phase",
+        "exit_code": 0,
+        "monotonic_nanoseconds": 63113081,
+        "monotonic_seconds": 230235,
+        "parent_start_clock_ok": true,
+        "parent_start_nanoseconds": 955433182,
+        "parent_start_seconds": 230229,
+        "parent_timeout": false,
+        "phase": "supervisor-status",
+        "pid": 3149567,
+        "reaped": true,
+        "signal": 0,
+        "wait_result": 3155045,
+        "wait_status": 0
+      }
+    },
+    "seed_sha256": "ab30aaeedb17f216f0c1f45603bfb998cfa190375ad9a17229b9ac5c251caae4"
+  },
+  "candidate_sha256": {
+    "src/env.c": "fb1626a99995db550b53d1748fc933ac02c7cfb6f12b844cfbc4f78e09276f29",
+    "tests/test_record_name_copy.c": "0674fbf966e80bc691b8fd4ad58823ff1da736366dc03904f6f14d03665b475c"
+  },
+  "focused_controls_passed": true,
+  "profiles": [
+    "GCC O3",
+    "GCC O1 ASan/UBSan detect_leaks=1"
+  ],
+  "original_eval_cases_per_profile": 134,
+  "alignment_cases_per_profile": 33024,
+  "protected_name_spans_per_profile": 129,
+  "public_independent_name_cases_per_profile": 129,
+  "protected_packed_spans_per_profile": 16,
+  "metadata_layout_cases_per_profile": 8,
+  "overcopy_refused_at_canary": true,
+  "scopes_terminal": true,
+  "original_shadow_seconds": 10,
+  "outer_emitter_seconds": 300,
+  "paired_gain_accepted": false,
+  "Darwin_accepted": false,
+  "release_accepted": false,
+  "baseline_dispatch_seconds": 4.280954285990447,
+  "baseline_dispatch_to_supervisor_seconds": 5.107618234993424,
+  "candidate_dispatch_seconds": 4.293037365976488,
+  "candidate_dispatch_to_supervisor_seconds": 5.149898036004743
+}

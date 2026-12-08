@@ -1,0 +1,359 @@
+mkdir -p obj/build_bootstrap
+mkdir -p obj
+mkdir -p obj/nanoisa
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -fPIC -shared -o obj/test_interpreter_ffi_native.so tests/test_interpreter_ffi_native.c
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -include tests/support/file_write_faults.h -c src/eval/eval_io.c -o obj/eval_io_faults.o
+[schema] Generating compiler schema artifacts...
+[schema] Using Python version (bootstrap)...
+mkdir -p obj/runtime
+mkdir -p obj/eval
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -Isrc/nanoisa -c src/nanoisa/websocket_flow.c -o obj/nanoisa/websocket_flow.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -Isrc/nanoisa -c src/nanoisa/websocket_codec.c -o obj/nanoisa/websocket_codec.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -Isrc/nanoisa -c src/nanoisa/service_websocket_nominal.c -o obj/nanoisa/service_websocket_nominal.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -Isrc/nanoisa -c src/nanoisa/service_websocket_nominal_plan.c -o obj/nanoisa/service_websocket_nominal_plan.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -Isrc/nanoisa -c src/nanoisa/service_multi_nominal.c -o obj/nanoisa/service_multi_nominal.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -Isrc/nanoisa -c src/nanoisa/service_multi_nominal_plan.c -o obj/nanoisa/service_multi_nominal_plan.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -Isrc/nanoisa -c src/nanoisa/service_socket_nominal.c -o obj/nanoisa/service_socket_nominal.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -Isrc/nanoisa -c src/nanoisa/service_socket_nominal_plan.c -o obj/nanoisa/service_socket_nominal_plan.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -Isrc/nanoisa -c src/nanoisa/file_source_snapshot.c -o obj/nanoisa/file_source_snapshot.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -Isrc/nanoisa -c src/nanoisa/file_source_plan.c -o obj/nanoisa/file_source_plan.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -Isrc/nanoisa -c src/nanoisa/file_source_catalog.c -o obj/nanoisa/file_source_catalog.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/lexer.c -o obj/lexer.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/parser.c -o obj/parser.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/typechecker.c -o obj/typechecker.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/transpiler.c -o obj/transpiler.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/stdlib_runtime.c -o obj/stdlib_runtime.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/env.c -o obj/env.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/builtins_registry.c -o obj/builtins_registry.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/module.c -o obj/module.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/module_metadata.c -o obj/module_metadata.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/cJSON.c -o obj/cJSON.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/toon_output.c -o obj/toon_output.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/module_builder.c -o obj/module_builder.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/resource_tracking.c -o obj/resource_tracking.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -ffp-contract=off -fno-fast-math -c src/eval.c -o obj/eval.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/eval/eval_hashmap.c -o obj/eval/eval_hashmap.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/eval/eval_math.c -o obj/eval/eval_math.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/eval/eval_string.c -o obj/eval/eval_string.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/eval/eval_io.c -o obj/eval/eval_io.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/interpreter_ffi.c -o obj/interpreter_ffi.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/json_diagnostics.c -o obj/json_diagnostics.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/reflection.c -o obj/reflection.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/nanocore_subset.c -o obj/nanocore_subset.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/nanocore_export.c -o obj/nanocore_export.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/emit_typed_ast.c -o obj/emit_typed_ast.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/type_infer.c -o obj/type_infer.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/effects.c -o obj/effects.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/fold_constants.c -o obj/fold_constants.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/dce_pass.c -o obj/dce_pass.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/par_let_pass.c -o obj/par_let_pass.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/ptx_backend.c -o obj/ptx_backend.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/opencl_backend.c -o obj/opencl_backend.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/tco_pass.c -o obj/tco_pass.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/cps_pass.c -o obj/cps_pass.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/coroutine.c -o obj/coroutine.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/pgo_pass.c -o obj/pgo_pass.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/c_backend.c -o obj/c_backend.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/bench.c -o obj/bench.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/bench_native.c -o obj/bench_native.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/riscv_backend.c -o obj/riscv_backend.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/dwarf_info.c -o obj/dwarf_info.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/docgen_md.c -o obj/docgen_md.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/docgen.c -o obj/docgen.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/fmt.c -o obj/fmt.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/channel.c -o obj/channel.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/bcp47.c -o obj/bcp47.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/locale.c -o obj/locale.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/utf8.c -o obj/utf8.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/diag_id.c -o obj/diag_id.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/catalog.c -o obj/catalog.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/tracing.c -o obj/tracing.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/eval/carrier_heap.c -o obj/eval/carrier_heap.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/eval/carrier_values.c -o obj/eval/carrier_values.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/eval/carrier_runtime.c -o obj/eval/carrier_runtime.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/checked_borrow_facts.c -o obj/checked_borrow_facts.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/resource_flow.c -o obj/resource_flow.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/nominal_types.c -o obj/nominal_types.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/service_namespace.c -o obj/service_namespace.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/service_bodies.c -o obj/service_bodies.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/service_ownership.c -o obj/service_ownership.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/nsi_websocket_binding.c -o obj/nsi_websocket_binding.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/nsi_websocket_plan.c -o obj/nsi_websocket_plan.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/nsi_socket_binding.c -o obj/nsi_socket_binding.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/nsi_socket_plan.c -o obj/nsi_socket_plan.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/nsi_file_binding.c -o obj/nsi_file_binding.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/nsi.c -o obj/nsi.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/nsi_file_plan.c -o obj/nsi_file_plan.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/runtime/list_int.c -o obj/runtime/list_int.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/runtime/list_bool.c -o obj/runtime/list_bool.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/runtime/list_string.c -o obj/runtime/list_string.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/runtime/list_LexerToken.c -o obj/runtime/list_LexerToken.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/runtime/list_token.c -o obj/runtime/list_token.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/runtime/list_CompilerDiagnostic.c -o obj/runtime/list_CompilerDiagnostic.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/runtime/list_CompilerSourceLocation.c -o obj/runtime/list_CompilerSourceLocation.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/runtime/list_ASTNumber.c -o obj/runtime/list_ASTNumber.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/runtime/list_ASTFloat.c -o obj/runtime/list_ASTFloat.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/runtime/list_ASTString.c -o obj/runtime/list_ASTString.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/runtime/list_ASTBool.c -o obj/runtime/list_ASTBool.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/runtime/list_ASTIdentifier.c -o obj/runtime/list_ASTIdentifier.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/runtime/list_ASTBinaryOp.c -o obj/runtime/list_ASTBinaryOp.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/runtime/list_ASTCall.c -o obj/runtime/list_ASTCall.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/runtime/list_ASTModuleQualifiedCall.c -o obj/runtime/list_ASTModuleQualifiedCall.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/runtime/list_ASTArrayLiteral.c -o obj/runtime/list_ASTArrayLiteral.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/runtime/list_ASTLet.c -o obj/runtime/list_ASTLet.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/runtime/list_ASTSet.c -o obj/runtime/list_ASTSet.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/runtime/list_ASTStmtRef.c -o obj/runtime/list_ASTStmtRef.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/runtime/list_ASTIf.c -o obj/runtime/list_ASTIf.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/runtime/list_ASTWhile.c -o obj/runtime/list_ASTWhile.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/runtime/list_ASTFor.c -o obj/runtime/list_ASTFor.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/runtime/list_ASTReturn.c -o obj/runtime/list_ASTReturn.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/runtime/list_ASTBlock.c -o obj/runtime/list_ASTBlock.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/runtime/list_ASTUnsafeBlock.c -o obj/runtime/list_ASTUnsafeBlock.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/runtime/list_ASTPrint.c -o obj/runtime/list_ASTPrint.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/runtime/list_ASTAssert.c -o obj/runtime/list_ASTAssert.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/runtime/list_ASTFunction.c -o obj/runtime/list_ASTFunction.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/runtime/list_ASTShadow.c -o obj/runtime/list_ASTShadow.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/runtime/list_ASTStruct.c -o obj/runtime/list_ASTStruct.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/runtime/list_ASTStructLiteral.c -o obj/runtime/list_ASTStructLiteral.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/runtime/list_ASTFieldAccess.c -o obj/runtime/list_ASTFieldAccess.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/runtime/list_ASTEnum.c -o obj/runtime/list_ASTEnum.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/runtime/list_ASTUnion.c -o obj/runtime/list_ASTUnion.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/runtime/list_ASTUnionConstruct.c -o obj/runtime/list_ASTUnionConstruct.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/runtime/list_ASTMatch.c -o obj/runtime/list_ASTMatch.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/runtime/list_ASTImport.c -o obj/runtime/list_ASTImport.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/runtime/list_ASTOpaqueType.c -o obj/runtime/list_ASTOpaqueType.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/runtime/list_ASTServiceDecl.c -o obj/runtime/list_ASTServiceDecl.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/runtime/list_ASTTupleLiteral.c -o obj/runtime/list_ASTTupleLiteral.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/runtime/list_ASTTupleIndex.c -o obj/runtime/list_ASTTupleIndex.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/runtime/token_helpers.c -o obj/runtime/token_helpers.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/runtime/gc.c -o obj/runtime/gc.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/runtime/effect_runtime.c -o obj/runtime/effect_runtime.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/runtime/dyn_array.c -o obj/runtime/dyn_array.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/runtime/gc_struct.c -o obj/runtime/gc_struct.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/runtime/nl_string.c -o obj/runtime/nl_string.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/runtime/ffi_loader.c -o obj/runtime/ffi_loader.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/runtime/module_build_dir.c -o obj/runtime/module_build_dir.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/runtime/cli.c -o obj/runtime/cli.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -c src/runtime/regex.c -o obj/runtime/regex.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -MMD -MP -Dclock_gettime=nano_test_clock_gettime -include tests/support/eval_frame_metadata.h -c src/eval.c -o obj/eval_frame_metadata_test.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -MMD -MP -MMD -MP -DNANO_TEST_BINDING_ALLOCATIONS -include tests/support/eval_frame_metadata.h -c src/env.c -o obj/env_frame_metadata_test.o
+ar rcs lib/libnano_compiler_inputs.a obj/nanoisa/websocket_flow.o obj/nanoisa/websocket_codec.o obj/nanoisa/service_websocket_nominal.o obj/nanoisa/service_websocket_nominal_plan.o obj/nsi_websocket_binding.o obj/nsi_websocket_plan.o obj/nanoisa/service_multi_nominal.o obj/nanoisa/service_multi_nominal_plan.o obj/nanoisa/service_socket_nominal.o obj/nanoisa/service_socket_nominal_plan.o obj/nsi_socket_binding.o obj/nsi_socket_plan.o obj/nanoisa/file_source_snapshot.o obj/nanoisa/file_source_plan.o obj/nanoisa/file_source_catalog.o obj/nsi_file_binding.o obj/nsi.o obj/nsi_file_plan.o
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -UNDEBUG -o obj/test_record_name_copy tests/test_record_name_copy.c obj/lexer.o obj/parser.o obj/typechecker.o obj/transpiler.o obj/stdlib_runtime.o obj/builtins_registry.o obj/module.o obj/module_metadata.o obj/cJSON.o obj/toon_output.o obj/module_builder.o obj/resource_tracking.o obj/eval.o obj/eval/eval_hashmap.o obj/eval/eval_math.o obj/eval/eval_string.o obj/eval/eval_io.o obj/interpreter_ffi.o obj/json_diagnostics.o obj/reflection.o obj/nanocore_subset.o obj/nanocore_export.o obj/emit_typed_ast.o obj/type_infer.o obj/effects.o obj/fold_constants.o obj/dce_pass.o obj/par_let_pass.o obj/ptx_backend.o obj/opencl_backend.o obj/tco_pass.o obj/cps_pass.o obj/coroutine.o obj/pgo_pass.o obj/c_backend.o obj/bench.o obj/bench_native.o obj/riscv_backend.o obj/dwarf_info.o obj/docgen_md.o obj/docgen.o obj/fmt.o obj/channel.o obj/bcp47.o obj/locale.o obj/utf8.o obj/diag_id.o obj/catalog.o obj/tracing.o obj/eval/carrier_heap.o obj/eval/carrier_values.o obj/eval/carrier_runtime.o obj/checked_borrow_facts.o obj/resource_flow.o obj/nominal_types.o obj/service_namespace.o obj/service_bodies.o obj/service_ownership.o lib/libnano_compiler_inputs.a obj/runtime/list_int.o obj/runtime/list_bool.o obj/runtime/list_string.o obj/runtime/list_LexerToken.o obj/runtime/list_token.o obj/runtime/list_CompilerDiagnostic.o obj/runtime/list_CompilerSourceLocation.o obj/runtime/list_ASTNumber.o obj/runtime/list_ASTFloat.o obj/runtime/list_ASTString.o obj/runtime/list_ASTBool.o obj/runtime/list_ASTIdentifier.o obj/runtime/list_ASTBinaryOp.o obj/runtime/list_ASTCall.o obj/runtime/list_ASTModuleQualifiedCall.o obj/runtime/list_ASTArrayLiteral.o obj/runtime/list_ASTLet.o obj/runtime/list_ASTSet.o obj/runtime/list_ASTStmtRef.o obj/runtime/list_ASTIf.o obj/runtime/list_ASTWhile.o obj/runtime/list_ASTFor.o obj/runtime/list_ASTReturn.o obj/runtime/list_ASTBlock.o obj/runtime/list_ASTUnsafeBlock.o obj/runtime/list_ASTPrint.o obj/runtime/list_ASTAssert.o obj/runtime/list_ASTFunction.o obj/runtime/list_ASTShadow.o obj/runtime/list_ASTStruct.o obj/runtime/list_ASTStructLiteral.o obj/runtime/list_ASTFieldAccess.o obj/runtime/list_ASTEnum.o obj/runtime/list_ASTUnion.o obj/runtime/list_ASTUnionConstruct.o obj/runtime/list_ASTMatch.o obj/runtime/list_ASTImport.o obj/runtime/list_ASTOpaqueType.o obj/runtime/list_ASTServiceDecl.o obj/runtime/list_ASTTupleLiteral.o obj/runtime/list_ASTTupleIndex.o obj/runtime/token_helpers.o obj/runtime/gc.o obj/runtime/effect_runtime.o obj/runtime/dyn_array.o obj/runtime/gc_struct.o obj/runtime/nl_string.o obj/runtime/ffi_loader.o obj/runtime/module_build_dir.o obj/runtime/cli.o obj/runtime/regex.o -lm -lcrypto -fsanitize=address,undefined -lcrypto -lffi  -rdynamic
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -UNDEBUG -o obj/test_packed_record_copy tests/test_packed_record_copy.c obj/lexer.o obj/parser.o obj/typechecker.o obj/transpiler.o obj/stdlib_runtime.o obj/builtins_registry.o obj/module.o obj/module_metadata.o obj/cJSON.o obj/toon_output.o obj/module_builder.o obj/resource_tracking.o obj/eval.o obj/eval/eval_hashmap.o obj/eval/eval_math.o obj/eval/eval_string.o obj/eval/eval_io.o obj/interpreter_ffi.o obj/json_diagnostics.o obj/reflection.o obj/nanocore_subset.o obj/nanocore_export.o obj/emit_typed_ast.o obj/type_infer.o obj/effects.o obj/fold_constants.o obj/dce_pass.o obj/par_let_pass.o obj/ptx_backend.o obj/opencl_backend.o obj/tco_pass.o obj/cps_pass.o obj/coroutine.o obj/pgo_pass.o obj/c_backend.o obj/bench.o obj/bench_native.o obj/riscv_backend.o obj/dwarf_info.o obj/docgen_md.o obj/docgen.o obj/fmt.o obj/channel.o obj/bcp47.o obj/locale.o obj/utf8.o obj/diag_id.o obj/catalog.o obj/tracing.o obj/eval/carrier_heap.o obj/eval/carrier_values.o obj/eval/carrier_runtime.o obj/checked_borrow_facts.o obj/resource_flow.o obj/nominal_types.o obj/service_namespace.o obj/service_bodies.o obj/service_ownership.o lib/libnano_compiler_inputs.a obj/runtime/list_int.o obj/runtime/list_bool.o obj/runtime/list_string.o obj/runtime/list_LexerToken.o obj/runtime/list_token.o obj/runtime/list_CompilerDiagnostic.o obj/runtime/list_CompilerSourceLocation.o obj/runtime/list_ASTNumber.o obj/runtime/list_ASTFloat.o obj/runtime/list_ASTString.o obj/runtime/list_ASTBool.o obj/runtime/list_ASTIdentifier.o obj/runtime/list_ASTBinaryOp.o obj/runtime/list_ASTCall.o obj/runtime/list_ASTModuleQualifiedCall.o obj/runtime/list_ASTArrayLiteral.o obj/runtime/list_ASTLet.o obj/runtime/list_ASTSet.o obj/runtime/list_ASTStmtRef.o obj/runtime/list_ASTIf.o obj/runtime/list_ASTWhile.o obj/runtime/list_ASTFor.o obj/runtime/list_ASTReturn.o obj/runtime/list_ASTBlock.o obj/runtime/list_ASTUnsafeBlock.o obj/runtime/list_ASTPrint.o obj/runtime/list_ASTAssert.o obj/runtime/list_ASTFunction.o obj/runtime/list_ASTShadow.o obj/runtime/list_ASTStruct.o obj/runtime/list_ASTStructLiteral.o obj/runtime/list_ASTFieldAccess.o obj/runtime/list_ASTEnum.o obj/runtime/list_ASTUnion.o obj/runtime/list_ASTUnionConstruct.o obj/runtime/list_ASTMatch.o obj/runtime/list_ASTImport.o obj/runtime/list_ASTOpaqueType.o obj/runtime/list_ASTServiceDecl.o obj/runtime/list_ASTTupleLiteral.o obj/runtime/list_ASTTupleIndex.o obj/runtime/token_helpers.o obj/runtime/gc.o obj/runtime/effect_runtime.o obj/runtime/dyn_array.o obj/runtime/gc_struct.o obj/runtime/nl_string.o obj/runtime/ffi_loader.o obj/runtime/module_build_dir.o obj/runtime/cli.o obj/runtime/regex.o -lm -lcrypto -fsanitize=address,undefined -lcrypto -lffi  -rdynamic
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -UNDEBUG -o obj/test_private_value_copy tests/test_private_value_copy.c obj/lexer.o obj/parser.o obj/typechecker.o obj/transpiler.o obj/stdlib_runtime.o obj/builtins_registry.o obj/module.o obj/module_metadata.o obj/cJSON.o obj/toon_output.o obj/module_builder.o obj/resource_tracking.o obj/eval.o obj/eval/eval_hashmap.o obj/eval/eval_math.o obj/eval/eval_string.o obj/eval/eval_io.o obj/interpreter_ffi.o obj/json_diagnostics.o obj/reflection.o obj/nanocore_subset.o obj/nanocore_export.o obj/emit_typed_ast.o obj/type_infer.o obj/effects.o obj/fold_constants.o obj/dce_pass.o obj/par_let_pass.o obj/ptx_backend.o obj/opencl_backend.o obj/tco_pass.o obj/cps_pass.o obj/coroutine.o obj/pgo_pass.o obj/c_backend.o obj/bench.o obj/bench_native.o obj/riscv_backend.o obj/dwarf_info.o obj/docgen_md.o obj/docgen.o obj/fmt.o obj/channel.o obj/bcp47.o obj/locale.o obj/utf8.o obj/diag_id.o obj/catalog.o obj/tracing.o obj/eval/carrier_heap.o obj/eval/carrier_values.o obj/eval/carrier_runtime.o obj/checked_borrow_facts.o obj/resource_flow.o obj/nominal_types.o obj/service_namespace.o obj/service_bodies.o obj/service_ownership.o lib/libnano_compiler_inputs.a obj/runtime/list_int.o obj/runtime/list_bool.o obj/runtime/list_string.o obj/runtime/list_LexerToken.o obj/runtime/list_token.o obj/runtime/list_CompilerDiagnostic.o obj/runtime/list_CompilerSourceLocation.o obj/runtime/list_ASTNumber.o obj/runtime/list_ASTFloat.o obj/runtime/list_ASTString.o obj/runtime/list_ASTBool.o obj/runtime/list_ASTIdentifier.o obj/runtime/list_ASTBinaryOp.o obj/runtime/list_ASTCall.o obj/runtime/list_ASTModuleQualifiedCall.o obj/runtime/list_ASTArrayLiteral.o obj/runtime/list_ASTLet.o obj/runtime/list_ASTSet.o obj/runtime/list_ASTStmtRef.o obj/runtime/list_ASTIf.o obj/runtime/list_ASTWhile.o obj/runtime/list_ASTFor.o obj/runtime/list_ASTReturn.o obj/runtime/list_ASTBlock.o obj/runtime/list_ASTUnsafeBlock.o obj/runtime/list_ASTPrint.o obj/runtime/list_ASTAssert.o obj/runtime/list_ASTFunction.o obj/runtime/list_ASTShadow.o obj/runtime/list_ASTStruct.o obj/runtime/list_ASTStructLiteral.o obj/runtime/list_ASTFieldAccess.o obj/runtime/list_ASTEnum.o obj/runtime/list_ASTUnion.o obj/runtime/list_ASTUnionConstruct.o obj/runtime/list_ASTMatch.o obj/runtime/list_ASTImport.o obj/runtime/list_ASTOpaqueType.o obj/runtime/list_ASTServiceDecl.o obj/runtime/list_ASTTupleLiteral.o obj/runtime/list_ASTTupleIndex.o obj/runtime/token_helpers.o obj/runtime/gc.o obj/runtime/effect_runtime.o obj/runtime/dyn_array.o obj/runtime/gc_struct.o obj/runtime/nl_string.o obj/runtime/ffi_loader.o obj/runtime/module_build_dir.o obj/runtime/cli.o obj/runtime/regex.o -lm -lcrypto -fsanitize=address,undefined -lcrypto -lffi  -rdynamic
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -UNDEBUG -o obj/test_env_record_storage tests/test_env_record_storage.c obj/lexer.o obj/parser.o obj/typechecker.o obj/transpiler.o obj/stdlib_runtime.o obj/builtins_registry.o obj/module.o obj/module_metadata.o obj/cJSON.o obj/toon_output.o obj/module_builder.o obj/resource_tracking.o obj/eval.o obj/eval/eval_hashmap.o obj/eval/eval_math.o obj/eval/eval_string.o obj/eval/eval_io.o obj/interpreter_ffi.o obj/json_diagnostics.o obj/reflection.o obj/nanocore_subset.o obj/nanocore_export.o obj/emit_typed_ast.o obj/type_infer.o obj/effects.o obj/fold_constants.o obj/dce_pass.o obj/par_let_pass.o obj/ptx_backend.o obj/opencl_backend.o obj/tco_pass.o obj/cps_pass.o obj/coroutine.o obj/pgo_pass.o obj/c_backend.o obj/bench.o obj/bench_native.o obj/riscv_backend.o obj/dwarf_info.o obj/docgen_md.o obj/docgen.o obj/fmt.o obj/channel.o obj/bcp47.o obj/locale.o obj/utf8.o obj/diag_id.o obj/catalog.o obj/tracing.o obj/eval/carrier_heap.o obj/eval/carrier_values.o obj/eval/carrier_runtime.o obj/checked_borrow_facts.o obj/resource_flow.o obj/nominal_types.o obj/service_namespace.o obj/service_bodies.o obj/service_ownership.o lib/libnano_compiler_inputs.a obj/runtime/list_int.o obj/runtime/list_bool.o obj/runtime/list_string.o obj/runtime/list_LexerToken.o obj/runtime/list_token.o obj/runtime/list_CompilerDiagnostic.o obj/runtime/list_CompilerSourceLocation.o obj/runtime/list_ASTNumber.o obj/runtime/list_ASTFloat.o obj/runtime/list_ASTString.o obj/runtime/list_ASTBool.o obj/runtime/list_ASTIdentifier.o obj/runtime/list_ASTBinaryOp.o obj/runtime/list_ASTCall.o obj/runtime/list_ASTModuleQualifiedCall.o obj/runtime/list_ASTArrayLiteral.o obj/runtime/list_ASTLet.o obj/runtime/list_ASTSet.o obj/runtime/list_ASTStmtRef.o obj/runtime/list_ASTIf.o obj/runtime/list_ASTWhile.o obj/runtime/list_ASTFor.o obj/runtime/list_ASTReturn.o obj/runtime/list_ASTBlock.o obj/runtime/list_ASTUnsafeBlock.o obj/runtime/list_ASTPrint.o obj/runtime/list_ASTAssert.o obj/runtime/list_ASTFunction.o obj/runtime/list_ASTShadow.o obj/runtime/list_ASTStruct.o obj/runtime/list_ASTStructLiteral.o obj/runtime/list_ASTFieldAccess.o obj/runtime/list_ASTEnum.o obj/runtime/list_ASTUnion.o obj/runtime/list_ASTUnionConstruct.o obj/runtime/list_ASTMatch.o obj/runtime/list_ASTImport.o obj/runtime/list_ASTOpaqueType.o obj/runtime/list_ASTServiceDecl.o obj/runtime/list_ASTTupleLiteral.o obj/runtime/list_ASTTupleIndex.o obj/runtime/token_helpers.o obj/runtime/gc.o obj/runtime/effect_runtime.o obj/runtime/dyn_array.o obj/runtime/gc_struct.o obj/runtime/nl_string.o obj/runtime/ffi_loader.o obj/runtime/module_build_dir.o obj/runtime/cli.o obj/runtime/regex.o -lm -lcrypto -fsanitize=address,undefined -lcrypto -lffi  -rdynamic
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -o tests/test_eval_match_miss_child tests/test_eval_match_miss_child.c obj/lexer.o obj/parser.o obj/typechecker.o obj/transpiler.o obj/stdlib_runtime.o obj/builtins_registry.o obj/module.o obj/module_metadata.o obj/cJSON.o obj/toon_output.o obj/module_builder.o obj/resource_tracking.o obj/eval/eval_hashmap.o obj/eval/eval_math.o obj/eval/eval_string.o obj/interpreter_ffi.o obj/json_diagnostics.o obj/reflection.o obj/nanocore_subset.o obj/nanocore_export.o obj/emit_typed_ast.o obj/type_infer.o obj/effects.o obj/fold_constants.o obj/dce_pass.o obj/par_let_pass.o obj/ptx_backend.o obj/opencl_backend.o obj/tco_pass.o obj/cps_pass.o obj/coroutine.o obj/pgo_pass.o obj/c_backend.o obj/bench.o obj/bench_native.o obj/riscv_backend.o obj/dwarf_info.o obj/docgen_md.o obj/docgen.o obj/fmt.o obj/channel.o obj/bcp47.o obj/locale.o obj/utf8.o obj/diag_id.o obj/catalog.o obj/tracing.o obj/eval/carrier_heap.o obj/eval/carrier_values.o obj/eval/carrier_runtime.o obj/checked_borrow_facts.o obj/resource_flow.o obj/nominal_types.o obj/service_namespace.o obj/service_bodies.o obj/service_ownership.o lib/libnano_compiler_inputs.a obj/eval_frame_metadata_test.o obj/env_frame_metadata_test.o obj/eval_io_faults.o obj/runtime/list_int.o obj/runtime/list_bool.o obj/runtime/list_string.o obj/runtime/list_LexerToken.o obj/runtime/list_token.o obj/runtime/list_CompilerDiagnostic.o obj/runtime/list_CompilerSourceLocation.o obj/runtime/list_ASTNumber.o obj/runtime/list_ASTFloat.o obj/runtime/list_ASTString.o obj/runtime/list_ASTBool.o obj/runtime/list_ASTIdentifier.o obj/runtime/list_ASTBinaryOp.o obj/runtime/list_ASTCall.o obj/runtime/list_ASTModuleQualifiedCall.o obj/runtime/list_ASTArrayLiteral.o obj/runtime/list_ASTLet.o obj/runtime/list_ASTSet.o obj/runtime/list_ASTStmtRef.o obj/runtime/list_ASTIf.o obj/runtime/list_ASTWhile.o obj/runtime/list_ASTFor.o obj/runtime/list_ASTReturn.o obj/runtime/list_ASTBlock.o obj/runtime/list_ASTUnsafeBlock.o obj/runtime/list_ASTPrint.o obj/runtime/list_ASTAssert.o obj/runtime/list_ASTFunction.o obj/runtime/list_ASTShadow.o obj/runtime/list_ASTStruct.o obj/runtime/list_ASTStructLiteral.o obj/runtime/list_ASTFieldAccess.o obj/runtime/list_ASTEnum.o obj/runtime/list_ASTUnion.o obj/runtime/list_ASTUnionConstruct.o obj/runtime/list_ASTMatch.o obj/runtime/list_ASTImport.o obj/runtime/list_ASTOpaqueType.o obj/runtime/list_ASTServiceDecl.o obj/runtime/list_ASTTupleLiteral.o obj/runtime/list_ASTTupleIndex.o obj/runtime/token_helpers.o obj/runtime/gc.o obj/runtime/effect_runtime.o obj/runtime/dyn_array.o obj/runtime/gc_struct.o obj/runtime/nl_string.o obj/runtime/ffi_loader.o obj/runtime/module_build_dir.o obj/runtime/cli.o obj/runtime/regex.o -lm -lcrypto -fsanitize=address,undefined -lcrypto -lffi  -rdynamic
+{"alignment_cases":33024}
+{"protected_page_cases":129}
+{"independent_public_names":129}
+{"short_name_copy":1}
+I complete my record-name copy controls.
+{"layout_case":0,"canonical":true,"single_copy":1}
+{"layout_case":1,"canonical":true,"single_copy":1}
+{"layout_case":2,"canonical":false,"single_copy":0}
+{"layout_case":3,"canonical":false,"single_copy":0}
+{"layout_case":4,"canonical":true,"single_copy":1}
+{"layout_case":5,"canonical":false,"single_copy":0}
+{"layout_case":6,"canonical":false,"single_copy":0}
+{"layout_case":7,"canonical":false,"single_copy":0}
+{"empty_and_oversized":2}
+{"protected_packed_spans":16}
+{"packed_record_copy":1}
+I preserve independent packed record metadata and every fallback.
+{"raw_flag_cases":16,"value_copy_calls":16}
+{"managed_alias_export_cases":1,"value_copy_calls":1}
+{"public_zero_large_carrier_cases":5,"value_copy_calls":0}
+{"nested_fallback_cases":2,"outer_copy_calls":1,"inner_copy_calls":1}
+{"protected_value_spans":16,"value_copy_calls":16}
+{"heap_exact_spans":16,"value_copy_calls":16}
+{"private_value_copy":1}
+I preserve private Value snapshots and all managed ownership boundaries.
+Running interpreter (eval.c) unit tests...
+/usr/bin/gcc -Wall -Wextra -Werror -std=c99 -O1 -g -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer  -o tests/test_eval tests/test_eval.c obj/lexer.o obj/parser.o obj/typechecker.o obj/transpiler.o obj/stdlib_runtime.o obj/builtins_registry.o obj/module.o obj/module_metadata.o obj/cJSON.o obj/toon_output.o obj/module_builder.o obj/resource_tracking.o obj/eval/eval_hashmap.o obj/eval/eval_math.o obj/eval/eval_string.o obj/interpreter_ffi.o obj/json_diagnostics.o obj/reflection.o obj/nanocore_subset.o obj/nanocore_export.o obj/emit_typed_ast.o obj/type_infer.o obj/effects.o obj/fold_constants.o obj/dce_pass.o obj/par_let_pass.o obj/ptx_backend.o obj/opencl_backend.o obj/tco_pass.o obj/cps_pass.o obj/coroutine.o obj/pgo_pass.o obj/c_backend.o obj/bench.o obj/bench_native.o obj/riscv_backend.o obj/dwarf_info.o obj/docgen_md.o obj/docgen.o obj/fmt.o obj/channel.o obj/bcp47.o obj/locale.o obj/utf8.o obj/diag_id.o obj/catalog.o obj/tracing.o obj/eval/carrier_heap.o obj/eval/carrier_values.o obj/eval/carrier_runtime.o obj/checked_borrow_facts.o obj/resource_flow.o obj/nominal_types.o obj/service_namespace.o obj/service_bodies.o obj/service_ownership.o lib/libnano_compiler_inputs.a obj/eval_frame_metadata_test.o obj/env_frame_metadata_test.o obj/eval_io_faults.o obj/runtime/list_int.o obj/runtime/list_bool.o obj/runtime/list_string.o obj/runtime/list_LexerToken.o obj/runtime/list_token.o obj/runtime/list_CompilerDiagnostic.o obj/runtime/list_CompilerSourceLocation.o obj/runtime/list_ASTNumber.o obj/runtime/list_ASTFloat.o obj/runtime/list_ASTString.o obj/runtime/list_ASTBool.o obj/runtime/list_ASTIdentifier.o obj/runtime/list_ASTBinaryOp.o obj/runtime/list_ASTCall.o obj/runtime/list_ASTModuleQualifiedCall.o obj/runtime/list_ASTArrayLiteral.o obj/runtime/list_ASTLet.o obj/runtime/list_ASTSet.o obj/runtime/list_ASTStmtRef.o obj/runtime/list_ASTIf.o obj/runtime/list_ASTWhile.o obj/runtime/list_ASTFor.o obj/runtime/list_ASTReturn.o obj/runtime/list_ASTBlock.o obj/runtime/list_ASTUnsafeBlock.o obj/runtime/list_ASTPrint.o obj/runtime/list_ASTAssert.o obj/runtime/list_ASTFunction.o obj/runtime/list_ASTShadow.o obj/runtime/list_ASTStruct.o obj/runtime/list_ASTStructLiteral.o obj/runtime/list_ASTFieldAccess.o obj/runtime/list_ASTEnum.o obj/runtime/list_ASTUnion.o obj/runtime/list_ASTUnionConstruct.o obj/runtime/list_ASTMatch.o obj/runtime/list_ASTImport.o obj/runtime/list_ASTOpaqueType.o obj/runtime/list_ASTServiceDecl.o obj/runtime/list_ASTTupleLiteral.o obj/runtime/list_ASTTupleIndex.o obj/runtime/token_helpers.o obj/runtime/gc.o obj/runtime/effect_runtime.o obj/runtime/dyn_array.o obj/runtime/gc_struct.o obj/runtime/nl_string.o obj/runtime/ffi_loader.o obj/runtime/module_build_dir.o obj/runtime/cli.o obj/runtime/regex.o -lm -lcrypto -fsanitize=address,undefined -lcrypto -lffi  -rdynamic
+  Testing eval_global_binding_scalar_ownership... ✓
+  Testing eval_global_binding_local_capture... ✓
+  Testing eval_global_binding_identity... ✓
+  Testing eval_declared_push_initializer_bindings... ✓
+  Testing eval_file_write_failures... ✓
+  Testing eval_effects_basic... ✓
+  Testing eval_handler_return_async_calls... ✓
+  Testing eval_handler_return_higher_order... ✓
+  Testing eval_handler_return_partial_literal_cleanup... ✓
+  Testing eval_handler_return_recursive_activation... ✓
+  Testing eval_handler_return_nested_and_string... ✓
+  Testing eval_handler_return_expression_order... ✓
+  Testing eval_handler_final_value_resumes... ✓
+  Testing eval_handler_return_destination... ✓
+  Testing eval_effect_argument_lists... ✓
+  Testing eval_unqualified_effect_handler... ✓
+  Testing eval_nested_effect_handlers... ✓
+=== Interpreter (eval.c) Tests ===
+  Testing eval_integer_arithmetic... ✓
+  Testing eval_subtraction... ✓
+  Testing eval_multiplication... ✓
+  Testing eval_division... ✓
+  Testing eval_modulo... ✓
+  Testing eval_boolean_ops... ✓
+  Testing eval_comparison_ops... ✓
+  Testing eval_if_else... ✓
+  Testing eval_let_bindings... ✓
+  Testing eval_recursion... ✓
+  Testing eval_while_loop... ✓
+  Testing eval_for_loop... ✓
+  Testing eval_string_ops... ✓
+  Testing eval_string_length... ✓
+  Testing eval_nested_calls... ✓
+  Testing eval_multiple_return_paths... ✓
+  Testing eval_shadow_tests... ✓
+  Testing eval_float_arithmetic... ✓
+  Testing eval_string_comparison... ✓
+  Testing eval_int_to_string... ✓
+  Testing eval_string_to_int... ✓
+  Testing eval_min_max... ✓
+  Testing eval_abs... ✓
+  Testing eval_program_with_top_level_let... ✓
+  Testing eval_negative_zero... ✓
+  Testing eval_struct_creation_and_access... ✓
+  Testing eval_struct_string_field_lifetime... ✓
+  Testing eval_struct_pythagorean... ✓
+  Testing eval_match_expression... ✓
+  Testing eval_list_iteration... ✓
+  Testing eval_string_builtins... ✓
+  Testing eval_higher_order_returns... ✓
+  Testing eval_mutual_recursion... ✓
+  Testing eval_nested_match... ✓
+  Testing eval_string_contains... ✓
+  Testing eval_multiple_lets... ✓
+  Testing eval_not_operator... ✓
+  Testing builtins_registry_lookup... ✓
+  Testing eval_hashmap_operations... ✓
+  Testing eval_hashmap_has_and_remove... ✓
+  Testing eval_union_types... ✓
+  Testing eval_tuple_types... ✓
+  Testing eval_cond_expression... ✓
+  Testing eval_break_in_for... ✓
+  Testing eval_nested_for_loops... ✓
+  Testing eval_array_length... ✓
+  Testing eval_array_get_alias... ✓
+  Testing eval_math_functions... ✓
+  Testing eval_string_conversion... ✓
+  Testing eval_binary64_prefix_and_strict_cast... ✓
+  Testing eval_enum_access... ✓
+  Testing eval_live_record_receiver... ✓
+  Testing eval_string_to_int_back... ✓
+  Testing eval_shadowed_functions_reuse... ✓
+  Testing eval_float_comparison... ✓
+  Testing eval_map_builtin... ✓
+  Testing eval_filter_builtin... ✓
+  Testing eval_reduce_builtin... ✓
+  Testing eval_array_push_pop... ✓
+  Testing eval_array_sort... ✓
+  Testing eval_array_contains... ✓
+  Testing eval_type_casts... ✓
+  Testing eval_string_format_ops... ✓
+  Testing eval_array_reverse... ✓
+  Testing eval_array_index_of... ✓
+  Testing eval_array_slice... ✓
+  Testing eval_set_mutation... ✓
+  Testing eval_array_set... ✓
+  Testing eval_continue_in_loop... ✓
+  Testing eval_unsafe_block... ✓
+  Testing eval_nested_closures... ✓
+  Testing eval_string_format... ✓
+  Testing eval_nested_arrays... ✓
+  Testing eval_string_array... ✓
+  Testing eval_float_array... ✓
+  Testing eval_complex_match_with_guards... ✓
+  Testing eval_match_wildcards_follow_lexical_order... ✓
+  Testing eval_match_miss_is_terminal... ✓
+  Testing eval_union_with_data... ✓
+  Testing eval_multiple_function_calls... ✓
+  Testing eval_let_reassignment... ✓
+  Testing eval_string_escape... ✓
+  Testing eval_array_operations_comprehensive... ✓
+  Testing eval_type_casting... ✓
+  Testing eval_bool_operations... ✓
+  Testing eval_nested_struct_fields... ✓
+  Testing eval_record_string_local_lifetime... ✓
+  Testing eval_map_pure_arithmetic_int... ✓
+  Testing eval_map_pure_arithmetic_float... ✓
+  Testing eval_map_declared_scalar_results... ✓
+  Testing eval_reduce_pure_arithmetic_int... ✓
+  Testing eval_reduce_pure_arithmetic_float... ✓
+  Testing eval_unary_minus_int_array... ✓
+  Testing eval_unary_minus_float_array... ✓
+  Testing eval_array_scalar_broadcast_add... ✓
+  Testing eval_array_scalar_broadcast_mul... ✓
+  Testing eval_for_over_dynarray... ✓
+  Testing eval_for_over_float_array... ✓
+  Testing eval_coroutine_spawn_and_run... ✓
+  Testing eval_async_fn_direct_call... ✓
+  Testing eval_string_format_struct... ✓
+  Testing eval_array_broadcast_scalar_right... ✓
+  Testing eval_foreign_native_call_api... ✓
+  Testing eval_indexed_read_aliases... ✓
+  Testing eval_struct_array_literal... ✓
+  Testing eval_array_literal_evaluates_once_in_order... ✓
+  Testing eval_empty_array_aliases... ✓
+  Testing eval_static_array_alias_reclaim... ✓
+  Testing eval_array_append_and_dynamic_write... ✓
+  Testing eval_record_alias_reassignment... ✓
+  Testing eval_record_literal_copy_and_escape... ✓
+  Testing eval_owned_frame_metadata...
+    I observe metadata_clean: 0 metadata allocations, 0 releases.
+    I observe metadata_named: 16 metadata allocations, 16 releases.
+    I observe metadata_indirect: 16 metadata allocations, 16 releases.
+    I observe metadata_local: 16 metadata allocations, 16 releases.
+    I observe metadata_recursive: 64 metadata allocations, 64 releases.
+    I observe metadata_text: 16 metadata allocations, 16 releases.
+    I observe metadata_record: 16 metadata allocations, 16 releases.
+    I observe metadata_callable: 16 metadata allocations, 16 releases.
+    I observe metadata_handler: 32 metadata allocations, 32 releases.
+    I observe metadata_range: 16 metadata allocations, 16 releases.
+    I observe metadata_array: 16 metadata allocations, 16 releases.
+    I observe metadata_early: 16 metadata allocations, 16 releases.
+    I observe metadata_break: 16 metadata allocations, 16 releases.
+    I observe metadata_continue: 16 metadata allocations, 16 releases.
+    I observe metadata_empty: 16 metadata allocations, 16 releases.
+    I observe native loop 0: 1 metadata allocations, 1 releases.
+    I observe native loop 1: 1 metadata allocations, 1 releases.
+    I observe native loop 2: 1 metadata allocations, 1 releases.
+    I observe native loop 3: 1 metadata allocations, 1 releases.
+    I observe native loop 4: 1 metadata allocations, 1 releases.
+    I observe native loop 5: 1 metadata allocations, 1 releases.
+    I observe native loop 6: 1 metadata allocations, 1 releases.
+    I observe native loop 7: 1 metadata allocations, 1 releases.
+    I observe native loop 8: 1 metadata allocations, 1 releases.
+    I observe native loop 9: 1 metadata allocations, 1 releases.
+    I observe native loop 10: 1 metadata allocations, 1 releases.
+    I observe native loop 11: 1 metadata allocations, 1 releases.
+    I observe native loop 12: 1 metadata allocations, 1 releases.
+    I observe native loop 13: 1 metadata allocations, 1 releases.
+    I observe native loop 14: 1 metadata allocations, 1 releases.
+    I observe native loop 15: 1 metadata allocations, 1 releases.
+    I observe native loop 16: 1 metadata allocations, 1 releases.
+    I observe native loop 17: 1 metadata allocations, 1 releases.
+    I retain 0 unreleased activation metadata allocations.
+ ✓
+  Testing eval_record_global_reinitialization... ✓
+  Testing eval_record_call_and_list_escape... ✓
+  Testing eval_record_alias_across_direct_calls... ✓
+  Testing eval_epoch_milliseconds... ✓
+  Testing eval_call_dispatch_names... ✓
+
+✓ All eval tests passed!
+I preserve empty/large/public constructor and copy boundaries.
+{"storage_case":"1000-wide-copies","private":1,"malloc_calls":1095}
+I reuse retired buffers without accumulating pages.
+I detach shared pages across clear and reuse.
+I preserve nested C survival and acquired STRING history.
+I retain ordinary carrier storage.
+{"full_page_reentry":true}
+{"partial_page_detach":true,"reverse":false}
+{"partial_page_detach":true,"reverse":true}
+{"allocation_refusal":0,"aborted":true,"injection_observed":true}
+{"allocation_refusal":1,"aborted":true,"injection_observed":true}
+{"allocation_refusal":2,"aborted":true,"injection_observed":true}
+{"allocation_refusal":3,"aborted":true,"injection_observed":true}
+{"poisoned_slot_control":true,"expected_asan_detection":true}
+I complete my binding storage controls.

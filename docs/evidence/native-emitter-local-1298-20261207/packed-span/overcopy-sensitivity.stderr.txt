@@ -1,0 +1,2 @@
+test_record_name_copy: tests/test_record_name_copy.c:48: alignment_boundaries: Assertion `destination[i] == 0x5a' failed.
+make: *** [Makefile.gnu:8964: test-record-name-copy] Error 250
