@@ -576,11 +576,10 @@ shadow parser_with_position {
 
 /* Advance parser to next token - returns new parser with advanced position */
 fn parser_advance(p: Parser) -> Parser {
-    if (not (parser_token_read_at_end p.tokens p.position p.token_count)) {
-        return (parser_with_position p (+ p.position 1))
-    } else {
-        return p  /* Already at end */
+    if (parser_token_read_at_end p.tokens p.position p.token_count) {
+        return p
     }
+    return { ..p, position: (+ p.position 1) }
 }
 
 shadow parser_advance {
@@ -588,6 +587,41 @@ shadow parser_advance {
     let p: Parser = (parser_new empty_tokens 0 "test.nano")
     let advanced: Parser = (parser_advance p)
     assert (== advanced.position 0)
+}
+
+shadow parser_advance {
+    let tokens: List<LexerToken> = (list_LexerToken_new)
+    (list_LexerToken_push tokens LexerToken { token_type: LexerTokenType.TOKEN_IDENTIFIER, value: "é", line: 3, column: 7, value_bytes: 19 })
+    (list_LexerToken_push tokens LexerToken { token_type: LexerTokenType.TOKEN_STRING, value: "second", line: 4, column: 2, value_bytes: 6 })
+    (list_LexerToken_push tokens LexerToken { token_type: LexerTokenType.TOKEN_EOF, value: "not canonical", line: 99, column: 88, value_bytes: 77 })
+    let p: Parser = (parser_with_node (parser_with_error (parser_new tokens 3 "position-é.nano") true) ParseNodeType.PNODE_BLOCK 7)
+    let next: Parser = (parser_advance p)
+    assert (== next.position 1)
+    assert (== p.position 0)
+    assert (== next.token_count 3)
+    assert (== next.file_name "position-é.nano")
+    assert next.has_error
+    assert (== next.last_expr_node_id 7)
+    assert (== next.last_expr_node_type ParseNodeType.PNODE_BLOCK)
+    assert (== next.next_node_id p.next_node_id)
+    let eof: Parser = (parser_advance next)
+    assert (== eof.position 2)
+    assert (== (parser_advance eof).position 2)
+    let limited: Parser = (parser_with_position p 3)
+    assert (== (parser_advance limited).position 3)
+    let negative: Parser = (parser_with_position p -1)
+    assert (== negative.position -1)
+    assert (== negative.file_name p.file_name)
+    assert negative.has_error
+    assert (== negative.last_expr_node_id 7)
+    (list_ASTNumber_push next.numbers (create_number_node "7" 1 1))
+    assert (== (list_ASTNumber_length p.numbers) 1)
+    assert (== (list_ASTNumber_length eof.numbers) 1)
+    assert (== next.numbers_count p.numbers_count)
+    (list_LexerToken_push p.tokens LexerToken { token_type: LexerTokenType.TOKEN_IDENTIFIER, value: "after", line: 5, column: 1, value_bytes: 5 })
+    assert (== (list_LexerToken_length next.tokens) 4)
+    assert (== next.token_count 3)
+    assert (== p.position 0)
 }
 
 /* Get current position */
