@@ -1,17 +1,17 @@
-name: My failing advance dispatch CPU window
+name: My retained emitter dispatch CPU window
 on:
   push:
     branches: [work/5.1-advance-cpu-window-1298-20261208]
     paths:
       - '.github/workflows/current-emitter-cpu.yml'
-      - 'scripts/ci_retained_emitter_trace.py'
+      - 'scripts/ci_current_emitter_cpu.py'
       - 'scripts/ci_shadow_cleanup_phases.py'
 permissions:
   contents: read
   actions: read
 jobs:
   observe:
-    name: My unchanged C seed with direct parser advance
+    name: My exact retained current C seed
     runs-on: xcode-27
     timeout-minutes: 45
     defaults:
@@ -25,7 +25,7 @@ jobs:
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
-          ref: 213498ff13bd4f1ca263e4389d128b805a1b8ebb
+          ref: 0fa0613050074e5c49360155d4569b39beef74c1
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /*
@@ -54,17 +54,17 @@ jobs:
       - name: Select my qualified compiler and SDK
         working-directory: .
         run: python3 .test_output/observer/scripts/ci_select_capture_clang.py
-      - name: Sample my failing advance dispatch once
+      - name: Sample my retained current dispatch once
         timeout-minutes: 20
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 -u "$GITHUB_WORKSPACE/.test_output/observer/scripts/ci_retained_emitter_trace.py" --observer '${{ github.sha }}' --cpu
+        run: python3 -u "$GITHUB_WORKSPACE/.test_output/observer/scripts/ci_current_emitter_cpu.py" --observer '${{ github.sha }}'
       - name: Retain my actual result and any refusal
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: retained-emitter-advance-cpu-213498ff13bd4f1ca263e4389d128b805a1b8ebb-${{ github.sha }}
-          path: .test_output/current-emitter-trace/
+          name: retained-emitter-current-cpu-0fa0613050074e5c49360155d4569b39beef74c1-${{ github.sha }}
+          path: .test_output/current-emitter-cpu/
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 14

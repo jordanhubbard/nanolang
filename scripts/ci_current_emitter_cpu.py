@@ -15,10 +15,10 @@ import ci_selfhosted_compound_audit as guard
 import ci_darwin_emitter_cpu as cpu
 import ci_shadow_cleanup_phases as phases
 
-PRODUCT = '180f8a52c37bf2c0f99cdad4938fd8441705e24c'
-RUN, JOB, ARTIFACT = 47976547797, 147175225654, 16131529512
-ZIP_BYTES = 74193743
-ZIP_SHA = '43ae1738873c0d7d8085f89326aea6fbf29721647cff25cc9aa5bfa008a80f4d'
+PRODUCT = '0fa0613050074e5c49360155d4569b39beef74c1'
+RUN, JOB, ARTIFACT = 48098892002, 147592463780, 16189385523
+ZIP_BYTES = 76256650
+ZIP_SHA = '5e425c7691a58ddcd85e50b5606490ef1eaa68c81a7d91c1714dbb445e521df4'
 IMAGES = {'nanoc_c', 'nano_virt', 'nano_vm', 'nvm2c', 'nanoisa', 'nano_aot_runtime.o'}
 
 
@@ -141,7 +141,7 @@ def main():
         shutil.copyfile(p, out / 'selected-tools' / n)
     result = dict(product=PRODUCT, observer=args.observer, provider_artifact=ARTIFACT,
         provider_zip_bytes=ZIP_BYTES, provider_zip_sha256=ZIP_SHA, command_seconds=300, shadow_seconds=10,
-        cpu_sample_window_milliseconds=9000, phase_windows=['dispatch-start', 'report-returned'], stack_sample_seconds=1, blocked_control_ready_handshake=True, run_count=0, observation_passed=False, original_release_gate_passed=False,
+        cpu_sample_window_milliseconds=9000, phase_windows=['dispatch-start'], stack_sample_seconds=1, blocked_control_ready_handshake=True, run_count=0, observation_passed=False, original_release_gate_passed=False,
         paired_speedup_accepted=False, complete_sdk_or_executed_host_closure=False)
     # I finish provider API access before compiling or running any observer/product.
     for name in ('GH_TOKEN', 'GITHUB_TOKEN', 'ACTIONS_RUNTIME_TOKEN', 'ACTIONS_ID_TOKEN_REQUEST_TOKEN'):
@@ -164,7 +164,7 @@ def main():
         result['run_count'] = 1
         result['parent_pid'] = process.pid
         try:
-            cpu.communicate_observed(process, root, out, timeout=300, body_only=False, sample_seconds=1)
+            cpu.communicate_observed(process, root, out, timeout=300, body_only=True, sample_seconds=1)
             result['observation_passed'] = True
         finally:
             if process.poll() is None:
