@@ -1,0 +1,181 @@
+{
+  "issue": 1318,
+  "original_pr_head": "a6351cc8c57842397e384245e423db6c5ece673d",
+  "hosted_failure": "https://github.com/jordanhubbard/nanolang/actions/runs/47995848356/job/147238868986",
+  "hosted_log_sha256": "425a3ace7d3731d64fce33439d311e928d6f2b14e711f3fdd82efa12e47ebeca",
+  "classification": "demonstrated product source portability failure; macro default overwrites prior feature selection",
+  "before": "both202405Lcontrols reject original source; current/default controls pass",
+  "after": "all12compiler commands across2translation units/3selections/GCC+Clang pass",
+  "runtime_or_native_release_accepted": false,
+  "original_darwin_emitter_failure_resolved": false,
+  "records": [
+    {
+      "phase": "before",
+      "translation_unit": "EvalFeatures",
+      "inputs": {
+        "/home/jkh/.worktrees/nanolang/release-gate-value-main-20261207/src/eval.c": "3f0c4820e7b812a5a47625cc209bdaea59b5444bb39753b08711c57394a2185d",
+        "/home/jkh/.worktrees/nanolang/release-gate-value-main-20261207/tests/support/file_write_faults.h": "6a804acfbdc758979e69fae9a2558cded5dd404ca737e09f0bcddb4dc71e2ac0",
+        "/home/jkh/.worktrees/nanolang/release-gate-value-main-20261207/tests/test_eval_io_features.py": "76d8d30356eb6960107adebe1f91ae53c4142a075946ec5ea113338a7f3afc2c",
+        "/home/jkh/.worktrees/nanolang/release-gate-value-main-20261207/tests/native_process.py": "49bedb9078bf06f67cbc53eb77793d9917f58ccb70e742ff393d14d0145c626e"
+      },
+      "commands": [
+        {
+          "selected": null,
+          "returncode": 0,
+          "timeout_seconds": 60
+        },
+        {
+          "selected": 200809,
+          "returncode": 0,
+          "timeout_seconds": 60
+        },
+        {
+          "selected": 202405,
+          "returncode": 1,
+          "timeout_seconds": 60
+        }
+      ],
+      "raw_record_sha256": "434f4711f749534652df215732db42a64235a7e0d68382344f4bf89d01c28b91"
+    },
+    {
+      "phase": "before",
+      "translation_unit": "EvalIOFeatures",
+      "inputs": {
+        "/home/jkh/.worktrees/nanolang/release-gate-value-main-20261207/src/eval/eval_io.c": "9a295767de018174675471e4d0905cefafff8a3f95d1e7a1f7fddbb33351ad4f",
+        "/home/jkh/.worktrees/nanolang/release-gate-value-main-20261207/tests/support/file_write_faults.h": "6a804acfbdc758979e69fae9a2558cded5dd404ca737e09f0bcddb4dc71e2ac0",
+        "/home/jkh/.worktrees/nanolang/release-gate-value-main-20261207/tests/test_eval_io_features.py": "76d8d30356eb6960107adebe1f91ae53c4142a075946ec5ea113338a7f3afc2c",
+        "/home/jkh/.worktrees/nanolang/release-gate-value-main-20261207/tests/native_process.py": "49bedb9078bf06f67cbc53eb77793d9917f58ccb70e742ff393d14d0145c626e"
+      },
+      "commands": [
+        {
+          "selected": null,
+          "returncode": 0,
+          "timeout_seconds": 60
+        },
+        {
+          "selected": 200809,
+          "returncode": 0,
+          "timeout_seconds": 60
+        },
+        {
+          "selected": 202405,
+          "returncode": 1,
+          "timeout_seconds": 60
+        }
+      ],
+      "raw_record_sha256": "424918ca29b482386973d6d06ebdbda5c593097e7ad4beea5317a5c1e0ca41fb"
+    },
+    {
+      "phase": "after-gcc",
+      "translation_unit": "EvalFeatures",
+      "inputs": {
+        "/home/jkh/.worktrees/nanolang/release-gate-value-main-20261207/src/eval.c": "3401ece884f4d77a58233c2e775d6a935ba580aa73859ab7f285dd6c8dcfcd7a",
+        "/home/jkh/.worktrees/nanolang/release-gate-value-main-20261207/tests/support/file_write_faults.h": "6a804acfbdc758979e69fae9a2558cded5dd404ca737e09f0bcddb4dc71e2ac0",
+        "/home/jkh/.worktrees/nanolang/release-gate-value-main-20261207/tests/test_eval_io_features.py": "76d8d30356eb6960107adebe1f91ae53c4142a075946ec5ea113338a7f3afc2c",
+        "/home/jkh/.worktrees/nanolang/release-gate-value-main-20261207/tests/native_process.py": "49bedb9078bf06f67cbc53eb77793d9917f58ccb70e742ff393d14d0145c626e"
+      },
+      "commands": [
+        {
+          "selected": null,
+          "returncode": 0,
+          "timeout_seconds": 60
+        },
+        {
+          "selected": 200809,
+          "returncode": 0,
+          "timeout_seconds": 60
+        },
+        {
+          "selected": 202405,
+          "returncode": 0,
+          "timeout_seconds": 60
+        }
+      ],
+      "raw_record_sha256": "1cd0300bb348459bee786cbfdcb9a969bc416025eddd7d8e97aff8957dd05cb2"
+    },
+    {
+      "phase": "after-gcc",
+      "translation_unit": "EvalIOFeatures",
+      "inputs": {
+        "/home/jkh/.worktrees/nanolang/release-gate-value-main-20261207/src/eval/eval_io.c": "3a83097fc9f56c43889f0778e31ddd48efdf8788493b85dfb58f8f78071c3e9c",
+        "/home/jkh/.worktrees/nanolang/release-gate-value-main-20261207/tests/support/file_write_faults.h": "6a804acfbdc758979e69fae9a2558cded5dd404ca737e09f0bcddb4dc71e2ac0",
+        "/home/jkh/.worktrees/nanolang/release-gate-value-main-20261207/tests/test_eval_io_features.py": "76d8d30356eb6960107adebe1f91ae53c4142a075946ec5ea113338a7f3afc2c",
+        "/home/jkh/.worktrees/nanolang/release-gate-value-main-20261207/tests/native_process.py": "49bedb9078bf06f67cbc53eb77793d9917f58ccb70e742ff393d14d0145c626e"
+      },
+      "commands": [
+        {
+          "selected": null,
+          "returncode": 0,
+          "timeout_seconds": 60
+        },
+        {
+          "selected": 200809,
+          "returncode": 0,
+          "timeout_seconds": 60
+        },
+        {
+          "selected": 202405,
+          "returncode": 0,
+          "timeout_seconds": 60
+        }
+      ],
+      "raw_record_sha256": "06fc1f73b896c00a4cc21c8bcb658b9b4ccb067d9ea1dc507fc0bbe2b0bc6655"
+    },
+    {
+      "phase": "after-clang",
+      "translation_unit": "EvalFeatures",
+      "inputs": {
+        "/home/jkh/.worktrees/nanolang/release-gate-value-main-20261207/src/eval.c": "3401ece884f4d77a58233c2e775d6a935ba580aa73859ab7f285dd6c8dcfcd7a",
+        "/home/jkh/.worktrees/nanolang/release-gate-value-main-20261207/tests/support/file_write_faults.h": "6a804acfbdc758979e69fae9a2558cded5dd404ca737e09f0bcddb4dc71e2ac0",
+        "/home/jkh/.worktrees/nanolang/release-gate-value-main-20261207/tests/test_eval_io_features.py": "76d8d30356eb6960107adebe1f91ae53c4142a075946ec5ea113338a7f3afc2c",
+        "/home/jkh/.worktrees/nanolang/release-gate-value-main-20261207/tests/native_process.py": "49bedb9078bf06f67cbc53eb77793d9917f58ccb70e742ff393d14d0145c626e"
+      },
+      "commands": [
+        {
+          "selected": null,
+          "returncode": 0,
+          "timeout_seconds": 60
+        },
+        {
+          "selected": 200809,
+          "returncode": 0,
+          "timeout_seconds": 60
+        },
+        {
+          "selected": 202405,
+          "returncode": 0,
+          "timeout_seconds": 60
+        }
+      ],
+      "raw_record_sha256": "255d2a13d01f48cd6cf09030705bdc78880c4a618db566aaba1b47eb83e2fb1d"
+    },
+    {
+      "phase": "after-clang",
+      "translation_unit": "EvalIOFeatures",
+      "inputs": {
+        "/home/jkh/.worktrees/nanolang/release-gate-value-main-20261207/src/eval/eval_io.c": "3a83097fc9f56c43889f0778e31ddd48efdf8788493b85dfb58f8f78071c3e9c",
+        "/home/jkh/.worktrees/nanolang/release-gate-value-main-20261207/tests/support/file_write_faults.h": "6a804acfbdc758979e69fae9a2558cded5dd404ca737e09f0bcddb4dc71e2ac0",
+        "/home/jkh/.worktrees/nanolang/release-gate-value-main-20261207/tests/test_eval_io_features.py": "76d8d30356eb6960107adebe1f91ae53c4142a075946ec5ea113338a7f3afc2c",
+        "/home/jkh/.worktrees/nanolang/release-gate-value-main-20261207/tests/native_process.py": "49bedb9078bf06f67cbc53eb77793d9917f58ccb70e742ff393d14d0145c626e"
+      },
+      "commands": [
+        {
+          "selected": null,
+          "returncode": 0,
+          "timeout_seconds": 60
+        },
+        {
+          "selected": 200809,
+          "returncode": 0,
+          "timeout_seconds": 60
+        },
+        {
+          "selected": 202405,
+          "returncode": 0,
+          "timeout_seconds": 60
+        }
+      ],
+      "raw_record_sha256": "24027b460d486f2772ec5cf3e865c7e4ff2e8ea870d4287024e258cbe02c2c76"
+    }
+  ]
+}
