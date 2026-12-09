@@ -189,3 +189,9 @@ actual retained smoke workflow contract passes and still rejects missing produce
 wrong-shell and floating-image bindings. These are focused integration controls;
 the older105-pass validation file remains its original source snapshot. No image
 build, sanitizer/bootstrap or native/emitter acceptance follows.
+
+I also remove the retired proofs workflow from the formal bridge's input-pin list.
+The original prepare call refuses that missing file before reaching its producer;
+the corrected boundary pins every surviving production/proof input and reaches
+a controlled producer sentinel. No oracle, case, assumption, extraction guard,
+assertion or deadline changes, and this probe does not run or qualify a proof suite.

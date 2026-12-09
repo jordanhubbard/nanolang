@@ -18,7 +18,7 @@ def prepare(producer, output):
     snapshot = lambda: {name: hashlib.sha256((root / name).read_bytes()).hexdigest()
                         for name in guarded}
     before_guards = snapshot()
-    gate_files = ["Makefile.gnu", ".github/workflows/proofs.yml",
+    gate_files = ["Makefile.gnu",
                   "tools/nanocore_ref/main.ml", "tools/nanocore_ref/Makefile",
                   "scripts/formal_bridge_cases.py", "scripts/run_formal_bridge_cases.sh",
                   "scripts/check_proofs_container.sh", "formal/Makefile",
