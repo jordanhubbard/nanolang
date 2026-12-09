@@ -1259,6 +1259,8 @@ test-gc-struct: $(RUNTIME_OBJECTS) $(COMMON_OBJECTS)
 		tests/test_gc_struct.c $(RUNTIME_OBJECTS) $(COMMON_OBJECTS) $(LDFLAGS)
 	@./tests/test_gc_struct
 	@rm -f tests/test_gc_struct
+	$(CC) $(CFLAGS) -UNDEBUG tests/test_gc_shutdown_allocation.c src/runtime/dyn_array.c src/runtime/gc_struct.c -o $(OBJ_DIR)/test_gc_shutdown_allocation $(LDFLAGS)
+	$(OBJ_DIR)/test_gc_shutdown_allocation
 
 .PHONY: test-vm-ffi
 .PHONY: test-collection-snapshot-release
@@ -2627,6 +2629,10 @@ test-gc-shutdown-sanitizers: | $(OBJ_DIR)
 		tests/test_gc_allocation_failure.c src/runtime/dyn_array.c src/runtime/gc_struct.c \
 		-o $(OBJ_DIR)/test_gc_allocation_failure $(LDFLAGS)
 	ASAN_OPTIONS=detect_leaks=$(if $(filter Darwin,$(UNAME_S)),0,1) $(OBJ_DIR)/test_gc_allocation_failure
+	$(CC) $(CFLAGS) -UNDEBUG -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer \
+		tests/test_gc_shutdown_allocation.c src/runtime/dyn_array.c src/runtime/gc_struct.c \
+		-o $(OBJ_DIR)/test_gc_shutdown_allocation $(LDFLAGS)
+	ASAN_OPTIONS=detect_leaks=$(if $(filter Darwin,$(UNAME_S)),0,1) $(OBJ_DIR)/test_gc_shutdown_allocation
 
 test-units: test-gc-shutdown-sanitizers
 

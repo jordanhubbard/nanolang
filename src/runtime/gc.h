@@ -56,10 +56,10 @@ typedef struct {
 /* Initialize GC system */
 void gc_init(void);
 
-/* Shutdown GC system (free all remaining objects) */
+/* I free remaining objects; recursive shutdown is a no-op. */
 void gc_shutdown(void);
 
-/* Allocate GC-managed object */
+/* I return NULL on allocation failure and while shutdown finalizers run. */
 void* gc_alloc(size_t size, GCObjectType type);
 
 /* Increment reference count */

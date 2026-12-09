@@ -49,6 +49,7 @@ static struct {
     size_t last_collection_usage; /* Usage at last collection (hysteresis) */
     bool cycle_detection_enabled;
     bool initialized;
+    bool shutting_down;
 } gc_state = {
     .all_objects = NULL,
     .hash_bucket_count = GC_HASH_INITIAL_SIZE,
@@ -225,9 +226,10 @@ void gc_init(void) {
 
 /* Shutdown GC */
 void gc_shutdown(void) {
-    if (!gc_state.initialized) {
+    if (!gc_state.initialized || gc_state.shutting_down) {
         return;
     }
+    gc_state.shutting_down = true;
     
     /* Free all remaining objects */
     GCHeader* current = gc_state.all_objects;
@@ -249,10 +251,13 @@ void gc_shutdown(void) {
     gc_state.stats.current_usage = 0;
     gc_state.stats.num_objects = 0;
     gc_state.initialized = false;
+    gc_state.shutting_down = false;
 }
 
 /* Allocate GC-managed object */
 void* gc_alloc(size_t size, GCObjectType type) {
+    /* I cannot publish a new owner while finalizers retire my owner list. */
+    if (gc_state.shutting_down) return NULL;
     if (!gc_state.initialized) {
         gc_init();
     }
