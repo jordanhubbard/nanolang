@@ -1,15 +1,46 @@
 # HTTP Server Module
 
-High-performance HTTP/1.1 server for NanoLang built on libuv.
+I serve HTTP using libuv, with bounded request parsing and explicit authority
+for my optional code-execution endpoint.
 
 ## Features
 
-- **Async I/O**: Built on libuv event loop for high concurrency
-- **Static File Serving**: Serve files from a directory with automatic MIME types
-- **Routing**: Register handlers for different HTTP methods and paths
-- **REST API Support**: Easy JSON response building
-- **Security**: Built-in directory traversal protection
-- **HTTP/1.1**: Full HTTP/1.1 support with proper headers
+- I retain response bytes until asynchronous writes complete or are cancelled.
+- I serve static files with MIME types and checked seek/read results.
+- I register routes by method and path and build JSON responses.
+- I reject truncated paths and paths containing '..'. My static directory and
+  its symlinks remain trusted operator configuration.
+- I accept assembled requests below 65,536 bytes, request lines up to 1,023
+  bytes, and at most 64 header lines of up to 255 bytes each.
+- I require an unambiguous Content-Length for a request body. I refuse
+  duplicate lengths, transfer encodings, and pipelined trailing bytes.
+
+## Execution authority and lifetime
+
+I disable /api/execute unless my operator supplies NANO_HTTP_EXECUTE_TOKEN as
+exactly 64 hexadecimal characters before creating the server. I snapshot that
+value at creation; changing the environment does not change a running server's
+authority. Invalid configuration or a failed token allocation leaves execution
+disabled. My operator must generate the value from 32 cryptographically random
+bytes; I check its format, not its entropy.
+
+I accept execution only for a single matching Authorization: Bearer TOKEN
+credential and a POST with a nonempty, NUL-free body. I do not advertise
+cross-origin access to this endpoint. My ordinary static/API server grants no
+implicit code-execution authority.
+
+I run admitted code with my process user's host privileges; I provide no
+sandbox or TLS. My operator must use trusted local transport or a
+TLS-terminating authenticated proxy when using the bearer credential.
+
+I accept origin-form request targets and OPTIONS with an asterisk target.
+I expect public server calls on the event-loop thread, outside callbacks from
+a foreign uv_run. I use the default libuv loop; freeing outside my active loop
+drives close callbacks and can run other ready callbacks on that loop.
+Freeing a server closes
+its listener and clients; pending writes retain their bytes until their
+callbacks complete, including cancellation. I release server state after the
+last owned handle closes.
 
 ## Installation
 

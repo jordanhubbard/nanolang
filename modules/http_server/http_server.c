@@ -16,6 +16,7 @@
 #include <unistd.h>
 #include <uv.h>
 #include <ctype.h>
+#include <limits.h>
 #include "http_server.h"
 
 #define MAX_ROUTES 256
@@ -56,6 +57,8 @@ typedef struct {
     route_handler_t handler;
 } route_t;
 
+typedef struct client_context client_t;
+
 /* Server context */
 typedef struct {
     uv_loop_t* loop;
@@ -64,19 +67,56 @@ typedef struct {
     int route_count;
     char* static_dir;
     int port;
+    char *execute_token;
+    size_t references;
+    int closing;
+    int running;
+    client_t *clients;
 } http_server_t;
 
 /* Client connection */
-typedef struct {
+struct client_context {
     uv_tcp_t handle;
     http_server_t* server;
     http_request_t request;
     char read_buffer[MAX_BUFFER];
     size_t read_pos;
-} client_t;
+    client_t *previous, *next;
+};
 
 /* Global server instance (for FFI callbacks) */
 static http_server_t* g_server = NULL;
+static unsigned http_loop_depth;
+
+static int run_http_loop(uv_loop_t *loop, uv_run_mode mode) {
+    ++http_loop_depth;
+    int result = uv_run(loop, mode);
+    --http_loop_depth;
+    return result;
+}
+
+static void release_server(http_server_t *server) {
+    if (--server->references) return;
+    free(server->static_dir);
+    free(server->execute_token);
+    if (g_server == server) g_server = NULL;
+    free(server);
+}
+
+/* I snapshot explicit execution authority; missing or invalid configuration denies. */
+static char *configured_execution_token(void) {
+    const char *token = getenv("NANO_HTTP_EXECUTE_TOKEN");
+    if (!token) return NULL;
+    for (size_t i = 0; i < 64; ++i) {
+        unsigned char c = (unsigned char)token[i];
+        if (!((c >= '0' && c <= '9') || (c >= 'a' && c <= 'f') ||
+              (c >= 'A' && c <= 'F'))) return NULL;
+    }
+    if (token[64]) return NULL;
+    char *copy = malloc(65);
+    if (copy) memcpy(copy, token, 65);
+    return copy;
+}
 
 /* ========================================================================
  * HTTP Response Helpers
@@ -92,7 +132,7 @@ static void http_response_init(http_response_t* res) {
 
 static void http_response_set_status(http_response_t* res, int code, const char* message) {
     res->status_code = code;
-    strncpy(res->status_message, message, sizeof(res->status_message) - 1);
+    snprintf(res->status_message, sizeof(res->status_message), "%s", message);
 }
 
 static void http_response_add_header(http_response_t* res, const char* name, const char* value) {
@@ -109,7 +149,7 @@ static void http_response_set_body(http_response_t* res, const char* body) {
     if (res->body) {
         memcpy(res->body, body, res->body_length);
         res->body[res->body_length] = '\0';
-    }
+    } else res->body_length = 0;
 }
 
 static void http_response_json(http_response_t* res, const char* json) {
@@ -156,65 +196,104 @@ static int parse_request_line(http_request_t* req, const char* line) {
     if (sscanf(line, "%15s %1023s %15s", req->method, uri, req->version) != 3) {
         return -1;
     }
+    if (uri[0] != '/' && !(strcmp(req->method, "OPTIONS") == 0 && strcmp(uri, "*") == 0)) return -1;
     parse_query_string(uri, req->path, req->query);
     return 0;
 }
 
+/* I compare HTTP field names as ASCII, independently of the process locale. */
+static const char *request_header_value(const char *line, const char *name) {
+    size_t i;
+    for (i = 0; name[i]; ++i) {
+        unsigned char c = (unsigned char)line[i];
+        if (c >= 'A' && c <= 'Z') c += 'a' - 'A';
+        if (c != (unsigned char)name[i]) return NULL;
+    }
+    if (line[i] != ':') return NULL;
+    const char *value = line + i + 1;
+    while (*value == ' ' || *value == '\t') ++value;
+    return value;
+}
+
 static int parse_header_line(http_request_t* req, const char* line) {
-    if (req->header_count >= MAX_HEADERS) return -1;
-    
-    strncpy(req->headers[req->header_count], line, 255);
-    req->headers[req->header_count][255] = '\0';
-    req->header_count++;
+    size_t length = strlen(line);
+    const char *colon = strchr(line, ':');
+    if (req->header_count >= MAX_HEADERS || length >= sizeof req->headers[0] ||
+        !colon || colon == line) return -1;
+    for (const char *p = line; p != colon; ++p) {
+        unsigned char c = (unsigned char)*p;
+        if (!((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') ||
+              (c >= '0' && c <= '9') || strchr("!#$%&'*+-.^_\x60|~", c))) return -1;
+    }
+    for (const char *p = colon + 1; *p; ++p)
+        if (((unsigned char)*p < 32 && *p != '\t') || (unsigned char)*p == 127) return -1;
+    memcpy(req->headers[req->header_count++], line, length + 1);
     return 0;
 }
 
 static int parse_http_request(http_request_t* req, const char* data, size_t len) {
-    const char* line_start = data;
-    const char* line_end;
+    if (!req || (!data && len) || len >= MAX_BUFFER) return -1;
+    if (req->complete) return 0;
+    if (!len) return 1;
+    const char *line_start = data, *end = data + len;
     int first_line = 1;
-    int headers_complete = 0;
-    
-    while ((line_end = strstr(line_start, "\r\n")) != NULL) {
-        size_t line_len = line_end - line_start;
-        
-        if (line_len == 0) {
-            /* Empty line = end of headers */
-            headers_complete = 1;
+    req->header_count = 0;
+    for (;;) {
+        const char *line_end = line_start;
+        while ((size_t)(end - line_end) >= 2 &&
+               !(line_end[0] == '\r' && line_end[1] == '\n')) ++line_end;
+        if ((size_t)(end - line_end) < 2) {
+            size_t pending = (size_t)(end - line_start);
+            if (pending && end[-1] == '\r') --pending;
+            if (pending >= (first_line ? MAX_PATH : sizeof req->headers[0]) ||
+                memchr(line_start, '\0', pending) || memchr(line_start, '\r', pending) ||
+                memchr(line_start, '\n', pending)) return -1;
+            return 1;
+        }
+        size_t line_len = (size_t)(line_end - line_start);
+        if (!line_len) {
+            if (first_line) return -1;
             line_start = line_end + 2;
             break;
         }
-        
+        if (line_len >= MAX_PATH || memchr(line_start, '\0', line_len) ||
+            memchr(line_start, '\r', line_len) || memchr(line_start, '\n', line_len)) return -1;
         char line[MAX_PATH];
-        strncpy(line, line_start, line_len);
+        memcpy(line, line_start, line_len);
         line[line_len] = '\0';
-        
         if (first_line) {
             if (parse_request_line(req, line) < 0) return -1;
             first_line = 0;
-        } else {
-            parse_header_line(req, line);
-        }
-        
+        } else if (parse_header_line(req, line) < 0) return -1;
         line_start = line_end + 2;
     }
-    
-    if (headers_complete) {
-        /* Parse body if present */
-        size_t body_offset = line_start - data;
-        if (body_offset < len) {
-            req->body_length = len - body_offset;
-            req->body = malloc(req->body_length + 1);
-            if (req->body) {
-                memcpy(req->body, line_start, req->body_length);
-                req->body[req->body_length] = '\0';
-            }
+    size_t body_length = 0;
+    int have_length = 0;
+    for (int i = 0; i < req->header_count; ++i) {
+        const char *value = request_header_value(req->headers[i], "content-length");
+        if (request_header_value(req->headers[i], "transfer-encoding")) return -1;
+        if (!value) continue;
+        if (have_length++ || *value < '0' || *value > '9') return -1;
+        while (*value >= '0' && *value <= '9') {
+            unsigned digit = (unsigned)(*value++ - '0');
+            if (body_length > (MAX_BUFFER - 1u - digit) / 10u) return -1;
+            body_length = body_length * 10 + digit;
         }
-        req->complete = 1;
-        return 0;
+        while (*value == ' ' || *value == '\t') ++value;
+        if (*value) return -1;
     }
-    
-    return 1; /* Need more data */
+    size_t available = (size_t)(end - line_start);
+    if (available < body_length) return 1;
+    if (available != body_length) return -1;
+    if (body_length) {
+        req->body = malloc(body_length + 1);
+        if (!req->body) return -1;
+        memcpy(req->body, line_start, body_length);
+        req->body[body_length] = '\0';
+    }
+    req->body_length = body_length;
+    req->complete = 1;
+    return 0;
 }
 
 /* ========================================================================
@@ -258,6 +337,11 @@ static const char* get_mime_type(const char* path) {
 }
 
 static void serve_static_file(http_server_t* server, http_request_t* req, http_response_t* res) {
+    if (req->path[0] != '/') {
+        http_response_set_status(res, 403, "Forbidden");
+        http_response_text(res, "I require an origin-form static path.");
+        return;
+    }
     if (!server->static_dir) {
         http_response_set_status(res, 404, "Not Found");
         http_response_text(res, "404 Not Found");
@@ -265,16 +349,17 @@ static void serve_static_file(http_server_t* server, http_request_t* req, http_r
     }
 
     /* Build file path */
-    char filepath[MAX_PATH * 2];
+    char filepath[MAX_PATH * 2], with_index[MAX_PATH + sizeof "index.html"];
     const char* req_path = req->path;
     if (strcmp(req->path, "/") == 0) {
         req_path = "/index.html";
     } else if (req->path[0] != '\0' && req->path[strlen(req->path) - 1] == '/') {
-        static char with_index[MAX_PATH];
-        snprintf(with_index, sizeof(with_index), "%sindex.html", req->path);
+        int n = snprintf(with_index, sizeof with_index, "%sindex.html", req->path);
+        if (n < 0 || (size_t)n >= sizeof with_index) goto read_failure;
         req_path = with_index;
     }
-    snprintf(filepath, sizeof(filepath), "%s%s", server->static_dir, req_path);
+    int n = snprintf(filepath, sizeof filepath, "%s%s", server->static_dir, req_path);
+    if (n < 0 || (size_t)n >= sizeof filepath) goto read_failure;
     
     /* Security: prevent directory traversal */
     if (strstr(filepath, "..") != NULL) {
@@ -292,27 +377,37 @@ static void serve_static_file(http_server_t* server, http_request_t* req, http_r
     }
     
     /* Get file size */
-    fseek(f, 0, SEEK_END);
-    long size = ftell(f);
-    fseek(f, 0, SEEK_SET);
-    
-    /* Read file */
-    char* content = malloc(size + 1);
-    if (!content) {
+    long size;
+    if (fseek(f, 0, SEEK_END) || (size = ftell(f)) < 0 ||
+        (uintmax_t)size >= SIZE_MAX || (uintmax_t)size > UINT_MAX || fseek(f, 0, SEEK_SET)) {
         fclose(f);
-        http_response_set_status(res, 500, "Internal Server Error");
-        http_response_text(res, "500 Internal Server Error");
-        return;
+        goto read_failure;
     }
     
-    fread(content, 1, size, f);
-    content[size] = '\0';
+    /* Read file */
+    char* content = malloc((size_t)size + 1);
+    if (!content) {
+        fclose(f);
+        goto read_failure;
+    }
+    
+    size_t received = fread(content, 1, (size_t)size, f);
+    int failed = ferror(f);
     fclose(f);
+    if (received != (size_t)size || failed) {
+        free(content);
+        goto read_failure;
+    }
+    content[received] = '\0';
     
     /* Set content type and body */
     http_response_add_header(res, "Content-Type", get_mime_type(filepath));
     res->body = content;
-    res->body_length = size;
+    res->body_length = received;
+    return;
+read_failure:
+    http_response_set_status(res, 500, "Internal Server Error");
+    http_response_text(res, "I cannot read this static file.");
 }
 
 /* ========================================================================
@@ -474,6 +569,33 @@ static char* execute_nanolang_code(const char* source) {
     return result;
 }
 
+static int execution_authorized(const http_server_t *server, const http_request_t *req) {
+    if (!server->execute_token || req->header_count < 0 || req->header_count > MAX_HEADERS) return 0;
+    const char *credential = NULL;
+    for (int i = 0; i < req->header_count; ++i) {
+        const char *value = request_header_value(req->headers[i], "authorization");
+        if (!value) continue;
+        if (credential) return 0;
+        credential = value;
+    }
+    if (!credential) return 0;
+    const char scheme[] = "bearer ";
+    for (size_t i = 0; i < sizeof scheme - 1; ++i) {
+        unsigned char c = (unsigned char)credential[i];
+        if (c >= 'A' && c <= 'Z') c += 'a' - 'A';
+        if (c != (unsigned char)scheme[i]) return 0;
+    }
+    credential += sizeof scheme - 1;
+    while (*credential == ' ') ++credential;
+    const char *end = credential + strlen(credential);
+    while (end != credential && (end[-1] == ' ' || end[-1] == '\t')) --end;
+    if ((size_t)(end - credential) != 64) return 0;
+    volatile unsigned char difference = 0;
+    for (size_t i = 0; i < 64; ++i)
+        difference |= (unsigned char)credential[i] ^ (unsigned char)server->execute_token[i];
+    return difference == 0;
+}
+
 static void handle_execute_api(http_request_t* req, http_response_t* res) {
     /* Only accept POST requests */
     if (strcmp(req->method, "POST") != 0) {
@@ -484,7 +606,7 @@ static void handle_execute_api(http_request_t* req, http_response_t* res) {
     
     /* Get code from request body */
     const char* code = req->body;
-    if (!code || strlen(code) == 0) {
+    if (!code || !req->body_length || memchr(code, '\0', req->body_length)) {
         http_response_set_status(res, 400, "Bad Request");
         http_response_json(res, "{\"success\":false,\"error\":\"No code in request body\"}");
         return;
@@ -494,7 +616,6 @@ static void handle_execute_api(http_request_t* req, http_response_t* res) {
     char* result = execute_nanolang_code(code);
     
     /* Send response */
-    http_response_add_header(res, "Access-Control-Allow-Origin", "*");
     http_response_json(res, result);
     
     free(result);
@@ -513,15 +634,18 @@ static void handle_options_cors(http_response_t* res) {
  * ======================================================================== */
 
 static void handle_request(http_server_t* server, http_request_t* req, http_response_t* res) {
+    if (!strcmp(req->path, "/api/execute")) {
+        if (!execution_authorized(server, req)) {
+            http_response_set_status(res, 403, "Forbidden");
+            http_response_json(res, "{\"success\":false,\"error\":\"I require explicit execution authority.\"}");
+            return;
+        }
+        handle_execute_api(req, res);
+        return;
+    }
     /* Handle CORS preflight */
     if (strcmp(req->method, "OPTIONS") == 0) {
         handle_options_cors(res);
-        return;
-    }
-    
-    /* Built-in API endpoints */
-    if (strcmp(req->path, "/api/execute") == 0) {
-        handle_execute_api(req, res);
         return;
     }
     
@@ -537,46 +661,57 @@ static void handle_request(http_server_t* server, http_request_t* req, http_resp
     }
 }
 
-static void send_response(uv_stream_t* client, http_response_t* res) {
-    /* Build response */
-    char response[MAX_BUFFER];
-    int pos = 0;
-    
-    /* Status line */
-    pos += snprintf(response + pos, sizeof(response) - pos,
-                   "HTTP/1.1 %d %s\r\n", res->status_code, res->status_message);
-    
-    /* Add Content-Length if body present */
-    if (res->body) {
-        pos += snprintf(response + pos, sizeof(response) - pos,
-                       "Content-Length: %zu\r\n", res->body_length);
+static void on_close(uv_handle_t *handle);
+#define HTTP_HEADER_BUFFER_SIZE (MAX_HEADERS * 258 + 256)
+typedef struct {
+    uv_write_t request;
+    uv_stream_t *client;
+    uv_buf_t buffers[2];
+    char *body;
+    char headers[HTTP_HEADER_BUFFER_SIZE];
+} http_write_t;
+
+static void on_write(uv_write_t *request, int status) {
+    http_write_t *write = (http_write_t *)request;
+    uv_stream_t *client = write->client;
+    (void)status;
+    free(write->body);
+    free(write);
+    if (client && !uv_is_closing((uv_handle_t *)client)) uv_close((uv_handle_t *)client, on_close);
+}
+
+/* I move response ownership to completion, including cancellation. */
+static int send_response(uv_stream_t *client, http_response_t *res) {
+    if (res->header_count < 0 || res->header_count > MAX_HEADERS || res->body_length > UINT_MAX) return 0;
+    http_write_t *write = malloc(sizeof *write);
+    if (!write) return 0;
+    size_t pos = 0;
+#define APPEND_RESPONSE(...) do { \
+    int n = snprintf(write->headers + pos, sizeof write->headers - pos, __VA_ARGS__); \
+    if (n < 0 || (size_t)n >= sizeof write->headers - pos) { free(write); return 0; } \
+    pos += (size_t)n; \
+} while (0)
+    APPEND_RESPONSE("HTTP/1.1 %d %s\r\n", res->status_code, res->status_message);
+    if (res->body) APPEND_RESPONSE("Content-Length: %zu\r\n", res->body_length);
+    for (int i = 0; i < res->header_count; ++i) APPEND_RESPONSE("%s\r\n", res->headers[i]);
+    APPEND_RESPONSE("Connection: close\r\n\r\n");
+#undef APPEND_RESPONSE
+    if (res->body_length > SIZE_MAX - pos) { free(write); return 0; }
+    write->client = client;
+    write->body = res->body;
+    write->buffers[0] = uv_buf_init(write->headers, (unsigned)pos);
+    write->buffers[1] = uv_buf_init(write->body, (unsigned)res->body_length);
+    unsigned count = write->body && res->body_length ? 2 : 1;
+    res->body = NULL;
+    res->body_length = 0;
+    int result = uv_write(&write->request, client, write->buffers, count, on_write);
+    if (result < 0) {
+        /* A rejected write has no completion callback. My caller closes. */
+        write->client = NULL;
+        on_write(&write->request, result);
+        return 0;
     }
-    
-    /* Headers */
-    for (int i = 0; i < res->header_count; i++) {
-        pos += snprintf(response + pos, sizeof(response) - pos,
-                       "%s\r\n", res->headers[i]);
-    }
-    
-    /* Connection header */
-    pos += snprintf(response + pos, sizeof(response) - pos,
-                   "Connection: close\r\n");
-    
-    /* End of headers */
-    pos += snprintf(response + pos, sizeof(response) - pos, "\r\n");
-    
-    /* Write response */
-    uv_write_t* write_req = malloc(sizeof(uv_write_t));
-    uv_buf_t buf[2];
-    
-    buf[0] = uv_buf_init(response, pos);
-    
-    if (res->body && res->body_length > 0) {
-        buf[1] = uv_buf_init(res->body, res->body_length);
-        uv_write(write_req, client, buf, 2, NULL);
-    } else {
-        uv_write(write_req, client, buf, 1, NULL);
-    }
+    return 1;
 }
 
 /* ========================================================================
@@ -585,75 +720,74 @@ static void send_response(uv_stream_t* client, http_response_t* res) {
 
 static void on_close(uv_handle_t* handle) {
     client_t* client = (client_t*)handle->data;
-    if (client->request.body) free(client->request.body);
+    http_server_t *server = client->server;
+    if (client->previous) client->previous->next = client->next;
+    else server->clients = client->next;
+    if (client->next) client->next->previous = client->previous;
+    free(client->request.body);
     free(client);
+    release_server(server);
+}
+
+static void finish_response(uv_stream_t *stream, http_response_t *response) {
+    uv_read_stop(stream);
+    int queued = send_response(stream, response);
+    http_response_free(response);
+    if (!queued && !uv_is_closing((uv_handle_t *)stream)) uv_close((uv_handle_t *)stream, on_close);
 }
 
 static void on_read(uv_stream_t* stream, ssize_t nread, const uv_buf_t* buf) {
     client_t* client = (client_t*)stream->data;
     
-    if (nread < 0) {
-        uv_close((uv_handle_t*)stream, on_close);
+    if (nread <= 0) {
+        free(buf->base);
+        if (nread < 0 && !uv_is_closing((uv_handle_t *)stream)) uv_close((uv_handle_t *)stream, on_close);
         return;
     }
-    
-    if (nread == 0) return;
-    
-    /* Append to read buffer */
-    if (client->read_pos + nread < MAX_BUFFER) {
-        memcpy(client->read_buffer + client->read_pos, buf->base, nread);
-        client->read_pos += nread;
-        client->read_buffer[client->read_pos] = '\0';
-        
-        /* Try to parse request */
-        if (!client->request.complete) {
-            int result = parse_http_request(&client->request, 
-                                          client->read_buffer, 
-                                          client->read_pos);
-            
-            if (result == 0) {
-                /* Request complete - handle it */
-                http_response_t response;
-                http_response_init(&response);
-                
-                handle_request(client->server, &client->request, &response);
-                
-                send_response(stream, &response);
-                http_response_free(&response);
-                
-                uv_close((uv_handle_t*)stream, on_close);
-            }
-        }
-    } else {
-        /* Buffer overflow */
-        http_response_t response;
-        http_response_init(&response);
-        http_response_set_status(&response, 413, "Payload Too Large");
-        http_response_text(&response, "413 Payload Too Large");
-        send_response(stream, &response);
-        http_response_free(&response);
-        uv_close((uv_handle_t*)stream, on_close);
+    int result = -1;
+    int too_large = client->read_pos >= MAX_BUFFER || (size_t)nread >= MAX_BUFFER - client->read_pos;
+    if (!too_large) {
+        memcpy(client->read_buffer + client->read_pos, buf->base, (size_t)nread);
+        client->read_pos += (size_t)nread;
     }
+    free(buf->base);
+    if (!too_large) result = parse_http_request(&client->request, client->read_buffer, client->read_pos);
+    if (result > 0) return;
+    http_response_t response;
+    http_response_init(&response);
+    if (too_large || result < 0) {
+        http_response_set_status(&response, too_large ? 413 : 400, too_large ? "Payload Too Large" : "Bad Request");
+        http_response_text(&response, "I cannot accept this request.");
+    } else handle_request(client->server, &client->request, &response);
+    finish_response(stream, &response);
 }
 
 static void alloc_buffer(uv_handle_t* handle, size_t suggested_size, uv_buf_t* buf) {
+    (void)handle;
+    if (suggested_size > MAX_BUFFER) suggested_size = MAX_BUFFER;
     buf->base = malloc(suggested_size);
-    buf->len = suggested_size;
+    buf->len = buf->base ? suggested_size : 0;
 }
 
 static void on_connection(uv_stream_t* server, int status) {
     if (status < 0) return;
     
     http_server_t* http_server = (http_server_t*)server->data;
+    if (http_server->closing) return;
     
     client_t* client = calloc(1, sizeof(client_t));
+    if (!client) return;
+    if (uv_tcp_init(http_server->loop, &client->handle)) { free(client); return; }
     client->server = http_server;
     client->handle.data = client;
-    
-    uv_tcp_init(http_server->loop, &client->handle);
+    client->next = http_server->clients;
+    if (client->next) client->next->previous = client;
+    http_server->clients = client;
+    ++http_server->references;
     
     if (uv_accept(server, (uv_stream_t*)&client->handle) == 0) {
-        uv_read_start((uv_stream_t*)&client->handle, alloc_buffer, on_read);
+        if (uv_read_start((uv_stream_t*)&client->handle, alloc_buffer, on_read))
+            uv_close((uv_handle_t*)&client->handle, on_close);
     } else {
         uv_close((uv_handle_t*)&client->handle, on_close);
     }
@@ -669,11 +803,15 @@ void* nl_http_server_create(int64_t port) {
     if (!server) return NULL;
     
     server->loop = uv_default_loop();
+    server->execute_token = configured_execution_token();
+    if (!server->loop || uv_tcp_init(server->loop, &server->server)) {
+        free(server->execute_token); free(server); return NULL;
+    }
+    server->references = 1;
     server->port = (int)port;
     server->route_count = 0;
     server->static_dir = NULL;
     
-    uv_tcp_init(server->loop, &server->server);
     server->server.data = server;
     
     g_server = server;
@@ -705,6 +843,7 @@ int64_t nl_http_server_add_route(void* server_ptr, const char* method, const cha
 /* Start server */
 int64_t nl_http_server_start(void* server_ptr) {
     http_server_t* server = (http_server_t*)server_ptr;
+    if (server->closing || server->running || http_loop_depth) return UV_EBUSY;
     
     struct sockaddr_in addr;
     uv_ip4_addr("0.0.0.0", server->port, &addr);
@@ -717,7 +856,13 @@ int64_t nl_http_server_start(void* server_ptr) {
     
     printf("HTTP server listening on http://0.0.0.0:%d\n", server->port);
     
-    return uv_run(server->loop, UV_RUN_DEFAULT);
+    ++server->references;
+    server->running = 1;
+    int result_code = run_http_loop(server->loop, UV_RUN_DEFAULT);
+    server->running = 0;
+    while (server->closing && server->references > 1) run_http_loop(server->loop, UV_RUN_NOWAIT);
+    release_server(server);
+    return result_code;
 }
 
 /* Stop server */
@@ -726,11 +871,25 @@ void nl_http_server_stop(void* server_ptr) {
     uv_stop(server->loop);
 }
 
-/* Free server */
+static void on_server_close(uv_handle_t *handle) {
+    release_server((http_server_t *)handle->data);
+}
+
+/* I close and drain my handles before releasing their shared server state. */
 void nl_http_server_free(void* server_ptr) {
     http_server_t* server = (http_server_t*)server_ptr;
-    if (server->static_dir) free(server->static_dir);
-    free(server);
+    if (!server || server->closing) return;
+    server->closing = 1;
+    ++server->references;
+    uv_loop_t *loop = server->loop;
+    for (client_t *client = server->clients, *next; client; client = next) {
+        next = client->next;
+        if (!uv_is_closing((uv_handle_t *)&client->handle)) uv_close((uv_handle_t *)&client->handle, on_close);
+    }
+    uv_close((uv_handle_t *)&server->server, on_server_close);
+    if (!http_loop_depth)
+        while (server->references > 1) run_http_loop(loop, UV_RUN_NOWAIT);
+    release_server(server);
 }
 
 /* Helper: Get request method */
