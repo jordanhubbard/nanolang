@@ -1,0 +1,123 @@
+{
+  "run": 47976547797,
+  "revision": "180f8a52c37bf2c0f99cdad4938fd8441705e24c",
+  "terminal_conclusion": "failure",
+  "failed_job": 147175225654,
+  "failed_gate": "C repair original gates (xcode-27, bootstrap) / original native compiler and emitter suites",
+  "classification": "product acceptance failure: C-seed emitter setup exceeds the unchanged ten-second shadow deadline",
+  "root_cause_status": "I localize the separate automatic diagnostic to after report-returned and before dispatch-returned, including env_clear_variables. The exact slow Darwin operation is not proved.",
+  "product_evidence": {
+    "product": "180f8a52c37bf2c0f99cdad4938fd8441705e24c",
+    "run": 47976547797,
+    "job": 147175225654,
+    "artifact": 16131529512,
+    "zip_bytes": 74193743,
+    "zip_sha256": "43ae1738873c0d7d8085f89326aea6fbf29721647cff25cc9aa5bfa008a80f4d",
+    "members": 1912,
+    "all_member_hashes_and_crc_verified": true,
+    "pinned_provider_bytes_checks_passed": true,
+    "git_source_comparisons": 1394,
+    "source_tree_exact": true,
+    "generated_module_index_verified": true,
+    "all17_step_log_hashes_verified": true,
+    "bootstrap_artifacts_verified": 5,
+    "retained_production_images_verified": 6,
+    "retained_hosts_verified": 6,
+    "selected_tool_copies_verified": 7,
+    "native_methods_passed": 36,
+    "emitter_methods_ran": 0,
+    "emitter_factory_exit": 1,
+    "shadow_limit_seconds": 10,
+    "containing_unittest_seconds": 127.492,
+    "containing_elapsed_is_not_child_duration": true,
+    "frozen_diagnostic": {
+      "exit_code": 1,
+      "command_timeout": false,
+      "elapsed_seconds": 112.56994170799999,
+      "qualification": false,
+      "shadow_seconds": 10
+    },
+    "native_execution": false,
+    "full_original_cohort_accepted": false,
+    "paired_measurement_accepted": false,
+    "adopted": false,
+    "source_review_for_cpu_approved_separately": false
+  },
+  "diagnostic_phases": {
+    "starts": 1150,
+    "completions": 1150,
+    "failures": 0,
+    "ordered_identities_match": true,
+    "phases": [
+      {
+        "event": "cseed-shadow-phase",
+        "phase": "dispatch-start",
+        "pid": 70409,
+        "clock_ok": true,
+        "monotonic_seconds": 2199,
+        "monotonic_nanoseconds": 445536000,
+        "value": 10
+      },
+      {
+        "event": "cseed-shadow-phase",
+        "phase": "report-start",
+        "pid": 70409,
+        "clock_ok": true,
+        "monotonic_seconds": 2207,
+        "monotonic_nanoseconds": 285235000,
+        "value": 1150
+      },
+      {
+        "event": "cseed-shadow-phase",
+        "phase": "report-returned",
+        "pid": 70409,
+        "clock_ok": true,
+        "monotonic_seconds": 2207,
+        "monotonic_nanoseconds": 285239000,
+        "value": 1
+      },
+      {
+        "event": "cseed-shadow-phase",
+        "phase": "supervisor-status",
+        "pid": 66842,
+        "child_pid": 70409,
+        "clock_ok": true,
+        "monotonic_seconds": 2210,
+        "monotonic_nanoseconds": 11197000,
+        "wait_result": 70409,
+        "wait_status": 9,
+        "reaped": true,
+        "signal": 9,
+        "exit_code": -1,
+        "parent_timeout": true,
+        "clock_failure": false,
+        "completed": false,
+        "deadline_seconds": 10,
+        "parent_start_clock_ok": true,
+        "parent_start_seconds": 2199,
+        "parent_start_nanoseconds": 444528000
+      }
+    ],
+    "body_seconds": 7.839698999999655,
+    "report_return_to_supervisor_seconds": 2.7259579999999914,
+    "cleanup_completion_unobserved": true,
+    "supervisor_reap_includes_kill_tail": true,
+    "no_paired_gain_claim": true,
+    "release_accepted": false
+  },
+  "other_jobs_reported_success": [
+    147175225263,
+    147175225686,
+    147175225716
+  ],
+  "retrieval_failures_not_product_discoveries": [
+    "180-second incomplete artifact transfer, recovered with validated HTTP206 tail",
+    "CLI waits for whole run before showing job logs",
+    "CLI refuses terminal escape sequences; guard was not disabled"
+  ],
+  "new_distinct_bug_credit": false,
+  "history_note": "I credit the underlying documented product deadline defect once, not each recurrence.",
+  "no_replacement_full_run": true,
+  "original_evidence_root": "/vol1/nanolang/qualification-sidecars/original-platform-180f-20261207",
+  "job_url": "https://github.com/jordanhubbard/nanolang/actions/runs/47976547797/job/147175225654"
+}
