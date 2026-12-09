@@ -1,4 +1,13 @@
 # My 5.1 compiler architecture and release order
+## My current release-gate simplification
+
+My owner directs me to remove duplicate release gates and gates with no documented product-bug discovery. Missing history counts as zero. I preserve surviving regression assertions, historical failures and authorization boundaries. I track this work in [#1360](https://github.com/jordanhubbard/nanolang/issues/1360).
+
+- [x] I inventory every effective, proposed and documented release gate, its enforcement, input/profile and covered commands in [my consolidated inventory](release-gates/README.md):82candidate jobs/151declared possible legs,21main jobs/35legs; aliases and diagnostics are explicit.
+- [x] I link documented discoveries to specific gates, distinguish product failures from gate machinery, and classify missing documented discovery as zero. Original mandatory product/security acceptance remains required.
+- [ ] I remove duplicate and zero-value gates from live policy, workflows, scripts and current instructions, preserving unrelated protections and productive regression coverage.
+- [ ] I verify the changed wiring, obtain one consolidated independent review, push the change and finish any concrete external enforcement approval.
+
 - [x] Under #1149/#1053 I qualify fresh-process isolation for my original deliberate-fatal match without production ownership changes. My [canonical receipt](evidence/canonical-fresh-child-1149-20261130/README.md) preserves465 assertion macros,134 test registrations/order,512-byte diagnostic contract and600-second component limits; missing/wrong/leaking children fail the original assertions. Full normal passes; full SAN completes every method then fails221992/5893 with no address/UB report. The independent Claude-reviewed [prototype receipt](evidence/fresh-child-1149-20261130/README.md) has separate170924/4486 product inputs. Later record/array/union/map leaks remain required repairs; qualifying this harness closes no parent gate.
 
 - [ ] Under #1360 I apply my already reviewed duplicate/zero-discovery gate removals to the active5.1integration tree without importing the unqualified compiler/performance stack. Main already contains gate-only PR#1361 and image/probe repair#1362, and my approved nine-context removal is live; I preserve the separate unapproved native/sanitizer additions and every unrelated protection. I adapt only absent later publication code and stale integration references, retain all surviving product assertions and original bounds, run affected policy/scope/wiring controls, obtain one consolidated review of this integration delta, and require canonical landing/readback before closing #1360.

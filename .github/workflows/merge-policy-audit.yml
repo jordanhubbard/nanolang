@@ -18,7 +18,7 @@ permissions:
 
 jobs:
   controls:
-    name: Real Git classification and additive merge-policy controls
+    name: Real Git classification and replacement merge-policy controls
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -29,7 +29,7 @@ jobs:
           python3 -m unittest -v tests.test_ci_changed tests.test_ci_merge_gate_policy \
             > .test_output/merge-policy/controls.log 2>&1
           cat .test_output/merge-policy/controls.log
-      - name: Export the additive review artifact without applying settings
+      - name: Export the replacement review artifact without applying settings
         run: |
           python3 scripts/ci_merge_gate_policy.py \
             --observed-ruleset docs/evidence/merge-check-policy-20261107/observed-ruleset.json \
