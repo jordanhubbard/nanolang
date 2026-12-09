@@ -9,6 +9,7 @@ type ty =
 | TArray of ty
 | TRecord of (char list * ty) list
 | TVariant of (char list * ty) list
+| TTuple of ty list
 
 type binop =
 | OpAdd
@@ -58,6 +59,8 @@ type expr =
 | EConstruct of char list * expr * ty
 | EMatch of expr * ((char list * char list) * expr) list
 | EStrIndex of expr * expr
+| ETuple of expr list
+| ETupleIndex of expr * int
 
 type coq_val =
 | VInt of Big_int_Z.big_int
@@ -69,6 +72,7 @@ type coq_val =
 | VArray of coq_val list
 | VRecord of (char list * coq_val) list
 | VConstruct of char list * coq_val
+| VTuple of coq_val list
 and env =
 | ENil
 | ECons of char list * coq_val * env

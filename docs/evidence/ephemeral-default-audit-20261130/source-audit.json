@@ -1,0 +1,70 @@
+{
+  "schema": "nanolang-source-audit/v1",
+  "product": "676da9cb99424c9f5baed68c4c768419a72615cf",
+  "issue": 1266,
+  "default_repair_accepted": false,
+  "new_runtime_execution": false,
+  "sources": [
+    {
+      "path": "src/eval.c",
+      "git_blob": "77b6cef063fbc0674e44f4cebb8faf2a740d22cb",
+      "sha256": "bbf2b6683155a4fa240b69ef7fccc92a368944021d8f53d5c0ed6925f1dc3dfc"
+    },
+    {
+      "path": "src/env.c",
+      "git_blob": "18f434d8007ff9bb7e90ba5c1e50b890c0eb7c86",
+      "sha256": "50b7144f24f71f229028f765066d40bf1a3a8fca6509244a7d1322dafde5af56"
+    },
+    {
+      "path": "src/nanolang.h",
+      "git_blob": "051c151496a56c33d0af88e260b59c9d4ebf4891",
+      "sha256": "a2d553f630a38d1a6ec9648722ad2a4c2f4f0258599d2734f80138b32504cf6e"
+    },
+    {
+      "path": "src/main.c",
+      "git_blob": "52fe5da36b1891f1eb1d9fc09d58d0e73ec5b2c0",
+      "sha256": "908c405112604540dec960d9a0d2b5f967c8381cefab4e81549abc17e9292dd1"
+    },
+    {
+      "path": "src/main_stage1_5.c",
+      "git_blob": "27fd27963c85daa0ed2c315ae56b364948005f37",
+      "sha256": "a3dae2389914e45d39b8d190ae46540f4aa79919afecdb2fbf98c161136c5afe"
+    },
+    {
+      "path": "src/eval/carrier_runtime.c",
+      "git_blob": "6fbd218b88b733cc7cd11d6c522101cf31ee740c",
+      "sha256": "f9fec9eee6a5b774963574e70df4afdd085e442e95983a9130c5c863f72656e8"
+    },
+    {
+      "path": "src/eval/carrier_runtime.h",
+      "git_blob": "11ee8ab97b672841c8080fe7fd2d37a22c174b55",
+      "sha256": "1534ff89302722ac6adfe9c0b239ae5d0d2909c0f09bd16575b46fc06c305f8a"
+    },
+    {
+      "path": "src/eval/carrier_values.c",
+      "git_blob": "2d381cc086646ae732746a084bb66d45834f2fc3",
+      "sha256": "d789fa923d9b2e27473954ee7c3d8fb81d8d5bf7784b4cfe98a088a7b74fbcca"
+    },
+    {
+      "path": "src/eval/carrier_values.h",
+      "git_blob": "9a7a79f6bc89f1f05d3ae0d268bd74075673187f",
+      "sha256": "b80eace8664e5a7747960326370b3d081e15e0c69eb1d4c433592b82eb1280ec"
+    },
+    {
+      "path": "tests/test_eval_caller_root_handoff.c",
+      "git_blob": "fc53d48db3bb9eb96695f1eafc82aebba7540b70",
+      "sha256": "72057dd3424159667f45bbae92463ab2a8b1926ccfbdd6b39ae3810c8718d2a1"
+    },
+    {
+      "path": "tests/support/ephemeral_array_cases.inc",
+      "git_blob": "f63fc8d22dcd832c3d4ae38be287e3d4f583a1f7",
+      "sha256": "5384240d0c832fb7b3cc5104d5533e22f7eb241cd39cd0545e9f67aa6f09f5bd"
+    },
+    {
+      "path": "Makefile.gnu",
+      "git_blob": "bc27a61b9f68c637d172e5b31322d1a2de61d28d",
+      "sha256": "0de16e36a4dcf8cef5e46abc4ba77bf41bbe08b5333e48b84f389145d401e94e"
+    }
+  ],
+  "unchanged_plan_sha256": "989aa8288e7a78ee733a2ef0e355e0b8228e3ef0c5d4a3d925703f5d5bac251f"
+}

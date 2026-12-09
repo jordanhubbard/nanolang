@@ -1,0 +1,8 @@
+{
+  "scope": "I report the observed local observer-preparation parser failure; no native product ran.",
+  "command": "python3 - <<... import yaml ...",
+  "observed_exit": 1,
+  "observed_error": "ModuleNotFoundError: No module named 'yaml'",
+  "corrected_parser": "/usr/bin/python3",
+  "corrected_yaml_parse_passed": true
+}

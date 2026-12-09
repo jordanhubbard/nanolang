@@ -1,0 +1,71 @@
+{
+  "source_head": "94c9026cf588b2257fc22ae10c7a70a9b6ca8543",
+  "input_hex": "66697273740a7365636f6e640a",
+  "whole_release": false,
+  "files": {
+    "baseline-0.json": {
+      "bytes": 316,
+      "sha256": "8be39ee6d61b7128a82cfa564c4cc1e761eea90b1ea4098a62a2d46d5f57a9b2"
+    },
+    "baseline-0.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "baseline-0.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "baseline-1.json": {
+      "bytes": 339,
+      "sha256": "7d9c02c12762f5649883c22f2501eb47ef1857351db73044fdee158cd5951ee8"
+    },
+    "baseline-1.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "baseline-1.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "baseline-run-0.json": {
+      "bytes": 146,
+      "sha256": "4063bf3e31c7faa9f4f823c7e375381090e569b6994d278578f4aeef55e1ab57"
+    },
+    "baseline-run-0.stderr": {
+      "bytes": 49,
+      "sha256": "06c71efc64d36b5fd7948ad54f2efa902165d54de1287e3ed675381d3efbb272"
+    },
+    "baseline-run-0.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "baseline-run-1.json": {
+      "bytes": 167,
+      "sha256": "896ed3c8d21e278ebc9d5380280cf691645fcb0c1e42cff2eb9a6677f66cb6c9"
+    },
+    "baseline-run-1.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "baseline-run-1.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "original-module.json": {
+      "bytes": 566,
+      "sha256": "c0c7990287ab4a019214bd0ab144244c3b064d4af6d687452f34e29996cf03f8"
+    },
+    "original-readline_helpers.c": {
+      "bytes": 4995,
+      "sha256": "2482484b180558a6afa0cd0ae91e25987f98e0f7a0e1d59f7a8ad08e39d89ed3"
+    },
+    "original-readline_helpers.h": {
+      "bytes": 1377,
+      "sha256": "57877d00f9e8f663135529360baebcf50f3be9d62f4e541e58bd29af95c5116f"
+    },
+    "pair.nano": {
+      "bytes": 259,
+      "sha256": "1b8b6e5ffb59502cc9b58ef0d99c84074f33c8203e567d94e8dedfbc62d3a7c0"
+    }
+  }
+}

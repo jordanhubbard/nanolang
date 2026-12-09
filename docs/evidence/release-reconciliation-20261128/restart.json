@@ -1,0 +1,36 @@
+{
+  "audit_issue": 1276,
+  "branch": "work/5.1-release-recovery-20261125",
+  "foreign_ownership": {
+    "file": "src/module_builder.c",
+    "issue": 1252,
+    "owner": "Puck"
+  },
+  "latest_original_run": {
+    "conclusion": "failure",
+    "failed_job": 141012945848,
+    "id": 46156089538,
+    "status": "completed"
+  },
+  "next_independent_work": {
+    "action": "I inspect the retained actual Linux Stage2 emitter timeout and preserve the exact failing image/streams before selecting a bounded correction. I do not repeat accepted sourceDDD jobs or change deadlines.",
+    "issues": [
+      1253,
+      1265
+    ]
+  },
+  "parent_issue": 976,
+  "pending_decision": "I need explicit per-entry owner approval before changing5.1 scope/version assignments; this audit changes neither.",
+  "product_jobs_started_by_audit": [],
+  "publisher": "/var/tmp/nanolang-darwin-publication-qkk55gi3",
+  "resumption_checks": [
+    "I read issues976/1276 and the latest pushed audit commit.",
+    "I verify current branch, remote ancestry and dirty state before editing.",
+    "I inspect recorded process/run terminals and preserve original source/tools/cases/budgets.",
+    "I record any new execution under its existing issue and durable evidence root before launch."
+  ],
+  "schema": 1,
+  "source_revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+  "upstream": "origin/feat/5.1-service-module-integration",
+  "worker_reservation": null
+}

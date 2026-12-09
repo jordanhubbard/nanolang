@@ -1,0 +1,70 @@
+
+=================================================================
+==2611985==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 40 byte(s) in 1 object(s) allocated from:
+    #0 0xe04e9f3a709c in calloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:77
+    #1 0xbf1d38021fe8 in eval_hm_alloc src/eval/eval_hashmap.c:98
+    #2 0xbf1d3816e520 in eval_evaluated_call src/eval.c:4873
+    #3 0xbf1d38175f58 in eval_call_impl src/eval.c:5561
+    #4 0xbf1d38177458 in eval_call src/eval.c:3541
+    #5 0xbf1d38177458 in eval_expression_impl src/eval.c:5722
+    #6 0xbf1d38181464 in eval_expression src/eval.c:249
+    #7 0xbf1d3818192c in eval_statement_impl src/eval.c:6519
+    #8 0xbf1d38189c3c in eval_statement src/eval.c:258
+    #9 0xbf1d3818bf10 in eval_scoped_block src/eval.c:360
+    #10 0xbf1d381867ec in eval_statement_impl src/eval.c:6823
+    #11 0xbf1d38189c3c in eval_statement src/eval.c:258
+    #12 0xbf1d3818d558 in call_function_at src/eval.c:7458
+    #13 0xbf1d3818e090 in call_function_scoped src/eval.c:7504
+    #14 0xbf1d381951b4 in call_function src/eval.c:7562
+    #15 0xbf1d37e30e00 in test_eval_hashmap_operations /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-child-1149-20261130/san-source/tests/test_eval.c:1031
+    #16 0xbf1d37e48150 in main /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-child-1149-20261130/san-source/tests/test_eval_fresh_child_observer.c:6
+    #17 0xe04e9e5284c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #18 0xe04e9e528594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #19 0xbf1d37e28b6c in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-child-1149-20261130/san-observer+0x538b6c) (BuildId: 1fc95c7b8e308d68b427d7c7d83e5fcca1c4ffe3)
+
+Indirect leak of 384 byte(s) in 1 object(s) allocated from:
+    #0 0xe04e9f3a709c in calloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:77
+    #1 0xbf1d38022078 in eval_hm_alloc src/eval/eval_hashmap.c:104
+    #2 0xbf1d3816e520 in eval_evaluated_call src/eval.c:4873
+    #3 0xbf1d38175f58 in eval_call_impl src/eval.c:5561
+    #4 0xbf1d38177458 in eval_call src/eval.c:3541
+    #5 0xbf1d38177458 in eval_expression_impl src/eval.c:5722
+    #6 0xbf1d38181464 in eval_expression src/eval.c:249
+    #7 0xbf1d3818192c in eval_statement_impl src/eval.c:6519
+    #8 0xbf1d38189c3c in eval_statement src/eval.c:258
+    #9 0xbf1d3818bf10 in eval_scoped_block src/eval.c:360
+    #10 0xbf1d381867ec in eval_statement_impl src/eval.c:6823
+    #11 0xbf1d38189c3c in eval_statement src/eval.c:258
+    #12 0xbf1d3818d558 in call_function_at src/eval.c:7458
+    #13 0xbf1d3818e090 in call_function_scoped src/eval.c:7504
+    #14 0xbf1d381951b4 in call_function src/eval.c:7562
+    #15 0xbf1d37e30e00 in test_eval_hashmap_operations /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-child-1149-20261130/san-source/tests/test_eval.c:1031
+    #16 0xbf1d37e48150 in main /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-child-1149-20261130/san-source/tests/test_eval_fresh_child_observer.c:6
+    #17 0xe04e9e5284c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #18 0xe04e9e528594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #19 0xbf1d37e28b6c in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-child-1149-20261130/san-observer+0x538b6c) (BuildId: 1fc95c7b8e308d68b427d7c7d83e5fcca1c4ffe3)
+
+Indirect leak of 4 byte(s) in 2 object(s) allocated from:
+    #0 0xe04e9f3a0a80 in strdup ../../../../src/libsanitizer/asan/asan_interceptors.cpp:578
+    #1 0xbf1d3816f110 in eval_evaluated_call src/eval.c:4930
+    #2 0xbf1d38175f58 in eval_call_impl src/eval.c:5561
+    #3 0xbf1d38177458 in eval_call src/eval.c:3541
+    #4 0xbf1d38177458 in eval_expression_impl src/eval.c:5722
+    #5 0xbf1d38181464 in eval_expression src/eval.c:249
+    #6 0xbf1d381899d8 in eval_statement_impl src/eval.c:7080
+    #7 0xbf1d38189c3c in eval_statement src/eval.c:258
+    #8 0xbf1d3818bf10 in eval_scoped_block src/eval.c:360
+    #9 0xbf1d381867ec in eval_statement_impl src/eval.c:6823
+    #10 0xbf1d38189c3c in eval_statement src/eval.c:258
+    #11 0xbf1d3818d558 in call_function_at src/eval.c:7458
+    #12 0xbf1d3818e090 in call_function_scoped src/eval.c:7504
+    #13 0xbf1d381951b4 in call_function src/eval.c:7562
+    #14 0xbf1d37e30e00 in test_eval_hashmap_operations /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-child-1149-20261130/san-source/tests/test_eval.c:1031
+    #15 0xbf1d37e48150 in main /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-child-1149-20261130/san-source/tests/test_eval_fresh_child_observer.c:6
+    #16 0xe04e9e5284c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #17 0xe04e9e528594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #18 0xbf1d37e28b6c in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-child-1149-20261130/san-observer+0x538b6c) (BuildId: 1fc95c7b8e308d68b427d7c7d83e5fcca1c4ffe3)
+
+SUMMARY: AddressSanitizer: 428 byte(s) leaked in 4 allocation(s).

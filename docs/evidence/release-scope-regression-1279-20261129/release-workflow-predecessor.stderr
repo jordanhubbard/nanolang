@@ -1,0 +1,1 @@
+missing release workflow step: gh issue list --repo "$repo" --state open

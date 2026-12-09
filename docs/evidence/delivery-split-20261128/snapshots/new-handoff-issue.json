@@ -1,0 +1,13 @@
+{
+  "body": "I retain the current release root#976 open until its tag/publication objective is achieved. The conservative release-scope gate currently blocks every open current/mixed item, including that root. Closing976 before publication would violate its acceptance; silently exempting the unqualified root would waive its remaining corpus/platform/CI/docs obligations.\n\nI must define and test an explicit final publication handoff under the approved delivery plan before the5.1 tag: all implementation, candidate, corpus, platform, sanitizer, integration and documentation acceptance must be independently established; only the exact release coordination/publication operation can remain pending. Bind the handoff to actual candidate/evidence identity, retain the goal until publication completes, and refuse missing/stale/partial readiness or any other open current product issue. No early issue closure or blanket root exception is permitted.\n\nThis is pre-publication work under976/M7 and does not block unrelated compiler/runtime repair. Current root976 must continue blocking:5.1 is not ready. I record the follow-up while applying1277/1279 and add its roadmap checkbox; I do not introduce an exception in the scope-classifier repair. Acceptance must execute the actual shell/publication-control boundary without creating a real tag in a test, preserve every original gate and prove current-unqualified/stale/extra-open-work refusals.\n",
+  "labels": [],
+  "milestone": {
+    "number": 3,
+    "title": "v5.1.0",
+    "description": "I qualify and release the existing C-backed One IR product. I retain all supported-path correctness, lifetime, original tests/budgets, sanitizer, pinned corpus, Linux/Darwin, integration and publication gates. Approved delivery split: primary B0/M1/M7 obligations; broader completion belongs5.2, pure translator5.3, Literate AI independent infrastructure. #976/#1277.",
+    "dueOn": null
+  },
+  "number": 1280,
+  "title": "Define my final release-root publication handoff without early closure",
+  "url": "https://github.com/jordanhubbard/nanolang/issues/1280"
+}

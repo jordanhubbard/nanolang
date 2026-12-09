@@ -6,6 +6,7 @@
 #include <stdarg.h>
 #include <stdint.h>
 #include <limits.h>
+#include <errno.h>
 
 /* Maximum recursion depth to prevent stack overflow */
 #define MAX_RECURSION_DEPTH 1000
@@ -1033,6 +1034,19 @@ row_error:
     return type;
 }
 
+/* I release complete or zero-initialized partial parameter entries. */
+static void free_parser_parameters(Parameter *params, int count) {
+    for (int i = 0; i < count; ++i) {
+        free(params[i].name);
+        free(params[i].struct_type_name);
+        if (params[i].fn_sig &&
+            (!params[i].type_info || params[i].type_info->fn_sig != params[i].fn_sig))
+            free_function_signature(params[i].fn_sig);
+        free_type_info(params[i].type_info);
+    }
+    free(params);
+}
+
 /* Parse function parameters */
 static bool parse_parameters(Stage1Parser *p, Parameter **params, int *param_count) {
     int capacity = 4;
@@ -1046,11 +1060,12 @@ static bool parse_parameters(Stage1Parser *p, Parameter **params, int *param_cou
                 param_list = realloc(param_list, sizeof(Parameter) * capacity);
             }
 
+            memset(&param_list[count], 0, sizeof param_list[count]);
             /* Parameter name */
             if (!match(p, TOKEN_IDENTIFIER)) {
                 Token *tok = current_token(p);
                 parser_error(p, tok->line, tok->column, "Error at line %d, column %d: Expected parameter name\n", tok->line, tok->column);
-                free(param_list);
+                free_parser_parameters(param_list, count);
                 return false;
             }
             param_list[count].name = strdup(current_token(p)->value);
@@ -1058,7 +1073,7 @@ static bool parse_parameters(Stage1Parser *p, Parameter **params, int *param_cou
 
             /* Colon */
             if (!expect(p, TOKEN_COLON, "Expected ':' after parameter name")) {
-                free(param_list);
+                free_parser_parameters(param_list, count + 1);
                 return false;
             }
 
@@ -1758,6 +1773,7 @@ static ASTNode *parse_primary(Stage1Parser *p) {
                     }
                     free(field_names);
                     free(field_values);
+                    free_ast(spread_src);
                     return NULL;
                 }
 
@@ -3159,6 +3175,7 @@ static ASTNode *parse_block(Stage1Parser *p) {
     
     Token *scope_end = current_token(p);
     if (!expect(p, TOKEN_RBRACE, "Expected '}'")) {
+        for (int i = 0; i < count; ++i) free_ast(statements[i]);
         free(statements);
         p->recursion_depth--;
         return NULL;
@@ -3875,14 +3892,15 @@ static ASTNode *parse_enum_def(Stage1Parser *p) {
     int capacity = 8;
     int count = 0;
     char **variant_names = malloc(sizeof(char*) * capacity);
-    int *variant_values = malloc(sizeof(int) * capacity);
-    int next_auto_value = 0;
+    long long *variant_values = malloc(sizeof *variant_values * capacity);
+    long long next_auto_value = 0;
+    bool auto_overflow = false;
     
     while (!match(p, TOKEN_RBRACE) && !match(p, TOKEN_EOF)) {
         if (count >= capacity) {
             capacity *= 2;
             variant_names = realloc(variant_names, sizeof(char*) * capacity);
-            variant_values = realloc(variant_values, sizeof(int) * capacity);
+            variant_values = realloc(variant_values, sizeof *variant_values * capacity);
         }
         
         /* Parse variant name */
@@ -3910,23 +3928,35 @@ static ASTNode *parse_enum_def(Stage1Parser *p) {
         }
         advance(p);
         
-        /* Check for explicit value */
+        /* I retain signed64 values before any enum/list lowering. */
+        long long value = 0;
         if (match(p, TOKEN_ASSIGN)) {
             advance(p);
-            if (!match(p, TOKEN_NUMBER)) {
-                parser_error(p, current_token(p)->line, current_token(p)->column, "Error at line %d, column %d: Expected number after '='\n",
-                        current_token(p)->line, current_token(p)->column);
-                variant_values[count] = next_auto_value++;
+            Token *number = current_token(p);
+            if (!match(p, TOKEN_NUMBER) || !number || !number->value) {
+                parser_error(p, number ? number->line : line, number ? number->column : column,
+                             "I require an integer enum value.\n");
             } else {
-                Token *num_tok = current_token(p);
-                variant_values[count] = (num_tok && num_tok->value) ? atoi(num_tok->value) : 0;
-                next_auto_value = variant_values[count] + 1;
+                char *end = NULL;
+                errno = 0;
+                value = strtoll(number->value, &end, 10);
+                if (errno == ERANGE || end == number->value || !end || *end) {
+                    parser_error(p, number->line, number->column,
+                                 "I require an enum value in my signed64 range.\n");
+                    value = 0;
+                }
                 advance(p);
             }
+        } else if (auto_overflow) {
+            parser_error(p, tok->line, tok->column,
+                         "I cannot infer an enum successor beyond my signed64 range.\n");
         } else {
-            variant_values[count] = next_auto_value++;
+            value = next_auto_value;
         }
-        
+        variant_values[count] = value;
+        auto_overflow = value == LLONG_MAX;
+        next_auto_value = auto_overflow ? LLONG_MAX : value + 1;
+
         count++;
         
         /* Optional comma */
@@ -5082,6 +5112,51 @@ bool ast_always_returns(const ASTNode *node) {
     return false;
 }
 
+/* I enumerate value alternatives without evaluating conditions or changing scope. */
+int ast_value_branch_count(const ASTNode *node) {
+    if (!node) return 0;
+    switch (node->type) {
+        case AST_IF: return 2;
+        case AST_COND: return node->as.cond_expr.clause_count + 1;
+        case AST_MATCH: return node->as.match_expr.arm_count;
+        case AST_BLOCK: return node->as.block.count ? 1 : 0;
+        default: return 0;
+    }
+}
+
+ASTNode *ast_value_branch(ASTNode *node, int index) {
+    if (!node || index < 0 || index >= ast_value_branch_count(node)) return NULL;
+    switch (node->type) {
+        case AST_IF: return index ? node->as.if_stmt.else_branch : node->as.if_stmt.then_branch;
+        case AST_COND:
+            return index == node->as.cond_expr.clause_count ? node->as.cond_expr.else_value
+                : node->as.cond_expr.values[index];
+        case AST_MATCH: return node->as.match_expr.arm_bodies[index];
+        case AST_BLOCK: return node->as.block.statements[node->as.block.count - 1];
+        default: return NULL;
+    }
+}
+
+/* I project only destination value leaves, never conditions, call arguments or
+ * preceding statements. Concrete instance context does not mutate a template. */
+const TypeInfo *ast_array_value_context(ASTNode *value, const TypeInfo *expected,
+                                         ASTNode *target) {
+    if (!value || !expected) return NULL;
+    if (value == target) return expected;
+    if (value->type == AST_ARRAY_LITERAL && expected->base_type == TYPE_ARRAY) {
+        for (int i = 0; i < value->as.array_literal.element_count; ++i) {
+            const TypeInfo *info = ast_array_value_context(value->as.array_literal.elements[i],
+                                                       expected->element_type, target);
+            if (info) return info;
+        }
+    }
+    for (int i = 0; i < ast_value_branch_count(value); ++i) {
+        const TypeInfo *info = ast_array_value_context(ast_value_branch(value, i), expected, target);
+        if (info) return info;
+    }
+    return NULL;
+}
+
 /* Recursively inject implicit returns at tail positions of a block.
  * Called from parse_function when return_type is non-void.
  * Wraps bare expression statements at the end of function bodies (and
@@ -5191,13 +5266,13 @@ static ASTNode *parse_function(Stage1Parser *p, bool is_extern, bool is_pub) {
 
     if (!expect(p, TOKEN_RPAREN, "Expected ')' after parameters")) {
         free(name);
-        free(params);
+        free_parser_parameters(params, param_count);
         return NULL;
     }
 
     if (!expect(p, TOKEN_ARROW, "Expected '->' after parameters")) {
         free(name);
-        free(params);
+        free_parser_parameters(params, param_count);
         return NULL;
     }
 
@@ -5251,7 +5326,7 @@ static ASTNode *parse_function(Stage1Parser *p, bool is_extern, bool is_pub) {
         ASTNode *condition = parse_expression(p);
         if (!condition) {
             free(name);
-            free(params);
+            free_parser_parameters(params, param_count);
             if (return_struct_name) free(return_struct_name);
             free_precondition_asserts(preconditions, precondition_count);
             return NULL;
@@ -5279,7 +5354,7 @@ static ASTNode *parse_function(Stage1Parser *p, bool is_extern, bool is_pub) {
         ASTNode *condition = parse_expression(p);
         if (!condition) {
             free(name);
-            free(params);
+            free_parser_parameters(params, param_count);
             if (return_struct_name) free(return_struct_name);
             free_precondition_asserts(preconditions, precondition_count);
             free_precondition_asserts(postconditions, postcondition_count);
@@ -5300,7 +5375,7 @@ static ASTNode *parse_function(Stage1Parser *p, bool is_extern, bool is_pub) {
         parser_error(p, line, column, "Error at line %d, column %d: Extern functions cannot have 'requires' or 'ensures' clauses\n",
                 line, column);
         free(name);
-        free(params);
+        free_parser_parameters(params, param_count);
         if (return_struct_name) free(return_struct_name);
         free_precondition_asserts(preconditions, precondition_count);
         free_precondition_asserts(postconditions, postcondition_count);
@@ -5313,7 +5388,7 @@ static ASTNode *parse_function(Stage1Parser *p, bool is_extern, bool is_pub) {
         body = parse_block(p);
         if (!body) {
             free(name);
-            free(params);
+            free_parser_parameters(params, param_count);
             if (return_struct_name) free(return_struct_name);
             free_precondition_asserts(preconditions, precondition_count);
             free_precondition_asserts(postconditions, postcondition_count);
@@ -5396,6 +5471,7 @@ static ASTNode *parse_module_decl(Stage1Parser *p) {
 
     ASTNode *node = create_node(AST_MODULE_DECL, line, column);
     node->as.module_decl.name = module_name;
+    node->as.module_decl.is_unsafe = false;
     return node;
 }
 
@@ -5540,6 +5616,7 @@ static ASTNode *parse_import(Stage1Parser *p) {
                     if (!match(p, TOKEN_IDENTIFIER)) {
                         parser_error(p, current_token(p)->line, current_token(p)->column, "Error at line %d, column %d: Expected alias name after 'as'\n",
                                 current_token(p)->line, current_token(p)->column);
+                        free(import_symbols[import_symbol_count]);
                         free(module_path);
                         for (int i = 0; i < import_symbol_count; i++) {
                             free(import_symbols[i]);
@@ -5622,14 +5699,9 @@ static ASTNode *parse_shadow(Stage1Parser *p) {
 /* I inspect valid parser roots: service declarations occur only at program
  * scope. Module declarations hold names, not child ASTs; imported programs are
  * separately checked by process_imports. I do not validate arbitrary forged ASTs. */
-bool ast_has_service_declaration(const ASTNode *program) {
-    if (!program) return false;
-    if (program->type == AST_SERVICE_DECL) return true;
-    if (program->type != AST_PROGRAM) return false;
-    for (int i = 0; i < program->as.program.count; ++i)
-        if (ast_has_service_declaration(program->as.program.items[i])) return true;
-    return false;
-}
+#define NL_DEFINE_AST_SERVICE_QUERY
+#include "type_metadata_queries.inc"
+#undef NL_DEFINE_AST_SERVICE_QUERY
 
 static ASTNode *parse_service_declaration(Stage1Parser *p) {
     Token *start = current_token(p);
@@ -5768,9 +5840,10 @@ ASTNode *parse_program(Token *tokens, int token_count) {
                     /* unsafe module "path" - import */
                     parsed = parse_import(&parser);
                 } else if (after_module && after_module->token_type == TOKEN_IDENTIFIER) {
-                    /* unsafe module name {...} - declaration (TODO: implement) */
+                    /* I retain the declaration marker for module metadata. */
                     advance(&parser); /* consume unsafe */
                     parsed = parse_module_decl(&parser);
+                    if (parsed) parsed->as.module_decl.is_unsafe = true;
                 } else {
                     advance(&parser); /* consume unsafe */
                     parsed = parse_import(&parser);
@@ -6201,24 +6274,16 @@ void free_ast(ASTNode *node) {
             }
             free(node->as.block.statements);
             break;
+        /* I own the children beneath these syntax wrappers. */
+        case AST_ASYNC_FN:
+            free_ast(node->as.async_fn.function);
+            break;
+        case AST_AWAIT:
+            free_ast(node->as.await_expr.expr);
+            break;
         case AST_FUNCTION:
             free(node->as.function.name);
-            for (int i = 0; i < node->as.function.param_count; i++) {
-                free(node->as.function.params[i].name);
-                if (node->as.function.params[i].struct_type_name) {
-                    free(node->as.function.params[i].struct_type_name);
-                }
-                if (node->as.function.params[i].fn_sig &&
-                    (!node->as.function.params[i].type_info ||
-                     node->as.function.params[i].type_info->fn_sig !=
-                         node->as.function.params[i].fn_sig)) {
-                    free_function_signature(node->as.function.params[i].fn_sig);
-                }
-                if (node->as.function.params[i].type_info) {
-                    free_type_info(node->as.function.params[i].type_info);
-                }
-            }
-            free(node->as.function.params);
+            free_parser_parameters(node->as.function.params, node->as.function.param_count);
             if (node->as.function.return_struct_type_name) {
                 free(node->as.function.return_struct_type_name);
             }
@@ -6394,6 +6459,7 @@ void free_ast(ASTNode *node) {
             }
             free(node->as.struct_literal.field_names);
             free(node->as.struct_literal.field_values);
+            free_ast(node->as.struct_literal.spread_source);
             break;
         case AST_FIELD_ACCESS:
             free_ast(node->as.field_access.object);

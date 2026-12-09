@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/worktrees/darwin-publication-qkk55gi3/docs/evidence/delivery-split-20261128/verify.py", line 203, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/worktrees/darwin-publication-qkk55gi3/docs/evidence/delivery-split-20261128/verify.py", line 199, in main
+    assert not unknown,('I require release-scope review of newly opened/unregistered work.',unknown)
+           ^^^^^^^^^^^
+AssertionError: ('I require release-scope review of newly opened/unregistered work.', [('issue', 1289), ('issue', 1287), ('issue', 1286)])

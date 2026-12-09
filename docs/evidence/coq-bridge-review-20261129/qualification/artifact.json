@@ -1,0 +1,20 @@
+{
+  "id": 15336527275,
+  "node_id": "MDg6QXJ0aWZhY3QxNTMzNjUyNzI3NQ==",
+  "name": "nanocore-implementation-bridge",
+  "size_in_bytes": 8230135,
+  "url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15336527275",
+  "archive_download_url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15336527275/zip",
+  "expired": false,
+  "digest": "sha256:07f31d241582b921cc4281fbf920c14b9d8e6b867e55d61530a055eba3a30204",
+  "created_at": "2026-11-30T00:07:57Z",
+  "updated_at": "2026-11-30T00:07:57Z",
+  "expires_at": "2027-02-28T00:05:35Z",
+  "workflow_run": {
+    "id": 46326822169,
+    "repository_id": 1066847926,
+    "head_repository_id": 1066847926,
+    "head_branch": "feat/coq-constant-fold-validation",
+    "head_sha": "4df7e399b42fc7416fd87c5a23b8e9b9ead941a9"
+  }
+}

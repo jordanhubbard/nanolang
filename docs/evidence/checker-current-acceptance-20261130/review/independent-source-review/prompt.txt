@@ -1,0 +1,381 @@
+I am preparing the already implemented NanoLang checker repair #1267 for acceptance, within a larger uncompleted5.1 release. Review the evidence and verifier in the attached packet independently. Do not execute tools or edit. Report only concrete blocking findings, then bounded conditions on the acceptance wording. A source/report review does not reproduce product execution or certify the whole release.
+
+Original defect: a forbidden builtin function is rejected without registering a Function. A later missing-shadow warning dereferenced that missing Function. The repair adds func && only to that warning predicate, retaining existing error flags. Original C seed/GDB SIGSEGV, invalid-source failures and legal native control, repaired6cases,4CLIinvalidsubcases, broader8normal targets,2fullclosureASan/UBSan/leakunits, and causal predicate reversion are retained in pinned historical receipt e5dd3aa01cea0fd98153e7aa086b86baada9972014168bf81b8bf3d639274c1a, now independently replayed successfully. New observations do not replace historical failure.
+
+At current pushed5682123ece687f19f17925b432167e678f3f217f, no compiler product source differs from4e0d. Fresh default Make prerequisites rebuilt Cseed exactly SHA73f49fa91c8e267bb2a8e6c1454ec64f13dd1871fe6fa45cd0ee9e332efdd4a9; first focused6cases+CLI2methods passed with1639sourceguards unchanged. Original Python tests retain30scompiler/5sexecution and default shadow policy. Four subcases are inside one unchanged passing method; streams are not independently recorded per subcase. Complete original8normal/2san current observations follow in this packet if present. No allocator hints, suppressions, selection/assertion/deadline changes. Private sanitizedOBJ_DIR AND COMPILER_INPUT_ARCHIVE prevent accidental mixed closure; ASAN_OPTIONS=detect_leaks=1.
+
+The previously accepted complete four ba3309 run46328777603 archives (309398211bytes/5272members) have pinned manifest9cdfddadb11c5416691667b91ac0fc90de52498b5069e0295882eeba8bb7535c. Original archive verifier did full Git-backed+offline replays, member/producer/API/source/tool/image/storage validation,23methods+5actualrefusals. New derivative reads those exact ZIPs (fullhash), validates retained logmember SHA/CRC, Cseed SHA, exact6records and both actual CLI method ok +plain Ran2/OK in all4. Git source tests/repair at ba3309 match current. This gives LinuxX64/DarwinARM64 original hosted checker observations. It does NOT assert crossplatform equivalence, wholecache skipreasons, currentcandidatefactory or wholeSAN/source acceptance.
+
+Potential closure only for #1267's demonstrated crash, diagnostics/output preservation, legal native control, invalid regression and retained original failure. #1252 remains Puck-owned and open; no module_builder edits/handoff. Full source/SAN/platform/candidate/CI/docs/publication and root976/PR1168 remain mandatory. Future formal1286/1287 remains approved backlog, not a producttestwaiver.
+
+IMPORTANT: complete normal/SAN current observations are NOT YET EXECUTED. Review source/plan only; do not claim tests passed or approve closure until those conditions hold. Review actual test assertions and scope preservation.
+
+FILE /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/checker-1267-current-20261130/run-complete-cohort.py
+from pathlib import Path
+import datetime,hashlib,json,os,signal,subprocess,time,shutil
+ROOT=Path('/var/tmp/nanolang-darwin-publication-qkk55gi3').resolve()
+BASE=Path(__file__).resolve().parent
+OUT=BASE/'complete-cohort'
+OUT.mkdir(exist_ok=False)
+sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+def save(p,value):
+    temp=p.with_suffix(p.suffix+'.new');temp.write_text(json.dumps(value,indent=2)+'\n');temp.replace(p)
+def lease():
+    q=json.loads((BASE/'worker-current.json').read_text())
+    assert q['current'] is True
+    assert q['fence']==FENCE
+    assert datetime.datetime.fromisoformat(q['expires'].replace('Z','+00:00')).timestamp()-time.time()>20
+FENCE=json.loads((BASE/'worker-current.json').read_text())['fence'];lease()
+for key in ('NANO_SHADOW_TIMEOUT_SECONDS','NANO_REJECTED_DECLARATION_COMPILER','PYTHONOPTIMIZE','CMD_TIMEOUT','TEST_TIMEOUT','ASAN_OPTIONS','UBSAN_OPTIONS'):
+    assert key not in os.environ,key
+names=subprocess.check_output(['git','ls-files','-z','--',':!:docs/**'],cwd=ROOT).decode().split('\0')
+paths=sorted({n for n in names if n and (ROOT/n).is_file()})
+def guards():return {n:sha(ROOT/n) for n in paths}
+provider=Path('/usr/bin/cc').resolve()
+products=['bin/nanoc_c','bin/nano_virt','bin/nano_vm','bin/nanoisa','bin/nvm2c','bin/nano_aot_runtime.o']
+provider_before=sha(provider);before=guards();save(OUT/'source-before.json',before)
+product_before={n:sha(ROOT/n) for n in products if (ROOT/n).is_file()};save(OUT/'products-before.json',product_before)
+state=dict(product_revision=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),fence=FENCE,source_guard_count=len(before),started_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),passed=False,whole_release=False,commands=[])
+save(OUT/'state.json',state)
+(OUT/'tmp').mkdir();environment=dict(os.environ,TMPDIR=str(OUT/'tmp'))
+make=['make','-f','Makefile.gnu','-j1','CC=/usr/bin/cc']
+def run(label,argv,limit,env):
+    lease();d=OUT/label;d.mkdir();state['phase']=label;save(OUT/'state.json',state)
+    started=time.monotonic();failure=None
+    with (d/'stdout').open('wb') as so,(d/'stderr').open('wb') as se:
+        p=subprocess.Popen(argv,cwd=ROOT,env=env,stdout=so,stderr=se,start_new_session=True)
+        state['active_pid']=p.pid;save(OUT/'state.json',state)
+        try:
+            while p.poll() is None:
+                lease()
+                if time.monotonic()-started>=limit:raise TimeoutError('original observer deadline')
+                try:p.wait(timeout=min(1,max(.01,limit-(time.monotonic()-started))))
+                except subprocess.TimeoutExpired:pass
+        except BaseException as exc:
+            failure=repr(exc)
+            if p.poll() is None:os.killpg(p.pid,signal.SIGKILL);p.wait()
+    after=guards();save(d/'source-after.json',after)
+    record=dict(argv=argv,exit=p.returncode,deadline_seconds=limit,seconds=time.monotonic()-started,failure=failure,guards_match=before==after,compiler_before=provider_before,compiler_after=sha(provider),environment={k:env[k] for k in ('TMPDIR','ASAN_OPTIONS') if k in env})
+    save(d/'result.json',record);state['commands'].append(record);state.pop('active_pid',None);save(OUT/'state.json',state)
+    assert failure is None and p.returncode==0,(label,record)
+    assert before==after and provider_before==sha(provider)
+    saved=d/'retained-products';saved.mkdir()
+    candidates=[ROOT/'obj/test_checker_rejected_declarations',ROOT/'obj/test_checker_owned_contexts'] if label=='normal' else list((OUT/'sanitized-obj').glob('test_checker_*'))
+    for source in candidates:
+        if source.is_file():shutil.copy2(source,saved/source.name)
+    return d
+normal=run('normal',make+['test-checker-rejected-declarations','test-checker-rejected-declaration-cli','test-checker-owned-contexts','test-eval-builtin-resolution','test-env-string-binding-hint','test-env-symbol-index','test-eval','test-env-scoping'],900,environment)
+flags='-Wall -Wextra -Werror -std=c99 -g -O1 -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer'
+san=run('sanitized',make+['OBJ_DIR='+str(OUT/'sanitized-obj'),'COMPILER_INPUT_ARCHIVE='+str(OUT/'sanitized-inputs.a'),'CFLAGS='+flags,'LDFLAGS=-lm -fsanitize=address,undefined','test-checker-rejected-declarations','test-checker-owned-contexts'],600,dict(environment,ASAN_OPTIONS='detect_leaks=1'))
+product_after={n:sha(ROOT/n) for n in product_before};save(OUT/'products-after.json',product_after);assert product_after==product_before
+state.update(passed=True,phase='passed',ended_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),products_match=True)
+save(OUT/'state.json',state);save(OUT/'result.json',state);print(json.dumps(state,indent=2))
+
+
+FILE /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/checker-1267-current-20261130/extract-hosted.py
+from pathlib import Path
+import hashlib,json,re,subprocess,zipfile,zlib,datetime,time
+ROOT=Path('/var/tmp/nanolang-darwin-publication-qkk55gi3').resolve()
+BASE=Path(__file__).resolve().parent
+ARCHIVES=BASE.parent/'platform-original-ba3309-20261130'
+RECEIPT=ROOT/'docs/evidence/current-platform-original-ba3309-20261130'
+OUT=BASE/'hosted-extracted';OUT.mkdir(exist_ok=False)
+sha=lambda raw:hashlib.sha256(raw).hexdigest()
+lease=json.loads((BASE/'worker-current.json').read_text());assert lease['current'] and datetime.datetime.fromisoformat(lease['expires'].replace('Z','+00:00')).timestamp()>time.time()+60
+raw=(RECEIPT/'manifest.json').read_bytes();assert sha(raw)=='9cdfddadb11c5416691667b91ac0fc90de52498b5069e0295882eeba8bb7535c'
+m=json.loads(raw)
+EXPECTED=[('legal-name',False,True),('legal-name',True,True),('orphan-shadow',False,False),('orphan-shadow',True,False),('reserved-with-shadow',False,False),('reserved-without-shadow',False,False)]
+METHODS=['test_legal_renamed_function_executes','test_reserved_declaration_with_and_without_shadow']
+def observe(text):
+ rows=[json.loads(line) for line in text.splitlines() if line.startswith('{"case":') and '"accepted":' in line]
+ assert [(r['case'],r['module'],r['accepted']) for r in rows]==EXPECTED
+ assert text.count('python3 -m unittest -v tests.test_checker_rejected_declarations')==1
+ tail=text.split('python3 -m unittest -v tests.test_checker_rejected_declarations\n',1)[1]
+ for method in METHODS:
+  line=f'{method} (tests.test_checker_rejected_declarations.RejectedDeclarations.{method}) ... ok'
+  assert tail.count(line)==1
+ summary=re.search(r'^Ran (\d+) tests in ([0-9.]+)s\n\n([^\n]+)',tail,re.M);assert summary and summary[1]=='2' and summary[3]=='OK'
+ return dict(direct_cases=rows,methods=METHODS,method_count=2,skips=0,invalid_subcases_in_unchanged_method=4,legal_native_execution=True,seconds=float(summary[2]))
+result=dict(product=m['product'],run=m['run'],manifest_sha256=sha(raw),whole_release=False,whole_platform_matrix=False,observations={},sources={})
+for name in ['src/typechecker.c','tests/test_checker_rejected_declarations.c','tests/test_checker_rejected_declarations.py','tests/test_checker_owned_contexts.c']:
+ old=subprocess.check_output(['git','show',m['product']+':'+name],cwd=ROOT)
+ current=(ROOT/name).read_bytes();assert old==current,name
+ p=OUT/'source'/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(old)
+ result['sources'][name]=dict(bytes=len(old),sha256=sha(old),git_blob=hashlib.sha1(b'blob '+str(len(old)).encode()+b'\0'+old).hexdigest(),current_equal=True)
+for label,record in m['observations'].items():
+ p=ARCHIVES/(label+'.zip');h=hashlib.sha256()
+ with p.open('rb') as stream:
+  for block in iter(lambda:stream.read(4*1024*1024),b''):h.update(block)
+ assert h.hexdigest()==record['sha256'] and p.stat().st_size==record['bytes']
+ with zipfile.ZipFile(p) as z:
+  logname='nanolang/nanolang/.test_output/c-repair-original-gates/string-binding-regression.log'
+  raw=z.read(logname);assert dict(bytes=len(raw),sha256=sha(raw),crc32=zlib.crc32(raw))==record['members'][logname]
+  (OUT/(label+'.log')).write_bytes(raw)
+  q=observe(raw.decode());q.update(archive_sha256=h.hexdigest(),log_member=logname,log_sha256=sha(raw))
+  image='nanolang/nanolang/bin/nanoc_c';image_raw=z.read(image);assert sha(image_raw)==record['members'][image]['sha256']
+  q['cseed_image']=record['members'][image]
+  q['profile']='Darwin ARM64' if label.startswith('darwin') else 'Linux X64'
+  q['job']=dict(zip(['darwin-bootstrap','darwin-cache','linux-bootstrap','linux-cache'],[141553543948,141553543639,141553543865,141553543930]))[label]
+  result['observations'][label]=q
+(OUT/'result.json').write_text(json.dumps(result,indent=2)+'\n')
+print(json.dumps(result,indent=2))
+
+
+FILE /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/checker-1267-current-20261130/verify-template.py
+#!/usr/bin/env python3
+"""I verify my retained checker acceptance without executing a compiler."""
+import gzip,hashlib,json,re
+from pathlib import Path,PurePosixPath
+if not __debug__:raise SystemExit('I refuse optimized Python verification.')
+ROOT=Path(__file__).resolve().parent
+sha=lambda raw:hashlib.sha256(raw).hexdigest()
+raw=(ROOT/'manifest.json').read_bytes();assert sha(raw)=='MANIFEST_PIN'
+m=json.loads(raw);assert m['schema']==1 and m['issue']==1267
+assert m['product']=='5682123ece687f19f17925b432167e678f3f217f'
+assert all(m[k] is False for k in ('whole_release','whole_platform_matrix','whole_sanitizer'))
+files={}
+for name,row in m['files'].items():
+ p=PurePosixPath(name);assert not p.is_absolute() and '..' not in p.parts
+ key=row['object'];assert re.fullmatch('[a-f0-9]{64}',key)
+ packed=(ROOT/'objects'/(key+'.gz')).read_bytes();assert sha(packed)==key and len(packed)==row['gzip_bytes']
+ data=gzip.decompress(packed);assert sha(data)==row['sha256'] and len(data)==row['bytes'];files[name]=data
+load=lambda n:json.loads(files[n])
+text=lambda n:files[n].decode()
+expected=[('legal-name',False,True),('legal-name',True,True),('orphan-shadow',False,False),('orphan-shadow',True,False),('reserved-with-shadow',False,False),('reserved-without-shadow',False,False)]
+methods=['test_legal_renamed_function_executes','test_reserved_declaration_with_and_without_shadow']
+def cases(t):
+ rows=[json.loads(line) for line in t.splitlines() if line.startswith('{"case":') and '"accepted":' in line]
+ assert [(r['case'],r['module'],r['accepted']) for r in rows]==expected
+
+def cli(t):
+ for method in methods:assert t.count(f'{method} (tests.test_checker_rejected_declarations.RejectedDeclarations.{method}) ... ok')==1
+ summary=re.search(r'^Ran (\d+) tests in ([0-9.]+)s\n\n([^\n]+)',t,re.M)
+ assert summary and summary[1]=='2' and summary[3]=='OK'
+q=load('complete-cohort/result.json');assert q['passed'] and not q['whole_release'] and q['product_revision']==m['product']
+base=['make','-f','Makefile.gnu','-j1','CC=/usr/bin/cc']
+normal=load('complete-cohort/normal/result.json');san=load('complete-cohort/sanitized/result.json')
+assert q['commands']==[normal,san]
+assert normal['argv']==base+['test-checker-rejected-declarations','test-checker-rejected-declaration-cli','test-checker-owned-contexts','test-eval-builtin-resolution','test-env-string-binding-hint','test-env-symbol-index','test-eval','test-env-scoping']
+flags='-Wall -Wextra -Werror -std=c99 -g -O1 -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer'
+assert san['argv'][:5]==base and san['argv'][7:]==['CFLAGS='+flags,'LDFLAGS=-lm -fsanitize=address,undefined','test-checker-rejected-declarations','test-checker-owned-contexts']
+assert san['argv'][5].startswith('OBJ_DIR=') and san['argv'][5].endswith('/complete-cohort/sanitized-obj')
+assert san['argv'][6].startswith('COMPILER_INPUT_ARCHIVE=') and san['argv'][6].endswith('/complete-cohort/sanitized-inputs.a')
+assert san['environment']['ASAN_OPTIONS']=='detect_leaks=1'
+before=load('complete-cohort/source-before.json');assert len(before)==q['source_guard_count']
+for phase,record,limit in [('normal',normal,900),('sanitized',san,600)]:
+ assert record['exit']==0 and record['failure'] is None and record['deadline_seconds']==limit
+ assert record['seconds']<limit and record['guards_match'] and record['compiler_before']==record['compiler_after']
+ assert load(f'complete-cohort/{phase}/source-after.json')==before
+ cases(text(f'complete-cohort/{phase}/stdout'))
+cli(text('complete-cohort/normal/stderr'))
+assert load('complete-cohort/products-before.json')==load('complete-cohort/products-after.json')
+assert sha(files['current-products/nanoc_c'])=='73f49fa91c8e267bb2a8e6c1454ec64f13dd1871fe6fa45cd0ee9e332efdd4a9'
+for phase in ['normal','sanitized']:
+ for name in ['test_checker_rejected_declarations','test_checker_owned_contexts']:
+  raw=files[f'complete-cohort/{phase}/retained-products/{name}']
+  assert raw[:6]==b'\x7fELF\x02\x01' and int.from_bytes(raw[18:20],'little')==183
+  if phase=='sanitized':assert b'__asan_init' in raw and b'__ubsan_handle_' in raw
+parent=files['parent-archives/manifest.json'];assert sha(parent)=='9cdfddadb11c5416691667b91ac0fc90de52498b5069e0295882eeba8bb7535c'
+parent=json.loads(parent);hosted=load('hosted-extracted/result.json');assert hosted['product']==parent['product'] and hosted['run']==parent['run']
+expected_jobs={'darwin-bootstrap':141553543948,'darwin-cache':141553543639,'linux-bootstrap':141553543865,'linux-cache':141553543930}
+assert set(hosted['observations'])==set(expected_jobs)
+for label,row in hosted['observations'].items():
+ raw=files['hosted-extracted/'+label+'.log'];cases(raw.decode());cli(raw.decode().split('python3 -m unittest -v tests.test_checker_rejected_declarations\n',1)[1])
+ assert row['job']==expected_jobs[label] and row['archive_sha256']==parent['observations'][label]['sha256']
+ assert sha(raw)==row['log_sha256']==parent['observations'][label]['members'][row['log_member']]['sha256']
+ assert row['cseed_image']==parent['observations'][label]['members']['nanolang/nanolang/bin/nanoc_c']
+for name,row in hosted['sources'].items():
+ raw=files['current-source/'+name];assert raw==files['hosted-extracted/source/'+name]
+ assert sha(raw)==row['sha256'] and hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()==row['git_blob']
+ assert before[name]==sha(raw)
+assert sha(files['historical/manifest.json'])=='e5dd3aa01cea0fd98153e7aa086b86baada9972014168bf81b8bf3d639274c1a'
+assert text('preparation/historical-replay.stdout').startswith('I verified the rejected-declaration fix, original crashes') and not files['preparation/historical-replay.stderr']
+print('I verified my original eight normal targets, two leak-enabled sanitizer units, four hosted checker observations and retained historical-replay report; full release acceptance remains open.')
+
+
+FILE /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/checker-shadow-diagnostic-20261127/run_checks.py
+from pathlib import Path
+import hashlib,json,os,signal,subprocess,time
+w=Path('/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/worktrees/checker-shadow-diagnostic-20261127');b=Path(__file__).parent
+names=subprocess.check_output(['git','ls-files'],cwd=w,text=True).splitlines()+['tests/test_checker_rejected_declarations.c','tests/test_checker_rejected_declarations.py']
+paths=sorted({w/p for p in names if not p.startswith('docs/') and (w/p).is_file()})
+def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def guards():return {str(p.relative_to(w)):digest(p) for p in paths}
+def run(label,argv,limit,environment=None):
+ d=b/label;d.mkdir(exist_ok=False);before=guards();tool=Path('/usr/bin/cc').resolve();tool_before=digest(tool);started=time.monotonic()
+ with (d/'stdout').open('wb') as out,(d/'stderr').open('wb') as err:
+  p=subprocess.Popen(argv,cwd=w,env=environment,stdout=out,stderr=err,start_new_session=True);timed=False
+  try:p.wait(timeout=limit)
+  except subprocess.TimeoutExpired:
+   timed=True;os.killpg(p.pid,signal.SIGKILL);p.wait()
+ after=guards();record=dict(qualification=False,whole_release=False,argv=argv,exit=p.returncode,command_timeout=timed,deadline_seconds=limit,seconds=time.monotonic()-started,source_before=before,source_after=after,guards_match=before==after,compiler_before=tool_before,compiler_after=digest(tool))
+ (d/'result.json').write_text(json.dumps(record,indent=2)+'\n');print(label,p.returncode,round(record['seconds'],3),flush=True)
+ assert before==after and record['compiler_before']==record['compiler_after']
+ return p.returncode
+make=['make','-f','Makefile.gnu','-j1','CC=/usr/bin/cc']
+status=run('normal',make+['test-checker-rejected-declarations','test-checker-rejected-declaration-cli','test-checker-owned-contexts','test-eval-builtin-resolution','test-env-string-binding-hint','test-env-symbol-index','test-eval','test-env-scoping'],900)
+if status:raise SystemExit(status)
+flags='-Wall -Wextra -Werror -std=c99 -g -O1 -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer'
+run('sanitized',make+['OBJ_DIR='+str(b/'sanitized-obj'),'COMPILER_INPUT_ARCHIVE='+str(b/'sanitized-inputs.a'),'CFLAGS='+flags,'LDFLAGS=-lm -fsanitize=address,undefined','test-checker-rejected-declarations','test-checker-owned-contexts'],600,dict(os.environ,ASAN_OPTIONS='detect_leaks=1'))
+
+
+FILE /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/worktrees/darwin-publication-qkk55gi3/tests/test_checker_rejected_declarations.c
+/* I retain diagnostics after a declaration refuses registration. */
+#include "nanolang.h"
+#include "runtime/gc.h"
+#include <assert.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+int g_argc;
+char **g_argv;
+char g_project_root[4096] = ".";
+const char *get_project_root(void) { return g_project_root; }
+
+static void check(const char *name, const char *declarations, bool module, bool accepted) {
+    const char *entry = "fn main() -> int { return 0 }\nshadow main { assert (== (main) 0) }\n";
+    char source[4096];
+    int length = snprintf(source, sizeof source, "%s\n%s", declarations, module ? "" : entry);
+    assert(length > 0 && (size_t)length < sizeof source);
+    int count = 0;
+    Token *tokens = tokenize(source, &count);
+    assert(tokens);
+    ASTNode *program = parse_program(tokens, count);
+    assert(program);
+    clear_module_cache();
+    Environment *env = create_environment();
+    assert(env);
+    env_set_current_file(env, "<rejected-declaration>");
+    typecheck_set_current_file("<rejected-declaration>");
+    bool result = module ? type_check_module(program, env) : type_check(program, env);
+    assert(result == accepted);
+    if (!module && !strncmp(name, "reserved", 8))
+        assert(env_get_function(env, "bstr_utf8_char_at") == NULL);
+    printf("{\"case\":\"%s\",\"module\":%s,\"accepted\":%s}\n",
+           name, module ? "true" : "false", result ? "true" : "false");
+    free_environment(env);
+    free_ast(program);
+    free_tokens(tokens, count);
+    clear_module_cache();
+    gc_shutdown();
+}
+
+int main(void) {
+    setvbuf(stdout, NULL, _IOLBF, 0);
+    const char *legal = "fn bstr_custom(x: int, y: int) -> int { return (+ x y) }\n"
+                        "shadow bstr_custom { assert (== (bstr_custom 1 2) 3) }\n";
+    check("legal-name", legal, false, true);
+    check("legal-name", legal, true, true);
+    check("orphan-shadow", "shadow absent { assert true }\n", false, false);
+    check("orphan-shadow", "shadow absent { assert true }\n", true, false);
+    check("reserved-with-shadow",
+          "fn bstr_utf8_char_at(x: int, y: int) -> int { return (+ x y) }\n"
+          "shadow bstr_utf8_char_at { assert (== (bstr_utf8_char_at 1 2) 3) }\n", false, false);
+    check("reserved-without-shadow",
+          "fn bstr_utf8_char_at(x: int, y: int) -> int { return (+ x y) }\n", false, false);
+    return 0;
+}
+
+
+FILE /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/worktrees/darwin-publication-qkk55gi3/tests/test_checker_rejected_declarations.py
+"""I reject reserved declarations normally and preserve native publication boundaries."""
+import os
+from pathlib import Path
+import subprocess
+import tempfile
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+COMPILER = Path(os.environ.get('NANO_REJECTED_DECLARATION_COMPILER', ROOT/'bin/nanoc_c'))
+
+
+class RejectedDeclarations(unittest.TestCase):
+    def invoke(self, directory, source, output):
+        path = directory/'source.nano'
+        path.write_text(source)
+        return subprocess.run([str(COMPILER), str(path), '-o', str(output)], cwd=ROOT,
+                              env=dict(os.environ, TMPDIR=str(directory)),
+                              capture_output=True, text=True, timeout=30)
+
+    def test_reserved_declaration_with_and_without_shadow(self):
+        for shadow in [False, True]:
+            for prior in [False, True]:
+                with self.subTest(shadow=shadow, prior=prior), tempfile.TemporaryDirectory() as temporary:
+                    directory = Path(temporary)
+                    output = directory/'program'
+                    if prior:
+                        output.write_bytes(b'prior-native-output')
+                    source = 'fn bstr_utf8_char_at(x: int, y: int) -> int { return (+ x y) }\n'
+                    if shadow:
+                        source += 'shadow bstr_utf8_char_at { assert (== (bstr_utf8_char_at 1 2) 3) }\n'
+                    source += 'fn main() -> int { return 0 }\nshadow main { assert (== (main) 0) }\n'
+                    result = self.invoke(directory, source, output)
+                    self.assertGreater(result.returncode, 0, result.stdout+result.stderr)
+                    self.assertIn("Cannot redefine built-in function 'bstr_utf8_char_at'", result.stderr)
+                    if shadow:
+                        self.assertIn("Shadow test for undefined function 'bstr_utf8_char_at'", result.stderr)
+                    if prior:
+                        self.assertEqual(output.read_bytes(), b'prior-native-output')
+                    else:
+                        self.assertFalse(output.exists())
+
+    def test_legal_renamed_function_executes(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            directory = Path(temporary)
+            output = directory/'program'
+            source = ('fn bstr_custom(x: int, y: int) -> int { return (+ x y) }\n'
+                      'shadow bstr_custom { assert (== (bstr_custom 1 2) 3) }\n'
+                      'fn main() -> int { assert (== (bstr_custom 6 8) 14) return 0 }\n'
+                      'shadow main { assert (== (main) 0) }\n')
+            result = self.invoke(directory, source, output)
+            self.assertEqual(result.returncode, 0, result.stdout+result.stderr)
+            executed = subprocess.run([str(output)], capture_output=True, timeout=5)
+            self.assertEqual(executed.returncode, 0, executed.stdout+executed.stderr)
+
+
+if __name__ == '__main__':
+    unittest.main()
+
+
+CURRENT GUARD CONTEXT:
+hey could be used. */
+            if (!item->as.function.is_extern) {
+                check_unused_variables(&tc, saved_symbol_count);
+            }
+
+            /* DON'T restore environment - transpiler needs these symbols! */
+            /* The old code removed function-local symbols after typechecking:
+             *   env->symbol_count = saved_symbol_count;
+             * This caused array<struct> to fail because transpiler couldn't find
+             * the struct_type_name metadata. Now we keep all symbols so transpiler
+             * can access type information. C's function-local scope prevents collisions.
+             */
+
+            /* Verify function has shadow test (skip for extern functions, main, and functions that use extern functions) */
+            Function *func = env_get_function(env, item->as.function.name);
+            /* I do not warn through a declaration that registration rejected. */
+            if (func && !env->suppress_shadow_warnings && !env->gpu_target &&
+                !func->is_extern && !func->shadow_test &&
+                strcmp(item->as.function.name, "main") != 0 &&
+                strncmp(item->as.function.name, "__lambda_", 9) != 0) {
+                /* Check if function body uses extern functions - if so, shadow test is optional */
+                bool uses_extern = func->body && contains_extern_calls(func->body, env);
+                if (!uses_extern) {
+                    fprintf(stderr, "%sWarning:%s Function '%s' is missing a shadow test\n",
+                            CSTART_WARNING, CEND, item->as.function.name);
+                    /* Don't fail - just warn */
+                    /* tc.has_error = true; */
+                }
+            }
+        }
+    }
+
+    /* Post-pass: Update module FFI tracking based on loaded functions */
+    for (int i = 0; i < env->module_count; i++) {
+        ModuleInfo *mod = &env->modules[i];
+        if (!mod || !mod->name) continue;
+        
+        /* Check if any functions in this module are extern */
+        for (int f = 0; f < env->functi
+Give concise concrete findings. Do not use any tools. No general list of hypothetical risks.

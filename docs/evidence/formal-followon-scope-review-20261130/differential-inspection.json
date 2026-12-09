@@ -1,0 +1,56 @@
+{
+  "product": "ba3309aa87a8ae7ba6815e8b4049e7a3553ca25f",
+  "pairs": 8,
+  "source_only": true,
+  "signed_division_or_remainder_case_found": false,
+  "rows": [
+    {
+      "path": "tests/differential/arithmetic.sexp",
+      "sha256": "1730f14f75dfc155c673cf0c233940f6ba179f62e03942911b7ff11ba947248a",
+      "has_div_or_mod": false,
+      "text": "(EBinOp OpAdd (EInt 40) (EInt 2))\n"
+    },
+    {
+      "path": "tests/differential/boolean_logic.sexp",
+      "sha256": "dd6f167f491515ada02a2edc30a9d8995ddf2954974aabae744c81c489697dde",
+      "has_div_or_mod": false,
+      "text": "(EBinOp OpAnd (EBool true) (EBinOp OpOr (EBool false) (EBool true)))\n"
+    },
+    {
+      "path": "tests/differential/comparison.sexp",
+      "sha256": "5656929b2d1de71982f778fc0c03071c94d58989711d54c4ad71a5bb3802ebbb",
+      "has_div_or_mod": false,
+      "text": "(EIf (EBinOp OpGt (EInt 10) (EInt 5)) (EString \"yes\") (EString \"no\"))\n"
+    },
+    {
+      "path": "tests/differential/div_by_zero.sexp",
+      "sha256": "f193b474eb1abe29226caac9a8f7205890c47a1619edce10ebab68b1f838ee92",
+      "has_div_or_mod": true,
+      "text": "(EBinOp OpDiv (EInt 42) (EInt 0))\n"
+    },
+    {
+      "path": "tests/differential/if_then_else.sexp",
+      "sha256": "58ba1da335304ea22dc41a1a04baa1cad4c0aaecf921e59a94fdfcbac12f53f8",
+      "has_div_or_mod": false,
+      "text": "(EIf (EBool true) (EInt 1) (EInt 0))\n"
+    },
+    {
+      "path": "tests/differential/let_binding.sexp",
+      "sha256": "8d875b9f6a8a35e704bdc91f6e1fec76263372639aaf52426c31dcf772697cc3",
+      "has_div_or_mod": false,
+      "text": "(ELet \"x\" (EInt 10) (EBinOp OpAdd (EVar \"x\") (EInt 5)))\n"
+    },
+    {
+      "path": "tests/differential/nested_let.sexp",
+      "sha256": "bf0dfaf0e2ca28d0c2e65fa3db8b43c5857305e42668e26effdc62833481a8ec",
+      "has_div_or_mod": false,
+      "text": "(ELet \"x\" (EInt 3) (ELet \"y\" (EBinOp OpMul (EVar \"x\") (EInt 4)) (EBinOp OpAdd (EVar \"y\") (EInt 1))))\n"
+    },
+    {
+      "path": "tests/differential/string_concat.sexp",
+      "sha256": "8aa5badfad7b43607a6b5b0bf84988027b76d1793a154ab5d8dec77d33bad90e",
+      "has_div_or_mod": false,
+      "text": "(EBinOp OpStrCat (EString \"hello \") (EString \"world\"))\n"
+    }
+  ]
+}

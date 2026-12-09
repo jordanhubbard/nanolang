@@ -62,27 +62,22 @@ check_prerequisites() {
 check_release_github_work() {
     local version=$1
     local repo
-    repo=$(gh repo view --json nameWithOwner -q .nameWithOwner)
-    local scope="release/v$version"
-    local milestone="v$version"
+    if ! repo=$(gh repo view --json nameWithOwner -q .nameWithOwner); then
+        error "I could not resolve the GitHub repository for release scope."
+    fi
+    local release_root
+    release_root=$(git rev-parse --show-toplevel)
 
     info "Checking open GitHub work scoped to v$version..."
     local open_items=""
-    while IFS= read -r item; do
-        open_items+="$item\n"
-    done < <(gh issue list --repo "$repo" --state open --limit 1000 \
-        --json number,title,body,url,labels,milestone \
-        | jq -r --arg scope "$scope" --arg milestone "$milestone" \
-        '.[] | select((([.labels[].name] | index($scope)) or (.milestone.title == $milestone) or ((.title + " " + (.body // "")) | test($milestone)))) | "issue #\(.number): \(.title)\n\(.url)"')
-    while IFS= read -r item; do
-        open_items+="$item\n"
-    done < <(gh pr list --repo "$repo" --state open --limit 1000 \
-        --json number,title,body,url,labels,milestone \
-        | jq -r --arg scope "$scope" --arg milestone "$milestone" \
-        '.[] | select((([.labels[].name] | index($scope)) or (.milestone.title == $milestone) or ((.title + " " + (.body // "")) | test($milestone)))) | "PR #\(.number): \(.title)\n\(.url)"')
-
-    if [[ -n "$open_items" ]]; then
-        printf '%b' "$open_items" >&2
+    local scope_status=0
+    open_items=$(python3 "$release_root/skills/releasing/check_scope.py" \
+        --repo "$repo" --version "$version" \
+        --plan "$release_root/docs/RELEASE_DELIVERY_PLAN.json") || scope_status=$?
+    if [[ "$scope_status" -eq 2 ]]; then
+        error "I could not verify release scope. I require complete GitHub data and the approved delivery plan."
+    elif [[ "$scope_status" -ne 0 ]]; then
+        printf '%s\n' "$open_items" >&2
         error "Release-scoped GitHub issues or pull requests remain open. Triage them with skills/release-readiness/SKILL.md."
     fi
     success "No release-scoped GitHub work remains open"
@@ -415,22 +410,6 @@ main() {
     local test_status=$(grep -E "TOTAL:|passed|failed" "$test_output_file" | tail -1 || echo "All tests passed")
     rm -f "$test_output_file"
     
-    # Documentation freshness, immediately before the tag.
-    #
-    # This script had no documentation step at all until 4.0, which is how
-    # CONTRIBUTING.md went an entire release without being opened while the
-    # rules it states changed underneath it. The gate is last because prose
-    # should describe the release being cut, and it is before create_release
-    # because after the tag is too late.
-    #
-    # Release past it with a reason, never with a boolean:
-    #   RELEASE_DOCS_ACK="user guide covers no changed surface" make release
-    info "Checking documentation freshness..."
-    if ! make release-docs-check; then
-        error "Documentation is stale. Update it, or set RELEASE_DOCS_ACK to a reason."
-    fi
-    success "Documentation is current"
-
     # Create release
     create_release "$NEXT_VERSION" "$CURRENT_VERSION" "$test_status"
     

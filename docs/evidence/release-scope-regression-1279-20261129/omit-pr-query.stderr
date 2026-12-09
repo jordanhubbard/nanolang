@@ -1,0 +1,25 @@
+F
+======================================================================
+FAIL: test_delegated_shell_queries_complete_open_issues_and_prs (tests.test_release_gates.ApprovedDeliveryScopeTest.test_delegated_shell_queries_complete_open_issues_and_prs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/worktrees/darwin-publication-qkk55gi3/tests/test_release_gates.py", line 265, in test_delegated_shell_queries_complete_open_issues_and_prs
+    self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : [0;34mℹ️  Checking open GitHub work scoped to v5.1.0...[0m
+[0;31m❌ Release-scoped GitHub issues or pull requests remain open. Triage them with skills/release-readiness/SKILL.md.[0m
+Traceback (most recent call last):
+  File "/tmp/nano-release-scope-ojn5zjf9/skills/releasing/check_scope.py", line 41, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/tmp/nano-release-scope-ojn5zjf9/skills/releasing/check_scope.py", line 31, in main
+    found = blockers(rows[0], rows[1], args.version, plan, args.repo)
+                              ~~~~^^^
+IndexError: list index out of range
+
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.113s
+
+FAILED (failures=1)

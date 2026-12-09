@@ -1368,6 +1368,15 @@ void test_eval_enum_access(void) {
         "}\n"
     );
     ASSERT(ok);
+    EnumDef *registered = env_get_enum(ctx.env, "Direction");
+    ASSERT(registered != NULL);
+    ASSERT_EQ(registered->variant_count, 4);
+    for (int repetition = 0; repetition < 3; ++repetition) {
+        ASSERT(run_shadow_tests(ctx.program, ctx.env, false));
+        ASSERT(env_get_enum(ctx.env, "Direction") == registered);
+        ASSERT_EQ(registered->variant_values[0], 0);
+        ASSERT_EQ(registered->variant_values[3], 3);
+    }
     run_ctx_free(&ctx);
 }
 
@@ -1703,14 +1712,16 @@ void test_eval_effects_basic(void) {
     /* Test effect declaration (no-op in interpreter) and basic effect structure */
     RunCtx ctx;
     bool ok = run_ctx_init(&ctx,
-        "effect Log {\n"
-        "  fn write(msg: string) -> string\n"
-        "}\n"
+        "effect Log { write : string -> string }\n"
         "fn noop() -> int { return 42 }\n"
+        "shadow noop { assert (== (noop) 42) }\n"
+        "fn main() -> int { return (noop) }\n"
+        "shadow main { assert (== (main) 42) }\n"
     );
     ASSERT(ok);
     Value result = call_function("noop", NULL, 0, ctx.env);
     ASSERT_EQ(result.as.int_val, 42);
+    ASSERT(run_shadow_tests(ctx.program, ctx.env, false));
     run_ctx_free(&ctx);
 }
 
@@ -1898,6 +1909,39 @@ void test_eval_match_wildcards_follow_lexical_order(void) {
     run_ctx_free(&ctx);
 }
 
+void test_eval_unchecked_match_child(void) {
+    const char *source =
+        "union Choice { Some { number: int }, None {} }\n"
+        "fn unchecked_miss() -> int {\n"
+        "  let value: Choice = Choice.None {}\n"
+        "  let selected: int = match value { Some(payload) => payload.number }\n"
+        "  return selected\n"
+        "}\n";
+    int token_count = 0;
+    Token *tokens = tokenize(source, &token_count);
+    ASTNode *program = tokens ? parse_program(tokens, token_count) : NULL;
+    Environment *env = program ? create_environment() : NULL;
+    if (!tokens || !program || !env || !run_program(program, env)) _exit(90);
+    /* I bypass checking only for this deliberately incomplete AST. The
+     * checker normally registers functions; run_program does not. */
+    ASTNode *definition = NULL;
+    for (int i = 0; i < program->as.program.count; ++i) {
+        ASTNode *item = program->as.program.items[i];
+        if (item->type == AST_FUNCTION &&
+            strcmp(item->as.function.name, "unchecked_miss") == 0)
+            definition = item;
+    }
+    if (!definition || definition->as.function.param_count != 0 ||
+        definition->as.function.return_type != TYPE_INT) _exit(90);
+    Function function = {0};
+    function.name = definition->as.function.name;
+    function.return_type = TYPE_INT;
+    function.body = definition->as.function.body;
+    env_define_function(env, function);
+    (void)call_function("unchecked_miss", NULL, 0, env);
+    _exit(91);
+}
+
 void test_eval_match_miss_is_terminal(void) {
     int errors[2];
     ASSERT(pipe(errors) == 0);
@@ -1908,36 +1952,12 @@ void test_eval_match_miss_is_terminal(void) {
         close(errors[0]);
         ASSERT(dup2(errors[1], STDERR_FILENO) >= 0);
         close(errors[1]);
-        const char *source =
-            "union Choice { Some { number: int }, None {} }\n"
-            "fn unchecked_miss() -> int {\n"
-            "  let value: Choice = Choice.None {}\n"
-            "  let selected: int = match value { Some(payload) => payload.number }\n"
-            "  return selected\n"
-            "}\n";
-        int token_count = 0;
-        Token *tokens = tokenize(source, &token_count);
-        ASTNode *program = tokens ? parse_program(tokens, token_count) : NULL;
-        Environment *env = program ? create_environment() : NULL;
-        if (!tokens || !program || !env || !run_program(program, env)) _exit(90);
-        /* I bypass checking only for this deliberately incomplete AST. The
-         * checker normally registers functions; run_program does not. */
-        ASTNode *definition = NULL;
-        for (int i = 0; i < program->as.program.count; ++i) {
-            ASTNode *item = program->as.program.items[i];
-            if (item->type == AST_FUNCTION &&
-                strcmp(item->as.function.name, "unchecked_miss") == 0)
-                definition = item;
-        }
-        if (!definition || definition->as.function.param_count != 0 ||
-            definition->as.function.return_type != TYPE_INT) _exit(90);
-        Function function = {0};
-        function.name = definition->as.function.name;
-        function.return_type = TYPE_INT;
-        function.body = definition->as.function.body;
-        env_define_function(env, function);
-        (void)call_function("unchecked_miss", NULL, 0, env);
-        _exit(91);
+        /* I start with a fresh heap so earlier parent leaks cannot alter my
+         * fatal diagnostic. I inherit the original sanitizer environment. */
+        char *const arguments[] = {"test_eval_match_miss_child", NULL};
+        fflush(NULL);
+        execv("./tests/test_eval_match_miss_child", arguments);
+        _exit(90);
     }
 
     close(errors[1]);
@@ -3589,6 +3609,7 @@ int main(void) {
     TEST(eval_global_binding_identity);
     TEST(eval_declared_push_initializer_bindings);
     TEST(eval_file_write_failures);
+    TEST(eval_effects_basic);
     TEST(eval_handler_return_async_calls);
     TEST(eval_handler_return_higher_order);
     TEST(eval_handler_return_partial_literal_cleanup);
@@ -3721,5 +3742,6 @@ int main(void) {
     TEST(eval_call_dispatch_names);
 
     printf("\n✓ All eval tests passed!\n");
+    fflush(stdout);
     return 0;
 }

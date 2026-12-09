@@ -1,0 +1,18 @@
+{
+  "admission-controls.json": "14d3c92ec07ef0233eb624d1c4bb09c2a822020105ff6a10e1b17a23a45e13f7",
+  "control-setup-missing-companion.py": "41f8ad38cec4e6d4a10523d40d81f353ad62445b7fdb61d9a01f0f89f72a367a",
+  "control-setup-refusal.json": "b17d9adb4b2b1e98799be25df4313912c2c8f4eab44124e09fc3ac66ec6eea4a",
+  "current-altered-manifest.stderr": "730ace400be956162cced55ec432aa175696116925b40bb1e4c80ebd98983340",
+  "current-altered-manifest.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "current-altered-real-part.stderr": "8fda4626d1f6ce0775a2a0a072ee63ed4546c82bcd3e5a069cc25c740cee6c66",
+  "current-altered-real-part.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "current-receipt-control-results.json": "7e453d75774349f07c2ba545a1d99d6bb7cc320c37ad7f5df7152dd98cefcfdb",
+  "prompt.txt.gz": "3ca9fb9a6a8a5b378f2794b0ff9c004f11bffa71f6ceb6219a8f5c8442536d33",
+  "reader-positive-final.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "reader-positive-final.stdout": "b16a0c2f3ba0db5d36db3a1430fc66def1f923e8642a13d418c054a8af75ff60",
+  "receipt-controls.py": "ed169be69a92f830e1017baca2c64b370c779d98b6b7d057de3012b2b0fe0fb1",
+  "review.json": "2ee64dffd3f67c2100c350761f68792e1ea53f56ce43d7381d8854ce84f00b45",
+  "review.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "source-hashes.json": "409db92a5d5eac7adbae2ec93f68cf4df40e77a0e176bf866a772094cf9ed158",
+  "triage.md": "606d60c31e69f1800e11043e69035fd2d838a94b3bc156a9daaeb98dc8c15b57"
+}

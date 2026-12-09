@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/worktrees/darwin-publication-qkk55gi3/docs/evidence/current-platform-original-ba3309-20261130/verify.py", line 602, in <module>
+    print(json.dumps(verify(args.manifest, args.repo, args.current_inputs), indent=2))
+                     ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/worktrees/darwin-publication-qkk55gi3/docs/evidence/current-platform-original-ba3309-20261130/verify.py", line 496, in verify
+    assert sha(raw) == MANIFEST_SHA256, 'I refuse an altered or unpinned manifest before archive access'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: I refuse an altered or unpinned manifest before archive access

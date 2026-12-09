@@ -1,7 +1,7 @@
 (** I pin the advertised theorem types independently of their implementations.
     Removing a theorem or weakening its conclusion must break this build. *)
 From NanoCore Require Import Syntax Semantics Typing Soundness Progress
-  Determinism Equivalence EvalFn.
+  Determinism Equivalence EvalFn TranslationValidation.
 
 Definition preservation_contract : forall renv e renv' result,
   eval renv e renv' result -> forall gamma t,
@@ -21,3 +21,8 @@ Definition equivalence_contract : forall e v,
 
 Definition evaluator_contract : forall fuel renv e renv' v,
   eval_fn fuel renv e = Some (renv', v) -> eval renv e renv' v := eval_fn_sound.
+
+Definition translation_validation_contract : forall fuel before after renv result,
+  check_scalar_equiv fuel before after = true ->
+  eval ENil before renv result -> eval ENil after renv result :=
+  check_scalar_equiv_preserves.

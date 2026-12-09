@@ -1,0 +1,77 @@
+.FF.........EEEEEE
+======================================================================
+ERROR: test_unittest_reports_keep_summary_and_status_together (__main__.ReaderAdmissionTests.test_unittest_reports_keep_summary_and_status_together)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/worktrees/darwin-publication-qkk55gi3/docs/evidence/current-platform-original-ba3309-20261130/test_reader.py", line 84, in test_unittest_reports_keep_summary_and_status_together
+    self.assertEqual(v.unittest_results(text), [(42, '1.25', 0), (57, '2.5', 9)])
+                     ^^^^^^^^^^^^^^^^^^
+AttributeError: module 'receipt' has no attribute 'unittest_results'
+
+======================================================================
+ERROR: test_unmatched_failed_or_interleaved_statuses_are_refused (__main__.ReaderAdmissionTests.test_unmatched_failed_or_interleaved_statuses_are_refused) (text='OK\nRan 42 tests in 1.25s\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/worktrees/darwin-publication-qkk55gi3/docs/evidence/current-platform-original-ba3309-20261130/test_reader.py", line 93, in test_unmatched_failed_or_interleaved_statuses_are_refused
+    v.unittest_results(text)
+    ^^^^^^^^^^^^^^^^^^
+AttributeError: module 'receipt' has no attribute 'unittest_results'
+
+======================================================================
+ERROR: test_unmatched_failed_or_interleaved_statuses_are_refused (__main__.ReaderAdmissionTests.test_unmatched_failed_or_interleaved_statuses_are_refused) (text='Ran 42 tests in 1.25s\n\nFAILED (failures=1)\nOK\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/worktrees/darwin-publication-qkk55gi3/docs/evidence/current-platform-original-ba3309-20261130/test_reader.py", line 93, in test_unmatched_failed_or_interleaved_statuses_are_refused
+    v.unittest_results(text)
+    ^^^^^^^^^^^^^^^^^^
+AttributeError: module 'receipt' has no attribute 'unittest_results'
+
+======================================================================
+ERROR: test_unmatched_failed_or_interleaved_statuses_are_refused (__main__.ReaderAdmissionTests.test_unmatched_failed_or_interleaved_statuses_are_refused) (text='Ran 42 tests in 1.25s\nRan 57 tests in 2.5s\nOK\nOK\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/worktrees/darwin-publication-qkk55gi3/docs/evidence/current-platform-original-ba3309-20261130/test_reader.py", line 93, in test_unmatched_failed_or_interleaved_statuses_are_refused
+    v.unittest_results(text)
+    ^^^^^^^^^^^^^^^^^^
+AttributeError: module 'receipt' has no attribute 'unittest_results'
+
+======================================================================
+ERROR: test_unmatched_failed_or_interleaved_statuses_are_refused (__main__.ReaderAdmissionTests.test_unmatched_failed_or_interleaved_statuses_are_refused) (text='Ran 42 tests in 1.25s\nignored failure\nOK\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/worktrees/darwin-publication-qkk55gi3/docs/evidence/current-platform-original-ba3309-20261130/test_reader.py", line 93, in test_unmatched_failed_or_interleaved_statuses_are_refused
+    v.unittest_results(text)
+    ^^^^^^^^^^^^^^^^^^
+AttributeError: module 'receipt' has no attribute 'unittest_results'
+
+======================================================================
+ERROR: test_unmatched_failed_or_interleaved_statuses_are_refused (__main__.ReaderAdmissionTests.test_unmatched_failed_or_interleaved_statuses_are_refused) (text='Ran 42 tests in 1.25s\nOK\nFAILED (errors=1)\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/worktrees/darwin-publication-qkk55gi3/docs/evidence/current-platform-original-ba3309-20261130/test_reader.py", line 93, in test_unmatched_failed_or_interleaved_statuses_are_refused
+    v.unittest_results(text)
+    ^^^^^^^^^^^^^^^^^^
+AttributeError: module 'receipt' has no attribute 'unittest_results'
+
+======================================================================
+FAIL: test_cache_reader_refuses_failed_or_reordered_terminal_reports (__main__.ReaderAdmissionTests.test_cache_reader_refuses_failed_or_reordered_terminal_reports) (corrupt='Ran 42 tests in 1.0s\n\nOK\nRan 57 tests in 1.0s\n\nOK (skipped=9)\nRan 4 tests in 1.0s\n\nOK\nRan 132 tests in 1.0s\n\nOK (skipped=24)\nRan 20 tests in 1.0s\n\nOK (skipped=1)\nRan 16 tests in 1.0s\n\nOK\nRan 13 tests in 1.0s\n\nOK\nRan 3 tests in 1.0s\n\nOK\nFAILED (errors=1)\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/worktrees/darwin-publication-qkk55gi3/docs/evidence/current-platform-original-ba3309-20261130/test_reader.py", line 79, in test_cache_reader_refuses_failed_or_reordered_terminal_reports
+    with self.subTest(corrupt=corrupt), self.assertRaises(AssertionError):
+                                        ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: AssertionError not raised
+
+======================================================================
+FAIL: test_cache_reader_refuses_failed_or_reordered_terminal_reports (__main__.ReaderAdmissionTests.test_cache_reader_refuses_failed_or_reordered_terminal_reports) (corrupt='Ran 42 tests in 1.0s\n\nRan 57 tests in 1.0s\n\nRan 4 tests in 1.0s\n\nRan 132 tests in 1.0s\n\nRan 20 tests in 1.0s\n\nRan 16 tests in 1.0s\n\nRan 13 tests in 1.0s\n\nRan 3 tests in 1.0s\n\nOK\nOK (skipped=9)\nOK\nOK (skipped=24)\nOK (skipped=1)\nOK\nOK\nOK\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/worktrees/darwin-publication-qkk55gi3/docs/evidence/current-platform-original-ba3309-20261130/test_reader.py", line 79, in test_cache_reader_refuses_failed_or_reordered_terminal_reports
+    with self.subTest(corrupt=corrupt), self.assertRaises(AssertionError):
+                                        ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: AssertionError not raised
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.498s
+
+FAILED (failures=2, errors=6)

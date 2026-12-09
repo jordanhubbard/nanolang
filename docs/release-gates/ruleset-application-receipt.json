@@ -1,0 +1,13 @@
+{
+  "operation": "owner-approved exact removal-only ruleset application",
+  "ruleset_id": 21250292,
+  "approved_payload_sha256": "adf16786229703d87a7f0ae707741121a8ca0086bece26b9af25fc09d0907cc0",
+  "required_before": 11,
+  "required_after": 2,
+  "added_contexts": 0,
+  "removed_contexts": 9,
+  "all_editable_fields_equal_approved_payload": true,
+  "unrelated_rules_conditions_bypass_and_retained_producers_preserved": true,
+  "source_main_merged": false,
+  "release_accepted": false
+}

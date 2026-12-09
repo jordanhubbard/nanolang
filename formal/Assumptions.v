@@ -2,7 +2,7 @@
     These results concern NanoCore. Production compiler refinement and the
     other implementation refinements remain separate, unfinished obligations. *)
 From NanoCore Require Import Soundness Progress Determinism Equivalence
-  EvalFn Exhaustiveness Contracts.
+  EvalFn Exhaustiveness TranslationValidation Contracts.
 
 Print Assumptions preservation.
 Print Assumptions progress.
@@ -47,3 +47,7 @@ Print Assumptions progress_contract.
 Print Assumptions determinism_contract.
 Print Assumptions equivalence_contract.
 Print Assumptions evaluator_contract.
+Print Assumptions scalar_equal_sound.
+Print Assumptions check_scalar_equiv_sound.
+Print Assumptions check_scalar_equiv_preserves.
+Print Assumptions translation_validation_contract.
