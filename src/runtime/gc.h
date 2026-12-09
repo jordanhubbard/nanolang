@@ -65,7 +65,8 @@ void* gc_alloc(size_t size, GCObjectType type);
 /* Increment reference count */
 void gc_retain(void* ptr);
 
-/* Decrement reference count (may free object) */
+/* I decrement references and may free the owner immediately, except the owner
+ * currently running its shutdown finalizer: shutdown reclaims it on return. */
 void gc_release(void* ptr);
 
 /* Deprecated compatibility no-op. Native cycles are not collected. */

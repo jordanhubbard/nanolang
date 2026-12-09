@@ -50,6 +50,7 @@ static struct {
     bool cycle_detection_enabled;
     bool initialized;
     bool shutting_down;
+    void *shutdown_owner;
 } gc_state = {
     .all_objects = NULL,
     .hash_bucket_count = GC_HASH_INITIAL_SIZE,
@@ -232,14 +233,18 @@ void gc_shutdown(void) {
     gc_state.shutting_down = true;
     
     /* Free all remaining objects */
-    GCHeader* current = gc_state.all_objects;
-    while (current != NULL) {
-        GCHeader* next = current->next;
+    while (gc_state.all_objects != NULL) {
+        GCHeader* current = gc_state.all_objects;
+        /* I detach the current owner so callback releases can update my live list. */
+        gc_state.all_objects = current->next;
+        if (gc_state.all_objects) gc_state.all_objects->prev = NULL;
+        current->next = current->prev = NULL;
+        gc_state.shutdown_owner = gc_header_to_ptr(current);
         gc_destroy_object(current, false);
         /* I preserve visibility during finalization, then retire the owner. */
         gc_hash_remove(gc_header_to_ptr(current));
         free(current);
-        current = next;
+        gc_state.shutdown_owner = NULL;
     }
     
     /* Clear hash table */
@@ -323,6 +328,8 @@ void gc_release(void* ptr) {
     if (ptr == NULL || !gc_state.initialized) {
         return;
     }
+    /* I already reclaim this owner after its active shutdown callback returns. */
+    if (gc_state.shutting_down && ptr == gc_state.shutdown_owner) return;
 
     /* Safety check: only release GC-managed pointers */
     /* This allows safe release of potentially borrowed references */
