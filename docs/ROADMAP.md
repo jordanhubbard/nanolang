@@ -1,4 +1,6 @@
 # My 5.1 compiler architecture and release order
+
+- [ ] Under #1372 I carry the reviewed missing-anonymous-record-context refusal from PR#1373 onto my active5.1integration without its unqualified compiler/runtime stack. I preserve the counted E001/JSON diagnostic and exact regression methods, build this canonical C seed on local storage, rerun only affected recovery/refusal/value controls, compare the scoped stop/report paths to the reviewed inputs, obtain a bounded consolidated integration review and verify landing before closing the issue. I claim no Darwin emitter or full release acceptance.
 ## My current release-gate simplification
 
 - [x] Under #1360 I preserve the actual formal-bridge setup failure after proof-workflow retirement: its guard snapshot still reads the deleted .github/workflows/proofs.yml and raises FileNotFoundError before reaching the producer. I remove only that retired workflow dependency and retain every production/proof source, oracle, assumption and extraction guard, case, assertion and budget. The retained original probe fails on that exact missing path; my corrected real prepare boundary pins every surviving guard and reaches an explicit producer sentinel. I execute no producer or formal/native suite and claim no product acceptance from this control.
