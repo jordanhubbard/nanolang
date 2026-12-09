@@ -1,6 +1,8 @@
 # My 5.1 compiler architecture and release order
 ## My current release-gate simplification
 
+- [ ] Under #1360/#1318 I carry only the already reviewed productive-runner and interpreter-IO POSIX compatibility corrections needed by the retained gates. I preserve the two historical x64 context identifiers, all compiler/assembler admission guards, assertions and budgets; I remove the smoke control's references to retired coverage jobs while retaining sanitizer and transport checks. The main evaluator already preserves its caller's POSIX level. Both existing GCC/Clang compilers pass default/200809L/202405L IO-unit syntax checks and the original future-level source refuses as intended. The surviving scope/developer-tool cohort has39passes/one unchanged optional authoring skip after exact sparse-fixture recovery;14policy/transport checks, the25method release-workflow entry point and the actual smoke contract with three broken-binding refusals pass. Source/security review and canonical landing remain required.
+
 My owner directs me to remove duplicate release gates and gates with no documented product-bug discovery. Missing history counts as zero. I preserve surviving regression assertions, historical failures and authorization boundaries. I track this work in [#1360](https://github.com/jordanhubbard/nanolang/issues/1360).
 
 - [x] I inventory every effective, proposed and documented release gate, its enforcement, input/profile and covered commands in [my consolidated inventory](release-gates/README.md):82candidate jobs/151declared possible legs,21main jobs/35legs; aliases and diagnostics are explicit.
