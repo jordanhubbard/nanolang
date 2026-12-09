@@ -3534,7 +3534,11 @@ test-compiler-contracts: $(COMPILER_C)
 
 # Focused native example regressions that previously escaped CI.
 .PHONY: test-examples-regressions
-test-examples-regressions: $(COMPILER_C)
+$(OBJ_DIR)/test_http_server_boundaries: tests/test_http_server_boundaries.c modules/http_server/http_server.c modules/http_server/http_server.h
+	@mkdir -p $(OBJ_DIR)
+	$(CC) $(CFLAGS) -UNDEBUG $(shell pkg-config --cflags libuv) -o $@ tests/test_http_server_boundaries.c $(shell pkg-config --libs libuv) $(LDFLAGS)
+test-examples-regressions: $(COMPILER_C) $(OBJ_DIR)/test_http_server_boundaries
+	@python3 -c 'import sys; from tests.native_process import run_captured; r=run_captured([sys.argv[1]],timeout=60); sys.stdout.buffer.write(r.stdout); sys.stderr.buffer.write(r.stderr); sys.exit(r.returncode)' $(OBJ_DIR)/test_http_server_boundaries
 	@bash tests/test_examples_regressions.sh
 
 # NanoVM example coverage.
