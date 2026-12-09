@@ -119,7 +119,7 @@ def build() -> Path:
     heading(document, 2, "Read the source and roadmap")
     paragraph(document, "Start with docs/PERSONA.md, docs/ROADMAP.md, docs/RELEASE_5.0.md, userguide/guide/08_secure_runtime.md, the relevant source symbols, and the matching tests. Do not turn a roadmap sentence into a feature claim.")
     heading(document, 2, "Run the gates")
-    paragraph(document, "make test\nmake test-nsi test-nsi-cap test-nsi-fabric test-nsi-policy test-nsi-journal test-nsi-obs\nmake test-nano-emacs-worker\nmake release-docs-check", code=True)
+    paragraph(document, "make test\nmake test-nsi test-nsi-cap test-nsi-fabric test-nsi-policy test-nsi-journal test-nsi-obs\nmake test-nano-emacs-worker", code=True)
     paragraph(document, "I say what I mean, I show what I tested, and I leave the unproved boundary visible.")
 
     OUT.parent.mkdir(parents=True, exist_ok=True)

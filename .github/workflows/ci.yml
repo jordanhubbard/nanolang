@@ -39,7 +39,7 @@ jobs:
           echo "I will run the long jobs: $code"
           echo "code=$code" >> "$GITHUB_OUTPUT"
 
-  # The repository ruleset requires the three named Build and Test checks. A matrix job skipped by `if` reports
+  # A matrix job skipped by `if` reports
   # one unexpanded name, so on a documentation-only push those required names would never appear. This stand-in
   # reports them with the same names, on a cheap runner, only when the long job is skipped.
   build-and-test-skipped:
@@ -53,12 +53,6 @@ jobs:
         include:
           - os: ubuntu-latest
             arch: x64
-          - os: ubuntu-24.04-arm
-            arch: arm64
-          # I retain the ruleset check identity while selecting a supported ARM image (#1067).
-          - os: macos-14
-            runner: macos-15
-            arch: arm64
       fail-fast: false
     steps:
       - name: Report the skipped long job
@@ -84,13 +78,6 @@ jobs:
         include:
           - os: ubuntu-latest
             arch: x64
-          - os: ubuntu-24.04-arm
-            arch: arm64
-            allow_failure: true
-          # I retain the ruleset check identity while selecting a supported ARM image (#1067).
-          - os: macos-14
-            runner: macos-15
-            arch: arm64
       fail-fast: false
 
     steps:
@@ -338,10 +325,6 @@ jobs:
         include:
           - os: ubuntu-latest
             arch: x64
-          # I retain the ruleset check identity while selecting a supported ARM image (#1067).
-          - os: macos-14
-            runner: macos-15
-            arch: arm64
 
     steps:
       - name: Checkout code

@@ -8730,3 +8730,9 @@ test-parser-spread-ownership: build-parser-spread-ownership
 	$(OBJ_DIR)/test_parser_spread_ownership error
 
 test-units: test-parser-spread-ownership
+
+# I retain my original scope and developer-tool controls after freshness removal.
+.PHONY: test-release-scope
+test-units: test-release-scope
+test-release-scope:
+	@$(TIMEOUT_CMD) python3 -m unittest tests.test_release_scope tests.test_check_markdown_links tests.test_document_pair

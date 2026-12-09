@@ -4,10 +4,7 @@
   "ruleset_id": 21250292,
   "required_contexts": [
     "Build and Test (ubuntu-latest, x64)",
-    "Build and Test (ubuntu-24.04-arm, arm64)",
-    "Build and Test (macos-14, arm64)",
     "Strict examples (x64)",
-    "Strict examples (arm64)",
     "Memory Sanitizers",
     "Qualification (retirement, ubuntu-latest)",
     "Qualification (retirement, xcode-27)",
@@ -44,6 +41,9 @@
     "Immutable instrumented toolchain",
     "Memory Sanitizers Stage 1",
     "Coverage compiler generations",
-    "Performance Benchmarks"
+    "Performance Benchmarks",
+    "Build and Test (ubuntu-24.04-arm, arm64)",
+    "Build and Test (macos-14, arm64)",
+    "Strict examples (arm64)"
   ]
 }

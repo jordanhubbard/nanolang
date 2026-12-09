@@ -1,7 +1,7 @@
 {
   "source_candidate": "180f8a52c37bf2c0f99cdad4938fd8441705e24c",
   "observed_main": "82c0f4f8097bfe41f4fc64f8f887865a43d85fa4",
-  "counting": "One YAML job definition is one job. Each declared OS/compiler/profile combination is a leg. Literal JSON alternatives in dynamic matrices are a union of declared choices, not simultaneous execution or an unbounded user-input enumeration. Corpus scenarios are stated separately. Conditional documentation aliases are included in structural counts but never counted as product execution.",
+  "counting": "One YAML job definition is one job. Each declared OS/compiler/profile combination is a leg. Literal JSON alternatives in dynamic matrices are a union of declared choices, not simultaneous execution or an unbounded user-input enumeration. Corpus scenarios are stated separately. Conditional documentation aliases are included in structural counts but never counted as product execution. Owner answer: I evaluate discovery value for EACH matrix leg separately; I do not inherit discovery credit from a sibling leg. Mandatory original native/security/product acceptance is an explicitly retained boundary, not a positive history score.",
   "counts": {
     "candidate": {
       "workflows": 53,
@@ -60,26 +60,35 @@
       "workflow": "Backend Matrix",
       "job_id": "backend-matrix",
       "name": "Compile tests (${{ matrix.backend }})",
-      "category": "remove zero-discovery automatic gate",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 3,
       "profiles": [
         {
           "matrix": {
             "backend": "riscv"
           },
-          "check_name": "Compile tests (riscv)"
+          "check_name": "Compile tests (riscv)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "remove zero-discovery leg"
         },
         {
           "matrix": {
             "backend": "c"
           },
-          "check_name": "Compile tests (c)"
+          "check_name": "Compile tests (c)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "remove zero-discovery leg"
         },
         {
           "matrix": {
             "backend": "ptx"
           },
-          "check_name": "Compile tests (ptx)"
+          "check_name": "Compile tests (ptx)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "remove zero-discovery leg"
         }
       ],
       "triggers": {
@@ -185,7 +194,7 @@
       "workflow": "C repair original qualification",
       "job_id": "original-gates",
       "name": "C repair original gates (${{ matrix.os }}, ${{ matrix.gate }})",
-      "category": "retain productive original deadline/native acceptance",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 4,
       "profiles": [
         {
@@ -193,28 +202,55 @@
             "os": "ubuntu-latest",
             "gate": "bootstrap"
           },
-          "check_name": "C repair original gates (ubuntu-latest, bootstrap)"
+          "check_name": "C repair original gates (ubuntu-latest, bootstrap)",
+          "documented_discovery_incidents": 0,
+          "evidence": [
+            "#976",
+            "#1252",
+            "#1298"
+          ],
+          "decision": "retain expressly mandatory original native/cache acceptance; no separate discovery credit"
         },
         {
           "matrix": {
             "os": "ubuntu-latest",
             "gate": "cache"
           },
-          "check_name": "C repair original gates (ubuntu-latest, cache)"
+          "check_name": "C repair original gates (ubuntu-latest, cache)",
+          "documented_discovery_incidents": 0,
+          "evidence": [
+            "#976",
+            "#1252",
+            "#1298"
+          ],
+          "decision": "retain expressly mandatory original native/cache acceptance; no separate discovery credit"
         },
         {
           "matrix": {
             "os": "xcode-27",
             "gate": "bootstrap"
           },
-          "check_name": "C repair original gates (xcode-27, bootstrap)"
+          "check_name": "C repair original gates (xcode-27, bootstrap)",
+          "documented_discovery_incidents": 1,
+          "evidence": [
+            "#1298",
+            "run47976547797 (recurrence, not another discovery)"
+          ],
+          "decision": "retain productive and mandatory native deadline leg"
         },
         {
           "matrix": {
             "os": "xcode-27",
             "gate": "cache"
           },
-          "check_name": "C repair original gates (xcode-27, cache)"
+          "check_name": "C repair original gates (xcode-27, cache)",
+          "documented_discovery_incidents": 0,
+          "evidence": [
+            "#976",
+            "#1252",
+            "#1298"
+          ],
+          "decision": "retain expressly mandatory original native/cache acceptance; no separate discovery credit"
         }
       ],
       "triggers": {
@@ -426,12 +462,15 @@
       "workflow": "Native declared Clang capture qualification",
       "job_id": "capture",
       "name": "capture",
-      "category": "scoped regression or diagnostic; no global release gate",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 1,
       "profiles": [
         {
           "matrix": {},
-          "check_name": "capture"
+          "check_name": "capture",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         }
       ],
       "triggers": {
@@ -521,12 +560,15 @@
       "workflow": "Native CI image graph qualification",
       "job_id": "image",
       "name": "image",
-      "category": "scoped regression or diagnostic; no global release gate",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 1,
       "profiles": [
         {
           "matrix": {},
-          "check_name": "image"
+          "check_name": "image",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         }
       ],
       "triggers": {
@@ -595,12 +637,15 @@
       "workflow": "Native CI image graph qualification",
       "job_id": "consumer",
       "name": "consumer",
-      "category": "scoped regression or diagnostic; no global release gate",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 1,
       "profiles": [
         {
           "matrix": {},
-          "check_name": "consumer"
+          "check_name": "consumer",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         }
       ],
       "triggers": {
@@ -660,12 +705,15 @@
       "workflow": "CI",
       "job_id": "fast-gate",
       "name": "Fast gate (GCC and clang)",
-      "category": "replace duplicate QA with change classifier",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 1,
       "profiles": [
         {
           "matrix": {},
-          "check_name": "Fast gate (GCC and clang)"
+          "check_name": "Fast gate (GCC and clang)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "remove duplicate compilation; preserve change routing"
         }
       ],
       "triggers": {
@@ -726,7 +774,7 @@
       "workflow": "CI",
       "job_id": "build-and-test-skipped",
       "name": "Build and Test (${{ matrix.os }}, ${{ matrix.arch || 'x64' }})",
-      "category": "mutually exclusive documentation alias",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 3,
       "profiles": [
         {
@@ -734,14 +782,20 @@
             "os": "ubuntu-latest",
             "arch": "x64"
           },
-          "check_name": "Build and Test (ubuntu-latest, x64)"
+          "check_name": "Build and Test (ubuntu-latest, x64)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "retain nonexecuting alias"
         },
         {
           "matrix": {
             "os": "ubuntu-24.04-arm",
             "arch": "arm64"
           },
-          "check_name": "Build and Test (ubuntu-24.04-arm, arm64)"
+          "check_name": "Build and Test (ubuntu-24.04-arm, arm64)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "remove alias of retired matrix leg"
         },
         {
           "matrix": {
@@ -749,7 +803,10 @@
             "runner": "macos-15",
             "arch": "arm64"
           },
-          "check_name": "Build and Test (macos-14, arm64)"
+          "check_name": "Build and Test (macos-14, arm64)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "remove alias of retired matrix leg"
         }
       ],
       "triggers": {
@@ -812,7 +869,7 @@
       "workflow": "CI",
       "job_id": "build-and-test",
       "name": "Build and Test (${{ matrix.os }}, ${{ matrix.arch || 'x64' }})",
-      "category": "retain productive validation",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 3,
       "profiles": [
         {
@@ -820,7 +877,12 @@
             "os": "ubuntu-latest",
             "arch": "x64"
           },
-          "check_name": "Build and Test (ubuntu-latest, x64)"
+          "check_name": "Build and Test (ubuntu-latest, x64)",
+          "documented_discovery_incidents": 1,
+          "evidence": [
+            "#982"
+          ],
+          "decision": "retain productive leg"
         },
         {
           "matrix": {
@@ -828,7 +890,10 @@
             "arch": "arm64",
             "allow_failure": "true"
           },
-          "check_name": "Build and Test (ubuntu-24.04-arm, arm64)"
+          "check_name": "Build and Test (ubuntu-24.04-arm, arm64)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "remove zero-discovery leg"
         },
         {
           "matrix": {
@@ -836,7 +901,10 @@
             "runner": "macos-15",
             "arch": "arm64"
           },
-          "check_name": "Build and Test (macos-14, arm64)"
+          "check_name": "Build and Test (macos-14, arm64)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "remove zero-discovery leg"
         }
       ],
       "triggers": {
@@ -1063,7 +1131,7 @@
       "workflow": "CI",
       "job_id": "examples",
       "name": "Strict examples (${{ matrix.arch }})",
-      "category": "retain productive validation",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 2,
       "profiles": [
         {
@@ -1071,7 +1139,12 @@
             "os": "ubuntu-latest",
             "arch": "x64"
           },
-          "check_name": "Strict examples (x64)"
+          "check_name": "Strict examples (x64)",
+          "documented_discovery_incidents": 1,
+          "evidence": [
+            "PR#241"
+          ],
+          "decision": "retain productive leg"
         },
         {
           "matrix": {
@@ -1079,7 +1152,10 @@
             "runner": "macos-15",
             "arch": "arm64"
           },
-          "check_name": "Strict examples (arm64)"
+          "check_name": "Strict examples (arm64)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "remove zero-discovery leg"
         }
       ],
       "triggers": {
@@ -1176,12 +1252,15 @@
       "workflow": "CI",
       "job_id": "docs",
       "name": "Docs (link check)",
-      "category": "remove zero-discovery gate",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 1,
       "profiles": [
         {
           "matrix": {},
-          "check_name": "Docs (link check)"
+          "check_name": "Docs (link check)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "remove zero-discovery leg"
         }
       ],
       "triggers": {
@@ -1251,12 +1330,15 @@
       "workflow": "CI",
       "job_id": "api-docs",
       "name": "API Docs (nanodoc)",
-      "category": "remove zero-discovery gate",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 1,
       "profiles": [
         {
           "matrix": {},
-          "check_name": "API Docs (nanodoc)"
+          "check_name": "API Docs (nanodoc)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "remove zero-discovery leg"
         }
       ],
       "triggers": {
@@ -1320,12 +1402,15 @@
       "workflow": "CI",
       "job_id": "instrumented-image",
       "name": "Immutable instrumented toolchain",
-      "category": "retained validation prerequisite",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 1,
       "profiles": [
         {
           "matrix": {},
-          "check_name": "Immutable instrumented toolchain"
+          "check_name": "Immutable instrumented toolchain",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "retain construction dependency; remove separate proposed gate"
         }
       ],
       "triggers": {
@@ -1403,12 +1488,15 @@
       "workflow": "CI",
       "job_id": "sanitizers-stage1",
       "name": "Memory Sanitizers Stage 1",
-      "category": "retained validation prerequisite",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 1,
       "profiles": [
         {
           "matrix": {},
-          "check_name": "Memory Sanitizers Stage 1"
+          "check_name": "Memory Sanitizers Stage 1",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "retain construction dependency; remove separate proposed gate"
         }
       ],
       "triggers": {
@@ -1531,12 +1619,17 @@
       "workflow": "CI",
       "job_id": "sanitizers",
       "name": "Memory Sanitizers",
-      "category": "retain productive validation",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 1,
       "profiles": [
         {
           "matrix": {},
-          "check_name": "Memory Sanitizers"
+          "check_name": "Memory Sanitizers",
+          "documented_discovery_incidents": 1,
+          "evidence": [
+            "#185"
+          ],
+          "decision": "retain productive leg"
         }
       ],
       "triggers": {
@@ -1668,12 +1761,15 @@
       "workflow": "CI",
       "job_id": "coverage-bootstrap",
       "name": "Coverage compiler generations",
-      "category": "remove zero-discovery gate",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 1,
       "profiles": [
         {
           "matrix": {},
-          "check_name": "Coverage compiler generations"
+          "check_name": "Coverage compiler generations",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "remove zero-discovery leg"
         }
       ],
       "triggers": {
@@ -1790,12 +1886,15 @@
       "workflow": "CI",
       "job_id": "coverage",
       "name": "Code Coverage",
-      "category": "remove zero-discovery gate",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 1,
       "profiles": [
         {
           "matrix": {},
-          "check_name": "Code Coverage"
+          "check_name": "Code Coverage",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "remove zero-discovery leg"
         }
       ],
       "triggers": {
@@ -1958,12 +2057,15 @@
       "workflow": "CI",
       "job_id": "performance",
       "name": "Performance Benchmarks",
-      "category": "remove zero-discovery gate",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 1,
       "profiles": [
         {
           "matrix": {},
-          "check_name": "Performance Benchmarks"
+          "check_name": "Performance Benchmarks",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "remove zero-discovery leg"
         }
       ],
       "triggers": {
@@ -2072,12 +2174,15 @@
       "workflow": "CI",
       "job_id": "concurrency",
       "name": "Concurrency (clang + libdispatch)",
-      "category": "remove zero-discovery gate",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 1,
       "profiles": [
         {
           "matrix": {},
-          "check_name": "Concurrency (clang + libdispatch)"
+          "check_name": "Concurrency (clang + libdispatch)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "remove zero-discovery leg"
         }
       ],
       "triggers": {
@@ -2151,12 +2256,15 @@
       "workflow": "CI",
       "job_id": "lint",
       "name": "Code Quality",
-      "category": "remove zero-discovery gate",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 1,
       "profiles": [
         {
           "matrix": {},
-          "check_name": "Code Quality"
+          "check_name": "Code Quality",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "remove zero-discovery leg"
         }
       ],
       "triggers": {
@@ -2209,12 +2317,15 @@
       "workflow": "CI",
       "job_id": "bench",
       "name": "Benchmark measurement check",
-      "category": "remove zero-discovery gate",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 1,
       "profiles": [
         {
           "matrix": {},
-          "check_name": "Benchmark measurement check"
+          "check_name": "Benchmark measurement check",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "remove zero-discovery leg"
         }
       ],
       "triggers": {
@@ -2283,12 +2394,15 @@
       "workflow": "Combined fast-gate budget measurement",
       "job_id": "combined-budget",
       "name": "Combined fast gate and profile budget",
-      "category": "scoped regression or diagnostic; no global release gate",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 1,
       "profiles": [
         {
           "matrix": {},
-          "check_name": "Combined fast gate and profile budget"
+          "check_name": "Combined fast gate and profile budget",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         }
       ],
       "triggers": {
@@ -2356,7 +2470,7 @@
       "workflow": "My parser query-caller controls",
       "job_id": "names",
       "name": "My combined records (${{ matrix.os }}, ${{ matrix.compiler }}, ${{ matrix.profile }})",
-      "category": "scoped regression or diagnostic; no global release gate",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 6,
       "profiles": [
         {
@@ -2365,7 +2479,10 @@
             "compiler": "gcc",
             "profile": "normal"
           },
-          "check_name": "My combined records (ubuntu-latest, gcc, normal)"
+          "check_name": "My combined records (ubuntu-latest, gcc, normal)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         },
         {
           "matrix": {
@@ -2373,7 +2490,10 @@
             "compiler": "gcc",
             "profile": "san"
           },
-          "check_name": "My combined records (ubuntu-latest, gcc, san)"
+          "check_name": "My combined records (ubuntu-latest, gcc, san)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         },
         {
           "matrix": {
@@ -2381,7 +2501,10 @@
             "compiler": "clang",
             "profile": "normal"
           },
-          "check_name": "My combined records (ubuntu-latest, clang, normal)"
+          "check_name": "My combined records (ubuntu-latest, clang, normal)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         },
         {
           "matrix": {
@@ -2389,7 +2512,10 @@
             "compiler": "clang",
             "profile": "san"
           },
-          "check_name": "My combined records (ubuntu-latest, clang, san)"
+          "check_name": "My combined records (ubuntu-latest, clang, san)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         },
         {
           "matrix": {
@@ -2397,7 +2523,10 @@
             "compiler": "cc",
             "profile": "normal"
           },
-          "check_name": "My combined records (xcode-27, cc, normal)"
+          "check_name": "My combined records (xcode-27, cc, normal)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         },
         {
           "matrix": {
@@ -2405,7 +2534,10 @@
             "compiler": "llvm",
             "profile": "san"
           },
-          "check_name": "My combined records (xcode-27, llvm, san)"
+          "check_name": "My combined records (xcode-27, llvm, san)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         }
       ],
       "triggers": {
@@ -2593,20 +2725,26 @@
       "workflow": "Compiler profile audit",
       "job_id": "profile-measurement",
       "name": "Compiler profile measurement (${{ matrix.compiler }})",
-      "category": "scoped regression or diagnostic; no global release gate",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 2,
       "profiles": [
         {
           "matrix": {
             "compiler": "gcc"
           },
-          "check_name": "Compiler profile measurement (gcc)"
+          "check_name": "Compiler profile measurement (gcc)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         },
         {
           "matrix": {
             "compiler": "clang"
           },
-          "check_name": "Compiler profile measurement (clang)"
+          "check_name": "Compiler profile measurement (clang)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         }
       ],
       "triggers": {
@@ -2694,20 +2832,26 @@
       "workflow": "Compiler profile audit",
       "job_id": "binding-behavior",
       "name": "Binding profile behavior (${{ matrix.compiler }})",
-      "category": "scoped regression or diagnostic; no global release gate",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 2,
       "profiles": [
         {
           "matrix": {
             "compiler": "gcc"
           },
-          "check_name": "Binding profile behavior (gcc)"
+          "check_name": "Binding profile behavior (gcc)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         },
         {
           "matrix": {
             "compiler": "clang"
           },
-          "check_name": "Binding profile behavior (clang)"
+          "check_name": "Binding profile behavior (clang)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         }
       ],
       "triggers": {
@@ -2793,12 +2937,15 @@
       "workflow": "Unmodified compound-list source audit (not release qualification)",
       "job_id": "audit",
       "name": "My compound-list diagnostic outcomes",
-      "category": "scoped regression or diagnostic; no global release gate",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 1,
       "profiles": [
         {
           "matrix": {},
-          "check_name": "My compound-list diagnostic outcomes"
+          "check_name": "My compound-list diagnostic outcomes",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         }
       ],
       "triggers": {
@@ -2883,20 +3030,26 @@
       "workflow": "Compound-list correction components",
       "job_id": "checked-dispatch",
       "name": "List dispatch (${{ matrix.compiler }})",
-      "category": "scoped regression or diagnostic; no global release gate",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 2,
       "profiles": [
         {
           "matrix": {
             "compiler": "gcc"
           },
-          "check_name": "List dispatch (gcc)"
+          "check_name": "List dispatch (gcc)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         },
         {
           "matrix": {
             "compiler": "clang"
           },
-          "check_name": "List dispatch (clang)"
+          "check_name": "List dispatch (clang)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         }
       ],
       "triggers": {
@@ -2996,12 +3149,15 @@
       "workflow": "Current C seed cleanup diagnostic",
       "job_id": "cleanup",
       "name": "Current final-only cleanup (xcode-27)",
-      "category": "scoped regression or diagnostic; no global release gate",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 1,
       "profiles": [
         {
           "matrix": {},
-          "check_name": "Current final-only cleanup (xcode-27)"
+          "check_name": "Current final-only cleanup (xcode-27)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         }
       ],
       "triggers": {
@@ -3089,12 +3245,15 @@
       "workflow": "C-seed kernel observer controls",
       "job_id": "controls",
       "name": "Native lifecycle and full retained kernel replay",
-      "category": "scoped regression or diagnostic; no global release gate",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 1,
       "profiles": [
         {
           "matrix": {},
-          "check_name": "Native lifecycle and full retained kernel replay"
+          "check_name": "Native lifecycle and full retained kernel replay",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         }
       ],
       "triggers": {
@@ -3155,12 +3314,15 @@
       "workflow": "Diagnostic C-seed kernel exit boundaries",
       "job_id": "observe",
       "name": "One original GCC factory with kernel exit observation",
-      "category": "scoped regression or diagnostic; no global release gate",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 1,
       "profiles": [
         {
           "matrix": {},
-          "check_name": "One original GCC factory with kernel exit observation"
+          "check_name": "One original GCC factory with kernel exit observation",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         }
       ],
       "triggers": {
@@ -3228,12 +3390,15 @@
       "workflow": "C seed shadow cleanup diagnostic",
       "job_id": "lifecycle",
       "name": "C seed cleanup observation (xcode-27)",
-      "category": "scoped regression or diagnostic; no global release gate",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 1,
       "profiles": [
         {
           "matrix": {},
-          "check_name": "C seed cleanup observation (xcode-27)"
+          "check_name": "C seed cleanup observation (xcode-27)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         }
       ],
       "triggers": {
@@ -3317,12 +3482,15 @@
       "workflow": "C seed shadow lifecycle diagnostic",
       "job_id": "lifecycle",
       "name": "C seed lifecycle observation (xcode-27)",
-      "category": "scoped regression or diagnostic; no global release gate",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 1,
       "profiles": [
         {
           "matrix": {},
-          "check_name": "C seed lifecycle observation (xcode-27)"
+          "check_name": "C seed lifecycle observation (xcode-27)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         }
       ],
       "triggers": {
@@ -3402,20 +3570,26 @@
       "workflow": "Diagnostic alternating C-seed source creation",
       "job_id": "compare",
       "name": "Diagnostic only (${{ matrix.worker }})",
-      "category": "scoped regression or diagnostic; no global release gate",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 2,
       "profiles": [
         {
           "matrix": {
             "worker": "xcode-27"
           },
-          "check_name": "Diagnostic only (xcode-27)"
+          "check_name": "Diagnostic only (xcode-27)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         },
         {
           "matrix": {
             "worker": "ubuntu-latest"
           },
-          "check_name": "Diagnostic only (ubuntu-latest)"
+          "check_name": "Diagnostic only (ubuntu-latest)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         }
       ],
       "triggers": {
@@ -3558,20 +3732,26 @@
       "workflow": "Signed C-string bounds qualification",
       "job_id": "bounds",
       "name": "Signed C-string bounds (${{ matrix.compiler }})",
-      "category": "scoped regression or diagnostic; no global release gate",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 2,
       "profiles": [
         {
           "matrix": {
             "compiler": "gcc"
           },
-          "check_name": "Signed C-string bounds (gcc)"
+          "check_name": "Signed C-string bounds (gcc)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         },
         {
           "matrix": {
             "compiler": "clang"
           },
-          "check_name": "Signed C-string bounds (clang)"
+          "check_name": "Signed C-string bounds (clang)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         }
       ],
       "triggers": {
@@ -3670,12 +3850,15 @@
       "workflow": "My current retained C-seed CPU observation",
       "job_id": "observe",
       "name": "My exact retained Darwin C seed at original limits",
-      "category": "scoped regression or diagnostic; no global release gate",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 1,
       "profiles": [
         {
           "matrix": {},
-          "check_name": "My exact retained Darwin C seed at original limits"
+          "check_name": "My exact retained Darwin C seed at original limits",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         }
       ],
       "triggers": {
@@ -3759,7 +3942,7 @@
       "workflow": "My genuine Stage2 compound-list qualification",
       "job_id": "selfhosted",
       "name": "My genuine Stage2 compound routes (${{ matrix.os }}, ${{ matrix.driver }})",
-      "category": "scoped regression or diagnostic; no global release gate",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 4,
       "profiles": [
         {
@@ -3767,28 +3950,40 @@
             "driver": "raw",
             "os": "ubuntu-latest"
           },
-          "check_name": "My genuine Stage2 compound routes (ubuntu-latest, raw)"
+          "check_name": "My genuine Stage2 compound routes (ubuntu-latest, raw)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         },
         {
           "matrix": {
             "driver": "raw",
             "os": "xcode-27"
           },
-          "check_name": "My genuine Stage2 compound routes (xcode-27, raw)"
+          "check_name": "My genuine Stage2 compound routes (xcode-27, raw)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         },
         {
           "matrix": {
             "driver": "native",
             "os": "ubuntu-latest"
           },
-          "check_name": "My genuine Stage2 compound routes (ubuntu-latest, native)"
+          "check_name": "My genuine Stage2 compound routes (ubuntu-latest, native)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         },
         {
           "matrix": {
             "driver": "native",
             "os": "xcode-27"
           },
-          "check_name": "My genuine Stage2 compound routes (xcode-27, native)"
+          "check_name": "My genuine Stage2 compound routes (xcode-27, native)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         }
       ],
       "triggers": {
@@ -3897,12 +4092,15 @@
       "workflow": "Darwin assembler link-input diagnosis",
       "job_id": "exact-link-inputs",
       "name": "exact-link-inputs",
-      "category": "scoped regression or diagnostic; no global release gate",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 1,
       "profiles": [
         {
           "matrix": {},
-          "check_name": "exact-link-inputs"
+          "check_name": "exact-link-inputs",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         }
       ],
       "triggers": {
@@ -4018,12 +4216,15 @@
       "workflow": "Factory verdict metadata controls",
       "job_id": "metadata-controls",
       "name": "My saved factory verdict controls (no native qualification)",
-      "category": "scoped regression or diagnostic; no global release gate",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 1,
       "profiles": [
         {
           "matrix": {},
-          "check_name": "My saved factory verdict controls (no native qualification)"
+          "check_name": "My saved factory verdict controls (no native qualification)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         }
       ],
       "triggers": {
@@ -4091,20 +4292,26 @@
       "workflow": "File runtime profile audit",
       "job_id": "file-runtime",
       "name": "File plan and private VM profiles (${{ matrix.compiler }})",
-      "category": "scoped regression or diagnostic; no global release gate",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 2,
       "profiles": [
         {
           "matrix": {
             "compiler": "gcc"
           },
-          "check_name": "File plan and private VM profiles (gcc)"
+          "check_name": "File plan and private VM profiles (gcc)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         },
         {
           "matrix": {
             "compiler": "clang"
           },
-          "check_name": "File plan and private VM profiles (clang)"
+          "check_name": "File plan and private VM profiles (clang)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         }
       ],
       "triggers": {
@@ -4177,20 +4384,26 @@
       "workflow": "Fresh record argument qualification",
       "job_id": "arguments",
       "name": "Fresh record arguments (${{ matrix.compiler }})",
-      "category": "scoped regression or diagnostic; no global release gate",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 2,
       "profiles": [
         {
           "matrix": {
             "compiler": "gcc"
           },
-          "check_name": "Fresh record arguments (gcc)"
+          "check_name": "Fresh record arguments (gcc)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         },
         {
           "matrix": {
             "compiler": "clang"
           },
-          "check_name": "Fresh record arguments (clang)"
+          "check_name": "Fresh record arguments (clang)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         }
       ],
       "triggers": {
@@ -4305,12 +4518,15 @@
       "workflow": "Private record-buffer utilization census (not release qualification)",
       "job_id": "controls",
       "name": "My normal and strict leak-enabled census accounting controls",
-      "category": "scoped regression or diagnostic; no global release gate",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 1,
       "profiles": [
         {
           "matrix": {},
-          "check_name": "My normal and strict leak-enabled census accounting controls"
+          "check_name": "My normal and strict leak-enabled census accounting controls",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         }
       ],
       "triggers": {
@@ -4380,12 +4596,15 @@
       "workflow": "Private record-buffer utilization census (not release qualification)",
       "job_id": "diagnostic",
       "name": "My instrumented Darwin allocation census (qualification=false)",
-      "category": "scoped regression or diagnostic; no global release gate",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 1,
       "profiles": [
         {
           "matrix": {},
-          "check_name": "My instrumented Darwin allocation census (qualification=false)"
+          "check_name": "My instrumented Darwin allocation census (qualification=false)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         }
       ],
       "triggers": {
@@ -4471,12 +4690,15 @@
       "workflow": "Complete JUnit producer-route diagnosis",
       "job_id": "original-corpus",
       "name": "Fresh compiler parity and complete original JUnit routes",
-      "category": "scoped regression or diagnostic; no global release gate",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 1,
       "profiles": [
         {
           "matrix": {},
-          "check_name": "Fresh compiler parity and complete original JUnit routes"
+          "check_name": "Fresh compiler parity and complete original JUnit routes",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         }
       ],
       "triggers": {
@@ -4703,20 +4925,26 @@
       "workflow": "Original237 C-seed native AOT corpus",
       "job_id": "original237",
       "name": "Original237 native corpus (${{ matrix.os }})",
-      "category": "scoped regression or diagnostic; no global release gate",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 2,
       "profiles": [
         {
           "matrix": {
             "os": "ubuntu-latest"
           },
-          "check_name": "Original237 native corpus (ubuntu-latest)"
+          "check_name": "Original237 native corpus (ubuntu-latest)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         },
         {
           "matrix": {
             "os": "xcode-27"
           },
-          "check_name": "Original237 native corpus (xcode-27)"
+          "check_name": "Original237 native corpus (xcode-27)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         }
       ],
       "triggers": {
@@ -4852,12 +5080,15 @@
       "workflow": "Literate AI adoption custody",
       "job_id": "source-custody",
       "name": "Original source custody (metadata only)",
-      "category": "scoped regression or diagnostic; no global release gate",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 1,
       "profiles": [
         {
           "matrix": {},
-          "check_name": "Original source custody (metadata only)"
+          "check_name": "Original source custody (metadata only)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         }
       ],
       "triggers": {
@@ -4913,12 +5144,15 @@
       "workflow": "Map-prefix final cleanup diagnostic (not release qualification)",
       "job_id": "diagnostic",
       "name": "My Linux final-only cleanup60 diagnostic (qualification=false)",
-      "category": "scoped regression or diagnostic; no global release gate",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 1,
       "profiles": [
         {
           "matrix": {},
-          "check_name": "My Linux final-only cleanup60 diagnostic (qualification=false)"
+          "check_name": "My Linux final-only cleanup60 diagnostic (qualification=false)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         }
       ],
       "triggers": {
@@ -5029,12 +5263,15 @@
       "workflow": "Map-prefix shadow60 diagnostic (not release qualification)",
       "job_id": "diagnostic",
       "name": "My Linux map-prefix shadow60 diagnostic (qualification=false)",
-      "category": "scoped regression or diagnostic; no global release gate",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 1,
       "profiles": [
         {
           "matrix": {},
-          "check_name": "My Linux map-prefix shadow60 diagnostic (qualification=false)"
+          "check_name": "My Linux map-prefix shadow60 diagnostic (qualification=false)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         }
       ],
       "triggers": {
@@ -5135,7 +5372,7 @@
       "workflow": "Exact scalar map runtime",
       "job_id": "scalar-runtime",
       "name": "Map runtime (${{ matrix.os }}, ${{ matrix.compiler }})",
-      "category": "scoped regression or diagnostic; no global release gate",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 3,
       "profiles": [
         {
@@ -5143,21 +5380,30 @@
             "os": "ubuntu-latest",
             "compiler": "gcc"
           },
-          "check_name": "Map runtime (ubuntu-latest, gcc)"
+          "check_name": "Map runtime (ubuntu-latest, gcc)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         },
         {
           "matrix": {
             "os": "ubuntu-latest",
             "compiler": "clang"
           },
-          "check_name": "Map runtime (ubuntu-latest, clang)"
+          "check_name": "Map runtime (ubuntu-latest, clang)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         },
         {
           "matrix": {
             "os": "macos-15",
             "compiler": "cc"
           },
-          "check_name": "Map runtime (macos-15, cc)"
+          "check_name": "Map runtime (macos-15, cc)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         }
       ],
       "triggers": {
@@ -5234,12 +5480,15 @@
       "workflow": "Merge policy controls",
       "job_id": "controls",
       "name": "Real Git classification and additive merge-policy controls",
-      "category": "scoped regression or diagnostic; no global release gate",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 1,
       "profiles": [
         {
           "matrix": {},
-          "check_name": "Real Git classification and additive merge-policy controls"
+          "check_name": "Real Git classification and additive merge-policy controls",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         }
       ],
       "triggers": {
@@ -5295,12 +5544,15 @@
       "workflow": "Original map pair qualification",
       "job_id": "original-map-pair",
       "name": "Original paired five routes (GCC, retained Stage2)",
-      "category": "scoped regression or diagnostic; no global release gate",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 1,
       "profiles": [
         {
           "matrix": {},
-          "check_name": "Original paired five routes (GCC, retained Stage2)"
+          "check_name": "Original paired five routes (GCC, retained Stage2)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         }
       ],
       "triggers": {
@@ -5409,7 +5661,7 @@
       "workflow": "Packed record metadata-copy components (not release acceptance)",
       "job_id": "storage",
       "name": "My packed record copies (${{ matrix.compiler }}, ${{ matrix.profile }})",
-      "category": "scoped regression or diagnostic; no global release gate",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 4,
       "profiles": [
         {
@@ -5417,28 +5669,40 @@
             "compiler": "gcc",
             "profile": "normal"
           },
-          "check_name": "My packed record copies (gcc, normal)"
+          "check_name": "My packed record copies (gcc, normal)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         },
         {
           "matrix": {
             "compiler": "gcc",
             "profile": "san"
           },
-          "check_name": "My packed record copies (gcc, san)"
+          "check_name": "My packed record copies (gcc, san)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         },
         {
           "matrix": {
             "compiler": "clang",
             "profile": "normal"
           },
-          "check_name": "My packed record copies (clang, normal)"
+          "check_name": "My packed record copies (clang, normal)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         },
         {
           "matrix": {
             "compiler": "clang",
             "profile": "san"
           },
-          "check_name": "My packed record copies (clang, san)"
+          "check_name": "My packed record copies (clang, san)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         }
       ],
       "triggers": {
@@ -5553,7 +5817,7 @@
       "workflow": "My parser query-caller Stage2 compound-list qualification",
       "job_id": "selfhosted",
       "name": "My genuine Stage2 compound routes (${{ matrix.os }}, ${{ matrix.driver }})",
-      "category": "scoped regression or diagnostic; no global release gate",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 4,
       "profiles": [
         {
@@ -5561,28 +5825,40 @@
             "driver": "raw",
             "os": "ubuntu-latest"
           },
-          "check_name": "My genuine Stage2 compound routes (ubuntu-latest, raw)"
+          "check_name": "My genuine Stage2 compound routes (ubuntu-latest, raw)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         },
         {
           "matrix": {
             "driver": "raw",
             "os": "xcode-27"
           },
-          "check_name": "My genuine Stage2 compound routes (xcode-27, raw)"
+          "check_name": "My genuine Stage2 compound routes (xcode-27, raw)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         },
         {
           "matrix": {
             "driver": "native",
             "os": "ubuntu-latest"
           },
-          "check_name": "My genuine Stage2 compound routes (ubuntu-latest, native)"
+          "check_name": "My genuine Stage2 compound routes (ubuntu-latest, native)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         },
         {
           "matrix": {
             "driver": "native",
             "os": "xcode-27"
           },
-          "check_name": "My genuine Stage2 compound routes (xcode-27, native)"
+          "check_name": "My genuine Stage2 compound routes (xcode-27, native)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         }
       ],
       "triggers": {
@@ -5691,7 +5967,7 @@
       "workflow": "Parser ownership qualification",
       "job_id": "parser",
       "name": "Parser ownership (${{ matrix.os }}, ${{ matrix.compiler }}, ${{ matrix.profile }})",
-      "category": "scoped regression or diagnostic; no global release gate",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 5,
       "profiles": [
         {
@@ -5700,7 +5976,10 @@
             "compiler": "gcc",
             "profile": "normal"
           },
-          "check_name": "Parser ownership (ubuntu-24.04, gcc, normal)"
+          "check_name": "Parser ownership (ubuntu-24.04, gcc, normal)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         },
         {
           "matrix": {
@@ -5708,7 +5987,10 @@
             "compiler": "clang",
             "profile": "normal"
           },
-          "check_name": "Parser ownership (ubuntu-24.04, clang, normal)"
+          "check_name": "Parser ownership (ubuntu-24.04, clang, normal)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         },
         {
           "matrix": {
@@ -5716,7 +5998,10 @@
             "compiler": "gcc",
             "profile": "san"
           },
-          "check_name": "Parser ownership (ubuntu-24.04, gcc, san)"
+          "check_name": "Parser ownership (ubuntu-24.04, gcc, san)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         },
         {
           "matrix": {
@@ -5724,7 +6009,10 @@
             "compiler": "clang",
             "profile": "san"
           },
-          "check_name": "Parser ownership (ubuntu-24.04, clang, san)"
+          "check_name": "Parser ownership (ubuntu-24.04, clang, san)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         },
         {
           "matrix": {
@@ -5732,7 +6020,10 @@
             "compiler": "cc",
             "profile": "normal"
           },
-          "check_name": "Parser ownership (xcode-27, cc, normal)"
+          "check_name": "Parser ownership (xcode-27, cc, normal)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         }
       ],
       "triggers": {
@@ -5913,12 +6204,15 @@
       "workflow": "Formal Proofs",
       "job_id": "proofs",
       "name": "NanoCore proof gate",
-      "category": "remove zero-discovery automatic gate",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 1,
       "profiles": [
         {
           "matrix": {},
-          "check_name": "NanoCore proof gate"
+          "check_name": "NanoCore proof gate",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "remove zero-discovery leg"
         }
       ],
       "triggers": {
@@ -5957,12 +6251,15 @@
       "workflow": "Formal Proofs",
       "job_id": "implementation-bridge",
       "name": "NanoCore implementation bridge",
-      "category": "remove zero-discovery automatic gate",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 1,
       "profiles": [
         {
           "matrix": {},
-          "check_name": "NanoCore implementation bridge"
+          "check_name": "NanoCore implementation bridge",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "remove zero-discovery leg"
         }
       ],
       "triggers": {
@@ -6012,12 +6309,15 @@
       "workflow": "Qualification storage recovery",
       "job_id": "recovery",
       "name": "recovery",
-      "category": "scoped regression or diagnostic; no global release gate",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 1,
       "profiles": [
         {
           "matrix": {},
-          "check_name": "recovery"
+          "check_name": "recovery",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         }
       ],
       "triggers": {
@@ -6042,7 +6342,7 @@
       "workflow": "My corrected VM feature macro and original fixture controls",
       "job_id": "controls",
       "name": "My original VM and fixture controls (${{ matrix.os }}, ${{ matrix.compiler }})",
-      "category": "scoped regression or diagnostic; no global release gate",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 3,
       "profiles": [
         {
@@ -6050,21 +6350,30 @@
             "os": "ubuntu-latest",
             "compiler": "gcc"
           },
-          "check_name": "My original VM and fixture controls (ubuntu-latest, gcc)"
+          "check_name": "My original VM and fixture controls (ubuntu-latest, gcc)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         },
         {
           "matrix": {
             "os": "ubuntu-latest",
             "compiler": "clang"
           },
-          "check_name": "My original VM and fixture controls (ubuntu-latest, clang)"
+          "check_name": "My original VM and fixture controls (ubuntu-latest, clang)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         },
         {
           "matrix": {
             "os": "xcode-27",
             "compiler": "cc"
           },
-          "check_name": "My original VM and fixture controls (xcode-27, cc)"
+          "check_name": "My original VM and fixture controls (xcode-27, cc)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         }
       ],
       "triggers": {
@@ -6230,20 +6539,26 @@
       "workflow": "Publication shell controls (not release acceptance)",
       "job_id": "publication",
       "name": "Publication controls (${{ matrix.os }})",
-      "category": "scoped regression or diagnostic; no global release gate",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 2,
       "profiles": [
         {
           "matrix": {
             "os": "ubuntu-latest"
           },
-          "check_name": "Publication controls (ubuntu-latest)"
+          "check_name": "Publication controls (ubuntu-latest)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         },
         {
           "matrix": {
             "os": "xcode-27"
           },
-          "check_name": "Publication controls (xcode-27)"
+          "check_name": "Publication controls (xcode-27)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         }
       ],
       "triggers": {
@@ -6341,12 +6656,15 @@
       "workflow": "Release qualification",
       "job_id": "qualification-changes",
       "name": "Qualification change classification",
-      "category": "orchestration or nonexecuting alias",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 1,
       "profiles": [
         {
           "matrix": {},
-          "check_name": "Qualification change classification"
+          "check_name": "Qualification change classification",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         }
       ],
       "triggers": {
@@ -6401,7 +6719,7 @@
       "workflow": "Release qualification",
       "job_id": "qualification-documentation",
       "name": "Qualification (${{ matrix.corpus }}, ${{ matrix.os }})",
-      "category": "orchestration or nonexecuting alias",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 8,
       "profiles": [
         {
@@ -6409,56 +6727,80 @@
             "os": "ubuntu-latest",
             "corpus": "retirement"
           },
-          "check_name": "Qualification (retirement, ubuntu-latest)"
+          "check_name": "Qualification (retirement, ubuntu-latest)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         },
         {
           "matrix": {
             "os": "ubuntu-latest",
             "corpus": "compiler-contracts"
           },
-          "check_name": "Qualification (compiler-contracts, ubuntu-latest)"
+          "check_name": "Qualification (compiler-contracts, ubuntu-latest)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         },
         {
           "matrix": {
             "os": "ubuntu-latest",
             "corpus": "contract-effects"
           },
-          "check_name": "Qualification (contract-effects, ubuntu-latest)"
+          "check_name": "Qualification (contract-effects, ubuntu-latest)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         },
         {
           "matrix": {
             "os": "ubuntu-latest",
             "corpus": "record-maps"
           },
-          "check_name": "Qualification (record-maps, ubuntu-latest)"
+          "check_name": "Qualification (record-maps, ubuntu-latest)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         },
         {
           "matrix": {
             "os": "xcode-27",
             "corpus": "retirement"
           },
-          "check_name": "Qualification (retirement, xcode-27)"
+          "check_name": "Qualification (retirement, xcode-27)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         },
         {
           "matrix": {
             "os": "xcode-27",
             "corpus": "compiler-contracts"
           },
-          "check_name": "Qualification (compiler-contracts, xcode-27)"
+          "check_name": "Qualification (compiler-contracts, xcode-27)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         },
         {
           "matrix": {
             "os": "xcode-27",
             "corpus": "contract-effects"
           },
-          "check_name": "Qualification (contract-effects, xcode-27)"
+          "check_name": "Qualification (contract-effects, xcode-27)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         },
         {
           "matrix": {
             "os": "xcode-27",
             "corpus": "record-maps"
           },
-          "check_name": "Qualification (record-maps, xcode-27)"
+          "check_name": "Qualification (record-maps, xcode-27)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         }
       ],
       "triggers": {
@@ -6513,7 +6855,7 @@
       "workflow": "Release qualification",
       "job_id": "retirement",
       "name": "Qualification (${{ matrix.corpus }}, ${{ matrix.os }})",
-      "category": "preserve required native product acceptance",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 8,
       "profiles": [
         {
@@ -6521,56 +6863,104 @@
             "os": "ubuntu-latest",
             "corpus": "retirement"
           },
-          "check_name": "Qualification (retirement, ubuntu-latest)"
+          "check_name": "Qualification (retirement, ubuntu-latest)",
+          "documented_discovery_incidents": 0,
+          "evidence": [
+            "#976",
+            "#1049"
+          ],
+          "decision": "retain expressly mandatory original native product acceptance; no discovery credit"
         },
         {
           "matrix": {
             "os": "ubuntu-latest",
             "corpus": "compiler-contracts"
           },
-          "check_name": "Qualification (compiler-contracts, ubuntu-latest)"
+          "check_name": "Qualification (compiler-contracts, ubuntu-latest)",
+          "documented_discovery_incidents": 0,
+          "evidence": [
+            "#976",
+            "#1049"
+          ],
+          "decision": "retain expressly mandatory original native product acceptance; no discovery credit"
         },
         {
           "matrix": {
             "os": "ubuntu-latest",
             "corpus": "contract-effects"
           },
-          "check_name": "Qualification (contract-effects, ubuntu-latest)"
+          "check_name": "Qualification (contract-effects, ubuntu-latest)",
+          "documented_discovery_incidents": 1,
+          "evidence": [
+            "#1057"
+          ],
+          "decision": "retain productive and mandatory native leg"
         },
         {
           "matrix": {
             "os": "ubuntu-latest",
             "corpus": "record-maps"
           },
-          "check_name": "Qualification (record-maps, ubuntu-latest)"
+          "check_name": "Qualification (record-maps, ubuntu-latest)",
+          "documented_discovery_incidents": 0,
+          "evidence": [
+            "#976",
+            "#1049"
+          ],
+          "decision": "retain expressly mandatory original native product acceptance; no discovery credit"
         },
         {
           "matrix": {
             "os": "xcode-27",
             "corpus": "retirement"
           },
-          "check_name": "Qualification (retirement, xcode-27)"
+          "check_name": "Qualification (retirement, xcode-27)",
+          "documented_discovery_incidents": 0,
+          "evidence": [
+            "#976",
+            "#1049",
+            "#980 (unresolved refusal, not proved product cause)"
+          ],
+          "decision": "retain expressly mandatory original native product acceptance; no discovery credit"
         },
         {
           "matrix": {
             "os": "xcode-27",
             "corpus": "compiler-contracts"
           },
-          "check_name": "Qualification (compiler-contracts, xcode-27)"
+          "check_name": "Qualification (compiler-contracts, xcode-27)",
+          "documented_discovery_incidents": 0,
+          "evidence": [
+            "#976",
+            "#1049"
+          ],
+          "decision": "retain expressly mandatory original native product acceptance; no discovery credit"
         },
         {
           "matrix": {
             "os": "xcode-27",
             "corpus": "contract-effects"
           },
-          "check_name": "Qualification (contract-effects, xcode-27)"
+          "check_name": "Qualification (contract-effects, xcode-27)",
+          "documented_discovery_incidents": 0,
+          "evidence": [
+            "#976",
+            "#1049"
+          ],
+          "decision": "retain expressly mandatory original native product acceptance; no discovery credit"
         },
         {
           "matrix": {
             "os": "xcode-27",
             "corpus": "record-maps"
           },
-          "check_name": "Qualification (record-maps, xcode-27)"
+          "check_name": "Qualification (record-maps, xcode-27)",
+          "documented_discovery_incidents": 0,
+          "evidence": [
+            "#976",
+            "#1049"
+          ],
+          "decision": "retain expressly mandatory original native product acceptance; no discovery credit"
         }
       ],
       "triggers": {
@@ -6788,20 +7178,26 @@
       "workflow": "Exact scalar map AOT diagnosis",
       "job_id": "scalar-map-aot",
       "name": "Scalar map VM and C AOT (${{ matrix.compiler }})",
-      "category": "scoped regression or diagnostic; no global release gate",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 2,
       "profiles": [
         {
           "matrix": {
             "compiler": "gcc"
           },
-          "check_name": "Scalar map VM and C AOT (gcc)"
+          "check_name": "Scalar map VM and C AOT (gcc)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         },
         {
           "matrix": {
             "compiler": "clang"
           },
-          "check_name": "Scalar map VM and C AOT (clang)"
+          "check_name": "Scalar map VM and C AOT (clang)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         }
       ],
       "triggers": {
@@ -6891,20 +7287,26 @@
       "workflow": "Exact scalar map AOT diagnosis",
       "job_id": "retained-map-key",
       "name": "Retained late map key (${{ matrix.compiler }})",
-      "category": "scoped regression or diagnostic; no global release gate",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 2,
       "profiles": [
         {
           "matrix": {
             "compiler": "gcc"
           },
-          "check_name": "Retained late map key (gcc)"
+          "check_name": "Retained late map key (gcc)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         },
         {
           "matrix": {
             "compiler": "clang"
           },
-          "check_name": "Retained late map key (clang)"
+          "check_name": "Retained late map key (clang)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         }
       ],
       "triggers": {
@@ -6999,20 +7401,26 @@
       "workflow": "My corrected self-hosted compound-list component",
       "job_id": "selfhosted",
       "name": "My fresh self-hosted compound routes (${{ matrix.driver }})",
-      "category": "scoped regression or diagnostic; no global release gate",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 2,
       "profiles": [
         {
           "matrix": {
             "driver": "raw"
           },
-          "check_name": "My fresh self-hosted compound routes (raw)"
+          "check_name": "My fresh self-hosted compound routes (raw)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         },
         {
           "matrix": {
             "driver": "native"
           },
-          "check_name": "My fresh self-hosted compound routes (native)"
+          "check_name": "My fresh self-hosted compound routes (native)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         }
       ],
       "triggers": {
@@ -7096,7 +7504,7 @@
       "workflow": "My genuine Stage2 compound-list qualification",
       "job_id": "selfhosted",
       "name": "My genuine Stage2 compound routes (${{ matrix.os }}, ${{ matrix.driver }})",
-      "category": "scoped regression or diagnostic; no global release gate",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 4,
       "profiles": [
         {
@@ -7104,28 +7512,40 @@
             "driver": "raw",
             "os": "ubuntu-latest"
           },
-          "check_name": "My genuine Stage2 compound routes (ubuntu-latest, raw)"
+          "check_name": "My genuine Stage2 compound routes (ubuntu-latest, raw)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         },
         {
           "matrix": {
             "driver": "raw",
             "os": "xcode-27"
           },
-          "check_name": "My genuine Stage2 compound routes (xcode-27, raw)"
+          "check_name": "My genuine Stage2 compound routes (xcode-27, raw)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         },
         {
           "matrix": {
             "driver": "native",
             "os": "ubuntu-latest"
           },
-          "check_name": "My genuine Stage2 compound routes (ubuntu-latest, native)"
+          "check_name": "My genuine Stage2 compound routes (ubuntu-latest, native)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         },
         {
           "matrix": {
             "driver": "native",
             "os": "xcode-27"
           },
-          "check_name": "My genuine Stage2 compound routes (xcode-27, native)"
+          "check_name": "My genuine Stage2 compound routes (xcode-27, native)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         }
       ],
       "triggers": {
@@ -7234,20 +7654,26 @@
       "workflow": "Checked shadow call arguments",
       "job_id": "shadow-call-arguments",
       "name": "Instrumented shadow calls (${{ matrix.compiler }})",
-      "category": "scoped regression or diagnostic; no global release gate",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 2,
       "profiles": [
         {
           "matrix": {
             "compiler": "gcc"
           },
-          "check_name": "Instrumented shadow calls (gcc)"
+          "check_name": "Instrumented shadow calls (gcc)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         },
         {
           "matrix": {
             "compiler": "clang"
           },
-          "check_name": "Instrumented shadow calls (clang)"
+          "check_name": "Instrumented shadow calls (clang)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         }
       ],
       "triggers": {
@@ -7363,7 +7789,7 @@
       "workflow": "Short record-name copy components (not release acceptance)",
       "job_id": "storage",
       "name": "My record-name copies (${{ matrix.compiler }}, ${{ matrix.profile }})",
-      "category": "scoped regression or diagnostic; no global release gate",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 4,
       "profiles": [
         {
@@ -7371,28 +7797,40 @@
             "compiler": "gcc",
             "profile": "normal"
           },
-          "check_name": "My record-name copies (gcc, normal)"
+          "check_name": "My record-name copies (gcc, normal)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         },
         {
           "matrix": {
             "compiler": "gcc",
             "profile": "san"
           },
-          "check_name": "My record-name copies (gcc, san)"
+          "check_name": "My record-name copies (gcc, san)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         },
         {
           "matrix": {
             "compiler": "clang",
             "profile": "normal"
           },
-          "check_name": "My record-name copies (clang, normal)"
+          "check_name": "My record-name copies (clang, normal)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         },
         {
           "matrix": {
             "compiler": "clang",
             "profile": "san"
           },
-          "check_name": "My record-name copies (clang, san)"
+          "check_name": "My record-name copies (clang, san)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         }
       ],
       "triggers": {
@@ -7504,12 +7942,15 @@
       "workflow": "Current product original ARM qualification",
       "job_id": "original-arm",
       "name": "Original ARM17 native36 emitter12 consumer20",
-      "category": "scoped regression or diagnostic; no global release gate",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 1,
       "profiles": [
         {
           "matrix": {},
-          "check_name": "Original ARM17 native36 emitter12 consumer20"
+          "check_name": "Original ARM17 native36 emitter12 consumer20",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         }
       ],
       "triggers": {
@@ -7647,20 +8088,26 @@
       "workflow": "Source array bounds qualification",
       "job_id": "source-array-bounds",
       "name": "Source array bounds (${{ matrix.compiler }})",
-      "category": "scoped regression or diagnostic; no global release gate",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 2,
       "profiles": [
         {
           "matrix": {
             "compiler": "gcc"
           },
-          "check_name": "Source array bounds (gcc)"
+          "check_name": "Source array bounds (gcc)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         },
         {
           "matrix": {
             "compiler": "clang"
           },
-          "check_name": "Source array bounds (clang)"
+          "check_name": "Source array bounds (clang)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         }
       ],
       "triggers": {
@@ -7815,12 +8262,15 @@
       "workflow": "Source capture selected-tool diagnostics",
       "job_id": "linux-capture",
       "name": "linux-capture",
-      "category": "scoped regression or diagnostic; no global release gate",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 1,
       "profiles": [
         {
           "matrix": {},
-          "check_name": "linux-capture"
+          "check_name": "linux-capture",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         }
       ],
       "triggers": {
@@ -8003,14 +8453,17 @@
       "workflow": "Source capture selected-tool diagnostics",
       "job_id": "selected-tools",
       "name": "selected-tools",
-      "category": "scoped regression or diagnostic; no global release gate",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 1,
       "profiles": [
         {
           "matrix": {
             "os": "xcode-27"
           },
-          "check_name": "selected-tools"
+          "check_name": "selected-tools",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         }
       ],
       "triggers": {
@@ -8174,12 +8627,15 @@
       "workflow": "Source capture selected-tool diagnostics",
       "job_id": "fixed-assembler",
       "name": "fixed-assembler",
-      "category": "scoped regression or diagnostic; no global release gate",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 1,
       "profiles": [
         {
           "matrix": {},
-          "check_name": "fixed-assembler"
+          "check_name": "fixed-assembler",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         }
       ],
       "triggers": {
@@ -8314,12 +8770,15 @@
       "workflow": "Source capture selected-tool diagnostics",
       "job_id": "fixed-capture",
       "name": "fixed-capture",
-      "category": "scoped regression or diagnostic; no global release gate",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 1,
       "profiles": [
         {
           "matrix": {},
-          "check_name": "fixed-capture"
+          "check_name": "fixed-capture",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         }
       ],
       "triggers": {
@@ -8475,12 +8934,15 @@
       "workflow": "Source capture selected-tool diagnostics",
       "job_id": "fixed-userguide",
       "name": "fixed-userguide",
-      "category": "scoped regression or diagnostic; no global release gate",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 1,
       "profiles": [
         {
           "matrix": {},
-          "check_name": "fixed-userguide"
+          "check_name": "fixed-userguide",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         }
       ],
       "triggers": {
@@ -8651,12 +9113,15 @@
       "workflow": "Source capture selected-tool diagnostics",
       "job_id": "fixed-gcc-reuse",
       "name": "fixed-gcc-reuse",
-      "category": "scoped regression or diagnostic; no global release gate",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 1,
       "profiles": [
         {
           "matrix": {},
-          "check_name": "fixed-gcc-reuse"
+          "check_name": "fixed-gcc-reuse",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         }
       ],
       "triggers": {
@@ -8824,12 +9289,15 @@
       "workflow": "Source capture selected-tool diagnostics",
       "job_id": "fixed-clang-capture",
       "name": "fixed-clang-capture",
-      "category": "scoped regression or diagnostic; no global release gate",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 1,
       "profiles": [
         {
           "matrix": {},
-          "check_name": "fixed-clang-capture"
+          "check_name": "fixed-clang-capture",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         }
       ],
       "triggers": {
@@ -9000,12 +9468,15 @@
       "workflow": "Source capture selected-tool diagnostics",
       "job_id": "capture-pair-profile",
       "name": "capture-pair-profile",
-      "category": "scoped regression or diagnostic; no global release gate",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 1,
       "profiles": [
         {
           "matrix": {},
-          "check_name": "capture-pair-profile"
+          "check_name": "capture-pair-profile",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         }
       ],
       "triggers": {
@@ -9157,12 +9628,15 @@
       "workflow": "Retained Stage2 emitter setup diagnostic",
       "job_id": "observe",
       "name": "observe",
-      "category": "scoped regression or diagnostic; no global release gate",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 1,
       "profiles": [
         {
           "matrix": {},
-          "check_name": "observe"
+          "check_name": "observe",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         }
       ],
       "triggers": {
@@ -9274,26 +9748,35 @@
       "workflow": "Cached string builtin operand diagnosis",
       "job_id": "string-builtin-operands",
       "name": "Seed string operands, VM and C AOT (${{ matrix.compiler }})",
-      "category": "scoped regression or diagnostic; no global release gate",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 3,
       "profiles": [
         {
           "matrix": {
             "compiler": "cc"
           },
-          "check_name": "Seed string operands, VM and C AOT (cc)"
+          "check_name": "Seed string operands, VM and C AOT (cc)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         },
         {
           "matrix": {
             "compiler": "gcc"
           },
-          "check_name": "Seed string operands, VM and C AOT (gcc)"
+          "check_name": "Seed string operands, VM and C AOT (gcc)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         },
         {
           "matrix": {
             "compiler": "clang"
           },
-          "check_name": "Seed string operands, VM and C AOT (clang)"
+          "check_name": "Seed string operands, VM and C AOT (clang)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         }
       ],
       "triggers": {
@@ -9594,20 +10077,26 @@
       "workflow": "Instrumented complete unit prerequisite recovery",
       "job_id": "shadow-call-arguments",
       "name": "Instrumented shadow calls (${{ matrix.compiler }})",
-      "category": "scoped regression or diagnostic; no global release gate",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 2,
       "profiles": [
         {
           "matrix": {
             "compiler": "gcc"
           },
-          "check_name": "Instrumented shadow calls (gcc)"
+          "check_name": "Instrumented shadow calls (gcc)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         },
         {
           "matrix": {
             "compiler": "clang"
           },
-          "check_name": "Instrumented shadow calls (clang)"
+          "check_name": "Instrumented shadow calls (clang)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         }
       ],
       "triggers": {
@@ -9768,12 +10257,15 @@
       "workflow": "User Guide (GitHub Pages)",
       "job_id": "build",
       "name": "build",
-      "category": "publication or publication prerequisite; no merge gate",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 1,
       "profiles": [
         {
           "matrix": {},
-          "check_name": "build"
+          "check_name": "build",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "publication or prerequisite, not a release acceptance gate"
         }
       ],
       "triggers": {
@@ -9933,12 +10425,15 @@
       "workflow": "User Guide (GitHub Pages)",
       "job_id": "deploy",
       "name": "deploy",
-      "category": "publication or publication prerequisite; no merge gate",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 1,
       "profiles": [
         {
           "matrix": {},
-          "check_name": "deploy"
+          "check_name": "deploy",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "publication or prerequisite, not a release acceptance gate"
         }
       ],
       "triggers": {
@@ -10029,12 +10524,15 @@
       "workflow": "Wasmtime dependency execution audit",
       "job_id": "generated-programs",
       "name": "Wasmtime generated-program dependency qualification",
-      "category": "scoped regression or diagnostic; no global release gate",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 1,
       "profiles": [
         {
           "matrix": {},
-          "check_name": "Wasmtime generated-program dependency qualification"
+          "check_name": "Wasmtime generated-program dependency qualification",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         }
       ],
       "triggers": {
@@ -10105,26 +10603,35 @@
       "workflow": "Backend Matrix",
       "job_id": "backend-matrix",
       "name": "Compile tests (${{ matrix.backend }})",
-      "category": "remove zero-discovery automatic gate",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 3,
       "profiles": [
         {
           "matrix": {
             "backend": "riscv"
           },
-          "check_name": "Compile tests (riscv)"
+          "check_name": "Compile tests (riscv)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "remove zero-discovery leg"
         },
         {
           "matrix": {
             "backend": "c"
           },
-          "check_name": "Compile tests (c)"
+          "check_name": "Compile tests (c)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "remove zero-discovery leg"
         },
         {
           "matrix": {
             "backend": "ptx"
           },
-          "check_name": "Compile tests (ptx)"
+          "check_name": "Compile tests (ptx)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "remove zero-discovery leg"
         }
       ],
       "triggers": {
@@ -10208,12 +10715,15 @@
       "workflow": "CI",
       "job_id": "fast-gate",
       "name": "Fast gate (GCC and clang)",
-      "category": "replace duplicate QA with change classifier",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 1,
       "profiles": [
         {
           "matrix": {},
-          "check_name": "Fast gate (GCC and clang)"
+          "check_name": "Fast gate (GCC and clang)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "remove duplicate compilation; preserve change routing"
         }
       ],
       "triggers": {
@@ -10279,7 +10789,7 @@
       "workflow": "CI",
       "job_id": "build-and-test-skipped",
       "name": "Build and Test (${{ matrix.os }}, ${{ matrix.arch || 'x64' }})",
-      "category": "mutually exclusive documentation alias",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 3,
       "profiles": [
         {
@@ -10287,21 +10797,30 @@
             "os": "ubuntu-latest",
             "arch": "x64"
           },
-          "check_name": "Build and Test (ubuntu-latest, x64)"
+          "check_name": "Build and Test (ubuntu-latest, x64)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "retain nonexecuting alias"
         },
         {
           "matrix": {
             "os": "ubuntu-24.04-arm",
             "arch": "arm64"
           },
-          "check_name": "Build and Test (ubuntu-24.04-arm, arm64)"
+          "check_name": "Build and Test (ubuntu-24.04-arm, arm64)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "remove alias of retired matrix leg"
         },
         {
           "matrix": {
             "os": "macos-14",
             "arch": "arm64"
           },
-          "check_name": "Build and Test (macos-14, arm64)"
+          "check_name": "Build and Test (macos-14, arm64)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "remove alias of retired matrix leg"
         }
       ],
       "triggers": {
@@ -10363,7 +10882,7 @@
       "workflow": "CI",
       "job_id": "build-and-test",
       "name": "Build and Test (${{ matrix.os }}, ${{ matrix.arch || 'x64' }})",
-      "category": "retain productive validation",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 3,
       "profiles": [
         {
@@ -10371,7 +10890,12 @@
             "os": "ubuntu-latest",
             "arch": "x64"
           },
-          "check_name": "Build and Test (ubuntu-latest, x64)"
+          "check_name": "Build and Test (ubuntu-latest, x64)",
+          "documented_discovery_incidents": 1,
+          "evidence": [
+            "#982"
+          ],
+          "decision": "retain productive leg"
         },
         {
           "matrix": {
@@ -10379,14 +10903,20 @@
             "arch": "arm64",
             "allow_failure": "true"
           },
-          "check_name": "Build and Test (ubuntu-24.04-arm, arm64)"
+          "check_name": "Build and Test (ubuntu-24.04-arm, arm64)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "remove zero-discovery leg"
         },
         {
           "matrix": {
             "os": "macos-14",
             "arch": "arm64"
           },
-          "check_name": "Build and Test (macos-14, arm64)"
+          "check_name": "Build and Test (macos-14, arm64)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "remove zero-discovery leg"
         }
       ],
       "triggers": {
@@ -10595,7 +11125,7 @@
       "workflow": "CI",
       "job_id": "examples",
       "name": "Strict examples (${{ matrix.arch }})",
-      "category": "retain productive validation",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 2,
       "profiles": [
         {
@@ -10603,14 +11133,22 @@
             "os": "ubuntu-latest",
             "arch": "x64"
           },
-          "check_name": "Strict examples (x64)"
+          "check_name": "Strict examples (x64)",
+          "documented_discovery_incidents": 1,
+          "evidence": [
+            "PR#241"
+          ],
+          "decision": "retain productive leg"
         },
         {
           "matrix": {
             "os": "macos-14",
             "arch": "arm64"
           },
-          "check_name": "Strict examples (arm64)"
+          "check_name": "Strict examples (arm64)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "remove zero-discovery leg"
         }
       ],
       "triggers": {
@@ -10700,12 +11238,15 @@
       "workflow": "CI",
       "job_id": "docs",
       "name": "Docs (link check)",
-      "category": "remove zero-discovery gate",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 1,
       "profiles": [
         {
           "matrix": {},
-          "check_name": "Docs (link check)"
+          "check_name": "Docs (link check)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "remove zero-discovery leg"
         }
       ],
       "triggers": {
@@ -10769,12 +11310,15 @@
       "workflow": "CI",
       "job_id": "api-docs",
       "name": "API Docs (nanodoc)",
-      "category": "remove zero-discovery gate",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 1,
       "profiles": [
         {
           "matrix": {},
-          "check_name": "API Docs (nanodoc)"
+          "check_name": "API Docs (nanodoc)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "remove zero-discovery leg"
         }
       ],
       "triggers": {
@@ -10838,12 +11382,15 @@
       "workflow": "CI",
       "job_id": "instrumented-image",
       "name": "Immutable instrumented toolchain",
-      "category": "retained validation prerequisite",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 1,
       "profiles": [
         {
           "matrix": {},
-          "check_name": "Immutable instrumented toolchain"
+          "check_name": "Immutable instrumented toolchain",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "retain construction dependency; remove separate proposed gate"
         }
       ],
       "triggers": {
@@ -10921,12 +11468,15 @@
       "workflow": "CI",
       "job_id": "sanitizers-stage1",
       "name": "Memory Sanitizers Stage 1",
-      "category": "retained validation prerequisite",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 1,
       "profiles": [
         {
           "matrix": {},
-          "check_name": "Memory Sanitizers Stage 1"
+          "check_name": "Memory Sanitizers Stage 1",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "retain construction dependency; remove separate proposed gate"
         }
       ],
       "triggers": {
@@ -11049,12 +11599,17 @@
       "workflow": "CI",
       "job_id": "sanitizers",
       "name": "Memory Sanitizers",
-      "category": "retain productive validation",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 1,
       "profiles": [
         {
           "matrix": {},
-          "check_name": "Memory Sanitizers"
+          "check_name": "Memory Sanitizers",
+          "documented_discovery_incidents": 1,
+          "evidence": [
+            "#185"
+          ],
+          "decision": "retain productive leg"
         }
       ],
       "triggers": {
@@ -11186,12 +11741,15 @@
       "workflow": "CI",
       "job_id": "coverage-bootstrap",
       "name": "Coverage compiler generations",
-      "category": "remove zero-discovery gate",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 1,
       "profiles": [
         {
           "matrix": {},
-          "check_name": "Coverage compiler generations"
+          "check_name": "Coverage compiler generations",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "remove zero-discovery leg"
         }
       ],
       "triggers": {
@@ -11308,12 +11866,15 @@
       "workflow": "CI",
       "job_id": "coverage",
       "name": "Code Coverage",
-      "category": "remove zero-discovery gate",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 1,
       "profiles": [
         {
           "matrix": {},
-          "check_name": "Code Coverage"
+          "check_name": "Code Coverage",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "remove zero-discovery leg"
         }
       ],
       "triggers": {
@@ -11476,12 +12037,15 @@
       "workflow": "CI",
       "job_id": "performance",
       "name": "Performance Benchmarks",
-      "category": "remove zero-discovery gate",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 1,
       "profiles": [
         {
           "matrix": {},
-          "check_name": "Performance Benchmarks"
+          "check_name": "Performance Benchmarks",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "remove zero-discovery leg"
         }
       ],
       "triggers": {
@@ -11584,12 +12148,15 @@
       "workflow": "CI",
       "job_id": "concurrency",
       "name": "Concurrency (clang + libdispatch)",
-      "category": "remove zero-discovery gate",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 1,
       "profiles": [
         {
           "matrix": {},
-          "check_name": "Concurrency (clang + libdispatch)"
+          "check_name": "Concurrency (clang + libdispatch)",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "remove zero-discovery leg"
         }
       ],
       "triggers": {
@@ -11654,12 +12221,15 @@
       "workflow": "CI",
       "job_id": "lint",
       "name": "Code Quality",
-      "category": "remove zero-discovery gate",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 1,
       "profiles": [
         {
           "matrix": {},
-          "check_name": "Code Quality"
+          "check_name": "Code Quality",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "remove zero-discovery leg"
         }
       ],
       "triggers": {
@@ -11712,12 +12282,15 @@
       "workflow": "CI",
       "job_id": "bench",
       "name": "Benchmark measurement check",
-      "category": "remove zero-discovery gate",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 1,
       "profiles": [
         {
           "matrix": {},
-          "check_name": "Benchmark measurement check"
+          "check_name": "Benchmark measurement check",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "remove zero-discovery leg"
         }
       ],
       "triggers": {
@@ -11786,12 +12359,15 @@
       "workflow": "Formal Proofs",
       "job_id": "proofs",
       "name": "NanoCore proof gate",
-      "category": "remove zero-discovery automatic gate",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 1,
       "profiles": [
         {
           "matrix": {},
-          "check_name": "NanoCore proof gate"
+          "check_name": "NanoCore proof gate",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "remove zero-discovery leg"
         }
       ],
       "triggers": {
@@ -11829,7 +12405,7 @@
       "workflow": "Release qualification",
       "job_id": "retirement",
       "name": "Qualification (${{ matrix.corpus }}, ${{ matrix.os }})",
-      "category": "preserve required native product acceptance",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 8,
       "profiles": [
         {
@@ -11837,56 +12413,104 @@
             "os": "ubuntu-latest",
             "corpus": "retirement"
           },
-          "check_name": "Qualification (retirement, ubuntu-latest)"
+          "check_name": "Qualification (retirement, ubuntu-latest)",
+          "documented_discovery_incidents": 0,
+          "evidence": [
+            "#976",
+            "#1049"
+          ],
+          "decision": "retain expressly mandatory original native product acceptance; no discovery credit"
         },
         {
           "matrix": {
             "os": "ubuntu-latest",
             "corpus": "compiler-contracts"
           },
-          "check_name": "Qualification (compiler-contracts, ubuntu-latest)"
+          "check_name": "Qualification (compiler-contracts, ubuntu-latest)",
+          "documented_discovery_incidents": 0,
+          "evidence": [
+            "#976",
+            "#1049"
+          ],
+          "decision": "retain expressly mandatory original native product acceptance; no discovery credit"
         },
         {
           "matrix": {
             "os": "ubuntu-latest",
             "corpus": "contract-effects"
           },
-          "check_name": "Qualification (contract-effects, ubuntu-latest)"
+          "check_name": "Qualification (contract-effects, ubuntu-latest)",
+          "documented_discovery_incidents": 1,
+          "evidence": [
+            "#1057"
+          ],
+          "decision": "retain productive and mandatory native leg"
         },
         {
           "matrix": {
             "os": "ubuntu-latest",
             "corpus": "record-maps"
           },
-          "check_name": "Qualification (record-maps, ubuntu-latest)"
+          "check_name": "Qualification (record-maps, ubuntu-latest)",
+          "documented_discovery_incidents": 0,
+          "evidence": [
+            "#976",
+            "#1049"
+          ],
+          "decision": "retain expressly mandatory original native product acceptance; no discovery credit"
         },
         {
           "matrix": {
             "os": "xcode-27",
             "corpus": "retirement"
           },
-          "check_name": "Qualification (retirement, xcode-27)"
+          "check_name": "Qualification (retirement, xcode-27)",
+          "documented_discovery_incidents": 0,
+          "evidence": [
+            "#976",
+            "#1049",
+            "#980 (unresolved refusal, not proved product cause)"
+          ],
+          "decision": "retain expressly mandatory original native product acceptance; no discovery credit"
         },
         {
           "matrix": {
             "os": "xcode-27",
             "corpus": "compiler-contracts"
           },
-          "check_name": "Qualification (compiler-contracts, xcode-27)"
+          "check_name": "Qualification (compiler-contracts, xcode-27)",
+          "documented_discovery_incidents": 0,
+          "evidence": [
+            "#976",
+            "#1049"
+          ],
+          "decision": "retain expressly mandatory original native product acceptance; no discovery credit"
         },
         {
           "matrix": {
             "os": "xcode-27",
             "corpus": "contract-effects"
           },
-          "check_name": "Qualification (contract-effects, xcode-27)"
+          "check_name": "Qualification (contract-effects, xcode-27)",
+          "documented_discovery_incidents": 0,
+          "evidence": [
+            "#976",
+            "#1049"
+          ],
+          "decision": "retain expressly mandatory original native product acceptance; no discovery credit"
         },
         {
           "matrix": {
             "os": "xcode-27",
             "corpus": "record-maps"
           },
-          "check_name": "Qualification (record-maps, xcode-27)"
+          "check_name": "Qualification (record-maps, xcode-27)",
+          "documented_discovery_incidents": 0,
+          "evidence": [
+            "#976",
+            "#1049"
+          ],
+          "decision": "retain expressly mandatory original native product acceptance; no discovery credit"
         }
       ],
       "triggers": {
@@ -12096,14 +12720,17 @@
       "workflow": "Source capture selected-tool diagnostics",
       "job_id": "selected-tools",
       "name": "selected-tools",
-      "category": "scoped regression or diagnostic; no global release gate",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 1,
       "profiles": [
         {
           "matrix": {
             "os": "xcode-27"
           },
-          "check_name": "selected-tools"
+          "check_name": "selected-tools",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "scoped regression/diagnostic/orchestration, not an additional global release gate"
         }
       ],
       "triggers": {
@@ -12185,12 +12812,15 @@
       "workflow": "User Guide (GitHub Pages)",
       "job_id": "build",
       "name": "build",
-      "category": "publication or publication prerequisite; no merge gate",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 1,
       "profiles": [
         {
           "matrix": {},
-          "check_name": "build"
+          "check_name": "build",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "publication or prerequisite, not a release acceptance gate"
         }
       ],
       "triggers": {
@@ -12284,12 +12914,15 @@
       "workflow": "User Guide (GitHub Pages)",
       "job_id": "deploy",
       "name": "deploy",
-      "category": "publication or publication prerequisite; no merge gate",
+      "category": "I decide each matrix leg separately; see profiles.",
       "matrix_legs": 1,
       "profiles": [
         {
           "matrix": {},
-          "check_name": "deploy"
+          "check_name": "deploy",
+          "documented_discovery_incidents": 0,
+          "evidence": [],
+          "decision": "publication or prerequisite, not a release acceptance gate"
         }
       ],
       "triggers": {
