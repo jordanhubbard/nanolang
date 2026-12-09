@@ -3,11 +3,14 @@
  * aggregate fields. Export transfers only resources still in the live value. */
 typedef enum { JOURNAL_FREE, JOURNAL_STRING, JOURNAL_SIGNATURE, JOURNAL_HASHMAP, JOURNAL_SLOT } JournalRelease;
 typedef enum { JOURNAL_BODY, JOURNAL_TEXT, JOURNAL_NAME, JOURNAL_SIG } JournalPart;
+/* I bound only my private tags; pointers and signed field indices stay exact. */
+typedef char JournalReleaseFitsInByte[(JOURNAL_SLOT <= UINT8_MAX) ? 1 : -1];
+typedef char JournalPartFitsInByte[(JOURNAL_SIG <= UINT8_MAX) ? 1 : -1];
 typedef struct {
     void *pointer;
     int field;
-    JournalRelease release;
-    JournalPart part;
+    uint8_t release;
+    uint8_t part;
     bool owned;
 } JournalResource;
 typedef struct { StructValue *record; uint64_t generation; } JournalChild;
