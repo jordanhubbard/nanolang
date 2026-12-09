@@ -33,7 +33,7 @@ require_line 'open_items=$(python3 "$release_root/skills/releasing/check_scope.p
 require_line '--plan "$release_root/docs/RELEASE_DELIVERY_PLAN.json") || scope_status=$?'
 # I exercise the actual delegated shell boundary, including complete issue/PR
 # queries, current blockers, approved dispositions and failed query refusals.
-python3 -m unittest tests.test_release_gates.ApprovedDeliveryScopeTest
+python3 -m unittest tests.test_release_scope.ApprovedDeliveryScopeTest
 require_line 'Release-scoped GitHub issues or pull requests remain open.'
 require_line 'git reset --hard origin/main'
 require_line 'git tag -a "v$version" -m "Release v$version"'
