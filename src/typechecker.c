@@ -4828,8 +4828,9 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
         case AST_STRUCT_LITERAL: {
             /* Check if struct name was inferred (should happen in let/return/call context) */
             if (expr->as.struct_literal.struct_name == NULL) {
-                fprintf(stderr, "Error at line %d, column %d: Anonymous struct literal requires type context\n",
-                        expr->line, expr->column);
+                emit_context_error("E001 TYPE MISMATCH", expr->line, expr->column, 1,
+                    "I require a type context for this anonymous struct literal.",
+                    "Give the record a typed binding before using it here.");
                 return TYPE_UNKNOWN;
             }
             
