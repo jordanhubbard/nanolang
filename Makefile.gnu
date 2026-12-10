@@ -1176,7 +1176,7 @@ test-units: test-vm-effect-ownership
 
 .PHONY: test-nanovirt
 $(OBJ_DIR)/list_free_observer: tests/nanovm/list_free_observer.c $(NANOVM_OBJECTS) $(NANOISA_OBJECTS) $(COMMON_OBJECTS) $(RUNTIME_OBJECTS)
-	$(CC) $(CFLAGS) -o $@ $^ $(LDFLAGS)
+	$(CC) $(CFLAGS) -o $@ $^ $(COMPILER_INPUT_ARCHIVE) $(LDFLAGS)
 
 .PHONY: test-nanoisa-list-free
 test-nanoisa-list-free: nano_virt nano_vm nanoisa_dump nvm2c $(BIN_DIR)/nanoc_c $(OBJ_DIR)/list_free_observer
