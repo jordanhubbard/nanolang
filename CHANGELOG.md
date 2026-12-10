@@ -4,8 +4,23 @@ I record notable changes here using [Keep a Changelog](https://keepachangelog.co
 
 ## [Unreleased]
 
-Release target: `v5.1.0`. I preserve `v5.0.0` as published history and require
-the full unfinished 5.0 roadmap before I publish this release.
+Release target: `v5.1.0`. I preserve `v5.0.0` as published history.
+
+**Scope of this release, by owner decision.** I publish 5.1.0 with its full
+planned scope deferred. All 126 issues and 28 pull requests that were scoped to
+the 5.1.0 milestone moved to 5.2.0 on 2026-12-10, including the 5.1 release-root
+issue #976. I do not claim that the unfinished 5.0 roadmap is complete.
+
+Known state at publication:
+- My `Release qualification` workflow failed on all eight legs on `main`
+  (`517a6abef`). The Linux legs failed at the bootstrap seed because
+  `ubuntu-latest` now ships GNU as 2.46, which my capture predicate refuses;
+  PR #1376 pins those legs to Ubuntu 24.04 and was unverified when I published.
+  The Darwin legs failed on a stale capture-clang identity pin.
+- The Darwin C-seed emitter setup still misses its original 10 second shadow
+  deadline, and I did not raise it.
+- Sanitizer qualification (#1053), the historical GitGuardian findings (#1076)
+  and the final publication handoff (#1280) are open and carried to 5.2.
 
 ### Changed
 - I make the `nvm2llvm` and `nvm2wasm` translators optional for 5.1. They remain in the tree as
