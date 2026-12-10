@@ -37,7 +37,10 @@ permissions:
 jobs:
   retirement:
     name: Qualification (${{ matrix.corpus }}, ${{ matrix.os }})
-    runs-on: ${{ matrix.os }}
+    # I keep the ubuntu-latest context/artifact identity but run on my admitted
+    # Ubuntu 24.04/GNU-as 2.42 image; ubuntu-latest now ships binutils 2.46,
+    # which my capture predicate refuses (main run 517a6abef seed failure).
+    runs-on: ${{ matrix.os == 'ubuntu-latest' && 'ubuntu-24.04' || matrix.os }}
     # I do not block on xcode-27: hosted run 40168478499 found no
     # /Applications/Xcode_27.2_beta_2.app on that runner image. The pin now names
     # Xcode_27.2.app (docs/evidence/xcode-27-requalification-20261026); I keep
