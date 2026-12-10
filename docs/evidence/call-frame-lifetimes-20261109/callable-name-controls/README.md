@@ -32,3 +32,33 @@ observed name and four annotation allocations. The tracker therefore observes
 both actual allocation and actual reclamation. The10000 indirect-call names and
 40000 annotations remain unmatched. I retain both plans, with distinct observed
 heap-size deltas; allocator variation does not change these exact counts.
+
+My subsequent fixed64-call nine-route cohort runs useful shadows and checks
+actual scalar/callable results, independent returned signature/name pointers,
+caller survival, restored symbol counts, a real2MiB allocator control and a
+successful global-callable release. It leaves576 observed names and2304
+annotation allocations unmatched through teardown. The complete unit, header,
+commands, stable selected source/object/image hashes and before/after compiler
+driver identity remain in `nine-route-cohort.json.gz`.
+
+| Route,64 C API invocations each | Name allocations/releases | Annotation allocations/releases |
+| --- | --- | --- |
+| Direct scalar | 0/0 | 0/0 |
+| Wrapper with bound callable | 64/0 | 256/0 |
+| Returned declaration reference | 128/64 | 512/256 |
+| Returned bound callable | 128/64 | 512/256 |
+| Scalar recursion reaching the wrapper through a language call | 64/64 | 256/256 |
+| Depth3 recursive callable return | 320/64 | 1280/256 |
+| Callable parameter invocation | 64/64 | 256/256 |
+| Callable parameter forwarding | 128/128 | 512/512 |
+| Computed call of returned declaration reference | 128/0 | 512/0 |
+
+I distinguish paths: my C API executes a function's AST block, whose lexical
+cleanup drops local function values without releasing them. Ordinary language
+calls iterate the root body and release their remaining callable locals in
+activation cleanup. The recursive scalar control therefore balances, even
+though direct C API invocation of the same bound wrapper does not. Computed
+callee values and returned temporary ownership introduce additional unmatched
+allocations. I do not infer that every bound language call leaks or that these
+counts explain the source deadline. Nested signatures, escaped containers and
+complete fresh-provider sanitizer acceptance remain required before correction.
