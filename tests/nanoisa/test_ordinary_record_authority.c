@@ -113,10 +113,10 @@ static void owned_order(bool forward,const char *path) {
     entries[parent]=(NvmV2Layout){0,1,NVM_V2_NO_INDEX,&nested};
     NvmV2Layouts layouts={entries,2};CHECK(nvm_retain_layouts(m,&layouts)==NVM_V2_OK);
     m->ownership_size=44;m->ownership_data=calloc(44,1);CHECK(m->ownership_data);
-    uint8_t *data=m->ownership_data;word(data,1);word(data+4,2);data[8]=data[9]=1;word(data+12,1);
+    uint8_t *data=m->ownership_data;word(data,1);word(data+4,2);data[8]=data[9]=forward?NVM_LAYOUT_COMPLETE:(NVM_LAYOUT_COMPLETE|NVM_LAYOUT_RESOURCE);word(data+12,1);
     data[16]=2;data[20]=TAG_INT;word(data+24,NVM_V2_NO_INDEX);
     data[28]=TAG_STRUCT;word(data+32,parent);data[36]=TAG_STRUCT;word(data+40,leaf);
-    bool needs=true;CHECK(nvm_ownership_contracts_validate(m,&needs)==NVM_V2_OK && !needs);
+    bool needs=true;CHECK(nvm_ownership_contracts_validate(m,&needs)==NVM_V2_OK && needs==!forward);
     CHECK(nvm_verify_owned_module(m).ok==!forward);CHECK(nvm_verify(m).ok==!forward);
     save_module(m,path);nvm_module_free(m);
 }

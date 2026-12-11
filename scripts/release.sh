@@ -405,7 +405,11 @@ main() {
     # Run tests before release (capture output for release notes)
     info "Running tests..."
     local test_output_file=$(mktemp)
-    if ! make test > "$test_output_file" 2>&1; then
+    # RELEASE_TEST_TARGET selects the gate (default: the full `make test`).
+    local test_target="${RELEASE_TEST_TARGET:-test}"
+    info "Release test target: make ${test_target}"
+    if ! make "$test_target" > "$test_output_file" 2>&1; then
+        tail -n 40 "$test_output_file" >&2 || true
         rm -f "$test_output_file"
         error "Tests failed. Fix tests before releasing."
     fi
