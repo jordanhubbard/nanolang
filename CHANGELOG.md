@@ -4,6 +4,3456 @@ I record notable changes here using [Keep a Changelog](https://keepachangelog.co
 
 ## [Unreleased]
 
+## [5.1.0] - 2026-12-11
+
+### Added
+- prepare copied non-admitting mixed execution plans
+- define exact raw VM byte conversion
+- retain counted File declarations in both source parsers
+- prepare distinct every-target File startup plan
+- prepare explicit granted cyclic File VM and native routes
+- describe private ordinary array authority through shared ownership reader
+- add private Wasm read-text thunk and real embedding hosts
+- add private structural decoding for array-bearing record DAGs
+- add private matched cyclic File VM and native dispatch
+- compose every indirect File target with private ownership checks
+- add private read-text host and borrowed managed-copy wrapper
+- add private cyclic File carrier witnesses and finite fuel
+- prepare copied cyclic File hosted facts without admission
+- prepare opaque File host grants and shared C11 gate
+- lower private checked File plans to native C control flow
+- add macro-gated private File VM execution adapter
+- implement typed SDL text input editing
+- reconstruct exact U8 scalar transport
+- stage private File frame transfers in the counted arena
+- stage private File runtime carriers and terminal cleanup
+- prepare private serialized File startup and storage facts
+- lower exact owner-array mutation and length in both producers
+- add private acyclic File body transfer query
+- prepare private non-certifying File CODE and DAG plans
+- prepare exact owned FLOAT array lowering
+- delegate owner array public boundaries to fresh authority
+- define exact owner array selection and admission boundary
+- privately compose owner array lifetime authority
+- privately summarize owner array field origins
+- privately describe pending owned array layouts
+- add private bounded CUDA buffer ownership adapter
+- activate checked standalone mixed Samples execution
+- prepare unselected mixed VM and native runtime paths
+- add private checked local Socket lifecycle
+- add private local-file ownership and checked stream transitions
+- add private checked capability retirement and generation guard
+- lower retained string fields in paired owned source producers
+- privately compose mixed shape with independent owner state
+- retain string fields in bounded owned value graphs
+- stage exact inline child owners before packing
+- analyze closed mixed FLOAT origins without admission
+- admit exact collected nested owner helper results
+- validate bounded exact nested owned result descriptors
+- preserve float locals and unsafe owner lexical scopes
+- describe mixed layout identities without admission
+- admit exact owned operand-stack float instructions
+- retain transitive scalar wrapper ownership in source lowering
+- add private managed record module adapters and roots
+- retain acyclic forward ordinary record authority
+- analyze ordinary record field origins without admission
+- lower bounded value blocks with typed statements
+- reconstruct typed binary64 arithmetic with shared policy
+- transfer exact helper results before publication
+- inspect exact owned and void result descriptors
+- apply canonical scalar arithmetic to VM native and LLVM routes
+- add shared strict binary64 arithmetic policy helpers
+- reconstruct exact typed float negation
+- reconstruct exact typed float comparisons
+- reconstruct exact float constants and bit transport
+- add exact binary64 bit transport across scalar backends
+- reconstruct exact scalar generic comparisons
+- transport exact integer and boolean ROT3 natively
+- reconstruct immutable scalar ROT3 order
+- reconstruct generic arithmetic on exact integers
+- reconstruct exact signed and unsigned wide products
+- lower exact owned-source range loops in both producers
+- reconstruct exact scalar casts and eager logic
+- mirror owned loop transfers in selfhost producer
+- lower exact owned-source loop transfer edges
+- lower portable native integer result pairs
+- retain explicit generic union constructor syntax
+- reconstruct exact unsigned ordering with boolean results
+- reconstruct exact typed integer bit patterns
+- reconstruct typed shifts with portable masked-count helpers
+- reconstruct guarded signed integer division and remainder
+- emit total typed I64 multiplication
+- preserve total I64 add sub and neg semantics
+- lower declared scalar array callbacks
+- lower exact scalar union constructors and statement matches
+- join explicitly consumed borrowed resource paths
+- preserve borrowed scalar return paths and fallthrough
+- add non-admitting portable managed-string runtime core
+- retain lexical scalar scopes in borrowed control flow
+- meet scalar initialization through bounded affine propagation
+- lower module-owned literal byte strings to LLVM and Wasm
+- lower ownership-preserving borrowed source branches and loops
+- lower finite owned trees and exact borrowed source paths
+- transport scalar globals and initialization through LLVM
+- lower generic numeric arithmetic in LLVM and Wasm
+- lower exact multi-parameter borrowed source calls
+- share verifier profiles with scalar translators
+- retain lexical names in borrowed-source modules
+- lower closed source resource borrows to checked NanoISA
+- preserve generic scalar comparison semantics in LLVM and Wasm
+- preserve unsigned byte scalar transport across backends
+- infer supported ordinary local types
+- retain guarded reference parameter and local contracts
+- add checked reference place identity and overlap queries
+- retain concrete ownership through generic selected payloads
+- retain signed enum variant metadata in shared parser AST
+- verify scalar passive eligibility metadata through v2
+
+### Changed
+- record the test-quick release gate and the unfinished full suite
+- release: select the test gate with RELEASE_TEST_TARGET and show failure output
+- give the prior-order owned fixture resource layouts
+- link the compiler-input archive after its dependents in list_free_observer
+- state 5.1.0 scope deferral in CHANGELOG and README
+- Bind indexed CI images to their runnable config and retain sanitizer probes
+- restore the admitted GNU assembler profile for productive checks
+- record approved release-gate retirement and verified live settings
+- retire matrix legs without documented discoveries
+- remove release gates without documented product discoveries
+- tests: normalize legitimate producer differences in test-source-borrow-emission (#1062) (#1064)
+- Refuse functional array results that differ from the declared type (#1059)
+- Integrate 5.1 compiler corrections and qualification coverage (#995)
+- tests: own ASan leak policy in the harness; drop per-test detect_leaks=1
+- selfhost: declare std/regex host ABI; demote rows 10663/10664; record bootstrap scope
+- make coverage report-only; record decision
+- Run the evaluator test in test-quick so hosted CI exercises row 10494
+- Record the third reproduction of ten of eleven required checks green
+- Record hosted CI enforcement of the row 10685 and 10688 invariants
+- Run the product-invariants gate in test-quick so hosted CI enforces it
+- Record hosted three-platform Stage 1 and Stage 2 byte-identity evidence for row 10686
+- Record that ten of eleven required checks are green on a second commit
+- Record that Code Coverage now fails only at its threshold (38.1 percent)
+- Record the final result at e4ab9d3d0: ten of eleven required checks green
+- Record the first fully green hosted Build and Test job at e4ab9d3d0
+- Bound the coverage job's test-quick at 1800 seconds per command
+- Record the hosted macOS user-guide result with the longer command bound
+- Record two hosted ARM jobs that lost runner communication
+- Declare the host clock reads in the self-hosted ABI tables
+- Bound the user-guide check's legacy build on macOS and record the hosted verdict
+- Record the arm64 Linux sanitizer datapoint and its limits under #976
+- Record the first all-platform hosted suite pass at b384c4f7b
+- Resolve top-level std/ imports in the self-hosted driver
+- Lower to_string, cast_string and bool_to_string in the self-hosted codegen
+- Teach the self-hosted codegen the str_equals builtin
+- Record per-step Linux CI timings and the limits of parallelizing them
+- Give the Build and Test job GitHub's 360-minute maximum and record why
+- Record the hosted verification of the documentation-only CI skip
+- Record the stand-in's hosted behavior on a code push
+- Report the required Build and Test names when the long job is skipped
+- Record the hosted classification step result under #976
+- Skip the long CI jobs for documentation-only pushes
+- Bound self-hosted compiles in the extern-declarations test separately
+- Make the long CI jobs wait on the fast gate
+- Add a fast pre-push gate: strict GCC and clang compiles in seconds
+- Demote the LLVM and Wasm translators to optional for 5.1
+- Void the write-only locals in generated owned entry code for GCC
+- Add the hosted instrumented-seed comparison to the sanitizer profile row
+- Record the Darwin instrumented bootstrap profile under #976
+- Add a 2026-10-13 addendum to the 5.1 status inventory
+- Add a gate that self-hosted C output derives from the emitted NanoISA module
+- Add a repeatable gate for native products without a VM and no transpiler source
+- Record verifier-profile recheck under #976
+- Record evaluator shadow gate retest under #976
+- Bound the instrumented emitter compile separately in the component test
+- Bound the test-quick bootstrap rebuild like the bootstrap step
+- Bound hosted component compiles separately and record sanitizer bootstrap finding
+- Stub the websocket archive in the bootstrap relink fixture
+- Record hosted coverage bootstrap pass and bootstrap-tools fixture gap under #976
+- Fit hosted bootstrap time budgets to measured durations
+- Restore the generated nrec_s kind member
+- Record GCC recheck of the e3b896e43 CI failures under #976
+- Initialize NanoISA translator and owner-origin locals for GCC -Werror
+- Record compiler-product gate result: Darwin LSan blocks qualification
+- Record Darwin bootstrap checkpoint at 881e49c9c under #976
+- Size module shared-link command buffers for long checkout paths
+- Record worktree-path bootstrap seed failure under #976
+- Reject mismatched generic-union constructor payloads in contextual array effects
+- Emit exact array effect contracts from the C source producer
+- Retain exact empty array constructor types across effect analysis
+- Preserve owner observation lifetime across moves and unpacking
+- Analyze exact array values across instructions and effect boundaries
+- Track typed array ownership and handler transitions in affine state
+- Bind collection locals and function signatures to checked element types
+- Retain exact nested array declarations at effect boundaries
+- Record paired collection effect gaps and required ownership integration
+- Verify global initialization across effect continuations and share native storage
+- Separate resumed and lexical-return global transfer relations
+- Preserve selected union aliases and remove duplicate foreign dispatch scans
+- Implement Nano ownership effect lowering and avoid redundant type normalization
+- Lower checked source ownership effects into verified executable NanoISA
+- Execute affine effects with owned activation cleanup in VM and native C
+- Analyze handler ownership and escaping effects across affine control flow
+- Retain exact operation ownership signatures for affine effect verification
+- Check self-hosted resource effect flow and preserve record spread ownership
+- Track resource effect ownership and preserve array operation declarations
+- Reject conflicting effect imports while preserving local shadowing
+- Bind imported effects to module ownership and retain native result types
+- Preserve effect signatures and union-array payload identity
+- Borrow checked callable results during let signature comparison
+- Qualify generic metadata and closure fixes through both compiler seeds
+- Retain generic bindings and specialize nested callable signatures
+- Preserve declared purity and distinct imported function identities
+- Reconcile 5.1 headline scope with implementation and qualification evidence
+- Retain byte and enum identity in finite native effect scalars
+- Preserve tagged scalar arguments and resumptions across native effects
+- Propagate ordinary HALT through native callers with cleanup
+- Execute effect activations and lexical unwinding in native C
+- Require native parity for effect execution and lexical returns
+- Preserve complete row annotations across effect signature frontends
+- Validate concrete effect signatures and lower void effect returns
+- Carry effect handlers through the self-hosted NanoISA frontend
+- Retain lexical names for effect handler parameters
+- Preserve lexical function identity and recursive captures across NanoISA producers
+- Respect legacy binding visibility and discard native body values
+- Implement legacy independent binding groups in selfhost compiler
+- Retain pattern binding names and settle forward scalar inference
+- Preserve captured source names as advisory upvalue metadata
+- Preserve nested-function parameter and local names
+- Retain aggregate local names and canonical function layouts
+- Specialize generic callback choices in every conditional branch
+- Retain exact global array storage across checked mutations
+- Preserve structural generic identities and order union tuple payloads
+- Retain scalar array storage through record aliases and empty constructors
+- Lower ordinary aggregate union payloads across self-hosted compiler products
+- Validate C frontend value layouts before backend publication
+- Validate self-hosted value layouts before native and NanoISA publication
+- Reject cyclic native by-value layouts before artifact publication
+- Preserve module filename identity in native function symbols
+- Preserve module-owned union identity through parsing and both compiler routes
+- Retain enum parameter identity and native reduce storage types
+- Preserve concrete tuple layouts and imported callable values across compilers
+- Preserve concrete generic unions and selected scalar payload provenance
+- Preserve functional callback signatures through self-hosted compilation
+- Preserve callable union signatures across compiler routes
+- Check mixed service grants against the integrated publication contract
+- Link native module providers once while retaining private shared support
+- Avoid repeated static lookup and string dispatch during interpreted shadows
+- Index function declarations to reduce interpreter shadow lookup cost
+- Attribute compiler shadow timeout to cumulative suite execution
+- Preserve returned callable signatures and foreign headers in compiler builds
+- Resolve callable array parameter and invocation dependencies in C AOT
+- Infer complete generic callbacks for functional array operations
+- Carry callable values through functional array operations
+- Admit unreachable callable sites with bounded constant flow
+- Preserve callable loop bindings and inferred returned signatures
+- Retain callable array values and enforce complete mutation signatures
+- Restore checked array extraction from finite variant payloads
+- Order native callback declarations with recursive aggregate layouts
+- Retain complete native global types and initializer contexts
+- Preserve contextual callbacks through aggregate storage and C AOT
+- Specialize native generic bodies with complete metadata dependencies
+- Infer generic callbacks after ordinary argument constraints
+- Retain native contextual callback signatures and typedef dependencies
+- Specialize contextual generic callbacks through both NanoISA producers
+- Preserve signed string lengths in native C expressions
+- Admit rich tuple elements consistently in the self-hosted compiler
+- Retain recursive tuple identities through C generic checking and emission
+- Preserve canonical enum identities through C checking and emission
+- Preserve module-owned enum identities in the self-hosted compiler
+- Qualify both structural generic compiler stages with a clean bootstrap
+- Prepare enum identity candidate and retain module ownership failures
+- Retain generic enum and tuple producer parity failures
+- Qualify structural generics through the fresh full compiler seed
+- Infer structural generic types across the C NanoISA producer
+- Infer structural generic parameters in self-hosted checking and NanoISA emission
+- Prepare tested structural type matcher and retain both producer baselines
+- Record full compiler seed generic and module-loader qualification
+- Retain structural generic inference failure for both-producer implementation
+- Keep builtin tail calls out of source generic specialization
+- Preserve full generic array identities across C NanoISA checking and emission
+- Bound recursive generic specialization before artifact publication
+- Bind and emit concrete generic calls in the self-hosted compiler
+- Specialize direct generic calls in the C NanoISA producer
+- Preserve concrete generic call results and verify integrated globals
+- Fix native record name collisions and record callback source paths
+- Qualify generated Wasm read allocation failure recovery
+- Implement portable byte reads and complete byte builtin producer paths
+- Preserve portable imports and complete standalone catalog dependencies
+- Connect opt-in portable read calls to LLVM and Wasm execution
+- Complete mixed WebSocket source and product permission paths
+- Execute mixed WebSocket instances with checked VM and native policies
+- Own explicit WebSocket policies in mixed host grants
+- Carry mixed WebSocket values with bounded per-instance ownership
+- Verify mixed WebSocket flow with distinct timeout and instance obligations
+- Retain mixed WebSocket metadata with exact catalog counts
+- Connect explicit WebSocket policy to compiler and executable products
+- Lower WebSocket source through paired compilers and exact catalog wire
+- Check owned WebSocket source contracts in both compiler paths
+- Retain complete WebSocket companion contracts for compiler inputs
+- Expose explicit WebSocket grants and installed execution providers
+- Execute checked WebSocket bytecode in matched VM and native engines
+- Execute private WebSocket carrier calls with bounded strings policy and deadlines
+- Prepare exact WebSocket wire plans without widening public admission
+- Check WebSocket bytecode bodies across branches loops and indirect calls
+- Check WebSocket ownership flow with catalog-driven service arguments
+- Track WebSocket connection ownership across moves borrows and invocation cleanup
+- Share counted WebSocket transport with owned message copies and consuming cleanup
+- Validate counted-string WebSocket nominal metadata without enabling execution
+- Define the owned WebSocket catalog with counted messages and separate DNS authority
+- Install the resolver and enforce DNS deadlines in WebSocket connections
+- Bound private DNS resolution with an exec-based worker and validated result protocol
+- Distinguish final Make tool hashes from earlier string qualification artifacts
+- Carry counted strings through checked service helpers and both execution engines
+- Fail closed on capability entropy loss and support exact WebSocket artifact ABI
+- Replace unsafe WebSocket framing with checked protocol and owned sockets
+- Separate existing CI bootstrap and generation test budgets
+- Add explicit hostname resolution and owned socket buffer I/O
+- Stub service archives in bootstrap relink fixture
+- Retain full Nano File regression and WebSocket migration failures
+- Publish mixed service products with fresh per-catalog grants
+- Lower mixed service source graphs independently in C and Nano
+- Authorize mixed service instances through public grants and installed runtime
+- Execute mixed service instances through checked VM and native frames
+- Preserve per-instance File and TCP value lifetimes in mixed carrier
+- Check mixed service ownership and calls with instance-aware flow engines
+- Preserve mixed service instance identity through nominal module transport
+- Qualify TCP compiler bootstrap and test both service generations
+- Authorize TCP source publication and supervised execution explicitly
+- Lower checked TCP source through both compiler implementations
+- Expose checked TCP execution through explicit public grants
+- Execute checked TCP bytecode through matched VM and native engines
+- Carry TCP values through shared runtime ownership and frame protocols
+- Retain TCP transport and checked loop and indirect preparation
+- Check TCP ownership across decoded acyclic bytecode bodies
+- Validate distinct TCP nominal maps through the shared bounded engine
+- Check TCP source ownership before admitting wire execution
+- Retain File and TCP identities through paired source planning and namespaces
+- Carry checked File and TCP inputs through both compiler generations
+- Prepare checked TCP documents through the shared bounded binding engine
+- Define checked TCP catalog and bridge numeric endpoints to owned values
+- Carry TCP owners through affine results and checked borrows
+- Own nonblocking TCP connections with explicit completion and cleanup
+- Qualify File bootstrap generations and require paired source CI
+- Retain bootstrap closure failure and isolate qualification cache
+- Carry File callable source through paired compilers and canonical wire output
+- Connect checked indirect File execution to public consumers
+- Support explicit shared and exclusive indirect File borrows
+- Carry callable File arguments and results through checked indirect plans
+- Repair GCC carrier fixture and private File disassembly coverage
+- Execute checked indirect File calls in matched VM and native adapters
+- Align bootstrap and opcode coverage fixtures with File integration
+- Add checked indirect File carriers and repair interrupted CI installs
+- Run all indirect File query layers as one platform gate
+- Integrate File host support and bounded shadows into bootstrap
+- Qualify full File driver corpus and retain compiler deadline evidence
+- Fix compiler warnings blocking Linux and Darwin CI
+- Support shared File loans across both compiler pipelines
+- Carry multiple exclusive File borrows through both compilers and runtimes
+- Fit cyclic File source validation within its retained-state budget
+- Publish independently lowered File programs through the Nano compiler
+- Publish checked File programs through the C compiler drivers
+- Supervise File shadow suites before compiler publication
+- Lower checked File sources independently in Nano and bound native validation costs
+- Lower checked File sources through verified VM and native consumers
+- Retain independent File ownership transfers through source checking
+- Check service bodies independently and retain qualified record call transport
+- Include compiler service dependencies in generated wrapper links
+- Retain service type identities through both parsed annotation pipelines
+- Resolve complete service namespaces before source lowering
+- Batch CI lookup and coverage repairs with combined acquisition qualification
+- Retain C acquisition qualification and the remaining sanitizer timeout evidence
+- Retain immutable companions in the C loader with environment-owned cleanup
+- Qualify actual Nano companion acquisition through the full bootstrap
+- Retain Nano acquisition tests and bootstrap host closure refusal evidence
+- Pin the compiler input artifact in the guarded bootstrap host closure
+- Acquire immutable service companions in the Nano compiler driver
+- Qualify companion context ABI and owned string cleanup across VM and native AOT
+- Expose immutable companion contexts through the typed compiler artifact ABI
+- Size bounded CI shadow deadlines from retained execution timings
+- Qualify service origins through raw bootstrap and all source drivers
+- Retain per-shadow timings and isolated component logs for CI failures
+- Retain canonical File service origins in both compiler drivers
+- Preserve imported function source context and run C unit gates directly
+- Fix qualified imported literals in C-seed shadows and native output
+- Add bounded immutable File companion snapshots for source compilation
+- Restore complete example compilation and preserve explicit module drivers
+- Support metadata callables and owned direct calls across compiler producers
+- Retain verified C owned-introspection candidate and refusal controls
+- Prepare shared callable regression for both compiler producers
+- Retain C metadata callable and declared-source identity candidates
+- Retain validated self-hosted metadata callable candidate
+- Qualify introspection fixed point and all installed producers
+- Record remaining introspection callable and owned-route failures
+- Lower source module introspection through self-hosted NanoISA
+- Validate introspection declarations before reachability selection
+- Expose self-hosted introspection gaps with shared producer checks
+- Generate module index before freezing bootstrap inputs
+- Retain bootstrap index ordering regression and prepared dependency fix
+- Qualify indexed compiler fixed point and installed-stage regressions
+- Distinguish current release qualification from historical checkpoints
+- Index module bindings without changing owner identity or precedence
+- Qualify indexed bindings through native execution and full-source profiling
+- Preserve full-source profiling guard failure and corrected harness
+- Measure module binding scans and retain indexed lookup candidate
+- Retain Linux raw bootstrap timeout evidence for release diagnosis
+- Preserve ordinary record identity beside resource ownership
+- Preserve tested ordinary record verifier and native candidate
+- Trace mixed record product refusals through shared verifier authority
+- Record mixed ownership product and sanitizer bootstrap blockers
+- Preserve managed imported globals and native product linker flags
+- Invoke imported callable globals through their declaring storage
+- Resolve qualified global writes through their declaring storage
+- Reject conflicting self-hosted global imports while preserving local precedence
+- Resolve explicit relative imports from their source directory
+- Retain remaining import assignment path and alias conflict failures
+- Resolve C-seed public global imports without duplicating storage
+- Preserve C-seed module global storage and native function identity
+- Resolve self-hosted public global aliases to declaring-module storage
+- Qualify public-global parser metadata through bootstrap and regular gates
+- Preserve explicit public global declarations in both frontend ASTs
+- Retain public imported-global baseline and ordered implementation contract
+- Allow bounded coverage dependency downloads without consuming test budget
+- Carry imported header integers through both self-hosted compiler stages
+- Carry effective linker flags into bootstrap native products
+- Parse complete C-header integer literals and retain unsupported-value refusals
+- Materialize checked C-header integers after lexical bytecode resolution
+- Preserve shadow dependency diagnostics and qualify nested array contexts
+- Complete typed SQLite native adapters and repair bootstrap host qualification
+- Preserve explicit module functions over imported C header constants
+- Qualify legacy emitter retirement with an isolated fixed point (#983)
+- Retain bootstrap cache interference and Linux header collision evidence (#982)
+- Preserve coverage linking and module compiler fixture selection (#982)
+- Freeze extern regression as NanoISA test data and retire legacy emitter (#983)
+- Retire obsolete compiler drivers while preserving phase regressions (#983)
+- Lower selected-owned unions through the self-hosted producer (#981)
+- Use selected sanitizer compiler in native fault-injection tests (#982)
+- Honor sanitizer compiler selection and keep collection fixtures warning-clean (#982)
+- Lower declared globals through the self-hosted ownership producer (#981)
+- Record integrated C ownership and global source qualification (#981)
+- Lower checked globals and complete C selected-owner corpus (#981)
+- Execute scoped typed globals through VM and native C (#981)
+- Analyze global initialization across owned helper calls (#981)
+- Declare exact global storage types before owned execution (#981)
+- Connect C source resource unions and retain global-state acceptance gap (#981)
+- Execute selected resource union ownership through VM and native C (#981)
+- Lower native ownership from converged instruction facts (#981)
+- Qualify installed array slicing and retire legacy helper harness (#979)
+- Track selected union ownership through atomic local transitions (#981)
+- Retain exact owned union declarations before executable transfers (#981)
+- Retain full scalar-match gate and C-seed ownership refusal (#981)
+- Type trimmed strings before array checking and retain both ownership stages (#979, #981)
+- Track installed ownership qualification failures in release scope (#981)
+- Retain installed match success and ownership lowering failures (#981)
+- Preserve array identity and checked literal context through NanoISA (#979)
+- Replace legacy match backstop generation with verified NanoISA (#981)
+- Lower integer and wildcard match guards with scoped block values (#981)
+- Retain full passing parser and fresh bootstrap evidence (#978)
+- Record passing snapshot diagnostics and start full qualification (#980)
+- Retain snapshot ENOSPC diagnostic and distinct CI terminals (#980)
+- Normalize exact and tagged record fields at array writes (#978)
+- Preserve native nested array children and byte collection roots (#979)
+- Preserve recursive array element context through both frontends (#979)
+- Record final byte-array native regression
+- Preserve native byte array tags, narrowing and tagged pop (#979)
+- Pin byte-array tag and narrowing acceptance before native admission (#979)
+- Record final Json native regression evidence
+- Preserve Json artifact ownership and opaque null returns (#978)
+- Give opaque comparison controls complete executable modules
+- Retain exact Json artifact signatures and opaque comparison semantics
+- Record terminal integrated list and full snapshot gates
+- Record actual schema progression to Json host boundary
+- Release managed list roots in both NanoISA producers
+- Record fresh installed-stage opaque import qualification
+- Retain opaque declarations and literal nulls through canonical compilation
+- Record passing integrated byte-array component gate
+- Lower byte-array storage and widen self-hosted integer operands
+- Retain full parser progress and schema Json lowering blocker
+- Preserve checked array literal storage across contextual type checks
+- Retain byte-array literal backend mismatch and contextual typing prerequisite
+- Trace selected shadows when NanoVM reaches their execution markers
+- Retain full parser shadow-trace failure and assembler diagnostic evidence
+- Preserve shell expansion in uncaptured compiler flag fragments
+- Retain optional popped records and qualify native ownership paths
+- Preserve scalar pop absence and retained closure environments
+- Lower list removal and retain native pop qualification failures
+- Preserve typed root cleanup when cleared locals cannot be observed
+- Lower self-hosted list insertion and retain native record cleanup failure
+- Retain paired parser failure exposing missing token list insertion
+- Translate array slices with copied storage and retained callable environments
+- Isolate File parser publisher Make from closed jobserver descriptors
+- Use the assembler build target for array slice qualification
+- Lower self-hosted array slices and expose remaining native parity gaps
+- Record array slice NanoISA parity gaps before legacy retirement
+- Record integrated compiler qualification and GitHub tracking activation
+- Use GitHub Issues as the project task ledger (#975)
+- Record lexical correction bootstrap fixed point and completed unit gates
+- Qualify lexical callee correction against C checker and scope gates
+- Honor lexical callees and replace legacy environment text tests
+- Move File parser fixture emission checks onto NanoISA
+- Retain core gate shadow deadline failure at unchanged input
+- Execute supported callable roots and retain snapshot recovery evidence
+- Exercise retired global names through all installed compiler stages
+- Qualify checker retirement with a raw compiler fixed point
+- Require source declarations for retired transpiler globals
+- Move native shadow acceptance from legacy C emission to NanoISA
+- Record complete compiler qualification for shared array writes
+- Propagate actual writes through nested shared array handles
+- Retain passing compiler-product and assembler recovery qualification
+- Keep linker flags in link jobs and qualify the selected Darwin linker
+- Retain checked record-array views inside copied compiler records
+- Propagate shared record-array write shapes through guarded caller views
+- Reduce mutable record-array call shape loss and retain rejected fix evidence
+- Distinguish NanoISA lowering from backend diagnostic failures
+- Replace legacy build component with the NanoISA emitter
+- Retain capture qualification disk-space recovery evidence
+- Lower lexical captures through self-hosted NanoISA products
+- Retain clean native closure-array compiler qualification
+- Check anonymous functions in their lexical creation scopes
+- Retain distinct closure-array baseline abort evidence
+- Retain owned closure environments through native function arrays
+- Carry owned closure environments through native calls and records
+- Trace callable targets through closure captures before native lowering
+- Retain clean native function-container compiler qualification
+- Lower named function containers through the self-hosted producer
+- Preserve function array tags, aliases and target identity natively
+- Preserve native function identity in aggregate fields
+- Execute native function values through checked indirect dispatch
+- Resolve native callable targets before representation inference
+- Retain finite callable targets in native shape constraints
+- Lower computed function values into verified NanoISA calls
+- Retain complete product qualification and computed-call release gap
+- Bootstrap through two raw NanoISA generations before native installation
+- Route self-hosted compiler products through verified NanoISA
+- Resolve field metadata without rebuilding its index per access
+- Record clean Darwin raw VM compiler fixed point
+- Amortize native collection over the complete retained heap
+- Bound native record call frames and retain Darwin host-link evidence
+- Include combined declared host objects in bootstrap qualification
+- Pin retained native host inputs in the raw bootstrap guard
+- Reconcile verified compiler repairs and order the NanoISA product cutover
+- Reuse invocation-local module validation so compiler shadows meet their deadline
+- Record sanitized shape coverage and the remaining self-hosted deadline failure
+- Keep deferred array read results separate from native element storage
+- Record pushed native qualification draft and recovered GitHub access
+- Repair deferred native type inference and Darwin qualification
+- nanolang 5.1: Keep `wrapper_gen` explicitly packaged-interpreter-only in the CLI and documentation. (task_7d654304b594442f9ca555658ab2b44a) (#973)
+- nanolang 5.1: Complete WebAssembly translation from NanoISA rather than from the NanoLang AST. (task_469ca558b6e94964b05cf3eef5d89900) (#972)
+- nanolang 5.1: Reconcile the legacy `string_from_char` alias so VM and AOT resolve the same host contract. (task_4dd0ab35820f4e57ad43d608af1bf395) (#971)
+- Make nanolang's Memory Sanitizers job finish within its time budget (task_bb7a198c6d5c430baca291f999785f76) (#970)
+- nanolang 5.1: Complete LLVM IR translation from NanoISA rather than from the NanoLang AST. (task_44cc86faa3d344a98b8bf4d12c38397b) (#968)
+- nanolang 5.1: Lower `CALL_EXTERN` only through the declared host ABI and refuse unsupported imports. (task_61022d7777e741d9a067ac617ae9abc8) (#967)
+- nanolang 5.1: Replace the C seed ownership prototype with path-sensitive analysis; both frontends need the sa… (task_2739cdd57fc94ee4a95514e96ebd3fee) (#966)
+- nanolang 5.1: Define Boolean List syntax and backend parity before the compiler product claims list coverage. (task_1c415570e0904bf083a6274debc73fc1) (#965)
+- Fix nanolang binary64 reconstruction refusal under sanitizers (task_c823774da05944e5b80e676b5bbe4958) (#964)
+- Fix the two nanolang corpus programs that fail under sanitizers (u8/bytes) (task_a39c3a86cb8f4a1cb73a3ee82943f915) (#963)
+- nanolang 5.1: Cover compiler functions, records, control flow, arrays, strings, modules, and declared host AB… (task_4b883e3f334e405f847546bdd773c18b) (#962)
+- nanolang 5.1: Reclaim shared static arrays and owned elements at an alias-safe interpreter boundary. (task_f4b6e158fa424c278903ae8b7d4fec42) (#961)
+- Ratchet the coverage gate at the measured 40% baseline (#959)
+- nanolang 5.1: Propagate transitive foreign header paths through C-seed module compilation. (task_f8d1480bd20d48759f3f0ca34565a527) (#958)
+- Raise CI shadow budget and fix wrapper object-root paths (task_63679411) (#956)
+- nanolang 5.1: Make C11 the canonical AOT consumer of NanoISA without a VM process dependency. (task_9f95d78c2f4a47b8b53196ce4d7a2d91) (#957)
+- nanolang 5.1: Infer C-seed loop element metadata for inline and computed arrays; compiler-source lowering dep… (task_b757c580964340b6a62c92a0385e81ec) (#955)
+- Finish the nanolang 5.1 (One IR) roadmap items (task_224e827f2ed04cd5bae392c304a2ea2a) (#954)
+- Make nanolang CI green so it can be the landing gate (task_941cb0d7c43b4d479188e42ea810dfe2) (#953)
+- Stop the cache sync walk at an ancestor the sandbox may not open (#952)
+- Declare the C library build deps in the MAC contract (#951)
+- distinguish method count from assertion count
+- seal corrected actual Make native-link acceptance
+- classify final PR945 hosted terminals
+- retain PR945 hosted link and verifier failures
+- retain isolated RISC-V strict build and cross-backend checks
+- scope isolated RISC-V strict build correction
+- Record verified lossless Forth arithmetic archive
+- Seal corrected Forth arithmetic across seven configurations
+- retain arithmetic collector-tool inventory terminal
+- require atomic floating double-cell publication
+- define complete Forth arithmetic boundary policy
+- retain original Forth narrative beside integration
+- seal canonical Forth ordinary integration
+- seal corrected Forth signed-double qualification
+- retain Darwin Forth extraction interpreter terminal
+- record Forth runtime carrier mismatch before correction
+- Record fresh current-main artifact integration on both hosts
+- Record full Forth snapshot closure and Darwin tool selection
+- Seal instrumented artifact acceptance and native argument-state gates
+- Retain missing Forth qualification spec prerequisite
+- Use unsigned magnitude when printing the minimum Forth cell
+- Record retained Forth decimal minimum-cell sanitizer failure
+- Retain verifier diagnostics as scoped CI failure artifacts
+- Scope hosted verifier diagnostic retention before implementation
+- Link remaining double arithmetic policy task
+- Check signed double packing and modular doubling boundaries
+- Preserve imported native entry signatures while discarding unused arguments
+- Preserve imported entry signature in native argument-state repair
+- Double Forth cell bits using unsigned shifts and carry
+- Specify unsigned two-cell modular doubling before correction
+- Pack signed Forth double cells without negative shifts
+- Record defined signed double packing and separate arithmetic boundary
+- Emit process argument state only for consuming native hosts
+- Record strict native argument-state emission prerequisite
+- Retain strict UBSan evidence for empty code append semantics
+- Return the current offset for empty NanoISA code appends
+- Record empty NanoISA code append sanitizer repair before implementation
+- Record compiler-selection qualification boundary before corrected gates
+- Preserve selected compiler and instrumentation when linking artifact tests
+- Record instrumented artifact link repair before implementation
+- Record fresh current-main VM teardown qualification
+- Release retained callable owners during VM destruction
+- Record trapped callable teardown acceptance before independent landing
+- Record generated-reference link gate evidence and remaining integration
+- Preserve copied reference links against their original source
+- seal private mixed VM matrix and corrected neighbors
+- retain neighbor capacity and copy-metadata preflights
+- pass explicit absent contexts in legacy proof controls
+- seal paired private global-flow query qualification
+- Retain Linux and Darwin source-location integration checks
+- retain scanner order in global slice facts
+- Report executing VM source locations across calls and fusion
+- exercise precise private global flow and failure bounds
+- Track precise private global paths and invalidatable type snapshots
+- Design precise global flow prerequisite for private mixed VM
+- Supply standalone argument globals for private VM fixture
+- Correct nested VM fixture entry naming and strict formatting
+- Preserve exact private VM fixture input snapshot bytes
+- Prepare complete private mixed VM runtime fixture checkpoint
+- Prepare mixed VM alias error and allocation fixture cases
+- Guard private scalar operand tags before consumed-root error paths
+- record private scalar wrong-tag ownership prerequisite
+- Implement distinct private ordinary mixed VM activation and root lifecycle
+- nanovm: retain immutable service code facts per invocation
+- Prepare private copied image and bounded acyclic release infrastructure
+- bound private acyclic heap release by exact layout edges
+- narrow shadow classification cache lifetime
+- record mandatory-shadow margin repair
+- record mixed VM handler and collector prerequisites
+- define distinct private ordinary mixed VM activation
+- seal current byte-aware execution-plan integration
+- require the expanded byte recipe inventory count
+- retain stale recipe-count wrapper terminals
+- nanoisa: describe byte conversion in copied mixed execution plans
+- record post-byte query integration before recipe update
+- Qualify current-main byte integration and retain compiler selection failure
+- Retain byte backend cross-target qualification and historical failures
+- Qualify Darwin stack policy on current main
+- seal copied execution-plan query qualification
+- include private mixed layout declarations
+- retain plan fixture private-header compile terminal
+- Clarify Darwin native flag boundary
+- Bound Darwin self-host compiler stack frames
+- Qualify imported scalar unions on current main
+- assert current managed support and preserve genuine profile refusals
+- record stale managed profile neighbor controls
+- record copied-plan allocation classification prerequisite
+- require exact memory status for plan allocation failures
+- Select supported LSan contract gate explicitly
+- Record explicit LSan harness boundary
+- Record affine contract failure qualification
+- Guard affine contract length backpatches
+- Record frontend leak boundary in contract gate
+- Plan contract backpatch failure safety
+- Record imported union Darwin qualification
+- Retain imported scalar union source identity
+- Plan imported union source closure
+- Record imported union source boundaries
+- Define imported scalar union source parity
+- Record mixed declaration union restack
+- Record current canonical union integration
+- Seal Darwin scalar union source parity
+- Record source borrow producer prerequisite
+- Record source borrow metadata prerequisite
+- Record Darwin source borrow compiler boundary
+- Record scalar union adjacent boundaries
+- Implement observable scalar union source parity
+- Scope observable affine union source parity
+- prepare copied mixed execution-plan query controls
+- record scalar LLVM target layout correction
+- instrument emitted byte-conversion LLVM memory accesses explicitly
+- record generated byte qualification findings before correction
+- preserve trap failure evidence and optimize both Wasm routes
+- record counted initializer identity disagreement
+- retain cross-backend byte conversion acceptance cases
+- Retain final parser provider integration evidence
+- Lower exact byte conversion in generated C and LLVM
+- Define generated byte conversion and ownership acceptance
+- preserve existing dynamic VM frame depth in mixed consumers
+- fix the generated mixed invocation frame bound
+- define matched generated mixed graph admission dependencies
+- Record raw conversion integration scope
+- Qualify integrated File parser compiler and provider closure
+- Retain verified module and unchanged output sentinel artifacts
+- Seal raw byte conversion qualification and retained setup failures
+- seal counted mixed storage qualification on both hosts
+- Honor the selected compiler for the byte result guard
+- retain counted neighbor selector prerequisite
+- Record raw byte qualification setup prerequisites
+- synchronize embedded counted runtime testing hooks
+- preserve counted setup target and generated-input terminal
+- Keep byte conversion test discovery scoped to its fixture
+- Test raw byte conversion tags and owned argument recovery
+- Keep publisher byte-path evidence portable across checkouts
+- define counted mixed record-array native and Wasm corpus
+- Qualify paired File declaration parsing and bounded match cleanup
+- scope raw byte conversion checkpoint before implementation
+- reconcile merged emitter and native diagnostic tasks
+- expose guarded counted allocator observation callbacks
+- retain exact allocator fault and peak requirements
+- seal strict example qualification and setup histories
+- define counted mixed record-array runtime acceptance
+- record complete strict-example qualification on both hosts
+- distinguish strict-example setup findings from product defects
+- record Bullet capture language prerequisite
+- seal paired private record array query qualification
+- record strict REPL dependency shadow failure
+- retain two-platform comparison grouping qualification
+- retain first example runner inventory failures
+- name retained union fixture declarations
+- cover empty match cleanup and retained aliases
+- scope remaining example time FFI repair into 5.1
+- complete private origin relationship controls
+- stage private record array origin fixture draft
+- Clarify sealed report total including aggregate maps
+- Seal both-host layout repair and complete source comparison evidence
+- scope measured empty-match cleanup ownership repair
+- scope C-seed binary operand grouping parity
+- Record two newly reached verifier corpus blockers
+- retain macOS CI tool selection controls
+- retain both frontend diagnostic streams in refusal checks
+- name expected parser comparison results explicitly
+- select Homebrew LLVM for macOS sanitizer gates
+- scope explicit macOS CI sanitizer tool selection
+- Add private bounded record array origin preparation without admission
+- Retain product-copy symlink preflight failure
+- Rename private exports in embedded layout fault decoder
+- Record canonical layout fixture duplicate-symbol failure
+- bindings: avoid reserved byte keyword in generated shadow locals
+- retain paired strict example timing qualification
+- observe actual metadata destructor frees in parser fixture
+- scope strict example and union contract review repairs
+- isolate unchanged verifier checks before mixed origin query
+- Record independent final admission integration audit
+- qualify diagnostics helper in match parser shadow
+- define record array origin consumer before mixed execution
+- cover paired zero-field matches and direct backend refusal
+- retain native compiler selector qualification and timeout evidence
+- Retain Darwin public include-selection terminal
+- Restore unrelated canonical Make comment bytes
+- Retain Darwin public preflight quoting correction
+- Retain public integration LLVM selection terminals
+- parser: retain empty match bindings only for exact zero-field variants
+- verify mixed declaration evidence and canonical integration
+- preserve const token value in service parser fixture
+- Seal private affine constructor repair and integrated admission gates
+- Seal complete mixed declaration query qualification on both hosts
+- honor selected native compiler for aggregate sanitizer gates
+- record Darwin sanitizer startup diagnosis
+- Retain owner authority caller linker selections
+- Retain constructor driver link failure and exact provider correction
+- scope retained Darwin native timeout diagnosis
+- Separate mixed union cleanup from loop for strict Clang
+- Record strict Clang mixed fixture formatting terminal before correction
+- use first-person service list diagnostics
+- trim copied service list provider whitespace
+- Forward selected flags to affine constructor qualification
+- Check private affine variant storage and allocation recovery
+- record independent capture flag evidence review
+- Qualify copied mixed declaration identities and bounded failures
+- specify paired File declaration parser qualification
+- retain assembler capture flag qualification
+- specify assembler capture flag propagation repair
+- Initialize variant storage in both private affine constructors
+- Record missing private affine variant storage before repair
+- retain independent cyclic File integration review
+- Record first integrated mixed-admission crash before bounded diagnosis
+- Attach independent original public cyclic seal audit
+- Seal fresh canonical public cyclic integration on Linux and Darwin
+- Seal service admission and unchanged emitter acceptance on Linux and puck
+- Project complete copied mixed union and array declaration facts
+- Count real service predicates across providers and retain transaction boundaries
+- Record independently verified array integration and publication correction
+- Specify mixed forward-layout prerequisite before decoder changes
+- Share exact service facts only within a synchronous core admission
+- specify paired File source implementation checkpoints
+- Commit exact retained Darwin debug reports from array integration seal
+- Record missing retained array integration Git reports
+- Design stack-scoped service facts for one core admission transaction
+- Record array query independence from token ABI integration
+- Record independent token integration audits and current endpoints
+- Seal paired public cyclic File qualification and retained terminals
+- Pin mixed declaration flags and validation precedence before implementation
+- Seal final token and schema provider closure after canonical integrations
+- Define complete mixed declaration projection before consumer activation
+- Preserve ordinary declaration scope after indirect plan integration
+- Seal fresh token ABI integration with scalar union ownership
+- Preserve array declaration acceptance across passive repair
+- Record independent indirect hosted integration audit
+- Preserve indirect plan acceptance across passive gate repair
+- Seal ordinary array query against merged affine union core
+- Seal indirect hosted plan against canonical affine union core
+- Record independent current passive integration audit
+- Seal passive CFG integration with current affine union core
+- Link indirect integration correction to MAC ledger
+- Record indirect integration sanitizer selector failure
+- Seal fresh paired token and schema integration on Linux and Darwin
+- Seal fresh passive CFG integration on both hosts
+- Assert native public cyclic replay does not call VM bridge
+- Record native cyclic bridge counter fixture prerequisite
+- Make fixture loop boundaries explicit under strict warnings
+- Record first admission fixture strict compilation terminal
+- Track capture recipe flag propagation independently
+- Seal current-main affine union restack
+- Retain Clang package compiler selection terminal
+- Record Darwin schema interpreter prerequisite
+- Add focused ordinary admission lifetime and host-boundary controls
+- Seal PR910-integrated affine union gates
+- Record independent token and generator acceptance audit
+- Retain paired installed header first terminals
+- Preserve strict C and C++ ISA header inclusion
+- Record installed C++ header prerequisite before correction
+- Record independent passive qualification audit
+- Describe private certificate storage without an unmeasured ABI count
+- Reuse ordinary admission only across synchronous assertion resumes
+- Seal bounded cyclic relink after canonical checker and Wasm merges
+- Define ordinary assertion-resume admission lifetime before implementation
+- Record independent paired indirect hosted plan audit
+- Retain puck Python archive preparation terminal before explicit selection
+- Seal paired passive CFG and strict native helper qualification
+- Record two-host affine fixture correction
+- Seal affine union Linux qualification
+- Make affine union fixture strict-GCC clean
+- Record affine union Linux fixture warning
+- Reference optional binary64 parser in emitted hosted main
+- Record first passive gates and strict native helper follow-up
+- Seal paired token counts and complete schema generator qualification
+- Record affine union verifier qualification
+- seal paired indirect hosted qualification and first failures
+- Document affine union identity qualification
+- Check passive internal joins boundaries limits and allocation recovery
+- Give schema prefix checks an explicit shadow target
+- Record builtin shadow policy disagreement before generator correction
+- pair indirect arity buffer with hosted allocation tracker
+- Prove bounded forward control flow inside version-two passive nodes
+- Retain integer lengths in schema name ordering
+- Record strict generator ordering helper length mismatch
+- Retain paired match repair qualification and distinct full-suite failures
+- Tighten affine union identity and match proofs
+- Use existing public wrappers in schema generator shadows
+- Define bounded internal passive node control-flow proof
+- Record preexisting generator shadow extern boundary failures
+- qualify copied indirect File hosted plans before execution
+- Retain fresh baseline attribution for two full-suite failures
+- Use typed JSON boolean accessor in independent schema generator
+- Record actual schema generator integer boolean mismatch
+- Record passive-flow and emitter-shadow full-suite failures
+- Track paired grammar keyword semantics beyond fixture rename
+- Avoid reserved grammar keyword in token count fixture
+- Record reserved grammar local fixture terminal before correction
+- Retain future token producer C and record full source followups
+- Make token fixture imports and integer length boundaries explicit
+- Record token paired native declaration and length diagnostics
+- retain Darwin transport sanitizer selector failure
+- Check token removal through its source-level void contract
+- Retain token copy setup and Nano fixture signature terminals
+- specify cyclic public gate bounds and provider attribution
+- retain independent array-query audit and Apple attribution limit
+- Use the token list accessor across the opaque bridge boundary
+- Retain token bridge incomplete-type compile terminals
+- preserve service-first refusal in VM underflow corpus
+- record service-first VM underflow fixture mismatch
+- prepare granted cyclic File corpus and installed controls
+- pin callable staging and candidate capacity formula
+- Require isolated full schema parity and exact token test discovery
+- scope exact indirect File startup and capacity conjunction
+- Record token fixture discovery and full schema parity blockers
+- Retain complete decoded token byte counts across paired compiler schema
+- seal ordinary array declaration queries and corrected neighbors
+- preserve missing selfhost compiler preparation terminal
+- record generic union call match identity CI defect
+- Record token bridge declaration and copy prerequisites
+- Pin raw token count semantics and paired rebuild prerequisite
+- match qualified resource-string declaration authority
+- retain baseline resource-string fixture mismatch
+- define explicit public cyclic File admission
+- Specify paired File source parsing lowering and shadow acceptance
+- distinguish preflight and checked decoder allocation failures
+- Seal exclusive File publisher and explicit CLI platform qualification
+- fault real ordinary authority decoder allocations
+- seal canonical cyclic dispatch integration and independent audit
+- record stale ordinary authority allocation injection
+- retain Linux driver interpreter provenance limitation
+- Qualify raw filename publication against exact filesystem support
+- retain filesystem filename refusal before fixture correction
+- retain fresh integrated read-text query provider acceptance
+- Include Darwin entropy declaration for publisher and hooks
+- record Darwin entropy declaration build failure
+- Cover existing-target input symlink alongside dangling refusal
+- qualify private read-text Wasm hosts on Linux and Darwin
+- seal private matched cyclic File dispatch qualification
+- cover complete array tables mixed envelopes and retained identities
+- retain puck neighbor tool-discovery boundary
+- Prepare publisher lifecycle fault and actual CLI qualification fixtures
+- preserve wasm-ld invocation spelling
+- exercise private ordinary array declaration and failure boundaries
+- retain Wasm linker invocation preflight failure
+- Track complete descriptor headers in publisher build
+- record remaining publisher header prerequisites
+- Build publisher providers with scoped compile flags and pin retry limit
+- record publisher compile flags and interruption boundary findings
+- record partial service claim query edge
+- prepare real Wasm read-text boundary and lifetime controls
+- separate cyclic replay registry return statement
+- retain cyclic replay registry strict compilation failure
+- Add anchored exclusive File binding publisher and explicit CLI
+- terminate unreachable cyclic dispatch fixture code
+- retain cyclic dispatch unreachable fallthrough refusal
+- retain cyclic dispatch preparation launch ordering terminal
+- pin ordinary array shared-reader implementation boundaries
+- pin publisher byte diagnostics and actual binding merge
+- retain actual strict binding merge without closing source parent
+- pin anchored exclusive File binding publisher contract
+- name the retained cyclic fixture entry without macro collision
+- retain first cyclic dispatch fixture entry compilation failures
+- seal private structural layout qualification
+- isolate cyclic dispatch discovery and recover every emitter fault
+- record cyclic dispatch fixture review corrections before gates
+- seal strict File binding byte and allocation qualification
+- retain independent indirect ownership audit and integration identity
+- isolate private layout unittest discovery
+- record private layout runner discovery correction
+- assert absent fault injection in linked binding fixture
+- record strict binding linked fixture warning before correction
+- prepare matched private cyclic dispatch and native agreement controls
+- reuse the retained runner present on the shared-envelope base
+- cover private array layout profiles and bounded allocation failures
+- pin real Wasm read-text embedding boundary before implementation
+- seal private indirect ownership qualification and retained failures
+- Prepare strict binding fault corpus and retained byte qualification runner
+- record private retained-layout prerequisite for array authority
+- keep cyclic allocation control in explicit original mode
+- retain cyclic fixture compile failure after internal extension
+- check successful candidate transfers allocate nothing
+- Prepare bounded strict File document bytes and immutable binding render
+- retain exact native adapter inputs across canonical integration
+- align array authority with the agreed shared ownership envelope
+- seal private native read-text adapter matrix and retained terminals
+- cover indirect candidate ownership and complete preparation faults
+- Bound strict binding allocation work and record partial NSI cleanup defect
+- specify matched private cyclic File dispatch and fuel
+- pin bounded Homebrew continuation and object identity checks
+- assert unhooked host observer state remains untouched
+- retain Homebrew unhooked observer warning before fixture correction
+- Specify strict File binding publication and paired source prerequisites
+- derive exact LLVM forwarding target from retained frontend IR
+- preserve Darwin target normalization terminal before fixture correction
+- retain configured LLVM selection in target probe
+- retain missing LLVM selection in target probe
+- retain adapter helper discovery preflight and narrow correction
+- Seal ordinary source plan acceptance with canonical provider closure
+- complete copied-path and host-context boundary controls
+- seal cyclic carrier canonical integration gates
+- Share the ownership v3 extension envelope
+- Clarify indirect candidate state and original stack accounting
+- retain private read-text native and LLVM boundary controls
+- Record bounded source plan provider integration gates
+- Specify every-candidate indirect File ownership composition
+- seal private cyclic carrier qualification and first terminals
+- Seal paired descriptive File plan qualification and retained failures
+- Define shared ownership extension envelope
+- clarify read-text error precedence and context disjointness
+- pin borrowed read-text adapter and copied managed return contract
+- Tighten affine union identity contract
+- Retain independent indirect query seal and integration audit
+- Emit exact affine scalar union instances
+- Record unchanged indirect qualification inputs at integration
+- Compare validated complete text spans with byte string equality
+- Record measured boundary-shadow deadline before exact-span fast path
+- retain root identities before expected carrier failures
+- Seal private indirect target query qualification on Linux and macOS
+- Record bounded shadow deadline diagnostic before changing the corpus
+- preserve qualified read-text inputs across canonical integration
+- assert cyclic carrier execution allocates no project storage
+- Use canonical bridge header and explicit fixture result types
+- Record first Darwin source-plan module and fixture diagnostics
+- Brace generated corpus checks without changing predicates
+- Record strict generated corpus formatting failure before correction
+- Record indirect qualification extraction compatibility failure
+- Seal bounded Linux and Darwin read-text query acceptance
+- Isolate indirect candidate mismatch and sanitizer controls
+- prepare private cyclic carrier and fuel qualification
+- Execute affine scalar unions in VM and native C
+- Stage private indirect File target acceptance fixtures
+- Verify exact affine scalar union runtime
+- Retain exact shadow selection and timeout-safe command output
+- Check linked query observer remains free of injected failures
+- Record first read-text query and neighbor terminal corrections
+- Record descriptive fixture shadow and timeout evidence gaps
+- Record read-text runtime-inventory preflight correction
+- Prepare paired descriptive File plan qualification fixtures
+- Prepare private read-text query controls and retained gates
+- Prepare private bounded File callable target reports
+- Retain exact scalar union variant facts
+- Specify exact affine scalar union instances
+- Add private bounded read-text declaration query for review
+- Preserve counted text spans in the Nano descriptive plan
+- Record counted Nano request extent gap before source fixtures
+- bound callable query workspace and transfers
+- distinguish unreachable and uninitialized callable flow
+- Clarify read-text query proof and bounded validator delegation
+- define closed-target File call checkpoints
+- specify cyclic File physical witnesses and fuel protocol
+- Prepare paired nonexecuting File source identity plans
+- Scope portable read-text host linkage and managed result ownership
+- seal cyclic hosted public-archive integration on both hosts
+- reconcile original managed-string lifetime acceptance
+- Pin staged binding-directory publication and descriptive request inputs
+- specify cyclic hosted and public archive integration boundary
+- Define paired File source declaration and NSI publication prerequisites
+- retain current-main managed-string integration evidence
+- seal nonexecuting cyclic hosted qualification on Linux and Darwin
+- Distinguish original and final public File artifact totals
+- Seal canonical public File package and cyclic refusal integration
+- seal original and optimized managed-string acceptance
+- Retain independent public File artifact and current-input audit
+- prepare full cyclic hosted facts and allocation qualification
+- Seal bounded public File API package and both-host qualification
+- Record native IR tool selection before remaining File neighbors
+- Assert linked public control observes no injected reentry hooks
+- Record remaining public Clang fixture and compiler-selection terminals
+- specify matched cyclic File execution before admission
+- Preserve admitted managed neighbor programs as execution controls
+- Assert public native replay never uses the VM bridge
+- Record strict native replay counter finding before assertion
+- Record remaining stale managed neighbor refusal expectations
+- Keep strict public fixtures portable and unambiguous
+- Record public registry and Darwin fixture compile terminals
+- execute admitted global array and retain authority refusals
+- retain stale scalar-global neighbor failure before correction
+- Seal private cyclic File query qualification on Linux and Darwin
+- Give the inherited native fixture an explicit entrypoint selector
+- Record first public fixture entrypoint collision before correction
+- Preserve first cyclic fixture compile failure and avoid exit shadow
+- Complete installed File cleanup and terminal retention controls
+- Retain cyclic query runner cleanup and complete swap budget controls
+- Prepare complete public File corpus and installed package qualification
+- select native Clang installation explicitly for managed gates
+- Prepare cyclic File query boundary and allocation fixtures
+- bound retention cleanup and cache command input inventories
+- retain managed string optimization qualification checkpoints
+- Add private finite cyclic File query without runtime admission
+- Clarify release target in recovery review
+- Record peer affine union integration requirements
+- specify finite cyclic File query representation and bounds
+- Add explicit grant-held public File byte APIs and installed package
+- audit private File runtime and specify control dependencies
+- Seal paired canonical guard qualification and retained first terminals
+- pin actual native acceptance before joint public source
+- resolve optimized string acceptance review findings
+- retain actual grant merge and native header dependencies
+- define joint File byte API and installed package checkpoints
+- Record puck generated-cache boundary before unreached adjacency
+- seal private generated-native File qualification
+- scope original managed-string optimized acceptance
+- Separate native match block directives and retain generated guard artifacts
+- Record guard directive and raw fixture defects before correction
+- preserve Darwin provider path normalization terminal
+- separate native emitter branch completion for Clang
+- Use mutable-read effect mask in guard purity shadow
+- Retain both first guard bootstrap terminals and record read-mask correction
+- seal grant-only Linux and Darwin lifecycle qualification
+- preserve native Darwin preparation prerequisite failures
+- Bound guard fixture process groups and separate sanitizer compiler
+- separate registry refusal return under strict warnings
+- Prepare canonical guard order and refusal qualification fixtures
+- retain native timeout output and bound process cleanup
+- bound grant compiler process groups before qualification
+- Specify guard fixture matrix and exact owned-refusal migration
+- Preserve canonical match guards and lower first-success arm order
+- prepare unchanged File corpus for generated native replay
+- record grant-only child and exact gate API before implementation
+- specify generated File entry names and C11 gate ownership
+- distinguish live grant revocation from destroyed pointers
+- define explicit public File host-grant conjunction
+- reconcile completed private acyclic File milestone
+- Record corrective canonical match guard contract and recovered blockers
+- point metadata closure at the published evidence report
+- reconcile completed metadata leak acceptance
+- bound private File native lowering before implementation
+- seal integrated private File VM execution gates
+- qualify unchanged full metadata fixture with leak detection
+- record original full metadata sanitizer acceptance
+- seal private File VM dispatch qualification
+- seal fresh checker metadata lifecycle acceptance
+- match private VM owner helper expected scalar
+- retain private VM first scalar fixture terminal
+- record exact Darwin merge identity in closure evidence
+- reconcile measured owned managed families after canonical merge
+- clear inherited leak suppressions before private VM gates
+- prepare private File VM dispatch and failure qualification
+- record checker-created metadata ownership repair
+- seal independent union metadata lifecycle acceptance
+- refresh measured supplement reference in parent audit
+- pin private VM initializer to existing VOID contract
+- include exact sealed wrapper cache records
+- include exact sealed wrapper cache records
+- seal complete Linux and Darwin module identity supplement
+- define private File VM dispatch and cleanup contract
+- map original owned managed parent criteria to merged evidence
+- define independent union metadata lifetime repair
+- scope remaining affine identity acceptance and parent audit
+- seal canonical private File frame qualification
+- seal fresh Linux and Darwin full affine script acceptance
+- seal private File frame lifetime and overlap qualification
+- retain measured record-first tuple parser acceptance
+- retain full affine Darwin bootstrap dependency failure
+- keep new File frame builders in the allocation tracker domain
+- retain frame fixture allocation-domain terminals
+- seal overwrite acceptance and plan full affine resumption
+- retain qualified literal review and bootstrap failure
+- require exact earlier CALL_REF shape refusal
+- retain frame fixture refusal precedence before correction
+- define record-first tuple parser acceptance
+- reaffirm complete 5.1 execution and current release hold
+- reconcile completed runtime roadmap rows
+- reconcile completed borrow and union classifiers
+- reconcile additional completed roadmap rows
+- reconcile completed v5.1 roadmap rows
+- reconcile native TCO merge
+- record native TCO review blockers
+- align native TCO boundary comments
+- seal native TCO binding evidence
+- define remaining native TCO binding contract
+- seal co-process lifecycle isolation evidence
+- isolate co-process lifecycle gate
+- define co-process gate isolation contract
+- seal SDL text input evidence
+- record selfhost byte runtime prerequisite
+- record selfhost byte array identity prerequisite
+- define SDL text input editing contract
+- close interpreter handler return boundary
+- add native u8 range evidence
+- retain native u8 range refusal
+- seal native U8 recovery
+- constrain recovered native U8 scope
+- record native U8 recovery
+- seal PR859 void-set correction
+- record PR859 void-set regression
+- record current canonical U8 restack
+- seal current-main U8 qualification
+- declare NanoVirt scalar prerequisite
+- record scalar gate NanoVirt prerequisite
+- seal U8 parameter metadata evidence
+- record selfhost U8 parameter metadata gap
+- seal current-main U8 integration
+- seal exact U8 reconstruction evidence
+- record selfhost U8 result gap
+- record selfhost U8 widening gap
+- record U8 fixture prerequisites
+- separate selfhost native u8 follow-up
+- retain u8 checker representation terminal
+- retain first u8 bootstrap terminal
+- record u8 source literal prerequisite
+- bound exact u8 reconstruction
+- prepare distinct-array overwrite lifetime controls
+- prepare private File frame overlap and rooted failure controls
+- contract distinct-array overwrite acceptance
+- reconcile measured PR861 child milestones
+- attach independent private OpenCL environment audit
+- qualify released OpenCL teardown with a private loader
+- attach independent paired mutation acceptance audit
+- identify exact OpenCL loader allocation lifetime
+- retain OpenCL loader missing YAML build prerequisite
+- seal fresh paired mutation and match acceptance
+- define isolated released OpenCL loader qualification
+- require complete argument staging before callee installation
+- specify checked private File frame and call transfers
+- attach independent OpenCL mapping verification
+- attribute retained OpenCL leak frames to installed loader
+- preserve evaluator pass and correct binary retention
+- attach independent carrier seal audit and ready identity
+- capture OpenCL mappings before diagnostic loader unload
+- define same-process OpenCL unload attribution diagnostic
+- seal private File carrier lifecycle qualification
+- freeze fresh mutation and match integration gate
+- attach independent match evidence audit
+- retain Darwin checkout sequencing failure before corrected qualification
+- preserve first match gate failures and qualified Linux evidence
+- report File carrier observation counters in both modes
+- retain carrier qualification prerequisite terminals
+- seal partial paired mutation qualification with evaluator hold
+- record match fixture provider working directory correction
+- retain successful Darwin gates and offload preflight stop
+- avoid shared flow helper name in carrier counters
+- use checked reduce order and execute its existing shadow
+- record diagnosed integer reduce fixture drift
+- pin isolated puck carrier qualification plan
+- register unchecked match function before terminal backstop call
+- record unchecked match fixture registration prerequisite
+- separate payload assertions from following cleanup
+- cover File carrier progress error payloads
+- disambiguate carrier lifecycle fixture helper
+- prepare private File carrier lifetime and host fault gates
+- cover repeated wildcard ordering and preserve match diagnostics
+- define remaining C-seed match ordering controls
+- retain Darwin source setup storage boundary
+- schedule independent source gates with evaluator hold
+- retain evaluator ordering terminal and require PR855
+- retain evaluator overlay pre-build guard terminal
+- retain handler-order effects with exhaustive integer match
+- record handler-order totality fixture correction
+- retain evaluator handler-order initialization first terminal
+- reconcile merged Forth literal output acceptance
+- record declared push evaluator initializer prerequisite
+- define private File carrier and matched runtime checkpoints
+- require raw selfhost identity and deterministic canonical push outputs
+- retain push comparison failure and canonical generation boundary
+- seal combined CODE and hosted query qualification
+- Align C-seed match selection with lexical policy
+- Record C-seed lexical match runtime slice
+- retain scoped scanner classification and reconstruction integration
+- pin converter ready integration after reconstruction merge
+- record ordinary canonical declared push identity prerequisite
+- seal failure-atomic CODE conversion qualification
+- preserve hosted qualification through additive canonical integration
+- seal private hosted File plans on Linux and Darwin
+- Record final carry integration equivalence
+- Record File-body carry integration gates
+- bound checked inverse conversion CODE publication
+- record declared push native naming collision before correction
+- distinguish File startup signature and sequential storage bounds
+- seal owned-array bit and signed boundary qualification
+- reconcile merged bounded OpenCL acceptance
+- prepare serialized File startup and full-chain fault controls
+- pin corrected Darwin setup driver before qualification
+- mirror native managed context setup in bit probe
+- bound declared push native argument ordering correction
+- record declared array_push cross-backend identity prerequisite
+- record unchecked bridge CODE growth before private containment
+- prepare exact owned-array bit and extreme-index probes
+- record legacy hosted reader allocation-status ambiguity
+- Seal current-main carry integration evidence
+- bound remaining owned-array bit and index acceptance
+- reconcile bounded File bodies and record hosted allocation audit
+- separate Darwin qualification from File body integration
+- specify the File hosted entry and runtime conjunction
+- seal Darwin prepared mutation runtime acceptance
+- prepare ordered owner-array mutation source qualification
+- record bounded Darwin driver timeout cleanup
+- Document carry reconstruction acceptance
+- retain Darwin pre-fixture archive failure
+- seal integrated File body provider closure
+- bound Darwin mutation runtime setup and qualification
+- seal private File body qualification on Linux and Darwin
+- pin paired source integration without runtime changes
+- restore canonical Makefile comments after integration
+- prepare private File body and allocation controls
+- pin mutation acceptance canonical integration
+- seal paired owner-array source qualification on both platforms
+- seal prepared owner array mutation runtime acceptance
+- Fix stale scalar refusal controls
+- Record stale reconstruction refusal controls
+- prepare ordered mutation runtime fault controls
+- record reviewed private File body implementation boundary
+- pin actual mutation allocation observer sites
+- seal File preparation against canonical owner-array activation
+- retain binaries in artifact archive and seal text reports only
+- record duplicate executable report packaging before cleanup
+- bound remaining owner mutation runtime acceptance
+- seal private File CODE preparation and normal suite integration
+- seal bounded Linux owner-array source qualification
+- propose dependent File CODE transfer and body checks
+- Reconstruct carry and borrow result pairs
+- Record current carry reconstruction contract
+- qualify exact Forth literal output on both platforms
+- verify parser-only integration preserves qualified runtime
+- seal integrated activation with phasewise tool identities
+- keep parser and typed diagnostic assertions distinct
+- freeze private File CODE preparation controls and entry scope
+- preserve reserved not parser refusal explicitly
+- check optional owner-array refusal at final assembly
+- retain passing phases with corrected tool attribution
+- record CODE structural parity correction before qualification
+- record Forth string delimiter slicing defect
+- include the pending service predicate declaration
+- refuse pending File operations before owner array routing
+- pin non-certifying File CODE preparation boundary
+- qualify corrected Forth demo on Linux and Darwin
+- seal public owner parameter bounds and acceptance scope
+- bound public parameter preparation refusals
+- seal bounded File encoding and refusal qualification
+- seal frozen public owned array acceptance corpus
+- seal PR827 canonical integration
+- pin Forth demo stack-effect correction before editing
+- preserve callable post-entry VOID convention
+- retain callable fixture result mismatch
+- pin held owner-array source integration prerequisites
+- preserve Darwin schema checkout setup terminal
+- qualify Forth provider links on Linux and Darwin
+- qualify exact public parameter preparation and recovery
+- strengthen owner-array shadows and STRING adjacency
+- import complete v2 module API declarations
+- use existing v2 container declaration header
+- use valid ordinary v2 wrapper adjacency inputs
+- specify current-container wrapper adjacency fixtures
+- prepare held owner-array paired source qualification
+- retain File module refusal and raw formatting coverage
+- retain File fragment disassembly fixture terminal
+- specify bounded owner parameter preparation
+- record owner activation sidecar contract gap
+- distinguish exact non-executing File opcode inventory
+- retain non-executing File schema adjacency terminal
+- assert checked owner serialization refusal
+- retain public serialization fixture terminal
+- retain first File encoding toolchain setup terminal
+- freeze File encoding and non-executing consumer controls
+- retain observed Forth demo stack acceptance gap
+- record wrapper claim refusal prerequisite before correction
+- include public VM and actual v2 headers explicitly
+- retain activation fixture header compile terminal
+- record missing Forth SEE provider closure
+- qualify public owner array entry and refusal boundaries
+- pin exact scalar opcode selection for owner arrays
+- plan PR827 canonical integration
+- record exact activation fixture expectation migration
+- Decode exact File instructions while retaining execution refusals
+- pin non-consuming direct owner core refusal
+- seal affine follow-up terminal
+- Pin File opcode consumer and branch-formatting boundaries
+- record reviewed owner routing envelope gap
+- record complete owner array activation production checkpoint
+- require exact admitted owner parameter transport
+- qualify checkout-local driver identities
+- Specify staged File opcode and private CODE authority contract
+- retain existing declared depth upper-bound convention
+- pin direct owner array transport depth confirmation
+- Seal private File flow and integrated provider acceptance
+- seal explicit true-switch private runtime supplement
+- select and prove true switch dispatch explicitly
+- record driver environment mismatch
+- correct private runtime dispatch evidence attribution
+- reconcile merged mutation checker prerequisite
+- contract exact array length in owned mutation source
+- Retain File flow integration wrapper setup omission
+- carry reviewed public activation contract onto canonical runtime
+- Separate native fixture compiler selection
+- Record native test compiler separation
+- record unchanged private runtime canonical integration
+- Retain first File flow Clang toolchain selection terminal
+- Record Darwin LSan selector checkpoint
+- seal private owned array runtime qualification
+- Freeze private File flow transaction and lifetime controls
+- seal lexical mutation checker qualification
+- Correct parser observation manifest hash
+- preserve mutation evidence packaging first terminal
+- Record parser evidence hash correction
+- preserve native SET failure status and log before assertions
+- retain private native bounds-status fixture terminal
+- retain mutation binding after nested scope
+- Seal parser follow-up sanitizer terminal
+- Add private File service and Result flow transitions
+- separate array type from assignment token
+- retain mutation fixture parse terminal before repair
+- check growth accounting and failed allocation recovery
+- qualify lexical mutation builtin identity
+- record array growth accounting prerequisite and terminal
+- Inventory parser qualification prerequisites
+- Pin private File flow identity and obligation transactions
+- balance mutation checker shadow parser expressions
+- retain first mutation checker shadow parse terminal
+- Seal iterative parser Darwin qualification
+- audit private runtime roots before cycle collection
+- Add private copied File declaration and transfer states
+- retain private runtime baseline assertion terminal
+- typecheck: preserve bound array mutation call identities
+- define private runtime fixture CLI globals
+- retain private runtime fixture link terminal
+- specify owned array source mutation and binding prerequisites
+- check public refusals before defensive private retain control
+- prepare private owned array lifecycle gates
+- Exercise iterative parser statement lists
+- Contract private File Result flow states before execution authority
+- contract paired owned FLOAT-array source lowering
+- nanoisa: stage private owned array VM and native execution
+- qualify standalone managed embedding on Darwin
+- Parse sequential block statements iteratively
+- reconcile operand query and pin private retain preflight
+- Seal final private authority integration and current inventories
+- Seal scoped wrapper integration with paired source producers
+- seal optional owner array operand query gates
+- reconcile merged Samples and affine example milestones
+- Seal nominal transport and wrapper qualification across both targets
+- delay optional branch to exercise obligation revisit
+- retain first optional operand fixture terminal
+- Define bounded selfhost parser stack repair
+- freeze optional float operand query controls
+- nanoisa: retain checked optional float comparison obligations
+- seal mixed source private-authority integration
+- Retain Darwin adjacent library search setup terminal
+- Record affine Stage1 matrix terminal
+- clarify C numeric comparison source reference
+- contract optional float obligations and private owner array runtime
+- seal same-source Darwin Samples and corrected sanitizer gates
+- Grow complete quoted wrapper link closure with checked fragments
+- Record Darwin wrapper closure capacity prerequisite
+- seal private owned array authority qualification
+- distinguish Darwin mixed sanitizer configuration evidence
+- record service fixture compiler selector before correction
+- Require affine selfhost output publication
+- record Darwin adjacency compiler-selection correction
+- Retain exact v2 service frame for full metadata validation
+- Record exact nominal reader framing prerequisite before repair
+- attribute shared structural allocation refusals
+- Correct affine route evidence capture
+- qualify private complete owner array queries
+- Freeze nominal container retention and cleanup acceptance
+- Amend the affine public C route contract
+- Retain exact nominal service metadata without execution admission
+- pin private authority API and independent budgets
+- Record exact nominal transport verdict migration before integration
+- qualify final mixed source provider closure
+- stage owner array authority and runtime contracts
+- Record the affine public C profile boundary
+- reconcile corrected RET reporting checkbox
+- Seal private nominal query and codec qualification
+- seal bounded mixed source canonical integration
+- seal private owner origin query qualification
+- Freeze private nominal query and codec acceptance controls
+- cover private owner origin summaries and rollback
+- Assert the closed affine C-profile exception set
+- seal corrected mixed Samples Linux source qualification
+- record origin obligation location review finding
+- Describe exact File nominal transport without execution authority
+- Separate affine frontend and C profile authority
+- Contract exact non-executing File nominal transport
+- reconcile bounded owned string fields
+- clarify origin entry and conditional summaries
+- separate affine ownership profile authorities
+- reconcile merged private query slice
+- specify private owner array origin summaries
+- Record unchanged private File gates after canonical integration
+- Seal private File lifetime qualification on Linux and Darwin
+- record current main query integration identities
+- seal private owned array descriptor qualification
+- Record private File Darwin SDK selection prerequisite
+- retain owned array query gate artifacts
+- qualify private owned array descriptor query
+- Qualify exact mixed leaf patterns and preserve consumed-parent refusals
+- Unpack complete mixed leaf patterns before binding exact field projections
+- Prepare private File value lifecycle and fault qualification
+- record current main fixture equivalence
+- Record checked mixed leaf-pattern refusal and exact source correction contract
+- Add private unique File and affine OpenResult lifetime core
+- correct mixed samples evidence scope
+- stage private owned FLOAT-array runtime foundation
+- Prepare full-prefix mixed source qualification after fresh integrated bootstrap
+- Pin private File value API ownership and serialized preconditions
+- verify canonical OpenCL integration identity
+- Contract opaque File and affine Result execution prerequisites
+- record PR821 integration boundary for mixed samples
+- seal bounded OpenCL identity and reader qualification
+- Lower exact ordinary Samples alongside affine owners in paired producers
+- retain OpenCL GPU leak and Clang setup terminals
+- State remaining STRING field closure steps
+- match retained OpenCL build options before freeze
+- Seal Darwin mixed Samples linker qualification
+- Seal combined required-service and mixed-runtime qualification
+- verify source-reader cleanup before publication
+- retain OpenCL compile refusal and reader prerequisite
+- Restore allocated empty import table after borrowed service claims
+- Record mixed service fixture import-table lifetime failure
+- prepare separate OpenCL model and device qualification
+- Prepare mixed service selection and recovery integration controls
+- Contract paired Samples source lowering after runtime acceptance
+- Pass resolved linker flags to mixed Samples fixture
+- Record portable mixed Samples linker fixture
+- require exact cached OpenCL kernel arity
+- Seal required service retention and refusal qualification
+- Seal unchanged integration inputs and explicit added injection objects
+- Record integration inventory packaging failure before correcting seal
+- Seal canonical mixed runtime integration with unchanged production
+- Keep unknown feature control above required service bit
+- contract stable legacy OpenCL buffer identity
+- Record service feature boundary fixture migration before correction
+- Supply executable-owned CLI globals in service fixture
+- Record service fixture executable globals link omission
+- Seal bounded mixed Samples runtime qualification and first terminals
+- Supply the public FFI fixture include root and stop on first failure
+- Record service fixture include-root build refusal before correction
+- verify canonical integration preserves qualified GPU inputs
+- classify adjacent executables separately in GPU seal
+- Extend service controls to public CLI publication and loader state
+- seal actual GPU lifecycle qualification and retained first outcome
+- Record first transport bootstrap pass and focused toolchain setup stop
+- Use exact integer addition in the closed mixed loop fixture
+- Record exact loop fixture opcode refusal before correction
+- Exercise mixed NaN control flow and repeated managed allocation sites
+- target GPU rollback entry after allocation restoration
+- retain first GPU gate and rollback fault-target mismatch
+- freeze private real GPU lifecycle and isolated fault controls
+- Record independently verified Darwin provider closure acceptance
+- Prepare service transport roundtrip refusal and allocation controls
+- Separate fresh admission allocation refusal from runtime heap faults
+- Preserve the mixed-proof provider failures and corrected Linux gates
+- Check mixed direct-core cleanup and VM heap allocation recovery
+- record GPU rollback skip-cause precision before gates
+- Emit mixed native cleanup conditions on separate lines
+- Record generated cleanup footer compilation failure before correction
+- Resolve service query header relative to the module facade
+- Record facade header resolution gap before module qualification
+- Retain mixed runtime artifacts when qualification requests a seal
+- Qualify generated mixed native roots under allocation failures
+- Include retained service catalog providers in module source closure
+- Clarify bridge failure outputs and record service source closure omission
+- record GPU per-buffer release accounting gap before repair
+- Account exact internal edges before reclaiming mixed fixture graphs
+- Include the mixed proof provider in the NanoISA module manifest
+- Record the additional mixed proof module source closure failure
+- Record deferred parent-child accounting before graph-check refinement
+- Retain required file service catalog with combined consumer refusal
+- Check buffered mixed roots before collecting deferred allocations
+- Record mixed VM allocation-accounting terminal before fixture correction
+- Link the mixed-proof provider into generated native wrappers
+- Record generated wrapper mixed-proof link prerequisite
+- Cover selected shadow graph and owner result forwarding in mixed runtime
+- Record combined required service retention and consumer refusal checkpoint
+- Separate unconditional native opcode break from conditional emission
+- Record first mixed runtime build terminal before correction
+- Prepare complete Samples routes and runtime lifecycle fixtures
+- Restore qualified Makefile comments around additive Socket target
+- distinguish serialized GPU precondition from runtime refusal
+- pin GPU ABI and bound uncertain context ownership
+- Record approved complete Samples fixture migration
+- contract private real GPU buffer lifecycle before admission
+- Record premerge Makefile comment churn before restoration
+- Record additive Socket integration preserving codec qualification
+- Seal private raw service codec qualification
+- specify explicit mixed public activation routes
+- seal Linux and Darwin private Socket qualification
+- Freeze raw service codec golden and atomicity controls
+- Add fixed private file-service binding codec without module admission
+- Pin raw service codec limits and inherited FFI feature semantics
+- prepare real private Socket lifecycle qualification
+- Contract required file-service catalog transport and fail-closed consumers
+- Seal private descriptor qualification without service admission
+- seal standalone managed native embedding qualification
+- inspect standalone Mach-O dependencies on Darwin
+- record Darwin embedding inspection prerequisite
+- Freeze private descriptor mutation and lifetime qualification
+- exercise all embedded binary64 arithmetic helpers
+- retain first standalone embedding harness refusal
+- qualify managed native embedding bytes and standalone helpers
+- fix private Socket platform and publication policy
+- embed exact qualified managed runtime C source
+- record standalone managed runtime embedding prerequisite
+- contract private Socket lifecycle and record GPU identity gap
+- Add private exact NSI file descriptor plan without execution admission
+- Pin existing INT byte domain and canonical private file catalog
+- prepare private mixed Samples runtime facts
+- Pin private NSI plan inputs and forbid first-slice owner escape
+- Contract verified NSI file ownership and Result prerequisites
+- seal retained string canonical integration
+- contract closed mixed Samples runtime admission
+- seal paired retained string source qualification
+- Clarify report count and pre-integration inventory scope
+- Seal normal-suite file checks with GCC and Apple Clang
+- Run private file checks in normal units with explicit sanitizer gate
+- Record portable normal file-suite integration before Makefile changes
+- match exact retained string ordering refusal
+- preserve first owned string source qualification
+- seal integrated private Samples composition checks
+- Qualify private real-file ownership on Linux and Darwin
+- seal private mixed composition query qualification
+- retain synthetic shadows and weak allocation-site unions
+- keep composition obligation count comparison unsigned
+- state exact shell gate inventory boundaries
+- cover private mixed composition and allocation atomicity
+- narrow selfhost evidence inventory claims
+- freeze private file lifecycle and deterministic failure controls
+- separate file disposal from storage destruction
+- reconcile selfhost artifact child evidence
+- record selfhost caller artifact preservation finding
+- seal selfhost caller preservation evidence
+- preserve selfhost rejection artifacts
+- distinguish unpublished outputs from prior visible effects
+- contract retained FLOAT arrays inside unique owners
+- record selfhost artifact preservation gap
+- pin file direction transitions and saved cleanup errors
+- contract private local-file service ownership
+- clarify float-only field and signature exclusion
+- retain original string Bundle and exact source boundaries
+- record source string refusal migrations before qualification
+- fix the paired source string admission boundary
+- seal exact string initialization join controls
+- qualify retained string initialization joins
+- record string initialization join acceptance gap
+- seal retained string runtime and failure qualification
+- reconcile merged ownership checkpoint status
+- qualify retained string fields and allocation cleanup
+- seal installed match guard route
+- seal combined inline owner qualification
+- pin private transition and comparison boundaries
+- contract mixed Samples authority composition before admission
+- record exact string fixture migrations before runtime gates
+- seal focused mixed proof integration after float locals
+- retain rebased selfhost rejection seal
+- distinguish float locals and enumerate string authority consumers
+- seal selfhost rejection evidence
+- require semantic selfhost rejections
+- specify initial inline input inventory scope
+- define retained string ownership inside affine records
+- retain combined float and nested result runtime acceptance
+- seal mixed proof integration after nested results
+- seal inline owner source and cleanup qualification
+- seal canonical float local integration gates
+- seal integrated closed FLOAT proof qualification
+- clarify reviewed source guard checkpoint
+- preserve final tool-inventory path correction
+- seal integrated nested result source qualification
+- preserve package target-specific compiler selection
+- preserve integrated Clang selection failure
+- preserve query qualification and inventory runner outcome
+- seal corrected float local and unsafe scope qualification
+- preserve first mixed proof branch-offset refusal
+- keep query fixture control statements explicit
+- qualify closed FLOAT provenance queries and refusals
+- seal paired nested owned result source acceptance
+- pin held-owner adjacent acceptance
+- pin owner-field and sample proof boundaries
+- retain source suite success and inventory boundary failure
+- record constructor staging refusal boundary
+- seal C-seed match totality tools
+- contract ordered inline owner construction
+- retain admitted branch floats and mixed-tag refusal
+- record obsolete branch float refusal migration
+- contract closed mixed flat-array provenance proof
+- prepare exact named-child source result qualification
+- seal nested result runtime checkpoint before source admission
+- retain runtime driver freeze-boundary correction
+- record exact NanoISA float tag correction
+- record C-seed match totality evidence
+- preserve selected-shadow float qualification failure
+- count required capacity in nested result fault budgets
+- retain zero-capacity allocation harness boundary
+- seal resolved tools and linked descriptor inputs
+- qualify nested result DAGs and runtime ownership cleanup
+- seal canonical mixed descriptor integration
+- use supported decimal syntax for float overflow control
+- seal mixed descriptor qualification
+- qualify mixed descriptor maps and atomic failures
+- qualify float locals and unsafe owner exits
+- contract exact nested owned result qualification
+- record mixed descriptor review corrections
+- seal canonical wrapper integration and archive limits
+- specify C-seed match totality controls
+- state private mixed descriptor allocation budget
+- retain typed source float comparison semantics
+- contract float locals and unsafe owner lexical scope
+- typecheck: retain match domain for C lowering
+- contract mixed descriptor facts before admission
+- record checked match domain lowering
+- seal transitive wrapper qualification and retained boundaries
+- typecheck: classify match domains from checked source
+- qualify integrated NanoCore aggregate on Linux and Darwin
+- require exact match domain classification
+- typecheck: require a known match pattern domain
+- record unchanged owned float production after integration
+- seal owned binary64 qualification and retained failures
+- seal Linux and Darwin reference child ownership gates
+- qualify wrappers with exact named child construction
+- typecheck: share C-seed match totality policy
+- retain named-child constructor fixture boundary
+- check exact reference children and preserve caller child
+- cover owned nonfinite arithmetic policy
+- record C-seed match totality gate
+- correct owned float fixture API and arithmetic selectors
+- preserve float declaration boundaries without execution
+- define exact reference transport child ownership checks
+- split local wrapper acceptance from nested result dependency
+- retain nested owned result prerequisite and first gate
+- correct owned float public admission contract
+- retain owned verifier float local boundary
+- separate owned fixture diagnostic from assertion
+- retain wrapper gate setup failure and corrected Make context
+- qualify owned binary64 comparisons and cleanup
+- Seal strict Linux and Darwin export buffer fixture acceptance
+- qualify Darwin compiler identity evidence
+- retain installed match refusal gap
+- retain first wrapper bootstrap identifier refusal
+- contract owned native binary64 scalar parity
+- Preserve Darwin formatter interception without macro redefinition
+- observe relay ownership at its declared function index
+- Contract strict Darwin export buffer fixture interception
+- record reference transport child ownership diagnosis
+- qualify unchanged affine wrappers and exact nested transfers
+- retain independent mixed managed runtime findings
+- propose mixed managed and owned shadow execution
+- qualify selfhost match guard refusals
+- name the actual callback collection guard
+- distinguish final additive restack from qualified component pin
+- record bounded routing and transitive type audit correction
+- seal match payload HM boundary
+- seal checked owner selection and retained first outcomes
+- Seal forward ordinary record qualification and current profile boundaries
+- qualify fresh Darwin managed parser sanitizer lifetime
+- analysis: keep match payload guards opaque
+- narrow match payload HM admission
+- seal match short-path qualification
+- Execute prior ordinary fixture under already-qualified record admission
+- Record stale ordinary-record refusal before fixture correction
+- Check forward field-origin identities without declaration reordering
+- Freeze forward record descriptor and actual-target acceptance controls
+- analysis: preserve match arm lexical bindings
+- seal integrated native slice bootstrap and source qualification
+- record match guard lexical scope correction
+- contract exact transitive owned scalar wrappers
+- parser: refuse unrepresented match guards precisely
+- Validate exact forward ordinary DAGs before managed descriptor publication
+- correct self-hosted match audit
+- order self-hosted match parser boundary
+- resolve the retained slice roadmap integration row
+- reconcile canonical spread and exact opaque guard boundary
+- Reconcile bounded record execution after canonical PR789
+- Specify exact forward ordinary DAG managed execution before code
+- audit original public C clauses and finite profile
+- preserve mandatory owned shadows on scalar program publication
+- retain owning-shadow routing expectation before migration
+- seal native array slice recovery evidence
+- seal record spread refusal qualification
+- publish approved shared match semantics
+- qualify record spread refusal and explicit fields
+- Seal checked managed record execution and retained first-outcome evidence
+- order normative match policy publication
+- Keep transported forward record layouts outside managed admission
+- define checked public C record spread boundary
+- Compare record reentry and fresh instances through the actual VM API
+- execute proved owner-free selected shadow controls
+- record exact owner-free shadow expectation migration
+- qualify native slice source shadows and generated helper
+- clarify checked-signature boolean control wording
+- seal boolean text qualification and remaining spread inventory
+- require the observed exact boolean backend refusal
+- Freeze record receiver errors and persistent global allocation controls
+- Preserve guarded matches through analysis boundaries
+- isolate checked selection suite and use supported owner patterns
+- distinguish selection fixture errors and C exporter refusals
+- record exact observed boolean source refusal phase
+- record LSP match guard build prerequisite
+- order match policy short paths
+- define shared match semantics
+- record shared match policy plan
+- Format managed record casts with the VM empty-string default
+- Record managed record formatting default defect before correction
+- qualify boolean helper names and exact resolution paths
+- Freeze actual managed record execution and selector controls
+- define native array slice helper recovery
+- seal forward record authority qualification and first failure
+- use declared NanoISA assembler target and CLI
+- retain second selection runner target refusal
+- define private boolean text helper and resolution contract
+- correct selection gate targets and require canonical equality
+- retain selection harness target failure before correction
+- seal FOR profile refusal and retained fixture evidence
+- use supported conditional blocks for lexical scope observations
+- Connect checked ordinary record selection and managed LLVM lowering
+- retain full-source obligations during scalar closure selection
+- retain first for profile fixture spelling failure
+- retain a separate empty loop body in refusal controls
+- qualify for refusal and retained while lexical scopes
+- choose explicit for-loop refusal after normative audit
+- specify the bounded acyclic record transport extension
+- codegen: retain explicit selection dependencies and unknown node refusal
+- qualify canonical integration with rebuilt C tools
+- seal private record adapter target qualification
+- record public C for-loop metadata scope contract
+- codegen: prove scalar selected closures before ownership routing
+- reset private module without freestanding memory imports
+- record private record fixture Wasm reset linkage
+- seal supported C type profile qualification
+- qualify private record adapters and target lifecycle
+- use canonical empty-variant discard spelling
+- contract checked owner-free executable closure selection
+- cover standalone owner refusals and empty union constructors
+- record standalone constructor validation review correction
+- prepare supported type inventory and record ordering controls
+- retain first forward authority bootstrap failure
+- seal bounded temporary owner qualification and remaining affine gaps
+- contract checked managed record execution and lifetime
+- require usable prior record declarations for C fields
+- define complete public C type spelling boundary before repair
+- seal public C callable profile qualification
+- qualify forward ordinary facts across canonical producers
+- attach owned fixture facts before verifier admission
+- require checked refusal for unsupported bound callable paths
+- record callable profile fixture correction before changes
+- distinguish forward record transport from execution authority
+- qualify original temporary owner sources through canonical producers
+- cover callable profile identity and publication recovery
+- define named callable public C profile refusal
+- seal public C array refusal qualification
+- retain prior-only owned execution for forward authority
+- recognize exact incompatible owned factory result diagnostic
+- retain temporary owner diagnostic oracle failure before correction
+- distinguish reserved source builtins from exact C API declarations
+- retain array builtin source reservation fixture outcome
+- define forward record transport before authority changes
+- remove guarded obsolete array pointer spelling
+- separate generic type closers from assignment tokens
+- cover array profile boundaries and scalar name preservation
+- retain integrated record and prior profile verdicts
+- seal record origin analysis and unchanged admission evidence
+- retain first later-argument nominal failure diagnostic
+- pin scalar field payload and ordinary resource refusal controls
+- define checked public C array profile boundary
+- cover temporary owner argument ordering and failure cleanup
+- define forward ordinary record authority boundary
+- retain public C array context portability boundary
+- codegen: prepare exact temporary owners for consuming arguments
+- encode exact layout kinds and bounded metadata chunks
+- retain record fixture metadata encoding corrections
+- track independent checked ownership closure prerequisite
+- contract exact temporary ownership argument admission
+- seal public C option and profile qualification
+- retain exact nominal counts in record analysis fixtures
+- retain record origin fixture count failure before correction
+- observe static literal aliases and uncalled source entry
+- qualify record origin identity joins and analysis limits
+- retain actual canonical producer qualification pin
+- qualify public C profile options and publication recovery
+- seal canonical boolean producer qualification
+- define public C option and expression profile contract
+- use manifest file count for lifting evidence
+- qualify integrated public C value lifting and remaining profile
+- report retained codegen counters exactly
+- contract non-admitting ordinary record field origins
+- qualify canonical boolean branch effects and refusals
+- qualify source logical selection and control completion
+- reconcile original borrow frontend and runtime acceptance
+- select corrected external source producer explicitly
+- record original acceptance reconciliation boundary
+- record logical operand control completion prerequisite
+- define canonical source short-circuit repair
+- cover both boolean source operand positions
+- cover source short-circuit effects and enclosing exits
+- reconcile qualified provenance roadmap and integration pin
+- seal fresh selfhost foreign provenance qualification
+- contract NanoVirt source boolean short-circuit lowering
+- retain paired source short-circuit prerequisites
+- cover lifted value order scope and enclosing control exits
+- import extern-record fixture dependencies directly
+- give both binary64 bit conversions distinct reference entries
+- retain extern-record fixture import failure before correction
+- record bit-conversion reference parity repair
+- record lifted statement completion prerequisite
+- qualify original reconstruction feasibility scope with a fresh module
+- independently qualify compiler-specific leak policy on current main
+- audit original reconstruction feasibility deliverables
+- enable nominal owner before copied foreign name rewrite
+- retain provenance shadow setup failure before correction
+- contract statement-aware public C value lifting
+- record explicit runtime IR tool selection for fresh ABI build
+- seal exact public C union result qualification
+- keep copied declaration owners distinct in provenance fixture
+- qualify typed float reconstruction and retain first Clang failure
+- observe copied foreign records without lexical provenance
+- retain exact selected-constructor identity boundaries
+- retain selected-constructor result resolution prerequisite
+- retain frozen reconstruction gates and strict Clang failure
+- qualify exact public C union results and refusals
+- preserve accepted source and bound active AST provenance scope
+- record strict Clang reconstruction helper prerequisite
+- define retained selfhost foreign record provenance
+- consolidate existing union-result roadmap row
+- contract exact public C union-valued results
+- retain discarded arithmetic calls and operand order
+- seal direct array helper qualification on Linux and Darwin
+- qualify integrated guarded public C matches
+- qualify reconstructed typed float arithmetic with fresh producers
+- retain bounded guarded match qualification
+- qualify corrected match binding scope
+- include complete emitted provider dependencies and orders
+- retain emitted-helper harness prerequisite failures
+- select corrected match producer explicitly
+- cover match binding restoration after closed scopes
+- execute actual emitted binary64 array helpers
+- contract typed binary64 arithmetic reconstruction
+- contract NanoVirt match binding scope restoration
+- retain guarded match binding-scope prerequisite
+- retain equal-length emitted array helper contract
+- define direct emitted array policy qualification
+- Seal integrated owned string source and constant ordering qualification
+- freeze total guarded match control and profile gates
+- contract total guarded public C matches and shared policy gaps
+- Identify the merged reduce source prerequisite precisely
+- Audit original callback acceptance and remaining scalar reconstruction dependency
+- Defer owned local-name constants until all executable literals are interned
+- Record owned source literal and advisory constant ordering prerequisite
+- seal floating array policy platform and integration evidence
+- retain qualified standard C union payload evidence
+- freeze exact exhaustive match predicate boundaries
+- contract precise exhaustive match termination prerequisite
+- freeze standard C payload and exact identity controls
+- qualify source owned string bytes and unchanged affine shadows
+- Seal named callback and exact reduce qualification with preserved first outcomes
+- replace Darwin fortified macro before formatting fault hook
+- record Darwin formatting harness macro prerequisite
+- contract standard union payload representation and match followup
+- Lower exact owned string parameters and print effects in both producers
+- Pin qualified string runtime and explicit literal normalization boundary
+- distinguish retained aliases from loop allocation count
+- retain qualified public C concatenation evidence
+- freeze public C concatenation ownership and ordering gates
+- record legacy direct array call selection prerequisite
+- Retain explicit global callback signatures using the local AST owner
+- seal owned entry path correction
+- contract ordered public C concatenation ownership
+- Record global callback annotation retention prerequisite before repair
+- freeze legacy array representations and checked publication
+- retain qualified integer conversion and length evidence
+- qualify nested length conversion and strict binding boundaries
+- refine owned runtime readiness hold
+- scope shared array checks to flat numeric arithmetic
+- Preserve nominal literal identities and require declaration argument counts
+- contract exact string length typing prerequisite
+- distinguish private helper from intentional name collision
+- Cover retained enum identity and wrong empty accumulator
+- Require an array accumulator before checking literal leaves
+- Resolve retained nominal reduce identities across legacy kind erasure
+- Separate nested type delimiters from assignment in checker fixtures
+- retain owned admission review hold
+- Qualify exact reduce checker identities and visible callback bindings
+- Check reduce accumulator element and result identities exactly
+- freeze integer conversion and shared ownership gates
+- record paired array typing and opcode selection prerequisite
+- contract portable integer conversion and remaining C ownership
+- Preserve existing builtin-name refusal and use actual packed U8 input
+- seal exact owned print boundaries
+- Contract exact C-seed reduce checking before prerequisite repair
+- retain exact array bits and ordered broadcast observations
+- make owned print boundaries exact
+- require exact owned print proof accounting
+- seal owned constant readiness evidence
+- require constants before owned core entry
+- seal owned string admission review
+- seal rebased string print evidence
+- record owned string print qualification
+- qualify owned string print runtime
+- runtime: admit bounded owned string prints
+- refine string print runtime boundaries
+- define owned string print boundary
+- Record U8 literal and exact reduce checker prerequisites from fresh qualification
+- Exercise callback ordering through a retained local array alias
+- seal integrated literal normalization parity
+- Retain ordinary global-array return refusal before callback fixture isolation
+- Make mutated global callback alias distinct from its named declaration
+- Qualify named callbacks and retain indirect alias refusals
+- retain native prerequisite outcome for literal qualification
+- retain native literal and strict provider evidence
+- Lower checked declared scalar collection callbacks as direct calls
+- retain strict cast-only provider control
+- define floating array policy and ordered broadcast qualification
+- record strict generated formatting helper prerequisite
+- Keep callback scalar subset paired with existing selfhost admission
+- qualify trigraph-like literal byte preservation
+- retain exact Darwin compiler and sanitizer invocation
+- contract native literal trigraph preservation
+- Contract named scalar callback specialization before canonical lowering
+- qualify public C policy on Darwin and complete signed formatting boundary
+- qualify literal bytes and checked decoder ownership
+- retain final public C provider integration evidence
+- contract exact public C literal normalization
+- seal exact string equality qualification
+- seal legacy signed formatting qualification on Linux and Darwin
+- Seal post-integration tools and paired authority acceptance
+- retain native emitter qualification dialect
+- qualify exact string equality and ordered effects
+- bound string equality to audited source representation
+- preserve generated array finite formatting convention
+- contract exact public C string equality and evaluation order
+- Seal paired ordinary producer and integrated ownership routing evidence
+- Reconcile merged shadow transport prerequisite without duplicate row
+- Use the public extern token identity for conservative publication
+- Check exact parameter/result descriptors and initializer ordering
+- Exclude unresolved external and passive provenance from ordinary facts
+- Qualify paired metadata and preserve plain field and slot boundaries
+- Publish bounded ordinary record declarations from both source producers
+- Pin paired ordinary producer publication and unknown slot boundary
+- seal public C formatting and ownership evidence
+- cover C-seed float array output through generated runtime
+- isolate formatting bytes from recorded string equality defect
+- correct formatting fixture assignment syntax
+- qualify signed formatting and stable conversion ownership
+- separate array type closing token from assignment
+- preserve legacy finite output conventions and cover array formatting
+- Define paired source string parameters without widening resource leaves
+- contract public C formatting and conversion lifetime
+- Record scoped integration after canonical shadow identifier repair
+- Exercise exact legacy nonfinite values and captured scalar output
+- Document qualified paired owned value source graphs
+- seal integrated public C scalar results
+- retain public C scalar qualification evidence
+- Qualify all managed portability controls on Linux and Darwin
+- require Homebrew LLVM leak qualification
+- Record qualified canonical shadow identifier transport
+- preserve exact field owner and unknown boundaries
+- retain annotation-only field refusal
+- Guard formatter publication before either runtime helper section
+- Record formatter declaration ordering in generated modules
+- Recognize generated names at symbolic operand and entry dispatch
+- define field fixture before test runner
+- qualify compiler-specific Darwin leak checks
+- Qualify generated shadow identifiers and exact canonical cycles
+- record exact C field inference prerequisite
+- Accept generated dollar identifiers in canonical assembly
+- Record canonical generated shadow identifier transport contract
+- Use exact input bits for primitive format reference controls
+- Record primitive format fixture signed NaN input gap
+- select Darwin leak checks by compiler runtime
+- Share signed nonfinite policy with interpreter and legacy runtime helpers
+- require compiler-specific Darwin leak checks
+- Qualify semantic wrapper refusals and nested consuming parameters
+- Keep language main int64 behind the hosted C entry wrapper
+- Define legacy signed nonfinite formatting checkpoint
+- Record language-main result transport before hosted wrapper correction
+- Record Linux and Darwin signed nonfinite formatting qualification
+- Report first publication I/O failures and test initializer reentry
+- Record final publication diagnostics and initialization reentry controls
+- Freeze public C bit-observer and publication lifecycle controls
+- Assert explicit owned routing for raw inline-owner refusals
+- Detect inline ownership across lexical expression wrappers
+- Test explicit nonfinite policy with exact bits and native VM display
+- Initialize public C scalar globals once in declaration order
+- Lower public C binary64 values with portable ordered operand slots
+- Require positive owned source admission and qualify graph routing
+- Record specialized owned admission boundary before correction
+- Record qualified declaration-to-record authority adapter checkpoint
+- Preserve signed nonfinite formatting in VM and native C
+- Qualify ordinary descriptor authority and failure-atomic batch queries
+- Keep binary64 storage guards constant-checked in C99 and C11
+- record portable owned-result qualification
+- Stage public C publication and resolve scalar call result declarations
+- Define portable signed nonfinite formatting and print range contract
+- keep owned-result sanitizers portable on Darwin
+- Lower closed owned value graphs with exact arguments and results
+- record Darwin owned-result sanitizer gate
+- Preserve portable allocation gates and Darwin signed NaN failure
+- Specify staged public C scalar transport and arithmetic qualification
+- Adapt checked ordinary declarations into retained record plans
+- Define failure-atomic ordinary descriptor authority adaptation
+- Use portable allocation controls for binary64 format recovery
+- Track remaining binary64 format allocation portability gap
+- Record checked declaration qualification and pending ordinary producers
+- Retain the integrated owned-value result signature diagnostic
+- Match the current bounded owned-call signature refusal diagnostic
+- Record existing owned-transfer diagnostic regression before repair
+- Check ordinary declaration transport and unchanged resource boundaries
+- Validate explicit ordinary string records without relaxing resource trees
+- Correct authority contract roadmap linkage
+- Define checked ordinary authority and paired producer prerequisites
+- Define paired owned value graph source admission before implementation
+- Qualify current main integration with retained compiler identities
+- Retain exact reduce source gates and scoped callback boundaries
+- Record integrated owned-result qualification and preserved incidents
+- Replace stale inline reduce refusal with qualified exact result control
+- Share portable module allocation controls across managed tests
+- Define shared portable managed allocation test boundary
+- preserve result qualification and allocation correction evidence
+- Reconcile merged global initializer prototype evidence
+- Add fresh reduce source ABI and publication controls
+- Keep reduce callback identity strict without bootstrap wildcard compatibility
+- Record strict reduce type relation review correction before qualification
+- Record private record ownership target qualification without admission
+- record scalar return allocation boundary before repair
+- Check private record and array tag identities against the ISA
+- Retain record output and owners through checked reference-count limits
+- Qualify private record identities and mixed graph ownership on both targets
+- Add private fixed-field record ownership and mixed graph traversal
+- Specify private record binding and mixed graph traversal checkpoint
+- Check exact reduce callback ABI and retain emission refusal before output
+- Qualify portable harnesses on integrated Linux main
+- qualify returned owner lifetimes and void calls
+- Seal completed Darwin arithmetic and graph qualification
+- Record reduce runtime namespace collision before binding repair
+- Record scoped reduce child and first-diagnostic publication prerequisite
+- Distinguish proposed callback contract from completed review
+- Record exact reduce typing and helper dispatch contract before code
+- Match exact allocation declaration and call symbols
+- Redirect generated graph allocations without GNU linker wrapping
+- Seal integrated scalar source gates without closing blocked routes
+- Record checked empty-record allocation acceptance and preserved fixture failures
+- Define portable generated graph allocation controls
+- Compare live bytes after successful record teardown
+- Use the existing VM cycle-drain API in record teardown controls
+- Record Linux checks for native Darwin linker correction
+- bound exact owned and void helper result contract
+- Check corrected empty-record failure and invocation recovery
+- Use native Darwin linker for arithmetic LTO tests
+- Refuse failed STRUCT_NEW allocation before publishing a record
+- Record Darwin LTO linker correction before implementation
+- Define checked empty-record allocation prerequisite
+- Record bounded scalar source evidence and unresolved route matrix
+- Preserve independently verified Darwin prerequisite evidence
+- qualify integrated owned graph runtime and proof reuse
+- Record bounded descriptive record acceptance and remaining authority work
+- Retain blocked legacy callback acceptance beside explicitly supported routes
+- Keep descriptor allocation fault controls independent of linker wrapping
+- Record explicit Darwin LLVM tool selection correction
+- Qualify descriptive record plans and unchanged execution boundaries
+- record complete instrumented owned graph corpus
+- Keep callback refusals explicit beside supported typed observations
+- Declare functions before effectful global initialization
+- Record global declaration-order contract and callback acceptance boundaries
+- Correct source gate setup and retain separate public C-target prerequisite
+- Freeze runtime identity and optimized dynamic callback acceptance
+- Describe retained record identities without inferring shared authority
+- Record isolated Darwin Wasmtime prerequisite correction
+- count fresh owned proofs across invocation boundaries
+- record admission counter refusal expectation
+- Keep descriptive record plans separate from ordinary ownership authority
+- Export the generated runtime provider across the module boundary
+- Freeze scalar arithmetic source and ordered initialization controls
+- Propose authoritative managed record and mixed graph foundation
+- Make Darwin first-failure commands explicit
+- Apply scalar binary64 arithmetic policy to source execution and emission
+- bound runtime owned proof to one public invocation
+- Record bounded Darwin arithmetic and graph qualification
+- record timed owned verification phase evidence
+- record source arithmetic initialization and evaluation contract
+- pin timed owned API diagnostic checkpoint
+- Distinguish tested allocation budgets from actual failed allocations
+- Record actual generated graph lifetime and integrated target acceptance
+- Move qualified nested split cases from refusal to paired execution
+- Match profile controls to admitted boxed graphs and refused packed children
+- Qualify generated graph roots mode selection failure and bounded memory
+- Connect graph eligibility to counted-root generated collection boundaries
+- Define generated graph admission and acquired-entry cleanup contract
+- qualify scalar arithmetic backends while retaining source prerequisite
+- observe arithmetic float tags before boxed extraction
+- Reuse completed owned proof in zero-link verification
+- Record zero-link owned verification reuse boundary
+- retain generated arithmetic policy schema descriptions
+- Check independent owned verifier entries and advisory fallback
+- freeze exact scalar arithmetic backend qualification
+- begin reviewed scalar arithmetic backend stage
+- Reuse completed owned verification within one invocation
+- retain final explicit storage guard qualification
+- Specify invocation-scoped owned verification reuse
+- qualify shared arithmetic helper without backend claims
+- qualify volatile rounding with contraction enabled
+- freeze scalar arithmetic helper and standalone rounding gates
+- Record target layout bounds and prepared graph lifetime acceptance
+- Qualify prepared collection roots rollback and finite-memory target linkage
+- Prepare reusable collection workspace without changing graph admission
+- Track bounded collector preparation separately from generated admission
+- Define prepared collector workspace and complete-owner safe points
+- Expose optional ordinary graph qualification phases
+- Record unresolved instrumented graph qualification before diagnosis
+- inventory scalar arithmetic policy and staged rounding gates
+- audit observable binary64 arithmetic policy prerequisite
+- Select unchanged graph cases for bounded sanitizer qualification
+- retain exact negation tool pin after graph integration
+- qualify typed float negation on frozen tools and harness
+- freeze typed float negation bit-observer gates
+- Record unchanged graph source after reconstruction integration
+- contract typed binary64 negation reconstruction
+- Record integrated graph gates and bounded sanitizer outcome
+- Qualify separate graph origins while retaining leaf admission
+- Track complete nested array child origins through conservative graph queries
+- Define separate graph provenance and generated collection prerequisites
+- record typed float comparison qualification
+- qualify typed float comparisons and retained operand bits
+- contract typed binary64 comparison reconstruction
+- Qualify owned graph contexts and deeper preflight cleanup
+- Extend checked owned value calls to bounded acyclic graphs
+- Order checked ownership prerequisites for unchanged affine example
+- Record explicit graph collection acceptance without admission
+- Collect unreachable managed array graphs after complete validation
+- Qualify private nested edges before cycle collection
+- Retain nested array edges and release zero-reference graphs iteratively
+- Define nested managed array ownership and explicit collection before admission
+- qualify canonical integration of float reconstruction
+- retain exact float reconstruction qualification
+- Close the original component execution evidence gap
+- qualify float reconstruction with exact bit observers
+- Retain canonical component shadow completion evidence
+- contract exact float constant and transport reconstruction
+- Qualify managed copy lowering on integrated main
+- Record paired managed array copy acceptance and retained fixture corrections
+- Lower checked array literals and fresh slices with consuming cleanup
+- qualify main integration and preserve bit transport evidence
+- retain complete binary64 transport qualification
+- Record final shared-shape integration acceptance
+- Qualify integrated consuming parameter lists with explicit sanitizer scope
+- add intrinsic name controls and executable gate targets
+- Record non-admitting copy shape evidence and remaining lowering
+- Track literal inputs and fresh slice origins without admitting execution
+- Bound separate sanitizer repetitions without changing ordinary lifecycle coverage
+- qualify bit transport and guard bound intrinsic names
+- Retain native publication on consuming-policy refusals and record gate scope
+- Retain unchanged runtime source across documentation integration
+- Qualify private literal and slice target checkpoint
+- Prepare private leaf array literals and retained slice copies
+- Pin non-admitting literal and slice runtime ABI checkpoint
+- record exact bit global initializer prerequisite
+- Keep refusal fixture parameter storage consistent with declared arity
+- Track source admission after consuming runtime qualification
+- Check positional owner transfer and preflight cleanup across eight arguments
+- retain explicit C-seed component shadow completion
+- Record integrated slice prerequisite gate
+- Record corrected VM slice lifetime and sanitizer evidence
+- Release array slice operands and check allocation before publication
+- Define checked leaf array literal and slice ownership contract
+- Transfer bounded consuming argument lists in positional order
+- Propose complete binary64 bit transport API and opcode contract
+- Define ordered multiple consuming-parameter runtime contract
+- Qualify repaired hashmap keys with isolated transpiler component
+- define explicit component shadow completion gate
+- Qualify final shared-verifier and setup-budget integration
+- qualify complete canonical borrowing setup
+- Retain native gate results and isolated missing-tool setup evidence
+- Record paired consuming source admission and integrated evidence
+- Record final integrated mutable-array and canonical seed evidence
+- Record mutable-array target gates and strengthen post-failure alias controls
+- Close metadata dependency found by actual wrapper linkage
+- Qualify mutable profile decisions and preserve unsupported-shape refusals
+- Connect shape-checked mutable arrays to managed LLVM and Wasm
+- Document optional map key storage and isolated component acceptance
+- Exercise consuming calls across source stages and authority refusals
+- Check optional string payloads at native hashmap key consumers
+- Record checked optional string hashmap key contract
+- inventory current component shadow execution boundaries
+- Lower exact named owner arguments through consuming source calls
+- Link facts checkpoint to subsequent canonical text repair
+- Document exact F64 token gates and delimiter compatibility
+- define current component shadow inventory
+- Record paired consuming source-call contract after runtime qualification
+- Roundtrip canonical F64 operands through exact hexadecimal bits
+- Record exact canonical F64 token contract before implementation
+- retain borrowed-source runner prerequisite omission
+- Qualify integrated consuming calls and native regression suite
+- Record instrumented VM completion and canonical integration
+- Preserve consuming-call gate and failure-path evidence
+- Qualify integrated mutable runtime and profile gates
+- Record qualified mutable runtime checkpoint without admission claim
+- Prepare VM-policy mutable array storage and scalar runtime adapters
+- Clarify same-child transfer and capacity wording
+- Contract VM-matched mutable leaf-array adapters before admission
+- Preserve binary64 operand bits in reconstruction facts
+- Preserve precise call and unconnected-opcode refusal controls
+- Record exact binary64 facts and nonfinite text boundaries
+- qualify range arity with integrated native label repair
+- Qualify consuming-call values, refusals, and failure cleanup
+- qualify additive native-label integration
+- record complete referenced-label and range qualification
+- give measured compiler setup its own bounded deadline
+- Connect exact single-owned-parameter consuming calls
+- retain unsupported classifier control after ROT3 support
+- record stale ROT3 unsupported-control prerequisite
+- Record exact consuming-call runtime contract
+- Qualify integrated private array eligibility checks
+- register native referenced-label regression gate
+- Record bounded array analysis acceptance and precision limits
+- Analyze portable array write shapes without admitting execution
+- Contract portable mutable array eligibility before runtime admission
+- seal exact Stage2 setup timeout before bounded measurement
+- contract native referenced label selection
+- Qualify helper-owner admission on integrated runtime tools
+- retain native range label prerequisite and passing codegen evidence
+- Record complete paired helper-owner source acceptance
+- record exact scalar comparison acceptance and limits
+- qualify borrowed-source canonical setup before changing budget
+- contract canonical Boolean comparison reconstruction
+- contract exact range arity across source lowering
+- Separate if grammar audit from semantic helper-owner refusals
+- contract exact scalar comparison reconstruction
+- Use checked if-expression grammar in helper-owner refusal control
+- retain qualified scalar ROT3 reconstruction evidence
+- qualify scalar ROT3 through selected native translator
+- Qualify packed core integration against reconstruction merge
+- Record packed scalar target and allocator acceptance
+- Retain packed scalar identity with checked portable coercions
+- Define portable packed scalar storage and coercion core
+- register and record native scalar ROT3 gates
+- contract native scalar ROT3 prerequisite
+- record checked native ROT3 prerequisite
+- contract scalar ROT3 reconstruction
+- Admit exact helper-owned source locals without shadowing formals
+- Record bounded helper-owned source admission contract
+- qualify additive generic reconstruction integration
+- retain exact generic arithmetic gates and relocation limits
+- Record qualified helper-local runtime provenance evidence
+- isolate Forth file evidence from terminal input
+- define deterministic Forth evidence gate
+- Record unchanged leaf runtime after main integration
+- Record actual target boxed leaf ownership acceptance
+- Add owned tagged leaf arrays and transactional promotion
+- Define tagged leaf ownership and transactional array promotion
+- contract exact integer generic reconstruction
+- Preserve caller and helper-local ownership provenance
+- record qualified component entry assertions
+- declare reconstruction native runtime prerequisites
+- retain bounded wide-product acceptance and tool pins
+- define helper-local owner provenance prerequisite
+- import parser bindings in component drivers
+- retain component parser binding failure
+- Record unchanged split runtime after reconstruction integration
+- record corrected range source and ownership acceptance
+- retain range arity evidence and exact source contract
+- exercise the innermost range break target
+- require one iteration at the maximum range endpoint
+- define exact owned-source range loop semantics
+- Record paired managed split-array ownership acceptance
+- Tie private array tag to ISA and retain unsupported mutation guards
+- Record remaining pre-admission split refusal controls
+- Preserve prior split-global case as admitted ownership control
+- Record split admission update to prior global refusal control
+- Lower owned split arrays and read-only access on LLVM and Wasm
+- Record exact array-tag integration correction
+- Define managed split-array ownership and read-only admission
+- contract portable wide-product reconstruction
+- declare component lexer dependency explicitly
+- retain component driver import failure before correction
+- execute component assertions from driver entries
+- record completed scalar truthiness reconstruction gates
+- contract explicit component entry assertions
+- retain truthiness producer pins and focused acceptance
+- Record checked array allocation and integrated VM acceptance
+- contract exact scalar truthiness reconstruction
+- Check cumulative heap counters across array recovery
+- Record cumulative heap-counter fixture correction
+- Check array allocation before VM value publication
+- Define checked VM array construction prerequisite
+- Record unchanged runtime after source-borrow integration
+- record merged integer-pair integration gates
+- complete bounded variant array qualification
+- retain finite array carrier acceptance evidence
+- contract finite integer-array variant carriers
+- Record native and Wasm string-array core acceptance
+- Add transactional shared string-array runtime storage
+- Define shared managed string-array ownership foundation
+- record paired loop exit and ownership acceptance
+- link loop exit scope and reconcile merged pair acceptance
+- define exact owned-source loop exit contract
+- record integer pair parity and adjacent acceptance
+- define portable native integer pair semantics
+- Record consuming replacement target and allocator acceptance
+- Keep the remaining aggregate refusal fixture stack-balanced
+- Lower consuming managed replacement with checked scratch ownership
+- Define consuming managed replacement and scratch lifetime contract
+- Record indexed reconstruction integration and completed unsigned scope
+- Record indexed stack parity and pinned tool integrity
+- Identify exact compiler commands in independent reconstruction gates
+- Reconstruct checked scalar PICK and ROLL operations
+- Record exact indexed stack reconstruction contract
+- record integer-pair verifier acceptance and native boundary
+- retain valid VM pairs and native refusal boundary
+- Record checked replacement arithmetic and lifecycle acceptance
+- retain separate native integer-pair coverage boundary
+- Bound replacement output arithmetic and check result allocation
+- Record checked replacement bounds and ownership prerequisite
+- define exact integer-pair verifier contract
+- Record primitive formatting parity and retained locale scope
+- Lower primitive numeric strings with exact-tag fallback and cleanup
+- Define managed primitive numeric formatting and fallback ownership
+- record canonical explicit constructor qualification
+- Record unchanged reconstruction source after generic union integration
+- Record unsigned reconstruction acceptance and tool integrity
+- Retain unsupported reconstruction and operand-count controls
+- Reconstruct exact unsigned division and remainder
+- Record exact unsigned division reconstruction contract
+- record unchanged affine decision acceptance
+- retain explicit constructor corrected acceptance
+- retain explicit string constructor acceptance
+- record explicit constructor contextual type prerequisites
+- define explicit generic constructor grammar parity
+- Record primitive formatting lifecycle and VM acceptance
+- record integrated generic union acceptance
+- Check primitive numeric formatting and release operand owners
+- Record primitive numeric formatting lifetime prerequisite
+- retain generic union paired acceptance boundaries
+- select paired native translator consistently
+- Require exact union return instances and retain native prerequisite
+- Cover all admitted scalar generic payload tags in one module
+- Test explicit empty-variant context and track parser syntax boundary
+- Lower concrete plain generic union instances through exact context
+- Retain declaration wire IDs and exact source instance checks
+- Record exact generic union instance lowering contract
+- Clarify case evidence counts
+- Record managed ASCII case target and allocator acceptance
+- Lower managed ASCII case conversion with consuming ownership
+- Define managed ASCII case ownership and interning boundary
+- Record unchanged native source after main integration
+- Record final native scalar variant acceptance
+- Preserve optional variant payload obligations at shared storage
+- record native scalar variant carrier contract
+- Record corrected case-conversion allocation acceptance
+- Check case-conversion allocation and preserve interned-result semantics
+- Record string interning distinction exposed by ordinary case controls
+- Record checked case allocation prerequisite before managed lowering
+- Record managed character parity and retained scope boundaries
+- Match managed character bytes and release both operand owners
+- Define managed byte access after VM operand ownership repair
+- record prefix-conversion integration check
+- retain passing canonical emitter setup acceptance
+- retain complete canonical prefix-conversion acceptance
+- retain bounded source-emitter setup measurement
+- Record corrected character lifecycle and full VM acceptance
+- Release character index operands after their final use
+- Define character operand lifetime correction before managed admission
+- Record paired trim acceptance and retained runtime boundaries
+- retain qualified conversion declaration identity
+- bound canonical emitter setup separately from program checks
+- record measured canonical emitter setup contract
+- Lower managed trim with consuming fresh-result ownership
+- Define managed trim ownership and record char operand prerequisite
+- record inferred prefix-conversion metadata gap
+- record unsigned comparison parity and retained correction
+- specify canonical string-to-float lowering
+- Record unchanged predicate source after main integration
+- Record managed predicate target and cleanup acceptance
+- Lower managed byte predicates with matched ownership cleanup
+- Define managed predicate semantics and refresh runtime status
+- record unsigned comparison reconstruction contract
+- record bitwise reconstruction parity and tool integrity
+- record typed integer bitwise reconstruction contract
+- Retain paired owner reassignment acceptance and refusal correction
+- Record final legacy parser integration and Darwin endpoints
+- Record legacy parser acceptance and unresolved general evaluator gate
+- Cover strict special-value endpoints and retain evaluator failure
+- Preserve portable prefix values and strict legacy endpoints
+- Define legacy parser routes and checked endpoint policy
+- record typed shift parity and stable tool hashes
+- Preserve terminal disposal provenance at assignment sources
+- record portable typed shift reconstruction contract
+- record signed division parity and exact tool evidence
+- Lower exact moves into consumed mutable resource locals
+- Record exact consumed-owner reassignment contract
+- record typed signed division reconstruction contract
+- Record canonical scalar match integration and reconcile prerequisites
+- record multiplication gates and precise compiler pins
+- Record integrated parser package and target acceptance
+- Record portable parsing evidence and open platform companions
+- Parse binary64 strings exactly across canonical targets
+- Define exact portable parsing and cross-host NaN policy
+- Require nested expression-arm refusal and preserve prior outputs
+- Lower exact scalar union expression results with scoped payload bindings
+- Specify exact scalar expression-match lowering before implementation
+- define total integer multiplication reconstruction contract
+- Record native terminal assertion and unchanged source acceptance
+- record total reconstruction arithmetic gates
+- Recognize same-block false assertions as terminal native paths
+- Specify same-block terminal false-assertion proof
+- Lower canonical tuple values through NanoISA
+- define canonical tuple lowering contract
+- define total integer reconstruction contract
+- retain additive inline-call integration gates
+- Record corrected expression-arm scope and generic ownership acceptance
+- record merged-prerequisite bootstrap and callback acceptance
+- record functional emitter and Clang gates
+- retain functional array acceptance and native dependency
+- Record canonical scalar array transformation contract
+- Restore exact checked payload metadata during native match emission
+- Record native payload metadata restoration companion
+- record final union and string integration gates
+- Record integrated binary64 formatter acceptance and current test scope
+- Bound non-block match payload symbols to their parsed arm
+- Format binary64 exactly with portable managed integer arithmetic
+- Define exact portable binary64 formatting and reference gates
+- record exact float storage acceptance
+- check precise float storage refusals
+- Record expression-arm lexical endpoint prerequisite
+- record integrated string trim acceptance
+- define optional float call storage contract
+- Record integrated scalar union acceptance and refusal coverage
+- Lower exact non-floating managed formatting with ownership transfer
+- Retain trim acceptance checkpoints and direct-return finding
+- Classify direct trim returns as inline NanoISA builtins
+- Record direct-return trim path before final builtin completion
+- Record bounded scalar formatting and required floating dependencies
+- retain ambiguous nominal union refusal after integration
+- retain exact union identity and resource constructor controls
+- retain union constructor typing order evidence
+- record match payload visibility prerequisite
+- record union constructor field order prerequisite
+- bound scalar union source lowering acceptance
+- Parse managed decimal strings with matched LLVM and Wasm cleanup
+- Record integrated float array acceptance and sole record root control
+- Lower exact trim results through canonical VM and native products
+- record native union padding regression acceptance
+- Retain full native and corrected source gate evidence
+- Check inferred and contextual float array identities
+- Record float array representation and focused acceptance
+- Preserve float array element identity and native bit transport
+- Record exact float array transport prerequisite contract
+- Define managed decimal conversion and ownership contract
+- Record integrated managed substring target gates
+- define absent union payload inference boundary
+- Lower managed substring with matched ownership and target cleanup
+- Record matched managed substring lifetime and target contract
+- Bind array companions to their producer image and record acceptance
+- Record canonical string builtin typing and checked trim contract
+- Lower exact filesystem artifacts with owned array copies and string snapshots
+- Record array artifact companion provenance contract before repair
+- Record native filesystem adapter and string lowering prerequisites
+- Check VM substring clipping and allocation ownership
+- Honor checked allocation in quoted exports and verify public boundary
+- Record reviewed quoted export path in buffer failure contract
+- Define checked VM substring bounds and allocation contract before repair
+- Record exact filesystem artifact coverage before lowering
+- Record checked export buffer acceptance and retained setup evidence
+- Verify dynamic return and nested allocation-error ownership cleanup
+- Record managed LLVM/Wasm ownership acceptance and remaining boundaries
+- Lower managed string ownership and propagate errors through LLVM frames
+- Record terminal pre-entry disposal defect before repair
+- Add private managed module ABI and first-error lifecycle helpers
+- Specify managed helper status and emitted frame cleanup protocol
+- Record bounded reference process transport sanitizer acceptance
+- record paired explicit resource path and authority acceptance
+- Invoke reference evaluator directly with concurrent pipe transport
+- Supply runtime globals for the exporter buffer test
+- Preserve exporter buffers across allocation and formatting failure
+- Record direct reference evaluator process and ownership contract
+- model built NanoISA bootstrap tools
+- record bootstrap fixture contract
+- connect source ownership path contracts
+- Record exporter failure and process transport contracts
+- Record map allocation failure and recovery sanitizer acceptance
+- require explicit reaching-edge comparison sequencing
+- Propagate checked hashmap allocation failures without losing owners
+- Record checked map allocation and ownership contract before code
+- Record declared map ownership sanitizer acceptance and allocation followup
+- Enforce declared map write tags before mutating VM contents
+- Record exact declared map write contract before implementation
+- define explicit borrowed resource path joins
+- record paired return cleanup and refusal acceptance
+- Pin runtime package generator and record integrated prerequisite gates
+- Prototype reproducible native and Wasm runtime IR packages
+- Consume string concat inputs transactionally and test retained aliases
+- Define managed concat ownership and LLVM runtime packaging contract
+- Record paired conditional type and publication acceptance
+- Record shared enum arithmetic acceptance and exact remaining limits
+- record explicit pattern disposal prerequisite
+- Reject conditional arm errors before canonical publication
+- Record conditional arm error propagation failure
+- retain explicit resource path continuation
+- Check current byte result guard and enum arithmetic edges
+- Record current U8 result guard acceptance boundary
+- Retain optimized native equality prerequisite from enum acceptance
+- Lower enum scalars with exact shared LLVM and Wasm semantics
+- Pin shared LLVM and Wasm enum scalar contract before lowering
+- Preserve exact common conditional expression types
+- Record conditional expression type loss in product gate
+- define bounded borrowed source return paths
+- state exact byte sizes in allocator reuse evidence
+- record native and Wasm managed core acceptance
+- Record optimized tagged equality sanitizer acceptance
+- verify lexical intervals and record paired acceptance
+- Guard tagged string pointer equality before content comparison
+- record non-admitting managed runtime core child
+- pin allocator target ABI instead of assuming host pointer width
+- specify reclaiming managed-string runtime and teardown contract
+- Pin native tagged equality guard contract before correction
+- define borrowed lexical scalar source contract
+- record record-array and complete product acceptance
+- cover generated scalar storage bridge and existing replacement admission
+- retain final scalar storage integration acceptance
+- record final definite initialization prerequisite gates
+- retain scalar initialization and authority evidence
+- execute definite scalar initialization joins with owned roots
+- retain exact owned transfer admission diagnostics
+- record owned transfer diagnostic harness boundary
+- Qualify typed enum coercions with merged optional scalar storage
+- define scalar initialization meet and source dependencies
+- Record complete native typed-enum gate evidence
+- Retain typed enum scalar acceptance and remaining target boundary
+- Coerce enum ordinals only at typed binary integer operations
+- Pin operation-specific typed integer enum coercion contract
+- record record-array scalar representation contract
+- record current scalar backend integration checks
+- record passing storage bootstrap and retained export hold
+- record bounded literal-string target acceptance
+- distinguish typed verification from runtime numeric tag errors
+- Clarify measured tail-result gate wording
+- Record U8 tail-result paired sanitizer acceptance
+- Retain checked U8 results across native tail relays
+- verify numeric consumers reject literal-string handles
+- pair implicit literal results with retained array-result refusal
+- retain unsupported heap signature refusal after literal admission
+- define literal-string target transport and managed runtime dependencies
+- Pin checked U8 tail-result assignment contract
+- cover nested present scalar record projection
+- Record complete native enum acceptance
+- Retain enum boundary and sanitizer evidence
+- Preserve enum scalar tags and generic numeric coercions in native C
+- Pin enum scalar transport and coercion contract before implementation
+- record typed projection review after fresh bootstrap diagnostic
+- retain integrated bootstrap diagnostic and storage gates
+- record integrated source control flow gates
+- align completed scalar roadmap rows with merged evidence
+- retain bounded source control flow acceptance
+- cover shared calls and Boolean loop state
+- define ownership-preserving source branch and loop contract
+- record scalar roadmap reconciliation contract
+- Reconcile merged harness prerequisite and numeric integration evidence
+- Record full numeric union acceptance with corrected standalone harness
+- Retain standalone map harness failure from full native integration
+- Retain numeric union solver and optional-storage compatibility evidence
+- Check both call-site orders for numeric parameter storage
+- Represent proved numeric union payloads without exact kind conflation
+- Pin explicit numeric union storage invariants before implementation
+- record corrected standalone map harness gate
+- Supply invariant hook in standalone native map harness
+- record integrated nested source borrow acceptance
+- record standalone map diagnostic hook regression
+- record scalar global lifetime target acceptance
+- retain nested owner move and scope exit boundaries
+- define checked nested source ownership and path bounds
+- define bounded LLVM and Wasm scalar global lifetime
+- record final invariant diagnostic acceptance
+- retain native diagnostic evidence and scope
+- Cover ordinary map and numeric helper invariant diagnostics
+- Report generated function and line before native invariant aborts
+- Record complete bounded boxed arithmetic gates
+- record integrated generic numeric target acceptance
+- Check typed consumers and retain boxed arithmetic acceptance
+- Preserve checked boxed arithmetic result tags in native C
+- define generic numeric LLVM and Wasm semantics
+- define native invariant diagnostic acceptance
+- Record boxed arithmetic and scalar union shape boundaries
+- Retain strict arithmetic refusal and sanitizer acceptance evidence
+- record paired multi-parameter source borrow evidence
+- Preserve known float promotion in generic native arithmetic
+- Record bounded native generic arithmetic contract
+- retain both alias orders and duplicate formal refusal
+- record shared profile acceptance and remaining boundaries
+- define shared verifier profile admission boundary
+- clarify scalar storage gate chronology
+- Reconcile bounded roadmap milestones with merged acceptance evidence
+- define multi-parameter borrowed source admission
+- record paired borrowed-name acceptance
+- retain final storage gates and unresolved compiler startup
+- check borrowed helper scalar name intervals
+- retain enum precedence and cross-frontend naming evidence
+- Record bounded two-surface reconstruction finding and integrated evidence
+- distinguish borrowed names from remaining reconstruction work
+- Require declared entry and preserve advisory name identity in reconstruction
+- record exact declared enum naming contract
+- define borrowed-source lexical name intervals
+- retain late optional projections at typed array writes
+- Verify irreducible graph refusal preserves both source outputs
+- record union naming gates and separate frontend boundaries
+- Recover typed scalar regions into executable C and NanoLang
+- identify integrated DEBUG transport checkpoint
+- record integrated checked source borrow acceptance
+- require standalone owned assertion exit status
+- retain optional scalar storage repair evidence
+- record declared union native naming contract
+- record paired source borrow acceptance and advisory-name boundary
+- retain explicit owned entry requirement in source profile
+- pin initial straight-line source borrow grammar
+- record imported union acceptance and naming boundary
+- Define bounded executable scalar reconstruction contract
+- carry projected scalars through typed consumers
+- honor Darwin SDKROOT selection
+- retain generic formal control and separate nominal naming failure
+- record imported union declaration binding contract
+- Record exact source DEBUG roundtrip and allocation evidence
+- retain integrated callback gate evidence
+- retain mixed scalar record projection failure
+- record C-seed union callback acceptance
+- Require real DEBUG entries in paired C-source roundtrip controls
+- record C-seed union callback metadata contract
+- Check assembler DEBUG append failures preserve publication boundary
+- record optional scalar aggregate storage acceptance
+- Preserve advisory DEBUG entries in canonical text and checked conversion
+- record integrated optional read acceptance
+- Define advisory DEBUG canonical text transport contract
+- verify optional native array reads across consumers
+- retain exact constructor context acceptance boundaries
+- retain parenthesized constructor value contexts
+- Record paired local-name producer and allocation cleanup evidence
+- Release assembler module when startup buffer allocation fails
+- pin nominal constructor argument context contract
+- define current optional scalar array read contract
+- Record assembler startup allocation cleanup prerequisite
+- Check local-name consumer bounds and marker allocation cleanup
+- verify native total integer boundaries with sanitizers
+- Emit lexical names from paired ordinary NanoISA frontends
+- Retain and interpret optional lexical local-name intervals
+- Track source-map canonical text gap separately from lexical names
+- record total native integer arithmetic contract
+- Record optional lexical local-binding metadata contract
+- complete bounded native host string inventory
+- verify discarded union payloads and preserved outer bindings
+- Record integrated advisory metadata acceptance evidence
+- pin final native host string inventory contract
+- Check public legacy refusal and synthesized source-key stability
+- Retain advisory metadata through NanoISA module and text transport
+- record filesystem path cleanup and NULL acceptance
+- cover callable entry and resumed owned assertion failure
+- record paired owned assertion and cleanup acceptance
+- specify owned entry and borrowed-helper assertion lifecycle
+- require owned assertion terminal cleanup before source admission
+- define source borrow and owned assertion prerequisites
+- define underscore payload discard acceptance
+- record filesystem path result ownership contract
+- verify nonfatal unreachable warnings across compiler stages
+- Record advisory module metadata transport contract
+- record passing empty diagnostic field acceptance
+- Keep unreachable-code diagnostics at warning severity
+- Specify nonfatal unreachable warning acceptance
+- Record multi-parameter alias execution and integrated acceptance
+- verify first diagnostic append through empty record fields
+- record empty diagnostic field acceptance audit
+- Record post-underscore integration acceptance
+- Verify multi-parameter legacy metadata and exact descriptor bounds
+- Record integrated artifact cleanup acceptance and retained failures
+- Bind and execute bounded batches of caller reference descriptors
+- record integrated underscore binding acceptance
+- Preserve checked loop ownership and isolate legacy par-let warning
+- track legacy C exporter cutover boundary
+- retain distinct underscore pattern semantics boundary
+- record checked loop metadata emission prerequisite
+- define lexical underscore native binding contract
+- Propose bounded multi-parameter caller alias contract
+- Validate artifact cleanup failures and retain optional helper references
+- Record final caller integration and translator gates
+- Record measured one-parameter caller-reference acceptance
+- Add explicit provider cleanup for artifact string results
+- Execute checked caller references in paired VM and native helpers
+- retain scalar comparison parity and exact remaining scope
+- Record artifact string caller audit and explicit cleanup proposal
+- track Darwin SDK and libffi warning
+- record generic scalar comparison compatibility contract
+- Bind checked caller places into affine helper analysis
+- retain final scalar join integration evidence
+- record native scalar join acceptance and boundaries
+- preserve single scalar tag boundary at joins
+- define scalar void join boxing contract
+- Define bounded caller-origin reference contract before implementation
+- retain string allocation failure and cleanup evidence
+- Document verified bounded nested reference execution
+- record scalar string allocation failure contract
+- retain complete native regression evidence
+- record byte formatting evidence and allocation followup
+- Execute nested owner paths and region-scoped reborrows
+- record decimal byte string conversion contract
+- record verified byte scalar gates and remaining boundaries
+- check byte call guards and retain string conversion boundary
+- Retain bounded immutable ownership paths alongside version one contracts
+- Define nested reference path transport and reborrow contract
+- record unsigned byte scalar backend contract
+- Preserve LLVM integration and final reference gate evidence
+- retain failed-worklist verification evidence
+- Record integrated same-frame reference acceptance
+- record fail-fast lowering worklist contract
+- Record shared implicit return execution and instrumented translator gates
+- Lower zero-result calls and declared implicit exits through LLVM
+- Record paired reference gates and suspension boundaries
+- Record shared implicit scalar and void return admission contract
+- Execute verified same-frame references against actual owners
+- Preserve native entry boundary and record final implicit return gates
+- Clarify projected global scope
+- Check empty void entry and caller operand preservation
+- Retain implicit return gate evidence and shared LLVM continuation
+- Resume ordinary implicit returns through shared return cleanup
+- define auxiliary backend reference cleanup contract
+- record complete inferred-local integration evidence
+- Persist projected global VM parity
+- Close nested record-array global shapes
+- Record declared-result implicit return and caller resumption contract
+- Record integrated scalar and owned-runtime regression results
+- Define same-frame reference instruction and lifetime contract
+- record contextual enum integer-array prerequisite
+- record checked enum-member inference prerequisite
+- record defensive local lowering error-state contract
+- record checked map access inference prerequisite
+- record ordinary NanoISA local inference contract
+- Record scalar truthiness execution and explicit join boundary
+- Lower eager scalar truthiness and explicit native void values
+- Record scalar truthiness parity and separate U8 numeric contracts
+- Record integrated VM normalization ownership checks
+- Resolve exact VM path normalization builtins with owned results
+- record owned-runtime integration with F64 and Wasm gates
+- record reviewed integrated owned-runtime acceptance
+- Keep owned execution closed and local moves failure-atomic
+- Execute verified standalone owned transfers in VM and native C
+- define paired standalone owned-transfer runtime contract
+- Validate shared F64 lowering through freestanding Wasm
+- Record bounded native compiler full-source fixed point
+- Record exact VM path-normalization alias contract
+- Lower typed F64 and checked scalar casts through LLVM
+- Record typed LLVM float and checked conversion contract
+- Keep aggregate accounting helpers warning-clean
+- Record integrated Wasm and LLVM execution gates
+- Translate verified scalar NanoISA to freestanding Wasm
+- Document paired float record transport acceptance
+- record serial passive owner-call acceptance
+- avoid reserved effect keyword in serial call fixture
+- define bounded serial passive owner calls
+- Record freestanding scalar Wasm translator contract
+- Close LLVM scalar entry and return semantic boundaries
+- Translate verified scalar NanoISA directly to LLVM IR
+- Record verified scalar LLVM translator contract
+- Separate nested projected record-array shape acceptance
+- Exercise supported projected float and record-array globals
+- Preserve float fields in NanoISA aggregate transport
+- Retain exact record-array globals in nvm2c
+- Record integrated scalar flow frontend acceptance
+- record integrated owned-transfer and compiler-seed gates
+- Encode owned transfers and connect affine verifier dataflow
+- Assert shadow reset directly and retain discard-local boundary
+- Define exact float aggregate transport acceptance
+- allocate owned transfer wire and verifier contract
+- Carry inferred scalar flow types into shared let lowering
+- Record complete legacy conversion and helper gates
+- Compare flow inference and lexical shadowing in both bytecode producers
+- Keep optional host string helpers portable and record calculator checks
+- Preserve both additive test target sets after merge
+- Align interpreter and C emitters with checked float conversion
+- Retain scalar flow graphs and stable serial lowering in both frontends
+- Track missing C-seed string-to-float helper
+- Track exact owned builtin host strings and copied facade snapshots
+- Record exact host string adoption and borrowed artifact boundary
+- Define legacy conversion alignment acceptance
+- Verify checked conversion after integration under GCC and Clang
+- Define checked float-to-int conversion across NanoISA producers and execution
+- Analyze scalar bytecode joins and affine parameter observations
+- specify bounded affine bytecode dataflow acceptance
+- Record canonical scalar cast and host-result acceptance boundaries
+- Record complete bounded map byte-debt validation
+- Require explicit checked aborts for map accounting overflow
+- Record integrated map byte-debt lifetime validation
+- Batch native map collection using checked retained-byte debt
+- Record checked native map byte-debt contract before implementation
+- Record scalar flow frontend dependency and ordering contract
+- Define checked NanoISA float-to-int conversion contract
+- Verify local affine transfers and nested borrow region state
+- order affine instruction provenance before execution
+- Resolve flow source IDs into verified passive graph records
+- Record structured flow marker contract before implementation
+- Record integrated calculator ABI gates and float cast boundary
+- Measure map-read collection cost on bounded ordinary roots
+- Retain bounded native compiler timeout and artifact integrity evidence
+- Pin native compiler acceptance after facade closure repair
+- Verify calculator ABI and current emitter result boundaries
+- Verify retained par calls across native stages and canonical bytecode
+- Preserve closed scalar calls in checked par frontend emission
+- Preserve preparatory scalar par frontend work pending callable compatibility
+- close every explicit NanoISA host dependency list
+- record remaining NanoISA explicit host-source closure
+- Add exact strlen and atan native host adapters
+- Record calculator host ABI boundary before implementation
+- Keep generated float helpers warning-clean
+- record reference parameter and root metadata contract
+- Link retained layout implementation into the NanoISA facade
+- Constrain typed integer record projections
+- Retain canonical seed dependency failure before native acceptance
+- Record bounded native full-source acceptance after aggregate reclamation
+- Reclaim unreachable native aggregate owners at published-root safe points
+- record complete layout transport prerequisite
+- Require paired arctangent execution after verifier integration
+- Lower native float conversion using actual scalar tags
+- Record native aggregate pool retention design boundary
+- define ordered NanoISA reference semantics prerequisite
+- Preserve callback parameter signature metadata
+- Validate callable block membership after all node proofs
+- Retain native self-compilation resource boundary after string repair
+- Record fresh bounded native self-compilation with string reclamation
+- Record final NanoISA integration checks for nested borrow places
+- Verify closed scalar calls before admitting passive nodes
+- Validate integrated nested borrows and restore allocation failure gate
+- Record stale ownership allocation harness repair before implementation
+- Track nested resource borrow places and preserve actual field addresses
+- record current-main shadow cutover integration gates
+- track indexed NanoISA module introspection
+- record full compiler VM-shadow fixed point
+- Record nested borrow place identity and overlap acceptance before implementation
+- Document native string adapter lifetime boundary
+- Resolve structured par markers into verified passive records
+- Reclaim unreachable native strings at published-root safepoints
+- record native string retention audit and repair contract
+- track native wrapper check string-data parity
+- Track par frontend and authoritative assembler offset prerequisites
+- preserve native host compiler identity queries
+- retain bounded native self-compilation evidence
+- Record bounded full native compiler generation acceptance
+- Separate declared native host artifacts from forbidden AST-to-C bootstrap work
+- Check unsupported guard tags with matching declarations
+- Verify executable entry guards for passive scalar inputs
+- Specify versioned guarded passive scalar inputs before implementation
+- Record final raw-emitter and paired borrow acceptance
+- Preserve read-only host cache validation under native code-generation guard
+- Keep bootstrap host artifact identity stable while enforcing compiler guard
+- Use instruction-relative branch targets for passive metadata
+- Track passive branch target compatibility repair
+- Refuse raw NanoISA field writes until reference lowering exists
+- Record raw NanoISA field-place refusal gate before lowering
+- Record integrated paired exclusive borrow evidence
+- Distinguish observed compiler tests from formal proof
+- Reject native compiler calls during VM bytecode fixed-point generations
+- Distinguish heap publication evidence from resolved collector assertion
+- Track supported scalar floats and retain aggregate refusal coverage
+- Record sole focused shadow failure after facade integration
+- Record remaining VM shadow prerequisites after filesystem repair
+- Route canonical bytecode publication through VM shadows
+- Record canonical bytecode shadow cutover acceptance
+- Publish exact seeded and canonical native compiler product proof
+- Record bounded refreshed native compiler acceptance evidence task
+- Record complete integrated float formatting parity
+- Record paired native-stage float formatting evidence
+- Preserve source float formatting across native and NanoISA lowering
+- Plan exact float formatting parity across compiler paths
+- Record final integrated float gate after VM and branch repairs
+- Implement exclusive scalar-field references with paired overlap guards
+- Record integrated float parity and default bootstrap acceptance
+- Record direct-return float checks and Stage2 assembly parity
+- Reject float call results that disagree with declared return types
+- Record float call-return type refusal requirement
+- Keep direct float formatting returns on builtin lowering path
+- Record direct float formatting return coverage
+- Retain scalar float values and unary provenance in NanoISA lowering
+- Record float unary provenance and shadow lowering prerequisites
+- Record borrowed callback ABI gap before paired guard repair
+- Retain initialization refusal and completed true-branch gates
+- Verify both conditional polarities against VM truthiness
+- Document and gate native true-branch parity
+- Record repaired supervised compiler shadow acceptance
+- Preserve native true-branch flow and representable VM truthiness
+- Retain debug stack context when VM assertions fail
+- Record native true-branch control flow and parity acceptance
+- Restore outgoing counts before deferring trial-deleted VM roots
+- Plan preservation of deferred VM collector edge counts
+- Verify unordered float contracts and record complete native gates
+- Exercise held borrows through supported paired branch expressions
+- Publish updated VM heap edges before releasing previous owners
+- Lower typed float operations and checked scalar native transport
+- Record typed native float semantics and transport prerequisites
+- Record borrowed interpreter identity and lifetime proof
+- Retain borrowed interpreter record identity without owning caller storage
+- Retain borrowed interpreter record identity without owning caller storage
+- Record integrated shared-reference gates and copy regression
+- Order explicit field places before exclusive reference mutation
+- record completed default-budget symbol lookup checks
+- Document symbol lookup timing and preservation boundaries
+- Release owned import tracker containers during environment teardown
+- Preserve shared-reference metadata in copied postconditions
+- Index interpreter symbol names while preserving lexical scope restoration
+- Record measured shadow lookup cost and index invariants
+- Record paired shared-reference acceptance checkpoint
+- Implement call-scoped shared references to fixed scalar resource records
+- Record paired empty-array append acceptance
+- Retain integrated native range bootstrap evidence
+- Infer empty append receivers from supported value types
+- Snapshot self-hosted native range bounds before loop binding
+- Retain focused range checks after main reconciliation
+- Verify facade imports with borrow parser prerequisite
+- Record integrated range parity and remaining shadow boundaries
+- Keep range bound temporaries hygienic and retain next shadow blocker
+- Lower NanoISA range loops with scoped counters and ordered bounds
+- Record C-seed loop binding restoration before range parity
+- Record focused verification after borrow parser integration
+- Record passing compiler products and independent shadow deadline evidence
+- Record static baseline and initial compiler gate result
+- Move native record locals to invocation-owned heap frames
+- Record paired file facade artifact acceptance
+- Order real shared and exclusive borrow semantics before wider shapes
+- Lower declared NanoISA file assembly and disassembly imports
+- Record guarded borrow annotation evidence and remaining semantics
+- Preserve borrowed function referent signatures in parser metadata
+- Retain guarded borrow parameter annotations across both parsers
+- Record paired filesystem artifact validation
+- Record paired call-scoped borrow implementation prerequisite
+- Require LLVM and Wasm in selected full-roadmap v5.1 scope
+- Retain typed filesystem artifact imports in NanoISA lowering
+- Record remaining full v5.1 acceptance gates and stale evidence
+- Record returned-map gates and portable free boundary
+- Record filesystem artifact ABI closure prerequisite
+- Retain returned map metadata and order native map arguments
+- Retain temporary frame capacity in NanoISA global initialization
+- Plan retained map result metadata and ordered argument evaluation
+- Record native map lexical cleanup gates and remaining lifetime work
+- Record integrated callback call-context acceptance
+- Supervise verified standalone VM shadow execution
+- Keep native match-arm cleanup within lexical scope
+- Record self-hosted shadow API validation and initializer continuation
+- Retain precise full compiler shadow refusal and range-loop continuation
+- Document shadow module selection and supervision boundary
+- Lower selected bound-parser shadows into a separate NanoISA module
+- Plan bound-parser NanoISA shadow module lowering
+- Record standalone VM shadow supervision prerequisite
+- Compare nominal record identity for indirect literal arguments
+- Retain indirect callback contexts and check qualified signatures
+- Plan reviewed lexical map cleanup recovery and lifetime boundary
+- Record paired resource callback boundary evidence
+- Keep callback values separate from resource transfer contracts
+- Record phantom callback classification prerequisite
+- Guard generic resource callback transfer boundaries
+- Plan generic resource callback ownership boundary
+- Record full bootstrap evidence for generated metadata initialization
+- Initialize generated list parameter metadata before extraction
+- Record generated list signature initialization regression
+- Keep generated map root helpers warning-clean
+- Record integrated generic record field validation
+- Document compiled signature ownership and tested call boundary
+- Retain recursive callback metadata through compiled modules
+- Plan recursive compiled module signature metadata
+- Gate ordinary generic callbacks across compiler stages
+- Check complete concrete union identities on typed record reads
+- Retain concrete union metadata on record field reads
+- Compare and lower retained function signature annotations
+- Verify record growth after integration
+- Record concrete record field-read identity prerequisite
+- Close measured VM bootstrap budget acceptance
+- Verify full VM compiler bytecode convergence on pinned source
+- Plan reproducible VM bytecode fixedpoint acceptance
+- Record completed native record growth gates
+- Track realloc ownership and retain the independent native parser stack boundary
+- Grow native record arrays with checked owned storage
+- Preserve concrete generic union types in native record fields
+- Plan paired concrete generic record-field native layouts
+- Track Darwin shadow deadline regression
+- Record final integrated global ownership boundary acceptance
+- Record integrated concrete classifier and global boundary gates
+- Repair resource flow allocation harness
+- Preserve concrete union identity in selfhost callback types
+- Avoid scalar ownership scans and isolate classifier shadow fixtures
+- Record integrated shared classifier validation
+- Share declaration ownership across compiler lowering paths
+- Plan shared ownership classification for shadow generation
+- Record both compiler product gates after collection scheduling
+- Isolate the next native compiler failure at record array capacity
+- Trace native roots only when collectible owner allocation creates debt
+- Record integrated signature storage validation
+- Record compiler product acceptance and remaining scan scheduling cost
+- Own complete generic annotation trees in parsed function signatures
+- record fixed record generic ownership classification prerequisite
+- Retain the original translator as a scaling comparison control
+- record explicit global resource boundary gates
+- Index native roots and mark each owner once per collection
+- Precompute selfhost global declaration ownership once
+- Plan declaration ownership precomputation before lowering
+- record integrated generic transfer acceptance
+- preserve canonical selected array repair evidence
+- Record integrated compiler product acceptance
+- Record native full compiler root tracing cost
+- Mark tested nominal bounds companion complete
+- sequence explicit global resource ownership boundary
+- Retain selected generic array metadata before boundary checks
+- Record bounded VM bootstrap performance follow-up
+- Require the selfhost emitted compiler to produce native NanoISA products
+- record restacked generic transfer focused acceptance
+- allow ignoring an ordinary selected sibling payload
+- preserve selected generic array context gate failure
+- Record nominal bounds parity and refusal evidence
+- Preserve map field types and reject invalid operations before publication
+- Declare parser nominal type counts in selfhost NanoISA
+- Track selfhost nominal type count declarations
+- retain explicit rejection of guarded generic owned matches
+- Record signature repair proof and next native reconstruction boundary
+- record aggregate match emission prerequisite
+- Reject incompatible map tags at declared boundaries
+- Clear undeclared parameter tags after signature pool rewind
+- Remove unused map literal metadata and record final checks
+- Report function assembly allocation and symbol failures explicitly
+- Preserve compiler assembly literals and grow checked symbol tables
+- Preserve tagged projected strings at forward native stack joins
+- sequence generic transfer constructor contexts before acceptance
+- Check empty map value extraction representation
+- Carry checked map constructor types through declared contexts
+- Record map gates and isolate fresh compiler join blocker
+- Prove tagged map comparisons preserve VM behavior
+- Preserve checked map globals and tagged map lifetime roots
+- record combined selected pattern and constructor gates
+- Record full compiler progress to assembly publication
+- distinguish C-only constructor control in combined gate
+- record integrated generic pattern gates and transfer dependency
+- Reject mismatched typed map boundaries and record sanitizer evidence
+- record native union context validation and limits
+- Document typed map parity and explicit backend boundaries
+- Preserve string-valued map types and expected constructor contexts
+- Record integrated generic constructor validation
+- Record prefix suffix compiler progress and string-map continuation
+- Record prefix and suffix bytecode parity evidence
+- Lower typed string prefix and suffix operations in NanoISA
+- record integrated native compiler bytecode product
+- Retain concrete native union constructor contexts
+- require NanoISA output from the generated native compiler
+- Record final alphanumeric gate and compiler continuation
+- Record exact character classification parity evidence
+- Bind is_alnum to the exact existing boolean host contract
+- Record string concat parity and next compiler lowering boundary
+- Lower typed string concatenation through the shared NanoISA emitter
+- record paired instantiated ownership acceptance and next prerequisites
+- record integrated primitive List field validation
+- Record integrated assembly publication validation
+- Lower exact assembly publication status and diagnostic artifact calls
+- record instantiated ownership checkpoint and remaining gates
+- Preserve concrete payload identities and unresolved ownership guards
+- Preserve nested generic native specialization identity
+- preserve unresolved generic payload ownership boundary
+- record isolated nested annotation validation
+- Keep native module metadata when root sources live outside the repository
+- verify recursive generic annotation metadata and cleanup
+- track recursive generic annotation parsing
+- Record current integrated native compiler acceptance
+- Retain concrete generic ownership identities and payload classification
+- Convert projected string arguments into inferred parameter storage
+- track nested generic annotation prerequisite
+- Capture native record appends with declared array storage
+- Record artifact lowering parity and native bootstrap evidence
+- Preserve module ownership and exact artifact identities in NanoISA lowering
+- Expose immutable module artifact builds to the compiler host
+- Record native module link regression and bootstrap evidence
+- track instantiated ownership metadata prerequisite
+- reconcile native bridge task evidence (#443)
+- Link module objects before libraries and avoid duplicate builtin sources
+- verify guarded ownership boundary and integrated transfer gates
+- Retain record identity on checked array projections
+- Record independent current compiler shape rejection without weakening the gate
+- Validate raw array read tags and preserve full-width missing values
+- Track full-width tagged native array read parity
+- Preserve enum scalar metadata in array access and native storage
+- track direct-call match identity prerequisite
+- Keep runtime PCH markers from vetoing module builder self capture
+- Snapshot exact compiler module artifact facade results in native AOT
+- Track exact native module artifact facade adapter
+- Record integrated nominal layout and pattern validation
+- Require mixed nominal layout regressions in unit gates
+- Preserve primitive runtime list typedef identity in ordered layouts
+- Order native record and union definitions by complete-value dependencies
+- Track mixed native nominal definition ordering
+- Expose the paired selected ownership gate without claiming acceptance
+- Track selected nongeneric payload ownership across complete matches
+- Record final union literal integration checkpoint
+- Record passing integrated union literal context gates
+- Retain concrete union payload context during native literal emission
+- Plan shared concrete union literal emission context
+- Reject full-width invalid tagged native array updates
+- Keep selected-pattern gate in GNU make implementation
+- Release returned record arrays and character strings after native entry
+- Check complete qualified selected-variant patterns before ownership transfer
+- Order selected union transfer prerequisites and paired acceptance
+- Check concrete union record-array payload context
+- Lower boolean arrays and validate typed append operands
+- Lower typed filled arrays with ordered operands and count guards
+- Evaluate native filled-array operands once before the count guard
+- Retain tagged local storage across scalar assignments and call parameters
+- Check fixed nominal record-array assignment contracts
+- Resolve nested field facts before rejecting native global stores
+- reconcile v5.1 task evidence (#420)
+- Bind character classification imports to exact native host contracts
+- Keep selected-variant transfer as an explicit separate obligation
+- Record paired fixed-array ownership gates and follow-up literal context
+- Lower string_from_char through its existing host contract
+- Lower typed list replacement through the existing array ABI
+- Classify fixed union array ownership and reject hidden collection boundaries
+- Preserve primitive array identity across tagged call parameters
+- refresh v5.1 release guidance
+- Plan fixed union collection classification and transfer dependencies
+- Construct native record-array literals with ordered value snapshots
+- Record final payload gates and explicit tuple ownership boundary
+- Record integrated payload gates and preserve Makefile formatting
+- Verify field setters after C-seed nested-array repair
+- Lower declared enum values from preserved compiler AST
+- track typed array field mutation
+- Reject invalid VM array-update indices with complete cleanup
+- Preserve nominal array elements through direct record projection
+- Preserve concrete union payload annotation ownership and substitution
+- move full roadmap release to v5.1
+- Preserve checked boxed indices in native array updates
+- Lower scoped unsafe blocks with lexical bindings and exact termination
+- Record selfhost global boundary and guard absent source metadata
+- Bind purity global reads to retained source ownership
+- Verify extern purity boundaries and record unresolved native prerequisites
+- Reject explicit extern collisions in closed purity summaries
+- Check closed transitive purity in both frontends
+- Lower string-int map fields in finite records
+- Keep one canonical artifact-binding roadmap entry after integration
+- Bind native NanoISA facade imports with typed string snapshots
+- Record compiler AOT artifact binding regression and required gate
+- Plan concrete union payload metadata prerequisite
+- execute enum metadata across bootstrap compilers
+- track selfhost enum declaration metadata
+- Record main401 integrated generic acceptance
+- Lower finite record arrays required by compiler symbols
+- Record integrated generic ownership conformance checkpoint
+- Traverse ordinary union constructor fields in ownership checks
+- track passive metadata text preservation
+- Lower finite nested compiler records and typed list fields
+- Retain inline union identity in ownership flow
+- Check ownership across ordinary self-hosted match branches
+- Report precise canonical NanoISA lowering failures
+- Preserve generic union formal scope through ownership and native emission
+- Preserve computed scalar array element tags
+- Preserve scalar array fields through NanoISA records
+- track global initializer type context repair
+- Infer typed array and list element access results
+- Use executable reachability for canonical NanoISA output
+- Lower ordered NanoISA globals and preserve initializer dependencies
+- Record generic conformance and retained compiler AOT blocker
+- Record compiler AOT artifact binding regression and required gate
+- Build qualified type names portably
+- Report precise NanoISA refusals and fix Clang helper warnings
+- track passive eligibility metadata slice
+- Preserve concrete union payload types and reject unsupported generic owners
+- Select explicit executable NanoISA call closure without dropping roots
+- Add paired generic payload and ownership boundary regressions
+- Record paired generic payload prerequisites and ownership boundary
+- Initialize generic type metadata before nominal traversal
+- Decode and escape source strings for NanoISA assembly
+- Record generic constructor and payload substitution blockers
+- Track concrete generic ownership prerequisites before implementation
+- Preserve scalar array results and declared literal element types
+- Keep mixed-array push helpers valid under strict C warnings
+- Link nominal identity support into NanoVirt runtime wrappers
+- Record native module identity acceptance and foreign ABI boundaries
+- Record passing canonical NanoISA route acceptance
+- Cover ordinary calls within imported module identities
+- Check distinct module owners and record native compatibility evidence
+- Supply native string prefix runtime required by emitter bootstrap
+- Route checked canonical frontend to explicit NanoISA output
+- Lower string-to-integer conversion in self-hosted NanoISA
+- Resolve module-bound calls in NanoISA lowering
+- Bind colliding module records through both frontends and native emission
+- track map constructor diagnostic mismatch
+- Lower string-keyed integer maps in self-hosted NanoISA
+- record successful emitter build diagnostic defect
+- track emitter source preservation
+- Share NanoISA lowering through parsed-program entrypoint
+- Lower explicit scalar host imports in self-hosted NanoISA
+- Check shadow failure when temporary storage is unavailable
+- Exercise concurrent NanoISA facade shadows and cleanup
+- Give NanoISA facade shadows exclusive temporary directories
+- State module verification and linking boundaries precisely
+- Publish verified NanoISA modules atomically from driver
+- track inline union match metadata repair
+- prepare v5.0.1 release (#362)
+- Fix lexical callee capture lookup
+- Respect lexical function bindings over global callees
+- Capture mutable native callees before their arguments
+- Preserve source order for ordinary native call arguments
+- Lower scoped break and continue in self-hosted NanoISA
+- Infer scalar expression types in self-hosted NanoISA lowering
+- Separate module declaration registration from imported struct lookup
+- Lower zero-result functions and calls in self-hosted NanoISA
+- track VM and interpreter callee snapshot defect
+- Pin failing cross-module affine identity acceptance and repair order
+- Support bool fields and flat-record results in NanoISA emitter
+- distinguish existing presentation from full v5.0.1 acceptance
+- state unfinished v5.0.1 architecture gates in README
+- Track module-owned affine classification continuation
+- track bytecode compiler guest argument prerequisite
+- require full NanoISA roadmap acceptance for v5.0.1
+- isolate release documentation acknowledgements
+- Adapt native root tracing to the released 5.0 ABI
+- Preserve live native roots across map reclamation safepoints
+- record PR359 baseline regression before repair
+- Audit native call argument evaluation order across backends (task_8bee9e1410ad44c2ab714b8dab98fdfa) (#359)
+
+### Fixed
+- preserve host-selected POSIX features before evaluator headers
+- unbox boxed record projections at scalar union match joins (#1061) (#1063)
+- pass exact Make link flags to artifact acceptance
+- select exact bounded RISC-V argument register names
+- define arithmetic ranges and checked publication
+- match the runtime bridge scalar FFI carrier
+- initialize private mixed root source location
+- distinguish private mixed layout allocation refusal
+- publish scalar LLVM target ABI before optimization
+- preserve finite byte branch carriers and isolate native controls
+- refuse ambiguous counted function names in private plan
+- use typed epoch timing in remaining examples
+- retire fresh empty-match temporaries and scoped metadata
+- preserve C-seed binary operand grouping
+- bound private rescans and flat array content
+- guard private origin result boundaries
+- seed Game of Life through typed epoch timing
+- avoid reserved byte name in parser UTF-8 helper
+- explicitly refuse service nodes in exhaustive inference
+- complete service AST list runtime provider closure
+- preserve caller flags in assembler capture builds
+- validate service UTF-8 and bound lambda hoist cleanup
+- retain declared generic return facts in match coverage
+- retain unknown authority for partial service claims
+- retain explicit ownership of checker metadata allocations
+- own and release copied union metadata independently
+- retain named literal identity in tuple and group heads
+- parse record-first tuples through the expression path
+- narrow native TCO aggregate admission
+- preserve native TCO bindings
+- emit selfhost byte conversion runtime
+- lower scalar u8 in selfhost C
+- retain void local assignment materialization
+- preserve selfhost U8 parameter tags
+- resolve declared push values past retained checker placeholders
+- retain declared push result and call identity in canonical emission
+- publish inverse conversion only after complete CODE copy
+- separate declared push native symbols from retained runtime helpers
+- preserve declared array_push identity through checking and native calls
+- contain incomplete legacy CODE bridge publication privately
+- preserve ambiguous hosted reader failure classification
+- retain structural signature bounds in private CODE preparation
+- exclude closing Forth string delimiter from output
+- consume the Forth countdown demo argument exactly once
+- prepare exact owner parameter tags without input mutation
+- keep one owner-array profile guard
+- refuse File claims before wrapper staging
+- restore Forth SEE NanoISA provider closure
+- preserve caller state on direct owner core refusal
+- validate the owner array routing envelope
+- charge successful array capacity growth
+- retain exact locations for every origin obligation
+- fit reader diagnostics within CUDA buffer
+- check source reads before module publication
+- require complete OpenCL kernel argument lists
+- preserve OpenCL buffer identities through retirement
+- retain exact GPU rollback bracket failure cause
+- retain bounded per-buffer GPU release outcomes
+- route installed match guard refusal
+- use opcode-relative branch targets in private proof
+- keep opaque owner fields within qualified scalar subset
+- retain managed initialization and combined cell budgets
+- retain the exact FLOAT tag in owned source descriptors
+- preserve borrowed leaf and incomplete descriptor boundaries
+- lower owned native binary64 scalar operations
+- avoid reserved byte alias in ownership type scanner
+- bound visited transitive owner routing and inspect concrete payloads
+- refuse public C record spread before dropping its base
+- emit native array slice helper from the selfhosted transpiler
+- isolate boolean text helper and exact builtin dispatch
+- refuse unqualified for-loop lowering before publication
+- validate exact union constructor owners before emission
+- bound forward DFS stack without native slice helper
+- guard unsupported storage kinds and nominal declaration order
+- refuse named callable values without public C storage ABI
+- cover registered array-producing and consuming calls
+- refuse unqualified array storage and call contexts in public C
+- bound combined instruction and record field analysis storage
+- honor public C entry option and refuse unimplemented profiles
+- preserve logical operand control completion in interpreter
+- emit conditional canonical source boolean operands
+- short-circuit exact source boolean operands
+- propagate lifted operand completion to statement tails
+- resolve exact dotted union result constructors
+- retain foreign record identity through selfhost AST copies
+- retain exact embedded arithmetic helpers in strict builds
+- reset nominal result context after planning
+- preserve exact declared union result identity
+- restore match arm lexical binding scope
+- lower total guarded matches with scoped fallthrough
+- retain exact exhaustive match termination
+- name exact union payload copies in standard C
+- preserve untyped lexical bindings in array call selection
+- select legacy array operations for declared call results
+- sequence and retain checked concatenation results
+- scope owned readiness to required execution
+- retain exact numeric array types and generic VM arithmetic
+- retain exact string length result typing
+- close owned string admission predicates
+- preserve portable integer conversion snapshots
+- require constants before owned core execution
+- keep owned string admission bounded
+- apply binary64 helpers to array leaves and preserve broadcast order
+- retain shared formatting helpers under strict Clang
+- protect string question marks from C trigraphs
+- normalize literals through the shared source decoder
+- compare exact strings with ordered operand snapshots
+- preserve signed nonfinite output and conversion aliases
+- guard optional variant field name metadata
+- retain scoped field declaration identities
+- consume checked scalar field annotations
+- keep scalar returns free of owned layout allocations
+- reuse owned admission within a private invocation
+- retain arithmetic helper emission state through footer
+- enforce explicit eight-byte arithmetic storage contract
+- keep arithmetic helpers outside ordinary function prefix
+- initialize exact bit globals and reserve intrinsic declarations
+- retain only referenced native PC label prefixes
+- canonicalize Boolean equality through exact integer values
+- require explicit range bounds in raw C lowering
+- preserve two-bound checked-source range grammar
+- convert finite variant record join storage
+- preserve finite integer-array variant payloads
+- verify exact integer-pair operands and result tags
+- preserve explicit generic instances before context inference
+- preserve scalar variant provenance through checked joins
+- retain tagged scalar payloads across native union variants
+- keep declared conversion function types ahead of builtin inference
+- retain inferred float type for prefix conversion
+- lower canonical string-to-float calls with exact types
+- keep unsigned helpers compatible with strict legacy C emission
+- preserve optional float call and local storage
+- check named union payloads against declared field types
+- restore checked match payload types during emission
+- keep absent union payload fields uninferred
+- sequence loop ownership comparison only on reaching paths
+- distinguish explicit pattern holders at early returns
+- retain strict compiler compatibility for storage helper emission
+- compare present scalar tags across record-array storage forms
+- check boxed scalar tags at exact record projections
+- preserve function-name pool order before advisory records
+- retain known tagged payload constraints at array writes
+- preserve first-write array inference and payload refusal
+- retain declared enum names in native emission context
+- check projected scalar writes without rewriting source storage
+- retain independent inferred scalar local storage
+- distinguish declared union names from free type variables
+- refuse missing retained names and require assertion failure status
+- retain owned entry and shadow name bounds in source lowering
+- separate inferred scalar storage from checked return types
+- bind union declaration kinds before module registration
+- preserve scalar tags through optional record projections
+- resolve declared union kinds in callback annotations
+- widen inferred scalar aggregate payload storage
+- check optional scalar payloads at typed array writes
+- retain explicit constructor generic identity
+- preserve unresolved duplicate union constructor names
+- preserve declared union constructors across call boundaries
+- retain optional scalar values at native array reads
+- align Darwin module and libffi toolchains
+- emit defined wrapping and total native integer operations
+- execute owned assertions through checked terminal cleanup
+- discard underscore union payloads consistently
+- expose cleanup companions for owned filesystem path results
+- preserve lexical underscore bindings across native stages
+- retain proven scalar tags across void joins
+- reject failed scalar string allocations before publication
+- convert unsigned bytes to managed decimal strings
+- stop NanoISA worklists after lowering failure
+- retire stale auxiliary AST backend build promises
+- contextualize fresh enum integer-array literals
+- stop local lowering on the first error
+- preserve declared enum-member inference
+- retain declared map access result types
+- permit serial calls outside passive nodes
+- refuse unsupported ownership through direct execution APIs
+- preserve complete layouts through module transport
+- retain indexed module facts in NanoISA products
+- distinguish native wrapper structure from string data
+- classify concrete generic payloads retained in record fields
+- reject unsupported global resource ownership before emission
+- name nongeneric union match results by declaration
+- retain concrete aggregate match result declarations
+- prove pure matches and function references
+- retain concrete native union payloads and global values
+- retain concrete types through generic selected patterns
+- retain primitive List field types in native lowering
+- keep compiler artifact paths portable
+- preserve shared interpreter arrays on first append
+- preserve recursive generic annotation argument trees
+- preserve recursive generic annotation argument trees
+- preserve opaque null call arguments (#438)
+- infer union return identity for direct-call matches
+- retain array receiver types for native field setters
+- retain nested arrays in C seed literals
+- retain passive metadata through canonical assembly text
+- propagate declared types to global initializers
+- reject diagnosed map constructor errors
+- retain declared native parameter record identity
+- preserve emitter input through output aliases
+- retain inline union variant identity in match lowering
+- retain callees before argument side effects
+- pass compiler arguments through standalone NanoVM
+- restore released compiler tree and full 5.0 acceptance scope
+
 Release target: `v5.1.0`. I preserve `v5.0.0` as published history.
 
 **Scope of this release, by owner decision.** I publish 5.1.0 with its full
