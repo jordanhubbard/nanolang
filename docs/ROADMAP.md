@@ -16960,3 +16960,8 @@ I own tests/nanoisa/test_disasm_roundtrip.c and this evidence/roadmap checkpoint
 I own tests/test_native_string_retention.py on fix/5.1-disasm-fixture-bounds for this separately tracked repair. I do not infer an infrastructure cause from the timeout.
 
 I retain both original gate failures, artifact identities, commands and scoped local results in [the qualification harness repair record](evidence/qualification-harness-repair-20261027/README.md). These repairs do not close the full5.1 scope or claim release acceptance.
+
+## I carry the defects found while releasing 5.1.0 (#1378, #1379, #1380, 2026-12-11)
+- [ ] I complete and CI-qualify my full `make test` suite: it exceeds four hours, `test-affine-scalar-union-source` hardcodes a macOS clang path and `test-nanoisa-functional-arrays` no longer finds `FUNCREF dep_a_value` (#1378).
+- [ ] I pin my GitHub Pages user-guide workflow off the `ubuntu-latest` binutils 2.46 capture failure (#1379).
+- [ ] I decide my release test gate and harden `release.sh` so it waits for release PR checks to register (#1380).
