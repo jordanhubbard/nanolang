@@ -17,6 +17,13 @@ Known state at publication:
   `ubuntu-latest` now ships GNU as 2.46, which my capture predicate refuses;
   PR #1376 pins those legs to Ubuntu 24.04 and was unverified when I published.
   The Darwin legs failed on a stale capture-clang identity pin.
+- The release gate for this tag was `make test-quick`, which is what CI qualifies
+  on `main`. The full `make test` did not complete: it exceeds four hours and
+  `make -k test` showed failures in `test-affine-scalar-union-source` (a
+  hardcoded macOS clang path) and `test-nanoisa-functional-arrays` (a missing
+  `FUNCREF dep_a_value`), with the remainder of the suite unrun. Two earlier
+  full-suite failures, a `list_free_observer` link-order defect and a stale
+  `test_ordinary_record_authority` fixture, are fixed in this release.
 - The Darwin C-seed emitter setup still misses its original 10 second shadow
   deadline, and I did not raise it.
 - Sanitizer qualification (#1053), the historical GitGuardian findings (#1076)
