@@ -45,7 +45,10 @@ concurrency:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    # I run on my admitted Ubuntu 24.04/GNU-as 2.42 image: ubuntu-latest now
+    # ships binutils 2.46, which my compiler-input capture predicate refuses
+    # (#1379, as for the qualification legs in #1360).
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout
         uses: actions/checkout@v4
