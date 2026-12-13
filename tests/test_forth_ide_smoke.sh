@@ -47,10 +47,21 @@ fi
 echo "  ✓ bin/sdl_forth_ide compiled"
 
 if command -v xvfb-run >/dev/null 2>&1 && command -v timeout >/dev/null 2>&1; then
+    # xvfb-run replaces the command's exit status with 5 when it cannot remove
+    # its own temporary directory, which hides that the IDE survived (#1386). I
+    # record the IDE's own status in a file and use xvfb-run's only when that
+    # file is empty, meaning the IDE never ran.
+    status_file="$(mktemp)"
     set +e
-    xvfb-run -a timeout 3 bin/sdl_forth_ide >/tmp/sdl_forth_ide_smoke.log 2>&1
-    status=$?
+    xvfb-run -a sh -c 'timeout 3 bin/sdl_forth_ide >/tmp/sdl_forth_ide_smoke.log 2>&1; echo $? >"$1"' \
+        sh "$status_file"
+    xvfb_status=$?
     set -e
+    status="$(cat "$status_file" 2>/dev/null || true)"
+    rm -f "$status_file"
+    if [ -z "$status" ]; then
+        status="$xvfb_status"
+    fi
     case "$status" in
         124|143)
             echo "  ✓ sdl_forth_ide survived graphical initialization"
