@@ -161,7 +161,9 @@ class AffineScalarUnionSource(unittest.TestCase):
         native_source = work / f'{stem}.c'
         native = work / f'{stem}.native'
         self.command(ROOT / 'bin/nvm2c', module, '-o', native_source)
-        compiler = os.environ.get('NANO_NATIVE_TEST_CC', '/opt/homebrew/opt/llvm/bin/clang')
+        compiler = os.environ.get('NANO_NATIVE_TEST_CC') or (
+            '/opt/homebrew/opt/llvm/bin/clang'
+            if Path('/opt/homebrew/opt/llvm/bin/clang').is_file() else 'cc')
         self.command(compiler, '-std=c11', '-Wall', '-Wextra', '-Werror',
                      '-fsanitize=address,undefined', '-fno-omit-frame-pointer',
                      native_source, '-o', native)
