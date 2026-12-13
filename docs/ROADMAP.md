@@ -16965,3 +16965,7 @@ I retain both original gate failures, artifact identities, commands and scoped l
 - [ ] I complete and CI-qualify my full `make test` suite: it exceeds four hours, `test-affine-scalar-union-source` hardcodes a macOS clang path and `test-nanoisa-functional-arrays` no longer finds `FUNCREF dep_a_value` (#1378).
 - [ ] I pin my GitHub Pages user-guide workflow off the `ubuntu-latest` binutils 2.46 capture failure (#1379).
 - [ ] I decide my release test gate and harden `release.sh` so it waits for release PR checks to register (#1380).
+
+## I retain the fixed64-call callable-name cohort evidence (#1140, adopted 2026-12-12)
+- [ ] Under #1140 I check a caller-owned record callback across repeated ordinary language reads with actual ASan/UBSan env/eval objects. I distinguish borrowed field reads from owned function bindings, retain any refusal and preserve caller identity before adding callable cleanup.
+- [x] Under #1140 I trace a fixed64-call cohort through direct calls, bound calls, declaration/binding returns, scalar recursion, recursive callable returns, parameter invocation/forwarding and computed returned callees. I validate actual returned scalar/function values, independent returned signatures and successful release controls;576 names/2304 annotations remain unmatched through teardown. Scalar recursion through the normal language call path and parameter forwarding balance. I keep nested signature/escaped-container ownership and complete fresh-provider correction qualification open.
