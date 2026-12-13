@@ -71,7 +71,10 @@ int main(void) {
 
         stale_candidate = "v5.0.1"
         for document in release_documents:
-            if document.name == "ROADMAP.md":
+            # The roadmap and the changelog record history, so they may name an
+            # earlier candidate: a release's changelog entry is generated from
+            # commit subjects such as "prepare v5.0.1 release (#362)".
+            if document.name in ("ROADMAP.md", "CHANGELOG.md"):
                 continue
             with self.subTest(stale=document.relative_to(ROOT)):
                 self.assertNotIn(stale_candidate, document.read_text())
