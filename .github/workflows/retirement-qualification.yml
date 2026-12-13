@@ -108,6 +108,11 @@ jobs:
             fi
           done
           DEVELOPER_DIR="$dev" "$tools/clang" --version 2>&1 | head -2 || true
+          sdk=/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk
+          ls -la /Library/Developer/CommandLineTools/SDKs 2>&1 | head -8 || true
+          python3 -c 'import json,sys;d=json.load(open(sys.argv[1]));print("sdk Version=",d.get("Version"),"CanonicalName=",d.get("CanonicalName"))' "$sdk/SDKSettings.json" 2>&1 || true
+          shasum -a 256 "$sdk/SDKSettings.json" 2>&1 || true
+          grep -nE "^SDK_VERSION" scripts/ci_select_capture_clang.py
           grep -nE "^    '(clang|as)':" scripts/ci_select_capture_clang.py
           grep -n "Apple clang version" scripts/ci_select_capture_clang.py
 
