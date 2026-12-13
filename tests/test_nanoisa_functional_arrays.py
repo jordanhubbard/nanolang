@@ -1,5 +1,6 @@
 """I execute canonical scalar callbacks with exact types and source order."""
 from pathlib import Path
+import re
 import os
 import subprocess
 import tempfile
@@ -164,8 +165,17 @@ shadow value { let xs:array<int> = (map [1] value) assert (== (at xs 0) 21) }
 fn main()->int{return 0}
 shadow main { assert true }
 ''','bound')
-        self.assertIn('FUNCREF dep_a_value',assembly)
-        self.assertIn('FUNCREF dep_b_value',assembly)
+        # Each selected shadow must bind its own callback owner and not the
+        # other's. I accept a FUNCREF or a direct CALL: map over a known
+        # function now lowers to a loop that calls it, which keeps the same
+        # binding (#1378).
+        blocks={}
+        for block in re.split(r'(?m)^(?=\.function )',assembly):
+            header=re.match(r'\.function (\S+)',block)
+            if header:
+                blocks[header.group(1)]=set(re.findall(r'(?:FUNCREF|CALL) (\S+)',block))
+        self.assertEqual(blocks['__nanoisa_shadow_0']&{'dep_a_value','dep_b_value'},{'dep_a_value'})
+        self.assertEqual(blocks['__nanoisa_shadow_1']&{'dep_a_value','dep_b_value'},{'dep_b_value'})
     def test_signature_and_shadowing_refusals_preserve_output(self):
         declarations='''fn integer(x:int)->int{return x}
 shadow integer { assert true }
