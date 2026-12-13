@@ -297,22 +297,40 @@ Co-authored-by: factory-droid[bot] <138933559+factory-droid[bot]@users.noreply.g
         --body "Prepare the v$version release.")
 
     info "Waiting for release PR checks..."
-    # `gh pr checks --watch` exits 1 with "no checks reported" if it runs
-    # before GitHub has created check runs for the new branch. Wait until
-    # at least one check exists, then watch.
+    # `gh pr checks` exits 8 while any check is pending and 1 when any fails, so
+    # its exit status cannot tell "no checks yet" from "checks are running"
+    # (#1380). I decide readiness from its output instead, and I wait up to ten
+    # minutes for GitHub to register the first check run on the new branch.
     local i
     local checks_ready=0
-    for i in 1 2 3 4 5 6 7 8 9 10 11 12; do
-        if gh pr checks "$pr_url" >/dev/null 2>&1; then
+    local checks_output
+    local checks_rc
+    for i in $(seq 1 60); do
+        checks_rc=0
+        checks_output=$(gh pr checks "$pr_url" 2>&1) || checks_rc=$?
+        # gh exits 0 (all passed), 1 (some failed or an error) or 8 (some
+        # pending), so I read the output: a check line is "name<TAB>status".
+        # An error message or "no checks reported" has no such line.
+        if printf '%s\n' "$checks_output" | grep -qE $'\t(pass|fail|pending|skipping|cancel)'; then
             checks_ready=1
             break
         fi
         sleep 10
     done
     if [[ "$checks_ready" -ne 1 ]]; then
-        error "Release PR checks did not appear."
+        error "Release PR checks did not appear within ten minutes."
     fi
-    gh pr checks "$pr_url" --watch --fail-fast
+    # I gate the merge on the checks the repository requires. Qualification
+    # legs that are not required can fail without blocking a release; they are
+    # recorded in the changelog instead. If no check is marked required I fall
+    # back to watching every check.
+    local required_output
+    required_output=$(gh pr checks "$pr_url" --required 2>&1 || true)
+    if [[ -n "$required_output" && "$required_output" != *"no required checks"* ]]; then
+        gh pr checks "$pr_url" --required --watch --fail-fast
+    else
+        gh pr checks "$pr_url" --watch --fail-fast
+    fi
 
     info "Merging release PR..."
     gh pr merge "$pr_url" --squash --delete-branch
