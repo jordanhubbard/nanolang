@@ -25,7 +25,7 @@ def main():
     producer = temporary / 'container-smoke-producer.sh'
     producer.write_text(r'''echo 'container-output=retained' >> "$GITHUB_OUTPUT"
 echo 'I retained the container summary.' >> "$GITHUB_STEP_SUMMARY"
-python3 -m unittest tests.test_ci_container tests.test_ci_bootstrap_checkpoint
+python3 -m unittest tests.test_ci_container tests.test_ci_bootstrap_checkpoint tests.test_ci_test_shard tests.test_ci_workflow
 python3 - <<'INNER'
 import json, os, subprocess, sys
 from pathlib import Path
@@ -33,7 +33,7 @@ sys.path.insert(0, '/workspace/scripts')
 import ci_bootstrap_checkpoint as checkpoint
 import yaml
 jobs = yaml.safe_load(Path('/workspace/.github/workflows/ci.yml').read_text())['jobs']
-for name in ('sanitizers-stage1', 'sanitizers'):
+for name in ('sanitizers-stage1', 'sanitizers-stage2', 'sanitizers-units'):
     job = jobs[name]
     assert 'instrumented-image' in job['needs']
     assert job['defaults']['run']['shell'] == 'python3 scripts/ci_container.py shell {0}'

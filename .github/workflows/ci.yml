@@ -516,8 +516,13 @@ jobs:
             fi
           done | head -200
 
-  sanitizers:
-    name: Memory Sanitizers
+  # The instrumented test-units suite cannot finish in one 120-minute step (#1383): run 48867365808 was
+  # still running NanoISA fixtures when that step timed out, with no sanitizer report. I keep the step
+  # budget and split the suite instead. This job continues the Stage 1 checkpoint through both
+  # generations once and retains the exact Stage 2 checkpoint; each units shard restores it rather than
+  # repeating the bootstrap.
+  sanitizers-stage2:
+    name: Memory Sanitizers Stage 2
     needs: [changes, instrumented-image, sanitizers-stage1]
     if: always() && needs.changes.outputs.code == 'true'
     defaults:
@@ -536,12 +541,15 @@ jobs:
       CFLAGS: "-Wall -Wextra -Werror -std=c99 -O3 -g -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer"
       LDFLAGS: "-lm -lcrypto -fsanitize=address,undefined"
     runs-on: ubuntu-latest
-    timeout-minutes: 360
-    # I report this job but do not let it hold back the rest of the 5.1 pipeline while its timeout and sanitizer
-    # findings are fixed in one batch. 5.1 does not ship without it: it returns to blocking under #1053.
+    timeout-minutes: 270
+    # I report the sanitizer jobs but do not let them hold back the rest of the 5.1 pipeline while their
+    # findings are fixed in one batch. 5.1 does not ship without them: they return to blocking under #1053.
     continue-on-error: true
     permissions:
       contents: read
+
+    outputs:
+      checkpoint-artifact: ${{ steps.stage2-checkpoint.outputs.artifact-id }}
 
     steps:
       - name: Require successful instrumented Stage 1
@@ -581,30 +589,48 @@ jobs:
           make bootstrap3 CFLAGS="$CFLAGS" LDFLAGS="$LDFLAGS"
           python3 scripts/ci_bootstrap_checkpoint.py verify-resume "$RUNNER_TEMP/sanitizer-checkpoint/sanitizer-stage1.tar.gz"
 
-      - name: Run tests with sanitizers
-        # Sanitizer instrumentation is substantially slower, and the full
-        # instrumented unit suite outgrew the previous 45-minute budget: hosted
-        # run 37201123652 was cancelled at exactly 45 minutes while tests were
-        # still running. Raise the step well above that ceiling and keep the
-        # job-level limit above the step so a slow-but-progressing suite can
-        # finish.
-        timeout-minutes: 120
+      - name: Package the exact successful Stage 2 checkpoint
         run: |
           export ASAN_OPTIONS=detect_leaks=0
-          make test-units CFLAGS="$CFLAGS" LDFLAGS="$LDFLAGS"
+          python3 scripts/ci_bootstrap_checkpoint.py pack --phase stage2 "$RUNNER_TEMP/sanitizer-stage2.tar.gz"
+
+      - name: Retain Stage 2 for the sharded sanitizer units
+        id: stage2-checkpoint
+        uses: actions/upload-artifact@v4
+        with:
+          name: sanitizer-stage2-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/sanitizer-stage2.tar.gz
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
 
       - name: Run negative tests with sanitizers
+        timeout-minutes: 30
         env:
           NANOLANG_COMPILER: ./bin/nanoc_c
         run: |
           export ASAN_OPTIONS=detect_leaks=0
           bash tests/run_negative_tests.sh
 
+      - name: Record that the bootstrap and negative tests passed
+        run: |
+          mkdir -p .test_output
+          echo "${{ github.sha }} sanitizer Stage 2 and negative tests passed" > .test_output/stage2-passed.txt
+
+      - name: Retain the Stage 2 pass receipt
+        uses: actions/upload-artifact@v4
+        with:
+          name: sanitizer-stage2-passed-${{ github.run_attempt }}
+          path: .test_output/stage2-passed.txt
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+
       - name: Retain verifier and bootstrap diagnostics
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: verifier-corpus-sanitizers
+          name: verifier-corpus-sanitizers-stage2
           path: |
             .test_output/verifier-corpus/
             .test_output/sanitizer-checkpoint-resume-plan.log
@@ -626,3 +652,169 @@ jobs:
               echo ""
             fi
           done | head -200
+
+  sanitizers-units:
+    name: Memory Sanitizers Units (shard ${{ matrix.shard }}/6)
+    needs: [changes, instrumented-image, sanitizers-stage2]
+    if: always() && needs.changes.outputs.code == 'true'
+    defaults:
+      run:
+        shell: python3 scripts/ci_container.py shell {0}
+    env:
+      NANO_CI_IMAGE_ID: ${{ needs.instrumented-image.outputs.image-id }}
+      NANO_CI_ARCHIVE_SHA256: ${{ needs.instrumented-image.outputs.archive-sha256 }}
+      NANO_CI_IMAGE_PLATFORM: ${{ needs.instrumented-image.outputs.platform }}
+      NANO_SHADOW_TIMEOUT_SECONDS: "300"
+      # I match the Stage 1 environment for exact checkpoint validation.
+      BOOTSTRAP_NANOISA_TIMEOUT: "10800"
+      # I allow an instrumented component compile one hour: hosted run 39707859417
+      # reached the former 1800-second alarm compiling typecheck under ASan.
+      CMD_TIMEOUT: "3600"
+      CFLAGS: "-Wall -Wextra -Werror -std=c99 -O3 -g -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer"
+      LDFLAGS: "-lm -lcrypto -fsanitize=address,undefined"
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    continue-on-error: true
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        # scripts/ci_test_shard.py balances test-units over this many shards using the measured
+        # seconds in scripts/ci_test_shard_weights.json. Keep --count below equal to this list's length.
+        shard: [1, 2, 3, 4, 5, 6]
+
+    steps:
+      # Stage 2 continues on error, so its result can read as success after a failure. Its checkpoint
+      # output exists only when the bootstrap and verification steps before the upload passed.
+      - name: Require the retained instrumented Stage 2 checkpoint
+        shell: bash
+        run: test -n '${{ needs.sanitizers-stage2.outputs.checkpoint-artifact }}'
+
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Download the exact instrumented image
+        uses: actions/download-artifact@v4
+        with:
+          artifact-ids: ${{ needs.instrumented-image.outputs.image-artifact }}
+          path: ${{ runner.temp }}/instrumented-image
+          merge-multiple: true
+
+      - name: Verify and load the immutable instrumented image
+        shell: bash
+        run: python3 scripts/ci_container.py load "$RUNNER_TEMP/instrumented-image/instrumented-image.tar"
+
+      - name: Download the exact Stage 2 artifact
+        uses: actions/download-artifact@v4
+        with:
+          artifact-ids: ${{ needs.sanitizers-stage2.outputs.checkpoint-artifact }}
+          path: ${{ runner.temp }}/sanitizer-checkpoint
+          merge-multiple: true
+
+      - name: Validate and restore Stage 2
+        run: |
+          export ASAN_OPTIONS=detect_leaks=0
+          python3 scripts/ci_bootstrap_checkpoint.py restore "$RUNNER_TEMP/sanitizer-checkpoint/sanitizer-stage2.tar.gz"
+
+      - name: Run tests with sanitizers
+        # The whole instrumented suite outgrew one 120-minute step (#1383), so each shard runs a
+        # measured-balanced part of it inside the same 120-minute step budget and prints one
+        # duration line per test-units prerequisite.
+        timeout-minutes: 120
+        run: |
+          export ASAN_OPTIONS=detect_leaks=0
+          python3 scripts/ci_test_shard.py run --count 6 --index $(( ${{ matrix.shard }} - 1 )) \
+            --report ".test_output/sanitizer-units-shard-${{ matrix.shard }}.json" \
+            CFLAGS="$CFLAGS" LDFLAGS="$LDFLAGS"
+
+      - name: Retain shard timing
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sanitizer-units-timing-${{ github.run_attempt }}-${{ matrix.shard }}
+          path: .test_output/sanitizer-units-shard-${{ matrix.shard }}.json
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Retain verifier and bootstrap diagnostics
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verifier-corpus-sanitizers-units-${{ matrix.shard }}
+          path: |
+            .test_output/verifier-corpus/
+            .test_output/sanitizer-checkpoint-resume-plan.log
+            obj/component-logs/
+            obj/bootstrap-nanoisa/**/*.log
+            obj/bootstrap-nanoisa/**/manifest.json
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: Show sanitizer error logs on failure
+        if: failure()
+        run: |
+          echo "=== Showing first 3 failed test logs ==="
+          for log in .test_output/*.compile.log; do
+            if [ -f "$log" ]; then
+              echo "=== $log ==="
+              cat "$log"
+              echo ""
+            fi
+          done | head -200
+
+  sanitizers:
+    name: Memory Sanitizers
+    needs: [changes, sanitizers-stage2, sanitizers-units]
+    if: always() && needs.changes.outputs.code == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    continue-on-error: true
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Download the Stage 2 pass receipt
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: sanitizer-stage2-passed-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/receipt
+
+      - name: Download every shard's timing
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          pattern: sanitizer-units-timing-${{ github.run_attempt }}-*
+          path: ${{ runner.temp }}/timing
+          merge-multiple: true
+
+      - name: Rank the instrumented suite by measured duration
+        run: |
+          shopt -s nullglob
+          reports=("$RUNNER_TEMP"/timing/*.json)
+          echo "I received ${#reports[@]} of 6 shard reports."
+          cp scripts/ci_test_shard_weights.json "$RUNNER_TEMP/measured-weights.json"
+          python3 scripts/ci_test_shard.py summarize --weights-out "$RUNNER_TEMP/measured-weights.json" "${reports[@]}"
+          test "${#reports[@]}" -eq 6
+
+      - name: Retain refreshed shard weights
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sanitizer-units-weights-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/measured-weights.json
+          if-no-files-found: ignore
+          retention-days: 14
+
+      # The jobs I need continue on error, so their needs results can read as success after a failure.
+      # I decide from evidence instead: the Stage 2 receipt and six complete, passing shard reports
+      # (checked by the ranking step above).
+      - name: Require the bootstrap and negative tests
+        if: always()
+        run: test -f "$RUNNER_TEMP/receipt/stage2-passed.txt"
