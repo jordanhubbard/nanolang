@@ -1,0 +1,61 @@
+python3 scripts/embed_binary64_parser.py --check
+
+==========================================
+✅ TRUE BOOTSTRAP COMPLETE!
+==========================================
+Bootstrap Status:
+
+  ✅ Stage 0: C reference compiler (bin/nanoc)
+  ✅ Stage 1: Self-hosted compiler (bin/nanoc_stage1)
+  ✅ Stage 2: Recompiled compiler (bin/nanoc_stage2)
+  Stage 3: recorded comparison and installed-compiler smoke checks passed.
+
+  I do not infer compiler correctness or release readiness from this stamp.
+
+
+✓ Self-hosted compiler installed as bin/nanoc
+✓ Stage binaries preserved in bin/ for verification
+✓ All future builds will use the self-hosted compiler
+
+python3 -m unittest -v tests.test_constructor_call_context
+test_concrete_generic (tests.test_constructor_call_context.ConstructorCallContext.test_concrete_generic) ... ok
+test_direct_and_empty (tests.test_constructor_call_context.ConstructorCallContext.test_direct_and_empty) ... ok
+test_function_value_payload_refusals (tests.test_constructor_call_context.ConstructorCallContext.test_function_value_payload_refusals) ... ok
+test_function_variable_and_computed (tests.test_constructor_call_context.ConstructorCallContext.test_function_variable_and_computed) ... ok
+test_generic_function_variable_and_computed (tests.test_constructor_call_context.ConstructorCallContext.test_generic_function_variable_and_computed) ... 
+  test_generic_function_variable_and_computed (tests.test_constructor_call_context.ConstructorCallContext.test_generic_function_variable_and_computed) (compiler='nanoc_stage1') ... FAIL
+  test_generic_function_variable_and_computed (tests.test_constructor_call_context.ConstructorCallContext.test_generic_function_variable_and_computed) (compiler='nanoc_stage2') ... FAIL
+test_parenthesized_let_and_return (tests.test_constructor_call_context.ConstructorCallContext.test_parenthesized_let_and_return) ... ok
+test_qualified_call (tests.test_constructor_call_context.ConstructorCallContext.test_qualified_call) ... ok
+test_reject_missing_extra_duplicate_fields (tests.test_constructor_call_context.ConstructorCallContext.test_reject_missing_extra_duplicate_fields) ... ok
+test_reject_payload_type (tests.test_constructor_call_context.ConstructorCallContext.test_reject_payload_type) ... ok
+test_reject_selected_variable_coercion (tests.test_constructor_call_context.ConstructorCallContext.test_reject_selected_variable_coercion) ... ok
+test_reject_unknown_variant (tests.test_constructor_call_context.ConstructorCallContext.test_reject_unknown_variant) ... ok
+test_reject_wrong_union (tests.test_constructor_call_context.ConstructorCallContext.test_reject_wrong_union) ... ok
+test_shadow_failure_preserves_output (tests.test_constructor_call_context.ConstructorCallContext.test_shadow_failure_preserves_output) ... ok
+
+======================================================================
+FAIL: test_generic_function_variable_and_computed (tests.test_constructor_call_context.ConstructorCallContext.test_generic_function_variable_and_computed) (compiler='nanoc_stage1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_constructor_call_context.py", line 40, in check
+    self.assertEqual(result.returncode, 0, diagnostic)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : I cannot lower this checked program: I require the function expression argument types
+
+
+======================================================================
+FAIL: test_generic_function_variable_and_computed (tests.test_constructor_call_context.ConstructorCallContext.test_generic_function_variable_and_computed) (compiler='nanoc_stage2')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_constructor_call_context.py", line 40, in check
+    self.assertEqual(result.returncode, 0, diagnostic)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : I cannot lower this checked program: I require the function expression argument types
+
+
+----------------------------------------------------------------------
+Ran 13 tests in 4.876s
+
+FAILED (failures=2)
+make: *** [test-constructor-call-context] Error 1

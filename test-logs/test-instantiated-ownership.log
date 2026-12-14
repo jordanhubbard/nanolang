@@ -1,0 +1,82 @@
+python3 scripts/embed_binary64_parser.py --check
+
+==========================================
+✅ TRUE BOOTSTRAP COMPLETE!
+==========================================
+Bootstrap Status:
+
+  ✅ Stage 0: C reference compiler (bin/nanoc)
+  ✅ Stage 1: Self-hosted compiler (bin/nanoc_stage1)
+  ✅ Stage 2: Recompiled compiler (bin/nanoc_stage2)
+  Stage 3: recorded comparison and installed-compiler smoke checks passed.
+
+  I do not infer compiler correctness or release readiness from this stamp.
+
+
+✓ Self-hosted compiler installed as bin/nanoc
+✓ Stage binaries preserved in bin/ for verification
+✓ All future builds will use the self-hosted compiler
+
+python3 -m unittest -v tests.test_instantiated_ownership
+test_collection_of_generic_resources_rejected (tests.test_instantiated_ownership.InstantiatedOwnership.test_collection_of_generic_resources_rejected) ... ok
+test_generic_resource_collection_payload_rejected (tests.test_instantiated_ownership.InstantiatedOwnership.test_generic_resource_collection_payload_rejected) ... ok
+test_generic_selected_transfer (tests.test_instantiated_ownership.InstantiatedOwnership.test_generic_selected_transfer) ... ok
+test_nested_concrete_resource_alias_rejected (tests.test_instantiated_ownership.InstantiatedOwnership.test_nested_concrete_resource_alias_rejected) ... ok
+test_nested_ordinary_instantiation (tests.test_instantiated_ownership.InstantiatedOwnership.test_nested_ordinary_instantiation) ... ok
+test_nested_resource_parameter_rejected (tests.test_instantiated_ownership.InstantiatedOwnership.test_nested_resource_parameter_rejected) ... ok
+test_nested_unsubstituted_tuple_resource_payload_rejected (tests.test_instantiated_ownership.InstantiatedOwnership.test_nested_unsubstituted_tuple_resource_payload_rejected) ... ok
+test_nested_unused_resource_argument_has_no_payload_owner (tests.test_instantiated_ownership.InstantiatedOwnership.test_nested_unused_resource_argument_has_no_payload_owner) ... 
+  test_nested_unused_resource_argument_has_no_payload_owner (tests.test_instantiated_ownership.InstantiatedOwnership.test_nested_unused_resource_argument_has_no_payload_owner) (compiler='nanoc_stage1') ... FAIL
+  test_nested_unused_resource_argument_has_no_payload_owner (tests.test_instantiated_ownership.InstantiatedOwnership.test_nested_unused_resource_argument_has_no_payload_owner) (compiler='nanoc_stage2') ... FAIL
+test_resource_return_metadata_transfers (tests.test_instantiated_ownership.InstantiatedOwnership.test_resource_return_metadata_transfers) ... ok
+test_result_arguments_survive_alias_and_return (tests.test_instantiated_ownership.InstantiatedOwnership.test_result_arguments_survive_alias_and_return) ... ok
+test_unsubstituted_tuple_resource_payload_rejected (tests.test_instantiated_ownership.InstantiatedOwnership.test_unsubstituted_tuple_resource_payload_rejected) ... ok
+test_unused_resource_argument_has_no_payload_owner (tests.test_instantiated_ownership.InstantiatedOwnership.test_unused_resource_argument_has_no_payload_owner) ... 
+  test_unused_resource_argument_has_no_payload_owner (tests.test_instantiated_ownership.InstantiatedOwnership.test_unused_resource_argument_has_no_payload_owner) (compiler='nanoc_stage1') ... FAIL
+  test_unused_resource_argument_has_no_payload_owner (tests.test_instantiated_ownership.InstantiatedOwnership.test_unused_resource_argument_has_no_payload_owner) (compiler='nanoc_stage2') ... FAIL
+
+======================================================================
+FAIL: test_nested_unused_resource_argument_has_no_payload_owner (tests.test_instantiated_ownership.InstantiatedOwnership.test_nested_unused_resource_argument_has_no_payload_owner) (compiler='nanoc_stage1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_affine_generic_identity.py", line 27, in check
+    self.assertEqual(result.returncode, 0, messages)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : I cannot lower this checked program: unsupported local type Marker<Handle>
+
+
+======================================================================
+FAIL: test_nested_unused_resource_argument_has_no_payload_owner (tests.test_instantiated_ownership.InstantiatedOwnership.test_nested_unused_resource_argument_has_no_payload_owner) (compiler='nanoc_stage2')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_affine_generic_identity.py", line 27, in check
+    self.assertEqual(result.returncode, 0, messages)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : I cannot lower this checked program: unsupported local type Marker<Handle>
+
+
+======================================================================
+FAIL: test_unused_resource_argument_has_no_payload_owner (tests.test_instantiated_ownership.InstantiatedOwnership.test_unused_resource_argument_has_no_payload_owner) (compiler='nanoc_stage1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_affine_generic_identity.py", line 27, in check
+    self.assertEqual(result.returncode, 0, messages)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : I cannot lower this checked program: unsupported local type Marker<Handle>
+
+
+======================================================================
+FAIL: test_unused_resource_argument_has_no_payload_owner (tests.test_instantiated_ownership.InstantiatedOwnership.test_unused_resource_argument_has_no_payload_owner) (compiler='nanoc_stage2')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_affine_generic_identity.py", line 27, in check
+    self.assertEqual(result.returncode, 0, messages)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : I cannot lower this checked program: unsupported local type Marker<Handle>
+
+
+----------------------------------------------------------------------
+Ran 12 tests in 10.500s
+
+FAILED (failures=4)
+make: *** [test-instantiated-ownership] Error 1

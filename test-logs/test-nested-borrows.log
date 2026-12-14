@@ -1,0 +1,169 @@
+python3 scripts/embed_binary64_parser.py --check
+I run seed; I retain its log at /Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/obj/bootstrap-nanoisa/run-2x74zxq9/00-seed.log.
+I run seed-verify; I retain its log at /Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/obj/bootstrap-nanoisa/run-2x74zxq9/01-seed-verify.log.
+I run stage1; I retain its log at /Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/obj/bootstrap-nanoisa/run-2x74zxq9/02-stage1.log.
+I run stage1-verify; I retain its log at /Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/obj/bootstrap-nanoisa/run-2x74zxq9/03-stage1-verify.log.
+I run stage1-translate; I retain its log at /Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/obj/bootstrap-nanoisa/run-2x74zxq9/04-stage1-translate.log.
+I run stage1-native; I retain its log at /Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/obj/bootstrap-nanoisa/run-2x74zxq9/05-stage1-native.log.
+I run stage1-hello-compile; I retain its log at /Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/obj/bootstrap-nanoisa/run-2x74zxq9/06-stage1-hello-compile.log.
+I run stage1-hello-execute; I retain its log at /Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/obj/bootstrap-nanoisa/run-2x74zxq9/07-stage1-hello-execute.log.
+I run stage2; I retain its log at /Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/obj/bootstrap-nanoisa/run-2x74zxq9/08-stage2.log.
+I run stage2-verify; I retain its log at /Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/obj/bootstrap-nanoisa/run-2x74zxq9/09-stage2-verify.log.
+I run stage2-translate; I retain its log at /Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/obj/bootstrap-nanoisa/run-2x74zxq9/10-stage2-translate.log.
+I run stage2-native; I retain its log at /Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/obj/bootstrap-nanoisa/run-2x74zxq9/11-stage2-native.log.
+I run stage2-hello-compile; I retain its log at /Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/obj/bootstrap-nanoisa/run-2x74zxq9/12-stage2-hello-compile.log.
+I run stage2-hello-execute; I retain its log at /Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/obj/bootstrap-nanoisa/run-2x74zxq9/13-stage2-hello-execute.log.
+I run seed-final-verify; I retain its log at /Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/obj/bootstrap-nanoisa/run-2x74zxq9/14-seed-final-verify.log.
+I run stage1-final-verify; I retain its log at /Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/obj/bootstrap-nanoisa/run-2x74zxq9/15-stage1-final-verify.log.
+I run stage2-final-verify; I retain its log at /Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/obj/bootstrap-nanoisa/run-2x74zxq9/16-stage2-final-verify.log.
+I compared raw Stage 1 and Stage 2 modules: they are byte-identical in this build.
+I have not established reproducibility across clean environments or proved compiler semantic correctness.
+I installed bin/nanoc from the verified Stage 2 module.
+Hello from NanoLang!
+ld: warning: ignoring duplicate libraries: '-lm'
+🔍 Verifying self-hosted compiler works without bin/nanoc_c...
+Hello from NanoLang!
+ld: warning: ignoring duplicate libraries: '-lm'
+✅ bin/nanoc succeeded with bin/nanoc_c removed
+
+==========================================
+✅ TRUE BOOTSTRAP COMPLETE!
+==========================================
+Bootstrap Status:
+
+  ✅ Stage 0: C reference compiler (bin/nanoc)
+  ✅ Stage 1: Self-hosted compiler (bin/nanoc_stage1)
+  ✅ Stage 2: Recompiled compiler (bin/nanoc_stage2)
+  Stage 3: recorded comparison and installed-compiler smoke checks passed.
+
+  I do not infer compiler correctness or release readiness from this stamp.
+
+
+✓ Self-hosted compiler installed as bin/nanoc
+✓ Stage binaries preserved in bin/ for verification
+✓ All future builds will use the self-hosted compiler
+
+python3 -m unittest -v tests.test_nested_borrows
+test_argument_branch_holds_restore_before_whole_consumption (tests.test_nested_borrows.NestedBorrows.test_argument_branch_holds_restore_before_whole_consumption) ... 
+  test_argument_branch_holds_restore_before_whole_consumption (tests.test_nested_borrows.NestedBorrows.test_argument_branch_holds_restore_before_whole_consumption) (compiler='nanoc_stage1') ... FAIL
+  test_argument_branch_holds_restore_before_whole_consumption (tests.test_nested_borrows.NestedBorrows.test_argument_branch_holds_restore_before_whole_consumption) (compiler='nanoc_stage2') ... FAIL
+test_disjoint_read_and_shared_exclusive_arguments (tests.test_nested_borrows.NestedBorrows.test_disjoint_read_and_shared_exclusive_arguments) ... 
+  test_disjoint_read_and_shared_exclusive_arguments (tests.test_nested_borrows.NestedBorrows.test_disjoint_read_and_shared_exclusive_arguments) (compiler='nanoc_stage1') ... FAIL
+  test_disjoint_read_and_shared_exclusive_arguments (tests.test_nested_borrows.NestedBorrows.test_disjoint_read_and_shared_exclusive_arguments) (compiler='nanoc_stage2') ... FAIL
+  test_disjoint_read_and_shared_exclusive_arguments (tests.test_nested_borrows.NestedBorrows.test_disjoint_read_and_shared_exclusive_arguments) (compiler='nanoc_stage1') ... FAIL
+  test_disjoint_read_and_shared_exclusive_arguments (tests.test_nested_borrows.NestedBorrows.test_disjoint_read_and_shared_exclusive_arguments) (compiler='nanoc_stage2') ... FAIL
+test_mutability_moved_root_and_nominal_identity (tests.test_nested_borrows.NestedBorrows.test_mutability_moved_root_and_nominal_identity) ... ok
+test_nested_addresses_and_disjoint_exclusive_fields (tests.test_nested_borrows.NestedBorrows.test_nested_addresses_and_disjoint_exclusive_fields) ... 
+  test_nested_addresses_and_disjoint_exclusive_fields (tests.test_nested_borrows.NestedBorrows.test_nested_addresses_and_disjoint_exclusive_fields) (compiler='nanoc_stage1') ... FAIL
+  test_nested_addresses_and_disjoint_exclusive_fields (tests.test_nested_borrows.NestedBorrows.test_nested_addresses_and_disjoint_exclusive_fields) (compiler='nanoc_stage2') ... FAIL
+test_prefix_names_are_disjoint_and_imported_names_remain_nominal (tests.test_nested_borrows.NestedBorrows.test_prefix_names_are_disjoint_and_imported_names_remain_nominal) ... 
+  test_prefix_names_are_disjoint_and_imported_names_remain_nominal (tests.test_nested_borrows.NestedBorrows.test_prefix_names_are_disjoint_and_imported_names_remain_nominal) (compiler='nanoc_stage1') ... FAIL
+  test_prefix_names_are_disjoint_and_imported_names_remain_nominal (tests.test_nested_borrows.NestedBorrows.test_prefix_names_are_disjoint_and_imported_names_remain_nominal) (compiler='nanoc_stage2') ... FAIL
+test_same_place_overlap_and_later_conflicting_reads (tests.test_nested_borrows.NestedBorrows.test_same_place_overlap_and_later_conflicting_reads) ... ok
+test_whole_owner_moves_partial_moves_and_escape_are_refused (tests.test_nested_borrows.NestedBorrows.test_whole_owner_moves_partial_moves_and_escape_are_refused) ... ok
+
+======================================================================
+FAIL: test_argument_branch_holds_restore_before_whole_consumption (tests.test_nested_borrows.NestedBorrows.test_argument_branch_holds_restore_before_whole_consumption) (compiler='nanoc_stage1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_nested_borrows.py", line 45, in check
+    self.assertEqual(result.returncode, 0, diagnostic)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : I cannot lower this checked program: I require only resource records, scalar unions, main, one helper and selected shadows in my source borrow profile
+
+
+======================================================================
+FAIL: test_argument_branch_holds_restore_before_whole_consumption (tests.test_nested_borrows.NestedBorrows.test_argument_branch_holds_restore_before_whole_consumption) (compiler='nanoc_stage2')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_nested_borrows.py", line 45, in check
+    self.assertEqual(result.returncode, 0, diagnostic)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : I cannot lower this checked program: I require only resource records, scalar unions, main, one helper and selected shadows in my source borrow profile
+
+
+======================================================================
+FAIL: test_disjoint_read_and_shared_exclusive_arguments (tests.test_nested_borrows.NestedBorrows.test_disjoint_read_and_shared_exclusive_arguments) (compiler='nanoc_stage1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_nested_borrows.py", line 45, in check
+    self.assertEqual(result.returncode, 0, diagnostic)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : I cannot lower this checked program: I require only resource records, scalar unions, main, one helper and selected shadows in my source borrow profile
+
+
+======================================================================
+FAIL: test_disjoint_read_and_shared_exclusive_arguments (tests.test_nested_borrows.NestedBorrows.test_disjoint_read_and_shared_exclusive_arguments) (compiler='nanoc_stage2')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_nested_borrows.py", line 45, in check
+    self.assertEqual(result.returncode, 0, diagnostic)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : I cannot lower this checked program: I require only resource records, scalar unions, main, one helper and selected shadows in my source borrow profile
+
+
+======================================================================
+FAIL: test_disjoint_read_and_shared_exclusive_arguments (tests.test_nested_borrows.NestedBorrows.test_disjoint_read_and_shared_exclusive_arguments) (compiler='nanoc_stage1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_nested_borrows.py", line 45, in check
+    self.assertEqual(result.returncode, 0, diagnostic)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : I cannot lower this checked program: I require only resource records, scalar unions, main, one helper and selected shadows in my source borrow profile
+
+
+======================================================================
+FAIL: test_disjoint_read_and_shared_exclusive_arguments (tests.test_nested_borrows.NestedBorrows.test_disjoint_read_and_shared_exclusive_arguments) (compiler='nanoc_stage2')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_nested_borrows.py", line 45, in check
+    self.assertEqual(result.returncode, 0, diagnostic)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : I cannot lower this checked program: I require only resource records, scalar unions, main, one helper and selected shadows in my source borrow profile
+
+
+======================================================================
+FAIL: test_nested_addresses_and_disjoint_exclusive_fields (tests.test_nested_borrows.NestedBorrows.test_nested_addresses_and_disjoint_exclusive_fields) (compiler='nanoc_stage1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_nested_borrows.py", line 45, in check
+    self.assertEqual(result.returncode, 0, diagnostic)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : I cannot lower this checked program: I require only resource records, scalar unions, main, one helper and selected shadows in my source borrow profile
+
+
+======================================================================
+FAIL: test_nested_addresses_and_disjoint_exclusive_fields (tests.test_nested_borrows.NestedBorrows.test_nested_addresses_and_disjoint_exclusive_fields) (compiler='nanoc_stage2')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_nested_borrows.py", line 45, in check
+    self.assertEqual(result.returncode, 0, diagnostic)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : I cannot lower this checked program: I require only resource records, scalar unions, main, one helper and selected shadows in my source borrow profile
+
+
+======================================================================
+FAIL: test_prefix_names_are_disjoint_and_imported_names_remain_nominal (tests.test_nested_borrows.NestedBorrows.test_prefix_names_are_disjoint_and_imported_names_remain_nominal) (compiler='nanoc_stage1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_nested_borrows.py", line 45, in check
+    self.assertEqual(result.returncode, 0, diagnostic)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : I cannot lower this checked program: I require only resource records, scalar unions, main, one helper and selected shadows in my source borrow profile
+
+
+======================================================================
+FAIL: test_prefix_names_are_disjoint_and_imported_names_remain_nominal (tests.test_nested_borrows.NestedBorrows.test_prefix_names_are_disjoint_and_imported_names_remain_nominal) (compiler='nanoc_stage2')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_nested_borrows.py", line 45, in check
+    self.assertEqual(result.returncode, 0, diagnostic)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : I cannot lower this checked program: I require only resource records, scalar unions, main, one helper and selected shadows in my source borrow profile
+
+
+----------------------------------------------------------------------
+Ran 7 tests in 10.609s
+
+FAILED (failures=10)
+make: *** [test-nested-borrows] Error 1

@@ -1,0 +1,53 @@
+python3 scripts/embed_binary64_parser.py --check
+
+==========================================
+✅ TRUE BOOTSTRAP COMPLETE!
+==========================================
+Bootstrap Status:
+
+  ✅ Stage 0: C reference compiler (bin/nanoc)
+  ✅ Stage 1: Self-hosted compiler (bin/nanoc_stage1)
+  ✅ Stage 2: Recompiled compiler (bin/nanoc_stage2)
+  Stage 3: recorded comparison and installed-compiler smoke checks passed.
+
+  I do not infer compiler correctness or release readiness from this stamp.
+
+
+✓ Self-hosted compiler installed as bin/nanoc
+✓ Stage binaries preserved in bin/ for verification
+✓ All future builds will use the self-hosted compiler
+
+python3 tests/test_borrow_annotations.py
+.....FFF
+======================================================================
+FAIL: test_unsupported_annotation_contexts (__main__.BorrowAnnotations.test_unsupported_annotation_contexts) (compiler='nanoc_c', declaration='extern fn callback(value: fn(&Handle)->int) -> int')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_borrow_annotations.py", line 26, in compile
+    self.assertIn(message, diagnostic)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'borrow annotations only on named parameters' not found in 'I cannot verify affine ownership at line 2, column 8: I do not support borrowed callback signatures yet\nI cannot verify affine ownership at line 2, column 8: I do not support borrowed callback signatures yet\nType checking failed\n'
+
+======================================================================
+FAIL: test_unsupported_annotation_contexts (__main__.BorrowAnnotations.test_unsupported_annotation_contexts) (compiler='nanoc_stage1', declaration='extern fn callback(value: fn(&Handle)->int) -> int')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_borrow_annotations.py", line 26, in compile
+    self.assertIn(message, diagnostic)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'borrow annotations only on named parameters' not found in 'NSType checking failed\nDiagnostics:\n  [E0036] I cannot verify ownership: I do not support borrowed callback signatures yet (/private/tmp/nano-borrow-5_imo0sp/input.nano:2:20)\n'
+
+======================================================================
+FAIL: test_unsupported_annotation_contexts (__main__.BorrowAnnotations.test_unsupported_annotation_contexts) (compiler='nanoc_stage2', declaration='extern fn callback(value: fn(&Handle)->int) -> int')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_borrow_annotations.py", line 26, in compile
+    self.assertIn(message, diagnostic)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'borrow annotations only on named parameters' not found in 'NSType checking failed\nDiagnostics:\n  [E0036] I cannot verify ownership: I do not support borrowed callback signatures yet (/private/tmp/nano-borrow-8j3hov37/input.nano:2:20)\n'
+
+----------------------------------------------------------------------
+Ran 6 tests in 374.703s
+
+FAILED (failures=3)
+make: *** [test-borrow-annotations] Error 1

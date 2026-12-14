@@ -1,0 +1,86 @@
+python3 scripts/embed_binary64_parser.py --check
+
+==========================================
+✅ TRUE BOOTSTRAP COMPLETE!
+==========================================
+Bootstrap Status:
+
+  ✅ Stage 0: C reference compiler (bin/nanoc)
+  ✅ Stage 1: Self-hosted compiler (bin/nanoc_stage1)
+  ✅ Stage 2: Recompiled compiler (bin/nanoc_stage2)
+  Stage 3: recorded comparison and installed-compiler smoke checks passed.
+
+  I do not infer compiler correctness or release readiness from this stamp.
+
+
+✓ Self-hosted compiler installed as bin/nanoc
+✓ Stage binaries preserved in bin/ for verification
+✓ All future builds will use the self-hosted compiler
+
+python3 tests/test_exclusive_borrows.py
+..FF..FF.FF...
+======================================================================
+FAIL: test_distinct_owners_and_scalar_field_kinds (__main__.ExclusiveBorrows.test_distinct_owners_and_scalar_field_kinds) (compiler='nanoc_stage1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_exclusive_borrows.py", line 37, in check
+    self.assertEqual(result.returncode, 0, diagnostic)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : I cannot lower this checked program: I require exactly main and one borrowed helper in my source borrow profile
+
+
+======================================================================
+FAIL: test_distinct_owners_and_scalar_field_kinds (__main__.ExclusiveBorrows.test_distinct_owners_and_scalar_field_kinds) (compiler='nanoc_stage2')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_exclusive_borrows.py", line 37, in check
+    self.assertEqual(result.returncode, 0, diagnostic)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : I cannot lower this checked program: I require exactly main and one borrowed helper in my source borrow profile
+
+
+======================================================================
+FAIL: test_mutation_is_visible_to_caller_and_forwarded_reference (__main__.ExclusiveBorrows.test_mutation_is_visible_to_caller_and_forwarded_reference) (compiler='nanoc_stage1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_exclusive_borrows.py", line 37, in check
+    self.assertEqual(result.returncode, 0, diagnostic)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : I cannot lower this checked program: I require exactly main and one borrowed helper in my source borrow profile
+
+
+======================================================================
+FAIL: test_mutation_is_visible_to_caller_and_forwarded_reference (__main__.ExclusiveBorrows.test_mutation_is_visible_to_caller_and_forwarded_reference) (compiler='nanoc_stage2')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_exclusive_borrows.py", line 37, in check
+    self.assertEqual(result.returncode, 0, diagnostic)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : I cannot lower this checked program: I require exactly main and one borrowed helper in my source borrow profile
+
+
+======================================================================
+FAIL: test_ordinary_and_owned_callbacks_remain_supported (__main__.ExclusiveBorrows.test_ordinary_and_owned_callbacks_remain_supported) (compiler='nanoc_stage1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_exclusive_borrows.py", line 37, in check
+    self.assertEqual(result.returncode, 0, diagnostic)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : I cannot lower this checked program: I require exactly main and one borrowed helper in my source borrow profile
+
+
+======================================================================
+FAIL: test_ordinary_and_owned_callbacks_remain_supported (__main__.ExclusiveBorrows.test_ordinary_and_owned_callbacks_remain_supported) (compiler='nanoc_stage2')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_exclusive_borrows.py", line 37, in check
+    self.assertEqual(result.returncode, 0, diagnostic)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : I cannot lower this checked program: I require exactly main and one borrowed helper in my source borrow profile
+
+
+----------------------------------------------------------------------
+Ran 11 tests in 95.546s
+
+FAILED (failures=6)
+make: *** [test-exclusive-borrows] Error 1

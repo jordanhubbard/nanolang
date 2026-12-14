@@ -1,0 +1,76 @@
+python3 scripts/embed_binary64_parser.py --check
+
+==========================================
+✅ TRUE BOOTSTRAP COMPLETE!
+==========================================
+Bootstrap Status:
+
+  ✅ Stage 0: C reference compiler (bin/nanoc)
+  ✅ Stage 1: Self-hosted compiler (bin/nanoc_stage1)
+  ✅ Stage 2: Recompiled compiler (bin/nanoc_stage2)
+  Stage 3: recorded comparison and installed-compiler smoke checks passed.
+
+  I do not infer compiler correctness or release readiness from this stamp.
+
+
+✓ Self-hosted compiler installed as bin/nanoc
+✓ Stage binaries preserved in bin/ for verification
+✓ All future builds will use the self-hosted compiler
+
+python3 -m unittest -v tests.test_generic_function_values
+test_computed_generic_callback (tests.test_generic_function_values.GenericFunctionValues.test_computed_generic_callback) ... ok
+test_forwarded_function_value (tests.test_generic_function_values.GenericFunctionValues.test_forwarded_function_value) ... ok
+test_generic_parameter (tests.test_generic_function_values.GenericFunctionValues.test_generic_parameter) ... ok
+test_generic_result (tests.test_generic_function_values.GenericFunctionValues.test_generic_result) ... ok
+test_indirect_record_literal_identity (tests.test_generic_function_values.GenericFunctionValues.test_indirect_record_literal_identity) ... ok
+test_local_function_value (tests.test_generic_function_values.GenericFunctionValues.test_local_function_value) ... ok
+test_nested_array_callback (tests.test_generic_function_values.GenericFunctionValues.test_nested_array_callback) ... ok
+test_qualified_import_callback_signatures (tests.test_generic_function_values.GenericFunctionValues.test_qualified_import_callback_signatures) ... ok
+test_reject_computed_nested_array_argument (tests.test_generic_function_values.GenericFunctionValues.test_reject_computed_nested_array_argument) ... ok
+test_reject_indirect_wrong_record_literal (tests.test_generic_function_values.GenericFunctionValues.test_reject_indirect_wrong_record_literal) ... ok
+test_reject_nested_array_signature (tests.test_generic_function_values.GenericFunctionValues.test_reject_nested_array_signature) ... ok
+test_reject_wrong_forwarded_signature (tests.test_generic_function_values.GenericFunctionValues.test_reject_wrong_forwarded_signature) ... ok
+test_reject_wrong_generic_parameter (tests.test_generic_function_values.GenericFunctionValues.test_reject_wrong_generic_parameter) ... ok
+test_reject_wrong_generic_result (tests.test_generic_function_values.GenericFunctionValues.test_reject_wrong_generic_result) ... ok
+test_reject_wrong_indirect_generic_argument (tests.test_generic_function_values.GenericFunctionValues.test_reject_wrong_indirect_generic_argument) ... ok
+test_reject_wrong_indirect_nested_array_argument (tests.test_generic_function_values.GenericFunctionValues.test_reject_wrong_indirect_nested_array_argument) ... ok
+test_reject_wrong_local_generic_result (tests.test_generic_function_values.GenericFunctionValues.test_reject_wrong_local_generic_result) ... ok
+test_vm_generic_callback_context (tests.test_generic_function_values.GenericFunctionValues.test_vm_generic_callback_context) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 16.535s
+
+OK
+python3 -m unittest -v tests.test_selfhost_generic_contexts
+test_constructor_contexts_and_global_array_payload (tests.test_selfhost_generic_contexts.SelfhostGenericContexts.test_constructor_contexts_and_global_array_payload) ... 
+  test_constructor_contexts_and_global_array_payload (tests.test_selfhost_generic_contexts.SelfhostGenericContexts.test_constructor_contexts_and_global_array_payload) (stage='nanoc_stage1') ... FAIL
+  test_constructor_contexts_and_global_array_payload (tests.test_selfhost_generic_contexts.SelfhostGenericContexts.test_constructor_contexts_and_global_array_payload) (stage='nanoc_stage2') ... FAIL
+test_function_value_concrete_union_identity (tests.test_selfhost_generic_contexts.SelfhostGenericContexts.test_function_value_concrete_union_identity) ... ok
+test_nested_specialization_with_declared_inner_context (tests.test_selfhost_generic_contexts.SelfhostGenericContexts.test_nested_specialization_with_declared_inner_context) ... ok
+test_union_globals_share_source_order_with_guarded_globals (tests.test_selfhost_generic_contexts.SelfhostGenericContexts.test_union_globals_share_source_order_with_guarded_globals) ... ok
+
+======================================================================
+FAIL: test_constructor_contexts_and_global_array_payload (tests.test_selfhost_generic_contexts.SelfhostGenericContexts.test_constructor_contexts_and_global_array_payload) (stage='nanoc_stage1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_selfhost_generic_contexts.py", line 20, in check
+    self.assertEqual(result.returncode, 0, result.stdout+result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : I cannot lower this checked program: I require the declared union field type
+
+
+======================================================================
+FAIL: test_constructor_contexts_and_global_array_payload (tests.test_selfhost_generic_contexts.SelfhostGenericContexts.test_constructor_contexts_and_global_array_payload) (stage='nanoc_stage2')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_selfhost_generic_contexts.py", line 20, in check
+    self.assertEqual(result.returncode, 0, result.stdout+result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : I cannot lower this checked program: I require the declared union field type
+
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.647s
+
+FAILED (failures=2)
+make: *** [test-selfhost-generic-contexts] Error 1

@@ -1,0 +1,214 @@
+python3 scripts/embed_binary64_parser.py --check
+
+==========================================
+✅ TRUE BOOTSTRAP COMPLETE!
+==========================================
+Bootstrap Status:
+
+  ✅ Stage 0: C reference compiler (bin/nanoc)
+  ✅ Stage 1: Self-hosted compiler (bin/nanoc_stage1)
+  ✅ Stage 2: Recompiled compiler (bin/nanoc_stage2)
+  Stage 3: recorded comparison and installed-compiler smoke checks passed.
+
+  I do not infer compiler correctness or release readiness from this stamp.
+
+
+✓ Self-hosted compiler installed as bin/nanoc
+✓ Stage binaries preserved in bin/ for verification
+✓ All future builds will use the self-hosted compiler
+
+NANO_MODULE_PATH=modules NANO_BUILD_CACHE=/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/obj/module_cache perl -e 'alarm 1800; exec @ARGV; die "I cannot execute the requested command: $!\n"' bin/nanoc_c src_nano/nanoisa_emit.nano -o bin/nanoisa_emit
+Warning at line 9, column 1: Unused variable 'parser'
+Warning at line 6510, column 9: Unused variable 'checked_body'
+Warning at line 175, column 9: Unused variable 'ignored'
+Warning at line 3351, column 9: Unused variable 'rejected'
+Warning at line 3660, column 9: Unused variable 'rejected'
+Warning at line 3664, column 9: Unused variable 'rejected'
+Warning at line 3668, column 9: Unused variable 'rejected'
+Warning at line 3672, column 9: Unused variable 'rejected'
+Warning at line 3679, column 13: Unused variable 'rejected'
+Warning at line 3828, column 9: Unused variable 'rejected'
+Warning at line 3832, column 9: Unused variable 'rejected'
+Warning at line 3839, column 13: Unused variable 'rejected'
+Warning at line 8446, column 17: Unused variable 'imported'
+Warning at line 9, column 1: Unused variable 'parser'
+Warning at line 9, column 1: Unused variable 'parser'
+Warning at line 9, column 1: Unused variable 'parser'
+Warning at line 9, column 1: Unused variable 'parser'
+Warning at line 9, column 1: Unused variable 'parser'
+Warning at line 6510, column 9: Unused variable 'checked_body'
+Warning at line 175, column 9: Unused variable 'ignored'
+Warning at line 9, column 1: Unused variable 'parser'
+Warning at line 9, column 1: Unused variable 'parser'
+Warning at line 6510, column 9: Unused variable 'checked_body'
+Warning at line 175, column 9: Unused variable 'ignored'
+Warning at line 3351, column 9: Unused variable 'rejected'
+Warning at line 3660, column 9: Unused variable 'rejected'
+Warning at line 3664, column 9: Unused variable 'rejected'
+Warning at line 3668, column 9: Unused variable 'rejected'
+Warning at line 3672, column 9: Unused variable 'rejected'
+Warning at line 3679, column 13: Unused variable 'rejected'
+Warning at line 3828, column 9: Unused variable 'rejected'
+Warning at line 3832, column 9: Unused variable 'rejected'
+Warning at line 3839, column 13: Unused variable 'rejected'
+Warning at line 8446, column 17: Unused variable 'imported'
+python3 -m unittest -v tests.test_explicit_generic_constructors
+test_all_scalar_results_and_expression_contexts (tests.test_explicit_generic_constructors.ExplicitGenericConstructors.test_all_scalar_results_and_expression_contexts) ... 
+  test_all_scalar_results_and_expression_contexts (tests.test_explicit_generic_constructors.ExplicitGenericConstructors.test_all_scalar_results_and_expression_contexts) (compiler='nano_virt') ... FAIL
+  test_all_scalar_results_and_expression_contexts (tests.test_explicit_generic_constructors.ExplicitGenericConstructors.test_all_scalar_results_and_expression_contexts) (compiler='nanoc_stage1') ... FAIL
+  test_all_scalar_results_and_expression_contexts (tests.test_explicit_generic_constructors.ExplicitGenericConstructors.test_all_scalar_results_and_expression_contexts) (compiler='nanoc_stage2') ... FAIL
+  test_all_scalar_results_and_expression_contexts (tests.test_explicit_generic_constructors.ExplicitGenericConstructors.test_all_scalar_results_and_expression_contexts) (raw=0) ... FAIL
+  test_all_scalar_results_and_expression_contexts (tests.test_explicit_generic_constructors.ExplicitGenericConstructors.test_all_scalar_results_and_expression_contexts) (raw=1) ... FAIL
+test_all_scalar_results_and_expression_contexts (tests.test_explicit_generic_constructors.ExplicitGenericConstructors.test_all_scalar_results_and_expression_contexts) ... FAIL
+test_c_seed_resource_payload_constructor_remains_checked (tests.test_explicit_generic_constructors.ExplicitGenericConstructors.test_c_seed_resource_payload_constructor_remains_checked) ... ok
+test_explicit_empty_instance_mismatches_preserve_output (tests.test_explicit_generic_constructors.ExplicitGenericConstructors.test_explicit_empty_instance_mismatches_preserve_output) ... ok
+test_explicit_instances_in_locals_calls_returns_and_shadows (tests.test_explicit_generic_constructors.ExplicitGenericConstructors.test_explicit_instances_in_locals_calls_returns_and_shadows) ... ok
+test_nested_explicit_type_arguments (tests.test_explicit_generic_constructors.ExplicitGenericConstructors.test_nested_explicit_type_arguments) ... ok
+test_nested_payload_names_restore_outer_and_sibling (tests.test_explicit_generic_constructors.ExplicitGenericConstructors.test_nested_payload_names_restore_outer_and_sibling) ... ok
+test_nominal_payload_offsets_do_not_follow_shared_field_names (tests.test_explicit_generic_constructors.ExplicitGenericConstructors.test_nominal_payload_offsets_do_not_follow_shared_field_names) ... ok
+test_refusals_preserve_output (tests.test_explicit_generic_constructors.ExplicitGenericConstructors.test_refusals_preserve_output) ... ok
+test_reordered_constructor_evaluates_once_in_source_order (tests.test_explicit_generic_constructors.ExplicitGenericConstructors.test_reordered_constructor_evaluates_once_in_source_order) ... ok
+test_scalar_payloads_calls_returns_and_lexical_scope (tests.test_explicit_generic_constructors.ExplicitGenericConstructors.test_scalar_payloads_calls_returns_and_lexical_scope) ... ok
+test_scrutinee_once_and_only_selected_arm (tests.test_explicit_generic_constructors.ExplicitGenericConstructors.test_scrutinee_once_and_only_selected_arm) ... ok
+test_selected_value_shadows_remain_mandatory (tests.test_explicit_generic_constructors.ExplicitGenericConstructors.test_selected_value_shadows_remain_mandatory) ... ok
+test_unchanged_core_examples_and_selected_shadows (tests.test_explicit_generic_constructors.ExplicitGenericConstructors.test_unchanged_core_examples_and_selected_shadows) ... ok
+test_unsupported_payloads_and_failed_shadows_refuse (tests.test_explicit_generic_constructors.ExplicitGenericConstructors.test_unsupported_payloads_and_failed_shadows_refuse) ... 
+  test_unsupported_payloads_and_failed_shadows_refuse (tests.test_explicit_generic_constructors.ExplicitGenericConstructors.test_unsupported_payloads_and_failed_shadows_refuse) (case='nested', compiler='nanoc_stage1') ... FAIL
+  test_unsupported_payloads_and_failed_shadows_refuse (tests.test_explicit_generic_constructors.ExplicitGenericConstructors.test_unsupported_payloads_and_failed_shadows_refuse) (case='nested', compiler='nanoc_stage2') ... FAIL
+test_value_match_refusals_preserve_output (tests.test_explicit_generic_constructors.ExplicitGenericConstructors.test_value_match_refusals_preserve_output) ... ok
+
+======================================================================
+FAIL: test_all_scalar_results_and_expression_contexts (tests.test_explicit_generic_constructors.ExplicitGenericConstructors.test_all_scalar_results_and_expression_contexts) (compiler='nano_virt')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_scalar_match_values.py", line 19, in paired
+    self.execute(module)
+    ~~~~~~~~~~~~^^^^^^^^
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_scalar_union_emission.py", line 42, in execute
+    self.command(NVM2C, module, '-o', source)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_scalar_union_emission.py", line 18, in command
+    raise AssertionError(f'{args}: {result.returncode}\n{result.stdout}\n{result.stderr}')
+AssertionError: (PosixPath('/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/bin/nvm2c'), PosixPath('/tmp/scalar-unions-6dhxvmcy/value-nano_virt.nvm'), '-o', PosixPath('/tmp/scalar-unions-6dhxvmcy/native.c')): 1
+
+I cannot translate '/tmp/scalar-unions-6dhxvmcy/value-nano_virt.nvm': function 5: join at 500 has a value-kind mismatch
+
+
+======================================================================
+FAIL: test_all_scalar_results_and_expression_contexts (tests.test_explicit_generic_constructors.ExplicitGenericConstructors.test_all_scalar_results_and_expression_contexts) (compiler='nanoc_stage1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_scalar_match_values.py", line 19, in paired
+    self.execute(module)
+    ~~~~~~~~~~~~^^^^^^^^
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_scalar_union_emission.py", line 42, in execute
+    self.command(NVM2C, module, '-o', source)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_scalar_union_emission.py", line 18, in command
+    raise AssertionError(f'{args}: {result.returncode}\n{result.stdout}\n{result.stderr}')
+AssertionError: (PosixPath('/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/bin/nvm2c'), PosixPath('/tmp/scalar-unions-6dhxvmcy/value-nanoc_stage1.nvm'), '-o', PosixPath('/tmp/scalar-unions-6dhxvmcy/native.c')): 1
+
+I cannot translate '/tmp/scalar-unions-6dhxvmcy/value-nanoc_stage1.nvm': function 0: join at 500 has a value-kind mismatch
+
+
+======================================================================
+FAIL: test_all_scalar_results_and_expression_contexts (tests.test_explicit_generic_constructors.ExplicitGenericConstructors.test_all_scalar_results_and_expression_contexts) (compiler='nanoc_stage2')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_scalar_match_values.py", line 19, in paired
+    self.execute(module)
+    ~~~~~~~~~~~~^^^^^^^^
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_scalar_union_emission.py", line 42, in execute
+    self.command(NVM2C, module, '-o', source)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_scalar_union_emission.py", line 18, in command
+    raise AssertionError(f'{args}: {result.returncode}\n{result.stdout}\n{result.stderr}')
+AssertionError: (PosixPath('/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/bin/nvm2c'), PosixPath('/tmp/scalar-unions-6dhxvmcy/value-nanoc_stage2.nvm'), '-o', PosixPath('/tmp/scalar-unions-6dhxvmcy/native.c')): 1
+
+I cannot translate '/tmp/scalar-unions-6dhxvmcy/value-nanoc_stage2.nvm': function 0: join at 500 has a value-kind mismatch
+
+
+======================================================================
+FAIL: test_all_scalar_results_and_expression_contexts (tests.test_explicit_generic_constructors.ExplicitGenericConstructors.test_all_scalar_results_and_expression_contexts) (raw=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_scalar_match_values.py", line 30, in paired
+    self.execute(module)
+    ~~~~~~~~~~~~^^^^^^^^
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_scalar_union_emission.py", line 42, in execute
+    self.command(NVM2C, module, '-o', source)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_scalar_union_emission.py", line 18, in command
+    raise AssertionError(f'{args}: {result.returncode}\n{result.stdout}\n{result.stderr}')
+AssertionError: (PosixPath('/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/bin/nvm2c'), PosixPath('/tmp/scalar-unions-6dhxvmcy/value-0.nvm'), '-o', PosixPath('/tmp/scalar-unions-6dhxvmcy/native.c')): 1
+
+I cannot translate '/tmp/scalar-unions-6dhxvmcy/value-0.nvm': function 5: join at 500 has a value-kind mismatch
+
+
+======================================================================
+FAIL: test_all_scalar_results_and_expression_contexts (tests.test_explicit_generic_constructors.ExplicitGenericConstructors.test_all_scalar_results_and_expression_contexts) (raw=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_scalar_match_values.py", line 30, in paired
+    self.execute(module)
+    ~~~~~~~~~~~~^^^^^^^^
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_scalar_union_emission.py", line 42, in execute
+    self.command(NVM2C, module, '-o', source)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_scalar_union_emission.py", line 18, in command
+    raise AssertionError(f'{args}: {result.returncode}\n{result.stdout}\n{result.stderr}')
+AssertionError: (PosixPath('/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/bin/nvm2c'), PosixPath('/tmp/scalar-unions-6dhxvmcy/value-1.nvm'), '-o', PosixPath('/tmp/scalar-unions-6dhxvmcy/native.c')): 1
+
+I cannot translate '/tmp/scalar-unions-6dhxvmcy/value-1.nvm': function 5: join at 500 has a value-kind mismatch
+
+
+======================================================================
+FAIL: test_all_scalar_results_and_expression_contexts (tests.test_explicit_generic_constructors.ExplicitGenericConstructors.test_all_scalar_results_and_expression_contexts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_scalar_match_values.py", line 37, in test_all_scalar_results_and_expression_contexts
+            self.paired(PREFIX + '''
+            ~~~~~~~~~~~^^^^^^^^^^^^^
+    fn integer(value: Choice) -> int { return match value { Some(p) => p.number None(p) => 0 } }
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<26 lines>...
+    shadow main { assert (== (main) 0) }
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ''')
+    ^^^^
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_scalar_match_values.py", line 34, in paired
+    self.execute(module)
+    ~~~~~~~~~~~~^^^^^^^^
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_scalar_union_emission.py", line 42, in execute
+    self.command(NVM2C, module, '-o', source)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_scalar_union_emission.py", line 18, in command
+    raise AssertionError(f'{args}: {result.returncode}\n{result.stdout}\n{result.stderr}')
+AssertionError: (PosixPath('/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/bin/nvm2c'), PosixPath('/tmp/scalar-unions-6dhxvmcy/value-shadows.nvm'), '-o', PosixPath('/tmp/scalar-unions-6dhxvmcy/native.c')): 1
+
+I cannot translate '/tmp/scalar-unions-6dhxvmcy/value-shadows.nvm': function 12: join at 500 has a value-kind mismatch
+
+
+======================================================================
+FAIL: test_unsupported_payloads_and_failed_shadows_refuse (tests.test_explicit_generic_constructors.ExplicitGenericConstructors.test_unsupported_payloads_and_failed_shadows_refuse) (case='nested', compiler='nanoc_stage1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_scalar_union_emission.py", line 160, in test_unsupported_payloads_and_failed_shadows_refuse
+    self.assertNotEqual(result.returncode, 0, result.stdout+result.stderr)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 == 0 : 
+
+======================================================================
+FAIL: test_unsupported_payloads_and_failed_shadows_refuse (tests.test_explicit_generic_constructors.ExplicitGenericConstructors.test_unsupported_payloads_and_failed_shadows_refuse) (case='nested', compiler='nanoc_stage2')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_scalar_union_emission.py", line 160, in test_unsupported_payloads_and_failed_shadows_refuse
+    self.assertNotEqual(result.returncode, 0, result.stdout+result.stderr)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 == 0 : 
+
+----------------------------------------------------------------------
+Ran 15 tests in 654.741s
+
+FAILED (failures=8)
+make: *** [test-explicit-generic-constructors] Error 1

@@ -1,0 +1,17 @@
+python3 -m unittest -v tests.test_file_source_snapshot
+test_companion_lifetime_and_failures (tests.test_file_source_snapshot.FileSourceSnapshot.test_companion_lifetime_and_failures) ... FAIL
+
+======================================================================
+FAIL: test_companion_lifetime_and_failures (tests.test_file_source_snapshot.FileSourceSnapshot.test_companion_lifetime_and_failures)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_file_source_snapshot.py", line 25, in test_companion_lifetime_and_failures
+    self.assertEqual(build.returncode, 0, build.stdout + build.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : b'Undefined symbols for architecture arm64:\n  "_nl_websocket_binding_allocation_bound", referenced from:\n      _nl_service_source_snapshot_open in test_file_source_snapshot-200671.o\n  "_nl_websocket_binding_free", referenced from:\n      _snapshot_dispose in test_file_source_snapshot-200671.o\n  "_nl_websocket_binding_interface_bytes", referenced from:\n      _nl_file_source_snapshot_bytes in test_file_source_snapshot-200671.o\n      _main in test_file_source_snapshot-200671.o\n  "_nl_websocket_binding_prepare", referenced from:\n      _nl_service_source_snapshot_open in test_file_source_snapshot-200671.o\n  "_nl_websocket_binding_source_bytes", referenced from:\n      _nl_file_source_snapshot_bytes in test_file_source_snapshot-200671.o\n      _main in test_file_source_snapshot-200671.o\n  "_nl_websocket_binding_storage_size", referenced from:\n      _nl_service_source_snapshot_open in test_file_source_snapshot-200671.o\nld: symbol(s) not found for architecture arm64\nclang: error: linker command failed with exit code 1 (use -v to see invocation)\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.560s
+
+FAILED (failures=1)
+make: *** [test-file-source-snapshots] Error 1

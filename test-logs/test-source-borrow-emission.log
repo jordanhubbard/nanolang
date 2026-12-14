@@ -1,0 +1,574 @@
+python3 scripts/embed_binary64_parser.py --check
+
+==========================================
+✅ TRUE BOOTSTRAP COMPLETE!
+==========================================
+Bootstrap Status:
+
+  ✅ Stage 0: C reference compiler (bin/nanoc)
+  ✅ Stage 1: Self-hosted compiler (bin/nanoc_stage1)
+  ✅ Stage 2: Recompiled compiler (bin/nanoc_stage2)
+  Stage 3: recorded comparison and installed-compiler smoke checks passed.
+
+  I do not infer compiler correctness or release readiness from this stamp.
+
+
+✓ Self-hosted compiler installed as bin/nanoc
+✓ Stage binaries preserved in bin/ for verification
+✓ All future builds will use the self-hosted compiler
+
+NANO_MODULE_PATH=modules NANO_BUILD_CACHE=/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/obj/module_cache perl -e 'alarm 1800; exec @ARGV; die "I cannot execute the requested command: $!\n"' bin/nanoc_c src_nano/nanoisa_emit.nano -o bin/nanoisa_emit
+Warning at line 9, column 1: Unused variable 'parser'
+Warning at line 6510, column 9: Unused variable 'checked_body'
+Warning at line 175, column 9: Unused variable 'ignored'
+Warning at line 3351, column 9: Unused variable 'rejected'
+Warning at line 3660, column 9: Unused variable 'rejected'
+Warning at line 3664, column 9: Unused variable 'rejected'
+Warning at line 3668, column 9: Unused variable 'rejected'
+Warning at line 3672, column 9: Unused variable 'rejected'
+Warning at line 3679, column 13: Unused variable 'rejected'
+Warning at line 3828, column 9: Unused variable 'rejected'
+Warning at line 3832, column 9: Unused variable 'rejected'
+Warning at line 3839, column 13: Unused variable 'rejected'
+Warning at line 8446, column 17: Unused variable 'imported'
+Warning at line 9, column 1: Unused variable 'parser'
+Warning at line 9, column 1: Unused variable 'parser'
+Warning at line 9, column 1: Unused variable 'parser'
+Warning at line 9, column 1: Unused variable 'parser'
+Warning at line 9, column 1: Unused variable 'parser'
+Warning at line 6510, column 9: Unused variable 'checked_body'
+Warning at line 175, column 9: Unused variable 'ignored'
+Warning at line 9, column 1: Unused variable 'parser'
+Warning at line 9, column 1: Unused variable 'parser'
+Warning at line 6510, column 9: Unused variable 'checked_body'
+Warning at line 175, column 9: Unused variable 'ignored'
+Warning at line 3351, column 9: Unused variable 'rejected'
+Warning at line 3660, column 9: Unused variable 'rejected'
+Warning at line 3664, column 9: Unused variable 'rejected'
+Warning at line 3668, column 9: Unused variable 'rejected'
+Warning at line 3672, column 9: Unused variable 'rejected'
+Warning at line 3679, column 13: Unused variable 'rejected'
+Warning at line 3828, column 9: Unused variable 'rejected'
+Warning at line 3832, column 9: Unused variable 'rejected'
+Warning at line 3839, column 13: Unused variable 'rejected'
+Warning at line 8446, column 17: Unused variable 'imported'
+cc -Wall -Wextra -Werror -std=c99 -g -O3 -ftree-vectorize -fPIC -Isrc -D_GNU_SOURCE -I'/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk/usr/include/ffi' -I/opt/homebrew/Cellar/openssl@4/4.1.0/include -Isrc/nanoisa -o obj/test_local_bindings_alloc tests/nanoisa/test_local_bindings_alloc.c obj/nanoisa/file_flow.o obj/nanoisa/service_file_nominal.o obj/nanoisa/service_file_nominal_plan.o obj/nanoisa/service_bindings.o obj/nanoisa/service_bindings_module.o obj/nanoisa/mixed_float_proof.o obj/nanoisa/managed_array_shapes.o obj/nanoisa/affine_bytecode.o obj/nanoisa/affine_state.o obj/nanoisa/ownership_contracts.o obj/nanoisa/retained_layouts.o obj/nanoisa/reference_places.o obj/nanoisa/passive.o obj/nanoisa/isa.o obj/nanoisa/verifier_types.o obj/nanoisa/nvm_format_v2.o obj/nanoisa/nvm_v2_cursor.o obj/nanoisa/nvm_v2_constants.o obj/nanoisa/nvm_v2_signatures.o obj/nanoisa/nvm_v2_layouts.o obj/nanoisa/nvm_v2_functions.o obj/nanoisa/nvm_v2_imports.o obj/nanoisa/nvm_v2_module.o obj/nanoisa/nvm_v2_convert.o obj/nanoisa/assembler.o obj/nanoisa/disassembler.o obj/nanoisa/verifier.o obj/nanoisa/nvm2c.o obj/nanoisa/nvm2c_shape.o obj/nanoisa/nvm2c_callables.o obj/nanoisa/frontend.o obj/nanoisa/nanoisa_facade.o obj/nanovm/vm_decode.o obj/nanovm/vm_dispatch.o lib/libnano_compiler_inputs.a obj/utf8.o -lm -lcrypto -lffi -L/opt/homebrew/Cellar/openssl@4/4.1.0/lib
+I passed 5 local-name allocation boundaries.
+cc -Wall -Wextra -Werror -std=c99 -g -O3 -ftree-vectorize -fPIC -Isrc -D_GNU_SOURCE -I'/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk/usr/include/ffi' -I/opt/homebrew/Cellar/openssl@4/4.1.0/include -Isrc/nanoisa -o obj/test_local_markers_alloc tests/nanoisa/test_local_markers_alloc.c obj/nanoisa/file_flow.o obj/nanoisa/service_file_nominal.o obj/nanoisa/service_file_nominal_plan.o obj/nanoisa/service_bindings.o obj/nanoisa/service_bindings_module.o obj/nanoisa/mixed_float_proof.o obj/nanoisa/managed_array_shapes.o obj/nanoisa/local_bindings.o obj/nanoisa/affine_bytecode.o obj/nanoisa/affine_state.o obj/nanoisa/ownership_contracts.o obj/nanoisa/retained_layouts.o obj/nanoisa/reference_places.o obj/nanoisa/passive.o obj/nanoisa/isa.o obj/nanoisa/verifier_types.o obj/nanoisa/nvm_format.o obj/nanoisa/nvm_format_v2.o obj/nanoisa/nvm_v2_cursor.o obj/nanoisa/nvm_v2_constants.o obj/nanoisa/nvm_v2_signatures.o obj/nanoisa/nvm_v2_layouts.o obj/nanoisa/nvm_v2_functions.o obj/nanoisa/nvm_v2_imports.o obj/nanoisa/nvm_v2_module.o obj/nanoisa/nvm_v2_convert.o obj/nanoisa/disassembler.o obj/nanoisa/verifier.o obj/nanoisa/nvm2c.o obj/nanoisa/nvm2c_shape.o obj/nanoisa/nvm2c_callables.o obj/nanoisa/frontend.o obj/nanoisa/nanoisa_facade.o obj/nanovm/vm_decode.o obj/nanovm/vm_dispatch.o lib/libnano_compiler_inputs.a obj/utf8.o -lm -lcrypto -lffi -L/opt/homebrew/Cellar/openssl@4/4.1.0/lib
+I passed 20 local-marker allocation boundaries.
+cc -Wall -Wextra -Werror -std=c99 -g -O3 -ftree-vectorize -fPIC -Isrc -D_GNU_SOURCE -I'/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk/usr/include/ffi' -I/opt/homebrew/Cellar/openssl@4/4.1.0/include -Isrc/nanoisa -o obj/test_local_bindings tests/nanoisa/test_local_bindings.c obj/nanoisa/file_flow.o obj/nanoisa/service_file_nominal.o obj/nanoisa/service_file_nominal_plan.o obj/nanoisa/service_bindings.o obj/nanoisa/service_bindings_module.o obj/nanoisa/mixed_float_proof.o obj/nanoisa/managed_array_shapes.o obj/nanoisa/local_bindings.o obj/nanoisa/affine_bytecode.o obj/nanoisa/affine_state.o obj/nanoisa/ownership_contracts.o obj/nanoisa/retained_layouts.o obj/nanoisa/reference_places.o obj/nanoisa/passive.o obj/nanoisa/isa.o obj/nanoisa/verifier_types.o obj/nanoisa/nvm_format.o obj/nanoisa/nvm_format_v2.o obj/nanoisa/nvm_v2_cursor.o obj/nanoisa/nvm_v2_constants.o obj/nanoisa/nvm_v2_signatures.o obj/nanoisa/nvm_v2_layouts.o obj/nanoisa/nvm_v2_functions.o obj/nanoisa/nvm_v2_imports.o obj/nanoisa/nvm_v2_module.o obj/nanoisa/nvm_v2_convert.o obj/nanoisa/assembler.o obj/nanoisa/disassembler.o obj/nanoisa/verifier.o obj/nanoisa/nvm2c.o obj/nanoisa/nvm2c_shape.o obj/nanoisa/nvm2c_callables.o obj/nanoisa/frontend.o obj/nanoisa/nanoisa_facade.o obj/nanovm/vm_decode.o obj/nanovm/vm_dispatch.o lib/libnano_compiler_inputs.a obj/utf8.o -lm -lcrypto -lffi -L/opt/homebrew/Cellar/openssl@4/4.1.0/lib
+I passed 244 lexical local-name checks.
+cc -Wall -Wextra -Werror -std=c99 -g -O3 -ftree-vectorize -fPIC -Isrc -D_GNU_SOURCE -I'/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk/usr/include/ffi' -I/opt/homebrew/Cellar/openssl@4/4.1.0/include -o obj/borrow_shadow_names tests/nanovirt/borrow_shadow_names.c obj/nanovirt/codegen.o obj/nanovirt/wrapper_gen.o obj/nanovirt/shadow_runner.o obj/nanovm/value.o obj/nanovm/heap.o obj/nanovm/heap_cycles.o obj/nanovm/vm.o obj/nanovm/vm_callback.o obj/nanovm/vm_ffi.o obj/nanovm/vm_builtins.o obj/nanovm/cop_protocol.o obj/nanovm/vm_ffi_arrays.o obj/runtime/callback_runtime.o obj/nanoisa/file_flow.o obj/nanoisa/service_file_nominal.o obj/nanoisa/service_file_nominal_plan.o obj/nanoisa/service_bindings.o obj/nanoisa/service_bindings_module.o obj/nanoisa/mixed_float_proof.o obj/nanoisa/managed_array_shapes.o obj/nanoisa/local_bindings.o obj/nanoisa/affine_bytecode.o obj/nanoisa/affine_state.o obj/nanoisa/ownership_contracts.o obj/nanoisa/retained_layouts.o obj/nanoisa/reference_places.o obj/nanoisa/passive.o obj/nanoisa/isa.o obj/nanoisa/verifier_types.o obj/nanoisa/nvm_format.o obj/nanoisa/nvm_format_v2.o obj/nanoisa/nvm_v2_cursor.o obj/nanoisa/nvm_v2_constants.o obj/nanoisa/nvm_v2_signatures.o obj/nanoisa/nvm_v2_layouts.o obj/nanoisa/nvm_v2_functions.o obj/nanoisa/nvm_v2_imports.o obj/nanoisa/nvm_v2_module.o obj/nanoisa/nvm_v2_convert.o obj/nanoisa/assembler.o obj/nanoisa/disassembler.o obj/nanoisa/verifier.o obj/nanoisa/nvm2c.o obj/nanoisa/nvm2c_shape.o obj/nanoisa/nvm2c_callables.o obj/nanoisa/frontend.o obj/nanoisa/nanoisa_facade.o obj/nanovm/vm_decode.o obj/nanovm/vm_dispatch.o lib/libnano_compiler_inputs.a obj/lexer.o obj/parser.o obj/typechecker.o obj/transpiler.o obj/stdlib_runtime.o obj/env.o obj/builtins_registry.o obj/module.o obj/module_metadata.o obj/cJSON.o obj/toon_output.o obj/module_builder.o obj/resource_tracking.o obj/eval.o obj/eval/eval_hashmap.o obj/eval/eval_math.o obj/eval/eval_string.o obj/eval/eval_io.o obj/interpreter_ffi.o obj/json_diagnostics.o obj/reflection.o obj/nanocore_subset.o obj/nanocore_export.o obj/emit_typed_ast.o obj/type_infer.o obj/effects.o obj/fold_constants.o obj/dce_pass.o obj/par_let_pass.o obj/ptx_backend.o obj/opencl_backend.o obj/tco_pass.o obj/cps_pass.o obj/coroutine.o obj/pgo_pass.o obj/c_backend.o obj/bench.o obj/bench_native.o obj/riscv_backend.o obj/dwarf_info.o obj/docgen_md.o obj/docgen.o obj/fmt.o obj/channel.o obj/bcp47.o obj/locale.o obj/utf8.o obj/diag_id.o obj/catalog.o obj/checked_borrow_facts.o obj/resource_flow.o obj/nominal_types.o obj/service_namespace.o obj/service_bodies.o obj/service_ownership.o lib/libnano_compiler_inputs.a obj/runtime/list_int.o obj/runtime/list_bool.o obj/runtime/list_string.o obj/runtime/list_LexerToken.o obj/runtime/list_token.o obj/runtime/list_CompilerDiagnostic.o obj/runtime/list_CompilerSourceLocation.o obj/runtime/list_ASTNumber.o obj/runtime/list_ASTFloat.o obj/runtime/list_ASTString.o obj/runtime/list_ASTBool.o obj/runtime/list_ASTIdentifier.o obj/runtime/list_ASTBinaryOp.o obj/runtime/list_ASTCall.o obj/runtime/list_ASTModuleQualifiedCall.o obj/runtime/list_ASTArrayLiteral.o obj/runtime/list_ASTLet.o obj/runtime/list_ASTSet.o obj/runtime/list_ASTStmtRef.o obj/runtime/list_ASTIf.o obj/runtime/list_ASTWhile.o obj/runtime/list_ASTFor.o obj/runtime/list_ASTReturn.o obj/runtime/list_ASTBlock.o obj/runtime/list_ASTUnsafeBlock.o obj/runtime/list_ASTPrint.o obj/runtime/list_ASTAssert.o obj/runtime/list_ASTFunction.o obj/runtime/list_ASTShadow.o obj/runtime/list_ASTStruct.o obj/runtime/list_ASTStructLiteral.o obj/runtime/list_ASTFieldAccess.o obj/runtime/list_ASTEnum.o obj/runtime/list_ASTUnion.o obj/runtime/list_ASTUnionConstruct.o obj/runtime/list_ASTMatch.o obj/runtime/list_ASTImport.o obj/runtime/list_ASTOpaqueType.o obj/runtime/list_ASTServiceDecl.o obj/runtime/list_ASTTupleLiteral.o obj/runtime/list_ASTTupleIndex.o obj/runtime/token_helpers.o obj/runtime/gc.o obj/runtime/effect_runtime.o obj/runtime/dyn_array.o obj/runtime/gc_struct.o obj/runtime/nl_string.o obj/runtime/ffi_loader.o obj/runtime/module_build_dir.o obj/runtime/cli.o obj/runtime/regex.o -lm -lcrypto -lffi -L/opt/homebrew/Cellar/openssl@4/4.1.0/lib
+ld: warning: ignoring duplicate libraries: 'lib/libnano_compiler_inputs.a'
+test_borrow_suffix_preserves_code_authority_and_references (tests.test_source_borrow_emission.AffineComparisonIsolation.test_borrow_suffix_preserves_code_authority_and_references) ... ok
+test_only_advisory_difference_is_normalized (tests.test_source_borrow_emission.AffineComparisonIsolation.test_only_advisory_difference_is_normalized) ... ok
+test_read_suffix_preserves_code_authority_and_references (tests.test_source_borrow_emission.AffineComparisonIsolation.test_read_suffix_preserves_code_authority_and_references) ... ok
+test_shared_or_untrusted_facts_refuse_normalization (tests.test_source_borrow_emission.AffineComparisonIsolation.test_shared_or_untrusted_facts_refuse_normalization) ... ok
+test_write_suffix_preserves_code_authority_and_references (tests.test_source_borrow_emission.AffineComparisonIsolation.test_write_suffix_preserves_code_authority_and_references) ... ok
+test_native_override_does_not_replace_driver_environment (tests.test_source_borrow_emission.NativeTestCompilerSelection.test_native_override_does_not_replace_driver_environment) ... ok
+test_borrowed_names_and_stripped_execution (tests.test_source_borrow_emission.SourceBorrowEmission.test_borrowed_names_and_stripped_execution) ... ok
+test_both_producers_and_native_stages_preserve_exact_contracts (tests.test_source_borrow_emission.SourceBorrowEmission.test_both_producers_and_native_stages_preserve_exact_contracts) ... ok
+test_consumed_owner_reassignment_preserves_paths_and_names (tests.test_source_borrow_emission.SourceBorrowEmission.test_consumed_owner_reassignment_preserves_paths_and_names) ... FAIL
+test_consuming_selected_shadows_and_terminal_cleanup (tests.test_source_borrow_emission.SourceBorrowEmission.test_consuming_selected_shadows_and_terminal_cleanup) ... ok
+test_consuming_source_calls_and_exact_metadata (tests.test_source_borrow_emission.SourceBorrowEmission.test_consuming_source_calls_and_exact_metadata) ... 
+  test_consuming_source_calls_and_exact_metadata (tests.test_source_borrow_emission.SourceBorrowEmission.test_consuming_source_calls_and_exact_metadata) (fixture='source_consuming_leaf.nano', emitter=PosixPath('/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/bin/nanoisa_emit')) ... FAIL
+  test_consuming_source_calls_and_exact_metadata (tests.test_source_borrow_emission.SourceBorrowEmission.test_consuming_source_calls_and_exact_metadata) (fixture='source_consuming_leaf.nano', emitter=PosixPath('/tmp/nano-source-borrows-vrai7ody/nanoc_stage1-emit')) ... FAIL
+  test_consuming_source_calls_and_exact_metadata (tests.test_source_borrow_emission.SourceBorrowEmission.test_consuming_source_calls_and_exact_metadata) (fixture='source_consuming_leaf.nano', emitter=PosixPath('/tmp/nano-source-borrows-vrai7ody/nanoc_stage2-emit')) ... FAIL
+test_consuming_source_calls_and_exact_metadata (tests.test_source_borrow_emission.SourceBorrowEmission.test_consuming_source_calls_and_exact_metadata) ... FAIL
+test_consuming_source_refusals_preserve_publication (tests.test_source_borrow_emission.SourceBorrowEmission.test_consuming_source_refusals_preserve_publication) ... FAIL
+test_control_flow_depth_boundary (tests.test_source_borrow_emission.SourceBorrowEmission.test_control_flow_depth_boundary) ... FAIL
+test_control_flow_preserves_exact_joins_and_effects (tests.test_source_borrow_emission.SourceBorrowEmission.test_control_flow_preserves_exact_joins_and_effects) ... FAIL
+test_control_flow_refusals_preserve_publication (tests.test_source_borrow_emission.SourceBorrowEmission.test_control_flow_refusals_preserve_publication) ... ok
+test_explicit_resource_paths_preserve_exact_joins (tests.test_source_borrow_emission.SourceBorrowEmission.test_explicit_resource_paths_preserve_exact_joins) ... FAIL
+test_false_borrowed_helper_cleans_actual_caller_owners (tests.test_source_borrow_emission.SourceBorrowEmission.test_false_borrowed_helper_cleans_actual_caller_owners) ... ok
+test_false_shadow_and_unsupported_graph_preserve_publication (tests.test_source_borrow_emission.SourceBorrowEmission.test_false_shadow_and_unsupported_graph_preserve_publication) ... ok
+test_float_local_in_borrowed_control_flow (tests.test_source_borrow_emission.SourceBorrowEmission.test_float_local_in_borrowed_control_flow) ... FAIL
+test_float_local_unsafe_control_flow (tests.test_source_borrow_emission.SourceBorrowEmission.test_float_local_unsafe_control_flow) ... FAIL
+test_float_local_unsafe_original_pattern (tests.test_source_borrow_emission.SourceBorrowEmission.test_float_local_unsafe_original_pattern) ... FAIL
+test_float_local_unsafe_refusals_preserve_publication (tests.test_source_borrow_emission.SourceBorrowEmission.test_float_local_unsafe_refusals_preserve_publication) ... ok
+test_helper_owned_locals_preserve_formals_and_shadows (tests.test_source_borrow_emission.SourceBorrowEmission.test_helper_owned_locals_preserve_formals_and_shadows) ... FAIL
+test_helper_owner_refusals_preserve_publication (tests.test_source_borrow_emission.SourceBorrowEmission.test_helper_owner_refusals_preserve_publication) ... ok
+test_inline_owner_wrappers_refuse_without_ordinary_fallback (tests.test_source_borrow_emission.SourceBorrowEmission.test_inline_owner_wrappers_refuse_without_ordinary_fallback) ... ok
+test_lexical_scalar_visibility_refusals (tests.test_source_borrow_emission.SourceBorrowEmission.test_lexical_scalar_visibility_refusals) ... ok
+test_lexical_scalars_restore_outer_bindings_and_names (tests.test_source_borrow_emission.SourceBorrowEmission.test_lexical_scalars_restore_outer_bindings_and_names) ... FAIL
+test_loop_exits_preserve_exact_owners_and_innermost_targets (tests.test_source_borrow_emission.SourceBorrowEmission.test_loop_exits_preserve_exact_owners_and_innermost_targets) ... FAIL
+test_multiple_parameter_refusals_preserve_publication (tests.test_source_borrow_emission.SourceBorrowEmission.test_multiple_parameter_refusals_preserve_publication) ... ok
+test_multiple_parameters_preserve_callers_and_metadata (tests.test_source_borrow_emission.SourceBorrowEmission.test_multiple_parameters_preserve_callers_and_metadata) ... FAIL
+test_nested_depth_boundary (tests.test_source_borrow_emission.SourceBorrowEmission.test_nested_depth_boundary) ... FAIL
+test_nested_owner_result_refusals_preserve_output (tests.test_source_borrow_emission.SourceBorrowEmission.test_nested_owner_result_refusals_preserve_output) ... ok
+test_nested_owner_results_preserve_exact_transfer_and_order (tests.test_source_borrow_emission.SourceBorrowEmission.test_nested_owner_results_preserve_exact_transfer_and_order) ... FAIL
+test_nested_paths_preserve_trees_and_callers (tests.test_source_borrow_emission.SourceBorrowEmission.test_nested_paths_preserve_trees_and_callers) ... FAIL
+test_nested_source_refusals_preserve_publication (tests.test_source_borrow_emission.SourceBorrowEmission.test_nested_source_refusals_preserve_publication) ... ok
+test_owned_local_routing_and_shadow_only_admission (tests.test_source_borrow_emission.SourceBorrowEmission.test_owned_local_routing_and_shadow_only_admission) ... FAIL
+test_owned_string_exact_bytes_and_forwarding (tests.test_source_borrow_emission.SourceBorrowEmission.test_owned_string_exact_bytes_and_forwarding) ... FAIL
+test_owned_string_output_precedes_assertion_cleanup (tests.test_source_borrow_emission.SourceBorrowEmission.test_owned_string_output_precedes_assertion_cleanup) ... ok
+test_owned_string_refusals_preserve_publication (tests.test_source_borrow_emission.SourceBorrowEmission.test_owned_string_refusals_preserve_publication) ... ok
+test_owned_string_unchanged_affine_example (tests.test_source_borrow_emission.SourceBorrowEmission.test_owned_string_unchanged_affine_example) ... FAIL
+test_owned_suffix_and_synthetic_name_collision (tests.test_source_borrow_emission.SourceBorrowEmission.test_owned_suffix_and_synthetic_name_collision) ... ok
+test_owned_value_graph_eight_frames (tests.test_source_borrow_emission.SourceBorrowEmission.test_owned_value_graph_eight_frames) ... FAIL
+test_owned_value_graph_eight_positional_arguments (tests.test_source_borrow_emission.SourceBorrowEmission.test_owned_value_graph_eight_positional_arguments) ... FAIL
+test_owned_value_graph_multiple_nested_owners (tests.test_source_borrow_emission.SourceBorrowEmission.test_owned_value_graph_multiple_nested_owners) ... FAIL
+test_owned_value_graph_refusals_preserve_output (tests.test_source_borrow_emission.SourceBorrowEmission.test_owned_value_graph_refusals_preserve_output) ... ok
+test_owned_value_graph_results_and_shadow_main (tests.test_source_borrow_emission.SourceBorrowEmission.test_owned_value_graph_results_and_shadow_main) ... FAIL
+test_owner_reassignment_refusals_preserve_publication (tests.test_source_borrow_emission.SourceBorrowEmission.test_owner_reassignment_refusals_preserve_publication) ... ok
+test_range_for_preserves_bounds_scope_and_exact_edges (tests.test_source_borrow_emission.SourceBorrowEmission.test_range_for_preserves_bounds_scope_and_exact_edges) ... FAIL
+test_range_for_refusals_preserve_publication (tests.test_source_borrow_emission.SourceBorrowEmission.test_range_for_refusals_preserve_publication) ... ok
+test_resource_path_refusals_preserve_publication (tests.test_source_borrow_emission.SourceBorrowEmission.test_resource_path_refusals_preserve_publication) ... ok
+test_return_path_refusals_preserve_publication (tests.test_source_borrow_emission.SourceBorrowEmission.test_return_path_refusals_preserve_publication) ... ok
+test_return_paths_preserve_ownership_and_fallthrough (tests.test_source_borrow_emission.SourceBorrowEmission.test_return_paths_preserve_ownership_and_fallthrough) ... FAIL
+test_selected_shadows_execute_and_preserve_suffix_identity (tests.test_source_borrow_emission.SourceBorrowEmission.test_selected_shadows_execute_and_preserve_suffix_identity) ... ok
+test_shadow_names_close_before_next_selected_scope (tests.test_source_borrow_emission.SourceBorrowEmission.test_shadow_names_close_before_next_selected_scope) ... FAIL
+test_temporary_owner_actual_refusals_preserve_output (tests.test_source_borrow_emission.SourceBorrowEmission.test_temporary_owner_actual_refusals_preserve_output) ... ok
+test_temporary_owner_actuals_preserve_order_and_roots (tests.test_source_borrow_emission.SourceBorrowEmission.test_temporary_owner_actuals_preserve_order_and_roots) ... FAIL
+test_temporary_owner_factory_failure_cleans_prepared_arguments (tests.test_source_borrow_emission.SourceBorrowEmission.test_temporary_owner_factory_failure_cleans_prepared_arguments) ... ok
+test_temporary_owners_restore_original_pattern_sources (tests.test_source_borrow_emission.SourceBorrowEmission.test_temporary_owners_restore_original_pattern_sources) ... 
+  test_temporary_owners_restore_original_pattern_sources (tests.test_source_borrow_emission.SourceBorrowEmission.test_temporary_owners_restore_original_pattern_sources) (original_case=0) ... FAIL
+  test_temporary_owners_restore_original_pattern_sources (tests.test_source_borrow_emission.SourceBorrowEmission.test_temporary_owners_restore_original_pattern_sources) (original_case=1) ... FAIL
+  test_temporary_owners_restore_original_pattern_sources (tests.test_source_borrow_emission.SourceBorrowEmission.test_temporary_owners_restore_original_pattern_sources) (original_case=2) ... FAIL
+  test_temporary_owners_restore_original_pattern_sources (tests.test_source_borrow_emission.SourceBorrowEmission.test_temporary_owners_restore_original_pattern_sources) (original_case=3) ... FAIL
+test_transitive_wrapper_arguments_preserve_once_order_and_children (tests.test_source_borrow_emission.SourceBorrowEmission.test_transitive_wrapper_arguments_preserve_once_order_and_children) ... FAIL
+test_transitive_wrapper_refusals_preserve_output (tests.test_source_borrow_emission.SourceBorrowEmission.test_transitive_wrapper_refusals_preserve_output) ... ok
+test_transitive_wrappers_restore_unchanged_affine_integration (tests.test_source_borrow_emission.SourceBorrowEmission.test_transitive_wrappers_restore_unchanged_affine_integration) ... FAIL
+
+======================================================================
+FAIL: test_consumed_owner_reassignment_preserves_paths_and_names (tests.test_source_borrow_emission.SourceBorrowEmission.test_consumed_owner_reassignment_preserves_paths_and_names)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_source_borrow_emission.py", line 769, in test_consumed_owner_reassignment_preserves_paths_and_names
+    self.assertEqual(self.command(ROOT / 'bin/nanoisa', 'dump', module).stdout, baseline)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '.str[3612 chars]0\\x00\\x00\\x00\\x00"\n.string "\\x01\\x00\\x[8461 chars]\n\n' != '.str[3612 chars]0\\x01\\x00\\x00\\x00"\n.string "\\x01\\x00\\x[14462 chars]\n\n'
+Diff is 17709 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_consuming_source_calls_and_exact_metadata (tests.test_source_borrow_emission.SourceBorrowEmission.test_consuming_source_calls_and_exact_metadata) (fixture='source_consuming_leaf.nano', emitter=PosixPath('/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/bin/nanoisa_emit'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_source_borrow_emission.py", line 1375, in test_consuming_source_calls_and_exact_metadata
+    self.assertEqual(self.command(ROOT / 'bin/nanoisa', 'dump', module).stdout, baseline)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '.str[1466 chars]0\\x00\\x00\\x00\\x00"\n.string "\\x01\\x00\\x[3565 chars]\n\n' != '.str[1466 chars]0\\x01\\x00\\x00\\x00"\n.string "\\x01\\x00\\x[6462 chars]\n\n'
+Diff is 7973 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_consuming_source_calls_and_exact_metadata (tests.test_source_borrow_emission.SourceBorrowEmission.test_consuming_source_calls_and_exact_metadata) (fixture='source_consuming_leaf.nano', emitter=PosixPath('/tmp/nano-source-borrows-vrai7ody/nanoc_stage1-emit'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_source_borrow_emission.py", line 1375, in test_consuming_source_calls_and_exact_metadata
+    self.assertEqual(self.command(ROOT / 'bin/nanoisa', 'dump', module).stdout, baseline)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '.str[1466 chars]0\\x00\\x00\\x00\\x00"\n.string "\\x01\\x00\\x[3565 chars]\n\n' != '.str[1466 chars]0\\x01\\x00\\x00\\x00"\n.string "\\x01\\x00\\x[6462 chars]\n\n'
+Diff is 7973 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_consuming_source_calls_and_exact_metadata (tests.test_source_borrow_emission.SourceBorrowEmission.test_consuming_source_calls_and_exact_metadata) (fixture='source_consuming_leaf.nano', emitter=PosixPath('/tmp/nano-source-borrows-vrai7ody/nanoc_stage2-emit'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_source_borrow_emission.py", line 1375, in test_consuming_source_calls_and_exact_metadata
+    self.assertEqual(self.command(ROOT / 'bin/nanoisa', 'dump', module).stdout, baseline)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '.str[1466 chars]0\\x00\\x00\\x00\\x00"\n.string "\\x01\\x00\\x[3565 chars]\n\n' != '.str[1466 chars]0\\x01\\x00\\x00\\x00"\n.string "\\x01\\x00\\x[6462 chars]\n\n'
+Diff is 7973 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_consuming_source_calls_and_exact_metadata (tests.test_source_borrow_emission.SourceBorrowEmission.test_consuming_source_calls_and_exact_metadata)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_source_borrow_emission.py", line 1380, in test_consuming_source_calls_and_exact_metadata
+    self.assertEqual(self.command(ROOT / 'bin/nanoisa', 'dump', module).stdout, baseline)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '.str[1645 chars]2\\x02\\x00\\x00h\\x00\\x00\\x00\\x05\\x00\\x0[6283 chars]\n\n' != '.str[1645 chars]2\\x01\\x00\\x00h\\x00\\x00\\x00\\x05\\x00\\x0[6283 chars]\n\n'
+Diff is 11638 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_consuming_source_refusals_preserve_publication (tests.test_source_borrow_emission.SourceBorrowEmission.test_consuming_source_refusals_preserve_publication)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_source_borrow_emission.py", line 1438, in test_consuming_source_refusals_preserve_publication
+    self.graph_positive('former-' + name, text)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_source_borrow_emission.py", line 1466, in graph_positive
+    self.assertEqual(actual, baseline)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: '.str[626 chars]2\\x02\\x00\\x00?\\x00\\x00\\x00\\x05\\x00\\x0[1145 chars]\n\n' != '.str[626 chars]2\\x01\\x00\\x00?\\x00\\x00\\x00\\x05\\x00\\x0[1145 chars]\n\n'
+Diff is 2118 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_control_flow_depth_boundary (tests.test_source_borrow_emission.SourceBorrowEmission.test_control_flow_depth_boundary)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_source_borrow_emission.py", line 1163, in test_control_flow_depth_boundary
+    self.assertEqual(dump, baseline)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: '.str[1743 chars]2\\x02\\x00\\x006\\x00\\x00\\x00\\x04\\x00\\x0[11431 chars]\n\n' != '.str[1743 chars]2\\x01\\x00\\x006\\x00\\x00\\x00\\x04\\x00\\x0[11431 chars]\n\n'
+Diff is 20708 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_control_flow_preserves_exact_joins_and_effects (tests.test_source_borrow_emission.SourceBorrowEmission.test_control_flow_preserves_exact_joins_and_effects)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_source_borrow_emission.py", line 564, in test_control_flow_preserves_exact_joins_and_effects
+    self.assertEqual(self.command(ROOT / 'bin/nanoisa', 'dump', module).stdout, baseline)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '.str[1604 chars]0\\x00\\x00\\x00\\x00"\n.string "\\x01\\x00\\x[4729 chars]\n\n' != '.str[1604 chars]0\\x01\\x00\\x00\\x00"\n.string "\\x01\\x00\\x[12016 chars]\n\n'
+Diff is 13348 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_explicit_resource_paths_preserve_exact_joins (tests.test_source_borrow_emission.SourceBorrowEmission.test_explicit_resource_paths_preserve_exact_joins)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_source_borrow_emission.py", line 613, in test_explicit_resource_paths_preserve_exact_joins
+    self.assertEqual(self.command(ROOT / 'bin/nanoisa', 'dump', module).stdout, baseline)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '.str[2852 chars]0\\x00\\x00\\x00\\x00"\n.string "\\x01\\x00\\x[6488 chars]\n\n' != '.str[2852 chars]0\\x01\\x00\\x00\\x00"\n.string "\\x01\\x00\\x[11307 chars]\n\n'
+Diff is 13914 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_float_local_in_borrowed_control_flow (tests.test_source_borrow_emission.SourceBorrowEmission.test_float_local_in_borrowed_control_flow)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_source_borrow_emission.py", line 1813, in test_float_local_in_borrowed_control_flow
+    self.graph_positive('float-borrowed-branch', text)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_source_borrow_emission.py", line 1466, in graph_positive
+    self.assertEqual(actual, baseline)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: '.str[1876 chars]2\\x02\\x00\\x00B\\x00\\x00\\x00\\x04\\x00\\x0[10882 chars]\n\n' != '.str[1876 chars]2\\x01\\x00\\x00B\\x00\\x00\\x00\\x04\\x00\\x0[10882 chars]\n\n'
+Diff is 21025 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_float_local_unsafe_control_flow (tests.test_source_borrow_emission.SourceBorrowEmission.test_float_local_unsafe_control_flow)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_source_borrow_emission.py", line 1807, in test_float_local_unsafe_control_flow
+    self.graph_positive('float-unsafe-control', text)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_source_borrow_emission.py", line 1466, in graph_positive
+    self.assertEqual(actual, baseline)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: '.str[1310 chars]2\\x02\\x00\\x00A\\x00\\x00\\x00\\x05\\x00\\x0[3109 chars]\n\n' != '.str[1310 chars]2\\x01\\x00\\x00A\\x00\\x00\\x00\\x05\\x00\\x0[3109 chars]\n\n'
+Diff is 5056 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_float_local_unsafe_original_pattern (tests.test_source_borrow_emission.SourceBorrowEmission.test_float_local_unsafe_original_pattern)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_source_borrow_emission.py", line 1764, in test_float_local_unsafe_original_pattern
+    self.graph_positive('float-unsafe-original', cases[0])
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_source_borrow_emission.py", line 1466, in graph_positive
+    self.assertEqual(actual, baseline)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: '.str[685 chars]2\\x02\\x00\\x00B\\x00\\x00\\x00\\x05\\x00\\x0[1188 chars]\n\n' != '.str[685 chars]2\\x01\\x00\\x00B\\x00\\x00\\x00\\x05\\x00\\x0[1188 chars]\n\n'
+Diff is 2207 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_helper_owned_locals_preserve_formals_and_shadows (tests.test_source_borrow_emission.SourceBorrowEmission.test_helper_owned_locals_preserve_formals_and_shadows)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_source_borrow_emission.py", line 1063, in test_helper_owned_locals_preserve_formals_and_shadows
+    self.assertEqual(actual, baseline)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: '.str[2950 chars]1\\x02\\x00\\x00;\\x00\\x00\\x00\\x06\\x00\\x0[16484 chars]\n\n' != '.str[2950 chars]1\\x01\\x00\\x00;\\x00\\x00\\x00\\x06\\x00\\x0[16484 chars]\n\n'
+Diff is 32254 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_lexical_scalars_restore_outer_bindings_and_names (tests.test_source_borrow_emission.SourceBorrowEmission.test_lexical_scalars_restore_outer_bindings_and_names)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_source_borrow_emission.py", line 906, in test_lexical_scalars_restore_outer_bindings_and_names
+    self.assertEqual(self.command(ROOT / 'bin/nanoisa', 'dump', module).stdout, baseline)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '.str[2237 chars]0\\x00\\x00\\x00\\x00"\n.string "\\x01\\x00\\x[3996 chars]\n\n' != '.str[2237 chars]0\\x01\\x00\\x00\\x00"\n.string "\\x01\\x00\\x[6869 chars]\n\n'
+Diff is 9064 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_loop_exits_preserve_exact_owners_and_innermost_targets (tests.test_source_borrow_emission.SourceBorrowEmission.test_loop_exits_preserve_exact_owners_and_innermost_targets)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_source_borrow_emission.py", line 651, in test_loop_exits_preserve_exact_owners_and_innermost_targets
+    self.assertEqual(self.command(ROOT / 'bin/nanoisa', 'dump', module).stdout, baseline)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '.str[1082 chars]0\\x00\\x00\\x00\\x00"\n.string "\\x01\\x00\\x[3143 chars]\n\n' != '.str[1082 chars]0\\x01\\x00\\x00\\x00"\n.string "\\x01\\x00\\x[5259 chars]\n\n'
+Diff is 6466 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_multiple_parameters_preserve_callers_and_metadata (tests.test_source_borrow_emission.SourceBorrowEmission.test_multiple_parameters_preserve_callers_and_metadata)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_source_borrow_emission.py", line 481, in test_multiple_parameters_preserve_callers_and_metadata
+    self.assertEqual(self.command(ROOT / 'bin/nanoisa', 'dump', module).stdout, baseline)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '.str[1402 chars]0\\x00\\x00\\x00\\x00"\n.string "\\x01\\x00\\x[3495 chars]\n\n' != '.str[1402 chars]0\\x01\\x00\\x00\\x00"\n.string "\\x01\\x00\\x[14176 chars]\n\n'
+Diff is 14911 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_nested_depth_boundary (tests.test_source_borrow_emission.SourceBorrowEmission.test_nested_depth_boundary)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_source_borrow_emission.py", line 1251, in test_nested_depth_boundary
+    self.assertEqual(current, baseline)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: '.str[7232 chars]2\\x02\\x00\\x00.\\x00\\x00\\x00\\x06\\x00\\x0[28245 chars]\n\n' != '.str[7232 chars]2\\x01\\x00\\x00.\\x00\\x00\\x00\\x06\\x00\\x0[28245 chars]\n\n'
+Diff is 53875 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_nested_owner_results_preserve_exact_transfer_and_order (tests.test_source_borrow_emission.SourceBorrowEmission.test_nested_owner_results_preserve_exact_transfer_and_order)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_source_borrow_emission.py", line 2019, in test_nested_owner_results_preserve_exact_transfer_and_order
+    baseline, shadows = self.graph_positive('nested-owner-results', self.nested_owner_result_source(), b'ABAB', b'ABAB')
+                        ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_source_borrow_emission.py", line 1466, in graph_positive
+    self.assertEqual(actual, baseline)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: '.str[2020 chars]2\\x02\\x00\\x00A\\x00\\x00\\x00\\x05\\x00\\x0[4936 chars]\n\n' != '.str[2020 chars]2\\x01\\x00\\x00A\\x00\\x00\\x00\\x05\\x00\\x0[4936 chars]\n\n'
+Diff is 9505 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_nested_paths_preserve_trees_and_callers (tests.test_source_borrow_emission.SourceBorrowEmission.test_nested_paths_preserve_trees_and_callers)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_source_borrow_emission.py", line 940, in test_nested_paths_preserve_trees_and_callers
+    self.assertEqual(self.command(ROOT / 'bin/nanoisa', 'dump', module).stdout, baseline)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '.str[2032 chars]0\\x00\\x00\\x00\\x00"\n.string "\\x01\\x00\\x[5084 chars]\n\n' != '.str[2032 chars]0\\x01\\x00\\x00\\x00"\n.string "\\x01\\x00\\x[17269 chars]\n\n'
+Diff is 18523 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_owned_local_routing_and_shadow_only_admission (tests.test_source_borrow_emission.SourceBorrowEmission.test_owned_local_routing_and_shadow_only_admission)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_source_borrow_emission.py", line 1568, in test_owned_local_routing_and_shadow_only_admission
+    baseline, _ = self.graph_positive('local-only', local)
+                  ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_source_borrow_emission.py", line 1466, in graph_positive
+    self.assertEqual(actual, baseline)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: '.str[429 chars]2\\x02\\x00\\x007\\x00\\x00\\x00\\x05\\x00\\x0[716 chars]\n\n' != '.str[429 chars]2\\x01\\x00\\x007\\x00\\x00\\x00\\x05\\x00\\x0[716 chars]\n\n'
+Diff is 1482 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_owned_string_exact_bytes_and_forwarding (tests.test_source_borrow_emission.SourceBorrowEmission.test_owned_string_exact_bytes_and_forwarding)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_source_borrow_emission.py", line 1685, in test_owned_string_exact_bytes_and_forwarding
+    self.graph_positive('string-bytes', text, expected, expected)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_source_borrow_emission.py", line 1466, in graph_positive
+    self.assertEqual(actual, baseline)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: '.str[1304 chars]2\\x02\\x00\\x009\\x00\\x00\\x00\\x05\\x00\\x0[1893 chars]\n\n' != '.str[1304 chars]2\\x01\\x00\\x009\\x00\\x00\\x00\\x05\\x00\\x0[1893 chars]\n\n'
+Diff is 4019 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_owned_string_unchanged_affine_example (tests.test_source_borrow_emission.SourceBorrowEmission.test_owned_string_unchanged_affine_example)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_source_borrow_emission.py", line 1650, in test_owned_string_unchanged_affine_example
+    baseline, shadows = self.graph_positive(
+                        ~~~~~~~~~~~~~~~~~~~^
+        'affine-demo-unchanged', text,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        b'audit.log\nresource closed\n',
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        b'audit.log\nresource closed\nresource closed\naudit.log\nresource closed\n')
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_source_borrow_emission.py", line 1466, in graph_positive
+    self.assertEqual(actual, baseline)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: '.str[812 chars]2\\x02\\x00\\x00B\\x00\\x00\\x00\\x01\\x00\\x0[1372 chars]\n\n' != '.str[812 chars]2\\x01\\x00\\x00B\\x00\\x00\\x00\\x01\\x00\\x0[1372 chars]\n\n'
+Diff is 2802 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_owned_value_graph_eight_frames (tests.test_source_borrow_emission.SourceBorrowEmission.test_owned_value_graph_eight_frames)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_source_borrow_emission.py", line 1517, in test_owned_value_graph_eight_frames
+    _, shadow = self.graph_positive('eight-frames', text)
+                ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_source_borrow_emission.py", line 1466, in graph_positive
+    self.assertEqual(actual, baseline)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: '.str[854 chars]2\\x02\\x00\\x009\\x00\\x00\\x00\\x05\\x00\\x0[1366 chars]\n\n' != '.str[854 chars]2\\x01\\x00\\x009\\x00\\x00\\x00\\x05\\x00\\x0[1366 chars]\n\n'
+Diff is 2561 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_owned_value_graph_eight_positional_arguments (tests.test_source_borrow_emission.SourceBorrowEmission.test_owned_value_graph_eight_positional_arguments)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_source_borrow_emission.py", line 1532, in test_owned_value_graph_eight_positional_arguments
+    baseline, _ = self.graph_positive('eight-args-' + str(swapped), text)
+                  ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_source_borrow_emission.py", line 1466, in graph_positive
+    self.assertEqual(actual, baseline)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: '.str[1847 chars]1\\x02\\x00\\x00=\\x00\\x00\\x00\\x03\\x00\\x0[4754 chars]\n\n' != '.str[1847 chars]1\\x01\\x00\\x00=\\x00\\x00\\x00\\x03\\x00\\x0[4754 chars]\n\n'
+Diff is 9426 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_owned_value_graph_multiple_nested_owners (tests.test_source_borrow_emission.SourceBorrowEmission.test_owned_value_graph_multiple_nested_owners)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_source_borrow_emission.py", line 1643, in test_owned_value_graph_multiple_nested_owners
+    baseline, _ = self.graph_positive('nested-values', (FIXTURES / 'source_owned_value_nested.nano').read_text())
+                  ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_source_borrow_emission.py", line 1466, in graph_positive
+    self.assertEqual(actual, baseline)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: '.str[1484 chars]2\\x02\\x00\\x00:\\x00\\x00\\x00\\x05\\x00\\x0[3897 chars]\n\n' != '.str[1484 chars]2\\x01\\x00\\x00:\\x00\\x00\\x00\\x05\\x00\\x0[3897 chars]\n\n'
+Diff is 7615 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_owned_value_graph_results_and_shadow_main (tests.test_source_borrow_emission.SourceBorrowEmission.test_owned_value_graph_results_and_shadow_main)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_source_borrow_emission.py", line 1489, in test_owned_value_graph_results_and_shadow_main
+    baseline, shadow = self.graph_positive('factories', text)
+                       ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_source_borrow_emission.py", line 1466, in graph_positive
+    self.assertEqual(actual, baseline)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: '.str[1107 chars]2\\x02\\x00\\x006\\x00\\x00\\x00\\x01\\x00\\x0[2056 chars]\n\n' != '.str[1107 chars]2\\x01\\x00\\x006\\x00\\x00\\x00\\x01\\x00\\x0[2056 chars]\n\n'
+Diff is 4259 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_range_for_preserves_bounds_scope_and_exact_edges (tests.test_source_borrow_emission.SourceBorrowEmission.test_range_for_preserves_bounds_scope_and_exact_edges)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_source_borrow_emission.py", line 689, in test_range_for_preserves_bounds_scope_and_exact_edges
+    self.assertEqual(self.command(ROOT / 'bin/nanoisa', 'dump', module).stdout, baseline)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '.str[1943 chars]0\\x00\\x00\\x00\\x00"\n.string "\\x01\\x00\\x[5674 chars]\n\n' != '.str[1943 chars]0\\x01\\x00\\x00\\x00"\n.string "\\x01\\x00\\x[9313 chars]\n\n'
+Diff is 11255 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_return_paths_preserve_ownership_and_fallthrough (tests.test_source_borrow_emission.SourceBorrowEmission.test_return_paths_preserve_ownership_and_fallthrough)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_source_borrow_emission.py", line 855, in test_return_paths_preserve_ownership_and_fallthrough
+    self.assertEqual(self.command(ROOT / 'bin/nanoisa', 'dump', module).stdout, baseline)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '.str[1671 chars]0\\x00\\x00\\x00\\x00"\n.string "\\x01\\x00\\x[4099 chars]\n\n' != '.str[1671 chars]0\\x01\\x00\\x00\\x00"\n.string "\\x01\\x00\\x[9217 chars]\n\n'
+Diff is 10615 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_shadow_names_close_before_next_selected_scope (tests.test_source_borrow_emission.SourceBorrowEmission.test_shadow_names_close_before_next_selected_scope)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_source_borrow_emission.py", line 459, in test_shadow_names_close_before_next_selected_scope
+    self.assertEqual(records, baseline)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [('__[25 chars]', '32', '141', 'owner'), ('__nanoisa_shadow_e[291 chars]ew')] != [('__[25 chars]', '31', '140', 'owner'), ('__nanoisa_shadow_e[291 chars]ew')]
+
+First differing element 0:
+('__nanoisa_shadow_entry', '2', '32', '141', 'owner')
+('__nanoisa_shadow_entry', '2', '31', '140', 'owner')
+
+Diff is 1328 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_temporary_owner_actuals_preserve_order_and_roots (tests.test_source_borrow_emission.SourceBorrowEmission.test_temporary_owner_actuals_preserve_order_and_roots)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_source_borrow_emission.py", line 1863, in test_temporary_owner_actuals_preserve_order_and_roots
+    baseline, shadows = self.graph_positive(
+                        ~~~~~~~~~~~~~~~~~~~^
+        'temporary-actuals', self.temporary_owner_fixture(), b'ABCABCABC', b'ABCABCABC')
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_source_borrow_emission.py", line 1466, in graph_positive
+    self.assertEqual(actual, baseline)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: '.str[1696 chars]2\\x02\\x00\\x00>\\x00\\x00\\x00\\x05\\x00\\x0[2768 chars]\n\n' != '.str[1696 chars]2\\x01\\x00\\x00>\\x00\\x00\\x00\\x05\\x00\\x0[2768 chars]\n\n'
+Diff is 5306 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_temporary_owners_restore_original_pattern_sources (tests.test_source_borrow_emission.SourceBorrowEmission.test_temporary_owners_restore_original_pattern_sources) (original_case=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_source_borrow_emission.py", line 1859, in test_temporary_owners_restore_original_pattern_sources
+    self.graph_positive('original-pattern-' + str(index), text,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        None if output is None else output.encode())
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_source_borrow_emission.py", line 1466, in graph_positive
+    self.assertEqual(actual, baseline)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: '.str[695 chars]2\\x02\\x00\\x00?\\x00\\x00\\x00\\x05\\x00\\x0[1406 chars]\n\n' != '.str[695 chars]2\\x01\\x00\\x00?\\x00\\x00\\x00\\x05\\x00\\x0[1406 chars]\n\n'
+Diff is 3000 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_temporary_owners_restore_original_pattern_sources (tests.test_source_borrow_emission.SourceBorrowEmission.test_temporary_owners_restore_original_pattern_sources) (original_case=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_source_borrow_emission.py", line 1859, in test_temporary_owners_restore_original_pattern_sources
+    self.graph_positive('original-pattern-' + str(index), text,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        None if output is None else output.encode())
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_source_borrow_emission.py", line 1466, in graph_positive
+    self.assertEqual(actual, baseline)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: '.str[620 chars]2\\x02\\x00\\x00?\\x00\\x00\\x00\\x05\\x00\\x0[1092 chars]\n\n' != '.str[620 chars]2\\x01\\x00\\x00?\\x00\\x00\\x00\\x05\\x00\\x0[1092 chars]\n\n'
+Diff is 2321 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_temporary_owners_restore_original_pattern_sources (tests.test_source_borrow_emission.SourceBorrowEmission.test_temporary_owners_restore_original_pattern_sources) (original_case=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_source_borrow_emission.py", line 1859, in test_temporary_owners_restore_original_pattern_sources
+    self.graph_positive('original-pattern-' + str(index), text,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        None if output is None else output.encode())
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_source_borrow_emission.py", line 1466, in graph_positive
+    self.assertEqual(actual, baseline)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: '.str[687 chars]2\\x02\\x00\\x00?\\x00\\x00\\x00\\x05\\x00\\x0[1173 chars]\n\n' != '.str[687 chars]2\\x01\\x00\\x00?\\x00\\x00\\x00\\x05\\x00\\x0[1173 chars]\n\n'
+Diff is 2203 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_temporary_owners_restore_original_pattern_sources (tests.test_source_borrow_emission.SourceBorrowEmission.test_temporary_owners_restore_original_pattern_sources) (original_case=3)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_source_borrow_emission.py", line 1859, in test_temporary_owners_restore_original_pattern_sources
+    self.graph_positive('original-pattern-' + str(index), text,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        None if output is None else output.encode())
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_source_borrow_emission.py", line 1466, in graph_positive
+    self.assertEqual(actual, baseline)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: '.str[788 chars]2\\x02\\x00\\x00?\\x00\\x00\\x00\\x01\\x00\\x0[1305 chars]\n\n' != '.str[788 chars]2\\x01\\x00\\x00?\\x00\\x00\\x00\\x01\\x00\\x0[1305 chars]\n\n'
+Diff is 2720 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_transitive_wrapper_arguments_preserve_once_order_and_children (tests.test_source_borrow_emission.SourceBorrowEmission.test_transitive_wrapper_arguments_preserve_once_order_and_children)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_source_borrow_emission.py", line 1945, in test_transitive_wrapper_arguments_preserve_once_order_and_children
+    baseline, shadows = self.graph_positive('transitive-arguments', self.transitive_wrapper_fixture(), b'ABAB', b'ABAB')
+                        ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_source_borrow_emission.py", line 1466, in graph_positive
+    self.assertEqual(actual, baseline)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: '.str[1822 chars]2\\x02\\x00\\x00A\\x00\\x00\\x00\\x04\\x00\\x0[4842 chars]\n\n' != '.str[1822 chars]2\\x01\\x00\\x00A\\x00\\x00\\x00\\x04\\x00\\x0[4842 chars]\n\n'
+Diff is 8974 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_transitive_wrappers_restore_unchanged_affine_integration (tests.test_source_borrow_emission.SourceBorrowEmission.test_transitive_wrappers_restore_unchanged_affine_integration)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_source_borrow_emission.py", line 1910, in test_transitive_wrappers_restore_unchanged_affine_integration
+    baseline, shadows = self.graph_positive('transitive-original', text, b'File closed\n' * 5)
+                        ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_source_borrow_emission.py", line 1466, in graph_positive
+    self.assertEqual(actual, baseline)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: '.str[1771 chars]2\\x02\\x00\\x00@\\x00\\x00\\x00\\x01\\x00\\x0[4394 chars]\n\n' != '.str[1771 chars]2\\x01\\x00\\x00@\\x00\\x00\\x00\\x01\\x00\\x0[4394 chars]\n\n'
+Diff is 8701 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 61 tests in 2429.672s
+
+FAILED (failures=36)

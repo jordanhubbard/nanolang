@@ -1,0 +1,2 @@
+python3 scripts/embed_binary64_parser.py --check
+make: *** No rule to make target `nanoisa', needed by `test-file-source-inputs'.  Stop.

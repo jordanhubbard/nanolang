@@ -1,0 +1,75 @@
+NANO_NATIVE_TEST_CC="cc" python3 -m unittest -v tests.test_service_lowering_nano
+I build independent File lowerer with producer 0.
+test_assertion_drains_live_file (tests.test_service_lowering_nano.ServiceLoweringNano.test_assertion_drains_live_file) ... I finish native compilation in 0.431s
+ok
+test_failed_selected_shadow_drains_live_file (tests.test_service_lowering_nano.ServiceLoweringNano.test_failed_selected_shadow_drains_live_file) ... I finish native compilation in 0.490s
+ok
+test_helpers_loops_fields_and_result_values (tests.test_service_lowering_nano.ServiceLoweringNano.test_helpers_loops_fields_and_result_values) ... I finish native compilation in 3.900s
+ok
+test_limits_preserve_outputs (tests.test_service_lowering_nano.ServiceLoweringNano.test_limits_preserve_outputs) ... ok
+test_mixed_source_bytes_and_execution (tests.test_service_lowering_nano.ServiceLoweringNano.test_mixed_source_bytes_and_execution) ... FAIL
+test_multiple_borrow_assertion_drains_owners (tests.test_service_lowering_nano.ServiceLoweringNano.test_multiple_borrow_assertion_drains_owners) ... I finish native compilation in 25.077s
+I finish native compilation in 25.238s
+ok
+test_multiple_forwarded_reference_maps (tests.test_service_lowering_nano.ServiceLoweringNano.test_multiple_forwarded_reference_maps) ... I finish native compilation in 24.881s
+LOWERING ALLOCATION PREFIXES 3
+REFERENCE MAPS 2: malformed lengths, slots, value sentinels, overlap and owned copies checked
+EXEC 0 VALUE 129 FUNCTIONS 12 BYTES 7408
+EXEC 0 VALUE 129
+
+ok
+test_nested_argument_borrows_keep_branch_state (tests.test_service_lowering_nano.ServiceLoweringNano.test_nested_argument_borrows_keep_branch_state) ... I finish native compilation in 1.823s
+ok
+test_qualified_reexported_helper (tests.test_service_lowering_nano.ServiceLoweringNano.test_qualified_reexported_helper) ... I finish native compilation in 0.663s
+ok
+test_shared_alias_assertion_cleanup (tests.test_service_lowering_nano.ServiceLoweringNano.test_shared_alias_assertion_cleanup) ... I finish native compilation in 5.741s
+ok
+test_shared_aliases_forwarding_and_loan_release (tests.test_service_lowering_nano.ServiceLoweringNano.test_shared_aliases_forwarding_and_loan_release) ... I finish native compilation in 5.681s
+I finish native compilation in 5.814s
+ok
+test_short_circuit_skips_effects (tests.test_service_lowering_nano.ServiceLoweringNano.test_short_circuit_skips_effects) ... I finish native compilation in 0.347s
+ok
+test_tcp_source_bytes_and_granted_execution (tests.test_service_lowering_nano.ServiceLoweringNano.test_tcp_source_bytes_and_granted_execution) ... ok
+test_terminal_operands_release_pending_values (tests.test_service_lowering_nano.ServiceLoweringNano.test_terminal_operands_release_pending_values) ... I finish native compilation in 0.824s
+I finish native compilation in 0.707s
+I finish native compilation in 0.569s
+ok
+test_unchanged_generated_binding_and_all_shadows (tests.test_service_lowering_nano.ServiceLoweringNano.test_unchanged_generated_binding_and_all_shadows) ... I finish native compilation in 11.346s
+I finish native compilation in 11.192s
+I finish native compilation in 11.132s
+I finish native compilation in 11.282s
+I finish native compilation in 11.004s
+ok
+
+======================================================================
+FAIL: test_mixed_source_bytes_and_execution (tests.test_service_lowering_nano.ServiceLoweringNano.test_mixed_source_bytes_and_execution)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_service_lowering_nano.py", line 227, in test_mixed_source_bytes_and_execution
+    self.command([*self.compiler,'-std=c99','-O1','-g','-fsanitize=address,undefined','-fno-sanitize-recover=all',
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        '-I'+str(self.work),'-Isrc',generated,wrapper,ROOT/'lib/libnano_services_runtime.a','-o',native,'-lm'], build=True)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_service_lowering.py", line 69, in command
+    if process.returncode:raise AssertionError(f'{args}\n{process.returncode}\n{stdout}\n{stderr}')
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ['cc', '-std=c99', '-O1', '-g', '-fsanitize=address,undefined', '-fno-sanitize-recover=all', '-I/private/tmp/nano-service-lowering-pozfbshm', '-Isrc', PosixPath('/private/tmp/nano-service-lowering-pozfbshm/mixed-4-main.c'), PosixPath('/private/tmp/nano-service-lowering-pozfbshm/mixed-wrapper.c'), PosixPath('/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/lib/libnano_services_runtime.a'), '-o', PosixPath('/private/tmp/nano-service-lowering-pozfbshm/mixed-4-main.native'), '-lm']
+1
+
+Undefined symbols for architecture arm64:
+  "_EVP_Digest", referenced from:
+      _nl_ws_handshake_key in libnano_services_runtime.a[54](nsi_websocket_protocol.o)
+  "_EVP_sha1", referenced from:
+      _nl_ws_handshake_key in libnano_services_runtime.a[54](nsi_websocket_protocol.o)
+  "_RAND_bytes", referenced from:
+      _ws_handshake in libnano_services_runtime.a[53](nsi_websocket_transport.o)
+      _ws_send_frame in libnano_services_runtime.a[53](nsi_websocket_transport.o)
+ld: symbol(s) not found for architecture arm64
+clang: error: linker command failed with exit code 1 (use -v to see invocation)
+
+
+----------------------------------------------------------------------
+Ran 15 tests in 294.608s
+
+FAILED (failures=1)
+make: *** [test-service-lowering-nano] Error 1

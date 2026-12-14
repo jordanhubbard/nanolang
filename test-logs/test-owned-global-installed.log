@@ -1,0 +1,148 @@
+python3 scripts/embed_binary64_parser.py --check
+
+==========================================
+✅ TRUE BOOTSTRAP COMPLETE!
+==========================================
+Bootstrap Status:
+
+  ✅ Stage 0: C reference compiler (bin/nanoc)
+  ✅ Stage 1: Self-hosted compiler (bin/nanoc_stage1)
+  ✅ Stage 2: Recompiled compiler (bin/nanoc_stage2)
+  Stage 3: recorded comparison and installed-compiler smoke checks passed.
+
+  I do not infer compiler correctness or release readiness from this stamp.
+
+
+✓ Self-hosted compiler installed as bin/nanoc
+✓ Stage binaries preserved in bin/ for verification
+✓ All future builds will use the self-hosted compiler
+
+python3 -m unittest -v tests.test_owned_global_installed
+test_copyable_union_global (tests.test_owned_global_installed.OwnedGlobalsStage1.test_copyable_union_global) ... ok
+test_failed_global_shadow_preserves_output (tests.test_owned_global_installed.OwnedGlobalsStage1.test_failed_global_shadow_preserves_output) ... ok
+test_generic_union_global_and_alias (tests.test_owned_global_installed.OwnedGlobalsStage1.test_generic_union_global_and_alias) ... ok
+test_immutable_assignment_refused (tests.test_owned_global_installed.OwnedGlobalsStage1.test_immutable_assignment_refused) ... ok
+test_initializer_order_and_once_only_helper_effects (tests.test_owned_global_installed.OwnedGlobalsStage1.test_initializer_order_and_once_only_helper_effects) ... ok
+test_local_and_parameter_shadowing (tests.test_owned_global_installed.OwnedGlobalsStage1.test_local_and_parameter_shadowing) ... ok
+test_resource_global_remains_refused (tests.test_owned_global_installed.OwnedGlobalsStage1.test_resource_global_remains_refused) ... ok
+test_same_shape_wrong_union_assignment_refused (tests.test_owned_global_installed.OwnedGlobalsStage1.test_same_shape_wrong_union_assignment_refused) ... ok
+test_same_shape_wrong_union_initializer_refused (tests.test_owned_global_installed.OwnedGlobalsStage1.test_same_shape_wrong_union_initializer_refused) ... FAIL
+test_scalar_kinds_and_mutation (tests.test_owned_global_installed.OwnedGlobalsStage1.test_scalar_kinds_and_mutation) ... ok
+test_uninitialized_global_read_in_initializer_refused (tests.test_owned_global_installed.OwnedGlobalsStage1.test_uninitialized_global_read_in_initializer_refused) ... ok
+test_wrong_generic_union_global_alias_refused (tests.test_owned_global_installed.OwnedGlobalsStage1.test_wrong_generic_union_global_alias_refused) ... FAIL
+test_wrong_global_assignment_type_refused (tests.test_owned_global_installed.OwnedGlobalsStage1.test_wrong_global_assignment_type_refused) ... ok
+test_copyable_union_global (tests.test_owned_global_installed.OwnedGlobalsStage2.test_copyable_union_global) ... ok
+test_failed_global_shadow_preserves_output (tests.test_owned_global_installed.OwnedGlobalsStage2.test_failed_global_shadow_preserves_output) ... ok
+test_generic_union_global_and_alias (tests.test_owned_global_installed.OwnedGlobalsStage2.test_generic_union_global_and_alias) ... ok
+test_immutable_assignment_refused (tests.test_owned_global_installed.OwnedGlobalsStage2.test_immutable_assignment_refused) ... ok
+test_initializer_order_and_once_only_helper_effects (tests.test_owned_global_installed.OwnedGlobalsStage2.test_initializer_order_and_once_only_helper_effects) ... ok
+test_local_and_parameter_shadowing (tests.test_owned_global_installed.OwnedGlobalsStage2.test_local_and_parameter_shadowing) ... ok
+test_resource_global_remains_refused (tests.test_owned_global_installed.OwnedGlobalsStage2.test_resource_global_remains_refused) ... ok
+test_same_shape_wrong_union_assignment_refused (tests.test_owned_global_installed.OwnedGlobalsStage2.test_same_shape_wrong_union_assignment_refused) ... ok
+test_same_shape_wrong_union_initializer_refused (tests.test_owned_global_installed.OwnedGlobalsStage2.test_same_shape_wrong_union_initializer_refused) ... FAIL
+test_scalar_kinds_and_mutation (tests.test_owned_global_installed.OwnedGlobalsStage2.test_scalar_kinds_and_mutation) ... ok
+test_uninitialized_global_read_in_initializer_refused (tests.test_owned_global_installed.OwnedGlobalsStage2.test_uninitialized_global_read_in_initializer_refused) ... ok
+test_wrong_generic_union_global_alias_refused (tests.test_owned_global_installed.OwnedGlobalsStage2.test_wrong_generic_union_global_alias_refused) ... FAIL
+test_wrong_global_assignment_type_refused (tests.test_owned_global_installed.OwnedGlobalsStage2.test_wrong_global_assignment_type_refused) ... ok
+
+======================================================================
+FAIL: test_same_shape_wrong_union_initializer_refused (tests.test_owned_global_installed.OwnedGlobalsStage1.test_same_shape_wrong_union_initializer_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_owned_global_source.py", line 92, in test_same_shape_wrong_union_initializer_refused
+            self.source('''union First { Some { value: int } }
+            ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    union Second { Some { value: int } }
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    let selected: First = Second.Some { value: 7 }
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ''', '', accepted=False, diagnostic='exact declared global union')
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_owned_global_source.py", line 21, in source
+    self.source_route(program, accepted, {"nanoc_c": diagnostic} if diagnostic else None)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_owned_global_installed.py", line 18, in source_route
+    super().source_route(source, accepted, diagnostics)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_owned_union_c_source.py", line 41, in source_route
+    self.assertRegex(messages, diagnostics['nanoc_c'] if diagnostics else '(?i)(ownership|resource|moved)')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: 'I require the exact union constructor declaration' not found in 'NSType checking failed\nDiagnostics:\n  [E0001] Variable selected: I expected a value of type `First`, but found `Second`. (/private/tmp/nano-owned-union-source-gkh1dsop/main.nano:5:1)\n'
+
+======================================================================
+FAIL: test_wrong_generic_union_global_alias_refused (tests.test_owned_global_installed.OwnedGlobalsStage1.test_wrong_generic_union_global_alias_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_owned_global_source.py", line 114, in test_wrong_generic_union_global_alias_refused
+            self.source('''union Box<T> { Some { value: T }, None {} }
+            ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    let selected: Box<int> = Box.Some { value: 7 }
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    let alias: Box<bool> = selected
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ''', '', accepted=False, diagnostic='exact declared global union')
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_owned_global_source.py", line 21, in source
+    self.source_route(program, accepted, {"nanoc_c": diagnostic} if diagnostic else None)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_owned_global_installed.py", line 18, in source_route
+    super().source_route(source, accepted, diagnostics)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_owned_union_c_source.py", line 41, in source_route
+    self.assertRegex(messages, diagnostics['nanoc_c'] if diagnostics else '(?i)(ownership|resource|moved)')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: 'exact declared global union' not found in 'NSType checking failed\nDiagnostics:\n  [E0001] Variable alias: I expected a value of type `Box<bool>`, but found `Box<int>`. (/private/tmp/nano-owned-union-source-ahd62d2c/main.nano:5:1)\n'
+
+======================================================================
+FAIL: test_same_shape_wrong_union_initializer_refused (tests.test_owned_global_installed.OwnedGlobalsStage2.test_same_shape_wrong_union_initializer_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_owned_global_source.py", line 92, in test_same_shape_wrong_union_initializer_refused
+            self.source('''union First { Some { value: int } }
+            ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    union Second { Some { value: int } }
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    let selected: First = Second.Some { value: 7 }
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ''', '', accepted=False, diagnostic='exact declared global union')
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_owned_global_source.py", line 21, in source
+    self.source_route(program, accepted, {"nanoc_c": diagnostic} if diagnostic else None)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_owned_global_installed.py", line 18, in source_route
+    super().source_route(source, accepted, diagnostics)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_owned_union_c_source.py", line 41, in source_route
+    self.assertRegex(messages, diagnostics['nanoc_c'] if diagnostics else '(?i)(ownership|resource|moved)')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: 'I require the exact union constructor declaration' not found in 'NSType checking failed\nDiagnostics:\n  [E0001] Variable selected: I expected a value of type `First`, but found `Second`. (/private/tmp/nano-owned-union-source-p4iebo9j/main.nano:5:1)\n'
+
+======================================================================
+FAIL: test_wrong_generic_union_global_alias_refused (tests.test_owned_global_installed.OwnedGlobalsStage2.test_wrong_generic_union_global_alias_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_owned_global_source.py", line 114, in test_wrong_generic_union_global_alias_refused
+            self.source('''union Box<T> { Some { value: T }, None {} }
+            ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    let selected: Box<int> = Box.Some { value: 7 }
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    let alias: Box<bool> = selected
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ''', '', accepted=False, diagnostic='exact declared global union')
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_owned_global_source.py", line 21, in source
+    self.source_route(program, accepted, {"nanoc_c": diagnostic} if diagnostic else None)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_owned_global_installed.py", line 18, in source_route
+    super().source_route(source, accepted, diagnostics)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_owned_union_c_source.py", line 41, in source_route
+    self.assertRegex(messages, diagnostics['nanoc_c'] if diagnostics else '(?i)(ownership|resource|moved)')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: 'exact declared global union' not found in 'NSType checking failed\nDiagnostics:\n  [E0001] Variable alias: I expected a value of type `Box<bool>`, but found `Box<int>`. (/private/tmp/nano-owned-union-source-dv7urk0g/main.nano:5:1)\n'
+
+----------------------------------------------------------------------
+Ran 26 tests in 5.189s
+
+FAILED (failures=4)
+make: *** [test-owned-global-installed] Error 1

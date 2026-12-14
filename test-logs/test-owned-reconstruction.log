@@ -1,0 +1,340 @@
+cc -Wall -Wextra -Werror -std=c99 -g -O3 -ftree-vectorize -fPIC -Isrc -D_GNU_SOURCE -I'/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk/usr/include/ffi' -I/opt/homebrew/Cellar/openssl@4/4.1.0/include -Isrc/nanoisa -Imodules/nanoisa -o bin/nanoisa_hl_facts src/nanoisa/hl_facts_main.c obj/nanoisa/file_flow.o obj/nanoisa/service_file_nominal.o obj/nanoisa/service_file_nominal_plan.o obj/nanoisa/service_bindings.o obj/nanoisa/service_bindings_module.o obj/nanoisa/mixed_float_proof.o obj/nanoisa/managed_array_shapes.o obj/nanoisa/local_bindings.o obj/nanoisa/affine_bytecode.o obj/nanoisa/affine_state.o obj/nanoisa/ownership_contracts.o obj/nanoisa/retained_layouts.o obj/nanoisa/reference_places.o obj/nanoisa/passive.o obj/nanoisa/isa.o obj/nanoisa/verifier_types.o obj/nanoisa/nvm_format.o obj/nanoisa/nvm_format_v2.o obj/nanoisa/nvm_v2_cursor.o obj/nanoisa/nvm_v2_constants.o obj/nanoisa/nvm_v2_signatures.o obj/nanoisa/nvm_v2_layouts.o obj/nanoisa/nvm_v2_functions.o obj/nanoisa/nvm_v2_imports.o obj/nanoisa/nvm_v2_module.o obj/nanoisa/nvm_v2_convert.o obj/nanoisa/assembler.o obj/nanoisa/disassembler.o obj/nanoisa/verifier.o obj/nanoisa/nvm2c.o obj/nanoisa/nvm2c_shape.o obj/nanoisa/nvm2c_callables.o obj/nanoisa/frontend.o obj/nanoisa/nanoisa_facade.o obj/nanovm/vm_decode.o obj/nanovm/vm_dispatch.o lib/libnano_compiler_inputs.a obj/utf8.o -lm -lcrypto -lffi -L/opt/homebrew/Cellar/openssl@4/4.1.0/lib
+cp scripts/nvm2hl.py bin/nvm2hl
+chmod +x bin/nvm2hl
+python3 scripts/embed_binary64_parser.py --check
+python3 -m unittest -v tests.test_owned_reconstruction tests.test_owned_call_reconstruction tests.test_owned_branch_reconstruction tests.test_owned_loop_reconstruction tests.test_owned_void_reconstruction tests.test_owned_shared_reconstruction tests.test_owned_nested_reconstruction tests.test_owned_mixed_reconstruction tests.test_owned_observation_reconstruction tests.test_owned_wrapping_reconstruction tests.test_owned_exclusive_reconstruction tests.test_owned_extracted_reconstruction tests.test_owned_depth_three_reconstruction tests.test_owned_multi_reference_reconstruction tests.test_owned_nested_path_reconstruction tests.test_owned_shared_path_reconstruction tests.test_owned_call_pretest_reconstruction tests.test_owned_double_call_pretest_reconstruction tests.test_owned_loop_first_witness_reconstruction tests.test_owned_shared_control_reconstruction tests.test_owned_exclusive_control_reconstruction tests.test_owned_reassignment_reconstruction tests.test_owned_loop_exit_reconstruction tests.test_owned_string_reconstruction tests.test_owned_float_reconstruction tests.test_consuming_float_exits_reconstruction tests.test_owned_helper_local_witness tests.test_owned_helper_local_reconstruction tests.test_single_exclusive_helper_local_reconstruction tests.test_empty_owned_reconstruction tests.test_borrowed_empty_local_reconstruction tests.test_owned_wrapper_reconstruction tests.test_eight_shared_reconstruction tests.test_borrowed_float_local_reconstruction
+test_actual_producers_preserve_nominal_moves_fields_and_snapshots (tests.test_owned_reconstruction.OwnedReconstruction.test_actual_producers_preserve_nominal_moves_fields_and_snapshots) ... ok
+test_corrupt_ownership_and_regions_preserve_prior_output (tests.test_owned_reconstruction.OwnedReconstruction.test_corrupt_ownership_and_regions_preserve_prior_output) ... ok
+test_initializer_named_entry_refuses_atomically (tests.test_owned_reconstruction.OwnedReconstruction.test_initializer_named_entry_refuses_atomically) ... ok
+test_verified_loop_outside_slice_refuses (tests.test_owned_reconstruction.OwnedReconstruction.test_verified_loop_outside_slice_refuses) ... FAIL
+test_verified_scalar_branch_preserves_live_owner (tests.test_owned_reconstruction.OwnedReconstruction.test_verified_scalar_branch_preserves_live_owner) ... ok
+test_actual_calls_preserve_exact_signatures_order_and_results (tests.test_owned_call_reconstruction.OwnedCallReconstruction.test_actual_calls_preserve_exact_signatures_order_and_results) ... ok
+test_corrupt_call_transfers_refuse_atomically (tests.test_owned_call_reconstruction.OwnedCallReconstruction.test_corrupt_call_transfers_refuse_atomically) ... ok
+test_generated_function_budget_refuses_atomically (tests.test_owned_call_reconstruction.OwnedCallReconstruction.test_generated_function_budget_refuses_atomically) ... ok
+test_scalar_suffix_cannot_copy_or_consume_staged_owner (tests.test_owned_call_reconstruction.OwnedCallReconstruction.test_scalar_suffix_cannot_copy_or_consume_staged_owner) ... ok
+test_terminal_helper_branch_preserves_call_graph (tests.test_owned_call_reconstruction.OwnedCallReconstruction.test_terminal_helper_branch_preserves_call_graph) ... ok
+I retain owned branch evidence at /tmp/nano-owned-branches-4uqgiiuy
+test_actual_producers_and_both_structured_outputs (tests.test_owned_branch_reconstruction.OwnedBranchReconstruction.test_actual_producers_and_both_structured_outputs) ... ok
+test_crc_valid_branch_mutations_refuse_atomically (tests.test_owned_branch_reconstruction.OwnedBranchReconstruction.test_crc_valid_branch_mutations_refuse_atomically) ... ok
+test_ephemeral_sequence_cannot_cross_region_end (tests.test_owned_branch_reconstruction.OwnedBranchReconstruction.test_ephemeral_sequence_cannot_cross_region_end) ... ok
+test_join_state_refusals_from_actual_facts (tests.test_owned_branch_reconstruction.OwnedBranchReconstruction.test_join_state_refusals_from_actual_facts) ... ok
+I retain owned branch evidence at /tmp/nano-owned-branches-8vziberb
+test_actual_arithmetic_pretests_refuse_atomically (tests.test_owned_loop_reconstruction.OwnedLoopReconstruction.test_actual_arithmetic_pretests_refuse_atomically) ... ok
+test_actual_loop_lifetimes_and_both_outputs (tests.test_owned_loop_reconstruction.OwnedLoopReconstruction.test_actual_loop_lifetimes_and_both_outputs) ... ok
+test_crc_valid_loop_edges_refuse_atomically (tests.test_owned_loop_reconstruction.OwnedLoopReconstruction.test_crc_valid_loop_edges_refuse_atomically) ... ok
+test_loop_state_refusals_from_actual_facts (tests.test_owned_loop_reconstruction.OwnedLoopReconstruction.test_loop_state_refusals_from_actual_facts) ... ok
+test_verified_inverted_pretest_and_unreachable_backedge (tests.test_owned_loop_reconstruction.OwnedLoopReconstruction.test_verified_inverted_pretest_and_unreachable_backedge) ... ok
+I retain owned branch evidence at /tmp/nano-owned-branches-92xuqqgw
+test_actual_void_helpers_and_structured_outputs (tests.test_owned_void_reconstruction.OwnedVoidReconstruction.test_actual_void_helpers_and_structured_outputs) ... ok
+test_crc_valid_counts_layouts_and_void_parameters_refuse_atomically (tests.test_owned_void_reconstruction.OwnedVoidReconstruction.test_crc_valid_counts_layouts_and_void_parameters_refuse_atomically) ... ok
+test_false_assertion_traps_before_later_division_and_cleanup (tests.test_owned_void_reconstruction.OwnedVoidReconstruction.test_false_assertion_traps_before_later_division_and_cleanup) ... ok
+test_void_stack_and_false_assertion_do_not_forge_cleanup (tests.test_owned_void_reconstruction.OwnedVoidReconstruction.test_void_stack_and_false_assertion_do_not_forge_cleanup) ... ok
+I retain owned branch evidence at /tmp/nano-owned-branches-4w5pegpk
+test_actual_source_and_structured_roundtrips (tests.test_owned_shared_reconstruction.OwnedSharedReconstruction.test_actual_source_and_structured_roundtrips) ... ok
+test_exact_shared_profile_refusals (tests.test_owned_shared_reconstruction.OwnedSharedReconstruction.test_exact_shared_profile_refusals) ... ok
+test_extra_generated_nano_helper_refuses_without_narrowing_c (tests.test_owned_shared_reconstruction.OwnedSharedReconstruction.test_extra_generated_nano_helper_refuses_without_narrowing_c) ... ok
+test_original_verifier_rejects_malformed_references_atomically (tests.test_owned_shared_reconstruction.OwnedSharedReconstruction.test_original_verifier_rejects_malformed_references_atomically) ... ok
+I retain owned branch evidence at /tmp/nano-owned-branches-zwy8vjyj
+test_actual_nested_pack_unpack_calls_returns_and_branches (tests.test_owned_nested_reconstruction.OwnedNestedReconstruction.test_actual_nested_pack_unpack_calls_returns_and_branches) ... ok
+test_crc_valid_child_identity_and_loss_refuse_original_admission (tests.test_owned_nested_reconstruction.OwnedNestedReconstruction.test_crc_valid_child_identity_and_loss_refuse_original_admission) ... ok
+test_field_descriptors_and_child_tokens_refuse (tests.test_owned_nested_reconstruction.OwnedNestedReconstruction.test_field_descriptors_and_child_tokens_refuse) ... ok
+test_verified_deeper_layouts_refuse_atomically (tests.test_owned_nested_reconstruction.OwnedNestedReconstruction.test_verified_deeper_layouts_refuse_atomically) ... ok
+I retain owned branch evidence at /tmp/nano-owned-branches-5cbfvlhm
+test_mixed_descriptors_and_child_scalar_operations_refuse (tests.test_owned_mixed_reconstruction.OwnedMixedReconstruction.test_mixed_descriptors_and_child_scalar_operations_refuse) ... ok
+test_mixed_order_calls_branches_and_loop (tests.test_owned_mixed_reconstruction.OwnedMixedReconstruction.test_mixed_order_calls_branches_and_loop) ... ok
+test_raw_aggregate_read_and_scalar_child_confusion_refuse_atomically (tests.test_owned_mixed_reconstruction.OwnedMixedReconstruction.test_raw_aggregate_read_and_scalar_child_confusion_refuse_atomically) ... ok
+test_source_and_verifier_observation_boundaries_refuse (tests.test_owned_mixed_reconstruction.OwnedMixedReconstruction.test_source_and_verifier_observation_boundaries_refuse) ... ok
+test_written_assertion_precedes_declaration_order_division (tests.test_owned_mixed_reconstruction.OwnedMixedReconstruction.test_written_assertion_precedes_declaration_order_division) ... ok
+I retain owned branch evidence at /tmp/nano-owned-branches-87s7__r3
+test_actual_multiple_nested_and_terminal_conditions (tests.test_owned_observation_reconstruction.OwnedObservationReconstruction.test_actual_multiple_nested_and_terminal_conditions) ... ok
+test_defensive_condition_effects_refuse (tests.test_owned_observation_reconstruction.OwnedObservationReconstruction.test_defensive_condition_effects_refuse) ... ok
+test_original_verified_inverted_exit (tests.test_owned_observation_reconstruction.OwnedObservationReconstruction.test_original_verified_inverted_exit) ... ok
+test_raw_reference_and_interior_edges_refuse_atomically (tests.test_owned_observation_reconstruction.OwnedObservationReconstruction.test_raw_reference_and_interior_edges_refuse_atomically) ... ok
+I retain owned branch evidence at /tmp/nano-owned-branches-0kevvbsi
+test_eager_false_operand_and_final_false_operation_count (tests.test_owned_wrapping_reconstruction.OwnedWrappingReconstruction.test_eager_false_operand_and_final_false_operation_count) ... ok
+test_exact_condition_types_and_other_operations_refuse (tests.test_owned_wrapping_reconstruction.OwnedWrappingReconstruction.test_exact_condition_types_and_other_operations_refuse) ... ok
+test_exact_wrapping_endpoints_through_all_routes (tests.test_owned_wrapping_reconstruction.OwnedWrappingReconstruction.test_exact_wrapping_endpoints_through_all_routes) ... ok
+test_generated_helper_budget_and_local_budget_refuse_atomically (tests.test_owned_wrapping_reconstruction.OwnedWrappingReconstruction.test_generated_helper_budget_and_local_budget_refuse_atomically) ... ok
+I retain owned branch evidence at /tmp/nano-owned-branches-yok_acjj
+test_assertion_after_mutation_is_not_successful_cleanup (tests.test_owned_exclusive_reconstruction.OwnedExclusiveReconstruction.test_assertion_after_mutation_is_not_successful_cleanup) ... ok
+test_defensive_profile_refusals (tests.test_owned_exclusive_reconstruction.OwnedExclusiveReconstruction.test_defensive_profile_refusals) ... ok
+test_endpoints_and_sequential_mutation (tests.test_owned_exclusive_reconstruction.OwnedExclusiveReconstruction.test_endpoints_and_sequential_mutation) ... ok
+test_existing_exclusive_fixture (tests.test_owned_exclusive_reconstruction.OwnedExclusiveReconstruction.test_existing_exclusive_fixture) ... ok
+test_generated_consistency_shadow_execution (tests.test_owned_exclusive_reconstruction.OwnedExclusiveReconstruction.test_generated_consistency_shadow_execution) ... ok
+test_generated_local_boundary_is_checked_before_publication (tests.test_owned_exclusive_reconstruction.OwnedExclusiveReconstruction.test_generated_local_boundary_is_checked_before_publication) ... ok
+test_inline_placement_and_unchanged_helper (tests.test_owned_exclusive_reconstruction.OwnedExclusiveReconstruction.test_inline_placement_and_unchanged_helper) ... ok
+test_original_verifier_rejects_malformed_references_atomically (tests.test_owned_exclusive_reconstruction.OwnedExclusiveReconstruction.test_original_verifier_rejects_malformed_references_atomically) ... ok
+test_overlapping_reference_holds_refuse_before_publication (tests.test_owned_exclusive_reconstruction.OwnedExclusiveReconstruction.test_overlapping_reference_holds_refuse_before_publication) ... ok
+test_shared_output_is_byte_identical (tests.test_owned_exclusive_reconstruction.OwnedExclusiveReconstruction.test_shared_output_is_byte_identical) ... ok
+test_two_function_budget_refusal_preserves_output (tests.test_owned_exclusive_reconstruction.OwnedExclusiveReconstruction.test_two_function_budget_refusal_preserves_output) ... ok
+I retain owned branch evidence at /tmp/nano-owned-branches-4dxjmcgh
+test_actual_extracted_leaf_roundtrips (tests.test_owned_extracted_reconstruction.OwnedExtractedReconstruction.test_actual_extracted_leaf_roundtrips) ... ok
+test_actual_multiple_reference_fixture_has_explicit_witness (tests.test_owned_extracted_reconstruction.OwnedExtractedReconstruction.test_actual_multiple_reference_fixture_has_explicit_witness) ... ok
+test_borrowed_parent_parameter_fails_closed (tests.test_owned_extracted_reconstruction.OwnedExtractedReconstruction.test_borrowed_parent_parameter_fails_closed) ... ok
+test_consumed_parent_cannot_be_reused (tests.test_owned_extracted_reconstruction.OwnedExtractedReconstruction.test_consumed_parent_cannot_be_reused) ... ok
+test_live_parent_path_remains_outside_reconstruction (tests.test_owned_extracted_reconstruction.OwnedExtractedReconstruction.test_live_parent_path_remains_outside_reconstruction) ... FAIL
+test_nested_generated_local_boundary_preserves_output (tests.test_owned_extracted_reconstruction.OwnedExtractedReconstruction.test_nested_generated_local_boundary_preserves_output) ... ok
+I retain owned branch evidence at /tmp/nano-owned-branches-bbhsdver
+test_actual_depth_four_and_borrowed_depth_three_refuse_atomically (tests.test_owned_depth_three_reconstruction.OwnedDepthThreeReconstruction.test_actual_depth_four_and_borrowed_depth_three_refuse_atomically) ... ok
+test_actual_depth_three_and_composed_calls_control_flow (tests.test_owned_depth_three_reconstruction.OwnedDepthThreeReconstruction.test_actual_depth_three_and_composed_calls_control_flow) ... ok
+test_crc_valid_child_identity_and_loss_refuse_original_admission (tests.test_owned_depth_three_reconstruction.OwnedDepthThreeReconstruction.test_crc_valid_child_identity_and_loss_refuse_original_admission) ... ok
+test_exact_depth_descriptors_and_nested_child_tokens (tests.test_owned_depth_three_reconstruction.OwnedDepthThreeReconstruction.test_exact_depth_descriptors_and_nested_child_tokens) ... ok
+I retain owned branch evidence at /tmp/nano-owned-branches-53ngpv78
+test_actual_computed_witness_and_transformed_assert_refuse (tests.test_owned_multi_reference_reconstruction.OwnedMultiReferenceReconstruction.test_actual_computed_witness_and_transformed_assert_refuse) ... ok
+test_defensive_exact_reference_and_witness_controls (tests.test_owned_multi_reference_reconstruction.OwnedMultiReferenceReconstruction.test_defensive_exact_reference_and_witness_controls) ... ok
+test_endpoints_distinct_nominals_and_unequal_fields (tests.test_owned_multi_reference_reconstruction.OwnedMultiReferenceReconstruction.test_endpoints_distinct_nominals_and_unequal_fields) ... ok
+test_existing_caller_branches_and_loops_preserve_holds (tests.test_owned_multi_reference_reconstruction.OwnedMultiReferenceReconstruction.test_existing_caller_branches_and_loops_preserve_holds) ... ok
+test_existing_source_roundtrips (tests.test_owned_multi_reference_reconstruction.OwnedMultiReferenceReconstruction.test_existing_source_roundtrips) ... ok
+test_false_first_witness_refuses_atomically (tests.test_owned_multi_reference_reconstruction.OwnedMultiReferenceReconstruction.test_false_first_witness_refuses_atomically) ... ok
+test_generated_local_boundary_precedes_publication (tests.test_owned_multi_reference_reconstruction.OwnedMultiReferenceReconstruction.test_generated_local_boundary_precedes_publication) ... ok
+test_generated_shadow_is_direct_and_consumes_witness (tests.test_owned_multi_reference_reconstruction.OwnedMultiReferenceReconstruction.test_generated_shadow_is_direct_and_consumes_witness) ... ok
+test_later_false_call_retains_runtime_assertion (tests.test_owned_multi_reference_reconstruction.OwnedMultiReferenceReconstruction.test_later_false_call_retains_runtime_assertion) ... ok
+test_original_verifier_rejects_reference_corruption (tests.test_owned_multi_reference_reconstruction.OwnedMultiReferenceReconstruction.test_original_verifier_rejects_reference_corruption) ... ok
+test_shadow_local_budget_has_actual_boundary (tests.test_owned_multi_reference_reconstruction.OwnedMultiReferenceReconstruction.test_shadow_local_budget_has_actual_boundary) ... ok
+test_single_exclusive_output_is_byte_identical (tests.test_owned_multi_reference_reconstruction.OwnedMultiReferenceReconstruction.test_single_exclusive_output_is_byte_identical) ... ok
+I retain owned branch evidence at /tmp/nano-owned-branches-ul4_hrqo
+test_actual_path_call_pretest_preserves_false_path_mutation (tests.test_owned_nested_path_reconstruction.OwnedNestedPathReconstruction.test_actual_path_call_pretest_preserves_false_path_mutation) ... ok
+test_adjacent_assertion_folding_is_narrow_and_cloned (tests.test_owned_nested_path_reconstruction.OwnedNestedPathReconstruction.test_adjacent_assertion_folding_is_narrow_and_cloned) ... ok
+test_defensive_path_identity_overlap_and_scope_refusals (tests.test_owned_nested_path_reconstruction.OwnedNestedPathReconstruction.test_defensive_path_identity_overlap_and_scope_refusals) ... ok
+test_false_first_tree_witness_refuses_both_outputs (tests.test_owned_nested_path_reconstruction.OwnedNestedPathReconstruction.test_false_first_tree_witness_refuses_both_outputs) ... ok
+test_full_tree_shadow_near_boundary_is_measured (tests.test_owned_nested_path_reconstruction.OwnedNestedPathReconstruction.test_full_tree_shadow_near_boundary_is_measured) ... ok
+test_later_false_projected_shared_flag_keeps_runtime_assertion (tests.test_owned_nested_path_reconstruction.OwnedNestedPathReconstruction.test_later_false_projected_shared_flag_keeps_runtime_assertion) ... ok
+test_original_anchor_and_selected_shadow_local_measurement (tests.test_owned_nested_path_reconstruction.OwnedNestedPathReconstruction.test_original_anchor_and_selected_shadow_local_measurement) ... I measure nested-path storage {"provider": "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/bin/nano_virt", "original_locals": [37, 3], "estimated_locals": [127, 31], "estimated_shadow_locals": 108}
+ok
+test_original_verifier_rejects_path_operand_corruption (tests.test_owned_nested_path_reconstruction.OwnedNestedPathReconstruction.test_original_verifier_rejects_path_operand_corruption) ... ok
+test_projected_calls_in_both_caller_branch_arms (tests.test_owned_nested_path_reconstruction.OwnedNestedPathReconstruction.test_projected_calls_in_both_caller_branch_arms) ... ok
+test_selected_full_tree_shadows_native (tests.test_owned_nested_path_reconstruction.OwnedNestedPathReconstruction.test_selected_full_tree_shadows_native) ... ok
+test_shared_path_pretests_retain_zero_and_final_false_reads (tests.test_owned_nested_path_reconstruction.OwnedNestedPathReconstruction.test_shared_path_pretests_retain_zero_and_final_false_reads) ... ok
+test_unchanged_anchor_native_and_paired_roundtrips (tests.test_owned_nested_path_reconstruction.OwnedNestedPathReconstruction.test_unchanged_anchor_native_and_paired_roundtrips) ... ok
+I retain owned branch evidence at /tmp/nano-owned-branches-gn2_a_xb
+test_defensive_modes_paths_fields_and_inline_placement (tests.test_owned_shared_path_reconstruction.OwnedSharedPathReconstruction.test_defensive_modes_paths_fields_and_inline_placement) ... ok
+test_distinct_nominal_endpoints_and_unequal_leaf_fields (tests.test_owned_shared_path_reconstruction.OwnedSharedPathReconstruction.test_distinct_nominal_endpoints_and_unequal_leaf_fields) ... ok
+test_either_shared_parameter_supplies_assertion_provenance (tests.test_owned_shared_path_reconstruction.OwnedSharedPathReconstruction.test_either_shared_parameter_supplies_assertion_provenance) ... ok
+test_false_first_and_later_shared_assertions (tests.test_owned_shared_path_reconstruction.OwnedSharedPathReconstruction.test_false_first_and_later_shared_assertions) ... ok
+test_generated_whole_tree_shadow_native (tests.test_owned_shared_path_reconstruction.OwnedSharedPathReconstruction.test_generated_whole_tree_shadow_native) ... ok
+test_original_anchor_generated_loop_and_exact_storage (tests.test_owned_shared_path_reconstruction.OwnedSharedPathReconstruction.test_original_anchor_generated_loop_and_exact_storage) ... I measure shared-path storage {"provider": "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/bin/nano_virt", "original_locals": [25, 2], "estimated_locals": [83, 39], "estimated_shadow_locals": 74}
+ok
+test_original_verifier_rejects_reference_corruption (tests.test_owned_shared_path_reconstruction.OwnedSharedPathReconstruction.test_original_verifier_rejects_reference_corruption) ... ok
+test_repeated_mul_generated_local_boundary (tests.test_owned_shared_path_reconstruction.OwnedSharedPathReconstruction.test_repeated_mul_generated_local_boundary) ... ok
+test_total_mul_endpoints_preserve_original_results (tests.test_owned_shared_path_reconstruction.OwnedSharedPathReconstruction.test_total_mul_endpoints_preserve_original_results) ... ok
+test_unchanged_alias_and_swapped_paths_native_roundtrips (tests.test_owned_shared_path_reconstruction.OwnedSharedPathReconstruction.test_unchanged_alias_and_swapped_paths_native_roundtrips) ... ok
+test_v2_exclusive_outputs_remain_byte_identical (tests.test_owned_shared_path_reconstruction.OwnedSharedPathReconstruction.test_v2_exclusive_outputs_remain_byte_identical) ... ok
+I retain owned branch evidence at /tmp/nano-owned-branches-q6clgfrb
+test_assertion_before_loop_first_witness_refuses_atomically (tests.test_owned_call_pretest_reconstruction.OwnedCallPretestReconstruction.test_assertion_before_loop_first_witness_refuses_atomically) ... ok
+test_defensive_split_region_and_reference_slot_refuse (tests.test_owned_call_pretest_reconstruction.OwnedCallPretestReconstruction.test_defensive_split_region_and_reference_slot_refuse) ... ok
+test_original_verified_inverted_exit (tests.test_owned_call_pretest_reconstruction.OwnedCallPretestReconstruction.test_original_verified_inverted_exit) ... ok
+test_output_local_limit_is_measured_and_atomic (tests.test_owned_call_pretest_reconstruction.OwnedCallPretestReconstruction.test_output_local_limit_is_measured_and_atomic) ... ok
+test_pretest_helper_assertion_remains_runtime_failure (tests.test_owned_call_pretest_reconstruction.OwnedCallPretestReconstruction.test_pretest_helper_assertion_remains_runtime_failure) ... ok
+test_return_body_and_zero_body_keep_complete_owner_consumption (tests.test_owned_call_pretest_reconstruction.OwnedCallPretestReconstruction.test_return_body_and_zero_body_keep_complete_owner_consumption) ... ok
+test_zero_one_multiple_iterations_retain_last_false_update (tests.test_owned_call_pretest_reconstruction.OwnedCallPretestReconstruction.test_zero_one_multiple_iterations_retain_last_false_update) ... ok
+I retain owned branch evidence at /tmp/nano-owned-branches-f372184r
+test_actual_local_limit (tests.test_owned_double_call_pretest_reconstruction.OwnedDoubleCallPretest.test_actual_local_limit) ... ok
+test_independently_selected_consistency_shadow (tests.test_owned_double_call_pretest_reconstruction.OwnedDoubleCallPretest.test_independently_selected_consistency_shadow) ... ok
+test_isolated_second_call_assertion_failure (tests.test_owned_double_call_pretest_reconstruction.OwnedDoubleCallPretest.test_isolated_second_call_assertion_failure) ... ok
+test_order_and_first_result_snapshot (tests.test_owned_double_call_pretest_reconstruction.OwnedDoubleCallPretest.test_order_and_first_result_snapshot) ... ok
+test_pretest_ir_and_unchanged_one_call_route (tests.test_owned_double_call_pretest_reconstruction.OwnedDoubleCallPretest.test_pretest_ir_and_unchanged_one_call_route) ... ok
+test_third_call_and_split_region_refuse (tests.test_owned_double_call_pretest_reconstruction.OwnedDoubleCallPretest.test_third_call_and_split_region_refuse) ... ok
+test_zero_entered_and_final_false_effects (tests.test_owned_double_call_pretest_reconstruction.OwnedDoubleCallPretest.test_zero_entered_and_final_false_effects) ... ok
+I retain owned branch evidence at /tmp/nano-owned-branches-w33086pk
+test_actual128_and_estimated129_atomic_refusal (tests.test_owned_loop_first_witness_reconstruction.OwnedLoopFirstWitness.test_actual128_and_estimated129_atomic_refusal) ... ok
+test_actual_zero_entered_final_false (tests.test_owned_loop_first_witness_reconstruction.OwnedLoopFirstWitness.test_actual_zero_entered_final_false) ... ok
+test_false_initial_shared_bool_refuses_atomically (tests.test_owned_loop_first_witness_reconstruction.OwnedLoopFirstWitness.test_false_initial_shared_bool_refuses_atomically) ... ok
+test_immutable_before_call_and_selected_shadow (tests.test_owned_loop_first_witness_reconstruction.OwnedLoopFirstWitness.test_immutable_before_call_and_selected_shadow) ... ok
+test_later_body_helper_assertion_stays_runtime_failure (tests.test_owned_loop_first_witness_reconstruction.OwnedLoopFirstWitness.test_later_body_helper_assertion_stays_runtime_failure) ... ok
+test_no_body_or_after_loop_or_prefix_assertion_witness (tests.test_owned_loop_first_witness_reconstruction.OwnedLoopFirstWitness.test_no_body_or_after_loop_or_prefix_assertion_witness) ... ok
+test_no_call_in_first_pretest_cannot_reach_later_call (tests.test_owned_loop_first_witness_reconstruction.OwnedLoopFirstWitness.test_no_call_in_first_pretest_cannot_reach_later_call) ... ok
+test_unchanged_original_anchor (tests.test_owned_loop_first_witness_reconstruction.OwnedLoopFirstWitness.test_unchanged_original_anchor) ... ok
+I retain owned branch evidence at /tmp/nano-owned-branches-jco0tyht
+test_actual_helper_effects_and_loops_remain_atomic_refusals (tests.test_owned_shared_control_reconstruction.OwnedSharedControlReconstruction.test_actual_helper_effects_and_loops_remain_atomic_refusals) ... ok
+test_caller_inline_add_exact_endpoints (tests.test_owned_shared_control_reconstruction.OwnedSharedControlReconstruction.test_caller_inline_add_exact_endpoints) ... ok
+test_constant_helper_keeps_exact_unused_shared_parameter (tests.test_owned_shared_control_reconstruction.OwnedSharedControlReconstruction.test_constant_helper_keeps_exact_unused_shared_parameter) ... ok
+test_defensive_modes_effects_and_total_shadow_boundary (tests.test_owned_shared_control_reconstruction.OwnedSharedControlReconstruction.test_defensive_modes_effects_and_total_shadow_boundary) ... ok
+test_generated_caller_local_boundary_preserves_output (tests.test_owned_shared_control_reconstruction.OwnedSharedControlReconstruction.test_generated_caller_local_boundary_preserves_output) ... I measure shared control bound {"count": 3, "provider": "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/bin/nano_virt", "costs": [127, 5]}
+I measure shared control bound {"count": 4, "provider": "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/bin/nano_virt", "costs": [135, 5]}
+ok
+test_old_two_shared_path_outputs_remain_byte_identical (tests.test_owned_shared_control_reconstruction.OwnedSharedControlReconstruction.test_old_two_shared_path_outputs_remain_byte_identical) ... ok
+test_original_verifier_corruption_preserves_prior_outputs (tests.test_owned_shared_control_reconstruction.OwnedSharedControlReconstruction.test_original_verifier_corruption_preserves_prior_outputs) ... ok
+test_single_shared_call_pretest_stays_separate (tests.test_owned_shared_control_reconstruction.OwnedSharedControlReconstruction.test_single_shared_call_pretest_stays_separate) ... FAIL
+test_total_bool_diamonds_preserve_both_paths (tests.test_owned_shared_control_reconstruction.OwnedSharedControlReconstruction.test_total_bool_diamonds_preserve_both_paths) ... ok
+test_unchanged_anchor_and_whole_tree_shadow_measurement (tests.test_owned_shared_control_reconstruction.OwnedSharedControlReconstruction.test_unchanged_anchor_and_whole_tree_shadow_measurement) ... I measure shared control {"provider": "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/bin/nano_virt", "original": [23, 2], "generated": [101, 5], "shadow": 60}
+ok
+test_adjacent_add_snapshot_folding_keeps_effect_boundaries (tests.test_owned_exclusive_control_reconstruction.ExclusiveHelperWorkProof.test_adjacent_add_snapshot_folding_keeps_effect_boundaries) ... ok
+test_every_continuing_backedge_is_checked (tests.test_owned_exclusive_control_reconstruction.ExclusiveHelperWorkProof.test_every_continuing_backedge_is_checked) ... ok
+test_guarded_add_work_covers_full_emitted_syntax (tests.test_owned_exclusive_control_reconstruction.ExclusiveHelperWorkProof.test_guarded_add_work_covers_full_emitted_syntax) ... ok
+test_only_continuing_arm_update_counts_join (tests.test_owned_exclusive_control_reconstruction.ExclusiveHelperWorkProof.test_only_continuing_arm_update_counts_join) ... ok
+test_rank_loop_work_and_unchanged_ir (tests.test_owned_exclusive_control_reconstruction.ExclusiveHelperWorkProof.test_rank_loop_work_and_unchanged_ir) ... ok
+test_return_only_loop_counts_pretest_and_preserves_false_path_facts (tests.test_owned_exclusive_control_reconstruction.ExclusiveHelperWorkProof.test_return_only_loop_counts_pretest_and_preserves_false_path_facts) ... ok
+I retain owned branch evidence at /tmp/nano-owned-branches-qwl2vzts
+test_actual_unproved_rank_and_work_limit_refuse_atomically (tests.test_owned_exclusive_control_reconstruction.OwnedExclusiveControlReconstruction.test_actual_unproved_rank_and_work_limit_refuse_atomically) ... ok
+test_generated_local_cap_remains_atomic_after_folding (tests.test_owned_exclusive_control_reconstruction.OwnedExclusiveControlReconstruction.test_generated_local_cap_remains_atomic_after_folding) ... I retain exclusive cap {"provider": "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/bin/nano_virt", "actual": [130, 21]}
+ok
+test_original_reference_verifier_and_defensive_control_refusals (tests.test_owned_exclusive_control_reconstruction.OwnedExclusiveControlReconstruction.test_original_reference_verifier_and_defensive_control_refusals) ... ok
+test_rank_zero_one_three_and_returning_arm_sources (tests.test_owned_exclusive_control_reconstruction.OwnedExclusiveControlReconstruction.test_rank_zero_one_three_and_returning_arm_sources) ... ok
+test_return_caller_variants_preserve_complete_owner_consumption (tests.test_owned_exclusive_control_reconstruction.OwnedExclusiveControlReconstruction.test_return_caller_variants_preserve_complete_owner_consumption) ... ok
+test_unchanged_anchors_and_generated_shadow_measurement (tests.test_owned_exclusive_control_reconstruction.OwnedExclusiveControlReconstruction.test_unchanged_anchors_and_generated_shadow_measurement) ... I measure exclusive control {"fixture": "source_borrow_control_flow.nano", "provider": "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/bin/nano_virt", "original": [23, 3], "generated": [128, 21], "shadow": 60, "proof": {"work": 1076, "loops": [{"form": "rank", "slot": 2, "initial": 0, "bound": 2, "iterations": 2, "work": 1062}], "add_work": 256, "limit": 4096}}
+I measure exclusive control {"fixture": "source_borrow_returns.nano", "provider": "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/bin/nano_virt", "original": [25, 3], "generated": [120, 12], "shadow": 20, "proof": {"work": 37, "loops": [], "add_work": 256, "limit": 4096}}
+ok
+I retain owned branch evidence at /tmp/nano-owned-branches-7yi5ell8
+test_original_verifier_and_defensive_mixed_transport_refusals (tests.test_owned_reassignment_reconstruction.OwnedReassignmentReconstruction.test_original_verifier_and_defensive_mixed_transport_refusals) ... ok
+test_output_128_and_129_boundaries_use_actual_counts (tests.test_owned_reassignment_reconstruction.OwnedReassignmentReconstruction.test_output_128_and_129_boundaries_use_actual_counts) ... I retain reassignment boundary {"provider": "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/bin/nano_virt", "ordinary": true, "actual": [128, 9]}
+I retain reassignment boundary {"provider": "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/bin/nano_virt", "ordinary": false, "actual": [129, 9]}
+ok
+test_same_value_fresh_loop_owner_is_conservatively_refused (tests.test_owned_reassignment_reconstruction.OwnedReassignmentReconstruction.test_same_value_fresh_loop_owner_is_conservatively_refused) ... ok
+test_scratch_add_wraps_endpoints_and_retains_distinct_results (tests.test_owned_reassignment_reconstruction.OwnedReassignmentReconstruction.test_scratch_add_wraps_endpoints_and_retains_distinct_results) ... ok
+test_unchanged_variants_and_exact_generated_storage (tests.test_owned_reassignment_reconstruction.OwnedReassignmentReconstruction.test_unchanged_variants_and_exact_generated_storage) ... I measure reassignment {"choice": "true", "provider": "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/bin/nano_virt", "original": [66, 1], "actual": [127, 9], "shadow": [60, 9], "plan": [{"patterns": {"scalar_constructor_bundle": 8, "pack_store": 9, "move_own_store": 18, "move_own_assign": 6, "read_store": 18, "snapshot_assert": 10, "unused_unpack_copies": 18}, "removed_slots": [1, 2, 4, 5, 22, 23, 29, 30, 36, 37, 42, 43, 52, 53, 58, 59], "covered_statements": 211, "original_statements": 211}, {"patterns": {}, "removed_slots": [], "covered_statements": 5, "original_statements": 5}]}
+I measure reassignment {"choice": "false", "provider": "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/bin/nano_virt", "original": [66, 1], "actual": [127, 9], "shadow": [60, 9], "plan": [{"patterns": {"scalar_constructor_bundle": 8, "pack_store": 9, "move_own_store": 18, "move_own_assign": 6, "read_store": 18, "snapshot_assert": 10, "unused_unpack_copies": 18}, "removed_slots": [1, 2, 4, 5, 22, 23, 29, 30, 36, 37, 42, 43, 52, 53, 58, 59], "covered_statements": 211, "original_statements": 211}, {"patterns": {}, "removed_slots": [], "covered_statements": 5, "original_statements": 5}]}
+ok
+test_constructor_plan_requires_exact_single_def_use_and_retained_rhs (tests.test_owned_reassignment_reconstruction.OwnerRenderingProof.test_constructor_plan_requires_exact_single_def_use_and_retained_rhs) ... ok
+test_origin_branch_replacement_and_same_layout_swap_refuse (tests.test_owned_reassignment_reconstruction.OwnerRenderingProof.test_origin_branch_replacement_and_same_layout_swap_refuse) ... ok
+test_origin_declared_slot_does_not_resurrect_consumed_operand (tests.test_owned_reassignment_reconstruction.OwnerRenderingProof.test_origin_declared_slot_does_not_resurrect_consumed_operand) ... ok
+test_origin_restoration_is_immutable_and_generation_exact (tests.test_owned_reassignment_reconstruction.OwnerRenderingProof.test_origin_restoration_is_immutable_and_generation_exact) ... ok
+test_plan_retains_nonadjacent_multiple_use_and_same_slot_transfers (tests.test_owned_reassignment_reconstruction.OwnerRenderingProof.test_plan_retains_nonadjacent_multiple_use_and_same_slot_transfers) ... ok
+test_pruned_source_omits_only_unused_scalar_copies (tests.test_owned_reassignment_reconstruction.OwnerRenderingProof.test_pruned_source_omits_only_unused_scalar_copies) ... ok
+test_break_only_bound_write_cannot_seed_a_later_rank_proof (tests.test_owned_loop_exit_reconstruction.LoopExitProof.test_break_only_bound_write_cannot_seed_a_later_rank_proof) ... ok
+test_break_writes_invalidate_postloop_rank_and_work_stays_bounded (tests.test_owned_loop_exit_reconstruction.LoopExitProof.test_break_writes_invalidate_postloop_rank_and_work_stays_bounded) ... ok
+test_cached_facts_crossing_side_entry_and_zero_trip_initialization_refuse (tests.test_owned_loop_exit_reconstruction.LoopExitProof.test_cached_facts_crossing_side_entry_and_zero_trip_initialization_refuse) ... ok
+test_every_continue_is_ranked_but_break_and_return_need_no_increment (tests.test_owned_loop_exit_reconstruction.LoopExitProof.test_every_continue_is_ranked_but_break_and_return_need_no_increment) ... ok
+test_origin_cleanup_and_replacement_are_checked_on_all_exit_edges (tests.test_owned_loop_exit_reconstruction.LoopExitProof.test_origin_cleanup_and_replacement_are_checked_on_all_exit_edges) ... ok
+test_single_backedge_routing_requires_exact_internal_exit (tests.test_owned_loop_exit_reconstruction.LoopExitProof.test_single_backedge_routing_requires_exact_internal_exit) ... ok
+test_stale_rank_snapshot_and_changed_bound_refuse (tests.test_owned_loop_exit_reconstruction.LoopExitProof.test_stale_rank_snapshot_and_changed_bound_refuse) ... ok
+I retain owned branch evidence at /tmp/nano-owned-branches-ck3ugbi5
+test_flat_helper_still_gets_work_proof_and_scalar_operation_guards (tests.test_owned_loop_exit_reconstruction.OwnedLoopExitReconstruction.test_flat_helper_still_gets_work_proof_and_scalar_operation_guards) ... ok
+test_generated_128_and_129_are_measured_without_cap_changes (tests.test_owned_loop_exit_reconstruction.OwnedLoopExitReconstruction.test_generated_128_and_129_are_measured_without_cap_changes) ... I measure exit local limit {"provider": "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/bin/nano_virt", "ordinary": true, "actual": [128, 14]}
+I measure exit local limit {"provider": "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/bin/nano_virt", "ordinary": false, "actual": [129, 14]}
+ok
+test_original_reference_corruption_and_defensive_loop_edges_refuse (tests.test_owned_loop_exit_reconstruction.OwnedLoopExitReconstruction.test_original_reference_corruption_and_defensive_loop_edges_refuse) ... ok
+test_single_final_backedge_with_internal_break_uses_proved_profile (tests.test_owned_loop_exit_reconstruction.OwnedLoopExitReconstruction.test_single_final_backedge_with_internal_break_uses_proved_profile) ... ok
+test_total_division_subtraction_and_once_only_operand_calls (tests.test_owned_loop_exit_reconstruction.OwnedLoopExitReconstruction.test_total_division_subtraction_and_once_only_operand_calls) ... ok
+test_unchanged_anchors_and_ordinary_local_measurement (tests.test_owned_loop_exit_reconstruction.OwnedLoopExitReconstruction.test_unchanged_anchors_and_ordinary_local_measurement) ... I measure loop exits {"fixture": "source_borrow_loop_exits", "provider": "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/bin/nano_virt", "original": [14, 2], "actual": [60, 13], "shadow": [20, 13], "proof": {"work": 1623, "loops": [{"form": "rank-exits", "slot": 1, "initial": 0, "bound": 3, "iterations": 3, "work": 1618}], "add_work": 256, "limit": 4096}, "plan": [{"patterns": {"scalar_constructor_bundle": 2, "pack_store": 2, "move_own_store": 2, "read_store": 4, "snapshot_assert": 2, "unused_unpack_copies": 10}, "removed_slots": [0, 1, 4, 5], "covered_statements": 79, "original_statements": 79}, {"patterns": {}, "removed_slots": [], "covered_statements": 14, "original_statements": 14}]}
+I measure loop exits {"fixture": "source_borrow_range_for", "provider": "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/bin/nano_virt", "original": [31, 3], "actual": [108, 14], "shadow": [20, 14], "proof": {"work": 839, "loops": [{"form": "rank-exits", "slot": 2, "initial": 0, "bound": 3, "iterations": 3, "work": 832}], "add_work": 256, "limit": 4096}, "plan": [{"patterns": {"scalar_constructor_bundle": 2, "pack_store": 2, "move_own_store": 2, "read_store": 4, "snapshot_assert": 2, "unused_unpack_copies": 10}, "removed_slots": [0, 1, 7, 8], "covered_statements": 153, "original_statements": 153}, {"patterns": {}, "removed_slots": [], "covered_statements": 15, "original_statements": 15}]}
+ok
+test_unchanged_native_roundtrips_and_selected_shadows (tests.test_owned_loop_exit_reconstruction.OwnedLoopExitReconstruction.test_unchanged_native_roundtrips_and_selected_shadows) ... ok
+test_zero_trip_keeps_entry_initialization_and_live_owner (tests.test_owned_loop_exit_reconstruction.OwnedLoopExitReconstruction.test_zero_trip_keeps_entry_initialization_and_live_owner) ... ok
+I retain owned STRING evidence at /tmp/owned-string-reconstruction-v4_vz_ke
+test_assert_failure_prefix_and_no_later_print (tests.test_owned_string_reconstruction.OwnedStringReconstruction.test_assert_failure_prefix_and_no_later_print) ... ok
+test_canonical_roundtrip_and_stripped_advisory_metadata (tests.test_owned_string_reconstruction.OwnedStringReconstruction.test_canonical_roundtrip_and_stripped_advisory_metadata) ... ok
+test_defensive_string_table_and_parameter_refusals (tests.test_owned_string_reconstruction.OwnedStringReconstruction.test_defensive_string_table_and_parameter_refusals) ... ok
+test_exact_bytes_forwarding_and_positional_owners (tests.test_owned_string_reconstruction.OwnedStringReconstruction.test_exact_bytes_forwarding_and_positional_owners) ... ok
+test_independent_original_shadow_executable (tests.test_owned_string_reconstruction.OwnedStringReconstruction.test_independent_original_shadow_executable) ... ok
+test_invalid_utf8_is_target_specific (tests.test_owned_string_reconstruction.OwnedStringReconstruction.test_invalid_utf8_is_target_specific) ... ok
+test_literal_payload_bound_and_atomic_overlimit (tests.test_owned_string_reconstruction.OwnedStringReconstruction.test_literal_payload_bound_and_atomic_overlimit) ... ok
+test_name_independence_preserves_shared_literal_indexes (tests.test_owned_string_reconstruction.OwnedStringReconstruction.test_name_independence_preserves_shared_literal_indexes) ... ok
+test_original_verifier_rejects_wrong_print_argument_and_constant (tests.test_owned_string_reconstruction.OwnedStringReconstruction.test_original_verifier_rejects_wrong_print_argument_and_constant) ... ok
+test_unchanged_ordinary_example (tests.test_owned_string_reconstruction.OwnedStringReconstruction.test_unchanged_ordinary_example) ... ok
+I retain FLOAT evidence at /tmp/owned-float-reconstruction-t032aqwz
+test_dynamic_nan_copy_and_typed_predicates (tests.test_owned_float_reconstruction.OwnedFloatReconstruction.test_dynamic_nan_copy_and_typed_predicates) ... ok
+test_finite_literal_bits_across_actual_producers (tests.test_owned_float_reconstruction.OwnedFloatReconstruction.test_finite_literal_bits_across_actual_producers) ... ok
+test_float_signature_field_and_uninitialized_refusals (tests.test_owned_float_reconstruction.OwnedFloatReconstruction.test_float_signature_field_and_uninitialized_refusals) ... ok
+test_nonfinite_actual_module_refuses_atomically_only_for_nano (tests.test_owned_float_reconstruction.OwnedFloatReconstruction.test_nonfinite_actual_module_refuses_atomically_only_for_nano) ... ok
+test_nonfinite_and_malformed_literal_target_boundaries (tests.test_owned_float_reconstruction.OwnedFloatReconstruction.test_nonfinite_and_malformed_literal_target_boundaries) ... ok
+test_unchanged_ordinary_and_independent_original_shadow (tests.test_owned_float_reconstruction.OwnedFloatReconstruction.test_unchanged_ordinary_and_independent_original_shadow) ... ok
+I retain FLOAT evidence at /tmp/owned-float-reconstruction-0khx8s2o
+test_actual128_estimated129_atomic_boundary (tests.test_consuming_float_exits_reconstruction.ConsumingFloatExits.test_actual128_estimated129_atomic_boundary) ... ok
+test_cached_side_entry_and_zero_trip_initialization_refuse (tests.test_consuming_float_exits_reconstruction.ConsumingFloatExits.test_cached_side_entry_and_zero_trip_initialization_refuse) ... ok
+test_consuming_call_origin_defensive_refusals (tests.test_consuming_float_exits_reconstruction.ConsumingFloatExits.test_consuming_call_origin_defensive_refusals) ... ok
+test_immutable_origins_and_no_borrowed_witness (tests.test_consuming_float_exits_reconstruction.ConsumingFloatExits.test_immutable_origins_and_no_borrowed_witness) ... ok
+test_later_assertion_is_not_elided (tests.test_consuming_float_exits_reconstruction.ConsumingFloatExits.test_later_assertion_is_not_elided) ... ok
+test_parameter_origin_survives_every_break_and_backedge (tests.test_consuming_float_exits_reconstruction.ConsumingFloatExits.test_parameter_origin_survives_every_break_and_backedge) ... ok
+test_unchanged_original_and_independent_shadow (tests.test_consuming_float_exits_reconstruction.ConsumingFloatExits.test_unchanged_original_and_independent_shadow) ... ok
+test_actual_binding_boundary_without_preseeded_counters (tests.test_owned_helper_local_witness.HelperLocalWitness.test_actual_binding_boundary_without_preseeded_counters) ... ok
+test_actual_shared_literal_required (tests.test_owned_helper_local_witness.HelperLocalWitness.test_actual_shared_literal_required) ... ok
+test_allocation_and_traversal_caps_precede_mutation (tests.test_owned_helper_local_witness.HelperLocalWitness.test_allocation_and_traversal_caps_precede_mutation) ... ok
+test_exact_witness_literal_types_and_bounds (tests.test_owned_helper_local_witness.HelperLocalWitness.test_exact_witness_literal_types_and_bounds) ... ok
+test_field_generation_and_nominal_identity (tests.test_owned_helper_local_witness.HelperLocalWitness.test_field_generation_and_nominal_identity) ... ok
+test_helper_backedge_cannot_replace_same_layout_origin (tests.test_owned_helper_local_witness.HelperLocalWitness.test_helper_backedge_cannot_replace_same_layout_origin) ... ok
+test_immutable_preloop_snapshot_survives_invalidation (tests.test_owned_helper_local_witness.HelperLocalWitness.test_immutable_preloop_snapshot_survives_invalidation) ... ok
+test_literal_and_token_equality_only (tests.test_owned_helper_local_witness.HelperLocalWitness.test_literal_and_token_equality_only) ... ok
+test_loop_preinvalidates_every_nonrank_write (tests.test_owned_helper_local_witness.HelperLocalWitness.test_loop_preinvalidates_every_nonrank_write) ... ok
+test_merge_does_not_equate_unknown_or_distinct_facts (tests.test_owned_helper_local_witness.HelperLocalWitness.test_merge_does_not_equate_unknown_or_distinct_facts) ... ok
+test_same_iteration_owner_capture (tests.test_owned_helper_local_witness.HelperLocalWitness.test_same_iteration_owner_capture) ... ok
+I retain owned branch evidence at /tmp/nano-owned-branches-p70zfsi4
+test_actual_generated_local_cap_preserves_original_input (tests.test_owned_helper_local_reconstruction.OwnedHelperLocalReconstruction.test_actual_generated_local_cap_preserves_original_input) ... ok
+test_defensive_descriptor_and_witness_refusals (tests.test_owned_helper_local_reconstruction.OwnedHelperLocalReconstruction.test_defensive_descriptor_and_witness_refusals) ... ok
+test_independent_original_shadow_input_and_generated_consistency_shadow (tests.test_owned_helper_local_reconstruction.OwnedHelperLocalReconstruction.test_independent_original_shadow_input_and_generated_consistency_shadow) ... I measure independent helper consistency shadow {"producer": "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/bin/nano_virt", "actual": [34, 120], "estimated": 38}
+ok
+test_later_different_shared_value_keeps_runtime_assertion (tests.test_owned_helper_local_reconstruction.OwnedHelperLocalReconstruction.test_later_different_shared_value_keeps_runtime_assertion) ... ok
+test_original_verifier_rejects_formal_descriptor_overwrite (tests.test_owned_helper_local_reconstruction.OwnedHelperLocalReconstruction.test_original_verifier_rejects_formal_descriptor_overwrite) ... ok
+test_unchanged_anchor_and_else_zero_paired_native (tests.test_owned_helper_local_reconstruction.OwnedHelperLocalReconstruction.test_unchanged_anchor_and_else_zero_paired_native) ... ok
+test_unchanged_origin_proof_and_exact_finite_plan (tests.test_owned_helper_local_reconstruction.OwnedHelperLocalReconstruction.test_unchanged_origin_proof_and_exact_finite_plan) ... ok
+I retain owned branch evidence at /tmp/nano-owned-branches-h3the9r5
+test_actual_local_boundary_preserves_output (tests.test_single_exclusive_helper_local_reconstruction.SingleExclusiveHelperLocalReconstruction.test_actual_local_boundary_preserves_output) ... ok
+test_descriptor_and_unsupported_helper_controls (tests.test_single_exclusive_helper_local_reconstruction.SingleExclusiveHelperLocalReconstruction.test_descriptor_and_unsupported_helper_controls) ... ok
+test_origin_proofs_and_caller_only_plan (tests.test_single_exclusive_helper_local_reconstruction.SingleExclusiveHelperLocalReconstruction.test_origin_proofs_and_caller_only_plan) ... ok
+test_original_and_generated_shadows (tests.test_single_exclusive_helper_local_reconstruction.SingleExclusiveHelperLocalReconstruction.test_original_and_generated_shadows) ... ok
+test_original_verifier_formal_and_consumption_refusals (tests.test_single_exclusive_helper_local_reconstruction.SingleExclusiveHelperLocalReconstruction.test_original_verifier_formal_and_consumption_refusals) ... ok
+test_unchanged_source_and_native_roundtrips (tests.test_single_exclusive_helper_local_reconstruction.SingleExclusiveHelperLocalReconstruction.test_unchanged_source_and_native_roundtrips) ... ok
+test_valid_caller_reassignment_remains_separate (tests.test_single_exclusive_helper_local_reconstruction.SingleExclusiveHelperLocalReconstruction.test_valid_caller_reassignment_remains_separate) ... ok
+I retain owned branch evidence at /tmp/nano-owned-branches-_5ei04y7
+test_borrowed_multiple_empty_layouts_remain_bounded (tests.test_empty_owned_reconstruction.EmptyOwnedReconstruction.test_borrowed_multiple_empty_layouts_remain_bounded) ... ok
+test_distinct_empty_nominal_identities (tests.test_empty_owned_reconstruction.EmptyOwnedReconstruction.test_distinct_empty_nominal_identities) ... ok
+test_nested_empty_child_and_consuming_result (tests.test_empty_owned_reconstruction.EmptyOwnedReconstruction.test_nested_empty_child_and_consuming_result) ... ok
+test_nominal_transfer_and_consumption_fail_closed (tests.test_empty_owned_reconstruction.EmptyOwnedReconstruction.test_nominal_transfer_and_consumption_fail_closed) ... ok
+test_transport_and_advisory_independence (tests.test_empty_owned_reconstruction.EmptyOwnedReconstruction.test_transport_and_advisory_independence) ... ok
+test_unchanged_source_and_independent_shadow (tests.test_empty_owned_reconstruction.EmptyOwnedReconstruction.test_unchanged_source_and_independent_shadow) ... ok
+test_zero_pack_preserves_operand_prefix (tests.test_empty_owned_reconstruction.EmptyOwnedReconstruction.test_zero_pack_preserves_operand_prefix) ... ok
+I retain owned branch evidence at /tmp/nano-owned-branches-ain2_vv8
+test_actual128_estimated129_preserves_prior_output (tests.test_borrowed_empty_local_reconstruction.BorrowedEmptyLocal.test_actual128_estimated129_preserves_prior_output) ... ok
+test_canonical_and_advisory_independence (tests.test_borrowed_empty_local_reconstruction.BorrowedEmptyLocal.test_canonical_and_advisory_independence) ... ok
+test_empty_nominal_leak_and_double_move_refuse (tests.test_borrowed_empty_local_reconstruction.BorrowedEmptyLocal.test_empty_nominal_leak_and_double_move_refuse) ... ok
+test_exact_profile_and_malformed_parameter_guards (tests.test_borrowed_empty_local_reconstruction.BorrowedEmptyLocal.test_exact_profile_and_malformed_parameter_guards) ... ok
+test_original_and_generated_shadows (tests.test_borrowed_empty_local_reconstruction.BorrowedEmptyLocal.test_original_and_generated_shadows) ... I retain empty-local selected-shadow counts [18, 12]
+ok
+test_unchanged_and_swapped_layout_order (tests.test_borrowed_empty_local_reconstruction.BorrowedEmptyLocal.test_unchanged_and_swapped_layout_order) ... ok
+I retain owned branch evidence at /tmp/nano-owned-branches-r99xsu41
+test_nested_owner_results (tests.test_owned_wrapper_reconstruction.OwnedWrapperReconstruction.test_nested_owner_results) ... I retain wrapper counts {"original": "nested_owner_result_source.nano_virt.nvm", "producer": "nano_virt", "original_locals": [3, 2, 9, 1, 13], "estimated_original_locals": [18, 4, 30, 3, 49], "actual_locals": [12, 6, 4, 30, 3, 43], "expected_stdout": "ABAB"}
+I retain wrapper counts {"original": "nested_owner_result_source.original-shadow.nvm", "producer": "nano_virt", "original_locals": [0, 2, 9, 1, 13, 3], "estimated_original_locals": [2, 4, 30, 3, 49, 18], "actual_locals": [2, 6, 4, 30, 3, 43, 12], "expected_stdout": "ABAB"}
+ok
+test_temporary_arguments (tests.test_owned_wrapper_reconstruction.OwnedWrapperReconstruction.test_temporary_arguments) ... I retain wrapper counts {"original": "temporary_owner_fixture.nano_virt.nvm", "producer": "nano_virt", "original_locals": [3, 2, 3, 1, 8], "estimated_original_locals": [20, 4, 8, 3, 33], "actual_locals": [14, 6, 4, 8, 3, 27], "expected_stdout": "ABCABCABC"}
+I retain wrapper counts {"original": "temporary_owner_fixture.original-shadow.nvm", "producer": "nano_virt", "original_locals": [0, 2, 3, 1, 8, 3], "estimated_original_locals": [2, 4, 8, 3, 33, 20], "actual_locals": [2, 6, 4, 8, 3, 27, 14], "expected_stdout": "ABCABCABC"}
+ok
+test_transitive_wrappers (tests.test_owned_wrapper_reconstruction.OwnedWrapperReconstruction.test_transitive_wrappers) ... I retain wrapper counts {"original": "transitive_wrapper_fixture.nano_virt.nvm", "producer": "nano_virt", "original_locals": [17, 2, 13], "estimated_original_locals": [64, 4, 49], "actual_locals": [58, 6, 4, 43], "expected_stdout": "ABAB"}
+I retain wrapper counts {"original": "transitive_wrapper_fixture.original-shadow.nvm", "producer": "nano_virt", "original_locals": [0, 2, 13, 17], "estimated_original_locals": [2, 4, 49, 64], "actual_locals": [2, 6, 4, 43, 58], "expected_stdout": "ABAB"}
+ok
+I retain owned branch evidence at /tmp/nano-owned-branches-88w995l9
+test_actual_128_129_publication (tests.test_eight_shared_reconstruction.EightSharedReconstruction.test_actual_128_129_publication) ... ok
+test_immutable_proof_and_exact_rendering (tests.test_eight_shared_reconstruction.EightSharedReconstruction.test_immutable_proof_and_exact_rendering) ... ok
+test_later_false_helper_assertion_stays_runtime_failure (tests.test_eight_shared_reconstruction.EightSharedReconstruction.test_later_false_helper_assertion_stays_runtime_failure) ... ok
+test_original_and_generated_shadow (tests.test_eight_shared_reconstruction.EightSharedReconstruction.test_original_and_generated_shadow) ... ok
+test_signed_multiplication_endpoints (tests.test_eight_shared_reconstruction.EightSharedReconstruction.test_signed_multiplication_endpoints) ... ok
+test_typed_identity_and_first_snapshot_refusals (tests.test_eight_shared_reconstruction.EightSharedReconstruction.test_typed_identity_and_first_snapshot_refusals) ... ok
+test_unchanged_all_producers_and_native (tests.test_eight_shared_reconstruction.EightSharedReconstruction.test_unchanged_all_producers_and_native) ... ok
+I retain owned branch evidence at /tmp/nano-owned-branches-pshwl18i
+test_actual_local_cap_and_atomic_refusal (tests.test_borrowed_float_local_reconstruction.BorrowedFloatLocalReconstruction.test_actual_local_cap_and_atomic_refusal) ... ok
+test_finite_negative_zero_equality (tests.test_borrowed_float_local_reconstruction.BorrowedFloatLocalReconstruction.test_finite_negative_zero_equality) ... ok
+test_forbidden_float_operations_and_helper_locals (tests.test_borrowed_float_local_reconstruction.BorrowedFloatLocalReconstruction.test_forbidden_float_operations_and_helper_locals) ... ok
+test_generated_consistency_shadow (tests.test_borrowed_float_local_reconstruction.BorrowedFloatLocalReconstruction.test_generated_consistency_shadow) ... ok
+test_planner_preserves_float_order_and_prior_helper (tests.test_borrowed_float_local_reconstruction.BorrowedFloatLocalReconstruction.test_planner_preserves_float_order_and_prior_helper) ... ok
+test_unchanged_ordinary_and_independent_shadow (tests.test_borrowed_float_local_reconstruction.BorrowedFloatLocalReconstruction.test_unchanged_ordinary_and_independent_shadow) ... ok
+
+======================================================================
+FAIL: test_verified_loop_outside_slice_refuses (tests.test_owned_reconstruction.OwnedReconstruction.test_verified_loop_outside_slice_refuses)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_owned_reconstruction.py", line 172, in test_verified_loop_outside_slice_refuses
+    self.assertNotEqual(result.returncode, 0)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 == 0
+
+======================================================================
+FAIL: test_live_parent_path_remains_outside_reconstruction (tests.test_owned_extracted_reconstruction.OwnedExtractedReconstruction.test_live_parent_path_remains_outside_reconstruction)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_owned_extracted_reconstruction.py", line 91, in test_live_parent_path_remains_outside_reconstruction
+    self.assertNotEqual(result.returncode,0)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 == 0
+
+======================================================================
+FAIL: test_single_shared_call_pretest_stays_separate (tests.test_owned_shared_control_reconstruction.OwnedSharedControlReconstruction.test_single_shared_call_pretest_stays_separate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_owned_shared_control_reconstruction.py", line 178, in test_single_shared_call_pretest_stays_separate
+    self.assertIn('one exact three-path reference call per owned pretest',result.stderr)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'one exact three-path reference call per owned pretest' not found in 'I require at most two exact three-path reference calls per owned pretest\nI did not publish reconstructed source\n'
+
+----------------------------------------------------------------------
+Ran 247 tests in 432.801s
+
+FAILED (failures=3)
+make: *** [test-owned-reconstruction] Error 1

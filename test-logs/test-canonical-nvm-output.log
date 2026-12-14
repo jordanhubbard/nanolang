@@ -1,0 +1,30 @@
+python3 scripts/embed_binary64_parser.py --check
+......F.F.
+======================================================================
+FAIL: test_reachable_refusal_reports_precise_boundary (tests.test_canonical_nvm_output.CanonicalNvmOutput.test_reachable_refusal_reports_precise_boundary)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_canonical_nvm_output.py", line 172, in test_reachable_refusal_reports_precise_boundary
+    rejected = self.run_command([COMPILER, source, "--emit-nvm", "-o", output], 1)
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_canonical_nvm_output.py", line 18, in run_command
+    self.assertEqual(result.returncode, expected, (result.stdout + result.stderr)[-6000:])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : b''
+
+======================================================================
+FAIL: test_source_aliases_and_rejections_preserve_files (tests.test_canonical_nvm_output.CanonicalNvmOutput.test_source_aliases_and_rejections_preserve_files)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_canonical_nvm_output.py", line 211, in test_source_aliases_and_rejections_preserve_files
+    self.run_command([COMPILER, source, "--emit-nvm", "-o", output], 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_canonical_nvm_output.py", line 18, in run_command
+    self.assertEqual(result.returncode, expected, (result.stdout + result.stderr)[-6000:])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : b''
+
+----------------------------------------------------------------------
+Ran 10 tests in 9.044s
+
+FAILED (failures=2)
+make: *** [test-canonical-nvm-output] Error 1

@@ -1,0 +1,69 @@
+python3 scripts/embed_binary64_parser.py --check
+
+==========================================
+✅ TRUE BOOTSTRAP COMPLETE!
+==========================================
+Bootstrap Status:
+
+  ✅ Stage 0: C reference compiler (bin/nanoc)
+  ✅ Stage 1: Self-hosted compiler (bin/nanoc_stage1)
+  ✅ Stage 2: Recompiled compiler (bin/nanoc_stage2)
+  Stage 3: recorded comparison and installed-compiler smoke checks passed.
+
+  I do not infer compiler correctness or release readiness from this stamp.
+
+
+✓ Self-hosted compiler installed as bin/nanoc
+✓ Stage binaries preserved in bin/ for verification
+✓ All future builds will use the self-hosted compiler
+
+python3 -m unittest -v tests.test_match_aggregate_results
+test_generic_union_result (tests.test_match_aggregate_results.MatchAggregateResults.test_generic_union_result) ... FAIL
+test_integer_selector_union_result (tests.test_match_aggregate_results.MatchAggregateResults.test_integer_selector_union_result) ... FAIL
+test_scalar_match_result (tests.test_match_aggregate_results.MatchAggregateResults.test_scalar_match_result) ... ok
+
+======================================================================
+FAIL: test_generic_union_result (tests.test_match_aggregate_results.MatchAggregateResults.test_generic_union_result)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_match_aggregate_results.py", line 7, in test_generic_union_result
+            generic.GenericAffineIdentity().check('''union Box<T> { Some { value: T }, None {} }
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    fn remap(boxed: Box<int>) -> Box<int> { return match boxed {
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+    shadow main { assert (== (main) 0) }
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ''', True)
+    ^^^^^^^^^^
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_affine_generic_identity.py", line 27, in check
+    self.assertEqual(result.returncode, 0, messages)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : I cannot lower this checked program: I require the exact declared union type
+
+
+======================================================================
+FAIL: test_integer_selector_union_result (tests.test_match_aggregate_results.MatchAggregateResults.test_integer_selector_union_result)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_match_aggregate_results.py", line 18, in test_integer_selector_union_result
+            generic.GenericAffineIdentity().check('''union Answer { Value { value: int }, Empty {} }
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    fn choose(value: int) -> Answer { return match value { 1 => Answer.Value { value: 7 }, _ => Answer.Empty {} } }
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+    shadow main { assert (== (main) 0) }
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ''', True)
+    ^^^^^^^^^^
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_affine_generic_identity.py", line 27, in check
+    self.assertEqual(result.returncode, 0, messages)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : I cannot lower this checked program: I require the exact declared union type
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 4.665s
+
+FAILED (failures=2)
+make: *** [test-match-aggregate-results] Error 1

@@ -1,0 +1,65 @@
+NANO_MODULE_PATH=modules NANO_BUILD_CACHE=/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/obj/module_cache perl -e 'alarm 1800; exec @ARGV; die "I cannot execute the requested command: $!\n"' bin/nanoc_c src_nano/nanoisa_emit.nano -o bin/nanoisa_emit
+Warning at line 9, column 1: Unused variable 'parser'
+Warning at line 6510, column 9: Unused variable 'checked_body'
+Warning at line 175, column 9: Unused variable 'ignored'
+Warning at line 3351, column 9: Unused variable 'rejected'
+Warning at line 3660, column 9: Unused variable 'rejected'
+Warning at line 3664, column 9: Unused variable 'rejected'
+Warning at line 3668, column 9: Unused variable 'rejected'
+Warning at line 3672, column 9: Unused variable 'rejected'
+Warning at line 3679, column 13: Unused variable 'rejected'
+Warning at line 3828, column 9: Unused variable 'rejected'
+Warning at line 3832, column 9: Unused variable 'rejected'
+Warning at line 3839, column 13: Unused variable 'rejected'
+Warning at line 8446, column 17: Unused variable 'imported'
+Warning at line 9, column 1: Unused variable 'parser'
+Warning at line 9, column 1: Unused variable 'parser'
+Warning at line 9, column 1: Unused variable 'parser'
+Warning at line 9, column 1: Unused variable 'parser'
+Warning at line 9, column 1: Unused variable 'parser'
+Warning at line 6510, column 9: Unused variable 'checked_body'
+Warning at line 175, column 9: Unused variable 'ignored'
+Warning at line 9, column 1: Unused variable 'parser'
+Warning at line 9, column 1: Unused variable 'parser'
+Warning at line 6510, column 9: Unused variable 'checked_body'
+Warning at line 175, column 9: Unused variable 'ignored'
+Warning at line 3351, column 9: Unused variable 'rejected'
+Warning at line 3660, column 9: Unused variable 'rejected'
+Warning at line 3664, column 9: Unused variable 'rejected'
+Warning at line 3668, column 9: Unused variable 'rejected'
+Warning at line 3672, column 9: Unused variable 'rejected'
+Warning at line 3679, column 13: Unused variable 'rejected'
+Warning at line 3828, column 9: Unused variable 'rejected'
+Warning at line 3832, column 9: Unused variable 'rejected'
+Warning at line 3839, column 13: Unused variable 'rejected'
+Warning at line 8446, column 17: Unused variable 'imported'
+python3 scripts/embed_binary64_parser.py --check
+.F.F...
+======================================================================
+FAIL: test_lowering_refusal_reports_the_exact_boundary (tests.test_nanoisa_emit_driver.NanoisaEmitDriver.test_lowering_refusal_reports_the_exact_boundary)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_nanoisa_emit_driver.py", line 127, in test_lowering_refusal_reports_the_exact_boundary
+    result = self.run_command([DRIVER, source, "-o", output], expected=1)
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_nanoisa_emit_driver.py", line 24, in run_command
+    self.assertEqual(result.returncode, expected, result.stdout + result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : b''
+
+======================================================================
+FAIL: test_rejection_preserves_previous_output (tests.test_nanoisa_emit_driver.NanoisaEmitDriver.test_rejection_preserves_previous_output)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_nanoisa_emit_driver.py", line 101, in test_rejection_preserves_previous_output
+    self.run_command([DRIVER, source, "--emit-nvm", "-o", output], expected=1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_nanoisa_emit_driver.py", line 24, in run_command
+    self.assertEqual(result.returncode, expected, result.stdout + result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : b''
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.700s
+
+FAILED (failures=2)
+make: *** [test-nanoisa-emit-driver] Error 1

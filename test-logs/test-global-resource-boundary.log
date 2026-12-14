@@ -1,0 +1,63 @@
+python3 scripts/embed_binary64_parser.py --check
+
+==========================================
+✅ TRUE BOOTSTRAP COMPLETE!
+==========================================
+Bootstrap Status:
+
+  ✅ Stage 0: C reference compiler (bin/nanoc)
+  ✅ Stage 1: Self-hosted compiler (bin/nanoc_stage1)
+  ✅ Stage 2: Recompiled compiler (bin/nanoc_stage2)
+  Stage 3: recorded comparison and installed-compiler smoke checks passed.
+
+  I do not infer compiler correctness or release readiness from this stamp.
+
+
+✓ Self-hosted compiler installed as bin/nanoc
+✓ Stage binaries preserved in bin/ for verification
+✓ All future builds will use the self-hosted compiler
+
+python3 -m unittest -v tests.test_global_resource_boundary
+test_empty_resource_union_rejected (tests.test_global_resource_boundary.GlobalResourceBoundary.test_empty_resource_union_rejected) ... ok
+test_fixed_union_rejected (tests.test_global_resource_boundary.GlobalResourceBoundary.test_fixed_union_rejected) ... ok
+test_generic_union_rejected (tests.test_global_resource_boundary.GlobalResourceBoundary.test_generic_union_rejected) ... ok
+test_immutable_record_rejected (tests.test_global_resource_boundary.GlobalResourceBoundary.test_immutable_record_rejected) ... ok
+test_imported_resource_global_rejected (tests.test_global_resource_boundary.GlobalResourceBoundary.test_imported_resource_global_rejected) ... ok
+test_inferred_resource_rejected (tests.test_global_resource_boundary.GlobalResourceBoundary.test_inferred_resource_rejected) ... ok
+test_local_owner_is_not_global (tests.test_global_resource_boundary.GlobalResourceBoundary.test_local_owner_is_not_global) ... ok
+test_mutable_record_rejected (tests.test_global_resource_boundary.GlobalResourceBoundary.test_mutable_record_rejected) ... ok
+test_nested_record_generic_chain_rejected (tests.test_global_resource_boundary.GlobalResourceBoundary.test_nested_record_generic_chain_rejected) ... ok
+test_nested_record_rejected (tests.test_global_resource_boundary.GlobalResourceBoundary.test_nested_record_rejected) ... ok
+test_ordinary_globals_execute (tests.test_global_resource_boundary.GlobalResourceBoundary.test_ordinary_globals_execute) ... ok
+test_record_generic_collection_rejected (tests.test_global_resource_boundary.GlobalResourceBoundary.test_record_generic_collection_rejected) ... ok
+test_record_with_generic_resource_payload_rejected (tests.test_global_resource_boundary.GlobalResourceBoundary.test_record_with_generic_resource_payload_rejected) ... ok
+test_resource_collection_rejected (tests.test_global_resource_boundary.GlobalResourceBoundary.test_resource_collection_rejected) ... ok
+test_unused_resource_argument_is_ordinary (tests.test_global_resource_boundary.GlobalResourceBoundary.test_unused_resource_argument_is_ordinary) ... 
+  test_unused_resource_argument_is_ordinary (tests.test_global_resource_boundary.GlobalResourceBoundary.test_unused_resource_argument_is_ordinary) (compiler='nanoc_stage1') ... FAIL
+  test_unused_resource_argument_is_ordinary (tests.test_global_resource_boundary.GlobalResourceBoundary.test_unused_resource_argument_is_ordinary) (compiler='nanoc_stage2') ... FAIL
+
+======================================================================
+FAIL: test_unused_resource_argument_is_ordinary (tests.test_global_resource_boundary.GlobalResourceBoundary.test_unused_resource_argument_is_ordinary) (compiler='nanoc_stage1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_global_resource_boundary.py", line 24, in check
+    self.assertEqual(result.returncode, 0, messages)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : I cannot lower this checked program: I cannot lower this global type: Marker<Handle>
+
+
+======================================================================
+FAIL: test_unused_resource_argument_is_ordinary (tests.test_global_resource_boundary.GlobalResourceBoundary.test_unused_resource_argument_is_ordinary) (compiler='nanoc_stage2')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_global_resource_boundary.py", line 24, in check
+    self.assertEqual(result.returncode, 0, messages)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : I cannot lower this checked program: I cannot lower this global type: Marker<Handle>
+
+
+----------------------------------------------------------------------
+Ran 15 tests in 6.263s
+
+FAILED (failures=2)
+make: *** [test-global-resource-boundary] Error 1

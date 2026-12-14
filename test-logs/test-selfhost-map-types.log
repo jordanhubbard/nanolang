@@ -1,0 +1,70 @@
+python3 scripts/embed_binary64_parser.py --check
+.FFFFFFF
+======================================================================
+FAIL: test_rejections_before_c_emission (tests.test_selfhost_map_types.MapTypes.test_rejections_before_c_emission) (name='arity')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_selfhost_map_types.py", line 61, in test_rejections_before_c_emission
+    self.assertIn(diagnostic.encode(), run.stdout + run.stderr)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: b'a source array and one transform' not found in b'NSType checking failed\nDiagnostics:\n  [E0010] I require the exact functional array argument count. (/private/tmp/nano-map-types-w4rymdjc/test.nano:9:32)\n'
+
+======================================================================
+FAIL: test_rejections_before_c_emission (tests.test_selfhost_map_types.MapTypes.test_rejections_before_c_emission) (name='source')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_selfhost_map_types.py", line 61, in test_rejections_before_c_emission
+    self.assertIn(diagnostic.encode(), run.stdout + run.stderr)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: b'an array source in map' not found in b'NSType checking failed\nDiagnostics:\n  [E0010] I require exact functional callback, array element and accumulator types. (/private/tmp/nano-map-types-kaa8cupc/test.nano:9:32)\n'
+
+======================================================================
+FAIL: test_rejections_before_c_emission (tests.test_selfhost_map_types.MapTypes.test_rejections_before_c_emission) (name='callback')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_selfhost_map_types.py", line 61, in test_rejections_before_c_emission
+    self.assertIn(diagnostic.encode(), run.stdout + run.stderr)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: b'a function transform in map' not found in b'NSType checking failed\nDiagnostics:\n  [E0010] I require exact functional callback, array element and accumulator types. (/private/tmp/nano-map-types-sp23ewy5/test.nano:9:32)\n'
+
+======================================================================
+FAIL: test_rejections_before_c_emission (tests.test_selfhost_map_types.MapTypes.test_rejections_before_c_emission) (name='callback_arity')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_selfhost_map_types.py", line 61, in test_rejections_before_c_emission
+    self.assertIn(diagnostic.encode(), run.stdout + run.stderr)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: b'a unary transform in map' not found in b'NSType checking failed\nDiagnostics:\n  [E0010] I require exact functional callback, array element and accumulator types. (/private/tmp/nano-map-types-461x3p3u/test.nano:9:32)\n'
+
+======================================================================
+FAIL: test_rejections_before_c_emission (tests.test_selfhost_map_types.MapTypes.test_rejections_before_c_emission) (name='callback_void')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_selfhost_map_types.py", line 61, in test_rejections_before_c_emission
+    self.assertIn(diagnostic.encode(), run.stdout + run.stderr)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: b'a known value-producing transform in map' not found in b'NSType checking failed\nDiagnostics:\n  [E0010] I require exact functional callback, array element and accumulator types. (/private/tmp/nano-map-types-hwcdafb6/test.nano:9:32)\n'
+
+======================================================================
+FAIL: test_rejections_before_c_emission (tests.test_selfhost_map_types.MapTypes.test_rejections_before_c_emission) (name='input')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_selfhost_map_types.py", line 61, in test_rejections_before_c_emission
+    self.assertIn(diagnostic.encode(), run.stdout + run.stderr)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: b'map input elements to match' not found in b'NSType checking failed\nDiagnostics:\n  [E0010] I require exact functional callback, array element and accumulator types. (/private/tmp/nano-map-types-0bnx35t1/test.nano:9:32)\n'
+
+======================================================================
+FAIL: test_rejections_before_c_emission (tests.test_selfhost_map_types.MapTypes.test_rejections_before_c_emission) (name='returned_input')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_selfhost_map_types.py", line 61, in test_rejections_before_c_emission
+    self.assertIn(diagnostic.encode(), run.stdout + run.stderr)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: b'map input elements to match' not found in b'NSType checking failed\nDiagnostics:\n  [E0010] I require exact functional callback, array element and accumulator types. (/private/tmp/nano-map-types-2sre8kl1/test.nano:9:32)\n'
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.581s
+
+FAILED (failures=7)
+make: *** [test-selfhost-map-types] Error 1

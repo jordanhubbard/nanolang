@@ -1,0 +1,30 @@
+python3 scripts/embed_binary64_parser.py --check
+python3 tests/test_effect_execution.py
+...
+----------------------------------------------------------------------
+Ran 3 tests in 4.502s
+
+OK
+python3 tests/test_native_effect_execution.py
+.....F.....
+======================================================================
+FAIL: test_imported_perform_reaches_callers_handler (__main__.NativeEffectExecution.test_imported_perform_reaches_callers_handler)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_native_effect_execution.py", line 90, in test_imported_perform_reaches_callers_handler
+    self.assertEqual(built.returncode, 0, built.stderr.decode(errors="replace"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : -- E029 UNKNOWN EFFECT OPERATION --- /tmp/nano-imported-effects-rb919su2/main.nano
+I found no effect declaring all these handler operations.
+
+4|  let result = handle { (Ops.send 4) } with { ask n -> { (+ n 8) } }
+                 ^^^^^^
+Hint: E015: define the effect before using handle...with
+Type checking failed
+
+
+----------------------------------------------------------------------
+Ran 11 tests in 12.076s
+
+FAILED (failures=1)
+make: *** [test-effect-execution] Error 1

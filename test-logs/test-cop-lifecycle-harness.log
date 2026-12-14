@@ -1,0 +1,8 @@
+test_client_failure_reaps_only_owned_processes (tests.test_cop_lifecycle_gate.CopLifecycleGate.test_client_failure_reaps_only_owned_processes) ... ok
+test_compile_failure_is_not_masked (tests.test_cop_lifecycle_gate.CopLifecycleGate.test_compile_failure_is_not_masked) ... ok
+test_normal_gate_preserves_unrelated_named_process (tests.test_cop_lifecycle_gate.CopLifecycleGate.test_normal_gate_preserves_unrelated_named_process) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 3.351s
+
+OK

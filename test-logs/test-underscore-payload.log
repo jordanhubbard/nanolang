@@ -1,0 +1,78 @@
+python3 scripts/embed_binary64_parser.py --check
+
+==========================================
+✅ TRUE BOOTSTRAP COMPLETE!
+==========================================
+Bootstrap Status:
+
+  ✅ Stage 0: C reference compiler (bin/nanoc)
+  ✅ Stage 1: Self-hosted compiler (bin/nanoc_stage1)
+  ✅ Stage 2: Recompiled compiler (bin/nanoc_stage2)
+  Stage 3: recorded comparison and installed-compiler smoke checks passed.
+
+  I do not infer compiler correctness or release readiness from this stamp.
+
+
+✓ Self-hosted compiler installed as bin/nanoc
+✓ Stage binaries preserved in bin/ for verification
+✓ All future builds will use the self-hosted compiler
+
+python3 -m unittest -v tests.test_underscore_payload
+test_absent_outer_name_rejected (tests.test_underscore_payload.UnderscorePayload.test_absent_outer_name_rejected) ... ok
+test_failed_shadow_preserves_output (tests.test_underscore_payload.UnderscorePayload.test_failed_shadow_preserves_output) ... 
+  test_failed_shadow_preserves_output (tests.test_underscore_payload.UnderscorePayload.test_failed_shadow_preserves_output) (compiler='nanoc_stage1') ... FAIL
+  test_failed_shadow_preserves_output (tests.test_underscore_payload.UnderscorePayload.test_failed_shadow_preserves_output) (compiler='nanoc_stage2') ... FAIL
+test_guarded_discard_and_named_payload_controls (tests.test_underscore_payload.UnderscorePayload.test_guarded_discard_and_named_payload_controls) ... ok
+test_outer_name_all_stages (tests.test_underscore_payload.UnderscorePayload.test_outer_name_all_stages) ... 
+  test_outer_name_all_stages (tests.test_underscore_payload.UnderscorePayload.test_outer_name_all_stages) (compiler='nanoc_stage1') ... FAIL
+  test_outer_name_all_stages (tests.test_underscore_payload.UnderscorePayload.test_outer_name_all_stages) (compiler='nanoc_stage2') ... FAIL
+
+======================================================================
+FAIL: test_failed_shadow_preserves_output (tests.test_underscore_payload.UnderscorePayload.test_failed_shadow_preserves_output) (compiler='nanoc_stage1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_underscore_payload.py", line 60, in test_failed_shadow_preserves_output
+    self.assertIn('shadow',(r.stdout+r.stderr).lower())
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'shadow' not found in 'i cannot lower this checked program: i require exhaustive match expression arms with one exact scalar result type\n'
+
+======================================================================
+FAIL: test_failed_shadow_preserves_output (tests.test_underscore_payload.UnderscorePayload.test_failed_shadow_preserves_output) (compiler='nanoc_stage2')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_underscore_payload.py", line 60, in test_failed_shadow_preserves_output
+    self.assertIn('shadow',(r.stdout+r.stderr).lower())
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'shadow' not found in 'i cannot lower this checked program: i require exhaustive match expression arms with one exact scalar result type\n'
+
+======================================================================
+FAIL: test_outer_name_all_stages (tests.test_underscore_payload.UnderscorePayload.test_outer_name_all_stages) (compiler='nanoc_stage1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_underscore_payload.py", line 42, in test_outer_name_all_stages
+    out=p/cc;self.checked([ROOT/'bin'/cc,src,'-o',out]);self.checked([out])
+             ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_underscore_payload.py", line 34, in checked
+    self.assertEqual(r.returncode,0,r.stdout+r.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : I cannot lower this checked program: I require exhaustive match expression arms with one exact scalar result type
+
+
+======================================================================
+FAIL: test_outer_name_all_stages (tests.test_underscore_payload.UnderscorePayload.test_outer_name_all_stages) (compiler='nanoc_stage2')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_underscore_payload.py", line 42, in test_outer_name_all_stages
+    out=p/cc;self.checked([ROOT/'bin'/cc,src,'-o',out]);self.checked([out])
+             ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_underscore_payload.py", line 34, in checked
+    self.assertEqual(r.returncode,0,r.stdout+r.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : I cannot lower this checked program: I require exhaustive match expression arms with one exact scalar result type
+
+
+----------------------------------------------------------------------
+Ran 4 tests in 3.191s
+
+FAILED (failures=4)
+make: *** [test-underscore-payload] Error 1

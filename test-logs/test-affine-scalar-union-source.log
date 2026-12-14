@@ -1,0 +1,161 @@
+python3 scripts/embed_binary64_parser.py --check
+
+==========================================
+✅ TRUE BOOTSTRAP COMPLETE!
+==========================================
+Bootstrap Status:
+
+  ✅ Stage 0: C reference compiler (bin/nanoc)
+  ✅ Stage 1: Self-hosted compiler (bin/nanoc_stage1)
+  ✅ Stage 2: Recompiled compiler (bin/nanoc_stage2)
+  Stage 3: recorded comparison and installed-compiler smoke checks passed.
+
+  I do not infer compiler correctness or release readiness from this stamp.
+
+
+✓ Self-hosted compiler installed as bin/nanoc
+✓ Stage binaries preserved in bin/ for verification
+✓ All future builds will use the self-hosted compiler
+
+NANO_MODULE_PATH=modules NANO_BUILD_CACHE=/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/obj/module_cache perl -e 'alarm 1800; exec @ARGV; die "I cannot execute the requested command: $!\n"' bin/nanoc_c src_nano/nanoisa_emit.nano -o bin/nanoisa_emit
+Warning at line 9, column 1: Unused variable 'parser'
+Warning at line 6510, column 9: Unused variable 'checked_body'
+Warning at line 175, column 9: Unused variable 'ignored'
+Warning at line 3351, column 9: Unused variable 'rejected'
+Warning at line 3660, column 9: Unused variable 'rejected'
+Warning at line 3664, column 9: Unused variable 'rejected'
+Warning at line 3668, column 9: Unused variable 'rejected'
+Warning at line 3672, column 9: Unused variable 'rejected'
+Warning at line 3679, column 13: Unused variable 'rejected'
+Warning at line 3828, column 9: Unused variable 'rejected'
+Warning at line 3832, column 9: Unused variable 'rejected'
+Warning at line 3839, column 13: Unused variable 'rejected'
+Warning at line 8446, column 17: Unused variable 'imported'
+Warning at line 9, column 1: Unused variable 'parser'
+Warning at line 9, column 1: Unused variable 'parser'
+Warning at line 9, column 1: Unused variable 'parser'
+Warning at line 9, column 1: Unused variable 'parser'
+Warning at line 9, column 1: Unused variable 'parser'
+Warning at line 6510, column 9: Unused variable 'checked_body'
+Warning at line 175, column 9: Unused variable 'ignored'
+Warning at line 9, column 1: Unused variable 'parser'
+Warning at line 9, column 1: Unused variable 'parser'
+Warning at line 6510, column 9: Unused variable 'checked_body'
+Warning at line 175, column 9: Unused variable 'ignored'
+Warning at line 3351, column 9: Unused variable 'rejected'
+Warning at line 3660, column 9: Unused variable 'rejected'
+Warning at line 3664, column 9: Unused variable 'rejected'
+Warning at line 3668, column 9: Unused variable 'rejected'
+Warning at line 3672, column 9: Unused variable 'rejected'
+Warning at line 3679, column 13: Unused variable 'rejected'
+Warning at line 3828, column 9: Unused variable 'rejected'
+Warning at line 3832, column 9: Unused variable 'rejected'
+Warning at line 3839, column 13: Unused variable 'rejected'
+Warning at line 8446, column 17: Unused variable 'imported'
+python3 -m unittest -v tests.test_affine_scalar_union_source
+test_distinct_instances_verify_and_execute_in_vm_and_native (tests.test_affine_scalar_union_source.AffineScalarUnionSource.test_distinct_instances_verify_and_execute_in_vm_and_native) ... ok
+test_imported_aliases_and_concrete_instances_execute_in_vm_and_native (tests.test_affine_scalar_union_source.AffineScalarUnionSource.test_imported_aliases_and_concrete_instances_execute_in_vm_and_native) ... ok
+test_imported_identity_and_shadow_refusals_preserve_prior_output (tests.test_affine_scalar_union_source.AffineScalarUnionSource.test_imported_identity_and_shadow_refusals_preserve_prior_output) ... 
+  test_imported_identity_and_shadow_refusals_preserve_prior_output (tests.test_affine_scalar_union_source.AffineScalarUnionSource.test_imported_identity_and_shadow_refusals_preserve_prior_output) (case='cross_instance', route='nano_virt') ... FAIL
+  test_imported_identity_and_shadow_refusals_preserve_prior_output (tests.test_affine_scalar_union_source.AffineScalarUnionSource.test_imported_identity_and_shadow_refusals_preserve_prior_output) (case='wrong_payload', route='nanoc_stage1') ... FAIL
+  test_imported_identity_and_shadow_refusals_preserve_prior_output (tests.test_affine_scalar_union_source.AffineScalarUnionSource.test_imported_identity_and_shadow_refusals_preserve_prior_output) (case='wrong_payload', route='nanoc_stage2') ... FAIL
+test_refusals_preserve_prior_output_on_every_frontend (tests.test_affine_scalar_union_source.AffineScalarUnionSource.test_refusals_preserve_prior_output_on_every_frontend) ... ERROR
+
+======================================================================
+ERROR: test_refusals_preserve_prior_output_on_every_frontend (tests.test_affine_scalar_union_source.AffineScalarUnionSource.test_refusals_preserve_prior_output_on_every_frontend)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_affine_scalar_union_source.py", line 306, in test_refusals_preserve_prior_output_on_every_frontend
+    self.command(ROOT / 'bin/nanoc_stage2', ROOT / 'src_nano/nanoisa_emit.nano',
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                 '-o', selfhost, timeout=900)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_affine_scalar_union_source.py", line 136, in command
+    result = subprocess.run([str(arg) for arg in args], cwd=ROOT,
+                            capture_output=True, text=True, env=env, timeout=timeout)
+  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/subprocess.py", line 671, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/subprocess.py", line 1395, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/subprocess.py", line 2424, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        skip_check_and_raise=True)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/subprocess.py", line 1434, in _check_timeout
+    raise TimeoutExpired(
+    ...<2 lines>...
+            stderr=b''.join(stderr_seq) if stderr_seq else None)
+subprocess.TimeoutExpired: Command '['/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/bin/nanoc_stage2', '/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/src_nano/nanoisa_emit.nano', '-o', '/tmp/nano-affine-union-refusal-0w381bpx/stage2-nanoisa-emit']' timed out after 900 seconds
+
+======================================================================
+FAIL: test_imported_identity_and_shadow_refusals_preserve_prior_output (tests.test_affine_scalar_union_source.AffineScalarUnionSource.test_imported_identity_and_shadow_refusals_preserve_prior_output) (case='cross_instance', route='nano_virt')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_affine_scalar_union_source.py", line 299, in test_imported_identity_and_shadow_refusals_preserve_prior_output
+    self.rejected([ROOT / 'bin' / compiler_name, source,
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                   '--emit-nvm', '-o', output], output, expected)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_affine_scalar_union_source.py", line 149, in rejected
+    self.assertTrue(any(fragment.lower() in diagnostic.lower() for fragment in expected),
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    diagnostic)
+                    ^^^^^^^^^^^
+AssertionError: False is not true : Warning at line 16, column 5: Unused variable 'payload'
+Warning at line 31, column 12: Unused variable 'payload'
+-- E001 TYPE MISMATCH --- /tmp/nano-affine-imported-refusal-zwuc5ohw/main.nano
+I require the complete declared union instance at this value boundary.
+
+16|     assert (provider.inspect_float first)
+                                       ^
+Hint: Preserve the union declaration and every concrete type argument.
+Warning at line 13, column 5: Unused variable 'second'
+error: type check failed
+
+
+======================================================================
+FAIL: test_imported_identity_and_shadow_refusals_preserve_prior_output (tests.test_affine_scalar_union_source.AffineScalarUnionSource.test_imported_identity_and_shadow_refusals_preserve_prior_output) (case='wrong_payload', route='nanoc_stage1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_affine_scalar_union_source.py", line 299, in test_imported_identity_and_shadow_refusals_preserve_prior_output
+    self.rejected([ROOT / 'bin' / compiler_name, source,
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                   '--emit-nvm', '-o', output], output, expected)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_affine_scalar_union_source.py", line 149, in rejected
+    self.assertTrue(any(fragment.lower() in diagnostic.lower() for fragment in expected),
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    diagnostic)
+                    ^^^^^^^^^^^
+AssertionError: False is not true : NSType checking failed
+Diagnostics:
+  [E0010] I require a declared union variant with each payload field exactly once and matching concrete types. (/private/tmp/nano-affine-imported-refusal-zwuc5ohw/main.nano:12:46)
+
+
+======================================================================
+FAIL: test_imported_identity_and_shadow_refusals_preserve_prior_output (tests.test_affine_scalar_union_source.AffineScalarUnionSource.test_imported_identity_and_shadow_refusals_preserve_prior_output) (case='wrong_payload', route='nanoc_stage2')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_affine_scalar_union_source.py", line 299, in test_imported_identity_and_shadow_refusals_preserve_prior_output
+    self.rejected([ROOT / 'bin' / compiler_name, source,
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                   '--emit-nvm', '-o', output], output, expected)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_affine_scalar_union_source.py", line 149, in rejected
+    self.assertTrue(any(fragment.lower() in diagnostic.lower() for fragment in expected),
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    diagnostic)
+                    ^^^^^^^^^^^
+AssertionError: False is not true : NSType checking failed
+Diagnostics:
+  [E0010] I require a declared union variant with each payload field exactly once and matching concrete types. (/private/tmp/nano-affine-imported-refusal-zwuc5ohw/main.nano:12:46)
+
+
+----------------------------------------------------------------------
+Ran 4 tests in 1482.380s
+
+FAILED (failures=3, errors=1)
+make: *** [test-affine-scalar-union-source] Error 1

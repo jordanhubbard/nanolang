@@ -1,0 +1,72 @@
+python3 scripts/embed_binary64_parser.py --check
+
+==========================================
+✅ TRUE BOOTSTRAP COMPLETE!
+==========================================
+Bootstrap Status:
+
+  ✅ Stage 0: C reference compiler (bin/nanoc)
+  ✅ Stage 1: Self-hosted compiler (bin/nanoc_stage1)
+  ✅ Stage 2: Recompiled compiler (bin/nanoc_stage2)
+  Stage 3: recorded comparison and installed-compiler smoke checks passed.
+
+  I do not infer compiler correctness or release readiness from this stamp.
+
+
+✓ Self-hosted compiler installed as bin/nanoc
+✓ Stage binaries preserved in bin/ for verification
+✓ All future builds will use the self-hosted compiler
+
+python3 -m unittest -v tests.test_selfhost_native_u8
+test_cseed_stage1_and_stage2_compile_and_run (tests.test_selfhost_native_u8.SelfhostNativeU8.test_cseed_stage1_and_stage2_compile_and_run) ... 
+  test_cseed_stage1_and_stage2_compile_and_run (tests.test_selfhost_native_u8.SelfhostNativeU8.test_cseed_stage1_and_stage2_compile_and_run) (compiler='nanoc_stage1') ... FAIL
+  test_cseed_stage1_and_stage2_compile_and_run (tests.test_selfhost_native_u8.SelfhostNativeU8.test_cseed_stage1_and_stage2_compile_and_run) (compiler='nanoc_stage2') ... FAIL
+test_failed_shadow_preserves_prior_output (tests.test_selfhost_native_u8.SelfhostNativeU8.test_failed_shadow_preserves_prior_output) ... 
+  test_failed_shadow_preserves_prior_output (tests.test_selfhost_native_u8.SelfhostNativeU8.test_failed_shadow_preserves_prior_output) (compiler='nanoc_stage1') ... FAIL
+  test_failed_shadow_preserves_prior_output (tests.test_selfhost_native_u8.SelfhostNativeU8.test_failed_shadow_preserves_prior_output) (compiler='nanoc_stage2') ... FAIL
+test_out_of_range_literal_preserves_prior_output (tests.test_selfhost_native_u8.SelfhostNativeU8.test_out_of_range_literal_preserves_prior_output) ... ok
+test_runtime_cast_helpers_build_under_strict_sanitizers (tests.test_selfhost_native_u8.SelfhostNativeU8.test_runtime_cast_helpers_build_under_strict_sanitizers) ... ok
+
+======================================================================
+FAIL: test_cseed_stage1_and_stage2_compile_and_run (tests.test_selfhost_native_u8.SelfhostNativeU8.test_cseed_stage1_and_stage2_compile_and_run) (compiler='nanoc_stage1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_selfhost_native_u8.py", line 30, in test_cseed_stage1_and_stage2_compile_and_run
+    self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : I cannot lower this checked program: undefined function cast_bool
+
+
+======================================================================
+FAIL: test_cseed_stage1_and_stage2_compile_and_run (tests.test_selfhost_native_u8.SelfhostNativeU8.test_cseed_stage1_and_stage2_compile_and_run) (compiler='nanoc_stage2')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_selfhost_native_u8.py", line 30, in test_cseed_stage1_and_stage2_compile_and_run
+    self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : I cannot lower this checked program: undefined function cast_bool
+
+
+======================================================================
+FAIL: test_failed_shadow_preserves_prior_output (tests.test_selfhost_native_u8.SelfhostNativeU8.test_failed_shadow_preserves_prior_output) (compiler='nanoc_stage1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_selfhost_native_u8.py", line 57, in test_failed_shadow_preserves_prior_output
+    self.assertIn("shadow", (result.stdout + result.stderr).lower())
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'shadow' not found in 'i cannot lower this checked program: undefined function cast_bool\n'
+
+======================================================================
+FAIL: test_failed_shadow_preserves_prior_output (tests.test_selfhost_native_u8.SelfhostNativeU8.test_failed_shadow_preserves_prior_output) (compiler='nanoc_stage2')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_selfhost_native_u8.py", line 57, in test_failed_shadow_preserves_prior_output
+    self.assertIn("shadow", (result.stdout + result.stderr).lower())
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'shadow' not found in 'i cannot lower this checked program: undefined function cast_bool\n'
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.638s
+
+FAILED (failures=4)
+make: *** [test-selfhost-native-u8] Error 1

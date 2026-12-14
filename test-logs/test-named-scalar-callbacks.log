@@ -1,0 +1,145 @@
+python3 scripts/embed_binary64_parser.py --check
+
+==========================================
+✅ TRUE BOOTSTRAP COMPLETE!
+==========================================
+Bootstrap Status:
+
+  ✅ Stage 0: C reference compiler (bin/nanoc)
+  ✅ Stage 1: Self-hosted compiler (bin/nanoc_stage1)
+  ✅ Stage 2: Recompiled compiler (bin/nanoc_stage2)
+  Stage 3: recorded comparison and installed-compiler smoke checks passed.
+
+  I do not infer compiler correctness or release readiness from this stamp.
+
+
+✓ Self-hosted compiler installed as bin/nanoc
+✓ Stage binaries preserved in bin/ for verification
+✓ All future builds will use the self-hosted compiler
+
+python3 -m unittest -v tests.test_named_scalar_callbacks
+I retain named callback artifacts at /tmp/nano-named-callbacks-gqfubvix
+test_exact_binary64_results_and_unchanged_inputs (tests.test_named_scalar_callbacks.NamedScalarCallbacks.test_exact_binary64_results_and_unchanged_inputs) ... FAIL
+test_global_alias_after_initializer_mutation_stays_indirect (tests.test_named_scalar_callbacks.NamedScalarCallbacks.test_global_alias_after_initializer_mutation_stays_indirect) ... FAIL
+test_int_bool_results_and_typed_empty (tests.test_named_scalar_callbacks.NamedScalarCallbacks.test_int_bool_results_and_typed_empty) ... FAIL
+test_local_and_computed_callbacks_keep_indirect_boundary (tests.test_named_scalar_callbacks.NamedScalarCallbacks.test_local_and_computed_callbacks_keep_indirect_boundary) ... FAIL
+test_source_initializer_order_and_alias_length (tests.test_named_scalar_callbacks.NamedScalarCallbacks.test_source_initializer_order_and_alias_length) ... FAIL
+test_u8_keeps_existing_indirect_boundary (tests.test_named_scalar_callbacks.NamedScalarCallbacks.test_u8_keeps_existing_indirect_boundary) ... FAIL
+test_user_builtin_names_keep_route_specific_binding (tests.test_named_scalar_callbacks.NamedScalarCallbacks.test_user_builtin_names_keep_route_specific_binding) ... FAIL
+test_wrong_signatures_preserve_previous_output (tests.test_named_scalar_callbacks.NamedScalarCallbacks.test_wrong_signatures_preserve_previous_output) ... ok
+
+======================================================================
+FAIL: test_exact_binary64_results_and_unchanged_inputs (tests.test_named_scalar_callbacks.NamedScalarCallbacks.test_exact_binary64_results_and_unchanged_inputs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_named_scalar_callbacks.py", line 80, in test_exact_binary64_results_and_unchanged_inputs
+    self.paired(BITS, legacy=True)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_named_scalar_callbacks.py", line 71, in paired
+    self.execute(module)
+    ~~~~~~~~~~~~^^^^^^^^
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_named_scalar_callbacks.py", line 44, in execute
+    self.assertNotIn('FUNCREF', dump)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: 'FUNCREF' unexpectedly found in '.string "normalize"\n.string "nano.purity.v1"\n.string "\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00"\n.string "nano.affine.v1"\n.string "nano.effects.v1"\n.string "nano.local.v1"\n.string "\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x0e\\x00\\x00\\x00x"\n.string "zero_divisor"\n.string "\\x01\\x00\\x00\\x00\\x00\\x00\\x00\\x00"\n.string "\\x01\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x0e\\x00\\x00\\x00x"\n.string "fold"\n.string "\\x02\\x00\\x00\\x00\\x00\\x00\\x00\\x00"\n.string "\\x02\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x08\\x00\\x00\\x00a"\n.string "\\x02\\x00\\x00\\x00\\x01\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x08\\x00\\x00\\x00b"\n.string "separate"\n.string "\\x03\\x00\\x00\\x00\\x00\\x00\\x00\\x00"\n.string "\\x03\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x19\\x00\\x00\\x00x"\n.string "main"\n.string "\\x04\\x00\\x00\\x00\\x00\\x00\\x00\\x00"\n.string "\\x04\\x00\\x00\\x00\\x08\\x00\\x00\\x00"\n.string "\\x04\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\r\\x00\\x00\\x00\\xa1\\x02\\x00\\x00positive"\n.string "\\x04\\x00\\x00\\x00\\x01\\x00\\x00\\x00\\x1a\\x00\\x00\\x00\\xa1\\x02\\x00\\x00negative"\n.string "\\x04\\x00\\x00\\x00\\x02\\x00\\x00\\x00\'\\x00\\x00\\x00\\xa1\\x02\\x00\\x00values"\n.string "\\x04\\x00\\x00\\x00\\t\\x00\\x00\\x00\\x91\\x00\\x00\\x00\\xa1\\x02\\x00\\x00normalized"\n.string "\\x04\\x00\\x00\\x00\\x10\\x00\\x00\\x00-\\x01\\x00\\x00\\xa1\\x02\\x00\\x00zeros"\n.string "\\x04\\x00\\x00\\x00\\x1d\\x00\\x00\\x00~\\x02\\x00\\x00\\xa1\\x02\\x00\\x00rounded"\n\n.metadata 1 2\n.metadata 3 2\n.metadata 4 2\n.metadata 5 6\n.metadata 1 8\n.metadata 3 8\n.metadata 4 8\n.metadata 5 9\n.metadata 1 11\n.metadata 3 11\n.metadata 4 11\n.metadata 5 12\n.metadata 5 13\n.metadata 1 15\n.metadata 3 15\n.metadata 4 15\n.metadata 5 16\n.metadata 1 18\n.metadata 3 18\n.metadata 4 19\n.metadata 5 20\n.metadata 5 21\n.metadata 5 22\n.metadata 5 23\n.metadata 5 24\n.metadata 5 25\n\n.entry 4\n\n.function normalize 1 1 0 float 1\n  LOAD_LOCAL 0\n  PUSH_F64 bits:0000000000000000\n  F64_ADD\n  RET\n.end\n\n.parameters 0 float\n\n.function zero_divisor 1 1 0 float 1\n  LOAD_LOCAL 0\n  PUSH_F64 bits:8000000000000000\n  F64_DIV\n  RET\n.end\n\n.parameters 1 float\n\n.function fold 2 2 0 float 1\n  LOAD_LOCAL 0\n  LOAD_LOCAL 1\n  F64_ADD\n  RET\n.end\n\n.parameters 2 float float\n\n.function separate 1 1 0 float 1\n  LOAD_LOCAL 0\n  PUSH_I64 4607182418800017406\n  F64_FROM_BITS\n  F64_MUL\n  PUSH_F64 bits:3ff0000000000000\n  F64_SUB\n  RET\n.end\n\n.parameters 3 float\n\n.function main 0 30 0 int 1\n  PUSH_I64 9218868437227405313\n  F64_FROM_BITS\n  STORE_LOCAL 0\n  PUSH_I64 -2251799813685247\n  F64_FROM_BITS\n  STORE_LOCAL 1\n  LOAD_LOCAL 0\n  LOAD_LOCAL 1\n  ARR_LITERAL 3 2\n  STORE_LOCAL 2\n  LOAD_LOCAL 2\n  STORE_LOCAL 3\n  FUNCREF 0\n  STORE_LOCAL 4\n  LOAD_LOCAL 3\n  ARR_LEN\n  STORE_LOCAL 5\n  ARR_NEW 3\n  STORE_LOCAL 6\n  PUSH_I64 0\n  STORE_LOCAL 7\nL1:\n  LOAD_LOCAL 7\n  LOAD_LOCAL 5\n  I64_LT_S\n  JMP_FALSE L0\n  LOAD_LOCAL 3\n  LOAD_LOCAL 7\n  ARR_GET\n  STORE_LOCAL 8\n  LOAD_LOCAL 8\n  LOAD_LOCAL 4\n  CALL_INDIRECT 1 1\n  LOAD_LOCAL 6\n  SWAP\n  ARR_PUSH\n  STORE_LOCAL 6\n  LOAD_LOCAL 7\n  PUSH_I64 1\n  I64_ADD\n  STORE_LOCAL 7\n  JMP L1\nL0:\n  LOAD_LOCAL 6\n  STORE_LOCAL 9\n  LOAD_LOCAL 9\n  PUSH_I64 0\n  ARR_GET\n  F64_TO_BITS\n  PUSH_I64 9221120237041090560\n  I64_EQ\n  ASSERT\n  LOAD_LOCAL 9\n  PUSH_I64 1\n  ARR_GET\n  F64_TO_BITS\n  PUSH_I64 9221120237041090560\n  I64_EQ\n  ASSERT\n  LOAD_LOCAL 2\n  STORE_LOCAL 10\n  FUNCREF 1\n  STORE_LOCAL 11\n  LOAD_LOCAL 10\n  ARR_LEN\n  STORE_LOCAL 12\n  ARR_NEW 3\n  STORE_LOCAL 13\n  PUSH_I64 0\n  STORE_LOCAL 14\nL3:\n  LOAD_LOCAL 14\n  LOAD_LOCAL 12\n  I64_LT_S\n  JMP_FALSE L2\n  LOAD_LOCAL 10\n  LOAD_LOCAL 14\n  ARR_GET\n  STORE_LOCAL 15\n  LOAD_LOCAL 15\n  LOAD_LOCAL 11\n  CALL_INDIRECT 1 1\n  LOAD_LOCAL 13\n  SWAP\n  ARR_PUSH\n  STORE_LOCAL 13\n  LOAD_LOCAL 14\n  PUSH_I64 1\n  I64_ADD\n  STORE_LOCAL 14\n  JMP L3\nL2:\n  LOAD_LOCAL 13\n  STORE_LOCAL 16\n  LOAD_LOCAL 16\n  PUSH_I64 0\n  ARR_GET\n  F64_TO_BITS\n  PUSH_I64 0\n  I64_EQ\n  ASSERT\n  LOAD_LOCAL 16\n  PUSH_I64 1\n  ARR_GET\n  F64_TO_BITS\n  PUSH_I64 0\n  I64_EQ\n  ASSERT\n  LOAD_LOCAL 2\n  STORE_LOCAL 17\n  PUSH_F64 bits:0000000000000000\n  STORE_LOCAL 18\n  FUNCREF 2\n  STORE_LOCAL 19\n  LOAD_LOCAL 17\n  ARR_LEN\n  STORE_LOCAL 20\n  PUSH_I64 0\n  STORE_LOCAL 21\nL5:\n  LOAD_LOCAL 21\n  LOAD_LOCAL 20\n  I64_LT_S\n  JMP_FALSE L4\n  LOAD_LOCAL 17\n  LOAD_LOCAL 21\n  ARR_GET\n  STORE_LOCAL 22\n  LOAD_LOCAL 18\n  LOAD_LOCAL 22\n  LOAD_LOCAL 19\n  CALL_INDIRECT 2 1\n  STORE_LOCAL 18\n  LOAD_LOCAL 21\n  PUSH_I64 1\n  I64_ADD\n  STORE_LOCAL 21\n  JMP L5\nL4:\n  LOAD_LOCAL 18\n  F64_TO_BITS\n  PUSH_I64 9221120237041090560\n  I64_EQ\n  ASSERT\n  LOAD_LOCAL 2\n  PUSH_I64 0\n  ARR_GET\n  F64_TO_BITS\n  PUSH_I64 9218868437227405313\n  I64_EQ\n  ASSERT\n  LOAD_LOCAL 2\n  PUSH_I64 1\n  ARR_GET\n  F64_TO_BITS\n  PUSH_I64 -2251799813685247\n  I64_EQ\n  ASSERT\n  PUSH_I64 4607182418800017409\n  F64_FROM_BITS\n  ARR_LITERAL 3 1\n  STORE_LOCAL 23\n  FUNCREF 3\n  STORE_LOCAL 24\n  LOAD_LOCAL 23\n  ARR_LEN\n  STORE_LOCAL 25\n  ARR_NEW 3\n  STORE_LOCAL 26\n  PUSH_I64 0\n  STORE_LOCAL 27\nL7:\n  LOAD_LOCAL 27\n  LOAD_LOCAL 25\n  I64_LT_S\n  JMP_FALSE L6\n  LOAD_LOCAL 23\n  LOAD_LOCAL 27\n  ARR_GET\n  STORE_LOCAL 28\n  LOAD_LOCAL 28\n  LOAD_LOCAL 24\n  CALL_INDIRECT 1 1\n  LOAD_LOCAL 26\n  SWAP\n  ARR_PUSH\n  STORE_LOCAL 26\n  LOAD_LOCAL 27\n  PUSH_I64 1\n  I64_ADD\n  STORE_LOCAL 27\n  JMP L7\nL6:\n  LOAD_LOCAL 26\n  STORE_LOCAL 29\n  LOAD_LOCAL 29\n  PUSH_I64 0\n  ARR_GET\n  F64_TO_BITS\n  PUSH_I64 0\n  I64_EQ\n  ASSERT\n  PUSH_I64 0\n  RET\n.end\n\n'
+
+======================================================================
+FAIL: test_global_alias_after_initializer_mutation_stays_indirect (tests.test_named_scalar_callbacks.NamedScalarCallbacks.test_global_alias_after_initializer_mutation_stays_indirect)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_named_scalar_callbacks.py", line 119, in test_global_alias_after_initializer_mutation_stays_indirect
+    self.execute(self.seed(self.source(GLOBAL_ALIAS)), direct=False)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_named_scalar_callbacks.py", line 52, in execute
+    refused = self.command(ROOT/'bin/nvm2c', module, '-o', output, ok=False)
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_named_scalar_callbacks.py", line 16, in command
+    raise AssertionError(f'{args}: {result.returncode}\n{result.stdout}\n{result.stderr}')
+AssertionError: (PosixPath('/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/bin/nvm2c'), PosixPath('/tmp/nano-named-callbacks-gqfubvix/test_global_alias_after_initializer_mutation_stays_indirect.nvm'), '-o', PosixPath('/tmp/nano-named-callbacks-gqfubvix/test_global_alias_after_initializer_mutation_stays_indirect.c')): 0
+
+
+
+======================================================================
+FAIL: test_int_bool_results_and_typed_empty (tests.test_named_scalar_callbacks.NamedScalarCallbacks.test_int_bool_results_and_typed_empty)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_named_scalar_callbacks.py", line 83, in test_int_bool_results_and_typed_empty
+    self.paired(SCALARS)
+    ~~~~~~~~~~~^^^^^^^^^
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_named_scalar_callbacks.py", line 71, in paired
+    self.execute(module)
+    ~~~~~~~~~~~~^^^^^^^^
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_named_scalar_callbacks.py", line 44, in execute
+    self.assertNotIn('FUNCREF', dump)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: 'FUNCREF' unexpectedly found in '.string "increment"\n.string "nano.purity.v1"\n.string "\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00"\n.string "nano.affine.v1"\n.string "nano.effects.v1"\n.string "nano.local.v1"\n.string "\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x0e\\x00\\x00\\x00x"\n.string "add"\n.string "\\x01\\x00\\x00\\x00\\x00\\x00\\x00\\x00"\n.string "\\x01\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x08\\x00\\x00\\x00a"\n.string "\\x01\\x00\\x00\\x00\\x01\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x08\\x00\\x00\\x00b"\n.string "positive"\n.string "\\x02\\x00\\x00\\x00\\x00\\x00\\x00\\x00"\n.string "\\x02\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x0e\\x00\\x00\\x00x"\n.string "both"\n.string "\\x03\\x00\\x00\\x00\\x00\\x00\\x00\\x00"\n.string "\\x03\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x0e\\x00\\x00\\x00a"\n.string "\\x03\\x00\\x00\\x00\\x01\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x0e\\x00\\x00\\x00b"\n.string "main"\n.string "\\x04\\x00\\x00\\x00\\x00\\x00\\x00\\x00"\n.string "\\x04\\x00\\x00\\x00\\x08\\x00\\x00\\x00"\n.string "\\x04\\x00\\x00\\x00\\x06\\x00\\x00\\x00}\\x00\\x00\\x00\\xd2\\x02\\x00\\x00changed"\n.string "\\x04\\x00\\x00\\x00\\x13\\x00\\x00\\x00q\\x01\\x00\\x00\\xd2\\x02\\x00\\x00flags"\n.string "\\x04\\x00\\x00\\x00\\x1a\\x00\\x00\\x00\\xde\\x01\\x00\\x00\\xd2\\x02\\x00\\x00empty"\n\n.metadata 1 2\n.metadata 3 2\n.metadata 4 2\n.metadata 5 6\n.metadata 1 8\n.metadata 3 8\n.metadata 4 8\n.metadata 5 9\n.metadata 5 10\n.metadata 1 12\n.metadata 3 12\n.metadata 4 12\n.metadata 5 13\n.metadata 1 15\n.metadata 3 15\n.metadata 4 15\n.metadata 5 16\n.metadata 5 17\n.metadata 1 19\n.metadata 3 19\n.metadata 4 20\n.metadata 5 21\n.metadata 5 22\n.metadata 5 23\n\n.entry 4\n\n.function increment 1 1 0 int 1\n  LOAD_LOCAL 0\n  PUSH_I64 1\n  I64_ADD\n  RET\n.end\n\n.parameters 0 int\n\n.function add 2 2 0 int 1\n  LOAD_LOCAL 0\n  LOAD_LOCAL 1\n  I64_ADD\n  RET\n.end\n\n.parameters 1 int int\n\n.function positive 1 1 0 bool 1\n  LOAD_LOCAL 0\n  PUSH_I64 0\n  I64_GT_S\n  RET\n.end\n\n.parameters 2 int\n\n.function both 2 2 0 bool 1\n  LOAD_LOCAL 0\n  DUP\n  JMP_FALSE L0\n  POP\n  LOAD_LOCAL 1\nL0:\n  RET\n.end\n\n.parameters 3 bool bool\n\n.function main 0 39 0 int 1\n  PUSH_I64 1\n  PUSH_I64 2\n  ARR_LITERAL 1 2\n  STORE_LOCAL 0\n  FUNCREF 0\n  STORE_LOCAL 1\n  LOAD_LOCAL 0\n  ARR_LEN\n  STORE_LOCAL 2\n  ARR_NEW 1\n  STORE_LOCAL 3\n  PUSH_I64 0\n  STORE_LOCAL 4\nL1:\n  LOAD_LOCAL 4\n  LOAD_LOCAL 2\n  I64_LT_S\n  JMP_FALSE L0\n  LOAD_LOCAL 0\n  LOAD_LOCAL 4\n  ARR_GET\n  STORE_LOCAL 5\n  LOAD_LOCAL 5\n  LOAD_LOCAL 1\n  CALL_INDIRECT 1 1\n  LOAD_LOCAL 3\n  SWAP\n  ARR_PUSH\n  STORE_LOCAL 3\n  LOAD_LOCAL 4\n  PUSH_I64 1\n  I64_ADD\n  STORE_LOCAL 4\n  JMP L1\nL0:\n  LOAD_LOCAL 3\n  STORE_LOCAL 6\n  LOAD_LOCAL 6\n  STORE_LOCAL 7\n  PUSH_I64 0\n  STORE_LOCAL 8\n  FUNCREF 1\n  STORE_LOCAL 9\n  LOAD_LOCAL 7\n  ARR_LEN\n  STORE_LOCAL 10\n  PUSH_I64 0\n  STORE_LOCAL 11\nL3:\n  LOAD_LOCAL 11\n  LOAD_LOCAL 10\n  I64_LT_S\n  JMP_FALSE L2\n  LOAD_LOCAL 7\n  LOAD_LOCAL 11\n  ARR_GET\n  STORE_LOCAL 12\n  LOAD_LOCAL 8\n  LOAD_LOCAL 12\n  LOAD_LOCAL 9\n  CALL_INDIRECT 2 1\n  STORE_LOCAL 8\n  LOAD_LOCAL 11\n  PUSH_I64 1\n  I64_ADD\n  STORE_LOCAL 11\n  JMP L3\nL2:\n  LOAD_LOCAL 8\n  PUSH_I64 5\n  I64_EQ\n  ASSERT\n  PUSH_I64 1\n  PUSH_I64 2\n  ARR_LITERAL 1 2\n  STORE_LOCAL 13\n  FUNCREF 2\n  STORE_LOCAL 14\n  LOAD_LOCAL 13\n  ARR_LEN\n  STORE_LOCAL 15\n  ARR_NEW 4\n  STORE_LOCAL 16\n  PUSH_I64 0\n  STORE_LOCAL 17\nL5:\n  LOAD_LOCAL 17\n  LOAD_LOCAL 15\n  I64_LT_S\n  JMP_FALSE L4\n  LOAD_LOCAL 13\n  LOAD_LOCAL 17\n  ARR_GET\n  STORE_LOCAL 18\n  LOAD_LOCAL 18\n  LOAD_LOCAL 14\n  CALL_INDIRECT 1 1\n  LOAD_LOCAL 16\n  SWAP\n  ARR_PUSH\n  STORE_LOCAL 16\n  LOAD_LOCAL 17\n  PUSH_I64 1\n  I64_ADD\n  STORE_LOCAL 17\n  JMP L5\nL4:\n  LOAD_LOCAL 16\n  STORE_LOCAL 19\n  LOAD_LOCAL 19\n  STORE_LOCAL 20\n  PUSH_BOOL 1\n  STORE_LOCAL 21\n  FUNCREF 3\n  STORE_LOCAL 22\n  LOAD_LOCAL 20\n  ARR_LEN\n  STORE_LOCAL 23\n  PUSH_I64 0\n  STORE_LOCAL 24\nL7:\n  LOAD_LOCAL 24\n  LOAD_LOCAL 23\n  I64_LT_S\n  JMP_FALSE L6\n  LOAD_LOCAL 20\n  LOAD_LOCAL 24\n  ARR_GET\n  STORE_LOCAL 25\n  LOAD_LOCAL 21\n  LOAD_LOCAL 25\n  LOAD_LOCAL 22\n  CALL_INDIRECT 2 1\n  STORE_LOCAL 21\n  LOAD_LOCAL 24\n  PUSH_I64 1\n  I64_ADD\n  STORE_LOCAL 24\n  JMP L7\nL6:\n  LOAD_LOCAL 21\n  ASSERT\n  ARR_LITERAL 1 0\n  STORE_LOCAL 26\n  LOAD_LOCAL 26\n  STORE_LOCAL 27\n  PUSH_I64 19\n  STORE_LOCAL 28\n  FUNCREF 1\n  STORE_LOCAL 29\n  LOAD_LOCAL 27\n  ARR_LEN\n  STORE_LOCAL 30\n  PUSH_I64 0\n  STORE_LOCAL 31\nL9:\n  LOAD_LOCAL 31\n  LOAD_LOCAL 30\n  I64_LT_S\n  JMP_FALSE L8\n  LOAD_LOCAL 27\n  LOAD_LOCAL 31\n  ARR_GET\n  STORE_LOCAL 32\n  LOAD_LOCAL 28\n  LOAD_LOCAL 32\n  LOAD_LOCAL 29\n  CALL_INDIRECT 2 1\n  STORE_LOCAL 28\n  LOAD_LOCAL 31\n  PUSH_I64 1\n  I64_ADD\n  STORE_LOCAL 31\n  JMP L9\nL8:\n  LOAD_LOCAL 28\n  PUSH_I64 19\n  I64_EQ\n  ASSERT\n  LOAD_LOCAL 26\n  STORE_LOCAL 33\n  FUNCREF 0\n  STORE_LOCAL 34\n  LOAD_LOCAL 33\n  ARR_LEN\n  STORE_LOCAL 35\n  ARR_NEW 1\n  STORE_LOCAL 36\n  PUSH_I64 0\n  STORE_LOCAL 37\nL11:\n  LOAD_LOCAL 37\n  LOAD_LOCAL 35\n  I64_LT_S\n  JMP_FALSE L10\n  LOAD_LOCAL 33\n  LOAD_LOCAL 37\n  ARR_GET\n  STORE_LOCAL 38\n  LOAD_LOCAL 38\n  LOAD_LOCAL 34\n  CALL_INDIRECT 1 1\n  LOAD_LOCAL 36\n  SWAP\n  ARR_PUSH\n  STORE_LOCAL 36\n  LOAD_LOCAL 37\n  PUSH_I64 1\n  I64_ADD\n  STORE_LOCAL 37\n  JMP L11\nL10:\n  LOAD_LOCAL 36\n  ARR_LEN\n  PUSH_I64 0\n  I64_EQ\n  ASSERT\n  PUSH_I64 0\n  RET\n.end\n\n'
+
+======================================================================
+FAIL: test_local_and_computed_callbacks_keep_indirect_boundary (tests.test_named_scalar_callbacks.NamedScalarCallbacks.test_local_and_computed_callbacks_keep_indirect_boundary)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_named_scalar_callbacks.py", line 116, in test_local_and_computed_callbacks_keep_indirect_boundary
+    self.execute(self.seed(source), direct=False)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_named_scalar_callbacks.py", line 52, in execute
+    refused = self.command(ROOT/'bin/nvm2c', module, '-o', output, ok=False)
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_named_scalar_callbacks.py", line 16, in command
+    raise AssertionError(f'{args}: {result.returncode}\n{result.stdout}\n{result.stderr}')
+AssertionError: (PosixPath('/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/bin/nvm2c'), PosixPath('/tmp/nano-named-callbacks-gqfubvix/test_local_and_computed_callbacks_keep_indirect_boundary.nvm'), '-o', PosixPath('/tmp/nano-named-callbacks-gqfubvix/test_local_and_computed_callbacks_keep_indirect_boundary.c')): 0
+
+
+
+======================================================================
+FAIL: test_source_initializer_order_and_alias_length (tests.test_named_scalar_callbacks.NamedScalarCallbacks.test_source_initializer_order_and_alias_length)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_named_scalar_callbacks.py", line 86, in test_source_initializer_order_and_alias_length
+    self.paired(ORDER)
+    ~~~~~~~~~~~^^^^^^^
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_named_scalar_callbacks.py", line 71, in paired
+    self.execute(module)
+    ~~~~~~~~~~~~^^^^^^^^
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_named_scalar_callbacks.py", line 44, in execute
+    self.assertNotIn('FUNCREF', dump)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: 'FUNCREF' unexpectedly found in '.string "source"\n.string "nano.purity.v1"\n.string "\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00"\n.string "nano.affine.v1"\n.string "nano.effects.v1"\n.string "\\x00\\x00\\x00\\x00\\x0e\\x00\\x00\\x00"\n.string "nano.local.v1"\n.string "\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\"\\x00\\x00\\x00values"\n.string "initial"\n.string "\\x01\\x00\\x00\\x00\\x00\\x00\\x00\\x00"\n.string "\\x01\\x00\\x00\\x00\\x0e\\x00\\x00\\x00"\n.string "\\x01\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x008\\x00\\x00\\x00values"\n.string "\\x01\\x00\\x00\\x00\\x01\\x00\\x00\\x00.\\x00\\x00\\x008\\x00\\x00\\x00grown"\n.string "combine"\n.string "\\x02\\x00\\x00\\x00\\x00\\x00\\x00\\x00"\n.string "\\x02\\x00\\x00\\x00\\x0c\\x00\\x00\\x00"\n.string "\\x02\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00&\\x00\\x00\\x00a"\n.string "\\x02\\x00\\x00\\x00\\x01\\x00\\x00\\x00\\x00\\x00\\x00\\x00&\\x00\\x00\\x00b"\n.string "main"\n.string "\\x03\\x00\\x00\\x00\\x00\\x00\\x00\\x00"\n.string "\\x03\\x00\\x00\\x00\\x0e\\x00\\x00\\x00"\n.string "\\x03\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x1e\\x00\\x00\\x00\\xc2\\x00\\x00\\x00values"\n.string "__init__"\n\n.metadata 1 2\n.metadata 3 2\n.metadata 4 5\n.metadata 6 7\n.metadata 1 9\n.metadata 3 9\n.metadata 4 10\n.metadata 6 11\n.metadata 6 12\n.metadata 1 14\n.metadata 3 14\n.metadata 4 15\n.metadata 6 16\n.metadata 6 17\n.metadata 1 19\n.metadata 3 19\n.metadata 4 20\n.metadata 6 21\n\n.entry 3\n\n.function source 1 1 0 array 1\n  LOAD_GLOBAL 0\n  PUSH_I64 10\n  I64_MUL\n  PUSH_I64 1\n  I64_ADD\n  STORE_GLOBAL 0\n  LOAD_LOCAL 0\n  RET\n.end\n\n.parameters 0 array\n\n.function initial 1 2 0 float 1\n  LOAD_GLOBAL 0\n  PUSH_I64 10\n  I64_MUL\n  PUSH_I64 2\n  I64_ADD\n  STORE_GLOBAL 0\n  LOAD_LOCAL 0\n  PUSH_F64 bits:4008000000000000\n  ARR_PUSH\n  STORE_LOCAL 1\n  PUSH_F64 bits:4010000000000000\n  RET\n.end\n\n.parameters 1 array\n\n.function combine 2 2 0 float 1\n  LOAD_GLOBAL 0\n  PUSH_I64 10\n  I64_MUL\n  PUSH_I64 4\n  I64_ADD\n  STORE_GLOBAL 0\n  LOAD_LOCAL 0\n  LOAD_LOCAL 1\n  F64_ADD\n  RET\n.end\n\n.parameters 2 float float\n\n.function main 0 7 0 int 1\n  PUSH_I64 0\n  STORE_GLOBAL 0\n  PUSH_F64 bits:4000000000000000\n  ARR_LITERAL 3 1\n  STORE_LOCAL 0\n  LOAD_LOCAL 0\n  CALL 0\n  STORE_LOCAL 1\n  LOAD_LOCAL 0\n  CALL 1\n  STORE_LOCAL 2\n  FUNCREF 2\n  STORE_LOCAL 3\n  LOAD_LOCAL 1\n  ARR_LEN\n  STORE_LOCAL 4\n  PUSH_I64 0\n  STORE_LOCAL 5\nL1:\n  LOAD_LOCAL 5\n  LOAD_LOCAL 4\n  I64_LT_S\n  JMP_FALSE L0\n  LOAD_LOCAL 1\n  LOAD_LOCAL 5\n  ARR_GET\n  STORE_LOCAL 6\n  LOAD_LOCAL 2\n  LOAD_LOCAL 6\n  LOAD_LOCAL 3\n  CALL_INDIRECT 2 1\n  STORE_LOCAL 2\n  LOAD_LOCAL 5\n  PUSH_I64 1\n  I64_ADD\n  STORE_LOCAL 5\n  JMP L1\nL0:\n  LOAD_LOCAL 2\n  PUSH_F64 bits:4022000000000000\n  F64_EQ\n  ASSERT\n  LOAD_GLOBAL 0\n  PUSH_I64 1244\n  I64_EQ\n  ASSERT\n  LOAD_LOCAL 0\n  ARR_LEN\n  PUSH_I64 2\n  I64_EQ\n  ASSERT\n  PUSH_I64 0\n  RET\n.end\n\n.function __init__ 0 0 0 void 0\n  PUSH_I64 0\n  STORE_GLOBAL 0\n  RET\n.end\n\n'
+
+======================================================================
+FAIL: test_u8_keeps_existing_indirect_boundary (tests.test_named_scalar_callbacks.NamedScalarCallbacks.test_u8_keeps_existing_indirect_boundary)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_named_scalar_callbacks.py", line 122, in test_u8_keeps_existing_indirect_boundary
+            self.execute(self.seed(self.source('''fn byte_identity(x:u8)->u8{return x}
+            ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    shadow byte_identity{let mut input:array<u8> = [] set input (array_push input 2) let result:u8=(byte_identity (array_get input 0)) let mut output:array<u8> = [] set output (array_push output result) assert (== (array_get output 0) (array_get input 0))}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    fn main()->int{let input:array<u8> = [] let result:array<u8> = (map input byte_identity) assert (== (array_length result) 0) return 0}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    shadow main{assert (== (main) 0)}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ''')), direct=False)
+    ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_named_scalar_callbacks.py", line 52, in execute
+    refused = self.command(ROOT/'bin/nvm2c', module, '-o', output, ok=False)
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_named_scalar_callbacks.py", line 16, in command
+    raise AssertionError(f'{args}: {result.returncode}\n{result.stdout}\n{result.stderr}')
+AssertionError: (PosixPath('/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/bin/nvm2c'), PosixPath('/tmp/nano-named-callbacks-gqfubvix/test_u8_keeps_existing_indirect_boundary.nvm'), '-o', PosixPath('/tmp/nano-named-callbacks-gqfubvix/test_u8_keeps_existing_indirect_boundary.c')): 0
+
+
+
+======================================================================
+FAIL: test_user_builtin_names_keep_route_specific_binding (tests.test_named_scalar_callbacks.NamedScalarCallbacks.test_user_builtin_names_keep_route_specific_binding)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_named_scalar_callbacks.py", line 97, in test_user_builtin_names_keep_route_specific_binding
+    refused = self.command(ROOT/'bin/nano_virt', source, '--emit-nvm', '-o', prior, ok=False)
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_named_scalar_callbacks.py", line 16, in command
+    raise AssertionError(f'{args}: {result.returncode}\n{result.stdout}\n{result.stderr}')
+AssertionError: (PosixPath('/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/bin/nano_virt'), PosixPath('/tmp/nano-named-callbacks-gqfubvix/test_user_builtin_names_keep_route_specific_binding.nano'), '--emit-nvm', '-o', PosixPath('/tmp/nano-named-callbacks-gqfubvix/reserved-name.nvm')): 0
+
+
+
+----------------------------------------------------------------------
+Ran 8 tests in 1254.513s
+
+FAILED (failures=7)
+make: *** [test-named-scalar-callbacks] Error 1

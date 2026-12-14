@@ -1,0 +1,61 @@
+NANO_MODULE_PATH=modules NANO_BUILD_CACHE=/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/obj/module_cache perl -e 'alarm 1800; exec @ARGV; die "I cannot execute the requested command: $!\n"' bin/nanoc_c src_nano/nanoisa_emit.nano -o bin/nanoisa_emit
+Warning at line 9, column 1: Unused variable 'parser'
+Warning at line 6510, column 9: Unused variable 'checked_body'
+Warning at line 175, column 9: Unused variable 'ignored'
+Warning at line 3351, column 9: Unused variable 'rejected'
+Warning at line 3660, column 9: Unused variable 'rejected'
+Warning at line 3664, column 9: Unused variable 'rejected'
+Warning at line 3668, column 9: Unused variable 'rejected'
+Warning at line 3672, column 9: Unused variable 'rejected'
+Warning at line 3679, column 13: Unused variable 'rejected'
+Warning at line 3828, column 9: Unused variable 'rejected'
+Warning at line 3832, column 9: Unused variable 'rejected'
+Warning at line 3839, column 13: Unused variable 'rejected'
+Warning at line 8446, column 17: Unused variable 'imported'
+Warning at line 9, column 1: Unused variable 'parser'
+Warning at line 9, column 1: Unused variable 'parser'
+Warning at line 9, column 1: Unused variable 'parser'
+Warning at line 9, column 1: Unused variable 'parser'
+Warning at line 9, column 1: Unused variable 'parser'
+Warning at line 6510, column 9: Unused variable 'checked_body'
+Warning at line 175, column 9: Unused variable 'ignored'
+Warning at line 9, column 1: Unused variable 'parser'
+Warning at line 9, column 1: Unused variable 'parser'
+Warning at line 6510, column 9: Unused variable 'checked_body'
+Warning at line 175, column 9: Unused variable 'ignored'
+Warning at line 3351, column 9: Unused variable 'rejected'
+Warning at line 3660, column 9: Unused variable 'rejected'
+Warning at line 3664, column 9: Unused variable 'rejected'
+Warning at line 3668, column 9: Unused variable 'rejected'
+Warning at line 3672, column 9: Unused variable 'rejected'
+Warning at line 3679, column 13: Unused variable 'rejected'
+Warning at line 3828, column 9: Unused variable 'rejected'
+Warning at line 3832, column 9: Unused variable 'rejected'
+Warning at line 3839, column 13: Unused variable 'rejected'
+Warning at line 8446, column 17: Unused variable 'imported'
+python3 scripts/embed_binary64_parser.py --check
+python3 -m unittest -v tests.test_nanoisa_functional_arrays
+test_bound_callback_owners_and_selected_shadow_dependencies (tests.test_nanoisa_functional_arrays.FunctionalArrays.test_bound_callback_owners_and_selected_shadow_dependencies) ... ok
+test_declared_builtin_names_keep_identity (tests.test_nanoisa_functional_arrays.FunctionalArrays.test_declared_builtin_names_keep_identity) ... ok
+test_existing_core_examples (tests.test_nanoisa_functional_arrays.FunctionalArrays.test_existing_core_examples) ... ok
+test_reduce_initializer_mutation_precedes_length_snapshot (tests.test_nanoisa_functional_arrays.FunctionalArrays.test_reduce_initializer_mutation_precedes_length_snapshot) ... ok
+test_scalar_reductions_and_element_read_timing (tests.test_nanoisa_functional_arrays.FunctionalArrays.test_scalar_reductions_and_element_read_timing) ... ok
+test_signature_and_shadowing_refusals_preserve_output (tests.test_nanoisa_functional_arrays.FunctionalArrays.test_signature_and_shadowing_refusals_preserve_output) ... 
+  test_signature_and_shadowing_refusals_preserve_output (tests.test_nanoisa_functional_arrays.FunctionalArrays.test_signature_and_shadowing_refusals_preserve_output) (expression='(map [1] container)') ... FAIL
+test_source_order_and_captured_length (tests.test_nanoisa_functional_arrays.FunctionalArrays.test_source_order_and_captured_length) ... ok
+test_typed_empty_fresh_outputs_and_changed_map_type (tests.test_nanoisa_functional_arrays.FunctionalArrays.test_typed_empty_fresh_outputs_and_changed_map_type) ... ok
+
+======================================================================
+FAIL: test_signature_and_shadowing_refusals_preserve_output (tests.test_nanoisa_functional_arrays.FunctionalArrays.test_signature_and_shadowing_refusals_preserve_output) (expression='(map [1] container)')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkh/.worktrees/nanolang/nanolang-5.1-union-prep/tests/test_nanoisa_functional_arrays.py", line 189, in test_signature_and_shadowing_refusals_preserve_output
+    self.assertEqual(result.returncode,1,result.stdout+result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : 
+
+----------------------------------------------------------------------
+Ran 8 tests in 89.848s
+
+FAILED (failures=1)
+make: *** [test-nanoisa-functional-arrays] Error 1
