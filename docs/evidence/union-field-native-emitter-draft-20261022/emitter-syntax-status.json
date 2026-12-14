@@ -1,0 +1,72 @@
+[
+  {
+    "name": "clang-default",
+    "argv": [
+      "/opt/homebrew/opt/llvm/bin/clang",
+      "-std=c11",
+      "-D_DEFAULT_SOURCE",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Isrc",
+      "-Isrc/nanoisa",
+      "-fsyntax-only",
+      "src/nanoisa/nvm2c.c"
+    ],
+    "code": 0,
+    "seconds": 0.3173754160525277
+  },
+  {
+    "name": "clang-private",
+    "argv": [
+      "/opt/homebrew/opt/llvm/bin/clang",
+      "-std=c11",
+      "-D_DEFAULT_SOURCE",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Isrc",
+      "-Isrc/nanoisa",
+      "-fsyntax-only",
+      "-DNANO_UNION_FIELD_PRIVATE_NATIVE",
+      "src/nanoisa/nvm2c.c"
+    ],
+    "code": 0,
+    "seconds": 0.07553808391094208
+  },
+  {
+    "name": "gcc-16-default",
+    "argv": [
+      "/opt/homebrew/bin/gcc-16",
+      "-std=c11",
+      "-D_DEFAULT_SOURCE",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Isrc",
+      "-Isrc/nanoisa",
+      "-fsyntax-only",
+      "src/nanoisa/nvm2c.c"
+    ],
+    "code": 0,
+    "seconds": 0.21977229206822813
+  },
+  {
+    "name": "gcc-16-private",
+    "argv": [
+      "/opt/homebrew/bin/gcc-16",
+      "-std=c11",
+      "-D_DEFAULT_SOURCE",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Isrc",
+      "-Isrc/nanoisa",
+      "-fsyntax-only",
+      "-DNANO_UNION_FIELD_PRIVATE_NATIVE",
+      "src/nanoisa/nvm2c.c"
+    ],
+    "code": 0,
+    "seconds": 0.07297179102897644
+  }
+]

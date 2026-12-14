@@ -7247,7 +7247,7 @@ test-units: test-union-field-vm
 test-union-field-vm: $(NANOISA_OBJECTS) $(NANOVM_OBJECTS) $(COMMON_OBJECTS) $(RUNTIME_OBJECTS)
 	LSAN_OPTIONS= RECORD_ARRAY_VM_CC="$(CC)" RECORD_ARRAY_VM_CFLAGS="$(CFLAGS)" RECORD_ARRAY_VM_OBJECTS="$(sort $(NANOISA_OBJECTS) $(NANOVM_OBJECTS) $(COMMON_OBJECTS) $(RUNTIME_OBJECTS))" RECORD_ARRAY_VM_LDFLAGS="$(LDFLAGS)" python3 -m unittest -f -v tests.test_union_field_vm
 
-$(OBJ_DIR)/nanoisa/nvm2c.o: $(NANOISA_DIR)/nvm2c_union_target_private.inc $(NANOISA_DIR)/union_field_vm_image_private.h $(NANOISA_DIR)/union_field_snapshot_private.h $(NANOISA_DIR)/managed_union_field_execution_private.h
+$(OBJ_DIR)/nanoisa/nvm2c.o: $(NANOISA_DIR)/nvm2c_union_helpers_private.inc $(NANOISA_DIR)/nvm2c_union_emit_helpers_private.inc $(NANOISA_DIR)/nvm2c_union_runtime_emit_private.inc $(NANOISA_DIR)/nvm2c_union_identity_private.inc $(NANOISA_DIR)/nvm2c_union_emit_private.inc $(NANOISA_DIR)/nvm2c_union_target_private.inc $(NANOISA_DIR)/union_field_vm_image_private.h $(NANOISA_DIR)/union_field_snapshot_private.h $(NANOISA_DIR)/managed_union_field_execution_private.h
 
 .PHONY: test-union-field-native-target
 test-units: test-union-field-native-target

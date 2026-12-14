@@ -1,0 +1,10 @@
+{
+  "Makefile.gnu": "dafd6a07cf0db67eb61127e2dbf5a23a6ddae217700d960e36f2329df98a02ba",
+  "src/nanoisa/nvm2c.c": "8728eee2fc244a37a424c755113de6815b29130f9d707a69411e29503c67e74a",
+  "src/nanoisa/nvm2c_union_emit_helpers_private.inc": "82273ba991daeec63a78a93632a82eec09af2997810bbd845c1b0735dbe8a204",
+  "src/nanoisa/nvm2c_union_emit_private.inc": "4b92223a85cfd0e1bef506e858178f76dc6ba90e0bcbe3677064ce781c012d5b",
+  "src/nanoisa/nvm2c_union_helpers_private.inc": "063a259737fdb64ea0e89a5a351951f953d72f2a868d0c425aa3e6262a521b84",
+  "src/nanoisa/nvm2c_union_identity_private.inc": "5bd23d564b8dacc2f46691b9ea24b31634b83b6941748a5041941eb11973a0a8",
+  "src/nanoisa/nvm2c_union_runtime_emit_private.inc": "45e81082125aef2f5430e3d92c75cf5b436b34afd844840365b286784ddbb074",
+  "src/nanoisa/nvm2c_union_target_private.inc": "16e547d4180491888e9481ca7b55792a38ddeb075b7c938b11a236a8a753e59f"
+}

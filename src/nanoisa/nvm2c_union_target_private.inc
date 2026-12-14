@@ -7,7 +7,7 @@
 #define UFN_BIT(tag) ((uint16_t)(1u<<(tag)))
 #define UFN_WORK_LIMIT UINT64_C(33554432)
 #define UFN_SCRATCH_LIMIT UINT64_C(65536)
-typedef struct {
+typedef struct Nvm2cUnionTargetContext {
     const NvmUnionFieldImage *image;
     const NvmModule *module;
     uint32_t record_ordinal,record_layout,union_ordinal,union_layout;

@@ -34,6 +34,12 @@
 
 #include "nvm2c_reachability.h"
 
+#ifdef NANO_UNION_FIELD_PRIVATE_NATIVE
+#include "nvm2c_union_target_private.inc"
+#else
+typedef struct Nvm2cUnionTargetContext Nvm2cUnionTargetContext;
+#endif
+
 #define NVM2C_MAX_LOCALS 1024
 #define NVM2C_CALL_SIZE (64 + NVM2C_MAX_LOCALS * 32)
 
@@ -1607,14 +1613,17 @@ static int classify_direct_call(Nvm2cBuf *b, const NvmModule *mod, uint32_t idx,
 }
 
 #include "nvm2c_effects.h"
+#include "nvm2c_union_helpers_private.inc"
 
 static int classify_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t idx,
                                   uint8_t *local_kind, uint8_t *rec_fields,
                                   Nvm2cSimJoin *joins, const uint8_t *targets,
-                                  Nvm2cFacts *facts, Nvm2cSimSlot *stk, uint8_t map_value_tag) {
+                                  Nvm2cFacts *facts, Nvm2cSimSlot *stk, uint8_t map_value_tag,
+                                  const Nvm2cUnionTargetContext *union_context) {
     const NvmFunctionEntry *fn = &mod->functions[idx];
     uint16_t nloc = fn->local_count;
     b->track_shapes = facts->final;
+    if (!union_seed_function(b,union_context,mod,idx)) return 0;
     b->classify_function_index = idx;
     b->classify_offset = 0;
     uint16_t i;
@@ -1818,6 +1827,7 @@ static int classify_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t id
                     facts->global_stored[slot] == NVM2C_GLOBAL_EXACT_CANDIDATE &&
                     (word_array_storage(kind) || kind == NVM2C_VK_SARR))
                     stk[sp - 1].array_payload_kind = kind;
+                if (!union_seed_global_load(b,union_context,slot,stk[sp-1].shape)) return 0;
             }
             break;
         }
@@ -2718,6 +2728,10 @@ static int classify_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t id
             packed.rec_k = sim_fields(b, NULL, ins.operands[0].u8 == AGG_VARIANT
                                      ? NVM2C_VK_UNK : NVM2C_VK_INT);
             if (!packed.rec_k) return 0;
+            if (union_context) {
+                if (!union_shape_exact(b,packed.shape,aggregate_kind==AGG_VARIANT?TAG_UNION:TAG_STRUCT)) return 0;
+                packed.rec_k[0] = aggregate_kind==AGG_VARIANT ? variant_field_for(NVM2C_VK_INT) : NVM2C_VK_REC;
+            }
             if (count > b->record_width) {
                 nvm2c_fail(b, "function %u: AGG_PACK has too many fields", idx);
                 return 0;
@@ -2745,6 +2759,8 @@ static int classify_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t id
                 NvmShapeId field = shape_child(b, packed.shape, count - 1 - ai);
                 if (!private_map_pack_field(b, ins.operands[1].u32,
                         (uint16_t)(count - 1 - ai), field, map_value_tag)) return 0;
+                if (!union_sim_pack(b,union_context,idx,(uint32_t)start,aggregate_kind,
+                                    (uint16_t)(count-1-ai),field)) return 0;
                 if (aggregate_kind == AGG_VARIANT && (variant_scalar_kind(v.kind) || v.kind == NVM2C_VK_ARR)) {
                     packed.rec_k[count - 1 - ai] = variant_field_for(v.kind);
                     /* This constructor records an integer-array member. The
@@ -3137,7 +3153,8 @@ static int classify_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t id
 }
 
 static int classify_function(Nvm2cBuf *b, const NvmModule *mod, uint32_t idx,
-                             uint8_t *local_kind, uint8_t *rec_fields, Nvm2cFacts *facts, uint8_t map_value_tag) {
+                             uint8_t *local_kind, uint8_t *rec_fields, Nvm2cFacts *facts, uint8_t map_value_tag,
+                             const Nvm2cUnionTargetContext *union_context) {
     const NvmFunctionEntry *fn = &mod->functions[idx];
     if (fn->local_count > NVM2C_MAX_LOCALS) {
         nvm2c_fail(b, "function %u: too many locals", idx);
@@ -3205,7 +3222,7 @@ static int classify_function(Nvm2cBuf *b, const NvmModule *mod, uint32_t idx,
         if (handler->function == idx &&
             !sim_join(b, idx, handler->target, &joins[handler->target], stack, 0, facts)) goto done;
     }
-    ok = classify_function_body(b, mod, idx, local_kind, rec_fields, joins, targets, facts, stack, map_value_tag);
+    ok = classify_function_body(b, mod, idx, local_kind, rec_fields, joins, targets, facts, stack, map_value_tag, union_context);
     if (ok && facts->final) {
         for (size_t pc = 0; pc <= length; ++pc) {
             if (!joins[pc].set || !joins[pc].sp) continue;
@@ -4005,9 +4022,9 @@ static int emit_self_tail_restart(Nvm2cBuf *b, Nvm2cStack *st, uint32_t idx,
     return 1;
 }
 
-static int build_direct_call(Nvm2cBuf *b, Nvm2cStack *st, const NvmModule *mod,
+static int build_direct_call_output(Nvm2cBuf *b, Nvm2cStack *st, const NvmModule *mod,
                              uint32_t idx, uint32_t callee, const uint8_t *kinds,
-                             char *call, size_t call_sz, int tail) {
+                             char *call, size_t call_sz, int tail, const char *temporary_output) {
     if (callee >= mod->function_count) {
         nvm2c_fail(b, "function %u: CALL target %u is out of range", idx, callee);
         return 0;
@@ -4032,7 +4049,8 @@ static int build_direct_call(Nvm2cBuf *b, Nvm2cStack *st, const NvmModule *mod,
     int record_result = cf->result_count == 1 && aggregate_value_tag(cf->result_tag);
     char output[40] = "";
     if (record_result) {
-        if (tail) snprintf(output, sizeof output, "nresult");
+        if (temporary_output) snprintf(output,sizeof output,"%s",temporary_output);
+        else if (tail) snprintf(output, sizeof output, "nresult");
         else {
             int result = stack_push_rec(b, st, NULL);
             if (result < 0) return 0;
@@ -4069,6 +4087,12 @@ static int build_direct_call(Nvm2cBuf *b, Nvm2cStack *st, const NvmModule *mod,
     }
     call[pos++] = ')'; call[pos] = '\0';
     return 1;
+}
+
+static int build_direct_call(Nvm2cBuf *b, Nvm2cStack *st, const NvmModule *mod,
+                             uint32_t idx, uint32_t callee, const uint8_t *kinds,
+                             char *call, size_t call_sz, int tail) {
+    return build_direct_call_output(b,st,mod,idx,callee,kinds,call,call_sz,tail,NULL);
 }
 
 static int scalar_return_profile(const NvmFunctionEntry *fn) {
@@ -4153,6 +4177,8 @@ static int emit_direct_call(Nvm2cBuf *b, Nvm2cStack *st, const NvmModule *mod,
     return !b->failed;
 }
 
+#include "nvm2c_union_emit_helpers_private.inc"
+
 static int emit_record_array_value(Nvm2cBuf *b, Nvm2cStack *st, int array, int value) {
     int normalized = -1;
     for (size_t f = 0; f < b->record_width; ++f) {
@@ -4195,7 +4221,8 @@ static int emit_record_array_value(Nvm2cBuf *b, Nvm2cStack *st, int array, int v
 
 static void emit_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t idx,
                                const uint8_t *kinds, const uint8_t *rec_fields,
-                               const uint8_t *result_fields) {
+                               const uint8_t *result_fields,
+                               const Nvm2cUnionTargetContext *union_context) {
     const NvmFunctionEntry *fn = &mod->functions[idx];
     const char *rt = c_result_type(b, fn, idx);
     if (!rt || b->failed) return;
@@ -4397,6 +4424,7 @@ static void emit_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t idx,
         }
         pc += n;
 
+        if (!emit_union_site_guards(b,&st,union_context,idx,(uint32_t)start)) goto done;
         if (!prepare_typed_integer_pair(b, &st, ins.opcode)) goto done;
         switch (ins.opcode) {
         case OP_NOP:
@@ -5715,7 +5743,10 @@ static void emit_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t idx,
             }
             {
                 int r = st.next_rec++;
-                if (b->canonical_records)
+                if (union_context)
+                    nvm2c_printf(b, "    r[%d] = nunion_create(%u, %u, %u, %u);\n",r,
+                        (unsigned)count,(unsigned)kind,(unsigned)ins.operands[1].u32,(unsigned)ins.operands[2].u16);
+                else if (b->canonical_records)
                     nvm2c_printf(b, "    r[%d] = nrec_create(%u, %u, %u);\n", r,
                         (unsigned)count, (unsigned)kind, (unsigned)ins.operands[2].u16);
                 nvm2c_printf(b, "    r[%d].n = %u;\n", r, (unsigned)count);
@@ -5995,10 +6026,13 @@ static void emit_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t idx,
             break;
         }
         case OP_CALL:
+            if (!emit_union_arguments(b,&st,union_context,ins.operands[0].u32)) goto done;
             emit_map_roots(b, &st, fn, kinds, idx);
             if (b->has_owned_strings || b->has_owned_aggregates)
                 nvm2c_puts(b, "    nmap_collect_if_needed();\n");
-            if (!emit_direct_call(b, &st, mod, idx, ins.operands[0].u32, kinds, result_fields)) goto done;
+            if (union_context) {
+                if (!emit_union_call(b,&st,mod,idx,ins.operands[0].u32,kinds,result_fields,0)) goto done;
+            } else if (!emit_direct_call(b, &st, mod, idx, ins.operands[0].u32, kinds, result_fields)) goto done;
             break;
         case OP_CALL_INDIRECT: {
             int callable = stack_pop_expect(b, &st, NVM2C_VK_FUNC, "CALL_INDIRECT");
@@ -6074,6 +6108,7 @@ static void emit_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t idx,
             break;
         }
         case OP_TAIL_CALL: {
+            if (!emit_union_arguments(b,&st,union_context,ins.operands[0].u32)) goto done;
             if (b->has_unwind) nvm2c_puts(b, "    if (nactivation) NVM2C_ABORT();\n    nfx_prune(nfx_saved);\n");
             uint32_t callee = ins.operands[0].u32;
             emit_map_roots(b, &st, fn, kinds, idx);
@@ -6090,6 +6125,11 @@ static void emit_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t idx,
             }
             if (callee == idx) {
                 if (!emit_self_tail_restart(b, &st, idx, fn, kinds)) goto done;
+                terminated = 1;
+                break;
+            }
+            if (union_context) {
+                if (!emit_union_call(b,&st,mod,idx,callee,kinds,result_fields,1)) goto done;
                 terminated = 1;
                 break;
             }
@@ -6190,7 +6230,7 @@ static void emit_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t idx,
             break;
         case OP_HALT:
             if (b->has_unwind) {
-                emit_effect_top(b, &st, fn, kinds, idx, "nfx_halt_result");
+                if (!union_context) emit_effect_top(b, &st, fn, kinds, idx, "nfx_halt_result");
                 nvm2c_puts(b, "    nfx_halted = 1;\n    goto L_return;\n");
                 st.sp = 0; terminated = 1;
                 break;
@@ -7651,10 +7691,21 @@ static int prune_unemittable_callers(Nvm2cBuf *b, const NvmModule *mod) {
 #include "nvm2c_owned.h"
 #include "record_array_admission.h"
 
-static char *nvm2c_emit_core(const NvmModule *mod, char *err, size_t err_len
-                             , const NvmRecordMapExecutionPlan *map_plan, uint8_t map_value_tag
-                             ) {
+#include "nvm2c_union_runtime_emit_private.inc"
+
+static char *nvm2c_emit_context(const NvmModule *mod, char *err, size_t err_len,
+                             const NvmRecordMapExecutionPlan *map_plan, uint8_t map_value_tag,
+                             const Nvm2cUnionTargetContext *union_context) {
+    bool private_unions = union_context != NULL;
     bool private_maps = map_plan != NULL;
+#ifdef NANO_UNION_FIELD_PRIVATE_NATIVE
+    if (union_context && (map_plan || union_context->module != mod)) {
+        if (err && err_len) snprintf(err,err_len,"I require the private union image module");
+        return NULL;
+    }
+#else
+    if (union_context) return NULL;
+#endif
     if (err && err_len) err[0] = '\0';
     if (!mod) {
         if (err && err_len) snprintf(err, err_len, "module is null");
@@ -7665,9 +7716,9 @@ static char *nvm2c_emit_core(const NvmModule *mod, char *err, size_t err_len
             "I require reviewed service lifetime and dispatch admission before translation");
         return NULL;
     }
-    if(!private_maps && nvm_owned_array_route(mod)!=NVM_OWNER_ARRAY_NOT_SELECTED)return emit_owned_array_module(mod,err,err_len);
-    if(!private_maps && nvm_mixed_samples_candidate(mod))return emit_mixed_samples_module(mod,err,err_len);
-    bool record_arrays=!private_maps && nvm_record_array_candidate(mod);
+    if(!private_unions && !private_maps && nvm_owned_array_route(mod)!=NVM_OWNER_ARRAY_NOT_SELECTED)return emit_owned_array_module(mod,err,err_len);
+    if(!private_unions && !private_maps && nvm_mixed_samples_candidate(mod))return emit_mixed_samples_module(mod,err,err_len);
+    bool record_arrays=!private_unions && !private_maps && nvm_record_array_candidate(mod);
     if(record_arrays) {
         NvmRecordArrayExecutionPlan *plan=NULL;
         NvmArrayEligibilityResult admission=nvm_record_array_admit(mod,&plan);
@@ -7678,7 +7729,7 @@ static char *nvm2c_emit_core(const NvmModule *mod, char *err, size_t err_len
         nvm_record_array_execution_free(plan);
     }
     bool needs_ownership = false;
-    if (!private_maps && !record_arrays && (nvm_ownership_contracts_validate(mod, &needs_ownership) != NVM_V2_OK || needs_ownership ||
+    if (!private_unions && !private_maps && !record_arrays && (nvm_ownership_contracts_validate(mod, &needs_ownership) != NVM_V2_OK || needs_ownership ||
         nvm_uses_owned_transfers(mod))) {
         if (nvm_verify_owned_module(mod).ok) return emit_owned_module(mod, err, err_len);
         if (err && err_len) snprintf(err, err_len,
@@ -7708,9 +7759,9 @@ static char *nvm2c_emit_core(const NvmModule *mod, char *err, size_t err_len
     memset(&b, 0, sizeof b);
     b.err = err;
     b.err_len = err_len;
-    b.canonical_records = record_arrays || private_maps;
+    b.canonical_records = record_arrays || private_maps || private_unions;
     b.map_plan = map_plan;
-    if (record_arrays || private_maps) b.has_maps = 1;
+    if (record_arrays || private_maps || private_unions) b.has_maps = 1;
     b.record_width = 1;
     b.local_width = 1;
     /* I share cleanup-preserving unwinding between HALT and lexical effects. */
@@ -7733,7 +7784,7 @@ static char *nvm2c_emit_core(const NvmModule *mod, char *err, size_t err_len
     /* The tagged map runtime also provides shared frame/aggregate root tracing.
      * Owned strings/aggregates need it even without map instructions. */
     if (b.has_owned_strings) b.has_maps = 1;
-    b.has_owned_aggregates = private_maps || (module_has_opcode(mod, OP_AGG_PACK) || module_has_opcode(mod, OP_CLOSURE_NEW) || module_has_opcode(mod, OP_ARR_POP) || module_has_opcode(mod, OP_ARR_GET)) ||
+    b.has_owned_aggregates = private_unions || private_maps || (module_has_opcode(mod, OP_AGG_PACK) || module_has_opcode(mod, OP_CLOSURE_NEW) || module_has_opcode(mod, OP_ARR_POP) || module_has_opcode(mod, OP_ARR_GET)) ||
         module_has_opcode(mod, OP_ARR_NEW) || module_has_opcode(mod, OP_ARR_LITERAL) ||
         module_has_opcode(mod, OP_ARR_PUSH) || module_has_opcode(mod, OP_ARR_GET) ||
         module_has_opcode(mod, OP_ARR_SET) || module_has_opcode(mod, OP_ARR_LEN) || module_has_opcode(mod, OP_ARR_SLICE) || module_has_opcode(mod, OP_ARR_REMOVE) || module_has_opcode(mod, OP_ARR_POP) ||
@@ -7897,7 +7948,7 @@ static char *nvm2c_emit_core(const NvmModule *mod, char *err, size_t err_len
             for (uint32_t i = 0; i < mod->function_count; ++i) {
                 if (!classify_function(&b, mod, i, kinds + (size_t)i * b.local_width,
                                        rec_fields + (size_t)i * b.local_width * b.record_width,
-                                       &facts, map_value_tag)) goto fail;
+                                       &facts, map_value_tag, union_context)) goto fail;
             }
             if (!facts.changed) break;
         }
@@ -7924,7 +7975,7 @@ static char *nvm2c_emit_core(const NvmModule *mod, char *err, size_t err_len
         for (uint32_t i = 0; i < mod->function_count; i++) {
             if (!classify_function(&b, mod, i, kinds + (size_t)i * b.local_width,
                                    rec_fields + (size_t)i * b.local_width * b.record_width,
-                                   &facts, map_value_tag)) {
+                                   &facts, map_value_tag, union_context)) {
                 goto fail;
             }
         }
@@ -8538,7 +8589,9 @@ static char *nvm2c_emit_core(const NvmModule *mod, char *err, size_t err_len
             "           (at != 5 || (a->s[field] && b->s[field]));\n}\n");
         nvm2c_puts(&b,
             "struct nrarr_s { nrec_t *data; size_t len; struct nrarr_owner *owner; };\n\n");
-        if (b.canonical_records) nvm2c_puts(&b,
+        if (private_unions) {
+            if (!emit_union_identity(&b,union_context)) goto fail;
+        } else if (b.canonical_records) nvm2c_puts(&b,
 #include "nvm2c_record_identity.inc"
         );
         else if ((module_has_opcode(mod, OP_AGG_PACK) || module_has_opcode(mod, OP_CLOSURE_NEW) || module_has_opcode(mod, OP_ARR_POP) || module_has_opcode(mod, OP_ARR_GET))) nvm2c_puts(&b,
@@ -8653,7 +8706,7 @@ static char *nvm2c_emit_core(const NvmModule *mod, char *err, size_t err_len
         uint32_t i;
         for (i = 0; i < mod->function_count; i++) {
             if (!b.emitted_functions[i]) continue;
-            emit_function_body(&b, mod, i, kinds, rec_fields, facts.results);
+            emit_function_body(&b, mod, i, kinds, rec_fields, facts.results, union_context);
             if (b.failed) goto fail;
         }
     }
@@ -8675,6 +8728,7 @@ static char *nvm2c_emit_core(const NvmModule *mod, char *err, size_t err_len
         }
         char ename[64];
         fn_c_name(mod, entry, ename, sizeof ename);
+        if (private_unions && !emit_union_invoke(&b,union_context)) goto fail;
         if (mod->import_count) {
             nvm2c_puts(&b, "int main(int argc, char **argv) {\n");
             if (module_uses_host(mod, "nhost_argc") || module_uses_host(mod, "nhost_argv"))
@@ -8685,6 +8739,7 @@ static char *nvm2c_emit_core(const NvmModule *mod, char *err, size_t err_len
             else nvm2c_puts(&b, "    (void)argv;\n");
         } else nvm2c_puts(&b, "int main(void) {\n");
         nvm2c_puts(&b, "    (void)nf64_to_i64;\n");
+        if (private_unions) nvm2c_puts(&b,"    (void)nunion_require; (void)nunion_create;\n");
         if (module_has_opcode(mod, OP_ARR_SLICE)) nvm2c_puts(&b, "    (void)nvalue_array_slice;\n");
         if (module_has_opcode(mod, OP_ARR_REMOVE) || module_has_opcode(mod, OP_ARR_POP)) nvm2c_puts(&b, "    (void)nvalue_array_remove;\n");
         if (module_has_opcode(mod, OP_ARR_POP)) nvm2c_puts(&b, "    (void)nvalue_array_pop; (void)nrecord_array_pop; (void)nvalue_require_record;\n");
@@ -8755,6 +8810,10 @@ static char *nvm2c_emit_core(const NvmModule *mod, char *err, size_t err_len
             if (typed_artifact_adapter(host) && host->result != TAG_ARRAY)
                 nvm2c_printf(&b, "    (void)%s_%u;\n", host->c_name, i);
         }
+        if (private_unions) {
+            nvm2c_puts(&b,"    int64_t returned_value = 0;\n    nunion_outcome outcome = nunion_invoke(&returned_value);\n"
+                          "    int result = outcome == NUNION_RETURNED ? (int)returned_value : 0;\n");
+        } else {
         /* I mirror vm_execute: the first named initializer runs before entry,
          * even when that same function is also the entry point. */
         for (uint32_t i = 0; i < mod->function_count; ++i) {
@@ -8773,6 +8832,8 @@ static char *nvm2c_emit_core(const NvmModule *mod, char *err, size_t err_len
             nvm2c_puts(&b, "    nfx_top = 0;\n");
             nvm2c_printf(&b, "    int result = nfx_halted ? (int)nfx_halt_result : (int)%s();\n    if (nfx_halted) result = (int)nfx_halt_result;\n", ename);
         } else nvm2c_printf(&b, "    int result = (int)%s();\n", ename);
+        }
+        if (private_unions && b.global_count) nvm2c_puts(&b,"    memset(nglobal, 0, sizeof nglobal);\n");
         if ((module_has_opcode(mod, OP_AGG_PACK) || module_has_opcode(mod, OP_CLOSURE_NEW) || module_has_opcode(mod, OP_ARR_POP) || module_has_opcode(mod, OP_ARR_GET))) nvm2c_puts(&b, "    nrec_release_snapshots();\n");
         if (b.has_maps) nvm2c_puts(&b, "    nmap_release_owned();\n");
         if (b.has_record_array_allocations) nvm2c_puts(&b, "    nrarr_release_owned();\n");
@@ -8848,14 +8909,20 @@ fail:
     return NULL;
 }
 
+/* Preserve every old route through the literal NULL context. */
+static char *nvm2c_emit_core(const NvmModule *mod, char *err, size_t err_len,
+                           const NvmRecordMapExecutionPlan *map_plan, uint8_t map_value_tag) {
+    return nvm2c_emit_context(mod,err,err_len,map_plan,map_value_tag,NULL);
+}
 #include "nvm2c_map_private.inc"
 #ifdef NANO_UNION_FIELD_PRIVATE_NATIVE
-#include "nvm2c_union_target_private.inc"
+#include "nvm2c_union_emit_private.inc"
 #endif
 /* Absent routing retains the original admission and output behavior. */
 char *nvm2c_emit(const NvmModule *mod, char *err, size_t err_len) {
 #ifdef NANO_UNION_FIELD_PRIVATE_NATIVE
     (void)nvm2c_prepare_union_target_source; /* Retain test-only static query; never execute it here. */
+    (void)nvm2c_emit_union_source;
 #endif
     if(nvm_record_map_selected(nvm_record_map_route(mod)))return nvm2c_emit_record_map_source(mod,err,err_len,true);
     return nvm2c_emit_core(mod, err, err_len
