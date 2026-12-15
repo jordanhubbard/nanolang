@@ -1965,6 +1965,119 @@ static double eval_pure_expr_float(ASTNode *expr, double param_val, const char *
 
 static void discard_partial_owned_array(Array *array, int initialized);
 
+/* #1266: a static-array literal passed directly as a user-function argument is
+ * a temporary that only that call can retain. I record the literal-built
+ * containers (including nested literal elements) before the call and, after
+ * it, reclaim each one that neither the result nor any caller-visible symbol
+ * reaches. Aliased elements (identifiers, call results) are never recorded,
+ * so caller-owned arrays are not freed. Opaque retention (List_*_push) or a
+ * coroutine spawn during the call makes me keep every temporary instead. */
+static unsigned long g_eval_opaque_struct_retains = 0;
+
+typedef struct {
+    Array **items;
+    bool *live;
+    int count;
+    int capacity;
+    Array **visited;
+    int visited_count;
+    int visited_capacity;
+} LiteralArgArrays;
+
+static bool literal_arg_ptr_push(Array ***items, int *count, int *capacity, Array *array) {
+    if (*count >= *capacity) {
+        int next = *capacity ? *capacity * 2 : 8;
+        Array **grown = realloc(*items, sizeof(Array *) * (size_t)next);
+        if (!grown) return false;
+        *items = grown;
+        *capacity = next;
+    }
+    (*items)[(*count)++] = array;
+    return true;
+}
+
+static void literal_arg_arrays_collect(LiteralArgArrays *set, ASTNode *node, Value value) {
+    if (!node || node->type != AST_ARRAY_LITERAL) return;
+    if (value.type != VAL_ARRAY || !value.as.array_val) return;
+    Array *array = value.as.array_val;
+    for (int i = 0; i < set->count; i++) if (set->items[i] == array) return;
+    if (!literal_arg_ptr_push(&set->items, &set->count, &set->capacity, array)) return;
+    if (array->element_type != VAL_ARRAY) return;
+    int elements = node->as.array_literal.element_count;
+    for (int i = 0; i < elements && i < array->length; i++)
+        literal_arg_arrays_collect(set, node->as.array_literal.elements[i],
+                                   ((Value *)array->data)[i]);
+}
+
+static void literal_arg_arrays_mark(LiteralArgArrays *set, Value value) {
+    switch (value.type) {
+        case VAL_ARRAY: {
+            Array *array = value.as.array_val;
+            if (!array) return;
+            for (int i = 0; i < set->count; i++) if (set->items[i] == array) set->live[i] = true;
+            if (array->element_type != VAL_ARRAY && array->element_type != VAL_STRUCT) return;
+            for (int i = 0; i < set->visited_count; i++) if (set->visited[i] == array) return;
+            if (!literal_arg_ptr_push(&set->visited, &set->visited_count,
+                                      &set->visited_capacity, array)) {
+                /* Without a visited record I cannot prove absence; keep all. */
+                for (int i = 0; i < set->count; i++) set->live[i] = true;
+                return;
+            }
+            for (int i = 0; i < array->length; i++) {
+                if (array->element_type == VAL_ARRAY) {
+                    literal_arg_arrays_mark(set, ((Value *)array->data)[i]);
+                } else {
+                    StructValue *sv = ((StructValue **)array->data)[i];
+                    if (!sv) continue;
+                    for (int j = 0; j < sv->field_count; j++)
+                        literal_arg_arrays_mark(set, sv->field_values[j]);
+                }
+            }
+            return;
+        }
+        case VAL_STRUCT: {
+            StructValue *sv = value.as.struct_val;
+            if (!sv) return;
+            for (int j = 0; j < sv->field_count; j++) literal_arg_arrays_mark(set, sv->field_values[j]);
+            return;
+        }
+        case VAL_UNION: {
+            UnionValue *uv = value.as.union_val;
+            if (!uv) return;
+            for (int j = 0; j < uv->field_count; j++) literal_arg_arrays_mark(set, uv->field_values[j]);
+            return;
+        }
+        case VAL_TUPLE: {
+            TupleValue *tv = value.as.tuple_val;
+            if (!tv) return;
+            for (int j = 0; j < tv->element_count; j++) literal_arg_arrays_mark(set, tv->elements[j]);
+            return;
+        }
+        default:
+            return;
+    }
+}
+
+/* I release unreachable literal temporaries after the call that consumed them.
+ * `keep_all` preserves every temporary when retention cannot be proven absent. */
+static void literal_arg_arrays_release(LiteralArgArrays *set, Environment *env,
+                                       int visible_symbols, Value result, bool keep_all) {
+    if (set->count > 0 && !keep_all) {
+        set->live = calloc((size_t)set->count, sizeof(bool));
+        if (set->live) {
+            literal_arg_arrays_mark(set, result);
+            for (int i = 0; i < visible_symbols && i < env->symbol_count; i++)
+                literal_arg_arrays_mark(set, env->symbols[i].value);
+            for (int i = 0; i < set->count; i++)
+                if (!set->live[i]) discard_partial_owned_array(set->items[i], set->items[i]->length);
+        }
+    }
+    free(set->items);
+    free(set->live);
+    free(set->visited);
+    memset(set, 0, sizeof *set);
+}
+
 static Value builtin_map(Value *args, Environment *env) {
     /* map(array, transform_fn) -> array
      * Applies transform_fn to each element and returns a new array
@@ -4926,6 +5039,7 @@ static Value eval_call_impl(ASTNode *node, Environment *env, const char *bound_n
                         return create_void();
                     }
                     int64_t value_ptr = (int64_t)args[1].as.struct_val;  /* Store StructValue* as int64_t */
+                    g_eval_opaque_struct_retains++;
                     dyn_array_push_int(list, value_ptr);
                     free(type_name);
                     return create_void();
@@ -5026,6 +5140,14 @@ static Value eval_call_impl(ASTNode *node, Environment *env, const char *bound_n
 
     /* Create new environment for function */
     int old_symbol_count = env->symbol_count;
+
+    /* #1266: I record literal-built array arguments before the callee can alias them. */
+    LiteralArgArrays literal_args;
+    memset(&literal_args, 0, sizeof literal_args);
+    for (int i = 0; i < node->as.call.arg_count && i < func->param_count; i++)
+        literal_arg_arrays_collect(&literal_args, node->as.call.args[i], args[i]);
+    unsigned long opaque_retains_before = g_eval_opaque_struct_retains;
+    int coroutines_before = g_scheduler.count;
 
     /* Bind parameters with copies of string values */
     for (int i = 0; i < func->param_count; i++) {
@@ -5142,7 +5264,20 @@ static Value eval_call_impl(ASTNode *node, Environment *env, const char *bound_n
     }
     env->symbol_count = old_symbol_count;
 
+    literal_arg_arrays_release(&literal_args, env, old_symbol_count, return_value,
+                               g_eval_opaque_struct_retains != opaque_retains_before ||
+                               g_scheduler.count != coroutines_before);
+
     return return_value;
+}
+
+/* I pop a for-in loop variable on every exit and release its owned name. */
+static void eval_for_in_pop(Environment *env, int loop_var_index) {
+    if (loop_var_index < env->symbol_count) {
+        free(env->symbols[loop_var_index].name);
+        env->symbols[loop_var_index].name = NULL;
+    }
+    env->symbol_count = loop_var_index;
 }
 
 /* I discard only record/string storage cloned by create_struct. Arrays and
@@ -5358,6 +5493,12 @@ static Value eval_expression(ASTNode *expr, Environment *env) {
                         break;
                     case VAL_STRUCT: {
                         StructValue *sv = elem.as.struct_val;
+                        /* A struct literal element is already a fresh create_struct
+                         * value; I adopt it rather than leaking a discarded copy. */
+                        if (expr->as.array_literal.elements[i]->type == AST_STRUCT_LITERAL) {
+                            ((StructValue**)arr.as.array_val->data)[i] = sv;
+                            break;
+                        }
                         Value copy = create_struct(sv->struct_name, sv->field_names,
                                                    sv->field_values, sv->field_count);
                         ((StructValue**)arr.as.array_val->data)[i] = copy.as.struct_val;
@@ -6180,7 +6321,7 @@ static Value eval_statement(ASTNode *stmt, Environment *env) {
                 if (iter_val.type == VAL_ARRAY) {
                     /* Static array iteration */
                     Array *arr = iter_val.as.array_val;
-                    if (!arr) { env->symbol_count = loop_var_index; return create_void(); }
+                    if (!arr) { eval_for_in_pop(env, loop_var_index); return create_void(); }
                     for (int idx = 0; idx < arr->length; idx++) {
                         Value elem = create_void();
                         switch (arr->element_type) {
@@ -6207,14 +6348,14 @@ static Value eval_statement(ASTNode *stmt, Environment *env) {
                             discard_array_callable(elem);
                             env->symbols[loop_var_index].value = create_void();
                         }
-                        if (result.is_return) { env->symbol_count = loop_var_index; return result; }
+                        if (result.is_return) { eval_for_in_pop(env, loop_var_index); return result; }
                         if (result.is_break) { result = create_void(); break; }
                         if (result.is_continue) { result = create_void(); continue; }
                     }
                 } else if (iter_val.type == VAL_DYN_ARRAY) {
                     /* Dynamic array iteration */
                     DynArray *arr = iter_val.as.dyn_array_val;
-                    if (!arr) { env->symbol_count = loop_var_index; return create_void(); }
+                    if (!arr) { eval_for_in_pop(env, loop_var_index); return create_void(); }
                     int64_t len = dyn_array_length(arr);
                     ElementType et = dyn_array_get_elem_type(arr);
                     for (int64_t idx = 0; idx < len; idx++) {
@@ -6228,37 +6369,37 @@ static Value eval_statement(ASTNode *stmt, Environment *env) {
                         }
                         env->symbols[loop_var_index].value = elem;
                         result = eval_statement(stmt->as.for_stmt.body, env);
-                        if (result.is_return) { env->symbol_count = loop_var_index; return result; }
+                        if (result.is_return) { eval_for_in_pop(env, loop_var_index); return result; }
                         if (result.is_break) { result = create_void(); break; }
                         if (result.is_continue) { result = create_void(); continue; }
                     }
                 } else if (list_type == TYPE_LIST_INT) {
                     List_int *lst = (List_int*)(intptr_t)iter_val.as.int_val;
-                    if (!lst) { env->symbol_count = loop_var_index; return create_void(); }
+                    if (!lst) { eval_for_in_pop(env, loop_var_index); return create_void(); }
                     for (int idx = 0; idx < lst->length; idx++) {
                         env->symbols[loop_var_index].value = create_int(lst->data[idx]);
                         result = eval_statement(stmt->as.for_stmt.body, env);
-                        if (result.is_return) { env->symbol_count = loop_var_index; return result; }
+                        if (result.is_return) { eval_for_in_pop(env, loop_var_index); return result; }
                         if (result.is_break) { result = create_void(); break; }
                         if (result.is_continue) { result = create_void(); continue; }
                     }
                 } else if (list_type == TYPE_LIST_STRING) {
                     List_string *lst = (List_string*)(intptr_t)iter_val.as.int_val;
-                    if (!lst) { env->symbol_count = loop_var_index; return create_void(); }
+                    if (!lst) { eval_for_in_pop(env, loop_var_index); return create_void(); }
                     for (int idx = 0; idx < lst->length; idx++) {
                         env->symbols[loop_var_index].value = create_string(lst->data[idx]);
                         result = eval_statement(stmt->as.for_stmt.body, env);
-                        if (result.is_return) { env->symbol_count = loop_var_index; return result; }
+                        if (result.is_return) { eval_for_in_pop(env, loop_var_index); return result; }
                         if (result.is_break) { result = create_void(); break; }
                         if (result.is_continue) { result = create_void(); continue; }
                     }
                 } else if (list_type == TYPE_LIST_BOOL) {
                     List_bool *lst = (List_bool*)(intptr_t)iter_val.as.int_val;
-                    if (!lst) { env->symbol_count = loop_var_index; return create_void(); }
+                    if (!lst) { eval_for_in_pop(env, loop_var_index); return create_void(); }
                     for (int idx = 0; idx < lst->length; idx++) {
                         env->symbols[loop_var_index].value = create_bool(lst->data[idx]);
                         result = eval_statement(stmt->as.for_stmt.body, env);
-                        if (result.is_return) { env->symbol_count = loop_var_index; return result; }
+                        if (result.is_return) { eval_for_in_pop(env, loop_var_index); return result; }
                         if (result.is_break) { result = create_void(); break; }
                         if (result.is_continue) { result = create_void(); continue; }
                     }
@@ -6266,7 +6407,7 @@ static Value eval_statement(ASTNode *stmt, Environment *env) {
                     fprintf(stderr, "Error: for-in requires a list, array, or range expression\n");
                 }
 
-                env->symbol_count = loop_var_index;
+                eval_for_in_pop(env, loop_var_index);
                 return result;
             }
         }
@@ -6806,6 +6947,7 @@ static Value call_function_at(const char *name, Value *args, int arg_count,
                     return create_void();
                 }
                 int64_t value_ptr = (int64_t)args[1].as.struct_val;  /* Store StructValue* as int64_t */
+                g_eval_opaque_struct_retains++;
                 dyn_array_push_int(list, value_ptr);
                 free(type_name);
                 return create_void();

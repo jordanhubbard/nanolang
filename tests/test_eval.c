@@ -2687,6 +2687,99 @@ void test_eval_empty_array_aliases(void) {
 /* I reclaim the environment's shared static arrays and their owned elements at
  * interpreter teardown, releasing each distinct container exactly once even
  * when several bindings and record fields alias it. */
+/* #1266: static-array literals passed directly as call arguments are
+ * temporaries. The shadow runner, direct calls, early returns and returned
+ * aliases must reclaim them without freeing caller-owned or escaping arrays.
+ * A leak-enabled sanitizer build of this test is the ownership oracle. */
+void test_eval_ephemeral_static_array_arguments(void) {
+    RunCtx ctx;
+    ASSERT(run_ctx_init(&ctx,
+        "struct P { name: string, n: int }\n"
+        "let global_names: array<string> = [\"owned\", \"by\", \"global\"]\n"
+        "let mut stash: array<array<string>> = []\n"
+        "fn loop_probe(xs: array<string>) -> int {\n"
+        "  let mut total: int = 0\n"
+        "  for x in xs { set total (+ total (str_length x)) }\n"
+        "  return total\n"
+        "}\n"
+        "shadow loop_probe {\n"
+        "  (loop_probe [\"shadow\"])\n"
+        "  assert (== (loop_probe [\"shadow\"]) 6)\n"
+        "  assert (== (loop_probe global_names) 13)\n"
+        "  let mut i: int = 0\n"
+        "  while (< i 8) { assert (== (loop_probe [\"r\", \"st\"]) 3) set i (+ i 1) }\n"
+        "}\n"
+        "fn count_i(xs: array<int>) -> int { return (array_length xs) }\n"
+        "shadow count_i {\n"
+        "  assert (== (count_i [1, 2, 3]) 3)\n"
+        "  assert (== (count_i []) 0)\n"
+        "}\n"
+        "fn nested(xs: array<array<string>>) -> int { return (array_length (at xs 0)) }\n"
+        "shadow nested {\n"
+        "  assert (== (nested [[\"x\", \"y\"], [\"z\"]]) 2)\n"
+        "  assert (== (nested [global_names, [\"z\"]]) 3)\n"
+        "  assert (== (nested [[]]) 0)\n"
+        "}\n"
+        "fn early(xs: array<string>) -> int {\n"
+        "  if (> (array_length xs) 1) { return 99 } else {}\n"
+        "  return 1\n"
+        "}\n"
+        "shadow early {\n"
+        "  assert (== (early [\"a\", \"b\"]) 99)\n"
+        "  assert (== (early [\"a\"]) 1)\n"
+        "}\n"
+        "fn ident(xs: array<string>) -> array<string> { return xs }\n"
+        "shadow ident { assert (== (at (ident global_names) 0) \"owned\") }\n"
+        "fn make_returned() -> array<string> { return (ident [\"k\", \"l\"]) }\n"
+        "shadow make_returned { assert (== (array_length global_names) 3) }\n"
+        "fn keep(xs: array<string>) -> int {\n"
+        "  (array_push stash xs)\n"
+        "  return (array_length stash)\n"
+        "}\n"
+        "shadow keep { assert (> (keep [\"kept\", \"too\"]) 0) }\n"
+        "fn stash_head() -> string { return (at (at stash 0) 1) }\n"
+        "shadow stash_head { assert (== (stash_head) \"too\") }\n"
+        "fn structs(xs: array<P>) -> int { return (array_length xs) }\n"
+        "shadow structs {\n"
+        "  assert (== (structs [P { name: \"q\", n: 4 }, P { name: \"r\", n: 5 }]) 2)\n"
+        "}\n"
+        "fn check() -> int {\n"
+        "  return (+ (loop_probe [\"abc\"]) (early [\"x\", \"y\"]))\n"
+        "}\n"
+        "shadow check { assert (== (check) 102) }\n"
+        "fn global_total() -> int { return (loop_probe global_names) }\n"
+        "shadow global_total { assert (== (global_total) 13) }\n"
+        "fn main() -> int { return 0 }\n"
+        "shadow main { assert (== (main) 0) }\n"));
+    ASSERT(run_shadow_tests(ctx.program, ctx.env, false));
+    for (int i = 0; i < 50; i++) {
+        Value value = call_function("check", NULL, 0, ctx.env);
+        ASSERT_EQ(value.type, VAL_INT);
+        ASSERT_EQ(value.as.int_val, 102);
+    }
+    /* A literal argument that escapes through the result stays intact; this
+     * C caller now owns the returned container and its strings. */
+    Value returned = call_function("make_returned", NULL, 0, ctx.env);
+    ASSERT_EQ(returned.type, VAL_ARRAY);
+    ASSERT_EQ(returned.as.array_val->length, 2);
+    ASSERT(strcmp(((char **)returned.as.array_val->data)[0], "k") == 0);
+    ASSERT(strcmp(((char **)returned.as.array_val->data)[1], "l") == 0);
+    for (int i = 0; i < returned.as.array_val->length; i++)
+        free(((char **)returned.as.array_val->data)[i]);
+    free(returned.as.array_val->data);
+    free(returned.as.array_val);
+    /* A literal argument stored into a global survives the call. */
+    Value kept = call_function("stash_head", NULL, 0, ctx.env);
+    ASSERT_EQ(kept.type, VAL_STRING);
+    ASSERT(strcmp(kept.as.string_val, "too") == 0);
+    if (!gc_is_managed(kept.as.string_val)) free(kept.as.string_val);
+    /* The caller-owned global survives every borrowed call intact. */
+    Value survivor = call_function("global_total", NULL, 0, ctx.env);
+    ASSERT_EQ(survivor.type, VAL_INT);
+    ASSERT_EQ(survivor.as.int_val, 13);
+    run_ctx_free(&ctx);
+}
+
 void test_eval_static_array_alias_reclaim(void) {
     RunCtx ctx;
     ASSERT(run_ctx_init(&ctx,
@@ -3280,6 +3373,7 @@ int main(void) {
     TEST(eval_record_alias_across_direct_calls);
     TEST(eval_epoch_milliseconds);
     TEST(eval_call_dispatch_names);
+    TEST(eval_ephemeral_static_array_arguments);
 
     printf("\n✓ All eval tests passed!\n");
     return 0;
