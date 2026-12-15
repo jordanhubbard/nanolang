@@ -7306,3 +7306,9 @@ test-cstr-substring-bounds:
 	python3 -m unittest -v tests.test_cstr_substring_bounds
 
 test-units: test-cstr-substring-bounds
+
+.PHONY: test-http-server-header
+test-http-server-header:
+	python3 -m unittest -v tests.test_http_server_header
+
+test-units: test-http-server-header
