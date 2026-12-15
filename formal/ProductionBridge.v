@@ -56,7 +56,7 @@ Open Scope list_scope.
 
 (** ** 1. Production fragment syntax
 
-    I mirror the production [ASTNode] shapes I admit.  Operators keep their
+    I mirror the production [ASTNode] shapes I accept.  Operators keep their
     production identity: the C [TokenType] ordinal.  [tests/test_production_bridge.py]
     checks [token_table] against the compiled C enum. *)
 

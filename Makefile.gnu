@@ -1407,7 +1407,14 @@ $(PRODUCTION_BRIDGE_OBJ)/code_fn: tests/production_bridge/code_fn.c $(NANOISA_OB
 $(PRODUCTION_BRIDGE_OBJ)/production-bridge-check: tools/production_bridge/main.ml tools/production_bridge/production_bridge.ml tools/production_bridge/production_bridge.mli
 	$(MAKE) -C tools/production_bridge OUT=$(abspath $(PRODUCTION_BRIDGE_OBJ))
 production-bridge-tools: $(PRODUCTION_BRIDGE_OBJ)/export_fn $(PRODUCTION_BRIDGE_OBJ)/code_fn $(PRODUCTION_BRIDGE_OBJ)/production-bridge-check
-test-production-bridge: production-bridge-tools
+production-bridge-link-vars:
+	@echo 'CC=$(CC)'
+	@echo 'CFLAGS=$(CFLAGS)'
+	@echo 'LDFLAGS=$(LDFLAGS)'
+	@echo 'EXPORT_OBJS=$(COMMON_OBJECTS) $(RUNTIME_OBJECTS)'
+	@echo 'VIRT_OBJS=$(NANOVIRT_OBJECTS) $(NANOVM_OBJECTS) $(NANOISA_OBJECTS) $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(OBJ_DIR)/nanovirt/main.o $(SERVICE_DRIVER_OBJECTS) $(FILE_PUBLIC_LIBRARY) lib/libnano_socket_runtime.a lib/libnano_services_runtime.a lib/libnano_websocket_runtime.a'
+.PHONY: production-bridge-link-vars
+test-production-bridge: production-bridge-tools $(BIN_DIR)/nano_virt $(BIN_DIR)/nano_vm $(BIN_DIR)/nvm2c
 	python3 tests/test_production_bridge.py
 
 .PHONY: test-nanocore test-nanocore-unit
