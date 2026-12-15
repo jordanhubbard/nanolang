@@ -7322,6 +7322,12 @@ test-cstr-substring-bounds:
 
 test-units: test-cstr-substring-bounds
 
+.PHONY: test-metadata-counter-views
+test-metadata-counter-views:
+	python3 -m unittest -v tests.test_metadata_counter_views_1357
+
+test-units: test-metadata-counter-views
+
 .PHONY: test-http-server-header
 test-http-server-header:
 	python3 -m unittest -v tests.test_http_server_header
