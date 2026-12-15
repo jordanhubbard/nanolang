@@ -4678,6 +4678,11 @@ static Value eval_call_impl(ASTNode *node, Environment *env, const char *bound_n
             }
 
             NLHashMapCore *hm = eval_hm_alloc(kt, vt, 16);
+            if (hm && !env_own_map(env, hm)) {
+                eval_hm_free(hm);
+                fprintf(stderr, "Error: map_new could not record map ownership\n");
+                return create_void();
+            }
             return create_int((long long)hm);
         }
 
@@ -4834,6 +4839,7 @@ static Value eval_call_impl(ASTNode *node, Environment *env, const char *bound_n
             NLHashMapCore *hm = (NLHashMapCore*)args[0].as.int_val;
             if (!hm) return create_void();
             if (call_name == EVAL_CALL_map_free) {
+                env_release_map(env, hm);
                 eval_hm_free(hm);
             } else {
                 eval_hm_clear(hm);

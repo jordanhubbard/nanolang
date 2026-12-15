@@ -928,6 +928,13 @@ typedef struct {
     size_t service_snapshot_indices[16];
     bool service_snapshot_bound[16];
     struct CheckedBorrowLedger *checked_borrow_facts; /* Owned only during checked emission. */
+    /* Interpreter HashMap cores allocated by (map_new) in this environment.
+     * The environment owns each one until (map_free) releases it or the
+     * environment is freed. Only map_new adds entries, so an arbitrary
+     * integer is never adopted as a map (#1295). */
+    void **owned_maps;
+    int owned_map_count;
+    int owned_map_capacity;
 } Environment;
 
 /* Function declarations */
@@ -1004,6 +1011,8 @@ void env_symbol_index_invalidate(Environment *env);
 void env_set_current_file(Environment *env, const char *path);
 const char *env_current_file(Environment *env);
 void free_environment(Environment *env);
+bool env_own_map(Environment *env, void *map);
+bool env_release_map(Environment *env, void *map);
 /* Transfer one newly allocated checker-only block; NULL is a no-op.
  * Borrowed AST/signature blocks and runtime values must never enter this registry. */
 void *env_own_checker_allocation(Environment *env, void *allocation);
