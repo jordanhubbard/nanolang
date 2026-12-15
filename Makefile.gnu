@@ -7386,3 +7386,9 @@ test-release-publication:
 	@$(TIMEOUT_CMD) python3 -m unittest tests.test_release_publication
 
 test-units: test-release-publication
+
+.PHONY: test-release-delivery-plan
+test-release-delivery-plan:
+	python3 -m unittest -v tests.test_release_delivery_plan
+
+test-units: test-release-delivery-plan
