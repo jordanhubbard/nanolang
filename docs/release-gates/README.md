@@ -99,7 +99,7 @@ documented #1298 discovery credit. I do not waive a missing product result.
 | Surface | Classification and action |
 |---|---|
 | Approved delivery plan, scope classifier and release-readiness triage | Mandatory product-scope acceptance, not a bug-discovery filter. I keep the 5.1 commitments and approved 5.2/5.3/infrastructure split. An open correctness failure cannot become complete through this audit. |
-| Clean build/test invocation in `scripts/release.sh` | Product correctness acceptance. The script already captures one `make test` result and passes it to publication, rather than running it twice. I retain it; I do not add another full run for this policy change. |
+| Clean build/test invocation in `scripts/release.sh` | Product correctness acceptance. The script captures one `make test-quick` result (the CI-qualified suite; `RELEASE_TEST_TARGET=test` selects the full suite, which exceeds four hours and is not CI-qualified under #1378) and passes it to publication, rather than running it twice (#1380). I do not add another full run for this policy change. |
 | Exact-input source/tool/image/hash checks and artifact readback | Mandatory identity/integrity controls. I reuse only evidence with matching inputs. Corrupt/missing evidence is not a new product discovery. |
 | Refusal/prior-output, standalone install and source-corpus acceptance | Explicit product requirements. I retain their original assertions and exact-candidate evidence. |
 | Publication handoff and recovery | I retain candidate identity, review/security custody, authentication, non-force tag/release collision refusal and recovery checks. I remove retired CI status names and prose/deck attestations from its fixed requirements. The wrapper itself has no product-discovery credit. |
