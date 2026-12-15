@@ -3327,6 +3327,7 @@ test-quick: build test-empty-record-array-fields test-nominal-record-array-contr
 	@$(MAKE) --no-print-directory test-module-introspection
 	@bash tests/test_make_header_dependencies.sh
 	@bash tests/test_release_workflow.sh
+	@bash tests/test_package_release.sh
 	@$(MAKE) --no-print-directory test-glut-init
 	@bash tests/test_ci_dependency_install.sh
 	@$(MAKE) --no-print-directory test-validate-modules
@@ -4613,6 +4614,7 @@ test-units: test-release-version
 test-release-version: $(COMPILER_C)
 	@$(TIMEOUT_CMD) python3 -m unittest tests.test_release_version tests.test_generate_root_package_json
 	@bash tests/test_release_workflow.sh
+	@bash tests/test_package_release.sh
 
 
 release:

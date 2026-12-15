@@ -295,6 +295,21 @@ release_test_target() {
     printf '%s\n' "${RELEASE_TEST_TARGET:-test-quick}"
 }
 
+# Run the release test gate with the deadlines of CI's "Run test suite" step
+# in .github/workflows/ci.yml. Bootstrap Stage 1 alone takes about 30 minutes
+# on a hosted runner and longer on a 4-core host, so the Makefile defaults
+# (1800-second bootstrap stages, 10-second shadows) fail a release that CI
+# passes. Every value can still be overridden from the environment.
+run_release_tests() {
+    local target=$1
+    BOOTSTRAP_NANOISA_TIMEOUT="${BOOTSTRAP_NANOISA_TIMEOUT:-5400}" \
+    NANO_SHADOW_TIMEOUT_SECONDS="${NANO_SHADOW_TIMEOUT_SECONDS:-120}" \
+    NANO_VM_EXAMPLE_SHADOW_TIMEOUT_SECONDS="${NANO_VM_EXAMPLE_SHADOW_TIMEOUT_SECONDS:-60}" \
+    TEST_TIMEOUT="${TEST_TIMEOUT:-3600}" \
+    CMD_TIMEOUT="${CMD_TIMEOUT:-1800}" \
+        make "$target"
+}
+
 # Create git tag and release notes
 create_release() {
     local version=$1
@@ -477,7 +492,7 @@ main() {
     local test_target
     test_target=$(release_test_target)
     info "Release test target: make ${test_target}"
-    if ! make "$test_target" > "$test_output_file" 2>&1; then
+    if ! run_release_tests "$test_target" > "$test_output_file" 2>&1; then
         tail -n 40 "$test_output_file" >&2 || true
         rm -f "$test_output_file"
         error "Tests failed. Fix tests before releasing."

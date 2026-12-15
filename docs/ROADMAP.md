@@ -16963,7 +16963,7 @@ I retain both original gate failures, artifact identities, commands and scoped l
 
 ## I carry the defects found while releasing 5.1.0 (#1378, #1379, #1380, 2026-12-11)
 - [ ] I complete and CI-qualify my full `make test` suite: it exceeds four hours, `test-affine-scalar-union-source` hardcodes a macOS clang path and `test-nanoisa-functional-arrays` no longer finds `FUNCREF dep_a_value` (#1378).
-- [ ] I pin my GitHub Pages user-guide workflow off the `ubuntu-latest` binutils 2.46 capture failure (#1379).
+- [x] I pin my GitHub Pages user-guide workflow off the `ubuntu-latest` binutils 2.46 capture failure (#1379). #1382 runs the user-guide build on Ubuntu 24.04.
 - [x] I decide my release test gate and harden `release.sh` so it waits for release PR checks to register (#1380). The gate is `make test-quick` (`RELEASE_TEST_TARGET=test` opts into the full suite); the script waits for every required context to register, and `tests/test_release_workflow.sh` drives that wait through a fake `gh`.
 
 ## I retain the fixed64-call callable-name cohort evidence (#1140, adopted 2026-12-12)
@@ -16975,3 +16975,6 @@ I retain both original gate failures, artifact identities, commands and scoped l
 - [x] I lower primitive and record `with_capacity`/`capacity` through two exact owner-heap VM intrinsics (`vm_list_reserve_empty`, `vm_list_capacity`), evaluate the capacity once, refuse negative/oversized/mistyped reservations without touching the array, and lower `is_empty` to a length test.
 - [x] I keep an ordinary declared function whose name looks like a list compound as that function in C-seed shadows, and emit generated-C `with_capacity`, `capacity`, `is_empty` and `free` helpers for record lists only when the program declares no body of its own. `make test-compound-list-dispatch` (11 cases through `nanoc_c` shadows plus native execution and `nano_virt`/`nano_vm`) and `make test-vm-list-intrinsics` (ASan/UBSan, leak-checked) qualify these paths.
 - [ ] I translate the two owner-heap list imports in `nvm2c` (#1605) and make `List<enum>` work through the interpreter and generated C (#1604).
+
+## I publish the v5.1.1 release-hardening patch (2026-12-15)
+- [x] I cut v5.1.1 from `main` with my version mirrors (`src/version.h`, `package.json`, `CHANGELOG.md`) aligned, `make test-quick` passing and `scripts/package_release.sh` producing the source archive, the binary archive and `SHA256SUMS` from the exact tag. #1378 and #1383 stay in the v5.2.0 milestone and do not gate this patch.

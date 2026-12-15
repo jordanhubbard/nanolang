@@ -57,7 +57,10 @@ class WebSocketSourceLowering(unittest.TestCase):
         module=cls.work/'lowerer.nvm'
         cls.command([ROOT/'bin/nano_virt',ROOT/'tests/service_lowering.nano','--emit-nvm','-o',module])
         generated=module.with_suffix('.c');native=module.with_suffix('.native')
-        cls.command([ROOT/'bin/nvm2c',module,'-o',generated])
+        # nvm2c translates the whole lowerer module (about 0.5 MB of NVM into
+        # about 6 MB of C). That is compilation, so it gets the CMD_TIMEOUT
+        # compile budget, not the 120-second guest execution budget.
+        cls.command([ROOT/'bin/nvm2c',module,'-o',generated], build=True)
         cls.command([*cls.compiler,'-std=c11','-O1','-g','-fsanitize=address,undefined','-fno-sanitize-recover=all',
             generated,'-o',native,'-lm',*(['-ldl'] if sys.platform.startswith('linux') else [])], build=True)
         cls.probes=[[ROOT/'bin/nano_vm',module,'--'],[native]]
