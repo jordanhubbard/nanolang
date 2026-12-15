@@ -9,7 +9,7 @@ cd "$root"
 
 # Isolate from a parent `make test CFLAGS=...-fprofile-arcs...` so the
 # default dry-run does not inherit coverage flags via MAKEFLAGS.
-covered=$(MAKEFLAGS= make -n --no-print-directory test-impl \
+covered=$(MAKEFLAGS= make -n --no-print-directory test-impl-tail \
     CFLAGS='-Wall -fprofile-arcs -ftest-coverage' 2>/dev/null)
 
 if ! grep -q 'Skipping Jackson word-set REFILL, Forth PTY, and IDE smoke under coverage instrumentation.' <<<"$covered"; then
@@ -27,7 +27,7 @@ for t in test-forth-wordsets test-forth-pty test-forth-ide-smoke; do
     fi
 done
 
-plain=$(MAKEFLAGS= make -n --no-print-directory test-impl \
+plain=$(MAKEFLAGS= make -n --no-print-directory test-impl-tail \
     CFLAGS='-Wall -Wextra -Werror -std=c99 -g -Isrc -D_GNU_SOURCE' 2>/dev/null)
 for t in test-forth-wordsets test-forth-jackson test-forth-pty test-forth-ide-smoke; do
     if ! grep -q "$t" <<<"$plain"; then

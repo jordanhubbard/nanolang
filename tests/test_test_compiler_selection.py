@@ -115,13 +115,14 @@ output.chmod(0o700)
             (root / ".bootstrap-ready").touch()
             expected = "nanoc_c" if target == "test" else "nanoc_stage2"
             mutated = "nanoc_stage2" if expected == "nanoc_c" else "nanoc_c"
-            runner = next(line for line in recipe("test-impl").splitlines(keepends=True)
+            runner = next(line for line in recipe("test-impl-tail").splitlines(keepends=True)
                           if "./tests/run_all_tests.sh" in line)
             makefile = '''COMPILER = bin/nanoc
 COMPILER_C = bin/nanoc_c
 NANOC_STAGE2 = bin/nanoc_stage2
 SENTINEL_BOOTSTRAP3 = .bootstrap-ready
 TEST_TIMEOUT = 20
+TEST_IMPL_GOAL = test-impl
 TIMEOUT_CMD = perl -e 'alarm 20; exec @ARGV; die "I could not run make: $$!\\n"'
 .PHONY: build shadow-check userguide-export bootstrap test-units test-impl test test-selfhosted test-bootstrap
 build shadow-check userguide-export bootstrap:

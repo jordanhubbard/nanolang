@@ -2823,9 +2823,14 @@ test-forth-wordsets:
 	@echo "Checking 280 example T{ cases via C file-source REFILL..."
 	@$(MAKE) --no-print-directory test-forth-examples
 
-# Core test implementation (used by all test variants)
-.PHONY: test-impl
+# Core test implementation (used by all test variants). test-impl is test-units followed
+# by test-impl-tail, so the scheduled full-suite workflow can shard test-units and run the
+# tail as its own job (#1378) while `make test` still runs both in that order.
+.PHONY: test-impl test-impl-tail
 test-impl: test-units
+	@$(MAKE) --no-print-directory test-impl-tail
+
+test-impl-tail:
 	@python3 tests/test_test_compiler_selection.py
 	@bash tests/test_make_header_dependencies.sh
 	@$(MAKE) --no-print-directory test-bootstrap-dependencies
@@ -2937,6 +2942,9 @@ endif
 # Default test: Use most evolved compiler available (no bd dependency)
 # NOTE: Wrap test runs with a timeout to avoid infinite compiler loops.
 TEST_TIMEOUT ?= 1800
+# `make test TEST_IMPL_GOAL=test-impl-tail` runs everything in `make test` except test-units;
+# .github/workflows/full-suite.yml runs test-units in shards beside it (#1378).
+TEST_IMPL_GOAL ?= test-impl
 USERGUIDE_TIMEOUT ?= 2400
 SHADOW_CHECK_TIMEOUT ?= 120
 CMD_TIMEOUT ?= 600
@@ -2958,7 +2966,7 @@ test: build shadow-check userguide-export
 	@echo ""
 	@rm -f $(COMPILER)
 	@ln -sf nanoc_c $(COMPILER)
-	@perl -e 'alarm $(TEST_TIMEOUT); exec @ARGV; die "I cannot execute the requested command: $$!\n"' $(MAKE) test-impl NANOLANG_COMPILER="$(abspath $(COMPILER_C))"
+	@perl -e 'alarm $(TEST_TIMEOUT); exec @ARGV; die "I cannot execute the requested command: $$!\n"' $(MAKE) $(TEST_IMPL_GOAL) NANOLANG_COMPILER="$(abspath $(COMPILER_C))"
 	@# Restore proper link based on bootstrap status
 	@if [ -f $(SENTINEL_BOOTSTRAP3) ] && [ -f $(NANOC_STAGE2) ]; then \
 		rm -f $(COMPILER); \
@@ -6844,6 +6852,12 @@ check-fast:
 .PHONY: test-selfhost-product-derivation
 test-selfhost-product-derivation: $(SENTINEL_BOOTSTRAP1) nano_vm nvm2c
 	python3 -m unittest -v tests.test_selfhost_product_derivation
+
+.PHONY: test-full-suite-workflow
+# I check the scheduled full-suite workflow and the test-impl split it relies on (#1378).
+test-quick test-units: test-full-suite-workflow
+test-full-suite-workflow:
+	python3 -m unittest -v tests.test_full_suite_workflow
 
 .PHONY: test-one-ir-product-invariants
 # I attach this to test-quick too, because my hosted CI runs test-quick and not test-units; it takes under a second.
