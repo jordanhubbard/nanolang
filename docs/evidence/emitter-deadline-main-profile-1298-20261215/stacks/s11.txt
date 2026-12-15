@@ -1,0 +1,40 @@
+#0  0x000070527db332ea in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#1  0x000070527db345e2 in malloc () from /lib/x86_64-linux-gnu/libc.so.6
+#2  0x00005774e3c99bd2 in eval_expression (expr=<optimized out>, env=env@entry=0x5774f6a458c0) at src/eval.c:5523
+#3  0x00005774e3c95b13 in eval_call_impl (node=node@entry=0x5774f761a6e0, env=env@entry=0x5774f6a458c0, bound_name=bound_name@entry=0x0) at src/eval.c:5053
+#4  0x00005774e3c9ad4d in eval_call (env=0x5774f6a458c0, node=0x5774f761a6e0) at src/eval.c:3237
+#5  eval_expression (expr=<optimized out>, env=env@entry=0x5774f6a458c0) at src/eval.c:5256
+#6  0x00005774e3c9baad in eval_statement (stmt=0x5774f761a1a0, env=env@entry=0x5774f6a458c0) at src/eval.c:6271
+#7  0x00005774e3c9e83f in eval_scoped_block (statements=<optimized out>, count=1, env=env@entry=0x5774f6a458c0) at src/eval.c:278
+#8  0x00005774e3c9b24d in eval_statement (stmt=0x5774f761a7a0, env=env@entry=0x5774f6a458c0) at src/eval.c:6356
+#9  0x00005774e3c98be3 in eval_expression (expr=expr@entry=0x5774f761ab10, env=env@entry=0x5774f6a458c0) at src/eval.c:5373
+#10 0x00005774e3c9b230 in eval_statement (stmt=0x5774f761ab10, env=env@entry=0x5774f6a458c0) at src/eval.c:6533
+#11 0x00005774e3c958dc in eval_call_impl (node=node@entry=0x5774f7936f90, env=env@entry=0x5774f6a458c0, bound_name=bound_name@entry=0x0) at src/eval.c:5057
+#12 0x00005774e3c9ad4d in eval_call (env=0x5774f6a458c0, node=0x5774f7936f90) at src/eval.c:3237
+#13 eval_expression (expr=expr@entry=0x5774f7936f90, env=env@entry=0x5774f6a458c0) at src/eval.c:5256
+#14 0x00005774e3c9b472 in eval_statement (stmt=0x5774f7936dc0, env=env@entry=0x5774f6a458c0) at src/eval.c:6034
+#15 0x00005774e3c9e83f in eval_scoped_block (statements=<optimized out>, count=3, env=env@entry=0x5774f6a458c0) at src/eval.c:278
+#16 0x00005774e3c9b24d in eval_statement (stmt=0x5774f7937940, env=env@entry=0x5774f6a458c0) at src/eval.c:6356
+#17 0x00005774e3c98be3 in eval_expression (expr=expr@entry=0x5774f7937e80, env=env@entry=0x5774f6a458c0) at src/eval.c:5373
+#18 0x00005774e3c9b230 in eval_statement (stmt=0x5774f7937e80, env=env@entry=0x5774f6a458c0) at src/eval.c:6533
+#19 0x00005774e3c9e83f in eval_scoped_block (statements=<optimized out>, count=2, env=env@entry=0x5774f6a458c0) at src/eval.c:278
+#20 0x00005774e3c9b24d in eval_statement (stmt=0x5774f7937f40, env=env@entry=0x5774f6a458c0) at src/eval.c:6356
+#21 0x00005774e3c999b3 in eval_expression (expr=expr@entry=0x5774f7938000, env=env@entry=0x5774f6a458c0) at src/eval.c:5375
+#22 0x00005774e3c9b230 in eval_statement (stmt=0x5774f7938000, env=env@entry=0x5774f6a458c0) at src/eval.c:6533
+#23 0x00005774e3c958dc in eval_call_impl (node=node@entry=0x5774f7c4cea0, env=env@entry=0x5774f6a458c0, bound_name=bound_name@entry=0x0) at src/eval.c:5057
+#24 0x00005774e3c9ad4d in eval_call (env=0x5774f6a458c0, node=0x5774f7c4cea0) at src/eval.c:3237
+#25 eval_expression (expr=<optimized out>, env=env@entry=0x5774f6a458c0) at src/eval.c:5256
+#26 0x00005774e3c9b394 in eval_statement (stmt=0x5774f7c4ccf0, env=env@entry=0x5774f6a458c0) at src/eval.c:6063
+#27 0x00005774e3c9e83f in eval_scoped_block (statements=<optimized out>, count=2, env=env@entry=0x5774f6a458c0) at src/eval.c:278
+#28 0x00005774e3c9b24d in eval_statement (stmt=0x5774f7c4d5b0, env=env@entry=0x5774f6a458c0) at src/eval.c:6356
+#29 0x00005774e3c98be3 in eval_expression (expr=expr@entry=0x5774f7c4da50, env=env@entry=0x5774f6a458c0) at src/eval.c:5373
+#30 0x00005774e3c9b230 in eval_statement (stmt=0x5774f7c4da50, env=env@entry=0x5774f6a458c0) at src/eval.c:6533
+#31 0x00005774e3c9e83f in eval_scoped_block (statements=<optimized out>, count=14, env=env@entry=0x5774f6a458c0) at src/eval.c:278
+#32 0x00005774e3c9b24d in eval_statement (stmt=0x5774f7c4edf0, env=env@entry=0x5774f6a458c0) at src/eval.c:6356
+#33 0x00005774e3c9b344 in eval_statement (stmt=0x5774f7c4eeb0, env=env@entry=0x5774f6a458c0) at src/eval.c:6102
+#34 0x00005774e3c958dc in eval_call_impl (node=node@entry=0x5774f77979f0, env=env@entry=0x5774f6a458c0, bound_name=bound_name@entry=0x0) at src/eval.c:5057
+#35 0x00005774e3c9ad4d in eval_call (env=0x5774f6a458c0, node=0x5774f77979f0) at src/eval.c:3237
+#36 eval_expression (expr=<optimized out>, env=env@entry=0x5774f6a458c0) at src/eval.c:5256
+#37 0x00005774e3c9baad in eval_statement (stmt=0x5774f7797820, env=env@entry=0x5774f6a458c0) at src/eval.c:6271
+#38 0x00005774e3c9e83f in eval_scoped_block (statements=<optimized out>, count=1, env=env@entry=0x5774f6a458c0) at src/eval.c:278
+#39 0x00005774e3c9b24d in eval_statement (stmt=0x5774f7797ab0, env=env@entry=0x5774f6a458c0) at src/eval.c:6356

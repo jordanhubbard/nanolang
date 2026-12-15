@@ -1,0 +1,21 @@
+#0  0x000070527db332ea in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#1  0x000070527db345e2 in malloc () from /lib/x86_64-linux-gnu/libc.so.6
+#2  0x00005774e3c7f860 in create_struct (struct_name=<optimized out>, field_names=<optimized out>, field_values=0x5774fd9c34c0, field_count=<optimized out>) at src/env.c:1238
+#3  0x00005774e3c7fbee in env_define_var_with_type_info (env=env@entry=0x5774f6a458c0, name=0x5774f7d87110 "p", type=TYPE_STRUCT, element_type=element_type@entry=TYPE_UNKNOWN, type_info=type_info@entry=0x0, is_mut=is_mut@entry=false, value=...) at src/env.c:717
+#4  0x00005774e3c7fcc0 in env_define_var_with_element_type (env=env@entry=0x5774f6a458c0, name=<optimized out>, type=<optimized out>, element_type=element_type@entry=TYPE_UNKNOWN, is_mut=is_mut@entry=false, value=...) at src/env.c:699
+#5  0x00005774e3c7fcd2 in env_define_var (env=env@entry=0x5774f6a458c0, name=<optimized out>, type=<optimized out>, is_mut=is_mut@entry=false, value=...) at src/env.c:695
+#6  0x00005774e3c95527 in eval_call_impl (node=node@entry=0x5774f791c550, env=env@entry=0x5774f6a458c0, bound_name=bound_name@entry=0x0) at src/eval.c:5037
+#7  0x00005774e3c9ad4d in eval_call (env=0x5774f6a458c0, node=0x5774f791c550) at src/eval.c:3237
+#8  eval_expression (expr=<optimized out>, env=env@entry=0x5774f6a458c0) at src/eval.c:5256
+#9  0x00005774e3c9b394 in eval_statement (stmt=0x5774f791c380, env=env@entry=0x5774f6a458c0) at src/eval.c:6063
+#10 0x00005774e3c958dc in eval_call_impl (node=node@entry=0x5774f792c3e0, env=env@entry=0x5774f6a458c0, bound_name=bound_name@entry=0x0) at src/eval.c:5057
+#11 0x00005774e3c9ad4d in eval_call (env=0x5774f6a458c0, node=0x5774f792c3e0) at src/eval.c:3237
+#12 eval_expression (expr=expr@entry=0x5774f792c3e0, env=env@entry=0x5774f6a458c0) at src/eval.c:5256
+#13 0x00005774e3c9b472 in eval_statement (stmt=0x5774f792c130, env=env@entry=0x5774f6a458c0) at src/eval.c:6034
+#14 0x00005774e3c9e83f in eval_scoped_block (statements=<optimized out>, count=20, env=env@entry=0x5774f6a458c0) at src/eval.c:278
+#15 0x00005774e3c9b24d in eval_statement (stmt=0x5774f792d7a0, env=env@entry=0x5774f6a458c0) at src/eval.c:6356
+#16 0x00005774e3c9dbc2 in run_shadow_tests_scope (verbose=<optimized out>, include_imports=<optimized out>, input_file=0x7ffdbaf9a639 "tests/selfhost_shadow_emitter.nano", modules=0x6, env=0x5774f6a458c0, program=<optimized out>) at src/eval.c:6648
+#17 run_shadow_tests_scope (program=program@entry=0x5774f6a45800, env=env@entry=0x5774f6a458c0, modules=modules@entry=0x5774f6a47340, input_file=input_file@entry=0x7ffdbaf9a639 "tests/selfhost_shadow_emitter.nano", include_imports=<optimized out>, verbose=false) at src/eval.c:6547
+#18 0x00005774e3caeb64 in check_interpreted_shadows (opts=0x7ffdbaf97ee0, input=0x7ffdbaf9a639 "tests/selfhost_shadow_emitter.nano", modules=0x5774f6a47340, env=0x5774f6a458c0, program=0x5774f6a45800) at src/main.c:509
+#19 compile_file (input_file=input_file@entry=0x7ffdbaf9a639 "tests/selfhost_shadow_emitter.nano", output_file=output_file@entry=0x7ffdbaf9a65f "/tmp/e1298/emitP", opts=opts@entry=0x7ffdbaf97ee0) at src/main.c:1189
+#20 0x00005774e3c5c0c6 in main (argc=<optimized out>, argv=<optimized out>) at src/main.c:2241
