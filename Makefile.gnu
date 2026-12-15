@@ -881,6 +881,21 @@ test-gc-struct: $(RUNTIME_OBJECTS) $(COMMON_OBJECTS)
 	@./tests/test_gc_struct
 	@rm -f tests/test_gc_struct
 
+# #1365: shutdown finalizers that release other owners must not make
+# gc_shutdown follow freed list nodes or finalize an owner twice.
+.PHONY: test-gc-shutdown-release
+test-gc-shutdown-release: | $(OBJ_DIR)
+	@echo "Running GC shutdown release tests (#1365)..."
+	$(CC) $(CFLAGS) -UNDEBUG tests/test_gc_shutdown_release.c src/runtime/dyn_array.c src/runtime/gc_struct.c \
+		-o $(OBJ_DIR)/test_gc_shutdown_release $(LDFLAGS)
+	$(OBJ_DIR)/test_gc_shutdown_release
+	$(CC) $(CFLAGS) -UNDEBUG -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer \
+		tests/test_gc_shutdown_release.c src/runtime/dyn_array.c src/runtime/gc_struct.c \
+		-o $(OBJ_DIR)/test_gc_shutdown_release_sanitized $(LDFLAGS)
+	ASAN_OPTIONS=detect_leaks=$(if $(filter Darwin,$(UNAME_S)),0,1) $(OBJ_DIR)/test_gc_shutdown_release_sanitized
+
+test-units: test-gc-shutdown-release
+
 .PHONY: test-vm-ffi
 .PHONY: test-collection-array-exports
 test-collection-array-exports:
