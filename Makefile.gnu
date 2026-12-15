@@ -3327,6 +3327,7 @@ test-quick: build test-empty-record-array-fields test-nominal-record-array-contr
 	@$(MAKE) --no-print-directory test-module-introspection
 	@bash tests/test_make_header_dependencies.sh
 	@bash tests/test_release_workflow.sh
+	@bash tests/test_package_deb.sh
 	@$(MAKE) --no-print-directory test-glut-init
 	@bash tests/test_ci_dependency_install.sh
 	@$(MAKE) --no-print-directory test-validate-modules
@@ -4613,6 +4614,7 @@ test-units: test-release-version
 test-release-version: $(COMPILER_C)
 	@$(TIMEOUT_CMD) python3 -m unittest tests.test_release_version tests.test_generate_root_package_json
 	@bash tests/test_release_workflow.sh
+	@bash tests/test_package_deb.sh
 
 
 release:
@@ -4626,6 +4628,18 @@ release-minor:
 release-major:
 	@echo "Creating major release..."
 	@$(RELEASE_TIMEOUT_CMD) ./scripts/release.sh major
+
+# Release deliverables. `make release` tags and publishes; these build the
+# installable package for this host's architecture into dist/.
+#   make deb                 # dist/nanolang_<version>_<arch>.deb
+#   make deb-smoke           # install it into a scratch root and run it
+DEB_VERSION ?=
+.PHONY: deb deb-smoke
+deb: build vm nvm2c
+	@./scripts/package-deb.sh $(if $(DEB_VERSION),--version $(DEB_VERSION)) --out dist
+
+deb-smoke: deb
+	@./scripts/smoke-deb.sh dist/nanolang_*_$$(dpkg --print-architecture).deb
 
 .PHONY: test-callee-snapshots
 test-callee-snapshots: $(INTERPRETER) nano_virt
