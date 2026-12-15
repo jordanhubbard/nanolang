@@ -1,0 +1,4 @@
+{
+ "_source": "Seconds per test-units prerequisite in the uninstrumented Full Suite workflow (.github/workflows/full-suite.yml) on ubuntu-24.04. Refresh by committing the full-suite-weights artifact of a scheduled run, or with: python3 scripts/ci_test_shard.py summarize --weights-out scripts/full_suite_weights.json <shard reports>. Every unmeasured target is estimated at --default-seconds until the first hosted run measures it.",
+ "seconds": {}
+}

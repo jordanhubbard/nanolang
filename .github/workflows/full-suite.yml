@@ -1,0 +1,192 @@
+name: Full Suite
+
+# I run my whole `make test` on a schedule (#1378). Pull requests run only `make test-quick`,
+# and the full suite takes more than four hours serially, longer than one hosted job may run.
+# I split it without dropping anything:
+#   - units: test-units in eight shards balanced by measured seconds (scripts/ci_test_shard.py);
+#   - rest:  everything else `make test` runs (build, shadow-check, userguide-export and
+#            test-impl-tail), in the same order and with the same compiler selection;
+#   - full-suite: one verdict from both, plus refreshed shard weights.
+#
+# Budget (documented in docs/release-gates/README.md): every job fits GitHub's 360-minute
+# hosted maximum as 25 minutes of setup, 120 to build and 210 to test. The rest job's
+# TEST_TIMEOUT alarm (200 minutes) fires before its step limit, so a hang reports which command
+# it was in. All nine jobs run in parallel, so the whole run takes about one job's wall time.
+on:
+  schedule:
+    # Daily at 03:17 UTC, off the hour to avoid the scheduler's top-of-hour queue.
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: full-suite-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  NANO_VERIFY_CORPUS_LOG_ROOT: .test_output/verifier-corpus
+  NANO_SHADOW_TIMEOUT_SECONDS: "120"
+  NANO_SHADOW_TRACE: "1"
+  NANO_VM_EXAMPLE_SHADOW_TIMEOUT_SECONDS: "60"
+  BOOTSTRAP_NANOISA_TIMEOUT: "5400"
+  CMD_TIMEOUT: "1800"
+  # Keep --count in the units job equal to the length of its shard matrix.
+  FULL_SUITE_SHARDS: "8"
+
+jobs:
+  units:
+    name: Full Suite Units (shard ${{ matrix.shard }}/8)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6, 7, 8]
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        timeout-minutes: 25
+        run: |
+          ./scripts/ci-apt-install.sh \
+            build-essential valgrind pkg-config \
+            libssl-dev libffi-dev libsqlite3-dev \
+            libsdl2-dev libsdl2-image-dev libsdl2-mixer-dev libsdl2-ttf-dev \
+            libncurses-dev libreadline-dev \
+            libevent-dev libuv1-dev libbullet-dev \
+            libglfw3-dev libglew-dev freeglut3-dev \
+            libutf8proc-dev gforth python3-yaml xvfb
+
+      - name: Build
+        timeout-minutes: 120
+        run: make build
+
+      - name: Run this shard of test-units
+        # I select the corpus compiler exactly as `make test` does before it runs test-units.
+        timeout-minutes: 210
+        run: |
+          rm -f bin/nanoc
+          ln -sf nanoc_c bin/nanoc
+          python3 scripts/ci_test_shard.py run --goal test-units \
+            --weights scripts/full_suite_weights.json \
+            --count "$FULL_SUITE_SHARDS" --index $(( ${{ matrix.shard }} - 1 )) \
+            --report ".test_output/full-suite-units-${{ matrix.shard }}.json" \
+            NANOLANG_COMPILER="$PWD/bin/nanoc_c"
+
+      - name: Retain shard timing
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: full-suite-units-timing-${{ github.run_attempt }}-${{ matrix.shard }}
+          path: .test_output/full-suite-units-${{ matrix.shard }}.json
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Retain failure logs
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: full-suite-units-logs-${{ github.run_attempt }}-${{ matrix.shard }}
+          path: |
+            .test_output/
+            obj/component-logs/
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 7
+
+  rest:
+    name: Full Suite (everything but test-units)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        timeout-minutes: 25
+        run: |
+          ./scripts/ci-apt-install.sh \
+            build-essential valgrind pkg-config \
+            libssl-dev libffi-dev libsqlite3-dev \
+            libsdl2-dev libsdl2-image-dev libsdl2-mixer-dev libsdl2-ttf-dev \
+            libncurses-dev libreadline-dev \
+            libevent-dev libuv1-dev libbullet-dev \
+            libglfw3-dev libglew-dev freeglut3-dev \
+            libutf8proc-dev gforth python3-yaml xvfb
+
+      - name: Build
+        timeout-minutes: 120
+        run: make build
+
+      - name: Run make test without test-units
+        # The units job runs test-units; TEST_IMPL_GOAL=test-impl-tail runs the rest of test-impl.
+        timeout-minutes: 210
+        run: make test TEST_IMPL_GOAL=test-impl-tail TEST_TIMEOUT=12000
+
+      - name: Retain failure logs
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: full-suite-rest-logs-${{ github.run_attempt }}
+          path: |
+            .test_output/
+            obj/component-logs/
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 7
+
+  full-suite:
+    name: Full Suite
+    needs: [units, rest]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Download every shard's timing
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          pattern: full-suite-units-timing-${{ github.run_attempt }}-*
+          path: ${{ runner.temp }}/timing
+          merge-multiple: true
+
+      - name: Rank the suite and refresh shard weights
+        id: summary
+        continue-on-error: true
+        run: |
+          shopt -s nullglob
+          reports=("$RUNNER_TEMP"/timing/*.json)
+          cp scripts/full_suite_weights.json "$RUNNER_TEMP/full_suite_weights.json"
+          echo "${#reports[@]} of $FULL_SUITE_SHARDS shard reports"
+          test "${#reports[@]}" -gt 0 || exit 1
+          python3 scripts/ci_test_shard.py summarize --top 60 \
+            --weights-out "$RUNNER_TEMP/full_suite_weights.json" "${reports[@]}"
+          test "${#reports[@]}" -eq "$FULL_SUITE_SHARDS"
+
+      - name: Retain refreshed weights
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: full-suite-weights-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/full_suite_weights.json
+          if-no-files-found: ignore
+          retention-days: 30
+
+      - name: Decide from both halves
+        env:
+          UNITS: ${{ needs.units.result }}
+          REST: ${{ needs.rest.result }}
+          SUMMARY: ${{ steps.summary.outcome }}
+        run: |
+          echo "units=$UNITS rest=$REST shard-summary=$SUMMARY"
+          test "$UNITS" = success && test "$REST" = success && test "$SUMMARY" = success
