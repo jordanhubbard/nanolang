@@ -22,6 +22,8 @@ milestone.
 ### Changed
 - gate `scripts/release.sh` on `make test-quick` and wait for every required
   PR check to register before watching it (#1380, #1389, #1598)
+- run the `scripts/release.sh` test gate with the deadlines of CI's
+  `make test-quick` step, so a release host passes what CI passes
 - run the release qualification Linux legs and the user-guide Pages build on
   the admitted Ubuntu 24.04 image (#1376, #1379, #1382)
 - report hosted Darwin capture tool identities before selecting them (#1385)

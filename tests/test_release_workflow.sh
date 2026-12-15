@@ -126,4 +126,23 @@ contexts=$(PATH="$work/bin:$PATH" bash -c 'source scripts/release.sh; release_re
 [[ $(RELEASE_TEST_TARGET='test' bash -c 'source scripts/release.sh; release_test_target') == test ]] \
     || fail "RELEASE_TEST_TARGET is not honoured"
 
+# The release gate runs with CI's "Run test suite" deadlines unless the caller
+# overrides them; a fake make records what it was given.
+mkdir -p "$work/makebin"
+cat > "$work/makebin/make" <<'FAKE'
+#!/bin/bash
+printf '%s %s %s %s %s %s\n' "$*" "$BOOTSTRAP_NANOISA_TIMEOUT" "$NANO_SHADOW_TIMEOUT_SECONDS" \
+    "$NANO_VM_EXAMPLE_SHADOW_TIMEOUT_SECONDS" "$TEST_TIMEOUT" "$CMD_TIMEOUT"
+FAKE
+chmod +x "$work/makebin/make"
+gate=$(env -u BOOTSTRAP_NANOISA_TIMEOUT -u NANO_SHADOW_TIMEOUT_SECONDS -u NANO_VM_EXAMPLE_SHADOW_TIMEOUT_SECONDS \
+    -u TEST_TIMEOUT -u CMD_TIMEOUT PATH="$work/makebin:$PATH" \
+    bash -c 'source scripts/release.sh; run_release_tests test-quick')
+[[ "$gate" == "test-quick 5400 120 60 3600 1800" ]] || fail "release gate does not use CI deadlines: $gate"
+gate=$(BOOTSTRAP_NANOISA_TIMEOUT=9000 CMD_TIMEOUT=7 PATH="$work/makebin:$PATH" \
+    bash -c 'source scripts/release.sh; run_release_tests test')
+[[ "$gate" == test\ 9000\ *\ 7 ]] || fail "release gate ignores caller deadlines: $gate"
+require_line 'if ! run_release_tests "$test_target" > "$test_output_file" 2>&1; then'
+
 printf 'release workflow checks passed\n'
+
