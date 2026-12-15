@@ -7263,3 +7263,9 @@ test-compound-list-dispatch: $(COMPILER_C) nano_virt nano_vm
 	python3 -m unittest -v tests.test_compound_list_dispatch
 
 test-units: test-compound-list-dispatch test-vm-list-intrinsics
+
+.PHONY: test-http-server-header
+test-http-server-header:
+	python3 -m unittest -v tests.test_http_server_header
+
+test-units: test-http-server-header
