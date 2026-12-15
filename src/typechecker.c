@@ -9,6 +9,7 @@
 #include "generic_bindings.h"
 #include "native_type_key.h"
 #include "module_symbol.h"
+#include "generic_list_operation.h"
 
 /* Use json_diagnostics without including json_diagnostics.h (DiagnosticSeverity conflict
  * with compiler_schema.h). Declare only what we need via extern. */
@@ -1161,7 +1162,7 @@ const char *get_struct_type_name(ASTNode *expr, Environment *env) {
             /* Special handling for generic list get functions: List_TypeName_get */
             const char *func_name = expr->as.call.name;
             if (func_name && (!strncmp(func_name, "List_", 5) || !strncmp(func_name, "list_", 5))) {
-                const char *func_suffix = strrchr(func_name, '_');
+                const char *func_suffix = nano_list_operation_suffix(env, func_name);
                 if (func_suffix && strcmp(func_suffix, "_get") == 0) {
                     /* Extract type name: "List_MyToken_get" -> "MyToken" */
                     const char *type_start = func_name + 5;  /* Skip "List_" */
@@ -2509,6 +2510,24 @@ static bool payload_annotations_compatible(const TypeInfo *expected, const TypeI
     return type_infos_equal(expected, actual);
 }
 
+/* I name a generic list receiver's element when the checked source fixes it;
+ * NULL means the receiver carries no nominal element I can compare. */
+static char *compound_list_receiver_element(ASTNode *arg, Environment *env) {
+    if (!arg) return NULL;
+    if (arg->type == AST_IDENTIFIER) {
+        Symbol *symbol = env_get_var(env, arg->as.identifier);
+        if (symbol && symbol->type == TYPE_LIST_GENERIC && symbol->struct_type_name)
+            return strdup(symbol->struct_type_name);
+        return NULL;
+    }
+    if (arg->type != AST_CALL || !arg->as.call.name) return NULL;
+    const char *name = arg->as.call.name;
+    const char *suffix = nano_list_operation_suffix(env, name);
+    if (!suffix || strncmp(name, "list_", 5) ||
+        (strcmp(suffix, "_new") && strcmp(suffix, "_with_capacity"))) return NULL;
+    return strndup(name + 5, (size_t)(suffix - name - 5));
+}
+
 static Type check_expression_impl(ASTNode *expr, Environment *env) {
     switch (expr->type) {
         case AST_NUMBER:
@@ -3607,7 +3626,7 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
                 const char *func_name = expr->as.call.name;
                 if (func_name && strncmp(func_name, "list_", 5) == 0) {
                     /* Find the last underscore to identify the operation */
-                    const char *func_suffix = strrchr(func_name, '_');
+                    const char *func_suffix = nano_list_operation_suffix(env, func_name);
                     if (func_suffix) {
                         /* Extract type name: "list_MyType_new" -> "MyType" */
                         const char *type_start = func_name + 5;  /* Skip "list_" */
@@ -3625,9 +3644,29 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
                                 /* Type check based on the operation */
                                 const char *operation = func_suffix + 1;  /* Skip the '_' */
                                 
-                                /* Type check arguments */
+                                /* I validate newly admitted compound calls before lowering them. */
+                                bool constructor = !strcmp(operation, "with_capacity");
+                                bool receiver = !strcmp(operation, "is_empty") || !strcmp(operation, "capacity");
+                                if ((constructor || receiver) && expr->as.call.arg_count != 1) {
+                                    emit_context_error("E003 ARITY MISMATCH", expr->line, expr->column, 1,
+                                        "I require one argument for this compound list operation.",
+                                        "Pass a capacity integer or a matching list receiver.");
+                                    free(type_name);
+                                    return TYPE_UNKNOWN;
+                                }
                                 for (int i = 0; i < expr->as.call.arg_count; i++) {
-                                    check_expression(expr->as.call.args[i], env);
+                                    Type actual = check_expression(expr->as.call.args[i], env);
+                                    char *element = receiver ? compound_list_receiver_element(expr->as.call.args[i], env) : NULL;
+                                    bool foreign = element && strcmp(element, type_name) != 0;
+                                    free(element);
+                                    if ((constructor && actual != TYPE_INT) ||
+                                        (receiver && (actual != TYPE_LIST_GENERIC || foreign))) {
+                                        emit_context_error("E001 TYPE MISMATCH", expr->line, expr->column, 1,
+                                            "I require the declared compound list operand type.",
+                                            "Pass an integer capacity or a list of this declared element type.");
+                                        free(type_name);
+                                        return TYPE_UNKNOWN;
+                                    }
                                 }
                                 
                                 /* Return appropriate type based on operation */

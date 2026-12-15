@@ -611,6 +611,9 @@ static ffi_type *callback_native_type(uint8_t tag) {
     }
 }
 
+/* Owner-heap list operations run in-process against the selected VM heap. */
+#include "list_intrinsics.inc"
+
 /* I reuse the service check only inside one synchronous dispatch, before foreign code runs. */
 static bool vm_ffi_call_checked(const NvmModule *module, uint32_t import_idx,
                  NanoValue *args, int arg_count,
@@ -643,6 +646,15 @@ bool vm_ffi_call_vm_classified(VmState *vm, const NvmModule *module,
     const NvmCallbackContract *policy = NULL;
     for (uint32_t i = 0; i < module->callback_contract_count; i++)
         if (module->callback_contracts[i].import_idx == import_idx) { policy = &module->callback_contracts[i]; break; }
+    const NanoListIntrinsicContract *list = vm_list_import(module, import_idx);
+    if (list) {
+        if (policy) {
+            snprintf(error_msg, error_msg_size, "I do not attach callbacks to owner-heap list operations");
+            return false;
+        }
+        return vm_list_intrinsic(module, import_idx, list, args, arg_count,
+                                 result, &vm->heap, error_msg, error_msg_size);
+    }
     if (!policy) {
         return vm->isolate_ffi
             ? vm_ffi_call_cop(vm, module, import_idx, args, arg_count, result, &vm->heap, error_msg, error_msg_size)
@@ -825,6 +837,9 @@ static bool vm_ffi_call_checked(const NvmModule *module, uint32_t import_idx,
                  NanoValue *result, VmHeap *heap,
                  char *error_msg, size_t error_msg_size) {
     if (callback_contract_pending(module, import_idx, error_msg, error_msg_size)) return false;
+    const NanoListIntrinsicContract *list = vm_list_import(module, import_idx);
+    if (list) return vm_list_intrinsic(module, import_idx, list, args, arg_count,
+                                     result, heap, error_msg, error_msg_size);
     if (!ffi_loader_is_initialized()) vm_ffi_init();
 
     if (import_idx >= module->import_count) {
@@ -1292,6 +1307,13 @@ bool vm_ffi_call_cop(VmState *vm, const NvmModule *module, uint32_t import_idx,
         snprintf(error_msg, error_msg_size, "I require a valid isolated argument count and result");
         return false;
     }
+    const NanoListIntrinsicContract *list = vm_list_import(module, import_idx);
+    if (list) {
+        if (!vm || heap != &vm->heap || !pthread_equal(vm->owner_thread, pthread_self()) ||
+            callback_contract_pending(module, import_idx, error_msg, error_msg_size)) return false;
+        return vm_list_intrinsic(module, import_idx, list, args, arg_count,
+                                 result, heap, error_msg, error_msg_size);
+    }
     if (callback_contract_pending(module, import_idx, error_msg, error_msg_size)) return false;
     if (!cop_ensure(vm, module, error_msg, error_msg_size)) {
         /* Isolation was explicitly requested (this function only runs under
@@ -1469,6 +1491,13 @@ bool vm_ffi_call_cop_batch(VmState *vm, const NvmModule *module,
 
     for (int i = 0; i < count; i++)
         if (callback_contract_pending(module, calls[i].import_idx, error_msg, error_msg_size)) return false;
+
+    for (int i = 0; i < count; ++i) {
+        if (vm_list_import(module, calls[i].import_idx)) {
+            snprintf(error_msg, error_msg_size, "I require individual owner-heap dispatch for list operations");
+            return false;
+        }
+    }
 
     if (!cop_ensure(vm, module, error_msg, error_msg_size)) {
         snprintf(error_msg, error_msg_size,
