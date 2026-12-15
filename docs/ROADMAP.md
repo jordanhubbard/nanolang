@@ -16964,7 +16964,7 @@ I retain both original gate failures, artifact identities, commands and scoped l
 ## I carry the defects found while releasing 5.1.0 (#1378, #1379, #1380, 2026-12-11)
 - [ ] I complete and CI-qualify my full `make test` suite: it exceeds four hours, `test-affine-scalar-union-source` hardcodes a macOS clang path and `test-nanoisa-functional-arrays` no longer finds `FUNCREF dep_a_value` (#1378).
 - [ ] I pin my GitHub Pages user-guide workflow off the `ubuntu-latest` binutils 2.46 capture failure (#1379).
-- [ ] I decide my release test gate and harden `release.sh` so it waits for release PR checks to register (#1380).
+- [x] I decide my release test gate and harden `release.sh` so it waits for release PR checks to register (#1380). The gate is `make test-quick` (`RELEASE_TEST_TARGET=test` opts into the full suite); the script waits for every required context to register, and `tests/test_release_workflow.sh` drives that wait through a fake `gh`.
 
 ## I retain the fixed64-call callable-name cohort evidence (#1140, adopted 2026-12-12)
 - [ ] Under #1140 I check a caller-owned record callback across repeated ordinary language reads with actual ASan/UBSan env/eval objects. I distinguish borrowed field reads from owned function bindings, retain any refusal and preserve caller identity before adding callable cleanup.

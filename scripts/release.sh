@@ -224,6 +224,77 @@ update_package_json() {
     success "package.json updated"
 }
 
+# Print the status-check contexts that protect a base branch, one per line,
+# from its rulesets and from classic branch protection. Empty output means the
+# branch requires none (or I cannot read them; the merge itself still enforces
+# protection).
+release_required_contexts() {
+    local base=$1
+    local rules="" classic=""
+    # gh api prints an error body (for example "Branch not protected") on
+    # stdout, so I keep a query's output only when it succeeds.
+    rules=$(gh api "repos/{owner}/{repo}/rules/branches/$base" \
+        --jq '.[] | select(.type == "required_status_checks") | .parameters.required_status_checks[].context' \
+        2>/dev/null) || rules=""
+    classic=$(gh api "repos/{owner}/{repo}/branches/$base/protection/required_status_checks" \
+        --jq '.contexts[]' 2>/dev/null) || classic=""
+    printf '%s\n%s\n' "$rules" "$classic" | sed '/^$/d' | sort -u
+}
+
+# Wait until GitHub has registered the checks a new release PR needs (#1380).
+# A fresh branch reports "no checks" for a while, and some checks register
+# before the required ones; `gh pr checks --watch` returns as soon as every
+# check it can see has finished, so watching too early lets the merge race the
+# required checks. `gh pr checks` also exits 8 while checks are pending, so its
+# exit status cannot decide readiness. I read check names from its JSON output
+# instead, and wait until every required context (or, with none required, at
+# least one check) is present. RELEASE_CHECKS_WAIT_SECONDS (default 1800) and
+# RELEASE_CHECKS_POLL_SECONDS (default 15) bound the wait.
+wait_for_release_pr_checks() {
+    local pr_url=$1
+    local required_contexts=${2:-}
+    local wait_seconds=${RELEASE_CHECKS_WAIT_SECONDS:-1800}
+    local poll_seconds=${RELEASE_CHECKS_POLL_SECONDS:-15}
+    local deadline=$(( SECONDS + wait_seconds ))
+    local names missing="" last_error="" error_file
+    error_file=$(mktemp)
+    while :; do
+        names=$(gh pr checks "$pr_url" --json name --jq '.[].name' 2>"$error_file" || true)
+        last_error=$(cat "$error_file")
+        if [[ -n "$names" ]]; then
+            if [[ -z "$required_contexts" ]]; then
+                rm -f "$error_file"
+                return 0
+            fi
+            missing=$(comm -23 <(printf '%s\n' "$required_contexts" | sort -u) \
+                <(printf '%s\n' "$names" | sort -u))
+            if [[ -z "$missing" ]]; then
+                rm -f "$error_file"
+                return 0
+            fi
+        fi
+        if (( SECONDS >= deadline )); then
+            break
+        fi
+        sleep "$poll_seconds"
+    done
+    rm -f "$error_file"
+    warn "Release PR checks were not ready after ${wait_seconds}s."
+    if [[ -n "$missing" ]]; then
+        printf 'Required checks not yet registered:\n%s\n' "$missing" >&2
+    elif [[ -n "$last_error" ]]; then
+        printf 'Last gh pr checks error: %s\n' "$last_error" >&2
+    fi
+    return 1
+}
+
+# The local release test gate. I default to `test-quick`: the same suite CI
+# runs on every PR. The full `make test` exceeds four hours and is not
+# CI-qualified (#1378); RELEASE_TEST_TARGET=test opts back into it (#1380).
+release_test_target() {
+    printf '%s\n' "${RELEASE_TEST_TARGET:-test-quick}"
+}
+
 # Create git tag and release notes
 create_release() {
     local version=$1
@@ -297,36 +368,16 @@ Co-authored-by: factory-droid[bot] <138933559+factory-droid[bot]@users.noreply.g
         --body "Prepare the v$version release.")
 
     info "Waiting for release PR checks..."
-    # `gh pr checks` exits 8 while any check is pending and 1 when any fails, so
-    # its exit status cannot tell "no checks yet" from "checks are running"
-    # (#1380). I decide readiness from its output instead, and I wait up to ten
-    # minutes for GitHub to register the first check run on the new branch.
-    local i
-    local checks_ready=0
-    local checks_output
-    local checks_rc
-    for i in $(seq 1 60); do
-        checks_rc=0
-        checks_output=$(gh pr checks "$pr_url" 2>&1) || checks_rc=$?
-        # gh exits 0 (all passed), 1 (some failed or an error) or 8 (some
-        # pending), so I read the output: a check line is "name<TAB>status".
-        # An error message or "no checks reported" has no such line.
-        if printf '%s\n' "$checks_output" | grep -qE $'\t(pass|fail|pending|skipping|cancel)'; then
-            checks_ready=1
-            break
-        fi
-        sleep 10
-    done
-    if [[ "$checks_ready" -ne 1 ]]; then
-        error "Release PR checks did not appear within ten minutes."
+    local required_contexts
+    required_contexts=$(release_required_contexts main)
+    if ! wait_for_release_pr_checks "$pr_url" "$required_contexts"; then
+        error "Release PR checks did not register on $pr_url. Rerun the remaining steps by hand or raise RELEASE_CHECKS_WAIT_SECONDS."
     fi
     # I gate the merge on the checks the repository requires. Qualification
     # legs that are not required can fail without blocking a release; they are
     # recorded in the changelog instead. If no check is marked required I fall
     # back to watching every check.
-    local required_output
-    required_output=$(gh pr checks "$pr_url" --required 2>&1 || true)
-    if [[ -n "$required_output" && "$required_output" != *"no required checks"* ]]; then
+    if [[ -n "$required_contexts" ]]; then
         gh pr checks "$pr_url" --required --watch --fail-fast
     else
         gh pr checks "$pr_url" --watch --fail-fast
@@ -423,8 +474,8 @@ main() {
     # Run tests before release (capture output for release notes)
     info "Running tests..."
     local test_output_file=$(mktemp)
-    # RELEASE_TEST_TARGET selects the gate (default: the full `make test`).
-    local test_target="${RELEASE_TEST_TARGET:-test}"
+    local test_target
+    test_target=$(release_test_target)
     info "Release test target: make ${test_target}"
     if ! make "$test_target" > "$test_output_file" 2>&1; then
         tail -n 40 "$test_output_file" >&2 || true
@@ -449,5 +500,7 @@ main() {
     echo ""
 }
 
-# Run main
-main "$@"
+# Run main unless a test sourced me for my helper functions.
+if [[ "${BASH_SOURCE[0]}" == "$0" ]]; then
+    main "$@"
+fi
