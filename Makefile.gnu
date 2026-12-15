@@ -7404,3 +7404,9 @@ test-symbol-prefix-map-key: nano_vm nvm2c
 	python3 -m unittest -v tests.test_symbol_prefix_map_key_1263
 
 test-units: test-symbol-prefix-map-key
+
+.PHONY: test-nanovirt-qualified-call-projection
+test-nanovirt-qualified-call-projection: nano_virt nano_vm
+	python3 -m unittest -v tests.test_nanovirt_qualified_call_projection
+
+test-units: test-nanovirt-qualified-call-projection
