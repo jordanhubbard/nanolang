@@ -1,0 +1,5 @@
+# Preserved indices from missing managed workspaces
+
+The working directories were already missing before this sweep. This archive preserves surviving original HEAD histories and staged index trees only. Unstaged files and untracked files were unavailable; no claim of recovering or inspecting those missing files is made. The manifest marks working_state_unavailable and records no working tree. Existing exact GitHub HEAD/tree matches were checked before exporting other retained data.
+
+Restore into a disposable full clone with `git fetch /path/to/recovered.bundle refs/recovery/*:refs/recovery/*`. Inspect the manifest and original-head/index recovery commits. The retained raw indexes and private original-path map remain in local audit evidence. No Git registrations were pruned. Source Git controls were checked for inactivity; exported blobs were credential-scanned and the bundle was independently restored using only GitHub prerequisites. The archive adds data only and does not integrate the recovered implementation histories.
