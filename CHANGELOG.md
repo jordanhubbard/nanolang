@@ -6,9 +6,9 @@ I record notable changes here using [Keep a Changelog](https://keepachangelog.co
 
 ## [5.1.1] - 2026-12-15
 
-I publish v5.1.1 as a release-hardening patch on top of v5.1.0. It changes no
-language or runtime semantics: it hardens my release controller, my CI images
-and my test fixtures, and it ships checksummed deliverables. The broader
+I publish v5.1.1 as a release-hardening patch on top of v5.1.0. It hardens my
+release controller, my CI images and my test fixtures, fixes compound generic
+list calls (#1322), and ships checksummed deliverables. The broader
 v5.1.0 deferrals (NanoISA-only compilation, matching compiler bytecode, #1378
 full-suite qualification and #1383 sanitizer budget) stay in the v5.2.0
 milestone.
@@ -36,6 +36,9 @@ milestone.
 - assert each shadow binds its own callback owner, not one opcode (#1391)
 - let the release version test accept earlier candidates in the changelog (#1392)
 - put the owned-union fixture's CHECK on its own line (#1393)
+- keep compound generic list calls such as `list_Point_with_capacity` and
+  `list_Point_is_empty` through checking, shadows, the interpreter and VM
+  lowering (#1322, #1606)
 - give the websocket lowerer's `nvm2c` translation the compile budget so
   `make test-quick` passes on a 4-core release host
 
