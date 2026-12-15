@@ -1017,6 +1017,72 @@ void test_eval_hashmap_has_and_remove(void) {
     run_ctx_free(&ctx);
 }
 
+/* #1295: map_new records each map in the environment that owns it; the
+ * environment retires every map still held when it is freed. These controls
+ * cover a map handle returned to C, explicit map_free, rehash and
+ * an integer that was never produced by map_new. */
+void test_eval_hashmap_environment_custody(void) {
+    RunCtx ctx;
+    bool ok = run_ctx_init(&ctx,
+        "fn make_map() -> HashMap<string, int> {\n"
+        "    let mut m: HashMap<string, int> = (map_new)\n"
+        "    (map_put m \"k\" 7)\n"
+        "    return m\n"
+        "}\n"
+        "fn read_map(m: HashMap<string, int>) -> int { return (map_get m \"k\") }\n"
+        "fn grow() -> int {\n"
+        "    let mut m: HashMap<int, int> = (map_new)\n"
+        "    let mut i: int = 0\n"
+        "    while (< i 100) {\n"
+        "        (map_put m i (* i 2))\n"
+        "        set i (+ i 1)\n"
+        "    }\n"
+        "    (map_remove m 3)\n"
+        "    (map_put m 4 1)\n"
+        "    let s: int = (map_size m)\n"
+        "    (map_clear m)\n"
+        "    return (+ s (map_size m))\n"
+        "}\n"
+        "fn freed() -> int {\n"
+        "    let mut m: HashMap<string, int> = (map_new)\n"
+        "    (map_put m \"z\" 1)\n"
+        "    (map_free m)\n"
+        "    return 1\n"
+        "}\n"
+        "fn main() -> int { return 0 }\n"
+        "shadow make_map { assert (== (map_get (make_map) \"k\") 7) }\n"
+        "shadow read_map { assert (== (read_map (make_map)) 7) }\n"
+        "shadow grow { assert (== (grow) 99) }\n"
+        "shadow freed { assert (== (freed) 1) }\n"
+    );
+    ASSERT(ok);
+
+    int base = ctx.env->owned_map_count;
+    Value m = call_function("make_map", NULL, 0, ctx.env);
+    ASSERT(m.type == VAL_INT);
+    ASSERT(ctx.env->owned_map_count == base + 1);
+    /* The handle returned to C stays valid while its environment lives. */
+    Value r = call_function("read_map", &m, 1, ctx.env);
+    ASSERT_EQ(r.as.int_val, 7);
+
+    r = call_function("grow", NULL, 0, ctx.env);
+    ASSERT_EQ(r.as.int_val, 99);
+    ASSERT(ctx.env->owned_map_count == base + 2);
+
+    /* Explicit map_free gives up custody, so teardown cannot free it twice. */
+    r = call_function("freed", NULL, 0, ctx.env);
+    ASSERT_EQ(r.as.int_val, 1);
+    ASSERT(ctx.env->owned_map_count == base + 2);
+
+    /* An integer that map_new never returned is not adopted or released. */
+    int marker = 0;
+    ASSERT(!env_release_map(ctx.env, &marker));
+    ASSERT(ctx.env->owned_map_count == base + 2);
+    ASSERT(!env_own_map(ctx.env, NULL));
+
+    run_ctx_free(&ctx);
+}
+
 void test_eval_union_types(void) {
     RunCtx ctx;
     bool ok = run_ctx_init(&ctx,
@@ -3139,6 +3205,7 @@ int main(void) {
     TEST(builtins_registry_lookup);
     TEST(eval_hashmap_operations);
     TEST(eval_hashmap_has_and_remove);
+    TEST(eval_hashmap_environment_custody);
     TEST(eval_union_types);
     TEST(eval_tuple_types);
     TEST(eval_cond_expression);

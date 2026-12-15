@@ -1,5 +1,6 @@
 ## My compiler import budget on main
 
+- [ ] Under #1295 I retire constructor-owned interpreter HashMaps from main: `map_new` records each core in its environment, `map_free` releases custody first, and `free_environment` retires the remainder exactly once. Only map_new pointers are adopted; arbitrary integers never are. The full evaluator under ASan/UBSan/leak drops from 29497 bytes/844 allocations to 28645/838, removing exactly the historical852/6 from `test_eval_hashmap_operations`/`test_eval_hashmap_has_and_remove`; the new environment-custody control passes in both profiles. The remaining unrelated evaluator leaks and the platform/final-candidate gates stay open.
 - [ ] Under #1363 I port the reviewed `6138aeb6` correction onto main: `parser_with_position` and `parser_with_error` become exact record updates (`{ ..p, field: v }`) instead of 80-field scalar-update literals, and I add the source/list-independence shadow. I keep the 50000 global, 20000 per-file and 5000 file import guards, every assertion and every shadow selection. My approximate main closure drops 44687 to 44544 lines (143 lines of headroom). The C seed and seed-verify pass with the new shadows, and `make check-fast` passes. Native emitter deadline (#1298) and full release acceptance stay open.
 
 ## My HTTP server request and execution boundaries
