@@ -7392,3 +7392,9 @@ test-release-delivery-plan:
 	python3 -m unittest -v tests.test_release_delivery_plan
 
 test-units: test-release-delivery-plan
+
+.PHONY: test-symbol-prefix-map-key
+test-symbol-prefix-map-key: nano_vm nvm2c
+	python3 -m unittest -v tests.test_symbol_prefix_map_key_1263
+
+test-units: test-symbol-prefix-map-key

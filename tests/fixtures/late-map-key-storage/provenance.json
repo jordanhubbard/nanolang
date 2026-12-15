@@ -1,0 +1,16 @@
+{
+  "issue": 1263,
+  "module_sha256": "a094d39de11b0351b5cfe8e416abb41550e8f9e8d8520ab5c5b795c52e436ae8",
+  "module_bytes": 814560,
+  "source_commit": "8fa1025477ca2b7db9266f1019b7192de20175d1",
+  "source_fixture_sha256": "af39c6d8c4b605424ea81a82adcc45a7c951a444d72ce8869bf8bc8616fe61fe",
+  "archive_manifest_sha256": "d22a3e68664b7de7f3645f6b7f9e47e5eade80a3ec76e053601a794a544fcbbe",
+  "archive_path": "docs/evidence/darwin-current-source-20261124/diagnostics/symbol-prefix-map-storage-refusal-linux-20261126",
+  "module_record": "failed/baseline/products/c-producer.nvm",
+  "source_record": "failed/baseline/fixture.nano",
+  "expected_entry_stdout": "SCOPE-COPY-OK\n",
+  "original_translation_seconds": 600,
+  "original_native_build_seconds": 600,
+  "original_entry_seconds": 60,
+  "full24_report_qualification": false
+}

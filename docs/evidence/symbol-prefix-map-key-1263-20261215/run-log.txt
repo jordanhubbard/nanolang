@@ -1,0 +1,55 @@
+# vm
+
+real	0m0.475s
+user	0m0.393s
+sys	0m0.051s
+0000000   S   C   O   P   E   -   C   O   P   Y   -   O   K  \n
+0000016
+# current nvm2c
+I cannot translate '/tmp/w1263/symbol-prefix.nvm': import 20 (vm_bytes_from_string) requires an exact builtin host ABI; nvm2c refuses CALL_EXTERN
+
+real	0m0.245s
+user	0m0.237s
+sys	0m0.007s
+# diag detach-all (unique HM key uses: fn off kind)
+fn=357 off=22 kind=1
+fn=357 off=36 kind=1
+fn=358 off=61 kind=1
+fn=416 off=19 kind=1
+fn=416 off=34 kind=1
+fn=416 off=49 kind=1
+fn=416 off=64 kind=1
+fn=416 off=79 kind=1
+fn=417 off=19 kind=1
+fn=417 off=34 kind=1
+fn=417 off=49 kind=1
+fn=417 off=64 kind=1
+fn=417 off=79 kind=1
+fn=418 off=14 kind=1
+fn=418 off=14 kind=2
+fn=418 off=26 kind=1
+fn=419 off=14 kind=1
+fn=419 off=14 kind=2
+fn=419 off=26 kind=1
+fn=502 off=75 kind=1
+fn=503 off=20 kind=1
+fn=503 off=32 kind=1
+fn=503 off=79 kind=1
+fn=503 off=91 kind=1
+fn=644 off=158 kind=1
+fn=644 off=170 kind=1
+fn=644 off=472 kind=1
+fn=644 off=585 kind=1
+fn=644 off=722 kind=1
+fn=644 off=899 kind=1
+fn=663 off=93 kind=1
+fn=663 off=93 kind=2
+fn=664 off=29 kind=1
+fn=664 off=29 kind=2
+fn=664 off=43 kind=1
+I cannot translate 'symbol-prefix.nvm': I found invalid aggregate shape constraints during ARR_LITERAL in function 0 at offset 0: I cannot resolve an invalid shape ID
+
+real	0m22.160s
+user	0m21.723s
+sys	0m0.434s
+a8c4342abf0f1cd0488363aa9a631a88152688a96694917cc01474b174d0c3dd  /tmp/w1263/diag/nvm2c_diag.c
