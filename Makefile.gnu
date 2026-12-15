@@ -7282,3 +7282,9 @@ test-compound-list-dispatch: $(COMPILER_C) nano_virt nano_vm
 	python3 -m unittest -v tests.test_compound_list_dispatch
 
 test-units: test-compound-list-dispatch test-vm-list-intrinsics
+
+.PHONY: test-cstr-substring-bounds
+test-cstr-substring-bounds:
+	python3 -m unittest -v tests.test_cstr_substring_bounds
+
+test-units: test-cstr-substring-bounds
