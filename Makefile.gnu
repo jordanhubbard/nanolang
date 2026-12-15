@@ -1394,6 +1394,22 @@ test-reference-eval-transport:
 
 test-nanocore: test-reference-eval-transport
 
+# I check bounded production-AST/NanoCore/NanoISA certificates (#1287).
+# This is per-artifact validation plus Coq model theorems, not compiler refinement.
+PRODUCTION_BRIDGE_OBJ = $(OBJ_DIR)/production_bridge
+.PHONY: test-production-bridge production-bridge-tools
+$(PRODUCTION_BRIDGE_OBJ)/export_fn: tests/production_bridge/export_fn.c $(COMMON_OBJECTS) $(RUNTIME_OBJECTS)
+	@mkdir -p $(@D)
+	$(CC) $(CFLAGS) -o $@ $< $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(LDFLAGS)
+$(PRODUCTION_BRIDGE_OBJ)/code_fn: tests/production_bridge/code_fn.c $(NANOISA_OBJECTS) $(NANOISA_UTF8)
+	@mkdir -p $(@D)
+	$(CC) $(CFLAGS) -I$(NANOISA_DIR) -o $@ $< $(NANOISA_OBJECTS) $(NANOISA_UTF8) $(LDFLAGS)
+$(PRODUCTION_BRIDGE_OBJ)/production-bridge-check: tools/production_bridge/main.ml tools/production_bridge/production_bridge.ml tools/production_bridge/production_bridge.mli
+	$(MAKE) -C tools/production_bridge OUT=$(abspath $(PRODUCTION_BRIDGE_OBJ))
+production-bridge-tools: $(PRODUCTION_BRIDGE_OBJ)/export_fn $(PRODUCTION_BRIDGE_OBJ)/code_fn $(PRODUCTION_BRIDGE_OBJ)/production-bridge-check
+test-production-bridge: production-bridge-tools
+	python3 tests/test_production_bridge.py
+
 .PHONY: test-nanocore test-nanocore-unit
 .PHONY: test-nanocore-export-buffer
 test-nanocore-export-buffer: $(COMMON_OBJECTS) $(RUNTIME_OBJECTS)
