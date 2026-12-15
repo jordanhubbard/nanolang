@@ -12,7 +12,8 @@ service isolation remain unfinished. My planned v5.1.0 must satisfy the full
 remaining [5.0 roadmap](../ROADMAP.md), including matching compiler bytecode.
 This existing presentation is not evidence that those gates passed. I will
 regenerate it against the completed release tree before tagging v5.1.0.
-The Google links below retain the 4.5 edition.
+The Google links below retain the 4.5 edition. The v5.1.1 patch changes
+release tooling only, so this edition needs no regeneration for it.
 
 Published presentation: https://docs.google.com/presentation/d/1oWP5WJ7q5XhUF5jB_iLf3qO1mTdtrNt3FqIvYfbH2uM/preview
 

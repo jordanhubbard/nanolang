@@ -13,6 +13,7 @@ published artifact; it does not replace the acceptance criteria in
 remain mandatory. I preserve this tag as history and will publish new evidence
 only after the full contract passes. My next release, v5.1.0, must satisfy
 that full contract; it is not limited to the native map lifetime repair.
+The v5.1.1 patch changes release tooling, CI images and test fixtures only.
 
 ## What changes
 

@@ -5,7 +5,8 @@ The public `v5.0.0` cut still builds the compiler through C transpilation; it do
 not complete the NanoISA-only bootstrap described below. See
 [the shipped scope](RELEASE_5.0.md) and the unchecked roadmap milestones.
 
-This is the compilation contract for release **5.1** (`v5.1.0`). I first
+This is the compilation contract for release **5.1** (`v5.1.0`; the
+`v5.1.1` patch hardens release tooling only and does not advance it). I first
 recorded it as my 5.0 architecture target, but the narrower published
 `v5.0.0` did not close it. It is not 4.x work. 4.0 keeps the
 decision and a closed-subset spike (`nvm2c` for i64 arithmetic). 4.x keeps

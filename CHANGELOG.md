@@ -4,6 +4,39 @@ I record notable changes here using [Keep a Changelog](https://keepachangelog.co
 
 ## [Unreleased]
 
+## [5.1.1] - 2026-12-15
+
+I publish v5.1.1 as a release-hardening patch on top of v5.1.0. It changes no
+language or runtime semantics: it hardens my release controller, my CI images
+and my test fixtures, and it ships checksummed deliverables. The broader
+v5.1.0 deferrals (NanoISA-only compilation, matching compiler bytecode, #1378
+full-suite qualification and #1383 sanitizer budget) stay in the v5.2.0
+milestone.
+
+### Added
+- package a tagged release into a source archive, a `make install` binary
+  archive and `SHA256SUMS`, refusing any commit but the tag and any version
+  drift between `src/version.h`, `package.json` and this changelog
+  (`scripts/package_release.sh`)
+
+### Changed
+- gate `scripts/release.sh` on `make test-quick` and wait for every required
+  PR check to register before watching it (#1380, #1389, #1598)
+- run the release qualification Linux legs and the user-guide Pages build on
+  the admitted Ubuntu 24.04 image (#1376, #1379, #1382)
+- report hosted Darwin capture tool identities before selecting them (#1385)
+- carry the 5.1.0 release follow-ups and the fixed64-call callable-name cohort
+  evidence on the roadmap (#1381, #1384)
+
+### Fixed
+- record the Forth IDE smoke test's own status instead of `xvfb-run`'s (#1388)
+- fall back to `cc` when the Homebrew llvm clang is absent (#1390)
+- assert each shadow binds its own callback owner, not one opcode (#1391)
+- let the release version test accept earlier candidates in the changelog (#1392)
+- put the owned-union fixture's CHECK on its own line (#1393)
+- give the websocket lowerer's `nvm2c` translation the compile budget so
+  `make test-quick` passes on a 4-core release host
+
 ## [5.1.0] - 2026-12-11
 
 ### Added
