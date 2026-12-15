@@ -7363,3 +7363,10 @@ test-regex-replace-all-bounds:
 	python3 -m unittest -v tests.test_regex_replace_all_bounds
 
 test-units: test-regex-replace-all-bounds
+
+# I exercise #1280 publication controls with fake outward commands and no native build.
+.PHONY: test-release-publication
+test-release-publication:
+	@$(TIMEOUT_CMD) python3 -m unittest tests.test_release_publication
+
+test-units: test-release-publication
