@@ -11937,6 +11937,8 @@ Deliverables - ALL COMPLETE:
 - [x] Semantic Equivalence - I have proved that my big-step and small-step semantics agree.
 - [x] Computable Evaluator - I have a fuel-based reference interpreter with a soundness proof.
 - [x] OCaml Extraction - I can extract my reference interpreter for testing against my C implementation.
+- [x] Bounded production bridge (#1287): for my F1 int/bool let fragment, Coq proves typing, NanoCore `eval` and reference NanoISA machine agreement, and an extracted checker accepts real exporter, nano_virt, nano_vm and nvm2c artifacts only when they match; exporter, lowering and decoder mutation controls are rejected. I fixed my exporter's unscoped block `let`. The C parser, container parse, VM and native code remain observed, not refined. [Boundary](PRODUCTION_BRIDGE.md).
+- [ ] I explain why my `codegen.c` operand-order swap does not reach emitted NanoISA, and add a real operand-order lowering mutation control (#1622).
 
 Statistics: I have approximately 6,170 lines of Coq, 193 theorems/lemmas, 0 axioms, and 0 Admitted proofs.
 
