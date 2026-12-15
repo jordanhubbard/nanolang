@@ -7356,6 +7356,12 @@ test-cstr-substring-bounds:
 
 test-units: test-cstr-substring-bounds
 
+.PHONY: test-nvm2c-recursive-nested-array-write
+test-nvm2c-recursive-nested-array-write: nano_virt nano_vm nvm2c nvm2c-runtime
+	python3 -m unittest -v tests.test_nvm2c_recursive_nested_array_write
+
+test-units: test-nvm2c-recursive-nested-array-write
+
 .PHONY: test-source-array-bounds-routes
 test-source-array-bounds-routes: $(COMPILER_C) nano_virt nano_vm nvm2c nvm2c-runtime
 	python3 -m unittest -v tests.test_source_array_bounds_routes

@@ -2556,7 +2556,10 @@ static int classify_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t id
                     }
                 }
             }
-            if (b->canonical_records && arr.kind == NVM2C_VK_UNK &&
+            /* Issue #1262: a recursive caller can leave a nested receiver
+             * unknown on an early pass. I defer it until caller facts
+             * converge; the final pass keeps its original refusal. */
+            if ((b->canonical_records || !facts->final) && arr.kind == NVM2C_VK_UNK &&
                 (val.kind == NVM2C_VK_ARR || val.kind == NVM2C_VK_SARR ||
                  val.kind == NVM2C_VK_U8ARR || val.kind == NVM2C_VK_FARR ||
                  val.kind == NVM2C_VK_BARR || val.kind == NVM2C_VK_NARR)) {
