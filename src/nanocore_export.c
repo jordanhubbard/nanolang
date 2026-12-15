@@ -152,25 +152,33 @@ static void emit_string(SBuf *b, const char *s) {
 /* Returns false if the node is outside NanoCore */
 static bool emit_expr(SBuf *b, ASTNode *node, Environment *env);
 
-/* Emit a block of statements as nested ESeq */
+/* I emit a block as nested NanoCore terms.  A block-level let scopes over the
+ * rest of its block, so I emit (ELet x value rest) rather than a sequence whose
+ * later statements could not see x (#1287).  Other statements become ESeq. */
 static bool emit_block(SBuf *b, ASTNode **stmts, int count, Environment *env) {
     if (count == 0) {
         sbuf_append(b, "(EUnit)");
         return true;
     }
-    if (count == 1) {
-        return emit_expr(b, stmts[0], env);
-    }
-    /* Multiple statements: (ESeq s1 (ESeq s2 ... sn)) */
-    for (int i = 0; i < count - 1; i++) {
-        sbuf_append(b, "(ESeq ");
-        if (!emit_expr(b, stmts[i], env)) return false;
+    ASTNode *first = stmts[0];
+    if (first && first->type == AST_LET && count > 1) {
+        sbuf_append(b, "(ELet ");
+        emit_string(b, first->as.let.name);
         sbuf_append(b, " ");
-    }
-    if (!emit_expr(b, stmts[count - 1], env)) return false;
-    for (int i = 0; i < count - 1; i++) {
+        if (!emit_expr(b, first->as.let.value, env)) return false;
+        sbuf_append(b, " ");
+        if (!emit_block(b, stmts + 1, count - 1, env)) return false;
         sbuf_append(b, ")");
+        return true;
     }
+    if (count == 1) {
+        return emit_expr(b, first, env);
+    }
+    sbuf_append(b, "(ESeq ");
+    if (!emit_expr(b, first, env)) return false;
+    sbuf_append(b, " ");
+    if (!emit_block(b, stmts + 1, count - 1, env)) return false;
+    sbuf_append(b, ")");
     return true;
 }
 

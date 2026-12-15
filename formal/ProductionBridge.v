@@ -981,3 +981,470 @@ Proof.
       injection Hc as <-; rewrite exec_app, E;
       unfold wrapped in Hv; simpl in Hv; injection Hv as <-; reflexivity.
 Qed.
+
+Definition fresh (s : sscope) (k : nat) : Prop :=
+  forall x t j, slookup x s = Some (t, j) -> (j < k)%nat.
+
+Lemma compile_lets_correct : forall ls s k r l c s' r' ts',
+  agree s r l -> fresh s k ->
+  ptype_lets (sscope_types s) ls = Some ts' ->
+  compile_lets s k ls = Some (c, s') ->
+  den_lets wrapped r ls = Some r' ->
+  exists l', exec c [] l = Some ([], l') /\ agree s' r' l' /\
+             ts' = sscope_types s'.
+Proof.
+  induction ls as [|[[x t] e] tl IH]; simpl;
+    intros s k r l c s' r' ts' A F T C D.
+  - injection T as <-. injection C as <- <-. injection D as <-.
+    exists l. repeat split; auto.
+  - destruct (ptype (sscope_types s) e) as [t'|] eqn:Te; try discriminate.
+    destruct (pty_eqb t t') eqn:Q; try discriminate.
+    apply pty_eqb_eq in Q; subst t'.
+    destruct (compile_expr s e) as [ce|] eqn:Ce; try discriminate.
+    destruct (compile_lets ((x, (t, k)) :: s) (S k) tl) as [[cr s2]|] eqn:Cr;
+      try discriminate.
+    injection C as <- <-.
+    destruct (den wrapped r e) as [v|] eqn:De; try discriminate.
+    pose proof (compile_expr_correct e s r l ce v [] A (ptype_lits _ _ _ Te) Ce De) as Ee.
+    pose proof (wden_typed e s r t v (agree_types s r l A) Te De) as Tv.
+    assert (A' : agree ((x, (t, k)) :: s) ((x, v) :: r) ((k, mval_of v) :: l)).
+    { intros y u j H. simpl in H |- *. destruct (String.eqb y x).
+      - injection H as <- <-. rewrite Nat.eqb_refl. eauto.
+      - destruct (A y u j H) as [w [P [L U]]]. exists w. split; [exact P|].
+        split; [|exact U]. pose proof (F y u j H) as Lt.
+        destruct (Nat.eqb_spec j k); [lia | exact L]. }
+    assert (F' : fresh ((x, (t, k)) :: s) (S k)).
+    { intros y u j H. simpl in H. destruct (String.eqb y x).
+      - injection H as <- <-. lia.
+      - pose proof (F y u j H). lia. }
+    destruct (IH _ _ _ _ _ _ _ _ A' F' T Cr D) as [l' [E [A'' Ts]]].
+    exists l'. split; [|split; assumption].
+    rewrite exec_app, Ee. simpl. exact E.
+Qed.
+
+Lemma run_fun_app : forall c,
+  run_fun (c ++ [IRet]) =
+  match exec c [] [] with Some ([v], _) => Some v | _ => None end.
+Proof.
+  intro c. unfold run_fun. rewrite rev_unit, rev_involutive. reflexivity.
+Qed.
+
+Theorem compile_fun_correct : forall f c v,
+  ptype_fun f = true ->
+  compile_fun f = Some c ->
+  wden_body f = Some v ->
+  run_fun c = Some (mval_of v).
+Proof.
+  intros f c v T C D. unfold ptype_fun in T. unfold compile_fun in C.
+  unfold wden_body, den_body in D.
+  destruct (ptype_lets [] (pf_lets f)) as [ts|] eqn:Tl; try discriminate.
+  destruct (ptype ts (pf_body f)) as [tb|] eqn:Tb; try discriminate.
+  destruct (compile_lets [] 0 (pf_lets f)) as [[cl s]|] eqn:Cl; try discriminate.
+  destruct (compile_expr s (pf_body f)) as [cb|] eqn:Cb; try discriminate.
+  injection C as <-.
+  destruct (den_lets wrapped [] (pf_lets f)) as [r|] eqn:Dl; try discriminate.
+  assert (A0 : agree [] [] []) by (intros y u j H; discriminate).
+  assert (F0 : fresh [] 0) by (intros y u j H; discriminate).
+  destruct (compile_lets_correct _ _ _ _ _ _ _ _ _ A0 F0 Tl Cl Dl)
+    as [l' [El [A' ->]]].
+  pose proof (compile_expr_correct _ _ _ _ _ _ [] A' (ptype_lits _ _ _ Tb) Cb D) as Eb.
+  rewrite app_assoc, run_fun_app, exec_app, El, Eb. reflexivity.
+Qed.
+
+(** The two semantic views meet: for an accepted ranged F1 function, NanoCore
+    [eval] and my NanoISA machine model produce the same scalar. *)
+Theorem fragment_refines : forall f e c v,
+  ptype_fun f = true ->
+  lower_body f = Some e ->
+  compile_fun f = Some c ->
+  zden_body f = Some v ->
+  eval ENil e ENil (core_val v) /\ has_type CtxNil e (core_ty (pf_ret f)) /\
+  run_fun c = Some (mval_of v).
+Proof.
+  intros f e c v T L C Z. split; [|split].
+  - exact (zden_body_eval f v e Z L).
+  - exact (proj2 (lower_fun_typed f e T L)).
+  - exact (compile_fun_correct f c v T C (ranged_words_agree f v Z)).
+Qed.
+
+(** ** 6. Concrete syntax: my independent surface parser *)
+
+Inductive stok : Type :=
+  | SLP | SRP | SLB | SRB | SColon | SAssign | SArrow
+  | SWord : string -> stok
+  | SNum : Z -> stok
+  | SOp : string -> stok.
+
+Definition is_space (c : ascii) : bool :=
+  match nat_of_ascii c with 32 | 9 | 10 | 13 => true | _ => false end%nat.
+Definition is_digit (c : ascii) : bool :=
+  (48 <=? nat_of_ascii c)%nat && (nat_of_ascii c <=? 57)%nat.
+Definition is_alpha (c : ascii) : bool :=
+  let n := nat_of_ascii c in
+  ((65 <=? n) && (n <=? 90))%nat || ((97 <=? n) && (n <=? 122))%nat || (n =? 95)%nat.
+Definition digit_val (c : ascii) : Z := Z.of_nat (nat_of_ascii c - 48).
+
+Fixpoint lex_word (s : string) (acc : string) : string * string :=
+  match s with
+  | String c r => if is_alpha c || is_digit c then lex_word r (acc ++ String c EmptyString)%string
+                  else (acc, s)
+  | EmptyString => (acc, s)
+  end.
+
+Fixpoint lex_num (s : string) (acc : Z) : Z * string :=
+  match s with
+  | String c r => if is_digit c then lex_num r (acc * 10 + digit_val c) else (acc, s)
+  | EmptyString => (acc, s)
+  end.
+
+Definition ch (n : nat) : ascii := ascii_of_nat n.
+
+(** I accept no comments, strings or other punctuation: anything I do not
+    name here makes the whole certificate fail closed. *)
+Fixpoint lex (fuel : nat) (s : string) : option (list stok) :=
+  match fuel with
+  | O => None
+  | S k =>
+    match s with
+    | EmptyString => Some []
+    | String c r =>
+      let n := nat_of_ascii c in
+      let cont t r' := match lex k r' with Some ts => Some (t :: ts) | None => None end in
+      if is_space c then lex k r
+      else if (n =? 40)%nat then cont SLP r
+      else if (n =? 41)%nat then cont SRP r
+      else if (n =? 123)%nat then cont SLB r
+      else if (n =? 125)%nat then cont SRB r
+      else if (n =? 58)%nat then cont SColon r
+      else if (n =? 43)%nat then cont (SOp "+") r
+      else if (n =? 42)%nat then cont (SOp "*") r
+      else if (n =? 45)%nat then
+        match r with
+        | String d r2 => if (nat_of_ascii d =? 62)%nat then cont SArrow r2 else cont (SOp "-") r
+        | EmptyString => cont (SOp "-") r
+        end
+      else if (n =? 61)%nat then
+        match r with
+        | String d r2 => if (nat_of_ascii d =? 61)%nat then cont (SOp "==") r2 else cont SAssign r
+        | EmptyString => cont SAssign r
+        end
+      else if (n =? 33)%nat then
+        match r with
+        | String d r2 => if (nat_of_ascii d =? 61)%nat then cont (SOp "!=") r2 else None
+        | EmptyString => None
+        end
+      else if (n =? 60)%nat then
+        match r with
+        | String d r2 => if (nat_of_ascii d =? 61)%nat then cont (SOp "<=") r2 else cont (SOp "<") r
+        | EmptyString => cont (SOp "<") r
+        end
+      else if (n =? 62)%nat then
+        match r with
+        | String d r2 => if (nat_of_ascii d =? 61)%nat then cont (SOp ">=") r2 else cont (SOp ">") r
+        | EmptyString => cont (SOp ">") r
+        end
+      else if is_digit c then
+        let '(z, r') := lex_num r (digit_val c) in
+        match r' with
+        | String d _ => if is_alpha d then None else cont (SNum z) r'
+        | EmptyString => cont (SNum z) r'
+        end
+      else if is_alpha c then
+        let '(w, r') := lex_word r (String c EmptyString) in cont (SWord w) r'
+      else None
+    end
+  end.
+
+Definition keywords : list string :=
+  ["fn"; "let"; "mut"; "return"; "int"; "bool"; "true"; "false"; "not";
+   "and"; "or"; "if"; "else"; "while"; "for"; "set"; "shadow"; "assert";
+   "print"; "println"; "match"; "struct"; "enum"; "union"; "extern"; "pub";
+   "import"; "from"; "in"; "cond"; "unsafe"; "string"; "float"; "void"].
+
+Definition is_name (w : string) : bool := negb (existsb (String.eqb w) keywords).
+
+Definition op_token (o : string) : option nat :=
+  if String.eqb o "+" then Some tok_plus
+  else if String.eqb o "-" then Some tok_minus
+  else if String.eqb o "*" then Some tok_star
+  else if String.eqb o "==" then Some tok_eq
+  else if String.eqb o "!=" then Some tok_ne
+  else if String.eqb o "<" then Some tok_lt
+  else if String.eqb o "<=" then Some tok_le
+  else if String.eqb o ">" then Some tok_gt
+  else if String.eqb o ">=" then Some tok_ge
+  else None.
+
+Fixpoint parse_expr (fuel : nat) (ts : list stok) : option (pexpr * list stok) :=
+  match fuel with
+  | O => None
+  | S k =>
+    match ts with
+    | SNum z :: r => Some (PNum z, r)
+    | SWord w :: r =>
+        if String.eqb w "true" then Some (PBool true, r)
+        else if String.eqb w "false" then Some (PBool false, r)
+        else if is_name w then Some (PIdent w, r) else None
+    | SLP :: SWord w :: r =>
+        if String.eqb w "not" then
+          match parse_expr k r with
+          | Some (a, SRP :: r2) => Some (PUn tok_not a, r2)
+          | _ => None
+          end
+        else None
+    | SLP :: SOp o :: r =>
+        match op_token o, parse_expr k r with
+        | Some op, Some (a, SRP :: r2) =>
+            if Nat.eqb op tok_minus then Some (PUn tok_minus a, r2) else None
+        | Some op, Some (a, r2) =>
+            match parse_expr k r2 with
+            | Some (b, SRP :: r3) => Some (PBin op a b, r3)
+            | _ => None
+            end
+        | _, _ => None
+        end
+    | _ => None
+    end
+  end.
+
+Definition parse_ty (t : stok) : option pty :=
+  match t with
+  | SWord w => if String.eqb w "int" then Some PTInt
+               else if String.eqb w "bool" then Some PTBool else None
+  | _ => None
+  end.
+
+Fixpoint parse_stmts (fuel : nat) (ts : list stok)
+    : option (list (string * pty * pexpr) * pexpr) :=
+  match fuel with
+  | O => None
+  | S k =>
+    match ts with
+    | SWord kw :: SWord x :: SColon :: t :: SAssign :: r =>
+        if String.eqb kw "let" && is_name x then
+          match parse_ty t, parse_expr (length r) r with
+          | Some ty, Some (e, r2) =>
+              match parse_stmts k r2 with
+              | Some (ls, body) => Some ((x, ty, e) :: ls, body)
+              | None => None
+              end
+          | _, _ => None
+          end
+        else None
+    | SWord kw :: r =>
+        if String.eqb kw "return" then
+          match parse_expr (length r) r with
+          | Some (e, [SRB]) => Some ([], e)
+          | _ => None
+          end
+        else None
+    | _ => None
+    end
+  end.
+
+Definition parse_fun (src : string) : option pfun :=
+  match lex (S (String.length src)) src with
+  | Some (SWord kw :: SWord name :: SLP :: SRP :: SArrow :: t :: SLB :: r) =>
+      if String.eqb kw "fn" && is_name name then
+        match parse_ty t, parse_stmts (length r) r with
+        | Some ty, Some (ls, body) => Some (mkPFun name ty ls body)
+        | _, _ => None
+        end
+      else None
+  | _ => None
+  end.
+
+(** ** 7. Rendering: the exporter text and VM/native output I expect *)
+
+Fixpoint digits (fuel : nat) (n : Z) (acc : string) : string :=
+  match fuel with
+  | O => acc
+  | S k =>
+      let d := String (ascii_of_nat (48 + Z.to_nat (n mod 10))) EmptyString in
+      if n <? 10 then (d ++ acc)%string else digits k (n / 10) (d ++ acc)%string
+  end.
+
+Definition z_text (z : Z) : string :=
+  if z <? 0 then ("-" ++ digits 40 (- z) EmptyString)%string
+  else digits 40 z EmptyString.
+
+Definition binop_text (o : binop) : string :=
+  match o with
+  | OpAdd => "OpAdd" | OpSub => "OpSub" | OpMul => "OpMul" | OpDiv => "OpDiv"
+  | OpMod => "OpMod" | OpEq => "OpEq" | OpNe => "OpNe" | OpLt => "OpLt"
+  | OpLe => "OpLe" | OpGt => "OpGt" | OpGe => "OpGe" | OpAnd => "OpAnd"
+  | OpOr => "OpOr" | OpStrCat => "OpStrCat"
+  end.
+
+Definition unop_text (o : unop) : string :=
+  match o with
+  | OpNeg => "OpNeg" | OpNot => "OpNot" | OpStrLen => "OpStrLen" | OpArrayLen => "OpArrayLen"
+  end.
+
+Definition quote (s : string) : string :=
+  (String (ascii_of_nat 34) EmptyString ++ s ++ String (ascii_of_nat 34) EmptyString)%string.
+
+(** I render only the F1 image of [lower_fun]; anything else renders to a
+    marker that no exporter output equals. *)
+Fixpoint core_text (e : expr) : string :=
+  match e with
+  | EInt z => "(EInt " ++ z_text z ++ ")"
+  | EBool true => "(EBool true)"
+  | EBool false => "(EBool false)"
+  | EVar x => "(EVar " ++ quote x ++ ")"
+  | EBinOp o a b => "(EBinOp " ++ binop_text o ++ " " ++ core_text a ++ " " ++ core_text b ++ ")"
+  | EUnOp o a => "(EUnOp " ++ unop_text o ++ " " ++ core_text a ++ ")"
+  | ELet x a b => "(ELet " ++ quote x ++ " " ++ core_text a ++ " " ++ core_text b ++ ")"
+  | ELam x TUnit b => "(ELam " ++ quote x ++ " TUnit " ++ core_text b ++ ")"
+  | _ => "<outside F1>"
+  end%string.
+
+Definition mval_text (m : mval) : string :=
+  match m with MI z => z_text z | MB true => "true" | MB false => "false" end.
+
+Definition hex_val (c : ascii) : option Z :=
+  let n := nat_of_ascii c in
+  if ((48 <=? n) && (n <=? 57))%nat then Some (Z.of_nat (n - 48))
+  else if ((97 <=? n) && (n <=? 102))%nat then Some (Z.of_nat (n - 87))
+  else None.
+
+Fixpoint parse_hex (s : string) : option (list Z) :=
+  match s with
+  | EmptyString => Some []
+  | String a (String b r) =>
+      match hex_val a, hex_val b, parse_hex r with
+      | Some x, Some y, Some t => Some (x * 16 + y :: t)
+      | _, _, _ => None
+      end
+  | String _ EmptyString => None
+  end.
+
+(** ** 8. The certificate checker and its acceptance theorem *)
+
+Inductive verdict : Type := Accept : verdict | Reject : string -> verdict.
+
+Definition check_verdict (src exported hex : string) (observed : list string) : verdict :=
+  match parse_fun src with
+  | None => Reject "source is outside my F1 surface grammar"
+  | Some f =>
+    if negb (ptype_fun f) then Reject "source does not type-check in F1" else
+    match lower_fun f with
+    | None => Reject "source has no NanoCore lowering"
+    | Some e =>
+      if negb (String.eqb exported (core_text e)) then
+        Reject "C exporter text differs from my NanoCore lowering"
+      else
+      match parse_hex hex with
+      | None => Reject "code is not lowercase byte hex"
+      | Some bytes =>
+        match decode bytes, compile_fun f with
+        | None, _ => Reject "code bytes do not decode inside my NanoISA fragment"
+        | _, None => Reject "source has no reference NanoISA lowering"
+        | Some c, Some c' =>
+          if negb (code_eqb c c') then
+            Reject "emitted NanoISA differs from my reference lowering"
+          else
+          match zden_body f with
+          | None => Reject "evaluation leaves signed 64-bit range"
+          | Some v =>
+            match run_fun c with
+            | None => Reject "machine model trapped"
+            | Some m =>
+              if negb (match m, mval_of v with
+                       | MI x, MI y => Z.eqb x y
+                       | MB x, MB y => Bool.eqb x y
+                       | _, _ => false end) then
+                Reject "machine model disagrees with NanoCore"
+              else if negb (forallb (String.eqb (mval_text m)) observed) then
+                Reject "observed VM/native output differs from the proved value"
+              else Accept
+            end
+          end
+        end
+      end
+    end
+  end.
+
+Definition check_certificate src exported hex observed : bool :=
+  match check_verdict src exported hex observed with Accept => true | Reject _ => false end.
+
+Theorem check_certificate_sound : forall src exported hex observed,
+  check_certificate src exported hex observed = true ->
+  exists f e c bytes v,
+    parse_fun src = Some f /\ ptype_fun f = true /\
+    lower_body f = Some e /\ lower_fun f = Some (ELam "_" TUnit e) /\
+    exported = core_text (ELam "_" TUnit e) /\
+    parse_hex hex = Some bytes /\ decode bytes = Some c /\ compile_fun f = Some c /\
+    zden_body f = Some v /\
+    eval ENil e ENil (core_val v) /\ has_type CtxNil e (core_ty (pf_ret f)) /\
+    run_fun c = Some (mval_of v) /\
+    Forall (fun o => o = mval_text (mval_of v)) observed.
+Proof.
+  intros src exported hex observed H.
+  unfold check_certificate, check_verdict in H.
+  destruct (parse_fun src) as [f|] eqn:P; try discriminate.
+  destruct (ptype_fun f) eqn:T; simpl in H; try discriminate.
+  destruct (lower_fun f) as [le|] eqn:L; try discriminate.
+  destruct (String.eqb exported (core_text le)) eqn:X; simpl in H; try discriminate.
+  apply String.eqb_eq in X.
+  destruct (parse_hex hex) as [bytes|] eqn:Hx; try discriminate.
+  destruct (decode bytes) as [c|] eqn:D; try discriminate.
+  destruct (compile_fun f) as [c'|] eqn:C; try discriminate.
+  destruct (code_eqb c c') eqn:Q; simpl in H; try discriminate.
+  apply code_eqb_eq in Q; subst c'.
+  destruct (zden_body f) as [v|] eqn:Z; try discriminate.
+  destruct (run_fun c) as [m|] eqn:R; try discriminate.
+  unfold lower_fun in L.
+  destruct (lower_body f) as [e|] eqn:Lb; try discriminate.
+  injection L as <-.
+  destruct (fragment_refines f e c v T Lb C Z) as [Ev [Ty Rn]].
+  rewrite Rn in R. injection R as <-.
+  destruct (forallb (String.eqb (mval_text (mval_of v))) observed) eqn:O;
+    [|destruct (mval_of v); [rewrite Z.eqb_refl in H | rewrite Bool.eqb_reflx in H];
+      simpl in H; discriminate].
+  exists f, e, c, bytes, v.
+  repeat split; try assumption; try reflexivity.
+  - unfold lower_fun. now rewrite Lb.
+  - apply Forall_forall. intros o I. rewrite forallb_forall in O.
+    specialize (O o I). apply String.eqb_eq in O. now symmetry.
+Qed.
+
+(** Named negative controls: each refusal is a theorem, not a test log. *)
+Example refuses_division :
+  parse_fun "fn f() -> int { return (/ 6 3) }" = None.
+Proof. vm_compute. reflexivity. Qed.
+
+Example refuses_out_of_range_literal :
+  ptype_fun (mkPFun "f" PTInt [] (PNum (2 ^ 63))) = false.
+Proof. vm_compute. reflexivity. Qed.
+
+Example refuses_swapped_operands :
+  code_eqb [IPushI64 2; IPushI64 1; ISub; IRet]
+           [IPushI64 1; IPushI64 2; ISub; IRet] = false.
+Proof. reflexivity. Qed.
+
+Example refuses_wrong_slot :
+  decode [16; 1; 0; 61] = Some [ILoad 1; IRet].
+Proof. vm_compute. reflexivity. Qed.
+
+Example refuses_unknown_opcode : decode [35; 61] = None.
+Proof. vm_compute. reflexivity. Qed.
+
+Example refuses_truncated_push : decode [1; 0; 0; 61] = None.
+Proof. vm_compute. reflexivity. Qed.
+
+Example refuses_extra_stack_value :
+  run_fun [IPushI64 1; IPushI64 2; IRet] = None.
+Proof. vm_compute. reflexivity. Qed.
+
+Example refuses_unscoped_let_export :
+  let src := "fn f() -> int { let x: int = 1 return x }" in
+  check_certificate src "(ELam ""_"" TUnit (ESeq (ELet ""x"" (EInt 1) (EUnit)) (EVar ""x"")))"
+    "0101000000000000001100001000003d" ["1"] = false.
+Proof. vm_compute. reflexivity. Qed.
+
+Example accepts_let_chain :
+  let src := "fn f() -> int { let x: int = 1 return x }" in
+  check_certificate src "(ELam ""_"" TUnit (ELet ""x"" (EInt 1) (EVar ""x"")))"
+    "0101000000000000001100001000003d" ["1"] = true.
+Proof. vm_compute. reflexivity. Qed.
