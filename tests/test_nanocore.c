@@ -310,7 +310,7 @@ static void test_export_empty_block(void) {
 }
 
 static void test_export_multi_stmt_block(void) {
-    /* Function with 3 statements → emit_block multi-stmt → ESeq */
+    /* Block lets scope over the rest of the block (#1287): nested ELet, no ESeq. */
     ASTNode *prog = parse_nano(
         "fn f() -> int {\n"
         "    let x: int = 1\n"
@@ -325,7 +325,8 @@ static void test_export_multi_stmt_block(void) {
     ASSERT_NOT_NULL(body);
     char *s = nanocore_export_sexpr(body, NULL);
     ASSERT_NOT_NULL(s);
-    ASSERT_STR_CONTAINS(s, "ESeq");
+    ASSERT(strcmp(s, "(ELet \"x\" (EInt 1) (ELet \"y\" (EInt 2) "
+                     "(EBinOp OpAdd (EVar \"x\") (EVar \"y\"))))") == 0);
     free(s);
     free_ast(prog);
 }
