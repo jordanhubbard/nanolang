@@ -39,7 +39,7 @@ type token =
   | TRParen
   | TSymbol of string
   | TString of string
-  | TInt of int
+  | TInt of Big_int_Z.big_int
   | TEof
 
 let tokenize (input : string) : token list =
@@ -86,10 +86,15 @@ let tokenize (input : string) : token list =
       incr pos
     done;
     let s = StdString.sub input start (!pos - start) in
-    (* Try to parse as integer *)
-    match int_of_string_opt s with
-    | Some n -> TInt n
-    | None -> TSymbol s
+    (* I read decimal integers as unbounded Z, not 63-bit OCaml ints, so
+       64-bit boundary literals such as INT64_MIN reach the model intact. *)
+    let digits_from i =
+      i < StdString.length s &&
+      StdString.for_all (fun c -> c >= '0' && c <= '9')
+        (StdString.sub s i (StdString.length s - i)) in
+    if digits_from 0 || (StdString.length s > 1 && StdString.get s 0 = '-' && digits_from 1)
+    then TInt (Big_int_Z.big_int_of_string s)
+    else TSymbol s
   in
   while !pos < len do
     skip_whitespace ();
@@ -107,7 +112,7 @@ let tokenize (input : string) : token list =
 type sexp =
   | SAtom of string
   | SString of string
-  | SInt of int
+  | SInt of Big_int_Z.big_int
   | SList of sexp list
 
 let parse_sexps (tokens : token list) : sexp list =
@@ -138,8 +143,7 @@ let parse_sexps (tokens : token list) : sexp list =
 
 (* ── Convert S-expressions to NanoCore AST ────────────────────────────── *)
 
-let z_of_int (n : int) : Big_int_Z.big_int =
-  Big_int_Z.big_int_of_int n
+let z_of_int (n : Big_int_Z.big_int) : Big_int_Z.big_int = n
 
 let parse_binop = function
   | "OpAdd" -> Syntax.OpAdd | "OpSub" -> Syntax.OpSub

@@ -2,7 +2,7 @@ COQC = coqc
 COQCHK = coqchk
 COQFLAGS = -Q . NanoCore
 
-SOURCES = Syntax.v Semantics.v Typing.v Soundness.v Progress.v Determinism.v Equivalence.v EvalFn.v EvalFnTests.v Exhaustiveness.v Contracts.v ProductionBridge.v
+SOURCES = Syntax.v Semantics.v Typing.v Soundness.v Progress.v Determinism.v Equivalence.v EvalFn.v EvalFnTests.v Exhaustiveness.v Contracts.v ProductionBridge.v MachineInt.v
 OBJECTS = $(SOURCES:.v=.vo)
 
 all: $(OBJECTS)
@@ -52,6 +52,23 @@ production-bridge-check: ProductionBridge.vo ProductionBridgeAssumptions.v check
 	bash check_assumptions.sh ProductionBridgeAssumptions.v ProductionBridgeAssumptions.log $(PRODUCTION_BRIDGE_THEOREMS)
 	$(COQCHK) $(COQFLAGS) NanoCore.Syntax NanoCore.Semantics NanoCore.Typing NanoCore.ProductionBridge
 
+MachineInt.vo: MachineInt.v Syntax.vo Semantics.vo ProductionBridge.vo
+	$(COQC) $(COQFLAGS) $<
+
+# I check my #1286 machine-integer correspondence: it relates my unchanged Z
+# model to admitted 64-bit word and defined-C arithmetic and fails closed on
+# any axiom or missing named theorem report.
+MACHINE_INT_THEOREMS = quot_repr rem_repr floor_trunc_relation floor_trunc_differ_iff \
+	zero_divisor_boundary no_eval_zero_divisor min_neg1_quot min_neg1_rem \
+	bounded_arith_correspondence bounded_eval_correspondence \
+	bounded_division_mismatch m_div_wraps_quot m_add_exact_iff m_neg_exact_iff
+
+machine-int-check: MachineInt.vo MachineIntAssumptions.v check_assumptions.sh
+	@$(COQC) $(COQFLAGS) MachineIntAssumptions.v > MachineIntAssumptions.log 2>&1 || { cat MachineIntAssumptions.log; exit 1; }
+	@cat MachineIntAssumptions.log
+	bash check_assumptions.sh MachineIntAssumptions.v MachineIntAssumptions.log $(MACHINE_INT_THEOREMS)
+	$(COQCHK) $(COQFLAGS) NanoCore.Syntax NanoCore.Semantics NanoCore.Typing NanoCore.ProductionBridge NanoCore.MachineInt
+
 # I regenerate the committed checker extraction in tools/production_bridge.
 production-bridge-extract: ProductionBridge.vo ProductionBridgeExtract.v
 	cd ../tools/production_bridge && $(COQC) -Q ../../formal NanoCore ../../formal/ProductionBridgeExtract.v
@@ -87,7 +104,7 @@ install-ref: nanocore-ref
 	$(MAKE) -C ../tools/nanocore_ref install
 
 clean:
-	rm -f *.vo *.vok *.vos *.glob .*.aux Assumptions.log ProductionBridgeAssumptions.log
+	rm -f *.vo *.vok *.vos *.glob .*.aux Assumptions.log ProductionBridgeAssumptions.log MachineIntAssumptions.log
 	rm -rf extracted/*.ml extracted/*.mli extracted/*.cmx extracted/*.cmi extracted/*.o
 
-.PHONY: all check check-assumptions clean extract nanocore-ref install-ref production-bridge-check production-bridge-extract
+.PHONY: all check check-assumptions clean extract nanocore-ref install-ref production-bridge-check production-bridge-extract machine-int-check

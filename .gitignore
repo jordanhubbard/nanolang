@@ -115,6 +115,7 @@ formal/*.vos
 formal/*.glob
 formal/Assumptions.log
 formal/ProductionBridgeAssumptions.log
+formal/MachineIntAssumptions.log
 formal/.*.aux
 
 # OCaml build artifacts (Coq extraction)

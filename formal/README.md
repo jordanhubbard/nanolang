@@ -159,6 +159,9 @@ Theorem eval_fn_sound : forall fuel renv e renv' v,
 | `Contracts.v` | Required types for my five main theorem statements |
 | `check_assumptions.sh` | Fail-closed validation of the assumption reports |
 | `Extract.v` | OCaml extraction configuration for reference interpreter |
+| `ProductionBridge.v` | My #1287 bounded production-AST / NanoCore / NanoISA bridge ([boundary](../docs/PRODUCTION_BRIDGE.md)) |
+| `MachineInt.v` | My #1286 relation between NanoCore `Z` integers and admitted signed 64-bit machine words and defined C ([relation](../docs/MACHINE_INT_CORRESPONDENCE.md)); `make machine-int-check` |
+| `MachineIntAssumptions.v` | Dependency reports for the #1286 theorems |
 
 ## Building
 

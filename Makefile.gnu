@@ -1416,6 +1416,9 @@ PRODUCTION_BRIDGE_OBJ = $(OBJ_DIR)/production_bridge
 $(PRODUCTION_BRIDGE_OBJ)/export_fn: tests/production_bridge/export_fn.c $(COMMON_OBJECTS) $(RUNTIME_OBJECTS)
 	@mkdir -p $(@D)
 	$(CC) $(CFLAGS) -o $@ $< $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(LDFLAGS)
+$(PRODUCTION_BRIDGE_OBJ)/fold_fn: tests/production_bridge/fold_fn.c $(COMMON_OBJECTS) $(RUNTIME_OBJECTS)
+	@mkdir -p $(@D)
+	$(CC) $(CFLAGS) -o $@ $< $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(LDFLAGS)
 $(PRODUCTION_BRIDGE_OBJ)/code_fn: tests/production_bridge/code_fn.c $(NANOISA_OBJECTS) $(NANOISA_UTF8)
 	@mkdir -p $(@D)
 	$(CC) $(CFLAGS) -I$(NANOISA_DIR) -o $@ $< $(NANOISA_OBJECTS) $(NANOISA_UTF8) $(LDFLAGS)
@@ -1431,6 +1434,14 @@ production-bridge-link-vars:
 .PHONY: production-bridge-link-vars
 test-production-bridge: production-bridge-tools $(BIN_DIR)/nano_virt $(BIN_DIR)/nano_vm $(BIN_DIR)/nvm2c
 	python3 tests/test_production_bridge.py
+
+# I observe my #1286 model-to-machine integer boundary on the real folder, VM
+# and native routes and evaluate the folder's pre/post exports with my
+# Coq-extracted NanoCore evaluator.  The Coq half is make -C formal machine-int-check.
+.PHONY: test-machine-int-correspondence
+test-machine-int-correspondence: production-bridge-tools $(PRODUCTION_BRIDGE_OBJ)/fold_fn $(BIN_DIR)/nano_virt $(BIN_DIR)/nano_vm $(BIN_DIR)/nvm2c
+	$(MAKE) -C tools/nanocore_ref all
+	python3 tests/test_machine_int_correspondence.py
 
 .PHONY: test-nanocore test-nanocore-unit
 .PHONY: test-nanocore-export-buffer

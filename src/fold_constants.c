@@ -5,6 +5,7 @@
  */
 
 #include "fold_constants.h"
+#include <limits.h>
 #include <stdio.h>
 #include <string.h>
 
@@ -25,6 +26,37 @@ static bool is_numeric(const ASTNode *n)   { return is_int_lit(n) || is_float_li
 
 static double as_double(const ASTNode *n) {
     return (n->type == AST_NUMBER) ? (double)n->as.number : n->as.float_val;
+}
+
+/* ── Defined integer arithmetic ──────────────────────────────────────────
+ *
+ * I fold an integer operation only when ISO C defines it on long long:
+ * the mathematical result is representable and the divisor is non-zero,
+ * excluding LLONG_MIN / -1 and LLONG_MIN % -1 (C11 6.5.5p6).  Otherwise I
+ * leave the node for the runtime, whose word semantics define every case
+ * (formal/MachineInt.v, docs/MACHINE_INT_CORRESPONDENCE.md, #1286).  This
+ * refuses host undefined behaviour; it changes no defined folded value. */
+
+static bool defined_int_binop(TokenType op, long long a, long long b, long long *out) {
+    switch (op) {
+        case TOKEN_PLUS:
+            if ((b > 0 && a > LLONG_MAX - b) || (b < 0 && a < LLONG_MIN - b)) return false;
+            *out = a + b; return true;
+        case TOKEN_MINUS:
+            if ((b < 0 && a > LLONG_MAX + b) || (b > 0 && a < LLONG_MIN + b)) return false;
+            *out = a - b; return true;
+        case TOKEN_STAR:
+            if (a > 0 ? (b > 0 ? a > LLONG_MAX / b : b < LLONG_MIN / a)
+                      : (b > 0 ? a < LLONG_MIN / b : (a != 0 && b < LLONG_MAX / a)))
+                return false;
+            *out = a * b; return true;
+        case TOKEN_SLASH:
+        case TOKEN_PERCENT:
+            if (b == 0 || (a == LLONG_MIN && b == -1)) return false;
+            *out = op == TOKEN_SLASH ? a / b : a % b; return true;
+        default:
+            return false;
+    }
 }
 
 /* ── In-place replacement helpers ───────────────────────────────────────── */
@@ -84,7 +116,8 @@ static void try_fold_prefix_op(ASTNode *node) {
     /* ── Unary minus ── */
     if (op == TOKEN_MINUS && argc == 1) {
         if (is_int_lit(args[0])) {
-            replace_int(node, -args[0]->as.number, args, argc);
+            if (args[0]->as.number != LLONG_MIN)
+                replace_int(node, -args[0]->as.number, args, argc);
             return;
         }
         if (is_float_lit(args[0])) {
@@ -129,12 +162,12 @@ static void try_fold_prefix_op(ASTNode *node) {
     if (is_int_lit(args[0]) && is_int_lit(args[1])) {
         long long a = args[0]->as.number;
         long long b = args[1]->as.number;
+        long long r;
         switch (op) {
-            case TOKEN_PLUS:    replace_int(node, a + b, args, argc); return;
-            case TOKEN_MINUS:   replace_int(node, a - b, args, argc); return;
-            case TOKEN_STAR:    replace_int(node, a * b, args, argc); return;
-            case TOKEN_SLASH:   if (b != 0) replace_int(node, a / b, args, argc); return;
-            case TOKEN_PERCENT: if (b != 0) replace_int(node, a % b, args, argc); return;
+            case TOKEN_PLUS: case TOKEN_MINUS: case TOKEN_STAR:
+            case TOKEN_SLASH: case TOKEN_PERCENT:
+                if (defined_int_binop(op, a, b, &r)) replace_int(node, r, args, argc);
+                return;
             case TOKEN_EQ:  replace_bool(node, a == b, args, argc); return;
             case TOKEN_NE:  replace_bool(node, a != b, args, argc); return;
             case TOKEN_LT:  replace_bool(node, a <  b, args, argc); return;
