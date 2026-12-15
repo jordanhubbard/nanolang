@@ -44,6 +44,13 @@ discoveries, retired checks and counting assumptions.
      `RELEASE_CHECKS_WAIT_SECONDS` (default 1800) and names any required check
      still missing. If it stops there, I finish the merge, tag and release by
      hand from the same release PR.
+   - After the tag lands I package it with
+     `scripts/package_release.sh X.Y.Z OUTDIR` from a clean checkout of the
+     tag. It refuses any commit but `vX.Y.Z` and any drift between
+     `src/version.h`, `package.json` and the newest `CHANGELOG.md` heading,
+     writes the source archive, the `make install` binary archive and
+     `SHA256SUMS`, and smoke-tests the binary archive from a fresh extraction.
+     I attach all three to the GitHub release.
 5. I publish the deck to the existing Google destinations only when explicitly
    authorized. A repository release grants no authority to write a personal Drive.
 
