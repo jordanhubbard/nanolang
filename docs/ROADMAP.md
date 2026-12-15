@@ -1946,7 +1946,12 @@ their individual acceptance evidence closes them.
 
 - [ ] **Source versus raw array-read policy.** I establish how source bounds
       panics and static native reads relate to raw/dynamic missing-read void
-      results before changing either contract. MAC `task_c9561b3912a84a67a491cf9a78c1cc4b`.
+      results before changing either contract. Reproduced 2026-12-15 on main
+      (`make test-source-array-bounds-routes`): C seed, self-hosted seed and C
+      AOT terminate on negative/upper/large signed indexes for int, float,
+      string and bool; the `nano_virt` VM route lets the void escape and exits 0
+      (expected failure). Checked VM lowering remains open in draft #1305/#1308.
+      [#1303](https://github.com/jordanhubbard/nanolang/issues/1303), MAC `task_c9561b3912a84a67a491cf9a78c1cc4b`.
 
 - [x] **Tagged native array-read bounds.** I preserve missing reads as void
       while checking full signed indices before narrowing. I retain strict

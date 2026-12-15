@@ -7322,6 +7322,12 @@ test-cstr-substring-bounds:
 
 test-units: test-cstr-substring-bounds
 
+.PHONY: test-source-array-bounds-routes
+test-source-array-bounds-routes: $(COMPILER_C) nano_virt nano_vm nvm2c nvm2c-runtime
+	python3 -m unittest -v tests.test_source_array_bounds_routes
+
+test-units: test-source-array-bounds-routes
+
 .PHONY: test-metadata-counter-views
 test-metadata-counter-views:
 	python3 -m unittest -v tests.test_metadata_counter_views_1357
