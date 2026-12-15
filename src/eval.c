@@ -5,6 +5,7 @@
 #include "eval/call_dispatch.h"
 
 #include "nanolang.h"
+#include "generic_list_operation.h"
 #include "string_literal_decode.h"
 #include "binary64_bits.h"
 #include "binary64_format.h"
@@ -4198,9 +4199,10 @@ static Value eval_call_impl(ASTNode *node, Environment *env, const char *bound_n
     /* Generic list functions: list_TypeName_operation for user-defined types */
     /* Pattern: list_ASTNumber_new, list_Point_push, etc. */
     /* For interpreter/shadow tests, we use a simple generic list that stores pointers */
-    if (strncmp(name, "list_", 5) == 0) {
+    /* A declared function keeps its own identity even when it uses a list spelling. */
+    if ((!named_func || !named_func->body) && strncmp(name, "list_", 5) == 0) {
         /* Extract the operation: list_TypeName_op -> op */
-        const char *last_underscore = strrchr(name, '_');
+        const char *last_underscore = nano_list_operation_suffix(env, name);
         if (last_underscore) {
             const char *operation = last_underscore + 1;
             
