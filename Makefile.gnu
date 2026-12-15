@@ -7379,3 +7379,10 @@ test-debugger-observer:
 	env -u MAKEFLAGS -u MFLAGS -u MAKELEVEL -u MAKEFILES -u GNUMAKEFLAGS python3 -m unittest -v tests.test_debugger_observer
 
 test-units: test-debugger-observer
+
+# I exercise #1280 publication controls with fake outward commands and no native build.
+.PHONY: test-release-publication
+test-release-publication:
+	@$(TIMEOUT_CMD) python3 -m unittest tests.test_release_publication
+
+test-units: test-release-publication
