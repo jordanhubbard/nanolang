@@ -1,3 +1,7 @@
+## My signed C-string substring bound
+
+- [x] Under #1306 I clamp raw `nl_cstr_substring` with the remaining length (`len > slen - start`) instead of `start + len > slen`, which overflowed signed 64-bit for start 1 and length INT64_MAX (strict UBSan: `signed integer overflow: 1 + 9223372036854775807`). The interpreter's `str_substring` reaches this helper after checking only nonnegative start/length; unfixed it returned an empty string for `(str_substring "abcdef" 1 9223372036854775807)`. `make test-cstr-substring-bounds` keeps 19 signed/NULL/empty/end/UTF-8 byte cases plus allocation failure and recovery, in normal and ASan/UBSan builds.
+
 ## My sanitizer image-producer correction
 
 - [x] Under #1053 I preserve run48002728424's image-build log: Docker exports and unpacks an OCI manifest list, then my archive inspector raises KeyError(config). I distinguish this gate-machinery source failure from a compiler/sanitizer product failure or an infrastructure build failure; my prior log-reader AssertionError was only a bounded-transfer inspection failure.
