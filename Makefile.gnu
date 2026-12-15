@@ -7363,3 +7363,9 @@ test-regex-replace-all-bounds:
 	python3 -m unittest -v tests.test_regex_replace_all_bounds
 
 test-units: test-regex-replace-all-bounds
+
+.PHONY: test-nanovirt-qualified-call-projection
+test-nanovirt-qualified-call-projection: nano_virt nano_vm
+	python3 -m unittest -v tests.test_nanovirt_qualified_call_projection
+
+test-units: test-nanovirt-qualified-call-projection
