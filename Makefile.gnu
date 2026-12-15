@@ -7297,3 +7297,9 @@ test-http-server-header:
 	python3 -m unittest -v tests.test_http_server_header
 
 test-units: test-http-server-header
+
+.PHONY: test-debugger-observer
+test-debugger-observer:
+	env -u MAKEFLAGS -u MFLAGS -u MAKELEVEL -u MAKEFILES -u GNUMAKEFLAGS python3 -m unittest -v tests.test_debugger_observer
+
+test-units: test-debugger-observer
