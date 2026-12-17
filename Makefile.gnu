@@ -7339,3 +7339,10 @@ test-debugger-observer:
 	env -u MAKEFLAGS -u MFLAGS -u MAKELEVEL -u MAKEFILES -u GNUMAKEFLAGS python3 -m unittest -v tests.test_debugger_observer
 
 test-units: test-debugger-observer
+
+# #1189: regex replace_all keeps suffix copies within the original input bounds.
+.PHONY: test-regex-replace-all-bounds
+test-regex-replace-all-bounds:
+	python3 -m unittest -v tests.test_regex_replace_all_bounds
+
+test-units: test-regex-replace-all-bounds
