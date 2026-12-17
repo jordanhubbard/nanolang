@@ -146,6 +146,12 @@
 
 My [retained diagnosis, controls and review](release-gates/oci-index-producer-correction.json) establish gate-machinery source/fixture repairs, not a compiler product finding or sanitizer pass. Docker build itself succeeded in the original run. The original hosted archive was not retained before failure; my replay is explicitly a fixture around an actual tiny native image.
 
+## My immutable CI image OCI index edges (#1182)
+
+- [x] Under #1182 I retain the original failure: normal CI45028698749 at f645082d2a, immutable-image job137228228132 (log sha256 6c488663…2476). Docker built the pinned image and exported manifest df00c829…, config b2a8217d…, attestation manifest b805bf8e… and manifest list 01f496c7…; my old `verify_archive` then raised KeyError `'config'` and exited 1. The archive was never uploaded, so I don't have the original tar bytes and I don't claim I do.
+- [x] `scripts/ci_container.py verify_archive` walks the root OCI index to exactly one runnable platform manifest and then to the exact config, checking digest, size, media type and platform. It skips attestation manifests and refuses nested indexes, ambiguous or missing edges and mutated hashes. `tests/test_ci_container.py`: 7 methods OK, including amd64/arm64 positives and 11 refusal variants.
+- [x] Native qualification: focused run45030266230 at a2ffa846ae built a fresh pinned image (job137232109220), verified its index→manifest→config edges, transferred the exact archive to a separate runner and passed the original smoke (job137233868932). Integrated main CI49967203412 at 77daa04980 verified image sha256:27184f62… (config 572bc779…, manifest 6a0d0d76…) in job154018298239. Its instrumented consumers loaded that image: `Memory Sanitizers Stage 1` passed (job154020198968). `Memory Sanitizers` (job154102427293) reached a real terminal past the image layer, but the ASan stage-2 `nanoisa_emitter` compile ran past its 3600 s alarm. That budget failure belongs to #1383/#1050, not to image verification.
+
 ## My current release-gate simplification
 
 My owner directs me to remove duplicate release gates and gates with no documented product-bug discovery. Missing history counts as zero. I preserve surviving regression assertions, historical failures and authorization boundaries. I track this work in [#1360](https://github.com/jordanhubbard/nanolang/issues/1360).
