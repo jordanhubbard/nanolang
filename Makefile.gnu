@@ -553,7 +553,7 @@ test-nvm2c-sanitizers:
 
 # I provide the native host ABI required by artifact-backed array operations.
 # A relocatable object retains exports even when only a dlopened module uses them.
-AOT_RUNTIME_OBJECTS = $(OBJ_DIR)/runtime/dyn_array.o $(OBJ_DIR)/runtime/gc.o $(OBJ_DIR)/runtime/gc_struct.o
+AOT_RUNTIME_OBJECTS = $(OBJ_DIR)/runtime/dyn_array.o $(OBJ_DIR)/runtime/gc.o $(OBJ_DIR)/runtime/gc_struct.o $(OBJ_DIR)/runtime/regex.o
 .PHONY: nvm2c-runtime
 nvm2c-runtime: $(BIN_DIR)/nano_aot_runtime.o
 $(BIN_DIR)/nano_aot_runtime.o: $(AOT_RUNTIME_OBJECTS) | $(BIN_DIR)
@@ -7510,3 +7510,21 @@ test-units: test-nvm2c-opaque-null
 test-native-cast-string-carriers: nanoisa_dump nano_vm nvm2c
 	python3 -m unittest -v tests.test_native_cast_string_carriers
 test-units: test-native-cast-string-carriers
+
+# #1187: nvm2c binds the nine std/regex runtime exports by exact builtin ABI only.
+.PHONY: test-native-regex-host-abi test-native-regex-host-abi-pure
+test-native-regex-host-abi: nanoisa_dump nano_virt nano_vm nvm2c nvm2c-runtime $(COMPILER_C)
+	python3 -m unittest -v tests.test_native_regex_host_abi.NativeRegexHostAbi
+
+test-units: test-native-regex-host-abi
+
+# The same source routes through the pure self-hosted producer (requires Stage1).
+test-native-regex-host-abi-pure: $(SENTINEL_BOOTSTRAP1) nanoisa_dump nano_virt nano_vm nvm2c nvm2c-runtime $(COMPILER_C)
+	NANO_REQUIRE_PURE_PRODUCER=1 python3 -m unittest -v tests.test_native_regex_host_abi.PureRegexHostAbi
+
+# #1647: a declared List<T> local keeps its own element owner.
+.PHONY: test-list-owner-same-name-local
+test-list-owner-same-name-local: nano_virt nano_vm $(COMPILER_C)
+	python3 -m unittest -v tests.test_list_owner_same_name_local
+
+test-units: test-list-owner-same-name-local

@@ -24,6 +24,7 @@
 #include "affine_state.h"
 #include "affine_bytecode.h"
 #include "verifier.h"
+#include "regex_host_contracts.h"
 #include "../nanovm/vm_decode.h"
 
 #include <stdarg.h>
@@ -359,6 +360,12 @@ static void fn_c_name(const NvmModule *mod, uint32_t idx, char *out, size_t n) {
     }
     /* I preserve index identity when debug names cannot uniquely name C functions. */
     int unique = ident_ok(name) && strncmp(name, "fn_", 3) != 0 && strlen(name) + 4 <= n;
+    if (unique) {
+        char candidate[128];
+        int length = snprintf(candidate, sizeof candidate, "nl_%s", name);
+        if (length > 0 && (size_t)length < sizeof candidate && nano_regex_host_contract(candidate))
+            unique = 0;
+    }
     for (uint32_t i = 0; unique && i < mod->function_count; ++i) {
         uint32_t ni = mod->functions[i].name_idx;
         if (i != idx && ni < mod->string_count && strcmp(name, mod->strings[ni]) == 0)
@@ -615,7 +622,28 @@ static bool typed_artifact_adapter(const Nvm2cHost *host) {
         (!strcmp(host->c_name, "nhost_sqlite") || !strcmp(host->c_name, "nhost_websocket") || !strcmp(host->c_name, "nhost_source_inputs") ||
          !strcmp(host->c_name, "nhost_file_catalog") || !strcmp(host->c_name, "nhost_file_product")));
 }
+/* I bind the nine declared std/regex runtime exports by exact signature only (#1187). */
+#define NVM2C_REGEX_ROW(name, native, argc, result, p0, p1, p2, element) \
+    {#name, #native, argc, TAG_VOID, result},
+static const Nvm2cHost regex_adapters[] = {
+    NANO_REGEX_HOST_CONTRACTS(NVM2C_REGEX_ROW)
+};
+#undef NVM2C_REGEX_ROW
+
+static const NanoRegexHostContract *regex_adapter_contract(const Nvm2cHost *host) {
+    for (size_t i = 0; i < sizeof regex_adapters / sizeof regex_adapters[0]; ++i)
+        if (host == &regex_adapters[i]) return &nano_regex_host_contracts[i];
+    return NULL;
+}
+
+static bool regex_integer_array(const Nvm2cHost *host) {
+    const NanoRegexHostContract *contract = regex_adapter_contract(host);
+    return contract && contract->array_element == TAG_INT;
+}
+
 static uint8_t host_parameter(const Nvm2cHost *host, uint8_t index) {
+    const NanoRegexHostContract *regex = regex_adapter_contract(host);
+    if (regex) return index < regex->argc ? regex->parameters[index] : TAG_VOID;
     if (typed_artifact_adapter(host)) {
         for (size_t i = 0; i < sizeof typed_artifact_adapters / sizeof typed_artifact_adapters[0]; ++i)
             if (host == &typed_artifact_adapters[i].host)
@@ -660,6 +688,14 @@ static const Nvm2cHost *import_host(const NvmModule *mod, uint32_t index) {
     if (!module || module[0] || !name || imp->kind != NVM_IMPORT_FFI ||
         !mod->string_lengths || mod->string_lengths[imp->module_name_idx] != 0 ||
         mod->string_lengths[imp->function_name_idx] != strlen(name)) return NULL;
+    const NanoRegexHostContract *regex = nano_regex_host_contract(name);
+    if (regex) {
+        if (imp->param_count != regex->argc || imp->return_type != regex->result ||
+            !mod->import_param_types || !mod->import_param_types[index]) return NULL;
+        for (uint8_t p = 0; p < regex->argc; ++p)
+            if (mod->import_param_types[index][p] != regex->parameters[p]) return NULL;
+        return &regex_adapters[regex - nano_regex_host_contracts];
+    }
     for (size_t i = 0; i < sizeof host_adapters / sizeof host_adapters[0]; ++i) {
         const Nvm2cHost *host = &host_adapters[i];
         if (strcmp(name, host->name) != 0 || imp->param_count != host->argc ||
@@ -3008,7 +3044,8 @@ static int classify_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t id
             if (host->result == TAG_OPAQUE) b->has_maps = 1;
             if (!sim_push(b, idx, stk, &sp,
                           host->result == TAG_OPAQUE ? NVM2C_VK_VALUE :
-                          host->result == TAG_ARRAY ? (byte_read_adapter(host)?NVM2C_VK_U8ARR:NVM2C_VK_SARR) :
+                          host->result == TAG_ARRAY ? (regex_integer_array(host) ? NVM2C_VK_ARR :
+                              byte_read_adapter(host) ? NVM2C_VK_U8ARR : NVM2C_VK_SARR) :
                           host->result == TAG_STRING ? NVM2C_VK_STR :
                           host->result == TAG_BOOL ? NVM2C_VK_BOOL :
                           host->result == TAG_FLOAT ? NVM2C_VK_FLOAT : NVM2C_VK_INT, -1)) return 0;
@@ -6340,7 +6377,22 @@ static void emit_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t idx,
                 goto done;
             }
             char expression[256];
-            if (typed_artifact_adapter(host)) {
+            if (regex_adapter_contract(host)) {
+                char arguments[160] = "";
+                int slots[3] = {0};
+                for (uint8_t p = host->argc; p > 0; --p) {
+                    uint8_t tag = host_parameter(host, p - 1);
+                    slots[p - 1] = stack_pop_expect(b, &st,
+                        tag == TAG_OPAQUE ? NVM2C_VK_VALUE : NVM2C_VK_STR, "regex builtin");
+                }
+                if (b->failed) goto done;
+                for (uint8_t p = 0; p < host->argc; ++p) {
+                    size_t used = strlen(arguments);
+                    snprintf(arguments + used, sizeof arguments - used, "%s%c[%d]", p ? ", " : "",
+                        host_parameter(host, p) == TAG_OPAQUE ? 'v' : 's', slots[p]);
+                }
+                snprintf(expression, sizeof expression, "%s(%s)", host->c_name, arguments);
+            } else if (typed_artifact_adapter(host)) {
                 char arguments[160] = "";
                 int slots[sizeof typed_artifact_adapters[0].parameters] = {0};
                 if (host->argc > sizeof slots / sizeof slots[0]) {
@@ -6395,6 +6447,7 @@ static void emit_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t idx,
             }
             if (host->result == TAG_VOID) nvm2c_printf(b, "    %s;\n", expression);
             else if (host->result == TAG_OPAQUE) stack_push_value(b, &st, expression);
+            else if (regex_integer_array(host)) stack_push_iarray(b, &st, expression, NVM2C_VK_ARR);
             else if (byte_read_adapter(host)) stack_push_iarray(b, &st, expression, NVM2C_VK_U8ARR);
             else if (host->result == TAG_ARRAY) stack_push_sarr(b, &st, expression);
             else if (host->result == TAG_STRING) stack_push_str(b, &st, expression);
@@ -7425,11 +7478,110 @@ static void emit_typed_artifact_adapters(Nvm2cBuf *b, const NvmModule *mod) {
     }
 }
 
+/* I call the linked POSIX runtime (src/runtime/regex.c) through exact value
+ * adapters. Arrays are snapshotted into generated storage and the foreign
+ * DynArray (and its owned strings) released at once; replacement text is
+ * copied, and freed unless the runtime returned the borrowed input. Regex
+ * handles keep pointer identity and explicit nl_regex_free ownership. */
+static bool module_imports_regex_host(const NvmModule *mod, const Nvm2cHost *host) {
+    for (uint32_t i = 0; i < mod->import_count; ++i)
+        if (import_host(mod, i) == host) return true;
+    return false;
+}
+
+static void emit_regex_adapters(Nvm2cBuf *b, const NvmModule *mod) {
+    bool any = false, arrays = false, integers = false, strings = false, text = false;
+    for (size_t i = 0; i < sizeof regex_adapters / sizeof regex_adapters[0]; ++i) {
+        const Nvm2cHost *host = &regex_adapters[i];
+        if (!module_imports_regex_host(mod, host)) continue;
+        const NanoRegexHostContract *contract = &nano_regex_host_contracts[i];
+        any = true;
+        arrays |= host->result == TAG_ARRAY;
+        integers |= contract->array_element == TAG_INT;
+        strings |= contract->array_element == TAG_STRING;
+        text |= host->result == TAG_STRING;
+    }
+    if (!any) return;
+    if (arrays) nvm2c_puts(b,
+        "#include <stdbool.h>\n"
+        "typedef struct { int64_t length, capacity; int type; uint8_t width; void *data; } nhost_regex_array;\n"
+        "extern void gc_release(void *);\n"
+        "static bool nhost_regex_release_array(nhost_regex_array *value) {\n"
+        "    if (!value || value->length < 0 || value->capacity < value->length ||\n"
+        "        (value->length && !value->data)) return false;\n"
+        "    if (value->type == 3) {\n"
+        "        if (value->width != sizeof(char *)) return false;\n"
+        "        for (int64_t i = 0; i < value->length; ++i) free(((char **)value->data)[i]);\n"
+        "    } else if (value->type != 1 || value->width != sizeof(int64_t)) return false;\n"
+        "    gc_release(value); return true;\n}\n");
+    if (integers) nvm2c_puts(b,
+        "static inline narr_t nhost_regex_integer_snapshot(nhost_regex_array *foreign) {\n"
+        "    if (!foreign || foreign->type != 1 || foreign->width != sizeof(int64_t) ||\n"
+        "        foreign->length < 0 || foreign->capacity < foreign->length ||\n"
+        "        (foreign->length && !foreign->data) ||\n"
+        "        (uint64_t)foreign->length > SIZE_MAX / sizeof(int64_t)) NVM2C_ABORT();\n"
+        "    size_t count = (size_t)foreign->length;\n"
+        "    narr_t value = narr_new(); narr_reserve(value, count); value->len = count;\n"
+        "    if (count) memcpy(value->data, foreign->data, count * sizeof *value->data);\n"
+        "    if (!nhost_regex_release_array(foreign)) NVM2C_ABORT();\n"
+        "    return value;\n}\n");
+    if (strings) nvm2c_puts(b,
+        "static inline nsarr_t nhost_regex_string_snapshot(nhost_regex_array *foreign) {\n"
+        "    if (!foreign || foreign->type != 3 || foreign->width != sizeof(char *) ||\n"
+        "        foreign->length < 0 || foreign->capacity < foreign->length ||\n"
+        "        (foreign->length && !foreign->data) ||\n"
+        "        (uint64_t)foreign->length > SIZE_MAX / sizeof(char *)) NVM2C_ABORT();\n"
+        "    nsarr_t result = nsarr_new();\n"
+        "    nsarr_reserve(result, (size_t)foreign->length);\n"
+        "    result->len = (size_t)foreign->length;\n"
+        "    for (size_t j = 0; j < result->len; ++j)\n"
+        "        result->data[j] = nsarr_copy_string(((const char **)foreign->data)[j]);\n"
+        "    if (!nhost_regex_release_array(foreign)) NVM2C_ABORT();\n"
+        "    return result;\n}\n");
+    if (text) nvm2c_puts(b,
+        "static void nhost_regex_release_string(const char *value) { free((void *)value); }\n");
+    for (size_t i = 0; i < sizeof regex_adapters / sizeof regex_adapters[0]; ++i) {
+        const Nvm2cHost *host = &regex_adapters[i];
+        if (!module_imports_regex_host(mod, host)) continue;
+        const NanoRegexHostContract *contract = &nano_regex_host_contracts[i];
+        char parameters[192] = "", types[128] = "", arguments[192] = "";
+        for (uint8_t p = 0; p < host->argc; ++p) {
+            uint8_t tag = contract->parameters[p];
+            size_t used = strlen(parameters);
+            snprintf(parameters + used, sizeof parameters - used, "%s%s a%u",
+                p ? ", " : "", artifact_native_type(tag, 1), p);
+            used = strlen(types);
+            snprintf(types + used, sizeof types - used, "%s%s", p ? ", " : "", artifact_native_type(tag, 0));
+            used = strlen(arguments);
+            snprintf(arguments + used, sizeof arguments - used,
+                tag == TAG_OPAQUE ? "%snvalue_require_opaque(a%u)" : "%sa%u", p ? ", " : "", p);
+        }
+        const char *native_result = host->result == TAG_ARRAY ? "nhost_regex_array *" : artifact_native_type(host->result, 0);
+        const char *result = host->result == TAG_ARRAY ?
+            (contract->array_element == TAG_INT ? "narr_t" : "nsarr_t") : artifact_native_type(host->result, 1);
+        nvm2c_printf(b, "extern %s %s(%s);\n", native_result, host->name, types);
+        nvm2c_printf(b, "static inline %s %s(%s) {\n", result, host->c_name, parameters);
+        if (host->result == TAG_VOID) nvm2c_printf(b, "    %s(%s);\n", host->name, arguments);
+        else if (host->result == TAG_OPAQUE)
+            nvm2c_printf(b, "    return (nmap_value){14, 0, (char *)%s(%s)};\n", host->name, arguments);
+        else if (host->result == TAG_ARRAY)
+            nvm2c_printf(b, "    return %s(%s(%s));\n", contract->array_element == TAG_INT ?
+                "nhost_regex_integer_snapshot" : "nhost_regex_string_snapshot", host->name, arguments);
+        else if (host->result == TAG_STRING) {
+            /* Both replacements return the borrowed input on refusal, else malloc-owned text. */
+            nvm2c_printf(b, "    const char *value = %s(%s);\n", host->name, arguments);
+            nvm2c_puts(b, "    if (value == a1) return nstr_copy(value);\n"
+                "    return nstr_copy_release(value, nhost_regex_release_string);\n");
+        } else nvm2c_printf(b, "    return %s(%s);\n", host->name, arguments);
+        nvm2c_puts(b, "}\n");
+    }
+}
+
 static void emit_walk_adapters(Nvm2cBuf *b, const NvmModule *mod) {
     int emitted = 0;
     for (uint32_t i = 0; i < mod->import_count; ++i) {
         const Nvm2cHost *host = import_host(mod, i);
-        if (!host || host->result != TAG_ARRAY || byte_read_adapter(host)) continue;
+        if (!host || host->result != TAG_ARRAY || byte_read_adapter(host) || regex_adapter_contract(host)) continue;
         if (!emitted++) nvm2c_puts(b,
             "#include <dlfcn.h>\n#include <stdbool.h>\n"
             "typedef enum { nh_int=1, nh_float=2, nh_string=3, nh_bool=4,\n"
@@ -7848,6 +8000,7 @@ static char *nvm2c_emit_core(const NvmModule *mod, char *err, size_t err_len
         if (host && host->result == TAG_STRING)
             b.has_owned_strings = 1;
         if (context_artifact_adapter(host)) b.has_maps = 1;
+        if (regex_adapter_contract(host)) b.has_maps = 1;
     }
     int has_global_store = 0, has_array_constructor = 0;
     /* The tagged map runtime also provides shared frame/aggregate root tracing.
@@ -8250,7 +8403,7 @@ static char *nvm2c_emit_core(const NvmModule *mod, char *err, size_t err_len
         /* I emit retained adapters even when no instruction calls them. */
         for (uint32_t import = 0; import < mod->import_count; ++import) {
             const Nvm2cHost *host = import_host(mod, import);
-            if (byte_read_adapter(host)) need_iarr = 1;
+            if (byte_read_adapter(host) || regex_integer_array(host)) need_iarr = 1;
             else if (host && host->result == TAG_ARRAY) need_sarr = 1;
         }
         int need_rarr_lit = (module_has_arr_op_tag(mod, OP_ARR_LITERAL, TAG_STRUCT) || module_has_arr_op_tag(mod, OP_ARR_LITERAL, TAG_UNION) || module_has_arr_op_tag(mod, OP_ARR_LITERAL, TAG_TUPLE));
@@ -8632,6 +8785,7 @@ static char *nvm2c_emit_core(const NvmModule *mod, char *err, size_t err_len
         }
         if (b.global_count) nvm2c_printf(&b, "static nmap_value nglobal[%zu];\n", b.global_count);
         if (module_uses_host(mod, "nhost_file_read_bytes")) emit_host_file_read_bytes(&b);
+        emit_regex_adapters(&b, mod);
         emit_walk_adapters(&b, mod);
         emit_scalar_artifact_adapters(&b, mod);
         emit_typed_artifact_adapters(&b, mod);
@@ -8868,8 +9022,10 @@ static char *nvm2c_emit_core(const NvmModule *mod, char *err, size_t err_len
         if ((module_has_arr_op_tag(mod, OP_ARR_LITERAL, TAG_STRUCT) || module_has_arr_op_tag(mod, OP_ARR_LITERAL, TAG_UNION) || module_has_arr_op_tag(mod, OP_ARR_LITERAL, TAG_TUPLE))) nvm2c_puts(&b, "    (void)nrarr_push;\n");
         for (uint32_t i = 0; i < mod->import_count; ++i) {
             const Nvm2cHost *host = import_host(mod, i);
-            if (host && host->result == TAG_ARRAY && !byte_read_adapter(host))
+            if (host && host->result == TAG_ARRAY && !byte_read_adapter(host) && !regex_adapter_contract(host))
                 nvm2c_printf(&b, "    (void)nhost_walk_%u;\n", i);
+            if (regex_adapter_contract(host))
+                nvm2c_printf(&b, "    (void)%s;\n", host->c_name); /* repeats are harmless */
             if (scalar_artifact_adapter(host))
                 nvm2c_printf(&b, "    (void)nhost_artifact_%u;\n", i);
             if (typed_artifact_adapter(host) && host->result != TAG_ARRAY)

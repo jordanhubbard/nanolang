@@ -1,5 +1,6 @@
 #include "nanolang.h"
 #include "generic_bindings.h"
+#include "nanoisa/regex_host_contracts.h"
 #include "module_symbol.h"
 #include "module_builder.h"
 #include "stdlib_runtime.h"
@@ -989,6 +990,13 @@ static const char *get_c_func_name_with_module(const char *nano_name, const char
 
     /* I keep an allowed declaration separate from my retained builtin helper. */
     if (strcmp(nano_name, "array_push") == 0) return "__nl_declared_array_push";
+
+    /* I keep ordinary declarations distinct from the exact regex host ABI. */
+    snprintf(buffer, sizeof(buffer), "nl_%s", nano_name);
+    if (nano_regex_host_contract(buffer)) {
+        snprintf(buffer, sizeof(buffer), "__nl_declared_%s", nano_name);
+        return buffer;
+    }
 
     /* Legacy: prefix with nl_ for global scope */
     snprintf(buffer, sizeof(buffer), "nl_%s", nano_name);

@@ -6144,6 +6144,16 @@ static Type check_statement_impl(TypeChecker *tc, ASTNode *stmt) {
                 if (sym->struct_type_name) free(sym->struct_type_name);
                 sym->struct_type_name = strdup(stmt->as.let.type_name);
             }
+
+            /* A declared List<T> records its own element. Without this, the
+             * re-definition workaround in env_define_var_with_type_info copied
+             * the element name of an earlier same-named local of another type,
+             * and the list-owner check refused valid arguments (#1647). */
+            sym = env_get_var(tc->env, stmt->as.let.name);
+            if (sym && declared_type == TYPE_LIST_GENERIC && stmt->as.let.type_name) {
+                free(sym->struct_type_name);
+                sym->struct_type_name = strdup(stmt->as.let.type_name);
+            }
             
             return TYPE_VOID;
         }
