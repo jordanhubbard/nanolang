@@ -19,6 +19,7 @@ TracingConfig g_tracing_config = {
     .variable_filter_count = 0,
     .regex_patterns = NULL,
     .regex_pattern_count = 0,
+    .compiled_regexes = NULL,
     .scope_functions = NULL,
     .scope_function_count = 0,
     .call_stack_depth = 0,
@@ -56,6 +57,11 @@ void tracing_cleanup(void) {
         }
         free(g_tracing_config.regex_patterns);
     }
+    if (g_tracing_config.compiled_regexes) {
+        regex_t *compiled = g_tracing_config.compiled_regexes;
+        for (int i = 0; i < g_tracing_config.regex_pattern_count; i++) regfree(&compiled[i]);
+        free(compiled);
+    }
     if (g_tracing_config.scope_functions) {
         for (int i = 0; i < g_tracing_config.scope_function_count; i++) {
             free(g_tracing_config.scope_functions[i]);
@@ -70,28 +76,23 @@ void tracing_cleanup(void) {
         }
         free(g_tracing_config.call_stack);
     }
+    memset(&g_tracing_config, 0, sizeof g_tracing_config);
 }
 
 /* Check if string matches any regex pattern */
 static bool matches_regex(const char *str, char **patterns, int count) {
-    if (!patterns || count == 0) return false;
-    
+    (void)patterns;
+    regex_t *compiled = g_tracing_config.compiled_regexes;
+    if (!compiled || count == 0 || !str) return false;
     for (int i = 0; i < count; i++) {
-        regex_t regex;
-        if (regcomp(&regex, patterns[i], REG_EXTENDED | REG_NOSUB) == 0) {
-            int result = regexec(&regex, str, 0, NULL, 0);
-            regfree(&regex);
-            if (result == 0) {
-                return true;
-            }
-        }
+        if (regexec(&compiled[i], str, 0, NULL, 0) == 0) return true;
     }
     return false;
 }
 
 /* Check if string is in filter list */
 static bool in_filter_list(const char *str, char **filters, int count) {
-    if (!filters || count == 0) return false;
+    if (!str || !filters || count == 0) return false;
     for (int i = 0; i < count; i++) {
         if (filters[i] && strcmp(filters[i], str) == 0) {
             return true;
@@ -184,13 +185,22 @@ void tracing_push_call(const char *function_name) {
     
     /* Resize if needed */
     if (g_tracing_config.call_stack_size >= g_tracing_config.call_stack_capacity) {
-        g_tracing_config.call_stack_capacity *= 2;
-        g_tracing_config.call_stack = realloc(g_tracing_config.call_stack,
-            sizeof(char*) * g_tracing_config.call_stack_capacity);
+        int capacity = g_tracing_config.call_stack_capacity * 2;
+        char **grown = realloc(g_tracing_config.call_stack, sizeof(char*) * (size_t)capacity);
+        if (!grown) {
+            fprintf(stderr, "I cannot grow the trace call stack.\n");
+            exit(1);
+        }
+        g_tracing_config.call_stack = grown;
+        g_tracing_config.call_stack_capacity = capacity;
     }
     
-    g_tracing_config.call_stack[g_tracing_config.call_stack_size++] = 
-        function_name ? strdup(function_name) : strdup("(unknown)");
+    char *frame = strdup(function_name ? function_name : "(unknown)");
+    if (!frame) {
+        fprintf(stderr, "I cannot record a trace call frame.\n");
+        exit(1);
+    }
+    g_tracing_config.call_stack[g_tracing_config.call_stack_size++] = frame;
     g_tracing_config.call_stack_depth++;
     
     /* Check if we're entering a traced scope */
@@ -211,18 +221,16 @@ void tracing_pop_call(void) {
     free(g_tracing_config.call_stack[--g_tracing_config.call_stack_size]);
     g_tracing_config.call_stack_depth--;
     
-    /* Check if we're leaving a traced scope */
-    if (g_tracing_config.scope_function_count > 0 && g_tracing_config.in_traced_scope) {
-        if (g_tracing_config.call_stack_size == 0) {
-            g_tracing_config.in_traced_scope = false;
-        } else {
-            /* Check if current function is still in scope list */
-            const char *current = g_tracing_config.call_stack[g_tracing_config.call_stack_size - 1];
-            if (!in_filter_list(current, g_tracing_config.scope_functions,
-                                g_tracing_config.scope_function_count)) {
-                g_tracing_config.in_traced_scope = false;
-            }
+    /* #1209: I remain in a traced scope while any active frame is a selected
+     * scope function, so returning from a nested helper does not end it. */
+    if (g_tracing_config.scope_function_count > 0) {
+        bool inside = false;
+        for (int i = 0; i < g_tracing_config.call_stack_size && !inside; i++) {
+            inside = in_filter_list(g_tracing_config.call_stack[i],
+                                    g_tracing_config.scope_functions,
+                                    g_tracing_config.scope_function_count);
         }
+        g_tracing_config.in_traced_scope = inside;
     }
 }
 
@@ -277,6 +285,26 @@ static const char *format_type_for_trace(Type type) {
     }
 }
 
+/* Name the runtime kind of an argument value. */
+static const char *format_value_type_for_trace(ValueType type) {
+    switch (type) {
+        case VAL_INT: return "int";
+        case VAL_FLOAT: return "float";
+        case VAL_BOOL: return "bool";
+        case VAL_STRING: return "string";
+        case VAL_ARRAY: return "array";
+        case VAL_DYN_ARRAY: return "dyn_array";
+        case VAL_STRUCT:
+        case VAL_GC_STRUCT: return "struct";
+        case VAL_UNION: return "union";
+        case VAL_FUNCTION: return "function";
+        case VAL_TUPLE: return "tuple";
+        case VAL_COROUTINE: return "coroutine";
+        case VAL_VOID: return "void";
+    }
+    return "unknown";
+}
+
 /* Format call stack for output */
 static void format_call_stack(char *buffer, size_t size) {
     buffer[0] = '[';
@@ -324,7 +352,7 @@ void trace_function_call(const char *function_name, Value *args, int arg_count,
     for (int i = 0; i < arg_count; i++) {
         const char *param_name = (param_names && i < arg_count) ? param_names[i] : "arg";
         printf("    - name: \"%s\", type: \"%s\", value: %s\n",
-               param_name, format_type_for_trace(args[i].type), format_value_for_trace(args[i]));
+               param_name, format_value_type_for_trace(args[i].type), format_value_for_trace(args[i]));
     }
     printf("\n");
 }
@@ -377,7 +405,7 @@ void trace_var_decl(const char *var_name, Type type, Value initial_value,
 }
 
 /* Trace variable assignment */
-void trace_var_set(const char *var_name, Value old_value, Value new_value,
+void trace_var_set(const char *var_name, const char *old_text, Value new_value,
                    int line, int column, const char *scope) {
     if (!should_trace_variable(var_name)) return;
     
@@ -386,7 +414,7 @@ void trace_var_set(const char *var_name, Value old_value, Value new_value,
     
     printf("[TRACE] %s VAR_SET %s:%d:%d\n", timestamp, var_name, line, column);
     printf("  variable: \"%s\"\n", var_name);
-    printf("  old_value: %s\n", format_value_for_trace(old_value));
+    printf("  old_value: %s\n", old_text ? old_text : "void");
     printf("  new_value: %s\n", format_value_for_trace(new_value));
     printf("  scope: \"%s\"\n", scope ? scope : "(global)");
     printf("\n");
@@ -406,53 +434,103 @@ void trace_var_read(const char *var_name, Value value, int line, int column, con
     printf("\n");
 }
 
+static bool append_name(char ***list, int *count, const char *value, const char *flag) {
+    if (!value[0]) {
+        fprintf(stderr, "nano: %s requires a non-empty value\n", flag);
+        return false;
+    }
+    char **grown = realloc(*list, sizeof(char*) * (size_t)(*count + 1));
+    if (!grown) {
+        fprintf(stderr, "nano: out of memory configuring %s\n", flag);
+        return false;
+    }
+    *list = grown;
+    grown[*count] = strdup(value);
+    if (!grown[*count]) {
+        fprintf(stderr, "nano: out of memory configuring %s\n", flag);
+        return false;
+    }
+    (*count)++;
+    return true;
+}
+
+static bool append_regex(const char *pattern) {
+    if (!pattern[0]) {
+        fprintf(stderr, "nano: --trace-regex requires a non-empty value\n");
+        return false;
+    }
+    regex_t compiled;
+    int rc = regcomp(&compiled, pattern, REG_EXTENDED | REG_NOSUB);
+    if (rc != 0) {
+        char message[256];
+        regerror(rc, &compiled, message, sizeof message);
+        fprintf(stderr, "nano: invalid --trace-regex pattern '%s': %s\n", pattern, message);
+        return false;
+    }
+    int count = g_tracing_config.regex_pattern_count;
+    regex_t *grown = realloc(g_tracing_config.compiled_regexes, sizeof(regex_t) * (size_t)(count + 1));
+    if (!grown) {
+        regfree(&compiled);
+        fprintf(stderr, "nano: out of memory configuring --trace-regex\n");
+        return false;
+    }
+    g_tracing_config.compiled_regexes = grown;
+    int names = count;
+    if (!append_name(&g_tracing_config.regex_patterns, &names, pattern, "--trace-regex")) {
+        regfree(&compiled);
+        return false;
+    }
+    grown[count] = compiled;
+    g_tracing_config.regex_pattern_count = names;
+    return true;
+}
+
+static void enable_tracing(bool functions, bool variables, bool definitions) {
+    if (!g_tracing_config.call_stack) tracing_init();
+    g_tracing_config.enabled = true;
+    g_tracing_config.trace_functions |= functions;
+    g_tracing_config.trace_variables |= variables;
+    g_tracing_config.trace_function_definitions |= definitions;
+}
+
+int tracing_configure_flag(const char *arg) {
+    if (strcmp(arg, "--trace") == 0 || strcmp(arg, "--trace-all") == 0) {
+        enable_tracing(true, true, true);
+        return 1;
+    }
+    if (strncmp(arg, "--trace-function=", 17) == 0) {
+        if (!append_name(&g_tracing_config.function_filters,
+                         &g_tracing_config.function_filter_count, arg + 17, "--trace-function"))
+            return -1;
+        enable_tracing(true, false, false);
+        return 1;
+    }
+    if (strncmp(arg, "--trace-var=", 12) == 0) {
+        if (!append_name(&g_tracing_config.variable_filters,
+                         &g_tracing_config.variable_filter_count, arg + 12, "--trace-var"))
+            return -1;
+        enable_tracing(false, true, false);
+        return 1;
+    }
+    if (strncmp(arg, "--trace-scope=", 14) == 0) {
+        if (!append_name(&g_tracing_config.scope_functions,
+                         &g_tracing_config.scope_function_count, arg + 14, "--trace-scope"))
+            return -1;
+        enable_tracing(true, true, false);
+        return 1;
+    }
+    if (strncmp(arg, "--trace-regex=", 14) == 0) {
+        if (!append_regex(arg + 14)) return -1;
+        enable_tracing(true, true, false);
+        return 1;
+    }
+    return 0;
+}
+
 /* Configure tracing from command-line arguments */
 void tracing_configure(int argc, char **argv) {
-    /* This will be called from main to parse --trace flags */
-    /* For now, simple implementation - can be extended */
-    g_tracing_config.enabled = false;
-    
     for (int i = 1; i < argc; i++) {
-        if (strcmp(argv[i], "--trace") == 0 || strcmp(argv[i], "--trace-all") == 0) {
-            g_tracing_config.enabled = true;
-            g_tracing_config.trace_functions = true;
-            g_tracing_config.trace_variables = true;
-            g_tracing_config.trace_function_definitions = true;
-        } else if (strncmp(argv[i], "--trace-function=", 17) == 0) {
-            const char *func_name = argv[i] + 17;
-            g_tracing_config.function_filter_count++;
-            g_tracing_config.function_filters = realloc(g_tracing_config.function_filters,
-                sizeof(char*) * g_tracing_config.function_filter_count);
-            g_tracing_config.function_filters[g_tracing_config.function_filter_count - 1] = strdup(func_name);
-            g_tracing_config.enabled = true;
-            g_tracing_config.trace_functions = true;
-        } else if (strncmp(argv[i], "--trace-var=", 12) == 0) {
-            const char *var_name = argv[i] + 12;
-            g_tracing_config.variable_filter_count++;
-            g_tracing_config.variable_filters = realloc(g_tracing_config.variable_filters,
-                sizeof(char*) * g_tracing_config.variable_filter_count);
-            g_tracing_config.variable_filters[g_tracing_config.variable_filter_count - 1] = strdup(var_name);
-            g_tracing_config.enabled = true;
-            g_tracing_config.trace_variables = true;
-        } else if (strncmp(argv[i], "--trace-scope=", 14) == 0) {
-            const char *func_name = argv[i] + 14;
-            g_tracing_config.scope_function_count++;
-            g_tracing_config.scope_functions = realloc(g_tracing_config.scope_functions,
-                sizeof(char*) * g_tracing_config.scope_function_count);
-            g_tracing_config.scope_functions[g_tracing_config.scope_function_count - 1] = strdup(func_name);
-            g_tracing_config.enabled = true;
-            g_tracing_config.trace_functions = true;
-            g_tracing_config.trace_variables = true;
-        } else if (strncmp(argv[i], "--trace-regex=", 14) == 0) {
-            const char *pattern = argv[i] + 14;
-            g_tracing_config.regex_pattern_count++;
-            g_tracing_config.regex_patterns = realloc(g_tracing_config.regex_patterns,
-                sizeof(char*) * g_tracing_config.regex_pattern_count);
-            g_tracing_config.regex_patterns[g_tracing_config.regex_pattern_count - 1] = strdup(pattern);
-            g_tracing_config.enabled = true;
-            g_tracing_config.trace_functions = true;
-            g_tracing_config.trace_variables = true;
-        }
+        if (tracing_configure_flag(argv[i]) < 0) exit(1);
     }
 }
 

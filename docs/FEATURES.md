@@ -554,6 +554,38 @@ I provide several tracing flags:
 
 I use this to allow for fast iteration and detailed execution traces without a compilation step. I run shadow-tests automatically when using the interpreter.
 
+The native `bin/nano` contract (#1209, covered by `make test-nano-cli-tracing`):
+
+```bash
+nano [options] program.nano [script args...]
+nano --trace-scope=outer program.nano
+nano --trace-var=acc --trace-function=helper program.nano
+```
+
+- I accept options only before the script path (or up to `--`). Every
+  argument after the script belongs to the script, so `nano prog.nano
+  --trace-all` passes `--trace-all` to the program. Options never shift the
+  script's view: `(get_argv 1)` is the script path either way. I refuse an
+  unknown option, an empty trace name and an invalid `--trace-regex` (POSIX
+  ERE) before loading the program.
+- Without a tracing option I print nothing extra. Trace records go to stdout
+  as `[TRACE] <time> FUNCTION_CALL|VAR_DECL|VAR_READ|VAR_SET <name>:<line>:<col>`
+  followed by indented fields: `call_stack` and typed `arguments` for calls,
+  `old_value`/`new_value` for assignments (the old value is captured before
+  the assignment releases it) and the enclosing function as `scope`.
+- `--trace-function` selects calls only and `--trace-var` variable events only;
+  `--trace-regex` matches both function and variable names; `--trace-scope`
+  traces the named function and everything it calls, including events in that
+  function after a nested call returns, and stops when it returns. Flags may be
+  repeated and combined; `--trace-all` traces every call, including `main`.
+- Before any program effect I run the program's shadow tests in a supervised
+  child with nanoc's deadline (10 seconds, `NANO_SHADOW_TIMEOUT_SECONDS`
+  1-300). Shadow output goes to stderr and tracing is off inside shadows. A
+  failing assertion, a late shadow or an invalid deadline makes me exit 1
+  without running `main` (`NANO_SHADOW_TRACE=1` reports each shadow).
+  Property-test options (`--proptest`, `--proptest-n`, `--proptest-seed`,
+  `--proptest-v`) are unchanged and also run after passing shadows.
+
 ---
 
 ## Parallel Hints

@@ -6343,18 +6343,22 @@ static Value eval_statement(ASTNode *stmt, Environment *env) {
                 return create_void();
             }
             value = own_function_identifier(stmt->as.set.value, env, value);
+            /* #1209: I render the old value before assignment can release it. */
+            char *old_text = NULL;
+            if (should_trace_variable(stmt->as.set.name)) {
+                Symbol *previous = env_get_var(env, stmt->as.set.name);
+                old_text = strdup(previous ? format_value_for_trace(previous->value) : "void");
+            }
             env_set_var(env, stmt->as.set.name, value);
             
             /* Trace variable assignment */
-#ifdef TRACING_ENABLED
-            const char *scope = (g_tracing_config.call_stack_size > 0) ?
-                g_tracing_config.call_stack[g_tracing_config.call_stack_size - 1] : NULL;
-            trace_var_set(stmt->as.set.name, old_value, value, 
-                         stmt->line, stmt->column, scope);
-#else
-            trace_var_set(stmt->as.set.name, old_value, value, 
-                         stmt->line, stmt->column, NULL);
-#endif
+            if (old_text) {
+                const char *scope = (g_tracing_config.call_stack_size > 0) ?
+                    g_tracing_config.call_stack[g_tracing_config.call_stack_size - 1] : NULL;
+                trace_var_set(stmt->as.set.name, old_text, value,
+                             stmt->line, stmt->column, scope);
+                free(old_text);
+            }
             
             return create_void();
         }
@@ -7144,6 +7148,17 @@ static Value call_function_at(const char *name, Value *args, int arg_count,
         env_define_var(env, func->params[i].name, func->params[i].type, false, param_value);
     }
 
+    /* #1209: host-entered calls (main, callbacks) are traced like source calls. */
+    tracing_push_call(name);
+    if (should_trace_function(name)) {
+        const char **param_names = malloc(sizeof(char*) * (size_t)(arg_count > 0 ? arg_count : 1));
+        if (param_names) {
+            for (int i = 0; i < arg_count; i++) param_names[i] = func->params[i].name;
+        }
+        trace_function_call(name, args, arg_count, param_names, line, column);
+        free(param_names);
+    }
+
     /* Execute the function body */
     char return_boundary;
     const void *saved_return_target = g_eval_return_target;
@@ -7156,6 +7171,7 @@ static Value call_function_at(const char *name, Value *args, int arg_count,
     g_eval_return_target = saved_return_target;
     env->current_module = saved_module_context;
     env_set_current_file(env, saved_source_file);
+    tracing_pop_call();
 
     /* Make a copy of the result if it's a string BEFORE cleaning up parameters */
     Value return_value = result;
