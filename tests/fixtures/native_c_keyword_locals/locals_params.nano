@@ -1,0 +1,25 @@
+fn sum_signed(signed: array<int>) -> int {
+    let mut total: int = 0
+    for i in (range 0 (array_length signed)) {
+        set total (+ total (at signed i))
+    }
+    return total
+}
+
+shadow sum_signed {
+    assert (== (sum_signed [1, 2, 3]) 6)
+}
+
+fn main() -> int {
+    let signed: array<int> = [3, -4, 5]
+    let unsigned: int = 7
+    let total: int = (sum_signed signed)
+    if (== 1 1) {
+        let signed: int = 40
+        (println (int_to_string signed))
+    } else {}
+    (println (int_to_string (+ (+ total unsigned) (at signed 0))))
+    return 0
+}
+
+shadow main { assert (== (main) 0) }

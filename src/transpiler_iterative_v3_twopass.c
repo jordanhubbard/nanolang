@@ -254,7 +254,14 @@ static void worklist_free(WorkList *list) {
 /* I change native storage names, never source names or diagnostic locations. */
 static const char *native_local_name(WorkList *list, const char *name) {
     return name && !strcmp(name, "_") && list->underscore_name
-        ? list->underscore_name : name;
+        ? list->underscore_name : nl_native_c_local_name(name);
+}
+
+/* I keep global storage spellings unchanged (#1181) and map only locals. */
+static const char *native_storage_name(WorkList *list, Environment *env, const char *name,
+                                       int line, int column) {
+    Symbol *sym = env_get_var_visible_at(env, name, line, column);
+    return sym && sym->is_global ? name : native_local_name(list, name);
 }
 
 static const char *new_underscore_name(WorkList *list, Environment *env) {
@@ -1307,7 +1314,7 @@ static void build_expr(WorkList *list, ASTNode *expr, Environment *env) {
                 }
             }
             if (sym && (sym->type == TYPE_BORROW_SHARED || sym->type == TYPE_BORROW_MUT)) {
-                emit_formatted(list, "(*%s)", native_local_name(list, expr->as.identifier));
+                emit_formatted(list, "(*%s)", sym->is_global ? expr->as.identifier : native_local_name(list, expr->as.identifier));
                 break;
             }
             if (sym && sym->type == TYPE_VOID) {
@@ -1335,7 +1342,7 @@ static void build_expr(WorkList *list, ASTNode *expr, Environment *env) {
              * A local variable shadows any same-named function from an imported module.
              * Only fall through to the function-name check when no variable is in scope. */
             if (sym) {
-                emit_literal(list, native_local_name(list, expr->as.identifier));
+                emit_literal(list, sym->is_global ? expr->as.identifier : native_local_name(list, expr->as.identifier));
                 break;
             }
 
@@ -3369,7 +3376,7 @@ static void build_expr(WorkList *list, ASTNode *expr, Environment *env) {
 
                 for (int i = 0; i < expr->as.match_expr.arm_count; i++) {
                     const char *variant_name = expr->as.match_expr.pattern_variants[i];
-                    const char *binding_name = expr->as.match_expr.pattern_bindings[i];
+                    const char *binding_name = nl_native_c_local_name(expr->as.match_expr.pattern_bindings[i]);
                     ASTNode *arm_body = expr->as.match_expr.arm_bodies[i];
                     restore_native_match_binding(env, expr, i, udef ? udef->name : NULL);
                     ASTNode *guard = expr->as.match_expr.guard_exprs ? expr->as.match_expr.guard_exprs[i] : NULL;
@@ -3465,7 +3472,7 @@ static void build_expr(WorkList *list, ASTNode *expr, Environment *env) {
                 /* Generate each match arm */
                 for (int i = 0; i < expr->as.match_expr.arm_count; i++) {
                     const char *variant_name = expr->as.match_expr.pattern_variants[i];
-                    const char *binding_name = expr->as.match_expr.pattern_bindings[i];
+                    const char *binding_name = nl_native_c_local_name(expr->as.match_expr.pattern_bindings[i]);
                     ASTNode *arm_body = expr->as.match_expr.arm_bodies[i];
                     restore_native_match_binding(env, expr, i, udef ? udef->name : NULL);
 
@@ -3755,7 +3762,7 @@ static void build_stmt(WorkList *list, ScopeStack *scopes, ASTNode *stmt, int in
             for (int i = 0; i < stmt->as.par_let.count; i++) {
                 emit_indent_item(list, indent);
                 const char *binding_name = !strcmp(stmt->as.par_let.names[i], "_")
-                    ? new_underscore_name(list, env) : stmt->as.par_let.names[i];
+                    ? new_underscore_name(list, env) : nl_native_c_local_name(stmt->as.par_let.names[i]);
                 emit_literal(list, "__auto_type ");
                 emit_literal(list, binding_name);
                 emit_literal(list, " = ");
@@ -3818,7 +3825,7 @@ static void build_stmt(WorkList *list, ScopeStack *scopes, ASTNode *stmt, int in
 
                 for (int i = 0; i < stmt->as.match_expr.arm_count; i++) {
                     const char *variant_name = stmt->as.match_expr.pattern_variants[i];
-                    const char *binding_name = stmt->as.match_expr.pattern_bindings[i];
+                    const char *binding_name = nl_native_c_local_name(stmt->as.match_expr.pattern_bindings[i]);
                     ASTNode *arm_body = stmt->as.match_expr.arm_bodies[i];
                     restore_native_match_binding(env, stmt, i, udef ? udef->name : NULL);
                     ASTNode *guard = stmt->as.match_expr.guard_exprs ? stmt->as.match_expr.guard_exprs[i] : NULL;
@@ -3916,7 +3923,7 @@ static void build_stmt(WorkList *list, ScopeStack *scopes, ASTNode *stmt, int in
 
                 for (int i = 0; i < stmt->as.match_expr.arm_count; i++) {
                     const char *variant_name = stmt->as.match_expr.pattern_variants[i];
-                    const char *binding_name = stmt->as.match_expr.pattern_bindings[i];
+                    const char *binding_name = nl_native_c_local_name(stmt->as.match_expr.pattern_bindings[i]);
                     ASTNode *arm_body = stmt->as.match_expr.arm_bodies[i];
                     restore_native_match_binding(env, stmt, i, udef ? udef->name : NULL);
 
@@ -4070,7 +4077,7 @@ static void build_stmt(WorkList *list, ScopeStack *scopes, ASTNode *stmt, int in
             
         case AST_LET: {
             const char *binding_name = !strcmp(stmt->as.let.name, "_")
-                ? new_underscore_name(list, env) : stmt->as.let.name;
+                ? new_underscore_name(list, env) : nl_native_c_local_name(stmt->as.let.name);
             emit_indent_item(list, indent);
             
             /* A checked empty pattern over a name has no fields or runtime work. */
@@ -4351,7 +4358,7 @@ static void build_stmt(WorkList *list, ScopeStack *scopes, ASTNode *stmt, int in
         case AST_SET:
             if (stmt->as.set.field_name) {
                 emit_indent_item(list, indent);
-                emit_literal(list, native_local_name(list, stmt->as.set.name));
+                emit_literal(list, native_storage_name(list, env, stmt->as.set.name, stmt->line, stmt->column));
                 emit_literal(list, "->");
                 emit_literal(list, stmt->as.set.field_name);
                 emit_literal(list, " = ");
@@ -4382,7 +4389,9 @@ static void build_stmt(WorkList *list, ScopeStack *scopes, ASTNode *stmt, int in
             }
             
             emit_indent_item(list, indent);
-            emit_literal(list, native_local_name(list, in_effect_handler ? effect_capture_name(stmt->as.set.name, stmt->line, stmt->column) : stmt->as.set.name));
+            emit_literal(list, in_effect_handler
+                ? native_local_name(list, effect_capture_name(stmt->as.set.name, stmt->line, stmt->column))
+                : native_storage_name(list, env, stmt->as.set.name, stmt->line, stmt->column));
             emit_literal(list, " = ");
             
             /* Special handling for empty array literals: infer type from target variable */
@@ -4413,7 +4422,8 @@ static void build_stmt(WorkList *list, ScopeStack *scopes, ASTNode *stmt, int in
             
         case AST_FOR: {
             /* I evaluate both bounds once, in order, before binding the loop variable. */
-            const char *var = stmt->as.for_stmt.var_name;
+            const char *source_var = stmt->as.for_stmt.var_name;
+            const char *var = nl_native_c_local_name(source_var);
             ASTNode *range = stmt->as.for_stmt.range_expr;
             if (range && range->type == AST_CALL &&
                 range->as.call.name && strcmp(range->as.call.name, "range") == 0 &&
@@ -4506,7 +4516,7 @@ static void build_stmt(WorkList *list, ScopeStack *scopes, ASTNode *stmt, int in
                         exit(1);
                     }
                     if (dyn_elem_type == TYPE_FUNCTION) {
-                        Symbol *binding = env_get_var(env, var);
+                        Symbol *binding = env_get_var(env, source_var);
                         FunctionSignature *signature = binding && binding->type_info
                             ? binding->type_info->fn_sig : NULL;
                         if (!signature) {
@@ -4880,7 +4890,7 @@ static void build_effect_handle(WorkList *list, ASTNode *expr, Environment *env)
         ASTNode *handler_body = body_helper ? expr->as.handle_expr.body : expr->as.handle_expr.handler_bodies[h];
         sb_appendf(helper_source, "static void nl_handler_%d_%d(NlEffectFrame *_frame, void **_args, void *_result) {\n", id, h);
         for (int p = 0; p < op->param_count; ++p)
-            sb_appendf(helper_source, "%s %s = *(%s *)_args[%d];\n", effect_c_type(op->params[p].type, op->params[p].struct_type_name, env), expr->as.handle_expr.handler_param_names[h][p], effect_c_type(op->params[p].type, op->params[p].struct_type_name, env), p);
+            sb_appendf(helper_source, "%s %s = *(%s *)_args[%d];\n", effect_c_type(op->params[p].type, op->params[p].struct_type_name, env), nl_native_c_local_name(expr->as.handle_expr.handler_param_names[h][p]), effect_c_type(op->params[p].type, op->params[p].struct_type_name, env), p);
         if (op->return_type != TYPE_VOID) sb_appendf(helper_source, "%s _out = {0};\n", effect_c_type(op->return_type, op->return_type_name, env));
         WorkList *handler = worklist_create(100);
         handler->fn_registry = list->fn_registry;
@@ -4924,7 +4934,7 @@ static void build_effect_handle(WorkList *list, ASTNode *expr, Environment *env)
     }
     emit_literal(list, "({ ");
     emit_formatted(list, "void *_captures_%d[] = {", id);
-    for (int c = 0; c < count; ++c) emit_formatted(list, "%s&%s", c ? ", " : "", saved_handler ? effect_capture_name(captures[c]->name, expr->line, expr->column) : captures[c]->name);
+    for (int c = 0; c < count; ++c) emit_formatted(list, "%s&%s", c ? ", " : "", nl_native_c_local_name(saved_handler ? effect_capture_name(captures[c]->name, expr->line, expr->column) : captures[c]->name));
     if (!count) emit_literal(list, "NULL");
     emit_literal(list, "}; ");
     emit_formatted(list, "NlEffectEntry _entries_%d[] = {", id);
