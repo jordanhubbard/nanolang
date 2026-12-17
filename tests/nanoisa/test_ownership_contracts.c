@@ -134,6 +134,11 @@ static void check_union_transport(void) {
     fact=(NvmUnionVariantFact){99,99,99,99};
     CHECK(nvm_ownership_union_variant(module,0,3,&fact)==NVM_V2_ERR_INDEX_RANGE &&
           fact.layout==99 && fact.name_idx==99 && fact.field_offset==99 && fact.field_count==99);
+    /* #1203: the validation-only sentinel is not a public union ordinal. */
+    CHECK(nvm_ownership_union_variant(module,NVM_V2_NO_INDEX,0,&fact)==NVM_V2_ERR_INDEX_RANGE &&
+          fact.layout==99 && fact.name_idx==99 && fact.field_offset==99 && fact.field_count==99);
+    CHECK(nvm_ownership_union_variant(module,1,0,&fact)==NVM_V2_ERR_INDEX_RANGE &&
+          fact.layout==99 && fact.name_idx==99 && fact.field_offset==99 && fact.field_count==99);
     data=realloc(data,80);CHECK(data);module->ownership_data=data;module->ownership_size=80;
     memmove(data+32,data+24,48);word(data,16,12);word(data,20,1);
     half(data,24,1);half(data,26,0);half(data,28,7);half(data,30,0);
@@ -275,6 +280,10 @@ static void check_owned_union_transport(void) {
     word(data,0,2);check_status(m,false,false);word(data,0,3);
     data[9]=0;fact=(NvmUnionVariantFact){99,99,99,99};
     CHECK(nvm_ownership_union_variant(m,0,0,&fact)!=NVM_V2_OK && fact.layout==99 &&
+          fact.name_idx==99 && fact.field_offset==99 && fact.field_count==99);
+    /* #1203: declaration validation still precedes the sentinel refusal. */
+    CHECK(nvm_ownership_union_variant(m,NVM_V2_NO_INDEX,0,&fact)==
+          nvm_ownership_union_variant(m,0,0,&fact) && fact.layout==99 &&
           fact.name_idx==99 && fact.field_offset==99 && fact.field_count==99);
     data[9]=3;check_status(m,true,true);
     nvm_module_free(m);
