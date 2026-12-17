@@ -1756,6 +1756,12 @@ static int classify_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t id
         case OP_PUSH_VOID:
             if (!sim_push(b, idx, stk, &sp, NVM2C_VK_VALUE, -1)) return 0;
             break;
+        case OP_OPAQUE_NULL:
+            /* I construct the tagged null opaque carrier (kind 14, NULL
+             * payload); its tag set stays as open as a foreign opaque result. */
+            if (!sim_push(b, idx, stk, &sp, NVM2C_VK_VALUE, -1)) return 0;
+            stk[sp - 1].scalar_tags = NVM2C_SCALAR_UNKNOWN;
+            break;
         case OP_PUSH_F64:
             if (!sim_push(b, idx, stk, &sp, NVM2C_VK_FLOAT, -1)) return 0;
             break;
@@ -4489,6 +4495,9 @@ static void emit_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t idx,
         }
         case OP_PUSH_VOID:
             stack_push_value(b, &st, "(nmap_value){0, 0, NULL}");
+            break;
+        case OP_OPAQUE_NULL:
+            stack_push_value(b, &st, "(nmap_value){14, 0, NULL}");
             break;
         case OP_PUSH_F64: {
             char rhs[80];
@@ -7885,7 +7894,7 @@ static char *nvm2c_emit_core(const NvmModule *mod, char *err, size_t err_len
                 b.record_width = ins.operands[3].u16;
             if (ins.opcode == OP_HM_NEW || ins.opcode == OP_HM_SET || ins.opcode == OP_HM_HAS ||
                 ins.opcode == OP_HM_DELETE || ins.opcode == OP_HM_LEN || ins.opcode == OP_HM_GET) b.has_maps = 1;
-            if (ins.opcode == OP_PUSH_VOID || ins.opcode == OP_PUSH_U8 ||
+            if (ins.opcode == OP_PUSH_VOID || ins.opcode == OP_PUSH_U8 || ins.opcode == OP_OPAQUE_NULL ||
                 ins.opcode == OP_CAST_U8 || ins.opcode == OP_ENUM_VAL) b.has_maps = 1; /* Tagged scalar storage. */
             if (ins.opcode == OP_LT || ins.opcode == OP_LE || ins.opcode == OP_GT || ins.opcode == OP_GE)
                 b.has_maps = 1; /* I retain runtime tags for generic ordering. */

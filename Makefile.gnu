@@ -7486,3 +7486,10 @@ test-nanovirt-qualified-call-projection: nano_virt nano_vm
 	python3 -m unittest -v tests.test_nanovirt_qualified_call_projection
 
 test-units: test-nanovirt-qualified-call-projection
+
+# I construct checked null opaque carriers through canonical C AOT (#1194).
+.PHONY: test-nvm2c-opaque-null
+test-nvm2c-opaque-null: nanoisa_dump nano_vm nvm2c
+	CC="$(CC)" python3 -m unittest -v tests.test_nvm2c_opaque_null
+
+test-units: test-nvm2c-opaque-null
