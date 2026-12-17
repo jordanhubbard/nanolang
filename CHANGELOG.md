@@ -4561,3 +4561,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - complete 3-stage bootstrap verified
 - NanoLang compiler written entirely in NanoLang
 - [2026-12-17T02:44:01Z] #1254: C-seed native emission gives legal NanoLang locals/parameters that are C keywords (e.g. `signed`) a private __nl_kw_ C spelling via src/native_local_names.h; new test-native-c-keyword-locals; follow-ups #1632 (keyword field names), #1633 (shadowing initializer) (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-17T07:56:43Z] #1213: the interpreter now releases fresh STRING literals, string + results, field copies and user-call results consumed by read-only operators, string/print builtins, struct literals and copying user calls; repeated calls no longer grow live GC objects. New test_eval_string_literal_temporaries_retired control. (task:01a274ef, by:Software Engineer/software_engineer)

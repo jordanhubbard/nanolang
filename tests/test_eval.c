@@ -1017,6 +1017,64 @@ void test_eval_hashmap_has_and_remove(void) {
     run_ctx_free(&ctx);
 }
 
+/* #1213: a STRING literal, string + result, field copy or user-call result
+ * that one read-only operation consumes is released when that operation
+ * finishes. The same function runs in two 64-call batches; live GC objects
+ * and bytes must not change across the second batch. Bound locals, returned
+ * values and copies stay intact. Record lifetime is outside this issue, so the
+ * record check runs once and counts retirements instead of live objects. */
+extern unsigned long g_eval_literal_temps_retired;
+#include "../src/runtime/gc.h"
+void test_eval_string_literal_temporaries_retired(void) {
+    RunCtx ctx;
+    bool ok = run_ctx_init(&ctx,
+        "struct Tag { text: string, n: int }\n"
+        "fn shout(s: string) -> string { return (+ s \"!\") }\n"
+        "fn word() -> string { return \"abc\" }\n"
+        "fn keep(s: string) -> string { return s }\n"
+        "fn work() -> int {\n"
+        "    let a: int = (str_length \"hello\")\n"
+        "    let b: bool = (== \"x\" \"x\")\n"
+        "    let c: string = (+ \"a\" \"b\")\n"
+        "    let d: int = (str_length (shout (shout \"q\")))\n"
+        "    let e: int = (str_length (word))\n"
+        "    let g: string = (keep \"kept\")\n"
+        "    let h: int = (str_length (+ c c))\n"
+        "    (print \"\")\n"
+        "    let mut total: int = (+ a d)\n"
+        "    if b { set total (+ total 1) } else {}\n"
+        "    if (== g \"kept\") { set total (+ total 1) } else {}\n"
+        "    if (str_equals c \"ab\") { set total (+ total 1) } else {}\n"
+        "    return (+ total (+ e (+ h (str_length c))))\n"
+        "}\n"
+        "fn tagged() -> int {\n"
+        "    let t: Tag = Tag { text: \"tag\", n: 1 }\n"
+        "    if (== t.text \"tag\") { return (str_length t.text) } else { return 0 }\n"
+        "}\n"
+        "fn main() -> int { return 0 }\n"
+        "shadow shout { assert (== (shout \"a\") \"a!\") }\n"
+        "shadow word { assert (== (word) \"abc\") }\n"
+        "shadow keep { assert (== (keep \"k\") \"k\") }\n"
+        "shadow work { assert (== (work) 20) }\n"
+        "shadow tagged { assert (== (tagged) 3) }\n"
+    );
+    ASSERT(ok);
+    unsigned long retired_before = g_eval_literal_temps_retired;
+    for (int i = 0; i < 64; i++) ASSERT_EQ(call_function("work", NULL, 0, ctx.env).as.int_val, 20);
+    GCStats first = gc_get_stats();
+    for (int i = 0; i < 64; i++) ASSERT_EQ(call_function("work", NULL, 0, ctx.env).as.int_val, 20);
+    GCStats second = gc_get_stats();
+    ASSERT_EQ((long)second.num_objects, (long)first.num_objects);
+    ASSERT_EQ((long)second.current_usage, (long)first.current_usage);
+    ASSERT(g_eval_literal_temps_retired - retired_before >= 128u * 10u);
+
+    /* Struct literal field and field-copy operands are retired too. */
+    unsigned long before_tag = g_eval_literal_temps_retired;
+    ASSERT_EQ(call_function("tagged", NULL, 0, ctx.env).as.int_val, 3);
+    ASSERT(g_eval_literal_temps_retired - before_tag >= 4u);
+    run_ctx_free(&ctx);
+}
+
 /* #1295: map_new records each map in the environment that owns it; the
  * environment retires every map still held when it is freed. These controls
  * cover a map handle returned to C, explicit map_free, rehash and
@@ -3206,6 +3264,7 @@ int main(void) {
     TEST(eval_hashmap_operations);
     TEST(eval_hashmap_has_and_remove);
     TEST(eval_hashmap_environment_custody);
+    TEST(eval_string_literal_temporaries_retired);
     TEST(eval_union_types);
     TEST(eval_tuple_types);
     TEST(eval_cond_expression);

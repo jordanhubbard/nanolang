@@ -192,6 +192,59 @@ char *nl_unescape_string(const char *raw) {
 static Value eval_expression(ASTNode *expr, Environment *env);
 static Value eval_statement(ASTNode *stmt, Environment *env);
 
+/* #1213: I retire a STRING literal that one read-only operation consumed.
+ * A frame names the direct operand nodes of one prefix operator, one
+ * allowlisted string/print builtin, or one user function that binds string
+ * parameters by copy. Only a fresh literal produced for one of those exact
+ * nodes is recorded; nested calls record into their own frames. When the
+ * operation finishes I release each recorded literal unless the result is
+ * that same STRING, which then transfers to the caller unchanged. */
+#define EVAL_LITERAL_TEMP_MAX 16
+typedef struct EvalLiteralTemps {
+    ASTNode **operands;
+    int operand_count;
+    char *temps[EVAL_LITERAL_TEMP_MAX];
+    int count;
+    struct EvalLiteralTemps *prev;
+} EvalLiteralTemps;
+static EvalLiteralTemps *g_eval_literal_temps = NULL;
+unsigned long g_eval_literal_temps_retired = 0;
+
+static void eval_literal_temps_begin(EvalLiteralTemps *frame,
+                                     ASTNode **operands, int operand_count) {
+    frame->operands = operands;
+    frame->operand_count = operand_count;
+    frame->count = 0;
+    frame->prev = g_eval_literal_temps;
+    g_eval_literal_temps = frame;
+}
+
+static void eval_literal_temps_note(ASTNode *expr, Value value) {
+    EvalLiteralTemps *frame = g_eval_literal_temps;
+    if (!frame || value.type != VAL_STRING || !value.as.string_val) return;
+    if (frame->count >= EVAL_LITERAL_TEMP_MAX) return;
+    for (int i = 0; i < frame->operand_count; i++) {
+        if (frame->operands[i] != expr) continue;
+        if (gc_is_managed(value.as.string_val)) frame->temps[frame->count++] = value.as.string_val;
+        return;
+    }
+}
+
+static Value eval_literal_temps_end(EvalLiteralTemps *frame, Value result) {
+    g_eval_literal_temps = frame->prev;
+    for (int i = 0; i < frame->count; i++) {
+        char *temp = frame->temps[i];
+        if (result.type == VAL_STRING && result.as.string_val == temp) continue;
+        gc_release(temp);
+        g_eval_literal_temps_retired++;
+    }
+    frame->count = 0;
+    return result;
+}
+
+/* Builtins that only read their STRING arguments and never return or store them. */
+static bool eval_call_reads_string_args(int call_name);
+
 static bool eval_match_or_pattern(const char *pattern, const char *variant) {
     if (!pattern || !variant || strncmp(pattern, "OR:", 3) != 0) return false;
     const char *part = pattern + 3;
@@ -3234,13 +3287,52 @@ static Value eval_call(ASTNode *node, Environment *env) {
             }
         }
     }
-    Value result = eval_call_impl(node, env, bound_name);
+    bool retire_literals = false;
+    bool user_call = false;
+    if (!node->as.call.func_expr) {
+        const char *name = bound_name ? bound_name : node->as.call.name;
+        EvalCallName call_name = eval_call_name(name);
+        if (call_name != EVAL_CALL_unknown) {
+            retire_literals = eval_call_reads_string_args((int)call_name);
+        } else {
+            /* User functions bind STRING parameters by copy and return an
+             * independent STRING copy (see call_function_at). */
+            Function *func = name ? env_get_function(env, name) : NULL;
+            user_call = func && func->body && !func->is_extern && !func->is_async &&
+                        func->param_count == node->as.call.arg_count;
+            retire_literals = user_call;
+        }
+    }
+    Value result;
+    if (retire_literals) {
+        EvalLiteralTemps temps;
+        eval_literal_temps_begin(&temps, node->as.call.args, node->as.call.arg_count);
+        result = eval_literal_temps_end(&temps, eval_call_impl(node, env, bound_name));
+    } else {
+        result = eval_call_impl(node, env, bound_name);
+    }
+    if (user_call && !result.is_return) eval_literal_temps_note(node, result);
     free(bound_name);
     g_eval_call_site = saved_site;
     return result;
 }
 
 /* Evaluate function call */
+static bool eval_call_reads_string_args(int call_name) {
+    switch ((EvalCallName)call_name) {
+        case EVAL_CALL_print: case EVAL_CALL_println:
+        case EVAL_CALL_str_length: case EVAL_CALL_str_concat: case EVAL_CALL_str_substring:
+        case EVAL_CALL_str_contains: case EVAL_CALL_str_equals:
+        case EVAL_CALL_str_starts_with: case EVAL_CALL_str_ends_with:
+        case EVAL_CALL_str_index_of: case EVAL_CALL_str_last_index_of:
+        case EVAL_CALL_str_trim: case EVAL_CALL_str_trim_left: case EVAL_CALL_str_trim_right:
+        case EVAL_CALL_str_to_lower: case EVAL_CALL_str_to_upper: case EVAL_CALL_str_replace:
+            return true;
+        default:
+            return false;
+    }
+}
+
 static Value eval_call_impl(ASTNode *node, Environment *env, const char *bound_name) {
     /* Check if this is a function call returning a function: ((func_call) arg1 arg2) */
     if (node->as.call.func_expr) {
@@ -5052,11 +5144,17 @@ static Value eval_call_impl(ASTNode *node, Environment *env, const char *bound_n
     const char *saved_source_file = env_current_file(env);
     env_set_current_file(env, func->source_file);
     Value result = create_void();
+    bool result_is_fresh_literal = false;
     for (int i = 0; i < func->body->as.block.count; i++) {
         ASTNode *stmt = func->body->as.block.statements[i];
         if (stmt->type == AST_RETURN) {
             if (stmt->as.return_stmt.value) {
                 result = eval_expression(stmt->as.return_stmt.value, env);
+                /* #1213: a returned literal or string + result is fresh and unbound. */
+                ASTNodeType returned = stmt->as.return_stmt.value->type;
+                result_is_fresh_literal = (returned == AST_STRING || returned == AST_PREFIX_OP) &&
+                    !result.is_return && result.type == VAL_STRING &&
+                    gc_is_managed(result.as.string_val);
             }
             break;
         }
@@ -5081,7 +5179,9 @@ static Value eval_call_impl(ASTNode *node, Environment *env, const char *bound_n
      * deep-copy those strings.
      */
     Value return_value = result;
-    if (result.type == VAL_STRING) {
+    if (result.type == VAL_STRING && result_is_fresh_literal) {
+        /* I transfer the unbound literal instead of copying and dropping it. */
+    } else if (result.type == VAL_STRING) {
         return_value = create_string(result.as.string_val);
     } else if (result.type == VAL_FUNCTION) {
         FunctionSignature *sig_copy = copy_function_signature(result.as.function_val.signature);
@@ -5176,6 +5276,179 @@ static void discard_partial_owned_array(Array *array, int initialized) {
 }
 
 /* Evaluate expression */
+static Value eval_struct_literal_impl(ASTNode *expr, Environment *env) {
+    /* Evaluate struct literal: Point { x: 10, y: 20 } */
+    
+    const char *struct_name = expr->as.struct_literal.struct_name;
+    int field_count = expr->as.struct_literal.field_count;
+
+    /* Union variant construction is currently parsed as a struct literal with a dotted name:
+     *   UnionName.Variant { ... }
+     * If UnionName is a known union, evaluate it as a union value.
+     */
+    if (struct_name) {
+        const char *dot = strchr(struct_name, '.');
+        if (dot) {
+            char union_name_buf[256];
+            size_t union_len = (size_t)(dot - struct_name);
+            if (union_len > 0 && union_len < sizeof(union_name_buf)) {
+                memcpy(union_name_buf, struct_name, union_len);
+                union_name_buf[union_len] = '\0';
+                const char *variant_name = dot + 1;
+
+                UnionDef *udef = env_get_union(env, union_name_buf);
+                if (udef) {
+                    int variant_idx = env_get_union_variant_index(env, union_name_buf, variant_name);
+                    if (variant_idx < 0) {
+                        fprintf(stderr, "Error: Unknown variant '%s' in union '%s'\n", variant_name, union_name_buf);
+                        return create_void();
+                    }
+
+                    if (field_count != udef->variant_field_counts[variant_idx]) {
+                        fprintf(stderr, "Error: Variant '%s.%s' expects %d fields, got %d\n",
+                                union_name_buf, variant_name, udef->variant_field_counts[variant_idx], field_count);
+                        return create_void();
+                    }
+
+                    Value *field_values = NULL;
+                    if (field_count > 0) {
+                        field_values = malloc(sizeof(Value) * field_count);
+                        for (int i = 0; i < field_count; i++) {
+                            field_values[i] = eval_expression(expr->as.struct_literal.field_values[i], env);
+                            if (field_values[i].is_return) {
+                                Value result = field_values[i];
+                                free(field_values);
+                                return result;
+                            }
+                        }
+                    }
+
+                    Value result = create_union(union_name_buf, variant_idx, variant_name,
+                                              expr->as.struct_literal.field_names, field_values, field_count);
+
+                    if (field_values) free(field_values);
+                    return result;
+                }
+            }
+        }
+    }
+    
+    
+    /* Handle spread syntax: {..base, extra: val}
+     * Note: struct_name may be non-NULL here if the typechecker inferred the
+     * target type from a 'let x: T = {..base, ...}' declaration. We must
+     * handle spread regardless of whether struct_name is set. */
+    if (expr->as.struct_literal.spread_source) {
+        Value base_val = eval_expression(expr->as.struct_literal.spread_source, env);
+        if (base_val.is_return) return base_val;
+        StructValue *base_sv = base_val.type == VAL_STRUCT ? base_val.as.struct_val : NULL;
+        int base_count = base_sv ? base_sv->field_count : 0;
+        const char *context_name = struct_name ? struct_name :
+            (base_sv ? base_sv->struct_name : NULL);
+        StructDef *context = context_name ? env_get_struct(env, context_name) : NULL;
+        int over_count = expr->as.struct_literal.field_count;
+        int merged_cap = base_count + over_count;
+        char **merged_names  = malloc(sizeof(char*) * (merged_cap + 1));
+        Value *merged_values = malloc(sizeof(Value) * (merged_cap + 1));
+        int merged_count = 0;
+        /* Copy base fields not overridden */
+        for (int bi = 0; bi < base_count; bi++) {
+            bool overridden = false;
+            for (int oi = 0; oi < over_count; oi++) {
+                if (strcmp(base_sv->field_names[bi],
+                           expr->as.struct_literal.field_names[oi]) == 0) {
+                    overridden = true; break;
+                }
+            }
+            if (!overridden) {
+                merged_names[merged_count]  = base_sv->field_names[bi];
+                merged_values[merged_count] = base_sv->field_values[bi];
+                merged_count++;
+            }
+        }
+        /* Add override/new fields */
+        for (int oi = 0; oi < over_count; oi++) {
+            merged_names[merged_count]  = expr->as.struct_literal.field_names[oi];
+            merged_values[merged_count] = eval_expression(
+                expr->as.struct_literal.field_values[oi], env);
+            if (merged_values[merged_count].is_return) {
+                Value result = merged_values[merged_count];
+                free(merged_names);
+                free(merged_values);
+                return result;
+            }
+            if (!eval_record_field_context(context, merged_names[merged_count],
+                    &merged_values[merged_count])) {
+                free(merged_names);
+                free(merged_values);
+                return create_void();
+            }
+            merged_count++;
+        }
+        /* Prefer the declared struct_name (set by typechecker) over the
+         * base value's name, so typed spreads like 'let x: T = {..base,...}'
+         * produce a struct named T rather than whatever base's type was. */
+        const char *res_name = struct_name ? struct_name
+                             : (base_sv ? base_sv->struct_name : NULL);
+        Value result = create_struct(res_name ? res_name : "anonymous",
+                                     merged_names, merged_values, merged_count);
+        free(merged_names);
+        free(merged_values);
+        return result;
+    }
+
+    /* Get struct definition to verify field order */
+    StructDef *struct_def = env_get_struct(env, struct_name);
+    if (!struct_def) {
+        fprintf(stderr, "Error: Undefined struct '%s'\n", struct_name);
+        return create_void();
+    }
+    
+    
+    /* Allocate arrays for field names and values */
+    char **field_names = malloc(sizeof(char*) * field_count);
+    Value *field_values = malloc(sizeof(Value) * field_count);
+    
+    
+    /* Evaluate each field value */
+    for (int i = 0; i < field_count; i++) {
+        field_names[i] = expr->as.struct_literal.field_names[i];
+        field_values[i] = eval_expression(expr->as.struct_literal.field_values[i], env);
+        if (field_values[i].is_return) {
+            Value result = field_values[i];
+            free(field_names);
+            free(field_values);
+            return result;
+        }
+        if (!eval_record_field_context(struct_def, field_names[i], &field_values[i])) {
+            free(field_names);
+            free(field_values);
+            return create_void();
+        }
+    }
+    
+    
+    /* Create struct value */
+    Value result = create_struct(struct_name, field_names, field_values, field_count);
+    
+    
+    /* Free temporary arrays (create_struct makes copies) */
+    free(field_names);
+    free(field_values);
+    
+    
+    return result;
+}
+
+/* #1213: struct, union and spread construction copy STRING fields, so I
+ * retire fresh field-value temporaries once the literal is built. */
+static Value eval_struct_literal(ASTNode *expr, Environment *env) {
+    EvalLiteralTemps temps;
+    eval_literal_temps_begin(&temps, expr->as.struct_literal.field_values,
+                             expr->as.struct_literal.field_count);
+    return eval_literal_temps_end(&temps, eval_struct_literal_impl(expr, env));
+}
+
 static Value eval_expression(ASTNode *expr, Environment *env) {
     if (!expr) return create_void();
 
@@ -5191,6 +5464,7 @@ static Value eval_expression(ASTNode *expr, Environment *env) {
             char *unescaped = nl_unescape_string(expr->as.string_val);
             Value v = create_string(unescaped);
             free(unescaped);
+            eval_literal_temps_note(expr, v);
             return v;
         }
 
@@ -5254,8 +5528,14 @@ static Value eval_expression(ASTNode *expr, Environment *env) {
             return create_void();
         }
 
-        case AST_PREFIX_OP:
-            return eval_prefix_op(expr, env);
+        case AST_PREFIX_OP: {
+            EvalLiteralTemps temps;
+            eval_literal_temps_begin(&temps, expr->as.prefix_op.args, expr->as.prefix_op.arg_count);
+            Value result = eval_literal_temps_end(&temps, eval_prefix_op(expr, env));
+            /* String + is the only STRING result and is always a fresh copy. */
+            if (!result.is_return) eval_literal_temps_note(expr, result);
+            return result;
+        }
 
         case AST_CALL:
             if (expr->as.call.borrow_mode) return eval_expression(expr->as.call.args[0], env);
@@ -5396,169 +5676,8 @@ static Value eval_expression(ASTNode *expr, Environment *env) {
             return eval_expression(expr->as.cond_expr.else_value, env);
         }
 
-        case AST_STRUCT_LITERAL: {
-            /* Evaluate struct literal: Point { x: 10, y: 20 } */
-            
-            const char *struct_name = expr->as.struct_literal.struct_name;
-            int field_count = expr->as.struct_literal.field_count;
-
-            /* Union variant construction is currently parsed as a struct literal with a dotted name:
-             *   UnionName.Variant { ... }
-             * If UnionName is a known union, evaluate it as a union value.
-             */
-            if (struct_name) {
-                const char *dot = strchr(struct_name, '.');
-                if (dot) {
-                    char union_name_buf[256];
-                    size_t union_len = (size_t)(dot - struct_name);
-                    if (union_len > 0 && union_len < sizeof(union_name_buf)) {
-                        memcpy(union_name_buf, struct_name, union_len);
-                        union_name_buf[union_len] = '\0';
-                        const char *variant_name = dot + 1;
-
-                        UnionDef *udef = env_get_union(env, union_name_buf);
-                        if (udef) {
-                            int variant_idx = env_get_union_variant_index(env, union_name_buf, variant_name);
-                            if (variant_idx < 0) {
-                                fprintf(stderr, "Error: Unknown variant '%s' in union '%s'\n", variant_name, union_name_buf);
-                                return create_void();
-                            }
-
-                            if (field_count != udef->variant_field_counts[variant_idx]) {
-                                fprintf(stderr, "Error: Variant '%s.%s' expects %d fields, got %d\n",
-                                        union_name_buf, variant_name, udef->variant_field_counts[variant_idx], field_count);
-                                return create_void();
-                            }
-
-                            Value *field_values = NULL;
-                            if (field_count > 0) {
-                                field_values = malloc(sizeof(Value) * field_count);
-                                for (int i = 0; i < field_count; i++) {
-                                    field_values[i] = eval_expression(expr->as.struct_literal.field_values[i], env);
-                                    if (field_values[i].is_return) {
-                                        Value result = field_values[i];
-                                        free(field_values);
-                                        return result;
-                                    }
-                                }
-                            }
-
-                            Value result = create_union(union_name_buf, variant_idx, variant_name,
-                                                      expr->as.struct_literal.field_names, field_values, field_count);
-
-                            if (field_values) free(field_values);
-                            return result;
-                        }
-                    }
-                }
-            }
-            
-            
-            /* Handle spread syntax: {..base, extra: val}
-             * Note: struct_name may be non-NULL here if the typechecker inferred the
-             * target type from a 'let x: T = {..base, ...}' declaration. We must
-             * handle spread regardless of whether struct_name is set. */
-            if (expr->as.struct_literal.spread_source) {
-                Value base_val = eval_expression(expr->as.struct_literal.spread_source, env);
-                if (base_val.is_return) return base_val;
-                StructValue *base_sv = base_val.type == VAL_STRUCT ? base_val.as.struct_val : NULL;
-                int base_count = base_sv ? base_sv->field_count : 0;
-                const char *context_name = struct_name ? struct_name :
-                    (base_sv ? base_sv->struct_name : NULL);
-                StructDef *context = context_name ? env_get_struct(env, context_name) : NULL;
-                int over_count = expr->as.struct_literal.field_count;
-                int merged_cap = base_count + over_count;
-                char **merged_names  = malloc(sizeof(char*) * (merged_cap + 1));
-                Value *merged_values = malloc(sizeof(Value) * (merged_cap + 1));
-                int merged_count = 0;
-                /* Copy base fields not overridden */
-                for (int bi = 0; bi < base_count; bi++) {
-                    bool overridden = false;
-                    for (int oi = 0; oi < over_count; oi++) {
-                        if (strcmp(base_sv->field_names[bi],
-                                   expr->as.struct_literal.field_names[oi]) == 0) {
-                            overridden = true; break;
-                        }
-                    }
-                    if (!overridden) {
-                        merged_names[merged_count]  = base_sv->field_names[bi];
-                        merged_values[merged_count] = base_sv->field_values[bi];
-                        merged_count++;
-                    }
-                }
-                /* Add override/new fields */
-                for (int oi = 0; oi < over_count; oi++) {
-                    merged_names[merged_count]  = expr->as.struct_literal.field_names[oi];
-                    merged_values[merged_count] = eval_expression(
-                        expr->as.struct_literal.field_values[oi], env);
-                    if (merged_values[merged_count].is_return) {
-                        Value result = merged_values[merged_count];
-                        free(merged_names);
-                        free(merged_values);
-                        return result;
-                    }
-                    if (!eval_record_field_context(context, merged_names[merged_count],
-                            &merged_values[merged_count])) {
-                        free(merged_names);
-                        free(merged_values);
-                        return create_void();
-                    }
-                    merged_count++;
-                }
-                /* Prefer the declared struct_name (set by typechecker) over the
-                 * base value's name, so typed spreads like 'let x: T = {..base,...}'
-                 * produce a struct named T rather than whatever base's type was. */
-                const char *res_name = struct_name ? struct_name
-                                     : (base_sv ? base_sv->struct_name : NULL);
-                Value result = create_struct(res_name ? res_name : "anonymous",
-                                             merged_names, merged_values, merged_count);
-                free(merged_names);
-                free(merged_values);
-                return result;
-            }
-
-            /* Get struct definition to verify field order */
-            StructDef *struct_def = env_get_struct(env, struct_name);
-            if (!struct_def) {
-                fprintf(stderr, "Error: Undefined struct '%s'\n", struct_name);
-                return create_void();
-            }
-            
-            
-            /* Allocate arrays for field names and values */
-            char **field_names = malloc(sizeof(char*) * field_count);
-            Value *field_values = malloc(sizeof(Value) * field_count);
-            
-            
-            /* Evaluate each field value */
-            for (int i = 0; i < field_count; i++) {
-                field_names[i] = expr->as.struct_literal.field_names[i];
-                field_values[i] = eval_expression(expr->as.struct_literal.field_values[i], env);
-                if (field_values[i].is_return) {
-                    Value result = field_values[i];
-                    free(field_names);
-                    free(field_values);
-                    return result;
-                }
-                if (!eval_record_field_context(struct_def, field_names[i], &field_values[i])) {
-                    free(field_names);
-                    free(field_values);
-                    return create_void();
-                }
-            }
-            
-            
-            /* Create struct value */
-            Value result = create_struct(struct_name, field_names, field_values, field_count);
-            
-            
-            /* Free temporary arrays (create_struct makes copies) */
-            free(field_names);
-            free(field_values);
-            
-            
-            return result;
-        }
+        case AST_STRUCT_LITERAL:
+            return eval_struct_literal(expr, env);
 
         case AST_FIELD_ACCESS: {
             /* I already know a live record binding denotes a value. Static
@@ -5631,7 +5750,9 @@ static Value eval_expression(ASTNode *expr, Environment *env) {
                     /* I return an owned string, not a record's borrowed storage.
                      * A local binding releases its value when its call ends. */
                     if (sv->field_values[i].type == VAL_STRING) {
-                        return create_string(sv->field_values[i].as.string_val);
+                        Value copy = create_string(sv->field_values[i].as.string_val);
+                        eval_literal_temps_note(expr, copy);
+                        return copy;
                     }
                     return sv->field_values[i];
                 }
