@@ -40,7 +40,7 @@
 
 bool module_builder_verbose = false;
 static bool module_builder_can_prompt_sudo = false;
-static char *module_capture_response_fragment(const char *fragment);
+static char *module_capture_response_fragment(const ModuleBuildMetadata *meta, const char *fragment);
 static bool module_response_metadata(const ModuleBuildMetadata *meta, ModuleBuildMetadata *copy);
 static void module_response_metadata_free(const ModuleBuildMetadata *meta, ModuleBuildMetadata *copy);
 static bool module_response_driver(const ModuleBuildMetadata *meta);
@@ -447,6 +447,8 @@ static uint64_t module_build_context(const ModuleBuildMetadata *meta) {
     uint64_t hash = 14695981039346656037ULL;
     hash_context_field(&hash, "nanolang-c-build-context-v46-aliasing-snapshot-flags");
     hash_context_field(&hash, "retained-callback-adapters-v1");
+    /* Response capture now follows the selected driver's observed grammar. */
+    hash_context_field(&hash, "driver-response-grammar-v1");
     for (size_t i = 0; i < meta->callback_adapters_count; i++) {
         const ModuleCallbackAdapter *adapter = &meta->callback_adapters[i];
         hash_context_field(&hash, adapter->function_name);
@@ -1683,7 +1685,7 @@ static bool module_pkg_flags_capture(ModuleBuildMetadata *meta, ModulePkgFlags *
         char **source = group ? flags->libs : flags->cflags;
         for (size_t i = 0; i < flags->count && success; i++) {
             if (!source[i]) continue;
-            expanded[group][i] = module_capture_response_fragment(source[i]);
+            expanded[group][i] = module_capture_response_fragment(meta, source[i]);
             if (!expanded[group][i]) success = false;
             else if (module_response_pending(expanded[group][i])) complete = false;
         }
@@ -2520,9 +2522,124 @@ static int module_flag_word(const char **cursor, char *word, size_t capacity) {
     return started ? 1 : 0;
 }
 
+typedef enum {
+    MODULE_RESPONSE_GRAMMAR_UNKNOWN = 0,
+    /* libiberty before GCC 15 and LLVM's GNU tokenizer: a backslash quotes
+     * the next byte everywhere, including inside either quote. */
+    MODULE_RESPONSE_GRAMMAR_ESCAPED = 1,
+    /* Observed with Ubuntu GCC 15.2.0-16ubuntu1: single quotes are literal and
+     * a double-quoted backslash quotes only \ " $ and backquote. */
+    MODULE_RESPONSE_GRAMMAR_POSIX = 2
+} ModuleResponseGrammar;
+
+/* I classify the selected driver by what it actually does with a probe
+ * response file, never by its version banner. A driver I cannot classify
+ * keeps every response reference on its original compiler path. */
+static const char module_response_grammar_probe[] =
+    "-DNANO_RESPONSE_PROBE_1=\"a\\qb\"\n"
+    "-DNANO_RESPONSE_PROBE_2='c\\d'\n"
+    "-DNANO_RESPONSE_PROBE_3=\"e\\\\f\"\n"
+    "-DNANO_RESPONSE_PROBE_4=g\\h\n";
+
+static ModuleResponseGrammar module_response_grammar_classify(const char *const values[4]) {
+    static const char *const escaped[4] = {"aqb", "cd", "e\\f", "gh"};
+    static const char *const posix[4] = {"a\\qb", "c\\d", "e\\f", "gh"};
+    bool is_escaped = true, is_posix = true;
+    for (size_t i = 0; i < 4; i++) {
+        if (!values[i]) return MODULE_RESPONSE_GRAMMAR_UNKNOWN;
+        is_escaped = is_escaped && !strcmp(values[i], escaped[i]);
+        is_posix = is_posix && !strcmp(values[i], posix[i]);
+    }
+    return is_escaped ? MODULE_RESPONSE_GRAMMAR_ESCAPED :
+           is_posix ? MODULE_RESPONSE_GRAMMAR_POSIX : MODULE_RESPONSE_GRAMMAR_UNKNOWN;
+}
+
+static ModuleResponseGrammar module_response_grammar_query(const char *driver) {
+    const char *temporary = getenv("TMPDIR");
+    if (!temporary || !*temporary) temporary = "/tmp";
+    char directory[2048] = {0}, path[2304] = {0}, command[12288] = {0};
+    if (!module_build_append(directory, sizeof(directory), "%s/nano-response-grammar-XXXXXX", temporary) ||
+        !mkdtemp(directory)) return MODULE_RESPONSE_GRAMMAR_UNKNOWN;
+    ModuleResponseGrammar grammar = MODULE_RESPONSE_GRAMMAR_UNKNOWN;
+    bool ok = module_build_append(path, sizeof(path), "%s/probe.rsp", directory);
+    int fd = ok ? open(path, O_WRONLY | O_CREAT | O_EXCL | O_CLOEXEC | O_NOFOLLOW, 0600) : -1;
+    if (fd >= 0) {
+        size_t length = sizeof(module_response_grammar_probe) - 1, written = 0;
+        while (written < length) {
+            ssize_t amount = write(fd, module_response_grammar_probe + written, length - written);
+            if (amount < 0 && errno == EINTR) continue;
+            if (amount <= 0) break;
+            written += (size_t)amount;
+        }
+        ok = written == length;
+        if (close(fd)) ok = false;
+    } else ok = false;
+    ok = ok && module_append_path_flag(command, sizeof(command), "", driver) &&
+         module_build_append(command, sizeof(command), " -E -dM -x c /dev/null") &&
+         module_append_path_flag(command, sizeof(command), "@", path) &&
+         module_build_append(command, sizeof(command), " 2>/dev/null </dev/null");
+    FILE *pipe = ok ? popen(command, "r") : NULL;
+    if (pipe) {
+        char line[4096];
+        char *values[4] = {0};
+        bool valid = true;
+        while (fgets(line, sizeof(line), pipe)) {
+            size_t length = strlen(line);
+            if (!length || line[length - 1] != '\n') { valid = false; continue; }
+            line[--length] = 0;
+            static const char prefix[] = "#define NANO_RESPONSE_PROBE_";
+            if (strncmp(line, prefix, sizeof(prefix) - 1)) continue;
+            const char *rest = line + sizeof(prefix) - 1;
+            unsigned index = (unsigned)(rest[0] - '1');
+            if (index > 3 || rest[1] != ' ' || values[index]) { valid = false; continue; }
+            if (!(values[index] = strdup(rest + 2))) valid = false;
+        }
+        if (ferror(pipe)) valid = false;
+        if (pclose(pipe) != 0) valid = false;
+        if (valid) grammar = module_response_grammar_classify((const char *const *)values);
+        for (size_t i = 0; i < 4; i++) free(values[i]);
+    }
+    if (path[0]) unlink(path);
+    rmdir(directory);
+    return grammar;
+}
+
+/* One build asks for the grammar of the same driver several times. I reuse
+ * a result only for the identical resolved file at the identical identity. */
+static ModuleResponseGrammar module_driver_response_grammar(const ModuleBuildMetadata *meta) {
+    static char *cached_driver = NULL;
+    static struct stat cached_stat;
+    static ModuleResponseGrammar cached_grammar = MODULE_RESPONSE_GRAMMAR_UNKNOWN;
+    char *driver = module_compiler_path(module_selected_compiler(meta));
+    if (!driver) return MODULE_RESPONSE_GRAMMAR_UNKNOWN;
+    struct stat st;
+    if (stat(driver, &st) || !S_ISREG(st.st_mode)) { free(driver); return MODULE_RESPONSE_GRAMMAR_UNKNOWN; }
+    if (cached_driver && !strcmp(cached_driver, driver) && cached_stat.st_dev == st.st_dev &&
+        cached_stat.st_ino == st.st_ino && cached_stat.st_size == st.st_size &&
+        cached_stat.st_mtime == st.st_mtime && cached_stat.st_ctime == st.st_ctime) {
+        free(driver);
+        return cached_grammar;
+    }
+    ModuleResponseGrammar grammar = module_response_grammar_query(driver);
+    free(cached_driver);
+    cached_driver = driver;
+    cached_stat = st;
+    cached_grammar = grammar;
+    return grammar;
+}
+
 /* GNU response words are not shell words: dollar signs and operators are
- * literal, and a backslash quotes the next byte even inside single quotes. */
-static int module_response_word(const char **cursor, char *word, size_t capacity) {
+ * literal. In the escaped grammar a backslash quotes the next byte even
+ * inside single quotes. In the POSIX grammar I decode only forms I have
+ * compared with the real driver; a backslash or raw line break whose meaning
+ * I have not observed keeps the original compiler path (EINVAL). */
+static int module_response_word(const char **cursor, char *word, size_t capacity,
+                                ModuleResponseGrammar grammar) {
+    if (grammar != MODULE_RESPONSE_GRAMMAR_ESCAPED && grammar != MODULE_RESPONSE_GRAMMAR_POSIX) {
+        errno = EINVAL;
+        return -1;
+    }
+    bool posix = grammar == MODULE_RESPONSE_GRAMMAR_POSIX;
     const unsigned char *p = (const unsigned char *)*cursor;
     while (*p && strchr(" \t\r\n\v\f", *p)) p++;
     if (!*p) { *cursor = (const char *)p; return 0; }
@@ -2530,11 +2647,18 @@ static int module_response_word(const char **cursor, char *word, size_t capacity
     unsigned char quote = 0;
     while (*p) {
         unsigned char c = *p++;
-        if (c == '\\') {
+        if (posix && quote == '\'') {
+            if (c == '\'') { quote = 0; continue; }
+            if (c == '\n' || c == '\r') { errno = EINVAL; return -1; }
+        } else if (c == '\\') {
             if (!*p) { errno = EINVAL; return -1; }
-            c = *p++;
+            if (posix && (*p == '\n' || *p == '\r')) { errno = EINVAL; return -1; }
+            if (posix && quote == '"' && !strchr("\\\"$`", *p)) {
+                /* The backslash is ordinary text; the next byte is read normally. */
+            } else c = *p++;
         } else if (quote) {
             if (c == quote) { quote = 0; continue; }
+            if (posix && (c == '\n' || c == '\r')) { errno = EINVAL; return -1; }
         } else if (c == '\'' || c == '"') { quote = c; continue; }
         else if (strchr(" \t\r\n\v\f", c)) break;
         if (used + 1 >= capacity) { errno = E2BIG; return -1; }
@@ -2547,7 +2671,7 @@ static int module_response_word(const char **cursor, char *word, size_t capacity
 }
 
 static bool module_expand_response_word(const char *word, char *output, size_t capacity,
-                                       unsigned depth, size_t *bytes) {
+                                       unsigned depth, size_t *bytes, ModuleResponseGrammar grammar) {
     if (word[0] != '@') {
         if (!module_append_path_flag(output, capacity, "", word)) { errno = E2BIG; return false; }
         return true;
@@ -2585,8 +2709,8 @@ static bool module_expand_response_word(const char *word, char *output, size_t c
         const char *cursor = data;
         char argument[4096];
         int status = 0;
-        while (ok && (status = module_response_word(&cursor, argument, sizeof(argument))) > 0)
-            ok = module_expand_response_word(argument, output, capacity, depth + 1, bytes);
+        while (ok && (status = module_response_word(&cursor, argument, sizeof(argument), grammar)) > 0)
+            ok = module_expand_response_word(argument, output, capacity, depth + 1, bytes, grammar);
         if (status < 0) ok = false;
     }
     int failure = errno;
@@ -2595,7 +2719,7 @@ static bool module_expand_response_word(const char *word, char *output, size_t c
     return ok;
 }
 
-static char *module_capture_response_fragment(const char *fragment) {
+static char *module_capture_response_fragment(const ModuleBuildMetadata *meta, const char *fragment) {
     if (!fragment) return NULL;
     if (!strchr(fragment, '@') || strstr(fragment, "--driver-mode")) return strdup(fragment);
     const char *cursor = fragment;
@@ -2604,12 +2728,19 @@ static char *module_capture_response_fragment(const char *fragment) {
     /* I validate the entire shell fragment before opening any response file. */
     while ((status = module_flag_word(&cursor, word, sizeof(word))) > 0) {}
     if (status < 0) return strdup(fragment);
+    bool reference = false;
+    cursor = fragment;
+    while (module_flag_word(&cursor, word, sizeof(word)) > 0) reference = reference || word[0] == '@';
+    /* An unclassified driver keeps its own response-file interpretation.
+     * Without a reference I only normalize literal words; no grammar applies. */
+    ModuleResponseGrammar grammar = reference ? module_driver_response_grammar(meta) : MODULE_RESPONSE_GRAMMAR_ESCAPED;
+    if (grammar == MODULE_RESPONSE_GRAMMAR_UNKNOWN) return strdup(fragment);
     char *output = calloc(65536, 1);
     if (!output) return NULL;
     cursor = fragment;
     size_t bytes = 0;
     while ((status = module_flag_word(&cursor, word, sizeof(word))) > 0) {
-        if (!module_expand_response_word(word, output, 65536, 0, &bytes)) {
+        if (!module_expand_response_word(word, output, 65536, 0, &bytes, grammar)) {
             int failure = errno;
             free(output);
             /* Large command fragments and noncanonical response quoting keep
@@ -2926,7 +3057,7 @@ static bool module_response_metadata(const ModuleBuildMetadata *meta, ModuleBuil
         *slot = count ? calloc(count, sizeof(char *)) : NULL;
         if (count && !*slot) goto failed;
         for (size_t i = 0; i < count; i++)
-            if (!((*slot)[i] = module_capture_response_fragment(flags[i]))) goto failed;
+            if (!((*slot)[i] = module_capture_response_fragment(meta, flags[i]))) goto failed;
     }
     if (module_response_metadata_pending(copy)) {
         module_response_metadata_free(meta, copy);
@@ -3020,6 +3151,11 @@ static char *module_response_transport(const ModuleBuildMetadata *meta, const Mo
     if (module_response_pending(fragment)) return strdup(fragment);
     size_t length = strlen(fragment);
     if (length > 65536) return strdup(fragment);
+    /* My double-quoted transport words escape only backslash and quote, which
+     * both observed grammars decode alike. I have not observed a POSIX-grammar
+     * driver's quoted line breaks, so such words stay on the direct path. */
+    ModuleResponseGrammar grammar = module_driver_response_grammar(meta);
+    if (grammar == MODULE_RESPONSE_GRAMMAR_UNKNOWN) return strdup(fragment);
     char *data = malloc(length * 4 + 16);
     if (!data) return NULL;
     size_t used = 0;
@@ -3027,6 +3163,7 @@ static char *module_response_transport(const ModuleBuildMetadata *meta, const Mo
     char word[4096];
     int status;
     while ((status = module_flag_word(&cursor, word, sizeof(word))) > 0) {
+        if (grammar == MODULE_RESPONSE_GRAMMAR_POSIX && strpbrk(word, "\r\n")) { status = -1; break; }
         data[used++] = '"';
         for (const char *p = word; *p; p++) {
             if (*p == '\\' || *p == '"') data[used++] = '\\';
