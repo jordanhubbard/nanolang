@@ -1603,6 +1603,57 @@ static TypeInfo *copy_generic_argument_info(ASTNode *expr, Environment *env, uns
     return info;
 }
 
+/* I resolve a record name to its canonical registration. An exact registered
+ * name wins over an original-name alias, so an imported `Function` and a
+ * caller's renamed `Function` stay distinct. */
+static const StructDef *canonical_return_record(Environment *env, const char *name) {
+    if (!env || !name) return NULL;
+    for (int i = 0; i < env->struct_count; ++i)
+        if (env->structs[i].name && !strcmp(env->structs[i].name, name)) return &env->structs[i];
+    return env_get_struct(env, name);
+}
+
+/* I keep the declared nominal record identity at a return boundary through
+ * literals, locals, forwarded calls and if/cond/block value arms. An arm whose
+ * record identity I cannot name is left to the existing checks. */
+static bool return_record_identity_matches(Environment *env, Type declared_type,
+                                           const char *declared_name, ASTNode *value, unsigned depth) {
+    if (declared_type != TYPE_STRUCT || !declared_name || !value || depth > 128) return true;
+    if (env_get_opaque_type(env, declared_name) || env_get_union(env, declared_name) ||
+        env_get_enum(env, declared_name)) return true;
+    const StructDef *declared = canonical_return_record(env, declared_name);
+    if (!declared) return true;
+    switch (value->type) {
+        case AST_IF:
+            if (!value->as.if_stmt.else_branch) return true;
+            return return_record_identity_matches(env, declared_type, declared_name, value->as.if_stmt.then_branch, depth + 1) &&
+                   return_record_identity_matches(env, declared_type, declared_name, value->as.if_stmt.else_branch, depth + 1);
+        case AST_COND:
+            for (int i = 0; i < value->as.cond_expr.clause_count; ++i)
+                if (!return_record_identity_matches(env, declared_type, declared_name, value->as.cond_expr.values[i], depth + 1))
+                    return false;
+            return return_record_identity_matches(env, declared_type, declared_name, value->as.cond_expr.else_value, depth + 1);
+        case AST_BLOCK:
+            if (value->as.block.count <= 0) return true;
+            return return_record_identity_matches(env, declared_type, declared_name,
+                value->as.block.statements[value->as.block.count - 1], depth + 1);
+        case AST_RETURN:
+            return return_record_identity_matches(env, declared_type, declared_name, value->as.return_stmt.value, depth + 1);
+        case AST_STRUCT_LITERAL:
+        case AST_IDENTIFIER:
+        case AST_CALL:
+        case AST_MODULE_QUALIFIED_CALL:
+        case AST_FIELD_ACCESS:
+            break;
+        default:
+            return true;
+    }
+    const char *actual_name = get_struct_type_name(value, env);
+    if (!actual_name) return true;
+    const StructDef *actual = canonical_return_record(env, actual_name);
+    return !actual || actual == declared;
+}
+
 /* I compare tuple contents at each declared value boundary. */
 static bool check_tuple_contract(Environment *env, const TypeInfo *expected, ASTNode *value) {
     TypeInfo *declared = copy_payload_type_info(expected);
@@ -6492,6 +6543,13 @@ static Type check_statement_impl(TypeChecker *tc, ASTNode *stmt) {
                 if (!check_record_array_contract(tc->env, tc->current_function_return_type,
                         tc->current_function_return_element_type, tc->current_function_return_struct_name,
                         stmt->as.return_stmt.value)) tc->has_error = true;
+                if (!return_record_identity_matches(tc->env, tc->current_function_return_type,
+                        tc->current_function_return_struct_name, stmt->as.return_stmt.value, 0)) {
+                    emit_context_error("E001 TYPE MISMATCH", stmt->line, stmt->column, 1,
+                        "I require the declared nominal record type at this return.",
+                        "Return a value of the declared record type; a same-shaped record from another owner is distinct.");
+                    tc->has_error = true;
+                }
                 if (!types_match(return_type, tc->current_function_return_type)) {
                     char message[256];
                     snprintf(message, sizeof(message), "Return type mismatch: got %s, expected %s.",

@@ -7438,6 +7438,13 @@ test-cstr-substring-bounds:
 
 test-units: test-cstr-substring-bounds
 
+# #1153: declared nominal record identity at return boundaries, before publication.
+.PHONY: test-return-record-identity
+test-return-record-identity: $(COMPILER_C) nano_virt nano_vm
+	python3 -m unittest -v tests.test_return_record_identity
+
+test-units: test-return-record-identity
+
 # #1189: regex replace_all keeps suffix copies within the original input bounds.
 .PHONY: test-regex-replace-all-bounds
 test-regex-replace-all-bounds:
