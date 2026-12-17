@@ -748,6 +748,14 @@ test-repl-admission-rollback: repl
 test-units: test-repl-admission-rollback
 .PHONY: test-repl-admission-rollback
 
+# #1205: callable results through REPL display, :load and :reload, on the
+# strict-built bin/nanolang-repl (original -Wall -Wextra -Werror flags).
+test-repl-callable-lifetimes: repl
+	NANO_REPL=$(REPL_BINARY) python3 -m unittest -v tests.test_repl_callable_lifetimes
+
+test-units: test-repl-callable-lifetimes
+.PHONY: test-repl-callable-lifetimes
+
 test-native-map-key-storage: nvm2c nanoisa_dump nano_vm
 	python3 -m unittest -v tests.test_native_map_key_storage
 

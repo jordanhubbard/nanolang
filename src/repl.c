@@ -585,8 +585,9 @@ static void cmd_save(const char *path) {
 /* ── :reload <file> — hot-patch changed function bindings ─────────────── *
  *
  * Algorithm:
- *   1. Parse + eval the file into a temporary environment (parent = live env,
- *      so cross-references resolve correctly).
+ *   1. Type-check the file in a scratch environment that borrows the live
+ *      function signatures the file does not redefine, so cross-references
+ *      to live functions resolve. A changed signature rejects the reload.
  *   2. For each function defined in the temp env that also exists in the live
  *      env, overwrite the live binding with the new one (hot-patch in-place).
  *   3. New functions (not previously defined) are added to the live env.
@@ -595,6 +596,51 @@ static void cmd_save(const char *path) {
  *
  * Variable state is preserved across reload — only function bindings change.
  */
+
+static bool repl_program_defines_function(const ASTNode *program, const char *name) {
+    for (int i = 0; i < program->as.program.count; i++) {
+        const ASTNode *item = program->as.program.items[i];
+        if (item->type == AST_FUNCTION && item->as.function.name &&
+            strcmp(item->as.function.name, name) == 0) return true;
+    }
+    return false;
+}
+
+static bool repl_names_equal(const char *a, const char *b) {
+    return (!a && !b) || (a && b && strcmp(a, b) == 0);
+}
+
+static bool repl_fn_sigs_equal(FunctionSignature *a, FunctionSignature *b) {
+    if (!a || !b) return a == b;
+    return function_signatures_equal(a, b);
+}
+
+static bool repl_type_infos_equal(const TypeInfo *a, const TypeInfo *b) {
+    if (!a || !b) return a == b;
+    return type_infos_equal(a, b);
+}
+
+/* A hot patch keeps every admitted caller sound only if the parameter and
+ * return types it was checked against are unchanged. */
+static bool repl_signatures_match(const Function *live, const Function *next) {
+    if (live->param_count != next->param_count) return false;
+    if (live->return_type != next->return_type) return false;
+    if (live->return_type == TYPE_ARRAY &&
+        live->return_element_type != next->return_element_type) return false;
+    if (!repl_names_equal(live->return_struct_type_name, next->return_struct_type_name))
+        return false;
+    if (!repl_fn_sigs_equal(live->return_fn_sig, next->return_fn_sig)) return false;
+    if (!repl_type_infos_equal(live->return_type_info, next->return_type_info)) return false;
+    for (int i = 0; i < live->param_count; i++) {
+        const Parameter *a = &live->params[i], *b = &next->params[i];
+        if (a->type != b->type) return false;
+        if (a->type == TYPE_ARRAY && a->element_type != b->element_type) return false;
+        if (!repl_names_equal(a->struct_type_name, b->struct_type_name)) return false;
+        if (!repl_fn_sigs_equal(a->fn_sig, b->fn_sig)) return false;
+        if (!repl_type_infos_equal(a->type_info, b->type_info)) return false;
+    }
+    return true;
+}
 
 static void cmd_reload(const char *path, Environment *env) {
     char *src = read_file_contents(path);
@@ -624,8 +670,18 @@ static void cmd_reload(const char *path, Environment *env) {
     repl_track(program, src);
 
     /* I check the replacement functions in a fresh environment, then patch
-     * only function bindings into the live one. Variable state is preserved. */
+     * only function bindings into the live one. Variable state is preserved.
+     * Live functions the file does not redefine stay callable from it: I lend
+     * their signatures to the scratch environment, whose teardown never frees
+     * function entries (#1205). */
     Environment *tmp = create_environment();
+    for (int f = 0; f < env->function_count; f++) {
+        Function *live = &env->functions[f];
+        if (!live->name || !live->body || live->is_extern || live->module_name) continue;
+        if (repl_program_defines_function(program, live->name)) continue;
+        if (env_get_function(tmp, live->name)) continue;
+        env_define_function(tmp, *live);
+    }
     typecheck_set_current_file(path);
     bool ok = type_check_module(program, tmp);
     typecheck_set_current_file("<repl>");
@@ -654,10 +710,31 @@ static void cmd_reload(const char *path, Environment *env) {
         if (!checked || !checked->body) continue;
         Function *live = env_get_function(env, item->as.function.name);
         if (live && live->body) {
+            /* Callers already admitted were checked against the live
+             * signature; a changed signature would make them unsound. */
+            if (!repl_signatures_match(live, checked)) {
+                fprintf(stderr, "error: '%s' changes the signature of '%s' — nothing reloaded\n",
+                        path, item->as.function.name);
+                free(new_items); free(patch_items); free(patch_returns);
+                free_environment(tmp);
+                return;
+            }
             patch_items[patch_count] = item;
             patch_returns[patch_count++] = checked->return_type;
         } else if (!live) {
             new_items[new_count++] = item;
+        }
+    }
+    /* A new function is checked with its own shadow test, as on :load. */
+    int new_fn_count = new_count;
+    for (int i = 0; i < n_items && new_fn_count > 0; i++) {
+        ASTNode *item = program->as.program.items[i];
+        if (item->type != AST_SHADOW || !item->as.shadow.function_name) continue;
+        for (int k = 0; k < new_fn_count; k++) {
+            if (strcmp(new_items[k]->as.function.name, item->as.shadow.function_name) == 0) {
+                new_items[new_count++] = item;
+                break;
+            }
         }
     }
     free_environment(tmp);
@@ -672,8 +749,12 @@ static void cmd_reload(const char *path, Environment *env) {
         wrapper.as.program.items = new_items;
         wrapper.as.program.count = new_count;
         typecheck_set_current_file(path);
+        int symbols_before = env->symbol_count;
         bool added_ok = type_check_module(&wrapper, env);
         typecheck_set_current_file("<repl>");
+        /* Parameters and locals the checker bound are placeholders, not
+         * session variables; ordinary admission drops them the same way. */
+        if (added_ok) drop_checker_placeholders(env, symbols_before);
         if (!added_ok) {
             repl_checkpoint_restore(env, &checkpoint);
             free(new_items); free(patch_items); free(patch_returns);
@@ -682,7 +763,7 @@ static void cmd_reload(const char *path, Environment *env) {
         }
         repl_checkpoint_release(&checkpoint);
     }
-    int added = new_count;
+    int added = new_fn_count;
     int patched = 0;
     for (int i = 0; i < patch_count; i++) {
         ASTNode *item = patch_items[i];
