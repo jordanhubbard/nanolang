@@ -105,6 +105,107 @@ static ASTNode *g_eval_call_site = NULL;
 /* I borrow stack-local call identities only while their activations are live. */
 static const void *g_eval_return_target = NULL;
 
+/* #1217: I hold a separate active-read reference on a managed STRING that an
+ * earlier sibling identifier operand returns, so a later sibling that rebinds
+ * the identifier cannot release the last reference before my operation uses
+ * the value already read. I retain the same pointer (no copy, no adoption of
+ * the binding's own reference) and release each lease, including duplicates,
+ * exactly once when the operation completes. */
+typedef struct EvalStringLeaseFrame {
+    struct EvalStringLeaseFrame *parent;
+    ASTNode **targets;
+    int target_count;
+    char **leased;
+    int leased_count;
+    int leased_capacity;
+    char *inline_leased[4];
+} EvalStringLeaseFrame;
+static EvalStringLeaseFrame *g_eval_string_lease_frame = NULL;
+
+/* A later sibling can rebind state only when it evaluates more than a
+ * literal or a plain identifier read. */
+static bool eval_lease_sibling_may_mutate(const ASTNode *node) {
+    if (!node) return false;
+    switch (node->type) {
+        case AST_NUMBER: case AST_FLOAT: case AST_STRING: case AST_BOOL:
+        case AST_IDENTIFIER:
+            return false;
+        default:
+            return true;
+    }
+}
+
+/* I open a frame only when an identifier operand precedes a sibling that may
+ * mutate bindings; otherwise reads stay borrowed exactly as before. */
+static bool eval_string_lease_open(EvalStringLeaseFrame *frame,
+                                   ASTNode **args, int arg_count) {
+    if (!args || arg_count < 2) return false;
+    int last_mutating = -1;
+    for (int i = arg_count - 1; i > 0; --i) {
+        if (eval_lease_sibling_may_mutate(args[i])) { last_mutating = i; break; }
+    }
+    if (last_mutating < 1) return false;
+    bool any = false;
+    for (int i = 0; i < last_mutating; ++i) {
+        if (args[i] && args[i]->type == AST_IDENTIFIER) { any = true; break; }
+    }
+    if (!any) return false;
+    frame->parent = g_eval_string_lease_frame;
+    frame->targets = args;
+    frame->target_count = last_mutating;
+    frame->leased = frame->inline_leased;
+    frame->leased_count = 0;
+    frame->leased_capacity = (int)(sizeof(frame->inline_leased) /
+                                   sizeof(frame->inline_leased[0]));
+    g_eval_string_lease_frame = frame;
+    return true;
+}
+
+/* Called for every identifier read: only the innermost frame's own operand
+ * nodes take a lease. */
+static void eval_string_lease_note(const ASTNode *expr, char *text) {
+    EvalStringLeaseFrame *frame = g_eval_string_lease_frame;
+    if (!frame || !text || !gc_is_managed(text)) return;
+    bool target = false;
+    for (int i = 0; i < frame->target_count; ++i) {
+        if (frame->targets[i] == expr) { target = true; break; }
+    }
+    if (!target) return;
+    if (frame->leased_count == frame->leased_capacity) {
+        int capacity = frame->leased_capacity * 2;
+        char **grown = malloc((size_t)capacity * sizeof(char *));
+        if (!grown) {
+            fprintf(stderr, "I could not retain an active STRING operand.\n");
+            exit(EXIT_FAILURE);
+        }
+        memcpy(grown, frame->leased, (size_t)frame->leased_count * sizeof(char *));
+        if (frame->leased != frame->inline_leased) free(frame->leased);
+        frame->leased = grown;
+        frame->leased_capacity = capacity;
+    }
+    gc_retain(text);
+    frame->leased[frame->leased_count++] = text;
+}
+
+/* I release every lease once. A result that still aliases a leased value
+ * whose only remaining reference is my lease receives its own copy first. */
+static Value eval_string_lease_close(EvalStringLeaseFrame *frame, Value result) {
+    g_eval_string_lease_frame = frame->parent;
+    for (int i = 0; i < frame->leased_count; ++i) {
+        char *text = frame->leased[i];
+        if (result.type == VAL_STRING && result.as.string_val == text &&
+            gc_get_header(text)->ref_count <= 1) {
+            Value copy = create_string(text);
+            result.as.string_val = copy.as.string_val;
+        }
+        gc_release(text);
+    }
+    if (frame->leased != frame->inline_leased) free(frame->leased);
+    frame->leased = NULL;
+    frame->leased_count = 0;
+    return result;
+}
+
 static Value call_function_at(const char *name, Value *args, int arg_count,
                              Environment *env, int line, int column);
 
@@ -2782,7 +2883,17 @@ static bool is_truthy(Value val) {
 }
 
 /* Evaluate prefix operation */
+static Value eval_prefix_op_impl(ASTNode *node, Environment *env);
+
 static Value eval_prefix_op(ASTNode *node, Environment *env) {
+    EvalStringLeaseFrame frame;
+    if (!eval_string_lease_open(&frame, node->as.prefix_op.args,
+                                node->as.prefix_op.arg_count))
+        return eval_prefix_op_impl(node, env);
+    return eval_string_lease_close(&frame, eval_prefix_op_impl(node, env));
+}
+
+static Value eval_prefix_op_impl(ASTNode *node, Environment *env) {
     TokenType op = node->as.prefix_op.op;
     int arg_count = node->as.prefix_op.arg_count;
 
@@ -3347,7 +3458,12 @@ static Value eval_call(ASTNode *node, Environment *env) {
             }
         }
     }
-    Value result = eval_call_impl(node, env, bound_name);
+    EvalStringLeaseFrame frame;
+    Value result;
+    if (eval_string_lease_open(&frame, node->as.call.args, node->as.call.arg_count))
+        result = eval_string_lease_close(&frame, eval_call_impl(node, env, bound_name));
+    else
+        result = eval_call_impl(node, env, bound_name);
     free(bound_name);
     g_eval_call_site = saved_site;
     return result;
@@ -5364,6 +5480,8 @@ static Value eval_expression(ASTNode *expr, Environment *env) {
 #else
                 trace_var_read(expr->as.identifier, sym->value, expr->line, expr->column, NULL);
 #endif
+                if (g_eval_string_lease_frame && sym->value.type == VAL_STRING)
+                    eval_string_lease_note(expr, sym->value.as.string_val);
                 return sym->value;
             }
             

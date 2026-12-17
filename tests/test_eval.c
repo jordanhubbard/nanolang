@@ -18,6 +18,7 @@
 #include "../src/interpreter_ffi.h"
 #include "../src/runtime/ffi_loader.h"
 #include "../src/runtime/dyn_array.h"
+#include "../src/runtime/gc.h"
 #include <errno.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -2894,6 +2895,78 @@ void test_eval_record_alias_reassignment(void) {
     run_ctx_free(&ctx);
 }
 
+/* #1217: a later sibling that rebinds a STRING identifier cannot release the
+ * value an earlier operand already read, across operator, argument, return,
+ * alias, comparison, local-shadow and repeated forms. A non-mutating sibling
+ * leaves the binding's pointer identity and reference count unchanged. */
+void test_eval_string_sibling_mutation_lease(void) {
+    RunCtx ctx;
+    ASSERT(run_ctx_init(&ctx,
+        "let mut shared_text: string = \"left-original\"\n"
+        "fn change_text() -> string { set shared_text (+ \"replacement-\" \"value\") return \"-right\" }\n"
+        "shadow change_text { assert (== (change_text) \"-right\") }\n"
+        "fn quiet_text() -> string { return \"-quiet\" }\n"
+        "shadow quiet_text { assert (== (quiet_text) \"-quiet\") }\n"
+        "fn keep_left() -> string { set shared_text (+ \"left-\" \"original\") "
+        "return (+ shared_text (change_text)) }\n"
+        "shadow keep_left { assert (== (keep_left) \"left-original-right\") }\n"
+        "fn join3(a: string, b: string, c: string) -> string { return (+ a (+ b c)) }\n"
+        "shadow join3 { assert (== (join3 \"a\" \"b\" \"c\") \"abc\") }\n"
+        "fn keep_argument() -> string { set shared_text (+ \"arg-\" \"original\") "
+        "return (join3 shared_text shared_text (change_text)) }\n"
+        "shadow keep_argument { assert (== (keep_argument) \"arg-originalarg-original-right\") }\n"
+        "fn pick_first(a: string, b: string) -> string { return (+ a \"\") }\n"
+        "shadow pick_first { assert (== (pick_first \"x\" \"y\") \"x\") }\n"
+        "fn first_of(a: string, b: string) -> string { return a }\n"
+        "shadow first_of { assert (== (first_of \"x\" \"y\") \"x\") }\n"
+        "fn keep_return() -> string { set shared_text (+ \"ret-\" \"original\") "
+        "return (first_of shared_text (change_text)) }\n"
+        "shadow keep_return { assert (== (keep_return) \"ret-original\") }\n"
+        "fn keep_alias() -> string { set shared_text (+ \"alias-\" \"original\") "
+        "let alias: string = shared_text let joined: string = (+ alias (change_text)) "
+        "return (+ joined (+ \"|\" alias)) }\n"
+        "shadow keep_alias { assert (== (keep_alias) \"alias-original-right|alias-original\") }\n"
+        "fn keep_compare() -> bool { set shared_text (+ \"cmp-\" \"original\") "
+        "return (== shared_text (+ \"cmp-original\" (change_text))) }\n"
+        "shadow keep_compare { assert (not (keep_compare)) }\n"
+        "fn keep_local_shadow() -> string { let mut shared_text: string = (+ \"local-\" \"text\") "
+        "return (+ shared_text (change_text)) }\n"
+        "shadow keep_local_shadow { assert (== (keep_local_shadow) \"local-text-right\") }\n"
+        "fn identity_read() -> string { return (first_of shared_text (quiet_text)) }\n"
+        "shadow identity_read { assert (== (identity_read) shared_text) }\n"
+        "fn main() -> int { return 0 }\n"));
+    ASSERT(run_shadow_tests(ctx.program, ctx.env, false));
+
+    const char *names[] = {"keep_left", "keep_argument", "keep_return",
+                           "keep_alias", "keep_local_shadow"};
+    const char *expected[] = {"left-original-right", "arg-originalarg-original-right",
+                              "ret-original", "alias-original-right|alias-original",
+                              "local-text-right"};
+    for (int round = 0; round < 64; ++round) {
+        for (size_t i = 0; i < sizeof names / sizeof names[0]; ++i) {
+            Value result = call_function(names[i], NULL, 0, ctx.env);
+            ASSERT_EQ(result.type, VAL_STRING);
+            ASSERT(strcmp(result.as.string_val, expected[i]) == 0);
+            Symbol *global = env_get_var(ctx.env, "shared_text");
+            ASSERT(global != NULL);
+            ASSERT(strcmp(global->value.as.string_val, "replacement-value") == 0);
+        }
+    }
+
+    /* A non-mutating sibling: same pointer and an unchanged count afterwards. */
+    Symbol *global = env_get_var(ctx.env, "shared_text");
+    char *before = global->value.as.string_val;
+    ASSERT(gc_is_managed(before));
+    uint32_t count = gc_get_header(before)->ref_count;
+    Value same = call_function("identity_read", NULL, 0, ctx.env);
+    ASSERT_EQ(same.type, VAL_STRING);
+    ASSERT(strcmp(same.as.string_val, "replacement-value") == 0);
+    global = env_get_var(ctx.env, "shared_text");
+    ASSERT(global->value.as.string_val == before);
+    ASSERT_EQ(gc_get_header(before)->ref_count, count);
+    run_ctx_free(&ctx);
+}
+
 void test_eval_epoch_milliseconds(void) {
     RunCtx ctx;
     ASSERT(run_ctx_init(&ctx,
@@ -3374,6 +3447,7 @@ int main(void) {
     TEST(eval_epoch_milliseconds);
     TEST(eval_call_dispatch_names);
     TEST(eval_ephemeral_static_array_arguments);
+    TEST(eval_string_sibling_mutation_lease);
 
     printf("\n✓ All eval tests passed!\n");
     return 0;
