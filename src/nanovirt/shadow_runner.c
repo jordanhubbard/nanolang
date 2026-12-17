@@ -239,21 +239,10 @@ bool check_shadows(ASTNode *program, Environment *env, ModuleList *modules,
     bool timed_out = false;
     bool clock_failed = false;
     if (child > 0) {
-        struct timespec start, now, pause = {0, 10000000};
-        bool clock_ok = clock_gettime(CLOCK_MONOTONIC, &start) == 0;
-        for (;;) {
-            waited = waitpid(child, &status, WNOHANG);
-            if (waited == child || (waited < 0 && errno != EINTR)) break;
-            clock_failed = !clock_ok || clock_gettime(CLOCK_MONOTONIC, &now) != 0;
-            timed_out = !clock_failed && (now.tv_sec - start.tv_sec > shadow_seconds ||
-                (now.tv_sec - start.tv_sec == shadow_seconds && now.tv_nsec >= start.tv_nsec));
-            if (clock_failed || timed_out) {
-                kill(child, SIGKILL);
-                do { waited = waitpid(child, &status, 0); } while (waited < 0 && errno == EINTR);
-                break;
-            }
-            nanosleep(&pause, NULL);
-        }
+        int supervised = nl_shadow_supervise_child(child, shadow_seconds, &status);
+        waited = supervised == NL_SHADOW_CHILD_WAIT_FAILED ? -1 : child;
+        timed_out = supervised == NL_SHADOW_CHILD_TIMED_OUT;
+        clock_failed = supervised == NL_SHADOW_CHILD_CLOCK_FAILED;
     }
     int supervision_error = child < 0 ? fork_error : errno;
     unsigned char done = 0;

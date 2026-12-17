@@ -532,24 +532,11 @@ static bool check_interpreted_shadows(ASTNode *program, Environment *env,
         fprintf(stderr, "I cannot start shadow execution: %s\n", strerror(fork_error));
         return false;
     }
-    struct timespec start, now, pause = {0, 10000000};
-    bool clock_ok = clock_gettime(CLOCK_MONOTONIC, &start) == 0;
-    bool timed_out = false, clock_failed = false;
     int status = 0;
-    pid_t waited;
-    for (;;) {
-        waited = waitpid(child, &status, WNOHANG);
-        if (waited == child || (waited < 0 && errno != EINTR)) break;
-        clock_failed = !clock_ok || clock_gettime(CLOCK_MONOTONIC, &now) != 0;
-        timed_out = !clock_failed && (now.tv_sec - start.tv_sec > shadow_seconds ||
-            (now.tv_sec - start.tv_sec == shadow_seconds && now.tv_nsec >= start.tv_nsec));
-        if (clock_failed || timed_out) {
-            kill(child, SIGKILL);
-            do { waited = waitpid(child, &status, 0); } while (waited < 0 && errno == EINTR);
-            break;
-        }
-        nanosleep(&pause, NULL);
-    }
+    int supervised = nl_shadow_supervise_child(child, shadow_seconds, &status);
+    pid_t waited = supervised == NL_SHADOW_CHILD_WAIT_FAILED ? -1 : child;
+    bool timed_out = supervised == NL_SHADOW_CHILD_TIMED_OUT;
+    bool clock_failed = supervised == NL_SHADOW_CHILD_CLOCK_FAILED;
     int wait_error = errno;
     unsigned char done = 0;
     bool completed = read(completion[0], &done, 1) == 1 && done == 1;
