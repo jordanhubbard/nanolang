@@ -747,6 +747,13 @@ test-repl-nominal-bindings: repl
 test-units: test-repl-nominal-bindings
 .PHONY: test-repl-nominal-bindings
 
+# #1197: distinct named opaque handles refuse at record fields before publication.
+test-named-opaque-record-fields: $(COMPILER_C) nano_virt
+	python3 -m unittest -v tests.test_named_opaque_record_fields
+
+test-units: test-named-opaque-record-fields
+.PHONY: test-named-opaque-record-fields
+
 # #1227: a rejected REPL admission (interactive, :load, :reload) publishes nothing.
 test-repl-admission-rollback: repl
 	NANO_REPL=$(REPL_BINARY) python3 -m unittest -v tests.test_repl_admission_rollback

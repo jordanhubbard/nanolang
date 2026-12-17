@@ -1304,6 +1304,64 @@ const char *get_struct_type_name(ASTNode *expr, Environment *env) {
     }
 }
 
+/* I return the first continuing value whose named type differs from a declared
+ * record field when either side is a named opaque handle. Named opaque values
+ * flatten to TYPE_STRUCT, so I compare declarations, visiting every if/cond/
+ * match/block arm rather than accepting the first arm's name. Unnamed values
+ * (literal null, null_opaque, generic) carry no name and stay accepted. */
+static ASTNode *named_opaque_field_mismatch(Environment *env, const char *expected,
+                                            ASTNode *value, const char **actual, int depth) {
+    if (!value || !expected || depth > 64) return NULL;
+    switch (value->type) {
+        case AST_IF: {
+            ASTNode *bad = named_opaque_field_mismatch(env, expected, value->as.if_stmt.then_branch, actual, depth + 1);
+            return bad ? bad : named_opaque_field_mismatch(env, expected, value->as.if_stmt.else_branch, actual, depth + 1);
+        }
+        case AST_COND:
+            for (int i = 0; i < value->as.cond_expr.clause_count; ++i) {
+                ASTNode *bad = named_opaque_field_mismatch(env, expected, value->as.cond_expr.values[i], actual, depth + 1);
+                if (bad) return bad;
+            }
+            return named_opaque_field_mismatch(env, expected, value->as.cond_expr.else_value, actual, depth + 1);
+        case AST_MATCH:
+            for (int i = 0; i < value->as.match_expr.arm_count; ++i) {
+                ASTNode *bad = named_opaque_field_mismatch(env, expected, value->as.match_expr.arm_bodies[i], actual, depth + 1);
+                if (bad) return bad;
+            }
+            return NULL;
+        case AST_BLOCK:
+            if (value->as.block.count > 0) {
+                ASTNode *tail = value->as.block.statements[value->as.block.count - 1];
+                if (tail && ast_is_value_expression(tail->type))
+                    return named_opaque_field_mismatch(env, expected, tail, actual, depth + 1);
+            }
+            return NULL;
+        default: {
+            const char *name = get_struct_type_name(value, env);
+            if (!name || !strcmp(name, expected)) return NULL;
+            if (!env_get_opaque_type(env, expected) && !env_get_opaque_type(env, name)) return NULL;
+            *actual = name;
+            return value;
+        }
+    }
+}
+
+/* I reject a distinct named opaque handle at a declared record field. */
+static bool check_named_opaque_field(Environment *env, const char *record, const char *field,
+                                     const char *expected, ASTNode *value) {
+    const char *actual = NULL;
+    ASTNode *bad = named_opaque_field_mismatch(env, expected, value, &actual, 0);
+    if (!bad) return true;
+    char message[384];
+    snprintf(message, sizeof(message),
+             "Field '%s' in '%s' expects named type `%s`, got distinct `%s`.",
+             field, record, expected, actual);
+    emit_context_error("E001 TYPE MISMATCH", bad->line, bad->column,
+                       (int)safe_strlen(field), message,
+                       "Opaque handles keep their declared identity; pass a handle of the field's exact type.");
+    return false;
+}
+
 static FunctionSignature *function_result_signature(ASTNode *call, Environment *env);
 
 /* I borrow the callback declaration; no temporary signature escapes this query. */
@@ -4521,6 +4579,15 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
                         goto next_union_field;
                     }
 
+                    if (expected == TYPE_STRUCT &&
+                        udef->variant_field_type_names && udef->variant_field_type_names[variant_idx] &&
+                        udef->variant_field_type_names[variant_idx][field_index] &&
+                        !check_named_opaque_field(env, union_name, expr->as.struct_literal.field_names[i],
+                            udef->variant_field_type_names[variant_idx][field_index],
+                            expr->as.struct_literal.field_values[i])) {
+                        free(union_name);
+                        return TYPE_UNKNOWN;
+                    }
                     if (!types_match(field_type, expected)) {
                         char message[256];
                         snprintf(message, sizeof(message),
@@ -4666,6 +4733,11 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
                         return TYPE_UNKNOWN;
                     }
                 }
+                if (sdef->field_types[field_index] == TYPE_STRUCT &&
+                    sdef->field_type_names && sdef->field_type_names[field_index] &&
+                    !check_named_opaque_field(env, expr->as.struct_literal.struct_name, field_name,
+                                              sdef->field_type_names[field_index], field_value))
+                    return TYPE_UNKNOWN;
                 if (!types_match(field_type, sdef->field_types[field_index])) {
                     char message[256];
                     snprintf(message, sizeof(message),
