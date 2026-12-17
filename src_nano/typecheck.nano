@@ -4927,6 +4927,25 @@ shadow check_variant_field_type {
     assert (== missing.kind TypeKind.TYPE_UNKNOWN)
 }
 
+# I report whether a HashMap builtin spelling is bound to a declared function,
+# so its declared signature, not the generic-map builtin result, applies.
+fn tc_bound_map_builtin(fn_name: string, symbols: array<Symbol>) -> bool {
+    if (not (or (== fn_name "map_put") (or (== fn_name "map_set") (or (== fn_name "map_has") (or (== fn_name "map_size") (== fn_name "map_length")))))) { return false }
+    let index: int = (env_lookup symbols fn_name)
+    if (< index 0) { return false }
+    return (at symbols index).is_function
+}
+shadow tc_bound_map_builtin {
+    let map_type: NSType = (type_from_string "HashMap")
+    let declared: array<Symbol> = [(symbol_new "map_put" map_type false true 3 [map_type, (type_string), (type_string)] map_type)]
+    assert (tc_bound_map_builtin "map_put" declared)
+    assert (not (tc_bound_map_builtin "map_put" []))
+    assert (not (tc_bound_map_builtin "map_keys" declared))
+    let value: array<Symbol> = [(symbol_new "map_put" (type_int) false false 0 (empty_param_types) (type_void))]
+    assert (not (tc_bound_map_builtin "map_put" value))
+    assert (== (check_builtin_function "map_put").kind TypeKind.TYPE_VOID)
+}
+
 fn tc_bound_name(name: string, line: int, symbols: array<Symbol>) -> string {
     let index: int = (env_lookup symbols name)
     if (>= index 0) {
@@ -5512,6 +5531,11 @@ fn check_expr_node(parser: Parser, node_id: int, node_type: int, symbols: array<
         }
         # I keep bound mutation names on the ordinary symbol-checking path.
         if (and (or (== fn_name "array_set") (== fn_name "array_push")) (>= (env_lookup symbols fn_name) 0)) {
+            set builtin_type (type_unknown_named fn_name)
+        }
+        # I keep declared HashMap helpers (for example std/collections map_put -> HashMap)
+        # on their declared signatures; the generic-map builtin results apply only unbound.
+        if (tc_bound_map_builtin fn_name symbols) {
             set builtin_type (type_unknown_named fn_name)
         }
         if (!= builtin_type.kind TypeKind.TYPE_UNKNOWN) {
@@ -6209,6 +6233,21 @@ shadow check_let_statement {
     (check_let_statement ordinary (parser_get_let ordinary 0) 0 ordinary_symbols map_diags "map.nano")
     assert (== (parser_get_let ordinary 0).var_type "int")
     assert (== (list_CompilerDiagnostic_length map_diags) 0)
+    # A declared map_put keeps its declared HashMap result; unbound map_put stays void.
+    let opaque_map: NSType = (type_from_string "HashMap")
+    let declared_put: array<Symbol> = [(symbol_new "hm0" opaque_map false false 0 (empty_param_types) (type_void)), (symbol_new "map_put" opaque_map false true 3 [opaque_map, (type_string), (type_string)] opaque_map)]
+    let put_parser: Parser = (resource_test_parser "fn main() -> int { let hm1: HashMap = (map_put hm0 \"k\" \"v\") return 0 }")
+    let put_diags: List<CompilerDiagnostic> = (list_CompilerDiagnostic_new)
+    (check_let_statement put_parser (parser_get_let put_parser 0) 0 declared_put put_diags "put.nano")
+    assert (== (list_CompilerDiagnostic_length put_diags) 0)
+    let bad_put: Parser = (resource_test_parser "fn main() -> int { let hm1: HashMap = (map_put hm0 1 \"v\") return 0 }")
+    let bad_diags: List<CompilerDiagnostic> = (list_CompilerDiagnostic_new)
+    (check_let_statement bad_put (parser_get_let bad_put 0) 0 declared_put bad_diags "put.nano")
+    assert (> (list_CompilerDiagnostic_length bad_diags) 0)
+    let unbound_put: Parser = (resource_test_parser "fn main() -> int { let hm1: HashMap = (map_put hm0 \"k\" \"v\") return 0 }")
+    let unbound_diags: List<CompilerDiagnostic> = (list_CompilerDiagnostic_new)
+    (check_let_statement unbound_put (parser_get_let unbound_put 0) 0 [(symbol_new "hm0" opaque_map false false 0 (empty_param_types) (type_void))] unbound_diags "put.nano")
+    assert (> (list_CompilerDiagnostic_length unbound_diags) 0)
 }
 
 /* NSType check a return statement

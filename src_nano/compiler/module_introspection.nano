@@ -199,6 +199,37 @@ shadow mi_path_name {
     assert (== (mi_path_name "/a.b/probe") "probe")
 }
 
+# I consult the retained declaring path, independently of module-name aliases.
+pub fn mi_public_function(path: string, name: string) -> bool {
+    if (or (== path "") (== name "")) { return false }
+    let mut i: int = 0
+    while (< i (array_length mi_facts)) {
+        let info: ModuleIntrospection = (at mi_facts i)
+        if (== info.path path) {
+            let mut j: int = 0
+            while (< j (array_length info.functions)) {
+                if (== (at info.functions j) name) { return true }
+                set j (+ j 1)
+            }
+            return false
+        }
+        set i (+ i 1)
+    }
+    return false
+}
+shadow mi_public_function {
+    (mi_reset)
+    assert (mi_capture "module first pub fn shown()->int{return 1} fn hidden()->int{return 2}" "/one.nano")
+    assert (mi_capture "module second pub fn hidden()->int{return 3}" "/two.nano")
+    assert (mi_public_function "/one.nano" "shown")
+    assert (not (mi_public_function "/one.nano" "hidden"))
+    assert (mi_public_function "/two.nano" "hidden")
+    assert (not (mi_public_function "/missing.nano" "shown"))
+    assert (not (mi_public_function "" "shown"))
+    (mi_reset)
+    assert (not (mi_public_function "/one.nano" "shown"))
+}
+
 pub fn mi_capture(source: string, path: string) -> bool {
     let info: ModuleIntrospection = (mi_scan source path (mi_path_name path))
     let mut i: int = 0
