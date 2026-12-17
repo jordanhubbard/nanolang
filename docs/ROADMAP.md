@@ -17007,3 +17007,9 @@ I retain both original gate failures, artifact identities, commands and scoped l
 - [ ] A C-keyword struct or union field name still breaks native C (#1632).
 - [ ] A shadowing native local whose initializer reads the outer binding of the same name compiles to a self-referencing C initializer, for every name (#1633).
 - [ ] `nanoc_c` refuses `tests/test_resource_effect_checker.nano` (unsupported array element type, garbage bounds) and `tests/test_std_modules_env_process_fs_binary.nano` (`==` on an unwrapped Result string, `-Wstring-compare`) (#1635).
+
+## I classify the compiler_support capture refusal (#1171)
+
+- [x] Under #1171 I classify the generic `compiler_support` capture refusal on GCC 15.2.0 / GNU as 2.46 locally with an execve trace. GCC literal-assembly capture declines unit `compiler_support.c` because its assembly contains the short escape `.string "%s=%ld\n"`, which is outside the copier's grammar by design. Capture then falls back to retained-read replay. `module_gcc_read_capture` queries `/usr/bin/x86_64-linux-gnu-as --version` and refuses because 2.46 is not in the {2.40, 2.42} allowlist (#1157). `module_gcc_read_capture` now prints that refusal with the assembler path and banner. The allowlist and guards are unchanged. `make test-module-builder-self-capture` adds a short-escape regression: it expects success on a supported assembler and the named refusal otherwise.
+- [ ] Under #1171 hosted exact-head user-guide and required quality gates stay open until #1157 qualifies GNU as 2.46 (or the hosted job selects a qualified assembler). On this host `test_builder_source_retains_and_builds_its_own_marker` fails before and after this change for that same #1157 reason.
+
