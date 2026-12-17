@@ -740,6 +740,13 @@ test-repl-nominal-bindings: repl
 test-units: test-repl-nominal-bindings
 .PHONY: test-repl-nominal-bindings
 
+# #1227: a rejected REPL admission (interactive, :load, :reload) publishes nothing.
+test-repl-admission-rollback: repl
+	NANO_REPL=$(REPL_BINARY) python3 -m unittest -v tests.test_repl_admission_rollback
+
+test-units: test-repl-admission-rollback
+.PHONY: test-repl-admission-rollback
+
 test-native-map-key-storage: nvm2c nanoisa_dump nano_vm
 	python3 -m unittest -v tests.test_native_map_key_storage
 

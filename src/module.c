@@ -117,6 +117,23 @@ static void cache_module_with_ast(const char *module_path, ASTNode *ast) {
     module_cache->count++;
 }
 
+/* I expose the cache length and a last-in removal so an interactive caller can
+ * withdraw modules first loaded by an admission it rejects. The caller takes
+ * ownership of the returned AST (NULL for a load that never completed). */
+int module_cache_count(void) {
+    return module_cache ? module_cache->count : 0;
+}
+
+ASTNode *module_cache_pop(void) {
+    if (!module_cache || module_cache->count == 0) return NULL;
+    int last = --module_cache->count;
+    free(module_cache->loaded_paths[last]);
+    ASTNode *ast = module_cache->loaded_asts[last];
+    module_cache->loaded_paths[last] = NULL;
+    module_cache->loaded_asts[last] = NULL;
+    return ast;
+}
+
 void clear_module_cache(void) {
     if (module_cache) {
         for (int i = 0; i < module_cache->count; i++) {
