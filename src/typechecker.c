@@ -643,8 +643,49 @@ static bool hashmap_extract_kv(TypeInfo *hm_info, Type *out_key, Type *out_value
 }
 
 /* I borrow nominal element identity from the array declaration. */
+static const char *array_record_name(ASTNode *array, Environment *env);
+
+/* I join record identity across control-flow receiver arms. Arms without a
+ * value (nonlocal return, unknown) contribute nothing; distinct declarations
+ * leave no identity so contract checks refuse the join. */
+static const char *array_record_join(const char *joined, bool *seen, ASTNode *arm,
+                                     Environment *env) {
+    const char *name = array_record_name(arm, env);
+    if (!name) return joined;
+    if (!*seen) { *seen = true; return name; }
+    if (!joined) return NULL;
+    StructDef *left = env_get_struct(env, joined);
+    StructDef *right = env_get_struct(env, name);
+    if (left && right ? left == right : !strcmp(joined, name)) return joined;
+    return NULL;
+}
+
 static const char *array_record_name(ASTNode *array, Environment *env) {
     if (!array) return NULL;
+    if (array->type == AST_BLOCK) {
+        if (array->as.block.count <= 0) return NULL;
+        ASTNode *tail = array->as.block.statements[array->as.block.count - 1];
+        return tail && ast_is_value_expression(tail->type) ? array_record_name(tail, env) : NULL;
+    }
+    if (array->type == AST_IF && array->as.if_stmt.else_branch) {
+        bool seen = false;
+        const char *name = array_record_join(NULL, &seen, array->as.if_stmt.then_branch, env);
+        return array_record_join(name, &seen, array->as.if_stmt.else_branch, env);
+    }
+    if (array->type == AST_COND) {
+        bool seen = false;
+        const char *name = NULL;
+        for (int i = 0; i < array->as.cond_expr.clause_count; i++)
+            name = array_record_join(name, &seen, array->as.cond_expr.values[i], env);
+        return array_record_join(name, &seen, array->as.cond_expr.else_value, env);
+    }
+    if (array->type == AST_MATCH) {
+        bool seen = false;
+        const char *name = NULL;
+        for (int i = 0; i < array->as.match_expr.arm_count; i++)
+            name = array_record_join(name, &seen, array->as.match_expr.arm_bodies[i], env);
+        return name;
+    }
     if (array->type == AST_ARRAY_LITERAL && array->as.array_literal.element_count > 0)
         return get_struct_type_name(array->as.array_literal.elements[0], env);
     TypeInfo *info = try_get_expr_type_info(array, env);
@@ -3279,6 +3320,24 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
                 check_expression(array, env);
                 TypeInfo *info = try_get_expr_type_info(array, env);
                 ASTNode *stored = expr->as.call.args[stored_index];
+                /* I require the receiver's declared record identity for the stored
+                 * value, including conditional/block/cond/match receivers. */
+                if ((!func || (!func->body && !func->is_extern)) &&
+                    !env_get_var_visible_at(env, expr->as.call.name, expr->line, expr->column)) {
+                    const char *expected_name = array_record_name(array, env);
+                    StructDef *expected = expected_name ? env_get_struct(env, expected_name) : NULL;
+                    if (expected) {
+                        check_expression(stored, env);
+                        const char *actual_name = get_struct_type_name(stored, env);
+                        StructDef *actual = actual_name ? env_get_struct(env, actual_name) : NULL;
+                        if (actual && actual != expected) {
+                            emit_context_error("E001 TYPE MISMATCH", stored->line, stored->column, 1,
+                                "I require the declared nominal record type for this array element.",
+                                "Store a value of the array's declared element record, including its module identity.");
+                            return TYPE_UNKNOWN;
+                        }
+                    }
+                }
                 /* I carry exact nested storage through builtin mutation,
                  * without treating a declared or lexical function as a builtin. */
                 if ((!func || (!func->body && !func->is_extern)) &&
