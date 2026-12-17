@@ -167,7 +167,13 @@ class SourceSnapshots(unittest.TestCase):
                     "GNU assembler (GNU Binutils) 2.42.1\n", "GNU assembler (GNU Binutils) 2.420\n",
                     "GNU assembler (GNU Binutils) 2.42", "GNU ld (GNU Binutils) 2.42\n",
                     "GNU assembler (GNU Binutils) 9.99\nPrevious version 2.42\n",
-                    "unrelated banner\nGNU assembler (GNU Binutils) 2.42\n"]
+                    "unrelated banner\nGNU assembler (GNU Binutils) 2.42\n",
+                    # Issue #1157: stock 2.46 stays refused until its retained-read
+                    # replay passes the original native-debug provenance methods.
+                    "GNU assembler (GNU Binutils for Ubuntu) 2.46\nCopyright text\n",
+                    "GNU assembler (GNU Binutils) 2.46\n", "GNU assembler (GNU Binutils) 2.46.0\n",
+                    "GNU assembler (GNU Binutils) 2.460\n", "GNU assembler (GNU Binutils) 2.46",
+                    "GNU assembler (GNU Binutils) 2.46 \n", "GNU ld (GNU Binutils for Ubuntu) 2.46\n"]
         for banner in accepted + rejected:
             with self.subTest(banner=banner):
                 result = subprocess.run([str(self.support.probe), "assembler-version", banner], capture_output=True, timeout=10)
