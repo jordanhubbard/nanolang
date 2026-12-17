@@ -4814,6 +4814,11 @@ test-units: test-cseed-record-array-literals
 test-cseed-record-array-literals: $(COMPILER_C) nano_virt nano_vm
 	python3 -m unittest tests.test_cseed_record_array_literals tests.test_native_record_names
 
+.PHONY: test-cseed-record-lists
+test-units: test-cseed-record-lists
+test-cseed-record-lists: $(COMPILER_C)
+	NANO_RECORD_LIST_COMPILER="$(abspath $(COMPILER_C))" python3 -m unittest -v tests.test_cseed_record_lists
+
 .PHONY: test-union-resource-collections
 test-union-resource-collections: bootstrap test-resource-classification
 	python3 -m unittest tests.test_union_resource_collections
