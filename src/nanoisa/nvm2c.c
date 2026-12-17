@@ -136,6 +136,19 @@ static int record_field_converts(uint8_t destination, uint8_t source) {
         (source == NVM2C_VK_VALUE && variant_scalar_kind(destination));
 }
 
+/* Issue #1256: a homogeneous record-array literal has no prior carrier.
+ * Its elements can disagree only where one field is already tagged and
+ * another is an exact scalar of that nominal field. I join exactly that
+ * pair to the tagged carrier; every other difference remains a refusal. */
+static int record_literal_field_join(uint8_t left, uint8_t right, uint8_t *joined) {
+    if ((left == NVM2C_VK_VALUE && variant_scalar_kind(right)) ||
+        (right == NVM2C_VK_VALUE && variant_scalar_kind(left))) {
+        *joined = NVM2C_VK_VALUE;
+        return 1;
+    }
+    return 0;
+}
+
 
 static int boolean_result(uint8_t opcode) {
     switch (opcode) {
@@ -2313,7 +2326,8 @@ static int classify_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t id
                         if (array.rec_k[f] == NVM2C_VK_UNK) array.rec_k[f] = value.rec_k[f];
                         else if (variant_field(array.rec_k[f]) && variant_field(value.rec_k[f]))
                             array.rec_k[f] |= value.rec_k[f];
-                        else if (value.rec_k[f] != NVM2C_VK_UNK && array.rec_k[f] != value.rec_k[f]) {
+                        else if (value.rec_k[f] != NVM2C_VK_UNK && array.rec_k[f] != value.rec_k[f] &&
+                                 !record_literal_field_join(array.rec_k[f], value.rec_k[f], &array.rec_k[f])) {
                             nvm2c_fail(b, "I found conflicting record-array literal field representations");
                             return 0;
                         }
@@ -4207,6 +4221,32 @@ static int emit_record_array_value(Nvm2cBuf *b, Nvm2cStack *st, int array, int v
     return normalized < 0 ? value : normalized;
 }
 
+/* Issue #1256: I box only an exact scalar element field into the joined
+ * tagged literal carrier, with the same tags and string guard ARR_PUSH uses. */
+static int emit_record_literal_value(Nvm2cBuf *b, Nvm2cStack *st, const uint8_t *joined, int value) {
+    int normalized = -1;
+    for (size_t f = 0; f < b->record_width; ++f) {
+        uint8_t source = st->rec_k[value][f];
+        if (joined[f] != NVM2C_VK_VALUE || !variant_scalar_kind(source)) continue;
+        if (normalized < 0) {
+            if ((size_t)st->next_rec >= st->rec_capacity) {
+                nvm2c_fail(b, "I cannot allocate a checked record-array literal element"); return value;
+            }
+            normalized = st->next_rec++;
+            nvm2c_printf(b, "    r[%d] = r[%d];\n", normalized, value);
+            memcpy(st->rec_k[normalized], st->rec_k[value], b->record_width);
+        }
+        unsigned tag = source == NVM2C_VK_INT ? TAG_INT :
+            source == NVM2C_VK_BOOL ? TAG_BOOL : source == NVM2C_VK_FLOAT ? TAG_FLOAT : TAG_STRING;
+        if (source == NVM2C_VK_STR)
+            nvm2c_printf(b, "    if (!r[%d].s[%zu]) NVM2C_ABORT();\n", normalized, f);
+        nvm2c_printf(b, "    r[%d].k[%zu] = %u; r[%d].vk[%zu] = %u;\n",
+                     normalized, f, NVM2C_VK_VALUE, normalized, f, tag);
+        st->rec_k[normalized][f] = NVM2C_VK_VALUE;
+    }
+    return normalized < 0 ? value : normalized;
+}
+
 #include "nvm2c_effect_emit.h"
 
 static void emit_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t idx,
@@ -4301,13 +4341,14 @@ static void emit_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t idx,
     st.rarr_k = field_table_new(b, st.rec_capacity);
     int *literal_elems = malloc(st.capacity * sizeof *literal_elems);
     uint8_t *aggregate_kinds = malloc(b->record_width);
+    uint8_t *literal_fields = malloc(b->record_width ? b->record_width : 1);
     uint8_t *is_start = calloc(remaining + 1, 1);
     uint8_t *is_target = calloc(remaining + 1, 1);
     uint8_t *referenced = calloc(remaining + 1, 1);
     Nvm2cLabelSpan *labels = calloc(remaining + 1, sizeof *labels);
     Nvm2cStack *joins = NULL;
     uint8_t *join_set = NULL;
-    if (!st.slots || !st.kinds || !st.rec_k || !st.rarr_k || !literal_elems || !aggregate_kinds || !is_start || !is_target || !referenced || !labels) {
+    if (!st.slots || !st.kinds || !st.rec_k || !st.rarr_k || !literal_elems || !literal_fields || !aggregate_kinds || !is_start || !is_target || !referenced || !labels) {
         nvm2c_fail(b, "out of memory");
         goto done;
     }
@@ -5374,12 +5415,21 @@ static void emit_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t idx,
                 int result = stack_push_rarr(b, &st, "nrarr_new()");
                 if (result < 0 || b->failed) goto done;
                 memset(st.rarr_k[result], NVM2C_VK_UNK, b->record_width);
-                for (ei = 0; ei < (int)count; ++ei) {
-                    nvm2c_printf(b, "    ra[%d] = nrarr_push(ra[%d], r[%d]);\n", result, result, elems[ei]);
+                for (ei = 0; ei < (int)count; ++ei)
                     for (size_t f = 0; f < b->record_width; ++f)
                         if (st.rec_k[elems[ei]][f] != NVM2C_VK_UNK)
                             st.rarr_k[result][f] = st.rec_k[elems[ei]][f];
+                uint8_t *joined = literal_fields;
+                memcpy(joined, st.rarr_k[result], b->record_width);
+                for (ei = 0; ei < (int)count; ++ei)
+                    for (size_t f = 0; f < b->record_width; ++f)
+                        record_literal_field_join(joined[f], st.rec_k[elems[ei]][f], &joined[f]);
+                for (ei = 0; ei < (int)count; ++ei) {
+                    int element = emit_record_literal_value(b, &st, joined, elems[ei]);
+                    if (b->failed) goto done;
+                    nvm2c_printf(b, "    ra[%d] = nrarr_push(ra[%d], r[%d]);\n", result, result, element);
                 }
+                memcpy(st.rarr_k[result], joined, b->record_width);
                 break;
             }
             int result = tag == TAG_STRING ? stack_push_sarr(b, &st, "0")
@@ -6416,6 +6466,7 @@ done:
     field_table_free(st.rec_k);
     field_table_free(st.rarr_k);
     free(literal_elems);
+    free(literal_fields);
     free(aggregate_kinds);
     free(is_start);
     free(is_target);
