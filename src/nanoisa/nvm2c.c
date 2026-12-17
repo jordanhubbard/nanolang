@@ -122,6 +122,11 @@ static int word_array_storage(uint8_t kind) {
     return kind == NVM2C_VK_ARR || kind == NVM2C_VK_BARR || kind == NVM2C_VK_FARR || kind == NVM2C_VK_FNARR || kind == NVM2C_VK_U8ARR || kind == NVM2C_VK_NARR;
 }
 
+/* Exact array storage that a boxed record field read can box again. */
+static int boxable_record_array(uint8_t kind) {
+    return word_array_storage(kind) || kind == NVM2C_VK_SARR;
+}
+
 static int record_array_unboxes(uint8_t destination, uint8_t source) {
     return source == NVM2C_VK_VALUE &&
         (word_array_storage(destination) || destination == NVM2C_VK_SARR);
@@ -245,6 +250,7 @@ typedef struct {
     int has_owned_strings;
     int has_owned_aggregates;
     bool canonical_records;
+    int boxed_record_arrays;
     const NvmRecordMapExecutionPlan *map_plan;
     size_t global_count;
     size_t local_width;
@@ -833,6 +839,15 @@ static int merge_record_results(Nvm2cBuf *b, Nvm2cFacts *facts, uint8_t *dest, c
             uint8_t joined = (variant_field(dest[i]) ? dest[i] : fields[i]) |
                              NVM2C_FIELD_VARIANT_OPTIONAL;
             if (dest[i] != joined) { dest[i] = joined; facts->changed = 1; }
+        } else if ((dest[i] == NVM2C_VK_VALUE && boxable_record_array(fields[i])) ||
+                   (boxable_record_array(dest[i]) && fields[i] == NVM2C_VK_VALUE)) {
+            /* One branch can return an exact array field (an empty-record
+             * factory) while another returns a boxed nested-array element.
+             * I widen that field to boxed storage; every boxed field read
+             * then accepts and boxes the exact array tags with their storage
+             * kind as the payload's element kind (#1204). */
+            b->boxed_record_arrays = 1;
+            if (dest[i] != NVM2C_VK_VALUE) { dest[i] = NVM2C_VK_VALUE; facts->changed = 1; }
         } else if (!merge_parameter(b, facts, &dest[i], fields[i])) return 0;
     }
     return 1;
@@ -5954,7 +5969,15 @@ static void emit_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t idx,
                 break;
             }
             nvm2c_printf(b, "    if (%u >= r[%d].n) NVM2C_ABORT();\n", (unsigned)fi, rec);
-            if (st.rec_k[rec][fi] == NVM2C_VK_VALUE)
+            if (st.rec_k[rec][fi] == NVM2C_VK_VALUE && b->boxed_record_arrays)
+                nvm2c_printf(b, "    if (r[%d].k[%u] != %u && r[%d].k[%u] != %u && r[%d].k[%u] != %u && r[%d].k[%u] != %u && "
+                                "r[%d].k[%u] != 3 && r[%d].k[%u] != 5 && r[%d].k[%u] != 10 && r[%d].k[%u] != 12 && "
+                                "r[%d].k[%u] != 14 && r[%d].k[%u] != 15 && r[%d].k[%u] != 16) NVM2C_ABORT();\n",
+                             rec, (unsigned)fi, NVM2C_VK_VALUE, rec, (unsigned)fi, NVM2C_VK_STR,
+                             rec, (unsigned)fi, NVM2C_VK_INT, rec, (unsigned)fi, NVM2C_VK_BOOL,
+                             rec, (unsigned)fi, rec, (unsigned)fi, rec, (unsigned)fi, rec, (unsigned)fi,
+                             rec, (unsigned)fi, rec, (unsigned)fi, rec, (unsigned)fi);
+            else if (st.rec_k[rec][fi] == NVM2C_VK_VALUE)
                 nvm2c_printf(b, "    if (r[%d].k[%u] != %u && r[%d].k[%u] != %u && r[%d].k[%u] != %u && r[%d].k[%u] != %u) NVM2C_ABORT();\n",
                              rec, (unsigned)fi, NVM2C_VK_VALUE, rec, (unsigned)fi, NVM2C_VK_STR,
                              rec, (unsigned)fi, NVM2C_VK_INT, rec, (unsigned)fi, NVM2C_VK_BOOL);
@@ -5987,6 +6010,18 @@ static void emit_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t idx,
                     snprintf(expr, sizeof expr, "(nmap_value){r[%d].vk[%u], r[%d].f[%u], (char *)r[%d].s[%u]}",
                              rec, (unsigned)fi, rec, (unsigned)fi, rec, (unsigned)fi);
                     stack_push_function(b, &st, expr);
+                } else if (st.rec_k[rec][fi] == NVM2C_VK_VALUE && b->boxed_record_arrays) {
+                    /* Exact array storage is boxed as an array value whose
+                     * integer carries the storage kind, as in nested reads. */
+                    char boxed[640];
+                    snprintf(boxed, sizeof boxed,
+                             "(r[%d].k[%u] == 8 || r[%d].k[%u] == 0 || r[%d].k[%u] == 1 || r[%d].k[%u] == 9 ? "
+                             "(nmap_value){r[%d].k[%u] == 1 ? 5 : r[%d].k[%u] == 0 ? 1 : r[%d].k[%u] == 9 ? 4 : r[%d].vk[%u], r[%d].f[%u], (char *)r[%d].s[%u]} : "
+                             "(nmap_value){7, r[%d].k[%u], r[%d].k[%u] == 5 ? (char *)r[%d].sa[%u] : (char *)r[%d].a[%u]})",
+                             rec, fi, rec, fi, rec, fi, rec, fi,
+                             rec, fi, rec, fi, rec, fi, rec, fi, rec, fi, rec, fi,
+                             rec, fi, rec, fi, rec, fi, rec, fi);
+                    stack_push_value(b, &st, boxed);
                 } else if (st.rec_k[rec][fi] == NVM2C_VK_VALUE) {
                     snprintf(expr, sizeof expr,
                              "(nmap_value){r[%d].k[%u] == %u ? 5 : r[%d].k[%u] == %u ? 1 : r[%d].k[%u] == %u ? 4 : r[%d].vk[%u], r[%d].f[%u], (char *)r[%d].s[%u]}",

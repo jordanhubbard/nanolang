@@ -593,6 +593,12 @@ test-callable-union-storage: $(COMPILER_C) nano_virt nano_vm $(BIN_DIR)/nanoisa 
 
 test-one-ir-compiler: test-callable-union-storage
 
+.PHONY: test-nested-array-record-results
+test-nested-array-record-results: $(COMPILER_C) nano_virt nano_vm nvm2c nvm2c-runtime
+	@python3 -m unittest tests.test_nested_array_record_results
+
+test-one-ir-compiler: test-nested-array-record-results
+
 .PHONY: test-native-dead-callable-paths
 test-native-dead-callable-paths: nano_virt nvm2c nanoisa_dump nano_vm
 	@CC="$(CC)" python3 -m unittest tests.test_native_dead_callable_paths
