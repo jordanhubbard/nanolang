@@ -1134,6 +1134,13 @@ test-daemon-gate:
 test-selfhost-returned-calls: bootstrap3
 	@python3 -m unittest tests.test_selfhost_returned_calls tests.test_selfhost_function_values
 
+.PHONY: test-selfhost-nonfunction-calls
+# I refuse calls through nonfunction lexical bindings in the pure checker (#1184).
+test-selfhost-nonfunction-calls: bootstrap3
+	@python3 -m unittest -v tests.test_selfhost_nonfunction_calls
+
+test-units: test-selfhost-nonfunction-calls
+
 .PHONY: test-selfhost-rejection-gate
 test-selfhost-rejection-gate:
 	@python3 -m unittest -v tests.test_selfhost_rejection_gate

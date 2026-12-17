@@ -5240,6 +5240,50 @@ shadow check_callable_value_call {
     assert (> (list_CompilerDiagnostic_length arity_diags) 0)
 }
 
+# I refuse a call through a bound value that is not callable. A nearer scalar,
+# record, array or other concrete value binding shadows a same-named function,
+# and `(name)` is a zero-argument call rather than grouping. I still check the
+# arguments so their own diagnostics survive.
+fn tc_noncallable_value_kind(kind: TypeKind) -> bool {
+    if (== kind TypeKind.TYPE_FUNCTION) { return false }
+    if (== kind TypeKind.TYPE_UNKNOWN) { return false }
+    if (== kind TypeKind.TYPE_GENERIC) { return false }
+    return true
+}
+
+shadow tc_noncallable_value_kind {
+    assert (tc_noncallable_value_kind TypeKind.TYPE_BOOL)
+    assert (tc_noncallable_value_kind TypeKind.TYPE_INT)
+    assert (tc_noncallable_value_kind TypeKind.TYPE_STRUCT)
+    assert (tc_noncallable_value_kind TypeKind.TYPE_ARRAY)
+    assert (not (tc_noncallable_value_kind TypeKind.TYPE_FUNCTION))
+    assert (not (tc_noncallable_value_kind TypeKind.TYPE_UNKNOWN))
+}
+
+fn check_noncallable_value_call(parser: Parser, value_type: NSType, name: string, arg_start: int, arg_count: int, line: int, column: int, symbols: array<Symbol>, diags: List<CompilerDiagnostic>, file_name: string) -> NSType {
+    let message: string = (+ "I cannot call `" (+ name (+ "`: its nearest binding is a " (+ (type_to_string value_type) " value, not a function."))))
+    (Diagnostics.diag_list_add diags (Diagnostics.diag_typecheck_error "E0010" message (Diagnostics.diag_location file_name line column)))
+    let mut argument_index: int = 0
+    while (< argument_index arg_count) {
+        let argument: ASTStmtRef = (parser_get_call_arg parser (+ arg_start argument_index))
+        (check_expr_node parser argument.node_id argument.node_type symbols diags file_name)
+        set argument_index (+ argument_index 1)
+    }
+    return (type_unknown_named name)
+}
+
+shadow check_noncallable_value_call {
+    let parser: Parser = (resource_test_parser "fn main()->int{return (first.apply 7)}")
+    let call: ASTModuleQualifiedCall = (parser_get_module_qualified_call parser 0)
+    let diags: List<CompilerDiagnostic> = (list_CompilerDiagnostic_new)
+    let result: NSType = (check_noncallable_value_call parser (type_bool) "compute" call.arg_start call.arg_count call.line call.column [] diags "call.nano")
+    assert (== result.kind TypeKind.TYPE_UNKNOWN)
+    assert (== (list_CompilerDiagnostic_length diags) 1)
+    let zero: List<CompilerDiagnostic> = (list_CompilerDiagnostic_new)
+    (check_noncallable_value_call parser (type_int) "local" 0 0 call.line call.column [] zero "call.nano")
+    assert (== (list_CompilerDiagnostic_length zero) 1)
+}
+
 fn tc_generic_function(parser: Parser, sym: Symbol) -> bool {
     let mut i: int = 0
     while (< i sym.param_count) {
@@ -5591,6 +5635,9 @@ fn check_expr_node(parser: Parser, node_id: int, node_type: int, symbols: array<
                     if (== sym.sym_type.kind TypeKind.TYPE_FUNCTION) {
                         return (check_callable_value_call parser sym.sym_type.name fn_name call_node.arg_start call_node.arg_count call_node.line call_node.column symbols diags file_name)
                     } else {
+                        if (tc_noncallable_value_kind sym.sym_type.kind) {
+                            return (check_noncallable_value_call parser sym.sym_type fn_name call_node.arg_start call_node.arg_count call_node.line call_node.column symbols diags file_name)
+                        }
                         return sym.sym_type
                     }
                 }
@@ -5658,6 +5705,10 @@ fn check_expr_node(parser: Parser, node_id: int, node_type: int, symbols: array<
             } else {
                 if (== sym.sym_type.kind TypeKind.TYPE_FUNCTION) {
                     return (check_callable_value_call parser sym.sym_type.name qualified_name mqc_node.arg_start mqc_node.arg_count mqc_node.line mqc_node.column symbols diags file_name)
+                }
+                if (and (== sym.name qualified_name) (tc_noncallable_value_kind sym.sym_type.kind)) {
+                    (Diagnostics.diag_list_add diags (Diagnostics.diag_typecheck_error "E0010" (+ "I cannot call the qualified value `" (+ qualified_name "`: it is not a function.")) (Diagnostics.diag_location file_name mqc_node.line mqc_node.column)))
+                    return (type_unknown_named qualified_name)
                 }
                 return sym.sym_type
             }
