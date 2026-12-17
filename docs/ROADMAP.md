@@ -17002,3 +17002,8 @@ I retain both original gate failures, artifact identities, commands and scoped l
 - [ ] A C-keyword struct or union field name still breaks native C (#1632).
 - [ ] A shadowing native local whose initializer reads the outer binding of the same name compiles to a self-referencing C initializer, for every name (#1633).
 - [ ] `nanoc_c` refuses `tests/test_resource_effect_checker.nano` (unsupported array element type, garbage bounds) and `tests/test_std_modules_env_process_fs_binary.nano` (`==` on an unwrapped Result string, `-Wstring-compare`) (#1635).
+
+## My explicit root-module introspection facts (#1188)
+
+- [ ] Under #1188 my pure driver retains an explicitly declared root module's facts before flattening (`mi_capture_root` in `merge_with_imports`): declared name, root path, exported-only function/struct inventory, `unsafe` marker and FFI flag. An undeclared root gains no identity, and a root/dependency name collision stays ambiguous. Module shadows pass on C-produced NanoISA, C native and sanitized `nvm2c` native. Not closed until the pure compiler builds again (blocked by #1647) and the final-source native/Darwin stages pass.
+- [ ] Under #1656 `nano_virt` keeps the explicit root's path and `unsafe` marker and refuses root/dependency identity collisions; `tests/test_nanoisa_introspection.py` marks both as expected failures on `nano_virt` only.

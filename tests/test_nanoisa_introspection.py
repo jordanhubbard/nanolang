@@ -12,6 +12,46 @@ COMPILER = Path(os.environ.get("NANOLANG_INTROSPECTION_COMPILER", ROOT / "bin/na
 
 
 CALLABLE_FIXTURE = ROOT / "tests/fixtures/module_introspection_callables.nano.txt"
+ROOT_FIXTURE = ROOT / "tests/test_module_introspection.nano"
+# The C producer still drops the explicit root path/unsafe marker and admits
+# root/dependency identity collisions (#1656); the pure producers retain them.
+C_ROOT_GAP = COMPILER.name == "nano_virt"
+
+
+def c_root_gap(test):
+    return unittest.expectedFailure(test) if C_ROOT_GAP else test
+
+
+def root_source(header, dependency=None):
+    declarations = []
+    for name, result in [('is_unsafe', 'bool'), ('has_ffi', 'bool'),
+                         ('name', 'string'), ('path', 'string'),
+                         ('function_count', 'int'), ('struct_count', 'int'),
+                         ('function_name', 'string'), ('struct_name', 'string')]:
+        parameter = 'index: int' if name in ('function_name', 'struct_name') else ''
+        declarations.append(f'extern fn ___module_{name}_root_probe({parameter}) -> {result}\n')
+    imported = f'import {json.dumps(str(dependency))} as dep\n' if dependency else ''
+    return (header + '\n' + imported +
+            'pub struct Visible { value: int }\nstruct Hidden { value: int }\n'
+            'pub fn answer() -> int { return 42 }\nshadow answer { assert (== (answer) 42) }\n'
+            'fn private_value() -> int { return 9 }\nshadow private_value { assert (== (private_value) 9) }\n'
+            + ''.join(declarations) +
+            'fn show(flag: bool) -> string { return (cond (flag "true") (else "false")) }\n'
+            'shadow show { assert (== (show true) "true") }\n'
+            'fn main() -> int { unsafe {\n'
+            '(println (show (___module_is_unsafe_root_probe)))\n'
+            '(println (show (___module_has_ffi_root_probe)))\n'
+            '(println (___module_name_root_probe))\n'
+            '(println (___module_path_root_probe))\n'
+            '(println (int_to_string (___module_function_count_root_probe)))\n'
+            '(println (int_to_string (___module_struct_count_root_probe)))\n'
+            '(println (___module_function_name_root_probe 0))\n'
+            '(println (___module_struct_name_root_probe 0))\n'
+            '(println (+ "[" (+ (___module_function_name_root_probe 1) "]")))\n'
+            '(println (+ "[" (+ (___module_function_name_root_probe -1) "]")))\n'
+            '(println (+ "[" (+ (___module_struct_name_root_probe 1) "]")))\n'
+            '(println (+ "[" (+ (___module_struct_name_root_probe -1) "]")))\n'
+            '} return 0 }\nshadow main { assert (== (main) 0) }\n')
 
 
 class NanoisaIntrospection(unittest.TestCase):
@@ -65,13 +105,15 @@ class NanoisaIntrospection(unittest.TestCase):
         module, c_file, binary = (work / name for name in ('program.nvm', 'program.c', 'program'))
         self.checked([COMPILER, source, '--emit-nvm', '-o', module])
         self.checked([ROOT / 'bin/nano_vm', '--verify-only', module])
-        self.checked([ROOT / 'bin/nano_vm', module])
+        vm_output = self.checked([ROOT / 'bin/nano_vm', module]).stdout
         self.checked([ROOT / 'bin/nvm2c', module, '-o', c_file])
         flags = ['-rdynamic', '-ldl'] if sys.platform.startswith('linux') else []
         self.checked([os.environ.get('NANO_NATIVE_TEST_CC', 'cc'), '-std=c11', '-O1', '-g', '-Wall', '-Wextra', '-Werror',
                       '-fsanitize=address,undefined', '-fno-sanitize-recover=all',
                       c_file, ROOT / 'bin/nano_aot_runtime.o', '-lm', *flags, '-o', binary])
-        self.checked([binary])
+        native_output = self.checked([binary]).stdout
+        self.assertEqual(vm_output, native_output)
+        return vm_output.decode()
 
     def test_owned_operations_and_refusals(self):
         with tempfile.TemporaryDirectory(prefix='nano-owned-facts-') as directory:
@@ -105,6 +147,66 @@ class NanoisaIntrospection(unittest.TestCase):
                         self.assertIn(b'module introspection signature', diagnostic)
                     else:
                         self.assertIn(b'resource remains live' if name == 'leak' else b'moved value', diagnostic)
+
+    def test_original_root_fixture(self):
+        with tempfile.TemporaryDirectory(prefix='nano-root-fixture-') as directory:
+            output = self.exercise_product(ROOT_FIXTURE, Path(directory).resolve())
+            self.assertIn('Exported functions count: 3\n', output)
+            self.assertIn('Exported structs count: 2\n', output)
+            self.assertIn('Module is unsafe: false\n', output)
+            self.assertIn('Module has FFI: true\n', output)
+            self.assertIn('All module introspection tests passed!', output)
+
+    def root_lines(self, header):
+        with tempfile.TemporaryDirectory(prefix='nano-root-facts-') as directory:
+            work = Path(directory).resolve()
+            source = work / 'root_file.nano'
+            source.write_text(root_source(header))
+            return source, self.exercise_product(source, work).splitlines()
+
+    def test_declared_root_all_operations(self):
+        _, lines = self.root_lines('module root_probe')
+        self.assertEqual(lines[1:3], ['true', 'root_probe'])
+        self.assertEqual(lines[4:], ['1', '1', 'answer', 'Visible', '[]', '[]', '[]', '[]'])
+
+    @c_root_gap
+    def test_declared_root_path_and_unsafe_marker(self):
+        source, lines = self.root_lines('unsafe module root_probe')
+        self.assertEqual(lines[0], 'true')
+        self.assertEqual(lines[3], str(source))
+        source, lines = self.root_lines('module root_probe')
+        self.assertEqual(lines[0], 'false')
+        self.assertEqual(lines[3], str(source))
+
+    def test_undeclared_root_gains_no_filename_identity(self):
+        with tempfile.TemporaryDirectory(prefix='nano-root-undeclared-') as directory:
+            work = Path(directory).resolve()
+            source, module = work / 'root_probe.nano', work / 'previous.nvm'
+            source.write_text(root_source('# no module declaration'))
+            module.write_bytes(b'previous module')
+            result = subprocess.run([COMPILER, source, '--emit-nvm', '-o', module],
+                                    cwd=ROOT, capture_output=True, timeout=120)
+            if result.returncode == 0:
+                lines = self.checked([ROOT / 'bin/nano_vm', module]).stdout.decode().splitlines()
+                self.assertEqual(lines[2:6], ['root_probe', '', '0', '0'])
+            else:
+                self.assertEqual(module.read_bytes(), b'previous module')
+
+    @c_root_gap
+    def test_root_dependency_identity_collision_preserves_output(self):
+        with tempfile.TemporaryDirectory(prefix='nano-root-collision-') as directory:
+            work = Path(directory).resolve()
+            dependency = work / 'dependency.nano'
+            dependency.write_text('module root_probe\npub fn other() -> int { return 1 }\n'
+                                  'shadow other { assert (== (other) 1) }\n')
+            source, module = work / 'main.nano', work / 'previous.nvm'
+            source.write_text(root_source('module root_probe', dependency))
+            module.write_bytes(b'previous module')
+            result = subprocess.run([COMPILER, source, '--emit-nvm', '-o', module],
+                                    cwd=ROOT, capture_output=True, timeout=120)
+            self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertIn(b'ambiguous module introspection identity', result.stdout + result.stderr)
+            self.assertEqual(module.read_bytes(), b'previous module')
 
     def test_all_operations_and_single_index_evaluation(self):
         self.exercise(False)
