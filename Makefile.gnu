@@ -7493,3 +7493,8 @@ test-nvm2c-opaque-null: nanoisa_dump nano_vm nvm2c
 	CC="$(CC)" python3 -m unittest -v tests.test_nvm2c_opaque_null
 
 test-units: test-nvm2c-opaque-null
+
+.PHONY: test-native-cast-string-carriers
+test-native-cast-string-carriers: nanoisa_dump nano_vm nvm2c
+	python3 -m unittest -v tests.test_native_cast_string_carriers
+test-units: test-native-cast-string-carriers

@@ -5201,6 +5201,15 @@ static void emit_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t idx,
                 stack_push_str(b, &st, expression);
                 break;
             }
+            if (st.sp && (word_array_storage(st.kinds[st.sp - 1]) ||
+                st.kinds[st.sp - 1] == NVM2C_VK_SARR || st.kinds[st.sp - 1] == NVM2C_VK_RARR ||
+                st.kinds[st.sp - 1] == NVM2C_VK_REC || st.kinds[st.sp - 1] == NVM2C_VK_MAP ||
+                st.kinds[st.sp - 1] == NVM2C_VK_FUNC)) {
+                /* I match the VM's empty text for non-scalar conversions. */
+                (void)stack_pop(b, &st);
+                stack_push_str(b, &st, "\"\"");
+                break;
+            }
             int v = stack_pop_expect(b, &st, NVM2C_VK_INT, "CAST_STRING");
             if (b->failed) goto done;
             char expr[48];
@@ -8306,7 +8315,7 @@ static char *nvm2c_emit_core(const NvmModule *mod, char *err, size_t err_len
                 "        if (op == 2) { if (a < 0) high -= ub; if (b < 0) high -= ua; }\n"
                 "    }\n"
                 "    return (ni64_pair){ni64_from_bits(low), ni64_from_bits(high)};\n}\n");
-        if ((module_has_opcode(mod, OP_AGG_PACK) || module_has_opcode(mod, OP_CLOSURE_NEW) || module_has_opcode(mod, OP_ARR_POP) || module_has_opcode(mod, OP_ARR_GET)) || module_has_opcode(mod, OP_AGG_GET))
+        if ((module_has_opcode(mod, OP_AGG_PACK) || module_has_opcode(mod, OP_CLOSURE_NEW) || module_has_opcode(mod, OP_ARR_POP) || module_has_opcode(mod, OP_ARR_GET)) || module_has_opcode(mod, OP_AGG_GET) || module_has_opcode(mod, OP_LOAD_UPVALUE))
             nvm2c_puts(&b, "#include <string.h>\n");
         if (module_has_opcode(mod, OP_AGG_GET) || module_has_opcode(mod, OP_LOAD_UPVALUE)) nvm2c_puts(&b,
             "/* I retain binary64 bits in my existing 64-bit aggregate cells. */\n"
