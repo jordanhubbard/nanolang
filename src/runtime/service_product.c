@@ -36,37 +36,7 @@ static bool write_bytes(int fd,const void *bytes,size_t size) {
 static bool remove_file(const char *path) {
     return !path || unlink(path)==0 || errno==ENOENT;
 }
-/* I bound external native compilation separately from the shadow deadline. */
-static bool compile_native(const char *command) {
-    struct timespec start,now,pause={0,10000000};
-    if(clock_gettime(CLOCK_MONOTONIC,&start))return false;
-    pid_t child=fork();
-    if(child==0) {
-        if(setpgid(0,0))_exit(1);
-        execl("/bin/sh","sh","-c",command,(char *)NULL);_exit(1);
-    }
-    if(child<0)return false;
-    (void)setpgid(child,child);
-    int status=0;bool ok=false;
-    for(;;) {
-        pid_t done=waitpid(child,&status,WNOHANG);
-        if(done==child){ok=WIFEXITED(status)&&WEXITSTATUS(status)==0;break;}
-        if(done<0 && errno!=EINTR)break;
-        if(clock_gettime(CLOCK_MONOTONIC,&now) || now.tv_sec-start.tv_sec>=120)break;
-        nanosleep(&pause,NULL);
-    }
-    bool terminated=kill(-child,SIGKILL)==0 || errno==ESRCH;
-    if(!ok) {
-        (void)kill(child,SIGKILL);
-        /* I never wait indefinitely for native compiler cleanup. */
-        for(unsigned i=0;i<100;i++) {
-            pid_t done=waitpid(child,&status,WNOHANG);
-            if(done==child || (done<0 && errno==ECHILD))break;
-            nanosleep(&pause,NULL);
-        }
-    }
-    return ok && terminated;
-}
+#include "native_compile.h"
 
 static const char launcher[] =
 "\n#include <stdio.h>\n"
