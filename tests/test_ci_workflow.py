@@ -161,5 +161,32 @@ class CIWorkflowTests(unittest.TestCase):
                 self.assertEqual(self.jobs[name]["env"][key], "${{ needs.instrumented-image.outputs." + output + " }}")
 
 
+class UserGuidePagesConcurrencyTests(unittest.TestCase):
+    """#1178: PR validations must not share the Pages deployment cancel domain."""
+
+    @classmethod
+    def setUpClass(cls):
+        workflow = yaml.safe_load(
+            (ROOT / ".github/workflows/userguide_pages.yml").read_text()
+        )
+        cls.concurrency = workflow["concurrency"]
+        # PyYAML reads the bare `on:` key as boolean True.
+        cls.events = workflow.get("on", workflow.get(True))
+
+    def test_pull_requests_get_their_own_group(self):
+        group = self.concurrency["group"]
+        self.assertIn("github.event_name == 'pull_request'", group)
+        self.assertIn("github.event.pull_request.number", group)
+        self.assertNotEqual(group, "userguide-pages")
+
+    def test_non_pr_publishing_keeps_one_shared_group(self):
+        group = self.concurrency["group"]
+        self.assertTrue(group.startswith("userguide-pages-"))
+        self.assertIn("|| 'deploy' }}", group)
+        self.assertIs(self.concurrency["cancel-in-progress"], True)
+        self.assertIn("push", self.events)
+        self.assertIn("workflow_dispatch", self.events)
+
+
 if __name__ == "__main__":
     unittest.main()
