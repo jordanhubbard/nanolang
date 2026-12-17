@@ -733,6 +733,13 @@ test-reconstruction-binary64-facts: nvm2hl nanoisa_dump
 
 test-units: test-reconstruction-binary64-facts
 
+# #1228: live REPL bindings keep checked nominal annotations.
+test-repl-nominal-bindings: repl
+	NANO_REPL=$(REPL_BINARY) python3 -m unittest -v tests.test_repl_nominal_bindings
+
+test-units: test-repl-nominal-bindings
+.PHONY: test-repl-nominal-bindings
+
 test-native-map-key-storage: nvm2c nanoisa_dump nano_vm
 	python3 -m unittest -v tests.test_native_map_key_storage
 
