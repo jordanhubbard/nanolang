@@ -1017,6 +1017,171 @@ void test_eval_hashmap_has_and_remove(void) {
     run_ctx_free(&ctx);
 }
 
+/* #1211: List_T_push keeps the raw StructValue pointer a binding owns, and
+ * List_T_get returns it. Replacing that binding must not free the header the
+ * list still points to. The binding hands it to the environment, which frees
+ * it once at teardown. Caller-owned C/API records are rooted but never freed
+ * by the environment. Ordinary bindings still copy their input. */
+static void free_caller_item(Value v);
+static Value carrier_item(const char *label, long long id, const char *note) {
+    char *names[3] = { "id", "label", "inner" };
+    char *inner_names[1] = { "note" };
+    Value inner_fields[1] = { create_string(note) };
+    Value inner = create_struct("CarrierNote", inner_names, inner_fields, 1);
+    gc_release(inner_fields[0].as.string_val);
+    Value fields[3] = { create_int(id), create_string(label), inner };
+    Value item = create_struct("CarrierItem", names, fields, 3);
+    gc_release(fields[1].as.string_val);
+    free_caller_item(inner);
+    return item;
+}
+
+static void free_caller_item(Value v) {
+    StructValue *sv = v.as.struct_val;
+    for (int i = 0; i < sv->field_count; i++) {
+        free(sv->field_names[i]);
+        if (sv->field_values[i].type == VAL_STRING) {
+            if (gc_is_managed(sv->field_values[i].as.string_val)) gc_release(sv->field_values[i].as.string_val);
+            else free(sv->field_values[i].as.string_val);
+        }
+        if (sv->field_values[i].type == VAL_STRUCT) free_caller_item(sv->field_values[i]);
+    }
+    free(sv->field_names);
+    free(sv->field_values);
+    free(sv->struct_name);
+    free(sv);
+}
+
+static const char *record_label(StructValue *sv) {
+    for (int i = 0; i < sv->field_count; i++)
+        if (strcmp(sv->field_names[i], "label") == 0) return sv->field_values[i].as.string_val;
+    return NULL;
+}
+
+static const char *carrier_test_source =
+    "struct CarrierNote { note: string }\n"
+    "struct CarrierItem { id: int, label: string, inner: CarrierNote }\n"
+    "fn note(s: string) -> CarrierNote { return CarrierNote { note: s } }\n"
+    "fn replace_after_push() -> int {\n"
+    "    let items: List<CarrierItem> = (List_CarrierItem_new)\n"
+    "    let other: List<CarrierItem> = (List_CarrierItem_new)\n"
+    "    let mut item: CarrierItem = CarrierItem { id: 1, label: \"first\", inner: (note \"n1\") }\n"
+    "    unsafe { (List_CarrierItem_push items item) }\n"
+    "    unsafe { (List_CarrierItem_push items item) }\n"
+    "    unsafe { (List_CarrierItem_push other item) }\n"
+    "    set item CarrierItem { id: 2, label: \"second\", inner: (note \"n2\") }\n"
+    "    set item CarrierItem { id: 3, label: \"third\", inner: (note \"n3\") }\n"
+    "    let mut got: CarrierItem = CarrierItem { id: 0, label: \"\", inner: (note \"\") }\n"
+    "    unsafe { set got (List_CarrierItem_get items 1) }\n"
+    "    let mut again: CarrierItem = CarrierItem { id: 0, label: \"\", inner: (note \"\") }\n"
+    "    unsafe { set again (List_CarrierItem_get other 0) }\n"
+    "    if (and (== got.label \"first\") (== again.inner.note \"n1\")) {\n"
+    "        return (+ (+ got.id again.id) item.id)\n"
+    "    } else { return -1 }\n"
+    "}\n"
+    "fn escape_frame() -> List<CarrierItem> {\n"
+    "    let items: List<CarrierItem> = (List_CarrierItem_new)\n"
+    "    let mut item: CarrierItem = CarrierItem { id: 7, label: \"frame\", inner: (note \"f\") }\n"
+    "    unsafe { (List_CarrierItem_push items item) }\n"
+    "    set item CarrierItem { id: 8, label: \"later\", inner: (note \"l\") }\n"
+    "    return items\n"
+    "}\n"
+    "fn read_escaped() -> int {\n"
+    "    let items: List<CarrierItem> = (escape_frame)\n"
+    "    let mut got: CarrierItem = CarrierItem { id: 0, label: \"\", inner: (note \"\") }\n"
+    "    unsafe { set got (List_CarrierItem_get items 0) }\n"
+    "    if (== got.label \"frame\") { return got.id } else { return -1 }\n"
+    "}\n"
+    "fn main() -> int { return 0 }\n"
+    "shadow note { assert (== (note \"x\").note \"x\") }\n"
+    "shadow replace_after_push { assert (== (replace_after_push) 5) }\n"
+    "shadow escape_frame { assert true }\n"
+    "shadow read_escaped { assert (== (read_escaped) 7) }\n";
+
+void test_eval_typed_list_record_roots(void) {
+    /* Source: replacement after push, duplicates, two lists, nested/STRING
+     * fields and a list escaping its call frame all read the original record. */
+    RunCtx ctx;
+    ASSERT(run_ctx_init(&ctx, carrier_test_source));
+    ASSERT_EQ(call_function("replace_after_push", NULL, 0, ctx.env).as.int_val, 5);
+    ASSERT_EQ(call_function("read_escaped", NULL, 0, ctx.env).as.int_val, 7);
+    ASSERT(env_list_record_adopted_count(ctx.env) >= 2);
+
+    /* C/API: an ordinary binding copies its caller-owned input. */
+    Value input = carrier_item("first", 1, "api");
+    env_define_var(ctx.env, "api_item", TYPE_STRUCT, true, input);
+    Symbol *binding = env_get_var(ctx.env, "api_item");
+    ASSERT_NOT_NULL(binding);
+    StructValue *bound = binding->value.as.struct_val;
+    ASSERT(bound != input.as.struct_val);
+
+    Value list = call_function("List_CarrierItem_new", NULL, 0, ctx.env);
+    Value list2 = call_function("List_CarrierItem_new", NULL, 0, ctx.env);
+    Value push_args[2] = { list, binding->value };
+    call_function("List_CarrierItem_push", push_args, 2, ctx.env);
+    call_function("List_CarrierItem_push", push_args, 2, ctx.env);
+    push_args[0] = list2;
+    call_function("List_CarrierItem_push", push_args, 2, ctx.env);
+    /* A caller-owned record is rooted, never adopted or freed by the env. */
+    Value caller_owned = carrier_item("caller", 9, "mine");
+    Value caller_args[2] = { list2, caller_owned };
+    call_function("List_CarrierItem_push", caller_args, 2, ctx.env);
+
+    Value get_args[2] = { list, create_int(0) };
+    ASSERT(call_function("List_CarrierItem_get", get_args, 2, ctx.env).as.struct_val == bound);
+
+    size_t roots_before = env_list_record_root_count(ctx.env);
+    size_t adopted_before = env_list_record_adopted_count(ctx.env);
+    Value replacement = carrier_item("second", 2, "api2");
+    env_set_var(ctx.env, "api_item", replacement);
+    free_caller_item(replacement);
+    binding = env_get_var(ctx.env, "api_item");
+    ASSERT(binding->value.as.struct_val != bound);
+    ASSERT(strcmp(record_label(binding->value.as.struct_val), "second") == 0);
+    ASSERT_EQ(env_list_record_root_count(ctx.env), roots_before);
+    ASSERT_EQ(env_list_record_adopted_count(ctx.env), adopted_before + 1);
+
+    /* Identity and contents survive replacement in both lists and duplicates. */
+    for (int i = 0; i < 2; i++) {
+        get_args[1] = create_int(i);
+        StructValue *sv = call_function("List_CarrierItem_get", get_args, 2, ctx.env).as.struct_val;
+        ASSERT(sv == bound);
+        ASSERT(strcmp(record_label(sv), "first") == 0);
+    }
+    get_args[0] = list2;
+    get_args[1] = create_int(0);
+    ASSERT(call_function("List_CarrierItem_get", get_args, 2, ctx.env).as.struct_val == bound);
+    get_args[1] = create_int(1);
+    ASSERT(call_function("List_CarrierItem_get", get_args, 2, ctx.env).as.struct_val == caller_owned.as.struct_val);
+
+    /* Releasing a second replacement frees the unrooted copy normally. */
+    Value third = carrier_item("third", 3, "api3");
+    env_set_var(ctx.env, "api_item", third);
+    free_caller_item(third);
+    ASSERT_EQ(env_list_record_adopted_count(ctx.env), adopted_before + 1);
+
+    /* One list released before teardown, the other after it. */
+    gc_release((void *)list.as.int_val);
+    run_ctx_free(&ctx);
+    gc_release((void *)list2.as.int_val);
+    ASSERT(strcmp(record_label(caller_owned.as.struct_val), "caller") == 0);
+    free_caller_item(caller_owned);
+    free_caller_item(input);
+
+    /* No replacement: nothing is adopted and teardown frees the binding once. */
+    ASSERT(run_ctx_init(&ctx, carrier_test_source));
+    Value kept = carrier_item("kept", 4, "k");
+    env_define_var(ctx.env, "kept_item", TYPE_STRUCT, true, kept);
+    free_caller_item(kept);
+    Value l3 = call_function("List_CarrierItem_new", NULL, 0, ctx.env);
+    Value kept_args[2] = { l3, env_get_var(ctx.env, "kept_item")->value };
+    call_function("List_CarrierItem_push", kept_args, 2, ctx.env);
+    ASSERT_EQ(env_list_record_adopted_count(ctx.env), 0);
+    ASSERT_EQ(env_list_record_root_count(ctx.env), 1);
+    run_ctx_free(&ctx);
+    gc_release((void *)l3.as.int_val);
+}
+
 /* #1295: map_new records each map in the environment that owns it; the
  * environment retires every map still held when it is freed. These controls
  * cover a map handle returned to C, explicit map_free, rehash and
@@ -3206,6 +3371,7 @@ int main(void) {
     TEST(eval_hashmap_operations);
     TEST(eval_hashmap_has_and_remove);
     TEST(eval_hashmap_environment_custody);
+    TEST(eval_typed_list_record_roots);
     TEST(eval_union_types);
     TEST(eval_tuple_types);
     TEST(eval_cond_expression);
