@@ -1141,6 +1141,13 @@ test-selfhost-nonfunction-calls: bootstrap3
 
 test-units: test-selfhost-nonfunction-calls
 
+.PHONY: test-nanovirt-parameter-scope
+# I keep NanoVirt emission parameter/local metadata inside its function scope (#1183).
+test-nanovirt-parameter-scope: nano_virt nano_vm $(COMPILER_C)
+	@python3 -m unittest -v tests.test_nanovirt_parameter_scope
+
+test-units: test-nanovirt-parameter-scope
+
 .PHONY: test-selfhost-rejection-gate
 test-selfhost-rejection-gate:
 	@python3 -m unittest -v tests.test_selfhost_rejection_gate

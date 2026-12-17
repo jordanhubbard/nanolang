@@ -996,6 +996,7 @@ static bool stmt_falls_through(ASTNode *node);
 static void compile_par_guards(CG *cg, ASTNode *body);
 static bool expr_leaves_value(CG *cg, ASTNode *node);
 static void bind_parameter_type(CG *cg, const Parameter *param, int line);
+static void bound_emission_symbols(CG *cg, int first, const ASTNode *scope);
 
 static void compile_numeric_expr(CG *cg, ASTNode *node, Type type,
                                  bool want_float) {
@@ -3682,6 +3683,21 @@ static void bind_parameter_type(CG *cg, const Parameter *param, int line) {
     }
 }
 
+/* Emission-time type metadata for a parameter or local stays inside the
+ * lexical source scope that owns it. check_expression resolves names by
+ * source position, so an unbounded `compute: bool` parameter would otherwise
+ * hide a later top-level `fn compute() -> float` and lower its float
+ * arithmetic to integer opcodes (#1183). Inner scopes keep their own bound. */
+static void bound_emission_symbols(CG *cg, int first, const ASTNode *scope) {
+    if (!scope || scope->scope_end_line <= 0) return;
+    for (int i = first; i < cg->env->symbol_count; i++) {
+        Symbol *symbol = &cg->env->symbols[i];
+        if (symbol->scope_end_line > 0) continue;
+        symbol->scope_end_line = scope->scope_end_line;
+        symbol->scope_end_column = scope->scope_end_column;
+    }
+}
+
 static bool record_function_parameters(CG *cg, ASTNode *node, uint32_t index) {
     int count = node->as.function.param_count;
     if (count < 0 || count > UINT16_MAX || index >= cg->module->function_count) {
@@ -3804,6 +3820,7 @@ static void compile_nested_function_body(CG *cg, ASTNode *node, bool source_bind
     cg->current_return_signature = node->as.function.return_fn_sig;
 
     /* Parameters become the first locals of nested function */
+    int symbol_start = cg->env->symbol_count;
     for (int i = 0; i < node->as.function.param_count; i++) {
         bind_parameter_type(cg, &node->as.function.params[i], node->line);
         uint16_t slot = local_add(cg, node->as.function.params[i].name, node->line);
@@ -3834,6 +3851,7 @@ static void compile_nested_function_body(CG *cg, ASTNode *node, bool source_bind
     }
 
     local_names_end(cg, 0);
+    bound_emission_symbols(cg, symbol_start, body);
 
     /* Save nested function's upvalue info before restoring parent state */
     uint16_t child_upvalue_count = cg->upvalue_count;
@@ -4737,6 +4755,7 @@ static void compile_function_at(CG *cg, ASTNode *fn_node, int32_t fn_idx) {
     cg->current_return_signature = fn_node->as.function.return_fn_sig;
 
     /* Parameters become the first locals */
+    int symbol_start = cg->env->symbol_count;
     for (int i = 0; i < fn_node->as.function.param_count; i++) {
         uint16_t slot=local_add(cg, fn_node->as.function.params[i].name, fn_node->line);
         local_name_begin(cg,slot,fn_node->as.function.params[i].name,
@@ -4784,6 +4803,7 @@ static void compile_function_at(CG *cg, ASTNode *fn_node, int32_t fn_idx) {
     }
 
     local_names_end(cg,0);
+    bound_emission_symbols(cg, symbol_start, body);
     cg->names_enabled = false;
     cg->env->current_module = saved_module;
     if (cg->had_error) return;
