@@ -4561,3 +4561,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - complete 3-stage bootstrap verified
 - NanoLang compiler written entirely in NanoLang
 - [2026-12-17T01:10:36Z] #1257: confirmed legacy C-seed native generic owner/recursion cohort passes on main; test-cseed-generic-functions now also runs the nanoc_c native route (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-17T01:25:51Z] Release v5.1.0: completed the DemoPacket on developers v5.1.0-dev.1, promoted the exact digest 03b9209b…6b6c to staging v5.1.0-rc.1 (01a2819a-20d0-7fe8-ac72-cbcb10e96352), and requested Production (human decision 01a2819a-84a5-7d87-9e47-d9306e27b650, #1630) (task:01a274bb, by:Software Engineer/software_engineer)
