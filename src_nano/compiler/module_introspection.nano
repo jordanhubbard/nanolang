@@ -9,6 +9,7 @@ pub struct ModuleIntrospection {
     unsafe_imports: array<string>,
     is_unsafe: bool,
     has_ffi: bool,
+    declared: bool,
     ok: bool
 }
 
@@ -114,14 +115,16 @@ fn mi_scan(source: string, path: string, fallback_name: string) -> ModuleIntrosp
         set i (+ i 1)
     }
     return ModuleIntrospection { name: name, path: path, functions: functions, structs: structs, unsafe_imports: unsafe_imports,
-        is_unsafe: is_unsafe, has_ffi: has_ffi,
+        is_unsafe: is_unsafe, has_ffi: has_ffi, declared: declared,
         ok: (and valid (and (== (list_CompilerDiagnostic_length diags) 0)
             (and (mi_identifier name) (and (== braces 0) (== parens 0))))) }
 }
 shadow mi_scan {
     let info: ModuleIntrospection = (mi_scan "module p pub fn f() -> int { return 1 }" "p.nano" "p")
     assert info.ok
+    assert info.declared
     assert (== (array_length info.functions) 1)
+    assert (not (mi_scan "pub fn f() -> int { return 1 }" "q.nano" "q").declared)
 }
 
 fn mi_quote(value: string) -> string {
@@ -253,6 +256,34 @@ shadow mi_capture {
     set mi_facts []
 }
 
+# I retain a root only when it explicitly declares its module; an undeclared
+# root gains no introspection identity from its filename.
+pub fn mi_capture_root(source: string, path: string) -> bool {
+    let info: ModuleIntrospection = (mi_scan source path (mi_path_name path))
+    if (not info.declared) { return true }
+    return (mi_capture source path)
+}
+shadow mi_capture_root {
+    (mi_reset)
+    assert (mi_capture_root "pub fn shown() -> int { return 1 }" "/undeclared.nano")
+    assert (== (array_length mi_facts) 0)
+    assert (== (mi_fact "undeclared").path "")
+    assert (mi_capture_root "unsafe module rooted pub fn shown() -> int { return 1 } fn hidden() -> int { return 2 } pub struct Seen { v: int } struct Unseen { v: int } extern fn host() -> int" "/root_file.nano")
+    let root: ModuleIntrospection = (mi_fact "rooted")
+    assert root.ok
+    assert root.is_unsafe
+    assert root.has_ffi
+    assert (== root.path "/root_file.nano")
+    assert (== (array_length root.functions) 1)
+    assert (== (at root.functions 0) "shown")
+    assert (== (array_length root.structs) 1)
+    assert (== (at root.structs 0) "Seen")
+    assert (== (mi_fact "root_file").path "")
+    assert (mi_capture "module rooted" "/dependency.nano")
+    assert (not (mi_fact "rooted").ok)
+    (mi_reset)
+}
+
 pub fn mi_fact(name: string) -> ModuleIntrospection {
     let mut result: ModuleIntrospection = (mi_scan "" "" name)
     let mut found: bool = false
@@ -262,7 +293,7 @@ pub fn mi_fact(name: string) -> ModuleIntrospection {
         if (== info.name name) {
             if found {
                 return ModuleIntrospection { name: name, path: "", functions: [], structs: [],
-                    unsafe_imports: [], is_unsafe: false, has_ffi: false, ok: false }
+                    unsafe_imports: [], is_unsafe: false, has_ffi: false, declared: false, ok: false }
             }
             set result info set found true
         }

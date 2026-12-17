@@ -1535,6 +1535,11 @@ fn merge_with_imports(input_file: string) -> MergeResult {
             if (not (mi_capture src (at files i))) {
                 return MergeResult { source: "", files: [], file_starts: [], source_files: [], source_lines: [], repo_root: repo_root, root_line: 0 }
             }
+        } else {
+            # I retain an explicitly declared root's facts before flattening.
+            if (not (mi_capture_root src (at files i))) {
+                return MergeResult { source: "", files: [], file_starts: [], source_files: [], source_lines: [], repo_root: repo_root, root_line: 0 }
+            }
         }
         let lines: array<string> = (split_lines src)
         let mut j: int = 0
@@ -1559,6 +1564,17 @@ shadow merge_with_imports {
     assert (== result.root_line 1)
     assert (== (array_length result.file_starts) (array_length result.files))
     assert (== (at result.file_starts 0) 1)
+    # An undeclared root gains no identity; an explicitly declared root keeps its inventory.
+    assert (== (mi_fact "nl_hello").path "")
+    let declared: MergeResult = (merge_with_imports "tests/test_module_introspection.nano")
+    assert (> (array_length declared.files) 0)
+    let facts: ModuleIntrospection = (mi_fact "test_math")
+    assert facts.ok
+    assert (== (array_length facts.functions) 3)
+    assert (== (array_length facts.structs) 2)
+    assert (not facts.is_unsafe)
+    assert facts.has_ffi
+    (mi_reset)
 }
 
 fn llm_escape_json(s: string) -> string {
