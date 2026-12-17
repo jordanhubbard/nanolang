@@ -1,0 +1,6 @@
+Ubuntu clang version 21.1.8 (6ubuntu1)
+Target: x86_64-pc-linux-gnu
+Thread model: posix
+InstalledDir: /usr/lib/llvm-21/bin
+ (in-process)
+ "/usr/lib/llvm-21/bin/clang" "-cc1as" "-triple" "x86_64-pc-linux-gnu" "-filetype" "obj" "-main-file-name" "unit.s" "-target-cpu" "x86-64" "-fdebug-compilation-dir=/tmp/nano clang2118 kaheqdba" "-dwarf-debug-producer" "Ubuntu clang version 21.1.8 (6ubuntu1)" "-dwarf-version=5" "-mrelocation-model" "pic" "-o" "decoded object.o" "unit.s"

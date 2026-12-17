@@ -1088,3 +1088,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - true 100% self-hosting achieved
 - complete 3-stage bootstrap verified
 - NanoLang compiler written entirely in NanoLang
+- [2026-12-17T17:13:18Z] Issue #1159: retain private Ubuntu Clang 21.1.8 report qualification evidence (8/8 original methods, actual report decode/execution, GAS 2.46 debug-name reproducer); production admission unchanged (task:01a274ef, by:Software Engineer/software_engineer)

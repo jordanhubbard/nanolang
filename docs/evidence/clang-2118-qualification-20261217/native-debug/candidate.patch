@@ -1,0 +1,32 @@
+diff --git a/src/module_builder.c b/src/module_builder.c
+index bb22f23d0..554e6f91b 100644
+--- a/src/module_builder.c
++++ b/src/module_builder.c
+@@ -4185,7 +4185,7 @@ failed:
+  * line. This is compatibility selection, not executable authentication. */
+ static bool module_assembler_version_supported(const char *version) {
+     static const char prefix[] = "GNU assembler (";
+-    static const char *versions[] = {" 2.40", " 2.42"};
++    static const char *versions[] = {" 2.40", " 2.42", " 2.46"};
+     if (!version || strncmp(version, prefix, sizeof(prefix) - 1)) return false;
+     const char *end = strchr(version, '\n');
+     if (!end) return false;
+diff --git a/tests/test_source_snapshots.py b/tests/test_source_snapshots.py
+index 9b0a1f4e8..70b5cdcc4 100644
+--- a/tests/test_source_snapshots.py
++++ b/tests/test_source_snapshots.py
+@@ -162,8 +162,12 @@ class SourceSnapshots(unittest.TestCase):
+     def test_supported_assembler_version_line(self):
+         if not sys.platform.startswith("linux"): self.skipTest("I select GNU assembler replay only on Linux")
+         accepted = ["GNU assembler (GNU Binutils for Debian) 2.40\nCopyright text\n",
+-                    "GNU assembler (GNU Binutils for Ubuntu) 2.42\nCopyright text\n"]
+-        rejected = ["GNU assembler (GNU Binutils) 2.41\n", "GNU assembler (GNU Binutils) 2.43\n",
++                    "GNU assembler (GNU Binutils for Ubuntu) 2.42\nCopyright text\n",
++                    "GNU assembler (GNU Binutils for Ubuntu) 2.46\nCopyright text\n"]
++        rejected = ["GNU assembler (GNU Binutils) 2.46.1\n", "GNU assembler (GNU Binutils) 2.460\n",
++                    "GNU assembler (GNU Binutils) 2.47\n", "GNU assembler (GNU Binutils) 2.46",
++                    "GNU ld (GNU Binutils) 2.46\n", "unrelated banner\nGNU assembler (GNU Binutils) 2.46\n",
++                    "GNU assembler (GNU Binutils) 2.41\n", "GNU assembler (GNU Binutils) 2.43\n",
+                     "GNU assembler (GNU Binutils) 2.42.1\n", "GNU assembler (GNU Binutils) 2.420\n",
+                     "GNU assembler (GNU Binutils) 2.42", "GNU ld (GNU Binutils) 2.42\n",
+                     "GNU assembler (GNU Binutils) 9.99\nPrevious version 2.42\n",

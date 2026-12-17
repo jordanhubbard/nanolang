@@ -1,0 +1,25 @@
+Contents of the .debug_line section:
+
+ccMie28q.s:
+File name                        Line number    Starting address    View    Stmt
+ccMie28q.s                                11                   0               x
+ccMie28q.s                                 -                 0x1
+
+
+Contents of the .debug_info section:
+
+  Compilation Unit @ offset 0:
+   Length:        0x24 (32-bit)
+   Version:       5
+   Unit Type:     DW_UT_compile (1)
+   Abbrev Offset: 0
+   Pointer Size:  8
+ <0><c>: Abbrev Number: 1 (DW_TAG_compile_unit)
+    <d>   DW_AT_stmt_list   : 0
+    <11>   DW_AT_low_pc      : 0
+    <19>   DW_AT_high_pc     : 1
+    <1a>   DW_AT_name        : (indirect string, offset: 0): /tmp/ccMie28q.s
+    <1e>   DW_AT_comp_dir    : (indirect string, offset: 0x10): /tmp/nano-nop-assembler-debug-udf2j_9g
+    <22>   DW_AT_producer    : (indirect string, offset: 0x37): GNU AS 2.46
+    <26>   DW_AT_language    : 32769	(MIPS assembler)
+

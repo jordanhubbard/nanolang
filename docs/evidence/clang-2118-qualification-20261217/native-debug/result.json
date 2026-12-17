@@ -1,0 +1,12 @@
+{
+  "source_pin": "74644c29fb62b54fc3b1b519cfa91144cec0caaa",
+  "product_admission_changed": false,
+  "native_debug_only": true,
+  "clang_2118_only": false,
+  "limits": [
+    "I qualify a private checkout delta. Promotion and complete source/snippet/platform acceptance remain separate. Original unittest temporary products retain their original cleanup."
+  ],
+  "candidate_patch_sha256": "b52caeeb56d05d956c0801afc50308dacf03c4a02911f936bde88dfd01954c33",
+  "error": "RuntimeError('I retain original-tests refusal with exit 1.')",
+  "checkout_sources_restored": true
+}
