@@ -102,6 +102,34 @@ class EvalIOFeatures(unittest.TestCase):
                                      r':\d+:.*_POSIX_C_SOURCE.*redefin')
         return records
 
+    GUARD = '#ifndef _POSIX_C_SOURCE\n#define _POSIX_C_SOURCE 200809L'
+
+    def feature_request_order_problem(self, text):
+        """I return why my feature request is not ahead of every include, or None."""
+        if text.count(self.GUARD) != 1:
+            return 'expected exactly one guarded _POSIX_C_SOURCE request'
+        guard = text.index(self.GUARD)
+        include = re.search(r'^[ \t]*#[ \t]*include\b', text, re.MULTILINE)
+        if include is not None and include.start() < guard:
+            return 'an include precedes the guarded _POSIX_C_SOURCE request'
+        return None
+
+    def test_feature_request_precedes_every_include(self):
+        """I select POSIX features before any header can let libc choose them (#1156)."""
+        text = (ROOT / self.source_relative).read_text()
+        self.assertIsNone(self.feature_request_order_problem(text))
+        # Refusal control: the hosted eb76f0e9b shape requested features after
+        # its first include; my ordering check must reject that shape.
+        start = text.index(self.GUARD)
+        end = text.index('#endif\n', start) + len('#endif\n')
+        block, rest = text[start:end], text[:start] + text[end:]
+        first = re.search(r'^[ \t]*#[ \t]*include\b.*\n', rest, re.MULTILINE)
+        self.assertIsNotNone(first)
+        late = rest[:first.end()] + block + rest[first.end():]
+        self.assertEqual(self.feature_request_order_problem(late),
+                         'an include precedes the guarded _POSIX_C_SOURCE request')
+
+
 class EvalFeatures(EvalIOFeatures):
     source_relative = "src/eval.c"
 
