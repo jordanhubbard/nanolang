@@ -4796,8 +4796,10 @@ test-selfhost-generic-functions: $(COMPILER_C) nano_vm $(BIN_DIR)/nanoisa nvm2c 
 
 .PHONY: test-cseed-generic-functions
 test-units: test-cseed-generic-functions
-test-cseed-generic-functions: nano_virt nano_vm nvm2c $(BIN_DIR)/nano_aot_runtime.o
+test-cseed-generic-functions: nano_virt nano_vm nvm2c $(BIN_DIR)/nano_aot_runtime.o $(COMPILER_C)
 	python3 tests/test_cseed_generic_functions.py
+	@# #1257: the same cohort through the legacy C-seed native compiler.
+	NANO_CONTEXTUAL_NATIVE_COMPILER="$(CURDIR)/$(COMPILER_C)" python3 tests/test_cseed_generic_functions.py
 
 .PHONY: test-cseed-record-array-literals
 test-units: test-cseed-record-array-literals
