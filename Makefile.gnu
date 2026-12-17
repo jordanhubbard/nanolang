@@ -3459,6 +3459,12 @@ test-nanoisa-extern-declarations: nano_virt nano_vm nvm2c bootstrap
 test-transpiler-externs: test-nanoisa-extern-declarations
 test-units: test-nanoisa-extern-declarations
 
+# I retire NanoVirt's private extern lookup names after code generation (#1251).
+.PHONY: test-nanovirt-extern-name-ownership
+test-nanovirt-extern-name-ownership: nano_virt nano_vm
+	python3 -m unittest -v tests.test_nanovirt_extern_name_ownership
+test-units: test-nanovirt-extern-name-ownership
+
 test-parser-parenthesized: $(COMPILER_C)
 	$(COMPILER_C) tests/parser_parenthesized.nano -o $(BIN_DIR)/parser_parenthesized_test
 	$(BIN_DIR)/parser_parenthesized_test
