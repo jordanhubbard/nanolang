@@ -5155,6 +5155,7 @@ static Value eval_call_impl(ASTNode *node, Environment *env, const char *bound_n
                         return create_void();
                     }
                     int64_t value_ptr = (int64_t)args[1].as.struct_val;  /* Store StructValue* as int64_t */
+                    env_note_list_record_root(env, args[1].as.struct_val);  /* #1211 */
                     g_eval_opaque_struct_retains++;
                     dyn_array_push_int(list, value_ptr);
                     free(type_name);
@@ -7065,6 +7066,7 @@ static Value call_function_at(const char *name, Value *args, int arg_count,
                     return create_void();
                 }
                 int64_t value_ptr = (int64_t)args[1].as.struct_val;  /* Store StructValue* as int64_t */
+                env_note_list_record_root(env, args[1].as.struct_val);  /* #1211 */
                 g_eval_opaque_struct_retains++;
                 dyn_array_push_int(list, value_ptr);
                 free(type_name);

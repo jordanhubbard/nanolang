@@ -339,6 +339,135 @@ static void env_free_value(Value v) {
     }
 }
 
+/* ── #1211: typed-list record roots ─────────────────────────────────────
+ * List_T_push stores the raw StructValue pointer and List_T_get returns it,
+ * so a list element can share its header with the binding that owns it.
+ * Replacing that binding must not free a header a list still points to.
+ * I keep an environment-private open-addressed table of rooted headers. When
+ * an owning binding releases a rooted header, ownership transfers to the
+ * environment (the header is "adopted") and pointer identity is preserved;
+ * free_environment releases each adopted header exactly once, after every
+ * binding. Headers that were rooted but never released by an interpreter
+ * binding (caller-owned C/API storage) are never freed here. */
+typedef struct {
+    StructValue *record;
+    size_t roots;
+    bool adopted;
+} EnvListRootEntry;
+
+struct EnvListRoots {
+    EnvListRootEntry *slots;
+    size_t capacity; /* power of two, or 0 */
+    size_t count;
+    size_t adopted;
+};
+
+static size_t env_list_root_hash(const void *ptr, size_t mask) {
+    uintptr_t x = (uintptr_t)ptr;
+    x ^= x >> 33;
+    x *= (uintptr_t)0xff51afd7ed558ccdULL;
+    x ^= x >> 29;
+    return (size_t)x & mask;
+}
+
+static EnvListRootEntry *env_list_root_find(const struct EnvListRoots *roots, const StructValue *record) {
+    if (!roots || !roots->capacity || !record) return NULL;
+    size_t mask = roots->capacity - 1;
+    for (size_t i = env_list_root_hash(record, mask);; i = (i + 1) & mask) {
+        EnvListRootEntry *entry = &roots->slots[i];
+        if (!entry->record) return NULL;
+        if (entry->record == record) return entry;
+    }
+}
+
+static void env_list_root_grow(struct EnvListRoots *roots) {
+    size_t next = roots->capacity ? roots->capacity * 2 : 64;
+    EnvListRootEntry *slots = calloc(next, sizeof *slots);
+    if (!slots) {
+        fprintf(stderr, "I could not track typed-list record roots.\n");
+        exit(1);
+    }
+    for (size_t i = 0; i < roots->capacity; i++) {
+        EnvListRootEntry entry = roots->slots[i];
+        if (!entry.record) continue;
+        size_t j = env_list_root_hash(entry.record, next - 1);
+        while (slots[j].record) j = (j + 1) & (next - 1);
+        slots[j] = entry;
+    }
+    free(roots->slots);
+    roots->slots = slots;
+    roots->capacity = next;
+}
+
+void env_note_list_record_root(Environment *env, StructValue *record) {
+    if (!env || !record) return;
+    if (!env->list_roots) {
+        env->list_roots = calloc(1, sizeof *env->list_roots);
+        if (!env->list_roots) {
+            fprintf(stderr, "I could not track typed-list record roots.\n");
+            exit(1);
+        }
+    }
+    struct EnvListRoots *roots = env->list_roots;
+    EnvListRootEntry *entry = env_list_root_find(roots, record);
+    if (entry) {
+        entry->roots++;
+        return;
+    }
+    if ((roots->count + 1) * 4 > roots->capacity * 3) env_list_root_grow(roots);
+    size_t mask = roots->capacity - 1;
+    size_t i = env_list_root_hash(record, mask);
+    while (roots->slots[i].record) i = (i + 1) & mask;
+    roots->slots[i].record = record;
+    roots->slots[i].roots = 1;
+    roots->slots[i].adopted = false;
+    roots->count++;
+}
+
+size_t env_list_record_root_count(const Environment *env) {
+    return env && env->list_roots ? env->list_roots->count : 0;
+}
+
+size_t env_list_record_adopted_count(const Environment *env) {
+    return env && env->list_roots ? env->list_roots->adopted : 0;
+}
+
+/* I release one owning binding's value. A record header that a typed list
+ * still roots is adopted by the environment instead of freed. */
+static void env_release_binding_value(Environment *env, Value v) {
+    if (v.type == VAL_STRUCT && v.as.struct_val) {
+        EnvListRootEntry *entry = env_list_root_find(env->list_roots, v.as.struct_val);
+        if (entry) {
+            if (!entry->adopted) {
+                entry->adopted = true;
+                env->list_roots->adopted++;
+            }
+            return;
+        }
+    }
+    env_free_value(v);
+}
+
+/* After every binding is gone, I free adopted headers once and drop the
+ * table. Caller-owned rooted headers stay with their caller. */
+static void env_list_roots_free(Environment *env) {
+    struct EnvListRoots *roots = env->list_roots;
+    if (!roots) return;
+    for (size_t i = 0; i < roots->capacity; i++) {
+        EnvListRootEntry *entry = &roots->slots[i];
+        if (entry->record && entry->adopted) {
+            Value v;
+            memset(&v, 0, sizeof v);
+            v.type = VAL_STRUCT;
+            v.as.struct_val = entry->record;
+            env_free_value(v);
+        }
+    }
+    free(roots->slots);
+    free(roots);
+    env->list_roots = NULL;
+}
+
 /* ── Alias-safe static-array reclamation ─────────────────────────────────
  * Static arrays are owned by the interpreter environment, not by one binding:
  * a container and its owned record/string elements can be referenced from
@@ -502,8 +631,9 @@ void free_environment(Environment *env) {
             free(env->symbols[i].struct_type_name);
         }
         if (env->symbols[i].type != TYPE_BORROW_SHARED && env->symbols[i].type != TYPE_BORROW_MUT)
-            env_free_value(env->symbols[i].value);
+            env_release_binding_value(env, env->symbols[i].value);
     }
+    env_list_roots_free(env);
     free(env->symbols);
     if (env->import_tracker) {
         free(env->import_tracker->imports);
@@ -1000,7 +1130,7 @@ void env_set_var(Environment *env, const char *name, Value value) {
             StructValue *sv = value.as.struct_val;
             value = create_struct(sv->struct_name, sv->field_names, sv->field_values, sv->field_count);
         }
-        env_free_value(sym->value);
+        env_release_binding_value(env, sym->value);
         sym->value = value;
 
         /* GC refcount fix: If the new string value is already referenced by

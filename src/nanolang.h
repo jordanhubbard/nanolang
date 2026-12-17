@@ -935,6 +935,10 @@ typedef struct {
     void **owned_maps;
     int owned_map_count;
     int owned_map_capacity;
+    /* #1211: typed-list record roots. A record header a List_T list still
+     * points to is adopted here when its owning binding releases it, and is
+     * freed once by free_environment. */
+    struct EnvListRoots *list_roots;
 } Environment;
 
 /* Function declarations */
@@ -1032,6 +1036,17 @@ void env_reclaim_static_arrays(Environment *env);
 
 /* Diagnostic: number of static-array containers reclaimed at teardown. */
 size_t env_static_array_reclaim_count(void);
+
+/* #1211: an interpreter generic list (List_T_push) keeps the raw StructValue
+ * pointer it was given. I record that root so releasing the owning binding
+ * transfers the header to this environment instead of freeing it; adopted
+ * headers are released exactly once by free_environment. Unknown pointers
+ * (caller-owned C/API records) are rooted but never adopted or freed here. */
+void env_note_list_record_root(Environment *env, StructValue *record);
+/* Diagnostics: distinct rooted headers, and how many of them the environment
+ * adopted from a released binding. */
+size_t env_list_record_root_count(const Environment *env);
+size_t env_list_record_adopted_count(const Environment *env);
 Symbol *env_get_var(Environment *env, const char *name);
 Symbol *env_get_var_visible_at(Environment *env, const char *name, int line, int column);
 void env_set_var(Environment *env, const char *name, Value value);
