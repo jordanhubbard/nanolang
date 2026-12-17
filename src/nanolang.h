@@ -1097,6 +1097,7 @@ void env_register_generic_func_instance(Environment *env, const char *orig_name,
 
 /* Effect system */
 void env_define_effect(Environment *env, EffectDef effect_def);
+void env_free_effect_def(EffectDef *effect);
 EffectDef *env_get_effect(Environment *env, const char *name);
 EffectDef *env_get_effect_owned(Environment *env, const char *name, const char *owner);
 bool env_import_effect(Environment *env, const char *alias, const EffectDef *target);

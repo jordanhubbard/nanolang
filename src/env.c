@@ -665,6 +665,10 @@ void free_environment(Environment *env) {
     }
     free(env->structs);
     
+    for (int i = 0; i < env->effect_count; i++) env_free_effect_def(&env->effects[i]);
+    free(env->effects);
+    env->effects = NULL;
+    env->effect_count = env->effect_capacity = 0;
     while (env->effect_imports) {
         EffectImport *item = env->effect_imports;
         env->effect_imports = item->next;
@@ -2640,10 +2644,34 @@ void env_add_module_exported_struct(Environment *env, const char *module_name, c
 
 /* ── Algebraic Effects ───────────────────────────────────────────────────── */
 
+/* I release what an EffectDef owns: its qualified name, module name, the
+ * operation array, each operation's name/return-type name, parameter arrays
+ * and parameter names. original_name is a checker allocation that
+ * free_environment retires separately; parameter types/annotations and
+ * return_type_info are borrowed from the declaring AST. */
+void env_free_effect_def(EffectDef *effect) {
+    if (!effect) return;
+    for (int i = 0; i < effect->op_count && effect->ops; ++i) {
+        EffectOp *op = &effect->ops[i];
+        free(op->name);
+        free(op->return_type_name);
+        for (int k = 0; k < op->param_count && op->params; ++k) free(op->params[k].name);
+        free(op->params);
+    }
+    free(effect->ops);
+    free(effect->name);
+    free(effect->module_name);
+    effect->ops = NULL; effect->op_count = 0;
+    effect->name = NULL; effect->module_name = NULL;
+}
+
 void env_define_effect(Environment *env, EffectDef effect_def) {
-    if (!env) return;
-    /* Prevent duplicates */
-    if (env_get_effect_owned(env, effect_def.original_name ? effect_def.original_name : effect_def.name, effect_def.module_name)) return;
+    if (!env) { env_free_effect_def(&effect_def); return; }
+    /* Prevent duplicates; I own the rejected definition, so I release it. */
+    if (env_get_effect_owned(env, effect_def.original_name ? effect_def.original_name : effect_def.name, effect_def.module_name)) {
+        env_free_effect_def(&effect_def);
+        return;
+    }
 
     if (env->effect_count >= env->effect_capacity) {
         env->effect_capacity = env->effect_capacity ? env->effect_capacity * 2 : 8;

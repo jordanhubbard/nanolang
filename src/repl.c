@@ -302,7 +302,8 @@ static void repl_checkpoint_restore(Environment *env, ReplCheckpoint *cp) {
     /* Function names and bodies borrow the tracked ASTs; the name index
      * rebuilds itself once it sees fewer slots than it indexed. */
     if (env->function_count > cp->functions) env->function_count = cp->functions;
-    if (env->effect_count > cp->effects) env->effect_count = cp->effects;
+    while (env->effect_count > cp->effects)
+        env_free_effect_def(&env->effects[--env->effect_count]);
     if (env->import_tracker && env->import_tracker->import_count > cp->selective_imports)
         env->import_tracker->import_count = cp->selective_imports;
 
