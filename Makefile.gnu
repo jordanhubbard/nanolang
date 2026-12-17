@@ -7464,6 +7464,12 @@ test-nvm2c-record-literal-join: nano_virt nano_vm nvm2c nvm2c-runtime
 
 test-units: test-nvm2c-record-literal-join
 
+.PHONY: test-nvm2c-record-field-array-join
+test-nvm2c-record-field-array-join: nano_virt nano_vm nvm2c nvm2c-runtime nanoisa_dump
+	python3 -m unittest -v tests.test_nvm2c_record_field_array_join
+
+test-units: test-nvm2c-record-field-array-join
+
 .PHONY: test-source-array-bounds-routes
 test-source-array-bounds-routes: $(COMPILER_C) nano_virt nano_vm nvm2c nvm2c-runtime
 	python3 -m unittest -v tests.test_source_array_bounds_routes

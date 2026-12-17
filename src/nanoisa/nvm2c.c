@@ -156,6 +156,19 @@ static int record_literal_field_join(uint8_t left, uint8_t right, uint8_t *joine
 }
 
 
+/* Issue #1154: a stack join of one declared record can meet a field built
+ * from an unresolved typed array read (the tagged ARR_GET carrier) and the
+ * same field returned exact by another producer. I widen only that pair to
+ * the tagged carrier; the directed shape conversion keeps the exact
+ * producer's payload obligation. Every other field difference refuses. */
+static int join_aggregate_field(uint8_t *current, uint8_t incoming, int record) {
+    if (*current == NVM2C_VK_UNK) { *current = incoming; return 1; }
+    if (variant_field(*current) && variant_field(incoming)) { *current |= incoming; return 1; }
+    if (incoming == NVM2C_VK_UNK || incoming == *current) return 1;
+    return record && record_literal_field_join(*current, incoming, current);
+}
+
+
 static int boolean_result(uint8_t opcode) {
     switch (opcode) {
     case OP_CAST_BOOL: case OP_AND: case OP_OR: case OP_NOT:
@@ -1328,10 +1341,7 @@ static int sim_join(Nvm2cBuf *b, uint32_t idx, size_t target, Nvm2cSimJoin *join
             uint8_t *fields = sim_fields(b, join->slots[i].rec_k, 0);
             if (!fields) return 0;
             for (size_t f = 0; f < b->record_width; ++f) {
-                uint8_t incoming = stack[i].rec_k[f];
-                if (fields[f] == NVM2C_VK_UNK) fields[f] = incoming;
-                else if (variant_field(fields[f]) && variant_field(incoming)) fields[f] |= incoming;
-                else if (incoming != NVM2C_VK_UNK && incoming != fields[f]) {
+                if (!join_aggregate_field(&fields[f], stack[i].rec_k[f], 1)) {
                     nvm2c_fail(b, "I found incompatible aggregate fields at a join in function %u", idx);
                     return 0;
                 }
@@ -1370,11 +1380,9 @@ static int sim_join(Nvm2cBuf *b, uint32_t idx, size_t target, Nvm2cSimJoin *join
             join->slots[i].rec_k = sim_fields(b, join->slots[i].rec_k, 0);
             if (!join->slots[i].rec_k) return 0;
             for (size_t field = 0; field < b->record_width; field++) {
-                uint8_t incoming = stack[i].rec_k[field];
-                uint8_t *current = &join->slots[i].rec_k[field];
-                if (*current == NVM2C_VK_UNK) *current = incoming;
-                else if (variant_field(*current) && variant_field(incoming)) *current |= incoming;
-                else if (incoming != NVM2C_VK_UNK && incoming != *current) {
+                /* Record arrays and maps keep exact field identity here. */
+                if (!join_aggregate_field(&join->slots[i].rec_k[field], stack[i].rec_k[field],
+                                          stack[i].kind == NVM2C_VK_REC)) {
                     nvm2c_fail(b, "I found incompatible aggregate fields at a join in function %u", idx);
                     return 0;
                 }
