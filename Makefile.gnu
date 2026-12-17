@@ -2748,6 +2748,8 @@ test-units: test-empty-record-array-fields
 test-module-builder-cache: $(OBJ_DIR)/cJSON.o $(OBJ_DIR)/utf8.o $(OBJ_DIR)/runtime/module_build_dir.o
 	$(CC) $(CFLAGS) -o $(OBJ_DIR)/test_module_builder_cache tests/test_module_builder_cache.c $^ $(LDFLAGS)
 	@$(OBJ_DIR)/test_module_builder_cache
+	$(CC) $(CFLAGS) -o $(OBJ_DIR)/test_module_hash_cache_admission tests/test_module_hash_cache_admission.c $^ $(LDFLAGS)
+	@$(OBJ_DIR)/test_module_hash_cache_admission
 
 test-failed-import-publication: nano_virt
 	@bash tests/test_failed_import_publication.sh

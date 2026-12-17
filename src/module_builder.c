@@ -25,6 +25,7 @@
 #include <errno.h>
 #include <ctype.h>
 #include <limits.h>
+#include <stdint.h>
 #include <time.h>
 #include <dirent.h>
 #include <fcntl.h>
@@ -501,27 +502,39 @@ static char *hash_cache_path(const char *module_dir) {
     return out;
 }
 
-/* Load hash cache JSON for a module (caller must cJSON_Delete) */
+/* Load hash cache JSON for a module (caller must cJSON_Delete).
+   I admit only a regular file (open follows a symlink to one) whose
+   descriptor size is positive and representable, and I refuse directories,
+   FIFOs, devices, failed stats, short reads and files that grew while I read
+   them before any allocation is sized from them. */
 static cJSON *load_hash_cache(const char *module_dir) {
     char *path = hash_cache_path(module_dir);
     if (!path) return NULL;
-    FILE *fp = fopen(path, "r");
+    int fd = open(path, O_RDONLY | O_NONBLOCK | O_CLOEXEC);
     free(path);
-    if (!fp) return NULL;
-    fseek(fp, 0, SEEK_END);
-    long sz = ftell(fp);
-    fseek(fp, 0, SEEK_SET);
-    if (sz <= 0) { fclose(fp); return NULL; }
-    char *buf = malloc((size_t)sz + 1);
-    if (!buf) { fclose(fp); return NULL; }
-    size_t read_size = fread(buf, 1, (size_t)sz, fp);
-    if (read_size != (size_t)sz || ferror(fp)) {
-        fclose(fp);
-        free(buf);
+    if (fd < 0) return NULL;
+    struct stat st;
+    if (fstat(fd, &st) != 0 || !S_ISREG(st.st_mode) || st.st_size <= 0 ||
+        (uintmax_t)st.st_size >= (uintmax_t)SIZE_MAX) {
+        close(fd);
         return NULL;
     }
-    buf[sz] = '\0';
-    fclose(fp);
+    size_t size = (size_t)st.st_size;
+    char *buf = malloc(size + 1);
+    if (!buf) { close(fd); return NULL; }
+    size_t total = 0;
+    while (total < size) {
+        ssize_t n = read(fd, buf + total, size - total);
+        if (n < 0 && errno == EINTR) continue;
+        if (n <= 0) { free(buf); close(fd); return NULL; }
+        total += (size_t)n;
+    }
+    char extra;
+    ssize_t tail;
+    do { tail = read(fd, &extra, 1); } while (tail < 0 && errno == EINTR);
+    close(fd);
+    if (tail != 0) { free(buf); return NULL; }
+    buf[size] = '\0';
     cJSON *root = cJSON_Parse(buf);
     free(buf);
     return root;
