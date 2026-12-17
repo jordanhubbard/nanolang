@@ -1,0 +1,93 @@
+"""I keep legal NanoLang locals that are C keywords working in native C (#1254).
+
+`let signed: array<int> = ...` is a valid NanoLang binding. My C-seed native
+emitter used to print raw `signed` as a C identifier, so the C compiler
+refused the program. I now give such locals and parameters a private
+`__nl_kw_` spelling while source names, diagnostics and globals stay as they
+were. Each fixture must build natively, run, and print exactly what the
+independent NanoVirt/VM route prints.
+"""
+import os
+from pathlib import Path
+import re
+import subprocess
+import tempfile
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+FIXTURES = ROOT / 'tests/fixtures/native_c_keyword_locals'
+EXPECTED = {
+    'locals_params.nano': '40\n14\n',
+    'bindings.nano': '105\n5\n60\n6\n42\nhey0!0!0!\n',
+    'effect_handler.nano': '1004\n1002\n',
+}
+HEADER_PROBE = r'''
+#include "native_local_names.h"
+#include <stdio.h>
+#include <string.h>
+#define CHECK(c) do { if (!(c)) { fprintf(stderr, "I fail at line %d\n", __LINE__); return 1; } } while (0)
+int main(void) {
+    static const char *keywords[] = {"signed", "unsigned", "int", "default", "static",
+        "register", "volatile", "restrict", "sizeof", "goto", "_Bool", "typeof",
+        "__auto_type", "NULL", "true", "bool"};
+    for (size_t i = 0; i < sizeof keywords / sizeof keywords[0]; ++i) {
+        const char *mapped = nl_native_c_local_name(keywords[i]);
+        CHECK(strncmp(mapped, "__nl_kw_", 8) == 0 && strcmp(mapped + 8, keywords[i]) == 0);
+        CHECK(nl_native_c_local_name(keywords[i]) == mapped);
+    }
+    static const char *ordinary[] = {"x", "_", "signed_values", "Signed", "int_", "__nl_kw_signed", ""};
+    for (size_t i = 0; i < sizeof ordinary / sizeof ordinary[0]; ++i)
+        CHECK(nl_native_c_local_name(ordinary[i]) == ordinary[i]);
+    CHECK(nl_native_c_local_name(NULL) == NULL);
+    int __nl_kw_signed = 3;  /* the private spelling is itself a legal C identifier */
+    CHECK(__nl_kw_signed == 3);
+    puts("NATIVE-NAMES-OK");
+    return 0;
+}
+'''
+
+
+class NativeCKeywordLocals(unittest.TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory(prefix='nano-c-keyword-')
+        self.addCleanup(temporary.cleanup)
+        self.work = Path(temporary.name)
+
+    def run_checked(self, args, timeout=300):
+        result = subprocess.run([str(a) for a in args], cwd=ROOT, capture_output=True,
+                                text=True, timeout=timeout)
+        self.assertEqual(result.returncode, 0,
+                         f'{args}\nstdout:\n{result.stdout}\nstderr:\n{result.stderr}')
+        return result
+
+    def test_header_maps_only_c_keywords(self):
+        source, binary = self.work / 'probe.c', self.work / 'probe'
+        source.write_text(HEADER_PROBE)
+        cc = os.environ.get('CC', 'cc')
+        self.run_checked([cc, '-std=c99', '-Wall', '-Wextra', '-Werror', '-pedantic',
+                          '-I', ROOT / 'src', source, '-o', binary])
+        self.assertEqual(self.run_checked([binary], timeout=10).stdout, 'NATIVE-NAMES-OK\n')
+
+    def test_keyword_locals_build_and_match_vm(self):
+        for name, expected in EXPECTED.items():
+            with self.subTest(fixture=name):
+                fixture = FIXTURES / name
+                stem = self.work / fixture.stem
+                generated = Path(str(stem) + '.c')
+                sentinel = b'I retain my previous native product.\n'
+                stem.write_bytes(sentinel)
+                self.run_checked([ROOT / 'bin/nanoc_c', fixture, '-o', stem, '--keep-c'])
+                self.assertNotEqual(stem.read_bytes(), sentinel)
+                native = self.run_checked([stem], timeout=10)
+                self.assertEqual(native.stdout, expected)
+                module = Path(str(stem) + '.nvm')
+                self.run_checked([ROOT / 'bin/nano_virt', fixture, '-o', module])
+                vm = self.run_checked([ROOT / 'bin/nano_vm', module], timeout=10)
+                self.assertEqual(vm.stdout, native.stdout)
+                text = generated.read_text()
+                self.assertIn('__nl_kw_', text)
+                self.assertIsNone(re.search(r'\b(?:int64_t|DynArray\*)\s+(?:signed|unsigned)\b', text))
+
+
+if __name__ == '__main__':
+    unittest.main()

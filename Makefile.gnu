@@ -3839,7 +3839,7 @@ $(OBJ_DIR)/ffi_bindgen.o: src/ffi_bindgen.c | $(OBJ_DIR)
 # Special dependency: transpiler.o depends on transpiler_iterative_v3_twopass.c (which is #included)
 $(OBJ_DIR)/typechecker.o: $(SRC_DIR)/typechecker_purity.c $(SRC_DIR)/typechecker_passive.c $(SRC_DIR)/generated/purity_intrinsics.h
 
-$(OBJ_DIR)/transpiler.o: $(SRC_DIR)/transpiler.c $(SRC_DIR)/transpiler_iterative_v3_twopass.c $(HEADERS) | $(OBJ_DIR)
+$(OBJ_DIR)/transpiler.o: $(SRC_DIR)/transpiler.c $(SRC_DIR)/transpiler_iterative_v3_twopass.c $(SRC_DIR)/native_local_names.h $(HEADERS) | $(OBJ_DIR)
 	$(CC) $(CFLAGS) -c $(SRC_DIR)/transpiler.c -o $@
 
 $(OBJ_DIR)/%.o: $(SRC_DIR)/%.c $(HEADERS) | $(OBJ_DIR)
@@ -7314,6 +7314,12 @@ test-compound-list-dispatch: $(COMPILER_C) nano_virt nano_vm
 	python3 -m unittest -v tests.test_compound_list_dispatch
 
 test-units: test-compound-list-dispatch test-vm-list-intrinsics
+
+.PHONY: test-native-c-keyword-locals
+test-native-c-keyword-locals: $(COMPILER_C) nano_virt nano_vm
+	python3 -m unittest -v tests.test_native_c_keyword_locals
+
+test-units: test-native-c-keyword-locals
 
 .PHONY: test-http-server-header
 test-http-server-header:

@@ -1,0 +1,26 @@
+effect Ask {
+    ask : int -> int
+}
+
+fn asker(n: int) -> int {
+    return (perform Ask.ask(n))
+}
+
+shadow asker { assert true }
+
+fn main() -> int {
+    let mut unsigned: int = 1000
+    let result: int = handle {
+        (asker 2)
+    } with {
+        ask signed -> {
+            set unsigned (+ unsigned signed)
+            (+ signed unsigned)
+        }
+    }
+    (println (int_to_string result))
+    (println (int_to_string unsigned))
+    return 0
+}
+
+shadow main { assert (== (main) 0) }
