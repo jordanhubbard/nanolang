@@ -145,31 +145,42 @@ const char* nl_regex_replace_all(void* regex, const char* text, const char* repl
     if (!re->is_valid) return text;
     
     char* result = strdup(text);
+    if (!result) return text;
     const char* p = result;
     regmatch_t match;
-    size_t offset = 0;
+    size_t offset = 0;      /* Position of p within the mutated result. */
+    size_t source_pos = 0;  /* Same position within the original text. */
+    size_t text_len = strlen(text);
+    size_t replacement_len = strlen(replacement);
     
     while (regexec(&re->compiled, p, 1, &match, 0) == 0) {
-        // Calculate sizes
-        size_t prefix_len = offset + match.rm_so;
-        size_t replacement_len = strlen(replacement);
-        size_t suffix_start = offset + match.rm_eo;
-        size_t suffix_len = strlen(text) - suffix_start;
+        if (match.rm_so < 0 || match.rm_eo < match.rm_so) break;
+        size_t match_start = (size_t)match.rm_so;
+        size_t match_end = (size_t)match.rm_eo;
+        /* The unscanned remainder of result is a byte-identical copy of
+         * text + source_pos, so suffix coordinates come from the original
+         * text while prefix coordinates come from result (#1189). */
+        if (match_end > text_len - source_pos) break;
+        size_t prefix_len = offset + match_start;
+        size_t suffix_start = source_pos + match_end;
+        size_t suffix_len = text_len - suffix_start;
+        if (replacement_len > SIZE_MAX - 1 - prefix_len ||
+            suffix_len > SIZE_MAX - 1 - prefix_len - replacement_len) break;
         
-        // Allocate new buffer
         char* new_result = (char*)malloc(prefix_len + replacement_len + suffix_len + 1);
         if (!new_result) break;
         
-        // Build new string
-        strncpy(new_result, result, prefix_len);
-        strcpy(new_result + prefix_len, replacement);
-        strcpy(new_result + prefix_len + replacement_len, text + suffix_start);
+        memcpy(new_result, result, prefix_len);
+        memcpy(new_result + prefix_len, replacement, replacement_len);
+        memcpy(new_result + prefix_len + replacement_len, text + suffix_start, suffix_len);
+        new_result[prefix_len + replacement_len + suffix_len] = '\0';
         
         free(result);
         result = new_result;
         
         // Move forward
         offset = prefix_len + replacement_len;
+        source_pos = suffix_start;
         p = result + offset;
         
         if (match.rm_eo == 0) break;  // Avoid infinite loop

@@ -7424,6 +7424,13 @@ test-cstr-substring-bounds:
 
 test-units: test-cstr-substring-bounds
 
+# #1189: regex replace_all keeps suffix copies within the original input bounds.
+.PHONY: test-regex-replace-all-bounds
+test-regex-replace-all-bounds:
+	python3 -m unittest -v tests.test_regex_replace_all_bounds
+
+test-units: test-regex-replace-all-bounds
+
 # #1209: native bin/nano tracing options, argument boundary and automatic shadows.
 .PHONY: test-nano-cli-tracing
 test-nano-cli-tracing: $(INTERPRETER)
