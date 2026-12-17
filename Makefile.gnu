@@ -938,6 +938,11 @@ test-collection-array-exports:
 	python3 -m unittest tests.test_collection_array_exports
 
 test-units: test-native-call-argument-order test-collection-array-exports
+.PHONY: test-builder-handles
+test-builder-handles:
+	python3 -m unittest tests.test_builder_handles
+
+test-units: test-builder-handles
 .PHONY: test-filesystem-array-exports
 test-filesystem-array-exports:
 	python3 -m unittest tests.test_filesystem_array_exports
