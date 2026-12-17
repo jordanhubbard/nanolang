@@ -4672,8 +4672,16 @@ static uint64_t module_gcc_read_capture(ModuleBuildMetadata *meta, const ModuleP
     command[0] = 0;
     bool ok = module_append_path_flag(command, sizeof(command), "", assembler) &&
         module_build_append(command, sizeof(command), " --version 2>/dev/null") &&
-        module_tool_output(command, version, sizeof(version)) &&
-        module_assembler_version_supported(version);
+        module_tool_output(command, version, sizeof(version));
+    if (ok && !module_assembler_version_supported(version)) {
+        /* #1171: I name the refused tool so a capture failure is classifiable.
+         * The supported set itself stays unchanged until #1157 qualifies more. */
+        size_t banner = strcspn(version, "\n");
+        fprintf(stderr, "I refuse retained-read capture with unqualified assembler %s (%.*s); "
+                "I accept only GNU assembler 2.40 or 2.42 here\n",
+                assembler, (int)(banner > 200 ? 200 : banner), version);
+        ok = false;
+    }
     uint64_t assembler_hash = ok && module_dynamic_elf(assembler) ? hash_file_fnv1a(assembler) : 0;
     char copied[2048] = {0}, wrapper[2048] = {0};
     ModuleAssemblyCapture bytes = {directory, 0, 0, fingerprint};
