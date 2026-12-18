@@ -73,6 +73,18 @@ class PinTests(unittest.TestCase):
         wf = {w["path"]: w for w in decl["ci_workflows"]}[".github/workflows/litai-sdlc.yml"]
         self.assertEqual(set(wf["platforms"]), set(REQUIRED))
 
+    def test_byte_bound_litai_files_stay_lf_on_every_checkout(self):
+        attrs = (ROOT / ".gitattributes").read_text().splitlines()
+        self.assertIn("litai/** text eol=lf", attrs)
+        self.assertIn("tools/litai/** text eol=lf", attrs)
+
+    def test_litai_refusal_on_stderr_is_read_not_masked(self):
+        refusal = {"ok": False, "error": {"code": "x", "message": "refused"}}
+        proc = mock.Mock(returncode=2, stdout="", stderr=json.dumps(refusal))
+        with mock.patch("subprocess.run", return_value=proc):
+            doc = sdlc.run_litai_json(pathlib.Path("litai"), ["status"], ROOT, mock.Mock())
+        self.assertEqual(doc, refusal)
+
     def test_runtime_directories_are_ignored(self):
         text = (ROOT / ".gitignore").read_text().splitlines()
         self.assertIn(".litai-venv/", text)

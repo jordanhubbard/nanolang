@@ -259,11 +259,12 @@ def run_litai_json(litai: Path, args: list[str], root: Path, log) -> dict:
     log.flush()
     proc = subprocess.run([str(litai), "--json", *args], cwd=root, capture_output=True, text=True, timeout=900)
     log.write(proc.stdout[-4000:] + proc.stderr[-4000:] + "\n")
-    try:
-        doc = json.loads(proc.stdout)
-    except ValueError:
-        raise DriverError(f"litai {' '.join(args)} exited {proc.returncode} without a JSON result")
-    return doc
+    for stream in (proc.stdout, proc.stderr):
+        try:
+            return json.loads(stream)
+        except ValueError:
+            continue
+    raise DriverError(f"litai {' '.join(args)} exited {proc.returncode} without a JSON result")
 
 
 def authority_check(root: Path, litai: Path, pin: dict, log) -> dict:
