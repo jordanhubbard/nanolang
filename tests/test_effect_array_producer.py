@@ -5,7 +5,7 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-FIXTURES = ROOT / 'docs/evidence/effect-collections-20261012'
+FIXTURES = ROOT / 'tests/fixtures/legacy-evidence/effect-collections-20261012'
 
 
 class EffectArrayProducer(unittest.TestCase):

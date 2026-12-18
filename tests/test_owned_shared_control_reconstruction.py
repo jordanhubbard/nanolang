@@ -183,7 +183,7 @@ shadow main {{ assert true }}
         module=self.module(self.compilers[0],source,'prior-two-shared')
         facts=self.facts(module)
         # I pin the final prior9b emitter, including its reviewed void-use fix.
-        receipt=json.loads((ROOT/'docs/evidence/owned-shared-control-20261019/prior-profile-bytes.json').read_text())
+        receipt=json.loads((ROOT/'tests/fixtures/legacy-evidence/owned-shared-control-20261019/prior-profile-bytes.json').read_text())
         for language in ('c','nano'):
             expected=receipt['outputs'][language]['sha256']
             self.assertEqual(hashlib.sha256(reconstruct_owned(facts,language).encode()).hexdigest(),expected)

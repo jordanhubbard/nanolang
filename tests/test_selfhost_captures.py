@@ -37,7 +37,7 @@ class SelfhostCaptures(unittest.TestCase):
 
     def test_unchanged_returned_closure_chain(self):
         with tempfile.TemporaryDirectory(prefix='nano-captured-chain-') as tmp:
-            self.execute(ROOT / 'docs/evidence/captured-closure-baseline-20261008/capture.nano', Path(tmp), '42\n')
+            self.execute(ROOT / 'tests/fixtures/legacy-evidence/captured-closure-baseline-20261008/capture.nano', Path(tmp), '42\n')
 
     def test_named_returned_callable_chain(self):
         source = '''fn value()->int{return 42}
