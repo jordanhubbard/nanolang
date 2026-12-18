@@ -7657,6 +7657,13 @@ test-nanovirt-qualified-call-projection: nano_virt nano_vm
 
 test-units: test-nanovirt-qualified-call-projection
 
+# I keep std/env shadows clean and every NanoVirt shadow diagnostic fatal (#1637).
+.PHONY: test-nanovirt-shadow-diagnostics
+test-nanovirt-shadow-diagnostics: nano_virt nano_vm
+	python3 -m unittest -v tests.test_nanovirt_shadow_diagnostics_1637
+
+test-units: test-nanovirt-shadow-diagnostics
+
 # I construct checked null opaque carriers through canonical C AOT (#1194).
 .PHONY: test-nvm2c-opaque-null
 test-nvm2c-opaque-null: nanoisa_dump nano_vm nvm2c

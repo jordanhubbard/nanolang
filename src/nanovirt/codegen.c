@@ -4884,9 +4884,9 @@ static void register_imported_struct(Environment *env, ASTNode *item) {
 #include "borrow_codegen.inc"
 #include "ordinary_authority.inc"
 
-static CodegenResult codegen_compile_internal(ASTNode *program, Environment *env,
-                                              ModuleList *modules, const char *input_file,
-                                              bool shadows, bool include_imports, bool checked_borrows) {
+static CodegenResult codegen_compile_emit(ASTNode *program, Environment *env,
+                                          ModuleList *modules, const char *input_file,
+                                          bool shadows, bool include_imports, bool checked_borrows) {
     CodegenResult result = {0};
     if (ast_has_service_declaration(program)) {
         snprintf(result.error_msg, sizeof(result.error_msg), "I have not resolved File service declarations for this consumer.");
@@ -5706,6 +5706,31 @@ static CodegenResult codegen_compile_internal(ASTNode *program, Environment *env
 
     result.ok = true;
     result.module = cg.module;
+    return result;
+}
+
+/* Emission rechecks expression types against the checked environment. A
+ * diagnostic printed there is a real type error, not a hint: before #1183
+ * bounded emission-time locals, a shadow local `argv` hid the later module
+ * function `argv`, NanoVirt printed "I require a function value for a bound
+ * call" and still published bytecode with exit 0 (#1637). I refuse any
+ * emission that raised a typechecker error, so no diagnostic is advisory. */
+static CodegenResult codegen_compile_internal(ASTNode *program, Environment *env,
+                                              ModuleList *modules, const char *input_file,
+                                              bool shadows, bool include_imports, bool checked_borrows) {
+    int diagnostics = typecheck_error_count();
+    CodegenResult result = codegen_compile_emit(program, env, modules, input_file,
+                                                shadows, include_imports, checked_borrows);
+    int raised = typecheck_error_count() - diagnostics;
+    if (raised > 0 && result.ok) {
+        nvm_module_free(result.module);
+        result.module = NULL;
+        result.ok = false;
+        result.error_line = 0;
+        snprintf(result.error_msg, sizeof(result.error_msg),
+                 "I refuse emission after %d type diagnostic%s raised while lowering %s",
+                 raised, raised == 1 ? "" : "s", shadows ? "shadows" : "the program");
+    }
     return result;
 }
 
