@@ -70,6 +70,28 @@ override LDFLAGS += -lcrypto
 endif
 # I use libffi for typed native calls in my interpreter, including doubles.
 UNAME_S := $(shell uname -s)
+# Native Windows (issue #1685): I decide by the *target* triple of $(CC), not by
+# the host, so an MSYS2 CLANGARM64 shell and a Linux llvm-mingw cross build
+# take the same path. On Windows I force-include my POSIX compat layer, link
+# it as a static archive into every binary, and link statically so a release
+# zip runs without MSYS2 DLLs. UNAME_S becomes Windows so no Linux or Darwin
+# branch below applies.
+NL_TARGET_MACHINE := $(shell $(CC) -dumpmachine 2>/dev/null)
+ifneq ($(findstring mingw,$(NL_TARGET_MACHINE))$(findstring windows,$(NL_TARGET_MACHINE)),)
+NL_WINDOWS := 1
+UNAME_S := Windows
+EXE := .exe
+NL_WIN_COMPAT_DIR := src/platform/windows
+NL_WIN_COMPAT_LIB := lib/windows/libnl_posix_compat.a
+NL_WIN_COMPAT_CFLAGS := -I$(NL_WIN_COMPAT_DIR)/include -include $(NL_WIN_COMPAT_DIR)/nl_posix_compat.h
+NL_WIN_SYSTEM_LIBS := -ldl -lsystre -ltre -lintl -liconv -lws2_32 -lbcrypt -lcrypt32 -luser32 -ladvapi32 -lpthread
+override CFLAGS += $(NL_WIN_COMPAT_CFLAGS)
+override LDFLAGS += $(NL_WIN_COMPAT_LIB) $(NL_WIN_SYSTEM_LIBS) -static
+export NL_WINDOWS
+else
+NL_WINDOWS :=
+EXE :=
+endif
 ifeq ($(UNAME_S),Darwin)
 # Homebrew chooses its libffi.pc by the running macOS release. That can name an
 # older SDK than the compiler selected through DEVELOPER_DIR or SDKROOT. I use
@@ -157,10 +179,10 @@ USERGUIDE_CHECK_TOOL_SRC = scripts/userguide_snippets_check.nano
 USERGUIDE_CHECK_TOOL = $(USERGUIDE_DIR)/userguide_snippets_check
 
 # Binaries
-COMPILER = $(BIN_DIR)/nanoc
-COMPILER_C = $(BIN_DIR)/nanoc_c
+COMPILER = $(BIN_DIR)/nanoc$(EXE)
+COMPILER_C = $(BIN_DIR)/nanoc_c$(EXE)
 HYBRID_COMPILER = $(BIN_DIR)/nanoc_stage1_5
-FFI_BINDGEN = $(BIN_DIR)/nanoc-ffi
+FFI_BINDGEN = $(BIN_DIR)/nanoc-ffi$(EXE)
 
 # Sentinel files for 3-stage build (component testing)
 SENTINEL_STAGE1 = .stage1.built
@@ -250,7 +272,7 @@ RUNTIME_SOURCES = $(RUNTIME_DIR)/list_int.c $(RUNTIME_DIR)/list_bool.c $(RUNTIME
 	$(RUNTIME_DIR)/cli.c $(RUNTIME_DIR)/regex.c
 RUNTIME_OBJECTS = $(patsubst $(RUNTIME_DIR)/%.c,$(OBJ_DIR)/runtime/%.o,$(RUNTIME_SOURCES))
 COMPILER_OBJECTS = $(filter-out $(COMPILER_INPUT_ARCHIVE),$(sort $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(OBJ_DIR)/main.o $(NANOVIRT_OBJECTS) $(NANOVM_OBJECTS) $(NANOISA_OBJECTS))) $(COMPILER_INPUT_ARCHIVE)
-INTERPRETER = $(BIN_DIR)/nano
+INTERPRETER = $(BIN_DIR)/nano$(EXE)
 INTERPRETER_OBJECTS = $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(OBJ_DIR)/nano_main.o $(OBJ_DIR)/proptest.o
 
 # Self-hosted components
@@ -1080,9 +1102,9 @@ test-units: test-wrapper-packaged-interpreter
 VMD_SOURCES = $(NANOVM_DIR)/vmd_protocol.c $(NANOVM_DIR)/vmd_client.c $(NANOVM_DIR)/vmd_server.c
 VMD_OBJECTS = $(patsubst $(NANOVM_DIR)/%.c,$(OBJ_DIR)/nanovm/%.o,$(VMD_SOURCES))
 
-nano_vm: $(BIN_DIR)/nano_vm
+nano_vm: $(BIN_DIR)/nano_vm$(EXE)
 
-$(BIN_DIR)/nano_vm: $(NANOVM_OBJECTS) $(NANOISA_OBJECTS) $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(OBJ_DIR)/nanovm/vmd_protocol.o $(OBJ_DIR)/nanovm/vmd_client.o $(OBJ_DIR)/nanovm/main.o $(FILE_CLI_OBJECT) $(FILE_PUBLIC_LIBRARY) lib/libnano_socket_runtime.a lib/libnano_services_runtime.a lib/libnano_websocket_runtime.a | bin
+$(BIN_DIR)/nano_vm$(EXE): $(NANOVM_OBJECTS) $(NANOISA_OBJECTS) $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(OBJ_DIR)/nanovm/vmd_protocol.o $(OBJ_DIR)/nanovm/vmd_client.o $(OBJ_DIR)/nanovm/main.o $(FILE_CLI_OBJECT) $(FILE_PUBLIC_LIBRARY) lib/libnano_socket_runtime.a lib/libnano_services_runtime.a lib/libnano_websocket_runtime.a | bin
 	$(CC) $(CFLAGS) -o $@ $(NANOVM_OBJECTS) $(NANOISA_OBJECTS) $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) \
 		$(OBJ_DIR)/nanovm/vmd_protocol.o $(OBJ_DIR)/nanovm/vmd_client.o \
 		$(OBJ_DIR)/nanovm/main.o $(FILE_CLI_OBJECT) $(FILE_PUBLIC_LIBRARY) lib/libnano_socket_runtime.a lib/libnano_services_runtime.a lib/libnano_websocket_runtime.a $(LDFLAGS) $(EXPORT_DYNAMIC_LDFLAGS)
@@ -1276,9 +1298,9 @@ test-borrow-contract-allocation: $(OBJ_DIR)/nanovirt/codegen_contract_allocation
 
 test-units: test-borrow-contract-allocation
 
-nano_virt: $(BIN_DIR)/nano_virt
+nano_virt: $(BIN_DIR)/nano_virt$(EXE)
 
-$(BIN_DIR)/nano_virt: $(NANOVIRT_OBJECTS) $(NANOVM_OBJECTS) $(NANOISA_OBJECTS) $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(OBJ_DIR)/nanovirt/main.o $(SERVICE_DRIVER_OBJECTS) $(FILE_PUBLIC_LIBRARY) lib/libnano_socket_runtime.a lib/libnano_services_runtime.a lib/libnano_websocket_runtime.a | bin
+$(BIN_DIR)/nano_virt$(EXE): $(NANOVIRT_OBJECTS) $(NANOVM_OBJECTS) $(NANOISA_OBJECTS) $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(OBJ_DIR)/nanovirt/main.o $(SERVICE_DRIVER_OBJECTS) $(FILE_PUBLIC_LIBRARY) lib/libnano_socket_runtime.a lib/libnano_services_runtime.a lib/libnano_websocket_runtime.a | bin
 	$(CC) $(CFLAGS) -o $@ $(NANOVIRT_OBJECTS) $(NANOVM_OBJECTS) $(NANOISA_OBJECTS) \
 		$(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(OBJ_DIR)/nanovirt/main.o $(SERVICE_DRIVER_OBJECTS) $(FILE_PUBLIC_LIBRARY) lib/libnano_socket_runtime.a lib/libnano_services_runtime.a lib/libnano_websocket_runtime.a $(LDFLAGS)
 
@@ -3865,9 +3887,14 @@ rebuild: clean build
 # Stage 1: C Reference Compiler/Interpreter
 # ================================================
 
-.PHONY: stage1
+.PHONY: stage1 platform-release-binaries
 
 stage1: $(SENTINEL_STAGE1)
+
+# The binaries every release platform qualifies and packages (#1685):
+# compiler, FFI binding generator, interpreter, NanoISA compiler and VM.
+# scripts/release_platform_gate.py builds this target on each matrix leg.
+platform-release-binaries: $(SENTINEL_STAGE1) $(INTERPRETER) $(BIN_DIR)/nano_virt$(EXE) $(BIN_DIR)/nano_vm$(EXE)
 
 $(SENTINEL_STAGE1): $(COMPILER) $(FFI_BINDGEN)
 	@echo "✓ Stage 1 complete (C reference binaries)"
@@ -3897,6 +3924,9 @@ $(COMPILER): $(COMPILER_C) | $(BIN_DIR)
 	@if [ -f $(SENTINEL_BOOTSTRAP3) ] && [ -f $(NANOC_STAGE2) ]; then \
 		ln -sf nanoc_stage2 $(COMPILER); \
 		echo "✓ Compiler: $(COMPILER) -> nanoc_stage2 (self-hosted)"; \
+	elif [ "$(NL_WINDOWS)" = 1 ]; then \
+		cp -f $(COMPILER_C) $(COMPILER); \
+		echo "✓ Compiler: $(COMPILER) (copy of $(COMPILER_C), C reference)"; \
 	else \
 		ln -sf nanoc_c $(COMPILER); \
 		echo "✓ Compiler: $(COMPILER) -> $(COMPILER_C) (C reference)"; \
@@ -4732,6 +4762,19 @@ $(OBJ_DIR)/eval: | $(OBJ_DIR)
 
 $(BIN_DIR):
 	mkdir -p $(BIN_DIR)
+
+ifeq ($(NL_WINDOWS),1)
+# Every link names $(NL_WIN_COMPAT_LIB) through LDFLAGS and every object or
+# binary waits on $(OBJ_DIR) or $(BIN_DIR), so the archive exists before any
+# link without editing each rule.
+$(OBJ_DIR) $(BIN_DIR): | $(NL_WIN_COMPAT_LIB)
+
+$(NL_WIN_COMPAT_LIB): $(NL_WIN_COMPAT_DIR)/nl_posix_compat.c $(NL_WIN_COMPAT_DIR)/nl_posix_compat.h $(wildcard $(NL_WIN_COMPAT_DIR)/include/*.h $(NL_WIN_COMPAT_DIR)/include/*/*.h)
+	@mkdir -p $(dir $@)
+	$(CC) $(filter-out -MMD -MP,$(CFLAGS)) -c $(NL_WIN_COMPAT_DIR)/nl_posix_compat.c -o $(@:.a=.o)
+	rm -f $@
+	$(AR) rcs $@ $(@:.a=.o)
+endif
 
 $(BUILD_DIR):
 	mkdir -p $(BUILD_DIR)

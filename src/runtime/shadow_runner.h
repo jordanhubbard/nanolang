@@ -29,7 +29,13 @@ static inline int nl_run_shadow_entry(int (*entry)(void), int seconds) {
         return 1;
     }
     fflush(NULL);
+#ifdef _WIN32
+    /* Windows has no fork: a fresh copy of this program reaches this point and
+     * runs the shadows, sharing only the completion channel (#1685). */
+    pid_t child = nl_win_fork_reexec("program-shadows", &completion[1], 1);
+#else
     pid_t child = fork();
+#endif
     if (child < 0) {
         close(completion[0]);
         close(completion[1]);

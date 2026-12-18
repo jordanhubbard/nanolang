@@ -1,0 +1,432 @@
+{
+  "schema": "nanolang/native-test-suite@1",
+  "description": "My native platform test suite (#1685). Every case must exit 0 (shadow tests included) on each listed backend (default: c, interp, vm) on every release platform, and its backends must print identical stdout. Cases are tests/unit and examples/language programs that pass on linux-amd64; scripts/native_platform_suite.py runs them and writes the test_suite receipt. The interp backend is omitted for programs whose interpreted run needs native FFI modules that only a prior nanoc build places in the module cache.",
+  "cases": [
+    {
+      "id": "test_c_backend",
+      "source": "tests/unit/test_c_backend.nano"
+    },
+    {
+      "id": "test_control_flow",
+      "source": "tests/unit/test_control_flow.nano"
+    },
+    {
+      "id": "test_cseed_nested_array_literals",
+      "source": "tests/unit/test_cseed_nested_array_literals.nano"
+    },
+    {
+      "id": "test_cseed_record_array_literals",
+      "source": "tests/unit/test_cseed_record_array_literals.nano"
+    },
+    {
+      "id": "test_dwarf_debug",
+      "source": "tests/unit/test_dwarf_debug.nano"
+    },
+    {
+      "id": "test_empty_record_array_fields",
+      "source": "tests/unit/test_empty_record_array_fields.nano"
+    },
+    {
+      "id": "test_enums_comprehensive",
+      "source": "tests/unit/test_enums_comprehensive.nano"
+    },
+    {
+      "id": "test_firstclass_functions",
+      "source": "tests/unit/test_firstclass_functions.nano"
+    },
+    {
+      "id": "test_firstclass_simple",
+      "source": "tests/unit/test_firstclass_simple.nano"
+    },
+    {
+      "id": "test_for_list",
+      "source": "tests/unit/test_for_list.nano"
+    },
+    {
+      "id": "test_fstring_comprehensive",
+      "source": "tests/unit/test_fstring_comprehensive.nano",
+      "backends": [
+        "c",
+        "interp"
+      ]
+    },
+    {
+      "id": "test_generics",
+      "source": "tests/unit/test_generics.nano"
+    },
+    {
+      "id": "test_generics_comprehensive",
+      "source": "tests/unit/test_generics_comprehensive.nano"
+    },
+    {
+      "id": "test_lambdas",
+      "source": "tests/unit/test_lambdas.nano"
+    },
+    {
+      "id": "test_launcher_capture",
+      "source": "tests/unit/test_launcher_capture.nano",
+      "backends": [
+        "c",
+        "vm"
+      ]
+    },
+    {
+      "id": "test_legacy_binary64_parse",
+      "source": "tests/unit/test_legacy_binary64_parse.nano"
+    },
+    {
+      "id": "test_mac_exec_once",
+      "source": "tests/unit/test_mac_exec_once.nano",
+      "backends": [
+        "c",
+        "vm"
+      ]
+    },
+    {
+      "id": "test_mac_exec_once_vm",
+      "source": "tests/unit/test_mac_exec_once_vm.nano",
+      "backends": [
+        "c",
+        "vm"
+      ]
+    },
+    {
+      "id": "test_map_constructor_contexts",
+      "source": "tests/unit/test_map_constructor_contexts.nano"
+    },
+    {
+      "id": "test_map_field_operations",
+      "source": "tests/unit/test_map_field_operations.nano"
+    },
+    {
+      "id": "test_match_orpatterns",
+      "source": "tests/unit/test_match_orpatterns.nano"
+    },
+    {
+      "id": "test_match_wildcard",
+      "source": "tests/unit/test_match_wildcard.nano"
+    },
+    {
+      "id": "test_native_generic_contexts",
+      "source": "tests/unit/test_native_generic_contexts.nano",
+      "backends": [
+        "c",
+        "interp"
+      ]
+    },
+    {
+      "id": "test_native_nested_generics",
+      "source": "tests/unit/test_native_nested_generics.nano"
+    },
+    {
+      "id": "test_operators_comprehensive",
+      "source": "tests/unit/test_operators_comprehensive.nano"
+    },
+    {
+      "id": "test_pipe_operator",
+      "source": "tests/unit/test_pipe_operator.nano"
+    },
+    {
+      "id": "test_profile_runtime",
+      "source": "tests/unit/test_profile_runtime.nano"
+    },
+    {
+      "id": "test_record_array_projection",
+      "source": "tests/unit/test_record_array_projection.nano"
+    },
+    {
+      "id": "test_selfhost_generic_contexts",
+      "source": "tests/unit/test_selfhost_generic_contexts.nano",
+      "backends": [
+        "c",
+        "interp"
+      ]
+    },
+    {
+      "id": "test_stdlib_comprehensive",
+      "source": "tests/unit/test_stdlib_comprehensive.nano"
+    },
+    {
+      "id": "test_string_interpolation",
+      "source": "tests/unit/test_string_interpolation.nano"
+    },
+    {
+      "id": "test_tuple_destructuring",
+      "source": "tests/unit/test_tuple_destructuring.nano"
+    },
+    {
+      "id": "test_type_inference",
+      "source": "tests/unit/test_type_inference.nano"
+    },
+    {
+      "id": "test_unions_match_comprehensive",
+      "source": "tests/unit/test_unions_match_comprehensive.nano"
+    },
+    {
+      "id": "test_wasm_simd",
+      "source": "tests/unit/test_wasm_simd.nano"
+    },
+    {
+      "id": "i18n_six_scripts",
+      "source": "examples/language/i18n_six_scripts.nano"
+    },
+    {
+      "id": "nl_affine_resource_demo",
+      "source": "examples/language/nl_affine_resource_demo.nano"
+    },
+    {
+      "id": "nl_array_bounds",
+      "source": "examples/language/nl_array_bounds.nano"
+    },
+    {
+      "id": "nl_array_complete",
+      "source": "examples/language/nl_array_complete.nano"
+    },
+    {
+      "id": "nl_array_functional",
+      "source": "examples/language/nl_array_functional.nano"
+    },
+    {
+      "id": "nl_array_infer",
+      "source": "examples/language/nl_array_infer.nano"
+    },
+    {
+      "id": "nl_calculator",
+      "source": "examples/language/nl_calculator.nano"
+    },
+    {
+      "id": "nl_checked_math_demo",
+      "source": "examples/language/nl_checked_math_demo.nano"
+    },
+    {
+      "id": "nl_comparisons",
+      "source": "examples/language/nl_comparisons.nano"
+    },
+    {
+      "id": "nl_control_for",
+      "source": "examples/language/nl_control_for.nano"
+    },
+    {
+      "id": "nl_control_if_while",
+      "source": "examples/language/nl_control_if_while.nano"
+    },
+    {
+      "id": "nl_control_match",
+      "source": "examples/language/nl_control_match.nano"
+    },
+    {
+      "id": "nl_csv_processor",
+      "source": "examples/language/nl_csv_processor.nano"
+    },
+    {
+      "id": "nl_data_analytics",
+      "source": "examples/language/nl_data_analytics.nano"
+    },
+    {
+      "id": "nl_demo_selfhosting",
+      "source": "examples/language/nl_demo_selfhosting.nano"
+    },
+    {
+      "id": "nl_dispatch_counter",
+      "source": "examples/language/nl_dispatch_counter.nano",
+      "backends": [
+        "c",
+        "vm"
+      ]
+    },
+    {
+      "id": "nl_dispatch_pipeline",
+      "source": "examples/language/nl_dispatch_pipeline.nano",
+      "backends": [
+        "c",
+        "vm"
+      ]
+    },
+    {
+      "id": "nl_dispatch_stats",
+      "source": "examples/language/nl_dispatch_stats.nano",
+      "backends": [
+        "c",
+        "vm"
+      ]
+    },
+    {
+      "id": "nl_enum",
+      "source": "examples/language/nl_enum.nano"
+    },
+    {
+      "id": "nl_factorial",
+      "source": "examples/language/nl_factorial.nano"
+    },
+    {
+      "id": "nl_falling_sand",
+      "source": "examples/language/nl_falling_sand.nano"
+    },
+    {
+      "id": "nl_fibonacci",
+      "source": "examples/language/nl_fibonacci.nano"
+    },
+    {
+      "id": "nl_filter_map_fold",
+      "source": "examples/language/nl_filter_map_fold.nano"
+    },
+    {
+      "id": "nl_first_class_functions",
+      "source": "examples/language/nl_first_class_functions.nano"
+    },
+    {
+      "id": "nl_for_in_array",
+      "source": "examples/language/nl_for_in_array.nano"
+    },
+    {
+      "id": "nl_forth_interpreter",
+      "source": "examples/language/nl_forth_interpreter.nano",
+      "backends": [
+        "interp"
+      ]
+    },
+    {
+      "id": "nl_function_factories_v2",
+      "source": "examples/language/nl_function_factories_v2.nano"
+    },
+    {
+      "id": "nl_function_return_values",
+      "source": "examples/language/nl_function_return_values.nano"
+    },
+    {
+      "id": "nl_function_variables",
+      "source": "examples/language/nl_function_variables.nano"
+    },
+    {
+      "id": "nl_functions_basic",
+      "source": "examples/language/nl_functions_basic.nano"
+    },
+    {
+      "id": "nl_generics_demo",
+      "source": "examples/language/nl_generics_demo.nano"
+    },
+    {
+      "id": "nl_global_counter",
+      "source": "examples/language/nl_global_counter.nano"
+    },
+    {
+      "id": "nl_hashmap",
+      "source": "examples/language/nl_hashmap.nano"
+    },
+    {
+      "id": "nl_hashmap_word_count",
+      "source": "examples/language/nl_hashmap_word_count.nano"
+    },
+    {
+      "id": "nl_hello",
+      "source": "examples/language/nl_hello.nano",
+      "expect_stdout_contains": [
+        "Hello from NanoLang!"
+      ]
+    },
+    {
+      "id": "nl_logical",
+      "source": "examples/language/nl_logical.nano"
+    },
+    {
+      "id": "nl_match_int",
+      "source": "examples/language/nl_match_int.nano"
+    },
+    {
+      "id": "nl_matrix_operations",
+      "source": "examples/language/nl_matrix_operations.nano"
+    },
+    {
+      "id": "nl_maze",
+      "source": "examples/language/nl_maze.nano"
+    },
+    {
+      "id": "nl_mutable",
+      "source": "examples/language/nl_mutable.nano"
+    },
+    {
+      "id": "nl_operators",
+      "source": "examples/language/nl_operators.nano"
+    },
+    {
+      "id": "nl_peg2_csv",
+      "source": "examples/language/nl_peg2_csv.nano",
+      "backends": [
+        "c",
+        "vm"
+      ]
+    },
+    {
+      "id": "nl_peg2_expr",
+      "source": "examples/language/nl_peg2_expr.nano",
+      "backends": [
+        "c",
+        "vm"
+      ]
+    },
+    {
+      "id": "nl_peg2_json",
+      "source": "examples/language/nl_peg2_json.nano",
+      "backends": [
+        "c",
+        "vm"
+      ]
+    },
+    {
+      "id": "nl_primes",
+      "source": "examples/language/nl_primes.nano"
+    },
+    {
+      "id": "nl_result_propagation",
+      "source": "examples/language/nl_result_propagation.nano"
+    },
+    {
+      "id": "nl_snake",
+      "source": "examples/language/nl_snake.nano"
+    },
+    {
+      "id": "nl_string_interp",
+      "source": "examples/language/nl_string_interp.nano"
+    },
+    {
+      "id": "nl_string_operations",
+      "source": "examples/language/nl_string_operations.nano"
+    },
+    {
+      "id": "nl_struct",
+      "source": "examples/language/nl_struct.nano"
+    },
+    {
+      "id": "nl_tictactoe",
+      "source": "examples/language/nl_tictactoe.nano"
+    },
+    {
+      "id": "nl_tracing",
+      "source": "examples/language/nl_tracing.nano",
+      "backends": [
+        "c",
+        "vm"
+      ]
+    },
+    {
+      "id": "nl_types_tuple",
+      "source": "examples/language/nl_types_tuple.nano"
+    },
+    {
+      "id": "nl_types_union_construct",
+      "source": "examples/language/nl_types_union_construct.nano"
+    },
+    {
+      "id": "nl_union_types",
+      "source": "examples/language/nl_union_types.nano"
+    },
+    {
+      "id": "nl_unsafe_demo",
+      "source": "examples/language/nl_unsafe_demo.nano"
+    },
+    {
+      "id": "nl_word_frequency",
+      "source": "examples/language/nl_word_frequency.nano"
+    }
+  ]
+}

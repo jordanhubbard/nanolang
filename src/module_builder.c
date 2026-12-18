@@ -664,7 +664,7 @@ static bool hash_depfile_into_cache(cJSON *root, const char *depfile_path) {
     if (!fp) return false;
     if (fseek(fp, 0, SEEK_END) != 0) { fclose(fp); return false; }
     long size = ftell(fp);
-    if (size <= 0 || (unsigned long)size >= SIZE_MAX ||
+    if (size <= 0 || (size_t)size >= SIZE_MAX ||
         fseek(fp, 0, SEEK_SET) != 0) { fclose(fp); return false; }
     char *buf = malloc((size_t)size + 1);
     if (!buf) { fclose(fp); return false; }
