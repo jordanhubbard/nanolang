@@ -1,3 +1,8 @@
+## My v5.1.0 production promotion (#1630)
+
+- [x] Under #1630 I promote v5.1.0 developers→staging→production at a single digest. Production release `v5.1.0` (`01a28577-4eaf-7509-a427-50d6f91fb3fe`) is published with human approval (2026-12-17T19:25Z) and pins `nanolang_5.1.0_amd64.deb` sha256 `03b9209b…6b6c` (11955060 bytes), the same bytes as staging `v5.1.0-rc.1` and developers `v5.1.0-dev.1`. I downloaded the production artifact, rechecked the digest, and ran the quickstart (`apt install`, `nanoc --version` = 5.1.0, hello.nano exits 0, `apt purge`) on linux/amd64.
+- [ ] #1699: a second, unpromoted `nanolang_5.1.0_amd64.deb` (sha256 `2dd4b7cd…3df3b`, the #1612 rebuild) was auto-published into the hub production channel beside the GA artifact. The owner removes or quarantines it, and re-verification tasks stop republishing rebuilt installers for an already-promoted version.
+
 ## My repository storage cleanup (#1678)
 
 - [x] I move the small fixture collections consumed by active tests into `tests/fixtures/legacy-evidence`, remove generated `docs/evidence` artifacts, ignore future evidence output, and verify all 1,547 fixture hashes, parse all 28 updated test modules, and pass 17 CI/checkpoint tests. Compiler execution was not repeated for this path-only migration.
