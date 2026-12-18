@@ -7069,6 +7069,24 @@ test-quick test-units: test-release-platform-gate
 test-release-platform-gate:
 	python3 -m unittest -v tests.test_release_platform_gate
 
+.PHONY: litai-bootstrap litai-authority litai-sdlc litai-sdlc-verify test-litai-sdlc
+# literate-ai 1.5.2 is my pinned SDLC driver (#1687): tools/litai/pin.json, litai/ (native
+# adoption), tools/litai/sdlc.json and scripts/litai_sdlc.py. `make litai-sdlc` runs
+# authority -> build -> test -> qualify -> package on this host and writes a receipt.
+LITAI_SDLC_OUT ?= .test_output/litai-sdlc/local
+litai-bootstrap:
+	python3 scripts/litai_sdlc.py bootstrap
+litai-authority:
+	python3 scripts/litai_sdlc.py authority
+litai-sdlc:
+	python3 scripts/litai_sdlc.py cycle --out $(LITAI_SDLC_OUT)
+litai-sdlc-verify:
+	python3 scripts/litai_sdlc.py verify $(LITAI_SDLC_OUT) --check-files
+# I check the pin, the plan, the workflow, receipts and the verifier without network access.
+test-quick test-units: test-litai-sdlc
+test-litai-sdlc:
+	python3 -m unittest -v tests.test_litai_sdlc
+
 .PHONY: test-one-ir-product-invariants
 # I attach this to test-quick too, because my hosted CI runs test-quick and not test-units; it takes under a second.
 test-quick test-units: test-one-ir-product-invariants

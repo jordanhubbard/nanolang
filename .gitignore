@@ -178,3 +178,7 @@ site/
 /tests/test_nsi_fabric
 /tests/nsi_client_bin
 tests/nanoisa/test_nvm2c
+
+# literate-ai pinned runtime (tools/litai/pin.json; scripts/litai_sdlc.py bootstrap)
+.litai-venv/
+.litai-cache/

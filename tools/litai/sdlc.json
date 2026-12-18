@@ -1,0 +1,46 @@
+{
+  "schema": "nanolang/litai-sdlc-plan@1",
+  "description": "My release SDLC cycle under the pinned literate-ai (tools/litai/pin.json). literate-ai owns the pin, authority and version gate and the receipt; my native Make lifecycle executes build, test, qualification and packaging, as the literate-ai 1.5.2 native profile requires.",
+  "required_platforms": ["linux-amd64", "macos-arm64", "windows-arm64"],
+  "stages": [
+    {
+      "id": "authority",
+      "summary": "pinned literate-ai bootstrap, project validate (authority review current), status (adopted, original-source release authority, native execution) and version authority",
+      "steps": [
+        {"kind": "litai-authority"}
+      ]
+    },
+    {
+      "id": "build",
+      "summary": "full three-stage bootstrap build",
+      "steps": [
+        {"kind": "command", "argv": ["make", "build"], "timeout_seconds": 5400}
+      ]
+    },
+    {
+      "id": "test",
+      "summary": "the hosted CI test tier",
+      "steps": [
+        {"kind": "command", "argv": ["make", "test-quick", "TEST_TIMEOUT=3600", "CMD_TIMEOUT=1800"], "timeout_seconds": 7200}
+      ]
+    },
+    {
+      "id": "qualify",
+      "summary": "pre-release qualification: release platform declaration, escaped-example regressions and a built-compiler smoke",
+      "steps": [
+        {"kind": "command", "argv": ["{python}", "scripts/release_platform_gate.py", "validate"], "timeout_seconds": 120},
+        {"kind": "command", "argv": ["make", "test-examples-regressions"], "timeout_seconds": 3600},
+        {"kind": "hello-smoke", "compiler": "bin/nanoc", "timeout_seconds": 600}
+      ]
+    },
+    {
+      "id": "package",
+      "summary": "make install into a fresh prefix, smoke the installed compiler, archive the prefix with its sha256",
+      "steps": [
+        {"kind": "command", "argv": ["make", "install", "PREFIX={prefix}"], "timeout_seconds": 3600},
+        {"kind": "hello-smoke", "compiler": "{prefix}/bin/nanoc", "timeout_seconds": 600},
+        {"kind": "archive", "source": "{prefix}"}
+      ]
+    }
+  ]
+}

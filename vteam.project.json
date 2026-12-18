@@ -10,7 +10,8 @@
   ],
   "build_systems": [
     "make",
-    "npm"
+    "npm",
+    "literate-ai"
   ],
   "dependencies": [
     "npm:vscode-languageclient"
@@ -130,6 +131,16 @@
         "linux-amd64",
         "macos-arm64"
       ]
+    },
+    {
+      "path": ".github/workflows/litai-sdlc.yml",
+      "provider": "github_actions",
+      "role": "sdlc",
+      "platforms": [
+        "linux-amd64",
+        "macos-arm64",
+        "windows-arm64"
+      ]
     }
   ],
   "deployments": [
@@ -218,5 +229,24 @@
         "Makefile"
       ]
     }
-  ]
+  ],
+  "sdlc_driver": {
+    "tool": "literate-ai",
+    "version": "1.5.2",
+    "pin": "tools/litai/pin.json",
+    "profile": "native",
+    "project_definition": "litai/literate.project.json",
+    "driver": "scripts/litai_sdlc.py",
+    "plan": "tools/litai/sdlc.json",
+    "workflow": ".github/workflows/litai-sdlc.yml",
+    "stages": [
+      "authority",
+      "build",
+      "test",
+      "qualify",
+      "package",
+      "receipt"
+    ],
+    "version_authority": "src/version.h"
+  }
 }
