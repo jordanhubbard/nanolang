@@ -7062,6 +7062,13 @@ test-quick test-units: test-pre-release-examples
 test-pre-release-examples:
 	python3 -m unittest -v tests.test_pre_release_examples
 
+.PHONY: test-examples-index
+# I keep docs/EXAMPLES_INDEX.md, the example docs and examples/ aligned, and run the
+# v5.2.0 REPL session and NanoISA tour when their binaries exist (#1688).
+test-quick test-units: test-examples-index
+test-examples-index:
+	python3 -m unittest -v tests.test_examples_index
+
 .PHONY: test-release-platform-gate
 # I check the required release platforms in vteam.project.json, the release platform
 # matrix workflow, and the gate that refuses partial-platform promotion (task 01a287c8).

@@ -1221,7 +1221,11 @@ static void build_callable_array_read(WorkList *list, ASTNode *array,
 
 static void build_expr(WorkList *list, ASTNode *expr, Environment *env) {
     if (!expr) return;
-    if (expr->type == AST_CALL || expr->type == AST_MODULE_QUALIFIED_CALL)
+    /* A borrow argument (&owner / &mut owner) was already checked by its
+     * enclosing call against the declared parameter mode; re-checking it as a
+     * free-standing call reports a spurious E0036 (task 01a287cb). */
+    if ((expr->type == AST_CALL && !expr->as.call.borrow_mode) ||
+        expr->type == AST_MODULE_QUALIFIED_CALL)
         check_expression(expr, env);
 
     if (native_effect_program && expr != effect_guarded_foreign_call &&
