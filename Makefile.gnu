@@ -6920,6 +6920,13 @@ test-quick test-units: test-full-suite-workflow
 test-full-suite-workflow:
 	python3 -m unittest -v tests.test_full_suite_workflow
 
+.PHONY: test-pre-release-examples
+# I check that `make examples` is a pre-release qualification gate, never a per-PR
+# check, and the build/test/infra classification of its receipts (task 01a287cb).
+test-quick test-units: test-pre-release-examples
+test-pre-release-examples:
+	python3 -m unittest -v tests.test_pre_release_examples
+
 .PHONY: test-one-ir-product-invariants
 # I attach this to test-quick too, because my hosted CI runs test-quick and not test-units; it takes under a second.
 test-quick test-units: test-one-ir-product-invariants
