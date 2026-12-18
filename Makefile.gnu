@@ -7346,3 +7346,10 @@ test-regex-replace-all-bounds:
 	python3 -m unittest -v tests.test_regex_replace_all_bounds
 
 test-units: test-regex-replace-all-bounds
+
+# #1146: direct-call arguments keep the declared nominal record identity, before publication.
+.PHONY: test-direct-call-record-identity
+test-direct-call-record-identity: $(COMPILER_C) nano_virt nano_vm
+	python3 -m unittest -v tests.test_direct_call_record_identity
+
+test-units: test-direct-call-record-identity
