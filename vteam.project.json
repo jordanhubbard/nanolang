@@ -1,0 +1,222 @@
+{
+  "schema": "vteam/project-profile@1",
+  "project": "nanolang",
+  "release": "v5.2.0",
+  "languages": [
+    "c",
+    "nanolang",
+    "python",
+    "javascript/typescript"
+  ],
+  "build_systems": [
+    "make",
+    "npm"
+  ],
+  "dependencies": [
+    "npm:vscode-languageclient"
+  ],
+  "required_platforms": [
+    {
+      "id": "linux-amd64",
+      "os": "linux",
+      "arch": "amd64",
+      "runner": "ubuntu-24.04",
+      "required": true
+    },
+    {
+      "id": "macos-arm64",
+      "os": "macos",
+      "arch": "arm64",
+      "runner": "xcode-27",
+      "toolchain": "xcode-27",
+      "required": true
+    },
+    {
+      "id": "windows-arm64",
+      "os": "windows",
+      "arch": "arm64",
+      "runner": "windows-11-arm",
+      "required": true
+    }
+  ],
+  "release_targets": [
+    {
+      "platform": "linux-amd64",
+      "artifacts": [
+        "deb",
+        "tar.gz"
+      ],
+      "evidence_workflow": ".github/workflows/release-platform-matrix.yml",
+      "evidence_job": "Release platform (linux-amd64)",
+      "qualification_bundle": "tar.gz"
+    },
+    {
+      "platform": "macos-arm64",
+      "artifacts": [
+        "tar.gz"
+      ],
+      "evidence_workflow": ".github/workflows/release-platform-matrix.yml",
+      "evidence_job": "Release platform (macos-arm64)",
+      "qualification_bundle": "tar.gz"
+    },
+    {
+      "platform": "windows-arm64",
+      "artifacts": [
+        "zip"
+      ],
+      "evidence_workflow": ".github/workflows/release-platform-matrix.yml",
+      "evidence_job": "Release platform (windows-arm64)",
+      "qualification_bundle": "zip"
+    }
+  ],
+  "release_policy": {
+    "promotion": "all_required_platforms",
+    "allow_partial_platform_promotion": false,
+    "gate": "scripts/release_platform_gate.py",
+    "workflow_name": "Release platform matrix",
+    "gate_job": "Release promotion gate (all required platforms)"
+  },
+  "ci_workflows": [
+    {
+      "path": ".github/workflows/release-platform-matrix.yml",
+      "provider": "github_actions",
+      "role": "release",
+      "platforms": [
+        "linux-amd64",
+        "macos-arm64",
+        "windows-arm64"
+      ]
+    },
+    {
+      "path": ".github/workflows/pre-release-examples.yml",
+      "provider": "github_actions",
+      "role": "pre_release",
+      "platforms": [
+        "linux-amd64",
+        "linux-arm64",
+        "macos-arm64"
+      ]
+    },
+    {
+      "path": ".github/workflows/release-publication.yml",
+      "provider": "github_actions",
+      "role": "pre_release",
+      "platforms": [
+        "linux-amd64",
+        "macos-arm64"
+      ]
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "provider": "github_actions",
+      "role": "ci",
+      "platforms": [
+        "linux-amd64"
+      ]
+    },
+    {
+      "path": ".github/workflows/full-suite.yml",
+      "provider": "github_actions",
+      "role": "ci",
+      "platforms": [
+        "linux-amd64"
+      ]
+    },
+    {
+      "path": ".github/workflows/retirement-qualification.yml",
+      "provider": "github_actions",
+      "role": "qualification",
+      "platforms": [
+        "linux-amd64",
+        "macos-arm64"
+      ]
+    }
+  ],
+  "deployments": [
+    {
+      "kind": "deb_apt",
+      "label": "Debian / APT Repository",
+      "platforms": [
+        "linux"
+      ],
+      "source": "scripts/package-deb.sh"
+    }
+  ],
+  "required_workers": [
+    {
+      "os": "linux",
+      "arch": "amd64",
+      "required_tools": [
+        "make",
+        "cc",
+        "python3",
+        "node",
+        "npm"
+      ],
+      "artifacts": [
+        "deb",
+        "tar.gz"
+      ],
+      "release_evidence": [
+        ".github/workflows/release-platform-matrix.yml",
+        ".github/workflows/pre-release-examples.yml"
+      ],
+      "sources": [
+        ".github/workflows/ci.yml",
+        ".github/workflows/full-suite.yml",
+        ".github/workflows/pre-release-examples.yml",
+        ".github/workflows/release-platform-matrix.yml",
+        ".github/workflows/release-publication.yml",
+        ".github/workflows/retirement-qualification.yml",
+        "Makefile",
+        "package.json"
+      ]
+    },
+    {
+      "os": "macos",
+      "arch": "arm64",
+      "runner": "xcode-27",
+      "required_tools": [
+        "make",
+        "cc",
+        "python3",
+        "xcode-27"
+      ],
+      "artifacts": [
+        "tar.gz"
+      ],
+      "release_evidence": [
+        ".github/workflows/release-platform-matrix.yml",
+        ".github/workflows/pre-release-examples.yml"
+      ],
+      "sources": [
+        ".github/workflows/pre-release-examples.yml",
+        ".github/workflows/release-platform-matrix.yml",
+        ".github/workflows/release-publication.yml",
+        ".github/workflows/retirement-qualification.yml",
+        "Makefile"
+      ]
+    },
+    {
+      "os": "windows",
+      "arch": "arm64",
+      "runner": "windows-11-arm",
+      "required_tools": [
+        "make",
+        "cc",
+        "python3",
+        "bash"
+      ],
+      "artifacts": [
+        "zip"
+      ],
+      "release_evidence": [
+        ".github/workflows/release-platform-matrix.yml"
+      ],
+      "sources": [
+        ".github/workflows/release-platform-matrix.yml",
+        "Makefile"
+      ]
+    }
+  ]
+}
