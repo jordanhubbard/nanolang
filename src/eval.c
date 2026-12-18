@@ -2117,6 +2117,18 @@ static void discard_partial_owned_array(Array *array, int initialized);
  * coroutine spawn during the call makes me keep every temporary instead. */
 static unsigned long g_eval_opaque_struct_retains = 0;
 
+/* #1639: a generic list_<Record> slot owns its own record. I copy the argument
+ * through create_struct (strings and nested records cloned, as a binding
+ * assignment does) so push, insert and set never alias the caller's record.
+ * Array fields stay shared with that copy, so I still count the retention
+ * (#1649) and the caller keeps its literal temporaries (#1266). */
+static int64_t eval_list_record_slot(Value record) {
+    StructValue *sv = record.as.struct_val;
+    Value copy = create_struct(sv->struct_name, sv->field_names, sv->field_values, sv->field_count);
+    g_eval_opaque_struct_retains++;
+    return (int64_t)copy.as.struct_val;
+}
+
 typedef struct {
     Array **items;
     bool *live;
@@ -4493,24 +4505,7 @@ static Value eval_call_impl(ASTNode *node, Environment *env, const char *bound_n
                 List_int *list = (List_int*)args[0].as.int_val;
                 /* Handle different value types */
                 if (args[1].type == VAL_STRUCT) {
-                    /* Allocate struct on heap and store pointer */
-                    StructValue *sv_copy = malloc(sizeof(StructValue));
-                    sv_copy->struct_name = strdup(args[1].as.struct_val->struct_name);
-                    sv_copy->field_count = args[1].as.struct_val->field_count;
-                    sv_copy->field_names = malloc(sizeof(char*) * sv_copy->field_count);
-                    sv_copy->field_values = malloc(sizeof(Value) * sv_copy->field_count);
-                    for (int i = 0; i < sv_copy->field_count; i++) {
-                        sv_copy->field_names[i] = strdup(args[1].as.struct_val->field_names[i]);
-                        sv_copy->field_values[i] = args[1].as.struct_val->field_values[i];
-                        /* Deep-copy strings so they outlive the caller's stack frame */
-                        if (sv_copy->field_values[i].type == VAL_STRING && sv_copy->field_values[i].as.string_val) {
-                            sv_copy->field_values[i].as.string_val = strdup(sv_copy->field_values[i].as.string_val);
-                        }
-                    }
-                    list_int_push(list, (int64_t)sv_copy);
-                    /* #1649: the shallow copy retains the record's array fields, so
-                     * the caller must keep its literal temporaries (#1266). */
-                    g_eval_opaque_struct_retains++;
+                    list_int_push(list, eval_list_record_slot(args[1]));
                 } else {
                     /* For non-struct types, store as int */
                     list_int_push(list, args[1].as.int_val);
@@ -4583,14 +4578,18 @@ static Value eval_call_impl(ASTNode *node, Environment *env, const char *bound_n
             }
             if (strcmp(operation, "set") == 0) {
                 List_int *list = (List_int*)args[0].as.int_val;
-                if (args[2].type == VAL_STRUCT) g_eval_opaque_struct_retains++;  /* #1649 */
-                list_int_set(list, args[1].as.int_val, args[2].as.int_val);
+                /* #1639: I store a copy, as push does, never the caller's record. */
+                int64_t slot = args[2].type == VAL_STRUCT ? eval_list_record_slot(args[2])
+                                                          : args[2].as.int_val;
+                list_int_set(list, args[1].as.int_val, slot);
                 return create_void();
             }
             if (strcmp(operation, "insert") == 0) {
                 List_int *list = (List_int*)args[0].as.int_val;
-                if (args[2].type == VAL_STRUCT) g_eval_opaque_struct_retains++;  /* #1649 */
-                list_int_insert(list, args[1].as.int_val, args[2].as.int_val);
+                /* #1639: I store a copy, as push does, never the caller's record. */
+                int64_t slot = args[2].type == VAL_STRUCT ? eval_list_record_slot(args[2])
+                                                          : args[2].as.int_val;
+                list_int_insert(list, args[1].as.int_val, slot);
                 return create_void();
             }
             if (strcmp(operation, "remove") == 0) {

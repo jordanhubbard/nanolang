@@ -4959,6 +4959,13 @@ test-units: test-cseed-record-lists
 test-cseed-record-lists: $(COMPILER_C)
 	NANO_RECORD_LIST_COMPILER="$(abspath $(COMPILER_C))" python3 -m unittest -v tests.test_cseed_record_lists
 
+# #1639: list_<Record>_insert/set store a copy, as push does; the
+# interpreter, native C and NanoVirt VM print the same stored records.
+.PHONY: test-list-record-insert-set-copy
+test-units: test-list-record-insert-set-copy
+test-list-record-insert-set-copy: $(INTERPRETER) $(COMPILER_C) nano_virt nano_vm
+	NANO_LIST_COPY_INTERPRETER="$(abspath $(INTERPRETER))" NANO_LIST_COPY_COMPILER="$(abspath $(COMPILER_C))" python3 -m unittest -v tests.test_list_record_insert_set_copy
+
 .PHONY: test-union-resource-collections
 test-union-resource-collections: bootstrap test-resource-classification
 	python3 -m unittest tests.test_union_resource_collections
