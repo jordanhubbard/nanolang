@@ -748,6 +748,49 @@ static void test_producer_tags(void) {
     nvm_shape_destroy(&g);
 }
 
+/* Issue #1148: an accepted INT/U8 join owns an exact INT|U8 payload leaf.
+ * Only those producers convert into it; NUMERIC (INT|FLOAT) still refuses U8. */
+static void test_byte_integer_payload(void) {
+    for (int reverse = 0; reverse < 2; ++reverse) {
+        NvmShapeGraph g = {0};
+        NvmShapeId integer = nvm_shape_new(&g, NVM_SHAPE_INT);
+        NvmShapeId byte = nvm_shape_new(&g, NVM_SHAPE_U8);
+        NvmShapeId optional = nvm_shape_new(&g, NVM_SHAPE_OPTIONAL);
+        NvmShapeId payload = nvm_shape_child(&g, optional, 0);
+        CHECK(nvm_shape_unify(&g, payload, nvm_shape_new(&g, NVM_SHAPE_BYTE_INTEGER)));
+        CHECK(nvm_shape_convert(&g, reverse ? byte : integer, optional));
+        CHECK(nvm_shape_convert(&g, reverse ? integer : byte, optional));
+        CHECK(nvm_shape_solve_conversions(&g));
+        CHECK(nvm_shape_kind(&g, integer) == NVM_SHAPE_INT);
+        CHECK(nvm_shape_kind(&g, byte) == NVM_SHAPE_U8);
+        CHECK(nvm_shape_kind(&g, payload) == NVM_SHAPE_BYTE_INTEGER);
+        nvm_shape_destroy(&g);
+    }
+    for (int kind = NVM_SHAPE_INT; kind <= NVM_SHAPE_U8; ++kind) {
+        NvmShapeGraph g = {0};
+        NvmShapeId leaf = nvm_shape_new(&g, NVM_SHAPE_BYTE_INTEGER);
+        NvmShapeId other = nvm_shape_new(&g, (NvmShapeKind)kind);
+        CHECK(!nvm_shape_unify(&g, leaf, other));
+        nvm_shape_destroy(&g);
+        if (kind == NVM_SHAPE_ARRAY || kind == NVM_SHAPE_RECORD || kind == NVM_SHAPE_MAP ||
+            kind == NVM_SHAPE_OPTIONAL) continue;
+        leaf = nvm_shape_new(&g, NVM_SHAPE_BYTE_INTEGER);
+        other = nvm_shape_new(&g, (NvmShapeKind)kind);
+        CHECK(nvm_shape_convert(&g, other, leaf));
+        CHECK(nvm_shape_solve_conversions(&g) == (kind == NVM_SHAPE_INT || kind == NVM_SHAPE_U8));
+        nvm_shape_destroy(&g);
+    }
+    NvmShapeGraph g = {0};
+    CHECK(nvm_shape_convert(&g, nvm_shape_new(&g, NVM_SHAPE_U8), nvm_shape_new(&g, NVM_SHAPE_NUMERIC)));
+    CHECK(!nvm_shape_solve_conversions(&g));
+    nvm_shape_destroy(&g);
+    CHECK(nvm_shape_convert(&g, nvm_shape_new(&g, NVM_SHAPE_BYTE_INTEGER), nvm_shape_new(&g, NVM_SHAPE_INT)));
+    CHECK(!nvm_shape_solve_conversions(&g));
+    nvm_shape_destroy(&g);
+    CHECK(!nvm_shape_child(&g, nvm_shape_new(&g, NVM_SHAPE_BYTE_INTEGER), 0));
+    nvm_shape_destroy(&g);
+}
+
 int main(void) {
     {
         NvmShapeGraph g = {0};
@@ -764,6 +807,7 @@ int main(void) {
     test_finite_variant_integer_array();
     test_explicit_variant_scalar_storage();
     test_numeric_union_payload();
+    test_byte_integer_payload();
     {
         NvmShapeGraph g = {0};
         NvmShapeId floating = nvm_shape_new(&g, NVM_SHAPE_FLOAT);
