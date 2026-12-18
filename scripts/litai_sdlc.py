@@ -322,11 +322,19 @@ def expand(value: str, ctx: dict) -> str:
     return value
 
 
-def run_command(argv: list[str], log, timeout: int, cwd: Path) -> tuple[str, int | None]:
+def cycle_environment(plan: dict) -> dict:
+    """The plan's declared environment; an explicit caller value wins."""
+    env = dict(os.environ)
+    for key, value in plan.get("environment", {}).items():
+        env.setdefault(key, str(value))
+    return env
+
+
+def run_command(argv: list[str], log, timeout: int, cwd: Path, env: dict | None = None) -> tuple[str, int | None]:
     log.write(f"$ {' '.join(argv)}\n")
     log.flush()
     try:
-        proc = subprocess.run(argv, cwd=cwd, stdout=log, stderr=subprocess.STDOUT, timeout=timeout)
+        proc = subprocess.run(argv, cwd=cwd, stdout=log, stderr=subprocess.STDOUT, timeout=timeout, env=env)
     except FileNotFoundError as exc:
         log.write(f"[litai-sdlc] cannot start {argv[0]}: {exc}\n")
         return "toolchain-missing", None
@@ -338,9 +346,10 @@ def run_command(argv: list[str], log, timeout: int, cwd: Path) -> tuple[str, int
     return ("toolchain-missing" if proc.returncode == 127 else "fail"), proc.returncode
 
 
-def hello_smoke(compiler: Path, out: Path, log, timeout: int, cwd: Path) -> tuple[str, int | None]:
+def hello_smoke(compiler: Path, out: Path, log, timeout: int, cwd: Path,
+                env: dict | None = None) -> tuple[str, int | None]:
     exe = out / ("hello-smoke.exe" if os.name == "nt" else "hello-smoke")
-    status, code = run_command([str(compiler), HELLO, "-o", str(exe)], log, timeout, cwd)
+    status, code = run_command([str(compiler), HELLO, "-o", str(exe)], log, timeout, cwd, env)
     if status != "pass":
         return status, code
     try:
@@ -393,6 +402,7 @@ def run_cycle(args) -> int:
     prefix = out / "prefix" / package_name
     ctx = {"prefix": str(prefix), "python": sys.executable, "out": str(out)}
     only = set(args.stages.split(",")) if args.stages else set(STAGE_ORDER)
+    env = cycle_environment(plan)
 
     stages: list[dict] = []
     artifacts: list[dict] = []
@@ -427,13 +437,13 @@ def run_cycle(args) -> int:
                     elif kind == "command":
                         argv = [expand(a, ctx) for a in step["argv"]]
                         srec["argv"] = step["argv"]
-                        srec["status"], srec["exit_code"] = run_command(argv, log, timeout, root)
+                        srec["status"], srec["exit_code"] = run_command(argv, log, timeout, root, env)
                     elif kind == "hello-smoke":
                         compiler = Path(expand(step["compiler"], ctx))
                         if not compiler.is_absolute():
                             compiler = root / compiler
                         srec["compiler"] = step["compiler"]
-                        srec["status"], srec["exit_code"] = hello_smoke(compiler, out, log, timeout, root)
+                        srec["status"], srec["exit_code"] = hello_smoke(compiler, out, log, timeout, root, env)
                     elif kind == "archive":
                         src = Path(expand(step["source"], ctx))
                         if not src.is_dir() or not any(src.rglob("*")):
@@ -480,6 +490,7 @@ def run_cycle(args) -> int:
         "litai": litai_facts,
         "authority": {k: v for k, v in authority.items() if k != "problems"},
         "plan_sha256": sha256_file(root / "tools" / "litai" / "sdlc.json"),
+        "environment": {k: env[k] for k in sorted(plan.get("environment", {}))},
         "stages": stages,
         "artifacts": artifacts,
         "host": _platform.platform(),

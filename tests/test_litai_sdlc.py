@@ -130,6 +130,14 @@ class PlanTests(unittest.TestCase):
         bad["stages"][4]["steps"] = [s for s in bad["stages"][4]["steps"] if s["kind"] != "archive"]
         self.assertTrue(any("archive" in p for p in sdlc.validate_plan(bad)))
 
+    def test_plan_declares_the_repository_shadow_budget(self):
+        plan = sdlc.load_plan()
+        self.assertEqual(plan["environment"]["NANO_SHADOW_TIMEOUT_SECONDS"], "120")
+        with mock.patch.dict("os.environ", {}, clear=True):
+            self.assertEqual(sdlc.cycle_environment(plan)["NANO_SHADOW_TIMEOUT_SECONDS"], "120")
+        with mock.patch.dict("os.environ", {"NANO_SHADOW_TIMEOUT_SECONDS": "300"}):
+            self.assertEqual(sdlc.cycle_environment(plan)["NANO_SHADOW_TIMEOUT_SECONDS"], "300")
+
     def test_make_targets_exist(self):
         text = (ROOT / "Makefile.gnu").read_text()
         for target in ("litai-bootstrap:", "litai-authority:", "litai-sdlc:", "litai-sdlc-verify:", "test-litai-sdlc:"):
@@ -239,7 +247,8 @@ class CycleTests(unittest.TestCase):
         py = sys.executable
         plan = sdlc.load_plan()
         plan["stages"][1]["steps"] = [{"kind": "command", "argv": [py, "-c", f"raise SystemExit({0 if build_ok else 3})"]}]
-        plan["stages"][2]["steps"] = [{"kind": "command", "argv": [py, "-c", "print('tests ok')"]}]
+        plan["stages"][2]["steps"] = [{"kind": "command", "argv": [py, "-c",
+                                       "import os; assert os.environ['NANO_SHADOW_TIMEOUT_SECONDS'] == '120'"]}]
         plan["stages"][3]["steps"] = [{"kind": "command", "argv": [py, "-c", "print('qualified')"]}]
         plan["stages"][4]["steps"] = [
             {"kind": "command", "argv": [py, "-c",
@@ -272,6 +281,7 @@ class CycleTests(unittest.TestCase):
             self.assertEqual(receipt["status"], "pass")
             self.assertEqual([s["status"] for s in receipt["stages"]], ["pass"] * 5)
             self.assertEqual(len(receipt["artifacts"]), 1)
+            self.assertEqual(receipt["environment"], {"NANO_SHADOW_TIMEOUT_SECONDS": "120"})
             self.assertEqual(sdlc.verify_receipt(receipt, sdlc.load_pin(), sdlc.load_plan(), out, SHA), [])
             (out / receipt["artifacts"][0]["name"]).write_bytes(b"tampered")
             self.assertTrue(sdlc.verify_receipt(receipt, sdlc.load_pin(), sdlc.load_plan(), out, SHA))

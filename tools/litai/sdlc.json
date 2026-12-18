@@ -2,6 +2,9 @@
   "schema": "nanolang/litai-sdlc-plan@1",
   "description": "My release SDLC cycle under the pinned literate-ai (tools/litai/pin.json). literate-ai owns the pin, authority and version gate and the receipt; my native Make lifecycle executes build, test, qualification and packaging, as the literate-ai 1.5.2 native profile requires.",
   "required_platforms": ["linux-amd64", "macos-arm64", "windows-arm64"],
+  "environment": {
+    "NANO_SHADOW_TIMEOUT_SECONDS": "120"
+  },
   "stages": [
     {
       "id": "authority",
