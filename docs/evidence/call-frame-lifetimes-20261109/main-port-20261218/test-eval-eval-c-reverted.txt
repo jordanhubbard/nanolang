@@ -1,0 +1,3 @@
+    I observe metadata_clean: 0 metadata/carrier-name allocations, 0 releases.
+    I observe metadata_named: 16 metadata/carrier-name allocations, 0 releases.
+    FAILED: retained == (size_t)(16 * cases[c].carriers_retained_per_call) at line 3219 (got 16, expected 0)

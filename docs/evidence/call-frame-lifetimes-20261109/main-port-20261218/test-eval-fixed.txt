@@ -1,0 +1,35 @@
+    I observe metadata_clean: 0 metadata/carrier-name allocations, 0 releases.
+    I observe metadata_named: 16 metadata/carrier-name allocations, 16 releases.
+    I observe metadata_indirect: 16 metadata/carrier-name allocations, 16 releases.
+    I observe metadata_local: 16 metadata/carrier-name allocations, 16 releases.
+    I observe metadata_recursive: 64 metadata/carrier-name allocations, 64 releases.
+    I observe metadata_text: 16 metadata/carrier-name allocations, 16 releases.
+    I observe metadata_record: 48 metadata/carrier-name allocations, 32 releases.
+    I observe metadata_callable: 16 metadata/carrier-name allocations, 16 releases.
+    I observe metadata_handler: 32 metadata/carrier-name allocations, 32 releases.
+    I observe metadata_range: 16 metadata/carrier-name allocations, 16 releases.
+    I observe metadata_array: 16 metadata/carrier-name allocations, 16 releases.
+    I observe metadata_early: 16 metadata/carrier-name allocations, 16 releases.
+    I observe metadata_break: 16 metadata/carrier-name allocations, 16 releases.
+    I observe metadata_continue: 16 metadata/carrier-name allocations, 16 releases.
+    I observe metadata_empty: 16 metadata/carrier-name allocations, 16 releases.
+    I observe native loop 0: 1 metadata allocations, 1 releases.
+    I observe native loop 1: 1 metadata allocations, 1 releases.
+    I observe native loop 2: 1 metadata allocations, 1 releases.
+    I observe native loop 3: 1 metadata allocations, 1 releases.
+    I observe native loop 4: 1 metadata allocations, 1 releases.
+    I observe native loop 5: 1 metadata allocations, 1 releases.
+    I observe native loop 6: 1 metadata allocations, 1 releases.
+    I observe native loop 7: 1 metadata allocations, 1 releases.
+    I observe native loop 8: 1 metadata allocations, 1 releases.
+    I observe native loop 9: 1 metadata allocations, 1 releases.
+    I observe native loop 10: 1 metadata allocations, 1 releases.
+    I observe native loop 11: 1 metadata allocations, 1 releases.
+    I observe native loop 12: 1 metadata allocations, 1 releases.
+    I observe native loop 13: 1 metadata allocations, 1 releases.
+    I observe native loop 14: 1 metadata allocations, 1 releases.
+    I observe native loop 15: 1 metadata allocations, 1 releases.
+    I observe native loop 16: 1 metadata allocations, 1 releases.
+    I observe native loop 17: 1 metadata allocations, 1 releases.
+    I retain 0 unreleased activation metadata allocations (16 separate #1116 record-carrier names).
+✓ All eval tests passed!
