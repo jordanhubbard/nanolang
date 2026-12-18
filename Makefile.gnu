@@ -7606,3 +7606,9 @@ test-declared-module-annotation-owner: $(COMPILER_C) nano_virt nano_vm nvm2c tes
 	python3 -m unittest -v tests.test_declared_module_annotation_owner
 
 test-units: test-declared-module-annotation-owner
+
+.PHONY: test-nvm2c-c-literals
+test-nvm2c-c-literals: nano_virt nano_vm $(BIN_DIR)/nanoisa nvm2c nvm2c-runtime
+	python3 -m unittest -v tests.test_nvm2c_c_literals
+
+test-units: test-nvm2c-c-literals
