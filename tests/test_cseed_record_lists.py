@@ -177,6 +177,39 @@ fn main() -> int {
 shadow main { assert (== (main) 0) }
 ''', {})
 
+    def test_list_bindings_do_not_inherit_an_earlier_record_name(self):
+        # An earlier same-named record binding must not lend its record name to
+        # a later declared, inferred or parameter List<Note> binding.
+        self.check('''struct Flow { depth: int }
+struct Note { code: int }
+fn flow_depth(notes: Flow) -> int {
+    let rejected: Flow = notes
+    return rejected.depth
+}
+shadow flow_depth { assert (== (flow_depth Flow { depth: 4 }) 4) }
+fn count(notes: List<Note>) -> int { return (list_Note_length notes) }
+shadow count {
+    let rejected: List<Note> = (list_Note_new)
+    (list_Note_push rejected Note { code: 1 })
+    assert (== (count rejected) 1)
+    (list_Note_free rejected)
+}
+fn forward(notes: List<Note>) -> int { return (count notes) }
+shadow forward {
+    let rejected = (list_Note_new)
+    assert (== (forward rejected) 0)
+    (list_Note_free rejected)
+}
+fn main() -> int {
+    let rejected: List<Note> = (list_Note_new)
+    (list_Note_push rejected Note { code: 2 })
+    assert (== (forward rejected) 1)
+    (list_Note_free rejected)
+    return 0
+}
+shadow main { assert (== (main) 0) }
+''', {})
+
 
 if __name__ == '__main__':
     unittest.main()

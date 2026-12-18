@@ -5760,6 +5760,11 @@ static Type check_statement_impl(TypeChecker *tc, ASTNode *stmt) {
                     if (stmt->as.let.type_name) {
                         free(isym->struct_type_name);
                         isym->struct_type_name = strdup(stmt->as.let.type_name);
+                    } else if (inferred == TYPE_LIST_GENERIC) {
+                        /* A list whose element I did not infer names none, never
+                         * one inherited from an earlier same-named binding. */
+                        free(isym->struct_type_name);
+                        isym->struct_type_name = NULL;
                     }
                 }
                 return TYPE_VOID;
@@ -6055,6 +6060,17 @@ static Type check_statement_impl(TypeChecker *tc, ASTNode *stmt) {
                     
                     /* Mark as resource if the struct type is a resource */
                     mark_variable_as_resource_if_needed(tc->env, stmt->as.let.name, stmt->as.let.type_name);
+                }
+            }
+            /* A declared List<Element> names its own element, never one inherited
+             * from an earlier same-named binding in this file. */
+            sym = env_get_var(tc->env, stmt->as.let.name);
+            if (sym && original_declared_type == TYPE_LIST_GENERIC) {
+                free(sym->struct_type_name);
+                sym->struct_type_name = stmt->as.let.type_name ? strdup(stmt->as.let.type_name) : NULL;
+                if (stmt->as.let.type_name && !sym->struct_type_name) {
+                    fputs("I cannot retain this declared list element identity.\n", stderr);
+                    exit(1);
                 }
             }
             
@@ -9266,6 +9282,13 @@ register_function_pass1:;
                         free(param_sym->struct_type_name);
                         param_sym->struct_type_name = strdup(param_type_info->generic_name);
                     }
+                    /* A List<Element> parameter names its own element, never one
+                     * inherited from an earlier same-named binding in this file. */
+                    else if (param_type == TYPE_LIST_GENERIC) {
+                        free(param_sym->struct_type_name);
+                        param_sym->struct_type_name = item->as.function.params[j].struct_type_name ?
+                            strdup(item->as.function.params[j].struct_type_name) : NULL;
+                    }
                 }
             }
 
@@ -10070,6 +10093,13 @@ register_function_pass2:;
                     else if (param_type == TYPE_UNION && param_type_info && param_type_info->generic_name) {
                         free(param_sym->struct_type_name);
                         param_sym->struct_type_name = strdup(param_type_info->generic_name);
+                    }
+                    /* A List<Element> parameter names its own element, never one
+                     * inherited from an earlier same-named binding in this file. */
+                    else if (param_type == TYPE_LIST_GENERIC) {
+                        free(param_sym->struct_type_name);
+                        param_sym->struct_type_name = item->as.function.params[j].struct_type_name ?
+                            strdup(item->as.function.params[j].struct_type_name) : NULL;
                     }
                 }
             }
