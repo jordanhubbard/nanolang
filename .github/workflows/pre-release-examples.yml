@@ -50,8 +50,11 @@ jobs:
             runner: ubuntu-24.04
           - platform: linux-arm64
             runner: ubuntu-24.04-arm
+          # GitHub retired macos-14 ("configuration 'macos-14-arm64-us-default' is
+          # not supported", run 50244377612); xcode-27 is the hosted macOS label my
+          # qualification workflows already use.
           - platform: macos-arm64
-            runner: macos-14
+            runner: xcode-27
     steps:
       - name: Checkout code
         uses: actions/checkout@v4

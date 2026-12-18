@@ -62,6 +62,8 @@ class PreReleaseWorkflowTests(unittest.TestCase):
         # ubuntu-latest carries binutils 2.46, which my capture predicate refuses.
         self.assertEqual(runners["linux-x64"], "ubuntu-24.04")
         self.assertEqual(runners["linux-arm64"], "ubuntu-24.04-arm")
+        # macos-14 is retired on hosted runners (run 50244377612).
+        self.assertEqual(runners["macos-arm64"], "xcode-27")
         self.assertIn("examples_qualification.py run", runs(job))
 
     def test_receipt_requires_every_leg(self):
