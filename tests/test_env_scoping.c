@@ -360,6 +360,21 @@ static void test_public_global_import_identity(void) {
     free_environment(env);
 }
 
+/* I free a nested record that bindings do not release (they release only a
+ * record's top level): its values, STRING storage and, when owned, names. */
+static void free_nested_record(StructValue *r) {
+    for (int i = 0; i < r->field_count; i++) {
+        if (!r->names_shared) free(r->field_names[i]);
+        if (r->field_values[i].type == VAL_STRING) gc_release(r->field_values[i].as.string_val);
+    }
+    if (!r->names_shared) {
+        free(r->field_names);
+        free(r->struct_name);
+    }
+    free(r->field_values);
+    free(r);
+}
+
 /* #1298: binding copies share one interned, immutable name vector. A copy
  * still owns fresh field values, fresh STRING storage and fresh nested
  * records; host-returned records regain owned names. */
@@ -398,6 +413,7 @@ static void test_shared_record_names(void) {
     CHECK(a->field_values[0].as.int_val == 3, "copies remain independent values");
 
     /* Reassignment releases the old record without freeing shared names. */
+    StructValue *b_inner = b->field_values[2].as.struct_val;
     env_set_var(env, "b", caller);
     StructValue *b2 = env_get_var(env, "b")->value.as.struct_val;
     CHECK(b2->field_names == a->field_names && strcmp(b2->field_names[1], "name") == 0,
@@ -424,19 +440,16 @@ static void test_shared_record_names(void) {
     }
     CHECK(strcmp(a->field_names[2], "inner") == 0, "freeing host names leaves shared names intact");
 
+    StructValue *b2_inner = b2->field_values[2].as.struct_val;
     free_environment(env);
+    free_nested_record(a_inner);
+    free_nested_record(b_inner);
+    free_nested_record(b2_inner);
     gc_release(inner_fields[0].as.string_val);
     gc_release(fields[1].as.string_val);
-    for (StructValue *r = inner.as.struct_val; r; r = (r == inner.as.struct_val) ? caller.as.struct_val : NULL) {
-        for (int i = 0; i < r->field_count; i++) {
-            free(r->field_names[i]);
-            if (r->field_values[i].type == VAL_STRING) gc_release(r->field_values[i].as.string_val);
-        }
-        free(r->field_names);
-        free(r->field_values);
-        free(r->struct_name);
-        free(r);
-    }
+    free_nested_record(caller.as.struct_val->field_values[2].as.struct_val);
+    free_nested_record(inner.as.struct_val);
+    free_nested_record(caller.as.struct_val);
     gc_shutdown();
 }
 
