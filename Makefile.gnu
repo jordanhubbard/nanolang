@@ -6920,6 +6920,13 @@ test-quick test-units: test-full-suite-workflow
 test-full-suite-workflow:
 	python3 -m unittest -v tests.test_full_suite_workflow
 
+.PHONY: test-examples-index
+# I keep docs/EXAMPLES_INDEX.md, the example docs and examples/ aligned, and run the
+# v5.2.0 REPL session and NanoISA tour when their binaries exist (#1688).
+test-quick test-units: test-examples-index
+test-examples-index:
+	python3 -m unittest -v tests.test_examples_index
+
 .PHONY: test-one-ir-product-invariants
 # I attach this to test-quick too, because my hosted CI runs test-quick and not test-units; it takes under a second.
 test-quick test-units: test-one-ir-product-invariants

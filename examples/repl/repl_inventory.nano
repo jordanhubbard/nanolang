@@ -1,0 +1,54 @@
+# Example: REPL Inventory Session
+# Purpose: I define records and functions that a live nanolang-repl session loads, inspects and extends
+# Features: structs, functions, shadow tests, nanolang-repl :load, :env, interactive definitions
+# Difficulty: Beginner
+# Category: repl
+# Prerequisites: nl_struct, nl_functions_basic
+# Track: learn
+# Build: local
+# Dependencies: bin/nanolang-repl for the scripted session (make repl)
+# Tags: repl, records, shadow-tested, native-compatible, nanoisa-compatible
+# Expected Output: bolts on hand: 14
+#
+# Interactive (from the repository root):
+#   bin/nanolang-repl
+#   nano> :load examples/repl/repl_inventory.nano
+#   nano> (line_total (restock Item { name: "bolt", count: 10, price: 3 } 4))
+#   => 42
+#
+# Scripted and checked against repl_inventory.expected:
+#   make -C examples repl-session
+
+struct Item {
+    name: string,
+    count: int,
+    price: int
+}
+
+fn line_total(item: Item) -> int {
+    return (* item.count item.price)
+}
+
+shadow line_total {
+    assert (== (line_total Item { name: "bolt", count: 3, price: 4 }) 12)
+}
+
+fn restock(item: Item, extra: int) -> Item {
+    return Item { name: item.name, count: (+ item.count extra), price: item.price }
+}
+
+shadow restock {
+    let more: Item = (restock Item { name: "nut", count: 1, price: 2 } 4)
+    assert (== more.count 5)
+    assert (== more.name "nut")
+}
+
+fn main() -> int {
+    let bolts: Item = (restock Item { name: "bolt", count: 10, price: 3 } 4)
+    (println (+ "bolts on hand: " (int_to_string bolts.count)))
+    return (- (line_total bolts) 42)
+}
+
+shadow main {
+    assert (== (main) 0)
+}

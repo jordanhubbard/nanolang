@@ -1,0 +1,117 @@
+# Example: File Service Round Trip
+# Purpose: I write bytes to a granted temporary file through the NSI File service and read them back through Result values
+# Features: service declaration, NSI catalog, resource File owner, borrows, Result variants, match, shadow tests
+# Difficulty: Advanced
+# Category: services
+# Prerequisites: nl_ownership_borrows, nl_records_unions, nl_result_propagation
+# Track: modules
+# Build: local
+# Dependencies: filesystem.nsi.json (nsi:nanolang/filesystem catalog 1)
+# Grants: --allow-temporary-files
+# Tags: nsi, file-service, result, affine, shadow-tested, native-compatible, nanoisa-compatible
+# Expected Output: exit status 42 when run with --allow-temporary-files; exit 1 without the grant
+
+# The catalog generates the File resource, the FileError/ReadByte records and
+# one Result union per method (OpenResult, WriteResult, PositionResult,
+# ReadResult, CloseResult). Each has Ok and Error variants that I must match.
+#
+# Build and run (from the repository root):
+#   cd examples/services
+#   ../../bin/nanoc_c file_service_roundtrip.nano --allow-temporary-files -o /tmp/frt
+#   /tmp/frt --allow-temporary-files; echo $?     # 42
+#   /tmp/frt; echo $?                             # 1: no grant, no file access
+#
+# I declare catalog 1. The declaration grants no host authority by itself: the
+# compiler needs --allow-temporary-files to run my service shadows, and the
+# program needs --allow-temporary-files at run time to open a temporary file.
+service "nsi:nanolang/filesystem" catalog 1 from "filesystem.nsi.json"
+
+# I write one byte through a mutable borrow and report the byte count, or -1.
+fn put(file: &mut File, value: int) -> int {
+    match (write_byte file value) {
+        Ok(count) => { return count }
+        Error(error) => { return -1 }
+    }
+}
+
+shadow put {
+    match (temp) {
+        Ok(opened) => {
+            let mut file: File = opened
+            assert (== (put &mut file 7) 1)
+            match (close file) {
+                Ok() => {}
+                Error(error) => { assert false }
+            }
+        }
+        Error(error) => { assert false }
+    }
+}
+
+# I read one byte, or return -1 at end of file or on a service error.
+fn take(file: &mut File) -> int {
+    match (read_byte file) {
+        Ok(read) => {
+            if read.eof { return -1 }
+            return read.value
+        }
+        Error(error) => { return -1 }
+    }
+}
+
+shadow take {
+    match (temp) {
+        Ok(opened) => {
+            let mut file: File = opened
+            assert (== (put &mut file 200) 1)
+            match (rewind &mut file) {
+                Ok() => {}
+                Error(error) => { assert false }
+            }
+            assert (== (take &mut file) 200)
+            assert (== (take &mut file) -1)
+            match (close file) {
+                Ok() => {}
+                Error(error) => { assert false }
+            }
+        }
+        Error(error) => { assert false }
+    }
+}
+
+# I write 40 and 2, rewind, read both back, and consume the owner with close.
+fn round_trip() -> int {
+    match (temp) {
+        Error(error) => { return -1 }
+        Ok(opened) => {
+            let mut file: File = opened
+            let a: int = (put &mut file 40)
+            let b: int = (put &mut file 2)
+            let mut total: int = 0
+            match (rewind &mut file) {
+                Ok() => {
+                    set total (+ (take &mut file) (take &mut file))
+                }
+                Error(error) => { set total -2 }
+            }
+            match (close file) {
+                Ok() => {}
+                Error(error) => { return -3 }
+            }
+            if (!= (+ a b) 2) { return -4 }
+            return total
+        }
+    }
+}
+
+shadow round_trip {
+    assert (== (round_trip) 42)
+}
+
+fn main() -> int {
+    return (round_trip)
+}
+
+shadow main {
+    assert (== (main) 42)
+}

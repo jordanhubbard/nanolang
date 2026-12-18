@@ -48,6 +48,13 @@ fail() {
     failures=$((failures + 1))
 }
 
+# An example may declare the host grants its service shadows need in a
+# `# Grants:` header line (examples/services/). I pass exactly those flags, the
+# same way examples/Makefile does, and nothing else.
+grants_for() {
+    sed -n 's/^# Grants:[[:space:]]*//p' "$1" | head -n 1
+}
+
 echo "=========================================="
 echo "NanoVM example coverage"
 echo "=========================================="
@@ -119,7 +126,8 @@ skipped=0
 while read -r src; do
     [ -n "$src" ] || continue
     log="$work_dir/build.log"
-    if ("$REPO_ROOT/$VM_COMPILER" "$EXAMPLES_DIR/$src" --emit-nvm \
+    # shellcheck disable=SC2046
+    if ("$REPO_ROOT/$VM_COMPILER" "$EXAMPLES_DIR/$src" $(grants_for "$EXAMPLES_DIR/$src") --emit-nvm \
             -o "$work_dir/out.nvm") > "$log" 2>&1; then
         continue
     else
@@ -169,7 +177,8 @@ now_compiles=""
 while read -r src; do
     [ -n "$src" ] || continue
     [ -f "$EXAMPLES_DIR/$src" ] || continue
-    if ("$REPO_ROOT/$VM_COMPILER" "$EXAMPLES_DIR/$src" --emit-nvm \
+    # shellcheck disable=SC2046
+    if ("$REPO_ROOT/$VM_COMPILER" "$EXAMPLES_DIR/$src" $(grants_for "$EXAMPLES_DIR/$src") --emit-nvm \
             -o "$work_dir/out.nvm") > /dev/null 2>&1; then
         now_compiles="$now_compiles
        $src"

@@ -1,0 +1,92 @@
+# Example: Records and Unions
+# Purpose: I model shapes as nominal records nested in a tagged union and fold them with exhaustive, guarded match
+# Features: structs, nested records, record destructuring, unions with record payloads, match, match guards, shadow tests
+# Difficulty: Intermediate
+# Category: language
+# Prerequisites: nl_struct, nl_union_types
+# Track: learn
+# Build: local
+# Dependencies: none
+# Tags: records, unions, match, shadow-tested, native-compatible, nanoisa-compatible
+# Expected Output: total 48
+
+struct Point {
+    x: int,
+    y: int
+}
+
+struct Rect {
+    origin: Point,
+    width: int,
+    height: int
+}
+
+# Each variant carries named record fields. A union value is exactly one of them.
+union Shape {
+    Dot { at: Point },
+    Box { rect: Rect },
+    Segment { start: Point, stop: Point }
+}
+
+fn manhattan(a: Point, b: Point) -> int {
+    let Point { x, y } = a
+    return (+ (abs (- x b.x)) (abs (- y b.y)))
+}
+
+shadow manhattan {
+    assert (== (manhattan Point { x: 0, y: 0 } Point { x: 3, y: -4 }) 7)
+}
+
+# Every variant must be handled; the compiler rejects a missing arm.
+fn area(shape: Shape) -> int {
+    match shape {
+        Dot(_dot) => { return 0 }
+        Box(b) => { return (* b.rect.width b.rect.height) }
+        Segment(_segment) => { return 0 }
+    }
+}
+
+shadow area {
+    assert (== (area Shape.Box { rect: Rect { origin: Point { x: 1, y: 1 }, width: 3, height: 4 } }) 12)
+    assert (== (area Shape.Dot { at: Point { x: 5, y: 5 } }) 0)
+}
+
+# A guard refines one variant: vertical segments take the short path.
+fn extent(shape: Shape) -> int {
+    let mut result: int = 0
+    match shape {
+        Dot(_dot) => { set result 0 }
+        Box(b) => { set result (+ b.rect.width b.rect.height) }
+        Segment(s) if (== s.start.x s.stop.x) => { set result (abs (- s.stop.y s.start.y)) }
+        Segment(s) => { set result (manhattan s.start s.stop) }
+    }
+    return result
+}
+
+shadow extent {
+    assert (== (extent Shape.Segment { start: Point { x: 2, y: 1 }, stop: Point { x: 2, y: 9 } }) 8)
+    assert (== (extent Shape.Segment { start: Point { x: 0, y: 0 }, stop: Point { x: 1, y: 1 } }) 2)
+    assert (== (extent Shape.Box { rect: Rect { origin: Point { x: 0, y: 0 }, width: 2, height: 3 } }) 5)
+}
+
+fn score(shape: Shape) -> int {
+    return (+ (area shape) (extent shape))
+}
+
+shadow score {
+    assert (== (score Shape.Box { rect: Rect { origin: Point { x: 0, y: 0 }, width: 5, height: 6 } }) 41)
+    assert (== (score Shape.Dot { at: Point { x: 9, y: 9 } }) 0)
+}
+
+fn main() -> int {
+    let dot: Shape = Shape.Dot { at: Point { x: 0, y: 0 } }
+    let box: Shape = Shape.Box { rect: Rect { origin: Point { x: 0, y: 0 }, width: 5, height: 6 } }
+    let line: Shape = Shape.Segment { start: Point { x: 0, y: 0 }, stop: Point { x: 3, y: 4 } }
+    let total: int = (+ (score dot) (+ (score box) (score line)))
+    (println (+ "total " (int_to_string total)))
+    return (- total 48)
+}
+
+shadow main {
+    assert (== (main) 0)
+}
