@@ -63,7 +63,14 @@ jobs:
       run:
         shell: bash
     steps:
+      # docs/evidence holds paths longer than Windows MAX_PATH (checkout failed in
+      # run 50251880900); no leg needs it, so I leave it out on every platform.
       - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/*
 
       - name: Install build dependencies (Linux)
         id: deps-linux
