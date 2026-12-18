@@ -4508,6 +4508,9 @@ static Value eval_call_impl(ASTNode *node, Environment *env, const char *bound_n
                         }
                     }
                     list_int_push(list, (int64_t)sv_copy);
+                    /* #1649: the shallow copy retains the record's array fields, so
+                     * the caller must keep its literal temporaries (#1266). */
+                    g_eval_opaque_struct_retains++;
                 } else {
                     /* For non-struct types, store as int */
                     list_int_push(list, args[1].as.int_val);
@@ -4580,11 +4583,13 @@ static Value eval_call_impl(ASTNode *node, Environment *env, const char *bound_n
             }
             if (strcmp(operation, "set") == 0) {
                 List_int *list = (List_int*)args[0].as.int_val;
+                if (args[2].type == VAL_STRUCT) g_eval_opaque_struct_retains++;  /* #1649 */
                 list_int_set(list, args[1].as.int_val, args[2].as.int_val);
                 return create_void();
             }
             if (strcmp(operation, "insert") == 0) {
                 List_int *list = (List_int*)args[0].as.int_val;
+                if (args[2].type == VAL_STRUCT) g_eval_opaque_struct_retains++;  /* #1649 */
                 list_int_insert(list, args[1].as.int_val, args[2].as.int_val);
                 return create_void();
             }

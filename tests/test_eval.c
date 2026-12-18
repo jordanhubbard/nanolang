@@ -2981,6 +2981,57 @@ void test_eval_ephemeral_static_array_arguments(void) {
     run_ctx_free(&ctx);
 }
 
+/* #1649: the generic list_T_push/set/insert path shallow-copies a record whose
+ * array fields still alias the caller's literal temporaries. The call that
+ * stored the record must keep those temporaries; otherwise a later read of the
+ * retained record's array field sees freed storage. */
+void test_eval_generic_list_retains_literal_arrays(void) {
+    RunCtx ctx;
+    ASSERT(run_ctx_init(&ctx,
+        "struct S { name: string, xs: array<int>, tags: array<string> }\n"
+        "struct Holder { items: List<S> }\n"
+        "fn store(h: Holder, a: array<int>, t: array<string>) -> Holder {\n"
+        "  let mut items: List<S> = h.items\n"
+        "  (list_S_push items S { name: \"n\", xs: a, tags: t })\n"
+        "  return Holder { items: items }\n"
+        "}\n"
+        "fn replace(h: Holder, a: array<int>) -> Holder {\n"
+        "  let mut items: List<S> = h.items\n"
+        "  (list_S_set items 0 S { name: \"r\", xs: a, tags: [\"r\"] })\n"
+        "  return Holder { items: items }\n"
+        "}\n"
+        "fn build(k: int) -> Holder {\n"
+        "  let h: Holder = Holder { items: (list_S_new) }\n"
+        "  return (store h [k, (+ k 1)] [\"tag\"])\n"
+        "}\n"
+        "fn first(k: int) -> int {\n"
+        "  let h: Holder = (build k)\n"
+        "  let s: S = (list_S_get h.items 0)\n"
+        "  return (+ (at s.xs 0) (at s.xs 1))\n"
+        "}\n"
+        "shadow first { assert (== (first 5) 11) assert (== (first 7) 15) }\n"
+        "fn tag() -> string {\n"
+        "  let h: Holder = (build 1)\n"
+        "  return (at (list_S_get h.items 0).tags 0)\n"
+        "}\n"
+        "shadow tag { assert (== (tag) \"tag\") }\n"
+        "fn replaced() -> int {\n"
+        "  let h: Holder = (replace (build 1) [40, 2])\n"
+        "  let s: S = (list_S_get h.items 0)\n"
+        "  return (+ (at s.xs 0) (at s.xs 1))\n"
+        "}\n"
+        "shadow replaced { assert (== (replaced) 42) }\n"
+        "fn main() -> int { return 0 }\n"
+        "shadow main { assert (== (main) 0) }\n"));
+    ASSERT(run_shadow_tests(ctx.program, ctx.env, false));
+    for (int i = 0; i < 20; i++) {
+        Value value = call_function("replaced", NULL, 0, ctx.env);
+        ASSERT_EQ(value.type, VAL_INT);
+        ASSERT_EQ(value.as.int_val, 42);
+    }
+    run_ctx_free(&ctx);
+}
+
 void test_eval_static_array_alias_reclaim(void) {
     RunCtx ctx;
     ASSERT(run_ctx_init(&ctx,
@@ -4013,6 +4064,7 @@ int main(void) {
     TEST(eval_epoch_milliseconds);
     TEST(eval_call_dispatch_names);
     TEST(eval_ephemeral_static_array_arguments);
+    TEST(eval_generic_list_retains_literal_arrays);
     TEST(eval_string_sibling_mutation_lease);
 
     printf("\n✓ All eval tests passed!\n");
