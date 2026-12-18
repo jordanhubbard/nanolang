@@ -66,6 +66,11 @@ typedef struct {
     char **field_names;      /* Array of field names */
     Value *field_values;     /* Array of field values */
     int field_count;         /* Number of fields */
+    /* #1298: nonzero when struct_name and field_names (array and strings) are
+     * an interned, process-lifetime vector shared by interpreter record copies.
+     * Release paths free only owned names. Zero for records built by
+     * create_struct and for caller-initialized records. */
+    int names_shared;
 } StructValue;
 
 /* Union value (tagged union) */
@@ -1055,6 +1060,8 @@ Symbol *env_get_declared_global(Environment *env, const ASTNode *declaration);
 Symbol *env_get_var_visible_at(Environment *env, const char *name, int line, int column);
 /* I assign one exact binding, for example a checked global declaration. */
 void env_set_binding(Environment *env, Symbol *binding, Value value);
+/* #1298: I record that a binding now holds a managed string value. */
+void env_note_binding_value(Value value);
 void env_set_var(Environment *env, const char *name, Value value);
 void env_define_function(Environment *env, Function func);
 Function *env_get_function(Environment *env, const char *name);
@@ -1121,6 +1128,15 @@ char *nl_unescape_string(const char *raw);
 Value create_void(void);
 Value create_array(ValueType elem_type, int length, int capacity);
 Value create_struct(const char *struct_name, char **field_names, Value *field_values, int field_count);
+/* #1298: I copy a record as create_struct does (fresh field-value array, fresh
+ * STRING fields, recursively copied nested records) but share its interned
+ * name vector instead of duplicating every name. */
+Value nl_record_copy(const StructValue *record);
+/* #1298: I give a copy shell the interned names of src. */
+void nl_record_share_names(StructValue *dst, const StructValue *src);
+/* #1298: I convert a record and its nested records to owned names in place,
+ * so a host caller may free them as it frees create_struct output. */
+void nl_record_own_names(StructValue *record);
 Value create_union(const char *union_name, int variant_index, const char *variant_name, 
                    char **field_names, Value *field_values, int field_count);
 Value create_function(const char *function_name, FunctionSignature *signature);

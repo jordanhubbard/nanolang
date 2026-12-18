@@ -4497,6 +4497,7 @@ static Value eval_call_impl(ASTNode *node, Environment *env, const char *bound_n
                     StructValue *sv_copy = malloc(sizeof(StructValue));
                     sv_copy->struct_name = strdup(args[1].as.struct_val->struct_name);
                     sv_copy->field_count = args[1].as.struct_val->field_count;
+                    sv_copy->names_shared = 0;
                     sv_copy->field_names = malloc(sizeof(char*) * sv_copy->field_count);
                     sv_copy->field_values = malloc(sizeof(Value) * sv_copy->field_count);
                     for (int i = 0; i < sv_copy->field_count; i++) {
@@ -5392,12 +5393,15 @@ static Value eval_call_impl(ASTNode *node, Environment *env, const char *bound_n
             fprintf(stderr, "Error: Out of memory copying struct return value\n");
             exit(1);
         }
-        dst->struct_name = strdup(src->struct_name);
+        /* #1298: the return copy shares its record's interned names. */
+        nl_record_share_names(dst, src);
         dst->field_count = src->field_count;
-        dst->field_names = malloc(sizeof(char*) * dst->field_count);
-        dst->field_values = malloc(sizeof(Value) * dst->field_count);
+        dst->field_values = malloc(sizeof(Value) * (size_t)(dst->field_count > 0 ? dst->field_count : 1));
+        if (!dst->field_values) {
+            fprintf(stderr, "Error: Out of memory copying struct return value\n");
+            exit(1);
+        }
         for (int i = 0; i < dst->field_count; i++) {
-            dst->field_names[i] = strdup(src->field_names[i]);
             dst->field_values[i] = src->field_values[i];
             if (dst->field_values[i].type == VAL_STRING && dst->field_values[i].as.string_val) {
                 dst->field_values[i].as.string_val = strdup(dst->field_values[i].as.string_val);
@@ -5465,11 +5469,13 @@ static void discard_literal_record(StructValue *record) {
             if (gc_is_managed(field.as.string_val)) gc_release(field.as.string_val);
             else free(field.as.string_val);
         }
-        free(record->field_names[i]);
+        if (!record->names_shared) free(record->field_names[i]);
     }
-    free(record->field_names);
+    if (!record->names_shared) {
+        free(record->field_names);
+        free(record->struct_name);
+    }
     free(record->field_values);
-    free(record->struct_name);
     free(record);
 }
 
@@ -5497,6 +5503,8 @@ static Value eval_expression(ASTNode *expr, Environment *env) {
             return create_float(expr->as.float_val);
 
         case AST_STRING: {
+            /* #1298: without a backslash, decoding returns an identical copy. */
+            if (!strchr(expr->as.string_val, '\\')) return create_string(expr->as.string_val);
             char *unescaped = nl_unescape_string(expr->as.string_val);
             Value v = create_string(unescaped);
             free(unescaped);
@@ -6539,6 +6547,7 @@ static Value eval_statement(ASTNode *stmt, Environment *env) {
                             default: break;
                         }
                         env->symbols[loop_var_index].value = elem;
+                        env_note_binding_value(elem);
                         if (elem.type == VAL_FUNCTION)
                             env->symbols[loop_var_index].type = TYPE_FUNCTION;
                         result = eval_statement(stmt->as.for_stmt.body, env);
@@ -6574,6 +6583,7 @@ static Value eval_statement(ASTNode *stmt, Environment *env) {
                             default: break;
                         }
                         env->symbols[loop_var_index].value = elem;
+                        env_note_binding_value(elem);
                         result = eval_statement(stmt->as.for_stmt.body, env);
                         if (result.is_return) { eval_pop_binding_metadata(env, loop_var_index); return result; }
                         if (result.is_break) { result = create_void(); break; }
@@ -6594,6 +6604,7 @@ static Value eval_statement(ASTNode *stmt, Environment *env) {
                     if (!lst) { eval_pop_binding_metadata(env, loop_var_index); return create_void(); }
                     for (int idx = 0; idx < lst->length; idx++) {
                         env->symbols[loop_var_index].value = create_string(lst->data[idx]);
+                        env_note_binding_value(env->symbols[loop_var_index].value);
                         result = eval_statement(stmt->as.for_stmt.body, env);
                         if (result.is_return) { eval_pop_binding_metadata(env, loop_var_index); return result; }
                         if (result.is_break) { result = create_void(); break; }
@@ -7267,6 +7278,8 @@ static Value call_function_at(const char *name, Value *args, int arg_count,
     if (result.type == VAL_STRING) {
         return_value = create_string(result.as.string_val);
     }
+    /* #1298: a host caller owns returned record names, as with create_struct. */
+    if (result.type == VAL_STRUCT) nl_record_own_names(result.as.struct_val);
     
     /* #1140: an owned returned callable moves to the host caller. */
     if (result.type == VAL_FUNCTION &&

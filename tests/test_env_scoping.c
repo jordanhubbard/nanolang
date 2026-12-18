@@ -19,6 +19,7 @@
 
 #include "nanolang.h"
 #include "runtime/gc.h"
+#include "builtins_registry.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -359,6 +360,149 @@ static void test_public_global_import_identity(void) {
     free_environment(env);
 }
 
+/* #1298: binding copies share one interned, immutable name vector. A copy
+ * still owns fresh field values, fresh STRING storage and fresh nested
+ * records; host-returned records regain owned names. */
+static void test_shared_record_names(void) {
+    gc_init();
+    Environment *env = create_environment();
+    char *inner_names[] = {"label"};
+    Value inner_fields[] = {create_string("inner text")};
+    Value inner = create_struct("Inner", inner_names, inner_fields, 1);
+    char *names[] = {"id", "name", "inner"};
+    Value fields[] = {create_int(3), create_string("outer text"), inner};
+    Value caller = create_struct("Outer", names, fields, 3);
+    CHECK(!caller.as.struct_val->names_shared, "create_struct keeps owned names");
+
+    env_define_var(env, "a", TYPE_STRUCT, true, caller);
+    StructValue *a = env_get_var(env, "a")->value.as.struct_val;
+    CHECK(a != caller.as.struct_val && a->names_shared, "a binding copies into a shared-name record");
+    CHECK(a->field_names != caller.as.struct_val->field_names &&
+          strcmp(a->struct_name, "Outer") == 0 && strcmp(a->field_names[2], "inner") == 0,
+          "the shared vector is the table's own copy of the names");
+    CHECK(a->field_values[1].as.string_val != caller.as.struct_val->field_values[1].as.string_val &&
+          strcmp(a->field_values[1].as.string_val, "outer text") == 0 &&
+          gc_get_header(a->field_values[1].as.string_val)->ref_count == 1,
+          "a copied STRING field keeps independent storage");
+    StructValue *a_inner = a->field_values[2].as.struct_val;
+    CHECK(a_inner != caller.as.struct_val->field_values[2].as.struct_val && a_inner->names_shared,
+          "a nested record is copied with shared names");
+
+    env_define_var(env, "b", TYPE_STRUCT, true, env_get_var(env, "a")->value);
+    StructValue *b = env_get_var(env, "b")->value.as.struct_val;
+    CHECK(b != a && b->field_names == a->field_names && b->struct_name == a->struct_name,
+          "a copy of a shared record reuses the same vector");
+    CHECK(b->field_values[2].as.struct_val->field_names == a_inner->field_names,
+          "nested copies reuse their vector too");
+    b->field_values[0] = create_int(9);
+    CHECK(a->field_values[0].as.int_val == 3, "copies remain independent values");
+
+    /* Reassignment releases the old record without freeing shared names. */
+    env_set_var(env, "b", caller);
+    StructValue *b2 = env_get_var(env, "b")->value.as.struct_val;
+    CHECK(b2->field_names == a->field_names && strcmp(b2->field_names[1], "name") == 0,
+          "an equal-content owned record interns to the existing vector");
+
+    /* A host caller may free returned names as it frees create_struct output. */
+    Value hosted = nl_record_copy(a);
+    nl_record_own_names(hosted.as.struct_val);
+    StructValue *h = hosted.as.struct_val;
+    CHECK(!h->names_shared && h->field_names != a->field_names &&
+          strcmp(h->field_names[1], "name") == 0, "host conversion owns top-level names");
+    StructValue *h_inner = h->field_values[2].as.struct_val;
+    CHECK(!h_inner->names_shared && h_inner->field_names != a_inner->field_names,
+          "host conversion owns nested names");
+    for (StructValue *r = h_inner; r; r = (r == h_inner) ? h : NULL) {
+        for (int i = 0; i < r->field_count; i++) {
+            free(r->field_names[i]);
+            if (r->field_values[i].type == VAL_STRING) gc_release(r->field_values[i].as.string_val);
+        }
+        free(r->field_names);
+        free(r->field_values);
+        free(r->struct_name);
+        free(r);
+    }
+    CHECK(strcmp(a->field_names[2], "inner") == 0, "freeing host names leaves shared names intact");
+
+    free_environment(env);
+    gc_release(inner_fields[0].as.string_val);
+    gc_release(fields[1].as.string_val);
+    for (StructValue *r = inner.as.struct_val; r; r = (r == inner.as.struct_val) ? caller.as.struct_val : NULL) {
+        for (int i = 0; i < r->field_count; i++) {
+            free(r->field_names[i]);
+            if (r->field_values[i].type == VAL_STRING) gc_release(r->field_values[i].as.string_val);
+        }
+        free(r->field_names);
+        free(r->field_values);
+        free(r->struct_name);
+        free(r);
+    }
+    gc_shutdown();
+}
+
+/* #1298: the string alias retain stays exact when a never-bound string skips
+ * the symbol-table search. */
+static void test_string_alias_retains(void) {
+    gc_init();
+    Environment *env = create_environment();
+    Value fresh = create_string("alias text");
+    char *text = fresh.as.string_val;
+    env_define_var(env, "s", TYPE_STRING, false, fresh);
+    CHECK(gc_get_header(text)->ref_count == 1, "a fresh string bound once is not retained");
+    env_define_var(env, "r", TYPE_STRING, true, fresh);
+    CHECK(gc_get_header(text)->ref_count == 2, "a second binding of the same string retains it");
+    env_set_var(env, "r", create_string("other"));
+    CHECK(gc_get_header(text)->ref_count == 1 && strcmp(env_get_var(env, "s")->value.as.string_val,
+          "alias text") == 0, "reassigning the alias leaves the first binding valid");
+    Value other = env_get_var(env, "r")->value;
+    env_define_var(env, "t", TYPE_STRING, true, create_string("t"));
+    env_set_var(env, "t", other);
+    CHECK(gc_get_header(other.as.string_val)->ref_count == 2,
+          "assigning a bound string to another binding retains it");
+    Value never = create_string("never bound");
+    env_define_var(env, "u", TYPE_STRING, true, create_string("u"));
+    env_set_var(env, "u", never);
+    CHECK(gc_get_header(never.as.string_val)->ref_count == 1,
+          "assigning a never-bound string does not retain it");
+    free_environment(env);
+    gc_shutdown();
+}
+
+/* #1298: the indexed builtin lookup answers exactly what an ordered scan of
+ * BUILTIN_LANG registry entries answers. */
+static void test_builtin_lookup_matches_registry(void) {
+    Environment *env = create_environment();
+    int checked = 0;
+    for (int i = 0; i < builtin_registry_count; i++) {
+        const BuiltinEntry *entry = &builtin_registry[i];
+        if (!(entry->flags & BUILTIN_LANG) || strchr(entry->name, '.') ||
+            builtin_is_array_operation(entry->name) || strcmp(entry->name, "array_push") == 0) continue;
+        int first = -1;
+        for (int j = 0; j < builtin_registry_count && first < 0; j++)
+            if ((builtin_registry[j].flags & BUILTIN_LANG) && strcmp(builtin_registry[j].name, entry->name) == 0)
+                first = j;
+        Function *found = env_get_function(env, entry->name);
+        CHECK(found && found->name == builtin_registry[first].name &&
+              found->param_count == builtin_registry[first].arity &&
+              found->return_type == builtin_registry[first].return_type,
+              "an indexed builtin lookup returns the first registry entry");
+        checked++;
+    }
+    CHECK(checked > 50, "I check the language builtins");
+    CHECK(env_get_function(env, "not_a_registered_builtin") == NULL, "an unknown name is not a builtin");
+    for (int i = 0; i < builtin_registry_count; i++) {
+        if (builtin_registry[i].flags & BUILTIN_LANG) continue;
+        bool also_lang = false;
+        for (int j = 0; j < builtin_registry_count; j++)
+            if ((builtin_registry[j].flags & BUILTIN_LANG) && strcmp(builtin_registry[j].name, builtin_registry[i].name) == 0)
+                also_lang = true;
+        if (!also_lang && !strchr(builtin_registry[i].name, '.'))
+            CHECK(env_get_function(env, builtin_registry[i].name) == NULL,
+                  "a non-language registry entry is not a language builtin");
+    }
+    free_environment(env);
+}
+
 int main(void) {
     printf("\n[env_scoping] symbol visibility is confined to one file...\n\n");
     test_lookup_ignores_other_files();
@@ -373,6 +517,9 @@ int main(void) {
     test_retained_block_bounds();
     test_union_owns_string_payload();
     test_borrowed_record_identity();
+    test_shared_record_names();
+    test_string_alias_retains();
+    test_builtin_lookup_matches_registry();
     printf("\n=== %d passed, %d failed ===\n", g_pass, g_fail);
     return g_fail == 0 ? 0 : 1;
 }

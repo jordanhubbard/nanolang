@@ -94,6 +94,18 @@ static inline void* gc_header_to_ptr(GCHeader* header) {
 /* Check if pointer is GC-managed (for safety) */
 bool gc_is_managed(void* ptr);
 
+/* #1298: a sticky header bit recording that an interpreter environment binding
+ * has held this managed object. A fresh allocation starts clear; the bit is
+ * never cleared. A clear bit proves no binding holds the object, so an
+ * environment can skip its exact alias search. Callers pass a managed pointer. */
+#define GC_FLAG_ENV_BOUND 0x0001u
+static inline bool gc_env_bound_mark(void* ptr) {
+    GCHeader* header = gc_get_header(ptr);
+    bool was_bound = (header->flags & GC_FLAG_ENV_BOUND) != 0;
+    header->flags |= GC_FLAG_ENV_BOUND;
+    return was_bound;
+}
+
 /* Deprecated compatibility setting; it does not enable cycle collection. */
 void gc_set_cycle_detection_enabled(bool enabled);
 

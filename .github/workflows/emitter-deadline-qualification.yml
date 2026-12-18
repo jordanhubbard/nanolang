@@ -1,0 +1,100 @@
+name: Emitter deadline qualification
+
+# #1298: I qualify the unchanged C-seed shadow-emitter setup
+# (bin/nanoc_c tests/selfhost_shadow_emitter.nano) at its original 10-second
+# shadow limit and 300-second setup budget on Linux and the macOS xcode-27
+# leg, then run the unchanged native shadow-emitter suite and retain a
+# receipt. Only the bootstrap step gets the larger finite shadow limit that
+# every bootstrap job uses; the gate and suite steps remove every override.
+
+on:
+  push:
+    branches: [main, vteam/nanolang-work, 'fix/1298-*']
+    paths:
+      - '.github/workflows/emitter-deadline-qualification.yml'
+      - 'scripts/emitter_deadline_receipt.py'
+      - 'Makefile.gnu'
+      - 'src/**'
+      - 'src_nano/**'
+      - 'tests/selfhost_shadow_emitter.nano'
+      - 'tests/test_native_shadow_emitter.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  emitter-deadline:
+    name: Emitter deadline (${{ matrix.os }})
+    runs-on: ${{ matrix.os == 'ubuntu-latest' && 'ubuntu-24.04' || matrix.os }}
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, xcode-27]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Linux dependencies
+        if: runner.os == 'Linux'
+        timeout-minutes: 25
+        run: |
+          ./scripts/ci-apt-install.sh build-essential pkg-config libssl-dev libffi-dev \
+            libsqlite3-dev libsdl2-dev libsdl2-image-dev libsdl2-mixer-dev \
+            libsdl2-ttf-dev libutf8proc-dev
+
+      - name: Install Darwin dependencies
+        if: runner.os == 'macOS'
+        timeout-minutes: 20
+        run: |
+          ./scripts/ci-brew-install.sh llvm pkg-config openssl sqlite sdl2 \
+            sdl2_image sdl2_mixer sdl2_ttf utf8proc
+          sqlite_header="$(brew --prefix)/include/sqlite3.h"
+          if [[ ! -e "$sqlite_header" ]]; then
+            ln -s "$(brew --prefix sqlite)/include/sqlite3.h" "$sqlite_header"
+          fi
+          printf 'CC=%s/bin/clang\n' "$(brew --prefix llvm)" >> "$GITHUB_ENV"
+          printf 'NANO_NATIVE_TEST_CC=%s/bin/clang\n' "$(brew --prefix llvm)" >> "$GITHUB_ENV"
+
+      - name: Select qualified Darwin capture tools
+        if: runner.os == 'macOS'
+        run: python3 scripts/ci_select_capture_clang.py
+
+      - name: Record source identity
+        run: |
+          mkdir -p .test_output/emitter-deadline
+          git rev-parse HEAD > .test_output/emitter-deadline/revision.txt
+          git diff --exit-code HEAD
+          uname -a > .test_output/emitter-deadline/host.txt
+          "${CC:-cc}" --version > .test_output/emitter-deadline/compiler.txt 2>&1
+          sysctl -n machdep.cpu.brand_string hw.ncpu hw.memsize >> .test_output/emitter-deadline/host.txt 2>/dev/null \
+            || nproc >> .test_output/emitter-deadline/host.txt
+
+      - name: Bootstrap both compiler generations
+        timeout-minutes: 180
+        env:
+          BOOTSTRAP_NANOISA_TIMEOUT: '5400'
+          NANO_SHADOW_TIMEOUT_SECONDS: '120'
+        run: |
+          set -o pipefail
+          make -f Makefile.gnu CC="${CC:-cc}" bootstrap3 nano_virt nano_vm nanoisa_dump nvm2c nvm2c-runtime \
+            2>&1 | tee .test_output/emitter-deadline/bootstrap.log
+
+      - name: Qualify C-seed emitter setup and the native shadow-emitter suite at the original deadline
+        timeout-minutes: 60
+        run: |
+          set -o pipefail
+          env -u NANO_SHADOW_TIMEOUT_SECONDS -u NANO_SHADOW_TRACE \
+            python3 scripts/emitter_deadline_receipt.py --out .test_output/emitter-deadline \
+            2>&1 | tee .test_output/emitter-deadline/qualification.log
+
+      - name: Upload receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: emitter-deadline-${{ matrix.os }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .test_output/emitter-deadline
+          retention-days: 30
