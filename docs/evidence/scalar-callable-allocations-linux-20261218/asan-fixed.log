@@ -1,0 +1,11 @@
+allocator: ASan __sanitizer_get_current_allocated_bytes, 5000 calls per batch
+probe: +2097152 then +0
+direct    warm +0 first +0 second +0 bytes
+bound     warm +0 first +0 second +0 bytes
+returned  warm +0 first +0 second +0 bytes
+passed    warm +0 first +0 second +0 bytes
+rec       warm +5376 first +0 second +0 bytes
+escaped   warm +0 first +0 second +0 bytes
+blockret  warm +0 first +0 second +0 bytes
+forwarded warm +0 first +0 second +0 bytes
+nested    warm +0 first +0 second +0 bytes

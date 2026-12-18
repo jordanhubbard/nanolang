@@ -216,6 +216,23 @@ static Symbol *eval_binding(ASTNode *node, Environment *env, const char *name) {
     return env_get_var(env, name);
 }
 
+/* #1140: An identifier naming a function (not a binding) evaluates to a fresh
+ * function value that nobody else owns. A binding read borrows its slot. I
+ * adopt only the fresh value; every borrowed value is still copied. */
+static bool eval_fresh_function_identifier(ASTNode *expression, Environment *env,
+                                           Value value) {
+    if (value.type != VAL_FUNCTION || !expression ||
+        expression->type != AST_IDENTIFIER) return false;
+    Symbol *source = eval_binding(expression, env, expression->as.identifier);
+    return !(source && source->value.type == VAL_FUNCTION &&
+             source->value.as.function_val.function_name ==
+                 value.as.function_val.function_name);
+}
+
+/* #1140: The name pointer of an owned function value travelling to the active
+ * call boundary as a return. The call adopts it instead of copying it. */
+static const char *g_eval_owned_function_return = NULL;
+
 /* I keep checked dispatch and shadow failure accounting shared by every call route. */
 static Value eval_foreign_call(Function *func, Value *args, int arg_count,
                                Environment *env, int line, int column) {
@@ -403,6 +420,24 @@ static Value eval_scoped_block(ASTNode **statements, int count, Environment *env
         if (symbol->value.type == VAL_STRING) {
             if (gc_is_managed(symbol->value.as.string_val)) gc_release(symbol->value.as.string_val);
             else free(symbol->value.as.string_val);
+        } else if (symbol->value.type == VAL_FUNCTION) {
+            /* #1140: a block-local callable binding owns its name and signature.
+             * A return of that exact value takes the ownership to the call. */
+            if (result.type == VAL_FUNCTION &&
+                result.as.function_val.function_name ==
+                    symbol->value.as.function_val.function_name) {
+                if (result.is_return) {
+                    g_eval_owned_function_return = result.as.function_val.function_name;
+                } else {
+                    result = create_function(result.as.function_val.function_name,
+                        copy_function_signature(result.as.function_val.signature));
+                    free(symbol->value.as.function_val.function_name);
+                    free_function_signature(symbol->value.as.function_val.signature);
+                }
+            } else {
+                free(symbol->value.as.function_val.function_name);
+                free_function_signature(symbol->value.as.function_val.signature);
+            }
         }
     }
     env->symbol_count = first;
@@ -3651,9 +3686,12 @@ static Value eval_call_impl(ASTNode *node, Environment *env, const char *bound_n
 
     /* Evaluate arguments */
     Value args[16];  /* Max args for function calls */
+    bool fresh_args[16] = {false};
     for (int i = 0; i < node->as.call.arg_count; i++) {
         args[i] = eval_expression(node->as.call.args[i], env);
         if (args[i].is_return) return args[i];
+        fresh_args[i] = i < 16 &&
+            eval_fresh_function_identifier(node->as.call.args[i], env, args[i]);
     }
 
     /* File operations */
@@ -5281,7 +5319,8 @@ static Value eval_call_impl(ASTNode *node, Environment *env, const char *bound_n
         if (param_value.type == VAL_STRING) {
             param_value = create_string(args[i].as.string_val);
         }
-        if (param_value.type == VAL_FUNCTION) {
+        /* #1140: I adopt a fresh callable argument; a borrowed one is copied. */
+        if (param_value.type == VAL_FUNCTION && !(i < 16 && fresh_args[i])) {
             FunctionSignature *sig_copy = copy_function_signature(param_value.as.function_val.signature);
             param_value = create_function(param_value.as.function_val.function_name, sig_copy);
         }
@@ -5298,11 +5337,15 @@ static Value eval_call_impl(ASTNode *node, Environment *env, const char *bound_n
     const char *saved_source_file = env_current_file(env);
     env_set_current_file(env, func->source_file);
     Value result = create_void();
+    const char *saved_owned_function_return = g_eval_owned_function_return;
+    g_eval_owned_function_return = NULL;
     for (int i = 0; i < func->body->as.block.count; i++) {
         ASTNode *stmt = func->body->as.block.statements[i];
         if (stmt->type == AST_RETURN) {
             if (stmt->as.return_stmt.value) {
                 result = eval_expression(stmt->as.return_stmt.value, env);
+                if (eval_fresh_function_identifier(stmt->as.return_stmt.value, env, result))
+                    g_eval_owned_function_return = result.as.function_val.function_name;
             }
             break;
         }
@@ -5330,8 +5373,13 @@ static Value eval_call_impl(ASTNode *node, Environment *env, const char *bound_n
     if (result.type == VAL_STRING) {
         return_value = create_string(result.as.string_val);
     } else if (result.type == VAL_FUNCTION) {
-        FunctionSignature *sig_copy = copy_function_signature(result.as.function_val.signature);
-        return_value = create_function(result.as.function_val.function_name, sig_copy);
+        /* #1140: An owned returned callable moves to the caller; a borrowed one
+         * (a parameter, local or global binding) is copied before unwinding. */
+        if (!g_eval_owned_function_return ||
+            g_eval_owned_function_return != result.as.function_val.function_name) {
+            FunctionSignature *sig_copy = copy_function_signature(result.as.function_val.signature);
+            return_value = create_function(result.as.function_val.function_name, sig_copy);
+        }
     } else if (result.type == VAL_STRUCT && result.as.struct_val) {
         StructValue *src = result.as.struct_val;
         StructValue *dst = malloc(sizeof(StructValue));
@@ -5357,6 +5405,8 @@ static Value eval_call_impl(ASTNode *node, Environment *env, const char *bound_n
         return_value.is_continue = false;
         return_value.as.struct_val = dst;
     }
+
+    g_eval_owned_function_return = saved_owned_function_return;
 
     /* I consume only returns addressed to this call, not an enclosing handler owner. */
     return_value.is_return = result.is_return && result.return_target &&
@@ -6069,6 +6119,8 @@ static Value eval_expression(ASTNode *expr, Environment *env) {
                 result = create_void();
             }
             if (result.is_return) return result;
+            if (eval_fresh_function_identifier(expr->as.return_stmt.value, env, result))
+                g_eval_owned_function_return = result.as.function_val.function_name;
             result.is_return = true;
             result.return_target = g_eval_return_target;
             return result;
@@ -6574,6 +6626,8 @@ static Value eval_statement(ASTNode *stmt, Environment *env) {
                 result = create_void();
             }
             if (result.is_return) return result;
+            if (eval_fresh_function_identifier(stmt->as.return_stmt.value, env, result))
+                g_eval_owned_function_return = result.as.function_val.function_name;
             result.is_return = true;  /* Mark as return value */
             result.return_target = g_eval_return_target;
             result.is_break = false;
@@ -7198,7 +7252,11 @@ static Value call_function_at(const char *name, Value *args, int arg_count,
     env->current_module = func->module_name;
     const char *saved_source_file = env_current_file(env);
     env_set_current_file(env, func->source_file);
+    const char *saved_owned_function_return = g_eval_owned_function_return;
+    g_eval_owned_function_return = NULL;
     Value result = eval_statement(func->body, env);
+    const char *owned_function_return = g_eval_owned_function_return;
+    g_eval_owned_function_return = saved_owned_function_return;
     g_eval_return_target = saved_return_target;
     env->current_module = saved_module_context;
     env_set_current_file(env, saved_source_file);
@@ -7210,7 +7268,11 @@ static Value call_function_at(const char *name, Value *args, int arg_count,
         return_value = create_string(result.as.string_val);
     }
     
-    if (result.type == VAL_FUNCTION) return_value = copy_array_callable(result);
+    /* #1140: an owned returned callable moves to the host caller. */
+    if (result.type == VAL_FUNCTION &&
+        (!owned_function_return ||
+         owned_function_return != result.as.function_val.function_name))
+        return_value = copy_array_callable(result);
 
     /* I consume only this activation's return, after preserving its value. */
     return_value.is_return = result.is_return && result.return_target &&

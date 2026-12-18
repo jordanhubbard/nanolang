@@ -1,0 +1,2 @@
+SUMMARY: AddressSanitizer: 19656 byte(s) leaked in 972 allocation(s).
+exit 2

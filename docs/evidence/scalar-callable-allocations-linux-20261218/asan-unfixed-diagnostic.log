@@ -1,0 +1,400 @@
+FAIL 4 routes exceeded 4096 bytes
+
+=================================================================
+==522628==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 640000 byte(s) in 10000 object(s) allocated from:
+    #0 0x7609f8430340 in calloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:77
+    #1 0x5ed31bbd3628 in payload_alloc src/env.c:2144
+    #2 0x5ed31bbf7db7 in function_signature_from_function src/env.c:2363
+    #3 0x5ed31be7bbb2 in eval_expression src/eval.c:5499
+    #4 0x5ed31be87fc7 in eval_statement src/eval.c:6326
+    #5 0x5ed31be934c8 in eval_scoped_block src/eval.c:386
+    #6 0x5ed31be8d534 in eval_statement src/eval.c:6585
+    #7 0x5ed31be95cbc in call_function_at src/eval.c:7201
+    #8 0x5ed31be5c5ff in call_function src/eval.c:7243
+    #9 0x5ed31ba04b97 in batch tests/test_eval_scalar_callable_allocations.c:51
+    #10 0x5ed31ba261b1 in main tests/test_eval_scalar_callable_allocations.c:84
+    #11 0x7609f752a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #12 0x7609f752a28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #13 0x5ed31ba02ef4 in _start (/tmp/d1140/asan/obj/test_eval_scalar_callable_allocations+0x7bdef4) (BuildId: 8dc4a277a157a61f76f49fc630027b3b30052cc4)
+
+Direct leak of 640000 byte(s) in 10000 object(s) allocated from:
+    #0 0x7609f8430340 in calloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:77
+    #1 0x5ed31bbd3628 in payload_alloc src/env.c:2144
+    #2 0x5ed31bbf7db7 in function_signature_from_function src/env.c:2363
+    #3 0x5ed31be7bbb2 in eval_expression src/eval.c:5499
+    #4 0x5ed31be87fc7 in eval_statement src/eval.c:6326
+    #5 0x5ed31be934c8 in eval_scoped_block src/eval.c:386
+    #6 0x5ed31be8d534 in eval_statement src/eval.c:6585
+    #7 0x5ed31be95cbc in call_function_at src/eval.c:7201
+    #8 0x5ed31be5c5ff in call_function src/eval.c:7243
+    #9 0x5ed31ba04b97 in batch tests/test_eval_scalar_callable_allocations.c:51
+    #10 0x5ed31ba26203 in main tests/test_eval_scalar_callable_allocations.c:85
+    #11 0x7609f752a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #12 0x7609f752a28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #13 0x5ed31ba02ef4 in _start (/tmp/d1140/asan/obj/test_eval_scalar_callable_allocations+0x7bdef4) (BuildId: 8dc4a277a157a61f76f49fc630027b3b30052cc4)
+
+Direct leak of 640000 byte(s) in 10000 object(s) allocated from:
+    #0 0x7609f8430340 in calloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:77
+    #1 0x5ed31bbd3628 in payload_alloc src/env.c:2144
+    #2 0x5ed31bbf7db7 in function_signature_from_function src/env.c:2363
+    #3 0x5ed31be7bbb2 in eval_expression src/eval.c:5499
+    #4 0x5ed31be87fc7 in eval_statement src/eval.c:6326
+    #5 0x5ed31be934c8 in eval_scoped_block src/eval.c:386
+    #6 0x5ed31be8d534 in eval_statement src/eval.c:6585
+    #7 0x5ed31be95cbc in call_function_at src/eval.c:7201
+    #8 0x5ed31be5c5ff in call_function src/eval.c:7243
+    #9 0x5ed31ba04b97 in batch tests/test_eval_scalar_callable_allocations.c:51
+    #10 0x5ed31ba2615f in main tests/test_eval_scalar_callable_allocations.c:83
+    #11 0x7609f752a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #12 0x7609f752a28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #13 0x5ed31ba02ef4 in _start (/tmp/d1140/asan/obj/test_eval_scalar_callable_allocations+0x7bdef4) (BuildId: 8dc4a277a157a61f76f49fc630027b3b30052cc4)
+
+Direct leak of 320000 byte(s) in 5000 object(s) allocated from:
+    #0 0x7609f8430340 in calloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:77
+    #1 0x5ed31bbd3628 in payload_alloc src/env.c:2144
+    #2 0x5ed31bbf7db7 in function_signature_from_function src/env.c:2363
+    #3 0x5ed31be7bbb2 in eval_expression src/eval.c:5499
+    #4 0x5ed31be785a5 in eval_call_impl src/eval.c:5305
+    #5 0x5ed31be7c60b in eval_call src/eval.c:3473
+    #6 0x5ed31be7c60b in eval_expression src/eval.c:5523
+    #7 0x5ed31be87fc7 in eval_statement src/eval.c:6326
+    #8 0x5ed31be934c8 in eval_scoped_block src/eval.c:386
+    #9 0x5ed31be8d534 in eval_statement src/eval.c:6585
+    #10 0x5ed31be95cbc in call_function_at src/eval.c:7201
+    #11 0x5ed31be5c5ff in call_function src/eval.c:7243
+    #12 0x5ed31ba04b97 in batch tests/test_eval_scalar_callable_allocations.c:51
+    #13 0x5ed31ba261b1 in main tests/test_eval_scalar_callable_allocations.c:84
+    #14 0x7609f752a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #15 0x7609f752a28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #16 0x5ed31ba02ef4 in _start (/tmp/d1140/asan/obj/test_eval_scalar_callable_allocations+0x7bdef4) (BuildId: 8dc4a277a157a61f76f49fc630027b3b30052cc4)
+
+Direct leak of 320000 byte(s) in 5000 object(s) allocated from:
+    #0 0x7609f8430340 in calloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:77
+    #1 0x5ed31bbd3628 in payload_alloc src/env.c:2144
+    #2 0x5ed31bbf7db7 in function_signature_from_function src/env.c:2363
+    #3 0x5ed31be7bbb2 in eval_expression src/eval.c:5499
+    #4 0x5ed31be67b6e in eval_call_impl src/eval.c:3655
+    #5 0x5ed31be7c60b in eval_call src/eval.c:3473
+    #6 0x5ed31be7c60b in eval_expression src/eval.c:5523
+    #7 0x5ed31be8d377 in eval_statement src/eval.c:6572
+    #8 0x5ed31be934c8 in eval_scoped_block src/eval.c:386
+    #9 0x5ed31be8d534 in eval_statement src/eval.c:6585
+    #10 0x5ed31be95cbc in call_function_at src/eval.c:7201
+    #11 0x5ed31be5c5ff in call_function src/eval.c:7243
+    #12 0x5ed31ba04b97 in batch tests/test_eval_scalar_callable_allocations.c:51
+    #13 0x5ed31ba26203 in main tests/test_eval_scalar_callable_allocations.c:85
+    #14 0x7609f752a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #15 0x7609f752a28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #16 0x5ed31ba02ef4 in _start (/tmp/d1140/asan/obj/test_eval_scalar_callable_allocations+0x7bdef4) (BuildId: 8dc4a277a157a61f76f49fc630027b3b30052cc4)
+
+Direct leak of 320000 byte(s) in 5000 object(s) allocated from:
+    #0 0x7609f8430340 in calloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:77
+    #1 0x5ed31bbd3628 in payload_alloc src/env.c:2144
+    #2 0x5ed31bbec76d in payload_signature src/env.c:2176
+    #3 0x5ed31bbf4cc0 in copy_function_signature src/env.c:2357
+    #4 0x5ed31be788cd in eval_call_impl src/eval.c:5333
+    #5 0x5ed31be7c60b in eval_call src/eval.c:3473
+    #6 0x5ed31be7c60b in eval_expression src/eval.c:5523
+    #7 0x5ed31be87fc7 in eval_statement src/eval.c:6326
+    #8 0x5ed31be934c8 in eval_scoped_block src/eval.c:386
+    #9 0x5ed31be8d534 in eval_statement src/eval.c:6585
+    #10 0x5ed31be95cbc in call_function_at src/eval.c:7201
+    #11 0x5ed31be5c5ff in call_function src/eval.c:7243
+    #12 0x5ed31ba04b97 in batch tests/test_eval_scalar_callable_allocations.c:51
+    #13 0x5ed31ba2615f in main tests/test_eval_scalar_callable_allocations.c:83
+    #14 0x7609f752a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #15 0x7609f752a28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #16 0x5ed31ba02ef4 in _start (/tmp/d1140/asan/obj/test_eval_scalar_callable_allocations+0x7bdef4) (BuildId: 8dc4a277a157a61f76f49fc630027b3b30052cc4)
+
+Direct leak of 320000 byte(s) in 5000 object(s) allocated from:
+    #0 0x7609f8430340 in calloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:77
+    #1 0x5ed31bbd3628 in payload_alloc src/env.c:2144
+    #2 0x5ed31bbf7db7 in function_signature_from_function src/env.c:2363
+    #3 0x5ed31be7bbb2 in eval_expression src/eval.c:5499
+    #4 0x5ed31be67b6e in eval_call_impl src/eval.c:3655
+    #5 0x5ed31be7c60b in eval_call src/eval.c:3473
+    #6 0x5ed31be7c60b in eval_expression src/eval.c:5523
+    #7 0x5ed31be8d377 in eval_statement src/eval.c:6572
+    #8 0x5ed31be934c8 in eval_scoped_block src/eval.c:386
+    #9 0x5ed31be8d534 in eval_statement src/eval.c:6585
+    #10 0x5ed31be95cbc in call_function_at src/eval.c:7201
+    #11 0x5ed31be5c5ff in call_function src/eval.c:7243
+    #12 0x5ed31ba04b97 in batch tests/test_eval_scalar_callable_allocations.c:51
+    #13 0x5ed31ba2615f in main tests/test_eval_scalar_callable_allocations.c:83
+    #14 0x7609f752a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #15 0x7609f752a28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #16 0x5ed31ba02ef4 in _start (/tmp/d1140/asan/obj/test_eval_scalar_callable_allocations+0x7bdef4) (BuildId: 8dc4a277a157a61f76f49fc630027b3b30052cc4)
+
+Direct leak of 320000 byte(s) in 5000 object(s) allocated from:
+    #0 0x7609f8430340 in calloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:77
+    #1 0x5ed31bbd3628 in payload_alloc src/env.c:2144
+    #2 0x5ed31bbf7db7 in function_signature_from_function src/env.c:2363
+    #3 0x5ed31be7bbb2 in eval_expression src/eval.c:5499
+    #4 0x5ed31be67b6e in eval_call_impl src/eval.c:3655
+    #5 0x5ed31be7c60b in eval_call src/eval.c:3473
+    #6 0x5ed31be7c60b in eval_expression src/eval.c:5523
+    #7 0x5ed31be8d377 in eval_statement src/eval.c:6572
+    #8 0x5ed31be934c8 in eval_scoped_block src/eval.c:386
+    #9 0x5ed31be8d534 in eval_statement src/eval.c:6585
+    #10 0x5ed31be95cbc in call_function_at src/eval.c:7201
+    #11 0x5ed31be5c5ff in call_function src/eval.c:7243
+    #12 0x5ed31ba04b97 in batch tests/test_eval_scalar_callable_allocations.c:51
+    #13 0x5ed31ba261b1 in main tests/test_eval_scalar_callable_allocations.c:84
+    #14 0x7609f752a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #15 0x7609f752a28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #16 0x5ed31ba02ef4 in _start (/tmp/d1140/asan/obj/test_eval_scalar_callable_allocations+0x7bdef4) (BuildId: 8dc4a277a157a61f76f49fc630027b3b30052cc4)
+
+Direct leak of 320000 byte(s) in 5000 object(s) allocated from:
+    #0 0x7609f8430340 in calloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:77
+    #1 0x5ed31bbd3628 in payload_alloc src/env.c:2144
+    #2 0x5ed31bbec76d in payload_signature src/env.c:2176
+    #3 0x5ed31bbf4cc0 in copy_function_signature src/env.c:2357
+    #4 0x5ed31be788cd in eval_call_impl src/eval.c:5333
+    #5 0x5ed31be7c60b in eval_call src/eval.c:3473
+    #6 0x5ed31be7c60b in eval_expression src/eval.c:5523
+    #7 0x5ed31be87fc7 in eval_statement src/eval.c:6326
+    #8 0x5ed31be934c8 in eval_scoped_block src/eval.c:386
+    #9 0x5ed31be8d534 in eval_statement src/eval.c:6585
+    #10 0x5ed31be95cbc in call_function_at src/eval.c:7201
+    #11 0x5ed31be5c5ff in call_function src/eval.c:7243
+    #12 0x5ed31ba04b97 in batch tests/test_eval_scalar_callable_allocations.c:51
+    #13 0x5ed31ba26203 in main tests/test_eval_scalar_callable_allocations.c:85
+    #14 0x7609f752a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #15 0x7609f752a28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #16 0x5ed31ba02ef4 in _start (/tmp/d1140/asan/obj/test_eval_scalar_callable_allocations+0x7bdef4) (BuildId: 8dc4a277a157a61f76f49fc630027b3b30052cc4)
+
+Direct leak of 320000 byte(s) in 5000 object(s) allocated from:
+    #0 0x7609f8430340 in calloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:77
+    #1 0x5ed31bbd3628 in payload_alloc src/env.c:2144
+    #2 0x5ed31bbec76d in payload_signature src/env.c:2176
+    #3 0x5ed31bbf4cc0 in copy_function_signature src/env.c:2357
+    #4 0x5ed31be788cd in eval_call_impl src/eval.c:5333
+    #5 0x5ed31be7c60b in eval_call src/eval.c:3473
+    #6 0x5ed31be7c60b in eval_expression src/eval.c:5523
+    #7 0x5ed31be87fc7 in eval_statement src/eval.c:6326
+    #8 0x5ed31be934c8 in eval_scoped_block src/eval.c:386
+    #9 0x5ed31be8d534 in eval_statement src/eval.c:6585
+    #10 0x5ed31be95cbc in call_function_at src/eval.c:7201
+    #11 0x5ed31be5c5ff in call_function src/eval.c:7243
+    #12 0x5ed31ba04b97 in batch tests/test_eval_scalar_callable_allocations.c:51
+    #13 0x5ed31ba261b1 in main tests/test_eval_scalar_callable_allocations.c:84
+    #14 0x7609f752a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #15 0x7609f752a28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #16 0x5ed31ba02ef4 in _start (/tmp/d1140/asan/obj/test_eval_scalar_callable_allocations+0x7bdef4) (BuildId: 8dc4a277a157a61f76f49fc630027b3b30052cc4)
+
+Direct leak of 320000 byte(s) in 5000 object(s) allocated from:
+    #0 0x7609f8430340 in calloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:77
+    #1 0x5ed31bbd3628 in payload_alloc src/env.c:2144
+    #2 0x5ed31bbf7db7 in function_signature_from_function src/env.c:2363
+    #3 0x5ed31be7bbb2 in eval_expression src/eval.c:5499
+    #4 0x5ed31be785a5 in eval_call_impl src/eval.c:5305
+    #5 0x5ed31be7c60b in eval_call src/eval.c:3473
+    #6 0x5ed31be7c60b in eval_expression src/eval.c:5523
+    #7 0x5ed31be87fc7 in eval_statement src/eval.c:6326
+    #8 0x5ed31be934c8 in eval_scoped_block src/eval.c:386
+    #9 0x5ed31be8d534 in eval_statement src/eval.c:6585
+    #10 0x5ed31be95cbc in call_function_at src/eval.c:7201
+    #11 0x5ed31be5c5ff in call_function src/eval.c:7243
+    #12 0x5ed31ba04b97 in batch tests/test_eval_scalar_callable_allocations.c:51
+    #13 0x5ed31ba26203 in main tests/test_eval_scalar_callable_allocations.c:85
+    #14 0x7609f752a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #15 0x7609f752a28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #16 0x5ed31ba02ef4 in _start (/tmp/d1140/asan/obj/test_eval_scalar_callable_allocations+0x7bdef4) (BuildId: 8dc4a277a157a61f76f49fc630027b3b30052cc4)
+
+Direct leak of 320000 byte(s) in 5000 object(s) allocated from:
+    #0 0x7609f8430340 in calloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:77
+    #1 0x5ed31bbd3628 in payload_alloc src/env.c:2144
+    #2 0x5ed31bbf7db7 in function_signature_from_function src/env.c:2363
+    #3 0x5ed31be7bbb2 in eval_expression src/eval.c:5499
+    #4 0x5ed31be785a5 in eval_call_impl src/eval.c:5305
+    #5 0x5ed31be7c60b in eval_call src/eval.c:3473
+    #6 0x5ed31be7c60b in eval_expression src/eval.c:5523
+    #7 0x5ed31be87fc7 in eval_statement src/eval.c:6326
+    #8 0x5ed31be934c8 in eval_scoped_block src/eval.c:386
+    #9 0x5ed31be8d534 in eval_statement src/eval.c:6585
+    #10 0x5ed31be95cbc in call_function_at src/eval.c:7201
+    #11 0x5ed31be5c5ff in call_function src/eval.c:7243
+    #12 0x5ed31ba04b97 in batch tests/test_eval_scalar_callable_allocations.c:51
+    #13 0x5ed31ba2615f in main tests/test_eval_scalar_callable_allocations.c:83
+    #14 0x7609f752a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #15 0x7609f752a28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #16 0x5ed31ba02ef4 in _start (/tmp/d1140/asan/obj/test_eval_scalar_callable_allocations+0x7bdef4) (BuildId: 8dc4a277a157a61f76f49fc630027b3b30052cc4)
+
+Direct leak of 80000 byte(s) in 10000 object(s) allocated from:
+    #0 0x7609f842a4e8 in strdup ../../../../src/libsanitizer/asan/asan_interceptors.cpp:578
+    #1 0x5ed31bbf8cc9 in create_function src/env.c:2472
+    #2 0x5ed31be7bfb0 in eval_expression src/eval.c:5510
+    #3 0x5ed31be87fc7 in eval_statement src/eval.c:6326
+    #4 0x5ed31be934c8 in eval_scoped_block src/eval.c:386
+    #5 0x5ed31be8d534 in eval_statement src/eval.c:6585
+    #6 0x5ed31be95cbc in call_function_at src/eval.c:7201
+    #7 0x5ed31be5c5ff in call_function src/eval.c:7243
+    #8 0x5ed31ba04b97 in batch tests/test_eval_scalar_callable_allocations.c:51
+    #9 0x5ed31ba26203 in main tests/test_eval_scalar_callable_allocations.c:85
+    #10 0x7609f752a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #11 0x7609f752a28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #12 0x5ed31ba02ef4 in _start (/tmp/d1140/asan/obj/test_eval_scalar_callable_allocations+0x7bdef4) (BuildId: 8dc4a277a157a61f76f49fc630027b3b30052cc4)
+
+Direct leak of 80000 byte(s) in 10000 object(s) allocated from:
+    #0 0x7609f842a4e8 in strdup ../../../../src/libsanitizer/asan/asan_interceptors.cpp:578
+    #1 0x5ed31bbf8cc9 in create_function src/env.c:2472
+    #2 0x5ed31be7bfb0 in eval_expression src/eval.c:5510
+    #3 0x5ed31be87fc7 in eval_statement src/eval.c:6326
+    #4 0x5ed31be934c8 in eval_scoped_block src/eval.c:386
+    #5 0x5ed31be8d534 in eval_statement src/eval.c:6585
+    #6 0x5ed31be95cbc in call_function_at src/eval.c:7201
+    #7 0x5ed31be5c5ff in call_function src/eval.c:7243
+    #8 0x5ed31ba04b97 in batch tests/test_eval_scalar_callable_allocations.c:51
+    #9 0x5ed31ba2615f in main tests/test_eval_scalar_callable_allocations.c:83
+    #10 0x7609f752a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #11 0x7609f752a28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #12 0x5ed31ba02ef4 in _start (/tmp/d1140/asan/obj/test_eval_scalar_callable_allocations+0x7bdef4) (BuildId: 8dc4a277a157a61f76f49fc630027b3b30052cc4)
+
+Direct leak of 80000 byte(s) in 10000 object(s) allocated from:
+    #0 0x7609f842a4e8 in strdup ../../../../src/libsanitizer/asan/asan_interceptors.cpp:578
+    #1 0x5ed31bbf8cc9 in create_function src/env.c:2472
+    #2 0x5ed31be7bfb0 in eval_expression src/eval.c:5510
+    #3 0x5ed31be87fc7 in eval_statement src/eval.c:6326
+    #4 0x5ed31be934c8 in eval_scoped_block src/eval.c:386
+    #5 0x5ed31be8d534 in eval_statement src/eval.c:6585
+    #6 0x5ed31be95cbc in call_function_at src/eval.c:7201
+    #7 0x5ed31be5c5ff in call_function src/eval.c:7243
+    #8 0x5ed31ba04b97 in batch tests/test_eval_scalar_callable_allocations.c:51
+    #9 0x5ed31ba261b1 in main tests/test_eval_scalar_callable_allocations.c:84
+    #10 0x7609f752a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #11 0x7609f752a28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #12 0x5ed31ba02ef4 in _start (/tmp/d1140/asan/obj/test_eval_scalar_callable_allocations+0x7bdef4) (BuildId: 8dc4a277a157a61f76f49fc630027b3b30052cc4)
+
+Direct leak of 40000 byte(s) in 5000 object(s) allocated from:
+    #0 0x7609f842a4e8 in strdup ../../../../src/libsanitizer/asan/asan_interceptors.cpp:578
+    #1 0x5ed31bbf8cc9 in create_function src/env.c:2472
+    #2 0x5ed31be788ea in eval_call_impl src/eval.c:5334
+    #3 0x5ed31be7c60b in eval_call src/eval.c:3473
+    #4 0x5ed31be7c60b in eval_expression src/eval.c:5523
+    #5 0x5ed31be87fc7 in eval_statement src/eval.c:6326
+    #6 0x5ed31be934c8 in eval_scoped_block src/eval.c:386
+    #7 0x5ed31be8d534 in eval_statement src/eval.c:6585
+    #8 0x5ed31be95cbc in call_function_at src/eval.c:7201
+    #9 0x5ed31be5c5ff in call_function src/eval.c:7243
+    #10 0x5ed31ba04b97 in batch tests/test_eval_scalar_callable_allocations.c:51
+    #11 0x5ed31ba261b1 in main tests/test_eval_scalar_callable_allocations.c:84
+    #12 0x7609f752a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #13 0x7609f752a28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #14 0x5ed31ba02ef4 in _start (/tmp/d1140/asan/obj/test_eval_scalar_callable_allocations+0x7bdef4) (BuildId: 8dc4a277a157a61f76f49fc630027b3b30052cc4)
+
+Direct leak of 40000 byte(s) in 5000 object(s) allocated from:
+    #0 0x7609f842a4e8 in strdup ../../../../src/libsanitizer/asan/asan_interceptors.cpp:578
+    #1 0x5ed31bbf8cc9 in create_function src/env.c:2472
+    #2 0x5ed31be7bfb0 in eval_expression src/eval.c:5510
+    #3 0x5ed31be785a5 in eval_call_impl src/eval.c:5305
+    #4 0x5ed31be7c60b in eval_call src/eval.c:3473
+    #5 0x5ed31be7c60b in eval_expression src/eval.c:5523
+    #6 0x5ed31be87fc7 in eval_statement src/eval.c:6326
+    #7 0x5ed31be934c8 in eval_scoped_block src/eval.c:386
+    #8 0x5ed31be8d534 in eval_statement src/eval.c:6585
+    #9 0x5ed31be95cbc in call_function_at src/eval.c:7201
+    #10 0x5ed31be5c5ff in call_function src/eval.c:7243
+    #11 0x5ed31ba04b97 in batch tests/test_eval_scalar_callable_allocations.c:51
+    #12 0x5ed31ba261b1 in main tests/test_eval_scalar_callable_allocations.c:84
+    #13 0x7609f752a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #14 0x7609f752a28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #15 0x5ed31ba02ef4 in _start (/tmp/d1140/asan/obj/test_eval_scalar_callable_allocations+0x7bdef4) (BuildId: 8dc4a277a157a61f76f49fc630027b3b30052cc4)
+
+Direct leak of 40000 byte(s) in 5000 object(s) allocated from:
+    #0 0x7609f842a4e8 in strdup ../../../../src/libsanitizer/asan/asan_interceptors.cpp:578
+    #1 0x5ed31bbf8cc9 in create_function src/env.c:2472
+    #2 0x5ed31be7bfb0 in eval_expression src/eval.c:5510
+    #3 0x5ed31be67b6e in eval_call_impl src/eval.c:3655
+    #4 0x5ed31be7c60b in eval_call src/eval.c:3473
+    #5 0x5ed31be7c60b in eval_expression src/eval.c:5523
+    #6 0x5ed31be8d377 in eval_statement src/eval.c:6572
+    #7 0x5ed31be934c8 in eval_scoped_block src/eval.c:386
+    #8 0x5ed31be8d534 in eval_statement src/eval.c:6585
+    #9 0x5ed31be95cbc in call_function_at src/eval.c:7201
+    #10 0x5ed31be5c5ff in call_function src/eval.c:7243
+    #11 0x5ed31ba04b97 in batch tests/test_eval_scalar_callable_allocations.c:51
+    #12 0x5ed31ba26203 in main tests/test_eval_scalar_callable_allocations.c:85
+    #13 0x7609f752a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #14 0x7609f752a28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #15 0x5ed31ba02ef4 in _start (/tmp/d1140/asan/obj/test_eval_scalar_callable_allocations+0x7bdef4) (BuildId: 8dc4a277a157a61f76f49fc630027b3b30052cc4)
+
+Direct leak of 40000 byte(s) in 5000 object(s) allocated from:
+    #0 0x7609f842a4e8 in strdup ../../../../src/libsanitizer/asan/asan_interceptors.cpp:578
+    #1 0x5ed31bbf8cc9 in create_function src/env.c:2472
+    #2 0x5ed31be788ea in eval_call_impl src/eval.c:5334
+    #3 0x5ed31be7c60b in eval_call src/eval.c:3473
+    #4 0x5ed31be7c60b in eval_expression src/eval.c:5523
+    #5 0x5ed31be87fc7 in eval_statement src/eval.c:6326
+    #6 0x5ed31be934c8 in eval_scoped_block src/eval.c:386
+    #7 0x5ed31be8d534 in eval_statement src/eval.c:6585
+    #8 0x5ed31be95cbc in call_function_at src/eval.c:7201
+    #9 0x5ed31be5c5ff in call_function src/eval.c:7243
+    #10 0x5ed31ba04b97 in batch tests/test_eval_scalar_callable_allocations.c:51
+    #11 0x5ed31ba2615f in main tests/test_eval_scalar_callable_allocations.c:83
+    #12 0x7609f752a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #13 0x7609f752a28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #14 0x5ed31ba02ef4 in _start (/tmp/d1140/asan/obj/test_eval_scalar_callable_allocations+0x7bdef4) (BuildId: 8dc4a277a157a61f76f49fc630027b3b30052cc4)
+
+Direct leak of 40000 byte(s) in 5000 object(s) allocated from:
+    #0 0x7609f842a4e8 in strdup ../../../../src/libsanitizer/asan/asan_interceptors.cpp:578
+    #1 0x5ed31bbf8cc9 in create_function src/env.c:2472
+    #2 0x5ed31be7bfb0 in eval_expression src/eval.c:5510
+    #3 0x5ed31be67b6e in eval_call_impl src/eval.c:3655
+    #4 0x5ed31be7c60b in eval_call src/eval.c:3473
+    #5 0x5ed31be7c60b in eval_expression src/eval.c:5523
+    #6 0x5ed31be8d377 in eval_statement src/eval.c:6572
+    #7 0x5ed31be934c8 in eval_scoped_block src/eval.c:386
+    #8 0x5ed31be8d534 in eval_statement src/eval.c:6585
+    #9 0x5ed31be95cbc in call_function_at src/eval.c:7201
+    #10 0x5ed31be5c5ff in call_function src/eval.c:7243
+    #11 0x5ed31ba04b97 in batch tests/test_eval_scalar_callable_allocations.c:51
+    #12 0x5ed31ba2615f in main tests/test_eval_scalar_callable_allocations.c:83
+    #13 0x7609f752a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #14 0x7609f752a28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #15 0x5ed31ba02ef4 in _start (/tmp/d1140/asan/obj/test_eval_scalar_callable_allocations+0x7bdef4) (BuildId: 8dc4a277a157a61f76f49fc630027b3b30052cc4)
+
+Direct leak of 40000 byte(s) in 5000 object(s) allocated from:
+    #0 0x7609f842a4e8 in strdup ../../../../src/libsanitizer/asan/asan_interceptors.cpp:578
+    #1 0x5ed31bbf8cc9 in create_function src/env.c:2472
+    #2 0x5ed31be788ea in eval_call_impl src/eval.c:5334
+    #3 0x5ed31be7c60b in eval_call src/eval.c:3473
+    #4 0x5ed31be7c60b in eval_expression src/eval.c:5523
+    #5 0x5ed31be87fc7 in eval_statement src/eval.c:6326
+    #6 0x5ed31be934c8 in eval_scoped_block src/eval.c:386
+    #7 0x5ed31be8d534 in eval_statement src/eval.c:6585
+    #8 0x5ed31be95cbc in call_function_at src/eval.c:7201
+    #9 0x5ed31be5c5ff in call_function src/eval.c:7243
+    #10 0x5ed31ba04b97 in batch tests/test_eval_scalar_callable_allocations.c:51
+    #11 0x5ed31ba26203 in main tests/test_eval_scalar_callable_allocations.c:85
+    #12 0x7609f752a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #13 0x7609f752a28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #14 0x5ed31ba02ef4 in _start (/tmp/d1140/asan/obj/test_eval_scalar_callable_allocations+0x7bdef4) (BuildId: 8dc4a277a157a61f76f49fc630027b3b30052cc4)
+
+Direct leak of 40000 byte(s) in 5000 object(s) allocated from:
+    #0 0x7609f842a4e8 in strdup ../../../../src/libsanitizer/asan/asan_interceptors.cpp:578
+    #1 0x5ed31bbf8cc9 in create_function src/env.c:2472
+    #2 0x5ed31be7bfb0 in eval_expression src/eval.c:5510
+    #3 0x5ed31be785a5 in eval_call_impl src/eval.c:5305
+    #4 0x5ed31be7c60b in eval_call src/eval.c:3473
+    #5 0x5ed31be7c60b in eval_expression src/eval.c:5523
+    #6 0x5ed31be87fc7 in eval_statement src/eval.c:6326
+    #7 0x5ed31be934c8 in eval_scoped_block src/eval.c:386
+    #8 0x5ed31be8d534 in eval_statement src/eval.c:6585
+    #9 0x5ed31be95cbc in call_function_at src/eval.c:7201
+    #10 0x5ed31be5c5ff in call_function src/eval.c:7243
+    #11 0x5ed31ba04b97 in batch tests/test_eval_scalar_callable_allocations.c:51
+    #12 0x5ed31ba2615f in main tests/test_eval_scalar_callable_allocations.c:83
+    #13 0x7609f752a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #14 0x7609f752a28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #15 0x5ed31ba02ef4 in _start (/tmp/d1140/asan/obj/test_eval_scalar_callable_allocations+0x7bdef4) (BuildId: 8dc4a277a157a61f76f49fc630027b3b30052cc4)
+
+Direct leak of 40000 byte(s) in 5000 object(s) allocated from:
+    #0 0x7609f842a4e8 in strdup ../../../../src/libsanitizer/asan/asan_interceptors.cpp:578
+    #1 0x5ed31bbf8cc9 in create_function src/env.c:2472
+    #2 0x5ed31be7bfb0 in eval_expression src/eval.c:5510
+    #3 0x5ed31be785a5 in eval_call_impl src/eval.c:5305
+    #4 0x5ed31be7c60b in eval_call src/eval.c:3473
+    #5 0x5ed31be7c60b in eval_expression src/eval.c:5523
+    #6 0x5ed31be87fc7 in eval_statement src/eval.c:6326

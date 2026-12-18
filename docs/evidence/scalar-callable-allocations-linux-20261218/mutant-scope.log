@@ -1,0 +1,13 @@
+FAIL 7 routes exceeded 4096 bytes
+allocator: glibc mallinfo2 uordblks+hblkhd, 5000 calls per batch
+probe: +2101248 then +0
+direct    warm +0 first +0 second +0 bytes
+bound     warm +1039936 first +1040000 second +1040000 bytes
+returned  warm +1039936 first +1040000 second +1040000 bytes
+passed    warm +32 first +0 second +0 bytes
+rec       warm +1046032 first +1040000 second +1040000 bytes
+escaped   warm +1559984 first +1560000 second +1560000 bytes
+blockret  warm +1039936 first +1040000 second +1040000 bytes
+forwarded warm +2080080 first +2080000 second +2080000 bytes
+nested    warm +8159968 first +8160000 second +8160000 bytes
+make: *** [Makefile.gnu:1400: test-eval-scalar-callable-allocations] Error 1

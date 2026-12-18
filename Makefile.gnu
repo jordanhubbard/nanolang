@@ -1392,6 +1392,15 @@ test-eval-global-binding-ownership: $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(OBJ_D
 
 test-units: test-eval-global-bindings test-eval-global-binding-ownership
 
+# #1140: I bound scalar first-class call live bytes and keep LSan enabled.
+.PHONY: test-eval-scalar-callable-allocations
+SCALAR_CALLABLE_LIVE_LIMIT ?= 4096
+test-eval-scalar-callable-allocations: $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(OBJ_DIR)/test_interpreter_ffi_native.so $(OBJ_DIR)/eval_io_faults.o $(OBJ_DIR)/eval_clock_test.o
+	$(CC) $(CFLAGS) -o $(OBJ_DIR)/test_eval_scalar_callable_allocations tests/test_eval_scalar_callable_allocations.c $(filter-out $(OBJ_DIR)/eval.o $(OBJ_DIR)/eval/eval_io.o,$(COMMON_OBJECTS)) $(OBJ_DIR)/eval_clock_test.o $(OBJ_DIR)/eval_io_faults.o $(RUNTIME_OBJECTS) $(LDFLAGS)
+	@$(OBJ_DIR)/test_eval_scalar_callable_allocations $(SCALAR_CALLABLE_LIVE_LIMIT)
+
+test-units: test-eval-scalar-callable-allocations
+
 .PHONY: test-bench
 test-bench: stage1
 	@echo "Running bench runner unit tests..."
