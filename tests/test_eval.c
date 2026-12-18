@@ -18,6 +18,10 @@
 #include "../src/interpreter_ffi.h"
 #include "../src/runtime/ffi_loader.h"
 #include "../src/runtime/dyn_array.h"
+#include "../src/runtime/gc.h"
+#include "../src/runtime/list_int.h"
+#include "../src/runtime/list_string.h"
+#include "../src/runtime/list_bool.h"
 #include <errno.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -61,6 +65,38 @@ int nano_test_fclose(FILE *stream) {
         #a, #b, __LINE__, (long long)(a), (long long)(b)); exit(1); }
 #define ASSERT_NOT_NULL(p) \
     if ((p) == NULL) { printf("\n    FAILED: unexpected NULL at line %d\n", __LINE__); exit(1); }
+
+/* I count actual duplicated binding metadata, not allocator-size estimates. */
+static bool s_metadata_tracking;
+static const void *s_metadata_caller;
+static struct { void *pointer; bool released; } s_metadata_allocations[1024];
+static size_t s_metadata_allocated, s_metadata_released;
+
+char *nano_test_metadata_strdup(const char *text) {
+    char *copy = strdup(text);
+    if (s_metadata_tracking && strcmp(text, "FrameMetadataOwner") == 0) {
+        ASSERT_NOT_NULL(copy);
+        ASSERT(s_metadata_allocated < sizeof s_metadata_allocations / sizeof *s_metadata_allocations);
+        s_metadata_allocations[s_metadata_allocated].pointer = copy;
+        s_metadata_allocations[s_metadata_allocated++].released = false;
+    }
+    return copy;
+}
+
+void nano_test_metadata_free(void *pointer) {
+    if (s_metadata_tracking && pointer) {
+        ASSERT(pointer != s_metadata_caller);
+        for (size_t i = 0; i < s_metadata_allocated; ++i) {
+            if (!s_metadata_allocations[i].released &&
+                s_metadata_allocations[i].pointer == pointer) {
+                s_metadata_allocations[i].released = true;
+                ++s_metadata_released;
+                break;
+            }
+        }
+    }
+    free(pointer);
+}
 
 /* Required by runtime/cli.c */
 int g_argc = 0;
@@ -1015,6 +1051,171 @@ void test_eval_hashmap_has_and_remove(void) {
     ASSERT(r.as.bool_val == true);
 
     run_ctx_free(&ctx);
+}
+
+/* #1211: List_T_push keeps the raw StructValue pointer a binding owns, and
+ * List_T_get returns it. Replacing that binding must not free the header the
+ * list still points to. The binding hands it to the environment, which frees
+ * it once at teardown. Caller-owned C/API records are rooted but never freed
+ * by the environment. Ordinary bindings still copy their input. */
+static void free_caller_item(Value v);
+static Value carrier_item(const char *label, long long id, const char *note) {
+    char *names[3] = { "id", "label", "inner" };
+    char *inner_names[1] = { "note" };
+    Value inner_fields[1] = { create_string(note) };
+    Value inner = create_struct("CarrierNote", inner_names, inner_fields, 1);
+    gc_release(inner_fields[0].as.string_val);
+    Value fields[3] = { create_int(id), create_string(label), inner };
+    Value item = create_struct("CarrierItem", names, fields, 3);
+    gc_release(fields[1].as.string_val);
+    free_caller_item(inner);
+    return item;
+}
+
+static void free_caller_item(Value v) {
+    StructValue *sv = v.as.struct_val;
+    for (int i = 0; i < sv->field_count; i++) {
+        free(sv->field_names[i]);
+        if (sv->field_values[i].type == VAL_STRING) {
+            if (gc_is_managed(sv->field_values[i].as.string_val)) gc_release(sv->field_values[i].as.string_val);
+            else free(sv->field_values[i].as.string_val);
+        }
+        if (sv->field_values[i].type == VAL_STRUCT) free_caller_item(sv->field_values[i]);
+    }
+    free(sv->field_names);
+    free(sv->field_values);
+    free(sv->struct_name);
+    free(sv);
+}
+
+static const char *record_label(StructValue *sv) {
+    for (int i = 0; i < sv->field_count; i++)
+        if (strcmp(sv->field_names[i], "label") == 0) return sv->field_values[i].as.string_val;
+    return NULL;
+}
+
+static const char *carrier_test_source =
+    "struct CarrierNote { note: string }\n"
+    "struct CarrierItem { id: int, label: string, inner: CarrierNote }\n"
+    "fn note(s: string) -> CarrierNote { return CarrierNote { note: s } }\n"
+    "fn replace_after_push() -> int {\n"
+    "    let items: List<CarrierItem> = (List_CarrierItem_new)\n"
+    "    let other: List<CarrierItem> = (List_CarrierItem_new)\n"
+    "    let mut item: CarrierItem = CarrierItem { id: 1, label: \"first\", inner: (note \"n1\") }\n"
+    "    unsafe { (List_CarrierItem_push items item) }\n"
+    "    unsafe { (List_CarrierItem_push items item) }\n"
+    "    unsafe { (List_CarrierItem_push other item) }\n"
+    "    set item CarrierItem { id: 2, label: \"second\", inner: (note \"n2\") }\n"
+    "    set item CarrierItem { id: 3, label: \"third\", inner: (note \"n3\") }\n"
+    "    let mut got: CarrierItem = CarrierItem { id: 0, label: \"\", inner: (note \"\") }\n"
+    "    unsafe { set got (List_CarrierItem_get items 1) }\n"
+    "    let mut again: CarrierItem = CarrierItem { id: 0, label: \"\", inner: (note \"\") }\n"
+    "    unsafe { set again (List_CarrierItem_get other 0) }\n"
+    "    if (and (== got.label \"first\") (== again.inner.note \"n1\")) {\n"
+    "        return (+ (+ got.id again.id) item.id)\n"
+    "    } else { return -1 }\n"
+    "}\n"
+    "fn escape_frame() -> List<CarrierItem> {\n"
+    "    let items: List<CarrierItem> = (List_CarrierItem_new)\n"
+    "    let mut item: CarrierItem = CarrierItem { id: 7, label: \"frame\", inner: (note \"f\") }\n"
+    "    unsafe { (List_CarrierItem_push items item) }\n"
+    "    set item CarrierItem { id: 8, label: \"later\", inner: (note \"l\") }\n"
+    "    return items\n"
+    "}\n"
+    "fn read_escaped() -> int {\n"
+    "    let items: List<CarrierItem> = (escape_frame)\n"
+    "    let mut got: CarrierItem = CarrierItem { id: 0, label: \"\", inner: (note \"\") }\n"
+    "    unsafe { set got (List_CarrierItem_get items 0) }\n"
+    "    if (== got.label \"frame\") { return got.id } else { return -1 }\n"
+    "}\n"
+    "fn main() -> int { return 0 }\n"
+    "shadow note { assert (== (note \"x\").note \"x\") }\n"
+    "shadow replace_after_push { assert (== (replace_after_push) 5) }\n"
+    "shadow escape_frame { assert true }\n"
+    "shadow read_escaped { assert (== (read_escaped) 7) }\n";
+
+void test_eval_typed_list_record_roots(void) {
+    /* Source: replacement after push, duplicates, two lists, nested/STRING
+     * fields and a list escaping its call frame all read the original record. */
+    RunCtx ctx;
+    ASSERT(run_ctx_init(&ctx, carrier_test_source));
+    ASSERT_EQ(call_function("replace_after_push", NULL, 0, ctx.env).as.int_val, 5);
+    ASSERT_EQ(call_function("read_escaped", NULL, 0, ctx.env).as.int_val, 7);
+    ASSERT(env_list_record_adopted_count(ctx.env) >= 2);
+
+    /* C/API: an ordinary binding copies its caller-owned input. */
+    Value input = carrier_item("first", 1, "api");
+    env_define_var(ctx.env, "api_item", TYPE_STRUCT, true, input);
+    Symbol *binding = env_get_var(ctx.env, "api_item");
+    ASSERT_NOT_NULL(binding);
+    StructValue *bound = binding->value.as.struct_val;
+    ASSERT(bound != input.as.struct_val);
+
+    Value list = call_function("List_CarrierItem_new", NULL, 0, ctx.env);
+    Value list2 = call_function("List_CarrierItem_new", NULL, 0, ctx.env);
+    Value push_args[2] = { list, binding->value };
+    call_function("List_CarrierItem_push", push_args, 2, ctx.env);
+    call_function("List_CarrierItem_push", push_args, 2, ctx.env);
+    push_args[0] = list2;
+    call_function("List_CarrierItem_push", push_args, 2, ctx.env);
+    /* A caller-owned record is rooted, never adopted or freed by the env. */
+    Value caller_owned = carrier_item("caller", 9, "mine");
+    Value caller_args[2] = { list2, caller_owned };
+    call_function("List_CarrierItem_push", caller_args, 2, ctx.env);
+
+    Value get_args[2] = { list, create_int(0) };
+    ASSERT(call_function("List_CarrierItem_get", get_args, 2, ctx.env).as.struct_val == bound);
+
+    size_t roots_before = env_list_record_root_count(ctx.env);
+    size_t adopted_before = env_list_record_adopted_count(ctx.env);
+    Value replacement = carrier_item("second", 2, "api2");
+    env_set_var(ctx.env, "api_item", replacement);
+    free_caller_item(replacement);
+    binding = env_get_var(ctx.env, "api_item");
+    ASSERT(binding->value.as.struct_val != bound);
+    ASSERT(strcmp(record_label(binding->value.as.struct_val), "second") == 0);
+    ASSERT_EQ(env_list_record_root_count(ctx.env), roots_before);
+    ASSERT_EQ(env_list_record_adopted_count(ctx.env), adopted_before + 1);
+
+    /* Identity and contents survive replacement in both lists and duplicates. */
+    for (int i = 0; i < 2; i++) {
+        get_args[1] = create_int(i);
+        StructValue *sv = call_function("List_CarrierItem_get", get_args, 2, ctx.env).as.struct_val;
+        ASSERT(sv == bound);
+        ASSERT(strcmp(record_label(sv), "first") == 0);
+    }
+    get_args[0] = list2;
+    get_args[1] = create_int(0);
+    ASSERT(call_function("List_CarrierItem_get", get_args, 2, ctx.env).as.struct_val == bound);
+    get_args[1] = create_int(1);
+    ASSERT(call_function("List_CarrierItem_get", get_args, 2, ctx.env).as.struct_val == caller_owned.as.struct_val);
+
+    /* Releasing a second replacement frees the unrooted copy normally. */
+    Value third = carrier_item("third", 3, "api3");
+    env_set_var(ctx.env, "api_item", third);
+    free_caller_item(third);
+    ASSERT_EQ(env_list_record_adopted_count(ctx.env), adopted_before + 1);
+
+    /* One list released before teardown, the other after it. */
+    gc_release((void *)list.as.int_val);
+    run_ctx_free(&ctx);
+    gc_release((void *)list2.as.int_val);
+    ASSERT(strcmp(record_label(caller_owned.as.struct_val), "caller") == 0);
+    free_caller_item(caller_owned);
+    free_caller_item(input);
+
+    /* No replacement: nothing is adopted and teardown frees the binding once. */
+    ASSERT(run_ctx_init(&ctx, carrier_test_source));
+    Value kept = carrier_item("kept", 4, "k");
+    env_define_var(ctx.env, "kept_item", TYPE_STRUCT, true, kept);
+    free_caller_item(kept);
+    Value l3 = call_function("List_CarrierItem_new", NULL, 0, ctx.env);
+    Value kept_args[2] = { l3, env_get_var(ctx.env, "kept_item")->value };
+    call_function("List_CarrierItem_push", kept_args, 2, ctx.env);
+    ASSERT_EQ(env_list_record_adopted_count(ctx.env), 0);
+    ASSERT_EQ(env_list_record_root_count(ctx.env), 1);
+    run_ctx_free(&ctx);
+    gc_release((void *)l3.as.int_val);
 }
 
 /* #1295: map_new records each map in the environment that owns it; the
@@ -2687,6 +2888,150 @@ void test_eval_empty_array_aliases(void) {
 /* I reclaim the environment's shared static arrays and their owned elements at
  * interpreter teardown, releasing each distinct container exactly once even
  * when several bindings and record fields alias it. */
+/* #1266: static-array literals passed directly as call arguments are
+ * temporaries. The shadow runner, direct calls, early returns and returned
+ * aliases must reclaim them without freeing caller-owned or escaping arrays.
+ * A leak-enabled sanitizer build of this test is the ownership oracle. */
+void test_eval_ephemeral_static_array_arguments(void) {
+    RunCtx ctx;
+    ASSERT(run_ctx_init(&ctx,
+        "struct P { name: string, n: int }\n"
+        "let global_names: array<string> = [\"owned\", \"by\", \"global\"]\n"
+        "let mut stash: array<array<string>> = []\n"
+        "fn loop_probe(xs: array<string>) -> int {\n"
+        "  let mut total: int = 0\n"
+        "  for x in xs { set total (+ total (str_length x)) }\n"
+        "  return total\n"
+        "}\n"
+        "shadow loop_probe {\n"
+        "  (loop_probe [\"shadow\"])\n"
+        "  assert (== (loop_probe [\"shadow\"]) 6)\n"
+        "  assert (== (loop_probe global_names) 13)\n"
+        "  let mut i: int = 0\n"
+        "  while (< i 8) { assert (== (loop_probe [\"r\", \"st\"]) 3) set i (+ i 1) }\n"
+        "}\n"
+        "fn count_i(xs: array<int>) -> int { return (array_length xs) }\n"
+        "shadow count_i {\n"
+        "  assert (== (count_i [1, 2, 3]) 3)\n"
+        "  assert (== (count_i []) 0)\n"
+        "}\n"
+        "fn nested(xs: array<array<string>>) -> int { return (array_length (at xs 0)) }\n"
+        "shadow nested {\n"
+        "  assert (== (nested [[\"x\", \"y\"], [\"z\"]]) 2)\n"
+        "  assert (== (nested [global_names, [\"z\"]]) 3)\n"
+        "  assert (== (nested [[]]) 0)\n"
+        "}\n"
+        "fn early(xs: array<string>) -> int {\n"
+        "  if (> (array_length xs) 1) { return 99 } else {}\n"
+        "  return 1\n"
+        "}\n"
+        "shadow early {\n"
+        "  assert (== (early [\"a\", \"b\"]) 99)\n"
+        "  assert (== (early [\"a\"]) 1)\n"
+        "}\n"
+        "fn ident(xs: array<string>) -> array<string> { return xs }\n"
+        "shadow ident { assert (== (at (ident global_names) 0) \"owned\") }\n"
+        "fn make_returned() -> array<string> { return (ident [\"k\", \"l\"]) }\n"
+        "shadow make_returned { assert (== (array_length global_names) 3) }\n"
+        "fn keep(xs: array<string>) -> int {\n"
+        "  (array_push stash xs)\n"
+        "  return (array_length stash)\n"
+        "}\n"
+        "shadow keep { assert (> (keep [\"kept\", \"too\"]) 0) }\n"
+        "fn stash_head() -> string { return (at (at stash 0) 1) }\n"
+        "shadow stash_head { assert (== (stash_head) \"too\") }\n"
+        "fn structs(xs: array<P>) -> int { return (array_length xs) }\n"
+        "shadow structs {\n"
+        "  assert (== (structs [P { name: \"q\", n: 4 }, P { name: \"r\", n: 5 }]) 2)\n"
+        "}\n"
+        "fn check() -> int {\n"
+        "  return (+ (loop_probe [\"abc\"]) (early [\"x\", \"y\"]))\n"
+        "}\n"
+        "shadow check { assert (== (check) 102) }\n"
+        "fn global_total() -> int { return (loop_probe global_names) }\n"
+        "shadow global_total { assert (== (global_total) 13) }\n"
+        "fn main() -> int { return 0 }\n"
+        "shadow main { assert (== (main) 0) }\n"));
+    ASSERT(run_shadow_tests(ctx.program, ctx.env, false));
+    for (int i = 0; i < 50; i++) {
+        Value value = call_function("check", NULL, 0, ctx.env);
+        ASSERT_EQ(value.type, VAL_INT);
+        ASSERT_EQ(value.as.int_val, 102);
+    }
+    /* A literal argument that escapes through the result stays intact; this
+     * C caller now owns the returned container and its strings. */
+    Value returned = call_function("make_returned", NULL, 0, ctx.env);
+    ASSERT_EQ(returned.type, VAL_ARRAY);
+    ASSERT_EQ(returned.as.array_val->length, 2);
+    ASSERT(strcmp(((char **)returned.as.array_val->data)[0], "k") == 0);
+    ASSERT(strcmp(((char **)returned.as.array_val->data)[1], "l") == 0);
+    for (int i = 0; i < returned.as.array_val->length; i++)
+        free(((char **)returned.as.array_val->data)[i]);
+    free(returned.as.array_val->data);
+    free(returned.as.array_val);
+    /* A literal argument stored into a global survives the call. */
+    Value kept = call_function("stash_head", NULL, 0, ctx.env);
+    ASSERT_EQ(kept.type, VAL_STRING);
+    ASSERT(strcmp(kept.as.string_val, "too") == 0);
+    if (!gc_is_managed(kept.as.string_val)) free(kept.as.string_val);
+    /* The caller-owned global survives every borrowed call intact. */
+    Value survivor = call_function("global_total", NULL, 0, ctx.env);
+    ASSERT_EQ(survivor.type, VAL_INT);
+    ASSERT_EQ(survivor.as.int_val, 13);
+    run_ctx_free(&ctx);
+}
+
+/* #1649: the generic list_T_push/set/insert path shallow-copies a record whose
+ * array fields still alias the caller's literal temporaries. The call that
+ * stored the record must keep those temporaries; otherwise a later read of the
+ * retained record's array field sees freed storage. */
+void test_eval_generic_list_retains_literal_arrays(void) {
+    RunCtx ctx;
+    ASSERT(run_ctx_init(&ctx,
+        "struct S { name: string, xs: array<int>, tags: array<string> }\n"
+        "struct Holder { items: List<S> }\n"
+        "fn store(h: Holder, a: array<int>, t: array<string>) -> Holder {\n"
+        "  let mut items: List<S> = h.items\n"
+        "  (list_S_push items S { name: \"n\", xs: a, tags: t })\n"
+        "  return Holder { items: items }\n"
+        "}\n"
+        "fn replace(h: Holder, a: array<int>) -> Holder {\n"
+        "  let mut items: List<S> = h.items\n"
+        "  (list_S_set items 0 S { name: \"r\", xs: a, tags: [\"r\"] })\n"
+        "  return Holder { items: items }\n"
+        "}\n"
+        "fn build(k: int) -> Holder {\n"
+        "  let h: Holder = Holder { items: (list_S_new) }\n"
+        "  return (store h [k, (+ k 1)] [\"tag\"])\n"
+        "}\n"
+        "fn first(k: int) -> int {\n"
+        "  let h: Holder = (build k)\n"
+        "  let s: S = (list_S_get h.items 0)\n"
+        "  return (+ (at s.xs 0) (at s.xs 1))\n"
+        "}\n"
+        "shadow first { assert (== (first 5) 11) assert (== (first 7) 15) }\n"
+        "fn tag() -> string {\n"
+        "  let h: Holder = (build 1)\n"
+        "  return (at (list_S_get h.items 0).tags 0)\n"
+        "}\n"
+        "shadow tag { assert (== (tag) \"tag\") }\n"
+        "fn replaced() -> int {\n"
+        "  let h: Holder = (replace (build 1) [40, 2])\n"
+        "  let s: S = (list_S_get h.items 0)\n"
+        "  return (+ (at s.xs 0) (at s.xs 1))\n"
+        "}\n"
+        "shadow replaced { assert (== (replaced) 42) }\n"
+        "fn main() -> int { return 0 }\n"
+        "shadow main { assert (== (main) 0) }\n"));
+    ASSERT(run_shadow_tests(ctx.program, ctx.env, false));
+    for (int i = 0; i < 20; i++) {
+        Value value = call_function("replaced", NULL, 0, ctx.env);
+        ASSERT_EQ(value.type, VAL_INT);
+        ASSERT_EQ(value.as.int_val, 42);
+    }
+    run_ctx_free(&ctx);
+}
+
 void test_eval_static_array_alias_reclaim(void) {
     RunCtx ctx;
     ASSERT(run_ctx_init(&ctx,
@@ -2780,6 +3125,293 @@ void test_eval_record_alias_across_direct_calls(void) {
     run_ctx_free(&ctx);
 }
 
+/* I retire a returned test carrier's owned names; its counted struct name
+ * passes through my allocation ledger. */
+static void eval_test_release_carrier_names(StructValue *record) {
+    nano_test_metadata_free(record->struct_name);
+    for (int i = 0; i < record->field_count; ++i) free(record->field_names[i]);
+    free(record->field_names);
+}
+
+/* I inspect carrier names and tags; spreads can change their storage order. */
+static Value eval_test_record_field(Value record, const char *name) {
+    ASSERT(record.type == VAL_STRUCT && record.as.struct_val != NULL);
+    StructValue *carrier = record.as.struct_val;
+    for (int i = 0; i < carrier->field_count; ++i) {
+        if (strcmp(carrier->field_names[i], name) == 0) return carrier->field_values[i];
+    }
+    ASSERT(false);
+    return create_void();
+}
+
+/* I preserve callers/values while accounting for every activation's metadata. */
+void test_eval_owned_frame_metadata(void) {
+    RunCtx ctx;
+    ASSERT(run_ctx_init(&ctx,
+        "struct FrameMetadataOwner { value: int }\n"
+        "let shared: FrameMetadataOwner = FrameMetadataOwner { value: 7 }\n"
+        "effect Stop { stop : int -> int }\n"
+        "fn metadata_clean(plain: int) -> int { return plain }\n"
+        "shadow metadata_clean { assert (== (metadata_clean 7) 7) }\n"
+        "fn metadata_named(shared: int) -> int { return shared }\n"
+        "shadow metadata_named { assert (== (metadata_named 7) 7) }\n"
+        "fn metadata_indirect() -> int { let action: fn(int) -> int = metadata_named return (action 7) }\n"
+        "shadow metadata_indirect { assert (== (metadata_indirect) 7) }\n"
+        "fn metadata_local() -> int { let shared: int = 7 return shared }\n"
+        "shadow metadata_local { assert (== (metadata_local) 7) }\n"
+        "fn metadata_recursive(shared: int) -> int { if (> shared 0) { return (metadata_recursive (- shared 1)) } return 7 }\n"
+        "shadow metadata_recursive { assert (== (metadata_recursive 3) 7) }\n"
+        "fn metadata_text() -> string { let shared: string = (+ \"ke\" \"pt\") return shared }\n"
+        "shadow metadata_text { assert (== (metadata_text) \"kept\") }\n"
+        "fn metadata_record() -> FrameMetadataOwner { let shared: FrameMetadataOwner = FrameMetadataOwner { value: 7 } return shared }\n"
+        "shadow metadata_record { assert (== (metadata_record).value 7) }\n"
+        "fn metadata_callable() -> fn(int) -> int { let shared: fn(int) -> int = metadata_named return shared }\n"
+        "shadow metadata_callable { assert (== ((metadata_callable) 7) 7) }\n"
+        "fn metadata_handler() -> int { let shared: int = 7 "
+        " let ignored = handle { perform Stop.stop(7) } with { stop shared -> { return shared } } return 99 }\n"
+        "shadow metadata_handler { assert (== (metadata_handler) 7) }\n"
+        "fn metadata_range() -> int { let mut total: int = 0 for shared in (range 0 3) { set total (+ total shared) } return total }\n"
+        "shadow metadata_range { assert (== (metadata_range) 3) }\n"
+        "fn metadata_array() -> int { let mut total: int = 0 for shared in [1, 6] { set total (+ total shared) } return total }\n"
+        "shadow metadata_array { assert (== (metadata_array) 7) }\n"
+        "fn metadata_early() -> int { for shared in (range 7 9) { return shared } return 0 }\n"
+        "shadow metadata_early { assert (== (metadata_early) 7) }\n"
+        "fn metadata_break() -> int { let mut total: int = 0 for shared in [1, 6] { set total shared break } return total }\n"
+        "shadow metadata_break { assert (== (metadata_break) 1) }\n"
+        "fn metadata_continue() -> int { let mut total: int = 0 for shared in (range 0 3) { if (== shared 0) { continue } set total (+ total shared) } return total }\n"
+        "shadow metadata_continue { assert (== (metadata_continue) 3) }\n"
+        "fn metadata_empty() -> int { for shared in (range 0 0) { return 99 } return 7 }\n"
+        "shadow metadata_empty { assert (== (metadata_empty) 7) }\n"
+        "fn metadata_iterable(values: array<int>, first: bool) -> int { let mut total: int = 0 "
+        " for shared in values { if first { return shared } set total (+ total shared) } return total }\n"
+        "shadow metadata_iterable { assert (== (metadata_iterable [1, 6] false) 7) assert (== (metadata_iterable [1, 6] true) 1) }\n"
+        "fn metadata_legacy_int(values: List<int>, first: bool) -> int { let mut total: int = 0 "
+        " for shared in values { if first { return shared } set total (+ total shared) } return total }\n"
+        "shadow metadata_legacy_int { assert (== (metadata_legacy_int [1, 6] false) 7) }\n"
+        "fn metadata_legacy_string(values: List<string>, first: bool) -> int { let mut total: int = 0 "
+        " for shared in values { if first { return (str_length shared) } set total (+ total (str_length shared)) } return total }\n"
+        "shadow metadata_legacy_string { assert (== (metadata_legacy_string [\"a\", \"bc\"] false) 3) }\n"
+        "fn metadata_legacy_bool(values: List<bool>, first: bool) -> int { let mut total: int = 0 "
+        " for shared in values { if first { if shared { return 1 } return 0 } if shared { set total (+ total 1) } } return total }\n"
+        "shadow metadata_legacy_bool { assert (== (metadata_legacy_bool [true, false] false) 1) }\n"
+        "fn metadata_record_arg(shared: FrameMetadataOwner) -> int { return shared.value }\n"
+        "shadow metadata_record_arg { assert (== (metadata_record_arg shared) 7) }\n"
+        "fn metadata_return_record(shared: FrameMetadataOwner) -> FrameMetadataOwner { return shared }\n"
+        "shadow metadata_return_record { assert (== (metadata_return_record shared).value 7) }\n"
+        "fn metadata_return_text(shared: string) -> string { return shared }\n"
+        "shadow metadata_return_text { assert (== (metadata_return_text \"kept\") \"kept\") }\n"
+        "fn metadata_return_callable(shared: fn(int) -> int) -> fn(int) -> int { return shared }\n"
+        "shadow metadata_return_callable { assert (== ((metadata_return_callable metadata_named) 7) 7) }\n"
+        "fn main() -> int { return 0 }\n"));
+    Symbol *caller = env_get_var(ctx.env, "shared");
+    ASSERT_NOT_NULL(caller);
+    s_metadata_caller = caller->struct_type_name;
+    ASSERT_NOT_NULL(s_metadata_caller);
+    ASSERT(strcmp(s_metadata_caller, "FrameMetadataOwner") == 0);
+    Value record = caller->value;
+    const struct { const char *name; int arity; int argument; Type kind; int result; int metadata_per_call; int carriers_per_call; int carriers_retained_per_call; } cases[] = {
+        {"metadata_clean", 1, 7, TYPE_INT, 7, 0, 0, 0},
+        {"metadata_named", 1, 7, TYPE_INT, 7, 1, 0, 0},
+        {"metadata_indirect", 0, 0, TYPE_INT, 7, 1, 0, 0},
+        {"metadata_local", 0, 0, TYPE_INT, 7, 1, 0, 0},
+        {"metadata_recursive", 1, 3, TYPE_INT, 7, 4, 0, 0},
+        {"metadata_text", 0, 0, TYPE_STRING, 0, 1, 0, 0},
+        {"metadata_record", 0, 0, TYPE_STRUCT, 0, 1, 2, 1},
+        {"metadata_callable", 0, 0, TYPE_FUNCTION, 0, 1, 0, 0},
+        {"metadata_handler", 0, 0, TYPE_INT, 7, 2, 0, 0},
+        {"metadata_range", 0, 0, TYPE_INT, 3, 1, 0, 0},
+        {"metadata_array", 0, 0, TYPE_INT, 7, 1, 0, 0},
+        {"metadata_early", 0, 0, TYPE_INT, 7, 1, 0, 0},
+        {"metadata_break", 0, 0, TYPE_INT, 1, 1, 0, 0},
+        {"metadata_continue", 0, 0, TYPE_INT, 3, 1, 0, 0},
+        {"metadata_empty", 0, 0, TYPE_INT, 7, 1, 0, 0},
+    };
+    size_t outstanding = 0, carrier_retained = 0;
+    for (size_t c = 0; c < sizeof cases / sizeof *cases; ++c) {
+        s_metadata_allocated = s_metadata_released = 0;
+        int mark = ctx.env->symbol_count;
+        s_metadata_tracking = true;
+        for (int repeat = 0; repeat < 16; ++repeat) {
+            Value arg = create_int(cases[c].argument);
+            Value result = call_function(cases[c].name, &arg, cases[c].arity, ctx.env);
+            ASSERT_EQ(ctx.env->symbol_count, mark);
+            if (cases[c].kind == TYPE_STRING) {
+                ASSERT_EQ(result.type, VAL_STRING);
+                ASSERT(strcmp(result.as.string_val, "kept") == 0);
+                gc_release(result.as.string_val);
+            } else if (cases[c].kind == TYPE_STRUCT) {
+                Value value = eval_test_record_field(result, "value");
+                ASSERT_EQ(value.type, VAL_INT);
+                ASSERT_EQ(value.as.int_val, 7);
+                eval_test_release_carrier_names(result.as.struct_val);
+                free(result.as.struct_val->field_values);
+                free(result.as.struct_val);
+            } else if (cases[c].kind == TYPE_FUNCTION) {
+                ASSERT_EQ(result.type, VAL_FUNCTION);
+                ASSERT(strcmp(result.as.function_val.function_name, "metadata_named") == 0);
+                free((char *)result.as.function_val.function_name);
+                free_function_signature(result.as.function_val.signature);
+            } else {
+                ASSERT_EQ(result.type, VAL_INT);
+                ASSERT_EQ(result.as.int_val, cases[c].result);
+            }
+            ASSERT(env_get_var(ctx.env, "shared")->struct_type_name == s_metadata_caller);
+            ASSERT(strcmp(s_metadata_caller, "FrameMetadataOwner") == 0);
+        }
+        s_metadata_tracking = false;
+        printf("\n    I observe %s: %zu metadata/carrier-name allocations, %zu releases.",
+               cases[c].name, s_metadata_allocated, s_metadata_released);
+        ASSERT_EQ(s_metadata_allocated,
+                  (size_t)(16 * (cases[c].metadata_per_call + cases[c].carriers_per_call)));
+        /* Binding metadata must all be released. A retained intermediate record
+         * carrier name is the separate #1116 carrier finding; I count it exactly
+         * and never attribute it to call-frame metadata. */
+        size_t retained = s_metadata_allocated - s_metadata_released;
+        ASSERT_EQ(retained, (size_t)(16 * cases[c].carriers_retained_per_call));
+        carrier_retained += retained;
+    }
+    /* I also preserve both existing C API borrow kinds without source admission. */
+    Function *read = env_get_function(ctx.env, "metadata_record_arg");
+    ASSERT_NOT_NULL(read);
+    Type original_type = read->params[0].type;
+    for (int mut = 0; mut < 2; ++mut) {
+        read->params[0].type = mut ? TYPE_BORROW_MUT : TYPE_BORROW_SHARED;
+        s_metadata_allocated = s_metadata_released = 0;
+        s_metadata_tracking = true;
+        Value result = call_function("metadata_record_arg", &record, 1, ctx.env);
+        s_metadata_tracking = false;
+        ASSERT_EQ(result.type, VAL_INT);
+        ASSERT_EQ(result.as.int_val, 7);
+        ASSERT_EQ(s_metadata_allocated, 1);
+        outstanding += s_metadata_allocated - s_metadata_released;
+        ASSERT(env_get_var(ctx.env, "shared")->value.as.struct_val == record.as.struct_val);
+    }
+    read->params[0].type = original_type;
+
+    s_metadata_allocated = s_metadata_released = 0;
+    s_metadata_tracking = true;
+    Value returned_record = call_function("metadata_return_record", &record, 1, ctx.env);
+    s_metadata_tracking = false;
+    ASSERT_EQ(returned_record.type, VAL_STRUCT);
+    ASSERT(returned_record.as.struct_val != record.as.struct_val);
+    ASSERT(strcmp(returned_record.as.struct_val->struct_name, "FrameMetadataOwner") == 0);
+    Value returned_field = eval_test_record_field(returned_record, "value");
+    ASSERT_EQ(returned_field.type, VAL_INT);
+    ASSERT_EQ(returned_field.as.int_val, 7);
+    /* One binding metadata copy plus the escaped carrier copy's struct name. */
+    ASSERT_EQ(s_metadata_allocated, 2);
+    s_metadata_tracking = true;
+    eval_test_release_carrier_names(returned_record.as.struct_val);
+    s_metadata_tracking = false;
+    outstanding += s_metadata_allocated - s_metadata_released;
+    free(returned_record.as.struct_val->field_values);
+    free(returned_record.as.struct_val);
+
+    Value text = create_string("kept");
+    s_metadata_allocated = s_metadata_released = 0;
+    s_metadata_tracking = true;
+    Value returned_text = call_function("metadata_return_text", &text, 1, ctx.env);
+    s_metadata_tracking = false;
+    ASSERT_EQ(returned_text.type, VAL_STRING);
+    ASSERT(strcmp(text.as.string_val, "kept") == 0);
+    ASSERT(strcmp(returned_text.as.string_val, "kept") == 0);
+    ASSERT(returned_text.as.string_val != text.as.string_val);
+    ASSERT_EQ(s_metadata_allocated, 1);
+    outstanding += s_metadata_allocated - s_metadata_released;
+    gc_release(text.as.string_val);
+    gc_release(returned_text.as.string_val);
+
+    Value callable = call_function("metadata_callable", NULL, 0, ctx.env);
+    s_metadata_allocated = s_metadata_released = 0;
+    s_metadata_tracking = true;
+    Value returned_callable = call_function("metadata_return_callable", &callable, 1, ctx.env);
+    s_metadata_tracking = false;
+    ASSERT_EQ(returned_callable.type, VAL_FUNCTION);
+    ASSERT(strcmp(callable.as.function_val.function_name, "metadata_named") == 0);
+    ASSERT(strcmp(returned_callable.as.function_val.function_name, "metadata_named") == 0);
+    ASSERT(returned_callable.as.function_val.function_name != callable.as.function_val.function_name);
+    ASSERT_EQ(s_metadata_allocated, 1);
+    outstanding += s_metadata_allocated - s_metadata_released;
+    free((char *)callable.as.function_val.function_name);
+    free_function_signature(callable.as.function_val.signature);
+    free((char *)returned_callable.as.function_val.function_name);
+    free_function_signature(returned_callable.as.function_val.signature);
+
+    /* I construct existing runtime tags directly; I widen no source admission. */
+    DynArray *dynamic = dyn_array_new(ELEM_INT);
+    dyn_array_push_int(dynamic, 1);
+    dyn_array_push_int(dynamic, 6);
+    DynArray *empty_dynamic = dyn_array_new(ELEM_INT);
+    Value static_array = create_array(VAL_INT, 2, 2);
+    ((long long *)static_array.as.array_val->data)[0] = 1;
+    ((long long *)static_array.as.array_val->data)[1] = 6;
+    Value empty_static = create_array(VAL_INT, 0, 0);
+    List_int *integers = list_int_new();
+    list_int_push(integers, 1); list_int_push(integers, 6);
+    List_string *strings = list_string_new();
+    list_string_push(strings, "a"); list_string_push(strings, "bc");
+    List_bool *booleans = list_bool_new();
+    list_bool_push(booleans, true); list_bool_push(booleans, false);
+    const struct { const char *name; Value value; Type type; bool first; int expected; } loops[] = {
+        {"metadata_iterable", static_array, TYPE_ARRAY, false, 7},
+        {"metadata_iterable", static_array, TYPE_ARRAY, true, 1},
+        {"metadata_iterable", empty_static, TYPE_ARRAY, false, 0},
+        {"metadata_iterable", {.type = VAL_DYN_ARRAY, .as.dyn_array_val = dynamic}, TYPE_ARRAY, false, 7},
+        {"metadata_iterable", {.type = VAL_DYN_ARRAY, .as.dyn_array_val = dynamic}, TYPE_ARRAY, true, 1},
+        {"metadata_iterable", {.type = VAL_DYN_ARRAY, .as.dyn_array_val = empty_dynamic}, TYPE_ARRAY, false, 0},
+        {"metadata_iterable", {.type = VAL_ARRAY, .as.array_val = NULL}, TYPE_ARRAY, false, 0},
+        {"metadata_iterable", {.type = VAL_DYN_ARRAY, .as.dyn_array_val = NULL}, TYPE_ARRAY, false, 0},
+        {"metadata_iterable", {.type = VAL_BOOL, .as.bool_val = true}, TYPE_ARRAY, false, 0},
+        {"metadata_legacy_int", create_int((long long)(intptr_t)integers), TYPE_LIST_INT, false, 7},
+        {"metadata_legacy_int", create_int((long long)(intptr_t)integers), TYPE_LIST_INT, true, 1},
+        {"metadata_legacy_int", create_int(0), TYPE_LIST_INT, false, 0},
+        {"metadata_legacy_string", create_int((long long)(intptr_t)strings), TYPE_LIST_STRING, false, 3},
+        {"metadata_legacy_string", create_int((long long)(intptr_t)strings), TYPE_LIST_STRING, true, 1},
+        {"metadata_legacy_string", create_int(0), TYPE_LIST_STRING, false, 0},
+        {"metadata_legacy_bool", create_int((long long)(intptr_t)booleans), TYPE_LIST_BOOL, false, 1},
+        {"metadata_legacy_bool", create_int((long long)(intptr_t)booleans), TYPE_LIST_BOOL, true, 1},
+        {"metadata_legacy_bool", create_int(0), TYPE_LIST_BOOL, false, 0},
+    };
+    for (size_t c = 0; c < sizeof loops / sizeof *loops; ++c) {
+        Function *loop = env_get_function(ctx.env, loops[c].name);
+        ASSERT_NOT_NULL(loop);
+        Type saved_type = loop->params[0].type;
+        loop->params[0].type = loops[c].type;
+        s_metadata_allocated = s_metadata_released = 0;
+        s_metadata_tracking = true;
+        Value arguments[] = {loops[c].value, create_bool(loops[c].first)};
+        suppress_stderr();
+        Value result = call_function(loops[c].name, arguments, 2, ctx.env);
+        restore_stderr();
+        s_metadata_tracking = false;
+        loop->params[0].type = saved_type;
+        ASSERT_EQ(result.type, VAL_INT);
+        ASSERT_EQ(result.as.int_val, loops[c].expected);
+        ASSERT_EQ(s_metadata_allocated, 1);
+        outstanding += s_metadata_allocated - s_metadata_released;
+        ASSERT(env_get_var(ctx.env, "shared")->value.as.struct_val == record.as.struct_val);
+        printf("\n    I observe native loop %zu: %zu metadata allocations, %zu releases.",
+               c, s_metadata_allocated, s_metadata_released);
+    }
+    gc_release(dynamic);
+    gc_release(empty_dynamic);
+    free(static_array.as.array_val->data);
+    free(static_array.as.array_val);
+    free(empty_static.as.array_val->data);
+    free(empty_static.as.array_val);
+    list_int_free(integers);
+    list_string_free(strings);
+    list_bool_free(booleans);
+    printf("\n    I retain %zu unreleased activation metadata allocations"
+           " (%zu separate #1116 record-carrier names).\n", outstanding, carrier_retained);
+    ASSERT_EQ(carrier_retained, 16);
+    ASSERT_EQ(outstanding, 0);
+    s_metadata_caller = NULL;
+    ASSERT(run_shadow_tests(ctx.program, ctx.env, false));
+    run_ctx_free(&ctx);
+}
+
+
 void test_eval_record_alias_reassignment(void) {
     RunCtx ctx;
     ASSERT(run_ctx_init(&ctx,
@@ -2798,6 +3430,78 @@ void test_eval_record_alias_reassignment(void) {
         "set original Item { value: 3, label: \"last\" } "
         "assert (== nested.item.value 1) assert (== nested.item.label \"old\") }\n"));
     ASSERT(run_shadow_tests(ctx.program, ctx.env, false));
+    run_ctx_free(&ctx);
+}
+
+/* #1217: a later sibling that rebinds a STRING identifier cannot release the
+ * value an earlier operand already read, across operator, argument, return,
+ * alias, comparison, local-shadow and repeated forms. A non-mutating sibling
+ * leaves the binding's pointer identity and reference count unchanged. */
+void test_eval_string_sibling_mutation_lease(void) {
+    RunCtx ctx;
+    ASSERT(run_ctx_init(&ctx,
+        "let mut shared_text: string = \"left-original\"\n"
+        "fn change_text() -> string { set shared_text (+ \"replacement-\" \"value\") return \"-right\" }\n"
+        "shadow change_text { assert (== (change_text) \"-right\") }\n"
+        "fn quiet_text() -> string { return \"-quiet\" }\n"
+        "shadow quiet_text { assert (== (quiet_text) \"-quiet\") }\n"
+        "fn keep_left() -> string { set shared_text (+ \"left-\" \"original\") "
+        "return (+ shared_text (change_text)) }\n"
+        "shadow keep_left { assert (== (keep_left) \"left-original-right\") }\n"
+        "fn join3(a: string, b: string, c: string) -> string { return (+ a (+ b c)) }\n"
+        "shadow join3 { assert (== (join3 \"a\" \"b\" \"c\") \"abc\") }\n"
+        "fn keep_argument() -> string { set shared_text (+ \"arg-\" \"original\") "
+        "return (join3 shared_text shared_text (change_text)) }\n"
+        "shadow keep_argument { assert (== (keep_argument) \"arg-originalarg-original-right\") }\n"
+        "fn pick_first(a: string, b: string) -> string { return (+ a \"\") }\n"
+        "shadow pick_first { assert (== (pick_first \"x\" \"y\") \"x\") }\n"
+        "fn first_of(a: string, b: string) -> string { return a }\n"
+        "shadow first_of { assert (== (first_of \"x\" \"y\") \"x\") }\n"
+        "fn keep_return() -> string { set shared_text (+ \"ret-\" \"original\") "
+        "return (first_of shared_text (change_text)) }\n"
+        "shadow keep_return { assert (== (keep_return) \"ret-original\") }\n"
+        "fn keep_alias() -> string { set shared_text (+ \"alias-\" \"original\") "
+        "let alias: string = shared_text let joined: string = (+ alias (change_text)) "
+        "return (+ joined (+ \"|\" alias)) }\n"
+        "shadow keep_alias { assert (== (keep_alias) \"alias-original-right|alias-original\") }\n"
+        "fn keep_compare() -> bool { set shared_text (+ \"cmp-\" \"original\") "
+        "return (== shared_text (+ \"cmp-original\" (change_text))) }\n"
+        "shadow keep_compare { assert (not (keep_compare)) }\n"
+        "fn keep_local_shadow() -> string { let mut shared_text: string = (+ \"local-\" \"text\") "
+        "return (+ shared_text (change_text)) }\n"
+        "shadow keep_local_shadow { assert (== (keep_local_shadow) \"local-text-right\") }\n"
+        "fn identity_read() -> string { return (first_of shared_text (quiet_text)) }\n"
+        "shadow identity_read { assert (== (identity_read) shared_text) }\n"
+        "fn main() -> int { return 0 }\n"));
+    ASSERT(run_shadow_tests(ctx.program, ctx.env, false));
+
+    const char *names[] = {"keep_left", "keep_argument", "keep_return",
+                           "keep_alias", "keep_local_shadow"};
+    const char *expected[] = {"left-original-right", "arg-originalarg-original-right",
+                              "ret-original", "alias-original-right|alias-original",
+                              "local-text-right"};
+    for (int round = 0; round < 64; ++round) {
+        for (size_t i = 0; i < sizeof names / sizeof names[0]; ++i) {
+            Value result = call_function(names[i], NULL, 0, ctx.env);
+            ASSERT_EQ(result.type, VAL_STRING);
+            ASSERT(strcmp(result.as.string_val, expected[i]) == 0);
+            Symbol *global = env_get_var(ctx.env, "shared_text");
+            ASSERT(global != NULL);
+            ASSERT(strcmp(global->value.as.string_val, "replacement-value") == 0);
+        }
+    }
+
+    /* A non-mutating sibling: same pointer and an unchanged count afterwards. */
+    Symbol *global = env_get_var(ctx.env, "shared_text");
+    char *before = global->value.as.string_val;
+    ASSERT(gc_is_managed(before));
+    uint32_t count = gc_get_header(before)->ref_count;
+    Value same = call_function("identity_read", NULL, 0, ctx.env);
+    ASSERT_EQ(same.type, VAL_STRING);
+    ASSERT(strcmp(same.as.string_val, "replacement-value") == 0);
+    global = env_get_var(ctx.env, "shared_text");
+    ASSERT(global->value.as.string_val == before);
+    ASSERT_EQ(gc_get_header(before)->ref_count, count);
     run_ctx_free(&ctx);
 }
 
@@ -3283,6 +3987,7 @@ int main(void) {
     TEST(eval_hashmap_operations);
     TEST(eval_hashmap_has_and_remove);
     TEST(eval_hashmap_environment_custody);
+    TEST(eval_typed_list_record_roots);
     TEST(eval_union_types);
     TEST(eval_tuple_types);
     TEST(eval_cond_expression);
@@ -3354,9 +4059,13 @@ int main(void) {
     TEST(eval_static_array_alias_reclaim);
     TEST(eval_array_append_and_dynamic_write);
     TEST(eval_record_alias_reassignment);
+    TEST(eval_owned_frame_metadata);
     TEST(eval_record_alias_across_direct_calls);
     TEST(eval_epoch_milliseconds);
     TEST(eval_call_dispatch_names);
+    TEST(eval_ephemeral_static_array_arguments);
+    TEST(eval_generic_list_retains_literal_arrays);
+    TEST(eval_string_sibling_mutation_lease);
 
     printf("\n✓ All eval tests passed!\n");
     return 0;

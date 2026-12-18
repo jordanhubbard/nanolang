@@ -1172,6 +1172,122 @@ shadow bind_header_lines {
     (mb_reset [])
 }
 
+fn merged_import_callable_name(imp: ASTImport, original: string) -> string {
+    if (and imp.is_selective (not imp.is_wildcard)) {
+        let mut i: int = 0
+        while (< i imp.import_symbol_count) {
+            if (== (at imp.import_symbols i) original) {
+                if (< i (array_length imp.import_aliases)) {
+                    let alias: string = (at imp.import_aliases i)
+                    if (!= alias "") { return alias }
+                }
+                return original
+            }
+            set i (+ i 1)
+        }
+        return ""
+    }
+    if (!= imp.module_name "") { return (+ imp.module_name (+ "." original)) }
+    return original
+}
+shadow merged_import_callable_name {
+    let tokens: List<LexerToken> = (tokenize_string "from \"leaf.nano\" import answer as chosen" "imports.nano" (list_CompilerDiagnostic_new))
+    let parsed: Parser = (parse_program tokens (list_LexerToken_length tokens) "imports.nano")
+    let imp: ASTImport = (parser_get_import parsed 0)
+    assert (== (merged_import_callable_name imp "answer") "chosen")
+    assert (== (merged_import_callable_name imp "other") "")
+    let qualified_tokens: List<LexerToken> = (tokenize_string "module \"leaf.nano\" as leaf" "imports.nano" (list_CompilerDiagnostic_new))
+    let qualified: Parser = (parse_program qualified_tokens (list_LexerToken_length qualified_tokens) "imports.nano")
+    assert (== (merged_import_callable_name (parser_get_import qualified 0) "answer") "leaf.answer")
+}
+
+# I forward only retained public callable identities through re-exporting
+# modules (for example std/lib.nano -> std/collections/hashmap.nano), never a
+# builtin spelling or an unrelated flattened declaration. Local bindings win.
+fn bind_public_reexports(parser: Parser, merge: MergeResult, originals: array<string>, owners: array<int>, targets: array<int>) -> bool {
+    let function_count: int = (parser_get_function_count parser)
+    if (or (!= (array_length targets) (parser_get_import_count parser)) (or (!= (array_length originals) function_count) (!= (array_length owners) function_count))) { return false }
+    let allowed: HashMap<string,int> = (map_new)
+    let mut i: int = 0
+    while (< i function_count) {
+        let owner: int = (at owners i)
+        if (or (< owner 0) (>= owner (array_length merge.files))) { return false }
+        if (mi_public_function (at merge.files owner) (at originals i)) {
+            (map_put allowed (mb_binding_key owner (parser_get_function parser i).name) 1)
+        }
+        set i (+ i 1)
+    }
+    let entries: array<ModuleBindingEntry> = (mb_entries)
+    let mut exported: array<ModuleBindingEntry> = []
+    set i 0
+    while (< i (array_length entries)) {
+        let entry: ModuleBindingEntry = (at entries i)
+        if (and (not (str_contains entry.name ".")) (map_has allowed (mb_binding_key entry.definition_owner entry.target))) {
+            set exported (array_push exported entry)
+        }
+        set i (+ i 1)
+    }
+    let mut changed: bool = true
+    while changed {
+        set changed false
+        let count: int = (array_length exported)
+        set i 0
+        while (< i (parser_get_import_count parser)) {
+            let imp: ASTImport = (parser_get_import parser i)
+            let owner: int = (mb_owner imp.line)
+            let target: int = (at targets i)
+            if (or (or (< owner 0) (>= owner (array_length merge.files))) (or (< target 0) (>= target (array_length merge.files)))) { return false }
+            let mut j: int = 0
+            while (< j count) {
+                let entry: ModuleBindingEntry = (at exported j)
+                if (== entry.owner target) {
+                    let alias: string = (merged_import_callable_name imp entry.name)
+                    if (and (!= alias "") (not (mb_has owner alias))) {
+                        (mb_add_target owner alias entry.target entry.definition_owner)
+                        if (not (str_contains alias ".")) {
+                            set exported (array_push exported ModuleBindingEntry { owner: owner, name: alias, target: entry.target, definition_owner: entry.definition_owner })
+                        }
+                        set changed true
+                    }
+                }
+                set j (+ j 1)
+            }
+            set i (+ i 1)
+        }
+    }
+    return true
+}
+shadow bind_public_reexports {
+    let source: string = "pub fn leaf_answer()->int{return 41}\nfn leaf_hidden()->int{return 9}\nimport \"leaf.nano\"\nfrom \"barrel.nano\" import answer as chosen,hidden as leaked\nfn main()->int{return 0}\n"
+    let tokens: List<LexerToken> = (tokenize_string source "binding.nano" (list_CompilerDiagnostic_new))
+    let parsed: Parser = (parse_program tokens (list_LexerToken_length tokens) "binding.nano")
+    let merge: MergeResult = MergeResult { source: source, files: ["leaf.nano", "barrel.nano", "root.nano"], file_starts: [1, 3, 4], source_files: [], source_lines: [], repo_root: "", root_line: 4 }
+    (mi_reset)
+    assert (mi_capture "pub fn answer()->int{return 41} fn hidden()->int{return 9}" "leaf.nano")
+    (mb_reset merge.file_starts)
+    (mb_set_sources merge.files)
+    (mb_add_target 0 "answer" "leaf_answer" 0)
+    (mb_add_target 0 "hidden" "leaf_hidden" 0)
+    (mb_add_target 1 "answer" "leaf_answer" 0)
+    (mb_add_target 1 "hidden" "leaf_hidden" 0)
+    assert (bind_public_reexports parsed merge ["answer", "hidden", "main"] [0, 0, 2] [0, 1])
+    assert (== (mb_lookup 2 "chosen") "leaf_answer")
+    assert (== (mb_target_owner 2 "chosen") 0)
+    # I never forward a private declaration through a re-exporting module.
+    assert (== (mb_lookup 2 "leaked") "leaked")
+    # A root-local binding keeps precedence over a forwarded public identity.
+    (mb_reset merge.file_starts)
+    (mb_set_sources merge.files)
+    (mb_add_target 1 "answer" "leaf_answer" 0)
+    (mb_add_target 2 "chosen" "root_chosen" 2)
+    assert (bind_public_reexports parsed merge ["answer", "hidden", "main"] [0, 0, 2] [0, 1])
+    assert (== (mb_lookup 2 "chosen") "root_chosen")
+    # Mismatched inventories are refused rather than partially bound.
+    assert (not (bind_public_reexports parsed merge ["answer"] [0] [0, 1]))
+    (mb_reset [])
+    (mi_reset)
+}
+
 fn bind_merged_functions(parser: Parser, merge: MergeResult) -> bool {
     (mb_reset merge.file_starts)
     (mb_set_sources merge.files)
@@ -1213,6 +1329,7 @@ fn bind_merged_functions(parser: Parser, merge: MergeResult) -> bool {
         (bind_header_lines i (DriverSupport.module_header_constants (at merge.files i)) originals owners)
         set i (+ i 1)
     }
+    let mut import_targets: array<int> = []
     set i 0
     while (< i (parser_get_import_count parser)) {
         let imp: ASTImport = (parser_get_import parser i)
@@ -1226,6 +1343,7 @@ fn bind_merged_functions(parser: Parser, merge: MergeResult) -> bool {
             (println (+ "I cannot bind an import outside the merged source set: " path))
             return false
         }
+        set import_targets (array_push import_targets target_owner)
         (nb_import parser imp target_owner)
         if (not (eb_import parser imp target_owner)) { (println "I cannot import a private or conflicting effect") return false }
         set global 0
@@ -1287,6 +1405,7 @@ fn bind_merged_functions(parser: Parser, merge: MergeResult) -> bool {
         }
         set i (+ i 1)
     }
+    if (not (bind_public_reexports parser merge originals owners import_targets)) { return false }
     (nb_rewrite parser)
     if (not (eb_rewrite parser)) { return false }
     set i 0
@@ -1416,6 +1535,11 @@ fn merge_with_imports(input_file: string) -> MergeResult {
             if (not (mi_capture src (at files i))) {
                 return MergeResult { source: "", files: [], file_starts: [], source_files: [], source_lines: [], repo_root: repo_root, root_line: 0 }
             }
+        } else {
+            # I retain an explicitly declared root's facts before flattening.
+            if (not (mi_capture_root src (at files i))) {
+                return MergeResult { source: "", files: [], file_starts: [], source_files: [], source_lines: [], repo_root: repo_root, root_line: 0 }
+            }
         }
         let lines: array<string> = (split_lines src)
         let mut j: int = 0
@@ -1440,6 +1564,17 @@ shadow merge_with_imports {
     assert (== result.root_line 1)
     assert (== (array_length result.file_starts) (array_length result.files))
     assert (== (at result.file_starts 0) 1)
+    # An undeclared root gains no identity; an explicitly declared root keeps its inventory.
+    assert (== (mi_fact "nl_hello").path "")
+    let declared: MergeResult = (merge_with_imports "tests/test_module_introspection.nano")
+    assert (> (array_length declared.files) 0)
+    let facts: ModuleIntrospection = (mi_fact "test_math")
+    assert facts.ok
+    assert (== (array_length facts.functions) 3)
+    assert (== (array_length facts.structs) 2)
+    assert (not facts.is_unsafe)
+    assert facts.has_ffi
+    (mi_reset)
 }
 
 fn llm_escape_json(s: string) -> string {

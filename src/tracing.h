@@ -5,10 +5,9 @@
 #include <stdbool.h>
 #include <time.h>
 
-/* Only enable tracing in interpreter builds */
-#ifdef NANO_INTERPRETER
+/* #1209: I link tracing into every eval.c consumer. It is inert until a
+ * front end (bin/nano) configures it, so untraced runs print nothing. */
 #define TRACING_ENABLED
-#endif
 
 /* Trace event types */
 typedef enum {
@@ -33,6 +32,7 @@ typedef struct {
     int variable_filter_count;
     char **regex_patterns;        /* Regex patterns to match (NULL-terminated) */
     int regex_pattern_count;
+    void *compiled_regexes;       /* regex_t[regex_pattern_count], compiled once */
     char **scope_functions;       /* Functions to trace inside of (NULL-terminated) */
     int scope_function_count;
     
@@ -57,6 +57,11 @@ void tracing_cleanup(void);
 /* Configure tracing from command-line arguments */
 void tracing_configure(int argc, char **argv);
 
+/* #1209: I apply one interpreter option. I return 1 when I consumed a valid
+ * tracing option, 0 when the argument is not a tracing option, and -1 (after
+ * reporting on stderr) when it is a tracing option with an invalid value. */
+int tracing_configure_flag(const char *arg);
+
 /* Check if we should trace an event */
 bool should_trace_function(const char *function_name);
 bool should_trace_variable(const char *variable_name);
@@ -73,7 +78,8 @@ void trace_function_def(const char *function_name, Parameter *params, int param_
                         Type return_type, int line, int column);
 void trace_var_decl(const char *var_name, Type type, Value initial_value, 
                     bool is_mut, int line, int column, const char *scope);
-void trace_var_set(const char *var_name, Value old_value, Value new_value,
+/* old_text is the old value rendered before assignment released it. */
+void trace_var_set(const char *var_name, const char *old_text, Value new_value,
                    int line, int column, const char *scope);
 void trace_var_read(const char *var_name, Value value, int line, int column, const char *scope);
 

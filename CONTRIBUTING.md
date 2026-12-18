@@ -99,14 +99,18 @@ itself prove a fixed point or compiler correctness.
 My structure:
 ```
 src/          - C reference implementation (bootstrap compiler)
-  parser.c    - C parser
+  parser.c      - C parser
   typechecker.c - C typechecker
   transpiler.c  - C transpiler
+  nanovirt/     - NanoLang-to-NanoISA code generator (nano_virt)
+  nanoisa/      - NanoISA assembler, metadata and the nvm2c translator
+  nanovm/       - NanoVM, verifier and runtime
 
 src_nano/     - NanoLang self-hosted implementation
-  parser_mvp.nano - Parser in NanoLang
-  typechecker_minimal.nano - Typechecker in NanoLang
-  transpiler_minimal.nano - Transpiler in NanoLang
+  parser.nano    - Parser in NanoLang
+  typecheck.nano - Typechecker in NanoLang
+  nanoc.nano     - Self-hosted compiler driver
+  nvm2c/         - First NanoISA-to-C emission leaves written in NanoLang
 ```
 
 ### 4. Shadow Tests are Mandatory
@@ -327,7 +331,7 @@ My compilation should take less than 5 seconds for small files. My shadow tests 
 ### 2. Development
 - Follow my ground rules.
 - Write your tests while you code, not after.
-- Run `make test` often.
+- Run `make test-quick` often. It is the suite CI runs on every pull request.
 - Keep your commits small and focused.
 
 ### 3. Submission
@@ -336,9 +340,15 @@ Before you submit your work, verify:
 # Clean build
 make clean && make
 
-# All tests. This reaches test-units, which verifies every program in tests/,
-# round-trips canonical disassembly to byte-identical bytecode, and runs the
-# suite through both dispatch strategies.
+# The per-PR test tier. CI runs exactly this on every pull request, and
+# scripts/release.sh runs it before a release.
+make test-quick
+
+# The full suite. It reaches test-units, which verifies every program in
+# tests/, round-trips canonical disassembly to byte-identical bytecode, and
+# runs the suite through both dispatch strategies. It takes more than four
+# hours, so full-suite.yml runs it daily in nine parallel jobs (#1378). Run it
+# locally when your change touches the areas it covers.
 make test
 
 # No warnings from your own program
@@ -390,6 +400,61 @@ editor does not `dlopen` the interpreter; eval goes through
 `bin/nano_emacs_worker`. The trap journal is a tested library; it is not
 hooked into every `vm.c` trap. I do not claim a Forth Standard System, GNU
 Emacs compatibility, a kernel, or that the system is internationalized.
+
+### My build and SDLC cycle (literate-ai 1.5.2)
+
+I pin [literate-ai](https://github.com/jordanhubbard/literate-ai) 1.5.2 as my
+build and SDLC driver (#1687). The pin in `tools/litai/pin.json` names the exact
+release wheel, its sha256 and its upstream commit. `tools/litai/constraints.txt`
+pins the wheel's dependency closure. No script or workflow installs an unpinned
+literate-ai. I adopted it natively (`litai/`), so my source, my Make lifecycle and
+my CI stay where they are. literate-ai owns the pin, the authority and version
+gate, and the receipt. My Make targets do the building and testing.
+
+```bash
+make litai-bootstrap     # .litai-venv from the sha256-checked pinned wheel
+make litai-authority     # litai project validate + litai status + version mirrors
+make litai-sdlc          # authority -> build -> test -> qualify -> package -> receipt
+make litai-sdlc-verify   # re-check the receipt, its logs and its package digests
+make test-litai-sdlc     # offline checks of the pin, plan, workflow and verifier (in test-quick)
+```
+
+`tools/litai/sdlc.json` declares the stages. **build** is `make build`.
+**test** is `make test-quick`. **qualify** runs the release platform
+declaration check, `make test-examples-regressions` and a hello-program smoke.
+**package** runs `make install` into a fresh prefix, smokes the installed
+compiler and archives the prefix with its sha256. The first failing stage stops
+the cycle, and the receipt records the later stages as `skipped`, never as
+passed. The `literate-ai SDLC` workflow (`.github/workflows/litai-sdlc.yml`)
+runs the cycle on linux-amd64, macos-arm64 and windows-arm64. Its verify job
+refuses unless all three passed at one commit. See `litai/docs/sdlc.md` for the
+full description.
+
+The authority stage requires `src/version.h` to agree with the version in
+`litai/literate.project.json`. If you change the version, change both. Do not
+edit `litai/docs/` without a fresh `litai` authority review, because the review
+digest covers those files.
+
+### My pre-release test gates
+
+A pull request needs `make test-quick` and the per-PR CI contexts. A release
+candidate also needs every gate below before I tag it. The
+[releasing skill](skills/releasing/SKILL.md) owns the order.
+
+| Gate | How to run it | What must hold |
+| --- | --- | --- |
+| Per-PR suite | `make test-quick` (also run by `scripts/release.sh`) | passes |
+| Strict examples | `gh workflow run pre-release-examples.yml --ref <candidate> -f release=<version>`, or push `release/<version>` | the `examples-qualification-<version>.json` receipt says `pass` on Linux x64, Linux arm64 and macOS arm64 (#1680) |
+| Release platform matrix | `release-platform-matrix.yml` on the candidate | linux-amd64, macos-arm64 and windows-arm64 all pass at one commit, and the promotion gate job passes (#1684) |
+| literate-ai SDLC | `litai-sdlc.yml` on the candidate | three platform receipts that `scripts/litai_sdlc.py verify --require-platforms` accepts (#1687) |
+| User guide | `make userguide-check userguide-html` | snippets pass and every edition validates |
+| Documentation site | `make docs-site-check` | `mkdocs build --strict` of `docs/` has zero warnings |
+
+A failed leg is classified as build, test or infra. I fix build and test
+failures and re-run infra failures. I do not waive any of them. The full
+`make test` is not a release gate until #1378 closes, and you opt into it with
+`RELEASE_TEST_TARGET=test`. The [platform matrix](docs/PLATFORMS.md) shows the
+current state of each required platform.
 
 ### 4. PR Description
 I expect your description to follow this format:

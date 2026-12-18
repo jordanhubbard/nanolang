@@ -1,0 +1,5 @@
+# Pinned toolchain for `make docs-site-check` (mkdocs build --strict of docs/).
+mkdocs==1.6.1
+mkdocs-material==9.8.3
+pymdown-extensions==14.0
+Markdown==3.11.4

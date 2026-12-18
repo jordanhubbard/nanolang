@@ -2,7 +2,9 @@
  * NanoVM Value operations
  */
 
+#ifndef _POSIX_C_SOURCE
 #define _POSIX_C_SOURCE 200809L  /* For strdup() */
+#endif
 
 #include "value.h"
 #include "heap.h"

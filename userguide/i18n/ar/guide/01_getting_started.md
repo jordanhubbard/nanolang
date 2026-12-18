@@ -9,7 +9,7 @@ lang: ar
 
 # البداية
 
-أبني حالياً على أنظمة شبيهة بيونكس. ينبغي لمستخدمي Windows استخدام WSL2.
+أبني على Linux وmacOS. منصات إصداري 5.2.0 هي Linux x86_64 وmacOS arm64 وWindows arm64، لكني لا أبني بعدُ بشكل أصلي على Windows (#1685)، لذا ينبغي لمستخدمي Windows استخدام WSL2. توجد التفاصيل في [مصفوفة المنصات](https://github.com/jordanhubbard/nanolang/blob/main/docs/PLATFORMS.md).
 
 ## البناء
 

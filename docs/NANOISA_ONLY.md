@@ -4,6 +4,10 @@
 The public `v5.0.0` cut still builds the compiler through C transpilation; it does
 not complete the NanoISA-only bootstrap described below. See
 [the shipped scope](RELEASE_5.0.md) and the unchecked roadmap milestones.
+`v5.1.0` also shipped with this contract unfinished. My approved delivery plan
+carries the broader ownership, metadata and File/Socket work to `v5.2.0` and the
+NanoLang-written NanoISA-to-C translator to `v5.3.0`. The `v5.2.0` hardening
+release does not close this contract either ([5.2.0 notes](RELEASE_5.2.md)).
 
 This is the compilation contract for release **5.1** (`v5.1.0`). I first
 recorded it as my 5.0 architecture target, but the narrower published

@@ -1,0 +1,175 @@
+name: literate-ai SDLC
+
+# I run my release SDLC cycle under the pinned literate-ai (tools/litai/pin.json,
+# issue #1687) on every required release platform: authority -> build -> test ->
+# qualify -> package -> receipt. scripts/litai_sdlc.py installs the exact pinned
+# wheel (sha256-verified) on each leg, runs the litai authority and version gate,
+# then my native Make lifecycle, and writes one receipt per platform. The verify
+# job re-hashes every receipt, log and package and refuses unless every required
+# platform passed at this commit.
+#
+# Windows: I have no native Windows build today (#1685). The windows-arm64 leg
+# still runs the real cycle so its receipt records the truth.
+on:
+  workflow_dispatch:
+    inputs:
+      release:
+        description: Release version this SDLC cycle qualifies
+        required: true
+        default: v5.2.0
+  push:
+    tags: ['v*']
+    branches: ['release/**', 'qualify/**']
+
+concurrency:
+  group: litai-sdlc-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  RELEASE: ${{ inputs.release || (startsWith(github.ref, 'refs/tags/') && github.ref_name) || 'v5.2.0' }}
+
+jobs:
+  cycle:
+    name: litai SDLC (${{ matrix.platform }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: linux-amd64
+            runner: ubuntu-24.04
+          - platform: macos-arm64
+            runner: xcode-27
+          - platform: windows-arm64
+            runner: windows-11-arm
+            known_blocker: '#1685'
+    defaults:
+      run:
+        shell: bash
+    steps:
+      # docs/evidence holds paths longer than Windows MAX_PATH; no stage reads it.
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/*
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install build dependencies (Linux)
+        if: runner.os == 'Linux'
+        timeout-minutes: 25
+        run: |
+          ./scripts/ci-apt-install.sh build-essential valgrind pkg-config \
+            libssl-dev libffi-dev libsqlite3-dev libsdl2-dev libsdl2-image-dev \
+            libsdl2-mixer-dev libsdl2-ttf-dev libncurses-dev libreadline-dev \
+            libevent-dev libuv1-dev libbullet-dev libglfw3-dev libglew-dev \
+            freeglut3-dev libutf8proc-dev gforth
+
+      - name: Install build dependencies (macOS)
+        if: runner.os == 'macOS'
+        timeout-minutes: 20
+        run: |
+          ./scripts/ci-brew-install.sh gcc llvm pkg-config openssl sqlite sdl2 \
+            sdl2_image sdl2_mixer sdl2_ttf utf8proc glfw glew freeglut readline \
+            libevent libuv bullet gforth
+          llvm_prefix="$(brew --prefix llvm)"
+          {
+            printf 'CC=%s/bin/clang\n' "$llvm_prefix"
+            printf 'NANO_NATIVE_TEST_CC=%s/bin/clang\n' "$llvm_prefix"
+            printf 'NANOLANG_GUARD_SAN_CC=%s/bin/clang\n' "$llvm_prefix"
+            printf 'NMS_RUNTIME_CLANG=%s/bin/clang\n' "$llvm_prefix"
+            printf 'NMS_RUNTIME_OPT=%s/bin/opt\n' "$llvm_prefix"
+          } >> "$GITHUB_ENV"
+
+      # literate-ai 1.5.2 requires cryptography==50.0.1, which publishes no
+      # win_arm64 wheel (first one is 51.0.0), so pip builds it from source
+      # there. I give that build a static arm64 OpenSSL from vcpkg instead of
+      # loosening the pin or falling back to an emulated x64 Python.
+      - name: Provide OpenSSL for the pinned cryptography build (Windows)
+        if: runner.os == 'Windows'
+        timeout-minutes: 45
+        shell: pwsh
+        run: |
+          $root = $env:VCPKG_INSTALLATION_ROOT
+          if (-not $root -or -not (Test-Path "$root\vcpkg.exe")) {
+            $root = "$env:RUNNER_TEMP\vcpkg"
+            git clone --depth 1 https://github.com/microsoft/vcpkg $root
+            & "$root\bootstrap-vcpkg.bat" -disableMetrics
+          }
+          & "$root\vcpkg.exe" install openssl:arm64-windows-static-md
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          "OPENSSL_DIR=$root\installed\arm64-windows-static-md" >> $env:GITHUB_ENV
+          "OPENSSL_STATIC=1" >> $env:GITHUB_ENV
+
+      - name: Python test dependencies
+        run: python -m pip install --upgrade pyyaml
+
+      - name: Run the SDLC cycle under the pinned literate-ai
+        env:
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          python scripts/litai_sdlc.py cycle \
+            --platform "${{ matrix.platform }}" \
+            --release "$RELEASE" \
+            --commit "${{ github.sha }}" \
+            --run-url "$RUN_URL" \
+            --known-blocker "${{ matrix.known_blocker }}" \
+            --out ".test_output/litai-sdlc/${{ matrix.platform }}"
+
+      - name: Upload receipt, stage logs and package
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: litai-sdlc-${{ matrix.platform }}
+          path: |
+            .test_output/litai-sdlc/${{ matrix.platform }}/*.json
+            .test_output/litai-sdlc/${{ matrix.platform }}/*.log
+            .test_output/litai-sdlc/${{ matrix.platform }}/*.tar.gz
+            .test_output/litai-sdlc/${{ matrix.platform }}/*.zip
+          if-no-files-found: warn
+          retention-days: 90
+
+  verify:
+    name: Verify receipts (all required platforms)
+    needs: cycle
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/*
+
+      - name: Download receipts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: litai-sdlc-*
+          path: receipts
+
+      - name: Verify every receipt and refuse a partial platform set
+        run: |
+          mkdir -p receipts
+          python3 scripts/litai_sdlc.py verify receipts \
+            --check-files \
+            --commit "${{ github.sha }}" \
+            --require-platforms linux-amd64,macos-arm64,windows-arm64 \
+            --output "verification/litai-sdlc-$RELEASE.json"
+
+      - name: Upload verification
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: litai-sdlc-verification
+          path: verification/
+          retention-days: 90

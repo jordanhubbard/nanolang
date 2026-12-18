@@ -4,6 +4,108 @@ I record notable changes here using [Keep a Changelog](https://keepachangelog.co
 
 ## [Unreleased]
 
+Release target: `v5.2.0`. I preserve `v5.1.0` and `v5.0.0` as published history.
+[docs/RELEASE_5.2.md](docs/RELEASE_5.2.md) is the long form of these notes and
+[docs/PLATFORMS.md](docs/PLATFORMS.md) is the platform compatibility matrix.
+
+**Scope of this release.** v5.2.0 hardens 5.1.0. It fixes shipped language and
+runtime defects, enforces a three-platform release matrix, and gates the tag on
+the pinned literate-ai 1.5.2 SDLC cycle and the `make examples` qualification.
+It does not claim the 20 primary 5.2 ownership, metadata and File/Socket
+commitments approved under #1278 (delivery milestones M2–M4); they remain open.
+
+### Added
+- Required release platforms linux-amd64 (`ubuntu-24.04`), macos-arm64
+  (`xcode-27`) and windows-arm64 (`windows-11-arm`), declared in
+  `vteam.project.json`. `release-platform-matrix.yml` and
+  `scripts/release_platform_gate.py` refuse partial-platform promotion
+  (#1684); `make test-release-platform-gate`.
+- literate-ai 1.5.2 as the pinned build and SDLC driver (#1687). The wheel,
+  sha256 and commit are pinned in `tools/litai/pin.json`. The adoption is
+  native (`litai/`). `scripts/litai_sdlc.py` runs authority → build → test →
+  qualify → package → receipt. Make targets: `make litai-bootstrap`,
+  `litai-authority`, `litai-sdlc`, `litai-sdlc-verify`, `test-litai-sdlc`.
+  `litai-sdlc.yml` runs the cycle on all three required platforms and verifies
+  the receipts together.
+- `make examples` as a pre-release qualification gate (#1680):
+  `pre-release-examples.yml` runs it on Linux x64, Linux arm64 and macOS arm64,
+  classifies failures as build, test or infra, and writes one receipt. The 5.2.0
+  receipt (run 50247892769) built 180 examples on each platform with zero
+  failures.
+- Linux `.deb` packaging: `make deb` and `make deb-smoke`.
+- Daily full `make test` in nine parallel jobs (`full-suite.yml`, #1378) and
+  sharded instrumented `test-units` (#1383).
+- New examples for 5.2.0 (#1688): ownership and borrows, records and unions, a
+  NanoISA tour in which native, `nano_vm` and `nvm2c` agree, NSI File and Socket
+  services, a scripted REPL session and an example-local native FFI module.
+  `make test-examples-index` keeps the example index and the user guide aligned.
+- `src_nano/nvm2c/c_literals.nano`: my first C-emission leaf written in
+  NanoLang. It produces the same bytes as `nvm2c` (#1142).
+- `make docs-site-check`: `mkdocs build --strict` of `docs/` with a pinned
+  toolchain (`tools/docs/requirements.txt`) and a link hook
+  (`scripts/mkdocs_repo_links.py`). The `docs-site.yml` workflow runs it.
+- Model-to-machine integer correspondence (#1286) and the F1 production-bridge
+  model with its artifact checker (#1287) in the formal development.
+
+### Changed
+- `scripts/release.sh` gates on `make test-quick` and waits for the release
+  PR's required checks (#1380). Use `RELEASE_TEST_TARGET=test` for the full suite.
+- Hosted Linux qualification and user-guide legs run on `ubuntu-24.04`
+  because stock GNU as 2.46 is still refused (#1376, #1382, #1157).
+- Per-PR `Strict examples (x64)` runs only `make test-examples-regressions`;
+  the full `make examples` moved to pre-release qualification (#1680).
+- I retired the never-built MAC-ledger demos and the duplicate
+  `advanced/unsafe_demo.nano` (#1688).
+- Contributor, user-guide and platform documentation describe the 5.2.0
+  platform matrix, the literate-ai 1.5.2 SDLC cycle and the pre-release gates.
+
+### Fixed
+- Nominal record identity: I refuse a distinct, same-shaped record at declared
+  returns (#1153), direct and qualified call arguments (#1146),
+  `array_set`/`array_push` receivers (#1179), and a distinct named opaque
+  handle at a record field (#1197), before publishing output.
+- C interpreter: callee globals resolve by checked declaration (#1147). I release
+  binding metadata (#1139), scalar callables (#1140), effect metadata (#1149),
+  static-array argument temporaries (#1266) and constructor-owned HashMaps
+  (#1295). Generic list stores keep literal array temporaries (#1649), and
+  typed-list record roots survive binding replacement (#1211).
+- REPL: `:reload` checks live signatures and cross-references (#1205), withdraws
+  rejected declarations and imports (#1227) and keeps nominal annotations on
+  live bindings (#1228).
+- Native C and `nvm2c`: INT/U8 joins through integer-array writes (#1148), U8/INT
+  promotion in source NanoISA (#1105), tagged array-read record fields (#1154,
+  #1256), non-scalar `CAST_STRING` results (#1193), null opaque carriers (#1194),
+  `std/regex` builtin ABI (#1187), C-keyword locals (#1254), complete and
+  owner-distinct module record-list C helpers (#1248) and NanoVirt emission parameter scope (#1183).
+- Pure toolchain: nonfunction lexical-binding calls are refused (#1184), public
+  re-exports are forwarded (#1199), explicit root-module facts are retained
+  (#1188), and the self-hosted closure stays within its import budget (#1363).
+- Runtime and libraries: bounded `http_server` request parsing and a gated
+  `/api/execute` (#1367, #1366); regex `replace_all` bounds (#1189);
+  StringBuilder handle checks (#1192); C-string substring clamp (#1306);
+  hash-cache record refusal (#1252); GC shutdown traversal (#1365); UTF-8 JSON
+  diagnostics (#1374); a spurious E0036 for borrow arguments in emitted C (#1688).
+- Toolchain capture: response-file grammar follows the selected driver (#1158),
+  capture failures name the refused assembler (#1171), and module builds keep a
+  module's own C headers (#1181).
+- `bin/nano` tracing options and automatic shadows are restored (#1209).
+- Broken links in the specification, debugging and namespace guides, and an
+  evidence link to a receipt that is now only in history.
+
+### Known state at this candidate
+- windows-arm64 is a required platform but has no native build yet (#1685). The
+  promotion gate refuses v5.2.0 until that leg passes or the owner changes the
+  required set. On Windows I run under WSL2.
+- The 20 primary 5.2 commitments (#1278: M2 ownership and lifetime, M3
+  metadata and reconstruction, M4 File/Result and Socket) are open.
+- Open compiler defects found while I prepared 5.2.0: #1689, #1690, #1691 and
+  #1682.
+- The full `make test` is not a release gate until #1378 closes.
+- `scripts/release.sh` bumps `src/version.h` and `package.json` but not the
+  literate-ai version mirror in `litai/literate.project.json`. The litai
+  authority stage refuses a mismatch, so the release must update both (#1694).
+- v5.1.0 production promotion (#1630) is still waiting on its human gate.
+
 ## [5.1.0] - 2026-12-11
 
 ### Added
@@ -4560,10 +4662,79 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - true 100% self-hosting achieved
 - complete 3-stage bootstrap verified
 - NanoLang compiler written entirely in NanoLang
+- [2026-12-17T01:10:36Z] #1257: confirmed legacy C-seed native generic owner/recursion cohort passes on main; test-cseed-generic-functions now also runs the nanoc_c native route (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-17T01:25:51Z] Release v5.1.0: completed the DemoPacket on developers v5.1.0-dev.1, promoted the exact digest 03b9209b…6b6c to staging v5.1.0-rc.1 (01a2819a-20d0-7fe8-ac72-cbcb10e96352), and requested Production (human decision 01a2819a-84a5-7d87-9e47-d9306e27b650, #1630) (task:01a274bb, by:Software Engineer/software_engineer)
+- [2026-12-17T02:03:44Z] #1256: nvm2c joins a tagged and an exact scalar record-array literal field (the typechecker NSType literal that refused natively) through the checked ARR_PUSH conversion; new test-nvm2c-record-literal-join plus negative unit cases (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-17T02:44:01Z] #1254: C-seed native emission gives legal NanoLang locals/parameters that are C keywords (e.g. `signed`) a private __nl_kw_ C spelling via src/native_local_names.h; new test-native-c-keyword-locals; follow-ups #1632 (keyword field names), #1633 (shadowing initializer) (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-17T03:21:34Z] Reject directory/FIFO/non-regular, empty and short/growing hash-cache records before allocation in load_hash_cache (#1252), with a C admission regression in test-module-builder-cache (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-17T03:56:39Z] Issue #1251: free NanoVirt's private extern lookup names after code generation; add leaks(1)-backed regression test-nanovirt-extern-name-ownership (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-17T04:18:51Z] Issue #1250: check shadow and native-compile completion clocks after reaping the child, so a delayed polling wakeup cannot admit late work; new test-native-compile-clock and a stopped-supervisor shadow regression (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-17T04:41:35Z] Issue #1249: C-seed, nano_virt and runtime shadow supervisors share nl_shadow_supervise_child, which checks the deadline clock on the reaping poll so a parent paused past its deadline rejects late clean completion; new tests/test_shadow_late_completion.py in test-vm-shadow-supervision (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-17T05:16:43Z] Issue #1248: generated record-list C now has pop/insert/remove/clear helpers, file-local helper linkage across module objects, inferred element types for untyped list locals, and an E001 refusal for same-spelled cross-module record lists (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-17T06:02:11Z] Issue #1234: add read-only provider-recovery cross-check (docs/evidence/provider-recovery-crosscheck-20261216) re-verifying 12 journal hashes, 1,957 recovered mappings/791 blobs against archive manifests, and that 104 unpublished prototype paths have no recorded digest; ROADMAP row added, issue stays open (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-17T06:18:59Z] Issue #1229: record current-source (bc4fae87) terminal-phase diagnosis on sparky; nanoc_v06 C-seed qualification passes 600/10 unchanged limits, post-flush gap is child exit teardown (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-17T06:47:54Z] Issue #1228: REPL keeps checked nominal annotations on live bindings (checker placeholders dropped, nominal name moved onto evaluated binding), :load is now type checked, src/repl.c builds again on main; make test-repl-nominal-bindings (8 cases, 2 mutations caught) (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-17T07:20:47Z] Issue #1227: rejected REPL admissions (interactive, :load, :reload new functions, failed imports) withdraw every declaration, generic instance, import alias and newly cached module via a ReplCheckpoint; prior bindings/values/modules keep identity, :save records only accepted input; make test-repl-admission-rollback (12 cases, normal + ASan/UBSan, 2 mutations caught) (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-17T07:37:31Z] Interpreter: lease an already-read STRING identifier operand across a sibling that rebinds it, fixing the ordinary-mode use-after-free in (+ shared_text (change_text)); add test_eval_string_sibling_mutation_lease (#1217) (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-17T08:02:48Z] #1213: fresh STRING literals/concat/field-copy/user-call temporaries consumed by read-only interpreter operations are now released (PR #1644 from main, commit 8515882c1; new test_eval_string_literal_temporaries_retired). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-17T08:19:14Z] #1211: interpreter List_T_push record roots survive owning-binding replacement; env adopts rooted headers and frees them once at teardown (new test_eval_typed_list_record_roots; eval_io_faults.o now depends on headers) (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-17T08:31:48Z] #1209: native bin/nano now links tracing and honors --trace-all/--trace-function/--trace-var/--trace-scope/--trace-regex before the script only, keeps script argv stable, traces main and nested scopes with pre-assignment old values, and runs shadows automatically under nanoc's supervised deadline, refusing the run on failure (new make test-nano-cli-tracing) (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-17T08:40:15Z] #1205: REPL :reload checks against borrowed live function signatures (cross-references resolve), rejects signature changes, checks new functions with their shadows and drops checker placeholders; new test-repl-callable-lifetimes gate (9 cases) in test-units (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-17T08:51:33Z] #1204: nvm2c widens exact-array vs boxed record-result fields (empty-factory branch + nested-array element, either order) to boxed storage and boxes exact array tags on boxed field reads; new make test-nested-array-record-results (24 valid sanitized cases + wrong-element refusal) in test-one-ir-compiler (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-17T09:03:40Z] #1203: nvm_ownership_union_variant refuses the NO_INDEX validation-only sentinel (INDEX_RANGE, output bytes preserved, after full declaration validation) instead of publishing an uninitialized fact; regressions in test-ownership-contracts (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-17T09:28:07Z] #1199: pure driver forwards public callables through re-exporting modules (bind_public_reexports, ported from PR #1168) and keeps declared map_* signatures over generic builtin results, so a std/lib.nano re-exported map_put yields HashMap, not void (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-17T09:44:54Z] #1197: typechecker refuses distinct named opaque handles at record/union-variant fields (Set{raw:hm.raw} and reverse), visiting every if/cond/match/block/alias arm, before artifact publication; same-handle and null/generic rules unchanged; new make test-named-opaque-record-fields; follow-up #1650 (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-17T09:55:32Z] Issue #1194: nvm2c constructs checked null opaque carriers (OPAQUE_NULL) in canonical C AOT; added make test-nvm2c-opaque-null; filed #1652 (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-17T10:08:35Z] Issue #1193: nvm2c matches the VM CAST_STRING empty-text contract for typed arrays/records/maps/functions (was 'CAST_STRING: expected int value'); <string.h> for LOAD_UPVALUE-only modules; new make test-native-cast-string-carriers and active-main collection fixture (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-17T10:39:55Z] Issue #1192: native StringBuilder handles are kind/liveness-checked, non-recycled registry identities; stale/wrong-kind/unknown/repeated-free builder handles no longer dereference memory; added make test-builder-handles (plain/ASan+UBSan/TSan/exhaustion/mutation) (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-17T11:31:58Z] Issue #1190: dispatched native CI 50042795838 on fix/5.1-capture-toolchain@e07b984a75 to qualify bounded v2/v3 checkpoint export/restore and the original instrumented coverage/sanitizer consumers (cap unchanged; issue stays open pending logs) (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-17T11:40:43Z] Issue #1189: regex replace_all copies suffixes in original-text coordinates; fixes ASan heap-buffer-overflow for growing replacements ("a a"->"long long") in src/runtime/regex.c and std/regex/regex_impl.c; adds make test-regex-replace-all-bounds (sanitized) (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-17T11:48:33Z] Issue #1188: pure driver retains explicitly declared root-module introspection facts (name/path/exported inventory/unsafe/FFI) before flattening; undeclared roots unchanged; added root fixture/collision/undeclared tests; filed #1656 for nano_virt root path/unsafe/collision gaps (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-17T12:10:40Z] Issue #1187: nvm2c binds the nine std/regex runtime exports by exact builtin ABI (opaque identity, int/string array snapshots, owned/borrowed replacement text) against regex.o now linked into nano_aot_runtime.o; nano_virt and the pure producer emit exact std/regex declarations in the empty builtin namespace (manifest providers, wrong families and struct Regex stay refused); #1647 declared List<T> locals keep their element owner so the nano_virt seed type-checks again; new make test-native-regex-host-abi, test-native-regex-host-abi-pure, test-list-owner-same-name-local (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-17T13:13:14Z] Issue #1186: re-verified exact builtin HashMap value joins (tc_constructor_value_exact, 4e6adb1a6) on feat/5.1-service-module-integration tip bc4fae875: clang bootstrap, four-family fixture via seed-VM/stage2/ASan-UBSan C AOT, mutation reproduces E0010; filed #1658 for glibc 2.43 _POSIX_C_SOURCE harness failure; ROADMAP rows added (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-17T13:18:40Z] Issue #1185: recorded declared-Clang capture compiler-binding fix (3116f8f87d, PR #1176) and passing focused native qualification 45036754742 in ROADMAP (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-17T13:48:06Z] Issue #1184: pure source checker refuses scalar/string/record/array (non-function) lexical bindings at any call arity, incl. qualified values, dead functions and branches, before publication; new make test-selfhost-nonfunction-calls (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-17T14:00:18Z] Issue #1183: NanoVirt bounds emission-time parameter and function-body bindings to their top-level/nested function scope so an earlier `compute: bool` parameter no longer hides a later `fn compute() -> float`; new make test-nanovirt-parameter-scope (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-17T14:05:19Z] Issue #1182: recorded retained original OCI-index failure (CI45028698749/job137228228132), focused native qualification 45030266230 and integrated main CI49967203412 image/consumer terminals in ROADMAP; stage-2 ASan compile timeout routed to #1383/#1050 (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-17T14:11:54Z] Issue #1181: nanoc_c includes a C-backed module's own module.json headers when compiling that module's NanoLang implementation (fixes unknown Uint32/SDL types); native own-header + undeclared-header regressions in tests/test_imported_callback_typedefs.py (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-17T14:54:59Z] Issue #1179: C frontend refuses distinct nominal records stored by array_set/array_push through direct, alias, block, if/cond/match (selected/unselected, nonlocal-return) and imported receivers on nanoc_c and nano_virt; follow-up #1660 for backend lowering of matching control-flow receivers (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-17T15:44:25Z] Issue #1178: user-guide Pages workflow concurrency group is per-PR (userguide-pages-pr-<n>) for pull_request and shared userguide-pages-deploy for push/workflow_dispatch; regression in tests/test_ci_workflow.py; follow-up #1661 for pre-existing CIWorkflowTests drift (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-17T15:53:08Z] Issue #1171: classify compiler_support capture refusal (GCC short-escape .string declines literal capture, then GNU as 2.46 refused by #1157 allowlist); module_builder now names the refused assembler and banner; short-escape regression in test_module_builder_self_capture (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-17T16:50:54Z] Issue #1166: record-array VM reuses its per-invocation admission proof across ASSERT resumes instead of re-running nvm_record_array_admit on every core entry (public mutation allocation-prefix campaign 69s→0.7s/tag, make test-record-array-public 436s→85s); guard _POSIX_C_SOURCE in verifier.c/value.c/vm_builtins.c for glibc 2.43 (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-17T17:13:49Z] Issue #1159: retained private Ubuntu Clang 21.1.8 report qualification evidence on feat/5.1-nanolang-translator d75f8c423 (8/8 original methods, actual report decode/execution, GAS 2.46 debug-name reproducer); production admission unchanged (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-17T17:22:11Z] Issue #1158: compiler response-file capture classifies the selected driver's observed response grammar (escaped vs GCC 15 POSIX quoting) with a probe, not a version; quoted backslashes now match the real driver, unclassified/unobserved forms keep the original @file path; new real-driver grammar/limit/refusal tests (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-17T18:47:02Z] Issue #1157: assembler-version controls now pin the refusal of exact and malformed GNU as 2.46 banners (older/unknown refusals and 2.40/2.42 acceptance unchanged; the admit-2.46 mutation fails them); production admission unchanged (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-17T19:05:01Z] Issue #1156: evaluator feature-macro test now pins the guarded _POSIX_C_SOURCE request ahead of every include in src/eval.c and eval_io.c, with a late-include refusal control (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-17T19:46:08Z] Issue #1154: nvm2c joins a record field built from a typed array read (tagged ARR_GET carrier) with the same declared record's exact scalar field from a helper, in either branch order; payload shape and other aggregate-field refusals kept; new make test-nvm2c-record-field-array-join (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-17T22:09:19Z] Issue #1153: checker refuses a declared nominal record return of a distinct same-shaped record (literal/local/forwarded-call/if/cond) before C or NanoISA publication; new make test-return-record-identity; follow-up #1666 (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-17T22:33:30Z] Issue #1149: free_environment releases owned effect metadata via env_free_effect_def; rejected duplicate effects and REPL rollback release theirs; new make test-env-effect-metadata (leaks/LSan); follow-up #1667 (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-18T00:29:26Z] Issue #1147: C interpreter resolves callee globals by checked declaration identity so caller locals no longer shadow them; new make test-eval-global-bindings / test-eval-global-binding-ownership (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-18T00:51:15Z] Issue #1148: nvm2c keeps accepted INT/U8 control-flow joins written to array<int> via an exact BYTE_INTEGER shape leaf and checked nvalue_require_byte_integer writes; new make test-nvm2c-byte-integer-join (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-18T01:34:53Z] Issue #1146: C checker and NanoLang qualified calls refuse distinct same-named record arguments before publication; #1145 declared-owner alias binding without collapsing qualified names onto local records; new make test-direct-call-record-identity (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-18T01:51:09Z] Issue #1145: focused declared-module annotation owner regression (C unit for context restore + cross-module return/parameter/container controls on nanoc_c, nano_virt/nano_vm, nvm2c and the NanoLang producer), original-decoder evidence and #1671 follow-up (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-18T01:57:57Z] Issue #1142: first pure NanoLang C-emission leaf (src_nano/nvm2c/c_literals.nano) spelling NanoISA constant operands byte-identical to nvm2c, run in NanoVM and native; new make test-nvm2c-c-literals (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-18T02:10:37Z] Issue #1140: release block-local callable bindings and adopt fresh identifier-created callables at parameter/return boundaries in the C interpreter (0 retained bytes per scalar first-class call, LSan-clean); add test-eval-scalar-callable-allocations (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-18T02:22:13Z] Issue #1139: release activation-owned binding type metadata on named/first-class call, handler and for-in exits in the C interpreter (ported from PR #1141); exact strdup/free ledger test in test-eval (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-18T02:37:32Z] Issue #1133: JSON/filesystem native array adapters call producers/cleanups through the runtime's actual DynArray C types (shared NANO_DYN_ARRAY_ABI_TYPES declaration, ABI v1 unchanged); Clang function-type UBSan regression make test-array-adapter-function-types; follow-up #1673 (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-18T03:01:40Z] Fix #1649: count generic list_T_push/set/insert record stores as opaque retention so the interpreter keeps #1266 literal array temporaries; src_nano dependency shadows (parse_record_spread and 10 more) pass under bin/nanoc_c, unblocking fresh source producers for #1127 (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-18T04:21:34Z] Issue #1105: source NanoISA result query promotes checked U8/INT scalar arithmetic to INT (explicit CAST_INT operands, CAST_U8 byte narrowing), clearer string-operand refusal, new emitter shadows and make test-u8-scalar-arithmetic-source VM/native controls (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-18T04:35:17Z] PR #1497: verified fix/5.1-owned-pretest-loops is preserved on GitHub at 9071eadb (both the original and preserve/puck refs); triaged GitGuardian hits as SHA-256 provider digests (false positives); PR kept as archival draft (task:01a274f0, by:Software Engineer/software_engineer)
+- [2026-12-18T04:36:58Z] PR #1496: verified fix/5.1-owned-observation-pretests is preserved on GitHub at 2954ec0e (both the original and preserve/puck refs); triaged 7 GitGuardian hits as SHA-256 build-provider digests (false positives); PR kept as archival draft (task:01a274f0, by:Software Engineer/software_engineer)
+- [2026-12-18T04:40:33Z] PR #1495: verified fix/5.1-owned-nested-paths is preserved on GitHub at 3422f6fb (both the original and preserve/puck refs); NanoCore proof gate passes; PR kept as archival draft (task:01a274f0, by:Software Engineer/software_engineer)
+- [2026-12-18T06:56:25Z] PR #1607: verified sparky missing-workspace archive (135 contexts) at e22140d0: bundle sha256 matches manifest, restores independently from GitHub prerequisite 85df6126, 134 HEAD/index-tree GitHub matches plus 1 bundle-carried context, 1544 exported blobs credential-clean; PR kept as archival draft per #1678 (task:01a278d7, by:Software Engineer/software_engineer)
+- [2026-12-18T06:58:56Z] Moved `make examples` out of per-PR CI into the pre-release qualification workflow pre-release-examples.yml (Linux x64, Linux ARM64, macOS ARM64) with build/test/infra failure classification and an aggregated release receipt; per-PR 'Strict examples (x64)' now runs only escaped-example regressions (task:01a287cb, by:QA Engineer/qa_engineer)
+- [2026-12-18T07:36:08Z] Recorded the passing v5.2.0 `make examples` pre-release receipt (run 50247892769 at 5c023d77: linux-x64, linux-arm64, macos-arm64 each 180 examples, zero failures); macOS leg exports the keg-only readline pkgconfig path; classifier treats nanoc module package refusals as infra (task:01a287cb, by:QA Engineer/qa_engineer)
+- [2026-12-18T07:53:20Z] Declared v5.2.0 required release platforms linux/amd64, macos/arm64 (xcode-27) and windows/arm64 with release targets and release/pre-release workflows in vteam.project.json; added release-platform-matrix.yml and scripts/release_platform_gate.py, which refuse partial-platform promotion from leg receipts and live hub ci/status; make test-release-platform-gate (#1684, follow-up #1685) (task:01a287c8, by:Operations Engineer/operations_engineer)
+- [2026-12-18T08:13:31Z] Adopt literate-ai 1.5.2 as the pinned build & SDLC driver: native litai/ adoption, sha256-pinned wheel + constraints (tools/litai), scripts/litai_sdlc.py authority->build->test->qualify->package->receipt cycle, make litai-* targets, litai-sdlc.yml on linux-amd64/macos-arm64/windows-arm64 with all-platform receipt verification (#1687) (task:01a287cb, by:Operations Engineer/operations_engineer)
+- [2026-12-18T10:27:05Z] v5.2.0 examples refresh (#1688): retired the MAC-ledger advanced/mac_* demos and the duplicate advanced/unsafe_demo; rebuilt 8 silently-excluded language examples; added ownership/borrows, records/unions, NanoISA tour (native = nano_vm = nvm2c), NSI File and Socket service, scripted REPL session and example-local native FFI examples; `# Grants:` headers drive service builds and VM coverage; `make test-examples-index` keeps docs/EXAMPLES_INDEX.md and the userguide pages aligned; fixed a spurious E0036 for borrow arguments in emitted C bodies (task:01a287cb, by:Software Engineer/software_engineer)
+- [2026-12-18T10:58:35Z] v5.2.0 documentation (#1693): docs/PLATFORMS.md platform matrix (linux-amd64, macos-arm64 pass; windows-arm64 required, not yet native #1685), docs/RELEASE_5.2.md and complete 5.2.0 notes under [Unreleased]; CONTRIBUTING/userguide/releasing skill describe the literate-ai 1.5.2 SDLC cycle and pre-release gates; stale 4.5/5.0/5.1 claims fixed in README, MEMORY.md, FEATURES.md, SPECIFICATION (nominal records), RELEASE_5.0, NANOISA_ONLY and the deck README; `make docs-site-check` (mkdocs --strict, zero warnings) with a repo-link hook, docs-site.yml and test-mkdocs-repo-links; follow-up #1694 (task:01a287cb, by:Software Engineer/software_engineer)
+- [2026-12-18T11:06:40Z] Issue #1678: merge main's evidence cleanup (#1679) into vteam/nanolang-work; remove the 111 evidence files the branch added after its fork point (docs/evidence now absent), move the only consumed collection metadata-counter-views-1357 byte-for-byte to tests/fixtures/legacy-evidence and repoint its test (task:01a287c8, by:Software Engineer/software_engineer)
+- [2026-12-18T11:20:18Z] Issue #1612: re-verified make deb / make deb-smoke / tests/test_package_deb.sh at 16ea2acf and shipped nanolang_5.1.0_amd64.deb built from a clean v5.1.0 tag worktree (--root); real apt install beside GNU nano and purge verified (task:01a2790f, by:Software Engineer/software_engineer)
+- [2026-12-18T11:43:18Z] Issue #1611: resolve my project root from my own executable (/proc/self/exe, _NSGetExecutablePath) before argv[0] via one shared src/self_exe.h used by nanoc, nano, the REPL, LSP, DAP, service drivers and catalog lookup, so a bare `nanoc` run from PATH through a symlink keeps its runtime; new tests/test_self_exe_path.sh (make test-self-exe-path) (task:01a2790f, by:Software Engineer/software_engineer)
+- [2026-12-18T11:54:11Z] PR #1614 (#1374): rebased fix/1374-json-utf8 onto main (ROADMAP append conflict resolved), declared _POSIX_C_SOURCE in tests/test_diagnostics.c; UTF-8 JSON diagnostics regression passes under -fsigned-char and -funsigned-char with -Werror (task:01a2797f, by:Software Engineer/software_engineer)
+- [2026-12-18T12:55:47Z] PR #1617 (#1365 gc shutdown saved-next UAF fix) rebased onto main 79b1b469b as e40c7cbc8c; re-verified repro, normal+ASan/UBSan test, 4 mutations, regressions and check-fast; auto-merge pending CI (task:01a279b7, by:Software Engineer/software_engineer)
+- [2026-12-18T13:03:07Z] PR #1615 (#1367): rebased HTTP boundary repair onto main 79b1b469bb, added unterminated request-line fragment control, re-verified O3/ASan/mutants/check-fast/HTTP examples (task:01a279b7, by:Software Engineer/software_engineer)
+- [2026-12-18T13:28:42Z] PR #1618 (#1303): replant source `at` bounds route test onto rewritten main as 2447ee6008; 8 tests OK (expected failures=1, 0 skipped), check-fast OK (task:01a279ef, by:Software Engineer/software_engineer)
+- [2026-12-18T13:53:18Z] PR #1619 (#1363): rebased parser_with_position/error record-update port onto main 79b1b469bb (ROADMAP conflict resolved, parser diff unchanged); make stage1 and check-fast pass; hosted CI re-run (task:01a27a27, by:Software Engineer/software_engineer)
+- [2026-12-18T14:09:27Z] Issue #1622: compile_expr (src/nanovirt/codegen.c) fixes the F1 operand order. The original swap witness was mirror-symmetric, and a two-line swap cancelled itself in _mutant. Added a real operand-swap lowering mutation control that the checker rejects (PR #1697) (task:01a27a5f, by:Software Engineer/software_engineer)
+- [2026-12-18T15:15:32Z] Issue #1280: replant PR #1624 publication handoff onto rewritten main as d94c369e4b; 58/58 controls pass, dispatch mutant fails (task:01a27a97, by:Software Engineer/software_engineer)

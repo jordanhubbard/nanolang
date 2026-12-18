@@ -19,6 +19,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <assert.h>
+#include <limits.h>
 
 /* Required by runtime/cli.c */
 int g_argc = 0;
@@ -328,6 +329,45 @@ static void test_fold_float_lt(void) {
     free_ast(prog);
 }
 
+/* ── #1286: I fold only defined C integer arithmetic ─────────────────────── */
+static void expect_int_fold(ASTNode *expr, bool folds, long long value) {
+    ASTNode *prog = wrap_program(expr);
+    fold_constants(prog, false);
+    ASTNode *result = prog->as.program.items[0];
+    if (folds) {
+        ASSERT(result->type == AST_NUMBER);
+        ASSERT_EQ_INT(result->as.number, value);
+    } else {
+        ASSERT(result->type == AST_PREFIX_OP);
+    }
+    free_ast(prog);
+}
+
+static void test_fold_truncating_division_both_signs(void) {
+    expect_int_fold(make_binop(TOKEN_SLASH, make_int(-7), make_int(3)), true, -2);
+    expect_int_fold(make_binop(TOKEN_PERCENT, make_int(-7), make_int(3)), true, -1);
+    expect_int_fold(make_binop(TOKEN_SLASH, make_int(7), make_int(-3)), true, -2);
+    expect_int_fold(make_binop(TOKEN_PERCENT, make_int(7), make_int(-3)), true, 1);
+    expect_int_fold(make_binop(TOKEN_SLASH, make_int(-7), make_int(-3)), true, 2);
+    expect_int_fold(make_binop(TOKEN_PERCENT, make_int(-7), make_int(-3)), true, -1);
+    expect_int_fold(make_binop(TOKEN_SLASH, make_int(LLONG_MIN), make_int(1)), true, LLONG_MIN);
+    expect_int_fold(make_binop(TOKEN_SLASH, make_int(LLONG_MAX), make_int(-1)), true, -LLONG_MAX);
+    expect_int_fold(make_binop(TOKEN_PLUS, make_int(LLONG_MIN), make_int(LLONG_MAX)), true, -1);
+}
+
+static void test_fold_refuses_undefined_int(void) {
+    expect_int_fold(make_binop(TOKEN_SLASH, make_int(LLONG_MIN), make_int(-1)), false, 0);
+    expect_int_fold(make_binop(TOKEN_PERCENT, make_int(LLONG_MIN), make_int(-1)), false, 0);
+    expect_int_fold(make_binop(TOKEN_SLASH, make_int(5), make_int(0)), false, 0);
+    expect_int_fold(make_binop(TOKEN_PERCENT, make_int(5), make_int(0)), false, 0);
+    expect_int_fold(make_binop(TOKEN_PLUS, make_int(LLONG_MAX), make_int(1)), false, 0);
+    expect_int_fold(make_binop(TOKEN_MINUS, make_int(LLONG_MIN), make_int(1)), false, 0);
+    expect_int_fold(make_binop(TOKEN_STAR, make_int(LLONG_MIN), make_int(-1)), false, 0);
+    expect_int_fold(make_binop(TOKEN_STAR, make_int(LLONG_MAX), make_int(2)), false, 0);
+    expect_int_fold(make_binop(TOKEN_STAR, make_int(-2), make_int(LLONG_MAX)), false, 0);
+    expect_int_fold(make_unop(TOKEN_MINUS, make_int(LLONG_MIN)), false, 0);
+}
+
 /* ── main ─────────────────────────────────────────────────────────────────── */
 
 int main(void) {
@@ -343,6 +383,8 @@ int main(void) {
     TEST(dce_dead_let);
     TEST(fold_unary_minus);
     TEST(fold_float_lt);
+    TEST(fold_truncating_division_both_signs);
+    TEST(fold_refuses_undefined_int);
 
     printf("---------------\n");
     printf("All optimizer tests passed.\n");

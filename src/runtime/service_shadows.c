@@ -169,6 +169,8 @@ static NlServiceShadowReport run_shadows(const NlServiceShadow *suite, size_t co
         if (elapsed(start, (unsigned)seconds, &clock_failed)) { timeout = true; break; }
         nanosleep(&pause, NULL);
     }
+    /* A delayed polling wakeup can reap a child that finished after my deadline. */
+    if (waited == child && !timeout && elapsed(start, (unsigned)seconds, &clock_failed)) timeout = true;
     /* I remove descendants on successful completion as well as failure. */
     bool kill_failed = kill(-child, SIGKILL) != 0 && errno != ESRCH;
     if (waited != child && waited >= 0) {

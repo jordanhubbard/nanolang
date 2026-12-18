@@ -8,10 +8,8 @@ This is my guide to modules, namespaces, imports, and exports. I describe how I 
 2. [Module Declaration](#module-declaration)
 3. [Import Syntax](#import-syntax)
 4. [Export Control (pub)](#export-control-pub)
-5. [Qualified Access](#qualified-access)
-6. [Module Structure](#module-structure)
-7. [Best Practices](#best-practices)
-8. [Examples](#examples)
+5. [Best Practices](#best-practices)
+6. [Related Documentation](#related-documentation)
 
 ---
 

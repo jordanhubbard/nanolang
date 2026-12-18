@@ -11,9 +11,9 @@ recommended source forms and accepted legacy syntax.
 
 ## Table of Contents
 
-1. [Introduction](#introduction)
-2. [Lexical Structure](#lexical-structure)
-3. [Types](#types)
+1. [Introduction](#1-introduction)
+2. [Lexical Structure](#2-lexical-structure)
+3. [Types](#3-types)
    - 3.1 [Built-in Types](#31-built-in-types)
    - 3.2 [Type Annotations](#32-type-annotations)
    - 3.3 [Type Checking](#33-type-checking)
@@ -23,16 +23,16 @@ recommended source forms and accepted legacy syntax.
      - 3.4.3 [Union Types](#343-union-types)
      - 3.4.4 [Generic Types](#344-generic-types)
      - 3.4.5 [First-Class Function Types](#345-first-class-function-types)
-     - 3.4.6 [HashMap<K,V>](#346-hashmapkv)
-4. [Expressions](#expressions)
-5. [Statements](#statements)
-6. [Functions](#functions)
-7. [Shadow Tests](#shadow-tests)
-8. [Semantics](#semantics)
-9. [Compilation Model](#compilation-model)
-10. [Example Programs](#example-programs)
-11. [Design Rationale](#design-rationale)
-12. [Future Extensions](#future-extensions)
+     - 3.4.6 [HashMap](#346-hashmap)
+4. [Expressions](#4-expressions)
+5. [Statements](#5-statements)
+6. [Functions](#6-functions)
+7. [Shadow Tests](#7-shadow-tests)
+8. [Semantics](#8-semantics)
+9. [Compilation Model](#9-compilation-model)
+10. [Example Programs](#10-example-programs)
+11. [Design Rationale](#11-design-rationale)
+12. [Future Extensions](#12-future-extensions)
 
 ## 1. Introduction
 
@@ -370,7 +370,7 @@ shadow get_operation {
 
 My function types do not expose underlying C function pointers. I treat them as opaque values.
 
-#### 3.4.6 HashMap<K,V>
+#### 3.4.6 HashMap
 
 I provide a HashMap as a generic hash table. Like my List type, I use monomorphization to generate specialized implementations for each combination of key and value types.
 
@@ -899,6 +899,18 @@ print x            # I print 1
 ### 8.3 Type Equivalence
 
 I consider types equivalent only if they share the same name. I do not use structural typing.
+
+Records are nominal. Two record types with the same fields are still distinct,
+and records with the same name declared in different modules are distinct too.
+As of 5.2.0 I enforce this before I publish any output. A distinct record is
+refused at a declared return (#1153), a direct or qualified call argument
+(#1146) and an `array_set`/`array_push` receiver (#1179). A record field typed
+with a named opaque handle likewise refuses a distinct opaque handle (#1197).
+The diagnostic for a record return is `E001 TYPE MISMATCH`:
+
+```text
+I require the declared nominal record type at this return.
+```
 
 ### 8.4 No Implicit Conversions
 

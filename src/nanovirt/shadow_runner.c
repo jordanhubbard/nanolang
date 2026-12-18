@@ -1,4 +1,5 @@
 #include "runtime/shadow_timeout.h"
+#include "nanoisa/regex_host_contracts.h"
 #include "nanolang.h"
 #include "module_builder.h"
 #include "nanovirt/codegen.h"
@@ -33,6 +34,84 @@ void free_ffi_bindings(FfiBinding *bindings, int count) {
         module_metadata_free(bindings[i].metadata);
     }
     free(bindings);
+}
+
+/* I compare the source annotation as well as its erased wire tag (#1187). */
+static bool regex_source_type(Type type, const char *name, uint8_t tag) {
+    if (tag == TAG_OPAQUE)
+        return (type == TYPE_STRUCT || type == TYPE_OPAQUE) && name && !strcmp(name, "Regex");
+    return (tag == TAG_STRING && type == TYPE_STRING) ||
+           (tag == TAG_INT && type == TYPE_INT) ||
+           (tag == TAG_ARRAY && type == TYPE_ARRAY) ||
+           (tag == TAG_VOID && type == TYPE_VOID);
+}
+
+/* The provider module must itself declare the opaque Regex type and exactly
+ * one extern with the declared runtime signature, array element included. */
+static bool regex_source_contract(ASTNode *ast, const NanoRegexHostContract *contract) {
+    if (!ast || ast->type != AST_PROGRAM || !contract) return false;
+    ASTNode *declaration = NULL;
+    bool opaque = false;
+    for (int i = 0; i < ast->as.program.count; ++i) {
+        ASTNode *item = ast->as.program.items[i];
+        if (item->type == AST_OPAQUE_TYPE && !strcmp(item->as.opaque_type.name, "Regex")) opaque = true;
+        if (item->type != AST_FUNCTION || !item->as.function.is_extern ||
+            strcmp(item->as.function.name, contract->name)) continue;
+        if (declaration) return false;
+        declaration = item;
+    }
+    if (!opaque || !declaration || declaration->as.function.param_count != contract->argc ||
+        !regex_source_type(declaration->as.function.return_type,
+                           declaration->as.function.return_struct_type_name, contract->result)) return false;
+    if (contract->result == TAG_ARRAY && declaration->as.function.return_element_type !=
+        (contract->array_element == TAG_INT ? TYPE_INT : TYPE_STRING)) return false;
+    for (int i = 0; i < contract->argc; ++i) {
+        Parameter *parameter = &declaration->as.function.params[i];
+        if (!regex_source_type(parameter->type, parameter->struct_type_name, contract->parameters[i])) return false;
+    }
+    return true;
+}
+
+/* After artifact selection, I give an exact std/regex runtime declaration the
+ * canonical empty builtin namespace that nvm2c and the VM bind by signature.
+ * A selected artifact, any explicit module manifest (including library-only),
+ * a different signature or array family, or a provider without the opaque
+ * Regex type keeps its source namespace and stays refused natively. */
+static bool normalize_regex_runtime_imports(NvmModule *module, ModuleList *modules,
+                                            FfiBinding *bindings, const char *input) {
+    for (uint32_t i = 0; i < module->import_count; i++) {
+        NvmImportEntry *imp = &module->imports[i];
+        if (imp->kind != NVM_IMPORT_FFI) continue;
+        const char *name = nvm_get_string(module, imp->module_name_idx);
+        const NanoRegexHostContract *regex = nano_regex_host_contract(
+            nvm_get_string(module, imp->function_name_idx));
+        if (!name || !name[0] || !regex) continue;
+        bool exact = imp->param_count == regex->argc && imp->return_type == regex->result &&
+            (!regex->argc || (module->import_param_types && module->import_param_types[i]));
+        for (uint16_t p = 0; exact && p < imp->param_count; ++p)
+            if (module->import_param_types[i][p] != regex->parameters[p]) exact = false;
+        if (!exact) continue;
+        const char *resolved = resolve_module_path(name, input);
+        char *canonical = realpath(resolved ? resolved : name, NULL);
+        free((void *)resolved);
+        bool runtime = false;
+        for (int j = 0; j < modules->count; j++) {
+            char *candidate = realpath(modules->module_paths[j], NULL);
+            bool match = strcmp(name, modules->module_paths[j]) == 0 ||
+                         (canonical && candidate && strcmp(canonical, candidate) == 0);
+            free(candidate);
+            if (!match) continue;
+            runtime = !bindings[j].artifact && !bindings[j].metadata &&
+                regex_source_contract(get_cached_module_ast(modules->module_paths[j]), regex);
+            break;
+        }
+        free(canonical);
+        if (!runtime) continue;
+        uint32_t empty = nvm_add_string(module, "", 0);
+        if (empty == UINT32_MAX) return false;
+        imp->module_name_idx = empty;
+    }
+    return true;
 }
 
 bool bind_ffi_imports(NvmModule *module, ModuleList *modules,
@@ -81,6 +160,7 @@ bool bind_ffi_imports(NvmModule *module, ModuleList *modules,
         }
         free(canonical);
     }
+    if (!normalize_regex_runtime_imports(module, modules, bindings, input)) return false;
     uint32_t contract = 0;
     for (uint32_t i = 0; i < module->import_count; i++) {
         while (contract < module->callback_contract_count &&
@@ -239,21 +319,10 @@ bool check_shadows(ASTNode *program, Environment *env, ModuleList *modules,
     bool timed_out = false;
     bool clock_failed = false;
     if (child > 0) {
-        struct timespec start, now, pause = {0, 10000000};
-        bool clock_ok = clock_gettime(CLOCK_MONOTONIC, &start) == 0;
-        for (;;) {
-            waited = waitpid(child, &status, WNOHANG);
-            if (waited == child || (waited < 0 && errno != EINTR)) break;
-            clock_failed = !clock_ok || clock_gettime(CLOCK_MONOTONIC, &now) != 0;
-            timed_out = !clock_failed && (now.tv_sec - start.tv_sec > shadow_seconds ||
-                (now.tv_sec - start.tv_sec == shadow_seconds && now.tv_nsec >= start.tv_nsec));
-            if (clock_failed || timed_out) {
-                kill(child, SIGKILL);
-                do { waited = waitpid(child, &status, 0); } while (waited < 0 && errno == EINTR);
-                break;
-            }
-            nanosleep(&pause, NULL);
-        }
+        int supervised = nl_shadow_supervise_child(child, shadow_seconds, &status);
+        waited = supervised == NL_SHADOW_CHILD_WAIT_FAILED ? -1 : child;
+        timed_out = supervised == NL_SHADOW_CHILD_TIMED_OUT;
+        clock_failed = supervised == NL_SHADOW_CHILD_CLOCK_FAILED;
     }
     int supervision_error = child < 0 ? fork_error : errno;
     unsigned char done = 0;

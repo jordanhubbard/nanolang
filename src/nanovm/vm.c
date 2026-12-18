@@ -212,14 +212,21 @@ bool vm_ensure_globals(VmState *vm, uint32_t count) {
 /* I distinguish valid advisory declarations from instructions that actually
  * require my private owned-transfer execution path. Every public entry uses
  * this classification before it asks whether instantiated constants are ready. */
-static bool vm_module_ownership_required(const NvmModule *module, bool *required,
-                                          const NvmServiceClassification *facts) {
+/* A record-array candidate needs its complete admission. One synchronous
+ * record-array invocation admits its immutable standalone module once before
+ * its root call and carries that fact in its stack proof. I reuse only that
+ * admission; the service, map, owner and mixed checks above it still run on
+ * every core entry. */
+static bool vm_module_ownership_required_admitted(const NvmModule *module, bool *required,
+                                                  const NvmServiceClassification *facts,
+                                                  bool record_array_admitted) {
     if (required) *required=false;
     if (!module || !required || nvm_service_pending_classified(module,facts)) return false;
     if(nvm_record_map_selected(nvm_record_map_route(module)))return false;
     if(nvm_owned_array_route_classified(module,facts)!=NVM_OWNER_ARRAY_NOT_SELECTED){*required=true;return true;}
     if(nvm_mixed_samples_candidate_classified(module,facts)){*required=true;return true;}
     if(nvm_record_array_candidate(module)) {
+        if(record_array_admitted)return true;
         NvmRecordArrayExecutionPlan *plan=NULL;
         NvmArrayEligibilityResult result=nvm_record_array_admit(module,&plan);
         nvm_record_array_execution_free(plan);
@@ -230,6 +237,10 @@ static bool vm_module_ownership_required(const NvmModule *module, bool *required
     if (nvm_ownership_contracts_validate(module,&needs)!=NVM_V2_OK) return false;
     *required=needs || nvm_uses_owned_transfers(module);
     return true;
+}
+static bool vm_module_ownership_required(const NvmModule *module, bool *required,
+                                          const NvmServiceClassification *facts) {
+    return vm_module_ownership_required_admitted(module,required,facts,false);
 }
 
 static bool vm_module_ownership_supported(const NvmModule *module, bool standalone,
@@ -388,15 +399,16 @@ static bool vm_owned_constants_ready(const VmState *vm) {
 }
 
 static bool vm_owned_runtime_ready_scoped(const VmState *vm, bool *required,
-                                          const NvmServiceClassification *facts) {
+                                          const NvmServiceClassification *facts,
+                                          bool record_array_admitted) {
     if (required) *required=false;
     if (!vm || !required ||
-        !vm_module_ownership_required(vm->module,required,facts)) return false;
+        !vm_module_ownership_required_admitted(vm->module,required,facts,record_array_admitted)) return false;
     return !*required || vm_owned_constants_ready(vm);
 }
 
 static bool vm_owned_runtime_ready(const VmState *vm, bool *required) {
-    return vm_owned_runtime_ready_scoped(vm,required,NULL);
+    return vm_owned_runtime_ready_scoped(vm,required,NULL,false);
 }
 
 /* I prepare fresh immutable facts for one C-stack invocation. Direct core
@@ -1728,7 +1740,8 @@ static VmTrap vm_core_execute_union(VmState *vm, const VmOwnedInvocationProof *p
         if (admitted && proof->owner_arrays) {
             required=true;
             if(!vm_owned_constants_ready(vm))return trap_error(vm,VM_ERR_TYPE_ERROR,"I require complete owner ARRAY constants.");
-        } else if (!vm_owned_runtime_ready_scoped(vm,&required,facts))
+        } else if (!vm_owned_runtime_ready_scoped(vm,&required,facts,
+                                                  admitted && proof->ordinary_arrays))
             return trap_error(vm, VM_ERR_TYPE_ERROR, "%s", VM_OWNERSHIP_REQUIRED);
         if (required && !(admitted && (proof->mixed || proof->owner_arrays))) {
             uint32_t globals=0;

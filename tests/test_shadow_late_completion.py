@@ -1,0 +1,233 @@
+"""I reject a shadow child whose clean exit I first observe after my deadline.
+
+Issue #1249: every shadow supervisor polled waitpid before reading
+CLOCK_MONOTONIC and broke out on a reap, so a parent paused during its polling
+sleep accepted a child it only saw finish after the deadline. I check the
+shared helper deterministically, then pause each real supervisor (the C seed
+compiler, nano_virt and the shipped runtime header) with SIGSTOP while its
+shadow child exits cleanly.
+"""
+from pathlib import Path
+import os
+import signal
+import subprocess
+import tempfile
+import time
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+
+HELPER_PROBE = r'''
+#include <errno.h>
+#include <signal.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/types.h>
+#include <sys/wait.h>
+#include <time.h>
+#include <unistd.h>
+static const char *mode;
+static int sleeps, kills, clocks;
+static int probe_nanosleep(const struct timespec *request, struct timespec *remaining) {
+    /* I model a parent paused during its first polling sleep. */
+    if (!strcmp(mode, "late") && sleeps++ == 0) {
+        struct timespec pause = {1, 300000000};
+        return nanosleep(&pause, remaining);
+    }
+    return nanosleep(request, remaining);
+}
+static int probe_kill(pid_t pid, int sig) { kills++; return kill(pid, sig); }
+static int probe_clock_gettime(clockid_t id, struct timespec *now) {
+    clocks++;
+    if (!strcmp(mode, "clock-start")) return -1;
+    if (!strcmp(mode, "clock-reaped") && clocks > 1) { errno = EINVAL; return -1; }
+    return clock_gettime(id, now);
+}
+#define nanosleep probe_nanosleep
+#define kill probe_kill
+#define clock_gettime probe_clock_gettime
+#include "runtime/shadow_timeout.h"
+int main(int argc, char **argv) {
+    if (argc != 2) return 10;
+    mode = argv[1];
+    pid_t child = fork();
+    if (child < 0) return 11;
+    if (child == 0) {
+        if (!strcmp(mode, "hang") || !strcmp(mode, "clock-start")) for (;;) pause();
+        if (!strcmp(mode, "clock-reaped")) _exit(0);
+        if (!strcmp(mode, "failure")) _exit(7);
+        usleep(50000);
+        _exit(0);
+    }
+    /* I let the clock-reaped child finish so my first poll reaps it. */
+    if (!strcmp(mode, "clock-reaped")) usleep(200000);
+    int status = -1;
+    int outcome = nl_shadow_supervise_child(child, 1, &status);
+    int gone = waitpid(child, NULL, WNOHANG) < 0 && errno == ECHILD;
+    printf("%d %d %d %d\n", outcome, kills, gone,
+           WIFEXITED(status) ? WEXITSTATUS(status) : -WTERMSIG(status));
+    return 0;
+}
+'''
+
+RUNTIME_PROBE = r'''
+#include <stdio.h>
+#include <unistd.h>
+#include "runtime/shadow_runner.h"
+static int entry(void) {
+    printf("child=%ld\n", (long)getpid());
+    fflush(stdout);
+    usleep(300000);
+    return 0;
+}
+int main(void) {
+    int status = nl_run_shadow_entry(entry, 1);
+    fprintf(stderr, "result=%d\n", status);
+    return status;
+}
+'''
+
+SHADOW_SOURCE = """fn spin(n: int) -> int {
+    let mut i: int = 0
+    while (< i n) { set i (+ i 1) }
+    return i
+}
+shadow spin { assert (== (spin 3) 3) }
+fn main() -> int { return 0 }
+shadow main { assert (== (spin 2000000) 2000000) }
+"""
+
+
+def build(directory, source, name):
+    binary = Path(directory) / name
+    built = subprocess.run(["cc", "-std=c99", "-D_POSIX_C_SOURCE=200809L",
+                            "-Wall", "-Wextra", "-Werror", "-I", str(ROOT / "src"),
+                            "-x", "c", "-", "-o", str(binary)], input=source,
+                           text=True, capture_output=True, timeout=60)
+    if built.returncode != 0:
+        raise AssertionError(built.stderr)
+    return binary
+
+
+def children(pid):
+    """I list forked (not exec'd) children: their command is my supervisor's."""
+    listed = subprocess.run(["ps", "-A", "-o", "pid=,ppid=,stat=,comm="],
+                            capture_output=True, text=True, timeout=5).stdout
+    found = {}
+    commands = {}
+    for line in listed.splitlines():
+        fields = line.split(None, 3)
+        if len(fields) == 4:
+            commands[int(fields[0])] = Path(fields[3]).name
+    for line in listed.splitlines():
+        fields = line.split(None, 3)
+        if len(fields) == 4 and int(fields[1]) == pid and (
+                fields[2].startswith("Z") or commands[int(fields[0])] == commands.get(pid)):
+            found[int(fields[0])] = fields[2]
+    return found
+
+
+def paused_until_late(process, deadline_seconds, environment_note):
+    """I stop the supervisor while its child runs, wait for the child to exit
+    cleanly, hold the supervisor past its deadline, then resume it."""
+    observed = time.monotonic()
+    child = None
+    while child is None:
+        if process.poll() is not None:
+            raise AssertionError(f"{environment_note}: supervisor exited before forking")
+        if time.monotonic() - observed > 60:
+            raise AssertionError(f"{environment_note}: no shadow child appeared")
+        for pid, state in children(process.pid).items():
+            if not state.startswith("Z"):
+                child = pid
+        if child is None:
+            time.sleep(0.002)
+    os.kill(process.pid, signal.SIGSTOP)
+    forked = time.monotonic()
+    while not children(process.pid).get(child, "Z").startswith("Z"):
+        if time.monotonic() - forked > deadline_seconds:
+            os.kill(process.pid, signal.SIGCONT)
+            raise AssertionError(f"{environment_note}: child did not exit before its deadline")
+        time.sleep(0.01)
+    exited = time.monotonic() - forked
+    time.sleep(max(0.0, deadline_seconds + 0.3 - (time.monotonic() - forked)))
+    os.kill(process.pid, signal.SIGCONT)
+    return exited
+
+
+class LateShadowCompletion(unittest.TestCase):
+    def test_helper_outcomes(self):
+        with tempfile.TemporaryDirectory(prefix="nano-late-shadow-") as tmp:
+            binary = build(tmp, HELPER_PROBE, "helper")
+            # outcome kills reaped status
+            expected = {
+                "early": "0 0 1 0",          # on time: accepted, never signalled
+                "failure": "0 0 1 7",        # on time; caller rejects exit 7
+                "late": "1 0 1 0",           # clean exit seen late: TIMED_OUT, no second kill/reap
+                "clock-reaped": "2 0 1 0",   # clock fails on the reaping poll: CLOCK_FAILED, no kill
+                "hang": "1 1 1 -9",          # deadline: killed and reaped once
+                "clock-start": "2 1 1 -9",   # no start clock: killed and reaped
+            }
+            for mode, result in expected.items():
+                with self.subTest(mode=mode):
+                    run = subprocess.run([str(binary), mode], capture_output=True,
+                                         text=True, timeout=10)
+                    self.assertEqual(run.returncode, 0, run.stderr)
+                    self.assertEqual(run.stdout.strip(), result)
+
+    def supervise(self, args, deadline, environment, note, stop):
+        process = subprocess.Popen(args, cwd=ROOT, env=environment,
+                                   stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                                   start_new_session=True)
+        try:
+            exited = paused_until_late(process, deadline, note) if stop else None
+            stdout, stderr = process.communicate(timeout=90)
+        except BaseException:
+            os.killpg(process.pid, signal.SIGKILL)
+            process.communicate()
+            raise
+        return process.returncode, stdout + stderr, exited
+
+    def test_runtime_header_rejects_late_reap(self):
+        with tempfile.TemporaryDirectory(prefix="nano-late-shadow-") as tmp:
+            binary = build(tmp, RUNTIME_PROBE, "runtime")
+            env = dict(os.environ)
+            env.pop("NANO_SHADOW_TIMEOUT_SECONDS", None)
+            code, output, _ = self.supervise([str(binary)], 1, env, "runtime", False)
+            self.assertEqual(code, 0, output)
+            code, output, exited = self.supervise([str(binary)], 1, env, "runtime", True)
+            self.assertLess(exited, 1.0)
+            self.assertNotEqual(code, 0, output)
+            self.assertIn(b"I stopped shadow execution after 1 seconds", output)
+
+    def compiler_case(self, compiler, message):
+        binary = ROOT / "bin" / compiler
+        if not binary.exists():
+            self.skipTest(f"{binary} is not built")
+        with tempfile.TemporaryDirectory(prefix="nano-late-shadow-") as tmp:
+            directory = Path(tmp)
+            source = directory / "input.nano"
+            source.write_text(SHADOW_SOURCE)
+            product = directory / "program"
+            env = dict(os.environ, TMPDIR=str(directory), NANO_SHADOW_TIMEOUT_SECONDS="3")
+            args = [str(binary), str(source), "-o", str(product)]
+            code, output, _ = self.supervise(args, 3, env, compiler, False)
+            self.assertEqual(code, 0, output)
+            self.assertTrue(product.exists())
+            product.write_bytes(b"preserve me")
+            code, output, exited = self.supervise(args, 3, env, compiler, True)
+            self.assertLess(exited, 3.0)
+            self.assertNotEqual(code, 0, output)
+            self.assertIn(message, output)
+            self.assertEqual(product.read_bytes(), b"preserve me")
+
+    def test_c_seed_compiler_rejects_late_reap(self):
+        self.compiler_case("nanoc_c", b"I stopped shadow execution after 3 seconds.")
+
+    def test_nano_virt_rejects_late_reap(self):
+        self.compiler_case("nano_virt", b"I stopped shadow execution after 3 seconds")
+
+
+if __name__ == "__main__":
+    unittest.main()

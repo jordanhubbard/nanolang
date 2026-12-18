@@ -8,22 +8,32 @@ Contributions are welcome! Follow these guidelines.
 
 ```bash
 # Clone repository
-git clone https://github.com/yourusername/nanolang.git
+git clone https://github.com/jordanhubbard/nanolang.git
 cd nanolang
 
 # Build
 make clean
 make
 
-# Run tests
+# Run the per-PR test tier (what CI and scripts/release.sh run)
+make test-quick
+
+# Run the full suite when your change needs it (4+ hours; CI runs it daily)
 make test
 ```
+
+My build and SDLC driver is the pinned literate-ai 1.5.2. `make litai-sdlc`
+runs authority, build (`make build`), test (`make test-quick`), qualify and
+package, then writes a receipt. `make litai-sdlc-verify` re-checks it. The
+contributor guide (`CONTRIBUTING.md`) describes the cycle and the pre-release
+gates a release candidate must pass: strict examples on three platforms, the
+release platform matrix and the literate-ai SDLC receipts.
 
 ## 25.2 Code Standards
 
 **All changes must:**
 - ✅ Compile with `-Wall -Wextra -Werror`
-- ✅ Pass all existing tests
+- ✅ Pass `make test-quick` and the per-PR CI checks
 - ✅ Include shadow tests for new functions
 - ✅ Follow canonical style
 - ✅ Update documentation

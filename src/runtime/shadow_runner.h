@@ -47,29 +47,16 @@ static inline int nl_run_shadow_entry(int (*entry)(void), int seconds) {
         _exit(result);
     }
     close(completion[1]);
-    struct timespec start, now, pause = {0, 10000000};
     int status = 0;
-    int clock_ok = clock_gettime(CLOCK_MONOTONIC, &start) == 0;
-    for (;;) {
-        pid_t waited = waitpid(child, &status, WNOHANG);
-        if (waited == child) break;
-        if (waited < 0 && errno != EINTR) {
-            close(completion[0]);
+    int supervised = nl_shadow_supervise_child(child, seconds, &status);
+    if (supervised != NL_SHADOW_CHILD_EXITED) {
+        close(completion[0]);
+        if (supervised == NL_SHADOW_CHILD_WAIT_FAILED)
             fprintf(stderr, "I could not wait for shadow execution\n");
-            return 1;
-        }
-        int clock_failed = !clock_ok || clock_gettime(CLOCK_MONOTONIC, &now) != 0;
-        int expired = !clock_failed && (now.tv_sec - start.tv_sec > seconds ||
-            (now.tv_sec - start.tv_sec == seconds && now.tv_nsec >= start.tv_nsec));
-        if (clock_failed || expired) {
-            kill(child, SIGKILL);
-            while (waitpid(child, &status, 0) < 0 && errno == EINTR) {}
-            close(completion[0]);
-            if (clock_failed) fprintf(stderr, "I could not measure the shadow deadline\n");
-            else fprintf(stderr, "I stopped shadow execution after %d seconds\n", seconds);
-            return 1;
-        }
-        nanosleep(&pause, NULL);
+        else if (supervised == NL_SHADOW_CHILD_CLOCK_FAILED)
+            fprintf(stderr, "I could not measure the shadow deadline\n");
+        else fprintf(stderr, "I stopped shadow execution after %d seconds\n", seconds);
+        return 1;
     }
     unsigned char done = 0;
     int completed = read(completion[0], &done, 1) == 1 && done == 1;

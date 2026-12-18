@@ -1,0 +1,27 @@
+{
+  "schema": "nanolang/litai-pin@1",
+  "distribution": "literate-ai",
+  "version": "1.5.2",
+  "git_commit": "b0d7fd041e8baed7e85a34f4c22ae300013d2243",
+  "release_url": "https://github.com/jordanhubbard/literate-ai/releases/tag/v1.5.2",
+  "wheel": {
+    "filename": "literate_ai-1.5.2-py3-none-any.whl",
+    "url": "https://github.com/jordanhubbard/literate-ai/releases/download/v1.5.2/literate_ai-1.5.2-py3-none-any.whl",
+    "sha256": "63f713c5c1dc9681adc101b7cc6303cdff44752d3d1fc0eae45f84d0e1a668e9",
+    "bytes": 6070803
+  },
+  "python": {
+    "minimum": "3.11",
+    "maximum_exclusive": "4"
+  },
+  "constraints": "tools/litai/constraints.txt",
+  "profile": "native",
+  "project_definition": "litai/literate.project.json",
+  "version_authority": {
+    "path": "src/version.h",
+    "macro": "NANOLANG_VERSION",
+    "mirrors": [
+      {"path": "litai/literate.project.json", "json_pointer": "/version"}
+    ]
+  }
+}

@@ -565,6 +565,21 @@ static const char *infer_expr_struct_type(CG *cg, ASTNode *node) {
         if (fn) return fn->return_struct_type_name;
     }
 
+    /* I resolve a qualified record result from its own callee, so a field
+     * projection never falls back to an unrelated record sharing the name. */
+    if (node->type == AST_MODULE_QUALIFIED_CALL) {
+        if (node->as.module_qualified_call.return_struct_type_name)
+            return node->as.module_qualified_call.return_struct_type_name;
+        char qualified[512];
+        snprintf(qualified, sizeof(qualified), "%s.%s",
+                 node->as.module_qualified_call.module_alias,
+                 node->as.module_qualified_call.function_name);
+        Function *fn = env_get_function(cg->env, qualified);
+        if (!fn) fn = env_get_function(cg->env, node->as.module_qualified_call.function_name);
+        if (fn && fn->return_type == TYPE_STRUCT) return fn->return_struct_type_name;
+        return NULL;
+    }
+
     if (node->type == AST_FIELD_ACCESS) {
         /* Recursively determine: what struct type does the object have? */
         const char *obj_type = infer_expr_struct_type(cg, node->as.field_access.object);
@@ -856,10 +871,32 @@ static void register_extern(CG *cg, const char *name, const char *module_name,
     ExternFn *ef = &cg->externs[cg->extern_count];
     ef->name = strdup(name);
     ef->module_name = strdup(module_name);
+    if (!ef->name || !ef->module_name) {
+        free(ef->name);
+        free(ef->module_name);
+        ef->name = NULL;
+        ef->module_name = NULL;
+        cg_error(cg, 0, "I could not retain foreign import lookup names");
+        return;
+    }
     ef->import_idx = imp_idx;
     ef->param_count = param_count;
     ef->return_tag = return_tag;
     cg->extern_count++;
+}
+
+/* register_extern is the only writer of the extern table and it owns
+ * private strdup copies of each lookup name. The NVM string pool already
+ * holds its own copies, and closure snapshots borrow this table, so I retire
+ * these names once, after every emission and metadata publication step. */
+static void cg_extern_names_free(CG *cg) {
+    for (int i = 0; i < cg->extern_count; i++) {
+        free(cg->externs[i].name);
+        free(cg->externs[i].module_name);
+        cg->externs[i].name = NULL;
+        cg->externs[i].module_name = NULL;
+    }
+    cg->extern_count = 0;
 }
 
 /* ── Module introspection inline compilation ───────────────────── */
@@ -959,6 +996,7 @@ static bool stmt_falls_through(ASTNode *node);
 static void compile_par_guards(CG *cg, ASTNode *body);
 static bool expr_leaves_value(CG *cg, ASTNode *node);
 static void bind_parameter_type(CG *cg, const Parameter *param, int line);
+static void bound_emission_symbols(CG *cg, int first, const ASTNode *scope);
 
 static void compile_numeric_expr(CG *cg, ASTNode *node, Type type,
                                  bool want_float) {
@@ -3645,6 +3683,21 @@ static void bind_parameter_type(CG *cg, const Parameter *param, int line) {
     }
 }
 
+/* Emission-time type metadata for a parameter or local stays inside the
+ * lexical source scope that owns it. check_expression resolves names by
+ * source position, so an unbounded `compute: bool` parameter would otherwise
+ * hide a later top-level `fn compute() -> float` and lower its float
+ * arithmetic to integer opcodes (#1183). Inner scopes keep their own bound. */
+static void bound_emission_symbols(CG *cg, int first, const ASTNode *scope) {
+    if (!scope || scope->scope_end_line <= 0) return;
+    for (int i = first; i < cg->env->symbol_count; i++) {
+        Symbol *symbol = &cg->env->symbols[i];
+        if (symbol->scope_end_line > 0) continue;
+        symbol->scope_end_line = scope->scope_end_line;
+        symbol->scope_end_column = scope->scope_end_column;
+    }
+}
+
 static bool record_function_parameters(CG *cg, ASTNode *node, uint32_t index) {
     int count = node->as.function.param_count;
     if (count < 0 || count > UINT16_MAX || index >= cg->module->function_count) {
@@ -3767,6 +3820,7 @@ static void compile_nested_function_body(CG *cg, ASTNode *node, bool source_bind
     cg->current_return_signature = node->as.function.return_fn_sig;
 
     /* Parameters become the first locals of nested function */
+    int symbol_start = cg->env->symbol_count;
     for (int i = 0; i < node->as.function.param_count; i++) {
         bind_parameter_type(cg, &node->as.function.params[i], node->line);
         uint16_t slot = local_add(cg, node->as.function.params[i].name, node->line);
@@ -3797,6 +3851,7 @@ static void compile_nested_function_body(CG *cg, ASTNode *node, bool source_bind
     }
 
     local_names_end(cg, 0);
+    bound_emission_symbols(cg, symbol_start, body);
 
     /* Save nested function's upvalue info before restoring parent state */
     uint16_t child_upvalue_count = cg->upvalue_count;
@@ -4700,6 +4755,7 @@ static void compile_function_at(CG *cg, ASTNode *fn_node, int32_t fn_idx) {
     cg->current_return_signature = fn_node->as.function.return_fn_sig;
 
     /* Parameters become the first locals */
+    int symbol_start = cg->env->symbol_count;
     for (int i = 0; i < fn_node->as.function.param_count; i++) {
         uint16_t slot=local_add(cg, fn_node->as.function.params[i].name, fn_node->line);
         local_name_begin(cg,slot,fn_node->as.function.params[i].name,
@@ -4747,6 +4803,7 @@ static void compile_function_at(CG *cg, ASTNode *fn_node, int32_t fn_idx) {
     }
 
     local_names_end(cg,0);
+    bound_emission_symbols(cg, symbol_start, body);
     cg->names_enabled = false;
     cg->env->current_module = saved_module;
     if (cg->had_error) return;
@@ -5637,6 +5694,7 @@ static CodegenResult codegen_compile_internal(ASTNode *program, Environment *env
     publish_passive(&cg);
     free(cg.code);
     while(cg.generics){CgGeneric *next=cg.generics->next;cg_generic_free(cg.generics);cg.generics=next;}
+    cg_extern_names_free(&cg);
 
     if (cg.had_error) {
         result.ok = false;

@@ -219,7 +219,7 @@ EXAMPLES_EFFECTIVE_BIN_SUFFIX = $(if $(EXAMPLES_BIN_SUFFIX),$(EXAMPLES_BIN_SUFFI
 
 # Source files
 COMMON_SOURCES = $(SRC_DIR)/lexer.c $(SRC_DIR)/parser.c $(SRC_DIR)/typechecker.c $(SRC_DIR)/transpiler.c $(SRC_DIR)/stdlib_runtime.c $(SRC_DIR)/env.c $(SRC_DIR)/builtins_registry.c $(SRC_DIR)/module.c $(SRC_DIR)/module_metadata.c $(SRC_DIR)/cJSON.c $(SRC_DIR)/toon_output.c $(SRC_DIR)/module_builder.c $(SRC_DIR)/resource_tracking.c $(SRC_DIR)/eval.c $(SRC_DIR)/eval/eval_hashmap.c $(SRC_DIR)/eval/eval_math.c $(SRC_DIR)/eval/eval_string.c $(SRC_DIR)/eval/eval_io.c $(SRC_DIR)/interpreter_ffi.c $(SRC_DIR)/json_diagnostics.c $(SRC_DIR)/reflection.c $(SRC_DIR)/nanocore_subset.c $(SRC_DIR)/nanocore_export.c $(SRC_DIR)/emit_typed_ast.c $(SRC_DIR)/type_infer.c $(SRC_DIR)/effects.c $(SRC_DIR)/fold_constants.c $(SRC_DIR)/dce_pass.c $(SRC_DIR)/par_let_pass.c $(SRC_DIR)/ptx_backend.c $(SRC_DIR)/opencl_backend.c $(SRC_DIR)/tco_pass.c $(SRC_DIR)/cps_pass.c $(SRC_DIR)/coroutine.c $(SRC_DIR)/pgo_pass.c $(SRC_DIR)/c_backend.c $(SRC_DIR)/bench.c $(SRC_DIR)/bench_native.c $(SRC_DIR)/riscv_backend.c $(SRC_DIR)/dwarf_info.c $(SRC_DIR)/docgen_md.c $(SRC_DIR)/docgen.c $(SRC_DIR)/fmt.c $(SRC_DIR)/channel.c $(SRC_DIR)/bcp47.c $(SRC_DIR)/locale.c $(SRC_DIR)/utf8.c $(SRC_DIR)/diag_id.c $(SRC_DIR)/catalog.c
-COMMON_SOURCES += $(SRC_DIR)/checked_borrow_facts.c $(SRC_DIR)/resource_flow.c $(SRC_DIR)/nominal_types.c $(SRC_DIR)/service_namespace.c $(SRC_DIR)/service_bodies.c $(SRC_DIR)/service_ownership.c
+COMMON_SOURCES += $(SRC_DIR)/tracing.c $(SRC_DIR)/checked_borrow_facts.c $(SRC_DIR)/resource_flow.c $(SRC_DIR)/nominal_types.c $(SRC_DIR)/service_namespace.c $(SRC_DIR)/service_bodies.c $(SRC_DIR)/service_ownership.c
 COMPILER_INPUT_OBJECTS = $(OBJ_DIR)/nanoisa/websocket_flow.o $(OBJ_DIR)/nanoisa/websocket_codec.o $(OBJ_DIR)/nanoisa/service_websocket_nominal.o $(OBJ_DIR)/nanoisa/service_websocket_nominal_plan.o $(OBJ_DIR)/nsi_websocket_binding.o $(OBJ_DIR)/nsi_websocket_plan.o $(OBJ_DIR)/nanoisa/service_multi_nominal.o $(OBJ_DIR)/nanoisa/service_multi_nominal_plan.o $(OBJ_DIR)/nanoisa/service_socket_nominal.o $(OBJ_DIR)/nanoisa/service_socket_nominal_plan.o $(OBJ_DIR)/nsi_socket_binding.o $(OBJ_DIR)/nsi_socket_plan.o $(OBJ_DIR)/nanoisa/file_source_snapshot.o $(OBJ_DIR)/nanoisa/file_source_plan.o $(OBJ_DIR)/nanoisa/file_source_catalog.o $(OBJ_DIR)/nsi_file_binding.o $(OBJ_DIR)/nsi.o $(OBJ_DIR)/nsi_file_plan.o
 COMPILER_INPUT_ARCHIVE = lib/libnano_compiler_inputs.a
 COMMON_OBJECTS = $(patsubst $(SRC_DIR)/%.c,$(OBJ_DIR)/%.o,$(COMMON_SOURCES)) $(COMPILER_INPUT_ARCHIVE)
@@ -265,7 +265,7 @@ SCHEMA_OUTPUTS = $(SRC_NANO_DIR)/generated/compiler_schema.nano $(SRC_NANO_DIR)/
 SCHEMA_STAMP = $(BUILD_DIR)/schema.stamp
 
 HEADERS = $(SRC_DIR)/nanolang.h $(SRC_DIR)/generated/compiler_schema.h $(SRC_DIR)/builtins_registry.h $(RUNTIME_DIR)/list_int.h $(RUNTIME_DIR)/list_string.h $(RUNTIME_DIR)/list_LexerToken.h $(RUNTIME_DIR)/token_helpers.h $(RUNTIME_DIR)/gc.h $(RUNTIME_DIR)/dyn_array.h $(RUNTIME_DIR)/gc_struct.h $(RUNTIME_DIR)/nl_string.h $(RUNTIME_DIR)/ffi_loader.h $(RUNTIME_DIR)/module_build_dir.h $(SRC_DIR)/module_builder.h $(SRC_DIR)/bcp47.h $(SRC_DIR)/locale.h $(SRC_DIR)/utf8.h $(SRC_DIR)/diag_id.h
-HEADERS += $(RUNTIME_DIR)/native_array_abi.h
+HEADERS += $(RUNTIME_DIR)/native_array_abi.h $(SRC_DIR)/self_exe.h
 
 .PHONY: schema schema-check
 schema: $(SCHEMA_STAMP)
@@ -425,7 +425,7 @@ NANOISA_UTF8 = $(OBJ_DIR)/utf8.o
 FILE_PUBLIC_LIBRARY = lib/libnano_file_runtime.a
 SERVICE_DRIVER_OBJECTS = $(OBJ_DIR)/service_driver.o $(OBJ_DIR)/service_lowering.o $(OBJ_DIR)/runtime/service_product.o $(OBJ_DIR)/runtime/service_shadows.o
 COMPILER_OBJECTS += $(SERVICE_DRIVER_OBJECTS) $(FILE_PUBLIC_LIBRARY) lib/libnano_socket_runtime.a lib/libnano_services_runtime.a lib/libnano_websocket_runtime.a
-$(SERVICE_DRIVER_OBJECTS): src/runtime/service_policy.h src/service_driver.h src/service_lowering.h src/runtime/service_product.h src/runtime/service_shadows.h
+$(SERVICE_DRIVER_OBJECTS): src/runtime/native_compile.h src/self_exe.h src/runtime/service_policy.h src/service_driver.h src/service_lowering.h src/runtime/service_product.h src/runtime/service_shadows.h
 FILE_PUBLIC_QUERY_STEMS = nanoisa/affine_bytecode nanoisa/affine_state nanoisa/file_flow nanoisa/socket_flow nanoisa/services_flow nanoisa/services_nominal nanoisa/isa \
 	nanoisa/managed_array_shapes nanoisa/mixed_float_proof nanoisa/nvm_format \
 	nanoisa/nvm_format_v2 nanoisa/nvm_v2_constants nanoisa/nvm_v2_convert \
@@ -503,6 +503,7 @@ $(OBJ_DIR)/nanoisa/%.o: $(NANOISA_DIR)/%.c $(NANOISA_DIR)/isa.h $(NANOISA_DIR)/n
 	$(CC) $(CFLAGS) -I$(NANOISA_DIR) -c $< -o $@
 
 $(OBJ_DIR)/eval.o: src/runtime/binary64_parse.h $(NANOISA_DIR)/binary64_parse.h
+$(OBJ_DIR)/eval.o $(OBJ_DIR)/tracing.o: src/tracing.h
 $(OBJ_DIR)/parser.o $(OBJ_DIR)/c_backend.o $(OBJ_DIR)/eval.o $(OBJ_DIR)/eval_clock_test.o: src/string_literal_decode.h
 $(OBJ_DIR)/c_backend.o: src/binary64_format.h src/c_backend_values.inc
 $(OBJ_DIR)/nanovm/vm.o: $(NANOISA_DIR)/binary64_parse.h
@@ -552,7 +553,7 @@ test-nvm2c-sanitizers:
 
 # I provide the native host ABI required by artifact-backed array operations.
 # A relocatable object retains exports even when only a dlopened module uses them.
-AOT_RUNTIME_OBJECTS = $(OBJ_DIR)/runtime/dyn_array.o $(OBJ_DIR)/runtime/gc.o $(OBJ_DIR)/runtime/gc_struct.o
+AOT_RUNTIME_OBJECTS = $(OBJ_DIR)/runtime/dyn_array.o $(OBJ_DIR)/runtime/gc.o $(OBJ_DIR)/runtime/gc_struct.o $(OBJ_DIR)/runtime/regex.o
 .PHONY: nvm2c-runtime
 nvm2c-runtime: $(BIN_DIR)/nano_aot_runtime.o
 $(BIN_DIR)/nano_aot_runtime.o: $(AOT_RUNTIME_OBJECTS) | $(BIN_DIR)
@@ -591,6 +592,12 @@ test-callable-union-storage: $(COMPILER_C) nano_virt nano_vm $(BIN_DIR)/nanoisa 
 	@python3 -m unittest tests.test_callable_union_storage
 
 test-one-ir-compiler: test-callable-union-storage
+
+.PHONY: test-nested-array-record-results
+test-nested-array-record-results: $(COMPILER_C) nano_virt nano_vm nvm2c nvm2c-runtime
+	@python3 -m unittest tests.test_nested_array_record_results
+
+test-one-ir-compiler: test-nested-array-record-results
 
 .PHONY: test-native-dead-callable-paths
 test-native-dead-callable-paths: nano_virt nvm2c nanoisa_dump nano_vm
@@ -733,12 +740,41 @@ test-reconstruction-binary64-facts: nvm2hl nanoisa_dump
 
 test-units: test-reconstruction-binary64-facts
 
+# #1611: run by bare name from PATH through a symlink, I still find my root.
+test-self-exe-path: build
+	@bash tests/test_self_exe_path.sh
+
+test-units: test-self-exe-path
+.PHONY: test-self-exe-path
+
 # #1228: live REPL bindings keep checked nominal annotations.
 test-repl-nominal-bindings: repl
 	NANO_REPL=$(REPL_BINARY) python3 -m unittest -v tests.test_repl_nominal_bindings
 
 test-units: test-repl-nominal-bindings
 .PHONY: test-repl-nominal-bindings
+
+# #1197: distinct named opaque handles refuse at record fields before publication.
+test-named-opaque-record-fields: $(COMPILER_C) nano_virt
+	python3 -m unittest -v tests.test_named_opaque_record_fields
+
+test-units: test-named-opaque-record-fields
+.PHONY: test-named-opaque-record-fields
+
+# #1227: a rejected REPL admission (interactive, :load, :reload) publishes nothing.
+test-repl-admission-rollback: repl
+	NANO_REPL=$(REPL_BINARY) python3 -m unittest -v tests.test_repl_admission_rollback
+
+test-units: test-repl-admission-rollback
+.PHONY: test-repl-admission-rollback
+
+# #1205: callable results through REPL display, :load and :reload, on the
+# strict-built bin/nanolang-repl (original -Wall -Wextra -Werror flags).
+test-repl-callable-lifetimes: repl
+	NANO_REPL=$(REPL_BINARY) python3 -m unittest -v tests.test_repl_callable_lifetimes
+
+test-units: test-repl-callable-lifetimes
+.PHONY: test-repl-callable-lifetimes
 
 test-native-map-key-storage: nvm2c nanoisa_dump nano_vm
 	python3 -m unittest -v tests.test_native_map_key_storage
@@ -888,12 +924,32 @@ test-gc-struct: $(RUNTIME_OBJECTS) $(COMMON_OBJECTS)
 	@./tests/test_gc_struct
 	@rm -f tests/test_gc_struct
 
+# #1365: shutdown finalizers that release other owners must not make
+# gc_shutdown follow freed list nodes or finalize an owner twice.
+.PHONY: test-gc-shutdown-release
+test-gc-shutdown-release: | $(OBJ_DIR)
+	@echo "Running GC shutdown release tests (#1365)..."
+	$(CC) $(CFLAGS) -UNDEBUG tests/test_gc_shutdown_release.c src/runtime/dyn_array.c src/runtime/gc_struct.c \
+		-o $(OBJ_DIR)/test_gc_shutdown_release $(LDFLAGS)
+	$(OBJ_DIR)/test_gc_shutdown_release
+	$(CC) $(CFLAGS) -UNDEBUG -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer \
+		tests/test_gc_shutdown_release.c src/runtime/dyn_array.c src/runtime/gc_struct.c \
+		-o $(OBJ_DIR)/test_gc_shutdown_release_sanitized $(LDFLAGS)
+	ASAN_OPTIONS=detect_leaks=$(if $(filter Darwin,$(UNAME_S)),0,1) $(OBJ_DIR)/test_gc_shutdown_release_sanitized
+
+test-units: test-gc-shutdown-release
+
 .PHONY: test-vm-ffi
 .PHONY: test-collection-array-exports
 test-collection-array-exports:
 	python3 -m unittest tests.test_collection_array_exports
 
 test-units: test-native-call-argument-order test-collection-array-exports
+.PHONY: test-builder-handles
+test-builder-handles:
+	python3 -m unittest tests.test_builder_handles
+
+test-units: test-builder-handles
 .PHONY: test-filesystem-array-exports
 test-filesystem-array-exports:
 	python3 -m unittest tests.test_filesystem_array_exports
@@ -1085,6 +1141,20 @@ test-daemon-gate:
 test-selfhost-returned-calls: bootstrap3
 	@python3 -m unittest tests.test_selfhost_returned_calls tests.test_selfhost_function_values
 
+.PHONY: test-selfhost-nonfunction-calls
+# I refuse calls through nonfunction lexical bindings in the pure checker (#1184).
+test-selfhost-nonfunction-calls: bootstrap3
+	@python3 -m unittest -v tests.test_selfhost_nonfunction_calls
+
+test-units: test-selfhost-nonfunction-calls
+
+.PHONY: test-nanovirt-parameter-scope
+# I keep NanoVirt emission parameter/local metadata inside its function scope (#1183).
+test-nanovirt-parameter-scope: nano_virt nano_vm $(COMPILER_C)
+	@python3 -m unittest -v tests.test_nanovirt_parameter_scope
+
+test-units: test-nanovirt-parameter-scope
+
 .PHONY: test-selfhost-rejection-gate
 test-selfhost-rejection-gate:
 	@python3 -m unittest -v tests.test_selfhost_rejection_gate
@@ -1275,11 +1345,17 @@ test-coroutine-scheduler: stage1
 	@rm -f tests/test_coroutine_scheduler
 
 .PHONY: test-eval
-$(OBJ_DIR)/eval_io_faults.o: src/eval/eval_io.c src/runtime/file_write.h tests/support/file_write_faults.h Makefile.gnu | $(OBJ_DIR)
-	$(CC) $(CFLAGS) -include tests/support/file_write_faults.h -c $< -o $@
+$(OBJ_DIR)/eval_io_faults.o: src/eval/eval_io.c src/runtime/file_write.h tests/support/file_write_faults.h $(HEADERS) Makefile.gnu | $(OBJ_DIR)
+	$(CC) $(CFLAGS) $(DEPFLAGS) -include tests/support/file_write_faults.h -c $< -o $@
 
 $(OBJ_DIR)/eval_clock_test.o: src/eval.c src/runtime/binary64_parse.h $(NANOISA_DIR)/binary64_parse.h $(HEADERS) Makefile.gnu | $(OBJ_DIR)
 	$(CC) $(CFLAGS) $(DEPFLAGS) -Dclock_gettime=nano_test_clock_gettime -c $< -o $@
+
+$(OBJ_DIR)/eval_frame_metadata_test.o: src/eval.c tests/support/eval_frame_metadata.h src/runtime/binary64_parse.h $(NANOISA_DIR)/binary64_parse.h $(HEADERS) Makefile.gnu | $(OBJ_DIR)
+	$(CC) $(CFLAGS) $(DEPFLAGS) -Dclock_gettime=nano_test_clock_gettime -include tests/support/eval_frame_metadata.h -c $< -o $@
+
+$(OBJ_DIR)/env_frame_metadata_test.o: src/env.c tests/support/eval_frame_metadata.h $(HEADERS) Makefile.gnu | $(OBJ_DIR)
+	$(CC) $(CFLAGS) $(DEPFLAGS) -DNANO_TEST_BINDING_ALLOCATIONS -include tests/support/eval_frame_metadata.h -c $< -o $@
 
 .PHONY: test-binary64-bit-transport test-binary64-source-transport test-binary64-bits-eval
 test-binary64-bit-transport: nvm2hl nvm2c nvm2llvm nvm2wasm nanoisa_dump nano_vm test-binary64-bits-eval
@@ -1312,9 +1388,9 @@ test-eval-io-features:
 	python3 -m unittest -v tests.test_eval_io_features
 
 test-eval: test-eval-io-features
-test-eval: $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(OBJ_DIR)/test_interpreter_ffi_native.so $(OBJ_DIR)/eval_io_faults.o $(OBJ_DIR)/eval_clock_test.o
+test-eval: $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(OBJ_DIR)/test_interpreter_ffi_native.so $(OBJ_DIR)/eval_io_faults.o $(OBJ_DIR)/eval_frame_metadata_test.o $(OBJ_DIR)/env_frame_metadata_test.o
 	@echo "Running interpreter (eval.c) unit tests..."
-	$(CC) $(CFLAGS) -o tests/test_eval tests/test_eval.c $(filter-out $(OBJ_DIR)/eval.o $(OBJ_DIR)/eval/eval_io.o,$(COMMON_OBJECTS)) $(OBJ_DIR)/eval_clock_test.o $(OBJ_DIR)/eval_io_faults.o $(RUNTIME_OBJECTS) $(LDFLAGS)
+	$(CC) $(CFLAGS) -o tests/test_eval tests/test_eval.c $(filter-out $(OBJ_DIR)/eval.o $(OBJ_DIR)/env.o $(OBJ_DIR)/eval/eval_io.o,$(COMMON_OBJECTS)) $(OBJ_DIR)/eval_frame_metadata_test.o $(OBJ_DIR)/env_frame_metadata_test.o $(OBJ_DIR)/eval_io_faults.o $(RUNTIME_OBJECTS) $(LDFLAGS)
 	@./tests/test_eval
 	@rm -f tests/test_eval
 
@@ -1328,6 +1404,15 @@ test-eval-global-binding-ownership: $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(OBJ_D
 	@$(OBJ_DIR)/test_eval_global_binding_ownership
 
 test-units: test-eval-global-bindings test-eval-global-binding-ownership
+
+# #1140: I bound scalar first-class call live bytes and keep LSan enabled.
+.PHONY: test-eval-scalar-callable-allocations
+SCALAR_CALLABLE_LIVE_LIMIT ?= 4096
+test-eval-scalar-callable-allocations: $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(OBJ_DIR)/test_interpreter_ffi_native.so $(OBJ_DIR)/eval_io_faults.o $(OBJ_DIR)/eval_clock_test.o
+	$(CC) $(CFLAGS) -o $(OBJ_DIR)/test_eval_scalar_callable_allocations tests/test_eval_scalar_callable_allocations.c $(filter-out $(OBJ_DIR)/eval.o $(OBJ_DIR)/eval/eval_io.o,$(COMMON_OBJECTS)) $(OBJ_DIR)/eval_clock_test.o $(OBJ_DIR)/eval_io_faults.o $(RUNTIME_OBJECTS) $(LDFLAGS)
+	@$(OBJ_DIR)/test_eval_scalar_callable_allocations $(SCALAR_CALLABLE_LIVE_LIMIT)
+
+test-units: test-eval-scalar-callable-allocations
 
 .PHONY: test-bench
 test-bench: stage1
@@ -1419,6 +1504,9 @@ PRODUCTION_BRIDGE_OBJ = $(OBJ_DIR)/production_bridge
 $(PRODUCTION_BRIDGE_OBJ)/export_fn: tests/production_bridge/export_fn.c $(COMMON_OBJECTS) $(RUNTIME_OBJECTS)
 	@mkdir -p $(@D)
 	$(CC) $(CFLAGS) -o $@ $< $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(LDFLAGS)
+$(PRODUCTION_BRIDGE_OBJ)/fold_fn: tests/production_bridge/fold_fn.c $(COMMON_OBJECTS) $(RUNTIME_OBJECTS)
+	@mkdir -p $(@D)
+	$(CC) $(CFLAGS) -o $@ $< $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(LDFLAGS)
 $(PRODUCTION_BRIDGE_OBJ)/code_fn: tests/production_bridge/code_fn.c $(NANOISA_OBJECTS) $(NANOISA_UTF8)
 	@mkdir -p $(@D)
 	$(CC) $(CFLAGS) -I$(NANOISA_DIR) -o $@ $< $(NANOISA_OBJECTS) $(NANOISA_UTF8) $(LDFLAGS)
@@ -1434,6 +1522,14 @@ production-bridge-link-vars:
 .PHONY: production-bridge-link-vars
 test-production-bridge: production-bridge-tools $(BIN_DIR)/nano_virt $(BIN_DIR)/nano_vm $(BIN_DIR)/nvm2c
 	python3 tests/test_production_bridge.py
+
+# I observe my #1286 model-to-machine integer boundary on the real folder, VM
+# and native routes and evaluate the folder's pre/post exports with my
+# Coq-extracted NanoCore evaluator.  The Coq half is make -C formal machine-int-check.
+.PHONY: test-machine-int-correspondence
+test-machine-int-correspondence: production-bridge-tools $(PRODUCTION_BRIDGE_OBJ)/fold_fn $(BIN_DIR)/nano_virt $(BIN_DIR)/nano_vm $(BIN_DIR)/nvm2c
+	$(MAKE) -C tools/nanocore_ref all
+	python3 tests/test_machine_int_correspondence.py
 
 .PHONY: test-nanocore test-nanocore-unit
 .PHONY: test-nanocore-export-buffer
@@ -1457,6 +1553,22 @@ test-effects: stage1
 	$(CC) $(CFLAGS) -o tests/test_effects tests/test_effects.c $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(LDFLAGS)
 	@./tests/test_effects
 	@rm -f tests/test_effects
+
+# #1149: free_environment releases owned effect metadata and rejected
+# duplicate definitions. LeakSanitizer (link-time, Linux) or leaks(1) (Darwin)
+# makes any retained effect allocation fail the target.
+.PHONY: test-env-effect-metadata
+test-env-effect-metadata: stage1
+	@echo "Running environment effect metadata release test (#1149)..."
+ifeq ($(UNAME_S),Darwin)
+	$(CC) $(CFLAGS) -UNDEBUG -o $(OBJ_DIR)/test_env_effect_metadata tests/test_env_effect_metadata.c $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(LDFLAGS)
+	MallocStackLogging=1 leaks --atExit -- $(OBJ_DIR)/test_env_effect_metadata
+else
+	$(CC) $(CFLAGS) -UNDEBUG -fsanitize=leak -o $(OBJ_DIR)/test_env_effect_metadata tests/test_env_effect_metadata.c $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(LDFLAGS) -fsanitize=leak
+	LSAN_OPTIONS=exitcode=23 $(OBJ_DIR)/test_env_effect_metadata
+endif
+
+test-units: test-env-effect-metadata
 
 .PHONY: test-effect-execution
 test-effect-execution: stage1 nano_virt nano_vm
@@ -2364,7 +2476,12 @@ test-forth-ide-smoke: $(BIN_DIR)/forth
 	@bash tests/test_forth_ide_smoke.sh
 
 .PHONY: test-units
-test-units: test-inline-union-match test-callee-snapshots test-nanoisa test-nanoisa-module test-nanoisa-dump test-nanovm test-nanovirt test-optimizer test-diagnostics test-module-metadata test-type-infer test-opt-passes test-eval test-bench test-nano-eval test-nano-emacs-worker test-coroutine-scheduler test-runtime-lists test-ffi test-effects test-typechecker test-env-scoping test-parser test-transpiler test-nl-string test-refcount-gc test-pgo-pass test-docgen test-fmt test-channel test-proptest-unit test-vm-builtins test-verifier test-value test-intern test-forth-session test-scheme test-ml test-actor test-dataflow test-object test-shell test-logic test-frontend-matrix test-dyn-array test-gc-struct test-cop-protocol test-cop-fuzz test-vm-ffi test-wrapper-gen test-nanocore test-ringbuf test-fuzz-malformed test-nvm-format-v2 test-nvm-v2-cursor test-nvm-v2-constants test-nvm-v2-signatures test-nvm-v2-layouts test-nvm-v2-functions test-nvm-v2-imports test-nvm-v2-module test-nvm-v2-convert test-nvm-v2-endtoend test-nvm2c test-nanoisa-src-nano test-frontend-contract test-disasm-roundtrip test-verify-all-programs test-asm-examples test-dispatch-equivalence test-bcp47 test-utf8 test-catalog test-nsi test-nsi-gen test-nsi-runtime test-nsi-manifest test-nsi-cap test-nsi-shm test-nsi-fabric test-nsi-policy test-nsi-journal test-nsi-obs test-log-utf8 test-unicode-ffi
+test-units: test-inline-union-match test-callee-snapshots test-nanoisa test-nanoisa-module test-nanoisa-dump test-nanovm test-nanovirt test-optimizer test-diagnostics test-module-metadata test-type-infer test-opt-passes test-eval test-bench test-nano-eval test-nano-emacs-worker test-coroutine-scheduler test-runtime-lists test-ffi test-effects test-typechecker test-env-scoping test-parser test-transpiler test-nl-string test-refcount-gc test-pgo-pass test-docgen test-fmt test-channel test-proptest-unit test-vm-builtins test-verifier test-value test-intern test-forth-session test-scheme test-ml test-actor test-dataflow test-object test-shell test-logic test-frontend-matrix test-dyn-array test-gc-struct test-cop-protocol test-cop-fuzz test-vm-ffi test-wrapper-gen test-nanocore test-ringbuf test-fuzz-malformed test-nvm-format-v2 test-nvm-v2-cursor test-nvm-v2-constants test-nvm-v2-signatures test-nvm-v2-layouts test-nvm-v2-functions test-nvm-v2-imports test-nvm-v2-module test-nvm-v2-convert test-nvm-v2-endtoend test-nvm2c test-nanoisa-src-nano test-frontend-contract test-disasm-roundtrip test-verify-all-programs test-asm-examples test-dispatch-equivalence test-bcp47 test-utf8 test-catalog test-nsi test-nsi-gen test-nsi-runtime test-nsi-manifest test-nsi-cap test-nsi-shm test-nsi-fabric test-nsi-policy test-nsi-journal test-nsi-obs test-log-utf8 test-unicode-ffi test-units-c-transpiler
+
+# The C transpiler unit test that used to be test-units' own recipe. It is a
+# prerequisite so scripts/ci_test_shard.py can place it in one CI shard.
+.PHONY: test-units-c-transpiler
+test-units-c-transpiler: $(COMMON_OBJECTS) $(RUNTIME_OBJECTS)
 	@echo "Running C unit tests..."
 	@# Detect which instrumentation is present in object files
 	@if nm obj/lexer.o 2>/dev/null | grep -q "__asan"; then \
@@ -2748,6 +2865,8 @@ test-units: test-empty-record-array-fields
 test-module-builder-cache: $(OBJ_DIR)/cJSON.o $(OBJ_DIR)/utf8.o $(OBJ_DIR)/runtime/module_build_dir.o
 	$(CC) $(CFLAGS) -o $(OBJ_DIR)/test_module_builder_cache tests/test_module_builder_cache.c $^ $(LDFLAGS)
 	@$(OBJ_DIR)/test_module_builder_cache
+	$(CC) $(CFLAGS) -o $(OBJ_DIR)/test_module_hash_cache_admission tests/test_module_hash_cache_admission.c $^ $(LDFLAGS)
+	@$(OBJ_DIR)/test_module_hash_cache_admission
 
 test-failed-import-publication: nano_virt
 	@bash tests/test_failed_import_publication.sh
@@ -2768,7 +2887,11 @@ test-compiler-contracts: $(COMPILER_C)
 
 # Focused native example regressions that previously escaped CI.
 .PHONY: test-examples-regressions
-test-examples-regressions: $(COMPILER_C)
+$(OBJ_DIR)/test_http_server_boundaries: tests/test_http_server_boundaries.c modules/http_server/http_server.c modules/http_server/http_server.h
+	@mkdir -p $(OBJ_DIR)
+	$(CC) $(CFLAGS) -UNDEBUG $(shell pkg-config --cflags libuv) -o $@ tests/test_http_server_boundaries.c $(shell pkg-config --libs libuv) $(LDFLAGS)
+test-examples-regressions: $(COMPILER_C) $(OBJ_DIR)/test_http_server_boundaries
+	@python3 -c 'import sys; from tests.native_process import run_captured; r=run_captured([sys.argv[1]],timeout=60); sys.stdout.buffer.write(r.stdout); sys.stderr.buffer.write(r.stderr); sys.exit(r.returncode)' $(OBJ_DIR)/test_http_server_boundaries
 	@bash tests/test_examples_regressions.sh
 
 # NanoVM example coverage.
@@ -3440,6 +3563,12 @@ test-nanoisa-extern-declarations: nano_virt nano_vm nvm2c bootstrap
 test-transpiler-externs: test-nanoisa-extern-declarations
 test-units: test-nanoisa-extern-declarations
 
+# I retire NanoVirt's private extern lookup names after code generation (#1251).
+.PHONY: test-nanovirt-extern-name-ownership
+test-nanovirt-extern-name-ownership: nano_virt nano_vm
+	python3 -m unittest -v tests.test_nanovirt_extern_name_ownership
+test-units: test-nanovirt-extern-name-ownership
+
 test-parser-parenthesized: $(COMPILER_C)
 	$(COMPILER_C) tests/parser_parenthesized.nano -o $(BIN_DIR)/parser_parenthesized_test
 	$(BIN_DIR)/parser_parenthesized_test
@@ -3527,6 +3656,23 @@ userguide-check: build $(USERGUIDE_CHECK_TOOL)
 .PHONY: userguide-html
 userguide-html: build shadow-check
 	@perl -e 'alarm $(USERGUIDE_TIMEOUT); exec @ARGV; die "I cannot execute the requested command: $$!\n"' python3 scripts/build_userguide.py --check
+
+# Documentation site: `mkdocs build --strict` of docs/ (mkdocs.yml) with the
+# pinned toolchain in tools/docs/requirements.txt. Any broken link, missing
+# anchor or unresolvable relative link fails the build.
+.PHONY: docs-site-check test-mkdocs-repo-links
+DOCS_SITE_VENV ?= .docs-venv
+DOCS_SITE_OUT ?= build/docs-site
+docs-site-check:
+	@if [ ! -x $(DOCS_SITE_VENV)/bin/mkdocs ]; then \
+		python3 -m venv $(DOCS_SITE_VENV) && \
+		$(DOCS_SITE_VENV)/bin/pip install -q -r tools/docs/requirements.txt; \
+	fi
+	@NO_MKDOCS_2_WARNING=1 $(DOCS_SITE_VENV)/bin/mkdocs build --strict -d $(DOCS_SITE_OUT)
+
+test-quick test-units: test-mkdocs-repo-links
+test-mkdocs-repo-links:
+	python3 -m unittest -v tests.test_mkdocs_repo_links
 
 .PHONY: shadow-check
 shadow-check: build
@@ -4785,13 +4931,20 @@ test-selfhost-generic-functions: $(COMPILER_C) nano_vm $(BIN_DIR)/nanoisa nvm2c 
 
 .PHONY: test-cseed-generic-functions
 test-units: test-cseed-generic-functions
-test-cseed-generic-functions: nano_virt nano_vm nvm2c $(BIN_DIR)/nano_aot_runtime.o
+test-cseed-generic-functions: nano_virt nano_vm nvm2c $(BIN_DIR)/nano_aot_runtime.o $(COMPILER_C)
 	python3 tests/test_cseed_generic_functions.py
+	@# #1257: the same cohort through the legacy C-seed native compiler.
+	NANO_CONTEXTUAL_NATIVE_COMPILER="$(CURDIR)/$(COMPILER_C)" python3 tests/test_cseed_generic_functions.py
 
 .PHONY: test-cseed-record-array-literals
 test-units: test-cseed-record-array-literals
 test-cseed-record-array-literals: $(COMPILER_C) nano_virt nano_vm
 	python3 -m unittest tests.test_cseed_record_array_literals tests.test_native_record_names
+
+.PHONY: test-cseed-record-lists
+test-units: test-cseed-record-lists
+test-cseed-record-lists: $(COMPILER_C)
+	NANO_RECORD_LIST_COMPILER="$(abspath $(COMPILER_C))" python3 -m unittest -v tests.test_cseed_record_lists
 
 .PHONY: test-union-resource-collections
 test-union-resource-collections: bootstrap test-resource-classification
@@ -4917,8 +5070,8 @@ test-resource-callback-boundary: bootstrap
 	python3 -m unittest tests.test_resource_callback_boundary
 
 .PHONY: test-vm-shadow-supervision
-test-vm-shadow-supervision: nano_vm nanoisa_dump
-	python3 -m unittest tests.test_vm_shadow_supervision tests.test_shadow_runner
+test-vm-shadow-supervision: nano_vm nanoisa_dump $(COMPILER_C) nano_virt
+	python3 -m unittest tests.test_vm_shadow_supervision tests.test_shadow_runner tests.test_shadow_late_completion
 test-units: test-vm-shadow-supervision
 
 .PHONY: test-native-returned-maps
@@ -6388,6 +6541,12 @@ $(OBJ_DIR)/test_service_shadows: tests/test_service_shadows.c src/runtime/servic
 	$(CC) $(CFLAGS) -o $@ tests/test_service_shadows.c src/runtime/service_shadows.c
 test-service-shadows: $(OBJ_DIR)/test_service_shadows
 	./$(OBJ_DIR)/test_service_shadows
+$(OBJ_DIR)/test_native_compile_clock: tests/test_native_compile_clock.c src/runtime/native_compile.h
+	$(CC) $(CFLAGS) -o $@ tests/test_native_compile_clock.c
+test-native-compile-clock: $(OBJ_DIR)/test_native_compile_clock
+	./$(OBJ_DIR)/test_native_compile_clock
+.PHONY: test-native-compile-clock
+test-units: test-native-compile-clock
 
 .PHONY: test-service-drivers
 test-service-drivers: $(COMPILER_C) $(BIN_DIR)/nano_virt $(BIN_DIR)/nano_vm
@@ -6395,7 +6554,7 @@ test-service-drivers: $(COMPILER_C) $(BIN_DIR)/nano_virt $(BIN_DIR)/nano_vm
 test-units: test-service-drivers
 
 .PHONY: test-service-drivers-sanitize
-$(OBJ_DIR)/nano_virt_file_sanitize: src/nanovirt/main.c src/module.c src/service_driver.c src/service_lowering.c src/runtime/service_product.c src/runtime/service_policy.c src/runtime/service_shadows.c $(NANOVIRT_OBJECTS) $(NANOVM_OBJECTS) $(NANOISA_OBJECTS) $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(FILE_PUBLIC_LIBRARY) lib/libnano_socket_runtime.a lib/libnano_services_runtime.a lib/libnano_websocket_runtime.a
+$(OBJ_DIR)/nano_virt_file_sanitize: src/nanovirt/main.c src/module.c src/service_driver.c src/service_lowering.c src/runtime/service_product.c src/runtime/native_compile.h src/runtime/service_policy.c src/runtime/service_shadows.c $(NANOVIRT_OBJECTS) $(NANOVM_OBJECTS) $(NANOISA_OBJECTS) $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(FILE_PUBLIC_LIBRARY) lib/libnano_socket_runtime.a lib/libnano_services_runtime.a lib/libnano_websocket_runtime.a
 	$(CC) $(CFLAGS) $(SANITIZE_FLAGS) -fno-sanitize-recover=all -o $@ src/nanovirt/main.c src/module.c src/service_driver.c src/service_lowering.c src/runtime/service_product.c src/runtime/service_policy.c src/runtime/service_shadows.c $(NANOVIRT_OBJECTS) $(NANOVM_OBJECTS) $(NANOISA_OBJECTS) $(filter-out $(OBJ_DIR)/module.o,$(COMMON_OBJECTS)) $(RUNTIME_OBJECTS) $(FILE_PUBLIC_LIBRARY) lib/libnano_socket_runtime.a lib/libnano_services_runtime.a lib/libnano_websocket_runtime.a $(LDFLAGS)
 test-service-drivers-sanitize: $(OBJ_DIR)/nano_virt_file_sanitize $(COMPILER_C) $(BIN_DIR)/nano_vm
 	NANO_SERVICE_DRIVER_VIRT="$(CURDIR)/$(OBJ_DIR)/nano_virt_file_sanitize" NANO_NATIVE_TEST_CC="$(CC)" python3 -m unittest -v tests.test_service_drivers
@@ -6920,6 +7079,45 @@ test-quick test-units: test-full-suite-workflow
 test-full-suite-workflow:
 	python3 -m unittest -v tests.test_full_suite_workflow
 
+.PHONY: test-pre-release-examples
+# I check that `make examples` is a pre-release qualification gate, never a per-PR
+# check, and the build/test/infra classification of its receipts (task 01a287cb).
+test-quick test-units: test-pre-release-examples
+test-pre-release-examples:
+	python3 -m unittest -v tests.test_pre_release_examples
+
+.PHONY: test-examples-index
+# I keep docs/EXAMPLES_INDEX.md, the example docs and examples/ aligned, and run the
+# v5.2.0 REPL session and NanoISA tour when their binaries exist (#1688).
+test-quick test-units: test-examples-index
+test-examples-index:
+	python3 -m unittest -v tests.test_examples_index
+
+.PHONY: test-release-platform-gate
+# I check the required release platforms in vteam.project.json, the release platform
+# matrix workflow, and the gate that refuses partial-platform promotion (task 01a287c8).
+test-quick test-units: test-release-platform-gate
+test-release-platform-gate:
+	python3 -m unittest -v tests.test_release_platform_gate
+
+.PHONY: litai-bootstrap litai-authority litai-sdlc litai-sdlc-verify test-litai-sdlc
+# literate-ai 1.5.2 is my pinned SDLC driver (#1687): tools/litai/pin.json, litai/ (native
+# adoption), tools/litai/sdlc.json and scripts/litai_sdlc.py. `make litai-sdlc` runs
+# authority -> build -> test -> qualify -> package on this host and writes a receipt.
+LITAI_SDLC_OUT ?= .test_output/litai-sdlc/local
+litai-bootstrap:
+	python3 scripts/litai_sdlc.py bootstrap
+litai-authority:
+	python3 scripts/litai_sdlc.py authority
+litai-sdlc:
+	python3 scripts/litai_sdlc.py cycle --out $(LITAI_SDLC_OUT)
+litai-sdlc-verify:
+	python3 scripts/litai_sdlc.py verify $(LITAI_SDLC_OUT) --check-files
+# I check the pin, the plan, the workflow, receipts and the verifier without network access.
+test-quick test-units: test-litai-sdlc
+test-litai-sdlc:
+	python3 -m unittest -v tests.test_litai_sdlc
+
 .PHONY: test-one-ir-product-invariants
 # I attach this to test-quick too, because my hosted CI runs test-quick and not test-units; it takes under a second.
 test-quick test-units: test-one-ir-product-invariants
@@ -7345,6 +7543,69 @@ test-native-c-keyword-locals: $(COMPILER_C) nano_virt nano_vm
 
 test-units: test-native-c-keyword-locals
 
+.PHONY: test-cstr-substring-bounds
+test-cstr-substring-bounds:
+	python3 -m unittest -v tests.test_cstr_substring_bounds
+
+test-units: test-cstr-substring-bounds
+
+# #1153: declared nominal record identity at return boundaries, before publication.
+.PHONY: test-return-record-identity
+test-return-record-identity: $(COMPILER_C) nano_virt nano_vm
+	python3 -m unittest -v tests.test_return_record_identity
+
+test-units: test-return-record-identity
+
+# #1189: regex replace_all keeps suffix copies within the original input bounds.
+.PHONY: test-regex-replace-all-bounds
+test-regex-replace-all-bounds:
+	python3 -m unittest -v tests.test_regex_replace_all_bounds
+
+test-units: test-regex-replace-all-bounds
+
+# #1209: native bin/nano tracing options, argument boundary and automatic shadows.
+.PHONY: test-nano-cli-tracing
+test-nano-cli-tracing: $(INTERPRETER)
+	python3 -m unittest -v tests.test_nano_cli_tracing
+
+test-units: test-nano-cli-tracing
+
+.PHONY: test-nvm2c-recursive-nested-array-write
+test-nvm2c-recursive-nested-array-write: nano_virt nano_vm nvm2c nvm2c-runtime
+	python3 -m unittest -v tests.test_nvm2c_recursive_nested_array_write
+
+test-units: test-nvm2c-recursive-nested-array-write
+
+.PHONY: test-nvm2c-record-literal-join
+test-nvm2c-record-literal-join: nano_virt nano_vm nvm2c nvm2c-runtime
+	python3 -m unittest -v tests.test_nvm2c_record_literal_join
+
+test-units: test-nvm2c-record-literal-join
+
+.PHONY: test-nvm2c-byte-integer-join
+test-nvm2c-byte-integer-join: $(COMPILER_C) nano_virt nano_vm $(BIN_DIR)/nanoisa nvm2c nvm2c-runtime
+	python3 -m unittest -v tests.test_nvm2c_byte_integer_join
+
+test-units: test-nvm2c-byte-integer-join
+
+.PHONY: test-nvm2c-record-field-array-join
+test-nvm2c-record-field-array-join: nano_virt nano_vm nvm2c nvm2c-runtime nanoisa_dump
+	python3 -m unittest -v tests.test_nvm2c_record_field_array_join
+
+test-units: test-nvm2c-record-field-array-join
+
+.PHONY: test-source-array-bounds-routes
+test-source-array-bounds-routes: $(COMPILER_C) nano_virt nano_vm nvm2c nvm2c-runtime
+	python3 -m unittest -v tests.test_source_array_bounds_routes
+
+test-units: test-source-array-bounds-routes
+
+.PHONY: test-metadata-counter-views
+test-metadata-counter-views:
+	python3 -m unittest -v tests.test_metadata_counter_views_1357
+
+test-units: test-metadata-counter-views
+
 .PHONY: test-http-server-header
 test-http-server-header:
 	python3 -m unittest -v tests.test_http_server_header
@@ -7357,9 +7618,88 @@ test-debugger-observer:
 
 test-units: test-debugger-observer
 
-# #1189: regex replace_all keeps suffix copies within the original input bounds.
-.PHONY: test-regex-replace-all-bounds
-test-regex-replace-all-bounds:
-	python3 -m unittest -v tests.test_regex_replace_all_bounds
+# I exercise #1280 publication controls with fake outward commands and no native build.
+.PHONY: test-release-publication
+test-release-publication:
+	@$(TIMEOUT_CMD) python3 -m unittest tests.test_release_publication
 
-test-units: test-regex-replace-all-bounds
+test-units: test-release-publication
+
+.PHONY: test-release-delivery-plan
+test-release-delivery-plan:
+	python3 -m unittest -v tests.test_release_delivery_plan
+
+test-units: test-release-delivery-plan
+
+.PHONY: test-symbol-prefix-map-key
+test-symbol-prefix-map-key: nano_vm nvm2c
+	python3 -m unittest -v tests.test_symbol_prefix_map_key_1263
+
+test-units: test-symbol-prefix-map-key
+
+.PHONY: test-nanovirt-qualified-call-projection
+test-nanovirt-qualified-call-projection: nano_virt nano_vm
+	python3 -m unittest -v tests.test_nanovirt_qualified_call_projection
+
+test-units: test-nanovirt-qualified-call-projection
+
+# I construct checked null opaque carriers through canonical C AOT (#1194).
+.PHONY: test-nvm2c-opaque-null
+test-nvm2c-opaque-null: nanoisa_dump nano_vm nvm2c
+	CC="$(CC)" python3 -m unittest -v tests.test_nvm2c_opaque_null
+
+test-units: test-nvm2c-opaque-null
+
+.PHONY: test-native-cast-string-carriers
+test-native-cast-string-carriers: nanoisa_dump nano_vm nvm2c
+	python3 -m unittest -v tests.test_native_cast_string_carriers
+test-units: test-native-cast-string-carriers
+
+# #1187: nvm2c binds the nine std/regex runtime exports by exact builtin ABI only.
+.PHONY: test-native-regex-host-abi test-native-regex-host-abi-pure
+test-native-regex-host-abi: nanoisa_dump nano_virt nano_vm nvm2c nvm2c-runtime $(COMPILER_C)
+	python3 -m unittest -v tests.test_native_regex_host_abi.NativeRegexHostAbi
+
+test-units: test-native-regex-host-abi
+
+# The same source routes through the pure self-hosted producer (requires Stage1).
+test-native-regex-host-abi-pure: $(SENTINEL_BOOTSTRAP1) nanoisa_dump nano_virt nano_vm nvm2c nvm2c-runtime $(COMPILER_C)
+	NANO_REQUIRE_PURE_PRODUCER=1 python3 -m unittest -v tests.test_native_regex_host_abi.PureRegexHostAbi
+
+# #1647: a declared List<T> local keeps its own element owner.
+.PHONY: test-list-owner-same-name-local
+test-list-owner-same-name-local: nano_virt nano_vm $(COMPILER_C)
+	python3 -m unittest -v tests.test_list_owner_same_name_local
+
+test-units: test-list-owner-same-name-local
+
+# #1146: direct-call arguments keep the declared nominal record identity, before publication.
+.PHONY: test-direct-call-record-identity
+test-direct-call-record-identity: $(COMPILER_C) nano_virt nano_vm
+	python3 -m unittest -v tests.test_direct_call_record_identity
+
+test-units: test-direct-call-record-identity
+
+# #1145: I bind nominal annotations under the declared module owner and restore context.
+.PHONY: test-declared-module-annotation-owner test-nominal-owner-context
+test-nominal-owner-context: $(COMMON_OBJECTS) $(RUNTIME_OBJECTS)
+	$(CC) $(CFLAGS) -UNDEBUG -o $(OBJ_DIR)/test_nominal_owner_context tests/test_nominal_owner_context.c $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(LDFLAGS)
+	@$(OBJ_DIR)/test_nominal_owner_context
+
+test-declared-module-annotation-owner: $(COMPILER_C) nano_virt nano_vm nvm2c test-nominal-owner-context
+	python3 -m unittest -v tests.test_declared_module_annotation_owner
+
+test-units: test-declared-module-annotation-owner
+
+.PHONY: test-nvm2c-c-literals
+test-nvm2c-c-literals: nano_virt nano_vm $(BIN_DIR)/nanoisa nvm2c nvm2c-runtime
+	python3 -m unittest -v tests.test_nvm2c_c_literals
+
+test-units: test-nvm2c-c-literals
+
+# Issue #1133: I call real JSON/filesystem array artifacts through their actual
+# DynArray producer/cleanup function types under Clang function-type checks.
+.PHONY: test-array-adapter-function-types
+test-array-adapter-function-types: nvm2c $(BIN_DIR)/nanoisa
+	python3 -m unittest -v tests.test_array_adapter_function_types
+test-nvm2c: test-array-adapter-function-types

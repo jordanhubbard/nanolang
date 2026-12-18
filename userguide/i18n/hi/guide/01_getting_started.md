@@ -9,7 +9,7 @@ lang: hi
 
 # शुरुआत
 
-मैं अभी Unix-जैसे तंत्रों पर बनता हूँ। Windows उपयोगकर्ताओं को WSL2 उपयोग करना चाहिए।
+मैं Linux और macOS पर बनता हूँ। मेरे 5.2.0 रिलीज़ प्लेटफ़ॉर्म Linux x86_64, macOS arm64 और Windows arm64 हैं, पर मैं अभी Windows पर मूल रूप से नहीं बनता (#1685), इसलिए Windows उपयोगकर्ताओं को WSL2 उपयोग करना चाहिए। विवरण [प्लेटफ़ॉर्म मैट्रिक्स](https://github.com/jordanhubbard/nanolang/blob/main/docs/PLATFORMS.md) में है।
 
 ## निर्माण
 

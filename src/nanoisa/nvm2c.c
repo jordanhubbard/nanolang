@@ -24,7 +24,9 @@
 #include "affine_state.h"
 #include "affine_bytecode.h"
 #include "verifier.h"
+#include "regex_host_contracts.h"
 #include "../nanovm/vm_decode.h"
+#include "../runtime/dyn_array.h"
 
 #include <stdarg.h>
 #include <limits.h>
@@ -36,6 +38,9 @@
 
 #define NVM2C_MAX_LOCALS 1024
 #define NVM2C_CALL_SIZE (64 + NVM2C_MAX_LOCALS * 32)
+
+#define NVM2C_STRINGIFY_RAW(...) #__VA_ARGS__
+#define NVM2C_STRINGIFY(...) NVM2C_STRINGIFY_RAW(__VA_ARGS__)
 
 /* I inspect my generated executable text, not literal data or comments.
  * This is an internal architecture assertion, not a C security validator. */
@@ -122,6 +127,11 @@ static int word_array_storage(uint8_t kind) {
     return kind == NVM2C_VK_ARR || kind == NVM2C_VK_BARR || kind == NVM2C_VK_FARR || kind == NVM2C_VK_FNARR || kind == NVM2C_VK_U8ARR || kind == NVM2C_VK_NARR;
 }
 
+/* Exact array storage that a boxed record field read can box again. */
+static int boxable_record_array(uint8_t kind) {
+    return word_array_storage(kind) || kind == NVM2C_VK_SARR;
+}
+
 static int record_array_unboxes(uint8_t destination, uint8_t source) {
     return source == NVM2C_VK_VALUE &&
         (word_array_storage(destination) || destination == NVM2C_VK_SARR);
@@ -134,6 +144,32 @@ static int record_field_converts(uint8_t destination, uint8_t source) {
         record_array_unboxes(destination, source) ||
         (destination == NVM2C_VK_VALUE && variant_scalar_kind(source)) ||
         (source == NVM2C_VK_VALUE && variant_scalar_kind(destination));
+}
+
+/* Issue #1256: a homogeneous record-array literal has no prior carrier.
+ * Its elements can disagree only where one field is already tagged and
+ * another is an exact scalar of that nominal field. I join exactly that
+ * pair to the tagged carrier; every other difference remains a refusal. */
+static int record_literal_field_join(uint8_t left, uint8_t right, uint8_t *joined) {
+    if ((left == NVM2C_VK_VALUE && variant_scalar_kind(right)) ||
+        (right == NVM2C_VK_VALUE && variant_scalar_kind(left))) {
+        *joined = NVM2C_VK_VALUE;
+        return 1;
+    }
+    return 0;
+}
+
+
+/* Issue #1154: a stack join of one declared record can meet a field built
+ * from an unresolved typed array read (the tagged ARR_GET carrier) and the
+ * same field returned exact by another producer. I widen only that pair to
+ * the tagged carrier; the directed shape conversion keeps the exact
+ * producer's payload obligation. Every other field difference refuses. */
+static int join_aggregate_field(uint8_t *current, uint8_t incoming, int record) {
+    if (*current == NVM2C_VK_UNK) { *current = incoming; return 1; }
+    if (variant_field(*current) && variant_field(incoming)) { *current |= incoming; return 1; }
+    if (incoming == NVM2C_VK_UNK || incoming == *current) return 1;
+    return record && record_literal_field_join(*current, incoming, current);
 }
 
 
@@ -193,6 +229,14 @@ static int boxed_carrier_tags(uint16_t tags) {
     return (tags & numeric) == numeric && !(tags & ~(numeric | (1u << TAG_VOID)));
 }
 
+/* Issue #1148: an accepted INT/U8 join reaches integer-array storage as a
+ * tagged carrier. I admit only those two payloads (an unset VOID arm aborts
+ * at the checked read), never FLOAT or another numeric variant. */
+static int byte_integer_carrier_tags(uint16_t tags) {
+    const unsigned byte_integer = (1u << TAG_INT) | (1u << TAG_U8);
+    return (tags & (1u << TAG_U8)) && !(tags & ~(byte_integer | (1u << TAG_VOID)));
+}
+
 static int optional_scalar_tags(uint16_t tags) {
     unsigned payload = tags & ~(1u << TAG_VOID);
     return (tags & (1u << TAG_VOID)) && payload && !(payload & (payload - 1)) &&
@@ -232,6 +276,7 @@ typedef struct {
     int has_owned_strings;
     int has_owned_aggregates;
     bool canonical_records;
+    int boxed_record_arrays;
     const NvmRecordMapExecutionPlan *map_plan;
     size_t global_count;
     size_t local_width;
@@ -249,6 +294,8 @@ typedef struct {
     NvmShapeId *shape_locals, *shape_results, *shape_globals, **shape_outputs;
     NvmShapeId *shape_current;
     Nvm2cJoinShape **join_shapes;
+    uint64_t *byte_integer_writes;
+    size_t byte_integer_write_count, byte_integer_write_capacity;
     int shape_generic_array;
     int track_shapes;
     uint8_t shape_opcode;
@@ -264,6 +311,36 @@ static void nvm2c_fail(Nvm2cBuf *b, const char *fmt, ...) {
     va_start(ap, fmt);
     vsnprintf(b->err, b->err_len, fmt, ap);
     va_end(ap);
+}
+
+static int byte_integer_write_marked(const Nvm2cBuf *b, uint32_t function, size_t offset) {
+    uint64_t key = ((uint64_t)function << 32) | (uint32_t)offset;
+    for (size_t i = 0; i < b->byte_integer_write_count; ++i)
+        if (b->byte_integer_writes[i] == key) return 1;
+    return 0;
+}
+
+/* I record the integer-array writes whose final facts proved an INT/U8
+ * carrier, so emission widens exactly those checked bytes. */
+static int byte_integer_write_mark(Nvm2cBuf *b, uint32_t function, size_t offset) {
+    if (offset > UINT32_MAX) {
+        nvm2c_fail(b, "I cannot record a byte-integer write beyond offset %zu", offset);
+        return 0;
+    }
+    if (byte_integer_write_marked(b, function, offset)) return 1;
+    if (b->byte_integer_write_count == b->byte_integer_write_capacity) {
+        size_t capacity = b->byte_integer_write_capacity ? b->byte_integer_write_capacity * 2 : 8;
+        uint64_t *next = capacity > SIZE_MAX / sizeof *next ? NULL :
+            realloc(b->byte_integer_writes, capacity * sizeof *next);
+        if (!next) {
+            nvm2c_fail(b, "I cannot allocate byte-integer write facts");
+            return 0;
+        }
+        b->byte_integer_writes = next;
+        b->byte_integer_write_capacity = capacity;
+    }
+    b->byte_integer_writes[b->byte_integer_write_count++] = ((uint64_t)function << 32) | (uint32_t)offset;
+    return 1;
 }
 
 static int nvm2c_grow(Nvm2cBuf *b, size_t need) {
@@ -340,6 +417,12 @@ static void fn_c_name(const NvmModule *mod, uint32_t idx, char *out, size_t n) {
     }
     /* I preserve index identity when debug names cannot uniquely name C functions. */
     int unique = ident_ok(name) && strncmp(name, "fn_", 3) != 0 && strlen(name) + 4 <= n;
+    if (unique) {
+        char candidate[128];
+        int length = snprintf(candidate, sizeof candidate, "nl_%s", name);
+        if (length > 0 && (size_t)length < sizeof candidate && nano_regex_host_contract(candidate))
+            unique = 0;
+    }
     for (uint32_t i = 0; unique && i < mod->function_count; ++i) {
         uint32_t ni = mod->functions[i].name_idx;
         if (i != idx && ni < mod->string_count && strcmp(name, mod->strings[ni]) == 0)
@@ -596,7 +679,28 @@ static bool typed_artifact_adapter(const Nvm2cHost *host) {
         (!strcmp(host->c_name, "nhost_sqlite") || !strcmp(host->c_name, "nhost_websocket") || !strcmp(host->c_name, "nhost_source_inputs") ||
          !strcmp(host->c_name, "nhost_file_catalog") || !strcmp(host->c_name, "nhost_file_product")));
 }
+/* I bind the nine declared std/regex runtime exports by exact signature only (#1187). */
+#define NVM2C_REGEX_ROW(name, native, argc, result, p0, p1, p2, element) \
+    {#name, #native, argc, TAG_VOID, result},
+static const Nvm2cHost regex_adapters[] = {
+    NANO_REGEX_HOST_CONTRACTS(NVM2C_REGEX_ROW)
+};
+#undef NVM2C_REGEX_ROW
+
+static const NanoRegexHostContract *regex_adapter_contract(const Nvm2cHost *host) {
+    for (size_t i = 0; i < sizeof regex_adapters / sizeof regex_adapters[0]; ++i)
+        if (host == &regex_adapters[i]) return &nano_regex_host_contracts[i];
+    return NULL;
+}
+
+static bool regex_integer_array(const Nvm2cHost *host) {
+    const NanoRegexHostContract *contract = regex_adapter_contract(host);
+    return contract && contract->array_element == TAG_INT;
+}
+
 static uint8_t host_parameter(const Nvm2cHost *host, uint8_t index) {
+    const NanoRegexHostContract *regex = regex_adapter_contract(host);
+    if (regex) return index < regex->argc ? regex->parameters[index] : TAG_VOID;
     if (typed_artifact_adapter(host)) {
         for (size_t i = 0; i < sizeof typed_artifact_adapters / sizeof typed_artifact_adapters[0]; ++i)
             if (host == &typed_artifact_adapters[i].host)
@@ -641,6 +745,14 @@ static const Nvm2cHost *import_host(const NvmModule *mod, uint32_t index) {
     if (!module || module[0] || !name || imp->kind != NVM_IMPORT_FFI ||
         !mod->string_lengths || mod->string_lengths[imp->module_name_idx] != 0 ||
         mod->string_lengths[imp->function_name_idx] != strlen(name)) return NULL;
+    const NanoRegexHostContract *regex = nano_regex_host_contract(name);
+    if (regex) {
+        if (imp->param_count != regex->argc || imp->return_type != regex->result ||
+            !mod->import_param_types || !mod->import_param_types[index]) return NULL;
+        for (uint8_t p = 0; p < regex->argc; ++p)
+            if (mod->import_param_types[index][p] != regex->parameters[p]) return NULL;
+        return &regex_adapters[regex - nano_regex_host_contracts];
+    }
     for (size_t i = 0; i < sizeof host_adapters / sizeof host_adapters[0]; ++i) {
         const Nvm2cHost *host = &host_adapters[i];
         if (strcmp(name, host->name) != 0 || imp->param_count != host->argc ||
@@ -820,6 +932,15 @@ static int merge_record_results(Nvm2cBuf *b, Nvm2cFacts *facts, uint8_t *dest, c
             uint8_t joined = (variant_field(dest[i]) ? dest[i] : fields[i]) |
                              NVM2C_FIELD_VARIANT_OPTIONAL;
             if (dest[i] != joined) { dest[i] = joined; facts->changed = 1; }
+        } else if ((dest[i] == NVM2C_VK_VALUE && boxable_record_array(fields[i])) ||
+                   (boxable_record_array(dest[i]) && fields[i] == NVM2C_VK_VALUE)) {
+            /* One branch can return an exact array field (an empty-record
+             * factory) while another returns a boxed nested-array element.
+             * I widen that field to boxed storage; every boxed field read
+             * then accepts and boxes the exact array tags with their storage
+             * kind as the payload's element kind (#1204). */
+            b->boxed_record_arrays = 1;
+            if (dest[i] != NVM2C_VK_VALUE) { dest[i] = NVM2C_VK_VALUE; facts->changed = 1; }
         } else if (!merge_parameter(b, facts, &dest[i], fields[i])) return 0;
     }
     return 1;
@@ -951,7 +1072,8 @@ static int shape_carrier_box(Nvm2cBuf *b, NvmShapeId id, uint16_t tags) {
     if (!b->track_shapes) return 1;
     return shape_type(b, id, NVM_SHAPE_OPTIONAL) &&
            shape_type(b, shape_child(b, id, 0), variant_payload_tags(tags) ?
-               ((tags & (1u << TAG_ARRAY)) ? NVM_SHAPE_VARIANT_INT_ARRAY : NVM_SHAPE_VARIANT_SCALAR) : NVM_SHAPE_NUMERIC);
+               ((tags & (1u << TAG_ARRAY)) ? NVM_SHAPE_VARIANT_INT_ARRAY : NVM_SHAPE_VARIANT_SCALAR) :
+               byte_integer_carrier_tags(tags) ? NVM_SHAPE_BYTE_INTEGER : NVM_SHAPE_NUMERIC);
 }
 
 /* A flat scalar fact can omit a nested caller's optional representation.
@@ -1264,10 +1386,7 @@ static int sim_join(Nvm2cBuf *b, uint32_t idx, size_t target, Nvm2cSimJoin *join
             uint8_t *fields = sim_fields(b, join->slots[i].rec_k, 0);
             if (!fields) return 0;
             for (size_t f = 0; f < b->record_width; ++f) {
-                uint8_t incoming = stack[i].rec_k[f];
-                if (fields[f] == NVM2C_VK_UNK) fields[f] = incoming;
-                else if (variant_field(fields[f]) && variant_field(incoming)) fields[f] |= incoming;
-                else if (incoming != NVM2C_VK_UNK && incoming != fields[f]) {
+                if (!join_aggregate_field(&fields[f], stack[i].rec_k[f], 1)) {
                     nvm2c_fail(b, "I found incompatible aggregate fields at a join in function %u", idx);
                     return 0;
                 }
@@ -1306,11 +1425,9 @@ static int sim_join(Nvm2cBuf *b, uint32_t idx, size_t target, Nvm2cSimJoin *join
             join->slots[i].rec_k = sim_fields(b, join->slots[i].rec_k, 0);
             if (!join->slots[i].rec_k) return 0;
             for (size_t field = 0; field < b->record_width; field++) {
-                uint8_t incoming = stack[i].rec_k[field];
-                uint8_t *current = &join->slots[i].rec_k[field];
-                if (*current == NVM2C_VK_UNK) *current = incoming;
-                else if (variant_field(*current) && variant_field(incoming)) *current |= incoming;
-                else if (incoming != NVM2C_VK_UNK && incoming != *current) {
+                /* Record arrays and maps keep exact field identity here. */
+                if (!join_aggregate_field(&join->slots[i].rec_k[field], stack[i].rec_k[field],
+                                          stack[i].kind == NVM2C_VK_REC)) {
                     nvm2c_fail(b, "I found incompatible aggregate fields at a join in function %u", idx);
                     return 0;
                 }
@@ -1727,6 +1844,12 @@ static int classify_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t id
         case OP_ENUM_VAL:
         case OP_PUSH_VOID:
             if (!sim_push(b, idx, stk, &sp, NVM2C_VK_VALUE, -1)) return 0;
+            break;
+        case OP_OPAQUE_NULL:
+            /* I construct the tagged null opaque carrier (kind 14, NULL
+             * payload); its tag set stays as open as a foreign opaque result. */
+            if (!sim_push(b, idx, stk, &sp, NVM2C_VK_VALUE, -1)) return 0;
+            stk[sp - 1].scalar_tags = NVM2C_SCALAR_UNKNOWN;
             break;
         case OP_PUSH_F64:
             if (!sim_push(b, idx, stk, &sp, NVM2C_VK_FLOAT, -1)) return 0;
@@ -2313,7 +2436,8 @@ static int classify_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t id
                         if (array.rec_k[f] == NVM2C_VK_UNK) array.rec_k[f] = value.rec_k[f];
                         else if (variant_field(array.rec_k[f]) && variant_field(value.rec_k[f]))
                             array.rec_k[f] |= value.rec_k[f];
-                        else if (value.rec_k[f] != NVM2C_VK_UNK && array.rec_k[f] != value.rec_k[f]) {
+                        else if (value.rec_k[f] != NVM2C_VK_UNK && array.rec_k[f] != value.rec_k[f] &&
+                                 !record_literal_field_join(array.rec_k[f], value.rec_k[f], &array.rec_k[f])) {
                             nvm2c_fail(b, "I found conflicting record-array literal field representations");
                             return 0;
                         }
@@ -2556,7 +2680,10 @@ static int classify_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t id
                     }
                 }
             }
-            if (b->canonical_records && arr.kind == NVM2C_VK_UNK &&
+            /* Issue #1262: a recursive caller can leave a nested receiver
+             * unknown on an early pass. I defer it until caller facts
+             * converge; the final pass keeps its original refusal. */
+            if ((b->canonical_records || !facts->final) && arr.kind == NVM2C_VK_UNK &&
                 (val.kind == NVM2C_VK_ARR || val.kind == NVM2C_VK_SARR ||
                  val.kind == NVM2C_VK_U8ARR || val.kind == NVM2C_VK_FARR ||
                  val.kind == NVM2C_VK_BARR || val.kind == NVM2C_VK_NARR)) {
@@ -2646,8 +2773,15 @@ static int classify_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t id
                 /* I propagate scalar writes through shared array handles just
                  * as record writes, without binding an optional source value. */
                 if (b->track_shapes && !nvm_shape_array_write(&b->shapes, arr.shape, element)) return 0;
-                /* An already tagged value retains its known payload contract. */
-                if (val.kind == NVM2C_VK_VALUE &&
+                /* An already tagged value retains its known payload contract.
+                 * Issue #1148: an accepted INT/U8 join keeps its own checked
+                 * carrier; the integer element stays exact, and emission
+                 * widens only the byte arm at this instruction. */
+                if (val.kind == NVM2C_VK_VALUE && written_array == NVM2C_VK_ARR &&
+                    byte_integer_carrier_tags(val.scalar_tags)) {
+                    if (!shape_type(b, val.shape, NVM_SHAPE_OPTIONAL) ||
+                        (facts->final && !byte_integer_write_mark(b, idx, start))) return 0;
+                } else if (val.kind == NVM2C_VK_VALUE &&
                     !shape_equal(b, shape_child(b, arr.shape, 0), shape_child(b, val.shape, 0))) return 0;
             } else if (checked_record_fields && b->track_shapes) {
                 /* A tagged global may contain a checked array handle. Its
@@ -2970,7 +3104,8 @@ static int classify_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t id
             if (host->result == TAG_OPAQUE) b->has_maps = 1;
             if (!sim_push(b, idx, stk, &sp,
                           host->result == TAG_OPAQUE ? NVM2C_VK_VALUE :
-                          host->result == TAG_ARRAY ? (byte_read_adapter(host)?NVM2C_VK_U8ARR:NVM2C_VK_SARR) :
+                          host->result == TAG_ARRAY ? (regex_integer_array(host) ? NVM2C_VK_ARR :
+                              byte_read_adapter(host) ? NVM2C_VK_U8ARR : NVM2C_VK_SARR) :
                           host->result == TAG_STRING ? NVM2C_VK_STR :
                           host->result == TAG_BOOL ? NVM2C_VK_BOOL :
                           host->result == TAG_FLOAT ? NVM2C_VK_FLOAT : NVM2C_VK_INT, -1)) return 0;
@@ -4204,6 +4339,32 @@ static int emit_record_array_value(Nvm2cBuf *b, Nvm2cStack *st, int array, int v
     return normalized < 0 ? value : normalized;
 }
 
+/* Issue #1256: I box only an exact scalar element field into the joined
+ * tagged literal carrier, with the same tags and string guard ARR_PUSH uses. */
+static int emit_record_literal_value(Nvm2cBuf *b, Nvm2cStack *st, const uint8_t *joined, int value) {
+    int normalized = -1;
+    for (size_t f = 0; f < b->record_width; ++f) {
+        uint8_t source = st->rec_k[value][f];
+        if (joined[f] != NVM2C_VK_VALUE || !variant_scalar_kind(source)) continue;
+        if (normalized < 0) {
+            if ((size_t)st->next_rec >= st->rec_capacity) {
+                nvm2c_fail(b, "I cannot allocate a checked record-array literal element"); return value;
+            }
+            normalized = st->next_rec++;
+            nvm2c_printf(b, "    r[%d] = r[%d];\n", normalized, value);
+            memcpy(st->rec_k[normalized], st->rec_k[value], b->record_width);
+        }
+        unsigned tag = source == NVM2C_VK_INT ? TAG_INT :
+            source == NVM2C_VK_BOOL ? TAG_BOOL : source == NVM2C_VK_FLOAT ? TAG_FLOAT : TAG_STRING;
+        if (source == NVM2C_VK_STR)
+            nvm2c_printf(b, "    if (!r[%d].s[%zu]) NVM2C_ABORT();\n", normalized, f);
+        nvm2c_printf(b, "    r[%d].k[%zu] = %u; r[%d].vk[%zu] = %u;\n",
+                     normalized, f, NVM2C_VK_VALUE, normalized, f, tag);
+        st->rec_k[normalized][f] = NVM2C_VK_VALUE;
+    }
+    return normalized < 0 ? value : normalized;
+}
+
 #include "nvm2c_effect_emit.h"
 
 static void emit_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t idx,
@@ -4298,13 +4459,14 @@ static void emit_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t idx,
     st.rarr_k = field_table_new(b, st.rec_capacity);
     int *literal_elems = malloc(st.capacity * sizeof *literal_elems);
     uint8_t *aggregate_kinds = malloc(b->record_width);
+    uint8_t *literal_fields = malloc(b->record_width ? b->record_width : 1);
     uint8_t *is_start = calloc(remaining + 1, 1);
     uint8_t *is_target = calloc(remaining + 1, 1);
     uint8_t *referenced = calloc(remaining + 1, 1);
     Nvm2cLabelSpan *labels = calloc(remaining + 1, sizeof *labels);
     Nvm2cStack *joins = NULL;
     uint8_t *join_set = NULL;
-    if (!st.slots || !st.kinds || !st.rec_k || !st.rarr_k || !literal_elems || !aggregate_kinds || !is_start || !is_target || !referenced || !labels) {
+    if (!st.slots || !st.kinds || !st.rec_k || !st.rarr_k || !literal_elems || !literal_fields || !aggregate_kinds || !is_start || !is_target || !referenced || !labels) {
         nvm2c_fail(b, "out of memory");
         goto done;
     }
@@ -4430,6 +4592,9 @@ static void emit_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t idx,
         }
         case OP_PUSH_VOID:
             stack_push_value(b, &st, "(nmap_value){0, 0, NULL}");
+            break;
+        case OP_OPAQUE_NULL:
+            stack_push_value(b, &st, "(nmap_value){14, 0, NULL}");
             break;
         case OP_PUSH_F64: {
             char rhs[80];
@@ -5133,6 +5298,15 @@ static void emit_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t idx,
                 stack_push_str(b, &st, expression);
                 break;
             }
+            if (st.sp && (word_array_storage(st.kinds[st.sp - 1]) ||
+                st.kinds[st.sp - 1] == NVM2C_VK_SARR || st.kinds[st.sp - 1] == NVM2C_VK_RARR ||
+                st.kinds[st.sp - 1] == NVM2C_VK_REC || st.kinds[st.sp - 1] == NVM2C_VK_MAP ||
+                st.kinds[st.sp - 1] == NVM2C_VK_FUNC)) {
+                /* I match the VM's empty text for non-scalar conversions. */
+                (void)stack_pop(b, &st);
+                stack_push_str(b, &st, "\"\"");
+                break;
+            }
             int v = stack_pop_expect(b, &st, NVM2C_VK_INT, "CAST_STRING");
             if (b->failed) goto done;
             char expr[48];
@@ -5371,12 +5545,21 @@ static void emit_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t idx,
                 int result = stack_push_rarr(b, &st, "nrarr_new()");
                 if (result < 0 || b->failed) goto done;
                 memset(st.rarr_k[result], NVM2C_VK_UNK, b->record_width);
-                for (ei = 0; ei < (int)count; ++ei) {
-                    nvm2c_printf(b, "    ra[%d] = nrarr_push(ra[%d], r[%d]);\n", result, result, elems[ei]);
+                for (ei = 0; ei < (int)count; ++ei)
                     for (size_t f = 0; f < b->record_width; ++f)
                         if (st.rec_k[elems[ei]][f] != NVM2C_VK_UNK)
                             st.rarr_k[result][f] = st.rec_k[elems[ei]][f];
+                uint8_t *joined = literal_fields;
+                memcpy(joined, st.rarr_k[result], b->record_width);
+                for (ei = 0; ei < (int)count; ++ei)
+                    for (size_t f = 0; f < b->record_width; ++f)
+                        record_literal_field_join(joined[f], st.rec_k[elems[ei]][f], &joined[f]);
+                for (ei = 0; ei < (int)count; ++ei) {
+                    int element = emit_record_literal_value(b, &st, joined, elems[ei]);
+                    if (b->failed) goto done;
+                    nvm2c_printf(b, "    ra[%d] = nrarr_push(ra[%d], r[%d]);\n", result, result, element);
                 }
+                memcpy(st.rarr_k[result], joined, b->record_width);
                 break;
             }
             int result = tag == TAG_STRING ? stack_push_sarr(b, &st, "0")
@@ -5597,7 +5780,8 @@ static void emit_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t idx,
                 nvm2c_printf(b, "    sa[%d]->data[t[%d]] = nvalue_require_string(v[%d]);\n", arr, ix, val);
             else if (word_array_storage(ak) && vk == NVM2C_VK_VALUE)
                 nvm2c_printf(b, "    a[%d]->data[t[%d]] = nvalue_require_%s(v[%d]);\n",
-                             arr, ix, ak == NVM2C_VK_BARR ? "bool" : "int", val);
+                             arr, ix, ak == NVM2C_VK_BARR ? "bool" :
+                             ak == NVM2C_VK_ARR && byte_integer_write_marked(b, idx, start) ? "byte_integer" : "int", val);
             else nvm2c_printf(b, "    %s[%d]->data[t[%d]] = %s[%d];\n", array, arr, ix, value, val);
             /* The result is the same handle, not a copy: aliases see the write. */
             if (boxed_record_array) {
@@ -5652,7 +5836,8 @@ static void emit_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t idx,
             } else if (word_array_storage(ak) && vk == NVM2C_VK_VALUE) {
                 char expr[96];
                 snprintf(expr, sizeof expr, "narr_push(a[%d], nvalue_require_%s(v[%d]))",
-                         arr, ak == NVM2C_VK_BARR ? "bool" : "int", val);
+                         arr, ak == NVM2C_VK_BARR ? "bool" :
+                         ak == NVM2C_VK_ARR && byte_integer_write_marked(b, idx, start) ? "byte_integer" : "int", val);
                 stack_push_iarray(b, &st, expr, ak);
             } else if ((ak == NVM2C_VK_ARR && vk == NVM2C_VK_INT) ||
                        (ak == NVM2C_VK_BARR && vk == NVM2C_VK_BOOL)) {
@@ -5901,7 +6086,15 @@ static void emit_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t idx,
                 break;
             }
             nvm2c_printf(b, "    if (%u >= r[%d].n) NVM2C_ABORT();\n", (unsigned)fi, rec);
-            if (st.rec_k[rec][fi] == NVM2C_VK_VALUE)
+            if (st.rec_k[rec][fi] == NVM2C_VK_VALUE && b->boxed_record_arrays)
+                nvm2c_printf(b, "    if (r[%d].k[%u] != %u && r[%d].k[%u] != %u && r[%d].k[%u] != %u && r[%d].k[%u] != %u && "
+                                "r[%d].k[%u] != 3 && r[%d].k[%u] != 5 && r[%d].k[%u] != 10 && r[%d].k[%u] != 12 && "
+                                "r[%d].k[%u] != 14 && r[%d].k[%u] != 15 && r[%d].k[%u] != 16) NVM2C_ABORT();\n",
+                             rec, (unsigned)fi, NVM2C_VK_VALUE, rec, (unsigned)fi, NVM2C_VK_STR,
+                             rec, (unsigned)fi, NVM2C_VK_INT, rec, (unsigned)fi, NVM2C_VK_BOOL,
+                             rec, (unsigned)fi, rec, (unsigned)fi, rec, (unsigned)fi, rec, (unsigned)fi,
+                             rec, (unsigned)fi, rec, (unsigned)fi, rec, (unsigned)fi);
+            else if (st.rec_k[rec][fi] == NVM2C_VK_VALUE)
                 nvm2c_printf(b, "    if (r[%d].k[%u] != %u && r[%d].k[%u] != %u && r[%d].k[%u] != %u && r[%d].k[%u] != %u) NVM2C_ABORT();\n",
                              rec, (unsigned)fi, NVM2C_VK_VALUE, rec, (unsigned)fi, NVM2C_VK_STR,
                              rec, (unsigned)fi, NVM2C_VK_INT, rec, (unsigned)fi, NVM2C_VK_BOOL);
@@ -5934,6 +6127,18 @@ static void emit_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t idx,
                     snprintf(expr, sizeof expr, "(nmap_value){r[%d].vk[%u], r[%d].f[%u], (char *)r[%d].s[%u]}",
                              rec, (unsigned)fi, rec, (unsigned)fi, rec, (unsigned)fi);
                     stack_push_function(b, &st, expr);
+                } else if (st.rec_k[rec][fi] == NVM2C_VK_VALUE && b->boxed_record_arrays) {
+                    /* Exact array storage is boxed as an array value whose
+                     * integer carries the storage kind, as in nested reads. */
+                    char boxed[640];
+                    snprintf(boxed, sizeof boxed,
+                             "(r[%d].k[%u] == 8 || r[%d].k[%u] == 0 || r[%d].k[%u] == 1 || r[%d].k[%u] == 9 ? "
+                             "(nmap_value){r[%d].k[%u] == 1 ? 5 : r[%d].k[%u] == 0 ? 1 : r[%d].k[%u] == 9 ? 4 : r[%d].vk[%u], r[%d].f[%u], (char *)r[%d].s[%u]} : "
+                             "(nmap_value){7, r[%d].k[%u], r[%d].k[%u] == 5 ? (char *)r[%d].sa[%u] : (char *)r[%d].a[%u]})",
+                             rec, fi, rec, fi, rec, fi, rec, fi,
+                             rec, fi, rec, fi, rec, fi, rec, fi, rec, fi, rec, fi,
+                             rec, fi, rec, fi, rec, fi, rec, fi);
+                    stack_push_value(b, &st, boxed);
                 } else if (st.rec_k[rec][fi] == NVM2C_VK_VALUE) {
                     snprintf(expr, sizeof expr,
                              "(nmap_value){r[%d].k[%u] == %u ? 5 : r[%d].k[%u] == %u ? 1 : r[%d].k[%u] == %u ? 4 : r[%d].vk[%u], r[%d].f[%u], (char *)r[%d].s[%u]}",
@@ -6234,7 +6439,22 @@ static void emit_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t idx,
                 goto done;
             }
             char expression[256];
-            if (typed_artifact_adapter(host)) {
+            if (regex_adapter_contract(host)) {
+                char arguments[160] = "";
+                int slots[3] = {0};
+                for (uint8_t p = host->argc; p > 0; --p) {
+                    uint8_t tag = host_parameter(host, p - 1);
+                    slots[p - 1] = stack_pop_expect(b, &st,
+                        tag == TAG_OPAQUE ? NVM2C_VK_VALUE : NVM2C_VK_STR, "regex builtin");
+                }
+                if (b->failed) goto done;
+                for (uint8_t p = 0; p < host->argc; ++p) {
+                    size_t used = strlen(arguments);
+                    snprintf(arguments + used, sizeof arguments - used, "%s%c[%d]", p ? ", " : "",
+                        host_parameter(host, p) == TAG_OPAQUE ? 'v' : 's', slots[p]);
+                }
+                snprintf(expression, sizeof expression, "%s(%s)", host->c_name, arguments);
+            } else if (typed_artifact_adapter(host)) {
                 char arguments[160] = "";
                 int slots[sizeof typed_artifact_adapters[0].parameters] = {0};
                 if (host->argc > sizeof slots / sizeof slots[0]) {
@@ -6289,6 +6509,7 @@ static void emit_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t idx,
             }
             if (host->result == TAG_VOID) nvm2c_printf(b, "    %s;\n", expression);
             else if (host->result == TAG_OPAQUE) stack_push_value(b, &st, expression);
+            else if (regex_integer_array(host)) stack_push_iarray(b, &st, expression, NVM2C_VK_ARR);
             else if (byte_read_adapter(host)) stack_push_iarray(b, &st, expression, NVM2C_VK_U8ARR);
             else if (host->result == TAG_ARRAY) stack_push_sarr(b, &st, expression);
             else if (host->result == TAG_STRING) stack_push_str(b, &st, expression);
@@ -6413,6 +6634,7 @@ done:
     field_table_free(st.rec_k);
     field_table_free(st.rarr_k);
     free(literal_elems);
+    free(literal_fields);
     free(aggregate_kinds);
     free(is_start);
     free(is_target);
@@ -7318,25 +7540,126 @@ static void emit_typed_artifact_adapters(Nvm2cBuf *b, const NvmModule *mod) {
     }
 }
 
+/* I call the linked POSIX runtime (src/runtime/regex.c) through exact value
+ * adapters. Arrays are snapshotted into generated storage and the foreign
+ * DynArray (and its owned strings) released at once; replacement text is
+ * copied, and freed unless the runtime returned the borrowed input. Regex
+ * handles keep pointer identity and explicit nl_regex_free ownership. */
+static bool module_imports_regex_host(const NvmModule *mod, const Nvm2cHost *host) {
+    for (uint32_t i = 0; i < mod->import_count; ++i)
+        if (import_host(mod, i) == host) return true;
+    return false;
+}
+
+static void emit_regex_adapters(Nvm2cBuf *b, const NvmModule *mod) {
+    bool any = false, arrays = false, integers = false, strings = false, text = false;
+    for (size_t i = 0; i < sizeof regex_adapters / sizeof regex_adapters[0]; ++i) {
+        const Nvm2cHost *host = &regex_adapters[i];
+        if (!module_imports_regex_host(mod, host)) continue;
+        const NanoRegexHostContract *contract = &nano_regex_host_contracts[i];
+        any = true;
+        arrays |= host->result == TAG_ARRAY;
+        integers |= contract->array_element == TAG_INT;
+        strings |= contract->array_element == TAG_STRING;
+        text |= host->result == TAG_STRING;
+    }
+    if (!any) return;
+    if (arrays) nvm2c_puts(b,
+        "#include <stdbool.h>\n"
+        "typedef struct { int64_t length, capacity; int type; uint8_t width; void *data; } nhost_regex_array;\n"
+        "extern void gc_release(void *);\n"
+        "static bool nhost_regex_release_array(nhost_regex_array *value) {\n"
+        "    if (!value || value->length < 0 || value->capacity < value->length ||\n"
+        "        (value->length && !value->data)) return false;\n"
+        "    if (value->type == 3) {\n"
+        "        if (value->width != sizeof(char *)) return false;\n"
+        "        for (int64_t i = 0; i < value->length; ++i) free(((char **)value->data)[i]);\n"
+        "    } else if (value->type != 1 || value->width != sizeof(int64_t)) return false;\n"
+        "    gc_release(value); return true;\n}\n");
+    if (integers) nvm2c_puts(b,
+        "static inline narr_t nhost_regex_integer_snapshot(nhost_regex_array *foreign) {\n"
+        "    if (!foreign || foreign->type != 1 || foreign->width != sizeof(int64_t) ||\n"
+        "        foreign->length < 0 || foreign->capacity < foreign->length ||\n"
+        "        (foreign->length && !foreign->data) ||\n"
+        "        (uint64_t)foreign->length > SIZE_MAX / sizeof(int64_t)) NVM2C_ABORT();\n"
+        "    size_t count = (size_t)foreign->length;\n"
+        "    narr_t value = narr_new(); narr_reserve(value, count); value->len = count;\n"
+        "    if (count) memcpy(value->data, foreign->data, count * sizeof *value->data);\n"
+        "    if (!nhost_regex_release_array(foreign)) NVM2C_ABORT();\n"
+        "    return value;\n}\n");
+    if (strings) nvm2c_puts(b,
+        "static inline nsarr_t nhost_regex_string_snapshot(nhost_regex_array *foreign) {\n"
+        "    if (!foreign || foreign->type != 3 || foreign->width != sizeof(char *) ||\n"
+        "        foreign->length < 0 || foreign->capacity < foreign->length ||\n"
+        "        (foreign->length && !foreign->data) ||\n"
+        "        (uint64_t)foreign->length > SIZE_MAX / sizeof(char *)) NVM2C_ABORT();\n"
+        "    nsarr_t result = nsarr_new();\n"
+        "    nsarr_reserve(result, (size_t)foreign->length);\n"
+        "    result->len = (size_t)foreign->length;\n"
+        "    for (size_t j = 0; j < result->len; ++j)\n"
+        "        result->data[j] = nsarr_copy_string(((const char **)foreign->data)[j]);\n"
+        "    if (!nhost_regex_release_array(foreign)) NVM2C_ABORT();\n"
+        "    return result;\n}\n");
+    if (text) nvm2c_puts(b,
+        "static void nhost_regex_release_string(const char *value) { free((void *)value); }\n");
+    for (size_t i = 0; i < sizeof regex_adapters / sizeof regex_adapters[0]; ++i) {
+        const Nvm2cHost *host = &regex_adapters[i];
+        if (!module_imports_regex_host(mod, host)) continue;
+        const NanoRegexHostContract *contract = &nano_regex_host_contracts[i];
+        char parameters[192] = "", types[128] = "", arguments[192] = "";
+        for (uint8_t p = 0; p < host->argc; ++p) {
+            uint8_t tag = contract->parameters[p];
+            size_t used = strlen(parameters);
+            snprintf(parameters + used, sizeof parameters - used, "%s%s a%u",
+                p ? ", " : "", artifact_native_type(tag, 1), p);
+            used = strlen(types);
+            snprintf(types + used, sizeof types - used, "%s%s", p ? ", " : "", artifact_native_type(tag, 0));
+            used = strlen(arguments);
+            snprintf(arguments + used, sizeof arguments - used,
+                tag == TAG_OPAQUE ? "%snvalue_require_opaque(a%u)" : "%sa%u", p ? ", " : "", p);
+        }
+        const char *native_result = host->result == TAG_ARRAY ? "nhost_regex_array *" : artifact_native_type(host->result, 0);
+        const char *result = host->result == TAG_ARRAY ?
+            (contract->array_element == TAG_INT ? "narr_t" : "nsarr_t") : artifact_native_type(host->result, 1);
+        nvm2c_printf(b, "extern %s %s(%s);\n", native_result, host->name, types);
+        nvm2c_printf(b, "static inline %s %s(%s) {\n", result, host->c_name, parameters);
+        if (host->result == TAG_VOID) nvm2c_printf(b, "    %s(%s);\n", host->name, arguments);
+        else if (host->result == TAG_OPAQUE)
+            nvm2c_printf(b, "    return (nmap_value){14, 0, (char *)%s(%s)};\n", host->name, arguments);
+        else if (host->result == TAG_ARRAY)
+            nvm2c_printf(b, "    return %s(%s(%s));\n", contract->array_element == TAG_INT ?
+                "nhost_regex_integer_snapshot" : "nhost_regex_string_snapshot", host->name, arguments);
+        else if (host->result == TAG_STRING) {
+            /* Both replacements return the borrowed input on refusal, else malloc-owned text. */
+            nvm2c_printf(b, "    const char *value = %s(%s);\n", host->name, arguments);
+            nvm2c_puts(b, "    if (value == a1) return nstr_copy(value);\n"
+                "    return nstr_copy_release(value, nhost_regex_release_string);\n");
+        } else nvm2c_printf(b, "    return %s(%s);\n", host->name, arguments);
+        nvm2c_puts(b, "}\n");
+    }
+}
+
 static void emit_walk_adapters(Nvm2cBuf *b, const NvmModule *mod) {
     int emitted = 0;
     for (uint32_t i = 0; i < mod->import_count; ++i) {
         const Nvm2cHost *host = import_host(mod, i);
-        if (!host || host->result != TAG_ARRAY || byte_read_adapter(host)) continue;
-        if (!emitted++) nvm2c_puts(b,
-            "#include <dlfcn.h>\n#include <stdbool.h>\n"
-            "typedef enum { nh_int=1, nh_float=2, nh_string=3, nh_bool=4,\n"
-            "    nh_array=5, nh_struct=6, nh_pointer=7, nh_u8=8 } nh_element;\n"
-            "typedef struct { int64_t length, capacity; nh_element type;\n"
-            "    uint8_t width; void *data; } nh_array_value;\n");
+        if (!host || host->result != TAG_ARRAY || byte_read_adapter(host) || regex_adapter_contract(host)) continue;
+        if (!emitted++) {
+            /* I emit the runtime's own ElementType/DynArray declaration so the
+             * producer and cleanup pointers I call have their actual C types. */
+            nvm2c_puts(b, "#include <dlfcn.h>\n#include <stdbool.h>\n"
+                "#ifndef NANO_DYN_ARRAY_ABI_TYPES_DEFINED\n#define NANO_DYN_ARRAY_ABI_TYPES_DEFINED 1\n");
+            nvm2c_puts(b, NVM2C_STRINGIFY(NANO_DYN_ARRAY_ABI_TYPES));
+            nvm2c_puts(b, "\n#endif\n");
+        }
         const char *parameters = json_artifact_adapter(host) ? "nmap_value root" : host->argc == 2 ? "const char *root, const char *extension" : "const char *root";
         const char *types = json_artifact_adapter(host) ? "void *" : host->argc == 2 ? "const char *, const char *" : "const char *";
         const char *release_name = json_artifact_adapter(host) ? "nl_json_object_keys_release" : !strcmp(host->name, "fs_walkdir") ? "fs_walkdir_release" : "nl_fs_list_release";
         nvm2c_printf(b, "static inline nsarr_t nhost_walk_%u(%s) {\n", i, parameters);
         nvm2c_puts(b, "    static void *library;\n");
-        nvm2c_printf(b, "    static nh_array_value *(*walk)(%s);\n", types);
+        nvm2c_printf(b, "    static DynArray *(*walk)(%s);\n", types);
         nvm2c_puts(b,
-            "    static bool (*release)(nh_array_value *);\n"
+            "    static bool (*release)(DynArray *);\n"
             "    if (!library) {\n"
             "        library = dlopen(");
         const NvmImportEntry *imp = &mod->imports[i];
@@ -7348,8 +7671,8 @@ static void emit_walk_adapters(Nvm2cBuf *b, const NvmModule *mod) {
         nvm2c_printf(b,
             "        const uint32_t *abi = (const uint32_t *)dlsym(library, \"%s__nano_array_abi\");\n"
             "        if (!abi || *abi != 1) NVM2C_ABORT();\n"
-            "        walk = (nh_array_value *(*)(%s))dlsym(library, \"%s\");\n"
-            "        release = (bool (*)(nh_array_value *))dlsym(library, \"%s\");\n",
+            "        walk = (DynArray *(*)(%s))dlsym(library, \"%s\");\n"
+            "        release = (bool (*)(DynArray *))dlsym(library, \"%s\");\n",
             host->name, types, host->name, release_name);
         nvm2c_puts(b,
             "        if (!walk || !release) NVM2C_ABORT();\n"
@@ -7359,10 +7682,10 @@ static void emit_walk_adapters(Nvm2cBuf *b, const NvmModule *mod) {
             "            producer.dli_fbase != marker.dli_fbase ||\n"
             "            producer.dli_fbase != companion.dli_fbase) NVM2C_ABORT();\n"
             "    }\n");
-        nvm2c_printf(b, "    nh_array_value *foreign = walk(%s);\n", json_artifact_adapter(host) ? "nvalue_require_opaque(root)" : host->argc == 2 ? "root, extension" : "root");
+        nvm2c_printf(b, "    DynArray *foreign = walk(%s);\n", json_artifact_adapter(host) ? "nvalue_require_opaque(root)" : host->argc == 2 ? "root, extension" : "root");
         nvm2c_puts(b,
-            "    if (!foreign || !foreign->data || foreign->type != nh_string ||\n"
-            "        foreign->width != sizeof(char *) || foreign->length < 0 ||\n"
+            "    if (!foreign || !foreign->data || foreign->elem_type != ELEM_STRING ||\n"
+            "        foreign->elem_size != sizeof(char *) || foreign->length < 0 ||\n"
             "        foreign->capacity < foreign->length ||\n"
             "        (uint64_t)foreign->length > SIZE_MAX / sizeof(char *)) NVM2C_ABORT();\n"
             "    nsarr_t result = nsarr_new();\n"
@@ -7741,6 +8064,7 @@ static char *nvm2c_emit_core(const NvmModule *mod, char *err, size_t err_len
         if (host && host->result == TAG_STRING)
             b.has_owned_strings = 1;
         if (context_artifact_adapter(host)) b.has_maps = 1;
+        if (regex_adapter_contract(host)) b.has_maps = 1;
     }
     int has_global_store = 0, has_array_constructor = 0;
     /* The tagged map runtime also provides shared frame/aggregate root tracing.
@@ -7796,7 +8120,7 @@ static char *nvm2c_emit_core(const NvmModule *mod, char *err, size_t err_len
                 b.record_width = ins.operands[3].u16;
             if (ins.opcode == OP_HM_NEW || ins.opcode == OP_HM_SET || ins.opcode == OP_HM_HAS ||
                 ins.opcode == OP_HM_DELETE || ins.opcode == OP_HM_LEN || ins.opcode == OP_HM_GET) b.has_maps = 1;
-            if (ins.opcode == OP_PUSH_VOID || ins.opcode == OP_PUSH_U8 ||
+            if (ins.opcode == OP_PUSH_VOID || ins.opcode == OP_PUSH_U8 || ins.opcode == OP_OPAQUE_NULL ||
                 ins.opcode == OP_CAST_U8 || ins.opcode == OP_ENUM_VAL) b.has_maps = 1; /* Tagged scalar storage. */
             if (ins.opcode == OP_LT || ins.opcode == OP_LE || ins.opcode == OP_GT || ins.opcode == OP_GE)
                 b.has_maps = 1; /* I retain runtime tags for generic ordering. */
@@ -7861,6 +8185,7 @@ static char *nvm2c_emit_core(const NvmModule *mod, char *err, size_t err_len
         free(b.shape_results);
         free(b.shape_globals);
         free(b.shape_outputs);
+        free(b.byte_integer_writes);
         free(b.join_shapes);
         free(b.emitted_functions);
         free(b.required_functions);
@@ -8143,7 +8468,7 @@ static char *nvm2c_emit_core(const NvmModule *mod, char *err, size_t err_len
         /* I emit retained adapters even when no instruction calls them. */
         for (uint32_t import = 0; import < mod->import_count; ++import) {
             const Nvm2cHost *host = import_host(mod, import);
-            if (byte_read_adapter(host)) need_iarr = 1;
+            if (byte_read_adapter(host) || regex_integer_array(host)) need_iarr = 1;
             else if (host && host->result == TAG_ARRAY) need_sarr = 1;
         }
         int need_rarr_lit = (module_has_arr_op_tag(mod, OP_ARR_LITERAL, TAG_STRUCT) || module_has_arr_op_tag(mod, OP_ARR_LITERAL, TAG_UNION) || module_has_arr_op_tag(mod, OP_ARR_LITERAL, TAG_TUPLE));
@@ -8208,7 +8533,7 @@ static char *nvm2c_emit_core(const NvmModule *mod, char *err, size_t err_len
                 "        if (op == 2) { if (a < 0) high -= ub; if (b < 0) high -= ua; }\n"
                 "    }\n"
                 "    return (ni64_pair){ni64_from_bits(low), ni64_from_bits(high)};\n}\n");
-        if ((module_has_opcode(mod, OP_AGG_PACK) || module_has_opcode(mod, OP_CLOSURE_NEW) || module_has_opcode(mod, OP_ARR_POP) || module_has_opcode(mod, OP_ARR_GET)) || module_has_opcode(mod, OP_AGG_GET))
+        if ((module_has_opcode(mod, OP_AGG_PACK) || module_has_opcode(mod, OP_CLOSURE_NEW) || module_has_opcode(mod, OP_ARR_POP) || module_has_opcode(mod, OP_ARR_GET)) || module_has_opcode(mod, OP_AGG_GET) || module_has_opcode(mod, OP_LOAD_UPVALUE))
             nvm2c_puts(&b, "#include <string.h>\n");
         if (module_has_opcode(mod, OP_AGG_GET) || module_has_opcode(mod, OP_LOAD_UPVALUE)) nvm2c_puts(&b,
             "/* I retain binary64 bits in my existing 64-bit aggregate cells. */\n"
@@ -8478,6 +8803,10 @@ static char *nvm2c_emit_core(const NvmModule *mod, char *err, size_t err_len
                 "static inline int64_t nvalue_require_byte(nmap_value value) {\n"
                 "    if (value.kind != 1 && value.kind != 2) NVM2C_ABORT();\n"
                 "    return (uint8_t)value.integer;\n}\n"
+                "static inline int64_t nvalue_require_byte_integer(nmap_value value) {\n"
+                "    if (value.kind == 1) return value.integer;\n"
+                "    if (value.kind == 2) return (uint8_t)value.integer;\n"
+                "    NVM2C_ABORT();\n}\n"
                 "static inline void *nvalue_require_opaque(nmap_value value) {\n"
                 "    if (value.kind == 14) return (void *)value.text;\n"
                 "    if (value.kind == 1 && value.integer == 0) return NULL;\n"
@@ -8525,6 +8854,7 @@ static char *nvm2c_emit_core(const NvmModule *mod, char *err, size_t err_len
         }
         if (b.global_count) nvm2c_printf(&b, "static nmap_value nglobal[%zu];\n", b.global_count);
         if (module_uses_host(mod, "nhost_file_read_bytes")) emit_host_file_read_bytes(&b);
+        emit_regex_adapters(&b, mod);
         emit_walk_adapters(&b, mod);
         emit_scalar_artifact_adapters(&b, mod);
         emit_typed_artifact_adapters(&b, mod);
@@ -8761,8 +9091,10 @@ static char *nvm2c_emit_core(const NvmModule *mod, char *err, size_t err_len
         if ((module_has_arr_op_tag(mod, OP_ARR_LITERAL, TAG_STRUCT) || module_has_arr_op_tag(mod, OP_ARR_LITERAL, TAG_UNION) || module_has_arr_op_tag(mod, OP_ARR_LITERAL, TAG_TUPLE))) nvm2c_puts(&b, "    (void)nrarr_push;\n");
         for (uint32_t i = 0; i < mod->import_count; ++i) {
             const Nvm2cHost *host = import_host(mod, i);
-            if (host && host->result == TAG_ARRAY && !byte_read_adapter(host))
+            if (host && host->result == TAG_ARRAY && !byte_read_adapter(host) && !regex_adapter_contract(host))
                 nvm2c_printf(&b, "    (void)nhost_walk_%u;\n", i);
+            if (regex_adapter_contract(host))
+                nvm2c_printf(&b, "    (void)%s;\n", host->c_name); /* repeats are harmless */
             if (scalar_artifact_adapter(host))
                 nvm2c_printf(&b, "    (void)nhost_artifact_%u;\n", i);
             if (typed_artifact_adapter(host) && host->result != TAG_ARRAY)
@@ -8812,6 +9144,7 @@ static char *nvm2c_emit_core(const NvmModule *mod, char *err, size_t err_len
     free(b.shape_globals);
     for (uint32_t i = 0; i < mod->function_count; ++i) free(b.shape_outputs[i]);
     free(b.shape_outputs);
+    free(b.byte_integer_writes);
     for (uint32_t i = 0; i < mod->function_count; ++i) {
         while (b.join_shapes[i]) {
             Nvm2cJoinShape *next = b.join_shapes[i]->next;
@@ -8842,6 +9175,7 @@ fail:
     free(b.shape_globals);
     for (uint32_t i = 0; i < mod->function_count; ++i) free(b.shape_outputs[i]);
     free(b.shape_outputs);
+    free(b.byte_integer_writes);
     for (uint32_t i = 0; i < mod->function_count; ++i) {
         while (b.join_shapes[i]) {
             Nvm2cJoinShape *next = b.join_shapes[i]->next;

@@ -1,0 +1,76 @@
+module "src_nano/nvm2c/c_literals.nano" as lit
+
+extern fn get_argc() -> int
+extern fn get_argv(index: int) -> string
+
+# I decode lowercase hex text into operand bytes; -1 marks a non-hex digit.
+fn hex_value(code: int) -> int {
+    if (and (>= code 48) (<= code 57)) { return (- code 48) }
+    if (and (>= code 97) (<= code 102)) { return (- code 87) }
+    return -1
+}
+shadow hex_value {
+    assert (== (hex_value 48) 0)
+    assert (== (hex_value 102) 15)
+    assert (== (hex_value 71) -1)
+}
+
+fn hex_bytes(text: string) -> array<u8> {
+    let mut bytes: array<u8> = []
+    let mut i: int = 0
+    while (< (+ i 1) (str_length text)) {
+        let octet: int = (+ (* (hex_value (char_at text i)) 16) (hex_value (char_at text (+ i 1))))
+        set bytes (array_push bytes octet)
+        set i (+ i 2)
+    }
+    return bytes
+}
+shadow hex_bytes {
+    let bytes: array<u8> = (hex_bytes "00ff7f")
+    assert (== (array_length bytes) 3)
+    assert (== (at bytes 1) 255)
+}
+
+fn show(value: lit.CLiteral) -> string {
+    if (== value.status 0) { return value.text }
+    return (str_concat "REFUSE " value.text)
+}
+shadow show {
+    let empty: array<u8> = []
+    assert (== (show (lit.string_literal empty)) "\"\"")
+}
+
+# Each argument is KIND:OPERAND. Byte operands are hex; others are decimal.
+fn spell(arg: string) -> string {
+    let kind: string = (str_substring arg 0 1)
+    let mut rest: string = ""
+    if (> (str_length arg) 2) { set rest (str_substring arg 2 (- (str_length arg) 2)) }
+    if (== kind "S") { return (show (lit.string_literal (hex_bytes rest))) }
+    if (== kind "I") { return (show (lit.i64_literal (hex_bytes rest))) }
+    if (== kind "F") { return (show (lit.f64_literal (hex_bytes rest))) }
+    if (== kind "B") { return (lit.bool_literal (string_to_int rest)) }
+    if (== kind "U") { return (lit.u8_value (string_to_int rest)) }
+    if (== kind "E") { return (lit.enum_value (string_to_int rest)) }
+    if (== kind "R") { return (lit.funcref_value (string_to_int rest)) }
+    if (== kind "V") { return (lit.void_value) }
+    if (== kind "N") { return (lit.opaque_null_value) }
+    return (str_concat "UNKNOWN " arg)
+}
+shadow spell {
+    assert (== (spell "I:0100000000000000") "1LL")
+    assert (== (spell "B:1") "1LL")
+    assert (== (spell "V") "(nmap_value){0, 0, NULL}")
+    assert (== (spell "S:610062") "REFUSE PUSH_STR: embedded NUL is not in the nvm2c subset")
+}
+
+fn main() -> int {
+    unsafe {
+        let mut index: int = 1
+        while (< index (get_argc)) {
+            (println (spell (get_argv index)))
+            set index (+ index 1)
+        }
+    }
+    return 0
+}
+shadow main { assert true }

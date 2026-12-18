@@ -45,12 +45,13 @@ Use the trust report to inspect the boundary:
 
 Say **proved** only for a checked theorem in its stated model, **tested** only for behavior exercised by a named test, and **assumed** for unchecked platform or foreign behavior.
 
-NSI, the POSIX fabric, effects-to-policy, and the trap journal are **tested** libraries. They are not in the Coq NanoCore subset. The journal API is not hooked into every NanoVM trap in 4.5. See [Secure Runtime](08_secure_runtime.md).
+NSI, the POSIX fabric, effects-to-policy, and the trap journal are **tested** libraries. They are not in the Coq NanoCore subset. The journal API is not hooked into every NanoVM trap as of 5.2.0. See [Secure Runtime](08_secure_runtime.md).
 
 ## Useful Checks
 
 ```bash
-make test
+make test-quick        # the per-PR tier; CI and scripts/release.sh run it
+make test              # the full suite (4+ hours; CI runs it daily)
 make userguide-check
 make check-stdlib-docs
 python3 scripts/check_markdown_links.py

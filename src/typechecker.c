@@ -643,8 +643,49 @@ static bool hashmap_extract_kv(TypeInfo *hm_info, Type *out_key, Type *out_value
 }
 
 /* I borrow nominal element identity from the array declaration. */
+static const char *array_record_name(ASTNode *array, Environment *env);
+
+/* I join record identity across control-flow receiver arms. Arms without a
+ * value (nonlocal return, unknown) contribute nothing; distinct declarations
+ * leave no identity so contract checks refuse the join. */
+static const char *array_record_join(const char *joined, bool *seen, ASTNode *arm,
+                                     Environment *env) {
+    const char *name = array_record_name(arm, env);
+    if (!name) return joined;
+    if (!*seen) { *seen = true; return name; }
+    if (!joined) return NULL;
+    StructDef *left = env_get_struct(env, joined);
+    StructDef *right = env_get_struct(env, name);
+    if (left && right ? left == right : !strcmp(joined, name)) return joined;
+    return NULL;
+}
+
 static const char *array_record_name(ASTNode *array, Environment *env) {
     if (!array) return NULL;
+    if (array->type == AST_BLOCK) {
+        if (array->as.block.count <= 0) return NULL;
+        ASTNode *tail = array->as.block.statements[array->as.block.count - 1];
+        return tail && ast_is_value_expression(tail->type) ? array_record_name(tail, env) : NULL;
+    }
+    if (array->type == AST_IF && array->as.if_stmt.else_branch) {
+        bool seen = false;
+        const char *name = array_record_join(NULL, &seen, array->as.if_stmt.then_branch, env);
+        return array_record_join(name, &seen, array->as.if_stmt.else_branch, env);
+    }
+    if (array->type == AST_COND) {
+        bool seen = false;
+        const char *name = NULL;
+        for (int i = 0; i < array->as.cond_expr.clause_count; i++)
+            name = array_record_join(name, &seen, array->as.cond_expr.values[i], env);
+        return array_record_join(name, &seen, array->as.cond_expr.else_value, env);
+    }
+    if (array->type == AST_MATCH) {
+        bool seen = false;
+        const char *name = NULL;
+        for (int i = 0; i < array->as.match_expr.arm_count; i++)
+            name = array_record_join(name, &seen, array->as.match_expr.arm_bodies[i], env);
+        return name;
+    }
     if (array->type == AST_ARRAY_LITERAL && array->as.array_literal.element_count > 0)
         return get_struct_type_name(array->as.array_literal.elements[0], env);
     TypeInfo *info = try_get_expr_type_info(array, env);
@@ -1068,6 +1109,23 @@ static void check_concrete_union_arrays(Environment *env, const TypeInfo *expect
 }
 
 /* Helper: Get the struct type name from an expression (returns NULL if not a struct) */
+/* I name the declared element of a selected list_<Element>_new or
+ * list_<Element>_with_capacity builtin call, borrowing the registered name. */
+static const char *inferred_list_constructor_element(ASTNode *expr, Environment *env) {
+    if (!expr || expr->type != AST_CALL || expr->as.call.func_expr || !expr->as.call.name) return NULL;
+    const char *name = expr->as.call.name;
+    if (strncmp(name, "list_", 5)) return NULL;
+    const char *suffix = nano_list_operation_suffix(env, name);
+    if (!suffix || (strcmp(suffix, "_new") && strcmp(suffix, "_with_capacity"))) return NULL;
+    if (env_get_function_at(env, name, expr->line, expr->column)) return NULL;
+    char *element = strndup(name + 5, (size_t)(suffix - name - 5));
+    if (!element) { fputs("I cannot retain my list element identity.\n", stderr); exit(1); }
+    StructDef *sdef = env_get_struct(env, element);
+    EnumDef *edef = sdef ? NULL : env_get_enum(env, element);
+    free(element);
+    return sdef ? sdef->name : edef ? edef->name : NULL;
+}
+
 const char *get_struct_type_name(ASTNode *expr, Environment *env) {
     if (expr && expr->type == AST_IDENTIFIER) {
         Symbol *symbol = env_get_var_visible_at(env, expr->as.identifier, expr->line, expr->column);
@@ -1287,6 +1345,64 @@ const char *get_struct_type_name(ASTNode *expr, Environment *env) {
     }
 }
 
+/* I return the first continuing value whose named type differs from a declared
+ * record field when either side is a named opaque handle. Named opaque values
+ * flatten to TYPE_STRUCT, so I compare declarations, visiting every if/cond/
+ * match/block arm rather than accepting the first arm's name. Unnamed values
+ * (literal null, null_opaque, generic) carry no name and stay accepted. */
+static ASTNode *named_opaque_field_mismatch(Environment *env, const char *expected,
+                                            ASTNode *value, const char **actual, int depth) {
+    if (!value || !expected || depth > 64) return NULL;
+    switch (value->type) {
+        case AST_IF: {
+            ASTNode *bad = named_opaque_field_mismatch(env, expected, value->as.if_stmt.then_branch, actual, depth + 1);
+            return bad ? bad : named_opaque_field_mismatch(env, expected, value->as.if_stmt.else_branch, actual, depth + 1);
+        }
+        case AST_COND:
+            for (int i = 0; i < value->as.cond_expr.clause_count; ++i) {
+                ASTNode *bad = named_opaque_field_mismatch(env, expected, value->as.cond_expr.values[i], actual, depth + 1);
+                if (bad) return bad;
+            }
+            return named_opaque_field_mismatch(env, expected, value->as.cond_expr.else_value, actual, depth + 1);
+        case AST_MATCH:
+            for (int i = 0; i < value->as.match_expr.arm_count; ++i) {
+                ASTNode *bad = named_opaque_field_mismatch(env, expected, value->as.match_expr.arm_bodies[i], actual, depth + 1);
+                if (bad) return bad;
+            }
+            return NULL;
+        case AST_BLOCK:
+            if (value->as.block.count > 0) {
+                ASTNode *tail = value->as.block.statements[value->as.block.count - 1];
+                if (tail && ast_is_value_expression(tail->type))
+                    return named_opaque_field_mismatch(env, expected, tail, actual, depth + 1);
+            }
+            return NULL;
+        default: {
+            const char *name = get_struct_type_name(value, env);
+            if (!name || !strcmp(name, expected)) return NULL;
+            if (!env_get_opaque_type(env, expected) && !env_get_opaque_type(env, name)) return NULL;
+            *actual = name;
+            return value;
+        }
+    }
+}
+
+/* I reject a distinct named opaque handle at a declared record field. */
+static bool check_named_opaque_field(Environment *env, const char *record, const char *field,
+                                     const char *expected, ASTNode *value) {
+    const char *actual = NULL;
+    ASTNode *bad = named_opaque_field_mismatch(env, expected, value, &actual, 0);
+    if (!bad) return true;
+    char message[384];
+    snprintf(message, sizeof(message),
+             "Field '%s' in '%s' expects named type `%s`, got distinct `%s`.",
+             field, record, expected, actual);
+    emit_context_error("E001 TYPE MISMATCH", bad->line, bad->column,
+                       (int)safe_strlen(field), message,
+                       "Opaque handles keep their declared identity; pass a handle of the field's exact type.");
+    return false;
+}
+
 static FunctionSignature *function_result_signature(ASTNode *call, Environment *env);
 
 /* I borrow the callback declaration; no temporary signature escapes this query. */
@@ -1485,6 +1601,57 @@ static TypeInfo *copy_generic_argument_info(ASTNode *expr, Environment *env, uns
         info->generic_name = name ? strdup(name) : NULL;
     }
     return info;
+}
+
+/* I resolve a record name to its canonical registration. An exact registered
+ * name wins over an original-name alias, so an imported `Function` and a
+ * caller's renamed `Function` stay distinct. */
+static const StructDef *canonical_return_record(Environment *env, const char *name) {
+    if (!env || !name) return NULL;
+    for (int i = 0; i < env->struct_count; ++i)
+        if (env->structs[i].name && !strcmp(env->structs[i].name, name)) return &env->structs[i];
+    return env_get_struct(env, name);
+}
+
+/* I keep the declared nominal record identity at a return boundary through
+ * literals, locals, forwarded calls and if/cond/block value arms. An arm whose
+ * record identity I cannot name is left to the existing checks. */
+static bool return_record_identity_matches(Environment *env, Type declared_type,
+                                           const char *declared_name, ASTNode *value, unsigned depth) {
+    if (declared_type != TYPE_STRUCT || !declared_name || !value || depth > 128) return true;
+    if (env_get_opaque_type(env, declared_name) || env_get_union(env, declared_name) ||
+        env_get_enum(env, declared_name)) return true;
+    const StructDef *declared = canonical_return_record(env, declared_name);
+    if (!declared) return true;
+    switch (value->type) {
+        case AST_IF:
+            if (!value->as.if_stmt.else_branch) return true;
+            return return_record_identity_matches(env, declared_type, declared_name, value->as.if_stmt.then_branch, depth + 1) &&
+                   return_record_identity_matches(env, declared_type, declared_name, value->as.if_stmt.else_branch, depth + 1);
+        case AST_COND:
+            for (int i = 0; i < value->as.cond_expr.clause_count; ++i)
+                if (!return_record_identity_matches(env, declared_type, declared_name, value->as.cond_expr.values[i], depth + 1))
+                    return false;
+            return return_record_identity_matches(env, declared_type, declared_name, value->as.cond_expr.else_value, depth + 1);
+        case AST_BLOCK:
+            if (value->as.block.count <= 0) return true;
+            return return_record_identity_matches(env, declared_type, declared_name,
+                value->as.block.statements[value->as.block.count - 1], depth + 1);
+        case AST_RETURN:
+            return return_record_identity_matches(env, declared_type, declared_name, value->as.return_stmt.value, depth + 1);
+        case AST_STRUCT_LITERAL:
+        case AST_IDENTIFIER:
+        case AST_CALL:
+        case AST_MODULE_QUALIFIED_CALL:
+        case AST_FIELD_ACCESS:
+            break;
+        default:
+            return true;
+    }
+    const char *actual_name = get_struct_type_name(value, env);
+    if (!actual_name) return true;
+    const StructDef *actual = canonical_return_record(env, actual_name);
+    return !actual || actual == declared;
 }
 
 /* I compare tuple contents at each declared value boundary. */
@@ -2528,6 +2695,44 @@ static char *compound_list_receiver_element(ASTNode *arg, Environment *env) {
     return strndup(name + 5, (size_t)(suffix - name - 5));
 }
 
+/* I name a list-valued argument's checked element when its source fixes it. */
+static const char *list_argument_element(ASTNode *arg, Environment *env) {
+    if (!arg) return NULL;
+    switch (arg->type) {
+        case AST_IDENTIFIER: {
+            Symbol *symbol = env_get_var_visible_at(env, arg->as.identifier, arg->line, arg->column);
+            return symbol && symbol->type == TYPE_LIST_GENERIC ? symbol->struct_type_name : NULL;
+        }
+        case AST_MODULE_QUALIFIED_CALL: {
+            FunctionSignature *signature = arg->as.module_qualified_call.checked_signature;
+            return signature && signature->return_type == TYPE_LIST_GENERIC ? signature->return_struct_name : NULL;
+        }
+        case AST_CALL: {
+            if (arg->as.call.func_expr || !arg->as.call.name) return NULL;
+            const char *constructed = inferred_list_constructor_element(arg, env);
+            if (constructed) return constructed;
+            Function *callee = env_get_function_at(env, arg->as.call.name, arg->line, arg->column);
+            return callee && callee->return_type == TYPE_LIST_GENERIC ? callee->return_struct_type_name : NULL;
+        }
+        default:
+            return NULL;
+    }
+}
+
+/* I refuse a list argument only when both element spellings resolve to two
+ * distinct registered declarations; unknown elements keep their old checks. */
+static bool list_argument_owner_matches(Environment *env, const char *expected, ASTNode *arg) {
+    const char *actual = list_argument_element(arg, env);
+    if (!expected || !actual || !strcmp(expected, actual)) return true;
+    StructDef *expected_record = env_get_struct(env, expected);
+    StructDef *actual_record = env_get_struct(env, actual);
+    if (expected_record && actual_record) return expected_record == actual_record;
+    EnumDef *expected_enum = env_get_enum(env, expected);
+    EnumDef *actual_enum = env_get_enum(env, actual);
+    if (expected_enum && actual_enum) return expected_enum == actual_enum;
+    return !(expected_record || expected_enum) || !(actual_record || actual_enum);
+}
+
 static Type check_expression_impl(ASTNode *expr, Environment *env) {
     switch (expr->type) {
         case AST_NUMBER:
@@ -3171,6 +3376,24 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
                 check_expression(array, env);
                 TypeInfo *info = try_get_expr_type_info(array, env);
                 ASTNode *stored = expr->as.call.args[stored_index];
+                /* I require the receiver's declared record identity for the stored
+                 * value, including conditional/block/cond/match receivers. */
+                if ((!func || (!func->body && !func->is_extern)) &&
+                    !env_get_var_visible_at(env, expr->as.call.name, expr->line, expr->column)) {
+                    const char *expected_name = array_record_name(array, env);
+                    StructDef *expected = expected_name ? env_get_struct(env, expected_name) : NULL;
+                    if (expected) {
+                        check_expression(stored, env);
+                        const char *actual_name = get_struct_type_name(stored, env);
+                        StructDef *actual = actual_name ? env_get_struct(env, actual_name) : NULL;
+                        if (actual && actual != expected) {
+                            emit_context_error("E001 TYPE MISMATCH", stored->line, stored->column, 1,
+                                "I require the declared nominal record type for this array element.",
+                                "Store a value of the array's declared element record, including its module identity.");
+                            return TYPE_UNKNOWN;
+                        }
+                    }
+                }
                 /* I carry exact nested storage through builtin mutation,
                  * without treating a declared or lexical function as a builtin. */
                 if ((!func || (!func->body && !func->is_extern)) &&
@@ -3900,6 +4123,19 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
                             func->params[i].type == TYPE_STRUCT &&
                             func->params[i].struct_type_name &&
                             env_get_opaque_type(env, func->params[i].struct_type_name);
+                        /* I preserve the declared record identity before a backend
+                         * can flatten both arguments to the same value tag. */
+                        if (func->params[i].type == TYPE_STRUCT && !named_opaque &&
+                            func->params[i].struct_type_name && arg_type == TYPE_STRUCT) {
+                            TypeInfo parameter_view;
+                            const TypeInfo *expected = generic_parameter(&func->params[i], &parameter_view);
+                            if (!indirect_argument_matches(arg, env, expected, TYPE_STRUCT, 0)) {
+                                emit_context_error("E001 TYPE MISMATCH", arg->line, arg->column, 1,
+                                    "I require the declared nominal record argument.",
+                                    "Pass a value from the same record declaration and generic instance.");
+                                return TYPE_UNKNOWN;
+                            }
+                        }
                         if (func->params[i].type == TYPE_OPAQUE || named_opaque) {
                                 const char *opaque_name = func->params[i].struct_type_name
                                     ? func->params[i].struct_type_name : "opaque";
@@ -3953,6 +4189,13 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
                         
                         check_record_array_contract(env, func->params[i].type,
                             func->params[i].element_type, func->params[i].struct_type_name, arg);
+                        if (func->params[i].type == TYPE_LIST_GENERIC && arg_type == TYPE_LIST_GENERIC &&
+                            !list_argument_owner_matches(env, func->params[i].struct_type_name, arg)) {
+                            emit_context_error("E001 TYPE MISMATCH", arg->line, arg->column, 1,
+                                "I require a list of the declared record or enum owner.",
+                                "Pass a List whose element is this parameter's declared type, not a same-spelled type from another module.");
+                            return TYPE_UNKNOWN;
+                        }
                         if (!is_opaque_param && !is_opaque_arg && !types_match(arg_type, func->params[i].type)) {
                             char message[256];
                             snprintf(message, sizeof(message),
@@ -4465,6 +4708,15 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
                         goto next_union_field;
                     }
 
+                    if (expected == TYPE_STRUCT &&
+                        udef->variant_field_type_names && udef->variant_field_type_names[variant_idx] &&
+                        udef->variant_field_type_names[variant_idx][field_index] &&
+                        !check_named_opaque_field(env, union_name, expr->as.struct_literal.field_names[i],
+                            udef->variant_field_type_names[variant_idx][field_index],
+                            expr->as.struct_literal.field_values[i])) {
+                        free(union_name);
+                        return TYPE_UNKNOWN;
+                    }
                     if (!types_match(field_type, expected)) {
                         char message[256];
                         snprintf(message, sizeof(message),
@@ -4610,6 +4862,11 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
                         return TYPE_UNKNOWN;
                     }
                 }
+                if (sdef->field_types[field_index] == TYPE_STRUCT &&
+                    sdef->field_type_names && sdef->field_type_names[field_index] &&
+                    !check_named_opaque_field(env, expr->as.struct_literal.struct_name, field_name,
+                                              sdef->field_type_names[field_index], field_value))
+                    return TYPE_UNKNOWN;
                 if (!types_match(field_type, sdef->field_types[field_index])) {
                     char message[256];
                     snprintf(message, sizeof(message),
@@ -5669,6 +5926,18 @@ static Type check_statement_impl(TypeChecker *tc, ASTNode *stmt) {
                     const char *name = get_struct_type_name(stmt->as.let.value, tc->env);
                     if (name) stmt->as.let.type_name = strdup(name);
                 }
+                /* An inferred record or enum list keeps its constructor's element
+                 * identity so my C local names the same List_<Element> type. */
+                if (inferred == TYPE_LIST_GENERIC && !stmt->as.let.type_name) {
+                    const char *name = inferred_list_constructor_element(stmt->as.let.value, tc->env);
+                    if (name) {
+                        stmt->as.let.type_name = strdup(name);
+                        if (!stmt->as.let.type_name) {
+                            fputs("I cannot retain this inferred list element identity.\n", stderr);
+                            exit(1);
+                        }
+                    }
+                }
                 if (!stmt->as.let.type_info) {
                     stmt->as.let.type_info = copy_payload_type_info(
                         try_get_expr_type_info(stmt->as.let.value, tc->env));
@@ -6008,6 +6277,16 @@ static Type check_statement_impl(TypeChecker *tc, ASTNode *stmt) {
                 if (sym->struct_type_name) free(sym->struct_type_name);
                 sym->struct_type_name = strdup(stmt->as.let.type_name);
             }
+
+            /* A declared List<T> records its own element. Without this, the
+             * re-definition workaround in env_define_var_with_type_info copied
+             * the element name of an earlier same-named local of another type,
+             * and the list-owner check refused valid arguments (#1647). */
+            sym = env_get_var(tc->env, stmt->as.let.name);
+            if (sym && declared_type == TYPE_LIST_GENERIC && stmt->as.let.type_name) {
+                free(sym->struct_type_name);
+                sym->struct_type_name = strdup(stmt->as.let.type_name);
+            }
             
             return TYPE_VOID;
         }
@@ -6292,6 +6571,13 @@ static Type check_statement_impl(TypeChecker *tc, ASTNode *stmt) {
                 if (!check_record_array_contract(tc->env, tc->current_function_return_type,
                         tc->current_function_return_element_type, tc->current_function_return_struct_name,
                         stmt->as.return_stmt.value)) tc->has_error = true;
+                if (!return_record_identity_matches(tc->env, tc->current_function_return_type,
+                        tc->current_function_return_struct_name, stmt->as.return_stmt.value, 0)) {
+                    emit_context_error("E001 TYPE MISMATCH", stmt->line, stmt->column, 1,
+                        "I require the declared nominal record type at this return.",
+                        "Return a value of the declared record type; a same-shaped record from another owner is distinct.");
+                    tc->has_error = true;
+                }
                 if (!types_match(return_type, tc->current_function_return_type)) {
                     char message[256];
                     snprintf(message, sizeof(message), "Return type mismatch: got %s, expected %s.",
