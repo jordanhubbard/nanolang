@@ -1,0 +1,42 @@
+# I write C-keyword fields through a mutable borrow (#1632). `set` on a
+# borrowed field and the destructuring that consumes the owner must use the
+# same C member spelling as the declaration.
+
+resource struct Counter {
+    register: int,
+    volatile: int
+}
+
+fn bump(c: &mut Counter) -> int {
+    set c.register (+ c.register c.volatile)
+    return c.register
+}
+
+shadow bump {
+    let mut c: Counter = Counter { register: 1, volatile: 2 }
+    assert (== (bump &mut c) 3)
+    assert (== (bump &mut c) 5)
+    let Counter { register, volatile } = c
+    assert (== register 5)
+    assert (== volatile 2)
+}
+
+# I keep main to straight-line scalar code: that is the borrow profile
+# NanoVirt lowers today (#1691), so the VM checks the same program. main exits
+# with 0 only when every keyword field held the expected value.
+fn main() -> int {
+    let mut c: Counter = Counter { register: 10, volatile: 4 }
+    let first: int = (bump &mut c)
+    let second: int = (bump &mut c)
+    assert (== first 14)
+    let Counter { register, volatile } = c
+    assert (== register 18)
+    assert (== volatile 4)
+    return (- second 18)
+}
+
+# NanoVirt's borrow profile does not yet let a shadow call main (#1691), so
+# main's own asserts are its checks and this shadow only marks it reviewed.
+shadow main {
+    assert true
+}
