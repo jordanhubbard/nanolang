@@ -53,16 +53,20 @@ typedef struct {
 /* Initialize GC system */
 void gc_init(void);
 
-/* Shutdown GC system (free all remaining objects) */
+/* Shutdown GC system (free all remaining objects). Finalizers may release
+ * other owners; a recursive gc_shutdown from a finalizer is a no-op. */
 void gc_shutdown(void);
 
-/* Allocate GC-managed object */
+/* Allocate GC-managed object. Returns NULL on failure and while shutdown
+ * finalizers run. */
 void* gc_alloc(size_t size, GCObjectType type);
 
 /* Increment reference count */
 void gc_retain(void* ptr);
 
-/* Decrement reference count (may free object) */
+/* Decrement reference count (may free object immediately). During shutdown,
+ * releasing the owner whose finalizer is running is ignored: shutdown frees it
+ * when the finalizer returns. */
 void gc_release(void* ptr);
 
 /* Deprecated compatibility no-op. Native cycles are not collected. */
