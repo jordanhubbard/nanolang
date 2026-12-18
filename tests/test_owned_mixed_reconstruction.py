@@ -118,7 +118,7 @@ class OwnedMixedReconstruction(unittest.TestCase):
                 self.assertEqual(output.read_text(),'prior checked source')
 
     def test_source_and_verifier_observation_boundaries_refuse(self):
-        source=ROOT/'docs/evidence/owned-mixed-depth2-20261019/original-observation-source.nano.txt'
+        source=ROOT/'tests/fixtures/legacy-evidence/owned-mixed-depth2-20261019/original-observation-source.nano.txt'
         for compiler in self.compilers:
             actual=self.work/(compiler.name+'-observation.nano');actual.write_text(source.read_text())
             result=self.command([compiler,actual,'--emit-nvm','-o',self.work/(compiler.name+'-observation.nvm')],None)

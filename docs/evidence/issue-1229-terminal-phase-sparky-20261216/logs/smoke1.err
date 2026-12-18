@@ -1,2 +1,0 @@
-/usr/bin/ld: cannot find /var/tmp/nanolang-1229-terminal-20261216-hFoZPP/src/bin/nano_aot_runtime.o: No such file or directory
-collect2: error: ld returned 1 exit status

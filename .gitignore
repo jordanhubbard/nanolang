@@ -183,3 +183,6 @@ tests/nanoisa/test_nvm2c
 .litai-venv/
 .docs-venv/
 .litai-cache/
+
+# I retain generated execution evidence outside my source tree.
+/docs/evidence/

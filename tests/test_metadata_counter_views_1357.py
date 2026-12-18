@@ -18,7 +18,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-EVIDENCE = ROOT / "docs/evidence/metadata-counter-views-1357"
+EVIDENCE = ROOT / "tests/fixtures/legacy-evidence/metadata-counter-views-1357"
 FROZEN = EVIDENCE / "readback1356.frozen.py.txt"
 CANDIDATE = EVIDENCE / "readback1357.candidate.py.txt"
 FROZEN_SHA256 = "293efbf0d399fb2910d1a90bafaad5a402c7646f84c12a27612e3b3ad6d2bb38"

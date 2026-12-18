@@ -65,7 +65,7 @@ class CseedGenericFunctions(unittest.TestCase):
         self.execute((ROOT/'tests/nanoisa/fixtures/structural_generic_callable.nano.txt').read_text())
 
     def test_structural_array_minimum(self):
-        self.execute((ROOT/'docs/evidence/structural-generic-baseline-20261010/array-parameter.nano').read_text())
+        self.execute((ROOT/'tests/fixtures/legacy-evidence/structural-generic-baseline-20261010/array-parameter.nano').read_text())
 
     def test_imported_structural_generic_parameters(self):
         self.execute('module "a.nano" as a\nfrom "a.nano" import first as head\n'
@@ -121,7 +121,7 @@ class CseedGenericFunctions(unittest.TestCase):
             self.assertEqual(module.read_bytes(),b'prior-output')
 
     def test_retained_record_result_regression(self):
-        self.execute((ROOT / 'docs/evidence/generic-results-global-audit-20261010/generic-producer-repro.nano').read_text())
+        self.execute((ROOT / 'tests/fixtures/legacy-evidence/generic-results-global-audit-20261010/generic-producer-repro.nano').read_text())
 
     def test_primitive_generic_fixture(self):
         self.execute((ROOT / 'tests/unit/test_generics.nano').read_text())
@@ -186,7 +186,7 @@ shadow main { assert true }
             self.assertEqual(module.read_bytes(), b'prior-output')
 
     def test_array_binding_parity(self):
-        self.execute((ROOT / 'docs/evidence/generic-specialization-budget-20261010/array-parity.nano').read_text())
+        self.execute((ROOT / 'tests/fixtures/legacy-evidence/generic-specialization-budget-20261010/array-parity.nano').read_text())
 
     def test_nested_array_calls_and_record_elements(self):
         self.execute('''struct First { value:int }
@@ -266,7 +266,7 @@ shadow main {assert (== (main) 0)}
                 self.assertEqual(module.read_bytes(),b'prior-output')
 
     def test_growing_array_specializations_preserve_output(self):
-        source = ROOT/'docs/evidence/generic-specialization-budget-20261010/growing.nano'
+        source = ROOT/'tests/fixtures/legacy-evidence/generic-specialization-budget-20261010/growing.nano'
         with tempfile.TemporaryDirectory() as tmp:
             module = Path(tmp)/'prior.nvm'
             module.write_bytes(b'prior-output')

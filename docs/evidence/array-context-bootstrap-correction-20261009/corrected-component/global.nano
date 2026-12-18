@@ -1,2 +1,0 @@
-let bytes:array<u8> = [300] fn main()->int { assert (== (at bytes 0) 44) return 0 }
-shadow main { assert true }

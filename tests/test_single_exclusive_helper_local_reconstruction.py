@@ -57,7 +57,7 @@ class SingleExclusiveHelperLocalReconstruction(unittest.TestCase):
             source = self.work/'single-original.nano'; source.write_text(original_source())
             assembly.write_text(self.command([driver, source, '0', 'raw']).stdout)
         else:
-            assembly.write_bytes((ROOT/'docs/evidence/single-exclusive-helper-baseline-20261019/original-shadows.nasm').read_bytes())
+            assembly.write_bytes((ROOT/'tests/fixtures/legacy-evidence/single-exclusive-helper-baseline-20261019/original-shadows.nasm').read_bytes())
         module = assembly.with_suffix('.nvm')
         self.command([ROOT/'bin/nanoisa', 'asm', assembly, '-o', module])
         self.command([ROOT/'bin/nano_vm', '--verify-only', module]); self.command([ROOT/'bin/nano_vm', module])

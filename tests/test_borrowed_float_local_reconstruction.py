@@ -6,7 +6,7 @@ from nanoisa_owned_reconstruction import OwnedAnalyze, OwnedEmit, reconstruct_ow
 from nanoisa_reconstruction import Expr, FLOAT, Refusal
 
 ROOT = support.ROOT
-BASELINE = ROOT/'docs/evidence/borrowed-float-local-baseline-20261019'
+BASELINE = ROOT/'tests/fixtures/legacy-evidence/borrowed-float-local-baseline-20261019'
 
 
 def float_expressions(node):
