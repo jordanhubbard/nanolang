@@ -8706,11 +8706,11 @@ bool type_check(ASTNode *program, Environment *env) {
         
         /* Handle module declaration */
         if (item->type == AST_MODULE_DECL) {
-            /* Set current module context */
-            if (env->current_module) {
-                free(env->current_module);
-            }
-            env->current_module = strdup(item->as.module_decl.name);
+            /* Set current module context. The context pointer is borrowed by
+             * callers that save and restore it (module.c, eval, codegen), so I
+             * never free the previous value here; the environment owns this
+             * copy and reclaims it at teardown (#1638). */
+            env->current_module = env_own_checker_allocation(env, strdup(item->as.module_decl.name));
             /* TODO: Check if module is declared as unsafe */
             continue;
         }
@@ -9585,11 +9585,11 @@ bool type_check_module(ASTNode *program, Environment *env) {
         
         /* Handle module declaration */
         if (item->type == AST_MODULE_DECL) {
-            /* Set current module context */
-            if (env->current_module) {
-                free(env->current_module);
-            }
-            env->current_module = strdup(item->as.module_decl.name);
+            /* Set current module context. The context pointer is borrowed by
+             * callers that save and restore it (module.c, eval, codegen), so I
+             * never free the previous value here; the environment owns this
+             * copy and reclaims it at teardown (#1638). */
+            env->current_module = env_own_checker_allocation(env, strdup(item->as.module_decl.name));
             continue;
         }
         
@@ -9859,8 +9859,7 @@ sdef.is_pub = item->as.struct_def.is_pub;            /* Propagate public visibil
                 }
             }
             
-            /* Duplicate variant values */
-            edef.variant_values = malloc(sizeof(int) * edef.variant_count);
+            /* Duplicate variant values into the buffer allocated above. */
             if (item->as.enum_def.variant_values) {
                 for (int j = 0; j < edef.variant_count; j++) {
                     edef.variant_values[j] = item->as.enum_def.variant_values[j];

@@ -379,8 +379,9 @@ static void repl_checkpoint_restore(Environment *env, ReplCheckpoint *cp) {
         (env->current_module && cp->current_module &&
          strcmp(env->current_module, cp->current_module) == 0);
     if (!same_module) {
-        free(env->current_module);
-        env->current_module = cp->current_module;
+        /* The replaced context is a checker allocation the environment
+         * already owns (#1638); I hand it my copy the same way. */
+        env->current_module = env_own_checker_allocation(env, cp->current_module);
         cp->current_module = NULL;
     }
     env->builtins_registered = cp->builtins_registered;

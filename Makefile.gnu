@@ -1570,6 +1570,19 @@ endif
 
 test-units: test-env-effect-metadata
 
+.PHONY: test-typechecker-module-context-ownership
+test-typechecker-module-context-ownership: stage1
+	@echo "Running typechecker module context ownership leak test (#1638)..."
+ifeq ($(UNAME_S),Darwin)
+	$(CC) $(CFLAGS) -UNDEBUG -o $(OBJ_DIR)/test_typechecker_module_context_ownership tests/test_typechecker_module_context_ownership.c $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(LDFLAGS)
+	MallocStackLogging=1 leaks --atExit -- $(OBJ_DIR)/test_typechecker_module_context_ownership
+else
+	$(CC) $(CFLAGS) -UNDEBUG -fsanitize=leak -o $(OBJ_DIR)/test_typechecker_module_context_ownership tests/test_typechecker_module_context_ownership.c $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(LDFLAGS) -fsanitize=leak
+	LSAN_OPTIONS=exitcode=23 $(OBJ_DIR)/test_typechecker_module_context_ownership
+endif
+
+test-units: test-typechecker-module-context-ownership
+
 .PHONY: test-effect-execution
 test-effect-execution: stage1 nano_virt nano_vm
 	python3 tests/test_effect_execution.py
