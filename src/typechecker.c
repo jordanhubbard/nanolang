@@ -8120,6 +8120,12 @@ static bool functions_match(Function *f1, Function *f2) {
     return true;
 }
 
+/* I expose the running error count so later passes that recheck expressions
+ * (NanoVirt emission) can fail closed on a diagnostic they raise (#1637). */
+int typecheck_error_count(void) {
+    return g_typecheck_error_count;
+}
+
 /* I check only the root's shadows here, after its declarations and functions.
  * I retain inferred metadata just as the ordinary function checker does;
  * the bytecode emitter still needs it when choosing operand/array kinds. */
