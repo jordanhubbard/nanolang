@@ -33,6 +33,9 @@
       "artifacts": [
         "deb"
       ],
+      "release_evidence": [
+        ".github/workflows/source-capture-toolchain-diagnostic.yml"
+      ],
       "sources": [
         ".github/workflows/ci.yml",
         ".github/workflows/full-suite.yml",
