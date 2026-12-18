@@ -432,6 +432,15 @@ static TypeInfo *try_get_expr_type_info(ASTNode *expr, Environment *env) {
     return NULL;
 }
 
+/* I recognize Result by its source spelling, so a module-bound
+ * std::result identity still types result_unwrap's payload. */
+static bool result_union_name(Environment *env, const char *name) {
+    if (!name) return false;
+    if (strcmp(name, "Result") == 0) return true;
+    UnionDef *def = env_get_union(env, name);
+    return def && def->original_name && strcmp(def->original_name, "Result") == 0;
+}
+
 static Type type_from_typeinfo(TypeInfo *info, const char **out_struct_name) {
     if (out_struct_name) *out_struct_name = NULL;
     if (!info) return TYPE_UNKNOWN;
@@ -3101,7 +3110,7 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
                 }
 
                 TypeInfo *res_info = try_get_expr_type_info(res_expr, env);
-                if (!res_info || res_info->base_type != TYPE_UNION || !res_info->generic_name || strcmp(res_info->generic_name, "Result") != 0 || res_info->type_param_count < 2) {
+                if (!res_info || res_info->base_type != TYPE_UNION || !result_union_name(env, res_info->generic_name) || res_info->type_param_count < 2) {
                     return TYPE_UNKNOWN;
                 }
 
