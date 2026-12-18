@@ -126,6 +126,113 @@ static UnionDef *native_union_definition(Environment *env, const char *name) {
     return NULL;
 }
 
+static bool ast_nodes_mention_name(ASTNode **nodes, int count, const char *name);
+
+/* I answer whether an initializer may read `name` (#1633). In C, the scope of
+ * `T x = init;` begins before `init`, so a shadowing local whose initializer
+ * names the outer binding would read itself. NanoLang sees the previous
+ * lexical binding. I over-approximate: an unknown node kind counts as a
+ * mention, because a false positive only costs one private temporary. */
+static bool ast_mentions_name(ASTNode *node, const char *name) {
+    if (!node || !name) return false;
+    switch (node->type) {
+        case AST_NUMBER: case AST_FLOAT: case AST_STRING: case AST_BOOL:
+        case AST_BREAK: case AST_CONTINUE: case AST_QUALIFIED_NAME:
+            return false;
+        case AST_IDENTIFIER:
+            return node->as.identifier && !strcmp(node->as.identifier, name);
+        case AST_PREFIX_OP:
+            return ast_nodes_mention_name(node->as.prefix_op.args, node->as.prefix_op.arg_count, name);
+        case AST_CALL:
+            return (node->as.call.name && !strcmp(node->as.call.name, name)) ||
+                ast_mentions_name(node->as.call.func_expr, name) ||
+                ast_nodes_mention_name(node->as.call.args, node->as.call.arg_count, name);
+        case AST_MODULE_QUALIFIED_CALL:
+            return ast_nodes_mention_name(node->as.module_qualified_call.args,
+                                          node->as.module_qualified_call.arg_count, name);
+        case AST_ARRAY_LITERAL:
+            return ast_nodes_mention_name(node->as.array_literal.elements,
+                                          node->as.array_literal.element_count, name);
+        case AST_LET:
+            return ast_mentions_name(node->as.let.value, name);
+        case AST_SET:
+            return (node->as.set.name && !strcmp(node->as.set.name, name)) ||
+                ast_mentions_name(node->as.set.value, name);
+        case AST_IF:
+            return ast_mentions_name(node->as.if_stmt.condition, name) ||
+                ast_mentions_name(node->as.if_stmt.then_branch, name) ||
+                ast_mentions_name(node->as.if_stmt.else_branch, name);
+        case AST_COND:
+            return ast_nodes_mention_name(node->as.cond_expr.conditions, node->as.cond_expr.clause_count, name) ||
+                ast_nodes_mention_name(node->as.cond_expr.values, node->as.cond_expr.clause_count, name) ||
+                ast_mentions_name(node->as.cond_expr.else_value, name);
+        case AST_WHILE:
+            return ast_mentions_name(node->as.while_stmt.condition, name) ||
+                ast_mentions_name(node->as.while_stmt.body, name);
+        case AST_FOR:
+            return ast_mentions_name(node->as.for_stmt.range_expr, name) ||
+                ast_mentions_name(node->as.for_stmt.body, name);
+        case AST_RETURN:
+            return ast_mentions_name(node->as.return_stmt.value, name);
+        case AST_BLOCK:
+            return ast_nodes_mention_name(node->as.block.statements, node->as.block.count, name);
+        case AST_UNSAFE_BLOCK:
+            return ast_nodes_mention_name(node->as.unsafe_block.statements, node->as.unsafe_block.count, name);
+        case AST_PRINT:
+            return ast_mentions_name(node->as.print.expr, name);
+        case AST_ASSERT:
+            return ast_mentions_name(node->as.assert.condition, name);
+        case AST_STRUCT_LITERAL:
+            return ast_mentions_name(node->as.struct_literal.spread_source, name) ||
+                ast_nodes_mention_name(node->as.struct_literal.field_values,
+                                       node->as.struct_literal.field_count, name);
+        case AST_FIELD_ACCESS:
+            return ast_mentions_name(node->as.field_access.object, name);
+        case AST_UNION_CONSTRUCT:
+            return ast_nodes_mention_name(node->as.union_construct.field_values,
+                                          node->as.union_construct.field_count, name);
+        case AST_MATCH:
+            if (ast_mentions_name(node->as.match_expr.expr, name)) return true;
+            for (int i = 0; i < node->as.match_expr.arm_count; ++i) {
+                if (ast_mentions_name(node->as.match_expr.arm_bodies[i], name)) return true;
+                if (node->as.match_expr.guard_exprs &&
+                    ast_mentions_name(node->as.match_expr.guard_exprs[i], name)) return true;
+            }
+            return false;
+        case AST_TUPLE_LITERAL:
+            return ast_nodes_mention_name(node->as.tuple_literal.elements,
+                                          node->as.tuple_literal.element_count, name);
+        case AST_TUPLE_INDEX:
+            return ast_mentions_name(node->as.tuple_index.tuple, name);
+        case AST_TRY_OP:
+            return ast_mentions_name(node->as.try_op.operand, name);
+        case AST_AWAIT:
+            return ast_mentions_name(node->as.await_expr.expr, name);
+        case AST_EFFECT_OP:
+            return ast_nodes_mention_name(node->as.effect_op.args, node->as.effect_op.arg_count, name);
+        case AST_FUNCTION:
+            return ast_mentions_name(node->as.function.body, name);
+        /* A handle expression captures every visible local, including the
+         * binding it initializes; only a real mention in its bodies counts. */
+        case AST_HANDLE_EXPR:
+            return ast_mentions_name(node->as.handle_expr.body, name) ||
+                ast_nodes_mention_name(node->as.handle_expr.handler_bodies,
+                                       node->as.handle_expr.handler_count, name);
+        case AST_EFFECT_HANDLER:
+            return ast_mentions_name(node->as.effect_handler.body, name) ||
+                ast_nodes_mention_name(node->as.effect_handler.handler_bodies,
+                                       node->as.effect_handler.handler_count, name);
+        default:
+            return true;
+    }
+}
+
+static bool ast_nodes_mention_name(ASTNode **nodes, int count, const char *name) {
+    for (int i = 0; nodes && i < count; ++i)
+        if (ast_mentions_name(nodes[i], name)) return true;
+    return false;
+}
+
 static bool match_uses_checked_int_domain(ASTNode *match) {
     if (!match || !match->as.match_expr.scrutinee_type_checked) {
         fprintf(stderr,
@@ -4082,6 +4189,22 @@ static void build_stmt(WorkList *list, ScopeStack *scopes, ASTNode *stmt, int in
         case AST_LET: {
             const char *binding_name = !strcmp(stmt->as.let.name, "_")
                 ? new_underscore_name(list, env) : nl_native_c_local_name(stmt->as.let.name);
+            /* C would let the initializer of `T x = ...` read the new, still
+             * uninitialized x. I evaluate a self-mentioning initializer into a
+             * private temporary first, then bind x from it, so the initializer
+             * sees the previous lexical binding as NanoLang does (#1633). */
+            const char *declared_name = binding_name;
+            char shadow_init_name[48];
+            bool shadow_init = strcmp(stmt->as.let.name, "_") != 0 && stmt->as.let.value &&
+                !(stmt->as.let.is_destructure && !stmt->as.let.destructure_count) &&
+                stmt->as.let.var_type != TYPE_VOID &&
+                ast_mentions_name(stmt->as.let.value, stmt->as.let.name);
+            if (shadow_init) {
+                static unsigned shadow_init_serial;
+                snprintf(shadow_init_name, sizeof shadow_init_name, "__nl_shadow_init_%u",
+                         shadow_init_serial++);
+                binding_name = shadow_init_name;
+            }
             emit_indent_item(list, indent);
             
             /* A checked empty pattern over a name has no fields or runtime work. */
@@ -4310,6 +4433,12 @@ static void build_stmt(WorkList *list, ScopeStack *scopes, ASTNode *stmt, int in
                 emit_literal(list, ";\n");
             }
             
+            if (shadow_init) {
+                emit_indent_item(list, indent);
+                emit_formatted(list, "__typeof__(%s) %s = %s;\n", binding_name, declared_name, binding_name);
+                binding_name = declared_name;
+            }
+
             /* The initializer above sees the previous lexical binding. */
             if (!strcmp(stmt->as.let.name, "_")) list->underscore_name = binding_name;
 

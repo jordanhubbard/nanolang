@@ -20,6 +20,18 @@ fn main() -> int {
     }
     (println (int_to_string result))
     (println (int_to_string unsigned))
+    let base: int = 1000
+    if (> base 0) {
+        let base: int = handle {
+            (+ base (asker 2))
+        } with {
+            ask signed -> {
+                (+ signed base)
+            }
+        }
+        (println (int_to_string base))
+    } else {}
+    (println (int_to_string base))
     return 0
 }
 

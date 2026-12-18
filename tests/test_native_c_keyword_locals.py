@@ -6,6 +6,11 @@ refused the program. I now give such locals and parameters a private
 `__nl_kw_` spelling while source names, diagnostics and globals stay as they
 were. Each fixture must build natively, run, and print exactly what the
 independent NanoVirt/VM route prints.
+
+A nested binding may also read the outer binding of the same name in its own
+initializer (#1633). C starts the new variable's scope before its
+initializer, so I evaluate such an initializer into a private
+`__nl_shadow_init_` temporary first.
 """
 import os
 from pathlib import Path
@@ -19,8 +24,10 @@ FIXTURES = ROOT / 'tests/fixtures/native_c_keyword_locals'
 EXPECTED = {
     'locals_params.nano': '40\n14\n',
     'bindings.nano': '105\n5\n60\n6\n42\nhey0!0!0!\n',
-    'effect_handler.nano': '1004\n1002\n',
+    'effect_handler.nano': '1004\n1002\n2002\n1000\n',
+    'shadow_initializers.nano': 'nanolang\n4\n37\n12\n14\n100\n101\nnano\n4\n7\n10\n7\n5\n42\n',
 }
+SELF_READING_SHADOWS = set(EXPECTED)
 HEADER_PROBE = r'''
 #include "native_local_names.h"
 #include <stdio.h>
@@ -87,6 +94,8 @@ class NativeCKeywordLocals(unittest.TestCase):
                 text = generated.read_text()
                 self.assertIn('__nl_kw_', text)
                 self.assertIsNone(re.search(r'\b(?:int64_t|DynArray\*)\s+(?:signed|unsigned)\b', text))
+                if name in SELF_READING_SHADOWS:
+                    self.assertIn('__nl_shadow_init_', text)
 
 
 if __name__ == '__main__':
