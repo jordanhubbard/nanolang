@@ -5,6 +5,8 @@
  * requiring a full compiler pipeline.
  */
 
+#define _POSIX_C_SOURCE 200809L  /* dup, dup2, fileno, unlink */
+
 #include "../src/json_diagnostics.h"
 #include "../src/toon_output.h"
 #include <stdio.h>
