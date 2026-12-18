@@ -3,7 +3,7 @@
 - [x] I move the small fixture collections consumed by active tests into `tests/fixtures/legacy-evidence`, remove generated `docs/evidence` artifacts, ignore future evidence output, and verify all 1,547 fixture hashes, parse all 28 updated test modules, and pass 17 CI/checkpoint tests. Compiler execution was not repeated for this path-only migration.
 - [x] I audit 221 preservation branches at `49e9f24ab`. I delete 15 exact duplicates of ordinary branches after checking fresh tips and absence of open PRs, using an atomic push with expected-tip leases. I retain 146 duplicates used by open PRs and 60 other unresolved branches; ancestry comparisons found no tips contained in main and 32 comparisons timed out. I do not equate divergent ancestry or age with obsolete changes.
 - [x] I merge #1679 into `vteam/nanolang-work`, which forked before it: the merge drops the pre-fork evidence, I delete the 111 evidence files the branch added after its fork (8 collections), and move the one consumed collection, `metadata-counter-views-1357`, byte-for-byte into `tests/fixtures/legacy-evidence` with its test repointed. `git ls-files docs/evidence` is empty; every `legacy-evidence/<dir>` path named by tests, scripts or Makefile.gnu exists.
-- [ ] I separately review a historical evidence purge across remaining branches and tags; my current-tree cleanup does not remove old objects from GitHub.
+- [ ] Under #1695 I separately review a historical evidence purge across remaining branches and tags; my current-tree cleanup does not remove old objects from GitHub.
 
 ## My compiler import budget on main
 
