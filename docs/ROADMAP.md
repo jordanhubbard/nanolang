@@ -1,3 +1,9 @@
+## My repository storage cleanup (#1678)
+
+- [x] I move the small fixture collections consumed by active tests into `tests/fixtures/legacy-evidence`, remove generated `docs/evidence` artifacts, ignore future evidence output, and verify all 1,547 fixture hashes, parse all 28 updated test modules, and pass 17 CI/checkpoint tests. Compiler execution was not repeated for this path-only migration.
+- [ ] I delete preservation branches proven contained in main and retain branches with unresolved unique history.
+- [ ] I separately review a historical evidence purge across remaining branches and tags; my current-tree cleanup does not remove old objects from GitHub.
+
 ## My interpreter global bindings
 
 - [x] Under #1147 the C interpreter resolves a callee's globals by the checker's exact declaration (`ASTNode.checked_global`, `env_get_declared_global`), so an unrelated caller local of the same name no longer hides it. Reads, `set` (via new `env_set_binding`), named and function-valued calls, qualified module globals and field reads use that identity; locals, parameters, captures and declared-function names still resolve lexically. Ported from 0c8a282fc (`feat/5.1-nanolang-translator`) onto main's assignment/trace semantics. The unchanged witness publishes; `make test-eval-global-bindings` (witness, `tests/eval_global_bindings.nano` with recursion/early-exit/STRING/callable controls, qualified-module storage and callee-before-argument order) passes the C-interpreter+seed-native, NanoVM and nvm2c-native routes; all three tests fail with the `src/` change reverted. `make test-eval-global-binding-ownership` and `test-eval` pass normally and under ASan/UBSan on Darwin. Qualified-module seed-native still fails legacy AST-to-C after shadows pass (#986). Linux qualification stays open.

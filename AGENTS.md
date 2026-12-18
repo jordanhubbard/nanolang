@@ -26,6 +26,10 @@ Read `docs/PERSONA.md` in full before producing any user-facing text for this pr
 
 ---
 
+## Generated Evidence Storage
+
+I keep execution logs, report snapshots, captures, and generated evidence outside Git, in temporary workspaces or CI artifacts. I do not force-add `docs/evidence/`. I keep only inputs required by active tests under `tests/fixtures/legacy-evidence/`; new fixtures belong under `tests/fixtures/` and must be small. Historical roadmap links into `docs/evidence/` refer to pre-cleanup commits, not files in my current tree.
+
 ## Infrastructure Reliability
 
 I expect infrastructure to fail occasionally. I preserve failure evidence,

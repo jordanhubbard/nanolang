@@ -16,7 +16,7 @@ class GenericUnionParameters(unittest.TestCase):
     execute = base.CseedGenericFunctions.execute
 
     def test_retained_failures(self):
-        directory = base.ROOT/'docs/evidence/generic-union-parameters-20261011'
+        directory = base.ROOT/'tests/fixtures/legacy-evidence/generic-union-parameters-20261011'
         for name in ('identity', 'unbox', 'rebox'):
             with self.subTest(case=name):
                 self.execute((directory/(name+'.nano')).read_text())

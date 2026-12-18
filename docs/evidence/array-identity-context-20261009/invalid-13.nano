@@ -1,2 +1,0 @@
-fn consume(values:array<u8>)->int { return 0 } fn main()->int { return (consume [1.5]) }
-shadow main { assert true }

@@ -18,7 +18,7 @@ from nanoisa_reconstruction import Refusal
 from tests import test_file_source_plan as retained_runner
 from tests.native_process import native_link_flags, native_compile_timeout
 
-BASELINE = ROOT/'docs/evidence/owned-string-reconstruction-baseline-20261019'
+BASELINE = ROOT/'tests/fixtures/legacy-evidence/owned-string-reconstruction-baseline-20261019'
 
 
 class OwnedStringReconstruction(unittest.TestCase):

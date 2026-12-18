@@ -1,9 +1,0 @@
-{
-  "argv": [
-    "/private/tmp/nanolang-selfhost-union-final/raw/SelectedUnionProducer/shadow-driver",
-    "/private/tmp/nanolang-selfhost-union-final/raw/SelectedUnionProducer/test_compatible_outer_join/main.nano",
-    "0",
-    "raw"
-  ],
-  "exit": 0
-}

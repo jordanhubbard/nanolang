@@ -1,8 +1,0 @@
-{
-  "args": [
-    "/tmp/nano-owned-pattern-303rmyxi/program"
-  ],
-  "status": 0,
-  "stdout": "Testing resource tracking infrastructure\nFile closed\nResource tracking test passed!\n",
-  "stderr": ""
-}

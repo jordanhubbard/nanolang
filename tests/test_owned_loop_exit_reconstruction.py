@@ -88,7 +88,7 @@ class LoopExitProof(unittest.TestCase):
         with self.assertRaisesRegex(Refusal,'dominating'):prove_exit_helper(fn)
 
     def test_cached_facts_crossing_side_entry_and_zero_trip_initialization_refuse(self):
-        facts=json.loads((ROOT/'docs/evidence/owned-loop-exits-baseline-20261019/source_borrow_loop_exits-nano_virt-facts.json').read_text())
+        facts=json.loads((ROOT/'tests/fixtures/legacy-evidence/owned-loop-exits-baseline-20261019/source_borrow_loop_exits-nano_virt-facts.json').read_text())
         for case in ('crossing','side-entry','zero-trip-uninitialized'):
             bad=copy.deepcopy(facts);code={i['pc']:i for i in bad['functions'][0]['code']}
             # I use retained exact-PC facts for defensive API controls only;

@@ -7,7 +7,7 @@ from tests import test_empty_owned_reconstruction as support
 from nanoisa_owned_reconstruction import OwnedAnalyze, OwnedEmit, reconstruct_owned
 from nanoisa_reconstruction import Refusal
 ROOT=support.ROOT
-BASE=ROOT/'docs/evidence/borrowed-empty-local-baseline-20261020'
+BASE=ROOT/'tests/fixtures/legacy-evidence/borrowed-empty-local-baseline-20261020'
 
 class BorrowedEmptyLocal(unittest.TestCase):
     setUpClass=support.EmptyOwnedReconstruction.__dict__['setUpClass']
