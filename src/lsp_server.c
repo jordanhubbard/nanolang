@@ -9,6 +9,7 @@
  */
 
 #include "nanolang.h"
+#include "self_exe.h"
 #include "type_infer.h"
 #include "cJSON.h"
 /* json_diagnostics.h is NOT included here because it defines DiagnosticSeverity
@@ -46,19 +47,7 @@ const char *get_project_root(void) {
 }
 
 static void resolve_project_root(const char *argv0) {
-    char exe_path[PATH_MAX];
-    if (realpath(argv0, exe_path) == NULL) {
-        if (getcwd(g_project_root, sizeof(g_project_root)) == NULL)
-            strcpy(g_project_root, ".");
-        return;
-    }
-    char *slash = strrchr(exe_path, '/');
-    if (slash) {
-        *slash = '\0';
-        slash = strrchr(exe_path, '/');
-        if (slash) *slash = '\0';
-    }
-    safe_strncpy(g_project_root, exe_path, sizeof(g_project_root));
+    nl_resolve_project_root(argv0, g_project_root, sizeof(g_project_root));
 }
 
 /* =========================================================================

@@ -1,6 +1,7 @@
 #include "runtime/shadow_timeout.h"
 #include "nanovirt/shadow_runner.h"
 #include "nanolang.h"
+#include "self_exe.h"
 #include "colors.h"
 #include "version.h"
 #include "module_builder.h"
@@ -143,32 +144,7 @@ const char *get_project_root(void) {
 }
 
 static void resolve_project_root(const char *argv0) {
-    char exe_path[PATH_MAX];
-    if (realpath(argv0, exe_path) == NULL) {
-        /* Fallback: use CWD */
-        if (getcwd(g_project_root, sizeof(g_project_root)) == NULL) {
-            strcpy(g_project_root, ".");
-        }
-        return;
-    }
-    /* Strip binary name: /path/to/bin/nanoc_c -> /path/to/bin */
-    char *slash = strrchr(exe_path, '/');
-    if (slash) {
-        *slash = '\0';
-        /* Strip bin/: /path/to/bin -> /path/to */
-        slash = strrchr(exe_path, '/');
-        if (slash) {
-            *slash = '\0';
-        }
-    }
-    {
-        size_t n = strlen(exe_path);
-        if (n >= sizeof(g_project_root)) {
-            n = sizeof(g_project_root) - 1;
-        }
-        memcpy(g_project_root, exe_path, n);
-        g_project_root[n] = '\0';
-    }
+    nl_resolve_project_root(argv0, g_project_root, sizeof(g_project_root));
 }
 
 static void json_escape(FILE *out, const char *s) {
@@ -310,19 +286,15 @@ static void human_diag(const char *id) {
 static void load_process_catalogs(const char *argv0) {
     const char *env = getenv("NANO_CATALOG_DIR");
     char path[4096];
-    const char *slash;
 
     if (env && env[0] && nl_catalog_load_locale(&g_process_locale, env)) return;
     if (nl_catalog_load_locale(&g_process_locale, "catalogs/messages")) return;
-    if (!argv0) return;
-    slash = strrchr(argv0, '/');
-    if (slash) {
-        size_t n = (size_t)(slash - argv0);
-        if (n + 32 < sizeof path) {
-            memcpy(path, argv0, n);
-            snprintf(path + n, sizeof path - n, "/../catalogs/messages");
-            nl_catalog_load_locale(&g_process_locale, path);
-        }
+    (void)argv0;
+    /* My project root comes from my executable, not argv[0], so a bare
+     * `nanoc` found on PATH still finds <root>/catalogs/messages. */
+    if (!g_project_root[0]) return;
+    if (snprintf(path, sizeof path, "%s/catalogs/messages", g_project_root) < (int)sizeof path) {
+        nl_catalog_load_locale(&g_process_locale, path);
     }
 }
 
@@ -1907,18 +1879,13 @@ int main(int argc, char *argv[]) {
             if (install_script) { strcpy(install_script, nano_root); strcat(install_script, install_suffix); }
         }
         if (!install_script || 0) {
-            /* Fall back: look relative to argv[0] */
-            free(install_script);
-            char *argv0_copy = strdup(argv[0]);
-            char *last_slash = strrchr(argv0_copy, '/');
-            if (last_slash) { *last_slash = '\0';
-                size_t len = strlen(argv0_copy) + strlen(install_suffix) + 1;
-                install_script = malloc(len);
-                if (install_script) { strcpy(install_script, argv0_copy); strcat(install_script, install_suffix); }
-            }
-            free(argv0_copy);
-            if (!install_script) install_script = strdup("./scripts/nanoc-install.sh");
+            /* Fall back: my project root, found from my executable. */
+            const char *root = get_project_root();
+            size_t len = strlen(root) + strlen(install_suffix) + 1;
+            install_script = malloc(len);
+            if (install_script) { strcpy(install_script, root); strcat(install_script, install_suffix); }
         }
+        if (!install_script) { perror("malloc"); return 1; }
         /* Build argv for install script */
         size_t script_argc = (size_t)argc + (add_mode ? 1 : 0);
         const char **script_argv = malloc((script_argc + 1) * sizeof(char *));

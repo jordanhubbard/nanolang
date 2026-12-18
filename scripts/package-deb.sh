@@ -2,11 +2,12 @@
 # I package my built toolchain as a Debian package.
 #
 # My compiler finds its runtime sources from the directory above its own
-# bin/ (realpath of argv[0]), so I install a self-contained tree under
-# /usr/lib/nanolang. /usr/bin holds small wrappers, not symlinks: when a
-# shell runs `nanoc` from PATH, argv[0] is the bare name, realpath resolves
-# it against the working directory, and the compiler loses its runtime. The
-# wrapper execs the real binary by absolute path so argv[0] always resolves.
+# bin/, so I install a self-contained tree under /usr/lib/nanolang. Since
+# #1611 my compiler, interpreter, REPL, LSP/DAP servers and service drivers
+# find that directory from /proc/self/exe, so a plain symlink on PATH works
+# for them. /usr/bin still holds small wrappers, not symlinks, because every
+# packaged tool then gets an absolute argv[0] whether or not it has moved to
+# the shared src/self_exe.h helper yet.
 #
 # Usage: scripts/package-deb.sh [--root DIR] [--version X.Y.Z] [--out DIR]
 # --root packages another built checkout (for example a clean worktree of a

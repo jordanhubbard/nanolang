@@ -1,6 +1,7 @@
 #define _POSIX_C_SOURCE 200809L
 #define _DARWIN_C_SOURCE 1
 #include "service_driver.h"
+#include "self_exe.h"
 #include "service_lowering.h"
 #include "nanoisa/file_source_snapshot.h"
 #include <sys/stat.h>
@@ -9,21 +10,9 @@
 char *nl_service_product_root(const char *executable) {
     const char *configured=getenv("NANO_ROOT");
     if(configured && *configured)return realpath(configured,NULL);
-    char *path=strchr(executable,'/')?realpath(executable,NULL):NULL;
-    if(!path && !strchr(executable,'/')) {
-        const char *search=getenv("PATH");
-        for(const char *part=search;part;) {
-            const char *end=strchr(part,':');size_t size=end?(size_t)(end-part):strlen(part);
-            size_t length=strlen(executable);
-            if(size>SIZE_MAX-length-3)return NULL;
-            char *candidate=malloc(size+length+3);if(!candidate)return NULL;
-            if(size){memcpy(candidate,part,size);candidate[size]=0;}else strcpy(candidate,".");
-            strcat(candidate,"/");strcat(candidate,executable);
-            if(access(candidate,X_OK)==0)path=realpath(candidate,NULL);
-            free(candidate);if(path)break;
-            part=end?end+1:NULL;
-        }
-    }
+    /* I ask the OS for my executable before trusting argv[0] (see self_exe.h). */
+    char exe[PATH_MAX];
+    char *path=nl_self_exe_path(executable,exe,sizeof exe)?strdup(exe):NULL;
     if(!path)return NULL;
     char *slash=strrchr(path,'/');if(!slash){free(path);return NULL;}*slash=0;
     slash=strrchr(path,'/');if(!slash){free(path);return NULL;}*slash=0;
