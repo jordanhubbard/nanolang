@@ -978,6 +978,7 @@ void free_ast(ASTNode *node);
 bool type_check(ASTNode *program, Environment *env);
 bool type_check_module(ASTNode *program, Environment *env);  /* Type check without requiring main */
 bool type_check_root_shadows(ASTNode *program, Environment *env);
+int typecheck_error_count(void);
 /* I borrow checked callback metadata for map result allocation during lowering. */
 Type map_transform_result_type(ASTNode *callback, Environment *env);
 Type filter_predicate_element_type(ASTNode *callback, Environment *env);

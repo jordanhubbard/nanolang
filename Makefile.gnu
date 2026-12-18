@@ -7373,3 +7373,17 @@ test-source-array-bounds-routes: $(COMPILER_C) nano_virt nano_vm nvm2c nvm2c-run
 	python3 -m unittest -v tests.test_source_array_bounds_routes
 
 test-units: test-source-array-bounds-routes
+
+# I keep NanoVirt emission parameter/local metadata inside its function scope (#1183).
+.PHONY: test-nanovirt-parameter-scope
+test-nanovirt-parameter-scope: nano_virt nano_vm $(COMPILER_C)
+	@python3 -m unittest -v tests.test_nanovirt_parameter_scope
+
+test-units: test-nanovirt-parameter-scope
+
+# I keep std/env shadows clean and every NanoVirt shadow diagnostic fatal (#1637).
+.PHONY: test-nanovirt-shadow-diagnostics
+test-nanovirt-shadow-diagnostics: nano_virt nano_vm
+	python3 -m unittest -v tests.test_nanovirt_shadow_diagnostics_1637
+
+test-units: test-nanovirt-shadow-diagnostics
