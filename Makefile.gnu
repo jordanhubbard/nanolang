@@ -7588,3 +7588,10 @@ test-list-owner-same-name-local: nano_virt nano_vm $(COMPILER_C)
 	python3 -m unittest -v tests.test_list_owner_same_name_local
 
 test-units: test-list-owner-same-name-local
+
+# #1146: direct-call arguments keep the declared nominal record identity, before publication.
+.PHONY: test-direct-call-record-identity
+test-direct-call-record-identity: $(COMPILER_C) nano_virt nano_vm
+	python3 -m unittest -v tests.test_direct_call_record_identity
+
+test-units: test-direct-call-record-identity
