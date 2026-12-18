@@ -7346,3 +7346,10 @@ test-regex-replace-all-bounds:
 	python3 -m unittest -v tests.test_regex_replace_all_bounds
 
 test-units: test-regex-replace-all-bounds
+
+# Issue #1133: I call real JSON/filesystem array artifacts through their actual
+# DynArray producer/cleanup function types under Clang function-type checks.
+.PHONY: test-array-adapter-function-types
+test-array-adapter-function-types: nvm2c $(BIN_DIR)/nanoisa
+	python3 -m unittest -v tests.test_array_adapter_function_types
+test-nvm2c: test-array-adapter-function-types
