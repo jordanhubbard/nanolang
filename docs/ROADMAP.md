@@ -11971,7 +11971,7 @@ Deliverables - ALL COMPLETE:
 - [x] Computable Evaluator - I have a fuel-based reference interpreter with a soundness proof.
 - [x] OCaml Extraction - I can extract my reference interpreter for testing against my C implementation.
 - [x] Bounded production bridge (#1287): for my F1 int/bool let fragment, Coq proves typing, NanoCore `eval` and reference NanoISA machine agreement, and an extracted checker accepts real exporter, nano_virt, nano_vm and nvm2c artifacts only when they match; exporter, lowering and decoder mutation controls are rejected. I fixed my exporter's unscoped block `let`. The C parser, container parse, VM and native code remain observed, not refined. [Boundary](PRODUCTION_BRIDGE.md).
-- [ ] I explain why my `codegen.c` operand-order swap does not reach emitted NanoISA, and add a real operand-order lowering mutation control (#1622).
+- [x] I explain why my `codegen.c` operand-order swap does not reach emitted NanoISA, and add a real operand-order lowering mutation control (#1622). `compile_expr` (`src/nanovirt/codegen.c`, binary `AST_PREFIX_OP` branch) fixes the order. The original witness was mirror-symmetric, so the swap emitted identical bytes. `test_operand_order_mutation_is_rejected` shows the checker rejects the swap on an asymmetric witness; see `docs/PRODUCTION_BRIDGE.md`.
 
 Statistics: I have approximately 6,170 lines of Coq, 193 theorems/lemmas, 0 axioms, and 0 Admitted proofs.
 

@@ -122,7 +122,18 @@ HANDWRITTEN = [
                      "    return (!= (== n 42) (== 1 2))\n}\n", "true"),
     ("operand_order", "fn calc() -> int {\n    let a: int = 10\n    let b: int = 3\n"
                       "    return (- (- a b) (- b a))\n}\n", "14"),
+    # Not mirror-symmetric, so a lowering that swaps every binary operand
+    # emits different bytes for it (#1622).
+    ("operand_order_asymmetric", "fn calc() -> int {\n    let a: int = 10\n    let b: int = 3\n"
+                                 "    return (- (- a b) (* b b))\n}\n", "-2"),
 ]
+
+# #1622: the generic binary path of compile_expr (src/nanovirt/codegen.c)
+# compiles args[0], then args[1], then the operator. Nothing after it reorders
+# operands. Swapping these two lines is the operand-order lowering mutation.
+OPERAND_LINES = ("            compile_numeric_expr(cg, args[0], left, float_op && !array_op);\n",
+                 "            compile_numeric_expr(cg, args[1], right, float_op && !array_op);\n")
+OPERAND_SWAP = [(OPERAND_LINES[0] + OPERAND_LINES[1], OPERAND_LINES[1] + OPERAND_LINES[0])]
 
 OVERFLOW = ("fn calc() -> int {\n    let x: int = 9223372036854775807\n"
             "    return (- (+ x 1) 1)\n}\n")
@@ -243,10 +254,14 @@ class ProductionBridgeTest(unittest.TestCase):
 
     def _mutant(self, source, replacements, name):
         with open(os.path.join(ROOT, source)) as f:
-            text = f.read()
+            original = text = f.read()
         for old, new in replacements:
             self.assertIn(old, text, "mutation anchor vanished from %s" % source)
             text = text.replace(old, new, 1)
+        # Replacements apply in sequence. A swap written as two single-line
+        # replacements, [(A, B), (B, A)], turns A into B and then turns that
+        # first B back into A. The result is the original file, so I refuse it.
+        self.assertNotEqual(text, original, "mutation %s left %s unchanged" % (name, source))
         path = os.path.join(self.tmp, name + "_" + os.path.basename(source))
         with open(path, "w") as f:
             f.write(text)
@@ -332,6 +347,39 @@ class ProductionBridgeTest(unittest.TestCase):
                                 nano_virt=exe, native=False)
                 self.assertEqual(art.check(),
                                  (1, "REJECT: emitted NanoISA differs from my reference lowering"))
+
+    def test_operand_order_mutation_is_rejected(self):
+        """#1622: the operand-order mutation reaches the emitted NanoISA.
+
+        I swap the two operand-compilation lines in compile_expr and require
+        the checker to reject what that lowering emits. The issue's original
+        witness (- (- a b) (- b a)) is mirror-symmetric. Swapping the operands
+        of every node maps it to itself, so the mutant's bytes are identical
+        and the program cannot tell the two lowerings apart.
+        """
+        exe = self._build_lowering("operand_swap", OPERAND_SWAP)
+        by_name = {name: (src, expected) for name, src, expected in HANDWRITTEN}
+
+        src, _ = by_name["operand_order_asymmetric"]
+        art = Artifacts(os.path.join(self.tmp, "mo_asym"), src, nano_virt=exe, native=False)
+        with open(art.files["vm.out"]) as f:
+            self.assertEqual(f.read().strip(), "16")
+        self.assertEqual(art.check(),
+                         (1, "REJECT: emitted NanoISA differs from my reference lowering"))
+
+        src, expected = by_name["operand_order"]
+        good = Artifacts(os.path.join(self.tmp, "mo_sym_good"), src, native=False)
+        bad = Artifacts(os.path.join(self.tmp, "mo_sym_bad"), src, nano_virt=exe, native=False)
+        with open(good.files["code"]) as f, open(bad.files["code"]) as g:
+            self.assertEqual(f.read(), g.read())
+        with open(bad.files["vm.out"]) as f:
+            self.assertEqual(f.read().strip(), expected)
+
+    def test_self_cancelling_swap_is_refused(self):
+        with self.assertRaises(AssertionError):
+            self._mutant("src/nanovirt/codegen.c",
+                         [(OPERAND_LINES[0], OPERAND_LINES[1]),
+                          (OPERAND_LINES[1], OPERAND_LINES[0])], "self_cancelling")
 
     def test_decoder_mutations_are_rejected(self):
         art = Artifacts(os.path.join(self.tmp, "md"), HANDWRITTEN[0][1], native=False)
