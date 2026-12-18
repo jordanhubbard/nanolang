@@ -73,7 +73,7 @@
 ## My Symbol-prefix map-key refusal (#1263)
 
 - [x] Under #1263 I localize the retained Symbol-prefix refusal on main. The exact 814560-byte module (SHA `a094d39d…6ae8`) runs `SCOPE-COPY-OK` in the current VM, so the fixture is sound. A private diagnostic `nvm2c` (outside product source) gets past an unrelated import gap. The shape refusal then disappears when I detach only the `HM_SET` key in `tc_global_prefix_begin` (fn 663, off 93); a control at another key still refuses. That shows a C translator map-key constraint defect. `make test-symbol-prefix-map-key` keeps the VM control and an expected-failure translation test. Evidence: `docs/evidence/symbol-prefix-map-key-1263-20261215/`.
-- [ ] Under #1626 the C owner ports the checked map-key view (#1302) to main's nvm2c and binds `vm_bytes_from_string` (#1110), so the retained module translates and runs natively within the original 600/60 limits.
+- [x] Under #1626 I port the checked map-key view (#1302) to main's nvm2c: an STR/UNK `HM_*` key now constrains a separate `nvm_shape_checked_payload` view, so it no longer equates its producer with exact map storage. I also bind `vm_bytes_from_string` to an exact builtin host ABI that returns an integer array (the VM's ELEM_INT result). The retained module translates and prints `SCOPE-COPY-OK` in ordinary and ASan/UBSan native profiles within the original 600/60 limits. `make test-symbol-prefix-map-key` is now an ordinary test.
 
 ## My ephemeral static-array arguments (#1266)
 

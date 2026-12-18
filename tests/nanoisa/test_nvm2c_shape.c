@@ -791,6 +791,52 @@ static void test_byte_integer_payload(void) {
     nvm_shape_destroy(&g);
 }
 
+/* Issue #1626: a checked map-key use does not make its producer exact. */
+static void test_checked_payload_view(void) {
+    for (int checked = 0; checked < 2; ++checked) {
+        NvmShapeGraph g = {0};
+        NvmShapeId producer = nvm_shape_new(&g, NVM_SHAPE_UNKNOWN);
+        NvmShapeId key = nvm_shape_new(&g, NVM_SHAPE_STRING);
+        if (checked) CHECK(nvm_shape_checked_payload(&g, producer, key));
+        else CHECK(nvm_shape_unify(&g, producer, key)); /* former HM_* equation */
+        NvmShapeId optional = nvm_shape_new(&g, NVM_SHAPE_OPTIONAL);
+        CHECK(nvm_shape_unify(&g, nvm_shape_child(&g, optional, 0),
+                              nvm_shape_new(&g, NVM_SHAPE_STRING)));
+        CHECK(nvm_shape_convert(&g, optional, producer));
+        CHECK(nvm_shape_solve_conversions(&g) == checked);
+        if (checked) {
+            CHECK(nvm_shape_kind(&g, producer) == NVM_SHAPE_OPTIONAL);
+            CHECK(nvm_shape_kind(&g, nvm_shape_child(&g, producer, 0)) == NVM_SHAPE_STRING);
+            CHECK(nvm_shape_kind(&g, key) == NVM_SHAPE_STRING);
+            CHECK(nvm_shape_root(&g, producer) != nvm_shape_root(&g, key));
+        } else CHECK(g.error && strstr(g.error, "cannot widen") != NULL);
+        nvm_shape_destroy(&g);
+    }
+    {   /* The checked payload remains exact: a wrong payload still refuses. */
+        NvmShapeGraph g = {0};
+        NvmShapeId producer = nvm_shape_new(&g, NVM_SHAPE_OPTIONAL);
+        CHECK(nvm_shape_unify(&g, nvm_shape_child(&g, producer, 0),
+                              nvm_shape_new(&g, NVM_SHAPE_INT)));
+        NvmShapeId key = nvm_shape_new(&g, NVM_SHAPE_STRING);
+        CHECK(nvm_shape_checked_payload(&g, producer, key));
+        CHECK(!nvm_shape_solve_conversions(&g));
+        CHECK(g.error != NULL);
+        nvm_shape_destroy(&g);
+    }
+    {   /* An exact string producer flows; an unresolved one stays unconstrained. */
+        NvmShapeGraph g = {0};
+        NvmShapeId exact = nvm_shape_new(&g, NVM_SHAPE_STRING);
+        NvmShapeId unresolved = nvm_shape_new(&g, NVM_SHAPE_UNKNOWN);
+        NvmShapeId key = nvm_shape_new(&g, NVM_SHAPE_STRING);
+        CHECK(nvm_shape_checked_payload(&g, exact, key));
+        CHECK(nvm_shape_checked_payload(&g, unresolved, key));
+        CHECK(nvm_shape_solve_conversions(&g));
+        CHECK(nvm_shape_kind(&g, unresolved) == NVM_SHAPE_UNKNOWN);
+        CHECK(nvm_shape_kind(&g, key) == NVM_SHAPE_STRING);
+        nvm_shape_destroy(&g);
+    }
+}
+
 int main(void) {
     {
         NvmShapeGraph g = {0};
@@ -804,6 +850,7 @@ int main(void) {
         CHECK(g.error != NULL);
         nvm_shape_destroy(&g);
     }
+    test_checked_payload_view();
     test_finite_variant_integer_array();
     test_explicit_variant_scalar_storage();
     test_numeric_union_payload();

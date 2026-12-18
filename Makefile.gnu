@@ -7631,8 +7631,9 @@ test-release-delivery-plan:
 
 test-units: test-release-delivery-plan
 
+# I translate, compile and run the retained #1263 module natively (#1626).
 .PHONY: test-symbol-prefix-map-key
-test-symbol-prefix-map-key: nano_vm nvm2c
+test-symbol-prefix-map-key: nano_vm nvm2c nanoisa_dump
 	python3 -m unittest -v tests.test_symbol_prefix_map_key_1263
 
 test-units: test-symbol-prefix-map-key
