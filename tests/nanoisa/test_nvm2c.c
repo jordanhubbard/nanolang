@@ -5011,6 +5011,33 @@ static void test_record_array_literals(void) {
         free(c);
         nvm_module_free(m);
     }
+    /* Issue #1256 negative guard: the literal field join admits only a tagged
+     * field whose shape equals the exact scalar field. An optional map
+     * projection beside an exact string or int field stays refused by the
+     * shape graph in both element orders. tests/test_nvm2c_record_literal_join.py
+     * qualifies the accepted typechecker witness end to end. */
+    for (int tagged_first = 0; tagged_first < 2; ++tagged_first) {
+        for (int strings = 0; strings < 2; ++strings) {
+            const char *tagged = "PUSH_I64 7\nLOAD_LOCAL 0\nPUSH_STR key\nHM_GET\nAGG_PACK 0 0 0 2\n";
+            const char *exact = strings ? "PUSH_I64 1\nPUSH_STR text\nAGG_PACK 0 0 0 2\n"
+                                        : "PUSH_I64 1\nPUSH_I64 5\nAGG_PACK 0 0 0 2\n";
+            char source[4096], error[256] = {0};
+            snprintf(source, sizeof source,
+                ".string key \"key\"\n.string text \"hello\"\n.string val \"abc\"\n.entry main\n"
+                ".function main 0 2 0 int 1\nHM_NEW 5 %d\nSTORE_LOCAL 0\n"
+                "LOAD_LOCAL 0\nPUSH_STR key\n%s\nHM_SET\nPOP\n%s%sARR_LITERAL 8 2\nARR_LEN\nRET\n.end\n",
+                strings ? 5 : 1, strings ? "PUSH_STR val" : "PUSH_I64 3",
+                tagged_first ? tagged : exact, tagged_first ? exact : tagged);
+            NvmModule *m = assemble_ok(source, "optional and exact record-array literal fields");
+            if (!m) continue;
+            char *c = nvm2c_emit(m, error, sizeof error);
+            CHECK(c == NULL && strstr(error, "shape"),
+                  "I keep refusing an optional projection beside an exact literal field");
+            if (c) fprintf(stderr, "    unexpected joined literal translation\n");
+            free(c);
+            nvm_module_free(m);
+        }
+    }
 }
 
 static void test_array_valued_record_fields(void) {

@@ -7363,3 +7363,10 @@ test-regex-replace-all-bounds:
 	python3 -m unittest -v tests.test_regex_replace_all_bounds
 
 test-units: test-regex-replace-all-bounds
+
+# #1256: nvm2c joins a tagged and an exact scalar record-array literal field.
+.PHONY: test-nvm2c-record-literal-join
+test-nvm2c-record-literal-join: nano_virt nano_vm nvm2c nvm2c-runtime
+	python3 -m unittest -v tests.test_nvm2c_record_literal_join
+
+test-units: test-nvm2c-record-literal-join
