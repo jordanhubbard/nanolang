@@ -86,7 +86,10 @@ NL_WIN_COMPAT_LIB := lib/windows/libnl_posix_compat.a
 NL_WIN_COMPAT_CFLAGS := -I$(NL_WIN_COMPAT_DIR)/include -include $(NL_WIN_COMPAT_DIR)/nl_posix_compat.h
 NL_WIN_SYSTEM_LIBS := -ldl -lsystre -ltre -lintl -liconv -lws2_32 -lbcrypt -lcrypt32 -luser32 -ladvapi32 -lpthread
 override CFLAGS += $(NL_WIN_COMPAT_CFLAGS)
-override LDFLAGS += $(NL_WIN_COMPAT_LIB) $(NL_WIN_SYSTEM_LIBS) -static
+# Windows gives the main thread 1 MiB of stack; Linux gives 8 MiB. My
+# recursive compiler passes overflowed it (0xC00000FD), so I reserve 16 MiB.
+NL_WIN_STACK_LDFLAGS := -Wl,--stack,16777216
+override LDFLAGS += $(NL_WIN_COMPAT_LIB) $(NL_WIN_SYSTEM_LIBS) $(NL_WIN_STACK_LDFLAGS) -static
 export NL_WINDOWS
 else
 NL_WINDOWS :=

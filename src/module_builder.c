@@ -3878,6 +3878,9 @@ static bool module_compile_prefix(ModuleBuildMetadata *meta, char *prefix, size_
 #if !defined(__APPLE__)
     if (!retained && !assembler) ok &= module_build_append(prefix, capacity, " -D_POSIX_C_SOURCE=200809L");
 #endif
+#ifdef _WIN32
+    if (!retained && !assembler) ok &= module_append_platform_cflags(prefix, capacity);
+#endif
     for (size_t i = 0; i < meta->pkg_config_count; i++) {
 #ifdef __APPLE__
         if (module_pkg_is_native_framework(meta, meta->pkg_config[i])) continue;
@@ -5802,6 +5805,24 @@ static ModuleBuildInfo* module_build_staged(ModuleBuilder *builder __attribute__
             /* I retain every object path even when a large module closure
              * exceeds the former fixed command buffer. Quoting remains exact. */
             char *combine_cmd = NULL;
+#ifdef _WIN32
+            (void)cc; /* the archiver, not the compiler driver, combines here */
+            /* lld's COFF linker has no relocatable (-r) link. I combine the
+             * units into an archive under the same object path; lld reads
+             * archives by content, not by name, when it links the program. */
+            {
+                const char *archiver = getenv("AR");
+                char *quoted_output = module_quote_path(object_file);
+                command_ok &= quoted_output &&
+                    module_append_fragment(&combine_cmd, "rm -f") &&
+                    module_append_fragment(&combine_cmd, quoted_output) &&
+                    module_append_fragment(&combine_cmd, "&&") &&
+                    module_append_fragment(&combine_cmd, archiver && *archiver ? archiver : "llvm-ar") &&
+                    module_append_fragment(&combine_cmd, "rcs") &&
+                    module_append_fragment(&combine_cmd, quoted_output);
+                free(quoted_output);
+            }
+#else
             command_ok &= module_append_fragment(&combine_cmd, cc);
 #ifdef __APPLE__
             command_ok &= module_append_fragment(&combine_cmd, "-nostdlib -r");
@@ -5812,6 +5833,7 @@ static ModuleBuildInfo* module_build_staged(ModuleBuilder *builder __attribute__
             command_ok &= quoted_output && module_append_fragment(&combine_cmd, "-o") &&
                           module_append_fragment(&combine_cmd, quoted_output);
             free(quoted_output);
+#endif
             for (size_t i = 0; i < meta->c_sources_count; i++) {
                 char *quoted = src_objects[i] ? module_quote_path(src_objects[i]) : NULL;
                 command_ok &= quoted && module_append_fragment(&combine_cmd, quoted);
@@ -5854,7 +5876,17 @@ static ModuleBuildInfo* module_build_staged(ModuleBuilder *builder __attribute__
             return NULL;
         }
 
-        if (shared_dir_ok) {
+#ifdef _WIN32
+        /* A Windows DLL cannot leave my runtime symbols undefined for the host
+         * to bind at load time (no --allow-shlib-undefined or dynamic_lookup).
+         * Native programs link the module object directly, so I build that and
+         * no interpreter/VM FFI library; those engines report the foreign
+         * function as unresolved (#1685 follow-up). */
+        const bool build_shared_library = false;
+#else
+        const bool build_shared_library = true;
+#endif
+        if (shared_dir_ok && build_shared_library) {
             char lib_cmd[65537] = {0}; /* I size this for every shared object path. */
             command_ok &= module_shared_link_command(meta, flags, object_file, shared_lib,
                                                       build_dir, lib_cmd, sizeof(lib_cmd));

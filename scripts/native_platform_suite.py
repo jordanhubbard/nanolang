@@ -224,7 +224,7 @@ def cmd_run(args) -> int:
     disagreements = []
     by_case: dict[str, dict[str, str]] = {}
     for res in results:
-        if res["status"] == "pass":
+        if res["status"] == "pass" and "stdout_sha256" in res:
             by_case.setdefault(res["id"], {})[res["backend"]] = res["stdout_sha256"]
     for ident, digests in by_case.items():
         if len(set(digests.values())) > 1:

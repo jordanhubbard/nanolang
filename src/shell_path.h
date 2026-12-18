@@ -41,6 +41,44 @@ static inline bool module_append_include(char *buffer, size_t capacity, const ch
     return module_append_path_flag(buffer, capacity, "-I", path);
 }
 
+/* Native Windows (#1685): every C compile of my runtime, module or generated
+ * code uses the same POSIX compat layer that built me. I find it beside my
+ * own executable (<root>/bin/x.exe -> <root>/src/platform/windows), which is
+ * the source tree and the release archive layout alike. Elsewhere I add
+ * nothing. */
+static inline bool module_platform_compat_dir(char *out, size_t capacity) {
+#ifdef _WIN32
+    char exe[4096];
+    ssize_t length = readlink("/proc/self/exe", exe, sizeof(exe) - 1);
+    if (length <= 0 || (size_t)length >= sizeof(exe) - 1) return false;
+    exe[length] = '\0';
+    for (int level = 0; level < 2; level++) {
+        char *slash = strrchr(exe, '/');
+        if (!slash) return false;
+        *slash = '\0';
+    }
+    int written = snprintf(out, capacity, "%s/src/platform/windows", exe);
+    return written > 0 && (size_t)written < capacity;
+#else
+    (void)out; (void)capacity;
+    return false;
+#endif
+}
+
+static inline bool module_append_platform_cflags(char *buffer, size_t capacity) {
+#ifdef _WIN32
+    char dir[4096], include[4200], header[4200];
+    if (!module_platform_compat_dir(dir, sizeof(dir))) return false;
+    snprintf(include, sizeof(include), "%s/include", dir);
+    snprintf(header, sizeof(header), "%s/nl_posix_compat.h", dir);
+    return module_append_include(buffer, capacity, include) &&
+           module_append_path_flag(buffer, capacity, "-include ", header);
+#else
+    (void)buffer; (void)capacity;
+    return true;
+#endif
+}
+
 /* I grow the complete link closure without silently dropping later inputs. */
 static inline bool module_append_fragment(char **buffer, const char *fragment) {
     size_t used = *buffer ? strlen(*buffer) : 0;

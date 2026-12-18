@@ -1710,8 +1710,9 @@ static int compile_file(const char *input_file, const char *output_file, Compile
             module_append_path_flag(windows_compat_flags, sizeof(windows_compat_flags), "-include ", compat_header) &&
             module_append_path_flag(runtime_files, sizeof(runtime_files), "", compat_source) &&
             include_paths_valid;
-        const char *windows_libs = " -static -ldl -lsystre -ltre -lintl -liconv -lws2_32 -lbcrypt"
-                                   " -lcrypt32 -luser32 -ladvapi32 -lpthread";
+        /* Windows' 1 MiB default main stack is far below POSIX's 8 MiB. */
+        const char *windows_libs = " -static -Wl,--stack,16777216 -ldl -lsystre -ltre -lintl -liconv"
+                                   " -lws2_32 -lbcrypt -lcrypt32 -luser32 -ladvapi32 -lpthread";
         if (strlen(windows_libs) >= sizeof(runtime_files) - strlen(runtime_files)) include_paths_valid = false;
         else strcat(runtime_files, windows_libs);
     }

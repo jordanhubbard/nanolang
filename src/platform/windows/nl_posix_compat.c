@@ -537,7 +537,6 @@ static int nl_win_status_from_exit(DWORD code, int killed_by) {
     case 0x40000015u: return SIGABRT; /* STATUS_FATAL_APP_EXIT from abort() */
     default: break;
     }
-    if (code == 3) return SIGABRT; /* UCRT abort() exit code */
     if (code >= 129 && code <= 128 + 31 && code - 128 == SIGALRM) return SIGALRM;
     return (int)((code & 0xffu) << 8);
 }
