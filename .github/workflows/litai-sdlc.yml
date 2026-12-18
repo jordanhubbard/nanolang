@@ -89,6 +89,26 @@ jobs:
             printf 'NMS_RUNTIME_OPT=%s/bin/opt\n' "$llvm_prefix"
           } >> "$GITHUB_ENV"
 
+      # literate-ai 1.5.2 requires cryptography==50.0.1, which publishes no
+      # win_arm64 wheel (first one is 51.0.0), so pip builds it from source
+      # there. I give that build a static arm64 OpenSSL from vcpkg instead of
+      # loosening the pin or falling back to an emulated x64 Python.
+      - name: Provide OpenSSL for the pinned cryptography build (Windows)
+        if: runner.os == 'Windows'
+        timeout-minutes: 45
+        shell: pwsh
+        run: |
+          $root = $env:VCPKG_INSTALLATION_ROOT
+          if (-not $root -or -not (Test-Path "$root\vcpkg.exe")) {
+            $root = "$env:RUNNER_TEMP\vcpkg"
+            git clone --depth 1 https://github.com/microsoft/vcpkg $root
+            & "$root\bootstrap-vcpkg.bat" -disableMetrics
+          }
+          & "$root\vcpkg.exe" install openssl:arm64-windows-static-md
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          "OPENSSL_DIR=$root\installed\arm64-windows-static-md" >> $env:GITHUB_ENV
+          "OPENSSL_STATIC=1" >> $env:GITHUB_ENV
+
       - name: Python test dependencies
         run: python -m pip install --upgrade pyyaml
 
