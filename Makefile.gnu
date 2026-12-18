@@ -7349,6 +7349,12 @@ test-native-c-keyword-locals: $(COMPILER_C) nano_virt nano_vm
 
 test-units: test-native-c-keyword-locals
 
+.PHONY: test-native-result-string-equality
+test-native-result-string-equality: $(COMPILER_C) nano_virt nano_vm
+	python3 -m unittest -v tests.test_native_result_string_equality
+
+test-units: test-native-result-string-equality
+
 .PHONY: test-http-server-header
 test-http-server-header:
 	python3 -m unittest -v tests.test_http_server_header
