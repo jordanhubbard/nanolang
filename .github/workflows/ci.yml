@@ -303,9 +303,16 @@ jobs:
 
   examples:
     name: Strict examples (${{ matrix.arch }})
+    # `make examples` is a pre-release qualification gate, not a per-PR check
+    # (task 01a287cb): .github/workflows/pre-release-examples.yml builds every
+    # example on Linux x64, Linux ARM64 and macOS ARM64 before a release, and
+    # tests/test_pre_release_examples.py fails if this job runs it again.
+    # I keep this job and its name because the live ruleset still requires the
+    # "Strict examples (x64)" context; until the owner renames that context it
+    # runs the focused escaped-example regressions, which take about 2 minutes.
     # I retain this context identity and use my admitted GNU-as2.42 image.
     runs-on: ubuntu-24.04
-    timeout-minutes: 75
+    timeout-minutes: 30
     permissions:
       contents: read
     strategy:
@@ -319,70 +326,23 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Install Python dependencies
-        shell: bash
-        run: |
-          # Already satisfied on some images; skip rather than fight the
-          # environment. Where pip refuses under PEP 668
-          # (externally-managed-environment, seen on the arm64 runners), retry
-          # with --break-system-packages: this is a throwaway CI environment,
-          # not a system Python worth protecting.
-          python3 -c 'import yaml' 2>/dev/null && exit 0
-          python3 -m pip install --user --upgrade pyyaml \
-            || python3 -m pip install --user --break-system-packages --upgrade pyyaml
-          python3 -c 'import yaml'
-
-      - name: Install example dependencies (Ubuntu)
-        if: runner.os == 'Linux'
+      - name: Install regression dependencies
         timeout-minutes: 25
         run: |
           ./scripts/ci-apt-install.sh \
-            build-essential \
-            pkg-config \
+            build-essential pkg-config \
             libssl-dev libffi-dev \
-            libsdl2-dev \
-            libsdl2-image-dev \
-            libsdl2-mixer-dev \
-            libsdl2-ttf-dev \
-            libncurses-dev \
-            libreadline-dev \
-            libevent-dev \
-            libuv1-dev \
-            libbullet-dev \
-            libglfw3-dev \
-            libglew-dev \
-            freeglut3-dev
-
-      - name: Install example dependencies (macOS)
-        if: runner.os == 'macOS'
-        timeout-minutes: 20
-        run: |
-          ./scripts/ci-brew-install.sh \
-            gcc \
-            pkg-config \
-            openssl \
-            sdl2 \
-            sdl2_image \
-            sdl2_mixer \
-            sdl2_ttf \
-            readline \
-            libevent \
-            libuv \
-            bullet \
-            glfw \
-            glew \
-            freeglut
+            libsdl2-dev libsdl2-image-dev libsdl2-mixer-dev libsdl2-ttf-dev \
+            libncurses-dev libreadline-dev \
+            libevent-dev libuv1-dev libbullet-dev \
+            libglfw3-dev libglew-dev freeglut3-dev
 
       - name: Build C reference compiler
         run: make stage1
 
       - name: Run escaped-example regressions
-        timeout-minutes: 2
+        timeout-minutes: 5
         run: make test-examples-regressions
-
-      - name: Build every available example strictly
-        timeout-minutes: 40
-        run: make examples EXAMPLES_TIMEOUT=2400
 
   instrumented-image:
     name: Immutable instrumented toolchain
