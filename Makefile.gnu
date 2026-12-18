@@ -7595,3 +7595,14 @@ test-direct-call-record-identity: $(COMPILER_C) nano_virt nano_vm
 	python3 -m unittest -v tests.test_direct_call_record_identity
 
 test-units: test-direct-call-record-identity
+
+# #1145: I bind nominal annotations under the declared module owner and restore context.
+.PHONY: test-declared-module-annotation-owner test-nominal-owner-context
+test-nominal-owner-context: $(COMMON_OBJECTS) $(RUNTIME_OBJECTS)
+	$(CC) $(CFLAGS) -UNDEBUG -o $(OBJ_DIR)/test_nominal_owner_context tests/test_nominal_owner_context.c $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(LDFLAGS)
+	@$(OBJ_DIR)/test_nominal_owner_context
+
+test-declared-module-annotation-owner: $(COMPILER_C) nano_virt nano_vm nvm2c test-nominal-owner-context
+	python3 -m unittest -v tests.test_declared_module_annotation_owner
+
+test-units: test-declared-module-annotation-owner
