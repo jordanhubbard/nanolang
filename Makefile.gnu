@@ -7498,6 +7498,12 @@ test-nvm2c-record-literal-join: nano_virt nano_vm nvm2c nvm2c-runtime
 
 test-units: test-nvm2c-record-literal-join
 
+.PHONY: test-nvm2c-byte-integer-join
+test-nvm2c-byte-integer-join: $(COMPILER_C) nano_virt nano_vm $(BIN_DIR)/nanoisa nvm2c nvm2c-runtime
+	python3 -m unittest -v tests.test_nvm2c_byte_integer_join
+
+test-units: test-nvm2c-byte-integer-join
+
 .PHONY: test-nvm2c-record-field-array-join
 test-nvm2c-record-field-array-join: nano_virt nano_vm nvm2c nvm2c-runtime nanoisa_dump
 	python3 -m unittest -v tests.test_nvm2c_record_field_array_join

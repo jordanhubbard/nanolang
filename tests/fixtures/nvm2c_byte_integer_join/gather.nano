@@ -1,0 +1,20 @@
+fn gather(bytes: array<u8>, from_byte: bool) -> array<int> {
+    let mut value: int = 0
+    if from_byte { set value (at bytes 0) }
+    let mut values: array<int> = []
+    set values (array_push values value)
+    return values
+}
+shadow gather {
+    let bytes: array<u8> = [255]
+    let chosen: array<int> = (gather bytes true)
+    let zero: array<int> = (gather bytes false)
+    assert (== (at chosen 0) 255)
+    assert (== (at zero 0) 0)
+}
+fn main() -> int {
+    let bytes: array<u8> = [255]
+    let values: array<int> = (gather bytes true)
+    (println (at values 0))
+    return 0
+}
