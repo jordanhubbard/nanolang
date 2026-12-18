@@ -1381,6 +1381,17 @@ test-eval: $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(OBJ_DIR)/test_interpreter_ffi_
 	@./tests/test_eval
 	@rm -f tests/test_eval
 
+# #1147: I resolve a callee's globals by checked declaration, not caller spelling.
+.PHONY: test-eval-global-bindings test-eval-global-binding-ownership
+test-eval-global-bindings: $(COMPILER_C) nano_virt nano_vm nvm2c nvm2c-runtime
+	python3 -m unittest -v tests.test_eval_global_bindings
+
+test-eval-global-binding-ownership: $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(OBJ_DIR)/test_interpreter_ffi_native.so $(OBJ_DIR)/eval_io_faults.o $(OBJ_DIR)/eval_clock_test.o
+	$(CC) $(CFLAGS) -o $(OBJ_DIR)/test_eval_global_binding_ownership tests/test_eval_global_binding_ownership.c $(filter-out $(OBJ_DIR)/eval.o $(OBJ_DIR)/eval/eval_io.o,$(COMMON_OBJECTS)) $(OBJ_DIR)/eval_clock_test.o $(OBJ_DIR)/eval_io_faults.o $(RUNTIME_OBJECTS) $(LDFLAGS)
+	@$(OBJ_DIR)/test_eval_global_binding_ownership
+
+test-units: test-eval-global-bindings test-eval-global-binding-ownership
+
 .PHONY: test-bench
 test-bench: stage1
 	@echo "Running bench runner unit tests..."
