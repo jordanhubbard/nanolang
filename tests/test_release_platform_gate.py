@@ -99,6 +99,10 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(g["if"], "always()")
         self.assertIn("release_platform_gate.py aggregate", "\n".join(s.get("run", "") for s in g["steps"]))
 
+    def test_legs_skip_evidence_paths_too_long_for_windows(self):
+        checkout = self.wf["jobs"]["platform"]["steps"][0]
+        self.assertIn("!/docs/evidence/*", checkout["with"]["sparse-checkout"])
+
     def test_runs_on_release_events_not_per_pull_request(self):
         self.assertIn("workflow_dispatch", self.on)
         self.assertIn("v*", self.on["push"]["tags"])
