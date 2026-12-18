@@ -145,6 +145,13 @@ class ClassificationTests(unittest.TestCase):
         self.check("", 1, "infra", "setup-dependency-install-failure",
                    setup="dependency-install-failure")
 
+    def test_real_macos_module_package_refusal_is_infra(self):
+        # Captured from hosted run 50244536207 (macos-arm64 on xcode-27).
+        log = (FIXTURES / "macos_sdl_mixer_package.log").read_text()
+        result = self.check(log, 2, "infra", "missing-dependency")
+        self.assertIn("SDL2_mixer", result["evidence"])
+        self.assertEqual(result["failed_targets"], ["sdl_nanoviz", "examples-core"])
+
     def test_test_signals(self):
         self.check("  Shadow test 'add' FAILED: 1 failure(s)\nmake: *** [a] Error 1\n", 2,
                    "test", "shadow-test")

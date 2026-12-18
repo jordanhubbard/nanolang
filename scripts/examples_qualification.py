@@ -63,6 +63,7 @@ RULES: list[tuple[str, str, re.Pattern[str]]] = [
          r"^Alarm clock|qualification deadline of \d+ seconds expired"),
         ("infra", "missing-dependency",
          r"Package '?[\w.+-]+'? was not found|No package '[\w.+-]+' found|"
+         r"Package '[\w.+-]+' not found for module|"
          r"fatal error: [\w./+-]+\.h: No such file or directory|"
          r"'[\w./+-]+\.h' file not found|cannot find -l[\w.+-]+|"
          r"library not found for -l[\w.+-]+|command not found"),
