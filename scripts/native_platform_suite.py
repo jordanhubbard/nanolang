@@ -9,7 +9,8 @@ tests/native_platform_suite.json is a NanoLang program that must succeed
   interp  bin/nano interprets it
   vm      bin/nano_virt emits NanoISA bytecode and bin/nano_vm runs it
 
-A case may also name text its stdout must contain. "native_checks" name make
+A case may also name text its stdout must contain, and "serial": true keeps a
+case that writes fixed paths out of the parallel pool. "native_checks" name make
 targets (C unit tests such as test-posix-compat) that must pass on the listed
 platforms; I pass CC through so MSYS2 builds use clang. Every backend run of the
 same case must print the same stdout, so the three engines agree with each
@@ -186,7 +187,10 @@ def cmd_run(args) -> int:
     work.mkdir(parents=True, exist_ok=True)
     log_path = out / f"{args.platform}-test-suite.log"
     env = suite_env(root)
-    runs = [(case, backend) for case in manifest["cases"] for backend in case.get("backends", BACKENDS)]
+    runs = [(case, backend) for case in manifest["cases"] if not case.get("serial")
+            for backend in case.get("backends", BACKENDS)]
+    serial_runs = [(case, backend) for case in manifest["cases"] if case.get("serial")
+                   for backend in case.get("backends", BACKENDS)]
     try:
         available = len(os.sched_getaffinity(0))
     except (AttributeError, OSError):
@@ -210,6 +214,8 @@ def cmd_run(args) -> int:
                   f"({_platform.machine()}), {len(runs)} runs, {jobs} jobs\n")
         with concurrent.futures.ThreadPoolExecutor(max_workers=jobs) as pool:
             outcomes = list(pool.map(one, runs))
+        # Serial cases share fixed paths (for example /tmp counters).
+        outcomes.extend(one(item) for item in serial_runs)
         results = []
         for res, text in outcomes:  # manifest order, whatever the finishing order
             log.write(text)
