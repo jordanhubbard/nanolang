@@ -1,11 +1,11 @@
 # Features
 
-**Current public boundary:** [NanoLang 4.5](RELEASE_4.5.md) (`v4.5.0`, covering 4.1–4.5). Last public GitHub Release was `v4.0.0`.
+**Current release:** NanoLang 5.2.0 is in preparation ([what changes and what remains open](RELEASE_5.2.md)); `v5.1.0` is the latest published tag. This catalog was written at the 4.5 cut ([NanoLang 4.5](RELEASE_4.5.md), covering 4.1–4.5); later release notes record what changed since.
 
 This page is a feature catalog. Some examples still use legacy `import` forms; new code uses `module` as in the user guide. The 4.x secure runtime (NSI, capabilities, POSIX fabric, effects-to-policy, trap journal) is documented in [NSI.md](NSI.md), [NSI_FABRIC.md](NSI_FABRIC.md), [NSI_EFFECTS.md](NSI_EFFECTS.md), and the user guide [Secure Runtime](../userguide/guide/08_secure_runtime.md) chapter.
 
-**Version:** 4.5  
-**Status:** Public cut covering 4.1–4.5. I do not claim a Forth Standard System, GNU Emacs, a kernel, or that the system is internationalized.
+**Catalog written for:** 4.5 (still accurate where not superseded by the 5.x release notes)  
+**Status:** Feature catalog. I do not claim a Forth Standard System, GNU Emacs, a kernel, or that the system is internationalized.
 
 ---
 
@@ -62,14 +62,17 @@ I offer these choices so you can use the clearest notation for each situation. M
 
 ### Static Type System
 
-I require explicit type annotations for all variables and parameters.
+I require explicit type annotations for parameters and return types. A `let`
+may omit its annotation when I can infer the type locally and unambiguously
+(see [TYPE_INFERENCE.md](TYPE_INFERENCE.md)).
 
 ```nano
-let x: int = 42              # Explicit type required
+let x: int = 42              # Explicit type
+let z = 7                    # Inferred as int
 let mut y: float = 3.14      # Mutable variable
 ```
 
-My type system ensures safety by disallowing implicit conversions and type inference. I check all types at compile time so that errors are caught before your program runs.
+My type system ensures safety by disallowing implicit conversions. I check all types at compile time so that errors are caught before your program runs.
 
 ---
 

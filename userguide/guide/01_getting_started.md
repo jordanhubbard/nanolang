@@ -1,6 +1,6 @@
 # Getting Started
 
-I currently build on Unix-like systems. Windows users should use WSL2.
+I build on Linux and macOS. My 5.2.0 release platforms are Linux x86_64, macOS arm64 and Windows arm64, but I do not build natively on Windows yet (#1685), so Windows users should use WSL2. The [platform matrix](https://github.com/jordanhubbard/nanolang/blob/main/docs/PLATFORMS.md) has the details.
 
 ## Build
 

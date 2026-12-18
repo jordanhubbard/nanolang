@@ -9,7 +9,7 @@ Welcome to NanoLang! This chapter will get you up and running with a working Nan
 ### Prerequisites
 
 Before installing NanoLang, ensure you have:
-- A Unix-like operating system (Linux, macOS, FreeBSD, or Windows with WSL2)
+- Linux or macOS (FreeBSD builds with `gmake` but is not qualified; on Windows use WSL2). See [docs/PLATFORMS.md](https://github.com/jordanhubbard/nanolang/blob/main/docs/PLATFORMS.md).
 - GCC or Clang compiler
 - Make build tool
 - Git
@@ -28,9 +28,9 @@ This creates the NanoLang compiler at `bin/nanoc`.
 
 ### Platform-Specific Notes
 
-**macOS users:** The build works on both Apple Silicon and Intel Macs.
+**macOS users:** I qualify releases on Apple Silicon (macOS arm64, Xcode 27). Intel Macs are not qualified.
 
-**Windows users:** Install WSL2 (Windows Subsystem for Linux) first:
+**Windows users:** Windows arm64 is a required 5.2.0 release platform, but I do not build natively on Windows yet (#1685). Until I do, install WSL2 (Windows Subsystem for Linux) first:
 
 ```powershell
 # In PowerShell (as Administrator)

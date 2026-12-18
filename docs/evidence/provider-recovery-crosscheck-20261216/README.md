@@ -8,7 +8,7 @@ change no source, assertion, deadline or tool pin. Original receipts stay unchan
 ## What I check
 
 `crosscheck.py` reads the published recovery receipt
-[`carrier-source-cost-linux-20261123`](../carrier-source-cost-linux-20261123/README.md)
+[`carrier-source-cost-linux-20261123`](https://github.com/jordanhubbard/nanolang/blob/bd0164d7eb2b0b315af455ca99297540d53a85ea/docs/evidence/carrier-source-cost-linux-20261123/README.md)
 at `bd0164d7eb2b0b315af455ca99297540d53a85ea` and verifies:
 
 - all 12 `journal/provider-recovery-20261123/` files against both their

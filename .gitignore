@@ -181,4 +181,5 @@ tests/nanoisa/test_nvm2c
 
 # literate-ai pinned runtime (tools/litai/pin.json; scripts/litai_sdlc.py bootstrap)
 .litai-venv/
+.docs-venv/
 .litai-cache/

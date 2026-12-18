@@ -35,6 +35,10 @@ let origin = Point { x: 0, y: 0 }
 
 Named types use `UpperCamelCase`. Values and functions use `snake_case`.
 
+Structs are nominal. A `struct Size { x: int y: int }` is not a `Point`, even
+though its fields match. I refuse a distinct struct at a declared return, a call
+argument or an `array_set`/`array_push` receiver before I publish any output.
+
 ## Unions and Match
 
 ```nano

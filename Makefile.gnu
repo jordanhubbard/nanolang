@@ -3650,6 +3650,23 @@ userguide-check: build $(USERGUIDE_CHECK_TOOL)
 userguide-html: build shadow-check
 	@perl -e 'alarm $(USERGUIDE_TIMEOUT); exec @ARGV; die "I cannot execute the requested command: $$!\n"' python3 scripts/build_userguide.py --check
 
+# Documentation site: `mkdocs build --strict` of docs/ (mkdocs.yml) with the
+# pinned toolchain in tools/docs/requirements.txt. Any broken link, missing
+# anchor or unresolvable relative link fails the build.
+.PHONY: docs-site-check test-mkdocs-repo-links
+DOCS_SITE_VENV ?= .docs-venv
+DOCS_SITE_OUT ?= build/docs-site
+docs-site-check:
+	@if [ ! -x $(DOCS_SITE_VENV)/bin/mkdocs ]; then \
+		python3 -m venv $(DOCS_SITE_VENV) && \
+		$(DOCS_SITE_VENV)/bin/pip install -q -r tools/docs/requirements.txt; \
+	fi
+	@NO_MKDOCS_2_WARNING=1 $(DOCS_SITE_VENV)/bin/mkdocs build --strict -d $(DOCS_SITE_OUT)
+
+test-quick test-units: test-mkdocs-repo-links
+test-mkdocs-repo-links:
+	python3 -m unittest -v tests.test_mkdocs_repo_links
+
 .PHONY: shadow-check
 shadow-check: build
 	@files=$$(git diff --name-only --diff-filter=AM HEAD -- '*.nano') || exit $$?; \

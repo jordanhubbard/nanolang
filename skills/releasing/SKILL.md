@@ -31,9 +31,22 @@ discoveries, retired checks and counting assumptions.
      receipt artifact must say `pass` for every platform. A failed leg is
      classified build, test or infra: I fix build and test failures and re-run
      infra failures; I do not waive any of them.
+   - Every required platform in `vteam.project.json` (linux-amd64,
+     macos-arm64, windows-arm64 for 5.2.0) must pass the
+     `release-platform-matrix.yml` legs at the candidate commit, and its
+     promotion gate job must pass. `scripts/release_platform_gate.py` refuses
+     partial-platform promotion (#1684). [`docs/PLATFORMS.md`](../../docs/PLATFORMS.md)
+     shows the current state.
+   - The pinned literate-ai 1.5.2 cycle (`litai-sdlc.yml`, or `make litai-sdlc`
+     locally) must produce a passing receipt on every required platform, and
+     `scripts/litai_sdlc.py verify --require-platforms` must accept the three
+     receipts at one commit (#1687). The authority stage requires
+     `src/version.h` and `litai/literate.project.json` to carry the same version.
 3. I update changed user-facing prose and version metadata as ordinary release
    work. I use [`documentation/`](documentation/SKILL.md) and
-   [`presentation/`](presentation/SKILL.md) for authoring. Timestamp freshness,
+   [`presentation/`](presentation/SKILL.md) for authoring. I keep
+   `make docs-site-check` (`mkdocs build --strict` of `docs/`) and
+   `make userguide-html` clean. Timestamp freshness,
    link checking, API generation, slide counts and separate documentation review
    attestations no longer block publication.
 4. I publish through `scripts/release.sh` only after the remaining acceptance

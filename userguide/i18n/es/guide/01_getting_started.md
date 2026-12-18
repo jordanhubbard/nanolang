@@ -9,7 +9,7 @@ lang: es
 
 # Primeros pasos
 
-Actualmente construyo en sistemas tipo Unix. Los usuarios de Windows deben usar WSL2.
+Construyo en Linux y macOS. Mis plataformas de publicación para 5.2.0 son Linux x86_64, macOS arm64 y Windows arm64, pero todavía no construyo de forma nativa en Windows (#1685), así que los usuarios de Windows deben usar WSL2. La [matriz de plataformas](https://github.com/jordanhubbard/nanolang/blob/main/docs/PLATFORMS.md) tiene los detalles.
 
 ## Compilación
 

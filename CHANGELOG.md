@@ -4,6 +4,108 @@ I record notable changes here using [Keep a Changelog](https://keepachangelog.co
 
 ## [Unreleased]
 
+Release target: `v5.2.0`. I preserve `v5.1.0` and `v5.0.0` as published history.
+[docs/RELEASE_5.2.md](docs/RELEASE_5.2.md) is the long form of these notes and
+[docs/PLATFORMS.md](docs/PLATFORMS.md) is the platform compatibility matrix.
+
+**Scope of this release.** v5.2.0 hardens 5.1.0. It fixes shipped language and
+runtime defects, enforces a three-platform release matrix, and gates the tag on
+the pinned literate-ai 1.5.2 SDLC cycle and the `make examples` qualification.
+It does not claim the 20 primary 5.2 ownership, metadata and File/Socket
+commitments approved under #1278 (delivery milestones M2–M4); they remain open.
+
+### Added
+- Required release platforms linux-amd64 (`ubuntu-24.04`), macos-arm64
+  (`xcode-27`) and windows-arm64 (`windows-11-arm`), declared in
+  `vteam.project.json`. `release-platform-matrix.yml` and
+  `scripts/release_platform_gate.py` refuse partial-platform promotion
+  (#1684); `make test-release-platform-gate`.
+- literate-ai 1.5.2 as the pinned build and SDLC driver (#1687). The wheel,
+  sha256 and commit are pinned in `tools/litai/pin.json`. The adoption is
+  native (`litai/`). `scripts/litai_sdlc.py` runs authority → build → test →
+  qualify → package → receipt. Make targets: `make litai-bootstrap`,
+  `litai-authority`, `litai-sdlc`, `litai-sdlc-verify`, `test-litai-sdlc`.
+  `litai-sdlc.yml` runs the cycle on all three required platforms and verifies
+  the receipts together.
+- `make examples` as a pre-release qualification gate (#1680):
+  `pre-release-examples.yml` runs it on Linux x64, Linux arm64 and macOS arm64,
+  classifies failures as build, test or infra, and writes one receipt. The 5.2.0
+  receipt (run 50247892769) built 180 examples on each platform with zero
+  failures.
+- Linux `.deb` packaging: `make deb` and `make deb-smoke`.
+- Daily full `make test` in nine parallel jobs (`full-suite.yml`, #1378) and
+  sharded instrumented `test-units` (#1383).
+- New examples for 5.2.0 (#1688): ownership and borrows, records and unions, a
+  NanoISA tour in which native, `nano_vm` and `nvm2c` agree, NSI File and Socket
+  services, a scripted REPL session and an example-local native FFI module.
+  `make test-examples-index` keeps the example index and the user guide aligned.
+- `src_nano/nvm2c/c_literals.nano`: my first C-emission leaf written in
+  NanoLang. It produces the same bytes as `nvm2c` (#1142).
+- `make docs-site-check`: `mkdocs build --strict` of `docs/` with a pinned
+  toolchain (`tools/docs/requirements.txt`) and a link hook
+  (`scripts/mkdocs_repo_links.py`). The `docs-site.yml` workflow runs it.
+- Model-to-machine integer correspondence (#1286) and the F1 production-bridge
+  model with its artifact checker (#1287) in the formal development.
+
+### Changed
+- `scripts/release.sh` gates on `make test-quick` and waits for the release
+  PR's required checks (#1380). Use `RELEASE_TEST_TARGET=test` for the full suite.
+- Hosted Linux qualification and user-guide legs run on `ubuntu-24.04`
+  because stock GNU as 2.46 is still refused (#1376, #1382, #1157).
+- Per-PR `Strict examples (x64)` runs only `make test-examples-regressions`;
+  the full `make examples` moved to pre-release qualification (#1680).
+- I retired the never-built MAC-ledger demos and the duplicate
+  `advanced/unsafe_demo.nano` (#1688).
+- Contributor, user-guide and platform documentation describe the 5.2.0
+  platform matrix, the literate-ai 1.5.2 SDLC cycle and the pre-release gates.
+
+### Fixed
+- Nominal record identity: I refuse a distinct, same-shaped record at declared
+  returns (#1153), direct and qualified call arguments (#1146),
+  `array_set`/`array_push` receivers (#1179), and a distinct named opaque
+  handle at a record field (#1197), before publishing output.
+- C interpreter: callee globals resolve by checked declaration (#1147). I release
+  binding metadata (#1139), scalar callables (#1140), effect metadata (#1149),
+  static-array argument temporaries (#1266) and constructor-owned HashMaps
+  (#1295). Generic list stores keep literal array temporaries (#1649), and
+  typed-list record roots survive binding replacement (#1211).
+- REPL: `:reload` checks live signatures and cross-references (#1205), withdraws
+  rejected declarations and imports (#1227) and keeps nominal annotations on
+  live bindings (#1228).
+- Native C and `nvm2c`: INT/U8 joins through integer-array writes (#1148), U8/INT
+  promotion in source NanoISA (#1105), tagged array-read record fields (#1154,
+  #1256), non-scalar `CAST_STRING` results (#1193), null opaque carriers (#1194),
+  `std/regex` builtin ABI (#1187), C-keyword locals (#1254), complete and
+  owner-distinct module record-list C helpers (#1248) and NanoVirt emission parameter scope (#1183).
+- Pure toolchain: nonfunction lexical-binding calls are refused (#1184), public
+  re-exports are forwarded (#1199), explicit root-module facts are retained
+  (#1188), and the self-hosted closure stays within its import budget (#1363).
+- Runtime and libraries: bounded `http_server` request parsing and a gated
+  `/api/execute` (#1367, #1366); regex `replace_all` bounds (#1189);
+  StringBuilder handle checks (#1192); C-string substring clamp (#1306);
+  hash-cache record refusal (#1252); GC shutdown traversal (#1365); UTF-8 JSON
+  diagnostics (#1374); a spurious E0036 for borrow arguments in emitted C (#1688).
+- Toolchain capture: response-file grammar follows the selected driver (#1158),
+  capture failures name the refused assembler (#1171), and module builds keep a
+  module's own C headers (#1181).
+- `bin/nano` tracing options and automatic shadows are restored (#1209).
+- Broken links in the specification, debugging and namespace guides, and an
+  evidence link to a receipt that is now only in history.
+
+### Known state at this candidate
+- windows-arm64 is a required platform but has no native build yet (#1685). The
+  promotion gate refuses v5.2.0 until that leg passes or the owner changes the
+  required set. On Windows I run under WSL2.
+- The 20 primary 5.2 commitments (#1278: M2 ownership and lifetime, M3
+  metadata and reconstruction, M4 File/Result and Socket) are open.
+- Open compiler defects found while I prepared 5.2.0: #1689, #1690, #1691 and
+  #1682.
+- The full `make test` is not a release gate until #1378 closes.
+- `scripts/release.sh` bumps `src/version.h` and `package.json` but not the
+  literate-ai version mirror in `litai/literate.project.json`. The litai
+  authority stage refuses a mismatch, so the release must update both (#1694).
+- v5.1.0 production promotion (#1630) is still waiting on its human gate.
+
 ## [5.1.0] - 2026-12-11
 
 ### Added
@@ -4625,3 +4727,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-18T07:53:20Z] Declared v5.2.0 required release platforms linux/amd64, macos/arm64 (xcode-27) and windows/arm64 with release targets and release/pre-release workflows in vteam.project.json; added release-platform-matrix.yml and scripts/release_platform_gate.py, which refuse partial-platform promotion from leg receipts and live hub ci/status; make test-release-platform-gate (#1684, follow-up #1685) (task:01a287c8, by:Operations Engineer/operations_engineer)
 - [2026-12-18T08:13:31Z] Adopt literate-ai 1.5.2 as the pinned build & SDLC driver: native litai/ adoption, sha256-pinned wheel + constraints (tools/litai), scripts/litai_sdlc.py authority->build->test->qualify->package->receipt cycle, make litai-* targets, litai-sdlc.yml on linux-amd64/macos-arm64/windows-arm64 with all-platform receipt verification (#1687) (task:01a287cb, by:Operations Engineer/operations_engineer)
 - [2026-12-18T10:27:05Z] v5.2.0 examples refresh (#1688): retired the MAC-ledger advanced/mac_* demos and the duplicate advanced/unsafe_demo; rebuilt 8 silently-excluded language examples; added ownership/borrows, records/unions, NanoISA tour (native = nano_vm = nvm2c), NSI File and Socket service, scripted REPL session and example-local native FFI examples; `# Grants:` headers drive service builds and VM coverage; `make test-examples-index` keeps docs/EXAMPLES_INDEX.md and the userguide pages aligned; fixed a spurious E0036 for borrow arguments in emitted C bodies (task:01a287cb, by:Software Engineer/software_engineer)
+- [2026-12-18T10:58:35Z] v5.2.0 documentation (#1693): docs/PLATFORMS.md platform matrix (linux-amd64, macos-arm64 pass; windows-arm64 required, not yet native #1685), docs/RELEASE_5.2.md and complete 5.2.0 notes under [Unreleased]; CONTRIBUTING/userguide/releasing skill describe the literate-ai 1.5.2 SDLC cycle and pre-release gates; stale 4.5/5.0/5.1 claims fixed in README, MEMORY.md, FEATURES.md, SPECIFICATION (nominal records), RELEASE_5.0, NANOISA_ONLY and the deck README; `make docs-site-check` (mkdocs --strict, zero warnings) with a repo-link hook, docs-site.yml and test-mkdocs-repo-links; follow-up #1694 (task:01a287cb, by:Software Engineer/software_engineer)

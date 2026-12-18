@@ -13,6 +13,8 @@ published artifact; it does not replace the acceptance criteria in
 remain mandatory. I preserve this tag as history and will publish new evidence
 only after the full contract passes. My next release, v5.1.0, must satisfy
 that full contract; it is not limited to the native map lifetime repair.
+`v5.1.0` shipped with that scope deferred, and `v5.2.0` does not close it
+either; see [the 5.2.0 notes](RELEASE_5.2.md).
 
 ## What changes
 

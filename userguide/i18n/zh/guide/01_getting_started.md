@@ -9,7 +9,7 @@ lang: zh
 
 # 入门
 
-我目前在类 Unix 系统上构建。Windows 用户应使用 WSL2。
+我在 Linux 和 macOS 上构建。我的 5.2.0 发布平台是 Linux x86_64、macOS arm64 和 Windows arm64，但我尚不能在 Windows 上原生构建（#1685），因此 Windows 用户应使用 WSL2。详情见[平台矩阵](https://github.com/jordanhubbard/nanolang/blob/main/docs/PLATFORMS.md)。
 
 ## 构建
 
