@@ -7105,6 +7105,16 @@ test-quick test-units: test-pre-release-examples
 test-pre-release-examples:
 	python3 -m unittest -v tests.test_pre_release_examples
 
+.PHONY: test-posix-compat
+# I check the POSIX contract my toolchain relies on (#1685): spawn/wait/kill,
+# sh-backed system/popen, rename over an existing file, memstreams, *at()
+# directory descriptors, sockets and poll. On Windows this exercises
+# src/platform/windows; elsewhere the native libc must agree.
+test-quick test-units: test-posix-compat
+test-posix-compat: $(if $(NL_WINDOWS),$(NL_WIN_COMPAT_LIB)) | $(OBJ_DIR)
+	$(CC) $(CFLAGS) -o $(OBJ_DIR)/test_posix_compat$(EXE) tests/platform/test_posix_compat.c $(LDFLAGS)
+	$(OBJ_DIR)/test_posix_compat$(EXE)
+
 .PHONY: test-release-platform-gate
 # I check the required release platforms in vteam.project.json, the release platform
 # matrix workflow, and the gate that refuses partial-platform promotion (task 01a287c8).

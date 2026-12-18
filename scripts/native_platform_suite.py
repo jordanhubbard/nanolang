@@ -9,7 +9,9 @@ tests/native_platform_suite.json is a NanoLang program that must succeed
   interp  bin/nano interprets it
   vm      bin/nano_virt emits NanoISA bytecode and bin/nano_vm runs it
 
-A case may also name text its stdout must contain. Every backend run of the
+A case may also name text its stdout must contain. "native_checks" name make
+targets (C unit tests such as test-posix-compat) that must pass on the listed
+platforms; I pass CC through so MSYS2 builds use clang. Every backend run of the
 same case must print the same stdout, so the three engines agree with each
 other, not only with themselves.
 
@@ -136,6 +138,24 @@ def run_case(case: dict, backend: str, root: Path, work: Path, log, timeout: int
     return result
 
 
+def run_native_check(check: dict, root: Path, work: Path, log, timeout: int, env: dict) -> dict:
+    result = {"id": check["id"], "backend": "native", "make_target": check["make_target"]}
+    tmp = work / "tmp" / f"{check['id']}-native"
+    tmp.mkdir(parents=True, exist_ok=True)
+    env = dict(env, TMPDIR=tmp.as_posix(), TMP=str(tmp), TEMP=str(tmp))
+    cmd = ["make", "--no-print-directory", check["make_target"]]
+    for name in ("CC", "AR"):
+        if env.get(name):
+            cmd.append(f"{name}={env[name]}")
+    log.write(f"--- {check['id']} [native] make\n")
+    status, code, _out, secs = _run(cmd, log, timeout, root, env)
+    if status != "pass":
+        result.update(status="fail", step="make", reason=status, exit_code=code, seconds=round(secs, 2))
+    else:
+        result.update(status="pass", exit_code=0, seconds=round(secs, 2))
+    return result
+
+
 def load_manifest(path: Path) -> dict:
     data = json.loads(path.read_text(encoding="utf-8"))
     if data.get("schema") != MANIFEST_SCHEMA:
@@ -182,6 +202,8 @@ def cmd_run(args) -> int:
               + ("" if res["status"] == "pass" else f" ({res['step']}: {res['reason']})"), flush=True)
         return res, buffer.getvalue()
 
+    checks = [c for c in manifest.get("native_checks", [])
+              if not c.get("platforms") or args.platform in c["platforms"]]
     started = time.monotonic()
     with open(log_path, "w", encoding="utf-8", errors="replace") as log:
         log.write(f"[suite] {args.platform} {args.release} {args.commit} on {_platform.platform()} "
@@ -192,6 +214,11 @@ def cmd_run(args) -> int:
         for res, text in outcomes:  # manifest order, whatever the finishing order
             log.write(text)
             results.append(res)
+        for check in checks:  # serial: make targets share obj/
+            res = run_native_check(check, root, work, log, args.timeout, env)
+            results.append(res)
+            print(("ok   " if res["status"] == "pass" else "FAIL ") + f"{check['id']} [native]", flush=True)
+            log.flush()
     elapsed = round(time.monotonic() - started, 1)
     # Backends of one case must agree on stdout.
     disagreements = []

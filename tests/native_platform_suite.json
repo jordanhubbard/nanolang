@@ -428,5 +428,11 @@
       "id": "nl_word_frequency",
       "source": "examples/language/nl_word_frequency.nano"
     }
+  ],
+  "native_checks": [
+    {
+      "id": "posix_compat",
+      "make_target": "test-posix-compat"
+    }
   ]
 }
