@@ -4702,6 +4702,12 @@ test-inline-union-match: $(COMPILER_C) $(INTERPRETER) nano_virt
 	@python3 -m unittest tests.test_inline_union_match
 
 test-units: test-nanoisa-emit-driver
+
+# #1105: checked U8/INT scalar arithmetic promotion through the source NanoISA emitter.
+test-units: test-u8-scalar-arithmetic-source
+.PHONY: test-u8-scalar-arithmetic-source
+test-u8-scalar-arithmetic-source: nanoisa_emit nano_virt nano_vm nvm2c nanoisa_dump
+	@python3 -m unittest -v tests.test_u8_scalar_arithmetic_source
 .PHONY: test-nanoisa-emit-driver
 test-nanoisa-emit-driver: nanoisa_emit nano_vm nvm2c nanoisa_dump
 	@python3 -m unittest tests.test_nanoisa_emit_driver
