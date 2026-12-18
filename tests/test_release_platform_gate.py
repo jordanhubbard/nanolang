@@ -128,6 +128,10 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(setup["with"]["msystem"], "CLANGARM64")
         for pkg in ("clang", "libffi", "openssl", "dlfcn", "libsystre", "python"):
             self.assertIn(f"mingw-w64-clang-aarch64-{pkg}", setup["with"]["install"])
+        steps = self.wf["jobs"]["platform"]["steps"]
+        lf = next(i for i, s in enumerate(steps) if "core.autocrlf false" in s.get("run", ""))
+        checkout = next(i for i, s in enumerate(steps) if s.get("uses", "").startswith("actions/checkout@"))
+        self.assertLess(lf, checkout)
 
     def test_every_leg_runs_the_suite_and_packages(self):
         build = next(s for s in self.wf["jobs"]["platform"]["steps"]
@@ -142,7 +146,8 @@ class WorkflowTests(unittest.TestCase):
         self.assertIn("sha256sum -c SHA256SUMS", runs)
 
     def test_legs_skip_evidence_paths_too_long_for_windows(self):
-        checkout = self.wf["jobs"]["platform"]["steps"][0]
+        checkout = next(s for s in self.wf["jobs"]["platform"]["steps"]
+                        if s.get("uses", "").startswith("actions/checkout@"))
         self.assertIn("!/docs/evidence/*", checkout["with"]["sparse-checkout"])
 
     def test_runs_on_release_events_not_per_pull_request(self):

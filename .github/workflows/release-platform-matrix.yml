@@ -72,6 +72,13 @@ jobs:
       run:
         shell: ${{ matrix.shell }}
     steps:
+      # Windows runners default to core.autocrlf=true. My shell scripts, .nano
+      # sources and byte-compared outputs must keep LF, as on every other leg.
+      - name: Keep LF line endings (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: git config --global core.autocrlf false
+
       # docs/evidence holds paths longer than Windows MAX_PATH (checkout failed in
       # run 50251880900); no leg needs it, so I leave it out on every platform.
       - uses: actions/checkout@v4
@@ -106,8 +113,10 @@ jobs:
           install: >-
             make
             git
+            perl
             mingw-w64-clang-aarch64-clang
             mingw-w64-clang-aarch64-python
+            mingw-w64-clang-aarch64-python-yaml
             mingw-w64-clang-aarch64-openssl
             mingw-w64-clang-aarch64-libffi
             mingw-w64-clang-aarch64-dlfcn
