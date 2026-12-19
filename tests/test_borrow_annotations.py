@@ -65,6 +65,27 @@ class BorrowAnnotations(unittest.TestCase):
                      'fn main() -> int { assert (== (consume Handle { fd: 7 }) 7) return 0 }\n'
                      'shadow main { assert (== (main) 0) }\n')
 
+    def test_emitted_body_borrows_report_no_spurious_diagnostic(self):
+        # The C emitter re-checked each call argument, so a borrow argument in an
+        # emitted function body printed E0036 even though the call was admitted.
+        source = (PRELUDE + 'fn bump(view: &mut Handle) -> int { set view.fd (+ view.fd 1) return view.fd }\n'
+                  'shadow bump { let mut h: Handle = Handle { fd: 1 } assert (== (bump &mut h) 2) let Handle { fd } = h }\n'
+                  'fn peek(view: &Handle) -> int { return view.fd }\n'
+                  'shadow peek { let h: Handle = Handle { fd: 3 } assert (== (peek &h) 3) let Handle { fd } = h }\n'
+                  'fn main() -> int { let mut h: Handle = Handle { fd: 1 } (bump &mut h) '
+                  'let seen: int = (peek &h) let Handle { fd } = h return (- seen 2) }\n'
+                  'shadow main { assert (== (main) 0) }\n')
+        with tempfile.TemporaryDirectory(prefix='nano-borrow-') as directory:
+            path, output = Path(directory)/'input.nano', Path(directory)/'output'
+            path.write_text(source)
+            result = subprocess.run([ROOT/'bin'/'nanoc_c', path, '-o', output], cwd=ROOT,
+                                    capture_output=True, text=True, timeout=180)
+            diagnostic = result.stdout + result.stderr
+            self.assertEqual(result.returncode, 0, diagnostic)
+            self.assertNotIn('E0036', diagnostic)
+            ran = subprocess.run([output], capture_output=True, text=True, timeout=30)
+            self.assertEqual(ran.returncode, 0, ran.stdout + ran.stderr)
+
     def test_selfhost_parser_retains_annotation_identity(self):
         self.compile('''import "src_nano/compiler/lexer.nano"
 import "src_nano/parser.nano"
