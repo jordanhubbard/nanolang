@@ -1,1 +1,0 @@
-pub effect E{left_op:int->int}

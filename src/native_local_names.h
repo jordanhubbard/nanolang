@@ -50,4 +50,23 @@ static inline const char *nl_native_c_local_name(const char *name) {
     return name;
 }
 
+/*
+ * I return the C member spelling for a NanoLang struct or union field
+ * (issue #1632). `struct Box { default: int }` and
+ * `union Shape { Small { volatile: int } }` are legal NanoLang records, but
+ * raw `default` and `volatile` are not C member names.
+ *
+ * Fields use the same keyword table and the same `__nl_kw_` prefix as locals,
+ * so one pure function of the name decides the spelling for every member
+ * declaration, field read and write, constructor designator, match payload
+ * and generated helper. Source names stay untouched: diagnostics, to-string
+ * labels and reflection strings still print `default`. Every name that is
+ * already a legal C member maps to itself, so the native layout of every
+ * record that compiled before is unchanged; only keyword fields, which never
+ * compiled natively, gain a `__nl_kw_` member name in the emitted C.
+ */
+static inline const char *nl_native_c_field_name(const char *name) {
+    return nl_native_c_local_name(name);
+}
+
 #endif

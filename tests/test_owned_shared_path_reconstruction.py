@@ -169,7 +169,7 @@ class OwnedSharedPathReconstruction(unittest.TestCase):
     def test_v2_exclusive_outputs_remain_byte_identical(self):
         source=(ROOT/'tests/nanoisa/fixtures/source_borrow_nested.nano').read_text()
         module=self.module(self.compilers[0],source,'exclusive-golden');facts=self.facts(module)
-        rows=json.loads((ROOT/'docs/evidence/owned-nested-paths-20261019/artifacts.json').read_text())
+        rows=json.loads((ROOT/'tests/fixtures/legacy-evidence/owned-nested-paths-20261019/artifacts.json').read_text())
         for language in ('c','nano'):
             suffix='/nano-owned-branches-8w6fapim/nested-path-nano_virt.'+language
             expected=next(row['sha256'] for row in rows if row['path'].endswith(suffix))
