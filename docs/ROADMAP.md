@@ -3,6 +3,26 @@
 - [x] Under #1630 I promote v5.1.0 developers→staging→production at a single digest. Production release `v5.1.0` (`01a28577-4eaf-7509-a427-50d6f91fb3fe`) is published with human approval (2026-12-17T19:25Z) and pins `nanolang_5.1.0_amd64.deb` sha256 `03b9209b…6b6c` (11955060 bytes), the same bytes as staging `v5.1.0-rc.1` and developers `v5.1.0-dev.1`. I downloaded the production artifact, rechecked the digest, and ran the quickstart (`apt install`, `nanoc --version` = 5.1.0, hello.nano exits 0, `apt purge`) on linux/amd64.
 - [ ] #1699: a second, unpromoted `nanolang_5.1.0_amd64.deb` (sha256 `2dd4b7cd…3df3b`, the #1612 rebuild) was auto-published into the hub production channel beside the GA artifact. The owner removes or quarantines it, and re-verification tasks stop republishing rebuilt installers for an already-promoted version.
 
+I identify my Production installer by release and artifact ID. For
+`01a28577-4eaf-7509-a427-50d6f91fb3fe`, download artifact
+`01a28577-4eaf-7142-888c-7955372b21fc` and verify
+`03b9209b42b414a676cccdd089ae05825d3ef7f0c8f122e38cc46f0edb7d6b6c`
+before installation. Artifact `01a288e2-0f06-7f72-bf5b-df31e904d533`
+is the unpromoted rebuild in #1699. The [promotion receipt](https://github.com/jordanhubbard/nanolang/issues/1630#issuecomment-7846108121)
+records the download, checksum, package metadata and Debian quickstart.
+
+- [ ] Under #976 I retain the outstanding qualification for my published tag
+  `8e56a27ab538f7b8727009d33ad999dac177b122`. My [release qualification run](https://github.com/jordanhubbard/nanolang/actions/runs/48867193932)
+  fails all eight jobs. The four Linux artifacts bind this revision and contain
+  byte-identical seed logs that refuse `compiler_support` input capture.
+  My [User Guide run](https://github.com/jordanhubbard/nanolang/actions/runs/48867193698)
+  stops at the same module's capture refusal during the snippet prerequisite
+  (#1171). All four Darwin qualification jobs reject the capture Clang identity
+  (#1049). My required x64 build and strict examples pass, while the
+  [Memory Sanitizers job](https://github.com/jordanhubbard/nanolang/actions/runs/48867193551/job/150365223221)
+  hits the 3600-second emitter alarm (#1053). I keep the candidate, security
+  (#1076) and publication handoff (#1280) obligations open.
+
 ## My repository storage cleanup (#1678)
 
 - [x] I move the small fixture collections consumed by active tests into `tests/fixtures/legacy-evidence`, remove generated `docs/evidence` artifacts, ignore future evidence output, and verify all 1,547 fixture hashes, parse all 28 updated test modules, and pass 17 CI/checkpoint tests. Compiler execution was not repeated for this path-only migration.
