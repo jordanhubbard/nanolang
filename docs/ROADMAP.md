@@ -58,6 +58,10 @@
 
 My [retained diagnosis, controls and review](release-gates/oci-index-producer-correction.json) establish gate-machinery source/fixture repairs, not a compiler product finding or sanitizer pass. Docker build itself succeeded in the original run. The original hosted archive was not retained before failure; my replay is explicitly a fixture around an actual tiny native image.
 
+## My CI workflow tests
+
+- [x] Under [#1661](https://github.com/jordanhubbard/nanolang/issues/1661) I check my current CI policy after retiring the hosted coverage jobs under #1360. I keep the sanitizer contracts and run `make test-ci-workflow` before the compiler build. I reproduce six stale-job errors at `f6b09534e`. My Make target passes locally with the current workflow.
+
 ## My current release-gate simplification
 
 My owner directs me to remove duplicate release gates and gates with no documented product-bug discovery. Missing history counts as zero. I preserve surviving regression assertions, historical failures and authorization boundaries. I track this work in [#1360](https://github.com/jordanhubbard/nanolang/issues/1360).
