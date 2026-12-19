@@ -85,16 +85,6 @@ fn main() -> int {
 shadow main { assert true }
 '''
 
-CALLABLE_SHADOW = '''
-fn base() -> int { return 42 }
-shadow base {
-    let retained: fn() -> int = base
-    assert (== (retained) 42)
-}
-
-fn main() -> int { (println 42) return 0 }
-'''
-
 PROPERTY = '''
 fn prop_add_commutes(a: int, b: int) -> bool {
     return (== (+ a b) (+ b a))
@@ -142,7 +132,7 @@ class NanoCliTracingTest(unittest.TestCase):
         cls.tmp = tempfile.TemporaryDirectory()
         cls.dir = Path(cls.tmp.name)
         for name, text in (("prog.nano", PROGRAM), ("refused.nano", REFUSED), ("slow.nano", SLOW),
-                           ("prop.nano", PROPERTY), ("callable.nano", CALLABLE_SHADOW)):
+                           ("prop.nano", PROPERTY)):
             (cls.dir / name).write_text(text)
 
     @classmethod
@@ -262,9 +252,14 @@ class NanoCliTracingTest(unittest.TestCase):
         self.assertEqual(proc.stdout, "")
 
     def test_shadows_resolve_checked_callable_bindings(self):
-        proc = self.run_nano("callable.nano")
+        fixture = (ROOT / "tests/eval_global_bindings.nano").read_text()
+        (self.dir / "callable.nano").write_text(fixture + '''
+fn prop_base_is_constant() -> bool { return (== (base) 41) }
+shadow prop_base_is_constant { assert (prop_base_is_constant) }
+''')
+        proc = self.run_nano("--proptest", "--proptest-n", "1", "callable.nano")
         self.assertEqual(proc.returncode, 0, proc.stderr)
-        self.assertEqual(proc.stdout, "42\n")
+        self.assertIn("PASS [prop_base_is_constant] (1 cases)", proc.stdout)
 
     def test_shadows_run_automatically(self):
         proc = self.run_nano("prog.nano", env={"NANO_SHADOW_TRACE": "1"})
