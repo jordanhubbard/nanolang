@@ -8665,6 +8665,15 @@ static bool register_effect_declaration(ASTNode *item, Environment *env) {
 
 #include "layout_validation.h"
 
+/* I retain explicit identities before collecting public declarations. */
+static bool check_declared_module_metadata(ASTNode *program, Environment *env) {
+    for (int i = 0; i < program->as.program.count; i++) {
+        ASTNode *item = program->as.program.items[i];
+        if (item->type == AST_MODULE_DECL && !register_declared_module_metadata(item, env)) return false;
+    }
+    return true;
+}
+
 bool type_check(ASTNode *program, Environment *env) {
     if (ast_has_service_declaration(program)) {
         fprintf(stderr, "I have not resolved File service declarations for this consumer.\n");
@@ -8748,7 +8757,7 @@ bool type_check(ASTNode *program, Environment *env) {
         }
     }
 
-    if (!bind_nominal_records(program, env)) return false;
+    if (!check_declared_module_metadata(program, env) || !bind_nominal_records(program, env)) return false;
 
     /* First pass: collect all struct, enum, and function definitions */
     for (int i = 0; i < program->as.program.count; i++) {
@@ -8761,7 +8770,6 @@ bool type_check(ASTNode *program, Environment *env) {
              * never free the previous value here; the environment owns this
              * copy and reclaims it at teardown (#1638). */
             env->current_module = env_own_checker_allocation(env, strdup(item->as.module_decl.name));
-            /* TODO: Check if module is declared as unsafe */
             continue;
         }
         
@@ -9627,7 +9635,7 @@ bool type_check_module(ASTNode *program, Environment *env) {
     /* Register built-in functions */
     register_builtin_functions(env);
 
-    if (!bind_nominal_records(program, env)) return false;
+    if (!check_declared_module_metadata(program, env) || !bind_nominal_records(program, env)) return false;
 
     /* First pass: collect all struct, enum, and function definitions */
     for (int i = 0; i < program->as.program.count; i++) {

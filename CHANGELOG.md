@@ -4761,3 +4761,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-19T06:05:38Z] I record my #1649 shadow verification and track default-deadline qualification under #1298. (task:01a28373, by:Software Engineer/software_engineer)
 - [2026-12-19T06:12:17Z] I verify literal-zero opaque argument publication and preserve prior output for a nonzero argument (#1197), and track local opaque relabeling separately (#1711). (task:01a28373, by:Software Engineer/software_engineer)
 - [2026-12-19T06:25:32Z] I read C bool extern results at their declared width in NanoVM and verify my collections shadows with Clang (#1653). (task:01a283ab, by:Software Engineer/software_engineer)
+- [2026-12-19T06:30:36Z] I retain explicit root module paths and unsafe markers in NanoVirt and reject ambiguous module identities before publication (#1656). (task:01a283e3, by:Software Engineer/software_engineer)
