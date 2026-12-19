@@ -1068,6 +1068,23 @@ static void check_concrete_union_arrays(Environment *env, const TypeInfo *expect
 }
 
 /* Helper: Get the struct type name from an expression (returns NULL if not a struct) */
+/* I name the declared element of a selected list_<Element>_new or
+ * list_<Element>_with_capacity builtin call, borrowing the registered name. */
+static const char *inferred_list_constructor_element(ASTNode *expr, Environment *env) {
+    if (!expr || expr->type != AST_CALL || expr->as.call.func_expr || !expr->as.call.name) return NULL;
+    const char *name = expr->as.call.name;
+    if (strncmp(name, "list_", 5)) return NULL;
+    const char *suffix = nano_list_operation_suffix(env, name);
+    if (!suffix || (strcmp(suffix, "_new") && strcmp(suffix, "_with_capacity"))) return NULL;
+    if (env_get_function_at(env, name, expr->line, expr->column)) return NULL;
+    char *element = strndup(name + 5, (size_t)(suffix - name - 5));
+    if (!element) { fputs("I cannot retain my list element identity.\n", stderr); exit(1); }
+    StructDef *sdef = env_get_struct(env, element);
+    EnumDef *edef = sdef ? NULL : env_get_enum(env, element);
+    free(element);
+    return sdef ? sdef->name : edef ? edef->name : NULL;
+}
+
 const char *get_struct_type_name(ASTNode *expr, Environment *env) {
     if (expr && expr->type == AST_IDENTIFIER) {
         Symbol *symbol = env_get_var_visible_at(env, expr->as.identifier, expr->line, expr->column);
@@ -2528,6 +2545,44 @@ static char *compound_list_receiver_element(ASTNode *arg, Environment *env) {
     return strndup(name + 5, (size_t)(suffix - name - 5));
 }
 
+/* I name a list-valued argument's checked element when its source fixes it. */
+static const char *list_argument_element(ASTNode *arg, Environment *env) {
+    if (!arg) return NULL;
+    switch (arg->type) {
+        case AST_IDENTIFIER: {
+            Symbol *symbol = env_get_var_visible_at(env, arg->as.identifier, arg->line, arg->column);
+            return symbol && symbol->type == TYPE_LIST_GENERIC ? symbol->struct_type_name : NULL;
+        }
+        case AST_MODULE_QUALIFIED_CALL: {
+            FunctionSignature *signature = arg->as.module_qualified_call.checked_signature;
+            return signature && signature->return_type == TYPE_LIST_GENERIC ? signature->return_struct_name : NULL;
+        }
+        case AST_CALL: {
+            if (arg->as.call.func_expr || !arg->as.call.name) return NULL;
+            const char *constructed = inferred_list_constructor_element(arg, env);
+            if (constructed) return constructed;
+            Function *callee = env_get_function_at(env, arg->as.call.name, arg->line, arg->column);
+            return callee && callee->return_type == TYPE_LIST_GENERIC ? callee->return_struct_type_name : NULL;
+        }
+        default:
+            return NULL;
+    }
+}
+
+/* I refuse a list argument only when both element spellings resolve to two
+ * distinct registered declarations; unknown elements keep their old checks. */
+static bool list_argument_owner_matches(Environment *env, const char *expected, ASTNode *arg) {
+    const char *actual = list_argument_element(arg, env);
+    if (!expected || !actual || !strcmp(expected, actual)) return true;
+    StructDef *expected_record = env_get_struct(env, expected);
+    StructDef *actual_record = env_get_struct(env, actual);
+    if (expected_record && actual_record) return expected_record == actual_record;
+    EnumDef *expected_enum = env_get_enum(env, expected);
+    EnumDef *actual_enum = env_get_enum(env, actual);
+    if (expected_enum && actual_enum) return expected_enum == actual_enum;
+    return !(expected_record || expected_enum) || !(actual_record || actual_enum);
+}
+
 static Type check_expression_impl(ASTNode *expr, Environment *env) {
     switch (expr->type) {
         case AST_NUMBER:
@@ -3953,6 +4008,13 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
                         
                         check_record_array_contract(env, func->params[i].type,
                             func->params[i].element_type, func->params[i].struct_type_name, arg);
+                        if (func->params[i].type == TYPE_LIST_GENERIC && arg_type == TYPE_LIST_GENERIC &&
+                            !list_argument_owner_matches(env, func->params[i].struct_type_name, arg)) {
+                            emit_context_error("E001 TYPE MISMATCH", arg->line, arg->column, 1,
+                                "I require a list of the declared record or enum owner.",
+                                "Pass a List whose element is this parameter's declared type, not a same-spelled type from another module.");
+                            return TYPE_UNKNOWN;
+                        }
                         if (!is_opaque_param && !is_opaque_arg && !types_match(arg_type, func->params[i].type)) {
                             char message[256];
                             snprintf(message, sizeof(message),
@@ -5669,6 +5731,18 @@ static Type check_statement_impl(TypeChecker *tc, ASTNode *stmt) {
                     const char *name = get_struct_type_name(stmt->as.let.value, tc->env);
                     if (name) stmt->as.let.type_name = strdup(name);
                 }
+                /* An inferred record or enum list keeps its constructor's element
+                 * identity so my C local names the same List_<Element> type. */
+                if (inferred == TYPE_LIST_GENERIC && !stmt->as.let.type_name) {
+                    const char *name = inferred_list_constructor_element(stmt->as.let.value, tc->env);
+                    if (name) {
+                        stmt->as.let.type_name = strdup(name);
+                        if (!stmt->as.let.type_name) {
+                            fputs("I cannot retain this inferred list element identity.\n", stderr);
+                            exit(1);
+                        }
+                    }
+                }
                 if (!stmt->as.let.type_info) {
                     stmt->as.let.type_info = copy_payload_type_info(
                         try_get_expr_type_info(stmt->as.let.value, tc->env));
@@ -5686,6 +5760,11 @@ static Type check_statement_impl(TypeChecker *tc, ASTNode *stmt) {
                     if (stmt->as.let.type_name) {
                         free(isym->struct_type_name);
                         isym->struct_type_name = strdup(stmt->as.let.type_name);
+                    } else if (inferred == TYPE_LIST_GENERIC) {
+                        /* A list whose element I did not infer names none, never
+                         * one inherited from an earlier same-named binding. */
+                        free(isym->struct_type_name);
+                        isym->struct_type_name = NULL;
                     }
                 }
                 return TYPE_VOID;
@@ -5981,6 +6060,17 @@ static Type check_statement_impl(TypeChecker *tc, ASTNode *stmt) {
                     
                     /* Mark as resource if the struct type is a resource */
                     mark_variable_as_resource_if_needed(tc->env, stmt->as.let.name, stmt->as.let.type_name);
+                }
+            }
+            /* A declared List<Element> names its own element, never one inherited
+             * from an earlier same-named binding in this file. */
+            sym = env_get_var(tc->env, stmt->as.let.name);
+            if (sym && original_declared_type == TYPE_LIST_GENERIC) {
+                free(sym->struct_type_name);
+                sym->struct_type_name = stmt->as.let.type_name ? strdup(stmt->as.let.type_name) : NULL;
+                if (stmt->as.let.type_name && !sym->struct_type_name) {
+                    fputs("I cannot retain this declared list element identity.\n", stderr);
+                    exit(1);
                 }
             }
             
@@ -9198,6 +9288,13 @@ register_function_pass1:;
                         free(param_sym->struct_type_name);
                         param_sym->struct_type_name = strdup(param_type_info->generic_name);
                     }
+                    /* A List<Element> parameter names its own element, never one
+                     * inherited from an earlier same-named binding in this file. */
+                    else if (param_type == TYPE_LIST_GENERIC) {
+                        free(param_sym->struct_type_name);
+                        param_sym->struct_type_name = item->as.function.params[j].struct_type_name ?
+                            strdup(item->as.function.params[j].struct_type_name) : NULL;
+                    }
                 }
             }
 
@@ -10002,6 +10099,13 @@ register_function_pass2:;
                     else if (param_type == TYPE_UNION && param_type_info && param_type_info->generic_name) {
                         free(param_sym->struct_type_name);
                         param_sym->struct_type_name = strdup(param_type_info->generic_name);
+                    }
+                    /* A List<Element> parameter names its own element, never one
+                     * inherited from an earlier same-named binding in this file. */
+                    else if (param_type == TYPE_LIST_GENERIC) {
+                        free(param_sym->struct_type_name);
+                        param_sym->struct_type_name = item->as.function.params[j].struct_type_name ?
+                            strdup(item->as.function.params[j].struct_type_name) : NULL;
                     }
                 }
             }
