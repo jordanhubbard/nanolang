@@ -2,7 +2,9 @@
  * nl_string.c - Nanolang String Implementation
  */
 
+#ifndef _POSIX_C_SOURCE
 #define _POSIX_C_SOURCE 200809L  /* For strdup() */
+#endif
 
 #include "nl_string.h"
 #include "string_search.h"

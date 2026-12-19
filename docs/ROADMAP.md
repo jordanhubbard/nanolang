@@ -203,7 +203,7 @@
 ## My exact builtin HashMap value joins (#1186)
 
 - [ ] Under #1186 my contextual record-value checker keeps exact builtin `HashMap<int|string,int|string>` joins (`tc_constructor_value_exact`, source 4e6adb1a6 on `feat/5.1-service-module-integration`) without widening `reduce_type_known`/`types_equal`. Fresh Linux re-verification on tip bc4fae875 (2026-12-17): `CC=clang make bootstrap` passes in 19m54s. The unchanged fixture (sha256 fbedf9d3…, identical at bdffa4ccc/d8efb39fd) and all four families pass seed-in-VM and native stage2. `tests.test_map_constructor_contexts` passes 6/7 across nanoc_c/nano_virt/stage1/stage2, VM and ASan/UBSan C AOT, including the refusal/prior-artifact controls. Reverting only the two join calls to `reduce_types_exact` reproduces E0010 at `choose` (6:58). Still open: the opaque-arm case blocked by #1658, and final-source/platform (Darwin) qualification.
-- [ ] Under #1658 the native-effect foreign-header harness keeps a preselected `_POSIX_C_SOURCE` (glibc 2.43 defines 202405L; unguarded runtime/emitted 200809L defines fail `-Werror` under GCC 15 and Clang).
+- [x] Under #1658 I guard the `_POSIX_C_SOURCE` defaults in my emitted C and the six runtime sources I compile with it. On Ubuntu 26.04 (glibc 2.43, GCC 15.2) I reproduce three `-Werror` redefinition failures at `d3b368fdda` and pass all 16 cases in `tests.test_native_effect_execution` and `tests.test_map_constructor_contexts` after the fix. I verify that the runtime preserves a preselected `202405L` and defaults to `200809L` when no level is selected.
 
 ## My shutdown release/reentry boundary (#1365)
 

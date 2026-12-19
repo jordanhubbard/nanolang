@@ -5087,7 +5087,8 @@ static char *transpile_to_c_impl(ASTNode *program, Environment *env, const char 
     StringBuilder *sb = sb_create();
 
     /* POSIX feature macro for strdup, strnlen, etc. */
-    sb_append(sb, "#define _GNU_SOURCE 1\n#define _DARWIN_C_SOURCE 1\n#define _POSIX_C_SOURCE 200809L\n\n");
+    sb_append(sb, "#define _GNU_SOURCE 1\n#define _DARWIN_C_SOURCE 1\n"
+                  "#ifndef _POSIX_C_SOURCE\n#define _POSIX_C_SOURCE 200809L\n#endif\n\n");
 
     /* Generate headers */
     generate_c_headers(sb);

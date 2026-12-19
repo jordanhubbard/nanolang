@@ -4,7 +4,9 @@
  * Provides argc/argv access to transpiled NanoLang programs
  */
 
+#ifndef _POSIX_C_SOURCE
 #define _POSIX_C_SOURCE 200809L  /* For setenv(), unsetenv() */
+#endif
 
 #include <stdint.h>
 

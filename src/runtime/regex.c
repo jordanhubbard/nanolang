@@ -3,7 +3,9 @@
  * Built-in runtime support (not a module)
  */
 
+#ifndef _POSIX_C_SOURCE
 #define _POSIX_C_SOURCE 200809L  /* For strdup() */
+#endif
 
 #include <regex.h>
 #include <stdlib.h>
