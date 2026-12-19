@@ -156,5 +156,33 @@ class CIWorkflowTests(unittest.TestCase):
         self.assertIn("needs.coverage-bootstrap.outputs.checkpoint-artifact", download["with"]["artifact-ids"])
 
 
+class UserGuidePagesConcurrencyTests(unittest.TestCase):
+    """I scope user-guide validation and deployment cancellation under #1178."""
+
+    @classmethod
+    def setUpClass(cls):
+        workflow = yaml.safe_load(
+            (ROOT / ".github/workflows/userguide_pages.yml").read_text()
+        )
+        cls.concurrency = workflow["concurrency"]
+        # PyYAML reads the bare `on:` key as boolean True.
+        cls.events = workflow.get("on", workflow.get(True))
+
+    def test_pull_requests_get_their_own_group(self):
+        pr_group, _, _ = self.concurrency["group"].partition(" || ")
+        self.assertEqual(
+            pr_group,
+            "userguide-pages-${{ github.event_name == 'pull_request'"
+            " && format('pr-{0}', github.event.pull_request.number)",
+        )
+
+    def test_non_pr_publishing_keeps_one_shared_group(self):
+        _, _, deploy_group = self.concurrency["group"].partition(" || ")
+        self.assertEqual(deploy_group, "'deploy' }}")
+        self.assertIs(self.concurrency["cancel-in-progress"], True)
+        self.assertEqual(self.events["push"]["branches"], ["main"])
+        self.assertIn("workflow_dispatch", self.events)
+
+
 if __name__ == "__main__":
     unittest.main()

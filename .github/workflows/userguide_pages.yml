@@ -40,7 +40,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: "userguide-pages"
+  group: userguide-pages-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || 'deploy' }}
   cancel-in-progress: true
 
 jobs:
