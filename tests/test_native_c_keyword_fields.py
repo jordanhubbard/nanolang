@@ -1,0 +1,129 @@
+"""I keep legal NanoLang record fields that are C keywords working in native C (#1632).
+
+`struct Box { default: int }` and `union Shape { Small { volatile: int } }`
+are valid NanoLang records. My C-seed native emitter used to print raw
+`default` and `volatile` as C members, so the C compiler refused the program.
+I now give such fields the same private `__nl_kw_` spelling that #1254 gave
+locals. Member declarations, constructors, field reads and `set` writes,
+spread, destructuring, match payloads, generic unions and the generated
+to-string helpers all use it; labels and source names stay unchanged.
+
+Every fixture that NanoVirt can lower must print exactly what the native
+program prints. The to-string fixture is checked natively against its source
+labels, because NanoVirt prints records in its own positional form for every
+field name (#1704).
+"""
+import os
+from pathlib import Path
+import re
+import subprocess
+import tempfile
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+FIXTURES = ROOT / 'tests/fixtures/native_c_keyword_fields'
+VM_PARITY = {
+    'records.nano': '4\nhi\ntrue\n7\n4\n40\nhi\n54\n40\n',
+    'generics.nano': '5\nodd\ndirect\n',
+    # main asserts every keyword field and NanoVirt's borrow profile (#1691)
+    # admits only straight-line scalar main, so the exit status is the check.
+    'resource_fields.nano': '',
+}
+NATIVE_ONLY = {
+    'to_string.nano': ('Box { default: 4, static: hi, signed: true, double: 1.5 }\n'
+                       '__nano_root_union__Shape.Small { volatile: 7 }\n'
+                       '__nano_root_union__Shape.Big { register: q, unsigned: false }\n'),
+}
+KEYWORD_FIELDS = ('default', 'static', 'signed', 'volatile', 'register', 'unsigned',
+                  'char', 'typedef', 'NULL', 'auto', 'goto', 'double')
+RAW_MEMBER = re.compile(r'(?:\.|->)\s*(?:%s)\b' % '|'.join(KEYWORD_FIELDS))
+RAW_DECLARATION = re.compile(r'^\s+[A-Za-z_][\w ]*\**\s+(?:%s)\s*;' % '|'.join(KEYWORD_FIELDS),
+                             re.M)
+HEADER_PROBE = r'''
+#include "native_local_names.h"
+#include <stdio.h>
+#include <string.h>
+#define CHECK(c) do { if (!(c)) { fprintf(stderr, "I fail at line %d\n", __LINE__); return 1; } } while (0)
+struct probe { int __nl_kw_default; int x; };
+int main(void) {
+    static const char *keywords[] = {"default", "static", "signed", "volatile", "register",
+        "unsigned", "char", "typedef", "auto", "goto", "double", "NULL", "true", "bool"};
+    for (size_t i = 0; i < sizeof keywords / sizeof keywords[0]; ++i) {
+        const char *mapped = nl_native_c_field_name(keywords[i]);
+        CHECK(strncmp(mapped, "__nl_kw_", 8) == 0 && strcmp(mapped + 8, keywords[i]) == 0);
+        /* One spelling policy: a field and a local of the same name agree. */
+        CHECK(strcmp(mapped, nl_native_c_local_name(keywords[i])) == 0);
+    }
+    /* Every legal C member keeps its name, so existing layouts are unchanged. */
+    static const char *ordinary[] = {"x", "value", "error", "default_value", "Static",
+        "tv_sec", "__nl_kw_default", ""};
+    for (size_t i = 0; i < sizeof ordinary / sizeof ordinary[0]; ++i)
+        CHECK(nl_native_c_field_name(ordinary[i]) == ordinary[i]);
+    CHECK(nl_native_c_field_name(NULL) == NULL);
+    struct probe p = { .__nl_kw_default = 3, .x = 4 };
+    CHECK(p.__nl_kw_default + p.x == 7);
+    puts("NATIVE-FIELD-NAMES-OK");
+    return 0;
+}
+'''
+
+
+class NativeCKeywordFields(unittest.TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory(prefix='nano-c-keyword-fields-')
+        self.addCleanup(temporary.cleanup)
+        self.work = Path(temporary.name)
+
+    def run_checked(self, args, timeout=300):
+        result = subprocess.run([str(a) for a in args], cwd=ROOT, capture_output=True,
+                                text=True, timeout=timeout)
+        self.assertEqual(result.returncode, 0,
+                         f'{args}\nstdout:\n{result.stdout}\nstderr:\n{result.stderr}')
+        return result
+
+    def build_native(self, name):
+        fixture = FIXTURES / name
+        stem = self.work / fixture.stem
+        sentinel = b'I retain my previous native product.\n'
+        stem.write_bytes(sentinel)
+        self.run_checked([ROOT / 'bin/nanoc_c', fixture, '-o', stem, '--keep-c'])
+        self.assertNotEqual(stem.read_bytes(), sentinel)
+        text = Path(str(stem) + '.c').read_text()
+        self.assertIn('__nl_kw_', text)
+        self.assertIsNone(RAW_MEMBER.search(text), RAW_MEMBER.search(text))
+        self.assertIsNone(RAW_DECLARATION.search(text), RAW_DECLARATION.search(text))
+        return fixture, stem
+
+    def test_header_maps_only_c_keywords(self):
+        source, binary = self.work / 'probe.c', self.work / 'probe'
+        source.write_text(HEADER_PROBE)
+        cc = os.environ.get('CC', 'cc')
+        self.run_checked([cc, '-std=c99', '-Wall', '-Wextra', '-Werror', '-pedantic',
+                          '-I', ROOT / 'src', source, '-o', binary])
+        self.assertEqual(self.run_checked([binary], timeout=10).stdout,
+                         'NATIVE-FIELD-NAMES-OK\n')
+
+    def test_keyword_fields_build_and_match_vm(self):
+        for name, expected in VM_PARITY.items():
+            with self.subTest(fixture=name):
+                fixture, stem = self.build_native(name)
+                native = self.run_checked([stem], timeout=10)
+                self.assertEqual(native.stdout, expected)
+                module = Path(str(stem) + '.nvm')
+                self.run_checked([ROOT / 'bin/nano_virt', fixture, '-o', module])
+                vm = self.run_checked([ROOT / 'bin/nano_vm', module], timeout=10)
+                self.assertEqual(vm.stdout, native.stdout)
+
+    def test_to_string_helpers_read_private_members_with_source_labels(self):
+        for name, expected in NATIVE_ONLY.items():
+            with self.subTest(fixture=name):
+                _, stem = self.build_native(name)
+                self.assertEqual(self.run_checked([stem], timeout=10).stdout, expected)
+                text = Path(str(stem) + '.c').read_text()
+                self.assertIn('v.__nl_kw_default', text)
+                self.assertIn('u.data.Small.__nl_kw_volatile', text)
+                self.assertIn('"default: "', text)
+
+
+if __name__ == '__main__':
+    unittest.main()

@@ -37,7 +37,7 @@ class NativeFunctionalCallbacks(unittest.TestCase):
     def test_retained_source_operations(self):
         for evidence, count in (('callable-array-operations-20261010', 9),
                                 ('generic-array-callbacks-20261010', 7)):
-            sources = sorted((ROOT/'docs/evidence'/evidence).glob('test_*.nano'))
+            sources = sorted((ROOT/'tests/fixtures/legacy-evidence'/evidence).glob('test_*.nano'))
             self.assertEqual(len(sources), count)
             for source in sources:
                 with self.subTest(source=source.name), tempfile.TemporaryDirectory() as tmp:
@@ -158,7 +158,7 @@ shadow main {assert (== (main) 0)}
             self.execute(source, work)
 
     def test_callable_for_loop_bindings(self):
-        sources = sorted((ROOT/'docs/evidence/selfhost-functional-callbacks-20261010').glob('test_iteration_*.nano'))
+        sources = sorted((ROOT/'tests/fixtures/legacy-evidence/selfhost-functional-callbacks-20261010').glob('test_iteration_*.nano'))
         self.assertEqual(len(sources), 3)
         for source in sources:
             with self.subTest(source=source.name), tempfile.TemporaryDirectory() as tmp:

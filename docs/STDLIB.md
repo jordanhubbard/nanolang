@@ -644,7 +644,7 @@ I convert a lowercase letter code to uppercase. I leave non-letters unchanged.
 ## Array Operations (17)
 
 ### `at(arr: array<T>, index: int) -> T`
-I return the element at the specified 0-based index. I perform bounds-checking and terminate with an error if the index is out of bounds.
+I return the element at the specified 0-based index. I perform bounds-checking and terminate with an error if the index is out of bounds. Known gap ([#1303](https://github.com/jordanhubbard/nanolang/issues/1303)): my `nano_virt` VM route does not yet terminate; a missing index yields `void` there.
 
 My C-seed and NanoVirt frontends require exactly two arguments: an array and
 an integer index (`int` or `u8`). I reject strings, floats and booleans as

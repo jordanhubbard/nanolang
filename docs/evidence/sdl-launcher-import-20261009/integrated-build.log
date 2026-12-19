@@ -1,3 +1,0 @@
-ld: warning: ignoring duplicate libraries: '-lSDL2', '-lSDL2main'
-ld: warning: ignoring duplicate libraries: '-lSDL2', '-lSDL2main'
-ld: warning: ignoring duplicate libraries: '-lSDL2', '-lSDL2main'

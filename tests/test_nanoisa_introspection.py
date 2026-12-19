@@ -13,13 +13,6 @@ COMPILER = Path(os.environ.get("NANOLANG_INTROSPECTION_COMPILER", ROOT / "bin/na
 
 CALLABLE_FIXTURE = ROOT / "tests/fixtures/module_introspection_callables.nano.txt"
 ROOT_FIXTURE = ROOT / "tests/test_module_introspection.nano"
-# The C producer still drops the explicit root path/unsafe marker and admits
-# root/dependency identity collisions (#1656); the pure producers retain them.
-C_ROOT_GAP = COMPILER.name == "nano_virt"
-
-
-def c_root_gap(test):
-    return unittest.expectedFailure(test) if C_ROOT_GAP else test
 
 
 def root_source(header, dependency=None):
@@ -169,7 +162,6 @@ class NanoisaIntrospection(unittest.TestCase):
         self.assertEqual(lines[1:3], ['true', 'root_probe'])
         self.assertEqual(lines[4:], ['1', '1', 'answer', 'Visible', '[]', '[]', '[]', '[]'])
 
-    @c_root_gap
     def test_declared_root_path_and_unsafe_marker(self):
         source, lines = self.root_lines('unsafe module root_probe')
         self.assertEqual(lines[0], 'true')
@@ -178,21 +170,26 @@ class NanoisaIntrospection(unittest.TestCase):
         self.assertEqual(lines[0], 'false')
         self.assertEqual(lines[3], str(source))
 
+    def test_declared_root_takes_precedence_over_dependency_filename(self):
+        with tempfile.TemporaryDirectory(prefix='nano-root-filename-') as directory:
+            work = Path(directory).resolve()
+            dependency = work / 'root_probe.nano'
+            dependency.write_text('module different_identity\n')
+            source = work / 'main.nano'
+            source.write_text(root_source('unsafe module root_probe', dependency))
+            lines = self.exercise_product(source, work).splitlines()
+            self.assertEqual(lines[:8], ['true', 'true', 'root_probe', str(source),
+                                         '1', '1', 'answer', 'Visible'])
+
     def test_undeclared_root_gains_no_filename_identity(self):
         with tempfile.TemporaryDirectory(prefix='nano-root-undeclared-') as directory:
             work = Path(directory).resolve()
-            source, module = work / 'root_probe.nano', work / 'previous.nvm'
+            source = work / 'root_probe.nano'
             source.write_text(root_source('# no module declaration'))
-            module.write_bytes(b'previous module')
-            result = subprocess.run([COMPILER, source, '--emit-nvm', '-o', module],
-                                    cwd=ROOT, capture_output=True, timeout=120)
-            if result.returncode == 0:
-                lines = self.checked([ROOT / 'bin/nano_vm', module]).stdout.decode().splitlines()
-                self.assertEqual(lines[2:6], ['root_probe', '', '0', '0'])
-            else:
-                self.assertEqual(module.read_bytes(), b'previous module')
+            lines = self.exercise_product(source, work).splitlines()
+            self.assertEqual(lines, ['false', 'false', 'root_probe', '', '0', '0',
+                                     '', '', '[]', '[]', '[]', '[]'])
 
-    @c_root_gap
     def test_root_dependency_identity_collision_preserves_output(self):
         with tempfile.TemporaryDirectory(prefix='nano-root-collision-') as directory:
             work = Path(directory).resolve()
