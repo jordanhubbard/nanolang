@@ -33,6 +33,6 @@ jobs:
         run: |
           git rev-parse HEAD
           make -f Makefile.gnu -j3 bin/nanoc_c
-          bin/nanoc_c --root-shadows-only src_nano/nanoisa_emit.nano -o "$RUNNER_TEMP/nanoisa-emit"
-          NANOLANG_TRANSLATOR_SOURCE_COMPILER="$RUNNER_TEMP/nanoisa-emit" \
+          bin/nanoc_c src_nano/nanoc_v06.nano -o "$RUNNER_TEMP/decoder-source-compiler"
+          NANOLANG_TRANSLATOR_SOURCE_COMPILER="$RUNNER_TEMP/decoder-source-compiler" \
             make -f Makefile.gnu -j3 test-nanolang-translator-instructions
