@@ -3950,9 +3950,10 @@ static void build_stmt(WorkList *list, ScopeStack *scopes, ASTNode *stmt, int in
             }
 
             if (has_any_guard_stmt) {
-                /* Guard mode: emit sequential if (!_matched && ...) blocks */
-                emit_indent_item(list, indent + 1);
-                emit_literal(list, "int _matched = 0;\n");
+                /* I let guard failure advance to the next arm. A completed arm
+                 * jumps past the exhaustiveness backstop. */
+                static _Thread_local unsigned match_serial;
+                unsigned match_id = match_serial++;
 
                 for (int i = 0; i < stmt->as.match_expr.arm_count; i++) {
                     const char *variant_name = stmt->as.match_expr.pattern_variants[i];
@@ -3963,9 +3964,9 @@ static void build_stmt(WorkList *list, ScopeStack *scopes, ASTNode *stmt, int in
 
                     emit_indent_item(list, indent + 1);
                     if (strcmp(variant_name, "_") == 0) {
-                        emit_literal(list, "if (!_matched) {\n");
+                        emit_literal(list, "{\n");
                     } else if (strncmp(variant_name, "INT:", 4) == 0) {
-                        emit_literal(list, "if (!_matched && _m == ");
+                        emit_literal(list, "if (_m == ");
                         emit_literal(list, variant_name + 4);
                         emit_literal(list, ") {\n");
                     } else if (strncmp(variant_name, "OR:", 3) == 0) {
@@ -3973,15 +3974,15 @@ static void build_stmt(WorkList *list, ScopeStack *scopes, ASTNode *stmt, int in
                         char or_copy_sg[512]; strncpy(or_copy_sg, variant_name + 3, sizeof(or_copy_sg)-1); or_copy_sg[sizeof(or_copy_sg)-1]='\0';
                         char *alts_sg[64]; int n_alts_sg = 0;
                         char *tok_osg = strtok(or_copy_sg, ":"); while (tok_osg && n_alts_sg < 64) { alts_sg[n_alts_sg++] = tok_osg; tok_osg = strtok(NULL, ":"); }
-                        emit_literal(list, "if (!_matched && (");
+                        emit_literal(list, "if (");
                         for (int oi = 0; oi < n_alts_sg; oi++) {
                             if (oi > 0) emit_literal(list, " || ");
                             emit_literal(list, "_m.tag == nl_"); emit_literal(list, union_c_name);
                             emit_literal(list, "_TAG_"); emit_literal(list, alts_sg[oi]);
                         }
-                        emit_literal(list, ")) {\n");
+                        emit_literal(list, ") {\n");
                     } else {
-                        emit_literal(list, "if (!_matched && _m.tag == nl_");
+                        emit_literal(list, "if (_m.tag == nl_");
                         emit_literal(list, union_c_name);
                         emit_literal(list, "_TAG_");
                         emit_literal(list, variant_name);
@@ -4016,25 +4017,31 @@ static void build_stmt(WorkList *list, ScopeStack *scopes, ASTNode *stmt, int in
                         }
                     }
 
+                    int body_indent = indent + 2;
                     if (guard) {
                         emit_indent_item(list, indent + 2);
                         emit_literal(list, "if (");
                         build_expr(list, guard, env);
                         emit_literal(list, ") {\n");
-                        emit_indent_item(list, indent + 3);
-                        emit_literal(list, "_matched = 1;\n");
-                        build_scoped_statements(list, scopes, arm_body, indent + 3, env, fn_registry);
+                        body_indent++;
+                    }
+                    build_scoped_statements(list, scopes, arm_body, body_indent, env, fn_registry);
+                    emit_indent_item(list, body_indent);
+                    emit_formatted(list, "goto __nl_match_done_%u;\n", match_id);
+                    if (guard) {
                         emit_indent_item(list, indent + 2);
                         emit_literal(list, "}\n");
-                    } else {
-                        emit_indent_item(list, indent + 2);
-                        emit_literal(list, "_matched = 1;\n");
-                        build_scoped_statements(list, scopes, arm_body, indent + 2, env, fn_registry);
                     }
 
                     emit_indent_item(list, indent + 1);
                     emit_literal(list, "}\n");
                 }
+                if (stmt->as.match_expr.checked_coverage) {
+                    emit_indent_item(list, indent + 1);
+                    emit_literal(list, "abort();\n");
+                }
+                emit_indent_item(list, indent + 1);
+                emit_formatted(list, "__nl_match_done_%u: ;\n", match_id);
             } else {
                 /* No guards: use original switch-based approach */
                 emit_indent_item(list, indent + 1);

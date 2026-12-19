@@ -4927,6 +4927,12 @@ test-native-call-argument-order: $(COMPILER_C) $(INTERPRETER) nano_virt nano_vm
 test-inline-union-match: $(COMPILER_C) $(INTERPRETER) nano_virt
 	@python3 -m unittest tests.test_inline_union_match
 
+.PHONY: test-cseed-match-totality
+test-cseed-match-totality: $(COMPILER_C)
+	@python3 -m unittest -v tests.test_cseed_match_totality
+
+test-units: test-cseed-match-totality
+
 test-units: test-nanoisa-emit-driver
 
 # #1105: checked U8/INT scalar arithmetic promotion through the source NanoISA emitter.
