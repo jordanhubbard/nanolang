@@ -94,12 +94,8 @@ def _now() -> str:
 
 def classify(log: str, exit_code: int, setup_outcome: str = "success") -> dict:
     """Return the classification of one leg. `exit_code` 0 is a pass."""
-    if setup_outcome == "stage1-failure":
-        # The C reference compiler itself would not build: a product build failure.
-        return {"verdict": "fail", "class": "build", "cause": "stage1",
-                "evidence": "make stage1 failed before make examples could run",
-                "failed_targets": ["stage1"], "recognized": True}
-    if setup_outcome not in ("success", "", None):
+    stage1_failed = setup_outcome == "stage1-failure"
+    if not stage1_failed and setup_outcome not in ("success", "", None):
         return {"verdict": "fail", "class": "infra", "cause": "setup-" + setup_outcome,
                 "evidence": f"dependency/setup step outcome was {setup_outcome!r}",
                 "failed_targets": [], "recognized": True}
@@ -110,6 +106,8 @@ def classify(log: str, exit_code: int, setup_outcome: str = "success") -> dict:
     for t in FAILED_TARGET.findall(log):
         if t not in targets:
             targets.append(t)
+    if stage1_failed and "stage1" not in targets:
+        targets.append("stage1")
     # SIGALRM from the EXAMPLES_TIMEOUT perl alarm: 142 via a shell, -14 direct.
     if exit_code in (142, -14):
         return {"verdict": "fail", "class": "infra", "cause": "deadline-exceeded",
@@ -128,7 +126,8 @@ def classify(log: str, exit_code: int, setup_outcome: str = "success") -> dict:
             return {"verdict": "fail", "class": cls, "cause": cause,
                     "evidence": line[:400], "failed_targets": targets, "recognized": True}
     return {"verdict": "fail", "class": "build", "cause": "unrecognized",
-            "evidence": f"exit status {exit_code}; no known failure signal in the log",
+            "evidence": ("make stage1 failed without a recognized diagnostic" if stage1_failed
+                         else f"exit status {exit_code}; no known failure signal in the log"),
             "failed_targets": targets, "recognized": False}
 
 
@@ -153,6 +152,9 @@ def cmd_run(a: argparse.Namespace) -> int:
     if a.setup_outcome not in ("success", ""):
         # Setup already failed; running the build would only add noise.
         log_path.write_text(f"setup outcome: {a.setup_outcome}\n")
+        if a.setup_log and Path(a.setup_log).is_file():
+            with log_path.open("ab") as out:
+                out.write(Path(a.setup_log).read_bytes())
         exit_code = 1
     else:
         with open(log_path, "wb") as out:
@@ -283,6 +285,7 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--receipt", required=True)
     r.add_argument("--timeout", type=int, default=2400)
     r.add_argument("--setup-outcome", default="success")
+    r.add_argument("--setup-log")
     r.add_argument("--run-url")
     r.add_argument("command", nargs="*", help="override command (default: make examples)")
     r.set_defaults(func=cmd_run)

@@ -162,7 +162,24 @@ class ClassificationTests(unittest.TestCase):
         self.check("/tmp/x.c:12:3: error: unknown type name 'foo'\n", 2, "build", "c-compile")
         self.check("x.o: undefined reference to `bar'\n", 2, "build", "link")
         self.check("Error at line 4: Type mismatch\n", 2, "build", "nanoc")
-        self.check("", 1, "build", "stage1", setup="stage1-failure")
+        self.check("seed.c:12:3: error: unknown type name 'foo'\n", 1,
+                   "build", "c-compile", setup="stage1-failure")
+
+    def test_stage1_receipt_preserves_and_classifies_setup_log(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            diagnostic = "cc1: fatal error: No space left on device\n"
+            (root / "stage1.log").write_text(diagnostic)
+            rc = eq.main(["run", "--release", "v5.2.0", "--platform", "linux-x64",
+                          "--setup-outcome", "stage1-failure",
+                          "--setup-log", str(root / "stage1.log"),
+                          "--log", str(root / "leg.log"),
+                          "--receipt", str(root / "leg.json")])
+            receipt = json.loads((root / "leg.json").read_text())
+            self.assertIn(diagnostic, (root / "leg.log").read_text())
+        self.assertEqual(rc, 1)
+        self.assertEqual((receipt["class"], receipt["cause"]), ("infra", "disk-full"))
+        self.assertIn("stage1", receipt["failed_targets"])
 
     def test_unrecognized_failure_is_build_and_flagged(self):
         result = self.check("something odd\n", 3, "build", "unrecognized")
