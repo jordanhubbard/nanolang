@@ -31,7 +31,7 @@ SHA = "a" * 40
 
 def ci_status(jobs, sha=SHA, workflow="Release platform matrix", extra_runs=()):
     run = {"workflow_name": workflow, "head_sha": sha, "run_id": "1", "status": "completed",
-           "created_at": "2026-12-18T00:00:00Z", "jobs": jobs}
+           "conclusion": "success", "created_at": "2026-12-18T00:00:00Z", "jobs": jobs}
     return {"project_name": "nanolang", "provider": "github_actions", "runs": [run, *extra_runs]}
 
 
@@ -270,12 +270,47 @@ class AggregateTests(unittest.TestCase):
 class CiStatusDecisionTests(unittest.TestCase):
     def setUp(self):
         self.decl = gate.load_declaration()
+        self.gate_job = {"name": self.decl["release_policy"]["gate_job"],
+                         "status": "completed", "conclusion": "success"}
+        self.passing_jobs = [job(p) for p in REQUIRED] + [self.gate_job]
 
     def test_all_required_jobs_successful_allows_promotion(self):
-        gate_job = {"name": self.decl["release_policy"]["gate_job"],
-                    "status": "completed", "conclusion": "success"}
-        d = gate.decide_from_ci_status(ci_status([job(p) for p in REQUIRED] + [gate_job]), self.decl, SHA)
+        d = gate.decide_from_ci_status(ci_status(self.passing_jobs), self.decl, SHA)
         self.assertEqual(d["promotion"], "allowed")
+
+    def test_job_evidence_counts_when_run_conclusion_is_omitted(self):
+        status = ci_status(self.passing_jobs)
+        del status["runs"][0]["conclusion"]
+        decision = gate.decide_from_ci_status(status, self.decl, SHA)
+        self.assertEqual(decision["promotion"], "allowed")
+
+    def test_run_must_complete_successfully_at_an_identified_commit(self):
+        for fields in ({"status": "in_progress", "conclusion": None},
+                       {"conclusion": "failure"},
+                       {"head_sha": None}):
+            with self.subTest(fields=fields):
+                status = ci_status(self.passing_jobs)
+                status["runs"][0].update(fields)
+                decision = gate.decide_from_ci_status(status, self.decl)
+                self.assertEqual(decision["promotion"], "rejected")
+
+    def test_duplicate_evidence_job_is_rejected_in_either_order(self):
+        duplicates = (job("windows-arm64", "failure"), {**self.gate_job, "conclusion": "failure"})
+        for failed in duplicates:
+            for insertion in (0, len(self.passing_jobs)):
+                with self.subTest(job=failed["name"], insertion=insertion):
+                    jobs = self.passing_jobs.copy()
+                    jobs.insert(insertion, failed)
+                    decision = gate.decide_from_ci_status(ci_status(jobs), self.decl, SHA)
+                    self.assertEqual(decision["promotion"], "rejected")
+
+    def test_provider_pass_string_does_not_count_as_completed_success(self):
+        for fields in ({"status": "pass"}, {"conclusion": "pass"}):
+            with self.subTest(fields=fields):
+                jobs = self.passing_jobs.copy()
+                jobs[0] = {**jobs[0], **fields}
+                decision = gate.decide_from_ci_status(ci_status(jobs), self.decl, SHA)
+                self.assertEqual(decision["promotion"], "rejected")
 
     def test_aggregate_verification_is_required_after_all_legs_pass(self):
         legs = [job(p) for p in REQUIRED]
