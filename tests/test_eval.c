@@ -1017,6 +1017,120 @@ void test_eval_hashmap_has_and_remove(void) {
     run_ctx_free(&ctx);
 }
 
+/* #1213: a STRING literal, string + result, field copy or user-call result
+ * that one read-only operation consumes is released when that operation
+ * finishes. The same function runs in two 64-call batches; live GC objects
+ * and bytes must not change across the second batch. Bound locals, returned
+ * values and copies stay intact. Record lifetime is outside this issue, so the
+ * record check runs once and counts retirements instead of live objects. */
+extern unsigned long g_eval_literal_temps_retired;
+#include "../src/runtime/gc.h"
+void test_eval_string_literal_temporaries_retired(void) {
+    RunCtx ctx;
+    bool ok = run_ctx_init(&ctx,
+        "struct Tag { text: string, n: int }\n"
+        "union Choice { Text { value: string }, Empty {} }\n"
+        "struct Wide { a: string, b: string, c: string, d: string, e: string,\n"
+        "    f: string, g: string, h: string, i: string, j: string, k: string,\n"
+        "    l: string, m: string, n: string, o: string, p: string, q: string }\n"
+        "fn shout(s: string) -> string { return (+ s \"!\") }\n"
+        "fn word() -> string { return \"abc\" }\n"
+        "fn keep(s: string) -> string { return s }\n"
+        "fn work() -> int {\n"
+        "    let a: int = (str_length \"hello\")\n"
+        "    let b: bool = (== \"x\" \"x\")\n"
+        "    let c: string = (+ \"a\" \"b\")\n"
+        "    let d: int = (str_length (shout (shout \"q\")))\n"
+        "    let e: int = (str_length (word))\n"
+        "    let g: string = (keep \"kept\")\n"
+        "    let h: int = (str_length (+ c c))\n"
+        "    (print \"\")\n"
+        "    let mut total: int = (+ a d)\n"
+        "    if b { set total (+ total 1) } else {}\n"
+        "    if (== g \"kept\") { set total (+ total 1) } else {}\n"
+        "    if (str_equals c \"ab\") { set total (+ total 1) } else {}\n"
+        "    return (+ total (+ e (+ h (str_length c))))\n"
+        "}\n"
+        "fn tagged() -> int {\n"
+        "    let t: Tag = Tag { text: \"tag\", n: 1 }\n"
+        "    if (== t.text \"tag\") { return (str_length t.text) } else { return 0 }\n"
+        "}\n"
+        "fn choice() -> Choice { return Choice.Text { value: \"payload\" } }\n"
+        "fn wide() -> Wide {\n"
+        "    return Wide { a: \"a\", b: \"b\", c: \"c\", d: \"d\", e: \"e\", f: \"f\",\n"
+        "        g: \"g\", h: \"h\", i: \"i\", j: \"j\", k: \"k\", l: \"l\", m: \"m\",\n"
+        "        n: \"n\", o: \"o\", p: \"p\", q: \"q\" }\n"
+        "}\n"
+        "fn main() -> int { return 0 }\n"
+        "shadow shout { assert (== (shout \"a\") \"a!\") }\n"
+        "shadow word { assert (== (word) \"abc\") }\n"
+        "shadow keep { assert (== (keep \"k\") \"k\") }\n"
+        "shadow work { assert (== (work) 20) }\n"
+        "shadow tagged { assert (== (tagged) 3) }\n"
+        "shadow choice {\n"
+        "    let result: Choice = (choice)\n"
+        "    let ok: bool = match result { Text(payload) => (== payload.value \"payload\"), _ => false }\n"
+        "    assert ok\n"
+        "}\n"
+        "shadow wide { let w: Wide = (wide) assert (== w.q \"q\") }\n"
+    );
+    ASSERT(ok);
+    unsigned long retired_before = g_eval_literal_temps_retired;
+    for (int i = 0; i < 64; i++) ASSERT_EQ(call_function("work", NULL, 0, ctx.env).as.int_val, 20);
+    GCStats first = gc_get_stats();
+    for (int i = 0; i < 64; i++) ASSERT_EQ(call_function("work", NULL, 0, ctx.env).as.int_val, 20);
+    GCStats second = gc_get_stats();
+    ASSERT_EQ((long)second.num_objects, (long)first.num_objects);
+    ASSERT_EQ((long)second.current_usage, (long)first.current_usage);
+    ASSERT(g_eval_literal_temps_retired - retired_before >= 128u * 10u);
+
+    /* Struct literal field and field-copy operands are retired too. */
+    unsigned long before_tag = g_eval_literal_temps_retired;
+    ASSERT_EQ(call_function("tagged", NULL, 0, ctx.env).as.int_val, 3);
+    ASSERT(g_eval_literal_temps_retired - before_tag >= 4u);
+
+    /* The caller owns the record and its copies of all seventeen operands. */
+    GCStats before_wide = gc_get_stats();
+    Value wide = call_function("wide", NULL, 0, ctx.env);
+    ASSERT_EQ(wide.type, VAL_STRUCT);
+    StructValue *record = wide.as.struct_val;
+    ASSERT_EQ(record->field_count, 17);
+    for (int i = 0; i < record->field_count; i++) {
+        Value field = record->field_values[i];
+        char expected[] = { (char)('a' + i), '\0' };
+        ASSERT_EQ(field.type, VAL_STRING);
+        ASSERT(strcmp(field.as.string_val, expected) == 0);
+        gc_release(field.as.string_val);
+        free(record->field_names[i]);
+    }
+    free(record->field_names);
+    free(record->field_values);
+    free(record->struct_name);
+    free(record);
+    GCStats after_wide = gc_get_stats();
+    ASSERT_EQ((long)after_wide.num_objects, (long)before_wide.num_objects);
+    ASSERT_EQ((long)after_wide.current_usage, (long)before_wide.current_usage);
+
+    GCStats before_union = gc_get_stats();
+    Value choice = call_function("choice", NULL, 0, ctx.env);
+    ASSERT_EQ(choice.type, VAL_UNION);
+    UnionValue *variant = choice.as.union_val;
+    ASSERT_EQ(variant->field_count, 1);
+    ASSERT_EQ(variant->field_values[0].type, VAL_STRING);
+    ASSERT(strcmp(variant->field_values[0].as.string_val, "payload") == 0);
+    gc_release(variant->field_values[0].as.string_val);
+    free(variant->field_names[0]);
+    free(variant->field_names);
+    free(variant->field_values);
+    free(variant->variant_name);
+    free(variant->union_name);
+    free(variant);
+    GCStats after_union = gc_get_stats();
+    ASSERT_EQ((long)after_union.num_objects, (long)before_union.num_objects);
+    ASSERT_EQ((long)after_union.current_usage, (long)before_union.current_usage);
+    run_ctx_free(&ctx);
+}
+
 /* #1295: map_new records each map in the environment that owns it; the
  * environment retires every map still held when it is freed. These controls
  * cover a map handle returned to C, explicit map_free, rehash and
@@ -3283,6 +3397,7 @@ int main(void) {
     TEST(eval_hashmap_operations);
     TEST(eval_hashmap_has_and_remove);
     TEST(eval_hashmap_environment_custody);
+    TEST(eval_string_literal_temporaries_retired);
     TEST(eval_union_types);
     TEST(eval_tuple_types);
     TEST(eval_cond_expression);
