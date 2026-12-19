@@ -2,7 +2,7 @@ COQC = coqc
 COQCHK = coqchk
 COQFLAGS = -Q . NanoCore
 
-SOURCES = Syntax.v Semantics.v Typing.v Soundness.v Progress.v Determinism.v Equivalence.v EvalFn.v EvalFnTests.v Exhaustiveness.v Contracts.v
+SOURCES = Syntax.v Semantics.v Typing.v Soundness.v Progress.v Determinism.v Equivalence.v EvalFn.v EvalFnTests.v Exhaustiveness.v Contracts.v ProductionBridge.v
 OBJECTS = $(SOURCES:.v=.vo)
 
 all: $(OBJECTS)
@@ -37,6 +37,25 @@ EvalFnTests.vo: EvalFnTests.v EvalFn.vo
 Exhaustiveness.vo: Exhaustiveness.v Syntax.vo
 	$(COQC) $(COQFLAGS) $<
 
+ProductionBridge.vo: ProductionBridge.v Syntax.vo Semantics.vo Typing.vo
+	$(COQC) $(COQFLAGS) $<
+
+# I check only my #1287 bridge: it needs Syntax, Semantics and Typing, not
+# EvalFn, and fails closed on any axiom or missing named theorem report.
+PRODUCTION_BRIDGE_THEOREMS = lower_fun_typed zden_body_eval ranged_words_agree \
+	compile_fun_correct fragment_refines check_certificate_sound \
+	refuses_unscoped_let_export accepts_let_chain
+
+production-bridge-check: ProductionBridge.vo ProductionBridgeAssumptions.v check_assumptions.sh
+	@$(COQC) $(COQFLAGS) ProductionBridgeAssumptions.v > ProductionBridgeAssumptions.log 2>&1 || { cat ProductionBridgeAssumptions.log; exit 1; }
+	@cat ProductionBridgeAssumptions.log
+	bash check_assumptions.sh ProductionBridgeAssumptions.v ProductionBridgeAssumptions.log $(PRODUCTION_BRIDGE_THEOREMS)
+	$(COQCHK) $(COQFLAGS) NanoCore.Syntax NanoCore.Semantics NanoCore.Typing NanoCore.ProductionBridge
+
+# I regenerate the committed checker extraction in tools/production_bridge.
+production-bridge-extract: ProductionBridge.vo ProductionBridgeExtract.v
+	cd ../tools/production_bridge && $(COQC) -Q ../../formal NanoCore ../../formal/ProductionBridgeExtract.v
+
 Contracts.vo: Contracts.v Soundness.vo Progress.vo Determinism.vo Equivalence.vo EvalFn.vo
 	$(COQC) $(COQFLAGS) $<
 
@@ -68,7 +87,7 @@ install-ref: nanocore-ref
 	$(MAKE) -C ../tools/nanocore_ref install
 
 clean:
-	rm -f *.vo *.vok *.vos *.glob .*.aux Assumptions.log
+	rm -f *.vo *.vok *.vos *.glob .*.aux Assumptions.log ProductionBridgeAssumptions.log
 	rm -rf extracted/*.ml extracted/*.mli extracted/*.cmx extracted/*.cmi extracted/*.o
 
-.PHONY: all check check-assumptions clean extract nanocore-ref install-ref
+.PHONY: all check check-assumptions clean extract nanocore-ref install-ref production-bridge-check production-bridge-extract

@@ -65,7 +65,7 @@ class SelfhostGenericFunctions(unittest.TestCase):
     def test_structural_array_parameters(self):
         self.execute((ROOT/'tests/nanoisa/fixtures/structural_generic_arrays.nano.txt').read_text())
     def test_structural_array_minimum(self):
-        self.execute((ROOT/'docs/evidence/structural-generic-baseline-20261010/array-parameter.nano').read_text())
+        self.execute((ROOT/'tests/fixtures/legacy-evidence/structural-generic-baseline-20261010/array-parameter.nano').read_text())
     def test_structural_shape_and_identity_refusals(self):
         for argument in ('true','[true]'):
             source='fn combine(values:array<T>,value:T)->T{return value}\nshadow combine {assert (== (combine [1] 2) 2)}\nfn main()->int{return (combine [1] '+argument+')}\nshadow main {assert (== (main) 0)}\n'

@@ -3,6 +3,7 @@
 #include "module_symbol.h"
 #include "module_builder.h"
 #include "stdlib_runtime.h"
+#include "native_local_names.h"
 #include <stdarg.h>
 #include <libgen.h>
 
@@ -861,7 +862,7 @@ static void emit_contextual_header(StringBuilder *sb, const ASTNode *orig,
         emit_contextual_type(sb, env, registry, sig->param_types[i],
             sig->param_struct_names ? sig->param_struct_names[i] : NULL,
             info, info ? info->fn_sig : NULL);
-        sb_appendf(sb, " %s", orig->as.function.params[i].name);
+        sb_appendf(sb, " %s", nl_native_c_local_name(orig->as.function.params[i].name));
     }
     if (!sig->param_count) sb_append(sb, "void");
     sb_append(sb, ")");
@@ -904,8 +905,8 @@ static void emit_generic_forward_decl(StringBuilder *sb, const ASTNode *orig,
         Type pt = orig->as.function.params[j].type;
         const char *ps = orig->as.function.params[j].struct_type_name;
         const char *pname = resolve_generic_param_c(pt, ps, inst);
-        if (pname) sb_appendf(sb, "%s %s", pname, orig->as.function.params[j].name);
-        else        sb_appendf(sb, "%s %s", type_to_c(pt), orig->as.function.params[j].name);
+        if (pname) sb_appendf(sb, "%s %s", pname, nl_native_c_local_name(orig->as.function.params[j].name));
+        else        sb_appendf(sb, "%s %s", type_to_c(pt), nl_native_c_local_name(orig->as.function.params[j].name));
     }
     sb_append(sb, ");\n");
     (void)env;
@@ -1525,7 +1526,9 @@ static void generate_list_implementations(Environment *env, StringBuilder *sb) {
             if (emit_free)
                 sb_appendf(sb, "static inline void nl_list_%s_free(List_%s *list) { if (list) { free(list->data); free(list); } }\n\n", type_name, type_name);
 
-            sb_appendf(sb, "List_%s* nl_list_%s_new(void) {\n", type_name, type_name);
+            /* Each object keeps file-local helpers: two module owners may spell
+             * the same element differently shaped, so no helper symbol is shared. */
+            sb_appendf(sb, "static inline List_%s* nl_list_%s_new(void) {\n", type_name, type_name);
             sb_appendf(sb, "    %s *list = malloc(sizeof(%s));\n", specialized_name, specialized_name);
             sb_appendf(sb, "    if (!list) return NULL;\n");
             sb_appendf(sb, "    list->capacity = 4;\n");
@@ -1535,7 +1538,7 @@ static void generate_list_implementations(Environment *env, StringBuilder *sb) {
             sb_appendf(sb, "    return list;\n");
             sb_appendf(sb, "}\n\n");
 
-            sb_appendf(sb, "void nl_list_%s_push(List_%s *list, %s value) {\n",
+            sb_appendf(sb, "static inline void nl_list_%s_push(List_%s *list, %s value) {\n",
                       type_name, type_name, prefixed_elem_type);
             sb_appendf(sb, "    if (!list) return;\n");
             sb_appendf(sb, "    if (list->count >= list->capacity) {\n");
@@ -1549,21 +1552,63 @@ static void generate_list_implementations(Environment *env, StringBuilder *sb) {
             sb_appendf(sb, "    list->data[list->count++] = value;\n");
             sb_appendf(sb, "}\n\n");
 
-            sb_appendf(sb, "%s nl_list_%s_get(List_%s *list, int index) {\n",
+            sb_appendf(sb, "static inline %s nl_list_%s_get(List_%s *list, int index) {\n",
                       prefixed_elem_type, type_name, type_name);
             sb_appendf(sb, "    return list->data[index];\n");
             sb_appendf(sb, "}\n\n");
 
-            sb_appendf(sb, "void nl_list_%s_set(List_%s *list, int index, %s value) {\n",
+            sb_appendf(sb, "static inline void nl_list_%s_set(List_%s *list, int index, %s value) {\n",
                       type_name, type_name, prefixed_elem_type);
             sb_appendf(sb, "    if (!list) return;\n");
             sb_appendf(sb, "    if (index < 0 || index >= list->count) return;\n");
             sb_appendf(sb, "    list->data[index] = value;\n");
             sb_appendf(sb, "}\n\n");
 
-            sb_appendf(sb, "int nl_list_%s_length(List_%s *list) {\n", type_name, type_name);
+            sb_appendf(sb, "static inline int nl_list_%s_length(List_%s *list) {\n", type_name, type_name);
             sb_appendf(sb, "    return list ? list->count : 0;\n");
             sb_appendf(sb, "}\n\n");
+
+            /* I emit every element operation my typechecker admits, matching
+             * my runtime list_int contract, unless the program declares a body. */
+            snprintf(compound_name, sizeof compound_name, "list_%s_pop", type_name);
+            compound_function = env_get_function(env, compound_name);
+            bool emit_pop = !compound_function || !compound_function->body;
+            if (emit_pop) {
+                sb_appendf(sb, "static inline %s nl_list_%s_pop(List_%s *list) {\n",
+                           prefixed_elem_type, type_name, type_name);
+                sb_append(sb, "    if (!list || list->count == 0) { fprintf(stderr, \"Error: Cannot pop from empty list\\n\"); exit(1); }\n");
+                sb_append(sb, "    return list->data[--list->count];\n}\n\n");
+            }
+            snprintf(compound_name, sizeof compound_name, "list_%s_insert", type_name);
+            compound_function = env_get_function(env, compound_name);
+            bool emit_insert = !compound_function || !compound_function->body;
+            if (emit_insert) {
+                sb_appendf(sb, "static inline void nl_list_%s_insert(List_%s *list, int index, %s value) {\n",
+                           type_name, type_name, prefixed_elem_type);
+                sb_append(sb, "    if (!list || index < 0 || index > list->count) { fprintf(stderr, \"Error: Index %d out of bounds for list of length %d\\n\", index, list ? list->count : 0); exit(1); }\n");
+                sb_append(sb, "    if (list->count >= list->capacity) {\n");
+                sb_append(sb, "        int new_capacity = nl_list_grown_capacity(list->capacity, nl_list_next_length(list->count), sizeof(*list->data));\n");
+                sb_appendf(sb, "        %s *new_data = realloc(list->data, sizeof(%s) * new_capacity);\n",
+                           prefixed_elem_type, prefixed_elem_type);
+                sb_append(sb, "        if (!new_data) { fprintf(stderr, \"Error: Out of memory growing list\\n\"); exit(1); }\n");
+                sb_append(sb, "        list->data = new_data;\n        list->capacity = new_capacity;\n    }\n");
+                sb_append(sb, "    memmove(&list->data[index + 1], &list->data[index], sizeof(*list->data) * (size_t)(list->count - index));\n");
+                sb_append(sb, "    list->data[index] = value;\n    list->count++;\n}\n\n");
+            }
+            snprintf(compound_name, sizeof compound_name, "list_%s_remove", type_name);
+            compound_function = env_get_function(env, compound_name);
+            bool emit_remove = !compound_function || !compound_function->body;
+            if (emit_remove) {
+                sb_appendf(sb, "static inline void nl_list_%s_remove(List_%s *list, int index) {\n", type_name, type_name);
+                sb_append(sb, "    if (!list || index < 0 || index >= list->count) { fprintf(stderr, \"Error: Index %d out of bounds for list of length %d\\n\", index, list ? list->count : 0); exit(1); }\n");
+                sb_append(sb, "    memmove(&list->data[index], &list->data[index + 1], sizeof(*list->data) * (size_t)(list->count - index - 1));\n");
+                sb_append(sb, "    list->count--;\n}\n\n");
+            }
+            snprintf(compound_name, sizeof compound_name, "list_%s_clear", type_name);
+            compound_function = env_get_function(env, compound_name);
+            bool emit_clear = !compound_function || !compound_function->body;
+            if (emit_clear)
+                sb_appendf(sb, "static inline void nl_list_%s_clear(List_%s *list) { if (list) list->count = 0; }\n\n", type_name, type_name);
 
             /* Emit unqualified aliases (without nl_ prefix) so user code that
              * declares 'extern fn list_X_push(...)' resolves to the generated
@@ -1583,9 +1628,11 @@ static void generate_list_implementations(Environment *env, StringBuilder *sb) {
             sb_appendf(sb, "#ifndef list_%s_length\n", type_name);
             sb_appendf(sb, "#define list_%s_length nl_list_%s_length\n", type_name, type_name);
             sb_appendf(sb, "#endif\n\n");
-            const char *compound_ops[] = {"with_capacity", "capacity", "is_empty", "free"};
-            const bool compound_emitted[] = {emit_with_capacity, emit_capacity, emit_is_empty, emit_free};
-            for (int op = 0; op < 4; ++op) {
+            const char *compound_ops[] = {"with_capacity", "capacity", "is_empty", "free",
+                                          "pop", "insert", "remove", "clear"};
+            const bool compound_emitted[] = {emit_with_capacity, emit_capacity, emit_is_empty, emit_free,
+                                             emit_pop, emit_insert, emit_remove, emit_clear};
+            for (int op = 0; op < 8; ++op) {
                 if (!compound_emitted[op]) continue;
                 sb_appendf(sb, "#ifndef list_%s_%s\n", type_name, compound_ops[op]);
                 sb_appendf(sb, "#define list_%s_%s nl_list_%s_%s\n",
@@ -1976,7 +2023,7 @@ static void __attribute__((unused)) generate_struct_definitions(Environment *env
             } else {
                 sb_append(sb, type_to_c(sdef->field_types[j]));
             }
-            sb_appendf(sb, " %s;\n", sdef->field_names[j]);
+            sb_appendf(sb, " %s;\n", nl_native_c_field_name(sdef->field_names[j]));
         }
         sb_appendf(sb, "} %s;\n", prefixed_name);
         sb_append(sb, "#endif\n\n");
@@ -2024,7 +2071,7 @@ static void __attribute__((unused)) generate_union_definitions(Environment *env,
                     } else {
                         sb_append(sb, type_to_c(ft));
                     }
-                    sb_appendf(sb, " %s;\n", udef->variant_field_names[j][k]);
+                    sb_appendf(sb, " %s;\n", nl_native_c_field_name(udef->variant_field_names[j][k]));
                 }
                 sb_appendf(sb, "} %s;\n\n", variant_struct);
             }
@@ -2191,7 +2238,7 @@ static void __attribute__((unused)) generate_union_definitions(Environment *env,
                             }
                         }
                         
-                        sb_appendf(sb, " %s;\n", udef->variant_field_names[j][k]);
+                        sb_appendf(sb, " %s;\n", nl_native_c_field_name(udef->variant_field_names[j][k]));
                     }
                     sb_appendf(sb, "} %s;\n\n", variant_struct);
                 }
@@ -2320,7 +2367,7 @@ static void emit_struct_definition_single(Environment *env, StringBuilder *sb, S
         } else {
             sb_append(sb, type_to_c(sdef->field_types[j]));
         }
-        sb_appendf(sb, " %s;\n", sdef->field_names[j]);
+        sb_appendf(sb, " %s;\n", nl_native_c_field_name(sdef->field_names[j]));
     }
     sb_append(sb, "};\n");
     sb_append(sb, "#endif\n\n");
@@ -2365,7 +2412,7 @@ static void emit_union_definition_single(Environment *env, StringBuilder *sb, Un
                 } else {
                     sb_append(sb, type_to_c(ft));
                 }
-                sb_appendf(sb, " %s;\n", udef->variant_field_names[j][k]);
+                sb_appendf(sb, " %s;\n", nl_native_c_field_name(udef->variant_field_names[j][k]));
             }
             sb_appendf(sb, "} %s;\n\n", variant_struct);
         }
@@ -2432,7 +2479,7 @@ static void emit_generic_union_instantiation(Environment *env, StringBuilder *sb
             if (payload) {
                 emit_native_type_info(env, sb, payload);
                 free_payload_type_info(payload);
-                sb_appendf(sb, " %s;\n", udef->variant_field_names[j][k]);
+                sb_appendf(sb, " %s;\n", nl_native_c_field_name(udef->variant_field_names[j][k]));
                 continue;
             }
 
@@ -2483,7 +2530,7 @@ static void emit_generic_union_instantiation(Environment *env, StringBuilder *sb
                 }
             }
 
-            sb_appendf(sb, " %s;\n", udef->variant_field_names[j][k]);
+            sb_appendf(sb, " %s;\n", nl_native_c_field_name(udef->variant_field_names[j][k]));
         }
 
         sb_appendf(sb, "} %s;\n\n", variant_struct);
@@ -3117,21 +3164,21 @@ static void generate_to_string_helpers(Environment *env, StringBuilder *sb) {
 
             Type ft = sdef->field_types[j];
             if (ft == TYPE_INT) {
-                sb_appendf(sb, "    nl_fmt_sb_append_cstr(&sb, nl_to_string_int(v.%s));\n", sdef->field_names[j]);
+                sb_appendf(sb, "    nl_fmt_sb_append_cstr(&sb, nl_to_string_int(v.%s));\n", nl_native_c_field_name(sdef->field_names[j]));
             } else if (ft == TYPE_FLOAT) {
-                sb_appendf(sb, "    nl_fmt_sb_append_cstr(&sb, nl_to_string_float(v.%s));\n", sdef->field_names[j]);
+                sb_appendf(sb, "    nl_fmt_sb_append_cstr(&sb, nl_to_string_float(v.%s));\n", nl_native_c_field_name(sdef->field_names[j]));
             } else if (ft == TYPE_BOOL) {
-                sb_appendf(sb, "    nl_fmt_sb_append_cstr(&sb, nl_to_string_bool(v.%s));\n", sdef->field_names[j]);
+                sb_appendf(sb, "    nl_fmt_sb_append_cstr(&sb, nl_to_string_bool(v.%s));\n", nl_native_c_field_name(sdef->field_names[j]));
             } else if (ft == TYPE_STRING) {
-                sb_appendf(sb, "    nl_fmt_sb_append_cstr(&sb, nl_to_string_string(v.%s));\n", sdef->field_names[j]);
+                sb_appendf(sb, "    nl_fmt_sb_append_cstr(&sb, nl_to_string_string(v.%s));\n", nl_native_c_field_name(sdef->field_names[j]));
             } else if (ft == TYPE_ARRAY) {
-                sb_appendf(sb, "    nl_fmt_sb_append_cstr(&sb, nl_to_string_array(v.%s));\n", sdef->field_names[j]);
+                sb_appendf(sb, "    nl_fmt_sb_append_cstr(&sb, nl_to_string_array(v.%s));\n", nl_native_c_field_name(sdef->field_names[j]));
             } else if (ft == TYPE_ENUM) {
                 if (sdef->field_type_names && sdef->field_type_names[j]) {
                     sb_appendf(sb, "    nl_fmt_sb_append_cstr(&sb, nl_to_string_%s(v.%s));\n",
-                               sdef->field_type_names[j], sdef->field_names[j]);
+                               sdef->field_type_names[j], nl_native_c_field_name(sdef->field_names[j]));
                 } else {
-                    sb_appendf(sb, "    nl_fmt_sb_append_cstr(&sb, nl_to_string_int(v.%s));\n", sdef->field_names[j]);
+                    sb_appendf(sb, "    nl_fmt_sb_append_cstr(&sb, nl_to_string_int(v.%s));\n", nl_native_c_field_name(sdef->field_names[j]));
                 }
             } else if (ft == TYPE_STRUCT || ft == TYPE_UNION) {
                 if (sdef->field_type_names && sdef->field_type_names[j]) {
@@ -3145,7 +3192,7 @@ static void generate_to_string_helpers(Environment *env, StringBuilder *sb) {
                             sb_append(sb, "    nl_fmt_sb_append_cstr(&sb, \"<extern>\");\n");
                         } else {
                             sb_appendf(sb, "    nl_fmt_sb_append_cstr(&sb, nl_to_string_%s(v.%s));\n",
-                                       sdef->field_type_names[j], sdef->field_names[j]);
+                                       sdef->field_type_names[j], nl_native_c_field_name(sdef->field_names[j]));
                         }
                     }
                 } else {
@@ -3187,30 +3234,30 @@ static void generate_to_string_helpers(Environment *env, StringBuilder *sb) {
                     Type ft = udef->variant_field_types[j][k];
                     if (ft == TYPE_INT) {
                         sb_appendf(sb, "            nl_fmt_sb_append_cstr(&sb, nl_to_string_int(u.data.%s.%s));\n",
-                                   udef->variant_names[j], udef->variant_field_names[j][k]);
+                                   udef->variant_names[j], nl_native_c_field_name(udef->variant_field_names[j][k]));
                     } else if (ft == TYPE_FLOAT) {
                         sb_appendf(sb, "            nl_fmt_sb_append_cstr(&sb, nl_to_string_float(u.data.%s.%s));\n",
-                                   udef->variant_names[j], udef->variant_field_names[j][k]);
+                                   udef->variant_names[j], nl_native_c_field_name(udef->variant_field_names[j][k]));
                     } else if (ft == TYPE_BOOL) {
                         sb_appendf(sb, "            nl_fmt_sb_append_cstr(&sb, nl_to_string_bool(u.data.%s.%s));\n",
-                                   udef->variant_names[j], udef->variant_field_names[j][k]);
+                                   udef->variant_names[j], nl_native_c_field_name(udef->variant_field_names[j][k]));
                     } else if (ft == TYPE_STRING) {
                         sb_appendf(sb, "            nl_fmt_sb_append_cstr(&sb, nl_to_string_string(u.data.%s.%s));\n",
-                                   udef->variant_names[j], udef->variant_field_names[j][k]);
+                                   udef->variant_names[j], nl_native_c_field_name(udef->variant_field_names[j][k]));
                     } else if (ft == TYPE_ARRAY) {
                         sb_appendf(sb, "            nl_fmt_sb_append_cstr(&sb, nl_to_string_array(u.data.%s.%s));\n",
-                                   udef->variant_names[j], udef->variant_field_names[j][k]);
+                                   udef->variant_names[j], nl_native_c_field_name(udef->variant_field_names[j][k]));
                     } else if (ft == TYPE_ENUM) {
                         if (udef->variant_field_type_names && udef->variant_field_type_names[j] &&
                             udef->variant_field_type_names[j][k]) {
                             sb_appendf(sb, "            nl_fmt_sb_append_cstr(&sb, nl_to_string_%s(u.data.%s.%s));\n",
                                        udef->variant_field_type_names[j][k],
                                        udef->variant_names[j],
-                                       udef->variant_field_names[j][k]);
+                                       nl_native_c_field_name(udef->variant_field_names[j][k]));
                         } else {
                             sb_appendf(sb, "            nl_fmt_sb_append_cstr(&sb, nl_to_string_int(u.data.%s.%s));\n",
                                        udef->variant_names[j],
-                                       udef->variant_field_names[j][k]);
+                                       nl_native_c_field_name(udef->variant_field_names[j][k]));
                         }
                     } else if (ft == TYPE_STRUCT || ft == TYPE_UNION) {
                         if (udef->variant_field_type_names && udef->variant_field_type_names[j] &&
@@ -3227,7 +3274,7 @@ static void generate_to_string_helpers(Environment *env, StringBuilder *sb) {
                                     sb_appendf(sb, "            nl_fmt_sb_append_cstr(&sb, nl_to_string_%s(u.data.%s.%s));\n",
                                                udef->variant_field_type_names[j][k],
                                                udef->variant_names[j],
-                                               udef->variant_field_names[j][k]);
+                                               nl_native_c_field_name(udef->variant_field_names[j][k]));
                                 }
                             }
                         } else {
@@ -3517,7 +3564,7 @@ static void generate_module_function_declarations(StringBuilder *sb, ASTNode *pr
                     sb_append(sb, type_to_c(param->type));
                 }
                 if (param->name) {
-                    sb_appendf(sb, " %s", param->name);
+                    sb_appendf(sb, " %s", nl_native_c_local_name(param->name));
                 } else {
                     sb_appendf(sb, " param%d", p);
                 }
@@ -3658,12 +3705,12 @@ static void generate_program_function_declarations(StringBuilder *sb, ASTNode *p
                     /* Function parameter: use typedef */
                     const char *typedef_name = register_function_signature(fn_registry, 
                                                                           item->as.function.params[j].fn_sig);
-                    sb_appendf(sb, "%s %s", typedef_name, item->as.function.params[j].name);
+                    sb_appendf(sb, "%s %s", typedef_name, nl_native_c_local_name(item->as.function.params[j].name));
                 } else if (item->as.function.params[j].type == TYPE_LIST_GENERIC && item->as.function.params[j].struct_type_name) {
                     /* Generic list parameter: List<ElementType> -> List_ElementType* */
                     sb_appendf(sb, "List_%s* %s",
                               item->as.function.params[j].struct_type_name,
-                              item->as.function.params[j].name);
+                              nl_native_c_local_name(item->as.function.params[j].name));
                 } else if (item->as.function.params[j].type == TYPE_HASHMAP) {
                     if (item->as.function.params[j].type_info &&
                         item->as.function.params[j].type_info->generic_name &&
@@ -3675,25 +3722,25 @@ static void generate_program_function_declarations(StringBuilder *sb, ASTNode *p
                                 item->as.function.params[j].type_info->generic_name,
                                 item->as.function.params[j].type_info->type_params,
                                 item->as.function.params[j].type_info->type_param_count)) {
-                            sb_appendf(sb, "%s* %s", monomorphized_name, item->as.function.params[j].name);
+                            sb_appendf(sb, "%s* %s", monomorphized_name, nl_native_c_local_name(item->as.function.params[j].name));
                         } else {
-                            sb_appendf(sb, "void* %s", item->as.function.params[j].name);
+                            sb_appendf(sb, "void* %s", nl_native_c_local_name(item->as.function.params[j].name));
                         }
                     } else {
-                        sb_appendf(sb, "void* %s", item->as.function.params[j].name);
+                        sb_appendf(sb, "void* %s", nl_native_c_local_name(item->as.function.params[j].name));
                     }
                 } else if ((item->as.function.params[j].type == TYPE_BORROW_SHARED || item->as.function.params[j].type == TYPE_BORROW_MUT)) {
-                    sb_appendf(sb, "%s%s* %s", item->as.function.params[j].type == TYPE_BORROW_SHARED ? "const " : "", get_prefixed_type_name(item->as.function.params[j].struct_type_name), item->as.function.params[j].name);
+                    sb_appendf(sb, "%s%s* %s", item->as.function.params[j].type == TYPE_BORROW_SHARED ? "const " : "", get_prefixed_type_name(item->as.function.params[j].struct_type_name), nl_native_c_local_name(item->as.function.params[j].name));
                 } else if ((item->as.function.params[j].type == TYPE_STRUCT || item->as.function.params[j].type == TYPE_ENUM) && item->as.function.params[j].struct_type_name) {
                     /* Check if this is an opaque type */
                     OpaqueTypeDef *opaque = env_get_opaque_type(env, item->as.function.params[j].struct_type_name);
                     if (opaque) {
                         /* Opaque types are stored as void* */
-                        sb_appendf(sb, "void* %s", item->as.function.params[j].name);
+                        sb_appendf(sb, "void* %s", nl_native_c_local_name(item->as.function.params[j].name));
                     } else {
                         /* Use prefixed type name for regular structs */
                         const char *prefixed_name = get_prefixed_type_name(item->as.function.params[j].struct_type_name);
-                        sb_appendf(sb, "%s %s", prefixed_name, item->as.function.params[j].name);
+                        sb_appendf(sb, "%s %s", prefixed_name, nl_native_c_local_name(item->as.function.params[j].name));
                     }
                 } else if (item->as.function.params[j].type == TYPE_UNION &&
                            item->as.function.params[j].type_info &&
@@ -3706,23 +3753,23 @@ static void generate_program_function_declarations(StringBuilder *sb, ASTNode *p
                             item->as.function.params[j].type_info->generic_name,
                             item->as.function.params[j].type_info->type_params,
                             item->as.function.params[j].type_info->type_param_count)) {
-                        sb_appendf(sb, "int64_t %s", item->as.function.params[j].name);
+                        sb_appendf(sb, "int64_t %s", nl_native_c_local_name(item->as.function.params[j].name));
                     } else {
                         const char *prefixed_name = get_prefixed_type_name(monomorphized_name);
-                        sb_appendf(sb, "%s %s", prefixed_name, item->as.function.params[j].name);
+                        sb_appendf(sb, "%s %s", prefixed_name, nl_native_c_local_name(item->as.function.params[j].name));
                     }
                 } else if (item->as.function.params[j].type == TYPE_UNION && item->as.function.params[j].struct_type_name) {
                     /* Use prefixed union name */
                     const char *prefixed_name = get_prefixed_type_name(item->as.function.params[j].struct_type_name);
-                    sb_appendf(sb, "%s %s", prefixed_name, item->as.function.params[j].name);
+                    sb_appendf(sb, "%s %s", prefixed_name, nl_native_c_local_name(item->as.function.params[j].name));
                 } else if (item->as.function.params[j].type == TYPE_TUPLE && item->as.function.params[j].type_info) {
                     /* Tuple parameter: use typedef name */
                     const char *typedef_name = register_tuple_type(tuple_registry, item->as.function.params[j].type_info);
-                    sb_appendf(sb, "%s %s", typedef_name, item->as.function.params[j].name);
+                    sb_appendf(sb, "%s %s", typedef_name, nl_native_c_local_name(item->as.function.params[j].name));
                 } else {
                     sb_appendf(sb, "%s %s",
                               type_to_c(item->as.function.params[j].type),
-                              item->as.function.params[j].name);
+                              nl_native_c_local_name(item->as.function.params[j].name));
                 }
             }
             sb_append(sb, ");\n");
@@ -3838,8 +3885,8 @@ static void emit_generic_implementation(StringBuilder *sb, const ASTNode *orig,
         Type pt = orig->as.function.params[j].type;
         const char *ps = orig->as.function.params[j].struct_type_name;
         const char *pname = resolve_generic_param_c(pt, ps, inst);
-        if (pname) sb_appendf(sb, "%s %s", pname, orig->as.function.params[j].name);
-        else        sb_appendf(sb, "%s %s", type_to_c(pt), orig->as.function.params[j].name);
+        if (pname) sb_appendf(sb, "%s %s", pname, nl_native_c_local_name(orig->as.function.params[j].name));
+        else        sb_appendf(sb, "%s %s", type_to_c(pt), nl_native_c_local_name(orig->as.function.params[j].name));
     }
     sb_append(sb, ") ");
 
@@ -3986,12 +4033,12 @@ static void generate_function_implementations(StringBuilder *sb, ASTNode *progra
                     /* Function parameter: use typedef */
                     const char *typedef_name = register_function_signature(fn_registry, 
                                                                           item->as.function.params[j].fn_sig);
-                    sb_appendf(sb, "%s %s", typedef_name, item->as.function.params[j].name);
+                    sb_appendf(sb, "%s %s", typedef_name, nl_native_c_local_name(item->as.function.params[j].name));
                 } else if (item->as.function.params[j].type == TYPE_LIST_GENERIC && item->as.function.params[j].struct_type_name) {
                     /* Generic list parameter: List<ElementType> -> List_ElementType* */
                     sb_appendf(sb, "List_%s* %s",
                               item->as.function.params[j].struct_type_name,
-                              item->as.function.params[j].name);
+                              nl_native_c_local_name(item->as.function.params[j].name));
                 } else if (item->as.function.params[j].type == TYPE_HASHMAP) {
                     if (item->as.function.params[j].type_info &&
                         item->as.function.params[j].type_info->generic_name &&
@@ -4003,25 +4050,25 @@ static void generate_function_implementations(StringBuilder *sb, ASTNode *progra
                                 item->as.function.params[j].type_info->generic_name,
                                 item->as.function.params[j].type_info->type_params,
                                 item->as.function.params[j].type_info->type_param_count)) {
-                            sb_appendf(sb, "%s* %s", monomorphized_name, item->as.function.params[j].name);
+                            sb_appendf(sb, "%s* %s", monomorphized_name, nl_native_c_local_name(item->as.function.params[j].name));
                         } else {
-                            sb_appendf(sb, "void* %s", item->as.function.params[j].name);
+                            sb_appendf(sb, "void* %s", nl_native_c_local_name(item->as.function.params[j].name));
                         }
                     } else {
-                        sb_appendf(sb, "void* %s", item->as.function.params[j].name);
+                        sb_appendf(sb, "void* %s", nl_native_c_local_name(item->as.function.params[j].name));
                     }
                 } else if ((item->as.function.params[j].type == TYPE_BORROW_SHARED || item->as.function.params[j].type == TYPE_BORROW_MUT)) {
-                    sb_appendf(sb, "%s%s* %s", item->as.function.params[j].type == TYPE_BORROW_SHARED ? "const " : "", get_prefixed_type_name(item->as.function.params[j].struct_type_name), item->as.function.params[j].name);
+                    sb_appendf(sb, "%s%s* %s", item->as.function.params[j].type == TYPE_BORROW_SHARED ? "const " : "", get_prefixed_type_name(item->as.function.params[j].struct_type_name), nl_native_c_local_name(item->as.function.params[j].name));
                 } else if ((item->as.function.params[j].type == TYPE_STRUCT || item->as.function.params[j].type == TYPE_ENUM) && item->as.function.params[j].struct_type_name) {
                     /* Check if this is an opaque type */
                     OpaqueTypeDef *opaque = env_get_opaque_type(env, item->as.function.params[j].struct_type_name);
                     if (opaque) {
                         /* Opaque types are stored as void* */
-                        sb_appendf(sb, "void* %s", item->as.function.params[j].name);
+                        sb_appendf(sb, "void* %s", nl_native_c_local_name(item->as.function.params[j].name));
                     } else {
                         /* Use prefixed type name for regular structs */
                         const char *prefixed_name = get_prefixed_type_name(item->as.function.params[j].struct_type_name);
-                        sb_appendf(sb, "%s %s", prefixed_name, item->as.function.params[j].name);
+                        sb_appendf(sb, "%s %s", prefixed_name, nl_native_c_local_name(item->as.function.params[j].name));
                     }
                 } else if (item->as.function.params[j].type == TYPE_UNION &&
                            item->as.function.params[j].type_info &&
@@ -4034,23 +4081,23 @@ static void generate_function_implementations(StringBuilder *sb, ASTNode *progra
                             item->as.function.params[j].type_info->generic_name,
                             item->as.function.params[j].type_info->type_params,
                             item->as.function.params[j].type_info->type_param_count)) {
-                        sb_appendf(sb, "int64_t %s", item->as.function.params[j].name);
+                        sb_appendf(sb, "int64_t %s", nl_native_c_local_name(item->as.function.params[j].name));
                     } else {
                         const char *prefixed_name = get_prefixed_type_name(monomorphized_name);
-                        sb_appendf(sb, "%s %s", prefixed_name, item->as.function.params[j].name);
+                        sb_appendf(sb, "%s %s", prefixed_name, nl_native_c_local_name(item->as.function.params[j].name));
                     }
                 } else if (item->as.function.params[j].type == TYPE_UNION && item->as.function.params[j].struct_type_name) {
                     /* Use prefixed union name */
                     const char *prefixed_name = get_prefixed_type_name(item->as.function.params[j].struct_type_name);
-                    sb_appendf(sb, "%s %s", prefixed_name, item->as.function.params[j].name);
+                    sb_appendf(sb, "%s %s", prefixed_name, nl_native_c_local_name(item->as.function.params[j].name));
                 } else if (item->as.function.params[j].type == TYPE_TUPLE && item->as.function.params[j].type_info) {
                     /* Tuple parameter: use typedef name */
                     const char *typedef_name = register_tuple_type(tuple_registry, item->as.function.params[j].type_info);
-                    sb_appendf(sb, "%s %s", typedef_name, item->as.function.params[j].name);
+                    sb_appendf(sb, "%s %s", typedef_name, nl_native_c_local_name(item->as.function.params[j].name));
                 } else {
                     sb_appendf(sb, "%s %s",
                               type_to_c(item->as.function.params[j].type),
-                              item->as.function.params[j].name);
+                              nl_native_c_local_name(item->as.function.params[j].name));
                 }
             }
             sb_append(sb, ") ");
@@ -4725,7 +4772,7 @@ static void generate_module_extern_declarations(StringBuilder *sb, ASTNode *prog
                     sb_append(sb, type_to_c(func->params[j].type));
                 }
                 
-                sb_appendf(sb, " %s", func->params[j].name);
+                sb_appendf(sb, " %s", nl_native_c_local_name(func->params[j].name));
             }
             sb_append(sb, ");\n");
         }
@@ -4945,7 +4992,7 @@ static void generate_extern_declarations(StringBuilder *sb, ASTNode *program, En
             } else { \
                 sb_append(sb, type_to_c((_params)[j].type)); \
             } \
-            sb_appendf(sb, " %s", (_params)[j].name); \
+            sb_appendf(sb, " %s", nl_native_c_local_name((_params)[j].name)); \
         } \
         sb_append(sb, ");\n"); \
         extern_decl_set_add(&emitted, &emitted_count, &emitted_capacity, func_name); \

@@ -192,6 +192,124 @@ static char *read_file_contents(const char *path) {
     return buf;
 }
 
+/* ── Admission: check, then evaluate with retained nominal metadata ───── *
+ *
+ * The checker registers each top-level `let` as a placeholder symbol (void
+ * value) that carries the checked nominal name (struct/union/enum, or the
+ * record element of an array). Evaluation then defines the real binding,
+ * which the runtime inserts without that name, so a later input such as
+ * `point.value` cannot resolve its struct type (#1228).
+ *
+ * I move the checked nominal name off each placeholder, drop the placeholders
+ * so only evaluated bindings stay live, and attach the name to the binding
+ * that evaluation defines. Values and their ownership are untouched: I only
+ * move a metadata string the checker already owns.
+ */
+typedef struct {
+    const ASTNode *decl;  /* borrowed: the tracked `let` node */
+    char *nominal;        /* owned checked struct_type_name, or NULL */
+    bool is_resource;
+} ReplCheckedLet;
+
+static int collect_checked_lets(Environment *env, int before, ASTNode *program,
+                                ReplCheckedLet **out) {
+    *out = NULL;
+    int count = 0;
+    for (int i = 0; i < program->as.program.count; i++)
+        if (program->as.program.items[i]->type == AST_LET) count++;
+    if (count == 0) return 0;
+    ReplCheckedLet *lets = calloc((size_t)count, sizeof *lets);
+    if (!lets) { fprintf(stderr, "error: out of memory retaining REPL binding metadata\n"); exit(1); }
+    int n = 0;
+    for (int i = 0; i < program->as.program.count; i++) {
+        ASTNode *item = program->as.program.items[i];
+        if (item->type != AST_LET) continue;
+        lets[n].decl = item;
+        /* The placeholder stamped with this declaration holds the checked
+         * facts; the newest same-name placeholder is only a fallback. */
+        Symbol *placeholder = NULL;
+        for (int s = env->symbol_count - 1; s >= before && !placeholder; s--)
+            if (env->symbols[s].global_declaration == item) placeholder = &env->symbols[s];
+        for (int s = env->symbol_count - 1; s >= before && !placeholder; s--) {
+            Symbol *sym = &env->symbols[s];
+            if (!sym->global_declaration && sym->name && item->as.let.name &&
+                strcmp(sym->name, item->as.let.name) == 0) placeholder = sym;
+        }
+        if (placeholder) {
+            lets[n].nominal = placeholder->struct_type_name;
+            lets[n].is_resource = placeholder->is_resource;
+            placeholder->struct_type_name = NULL;
+        }
+        n++;
+    }
+    *out = lets;
+    return n;
+}
+
+static void drop_checker_placeholders(Environment *env, int before) {
+    if (env->symbol_count <= before) return;
+    env_symbol_index_invalidate(env);
+    for (int s = before; s < env->symbol_count; s++) {
+        free(env->symbols[s].name);
+        free(env->symbols[s].struct_type_name);
+        env->symbols[s].name = NULL;
+        env->symbols[s].struct_type_name = NULL;
+    }
+    env->symbol_count = before;
+}
+
+static void attach_checked_let(Environment *env, int before_eval, ReplCheckedLet *let) {
+    const char *name = let->decl->as.let.name;
+    if (!name || env->symbol_count <= before_eval) return;
+    Symbol *binding = &env->symbols[env->symbol_count - 1];
+    if (!binding->name || strcmp(binding->name, name) != 0) binding = env_get_var(env, name);
+    if (!binding) return;
+    /* Replace whatever the runtime inherited from an earlier same-name binding. */
+    free(binding->struct_type_name);
+    binding->struct_type_name = let->nominal;
+    binding->is_resource = let->is_resource;
+    binding->is_global = true;
+    binding->global_declaration = (ASTNode *)let->decl;
+    let->nominal = NULL;
+}
+
+/* Returns false when the input is rejected by the checker (nothing evaluated). */
+static bool admit_program(ASTNode *program, Environment *env, const char *origin) {
+    ModuleList *mods = create_module_list();
+    process_imports(program, env, mods, origin);
+    free_module_list(mods);
+
+    int before = env->symbol_count;
+    bool ok = type_check_module(program, env);
+    ReplCheckedLet *lets = NULL;
+    int let_count = ok ? collect_checked_lets(env, before, program, &lets) : 0;
+    drop_checker_placeholders(env, before);
+    if (!ok) {
+        fprintf(stderr, "error: input rejected by the type checker; nothing evaluated\n");
+        return false;
+    }
+
+    int let_index = 0;
+    for (int i = 0; i < program->as.program.count; i++) {
+        ASTNode *node = program->as.program.items[i];
+        /* Imports were processed above; definitions were registered by the checker. */
+        if (node->type == AST_IMPORT || node->type == AST_MODULE_DECL ||
+            node->type == AST_FUNCTION || node->type == AST_SHADOW) {
+            continue;
+        }
+        int before_eval = env->symbol_count;
+        Value result = repl_eval_node(node, env);
+        if (node->type == AST_LET && let_index < let_count) {
+            attach_checked_let(env, before_eval, &lets[let_index]);
+        }
+        if (node->type == AST_LET) let_index++;
+        show_result(result);
+    }
+    for (int i = 0; i < let_count; i++) free(lets[i].nominal);
+    free(lets);
+    return true;
+}
+
 /* ── Shared: parse + eval file source into an env ──────────────────────── */
 
 static int eval_source_into_env(const char *path, const char *src, Environment *env,
@@ -216,12 +334,9 @@ static int eval_source_into_env(const char *path, const char *src, Environment *
         repl_track(program, (char *)src); /* caller must pass heap-alloc src */
     }
     int count = program->as.program.count;
-    for (int i = 0; i < count; i++) {
-        Value result = repl_eval_node(program->as.program.items[i], env);
-        show_result(result);
-    }
+    bool ok = admit_program(program, env, path);
     if (!adopt_ast) free_ast(program);
-    return count;
+    return ok ? count : -1;
 }
 
 /* ── :load <file> — eval file contents in current env ─────────────────── */
@@ -277,56 +392,72 @@ static void cmd_reload(const char *path, Environment *env) {
     Token *tokens = tokenize(src, &token_count);
     if (!tokens) {
         fprintf(stderr, "error: lexing '%s' failed\n", path);
-        free(src); return;
+        free(src); typecheck_set_current_file("<repl>"); return;
     }
     ASTNode *program = parse_repl_input(tokens, token_count);
     free_tokens(tokens, token_count);
     if (!program) {
         fprintf(stderr, "error: parsing '%s' failed\n", path);
-        free(src); return;
+        free(src); typecheck_set_current_file("<repl>"); return;
     }
     if (program->type != AST_PROGRAM || program->as.program.count == 0) {
         free_ast(program); free(src);
+        typecheck_set_current_file("<repl>");
         printf("(empty file '%s' — nothing reloaded)\n", path);
         return;
     }
 
-    /* Temporary env with live env as parent so cross-refs resolve */
-    Environment *tmp = create_environment();
-    tmp->parent = env;
-
-    /* Adopt AST + src before eval so function bodies stay live */
+    /* Adopt AST + src so replacement function bodies stay live. */
     repl_track(program, src);
 
-    for (int i = 0; i < program->as.program.count; i++) {
-        repl_eval_node(program->as.program.items[i], tmp);
-    }
-
-    /* Hot-patch: walk tmp function table, apply to live env */
-    int patched = 0, added = 0;
-    for (int fi = 0; fi < tmp->function_count; fi++) {
-        Function *new_fn = &tmp->functions[fi];
-        if (!new_fn->name) continue;
-
-        bool found = false;
-        for (int li = 0; li < env->function_count; li++) {
-            if (env->functions[li].name &&
-                strcmp(env->functions[li].name, new_fn->name) == 0) {
-                env->functions[li] = *new_fn;
-                patched++;
-                found = true;
-                break;
-            }
-        }
-        if (!found) {
-            env_define_function(env, *new_fn);
-            added++;
-        }
-    }
-
-    tmp->parent = NULL; /* unlink before free to avoid double-free of shared nodes */
-    free_environment(tmp);
+    /* I check the replacement functions in a fresh environment, then patch
+     * only function bindings into the live one. Variable state is preserved. */
+    Environment *tmp = create_environment();
+    typecheck_set_current_file(path);
+    bool ok = type_check_module(program, tmp);
     typecheck_set_current_file("<repl>");
+    if (!ok) {
+        free_environment(tmp);
+        fprintf(stderr, "error: '%s' failed type checking — nothing reloaded\n", path);
+        return;
+    }
+
+    /* Function records in tmp own checker allocations (names, type info) that
+     * die with tmp, so I only borrow AST-owned fields from the tracked program. */
+    int patched = 0;
+    int new_count = 0;
+    ASTNode **new_items = calloc((size_t)program->as.program.count, sizeof *new_items);
+    if (!new_items) { free_environment(tmp); fprintf(stderr, "error: out of memory\n"); return; }
+    for (int i = 0; i < program->as.program.count; i++) {
+        ASTNode *item = program->as.program.items[i];
+        if (item->type != AST_FUNCTION || !item->as.function.name) continue;
+        Function *checked = env_get_function(tmp, item->as.function.name);
+        if (!checked || !checked->body) continue;
+        Function *live = env_get_function(env, item->as.function.name);
+        if (live && live->body) {
+            live->body = item->as.function.body;
+            live->params = item->as.function.params;
+            live->param_count = item->as.function.param_count;
+            live->return_type = checked->return_type;
+            patched++;
+        } else if (!live) {
+            new_items[new_count++] = item;
+        }
+    }
+    free_environment(tmp);
+
+    /* New functions are registered by the checker in the live environment,
+     * which then owns their checker allocations. */
+    int added = 0;
+    if (new_count > 0) {
+        ASTNode wrapper = *program;
+        wrapper.as.program.items = new_items;
+        wrapper.as.program.count = new_count;
+        typecheck_set_current_file(path);
+        if (type_check_module(&wrapper, env)) added = new_count;
+        typecheck_set_current_file("<repl>");
+    }
+    free(new_items);
     printf("; reload '%s': %d function(s) hot-patched, %d new\n", path, patched, added);
 }
 
@@ -335,7 +466,6 @@ static void cmd_reload(const char *path, Environment *env) {
 int run_repl(void) {
     print_banner();
     g_repl_program_count = 0;
-    g_mod_count = 0;
 
     clear_module_cache();
     Environment *env = create_environment();
@@ -388,7 +518,9 @@ int run_repl(void) {
             continue;
         }
         if (strcmp(trimmed, ":modules") == 0) {
-            cmd_modules(env);
+            printf("Loaded modules:\n");
+            for (int i = 0; i < env->module_count; i++)
+                printf("  %s\n", env->modules[i].name ? env->modules[i].name : "<anonymous>");
             free(src);
             continue;
         }
@@ -465,22 +597,8 @@ int run_repl(void) {
          * reference nodes inside this program -- freeing early causes crashes. */
         repl_track(program, src);
 
-        /* Process any import statements in the input */
-        ModuleList *mods = create_module_list();
-        process_imports(program, env, mods, "<repl>");
-        free_module_list(mods);
-
-        /* Typecheck: registers function/struct/enum definitions in env */
-        type_check_module(program, env);
-
-        /* Evaluate each top-level node in the persistent environment */
-        for (int i = 0; i < program->as.program.count; i++) {
-            ASTNode *node = program->as.program.items[i];
-            /* Imports already handled above; function defs registered by typecheck */
-            if (node->type == AST_IMPORT) continue;
-            Value result = repl_eval_node(node, env);
-            show_result(result);
-        }
+        /* Check, then evaluate with checked nominal metadata retained. */
+        (void)admit_program(program, env, "<repl>");
     }
 
     free_environment(env);

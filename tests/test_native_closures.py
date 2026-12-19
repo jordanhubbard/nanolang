@@ -40,7 +40,7 @@ class NativeClosures(unittest.TestCase):
     def test_retained_canonical_returned_chain(self):
         with tempfile.TemporaryDirectory(prefix='nano-native-capture-source-') as tmp:
             work = Path(tmp)
-            module = ROOT / 'docs/evidence/captured-closure-baseline-20261008/capture.nvm'
+            module = ROOT / 'tests/fixtures/legacy-evidence/captured-closure-baseline-20261008/capture.nvm'
             self.assertEqual(self.checked([ROOT / 'bin/nano_vm', module]).stdout, '42\n')
             source = work / 'capture.c'
             self.checked([ROOT / 'bin/nvm2c', module, '-o', source])

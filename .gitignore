@@ -114,6 +114,7 @@ formal/*.vok
 formal/*.vos
 formal/*.glob
 formal/Assumptions.log
+formal/ProductionBridgeAssumptions.log
 formal/.*.aux
 
 # OCaml build artifacts (Coq extraction)
@@ -176,3 +177,6 @@ site/
 /tests/test_nsi_fabric
 /tests/nsi_client_bin
 tests/nanoisa/test_nvm2c
+
+# I retain generated execution evidence outside my source tree.
+/docs/evidence/

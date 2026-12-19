@@ -733,6 +733,13 @@ test-reconstruction-binary64-facts: nvm2hl nanoisa_dump
 
 test-units: test-reconstruction-binary64-facts
 
+# #1228: live REPL bindings keep checked nominal annotations.
+test-repl-nominal-bindings: repl
+	NANO_REPL=$(REPL_BINARY) python3 -m unittest -v tests.test_repl_nominal_bindings
+
+test-units: test-repl-nominal-bindings
+.PHONY: test-repl-nominal-bindings
+
 test-native-map-key-storage: nvm2c nanoisa_dump nano_vm
 	python3 -m unittest -v tests.test_native_map_key_storage
 
@@ -1311,6 +1318,17 @@ test-eval: $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(OBJ_DIR)/test_interpreter_ffi_
 	@./tests/test_eval
 	@rm -f tests/test_eval
 
+# #1147: I resolve a callee's globals by checked declaration, not caller spelling.
+.PHONY: test-eval-global-bindings test-eval-global-binding-ownership
+test-eval-global-bindings: $(COMPILER_C) nano_virt nano_vm nvm2c nvm2c-runtime
+	python3 -m unittest -v tests.test_eval_global_bindings
+
+test-eval-global-binding-ownership: $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(OBJ_DIR)/test_interpreter_ffi_native.so $(OBJ_DIR)/eval_io_faults.o $(OBJ_DIR)/eval_clock_test.o
+	$(CC) $(CFLAGS) -o $(OBJ_DIR)/test_eval_global_binding_ownership tests/test_eval_global_binding_ownership.c $(filter-out $(OBJ_DIR)/eval.o $(OBJ_DIR)/eval/eval_io.o,$(COMMON_OBJECTS)) $(OBJ_DIR)/eval_clock_test.o $(OBJ_DIR)/eval_io_faults.o $(RUNTIME_OBJECTS) $(LDFLAGS)
+	@$(OBJ_DIR)/test_eval_global_binding_ownership
+
+test-units: test-eval-global-bindings test-eval-global-binding-ownership
+
 .PHONY: test-bench
 test-bench: stage1
 	@echo "Running bench runner unit tests..."
@@ -1334,6 +1352,7 @@ nano_emacs_worker: $(BIN_DIR)/nano_emacs_worker
 $(BIN_DIR)/nano_emacs_worker: modules/nano_eval/nano_emacs_worker.c \
 		modules/nano_eval/nano_eval_ipc.c modules/nano_eval/nano_eval.c \
 		modules/nano_eval/nano_eval_stubs.c modules/nano_eval/nano_eval.h \
+		modules/nano_eval/nano_eval_ffi.h \
 		modules/nano_eval/nano_eval_ipc.h $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) | $(BIN_DIR)
 	$(CC) $(CFLAGS) -Imodules/nano_eval -o $@ \
 		modules/nano_eval/nano_emacs_worker.c modules/nano_eval/nano_eval_ipc.c \
@@ -1393,6 +1412,29 @@ test-reference-eval-transport:
 	python3 -m unittest -v tests.test_reference_eval_transport
 
 test-nanocore: test-reference-eval-transport
+
+# I check bounded production-AST/NanoCore/NanoISA certificates (#1287).
+# This is per-artifact validation plus Coq model theorems, not compiler refinement.
+PRODUCTION_BRIDGE_OBJ = $(OBJ_DIR)/production_bridge
+.PHONY: test-production-bridge production-bridge-tools
+$(PRODUCTION_BRIDGE_OBJ)/export_fn: tests/production_bridge/export_fn.c $(COMMON_OBJECTS) $(RUNTIME_OBJECTS)
+	@mkdir -p $(@D)
+	$(CC) $(CFLAGS) -o $@ $< $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(LDFLAGS)
+$(PRODUCTION_BRIDGE_OBJ)/code_fn: tests/production_bridge/code_fn.c $(NANOISA_OBJECTS) $(NANOISA_UTF8)
+	@mkdir -p $(@D)
+	$(CC) $(CFLAGS) -I$(NANOISA_DIR) -o $@ $< $(NANOISA_OBJECTS) $(NANOISA_UTF8) $(LDFLAGS)
+$(PRODUCTION_BRIDGE_OBJ)/production-bridge-check: tools/production_bridge/main.ml tools/production_bridge/production_bridge.ml tools/production_bridge/production_bridge.mli
+	$(MAKE) -C tools/production_bridge OUT=$(abspath $(PRODUCTION_BRIDGE_OBJ))
+production-bridge-tools: $(PRODUCTION_BRIDGE_OBJ)/export_fn $(PRODUCTION_BRIDGE_OBJ)/code_fn $(PRODUCTION_BRIDGE_OBJ)/production-bridge-check
+production-bridge-link-vars:
+	@echo 'CC=$(CC)'
+	@echo 'CFLAGS=$(CFLAGS)'
+	@echo 'LDFLAGS=$(LDFLAGS)'
+	@echo 'EXPORT_OBJS=$(COMMON_OBJECTS) $(RUNTIME_OBJECTS)'
+	@echo 'VIRT_OBJS=$(NANOVIRT_OBJECTS) $(NANOVM_OBJECTS) $(NANOISA_OBJECTS) $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(OBJ_DIR)/nanovirt/main.o $(SERVICE_DRIVER_OBJECTS) $(FILE_PUBLIC_LIBRARY) lib/libnano_socket_runtime.a lib/libnano_services_runtime.a lib/libnano_websocket_runtime.a'
+.PHONY: production-bridge-link-vars
+test-production-bridge: production-bridge-tools $(BIN_DIR)/nano_virt $(BIN_DIR)/nano_vm $(BIN_DIR)/nvm2c
+	python3 tests/test_production_bridge.py
 
 .PHONY: test-nanocore test-nanocore-unit
 .PHONY: test-nanocore-export-buffer
@@ -2727,7 +2769,11 @@ test-compiler-contracts: $(COMPILER_C)
 
 # Focused native example regressions that previously escaped CI.
 .PHONY: test-examples-regressions
-test-examples-regressions: $(COMPILER_C)
+$(OBJ_DIR)/test_http_server_boundaries: tests/test_http_server_boundaries.c modules/http_server/http_server.c modules/http_server/http_server.h
+	@mkdir -p $(OBJ_DIR)
+	$(CC) $(CFLAGS) -UNDEBUG $(shell pkg-config --cflags libuv) -o $@ tests/test_http_server_boundaries.c $(shell pkg-config --libs libuv) $(LDFLAGS)
+test-examples-regressions: $(COMPILER_C) $(OBJ_DIR)/test_http_server_boundaries
+	@python3 -c 'import sys; from tests.native_process import run_captured; r=run_captured([sys.argv[1]],timeout=60); sys.stdout.buffer.write(r.stdout); sys.stderr.buffer.write(r.stderr); sys.exit(r.returncode)' $(OBJ_DIR)/test_http_server_boundaries
 	@bash tests/test_examples_regressions.sh
 
 # NanoVM example coverage.
@@ -2823,9 +2869,14 @@ test-forth-wordsets:
 	@echo "Checking 280 example T{ cases via C file-source REFILL..."
 	@$(MAKE) --no-print-directory test-forth-examples
 
-# Core test implementation (used by all test variants)
-.PHONY: test-impl
+# Core test implementation (used by all test variants). test-impl is test-units followed
+# by test-impl-tail, so the scheduled full-suite workflow can shard test-units and run the
+# tail as its own job (#1378) while `make test` still runs both in that order.
+.PHONY: test-impl test-impl-tail
 test-impl: test-units
+	@$(MAKE) --no-print-directory test-impl-tail
+
+test-impl-tail:
 	@python3 tests/test_test_compiler_selection.py
 	@bash tests/test_make_header_dependencies.sh
 	@$(MAKE) --no-print-directory test-bootstrap-dependencies
@@ -2937,6 +2988,9 @@ endif
 # Default test: Use most evolved compiler available (no bd dependency)
 # NOTE: Wrap test runs with a timeout to avoid infinite compiler loops.
 TEST_TIMEOUT ?= 1800
+# `make test TEST_IMPL_GOAL=test-impl-tail` runs everything in `make test` except test-units;
+# .github/workflows/full-suite.yml runs test-units in shards beside it (#1378).
+TEST_IMPL_GOAL ?= test-impl
 USERGUIDE_TIMEOUT ?= 2400
 SHADOW_CHECK_TIMEOUT ?= 120
 CMD_TIMEOUT ?= 600
@@ -2958,7 +3012,7 @@ test: build shadow-check userguide-export
 	@echo ""
 	@rm -f $(COMPILER)
 	@ln -sf nanoc_c $(COMPILER)
-	@perl -e 'alarm $(TEST_TIMEOUT); exec @ARGV; die "I cannot execute the requested command: $$!\n"' $(MAKE) test-impl NANOLANG_COMPILER="$(abspath $(COMPILER_C))"
+	@perl -e 'alarm $(TEST_TIMEOUT); exec @ARGV; die "I cannot execute the requested command: $$!\n"' $(MAKE) $(TEST_IMPL_GOAL) NANOLANG_COMPILER="$(abspath $(COMPILER_C))"
 	@# Restore proper link based on bootstrap status
 	@if [ -f $(SENTINEL_BOOTSTRAP3) ] && [ -f $(NANOC_STAGE2) ]; then \
 		rm -f $(COMPILER); \
@@ -3327,6 +3381,7 @@ test-quick: build test-empty-record-array-fields test-nominal-record-array-contr
 	@$(MAKE) --no-print-directory test-module-introspection
 	@bash tests/test_make_header_dependencies.sh
 	@bash tests/test_release_workflow.sh
+	@bash tests/test_package_deb.sh
 	@$(MAKE) --no-print-directory test-glut-init
 	@bash tests/test_ci_dependency_install.sh
 	@$(MAKE) --no-print-directory test-validate-modules
@@ -3807,7 +3862,7 @@ $(OBJ_DIR)/ffi_bindgen.o: src/ffi_bindgen.c | $(OBJ_DIR)
 # Special dependency: transpiler.o depends on transpiler_iterative_v3_twopass.c (which is #included)
 $(OBJ_DIR)/typechecker.o: $(SRC_DIR)/typechecker_purity.c $(SRC_DIR)/typechecker_passive.c $(SRC_DIR)/generated/purity_intrinsics.h
 
-$(OBJ_DIR)/transpiler.o: $(SRC_DIR)/transpiler.c $(SRC_DIR)/transpiler_iterative_v3_twopass.c $(HEADERS) | $(OBJ_DIR)
+$(OBJ_DIR)/transpiler.o: $(SRC_DIR)/transpiler.c $(SRC_DIR)/transpiler_iterative_v3_twopass.c $(SRC_DIR)/native_local_names.h $(HEADERS) | $(OBJ_DIR)
 	$(CC) $(CFLAGS) -c $(SRC_DIR)/transpiler.c -o $@
 
 $(OBJ_DIR)/%.o: $(SRC_DIR)/%.c $(HEADERS) | $(OBJ_DIR)
@@ -4613,6 +4668,7 @@ test-units: test-release-version
 test-release-version: $(COMPILER_C)
 	@$(TIMEOUT_CMD) python3 -m unittest tests.test_release_version tests.test_generate_root_package_json
 	@bash tests/test_release_workflow.sh
+	@bash tests/test_package_deb.sh
 
 
 release:
@@ -4627,6 +4683,18 @@ release-major:
 	@echo "Creating major release..."
 	@$(RELEASE_TIMEOUT_CMD) ./scripts/release.sh major
 
+# Release deliverables. `make release` tags and publishes; these build the
+# installable package for this host's architecture into dist/.
+#   make deb                 # dist/nanolang_<version>_<arch>.deb
+#   make deb-smoke           # install it into a scratch root and run it
+DEB_VERSION ?=
+.PHONY: deb deb-smoke
+deb: build vm nvm2c
+	@./scripts/package-deb.sh $(if $(DEB_VERSION),--version $(DEB_VERSION)) --out dist
+
+deb-smoke: deb
+	@./scripts/smoke-deb.sh dist/nanolang_*_$$(dpkg --print-architecture).deb
+
 .PHONY: test-callee-snapshots
 test-callee-snapshots: $(INTERPRETER) nano_virt
 	@python3 -m unittest tests.test_callee_snapshots
@@ -4639,6 +4707,12 @@ test-inline-union-match: $(COMPILER_C) $(INTERPRETER) nano_virt
 	@python3 -m unittest tests.test_inline_union_match
 
 test-units: test-nanoisa-emit-driver
+
+# #1105: checked U8/INT scalar arithmetic promotion through the source NanoISA emitter.
+test-units: test-u8-scalar-arithmetic-source
+.PHONY: test-u8-scalar-arithmetic-source
+test-u8-scalar-arithmetic-source: nanoisa_emit nano_virt nano_vm nvm2c nanoisa_dump
+	@python3 -m unittest -v tests.test_u8_scalar_arithmetic_source
 .PHONY: test-nanoisa-emit-driver
 test-nanoisa-emit-driver: nanoisa_emit nano_vm nvm2c nanoisa_dump
 	@python3 -m unittest tests.test_nanoisa_emit_driver
@@ -4716,13 +4790,20 @@ test-selfhost-generic-functions: $(COMPILER_C) nano_vm $(BIN_DIR)/nanoisa nvm2c 
 
 .PHONY: test-cseed-generic-functions
 test-units: test-cseed-generic-functions
-test-cseed-generic-functions: nano_virt nano_vm nvm2c $(BIN_DIR)/nano_aot_runtime.o
+test-cseed-generic-functions: nano_virt nano_vm nvm2c $(BIN_DIR)/nano_aot_runtime.o $(COMPILER_C)
 	python3 tests/test_cseed_generic_functions.py
+	@# #1257: the same cohort through the legacy C-seed native compiler.
+	NANO_CONTEXTUAL_NATIVE_COMPILER="$(CURDIR)/$(COMPILER_C)" python3 tests/test_cseed_generic_functions.py
 
 .PHONY: test-cseed-record-array-literals
 test-units: test-cseed-record-array-literals
 test-cseed-record-array-literals: $(COMPILER_C) nano_virt nano_vm
 	python3 -m unittest tests.test_cseed_record_array_literals tests.test_native_record_names
+
+.PHONY: test-cseed-record-lists
+test-units: test-cseed-record-lists
+test-cseed-record-lists: $(COMPILER_C)
+	NANO_RECORD_LIST_COMPILER="$(abspath $(COMPILER_C))" python3 -m unittest -v tests.test_cseed_record_lists
 
 .PHONY: test-union-resource-collections
 test-union-resource-collections: bootstrap test-resource-classification
@@ -6845,6 +6926,19 @@ check-fast:
 test-selfhost-product-derivation: $(SENTINEL_BOOTSTRAP1) nano_vm nvm2c
 	python3 -m unittest -v tests.test_selfhost_product_derivation
 
+.PHONY: test-full-suite-workflow
+# I check the scheduled full-suite workflow and the test-impl split it relies on (#1378).
+test-quick test-units: test-full-suite-workflow
+test-full-suite-workflow:
+	python3 -m unittest -v tests.test_full_suite_workflow
+
+.PHONY: test-pre-release-examples
+# I check that `make examples` is a pre-release qualification gate, never a per-PR
+# check, and the build/test/infra classification of its receipts (task 01a287cb).
+test-quick test-units: test-pre-release-examples
+test-pre-release-examples:
+	python3 -m unittest -v tests.test_pre_release_examples
+
 .PHONY: test-one-ir-product-invariants
 # I attach this to test-quick too, because my hosted CI runs test-quick and not test-units; it takes under a second.
 test-quick test-units: test-one-ir-product-invariants
@@ -7263,6 +7357,64 @@ test-compound-list-dispatch: $(COMPILER_C) nano_virt nano_vm
 	python3 -m unittest -v tests.test_compound_list_dispatch
 
 test-units: test-compound-list-dispatch test-vm-list-intrinsics
+
+.PHONY: test-native-c-keyword-locals
+test-native-c-keyword-locals: $(COMPILER_C) nano_virt nano_vm
+	python3 -m unittest -v tests.test_native_c_keyword_locals
+
+test-units: test-native-c-keyword-locals
+
+.PHONY: test-native-c-keyword-fields
+test-native-c-keyword-fields: $(COMPILER_C) nano_virt nano_vm
+	python3 -m unittest -v tests.test_native_c_keyword_fields
+
+test-units: test-native-c-keyword-fields
+
+.PHONY: test-http-server-header
+test-http-server-header:
+	python3 -m unittest -v tests.test_http_server_header
+
+test-units: test-http-server-header
+
+.PHONY: test-debugger-observer
+test-debugger-observer:
+	env -u MAKEFLAGS -u MFLAGS -u MAKELEVEL -u MAKEFILES -u GNUMAKEFLAGS python3 -m unittest -v tests.test_debugger_observer
+
+test-units: test-debugger-observer
+
+# #1189: regex replace_all keeps suffix copies within the original input bounds.
+.PHONY: test-regex-replace-all-bounds
+test-regex-replace-all-bounds:
+	python3 -m unittest -v tests.test_regex_replace_all_bounds
+
+test-units: test-regex-replace-all-bounds
+
+.PHONY: test-source-array-bounds-routes
+test-source-array-bounds-routes: $(COMPILER_C) nano_virt nano_vm nvm2c nvm2c-runtime
+	python3 -m unittest -v tests.test_source_array_bounds_routes
+
+test-units: test-source-array-bounds-routes
+
+# I keep NanoVirt emission parameter/local metadata inside its function scope (#1183).
+.PHONY: test-nanovirt-parameter-scope
+test-nanovirt-parameter-scope: nano_virt nano_vm $(COMPILER_C)
+	@python3 -m unittest -v tests.test_nanovirt_parameter_scope
+
+test-units: test-nanovirt-parameter-scope
+
+# I keep std/env shadows clean and every NanoVirt shadow diagnostic fatal (#1637).
+.PHONY: test-nanovirt-shadow-diagnostics
+test-nanovirt-shadow-diagnostics: nano_virt nano_vm
+	python3 -m unittest -v tests.test_nanovirt_shadow_diagnostics_1637
+
+test-units: test-nanovirt-shadow-diagnostics
+
+# Issue #1133: I call real JSON/filesystem array artifacts through their actual
+# DynArray producer/cleanup function types under Clang function-type checks.
+.PHONY: test-array-adapter-function-types
+test-array-adapter-function-types: nvm2c $(BIN_DIR)/nanoisa
+	python3 -m unittest -v tests.test_array_adapter_function_types
+test-nvm2c: test-array-adapter-function-types
 
 .PHONY: test-cstr-substring-bounds
 test-cstr-substring-bounds:

@@ -647,6 +647,12 @@ NvmV2Result nvm_ownership_union_variant(const NvmModule *module,
                                           extensions.union_variants.size);
     NvmUnionVariantFact selected;
     result=union_facts_read(&unions,module,&layouts,flags,union_ordinal,variant,&selected,NULL);
+    /* NO_INDEX is the internal validation-only sentinel: union_facts_read
+     * validates every declaration but selects no row. A public query with it
+     * names no union, so I refuse it after the complete read (the same error
+     * order as any other absent ordinal) and never publish `selected`. */
+    if (result==NVM_V2_OK && union_ordinal==NVM_V2_NO_INDEX)
+        result=NVM_V2_ERR_INDEX_RANGE;
     if (result==NVM_V2_OK) *out=selected;
 done_query:
     nvm_v2_layouts_free(&layouts);

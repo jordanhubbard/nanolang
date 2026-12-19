@@ -60,7 +60,7 @@ fn main()->int{
 shadow main {assert (== (main) 0)}
 ''')
     def test_distinct_enum_bindings_refuse_during_checking(self):
-        source=(ROOT/'docs/evidence/generic-enum-tuple-baseline-20261010/enum-mismatch.nano').read_text()
+        source=(ROOT/'tests/fixtures/legacy-evidence/generic-enum-tuple-baseline-20261010/enum-mismatch.nano').read_text()
         with tempfile.TemporaryDirectory() as tmp:
             path,output=Path(tmp)/'main.nano',Path(tmp)/'out.nvm';path.write_text(source);output.write_bytes(b'prior')
             result=subprocess.run([str(COMPILER),str(path),'--emit-nvm','-o',str(output)],capture_output=True,text=True,cwd=ROOT,timeout=120)

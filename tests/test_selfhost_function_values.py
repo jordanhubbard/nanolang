@@ -94,7 +94,7 @@ shadow main { assert (== (main) 0) }
 ''', b'42\n')
 
     def test_retained_record_and_array_function_source(self):
-        source = ROOT / 'docs/evidence/native-callable-execution-20261007/function-containers.nano'
+        source = ROOT / 'tests/fixtures/legacy-evidence/native-callable-execution-20261007/function-containers.nano'
         self.execute_source(source.read_text(), b'')
 
     def test_function_containers_preserve_aliases_and_context(self):

@@ -73,6 +73,36 @@ class ModuleBuilderSelfCapture(unittest.TestCase):
             self.assertIn("I could not retain compiler and assembler inputs", result.stderr)
             self.assertFalse((module / ".build/current").exists())
 
+    def test_gcc_short_escape_falls_back_and_names_refused_assembler(self):
+        # #1171: GCC emits `.string "...\n"`, which the literal copier declines,
+        # so capture falls back to retained-read replay and its assembler gate.
+        compiler = shutil.which("cc")
+        version = subprocess.run([compiler, "--version"], capture_output=True, check=True)
+        if b"clang" in version.stdout.lower() or sys.platform != "linux":
+            self.skipTest("I exercise GCC retained-read fallback on Linux")
+        tool = subprocess.run([compiler, "-print-prog-name=as"], capture_output=True,
+                              text=True, check=True).stdout.strip()
+        assembler = shutil.which(tool) or tool
+        banner = subprocess.run([assembler, "--version"], capture_output=True,
+                                text=True, check=True).stdout.splitlines()[0]
+        supported = banner.startswith("GNU assembler (") and \
+            (banner.endswith(") 2.40") or banner.endswith(") 2.42"))
+        with tempfile.TemporaryDirectory(prefix="nano-short-escape-") as tmp:
+            module = Path(tmp)
+            (module / "input.c").write_text(
+                'const char *greeting(void) { return "line\\n"; }\n')
+            (module / "module.json").write_text(json.dumps({"name": "escape", "c_sources": ["input.c"]}))
+            result = self.build(module)
+            if supported:
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                self.assertNotIn("unqualified assembler", result.stderr)
+                return
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("I refuse retained-read capture with unqualified assembler", result.stderr)
+            self.assertIn(banner, result.stderr)
+            self.assertIn("I could not retain compiler and assembler inputs for escape", result.stderr)
+            self.assertFalse((module / ".build/current").exists())
+
     def test_gcc_still_captures_a_canonical_external_pch(self):
         compiler = shutil.which("cc")
         version = subprocess.run([compiler, "--version"], capture_output=True, check=True)
