@@ -49,7 +49,7 @@ class NativeCallables(unittest.TestCase):
 
 
     def test_retained_source_function_containers(self):
-        module = ROOT / 'docs/evidence/native-callable-execution-20261007/function-containers.nvm'
+        module = ROOT / 'tests/fixtures/legacy-evidence/native-callable-execution-20261007/function-containers.nvm'
         with tempfile.TemporaryDirectory(prefix='nano-source-callable-containers-') as tmp:
             work = Path(tmp)
             self.checked([ROOT / 'bin/nano_vm', module])

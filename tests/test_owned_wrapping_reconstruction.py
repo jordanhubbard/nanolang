@@ -102,7 +102,7 @@ shadow third { assert true }
             self.assertEqual(nano.read_text(),'prior checked source')
             # I retain the real earlier regenerated129-local source, not an invented declaration.
             local_source=self.work/('local-limit-'+compiler.name+'.nano')
-            local_source.write_text((ROOT/'docs/evidence/owned-mixed-depth2-20261019/order-129-locals-reconstructed.nano.txt').read_text())
+            local_source.write_text((ROOT/'tests/fixtures/legacy-evidence/owned-mixed-depth2-20261019/order-129-locals-reconstructed.nano.txt').read_text())
             local_module=local_source.with_suffix('.nvm')
             self.command([compiler,local_source,'--emit-nvm','-o',local_module])
             self.command([ROOT/'bin/nano_vm','--verify-only',local_module])

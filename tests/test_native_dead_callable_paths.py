@@ -56,7 +56,7 @@ class NativeDeadCallablePaths(unittest.TestCase):
             work = Path(tmp)
             module, source = work/'input.nvm', work/'input.c'
             runner = harness.NativeCallables()
-            runner.checked([ROOT/'bin/nano_virt',ROOT/'docs/evidence/callable-array-loops-20261010/empty-loop.nano','-o',module])
+            runner.checked([ROOT/'bin/nano_virt',ROOT/'tests/fixtures/legacy-evidence/callable-array-loops-20261010/empty-loop.nano','-o',module])
             runner.checked([ROOT/'bin/nano_vm',module])
             runner.checked([TRANSLATOR,module,'-o',source])
             runner.sanitized(source,work/'native')
