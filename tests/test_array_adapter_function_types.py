@@ -123,6 +123,7 @@ class ArrayAdapterFunctionTypes(unittest.TestCase):
             self.assertIn("static DynArray *(*walk)(", source)
             self.assertIn("static bool (*release)(DynArray *);", source)
             self.assertNotIn("nh_array_value", source)
+            self.assertNotIn("nvalue_require_byte_integer", source)
             declaration = re.search(r"#ifndef NANO_DYN_ARRAY_ABI_TYPES_DEFINED\n.*?\n#endif\n",
                                     source, re.S)
             self.assertIsNotNone(declaration)

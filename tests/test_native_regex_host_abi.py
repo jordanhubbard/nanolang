@@ -235,6 +235,12 @@ RET
                 module = self.work / (label + '-descriptors.nvm')
                 self.emit(command, source, module)
                 self.assertEqual(self.regex_imports(module)[1], expected)
+                generated = self.work / (label + '-descriptors.c')
+                self.run_cmd([ROOT / 'bin/nvm2c', module, '-o', generated])
+                text = generated.read_text()
+                self.assertIn('#define NANO_DYN_ARRAY_ABI_TYPES_DEFINED 1', text)
+                for name in ('nl_regex_find_all', 'nl_regex_groups', 'nl_regex_split'):
+                    self.assertIn(f'extern DynArray * {name}(void *, const char *);', text)
 
     def test_ordinary_regex_spelled_functions_keep_their_identity(self):
         names = [name.removeprefix('nl_') for name, _, _ in CONTRACTS]

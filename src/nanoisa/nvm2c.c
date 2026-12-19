@@ -7586,6 +7586,13 @@ static bool module_imports_regex_host(const NvmModule *mod, const Nvm2cHost *hos
     return false;
 }
 
+static void emit_dyn_array_abi(Nvm2cBuf *b) {
+    nvm2c_puts(b, "#include <stdbool.h>\n"
+        "#ifndef NANO_DYN_ARRAY_ABI_TYPES_DEFINED\n#define NANO_DYN_ARRAY_ABI_TYPES_DEFINED 1\n");
+    nvm2c_puts(b, NVM2C_STRINGIFY(NANO_DYN_ARRAY_ABI_TYPES));
+    nvm2c_puts(b, "\n#endif\n");
+}
+
 static void emit_regex_adapters(Nvm2cBuf *b, const NvmModule *mod) {
     bool any = false, arrays = false, integers = false, strings = false, text = false;
     for (size_t i = 0; i < sizeof regex_adapters / sizeof regex_adapters[0]; ++i) {
@@ -7599,21 +7606,22 @@ static void emit_regex_adapters(Nvm2cBuf *b, const NvmModule *mod) {
         text |= host->result == TAG_STRING;
     }
     if (!any) return;
-    if (arrays) nvm2c_puts(b,
-        "#include <stdbool.h>\n"
-        "typedef struct { int64_t length, capacity; int type; uint8_t width; void *data; } nhost_regex_array;\n"
-        "extern void gc_release(void *);\n"
-        "static bool nhost_regex_release_array(nhost_regex_array *value) {\n"
-        "    if (!value || value->length < 0 || value->capacity < value->length ||\n"
-        "        (value->length && !value->data)) return false;\n"
-        "    if (value->type == 3) {\n"
-        "        if (value->width != sizeof(char *)) return false;\n"
-        "        for (int64_t i = 0; i < value->length; ++i) free(((char **)value->data)[i]);\n"
-        "    } else if (value->type != 1 || value->width != sizeof(int64_t)) return false;\n"
-        "    gc_release(value); return true;\n}\n");
+    if (arrays) {
+        emit_dyn_array_abi(b);
+        nvm2c_puts(b,
+            "extern void gc_release(void *);\n"
+            "static bool nhost_regex_release_array(DynArray *value) {\n"
+            "    if (!value || value->length < 0 || value->capacity < value->length ||\n"
+            "        (value->length && !value->data)) return false;\n"
+            "    if (value->elem_type == ELEM_STRING) {\n"
+            "        if (value->elem_size != sizeof(char *)) return false;\n"
+            "        for (int64_t i = 0; i < value->length; ++i) free(((char **)value->data)[i]);\n"
+            "    } else if (value->elem_type != ELEM_INT || value->elem_size != sizeof(int64_t)) return false;\n"
+            "    gc_release(value); return true;\n}\n");
+    }
     if (integers) nvm2c_puts(b,
-        "static inline narr_t nhost_regex_integer_snapshot(nhost_regex_array *foreign) {\n"
-        "    if (!foreign || foreign->type != 1 || foreign->width != sizeof(int64_t) ||\n"
+        "static inline narr_t nhost_regex_integer_snapshot(DynArray *foreign) {\n"
+        "    if (!foreign || foreign->elem_type != ELEM_INT || foreign->elem_size != sizeof(int64_t) ||\n"
         "        foreign->length < 0 || foreign->capacity < foreign->length ||\n"
         "        (foreign->length && !foreign->data) ||\n"
         "        (uint64_t)foreign->length > SIZE_MAX / sizeof(int64_t)) NVM2C_ABORT();\n"
@@ -7623,8 +7631,8 @@ static void emit_regex_adapters(Nvm2cBuf *b, const NvmModule *mod) {
         "    if (!nhost_regex_release_array(foreign)) NVM2C_ABORT();\n"
         "    return value;\n}\n");
     if (strings) nvm2c_puts(b,
-        "static inline nsarr_t nhost_regex_string_snapshot(nhost_regex_array *foreign) {\n"
-        "    if (!foreign || foreign->type != 3 || foreign->width != sizeof(char *) ||\n"
+        "static inline nsarr_t nhost_regex_string_snapshot(DynArray *foreign) {\n"
+        "    if (!foreign || foreign->elem_type != ELEM_STRING || foreign->elem_size != sizeof(char *) ||\n"
         "        foreign->length < 0 || foreign->capacity < foreign->length ||\n"
         "        (foreign->length && !foreign->data) ||\n"
         "        (uint64_t)foreign->length > SIZE_MAX / sizeof(char *)) NVM2C_ABORT();\n"
@@ -7653,7 +7661,7 @@ static void emit_regex_adapters(Nvm2cBuf *b, const NvmModule *mod) {
             snprintf(arguments + used, sizeof arguments - used,
                 tag == TAG_OPAQUE ? "%snvalue_require_opaque(a%u)" : "%sa%u", p ? ", " : "", p);
         }
-        const char *native_result = host->result == TAG_ARRAY ? "nhost_regex_array *" : artifact_native_type(host->result, 0);
+        const char *native_result = host->result == TAG_ARRAY ? "DynArray *" : artifact_native_type(host->result, 0);
         const char *result = host->result == TAG_ARRAY ?
             (contract->array_element == TAG_INT ? "narr_t" : "nsarr_t") : artifact_native_type(host->result, 1);
         nvm2c_printf(b, "extern %s %s(%s);\n", native_result, host->name, types);
@@ -7680,12 +7688,8 @@ static void emit_walk_adapters(Nvm2cBuf *b, const NvmModule *mod) {
         const Nvm2cHost *host = import_host(mod, i);
         if (!host || host->result != TAG_ARRAY || native_array_adapter(host) || regex_adapter_contract(host)) continue;
         if (!emitted++) {
-            /* I emit the runtime's own ElementType/DynArray declaration so the
-             * producer and cleanup pointers I call have their actual C types. */
-            nvm2c_puts(b, "#include <dlfcn.h>\n#include <stdbool.h>\n"
-                "#ifndef NANO_DYN_ARRAY_ABI_TYPES_DEFINED\n#define NANO_DYN_ARRAY_ABI_TYPES_DEFINED 1\n");
-            nvm2c_puts(b, NVM2C_STRINGIFY(NANO_DYN_ARRAY_ABI_TYPES));
-            nvm2c_puts(b, "\n#endif\n");
+            nvm2c_puts(b, "#include <dlfcn.h>\n");
+            emit_dyn_array_abi(b);
         }
         const char *parameters = json_artifact_adapter(host) ? "nmap_value root" : host->argc == 2 ? "const char *root, const char *extension" : "const char *root";
         const char *types = json_artifact_adapter(host) ? "void *" : host->argc == 2 ? "const char *, const char *" : "const char *";
@@ -8455,8 +8459,12 @@ static char *nvm2c_emit_core(const NvmModule *mod, char *err, size_t err_len
         }
     }
 
+    if (!prune_unemittable_callers(&b, mod)) goto fail;
+    bool need_byte_integer = false;
+    for (size_t i = 0; i < b.byte_integer_write_count && !need_byte_integer; ++i)
+        need_byte_integer = b.emitted_functions[b.byte_integer_writes[i] >> 32];
+
     {
-        if (!prune_unemittable_callers(&b, mod)) goto fail;
         int need_concat = module_has_opcode(mod, OP_STR_CONCAT);
         int need_cast = module_has_opcode(mod, OP_CAST_STRING);
         int need_contains = module_has_opcode(mod, OP_STR_CONTAINS);
@@ -8838,10 +8846,6 @@ static char *nvm2c_emit_core(const NvmModule *mod, char *err, size_t err_len
                 "static inline int64_t nvalue_require_byte(nmap_value value) {\n"
                 "    if (value.kind != 1 && value.kind != 2) NVM2C_ABORT();\n"
                 "    return (uint8_t)value.integer;\n}\n"
-                "static inline int64_t nvalue_require_byte_integer(nmap_value value) {\n"
-                "    if (value.kind == 1) return value.integer;\n"
-                "    if (value.kind == 2) return (uint8_t)value.integer;\n"
-                "    NVM2C_ABORT();\n}\n"
                 "static inline void *nvalue_require_opaque(nmap_value value) {\n"
                 "    if (value.kind == 14) return (void *)value.text;\n"
                 "    if (value.kind == 1 && value.integer == 0) return NULL;\n"
@@ -8887,6 +8891,11 @@ static char *nvm2c_emit_core(const NvmModule *mod, char *err, size_t err_len
                 "    while (nmap_owned_head) { nmap_owned *owner = nmap_owned_head;\n"
                 "        nmap_owned_head = owner->next; nmap_destroy(owner->map); nmap_bytes_drop(sizeof *owner); free(owner); --nmap_owned_live; }\n}\n");
         }
+        if (need_byte_integer) nvm2c_puts(&b,
+            "static inline int64_t nvalue_require_byte_integer(nmap_value value) {\n"
+            "    if (value.kind == 1) return value.integer;\n"
+            "    if (value.kind == 2) return (uint8_t)value.integer;\n"
+            "    NVM2C_ABORT();\n}\n");
         if (b.global_count) nvm2c_printf(&b, "static nmap_value nglobal[%zu];\n", b.global_count);
         if (module_uses_host(mod, "nhost_file_read_bytes")) emit_host_file_read_bytes(&b);
         if (module_uses_host(mod, "nhost_bytes_from_string")) emit_host_bytes_from_string(&b);
@@ -9098,11 +9107,12 @@ static char *nvm2c_emit_core(const NvmModule *mod, char *err, size_t err_len
         }
         if (b.has_maps) nvm2c_puts(&b,
             "    (void)nmap_owned_new; (void)nmap_set; (void)nmap_get; (void)nmap_owned_get;\n"
-            "    (void)nvalue_numeric; (void)nvalue_from_float; (void)nvalue_require_int; (void)nvalue_require_bool; (void)nvalue_require_function; (void)nvalue_require_string; (void)nvalue_require_map; (void)nvalue_cast_int; (void)nvalue_cast_u8; (void)nvalue_cast_float; (void)nvalue_equal; (void)nvalue_require_byte; (void)nvalue_require_byte_integer; (void)nvalue_require_opaque;\n"
+            "    (void)nvalue_numeric; (void)nvalue_from_float; (void)nvalue_require_int; (void)nvalue_require_bool; (void)nvalue_require_function; (void)nvalue_require_string; (void)nvalue_require_map; (void)nvalue_cast_int; (void)nvalue_cast_u8; (void)nvalue_cast_float; (void)nvalue_equal; (void)nvalue_require_byte; (void)nvalue_require_opaque;\n"
             "    (void)nvalue_compare;\n"
             "    (void)nvalue_require_int_array; (void)nvalue_array_len; (void)nvalue_array_get; (void)nvalue_array_set; (void)nvalue_array_push;\n"
             "    (void)nmap_has; (void)nmap_len; (void)nmap_delete; (void)nmap_collect;\n"
             "    (void)nroot_reset; (void)nmap_collect_if_needed;\n");
+        if (need_byte_integer) nvm2c_puts(&b, "    (void)nvalue_require_byte_integer;\n");
         if (b.has_owned_aggregates) nvm2c_puts(&b,
             "    (void)nagg_add; (void)nagg_drop;\n");
         if (module_has_opcode(mod, OP_PRINT) || module_has_opcode(mod, OP_PRINTLN))
