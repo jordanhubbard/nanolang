@@ -251,6 +251,11 @@ class NanoCliTracingTest(unittest.TestCase):
         self.assertIn("--trace-bogus", proc.stderr)
         self.assertEqual(proc.stdout, "")
 
+    def test_shadows_resolve_checked_callable_bindings(self):
+        proc = self.run_nano(str(ROOT / "tests/eval_global_bindings.nano"))
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        self.assertEqual(proc.stdout, "42\n")
+
     def test_shadows_run_automatically(self):
         proc = self.run_nano("prog.nano", env={"NANO_SHADOW_TRACE": "1"})
         self.assertEqual(proc.stdout, "8\n", proc.stderr)

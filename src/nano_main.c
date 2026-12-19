@@ -121,7 +121,8 @@ static bool run_supervised_shadows(ASTNode *program, Environment *env,
         /* Shadow execution is not the traced program run. */
         g_tracing_config.enabled = false;
         if (dup2(STDERR_FILENO, STDOUT_FILENO) < 0) _exit(1);
-        bool passed = run_shadow_tests_scope(program, env, NULL, input_file, false, false);
+        bool passed = type_check_shadow_scope(program, env, NULL, input_file, false) &&
+            run_shadow_tests_scope(program, env, NULL, input_file, false, false);
         unsigned char done = 1;
         if (passed && write(completion[1], &done, 1) != 1) passed = false;
         close(completion[1]);
