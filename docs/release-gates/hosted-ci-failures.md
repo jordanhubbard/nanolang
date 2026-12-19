@@ -31,6 +31,8 @@ and use `--log FILE` to inspect retained command output after hosted logs expire
 ```sh
 gh workflow run retirement-qualification.yml --ref BRANCH -f ubuntu_contracts=true
 gh run download RUN_ID --pattern 'qualification-*-ubuntu-latest-attempt-1' --dir /tmp/nanolang-qualification
+python3 scripts/ci_runner_resources.py summarize /tmp/nanolang-qualification/qualification-compiler-contracts-ubuntu-latest-attempt-1
+python3 scripts/ci_runner_resources.py summarize /tmp/nanolang-qualification/qualification-contract-effects-ubuntu-latest-attempt-1
 ```
 
 I run both original Ubuntu recipes. `compiler-contracts` runs the native and
@@ -44,7 +46,11 @@ CPU cores used in a sample interval equal the change in `cpu.usage_usec`
 divided by the elapsed monotonic microseconds. The peak on a whole-runner
 sample is the maximum `memory_current_bytes` value. Cgroup `memory_peak_bytes`
 and OOM counters are cumulative. Read the first sample as the baseline.
-Missing measurements do not establish headroom.
+I summarize one artifact directory per job. I compute peak CPU from intervals
+within a single step, and total CPU from the first through the last available
+sample. When a job loses its runner, pass its latest available checkpoint
+directory and use the result only for that partial interval. Missing
+measurements do not establish headroom.
 
 I preserve the reproduced parser allocation failure and measured fix under
 [#1057](https://github.com/jordanhubbard/nanolang/issues/1057). My
