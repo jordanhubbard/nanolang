@@ -70,7 +70,6 @@ jobs:
     if: needs.changes.outputs.code == 'true'
     # I retain this context identity and use my admitted GNU-as2.42 image.
     runs-on: ubuntu-24.04
-    continue-on-error: ${{ matrix.allow_failure || false }}
     # I budget bootstrap and both service generations separately from the general suite. Hosted run
     # 38394591256 cancelled both Linux jobs at exactly 240 minutes: setup about 18, bootstrap about 70,
     # service checks about 56, and the test suite still unfinished after more than 96. I use GitHub's
