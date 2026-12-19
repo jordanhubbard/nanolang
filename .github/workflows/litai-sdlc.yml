@@ -209,6 +209,7 @@ jobs:
           python3 scripts/litai_sdlc.py verify receipts \
             --check-files \
             --commit "${{ github.sha }}" \
+            --release "$RELEASE" \
             --require-platforms linux-amd64,macos-arm64,windows-arm64 \
             --output "verification/litai-sdlc-$RELEASE.json"
 

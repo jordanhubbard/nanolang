@@ -22,7 +22,7 @@ does the following:
              step's argv, exit code and log digest, and each package's sha256.
              The first failing stage stops the cycle, and I mark the remaining
              stages `skipped`. I never record a pass the run did not earn.
-  verify     Re-check receipts: schema, self-digest, pin, commit, stage
+  verify     Re-check receipts: schema, self-digest, pin, plan, release, commit, stage
              completeness, log and artifact digests. With --require-platforms, I
              refuse unless every required platform passed at one commit.
 
@@ -400,7 +400,9 @@ def run_cycle(args) -> int:
     out = Path(args.out).resolve()
     out.mkdir(parents=True, exist_ok=True)
     pin = load_pin(root / "tools" / "litai" / "pin.json")
-    plan = load_plan(root / "tools" / "litai" / "sdlc.json")
+    plan_path = root / "tools" / "litai" / "sdlc.json"
+    plan = load_plan(plan_path)
+    plan_sha256 = sha256_file(plan_path)
     platform_id = args.platform or detect_platform()
     commit = args.commit or git_commit(root)
     version = source_version(root, pin)
@@ -506,7 +508,7 @@ def run_cycle(args) -> int:
         "known_blocker": args.known_blocker or "",
         "litai": litai_facts,
         "authority": {k: v for k, v in authority.items() if k != "problems"},
-        "plan_sha256": sha256_file(root / "tools" / "litai" / "sdlc.json"),
+        "plan_sha256": plan_sha256,
         "environment": {k: env[k] for k in sorted(plan.get("environment", {}))},
         "stages": stages,
         "artifacts": artifacts,
@@ -525,8 +527,8 @@ def run_cycle(args) -> int:
 
 # --------------------------------------------------------------------------- verify
 
-def verify_receipt(receipt: dict, pin: dict, plan: dict, base: Path | None,
-                   commit: str | None) -> list[str]:
+def verify_receipt(receipt: dict, pin: dict, base: Path | None, commit: str | None,
+                   *, plan_sha256: str, release: str, version: str) -> list[str]:
     problems = []
     who = receipt.get("platform", "?")
     if receipt.get("schema") != SCHEMA_RECEIPT:
@@ -541,6 +543,12 @@ def verify_receipt(receipt: dict, pin: dict, plan: dict, base: Path | None,
         problems.append(f"{who}: passing receipt lacks a matching litai version line")
     if commit and receipt.get("commit") != commit:
         problems.append(f"{who}: receipt is for commit {receipt.get('commit')}, not {commit}")
+    if receipt.get("plan_sha256") != plan_sha256:
+        problems.append(f"{who}: I require plan sha256 {plan_sha256}, received {receipt.get('plan_sha256')!r}")
+    if receipt.get("release") != release:
+        problems.append(f"{who}: I require release {release!r}, received {receipt.get('release')!r}")
+    if receipt.get("version") != version:
+        problems.append(f"{who}: I require source version {version!r}, received {receipt.get('version')!r}")
     ids = [s.get("id") for s in receipt.get("stages", [])]
     if tuple(ids) != STAGE_ORDER:
         problems.append(f"{who}: stages are {ids}, expected {list(STAGE_ORDER)}")
@@ -574,17 +582,26 @@ def verify_receipt(receipt: dict, pin: dict, plan: dict, base: Path | None,
 def run_verify(args) -> int:
     root = Path(args.root).resolve()
     pin = load_pin(root / "tools" / "litai" / "pin.json")
-    plan = load_plan(root / "tools" / "litai" / "sdlc.json")
+    plan_path = root / "tools" / "litai" / "sdlc.json"
+    load_plan(plan_path)
+    plan_sha256 = sha256_file(plan_path)
+    version = source_version(root, pin)
+    expected_release = f"v{version}"
+    release = expected_release if args.release is None else args.release
     paths: list[Path] = []
     for item in args.receipts:
         p = Path(item)
         paths.extend(sorted(p.rglob("litai-sdlc-*.json")) if p.is_dir() else [p])
     problems: list[str] = []
+    if release != expected_release:
+        problems.append(f"I require release {expected_release} from {pin['version_authority']['path']}. "
+                        f"The selected release is {release!r}.")
     by_platform: dict[str, dict] = {}
     commits = set()
     for p in paths:
         receipt = json.loads(p.read_text())
-        problems.extend(verify_receipt(receipt, pin, plan, p.parent if args.check_files else None, args.commit))
+        problems.extend(verify_receipt(receipt, pin, p.parent if args.check_files else None, args.commit,
+                                       plan_sha256=plan_sha256, release=release, version=version))
         plat = receipt.get("platform")
         if plat in by_platform:
             problems.append(f"{plat}: more than one receipt")
@@ -603,6 +620,8 @@ def run_verify(args) -> int:
     summary = {
         "schema": SCHEMA_VERIFY,
         "verified_at": _now(),
+        "release": release,
+        "plan_sha256": plan_sha256,
         "litai": {"version": pin["version"], "git_commit": pin["git_commit"], "wheel_sha256": pin["wheel"]["sha256"]},
         "platforms": {k: {"status": v.get("status"), "reason": v.get("reason"), "commit": v.get("commit"),
                           "receipt_identity": v.get("receipt_identity"),
@@ -651,6 +670,7 @@ def main(argv: list[str] | None = None) -> int:
     v = sub.add_parser("verify", help="verify receipts and, optionally, require every platform")
     v.add_argument("receipts", nargs="+", help="receipt files or directories containing litai-sdlc-*.json")
     v.add_argument("--commit")
+    v.add_argument("--release", help="release label to verify (default: v plus the source version)")
     v.add_argument("--require-platforms", help="comma-separated platform ids that must all pass")
     v.add_argument("--check-files", action="store_true", help="re-hash logs and artifacts next to each receipt")
     v.add_argument("--output")

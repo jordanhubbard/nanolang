@@ -212,13 +212,16 @@ class WorkflowTests(unittest.TestCase):
         self.assertIn("--require-platforms linux-amd64,macos-arm64,windows-arm64", run)
         self.assertIn("--check-files", run)
         self.assertIn("--commit", run)
+        self.assertIn('--release "$RELEASE"', run)
 
 
 def fake_receipt(platform="linux-amd64", status="pass", commit=SHA, pin=None):
     pin = pin or sdlc.load_pin()
+    version = sdlc.source_version(ROOT, sdlc.load_pin())
     stages = [{"id": s, "status": status if s == "package" else "pass", "steps": []} for s in sdlc.STAGE_ORDER]
     r = {
         "schema": sdlc.SCHEMA_RECEIPT, "platform": platform, "commit": commit, "status": status,
+        "release": f"v{version}", "version": version, "plan_sha256": sdlc.sha256_file(sdlc.PLAN),
         "reason": "" if status == "pass" else "package:fail",
         "litai": {"pinned_version": pin["version"], "pinned_commit": pin["git_commit"],
                   "wheel_sha256": pin["wheel"]["sha256"],
@@ -233,10 +236,12 @@ def fake_receipt(platform="linux-amd64", status="pass", commit=SHA, pin=None):
 
 class ReceiptTests(unittest.TestCase):
     def setUp(self):
-        self.pin, self.plan = sdlc.load_pin(), sdlc.load_plan()
+        self.pin = sdlc.load_pin()
 
     def check(self, r, commit=SHA):
-        return sdlc.verify_receipt(r, self.pin, self.plan, None, commit)
+        version = sdlc.source_version(ROOT, self.pin)
+        return sdlc.verify_receipt(r, self.pin, None, commit,
+                                   plan_sha256=sdlc.sha256_file(sdlc.PLAN), release=f"v{version}", version=version)
 
     def test_honest_receipts_verify(self):
         self.assertEqual(self.check(fake_receipt()), [])
@@ -255,13 +260,13 @@ class ReceiptTests(unittest.TestCase):
         self.assertTrue(any("pin" in p for p in self.check(fake_receipt(pin=other))))
         self.assertTrue(any("commit" in p for p in self.check(fake_receipt(commit="c" * 40))))
 
-    def run_verify(self, receipts, required="linux-amd64,macos-arm64,windows-arm64"):
+    def run_verify(self, receipts, required="linux-amd64,macos-arm64,windows-arm64", release=None):
         with tempfile.TemporaryDirectory() as tmp:
             for r in receipts:
                 (pathlib.Path(tmp) / f"litai-sdlc-{r['platform']}.json").write_text(json.dumps(r))
             out = pathlib.Path(tmp) / "v.json"
             args = argparse.Namespace(root=str(ROOT), receipts=[tmp], commit=SHA, require_platforms=required,
-                                      check_files=False, output=str(out))
+                                      release=release, check_files=False, output=str(out))
             with mock.patch("sys.stdout"):
                 code = sdlc.run_verify(args)
             return code, json.loads(out.read_text())
@@ -269,6 +274,30 @@ class ReceiptTests(unittest.TestCase):
     def test_all_platforms_passing_is_accepted(self):
         code, summary = self.run_verify([fake_receipt(p) for p in REQUIRED])
         self.assertEqual((code, summary["verdict"]), (0, "pass"))
+
+    def test_resealed_receipt_for_wrong_plan_release_or_version_is_refused(self):
+        for key, value, reason in (("plan_sha256", "0" * 64, "plan sha256"),
+                                   ("release", "v0.0.0", "release"),
+                                   ("version", "0.0.0", "source version")):
+            with self.subTest(field=key):
+                receipts = [fake_receipt(p) for p in REQUIRED]
+                receipt = receipts[0]
+                receipt[key] = value
+                receipt["receipt_identity"] = sdlc.receipt_identity(receipt)
+                code, summary = self.run_verify(receipts)
+                self.assertEqual(code, 1)
+                self.assertEqual(len(summary["problems"]), 1)
+                self.assertIn(f"I require {reason}", summary["problems"][0])
+
+    def test_selected_release_must_match_source_even_with_matching_receipts(self):
+        receipts = [fake_receipt(p) for p in REQUIRED]
+        for receipt in receipts:
+            receipt["release"] = "v0.0.0"
+            receipt["receipt_identity"] = sdlc.receipt_identity(receipt)
+        code, summary = self.run_verify(receipts, release="v0.0.0")
+        self.assertEqual(code, 1)
+        self.assertEqual(len(summary["problems"]), 1)
+        self.assertIn("src/version.h", summary["problems"][0])
 
     def test_partial_platform_set_is_refused(self):
         code, summary = self.run_verify([fake_receipt("linux-amd64"), fake_receipt("macos-arm64"),
@@ -282,6 +311,12 @@ class ReceiptTests(unittest.TestCase):
 
 class CycleTests(unittest.TestCase):
     """I run the real cycle loop over a scratch tree with trivial commands."""
+
+    def check(self, root, out, receipt):
+        pin = sdlc.load_pin()
+        version = sdlc.source_version(root, pin)
+        return sdlc.verify_receipt(receipt, pin, out, SHA, release=f"v{version}", version=version,
+                                   plan_sha256=sdlc.sha256_file(root / "tools/litai/sdlc.json"))
 
     def make_root(self, tmp, build_ok=True):
         root = pathlib.Path(tmp)
@@ -327,9 +362,9 @@ class CycleTests(unittest.TestCase):
             self.assertEqual([s["status"] for s in receipt["stages"]], ["pass"] * 5)
             self.assertEqual(len(receipt["artifacts"]), 1)
             self.assertEqual(receipt["environment"], sdlc.load_plan()["environment"])
-            self.assertEqual(sdlc.verify_receipt(receipt, sdlc.load_pin(), sdlc.load_plan(), out, SHA), [])
+            self.assertEqual(self.check(root, out, receipt), [])
             (out / receipt["artifacts"][0]["name"]).write_bytes(b"tampered")
-            self.assertTrue(sdlc.verify_receipt(receipt, sdlc.load_pin(), sdlc.load_plan(), out, SHA))
+            self.assertTrue(self.check(root, out, receipt))
 
     def test_failed_build_stops_the_cycle_and_records_the_failure(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -356,7 +391,9 @@ class CycleTests(unittest.TestCase):
             self.assertEqual(receipt["artifacts"], [])
             expected = f"v{receipt['version']}"
             self.assertIn(expected, receipt["stages"][0]["steps"][0]["problems"][0])
-            self.assertEqual(sdlc.verify_receipt(receipt, sdlc.load_pin(), sdlc.load_plan(), out, SHA), [])
+            problems = self.check(root, out, receipt)
+            self.assertEqual(len(problems), 1)
+            self.assertIn(f"I require release '{expected}'", problems[0])
 
 
 if __name__ == "__main__":
