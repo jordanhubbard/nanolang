@@ -1963,11 +1963,12 @@ fn compile_program_inputs(input_file: string, output_file: string, verbose: bool
 
             if (parser_has_error parser) {
                 let tok: LexerToken = (parser_current parser)
-                let parse_loc: CompilerSourceLocation = (source_location_for_line source_files source_lines tok.line tok.column)
+                let mut parse_loc: CompilerSourceLocation = (source_location_for_line source_files source_lines tok.line tok.column)
                 let mut parse_message: string = (+ "unexpected token '" (+ tok.value "'"))
                 let mut json_parse_message: string = (+ "unexpected token " tok.value)
                 if (> (Diagnostics.diag_list_count parser.diagnostics) 0) {
                     let parser_diag: CompilerDiagnostic = (Diagnostics.diag_list_get parser.diagnostics 0)
+                    set parse_loc (source_location_for_line source_files source_lines parser_diag.location.line parser_diag.location.column)
                     set parse_message parser_diag.message
                     set json_parse_message parser_diag.message
                 } else { (print "") }

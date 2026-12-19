@@ -28,10 +28,13 @@ HELPER_PROBE = r'''
 #include <time.h>
 #include <unistd.h>
 static const char *mode;
+static pid_t child;
 static int sleeps, kills, clocks;
 static int probe_nanosleep(const struct timespec *request, struct timespec *remaining) {
     /* I model a parent paused during its first polling sleep. */
     if (!strcmp(mode, "late") && sleeps++ == 0) {
+        siginfo_t info;
+        if (waitid(P_PID, child, &info, WEXITED | WNOWAIT) != 0) return -1;
         struct timespec pause = {1, 300000000};
         return nanosleep(&pause, remaining);
     }
@@ -48,20 +51,24 @@ static int probe_clock_gettime(clockid_t id, struct timespec *now) {
 #define kill probe_kill
 #define clock_gettime probe_clock_gettime
 #include "runtime/shadow_timeout.h"
+#undef nanosleep
 int main(int argc, char **argv) {
     if (argc != 2) return 10;
     mode = argv[1];
-    pid_t child = fork();
+    child = fork();
     if (child < 0) return 11;
     if (child == 0) {
         if (!strcmp(mode, "hang") || !strcmp(mode, "clock-start")) for (;;) pause();
         if (!strcmp(mode, "clock-reaped")) _exit(0);
         if (!strcmp(mode, "failure")) _exit(7);
-        usleep(50000);
+        nanosleep(&(struct timespec){.tv_nsec = 50000000L}, NULL);
         _exit(0);
     }
     /* I let the clock-reaped child finish so my first poll reaps it. */
-    if (!strcmp(mode, "clock-reaped")) usleep(200000);
+    if (!strcmp(mode, "clock-reaped")) {
+        siginfo_t info;
+        if (waitid(P_PID, child, &info, WEXITED | WNOWAIT) != 0) return 12;
+    }
     int status = -1;
     int outcome = nl_shadow_supervise_child(child, 1, &status);
     int gone = waitpid(child, NULL, WNOHANG) < 0 && errno == ECHILD;
@@ -78,7 +85,7 @@ RUNTIME_PROBE = r'''
 static int entry(void) {
     printf("child=%ld\n", (long)getpid());
     fflush(stdout);
-    usleep(300000);
+    nanosleep(&(struct timespec){.tv_nsec = 300000000L}, NULL);
     return 0;
 }
 int main(void) {

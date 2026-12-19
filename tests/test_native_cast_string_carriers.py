@@ -8,6 +8,7 @@ still run exactly once and in order.
 from pathlib import Path
 import os
 import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -119,16 +120,13 @@ class CastStringCarriers(unittest.TestCase):
         with tempfile.TemporaryDirectory(prefix='nano-cast-string-src-') as d:
             p = Path(d)
             mod, src, exe = p / 'in.nvm', p / 'out.c', p / 'out'
-            built = run([ROOT / 'bin/nano_virt', fixture, '--emit-nvm', '-o', mod])
-            if built.returncode != 0:
-                # The source family for std collections lands with #1127; until
-                # then I report the producer's exact refusal, not a pass.
-                self.skipTest('source producer refused before CAST_STRING (#1127): ' +
-                              (built.stderr.strip().splitlines() or ['?'])[-1])
+            self.checked([ROOT / 'bin/nano_virt', fixture, '--emit-nvm', '-o', mod])
             vm = self.checked([ROOT / 'bin/nano_vm', mod])
             self.checked([ROOT / 'bin/nvm2c', mod, '-o', src])
+            host_flags = ['-rdynamic', '-ldl'] if sys.platform.startswith('linux') else []
             self.checked([os.environ.get('CC', 'cc'), '-std=c11', '-O1', '-Wall', '-Wextra', '-Werror',
-                          '-fsanitize=address,undefined', '-fno-sanitize-recover=all', src, '-o', exe])
+                          '-fsanitize=address,undefined', '-fno-sanitize-recover=all', src,
+                          ROOT / 'bin/nano_aot_runtime.o', *host_flags, '-o', exe])
             self.assertEqual(vm.stdout, self.checked([exe]).stdout)
 
 

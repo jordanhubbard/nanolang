@@ -120,13 +120,13 @@ class ImportedGlobals(unittest.TestCase):
         self.check('from "a.nano" import values\nfn main()->int{(map_put values "key" "kept") assert (== (map_get values "key") "kept") return 0}\nshadow main {assert (== (main) 0)}', files={'a.nano': 'pub let values: HashMap<string,string> = (map_new)\n'})
 
     def test_imported_qualified_record(self):
-        self.check('module "a.nano" as first\nfn main()->int{assert (== first.value.text "kept") return 0}\nshadow main {assert (== (main) 0)}', files={'a.nano': 'struct Record { text: string }\npub let value: Record = Record { text: "kept" }\n'})
+        self.check('module "a.nano" as first\nfn main()->int{assert (== first.value.text "kept") return 0}\nshadow main {assert (== (main) 0)}', files={'a.nano': 'pub struct Record { text: string }\npub let value: Record = Record { text: "kept" }\n'})
 
     def test_imported_selective_record(self):
         self.check('from "a.nano" import value\nfn main()->int{assert (== value.text "kept") return 0}\nshadow main {assert (== (main) 0)}', files={'a.nano': 'struct Record { text: string }\npub let value: Record = Record { text: "kept" }\n'})
 
     def test_imported_record_module_identity(self):
-        self.check('module "a.nano" as first\nmodule "b.nano" as second\nfn main()->int{assert (== first.box.value 41) assert (== second.box.value "second") return 0}\nshadow main {assert (== (main) 0)}', files={'a.nano': 'struct Box { value: int }\npub let box: Box = Box { value: 41 }\n', 'b.nano': 'struct Box { value: string }\npub let box: Box = Box { value: "second" }\n'})
+        self.check('module "a.nano" as first\nmodule "b.nano" as second\nfn main()->int{assert (== first.box.value 41) assert (== second.box.value "second") return 0}\nshadow main {assert (== (main) 0)}', files={'a.nano': 'pub struct Box { value: int }\npub let box: Box = Box { value: 41 }\n', 'b.nano': 'pub struct Box { value: string }\npub let box: Box = Box { value: "second" }\n'})
 
     def test_imported_closure_global_capture(self):
         self.check('module "a.nano" as first\nfn main()->int{assert (== (first.apply 4) 11) return 0}\nshadow main {assert (== (main) 0)}', files={'a.nano': 'fn make(base:int)->fn(int)->int{return fn(value:int)->int{return (+ base value)}}\nshadow make {let f:fn(int)->int=(make 3) assert (== (f 4) 7)}\npub let apply:fn(int)->int=(make 7)\n'})

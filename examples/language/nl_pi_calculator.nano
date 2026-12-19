@@ -164,7 +164,7 @@ fn calculate_pi_leibniz(iterations: int) -> float {
     let mut i: int = 0
     
     while (< i iterations) {
-        let term: float = (/ 1.0 (+ (* 2.0 (int_to_float i)) 1.0))
+        let term: float = (/ 1.0 (+ (* 2.0 (cast_float i)) 1.0))
         
         # Alternate signs
         let remainder: int = (% i 2)

@@ -42,4 +42,8 @@ void nl_set_remove(void* set, const char* key);
 void nl_set_clear(void* set);
 void nl_set_free(void* set);
 
+bool nl_hm_keys__nano_array_release_v1(DynArray *result);
+bool nl_hm_values__nano_array_release_v1(DynArray *result);
+bool nl_set_values__nano_array_release_v1(DynArray *result);
+
 #endif

@@ -264,8 +264,8 @@ fn main()->int {
  assert (== first.value 7) assert (== second.value 9) return 0
 }
 ''', inspect, {
-            'left.nano': 'struct Item {value:int}\npub fn make(value:int)->Item{return Item {value:value}}\nshadow make {let item=(make 7) assert (== item.value 7)}\n',
-            'right.nano': 'struct Item {value:int}\npub fn make(value:int)->Item{return Item {value:value}}\nshadow make {let item=(make 9) assert (== item.value 9)}\n'})
+            'left.nano': 'pub struct Item {value:int}\npub fn make(value:int)->Item{return Item {value:value}}\nshadow make {let item=(make 7) assert (== item.value 7)}\n',
+            'right.nano': 'pub struct Item {value:int}\npub fn make(value:int)->Item{return Item {value:value}}\nshadow make {let item=(make 9) assert (== item.value 9)}\n'})
 
     def test_imported_declaration_origins(self):
         def inspect(records):

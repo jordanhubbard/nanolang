@@ -4335,7 +4335,12 @@ shadow parser_decode_import_path {
 /* Helper: Store import node */
 fn parser_store_import(p: Parser, module_path: string, module_name: string, is_unsafe: bool, is_selective: bool, is_wildcard: bool, import_symbols: array<string>, import_aliases: array<string>, import_symbol_count: int, line: int, column: int) -> Parser {
     let decoded_path: string = (parser_decode_import_path module_path)
-    if (== decoded_path "") { return (parser_with_error p true) }
+    if (== decoded_path "") {
+        let location: CompilerSourceLocation = (Diagnostics.diag_location p.file_name line column)
+        let diag: CompilerDiagnostic = (Diagnostics.diag_parser_error "P0001" "I reject an empty or NUL-containing import path." location)
+        (Diagnostics.diag_list_add p.diagnostics diag)
+        return (parser_with_error p true)
+    }
     let node: ASTImport = ASTImport {
         node_type: ParseNodeType.PNODE_IMPORT,
         line: line,
@@ -9388,6 +9393,12 @@ shadow parser_store_import {
     let p2: Parser = (parser_store_import p "modules/std/fs.nano" "fs" false false false syms aliases 0 1 1)
     let imp: ASTImport = (parser_get_import p2 0)
     assert (== imp.module_name "fs")
+
+    let invalid: Parser = (parser_store_import p2 "bad\\0path" "bad" false false false syms aliases 0 2 1)
+    assert (parser_has_error invalid)
+    assert (== invalid.imports_count 1)
+    let diag: CompilerDiagnostic = (Diagnostics.diag_list_get invalid.diagnostics 0)
+    assert (== diag.message "I reject an empty or NUL-containing import path.")
 }
 
 # I retain coverage separately from the parsed scrutinee domain.

@@ -11,7 +11,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import ci_test_shard  # noqa: E402
 
-HOSTED_MAXIMUM_MINUTES = 360
+RELEASE_GATE_MINUTES = 240
 
 
 def runs(job):
@@ -39,10 +39,14 @@ class FullSuiteWorkflowTests(unittest.TestCase):
     def test_every_job_and_step_fits_the_hosted_budget(self):
         for name, job in self.jobs.items():
             with self.subTest(job=name):
-                self.assertLessEqual(job["timeout-minutes"], HOSTED_MAXIMUM_MINUTES)
+                self.assertLess(job["timeout-minutes"], RELEASE_GATE_MINUTES)
                 bounded = sum(s.get("timeout-minutes", 0) for s in job["steps"])
                 self.assertLessEqual(bounded, job["timeout-minutes"])
         for name in ("units", "rest"):
+            packages = step(self.jobs[name], "Install dependencies")["run"].split()
+            self.assertIn("llvm", packages)
+            self.assertIn("lld", packages)
+            self.assertTrue(step(self.jobs[name], "Install Wasmtime")["with"]["version"].startswith("v"))
             for s in self.jobs[name]["steps"]:
                 if "make " in str(s.get("run", "")) or "ci_test_shard.py run" in str(s.get("run", "")):
                     self.assertIn("timeout-minutes", s, s["name"])
@@ -68,6 +72,9 @@ class FullSuiteWorkflowTests(unittest.TestCase):
         run = runs(self.jobs["rest"])
         self.assertIn("make test TEST_IMPL_GOAL=test-impl-tail", run)
         self.assertNotIn("test-units", run)
+        test_step = step(self.jobs["rest"], "Run make test without test-units")
+        timeout = int(test_step["run"].split("TEST_TIMEOUT=", 1)[1].split()[0])
+        self.assertLess(timeout, test_step["timeout-minutes"] * 60)
 
     def test_verdict_requires_both_halves_and_every_shard_report(self):
         job = self.jobs["full-suite"]

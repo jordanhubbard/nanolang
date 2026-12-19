@@ -1,6 +1,6 @@
 /* Active main: the unchanged test_hashmap_set_advanced shadow body runs as main (#1193). */
-from "std/collections/hashmap.nano" import HashMap, map_new, map_put, map_get, map_has, map_size, map_keys, map_values, map_remove
-from "std/collections/set.nano" import Set, set_new, set_add, set_has, set_size, set_values, set_remove
+from "std/collections/hashmap.nano" import HashMap, map_new, map_put, map_get, map_has, map_size, map_keys, map_values, map_remove, map_free
+from "std/collections/set.nano" import Set, set_new, set_add, set_has, set_size, set_values, set_remove, set_free
 
 fn main() -> int {
     /* Collision test: FNV-1a("d")%64 == FNV-1a("aa")%64 */
@@ -74,6 +74,8 @@ fn main() -> int {
     set s (set_remove s "b")
     assert (== (set_has s "b") false)
     assert (== (set_size s) 3)
+    (set_free s)
+    (map_free hm)
     return 0
 }
 

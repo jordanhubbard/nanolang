@@ -2627,7 +2627,7 @@ static void test_cast_int_values(void) {
     nvm_module_free(m);
 }
 
-static void test_cast_string_array_is_refused(void) {
+static void test_cast_string_array_is_empty(void) {
     test_cast_int_values();
     const char *src =
         ".entry 0\n"
@@ -2643,8 +2643,12 @@ static void test_cast_string_array_is_refused(void) {
     if (!m) return;
     char err[256];
     char *c = nvm2c_emit(m, err, sizeof err);
-    CHECK(c == NULL, "CAST_STRING of an array stays outside the closed subset");
-    CHECK(strstr(err, "CAST_STRING") != NULL, "error names CAST_STRING");
+    CHECK(c != NULL, "I translate CAST_STRING of an array");
+    if (c) {
+        int status = -1;
+        CHECK(compile_and_run(c, &status) == 0 && status == 0,
+              "I convert the array to empty text");
+    }
     free(c);
     nvm_module_free(m);
 }
@@ -6787,7 +6791,7 @@ int main(int argc, char **argv) {
     test_has_hi_then_runs_without_nano_vm();
     test_has_hi_else_runs_without_nano_vm();
     test_digits_runs_without_nano_vm();
-    test_cast_string_array_is_refused();
+    test_cast_string_array_is_empty();
     test_names_runs_without_nano_vm();
     test_head_s_runs_without_nano_vm();
     test_same_then_runs_without_nano_vm();

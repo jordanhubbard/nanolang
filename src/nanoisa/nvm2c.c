@@ -599,6 +599,24 @@ static const Nvm2cHost artifact_adapters[] = {
 /* I keep exact heterogeneous artifact signatures separate from string-only hosts. */
 typedef struct { Nvm2cHost host; uint8_t parameters[6]; } Nvm2cTypedHost;
 static const Nvm2cTypedHost typed_artifact_adapters[] = {
+    {{"nl_hm_new", "nhost_collection", 0, TAG_VOID, TAG_OPAQUE}, {TAG_VOID}},
+    {{"nl_hm_put", "nhost_collection", 3, TAG_VOID, TAG_VOID}, {TAG_OPAQUE, TAG_STRING, TAG_STRING}},
+    {{"nl_hm_has", "nhost_collection", 2, TAG_VOID, TAG_BOOL}, {TAG_OPAQUE, TAG_STRING}},
+    {{"nl_hm_get", "nhost_collection", 2, TAG_VOID, TAG_STRING}, {TAG_OPAQUE, TAG_STRING}},
+    {{"nl_hm_size", "nhost_collection", 1, TAG_VOID, TAG_INT}, {TAG_OPAQUE}},
+    {{"nl_hm_keys", "nhost_collection", 1, TAG_VOID, TAG_ARRAY}, {TAG_OPAQUE}},
+    {{"nl_hm_values", "nhost_collection", 1, TAG_VOID, TAG_ARRAY}, {TAG_OPAQUE}},
+    {{"nl_hm_remove", "nhost_collection", 2, TAG_VOID, TAG_VOID}, {TAG_OPAQUE, TAG_STRING}},
+    {{"nl_hm_clear", "nhost_collection", 1, TAG_VOID, TAG_VOID}, {TAG_OPAQUE}},
+    {{"nl_hm_free", "nhost_collection", 1, TAG_VOID, TAG_VOID}, {TAG_OPAQUE}},
+    {{"nl_set_new", "nhost_collection", 0, TAG_VOID, TAG_OPAQUE}, {TAG_VOID}},
+    {{"nl_set_add", "nhost_collection", 2, TAG_VOID, TAG_VOID}, {TAG_OPAQUE, TAG_STRING}},
+    {{"nl_set_has", "nhost_collection", 2, TAG_VOID, TAG_BOOL}, {TAG_OPAQUE, TAG_STRING}},
+    {{"nl_set_size", "nhost_collection", 1, TAG_VOID, TAG_INT}, {TAG_OPAQUE}},
+    {{"nl_set_values", "nhost_collection", 1, TAG_VOID, TAG_ARRAY}, {TAG_OPAQUE}},
+    {{"nl_set_remove", "nhost_collection", 2, TAG_VOID, TAG_VOID}, {TAG_OPAQUE, TAG_STRING}},
+    {{"nl_set_clear", "nhost_collection", 1, TAG_VOID, TAG_VOID}, {TAG_OPAQUE}},
+    {{"nl_set_free", "nhost_collection", 1, TAG_VOID, TAG_VOID}, {TAG_OPAQUE}},
     {{"nl_file_product_new", "nhost_file_product", 3, TAG_VOID, TAG_OPAQUE}, {TAG_STRING, TAG_STRING, TAG_INT}},
     {{"nl_file_product_websocket", "nhost_file_product", 3, TAG_VOID, TAG_INT}, {TAG_OPAQUE, TAG_INT, TAG_STRING}},
     {{"nl_file_product_valid", "nhost_file_product", 1, TAG_VOID, TAG_INT}, {TAG_OPAQUE}},
@@ -686,8 +704,11 @@ static bool context_artifact_adapter(const Nvm2cHost *host) {
     return json_artifact_adapter(host) || (host && (!strcmp(host->c_name, "nhost_source_inputs") ||
         !strcmp(host->c_name, "nhost_file_product")));
 }
+static bool collection_artifact_adapter(const Nvm2cHost *host) {
+    return host && !strcmp(host->c_name, "nhost_collection");
+}
 static bool typed_artifact_adapter(const Nvm2cHost *host) {
-    return json_artifact_adapter(host) || (host &&
+    return json_artifact_adapter(host) || collection_artifact_adapter(host) || (host &&
         (!strcmp(host->c_name, "nhost_sqlite") || !strcmp(host->c_name, "nhost_websocket") || !strcmp(host->c_name, "nhost_source_inputs") ||
          !strcmp(host->c_name, "nhost_file_catalog") || !strcmp(host->c_name, "nhost_file_product")));
 }
@@ -2380,9 +2401,10 @@ static int classify_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t id
                     NvmShapeId checked = 0;
                     key_shape = shape_variable(b, &checked);
                     if (!shape_type(b, key_shape, NVM_SHAPE_STRING)) return 0;
-                    if (b->track_shapes &&
-                        (!nvm_shape_convert(&b->shapes, shape_child(b, key.shape, 0), key_shape) ||
-                         !shape_ok(b))) return 0;
+                    if (b->track_shapes) {
+                        int converted = nvm_shape_convert(&b->shapes, shape_child(b, key.shape, 0), key_shape);
+                        if (!shape_ok(b) || !converted) return 0;
+                    }
                 } else {
                     /* Issue #1626: early STR/UNK facts do not make the key's
                      * producer exact map storage. A producer field can acquire
@@ -2391,9 +2413,10 @@ static int classify_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t id
                     NvmShapeId checked = 0;
                     key_shape = shape_variable(b, &checked);
                     if (!shape_type(b, key_shape, NVM_SHAPE_STRING)) return 0;
-                    if (b->track_shapes &&
-                        (!nvm_shape_checked_payload(&b->shapes, key.shape, key_shape) ||
-                         !shape_ok(b))) return 0;
+                    if (b->track_shapes) {
+                        int converted = nvm_shape_checked_payload(&b->shapes, key.shape, key_shape);
+                        if (!shape_ok(b) || !converted) return 0;
+                    }
                 }
                 if (!shape_type(b, key_shape, NVM_SHAPE_STRING) ||
                     !shape_equal(b, shape_child(b, map.shape, 0), key_shape)) return 0;
@@ -7522,6 +7545,7 @@ static const char *artifact_native_type(uint8_t tag, int carrier) {
     if (tag == TAG_OPAQUE) return carrier ? "nmap_value" : "void *";
     if (tag == TAG_STRING) return "const char *";
     if (tag == TAG_FLOAT) return "double";
+    if (tag == TAG_BOOL) return "bool";
     return "int64_t";
 }
 
@@ -7544,7 +7568,7 @@ static void emit_typed_artifact_adapters(Nvm2cBuf *b, const NvmModule *mod) {
             snprintf(arguments + used, sizeof arguments - used, tag == TAG_OPAQUE ? "%snvalue_require_opaque(a%u)" : "%sa%u", p ? ", " : "", p);
         }
         const char *result = artifact_native_type(host->result, 0);
-        nvm2c_puts(b, "#include <dlfcn.h>\n");
+        nvm2c_puts(b, "#include <dlfcn.h>\n#include <stdbool.h>\n");
         nvm2c_printf(b, "static inline %s %s_%u(%s) {\n",
             artifact_native_type(host->result, 1), host->c_name, i, host->argc ? parameters : "void");
         nvm2c_printf(b, "    static void *library;\n    static %s (*function)(%s);\n",
@@ -7682,18 +7706,70 @@ static void emit_regex_adapters(Nvm2cBuf *b, const NvmModule *mod) {
     }
 }
 
+/* I keep copies private until the provider consumes its unique snapshot. All
+ * fallible allocations precede publication into the native aggregate roots. */
+static void emit_collection_snapshot_copy(Nvm2cBuf *b) {
+    nvm2c_puts(b,
+        "extern bool nl_utf8_validate(const char *, size_t, size_t *);\n"
+        "static inline nsarr_t nhost_collection_snapshot(DynArray *foreign, bool (*release)(DynArray *)) {\n"
+        "    nsarr_t result = NULL; struct nsarr_owner *owner = NULL;\n"
+        "    nsarr_string *strings = NULL; size_t bytes = 0; int attempted = 0;\n"
+        "    if (!foreign || !foreign->data || foreign->elem_type != ELEM_STRING ||\n"
+        "        foreign->elem_size != sizeof(char *) || foreign->length < 0 ||\n"
+        "        foreign->capacity < foreign->length ||\n"
+        "        (uint64_t)foreign->length > (SIZE_MAX - sizeof *owner - sizeof *result) / sizeof(char *)) goto failed;\n"
+        "    result = calloc(1, sizeof *result); owner = calloc(1, sizeof *owner);\n"
+        "    if (!result || !owner) goto failed;\n"
+        "    size_t count = (size_t)foreign->length;\n"
+        "    if (count) { result->data = calloc(count, sizeof *result->data); if (!result->data) goto failed; }\n"
+        "    owner->bytes = sizeof *owner + sizeof *result + count * sizeof *result->data; bytes = owner->bytes;\n"
+        "    for (size_t j = 0; j < count; ++j) {\n"
+        "        const char *value = ((const char **)foreign->data)[j];\n"
+        "        if (!value) goto failed;\n"
+        "        size_t n = strlen(value);\n"
+        "        if (n > SIZE_MAX - sizeof(nsarr_string) - 1 || !nl_utf8_validate(value, n, NULL)) goto failed;\n"
+        "        size_t cost = sizeof(nsarr_string) + n + 1; if (cost > SIZE_MAX - bytes) goto failed;\n"
+        "        nsarr_string *copy = calloc(1, sizeof *copy); if (!copy) goto failed;\n"
+        "        copy->data = malloc(n + 1); if (!copy->data) { free(copy); goto failed; }\n"
+        "        memcpy(copy->data, value, n + 1); copy->bytes = cost; bytes += cost;\n"
+        "        copy->next = strings; strings = copy; result->data[j] = copy->data;\n"
+        "    }\n"
+        "    if (bytes > SIZE_MAX - nagg_live_bytes || bytes > SIZE_MAX - nagg_allocation_debt) goto failed;\n"
+        "    attempted = 1; if (!release(foreign)) goto failed;\n"
+        "    result->len = count; owner->data = result->data; owner->cap = count; owner->handle = result;\n"
+        "    owner->next = nsarr_owners; nsarr_owners = owner; result->owner = owner;\n"
+        "    nagg_add(bytes);\n"
+        "    while (strings) { nsarr_string *copy = strings; strings = copy->next;\n"
+        "        copy->next = nsarr_strings; nsarr_strings = copy; }\n"
+        "    return result;\n"
+        "failed:\n"
+        "    if (!attempted) (void)release(foreign);\n"
+        "    while (strings) { nsarr_string *copy = strings; strings = copy->next; free(copy->data); free(copy); }\n"
+        "    if (result) { free(result->data); free(result); } free(owner);\n"
+        "    NVM2C_ABORT();\n}\n");
+}
+
 static void emit_walk_adapters(Nvm2cBuf *b, const NvmModule *mod) {
-    int emitted = 0;
+    bool emitted = false, collection_emitted = false;
     for (uint32_t i = 0; i < mod->import_count; ++i) {
         const Nvm2cHost *host = import_host(mod, i);
         if (!host || host->result != TAG_ARRAY || native_array_adapter(host) || regex_adapter_contract(host)) continue;
-        if (!emitted++) {
+        if (!emitted) {
+            emitted = true;
             nvm2c_puts(b, "#include <dlfcn.h>\n");
             emit_dyn_array_abi(b);
         }
-        const char *parameters = json_artifact_adapter(host) ? "nmap_value root" : host->argc == 2 ? "const char *root, const char *extension" : "const char *root";
-        const char *types = json_artifact_adapter(host) ? "void *" : host->argc == 2 ? "const char *, const char *" : "const char *";
-        const char *release_name = json_artifact_adapter(host) ? "nl_json_object_keys_release" : !strcmp(host->name, "fs_walkdir") ? "fs_walkdir_release" : "nl_fs_list_release";
+        bool collection = collection_artifact_adapter(host);
+        bool opaque = collection || json_artifact_adapter(host);
+        if (collection && !collection_emitted) {
+            emit_collection_snapshot_copy(b);
+            collection_emitted = true;
+        }
+        const char *parameters = opaque ? "nmap_value root" : host->argc == 2 ? "const char *root, const char *extension" : "const char *root";
+        const char *types = opaque ? "void *" : host->argc == 2 ? "const char *, const char *" : "const char *";
+        char collection_release[96];
+        snprintf(collection_release, sizeof collection_release, "%s__nano_array_release_v1", host->name);
+        const char *release_name = collection ? collection_release : json_artifact_adapter(host) ? "nl_json_object_keys_release" : !strcmp(host->name, "fs_walkdir") ? "fs_walkdir_release" : "nl_fs_list_release";
         nvm2c_printf(b, "static inline nsarr_t nhost_walk_%u(%s) {\n", i, parameters);
         nvm2c_puts(b, "    static void *library;\n");
         nvm2c_printf(b, "    static DynArray *(*walk)(%s);\n", types);
@@ -7721,7 +7797,11 @@ static void emit_walk_adapters(Nvm2cBuf *b, const NvmModule *mod) {
             "            producer.dli_fbase != marker.dli_fbase ||\n"
             "            producer.dli_fbase != companion.dli_fbase) NVM2C_ABORT();\n"
             "    }\n");
-        nvm2c_printf(b, "    DynArray *foreign = walk(%s);\n", json_artifact_adapter(host) ? "nvalue_require_opaque(root)" : host->argc == 2 ? "root, extension" : "root");
+        if (collection) {
+            nvm2c_puts(b, "    return nhost_collection_snapshot(walk(nvalue_require_opaque(root)), release);\n}\n");
+            continue;
+        }
+        nvm2c_printf(b, "    DynArray *foreign = walk(%s);\n", opaque ? "nvalue_require_opaque(root)" : host->argc == 2 ? "root, extension" : "root");
         nvm2c_puts(b,
             "    if (!foreign || !foreign->data || foreign->elem_type != ELEM_STRING ||\n"
             "        foreign->elem_size != sizeof(char *) || foreign->length < 0 ||\n"
