@@ -1,0 +1,157 @@
+name: Release platform matrix
+
+# I prove every required release platform declared in vteam.project.json
+# (task 01a287c8): linux/amd64, macos/arm64 on xcode-27 and windows/arm64. Each
+# leg builds my C reference toolchain, compiles and runs a hello program, and
+# bundles the result with its sha256. The gate job joins the leg receipts with
+# scripts/release_platform_gate.py and fails unless every required platform
+# passed at this commit: I never promote a partial platform set.
+#
+# Windows: I have no native Windows build today (README: use WSL2). The
+# windows-arm64 leg still runs the real build so the gate reports the truth;
+# until it passes, release promotion stays blocked by design.
+on:
+  workflow_dispatch:
+    inputs:
+      release:
+        description: Release version this platform qualification is for
+        required: true
+        default: v5.2.0
+  push:
+    tags: ['v*']
+    branches: ['release/**', 'qualify/**']
+
+concurrency:
+  group: release-platform-matrix-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  RELEASE: ${{ inputs.release || (startsWith(github.ref, 'refs/tags/') && github.ref_name) || 'v5.2.0' }}
+
+jobs:
+  declaration:
+    name: Validate platform declaration
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate vteam.project.json
+        run: python3 scripts/release_platform_gate.py validate
+
+  platform:
+    name: Release platform (${{ matrix.platform }})
+    needs: declaration
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: linux-amd64
+            runner: ubuntu-24.04
+            bundle: tar.gz
+          - platform: macos-arm64
+            runner: xcode-27
+            bundle: tar.gz
+          - platform: windows-arm64
+            runner: windows-11-arm
+            bundle: zip
+    defaults:
+      run:
+        shell: bash
+    steps:
+      # docs/evidence holds paths longer than Windows MAX_PATH (checkout failed in
+      # run 50251880900); no leg needs it, so I leave it out on every platform.
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/*
+
+      - name: Install build dependencies (Linux)
+        id: deps-linux
+        if: runner.os == 'Linux'
+        timeout-minutes: 15
+        run: ./scripts/ci-apt-install.sh build-essential pkg-config libssl-dev libffi-dev
+
+      - name: Install build dependencies (macOS)
+        id: deps-macos
+        if: runner.os == 'macOS'
+        timeout-minutes: 15
+        run: ./scripts/ci-brew-install.sh pkg-config openssl libffi
+
+      - name: Record toolchain (Windows)
+        if: runner.os == 'Windows'
+        run: |
+          uname -a || true
+          for tool in make cc gcc clang python3 python; do
+            printf '%s: ' "$tool"; command -v "$tool" || echo missing
+          done
+
+      - name: Build, smoke and bundle this platform
+        env:
+          SETUP: ${{ (steps.deps-linux.outcome == 'failure' || steps.deps-macos.outcome == 'failure') && 'dependency-install-failure' || 'success' }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          PY=$(command -v python3 || command -v python)
+          "$PY" scripts/release_platform_gate.py leg \
+            --platform "${{ matrix.platform }}" \
+            --release "$RELEASE" \
+            --commit "${{ github.sha }}" \
+            --run-url "$RUN_URL" \
+            --setup-outcome "$SETUP" \
+            --bundle-format "${{ matrix.bundle }}" \
+            --timeout 2400 \
+            --out ".test_output/release-platform/${{ matrix.platform }}"
+
+      - name: Upload leg receipt, log and bundle
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-platform-${{ matrix.platform }}
+          path: |
+            .test_output/release-platform/${{ matrix.platform }}/*.json
+            .test_output/release-platform/${{ matrix.platform }}/*.log
+            .test_output/release-platform/${{ matrix.platform }}/*.tar.gz
+            .test_output/release-platform/${{ matrix.platform }}/*.zip
+          if-no-files-found: warn
+          retention-days: 90
+
+  gate:
+    name: Release promotion gate (all required platforms)
+    needs: platform
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download leg receipts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: release-platform-*
+          path: legs
+
+      - name: Refuse partial-platform promotion
+        env:
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          mkdir -p legs
+          python3 scripts/release_platform_gate.py aggregate \
+            --legs-dir legs \
+            --release "$RELEASE" \
+            --commit "${{ github.sha }}" \
+            --run-url "$RUN_URL" \
+            --output "receipt/release-platform-$RELEASE.json"
+
+      - name: Upload release platform receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-platform-receipt
+          path: receipt/
+          retention-days: 90

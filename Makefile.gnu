@@ -6939,6 +6939,12 @@ test-quick test-units: test-pre-release-examples
 test-pre-release-examples:
 	python3 -m unittest -v tests.test_pre_release_examples
 
+.PHONY: test-release-platform-gate
+# I qualify the declared release matrix and refuse partial-platform promotion.
+test-quick test-units: test-release-platform-gate
+test-release-platform-gate:
+	python3 -m unittest -v tests.test_release_platform_gate
+
 .PHONY: test-one-ir-product-invariants
 # I attach this to test-quick too, because my hosted CI runs test-quick and not test-units; it takes under a second.
 test-quick test-units: test-one-ir-product-invariants
