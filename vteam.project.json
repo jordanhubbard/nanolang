@@ -37,7 +37,8 @@
       "os": "windows",
       "arch": "arm64",
       "runner": "windows-11-arm",
-      "required": true
+      "required": true,
+      "toolchain": "msys2-clangarm64"
     }
   ],
   "release_targets": [
@@ -49,7 +50,19 @@
       ],
       "evidence_workflow": ".github/workflows/release-platform-matrix.yml",
       "evidence_job": "Release platform (linux-amd64)",
-      "qualification_bundle": "tar.gz"
+      "qualification_bundle": "tar.gz",
+      "test_suite": {
+        "name": "native-platform-suite",
+        "manifest": "tests/native_platform_suite.json",
+        "runner": "scripts/native_platform_suite.py",
+        "receipt": "linux-amd64-test-suite.json"
+      },
+      "release_artifacts": {
+        "format": "tar.gz",
+        "name": "nanolang-{release}-linux-amd64.tar.gz",
+        "checksums": "SHA256SUMS",
+        "packager": "scripts/package_platform_release.py"
+      }
     },
     {
       "platform": "macos-arm64",
@@ -58,7 +71,19 @@
       ],
       "evidence_workflow": ".github/workflows/release-platform-matrix.yml",
       "evidence_job": "Release platform (macos-arm64)",
-      "qualification_bundle": "tar.gz"
+      "qualification_bundle": "tar.gz",
+      "test_suite": {
+        "name": "native-platform-suite",
+        "manifest": "tests/native_platform_suite.json",
+        "runner": "scripts/native_platform_suite.py",
+        "receipt": "macos-arm64-test-suite.json"
+      },
+      "release_artifacts": {
+        "format": "tar.gz",
+        "name": "nanolang-{release}-macos-arm64.tar.gz",
+        "checksums": "SHA256SUMS",
+        "packager": "scripts/package_platform_release.py"
+      }
     },
     {
       "platform": "windows-arm64",
@@ -67,7 +92,19 @@
       ],
       "evidence_workflow": ".github/workflows/release-platform-matrix.yml",
       "evidence_job": "Release platform (windows-arm64)",
-      "qualification_bundle": "zip"
+      "qualification_bundle": "zip",
+      "test_suite": {
+        "name": "native-platform-suite",
+        "manifest": "tests/native_platform_suite.json",
+        "runner": "scripts/native_platform_suite.py",
+        "receipt": "windows-arm64-test-suite.json"
+      },
+      "release_artifacts": {
+        "format": "zip",
+        "name": "nanolang-{release}-windows-arm64.zip",
+        "checksums": "SHA256SUMS",
+        "packager": "scripts/package_platform_release.py"
+      }
     }
   ],
   "release_policy": {
@@ -214,9 +251,10 @@
       "runner": "windows-11-arm",
       "required_tools": [
         "make",
-        "cc",
+        "clang",
         "python3",
-        "bash"
+        "sh",
+        "msys2-clangarm64"
       ],
       "artifacts": [
         "zip"
@@ -226,8 +264,11 @@
       ],
       "sources": [
         ".github/workflows/release-platform-matrix.yml",
-        "Makefile"
-      ]
+        "Makefile",
+        "Makefile.gnu",
+        "src/platform/windows/nl_posix_compat.c"
+      ],
+      "toolchain": "msys2-clangarm64"
     }
   ],
   "sdlc_driver": {

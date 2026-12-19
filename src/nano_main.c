@@ -68,7 +68,13 @@ static bool run_supervised_shadows(ASTNode *program, Environment *env,
         return false;
     }
     fflush(NULL);
+#ifdef _WIN32
+    /* Windows has no fork: a fresh copy of me reaches this point and runs the
+     * shadows, sharing only the completion channel (#1685). */
+    pid_t child = nl_win_fork_reexec("nano-shadows", &completion[1], 1);
+#else
     pid_t child = fork();
+#endif
     if (child == 0) {
         close(completion[0]);
         signal(SIGALRM, SIG_DFL);

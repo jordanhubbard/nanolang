@@ -14,7 +14,8 @@ Subcommands:
              one release target, every referenced workflow exists, the release
              workflow actually runs each required platform's runner, and
              partial-platform promotion is disabled.
-  leg        Run one platform leg (build, smoke, bundle) and write its receipt.
+  leg        Run one platform leg (build, smoke, native test suite, package,
+             SHA256SUMS) and write its receipt.
   aggregate  Join leg receipts from a matrix run into one release receipt.
   ci-status  Decide promotion from the hub's live CI status
              (`GET /v1/projects/<id>/ci/status`), read from a file, stdin or URL.
@@ -44,6 +45,7 @@ DECLARATION = ROOT / "vteam.project.json"
 SCHEMA_LEG = "nanolang/release-platform-leg@1"
 SCHEMA_RELEASE = "nanolang/release-platform-receipt@1"
 SCHEMA_DECISION = "nanolang/release-promotion-decision@1"
+SCHEMA_SUITE = "nanolang/native-test-suite-receipt@1"
 HELLO = "examples/language/nl_hello.nano"
 HELLO_EXPECTED = "Hello from NanoLang!"
 
@@ -107,6 +109,12 @@ def validate(decl: dict, root: Path = ROOT) -> list[str]:
             problems.append(f"workflow {wf} does not run platform {t.get('platform')!r} on {runner!r}")
         if f"platform: {t.get('platform')}" not in text:
             problems.append(f"workflow {wf} has no matrix leg for {t.get('platform')!r}")
+        suite = t.get("test_suite")
+        if suite is not None and not (root / suite.get("manifest", "")).is_file():
+            problems.append(f"release target {t.get('platform')!r} names missing test suite "
+                            f"manifest {suite.get('manifest')!r}")
+        if suite is not None and t.get("release_artifacts", {}).get("checksums") != "SHA256SUMS":
+            problems.append(f"release target {t.get('platform')!r} must publish SHA256SUMS")
 
     for wf in decl.get("ci_workflows", []):
         if not (root / wf.get("path", "")).is_file():
@@ -174,14 +182,68 @@ def bundle(bin_dir: Path, out: Path, release: str, platform_id: str, fmt: str) -
     return dest
 
 
+def _run_suite(args, root: Path, out: Path, log) -> dict:
+    """Run the native test suite and return the leg's test_suite record."""
+    cmd = [sys.executable, str(root / "scripts" / "native_platform_suite.py"), "run",
+           "--platform", args.platform, "--release", args.release, "--commit", args.commit,
+           "--run-url", args.run_url, "--out", str(out), "--root", str(root)]
+    if args.suite_manifest:
+        cmd += ["--manifest", args.suite_manifest]
+    st, code, secs = _run(cmd, log, args.timeout, root)
+    receipt_path = out / f"{args.platform}-test-suite.json"
+    record = {"name": "native-platform-suite", "status": "fail", "exit_code": code,
+              "seconds": round(secs, 1), "receipt": receipt_path.name}
+    try:
+        suite = json.loads(receipt_path.read_text())
+    except (OSError, ValueError):
+        record["reason"] = f"no receipt ({st})"
+        return record
+    record["sha256"] = _sha256(receipt_path)
+    record["totals"] = suite.get("totals", {})
+    # I trust the receipt only when it is for this exact leg.
+    if (suite.get("schema") != SCHEMA_SUITE or suite.get("platform") != args.platform
+            or suite.get("commit") != args.commit):
+        record["reason"] = "receipt does not match this leg"
+        return record
+    record["status"] = "pass" if st == "pass" and suite.get("status") == "pass" else "fail"
+    return record
+
+
+def _package(args, root: Path, out: Path, log) -> tuple[str, list[dict]]:
+    dist = out / "dist"
+    cmd = [sys.executable, str(root / "scripts" / "package_platform_release.py"),
+           "--platform", args.platform, "--release", args.release,
+           "--format", args.bundle_format, "--out", str(dist), "--root", str(root)]
+    st, _code, _secs = _run(cmd, log, args.timeout, root)
+    if st != "pass":
+        return st, []
+    artifacts = []
+    sums = dist / "SHA256SUMS"
+    for line in sums.read_text().splitlines():
+        if not line.strip():
+            continue
+        digest, name = line.split(None, 1)
+        target = dist / name.lstrip("*")
+        if _sha256(target) != digest:
+            log.write(f"[gate] {name}: SHA256SUMS does not match the archive\n")
+            return "fail", []
+        artifacts.append({"name": target.name, "path": f"dist/{target.name}", "sha256": digest,
+                          "bytes": target.stat().st_size, "kind": "release-package"})
+    artifacts.append({"name": sums.name, "path": "dist/SHA256SUMS", "sha256": _sha256(sums),
+                      "bytes": sums.stat().st_size, "kind": "checksums"})
+    return "pass", artifacts
+
+
 def run_leg(args) -> int:
     root = Path(args.root).resolve()
-    out = Path(args.out)
+    out = Path(args.out).resolve()
     out.mkdir(parents=True, exist_ok=True)
     log_path = out / f"{args.platform}.log"
     steps: list[dict] = []
     status = "pass"
     reason = ""
+    test_suite = None
+    artifacts = []
     with open(log_path, "w") as log:
         if args.setup_outcome != "success":
             status, reason = "fail", f"setup:{args.setup_outcome}"
@@ -189,7 +251,7 @@ def run_leg(args) -> int:
         else:
             plan = [
                 ("build", args.build_cmd.split()),
-                ("smoke-compile", [str(root / "bin" / "nanoc"), HELLO, "-o", str(out / "hello")]),
+                ("smoke-compile", [str(root / "bin" / "nanoc"), HELLO, "-o", (out / "hello").as_posix()]),
             ]
             for name, cmd in plan:
                 st, code, secs = _run(cmd, log, args.timeout, root)
@@ -209,7 +271,18 @@ def run_leg(args) -> int:
                 steps.append({"name": "smoke-run", "status": "pass" if ok else "fail"})
                 if not ok:
                     status, reason = "fail", "smoke-run:fail"
-    artifacts = []
+            if status == "pass" and args.suite:
+                test_suite = _run_suite(args, root, out, log)
+                steps.append({"name": "test-suite", "status": test_suite["status"],
+                              "seconds": test_suite["seconds"]})
+                if test_suite["status"] != "pass":
+                    status, reason = "fail", "test-suite:fail"
+            if status == "pass" and args.package:
+                st, packaged = _package(args, root, out, log)
+                steps.append({"name": "package", "status": st})
+                if st != "pass":
+                    status, reason = "fail", f"package:{st}"
+                artifacts.extend(packaged)
     if status == "pass":
         dest = bundle(root / "bin", out, args.release, args.platform, args.bundle_format)
         artifacts.append({"name": dest.name, "sha256": _sha256(dest), "bytes": dest.stat().st_size,
@@ -217,8 +290,9 @@ def run_leg(args) -> int:
     receipt = {
         "schema": SCHEMA_LEG, "release": args.release, "platform": args.platform,
         "commit": args.commit, "run_url": args.run_url, "status": status, "reason": reason,
-        "steps": steps, "artifacts": artifacts, "host": _platform.platform(),
-        "machine": _platform.machine(), "recorded_at": _now(), "log": log_path.name,
+        "steps": steps, "test_suite": test_suite, "artifacts": artifacts,
+        "host": _platform.platform(), "machine": _platform.machine(),
+        "recorded_at": _now(), "log": log_path.name,
     }
     (out / f"{args.platform}.json").write_text(json.dumps(receipt, indent=2) + "\n")
     print(json.dumps({"platform": args.platform, "status": status, "reason": reason}))
@@ -239,13 +313,32 @@ def aggregate_legs(legs: list[dict], decl: dict, release: str, commit: str) -> d
             continue
         by_platform[leg["platform"]] = leg
     platforms = {}
+    artifacts = []
+    targets = targets_by_platform(decl)
     for p in required_platforms(decl):
         leg = by_platform.get(p["id"])
-        platforms[p["id"]] = "missing" if leg is None else leg.get("status", "unknown")
+        state = "missing" if leg is None else leg.get("status", "unknown")
+        target = targets.get(p["id"], {})
+        if state == "pass" and target.get("test_suite") is not None:
+            suite = leg.get("test_suite") or {}
+            if suite.get("status") != "pass":
+                state = "test-suite-missing" if not suite else "test-suite-failed"
+        if state == "pass" and target.get("release_artifacts") is not None:
+            packages = [a for a in leg.get("artifacts", []) if a.get("kind") == "release-package"]
+            sums = [a for a in leg.get("artifacts", []) if a.get("kind") == "checksums"]
+            wanted = target["release_artifacts"].get("format")
+            if not packages or not sums or (wanted and not all(a["name"].endswith("." + wanted)
+                                                                for a in packages)):
+                state = "release-artifacts-missing"
+            for a in packages:
+                artifacts.append({"platform": p["id"], "name": a["name"], "sha256": a["sha256"],
+                                  "bytes": a.get("bytes")})
+        platforms[p["id"]] = state
     blocked = sorted(k for k, v in platforms.items() if v != "pass")
     return {
         "schema": SCHEMA_RELEASE, "release": release, "commit": commit,
         "platforms": platforms, "blocked_platforms": blocked, "problems": problems,
+        "release_artifacts": sorted(artifacts, key=lambda a: a["name"]),
         "promotion": "allowed" if not blocked else "rejected",
         "partial_platform_promotion": False, "recorded_at": _now(),
     }
@@ -263,6 +356,11 @@ def run_aggregate(args) -> int:
     result["run_url"] = args.run_url
     Path(args.output).parent.mkdir(parents=True, exist_ok=True)
     Path(args.output).write_text(json.dumps(result, indent=2) + "\n")
+    if args.sha256sums and result["release_artifacts"]:
+        # One release-wide checksum file across every platform's package.
+        lines = [f"{a['sha256']}  {a['name']}" for a in result["release_artifacts"]]
+        Path(args.sha256sums).parent.mkdir(parents=True, exist_ok=True)
+        Path(args.sha256sums).write_text("\n".join(lines) + "\n")
     print(json.dumps(result, indent=2))
     return 0 if result["promotion"] == "allowed" else 1
 
@@ -360,7 +458,12 @@ def main(argv: list[str] | None = None) -> int:
     leg.add_argument("--commit", required=True)
     leg.add_argument("--run-url", default="")
     leg.add_argument("--setup-outcome", default="success")
-    leg.add_argument("--build-cmd", default="make stage1")
+    leg.add_argument("--build-cmd", default="make platform-release-binaries")
+    leg.add_argument("--suite", action="store_true",
+                     help="run scripts/native_platform_suite.py and record its receipt")
+    leg.add_argument("--suite-manifest", default="")
+    leg.add_argument("--package", action="store_true",
+                     help="package the release archive and SHA256SUMS with package_platform_release.py")
     leg.add_argument("--bundle-format", choices=("tar.gz", "zip"), default="tar.gz")
     leg.add_argument("--timeout", type=int, default=2400)
     leg.add_argument("--root", default=str(ROOT))
@@ -374,6 +477,7 @@ def main(argv: list[str] | None = None) -> int:
     ag.add_argument("--commit", required=True)
     ag.add_argument("--run-url", default="")
     ag.add_argument("--output", required=True)
+    ag.add_argument("--sha256sums", default="", help="also write a release-wide SHA256SUMS here")
     ag.set_defaults(func=run_aggregate)
 
     cs = sub.add_parser("ci-status")

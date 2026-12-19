@@ -288,7 +288,13 @@ bool check_shadows(ASTNode *program, Environment *env, ModuleList *modules,
         return false;
     }
     fflush(NULL);
+#ifdef _WIN32
+    /* Windows has no fork: a fresh copy of me reaches this point and runs the
+     * shadows, sharing only the completion channel (#1685). */
+    pid_t child = nl_win_fork_reexec("nano-virt-shadows", &completion[1], 1);
+#else
     pid_t child = fork();
+#endif
     if (child == 0) {
         close(completion[0]);
         /* I bound test execution, not its authority: this is not a sandbox. */

@@ -14,11 +14,15 @@
 static bool compile_native(const char *command) {
     struct timespec start,now,pause={0,10000000};
     if(clock_gettime(CLOCK_MONOTONIC,&start))return false;
+#ifdef _WIN32
+    pid_t child=nl_win_spawn_shell_group(command,-1,-1,1);
+#else
     pid_t child=fork();
     if(child==0) {
         if(setpgid(0,0))_exit(1);
         execl("/bin/sh","sh","-c",command,(char *)NULL);_exit(1);
     }
+#endif
     if(child<0)return false;
     (void)setpgid(child,child);
     int status=0;bool ok=false,reaped=false;

@@ -6,6 +6,7 @@
 #include <unistd.h>
 #include <sys/stat.h>
 #include <errno.h>
+#include <fcntl.h>
 #include <openssl/sha.h>
 
 bool nano_module_build_dir(const char *module_dir, char *dest, size_t dest_size) {
@@ -52,7 +53,18 @@ bool nano_module_artifact_dir(const char *module_dir, char *dest, size_t dest_si
     if (!dest || !dest_size || !nano_module_build_dir(module_dir, root, sizeof(root))) return false;
     int n = snprintf(pointer, sizeof(pointer), "%s/current", root);
     if (n < 0 || (size_t)n >= sizeof(pointer)) return false;
+#ifdef _WIN32
+    int fd = open(pointer, O_RDONLY | O_CLOEXEC | O_NOFOLLOW);
+    ssize_t length = -1;
+    if (fd >= 0) {
+        length = read(fd, name, sizeof(name) - 1);
+        int saved = errno;
+        close(fd);
+        errno = saved;
+    }
+#else
     ssize_t length = readlink(pointer, name, sizeof(name) - 1);
+#endif
     if (length < 0) {
         if (errno != ENOENT) return false;
         n = snprintf(dest, dest_size, "%s", root);

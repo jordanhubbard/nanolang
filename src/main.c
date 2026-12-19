@@ -468,7 +468,13 @@ static bool check_interpreted_shadows(ASTNode *program, Environment *env,
         return false;
     }
     fflush(NULL);
+#ifdef _WIN32
+    /* Windows has no fork: a fresh copy of me reaches this point and runs the
+     * shadows, sharing only the completion channel (#1685). */
+    pid_t child = nl_win_fork_reexec("nanoc-shadows", &completion[1], 1);
+#else
     pid_t child = fork();
+#endif
     if (child == 0) {
         close(completion[0]);
         /* I isolate compiler state, not host authority. */
@@ -1657,6 +1663,32 @@ static int compile_file(const char *input_file, const char *output_file, Compile
     export_dynamic_flag = "-rdynamic";
 #elif defined(__FreeBSD__)
     export_dynamic_flag = "-Wl,-E";
+#elif defined(_WIN32)
+    /* Native Windows (#1685): my runtime sources use POSIX names, so I build
+     * the program with the same compat layer that built me, and link it
+     * statically so the executable runs outside an MSYS2 shell. */
+    char windows_compat_flags[12288];
+    windows_compat_flags[0] = '\0';
+    {
+        char compat_dir[8192], compat_include[8192], compat_header[8192], compat_source[8192];
+        int a = snprintf(compat_dir, sizeof(compat_dir), "%s/src/platform/windows", get_project_root());
+        int b = snprintf(compat_include, sizeof(compat_include), "%s/include", compat_dir);
+        int c = snprintf(compat_header, sizeof(compat_header), "%s/nl_posix_compat.h", compat_dir);
+        int d = snprintf(compat_source, sizeof(compat_source), "%s/nl_posix_compat.c", compat_dir);
+        if (a < 0 || b < 0 || c < 0 || d < 0 || (size_t)a >= sizeof(compat_dir) ||
+            (size_t)b >= sizeof(compat_include) || (size_t)c >= sizeof(compat_header) ||
+            (size_t)d >= sizeof(compat_source)) include_paths_valid = false;
+        include_paths_valid = module_append_include(windows_compat_flags, sizeof(windows_compat_flags), compat_include) &&
+            module_append_path_flag(windows_compat_flags, sizeof(windows_compat_flags), "-include ", compat_header) &&
+            module_append_path_flag(runtime_files, sizeof(runtime_files), "", compat_source) &&
+            include_paths_valid;
+        /* Windows' 1 MiB default main stack is far below POSIX's 8 MiB. */
+        const char *windows_libs = " -static -Wl,--stack,16777216 -ldl -lsystre -ltre -lintl -liconv"
+                                   " -lws2_32 -lbcrypt -lcrypt32 -luser32 -ladvapi32 -lpthread";
+        if (strlen(windows_libs) >= sizeof(runtime_files) - strlen(runtime_files)) include_paths_valid = false;
+        else strcat(runtime_files, windows_libs);
+    }
+    export_dynamic_flag = windows_compat_flags;
 #endif
 
     /* Profiling flags for gprof support (-pg option) */

@@ -1,7 +1,7 @@
 {
   "schema": "urn:literate-ai:schema:v2:project-definition",
   "project_id": "nanolang",
-  "version": "5.1.0",
+  "version": "5.2.0",
   "profile": "canonical",
   "agent_skill": "litai/SKILL.md",
   "component_roots": [],

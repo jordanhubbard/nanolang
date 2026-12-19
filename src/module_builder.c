@@ -665,7 +665,7 @@ static bool hash_depfile_into_cache(cJSON *root, const char *depfile_path) {
     if (!fp) return false;
     if (fseek(fp, 0, SEEK_END) != 0) { fclose(fp); return false; }
     long size = ftell(fp);
-    if (size <= 0 || (unsigned long)size >= SIZE_MAX ||
+    if (size <= 0 || (size_t)size >= SIZE_MAX ||
         fseek(fp, 0, SEEK_SET) != 0) { fclose(fp); return false; }
     char *buf = malloc((size_t)size + 1);
     if (!buf) { fclose(fp); return false; }
@@ -2308,7 +2308,9 @@ static bool module_needs_rebuild_with_flags(const char *module_dir, ModuleBuildM
     if (!slib_dir) {
         return true;
     }
-    #ifdef __APPLE__
+    #if defined(_WIN32)
+    snprintf(shared_lib, sizeof(shared_lib), "%s/lib%s.dll", slib_dir, meta->name);
+    #elif defined(__APPLE__)
     snprintf(shared_lib, sizeof(shared_lib), "%s/lib%s.dylib", slib_dir, meta->name);
     #else
     snprintf(shared_lib, sizeof(shared_lib), "%s/lib%s.so", slib_dir, meta->name);
@@ -3924,6 +3926,9 @@ static bool module_compile_prefix(ModuleBuildMetadata *meta, char *prefix, size_
 #if !defined(__APPLE__)
     if (!retained && !assembler) ok &= module_build_append(prefix, capacity, " -D_POSIX_C_SOURCE=200809L");
 #endif
+#ifdef _WIN32
+    if (!retained && !assembler) ok &= module_append_platform_cflags(prefix, capacity);
+#endif
     for (size_t i = 0; i < meta->pkg_config_count; i++) {
 #ifdef __APPLE__
         if (module_pkg_is_native_framework(meta, meta->pkg_config[i])) continue;
@@ -5374,7 +5379,9 @@ static bool module_shared_link_command(ModuleBuildMetadata *meta, const ModulePk
     bool query = shared_lib == NULL;
     const char *cc = module_selected_compiler(meta);
     lib_cmd[0] = 0;
-    #ifdef __APPLE__
+#ifdef _WIN32
+    command_ok &= module_build_append(lib_cmd, capacity, "%s -shared -static -Wl,--export-all-symbols", cc);
+#elif defined(__APPLE__)
     /* On macOS, allow unresolved symbols so modules can reference symbols
      * provided by the host process (compiler/interpreter) at dlopen() time.
      */
@@ -5386,7 +5393,15 @@ static bool module_shared_link_command(ModuleBuildMetadata *meta, const ModulePk
     #endif
     /* Link the shared library from the module object (supports multi-source modules) */
     if (shared_lib) command_ok &= module_append_path_flag(lib_cmd, capacity, "-o ", shared_lib);
-    if (object_file) command_ok &= module_append_path_flag(lib_cmd, capacity, "", object_file);
+    if (object_file) {
+#ifdef _WIN32
+        command_ok &= module_build_append(lib_cmd, capacity, " -Wl,--whole-archive");
+#endif
+        command_ok &= module_append_path_flag(lib_cmd, capacity, "", object_file);
+#ifdef _WIN32
+        command_ok &= module_build_append(lib_cmd, capacity, " -Wl,--no-whole-archive");
+#endif
+    }
     else return false;
     /* I preserve package order while selecting link-phase arguments. */
     for (size_t i = 0; i < meta->pkg_config_count; i++) {
@@ -5430,6 +5445,19 @@ static bool module_shared_link_command(ModuleBuildMetadata *meta, const ModulePk
         command_ok &= module_build_append(object, sizeof(object), "%s/__shared_%zu.o", build_dir, i);
         command_ok &= module_append_path_flag(lib_cmd, capacity, "", object);
     }
+#ifdef _WIN32
+    if (!query) {
+        char dir[4096], import_lib[4200] = {0}, compat[4200] = {0};
+        command_ok &= module_platform_compat_dir(dir, sizeof(dir)) &&
+            module_build_append(import_lib, sizeof(import_lib),
+                                "%s/../../../lib/windows/libnano_ffi_runtime.dll.a", dir) &&
+            module_build_append(compat, sizeof(compat), "%s/nl_posix_compat.c", dir) &&
+            module_append_platform_cflags(lib_cmd, capacity) &&
+            module_append_path_flag(lib_cmd, capacity, "", compat) &&
+            module_append_path_flag(lib_cmd, capacity, "", import_lib) &&
+            module_build_append(lib_cmd, capacity, " -lws2_32 -lbcrypt -luser32 -ladvapi32");
+    }
+#endif
     return command_ok;
 }
 
@@ -5848,6 +5876,24 @@ static ModuleBuildInfo* module_build_staged(ModuleBuilder *builder __attribute__
             /* I retain every object path even when a large module closure
              * exceeds the former fixed command buffer. Quoting remains exact. */
             char *combine_cmd = NULL;
+#ifdef _WIN32
+            (void)cc; /* the archiver, not the compiler driver, combines here */
+            /* lld's COFF linker has no relocatable (-r) link. I combine the
+             * units into an archive under the same object path; lld reads
+             * archives by content, not by name, when it links the program. */
+            {
+                const char *archiver = getenv("AR");
+                char *quoted_output = module_quote_path(object_file);
+                command_ok &= quoted_output &&
+                    module_append_fragment(&combine_cmd, "rm -f") &&
+                    module_append_fragment(&combine_cmd, quoted_output) &&
+                    module_append_fragment(&combine_cmd, "&&") &&
+                    module_append_fragment(&combine_cmd, archiver && *archiver ? archiver : "llvm-ar") &&
+                    module_append_fragment(&combine_cmd, "rcs") &&
+                    module_append_fragment(&combine_cmd, quoted_output);
+                free(quoted_output);
+            }
+#else
             command_ok &= module_append_fragment(&combine_cmd, cc);
 #ifdef __APPLE__
             command_ok &= module_append_fragment(&combine_cmd, "-nostdlib -r");
@@ -5858,6 +5904,7 @@ static ModuleBuildInfo* module_build_staged(ModuleBuilder *builder __attribute__
             command_ok &= quoted_output && module_append_fragment(&combine_cmd, "-o") &&
                           module_append_fragment(&combine_cmd, quoted_output);
             free(quoted_output);
+#endif
             for (size_t i = 0; i < meta->c_sources_count; i++) {
                 char *quoted = src_objects[i] ? module_quote_path(src_objects[i]) : NULL;
                 command_ok &= quoted && module_append_fragment(&combine_cmd, quoted);
@@ -5883,7 +5930,10 @@ static ModuleBuildInfo* module_build_staged(ModuleBuilder *builder __attribute__
         
         /* Also create shared library for interpreter FFI */
         char shared_lib[1024] = {0};
-        #ifdef __APPLE__
+        #if defined(_WIN32)
+        command_ok &= module_build_append(shared_lib, sizeof(shared_lib), "%s/lib%s.dll",
+                 build_dir, meta->name);
+        #elif defined(__APPLE__)
         command_ok &= module_build_append(shared_lib, sizeof(shared_lib), "%s/lib%s.dylib",
                  build_dir, meta->name);
         #else
@@ -6026,7 +6076,9 @@ static bool module_validate_artifacts(const char *stage, ModuleBuildMetadata *me
     char name[512];
     snprintf(name, sizeof(name), "%s.o", meta->name);
     if (!module_validate_file(stage, name)) return false;
-#ifdef __APPLE__
+#if defined(_WIN32)
+    snprintf(name, sizeof(name), "lib%s.dll", meta->name);
+#elif defined(__APPLE__)
     snprintf(name, sizeof(name), "lib%s.dylib", meta->name);
 #else
     snprintf(name, sizeof(name), "lib%s.so", meta->name);
@@ -6135,6 +6187,13 @@ static bool module_sync_fd(int fd) {
 }
 
 static bool module_sync_directory(const char *path, bool ancestors) {
+#ifdef _WIN32
+    /* I flush regular files and publish both renames with MOVEFILE_WRITE_THROUGH.
+     * Windows has no FlushFileBuffers operation on directory handles. */
+    (void)ancestors;
+    struct stat st;
+    return lstat(path, &st) == 0 && S_ISDIR(st.st_mode);
+#else
     int fd = open(path, O_RDONLY | O_DIRECTORY | O_CLOEXEC | O_NOFOLLOW);
     if (fd < 0) return false;
     bool ok = false;
@@ -6163,6 +6222,7 @@ static bool module_sync_directory(const char *path, bool ancestors) {
     }
     if (fd >= 0 && close(fd) != 0) ok = false;
     return ok;
+#endif
 }
 
 /* I flush only regular files in my private generation, never symlink targets
@@ -6178,13 +6238,19 @@ static bool module_sync_generation(const char *path) {
         struct dirent *entry = readdir(directory);
         if (!entry) { if (errno) ok = false; break; }
         if (!strcmp(entry->d_name, ".") || !strcmp(entry->d_name, "..")) continue;
+#ifdef _WIN32
+        int file = openat(fd, entry->d_name, O_RDWR | O_CLOEXEC | O_NOFOLLOW | O_NONBLOCK);
+#else
         int file = openat(fd, entry->d_name, O_RDONLY | O_CLOEXEC | O_NOFOLLOW | O_NONBLOCK);
+#endif
         if (file < 0) { ok = false; break; }
         struct stat st;
         ok = fstat(file, &st) == 0 && S_ISREG(st.st_mode) && module_sync_fd(file);
         if (close(file) != 0) ok = false;
     }
+#ifndef _WIN32
     if (ok) ok = module_sync_fd(fd);
+#endif
     if (closedir(directory) != 0) ok = false;
     return ok;
 }
@@ -6273,7 +6339,18 @@ static ModuleBuildInfo* module_build_with_flags(ModuleBuilder *builder, ModuleBu
             if (ok) ok = lstat(generation, &st) != 0 && errno == ENOENT;
             if (ok) ok = renamed = rename(stage, generation) == 0;
             if (ok) ok = module_sync_directory(cache, true);
-            if (ok) ok = linked = symlink(strrchr(generation, '/') + 1, temporary) == 0;
+            if (ok) {
+                const char *name = strrchr(generation, '/') + 1;
+#ifdef _WIN32
+                int marker = open(temporary, O_WRONLY | O_CREAT | O_EXCL | O_CLOEXEC, 0600);
+                linked = marker >= 0;
+                ok = linked && write(marker, name, strlen(name)) == (ssize_t)strlen(name) &&
+                    module_sync_fd(marker);
+                if (linked && close(marker) != 0) ok = false;
+#else
+                ok = linked = symlink(name, temporary) == 0;
+#endif
+            }
             if (ok) ok = published = rename(temporary, pointer) == 0;
             if (ok) ok = module_sync_directory(cache, false);
             if (linked) (void)unlink(temporary);

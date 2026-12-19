@@ -429,10 +429,13 @@ bool ffi_loader_find_library(const char *module_name, const char *module_dir,
 
     /* Extensions to try */
     const char *exts[] = {
-#ifdef __APPLE__
-        "dylib",
-#endif
+#if defined(_WIN32)
+        "dll", NULL
+#elif defined(__APPLE__)
+        "dylib", "so", NULL
+#else
         "so", NULL
+#endif
     };
 
     /* Pattern 1: module_dir (interpreter supplies this from import path) */

@@ -9,6 +9,9 @@
 #include <sys/wait.h>
 #include <sys/stat.h>
 #include <errno.h>
+#ifdef _WIN32
+#include <poll.h>
+#endif
 
 /* Use runtime DynArray API */
 extern DynArray* dyn_array_new_with_capacity(ElementType elem_type, int64_t initial_capacity);
@@ -28,6 +31,9 @@ DynArray* nl_os_process_run(const char* command) {
  * Returns process ID (pid) or -1 on error
  */
 int64_t nl_os_process_spawn(const char* command) {
+#ifdef _WIN32
+    return nl_win_spawn_shell_group(command, -1, -1, 1);
+#else
     pid_t pid = fork();
     
     if (pid < 0) {
@@ -45,6 +51,7 @@ int64_t nl_os_process_spawn(const char* command) {
         setpgid(pid, pid);
         return (int64_t)pid;
     }
+#endif
 }
 
 int64_t nl_os_process_kill_group(int64_t pid, int64_t signal_number) {
@@ -61,12 +68,16 @@ int64_t nl_os_process_is_running(int64_t pid) {
     /* Observe termination without consuming the status. The caller follows
      * this probe with nl_os_process_wait(), which owns the actual reap and
      * must still be able to return the child's real exit code. */
+#ifdef _WIN32
+    return nl_win_child_running((pid_t)pid);
+#else
     siginfo_t info;
     memset(&info, 0, sizeof(info));
     if (waitid(P_PID, (id_t)pid, &info, WEXITED | WNOHANG | WNOWAIT) != 0) {
         return -1;
     }
     return info.si_pid == 0 ? 1 : 0;
+#endif
 }
 
 /* Wait for a process to complete
@@ -142,13 +153,18 @@ DynArray* nl_os_process_spawn_with_pipes(const char* command) {
         return result;
     }
 
+#ifdef _WIN32
+    pid_t pid = nl_win_spawn_shell_group(command, out_pipe[1], err_pipe[1], 1);
+#else
     pid_t pid = fork();
+#endif
     if (pid < 0) {
         close(out_pipe[0]); close(out_pipe[1]);
         close(err_pipe[0]); close(err_pipe[1]);
         return result;
     }
 
+#ifndef _WIN32
     if (pid == 0) {
         /* Child: wire stdout/stderr into the pipes and exec */
         setpgid(0, 0);
@@ -163,6 +179,7 @@ DynArray* nl_os_process_spawn_with_pipes(const char* command) {
     }
 
     setpgid(pid, pid);
+#endif
     /* Parent: keep the already-configured read ends and close write ends. */
     close(out_pipe[1]);
     close(err_pipe[1]);
@@ -181,7 +198,13 @@ const char* nl_os_fd_read_available(int64_t fd_val) {
      * NanoLang copies string values into struct fields before the next call. */
     static char buf[65536];
     if (fd_val < 0) return "";
+#ifdef _WIN32
+    struct pollfd pipe = {.fd = (int)fd_val, .events = POLLIN};
+    if (poll(&pipe, 1, 0) <= 0 || !(pipe.revents & POLLIN)) return "";
+    ssize_t n = nl_win_read_available((int)fd_val, buf, sizeof(buf) - 1);
+#else
     ssize_t n = read((int)fd_val, buf, sizeof(buf) - 1);
+#endif
     if (n <= 0) return "";
     buf[n] = '\0';
     return buf;
