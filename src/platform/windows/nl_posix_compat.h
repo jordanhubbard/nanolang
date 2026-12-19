@@ -148,6 +148,7 @@ int sigaction(int sig, const struct sigaction *act, struct sigaction *old);
  * numbers. Each call site passes its own role name. */
 pid_t fork(void);
 pid_t nl_win_fork_reexec(const char *role, const int *share, int share_count);
+int nl_win_is_reexec_role(const char *role);
 /* fork()+execl("/bin/sh", "sh", "-c", command) with stdout/stderr redirected
  * to the given descriptors (-1 inherits). */
 pid_t nl_win_spawn_shell(const char *command, int stdout_fd, int stderr_fd);

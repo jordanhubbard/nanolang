@@ -27,13 +27,20 @@ declares, in this order:
    `litai status` must report an adopted project whose release authority is
    original-source and whose execution is repository-native. `src/version.h` must
    agree with this project definition's version.
-2. **build**: `make build` followed by `make bootstrap3` (full three-stage
-   NanoISA bootstrap).
-3. **test**: `make test-quick`.
-4. **qualify**: the release platform declaration, the escaped-example regressions,
-   and a hello-program compile and run with the built compiler.
-5. **package**: `make install` into a fresh prefix, the same smoke with the
-   installed compiler, then an archive of the prefix with its sha256.
+2. **build**: on Linux and macOS, `make build` followed by `make bootstrap3`
+   (full three-stage NanoISA bootstrap). On Windows ARM64,
+   `make modules-index platform-release-binaries` followed by
+   `make stage2 stage3` (C reference toolchain, NanoVirt/NanoVM, and the three
+   self-hosted compiler components with their shadow suites).
+3. **test**: on Linux and macOS, `make test-quick`. On Windows ARM64,
+   `make test-litai-sdlc` plus `scripts/native_platform_suite.py` (all 92
+   programs across C, interpreter, and NanoVM plus `make test-posix-compat`).
+4. **qualify**: the release platform declaration, escaped-example regressions on
+   Linux and macOS, and a hello-program compile and run with the built compiler.
+5. **package**: `make install` into a fresh prefix on Linux and macOS, or
+   `scripts/package_platform_release.py --stage-dir` with PE ARM64 header
+   verification on Windows ARM64, the same smoke with the installed compiler,
+   then an archive of the prefix with its sha256.
 6. **receipt**: one `nanolang/litai-sdlc-receipt@1` per platform. It binds the
    litai identity, the authority identities, each step's argv, exit code and log
    digest, and each package digest under a self-identity.

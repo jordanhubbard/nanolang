@@ -210,15 +210,46 @@ def package(root: Path, platform: str, release: str, fmt: str, out: Path) -> dic
             "binaries": [e[0] for e in entries if e[0].startswith("bin/")]}
 
 
+def stage(root: Path, platform: str, release: str, dest: Path) -> dict:
+    """Materialize a complete relocatable release prefix into dest."""
+    entries = collect(root, platform, release)
+    dest.mkdir(parents=True, exist_ok=True)
+    for rel, source, mode in entries:
+        target = dest / rel
+        target.parent.mkdir(parents=True, exist_ok=True)
+        data = _data(source)
+        target.write_bytes(data)
+        if os.name != "nt":
+            os.chmod(target, mode)
+    if platform == "windows-arm64":
+        for rel, _source, _mode in entries:
+            if rel.startswith("bin/") and rel.endswith((".exe", ".dll")):
+                machine = read_pe_machine(dest / rel)
+                if machine != 0xAA64:
+                    raise SystemExit(
+                        f"I require a Windows ARM64 PE image (0xAA64) for {rel}, found {machine!r}."
+                    )
+    return {"stage_dir": str(dest), "entries": len(entries),
+            "binaries": [e[0] for e in entries if e[0].startswith("bin/")]}
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--platform", required=True)
     ap.add_argument("--release", required=True)
-    ap.add_argument("--format", choices=("zip", "tar.gz"), required=True)
-    ap.add_argument("--out", required=True)
+    ap.add_argument("--format", choices=("zip", "tar.gz"))
+    ap.add_argument("--out")
+    ap.add_argument("--stage-dir", help="materialize the relocatable prefix into this directory")
     ap.add_argument("--root", default=str(ROOT))
     args = ap.parse_args(argv)
-    result = package(Path(args.root).resolve(), args.platform, args.release, args.format, Path(args.out))
+    if not args.stage_dir and not (args.format and args.out):
+        ap.error("provide --stage-dir or both --format and --out")
+    root = Path(args.root).resolve()
+    result: dict = {}
+    if args.stage_dir:
+        result["staged"] = stage(root, args.platform, args.release, Path(args.stage_dir))
+    if args.format and args.out:
+        result.update(package(root, args.platform, args.release, args.format, Path(args.out)))
     print(json.dumps(result, indent=2))
     return 0
 

@@ -1661,13 +1661,31 @@ static bool compile_module_object(const char *module_path,
     /* Ensure any generic list headers needed by this module exist before compilation.
      * (The top-level compilation generates list runtimes later, but module objects
      * must be able to include the headers during their own cc -c step.)
+     * Skip runtime list types that already exist under src/runtime/, inline list
+     * implementations emitted by the transpiler, and non-type identifier/comment
+     * matches such as FORWARD_DEFINED_List_* or List_*_new (#1724).
      */
+    const char *root = get_project_root();
     {
+        static const char *const method_suffixes[] = {
+            "_new", "_with_capacity", "_push", "_pop", "_insert", "_remove",
+            "_set", "_get", "_clear", "_length", "_capacity", "_is_empty", "_free"
+        };
         const char *scan_ptr = c_code;
         char detected_types[64][64];
         int detected_count = 0;
 
         while ((scan_ptr = strstr(scan_ptr, "List_")) != NULL) {
+            if (scan_ptr > c_code) {
+                char prev = scan_ptr[-1];
+                if ((prev >= 'A' && prev <= 'Z') ||
+                    (prev >= 'a' && prev <= 'z') ||
+                    (prev >= '0' && prev <= '9') ||
+                    prev == '_') {
+                    scan_ptr += 5;
+                    continue;
+                }
+            }
             scan_ptr += 5;
             const char *end_ptr = scan_ptr;
 
@@ -1688,9 +1706,21 @@ static bool compile_module_object(const char *module_path,
 
                 if (strcmp(type_name, "int") == 0 ||
                     strcmp(type_name, "string") == 0 ||
+                    strcmp(type_name, "bool") == 0 ||
                     strcmp(type_name, "token") == 0) {
                     continue;
                 }
+
+                bool is_method_name = false;
+                for (size_t s = 0; s < sizeof(method_suffixes) / sizeof(method_suffixes[0]); s++) {
+                    size_t slen = strlen(method_suffixes[s]);
+                    if ((size_t)len > slen &&
+                        strcmp(type_name + len - slen, method_suffixes[s]) == 0) {
+                        is_method_name = true;
+                        break;
+                    }
+                }
+                if (is_method_name) continue;
 
                 bool already_detected = false;
                 for (int i = 0; i < detected_count; i++) {
@@ -1704,14 +1734,27 @@ static bool compile_module_object(const char *module_path,
                     snprintf(detected_types[detected_count], 64, "%s", type_name);
                     detected_count++;
 
+                    char runtime_list_path[8192];
+                    snprintf(runtime_list_path, sizeof(runtime_list_path),
+                             "%s/src/runtime/list_%s.h", root, type_name);
+                    if (access(runtime_list_path, F_OK) == 0) {
+                        continue;
+                    }
+
+                    char inline_check[128];
+                    snprintf(inline_check, sizeof(inline_check), "nl_list_%s_new", type_name);
+                    if (strstr(c_code, inline_check) != NULL) {
+                        continue;
+                    }
+
                     const char *c_type = type_name;
                     if (strcmp(type_name, "LexerToken") == 0) c_type = "Token";
                     else if (strcmp(type_name, "NSType") == 0) c_type = "NSType";
 
-                    char gen_cmd[512];
+                    char gen_cmd[8192];
                     snprintf(gen_cmd, sizeof(gen_cmd),
-                             "./scripts/generate_list.sh %s /tmp %s > /dev/null 2>&1",
-                             type_name, c_type);
+                             "%s/scripts/generate_list.sh %s /tmp %s > /dev/null 2>&1",
+                             root, type_name, c_type);
                     if (verbose) {
                         printf("[Modules] Generating List<%s> runtime...\n", type_name);
                     }
@@ -1726,17 +1769,21 @@ static bool compile_module_object(const char *module_path,
 
     /* Compile C code to object file */
     /* Note: Runtime files are linked separately, not compiled into module objects */
-    /* Add SDL flags if SDL modules are used */
-    char sdl_flags[256] = "";
-    FILE *sdl_check = popen("sdl2-config --cflags 2>/dev/null", "r");
-    if (sdl_check) {
-        if (!fgets(sdl_flags, sizeof(sdl_flags), sdl_check)) sdl_flags[0] = '\0';
-        pclose(sdl_check);
-        /* Remove trailing newline */
-        char *newline = strchr(sdl_flags, '\n');
-        if (newline) *newline = '\0';
+    /* Add SDL flags if SDL modules are used (cached once per compiler process) */
+    static bool sdl_flags_cached = false;
+    static char cached_sdl_flags[256] = "";
+    if (!sdl_flags_cached) {
+        FILE *sdl_check = popen("sdl2-config --cflags 2>/dev/null", "r");
+        if (sdl_check) {
+            if (!fgets(cached_sdl_flags, sizeof(cached_sdl_flags), sdl_check)) cached_sdl_flags[0] = '\0';
+            pclose(sdl_check);
+            char *newline = strchr(cached_sdl_flags, '\n');
+            if (newline) *newline = '\0';
+        }
+        sdl_flags_cached = true;
     }
-    
+    const char *sdl_flags = cached_sdl_flags;
+
     const char *cc = getenv("NANO_CC");
     if (!cc) cc = getenv("CC");
     if (!cc) cc = "cc";
@@ -1744,7 +1791,6 @@ static bool compile_module_object(const char *module_path,
     char compile_cmd[4096];
     char inherited_flags[2048] = "";
     bool arguments_valid = true;
-    const char *root = get_project_root();
 
     /* I inherit flags only from this isolated module's actual import closure. */
     ModuleBuildInfo **selected = dependency_count ? calloc(dependency_count, sizeof *selected) : NULL;

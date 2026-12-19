@@ -4109,7 +4109,7 @@ $(SENTINEL_STAGE2): $(SENTINEL_STAGE1) $(SELFHOST_SOURCES) Makefile.gnu
 		if [ "$$comp" = "parser" ]; then src="parser_driver"; fi; \
 		if [ "$$comp" = "typecheck" ]; then src="typecheck_driver"; fi; \
 		if [ "$$comp" = "nanoisa_emitter" ]; then src="nanoisa_driver"; fi; \
-		out="$(BIN_DIR)/$$comp"; \
+		out="$(BIN_DIR)/$$comp$(EXE)"; \
 		log="$(COMPONENT_LOG_DIR)/stage2_$$comp.log"; \
 		echo "  Building $$comp..."; \
 		rm -f "$$out" "$$log"; \
@@ -4151,7 +4151,7 @@ $(SENTINEL_STAGE3): $(SENTINEL_STAGE2)
 	@# Each driver executes explicit entry assertions; imported shadows are separate.
 	@success=0; fail=0; missing=0; \
 	for comp in $(SELFHOST_COMPONENTS); do \
-		bin="$(BIN_DIR)/$$comp"; \
+		bin="$(BIN_DIR)/$$comp$(EXE)"; \
 		log="$(COMPONENT_LOG_DIR)/stage3_$$comp.log"; \
 		if [ ! -x "$$bin" ]; then \
 			echo "  ❌ Missing component binary: $$bin"; \

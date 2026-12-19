@@ -49,7 +49,6 @@ jobs:
           - platform: windows-arm64
             runner: windows-11-arm
             shell: msys2 {0}
-            known_blocker: '#1687'
     defaults:
       run:
         shell: ${{ matrix.shell }}

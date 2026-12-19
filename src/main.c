@@ -1092,8 +1092,17 @@ static int compile_file(const char *input_file, const char *output_file, Compile
         return 0;
     }
 
-    /* Phase 4.5: Build imported modules (object + shared libs) */
-    if (modules->count > 0) {
+    /* Phase 4.5: Build imported modules (object + shared libs).
+     * On Windows, a re-execed shadow child runs after the parent already built
+     * every module object and FFI library, and exits immediately after shadows
+     * without linking (#1724). Skipping redundant module compilation here keeps
+     * the shadow deadline focused on shadow execution. */
+#ifdef _WIN32
+    bool skip_module_compile = nl_win_is_reexec_role("nanoc-shadows");
+#else
+    bool skip_module_compile = false;
+#endif
+    if (modules->count > 0 && !skip_module_compile) {
         if (!compile_modules(modules, env, &module_objs,
                              module_compile_flags, sizeof(module_compile_flags),
                              opts->verbose)) {

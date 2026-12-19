@@ -1015,6 +1015,11 @@ static void nl_win_reexec_adopt(void) {
     free(copy);
 }
 
+int nl_win_is_reexec_role(const char *role) {
+    const char *current = getenv(NL_WIN_REEXEC_ROLE);
+    return role && *role && current && strcmp(current, role) == 0;
+}
+
 pid_t nl_win_fork_reexec(const char *role, const int *share, int share_count) {
     if (!role || !*role || share_count < 0 || share_count > 16) { errno = EINVAL; return -1; }
     const char *current = getenv(NL_WIN_REEXEC_ROLE);

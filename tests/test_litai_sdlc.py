@@ -51,7 +51,7 @@ class PinTests(unittest.TestCase):
             self.assertTrue(sdlc.validate_pin(pin), pin)
 
     def test_constraints_pin_every_dependency_exactly(self):
-        lines = [ln for ln in (ROOT / self.pin["constraints"]).read_text().splitlines()
+        lines = [ln for ln in (ROOT / self.pin["constraints"]).read_text(encoding="utf-8").splitlines()
                  if ln.strip() and not ln.startswith("#")]
         self.assertTrue(lines)
         for ln in lines:
@@ -65,7 +65,7 @@ class PinTests(unittest.TestCase):
         self.assertFalse(sdlc.version_matches(good.replace("b0d7", "aaaa"), self.pin))
 
     def test_vteam_declaration_names_the_same_driver(self):
-        decl = json.loads((ROOT / "vteam.project.json").read_text())
+        decl = json.loads((ROOT / "vteam.project.json").read_text(encoding="utf-8"))
         drv = decl["sdlc_driver"]
         self.assertEqual(drv["tool"], "literate-ai")
         self.assertEqual(drv["version"], self.pin["version"])
@@ -75,7 +75,7 @@ class PinTests(unittest.TestCase):
         self.assertEqual(set(wf["platforms"]), set(REQUIRED))
 
     def test_byte_bound_litai_files_stay_lf_on_every_checkout(self):
-        attrs = (ROOT / ".gitattributes").read_text().splitlines()
+        attrs = (ROOT / ".gitattributes").read_text(encoding="utf-8").splitlines()
         self.assertIn("litai/** text eol=lf", attrs)
         self.assertIn("tools/litai/** text eol=lf", attrs)
 
@@ -102,20 +102,20 @@ class PinTests(unittest.TestCase):
             self.assertEqual(dict(os.environ), native_env)
 
     def test_runtime_directories_are_ignored(self):
-        text = (ROOT / ".gitignore").read_text().splitlines()
+        text = (ROOT / ".gitignore").read_text(encoding="utf-8").splitlines()
         self.assertIn(".litai-venv/", text)
         self.assertIn(".litai-cache/", text)
 
 
 class AdoptionTests(unittest.TestCase):
     def test_native_adoption_is_committed_under_litai(self):
-        proj = json.loads((ROOT / "litai" / "literate.project.json").read_text())
+        proj = json.loads((ROOT / "litai" / "literate.project.json").read_text(encoding="utf-8"))
         self.assertEqual(proj["project_id"], "nanolang")
         self.assertEqual(proj["framework_directory"], "litai")
         rel_src, _, rel_frag = proj["repository_policy"]["release_engineer_source"].partition("#")
         self.assertTrue((ROOT / rel_src).is_file(), f"missing release_engineer_source {rel_src}")
         self.assertTrue(rel_frag)
-        conv = json.loads((ROOT / "litai" / ".literate" / "conversion-authority.json").read_text())
+        conv = json.loads((ROOT / "litai" / ".literate" / "conversion-authority.json").read_text(encoding="utf-8"))
         self.assertEqual(conv["release_authority"], "original-source")
         self.assertEqual(conv["stage"], "original")
 
@@ -169,8 +169,22 @@ class PlanTests(unittest.TestCase):
         with mock.patch.dict("os.environ", {"NANO_SHADOW_TIMEOUT_SECONDS": "300"}):
             self.assertEqual(sdlc.cycle_environment(plan)["NANO_SHADOW_TIMEOUT_SECONDS"], "300")
 
+    def test_plan_covers_every_required_platform_in_every_stage(self):
+        plan = sdlc.load_plan()
+        for plat in REQUIRED:
+            for stage in plan["stages"]:
+                matched = [s for s in stage["steps"] if sdlc.step_matches_platform(s, plat)]
+                self.assertTrue(matched, f"stage {stage['id']} missing steps for {plat}")
+        bad = copy.deepcopy(plan)
+        bad["stages"][2]["steps"] = [s for s in bad["stages"][2]["steps"]
+                                     if not sdlc.step_matches_platform(s, "windows-arm64")]
+        self.assertTrue(any("windows-arm64" in p for p in sdlc.validate_plan(bad)))
+        bad = copy.deepcopy(plan)
+        bad["stages"][1]["steps"][0]["platforms"] = ["plan9-amd64"]
+        self.assertTrue(any("unknown platforms" in p for p in sdlc.validate_plan(bad)))
+
     def test_make_targets_exist(self):
-        text = (ROOT / "Makefile.gnu").read_text()
+        text = (ROOT / "Makefile.gnu").read_text(encoding="utf-8")
         for target in ("litai-bootstrap:", "litai-authority:", "litai-sdlc:", "litai-sdlc-verify:", "test-litai-sdlc:"):
             self.assertIn("\n" + target, text)
         self.assertIn("test-quick test-units: test-litai-sdlc", text)
@@ -178,7 +192,7 @@ class PlanTests(unittest.TestCase):
 
 class WorkflowTests(unittest.TestCase):
     def setUp(self):
-        self.wf = yaml.safe_load(WORKFLOW.read_text())
+        self.wf = yaml.safe_load(WORKFLOW.read_text(encoding="utf-8"))
 
     def test_cycle_runs_every_required_platform(self):
         legs = {i["platform"]: i["runner"] for i in self.wf["jobs"]["cycle"]["strategy"]["matrix"]["include"]}
@@ -186,7 +200,7 @@ class WorkflowTests(unittest.TestCase):
         self.assertFalse(self.wf["jobs"]["cycle"]["strategy"]["fail-fast"])
 
     def test_cycle_uses_the_driver_not_a_floating_install(self):
-        text = WORKFLOW.read_text()
+        text = WORKFLOW.read_text(encoding="utf-8")
         self.assertIn("scripts/litai_sdlc.py cycle", text)
         self.assertNotIn("pip install literate-ai", text)
         self.assertNotIn("pip install literate_ai", text)
@@ -274,7 +288,7 @@ class ReceiptTests(unittest.TestCase):
                                       release=release, check_files=False, output=str(out))
             with mock.patch("sys.stdout"):
                 code = sdlc.run_verify(args)
-            return code, json.loads(out.read_text())
+            return code, json.loads(out.read_text(encoding="utf-8"))
 
     def test_all_platforms_passing_is_accepted(self):
         code, summary = self.run_verify([fake_receipt(p) for p in REQUIRED])
@@ -361,7 +375,30 @@ class CycleTests(unittest.TestCase):
         with mock.patch.object(sdlc, "bootstrap", return_value=boot), \
                 mock.patch.object(sdlc, "authority_check", return_value=facts), mock.patch("sys.stdout"):
             code = sdlc.run_cycle(args)
-        return code, json.loads((out / "litai-sdlc-linux-amd64.json").read_text())
+        return code, json.loads((out / "litai-sdlc-linux-amd64.json").read_text(encoding="utf-8"))
+
+    def test_platform_scoped_steps_run_only_for_selected_platform(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = self.make_root(tmp)
+            plan = json.loads((root / "tools/litai/sdlc.json").read_text(encoding="utf-8"))
+            py = sys.executable
+            plan["stages"][1]["steps"] = [
+                {"kind": "command", "platforms": ["linux-amd64"], "argv": [py, "-c", "print('unix')"]},
+                {"kind": "command", "platforms": ["macos-arm64", "windows-arm64"], "argv": [py, "-c", "raise SystemExit(9)"]},
+            ]
+            (root / "tools/litai/sdlc.json").write_text(json.dumps(plan), encoding="utf-8")
+            code, receipt = self.cycle(root, root / "out")
+            self.assertEqual(code, 0)
+            self.assertEqual(len(receipt["stages"][1]["steps"]), 1)
+            self.assertEqual(receipt["stages"][1]["steps"][0]["status"], "pass")
+
+    def test_resolve_executable_finds_windows_exe_suffix(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            exe = pathlib.Path(tmp) / "nanoc.exe"
+            exe.write_bytes(b"MZ")
+            target = pathlib.Path(tmp) / "nanoc"
+            with mock.patch.object(sdlc.os, "name", "nt"):
+                self.assertEqual(sdlc.resolve_executable(target), exe)
 
     def test_passing_cycle_writes_a_verifiable_receipt_and_package(self):
         with tempfile.TemporaryDirectory() as tmp:

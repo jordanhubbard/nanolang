@@ -89,7 +89,7 @@ def receipt_identity(receipt: dict) -> str:
 # --------------------------------------------------------------------------- pin and plan
 
 def load_pin(path: Path = PIN) -> dict:
-    pin = json.loads(Path(path).read_text())
+    pin = json.loads(Path(path).read_text(encoding="utf-8"))
     problems = validate_pin(pin)
     if problems:
         raise DriverError("invalid litai pin: " + "; ".join(problems))
@@ -121,17 +121,27 @@ def validate_pin(pin: dict) -> list[str]:
 
 
 def load_plan(path: Path = PLAN) -> dict:
-    plan = json.loads(Path(path).read_text())
+    plan = json.loads(Path(path).read_text(encoding="utf-8"))
     problems = validate_plan(plan)
     if problems:
         raise DriverError("invalid SDLC plan: " + "; ".join(problems))
     return plan
 
 
+def step_matches_platform(step: dict, platform_id: str) -> bool:
+    platforms = step.get("platforms")
+    return platforms is None or platform_id in platforms
+
+
 def validate_plan(plan: dict) -> list[str]:
     problems = []
     if plan.get("schema") != SCHEMA_PLAN:
         problems.append(f"schema must be {SCHEMA_PLAN}")
+    required = plan.get("required_platforms")
+    if not isinstance(required, list) or not required or not all(isinstance(p, str) and p for p in required):
+        problems.append("required_platforms must be a non-empty list of platform ids")
+        required = []
+    required_set = set(required)
     ids = [s.get("id") for s in plan.get("stages", [])]
     if tuple(ids) != STAGE_ORDER:
         problems.append(f"stages must be exactly {list(STAGE_ORDER)} in order, found {ids}")
@@ -144,12 +154,25 @@ def validate_plan(plan: dict) -> list[str]:
                 problems.append(f"stage {stage.get('id')!r} has unknown step kind {kind!r}")
             if kind == "command" and not step.get("argv"):
                 problems.append(f"stage {stage.get('id')!r} has a command without argv")
-    first = (plan.get("stages") or [{}])[0].get("steps", [{}])
-    if not first or first[0].get("kind") != "litai-authority":
-        problems.append("the authority stage must start with the litai-authority step")
-    if not any(s.get("kind") == "archive" for st in plan.get("stages", []) if st.get("id") == "package"
-               for s in st.get("steps", [])):
-        problems.append("the package stage must archive its output")
+            if "platforms" in step:
+                plats = step["platforms"]
+                if not isinstance(plats, list) or not plats or not all(isinstance(p, str) and p for p in plats):
+                    problems.append(f"stage {stage.get('id')!r} has invalid step platforms {plats!r}")
+                elif required_set and not set(plats).issubset(required_set):
+                    unknown = sorted(set(plats) - required_set)
+                    problems.append(f"stage {stage.get('id')!r} references unknown platforms {unknown}")
+        for plat in required:
+            if not any(step_matches_platform(s, plat) for s in stage.get("steps", [])):
+                problems.append(f"stage {stage.get('id')!r} has no steps for platform {plat!r}")
+    for plat in required or [""]:
+        first_stage = (plan.get("stages") or [{}])[0]
+        first = [s for s in first_stage.get("steps", []) if not plat or step_matches_platform(s, plat)]
+        if not first or first[0].get("kind") != "litai-authority":
+            problems.append(f"the authority stage must start with the litai-authority step ({plat or 'all'})")
+        if not any(s.get("kind") == "archive" and (not plat or step_matches_platform(s, plat))
+                   for st in plan.get("stages", []) if st.get("id") == "package"
+                   for s in st.get("steps", [])):
+            problems.append(f"the package stage must archive its output ({plat or 'all'})")
     return problems
 
 
@@ -233,7 +256,7 @@ def bootstrap(root: Path = ROOT, venv: Path | None = None, wheel: Path | None = 
 
 def source_version(root: Path, pin: dict) -> str:
     va = pin["version_authority"]
-    text = (root / va["path"]).read_text()
+    text = (root / va["path"]).read_text(encoding="utf-8")
     m = re.search(rf'#define\s+{re.escape(va["macro"])}\s+"([^"]+)"', text)
     if not m:
         raise DriverError(f"{va['path']} does not define {va['macro']}")
@@ -251,7 +274,7 @@ def version_authority(root: Path, pin: dict) -> dict:
     mirrors, problems = [], []
     for m in pin["version_authority"].get("mirrors", []):
         try:
-            value = json_pointer(json.loads((root / m["path"]).read_text()), m["json_pointer"])
+            value = json_pointer(json.loads((root / m["path"]).read_text(encoding="utf-8")), m["json_pointer"])
         except (OSError, KeyError, ValueError) as exc:
             value, exc_text = None, str(exc)
             problems.append(f"{m['path']}#{m['json_pointer']} unreadable: {exc_text}")
@@ -354,10 +377,19 @@ def run_command(argv: list[str], log, timeout: int, cwd: Path, env: dict | None 
     return ("toolchain-missing" if proc.returncode == 127 else "fail"), proc.returncode
 
 
+def resolve_executable(path: Path) -> Path:
+    if os.name == "nt" and not path.exists():
+        with_exe = path.with_name(path.name + ".exe")
+        if with_exe.exists():
+            return with_exe
+    return path
+
+
 def hello_smoke(compiler: Path, out: Path, log, timeout: int, cwd: Path,
                 env: dict | None = None) -> tuple[str, int | None]:
+    compiler = resolve_executable(compiler)
     exe = out / ("hello-smoke.exe" if os.name == "nt" else "hello-smoke")
-    status, code = run_command([str(compiler), HELLO, "-o", str(exe)], log, timeout, cwd, env)
+    status, code = run_command([str(compiler), HELLO, "-o", exe.as_posix()], log, timeout, cwd, env)
     if status != "pass":
         return status, code
     try:
@@ -411,7 +443,14 @@ def run_cycle(args) -> int:
     fmt = args.archive_format or ("zip" if platform_id.startswith("windows") else "tar.gz")
     package_name = f"nanolang-{version}-{platform_id}"
     prefix = out / "prefix" / package_name
-    ctx = {"prefix": str(prefix), "python": sys.executable, "out": str(out)}
+    ctx = {
+        "prefix": prefix.as_posix(),
+        "python": sys.executable,
+        "out": out.as_posix(),
+        "platform": platform_id,
+        "release": release,
+        "commit": commit,
+    }
     only = set(args.stages.split(",")) if args.stages else set(STAGE_ORDER)
     env = cycle_environment(plan)
 
@@ -428,10 +467,11 @@ def run_cycle(args) -> int:
         if failed or sid not in only:
             rec["reason"] = f"after {failed}" if failed else "not selected"
             continue
+        stage_steps = [step for step in stage["steps"] if step_matches_platform(step, platform_id)]
         log_path = out / f"{sid}.log"
         started = time.monotonic()
         with open(log_path, "w", encoding="utf-8", errors="replace") as log:
-            for step in stage["steps"]:
+            for step in stage_steps:
                 kind = step["kind"]
                 timeout = int(step.get("timeout_seconds", 3600))
                 srec: dict = {"kind": kind}
@@ -519,7 +559,7 @@ def run_cycle(args) -> int:
     }
     receipt["receipt_identity"] = receipt_identity(receipt)
     dest = out / f"litai-sdlc-{platform_id}.json"
-    dest.write_text(json.dumps(receipt, indent=2) + "\n")
+    dest.write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({"platform": platform_id, "status": status, "reason": reason,
                       "receipt": str(dest), "receipt_identity": receipt["receipt_identity"]}))
     return 0 if status == "pass" else 1
@@ -599,7 +639,7 @@ def run_verify(args) -> int:
     by_platform: dict[str, dict] = {}
     commits = set()
     for p in paths:
-        receipt = json.loads(p.read_text())
+        receipt = json.loads(p.read_text(encoding="utf-8"))
         if receipt.get("schema") == SCHEMA_VERIFY:
             # A downloaded artifact tree can also contain my aggregate report.
             continue
@@ -642,7 +682,7 @@ def run_verify(args) -> int:
     text = json.dumps(summary, indent=2) + "\n"
     if args.output:
         Path(args.output).parent.mkdir(parents=True, exist_ok=True)
-        Path(args.output).write_text(text)
+        Path(args.output).write_text(text, encoding="utf-8")
     print(text, end="")
     return 0 if summary["verdict"] == "pass" else 1
 
