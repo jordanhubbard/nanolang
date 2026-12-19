@@ -5459,7 +5459,7 @@ static bool module_shared_link_command(ModuleBuildMetadata *meta, const ModulePk
             module_append_platform_cflags(lib_cmd, capacity) &&
             module_append_path_flag(lib_cmd, capacity, "", compat) &&
             module_append_path_flag(lib_cmd, capacity, "", import_lib) &&
-            module_build_append(lib_cmd, capacity, " -lws2_32 -lbcrypt -luser32 -ladvapi32");
+            module_build_append(lib_cmd, capacity, " -lws2_32 -lbcrypt -lcrypt32 -luser32 -ladvapi32 -lpthread");
     }
 #endif
     return command_ok;
