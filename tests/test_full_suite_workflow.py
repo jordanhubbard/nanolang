@@ -34,6 +34,7 @@ class FullSuiteWorkflowTests(unittest.TestCase):
         self.assertIn("workflow_dispatch", self.triggers)
         self.assertTrue(self.triggers["schedule"][0]["cron"].strip())
         self.assertNotIn("pull_request", self.triggers)
+        self.assertNotIn("NANO_SHADOW_TIMEOUT_SECONDS", self.workflow["env"])
 
     def test_every_job_and_step_fits_the_hosted_budget(self):
         for name, job in self.jobs.items():

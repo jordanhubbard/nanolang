@@ -571,7 +571,7 @@ test-assembler-subnormal: $(NANOISA_OBJECTS) $(NANOISA_UTF8)
 
 test-nanoisa: test-assembler-subnormal
 
-test-owned-float-reconstruction: nvm2hl nano_virt nano_vm nanoisa_dump nvm2c
+test-owned-float-reconstruction: nvm2hl nano_virt nano_vm nanoisa_dump nvm2c nvm2c-runtime
 	python3 -m unittest -v tests.test_owned_float_reconstruction
 
 test-units: test-owned-float-reconstruction

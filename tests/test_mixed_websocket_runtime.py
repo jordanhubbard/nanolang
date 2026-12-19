@@ -18,6 +18,8 @@ class MixedWebSocketRuntime(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         support.ServiceModule.setUpClass.__func__(cls)
+        if native_cc := os.environ.get('NANO_NATIVE_TEST_CC'):
+            cls.compiler = shlex.split(native_cc)
         cls.prepared = False
 
     def prepare(self, real=False, allocated=False):
