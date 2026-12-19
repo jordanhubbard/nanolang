@@ -1156,6 +1156,12 @@ const char *get_struct_type_name(ASTNode *expr, Environment *env) {
                 if (ast_is_value_expression(tail->type)) return get_struct_type_name(tail, env);
             }
             return NULL;
+        case AST_IF: {
+            ASTNode *then_branch = expr->as.if_stmt.then_branch;
+            ASTNode *else_branch = expr->as.if_stmt.else_branch;
+            const char *name = ast_always_returns(then_branch) ? NULL : get_struct_type_name(then_branch, env);
+            return name ? name : ast_always_returns(else_branch) ? NULL : get_struct_type_name(else_branch, env);
+        }
         case AST_MATCH:
             for (int i = 0; i < expr->as.match_expr.arm_count; i++) {
                 const char *name = get_struct_type_name(expr->as.match_expr.arm_bodies[i], env);
@@ -4558,6 +4564,8 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
         }
 
         case AST_IF: {
+            if (!active_statement_checker && expr->as.if_stmt.result_type_checked)
+                return expr->as.if_stmt.result_type;
             Type cond_type = check_expression(expr->as.if_stmt.condition, env);
             if (cond_type != TYPE_BOOL) {
                 emit_context_error(
@@ -4565,15 +4573,39 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
                     expr->line,
                     expr->column,
                     1,
-                    "If condition must be a bool.",
+                    "I require a bool condition in an if expression.",
                     "Ensure the condition expression evaluates to bool."
                 );
             }
 
-            /* For if expressions, we need to infer the type from the blocks */
-            /* This is simplified - just return UNKNOWN for now */
-            /* A proper implementation would need to analyze the blocks */
-            return TYPE_UNKNOWN;
+            ASTNode *then_branch = expr->as.if_stmt.then_branch;
+            ASTNode *else_branch = expr->as.if_stmt.else_branch;
+            Type then_type = check_expression(then_branch, env);
+            Type else_type = check_expression(else_branch, env);
+            bool then_returns = ast_always_returns(then_branch);
+            bool else_returns = ast_always_returns(else_branch);
+            Type result = then_returns ? else_type : then_type;
+
+            if (!else_branch || (!then_returns && then_type == TYPE_VOID) ||
+                (!else_returns && else_type == TYPE_VOID) || (then_returns && else_returns)) {
+                emit_context_error("E001 TYPE MISMATCH", expr->line, expr->column, 1,
+                    "I require an else arm and a value on each continuing path of an if expression.",
+                    "End each continuing arm with a value.");
+                result = TYPE_UNKNOWN;
+            } else if (!then_returns && !else_returns && then_type != TYPE_UNKNOWN && else_type != TYPE_UNKNOWN) {
+                const char *then_name = get_struct_type_name(then_branch, env);
+                const char *else_name = get_struct_type_name(else_branch, env);
+                if (then_type != else_type || (then_name && else_name && strcmp(then_name, else_name))) {
+                    emit_context_error("E001 TYPE MISMATCH", expr->line, expr->column, 1,
+                        "I require the value arms of an if expression to have the same type.",
+                        "Use the same type in each continuing arm.");
+                    result = TYPE_UNKNOWN;
+                }
+            }
+
+            expr->as.if_stmt.result_type = result;
+            expr->as.if_stmt.result_type_checked = true;
+            return result;
         }
 
         case AST_COND: {
@@ -5407,6 +5439,8 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
             TypeChecker temp_tc = active_statement_checker ? *active_statement_checker : (TypeChecker){0};
             temp_tc.env = env;
             temp_tc.has_error = false;
+            ASTNode *previous_scope = active_lexical_scope;
+            active_lexical_scope = expr;
             
             for (int i = 0; i < expr->as.block.count; i++) {
                 ASTNode *stmt = expr->as.block.statements[i];
@@ -5416,6 +5450,7 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
                     check_statement(&temp_tc, stmt);
                 }
             }
+            active_lexical_scope = previous_scope;
             if (temp_tc.has_error) {
                 if (active_statement_checker) active_statement_checker->has_error = true;
                 return TYPE_UNKNOWN;

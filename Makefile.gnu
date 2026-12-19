@@ -754,8 +754,8 @@ test-repl-nominal-bindings: repl
 test-units: test-repl-nominal-bindings
 .PHONY: test-repl-nominal-bindings
 
-# #1197: distinct named opaque handles refuse at record fields before publication.
-test-named-opaque-record-fields: $(COMPILER_C) nano_virt
+# #1197/#1650: named opaque identity and conditional field values.
+test-named-opaque-record-fields: $(COMPILER_C) nano_virt nano_vm
 	python3 -m unittest -v tests.test_named_opaque_record_fields
 
 test-units: test-named-opaque-record-fields

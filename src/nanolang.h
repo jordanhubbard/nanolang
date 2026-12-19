@@ -349,6 +349,8 @@ struct ASTNode {
             ASTNode *condition;
             ASTNode *then_branch;
             ASTNode *else_branch;
+            Type result_type;
+            bool result_type_checked;
         } if_stmt;
         struct {
             ASTNode **conditions;   /* Array of condition expressions */

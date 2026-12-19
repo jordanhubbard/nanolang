@@ -4757,3 +4757,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-19T04:25:09Z] I link tracing into NanoVirt packaged interpreters so they can use my evaluator (#1209, #1667) (task:01a2833b, by:Software Engineer/software_engineer)
 - [2026-12-19T05:03:58Z] I retire fresh STRING operands beyond sixteen record fields and in dedicated union construction in PR #1644 (#1213). (task:01a2833b, by:Software Engineer/software_engineer)
 - [2026-12-19T05:33:47Z] I refuse nonzero integers at NanoVM opaque foreign parameters and still accept integer zero and OPAQUE_NULL (#1652). (task:01a28373, by:Software Engineer/software_engineer)
+- [2026-12-19T05:42:30Z] I check and lower if-expression record field values in NanoVirt and native C, and emit opaque match results as native pointers (#1650). (task:01a28373, by:Software Engineer/software_engineer)

@@ -30,10 +30,6 @@ BODIES = {
     "alias": "let r: {t} = {v}.raw\n        return Bw {{ raw: r }}",
     "union": "let u: Box = Box.Wrapped {{ raw: {v}.raw }}\n        return b",
 }
-# nano_virt cannot yet lower `if` as a record field value (pre-existing
-# AGG_PACK verifier underflow), so only its refusal is covered.
-POSITIVE_UNSUPPORTED = {"if"}
-
 COLLECTION = """from "std/collections/hashmap.nano" import HashMap, map_new
 from "std/collections/set.nano" import Set, set_new
 
@@ -79,12 +75,81 @@ class NamedOpaqueRecordFields(unittest.TestCase):
     def test_same_declaration_handles_stay_accepted(self):
         with tempfile.TemporaryDirectory(prefix="nano-1197-") as tmp:
             for form, body in BODIES.items():
-                if form in POSITIVE_UNSUPPORTED:
-                    continue
                 with self.subTest(form=form):
                     run, output = self.compile(tmp, form, program(body.format(v="b", t="HandleB")))
                     self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+                    self.assertNotIn("Unused variable 'b'", run.stdout + run.stderr)
                     self.assertNotEqual(output, PRIOR)
+
+    def test_if_and_match_field_values_run(self):
+        source = """opaque type HandleB
+struct Bw { raw: HandleB }
+
+fn null_handle() -> HandleB { return 0 }
+shadow null_handle {
+    let wrapped: Bw = Bw { raw: (null_handle) }
+    assert (== (f wrapped 1) 11)
+}
+
+fn f(b: Bw, n: int) -> int {
+    let mut selected: int = 0
+    unsafe {
+        let picked: Bw = Bw { raw: if (> n 0) {
+            let raw: HandleB = b.raw
+            set selected 11
+            raw
+        } else if (== n 0) {
+            set selected 22
+            b.raw
+        } else {
+            set selected 33
+            b.raw
+        } }
+        let matched: Bw = Bw { raw: match n { 0 => b.raw, _ => picked.raw } }
+        let _kept: HandleB = matched.raw
+    }
+    return selected
+}
+
+shadow f {
+    let b: Bw = Bw { raw: (null_handle) }
+    assert (== (f b 1) 11)
+    assert (== (f b 0) 22)
+    assert (== (f b -1) 33)
+}
+
+fn main() -> int {
+    let b: Bw = Bw { raw: (null_handle) }
+    assert (== (f b 1) 11)
+    assert (== (f b 0) 22)
+    assert (== (f b -1) 33)
+    return 0
+}
+shadow main { assert (== (main) 0) }
+"""
+        with tempfile.TemporaryDirectory(prefix="nano-1650-") as tmp:
+            for compiler in ("nano_virt", "nanoc_c"):
+                with self.subTest(compiler=compiler):
+                    run, _ = self.compile(tmp, compiler, source, compiler)
+                    self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+                    self.assertNotIn("Unused variable 'b'", run.stdout + run.stderr)
+                    executable = [Path(tmp) / (compiler + ".out")]
+                    if compiler == "nano_virt":
+                        executable.insert(0, ROOT / "bin/nano_vm")
+                    run = subprocess.run(list(map(str, executable)), cwd=ROOT,
+                                         capture_output=True, text=True, timeout=30)
+                    self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+
+    def test_if_field_arms_are_checked(self):
+        body = "return Bw { raw: if (> n 0) { b.raw } else { false } }"
+        with tempfile.TemporaryDirectory(prefix="nano-1650-") as tmp:
+            for compiler in ("nano_virt", "nanoc_c"):
+                with self.subTest(compiler=compiler):
+                    run, output = self.compile(tmp, compiler, program(body), compiler)
+                    self.assertNotEqual(run.returncode, 0)
+                    self.assertIn("I require the value arms of an if expression to have the same type.",
+                                  run.stdout + run.stderr)
+                    self.assertEqual(output, PRIOR)
 
     def test_unnamed_opaque_and_null_rules_unchanged(self):
         source = """opaque type HandleB

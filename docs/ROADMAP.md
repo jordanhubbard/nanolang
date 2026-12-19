@@ -120,7 +120,10 @@
 ## My record fields keep named opaque identity (#1197)
 
 - [x] Under #1197, `src/typechecker.c` compares declared named opaque handles at record and union-variant fields, so `Set { raw: hm.raw }` and the reverse `HashMap` literal are refused before an artifact is published. Named opaque values flatten to TYPE_STRUCT, so the base-type check used to accept them. `named_opaque_field_mismatch` now visits every continuing direct/if/cond/match/block/local-alias value arm instead of the first arm's name. Unnamed values (literal null, `null_opaque`, generic) keep their existing rules. `make test-named-opaque-record-fields` covers six refused forms (prior output preserved), five same-handle accepted forms, the literal-zero versus nonzero opaque-argument control, and both original HashMap/Set red cases under `nanoc_c` and `nano_virt` (plus `nanoc_stage2` when present). Without the fix it fails 10 subtests. `make test-typechecker` (84 checks), the opaque bytecode shadows, the unit corpus (39/39) and `check-fast` pass.
-- [ ] Under #1650 an `if` expression used as a record field value still fails to lower (nano_virt AGG_PACK underflow, native C `?:` error), even with the same handle in both arms.
+- [x] Under #1650 I check both value arms of an `if` expression at a record field and preserve the exact named opaque declaration check.
+- [x] Under #1650 I lower each selected arm to one field operand in NanoVirt and emit valid C for opaque `if` and `match` values.
+- [x] Under #1650 I restore the positive `if` regression and test both branch outcomes through NanoVM and native execution.
+- [ ] Under #1710 I keep earlier record operands off the return stack when an `if` or `match` value arm returns from its enclosing function. My NanoVirt verifier currently refuses this shape because the return stack still contains the preceding field.
 - [ ] Under #1197 the end-to-end HashMap/Set collection runs remain blocked by #1157 (capture refuses GNU as 2.46) on this host.
 
 ## My declared collection results through standard-root re-exports (#1199)

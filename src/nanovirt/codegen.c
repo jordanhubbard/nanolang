@@ -2585,9 +2585,8 @@ static bool compile_builtin_call(CG *cg, ASTNode *node) {
     return false;
 }
 
-/* Effect bodies and arms have expression-block semantics: a final value
- * resumes the perform, whereas an explicit return exits the lexical function. */
-static void compile_effect_block(CG *cg, ASTNode *body) {
+/* I leave one value on continuing paths and keep explicit returns lexical. */
+static void compile_value_block(CG *cg, ASTNode *body) {
     bool value = false;
     if (body->type == AST_BLOCK) {
         uint16_t bindings = cg->local_binding_count;
@@ -2738,7 +2737,7 @@ static void compile_expr(CG *cg, ASTNode *node) {
         }
         if (cg->had_error) { free(patches); free(starts); break; }
         cg->effect_depth++;
-        compile_effect_block(cg, node->as.handle_expr.body);
+        compile_value_block(cg, node->as.handle_expr.body);
         emit_op(cg, OP_HANDLER_POP, count);
         uint32_t skip = emit_op(cg, OP_JMP, (int32_t)0);
         for (int i = 0; i < count && !cg->had_error; i++) {
@@ -2766,7 +2765,7 @@ static void compile_expr(CG *cg, ASTNode *node) {
              * caller's lexical loop without unwinding the effect activation. */
             int saved_loop_floor = cg->handler_loop_floor;
             cg->handler_loop_floor = cg->loop_depth;
-            compile_effect_block(cg, node->as.handle_expr.handler_bodies[i]);
+            compile_value_block(cg, node->as.handle_expr.handler_bodies[i]);
             cg->handler_loop_floor = saved_loop_floor;
             emit_op(cg, OP_EFFECT_RESUME);
             cg->env->symbol_count = symbol_start;
@@ -3176,25 +3175,19 @@ static void compile_expr(CG *cg, ASTNode *node) {
     }
 
     case AST_IF: {
-        /* If used as expression (returns value from branches) */
+        if (!node->as.if_stmt.else_branch) {
+            cg_error(cg, node->line, "I require an else arm in an if expression");
+            break;
+        }
         compile_expr(cg, node->as.if_stmt.condition);
         uint32_t jf_instr = cg->code_size;
         uint32_t jf_off = emit_op(cg, OP_JMP_FALSE, (int32_t)0);
-        uint32_t jf_patch = jf_off + 1;
-
-        compile_expr(cg, node->as.if_stmt.then_branch);
-
-        if (node->as.if_stmt.else_branch) {
-            uint32_t je_instr = cg->code_size;
-            uint32_t je_off = emit_op(cg, OP_JMP, (int32_t)0);
-            uint32_t je_patch = je_off + 1;
-
-            patch_jump(cg, jf_patch, jf_instr, cg->code_size);
-            compile_expr(cg, node->as.if_stmt.else_branch);
-            patch_jump(cg, je_patch, je_instr, cg->code_size);
-        } else {
-            patch_jump(cg, jf_patch, jf_instr, cg->code_size);
-        }
+        compile_value_block(cg, node->as.if_stmt.then_branch);
+        uint32_t je_instr = cg->code_size;
+        uint32_t je_off = emit_op(cg, OP_JMP, (int32_t)0);
+        patch_jump(cg, jf_off + 1, jf_instr, cg->code_size);
+        compile_value_block(cg, node->as.if_stmt.else_branch);
+        patch_jump(cg, je_off + 1, je_instr, cg->code_size);
         break;
     }
 

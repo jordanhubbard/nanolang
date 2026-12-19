@@ -1163,10 +1163,10 @@ static void restore_native_match_binding(Environment *env, ASTNode *match, int a
     binding->scope_end_column = match->as.match_expr.arm_bodies[arm]->scope_end_column;
 }
 
-static void build_match_arm_value(WorkList *list, ASTNode *body, Environment *env) {
+static void build_value_arm(WorkList *list, ASTNode *body, Environment *env, const char *out) {
     if (!body) return;
     if (body->type != AST_BLOCK) {
-        emit_literal(list, "_out = ");
+        emit_formatted(list, "%s = ", out);
         build_expr(list, body, env);
         emit_literal(list, "; ");
         return;
@@ -1176,10 +1176,10 @@ static void build_match_arm_value(WorkList *list, ASTNode *body, Environment *en
     for (int i = 0; i < body->as.block.count; i++) {
         ASTNode *stmt = body->as.block.statements[i];
         if (i == body->as.block.count - 1 && ast_is_value_expression(stmt->type)) {
-            emit_literal(list, "_out = ");
+            emit_formatted(list, "%s = ", out);
             build_expr(list, stmt, env);
             emit_literal(list, "; ");
-            /* I transfer a directly yielded local's owned reference to _out. */
+            /* I transfer a directly yielded local's owned reference to the result. */
             if (stmt->type == AST_IDENTIFIER) {
                 Scope *scope = &scopes->scopes[scopes->count - 1];
                 for (int j = 0; j < scope->count; j++) {
@@ -2925,14 +2925,22 @@ static void build_expr(WorkList *list, ASTNode *expr, Environment *env) {
         }
         
         case AST_IF: {
-            /* Ternary operator */
-            emit_literal(list, "(");
+            ASTNode *then_branch = expr->as.if_stmt.then_branch;
+            ASTNode *else_branch = expr->as.if_stmt.else_branch;
+            Type result = check_expression(expr, env);
+            const char *name = get_struct_type_name(expr, env);
+            const char *out_type = effect_c_type(result, name, env);
+            if (!*out_type || !strcmp(out_type, "void") || !strcmp(out_type, "struct")) {
+                fprintf(stderr, "I cannot represent this if expression's result in native C at line %d.\n", expr->line);
+                exit(1);
+            }
+            emit_formatted(list, "({ %s __nl_if_value = {0}; if (", out_type);
             build_expr(list, expr->as.if_stmt.condition, env);
-            emit_literal(list, " ? ");
-            build_expr(list, expr->as.if_stmt.then_branch, env);
-            emit_literal(list, " : ");
-            build_expr(list, expr->as.if_stmt.else_branch, env);
-            emit_literal(list, ")");
+            emit_literal(list, ") { ");
+            build_value_arm(list, then_branch, env, "__nl_if_value");
+            emit_literal(list, "} else { ");
+            build_value_arm(list, else_branch, env, "__nl_if_value");
+            emit_literal(list, "} __nl_if_value; })");
             break;
         }
 
@@ -3464,7 +3472,7 @@ static void build_expr(WorkList *list, ASTNode *expr, Environment *env) {
             if (result_type == TYPE_STRUCT || result_type == TYPE_UNION || result_type == TYPE_ENUM) {
                 const char *name = get_struct_type_name(expr, env);
                 if (name) {
-                    snprintf(out_type_buf, sizeof(out_type_buf), "%s", get_prefixed_type_name(name));
+                    snprintf(out_type_buf, sizeof(out_type_buf), "%s", effect_c_type(result_type, name, env));
                     out_type = out_type_buf;
                 }
             }
@@ -3554,7 +3562,7 @@ static void build_expr(WorkList *list, ASTNode *expr, Environment *env) {
                     }
 
                     /* Emit arm body */
-                        build_match_arm_value(list, arm_body, env);
+                        build_value_arm(list, arm_body, env, "_out");
 
                     if (guard) {
                         emit_literal(list, "} ");  /* close if (guard) */
@@ -3592,7 +3600,7 @@ static void build_expr(WorkList *list, ASTNode *expr, Environment *env) {
                         /* Wildcard arm: _ => expr  emits default: */
                         emit_literal(list, "default: { ");
 
-                        build_match_arm_value(list, arm_body, env);
+                        build_value_arm(list, arm_body, env, "_out");
 
                         emit_literal(list, "break; } ");
                     } else if (strncmp(variant_name, "INT:", 4) == 0) {
@@ -3601,7 +3609,7 @@ static void build_expr(WorkList *list, ASTNode *expr, Environment *env) {
                         emit_literal(list, variant_name + 4);  /* skip "INT:" prefix */
                         emit_literal(list, ": { ");
 
-                        build_match_arm_value(list, arm_body, env);
+                        build_value_arm(list, arm_body, env, "_out");
 
                         emit_literal(list, "break; } ");
                     } else if (strncmp(variant_name, "OR:", 3) == 0) {
@@ -3615,7 +3623,7 @@ static void build_expr(WorkList *list, ASTNode *expr, Environment *env) {
                         }
                         emit_literal(list, "case nl_"); emit_literal(list, union_c_name);
                         emit_literal(list, "_TAG_"); emit_literal(list, alts_expr[n_alts_expr-1]); emit_literal(list, ": { ");
-                        build_match_arm_value(list, arm_body, env);
+                        build_value_arm(list, arm_body, env, "_out");
                         emit_literal(list, "break; } ");
                     } else {
                         /* case nl_UnionName_TAG_Variant: { */
@@ -3654,7 +3662,7 @@ static void build_expr(WorkList *list, ASTNode *expr, Environment *env) {
                         }
 
                         /* Handle arm body */
-                        build_match_arm_value(list, arm_body, env);
+                        build_value_arm(list, arm_body, env, "_out");
 
                         emit_literal(list, "break; } ");
                     }
@@ -5054,7 +5062,7 @@ static void build_effect_handle(WorkList *list, ASTNode *expr, Environment *env)
             parameter->scope_end_line = handler_body->scope_end_line;
             parameter->scope_end_column = handler_body->scope_end_column;
         }
-        if (op->return_type != TYPE_VOID) build_match_arm_value(handler, handler_body, env);
+        if (op->return_type != TYPE_VOID) build_value_arm(handler, handler_body, env, "_out");
         else { ScopeStack *scopes = scope_stack_create(); scope_stack_push(scopes, handler); build_stmt(handler, scopes, handler_body, 0, env, list->fn_registry); scope_stack_free(scopes); }
         env->symbol_count = saved_symbols;
         in_effect_handler = false; effect_captures = NULL; effect_capture_count = 0;
