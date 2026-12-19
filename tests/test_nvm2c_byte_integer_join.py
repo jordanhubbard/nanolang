@@ -114,11 +114,14 @@ class ByteIntegerJoin(unittest.TestCase):
         float_module = self.work / 'float-join.nvm'
         self.ok([BIN / 'nanoisa', 'asm', asm, '-o', float_module])
         self.ok([BIN / 'nano_vm', '--verify-only', float_module])
-        result = run_captured([BIN / 'nvm2c', float_module, '-o', self.work / 'float-join.c'],
-                              timeout=300)
+        output = self.work / 'float-join.c'
+        prior_output = b'/* Prior native output. */\n'
+        output.write_bytes(prior_output)
+        result = run_captured([BIN / 'nvm2c', float_module, '-o', output], timeout=300)
         stderr = result.stderr.decode() if isinstance(result.stderr, bytes) else result.stderr
         self.assertEqual(result.returncode, 1, stderr)
         self.assertIn('conflicting aggregate shape kinds int/numeric', stderr)
+        self.assertEqual(output.read_bytes(), prior_output)
 
     def test_invalid_float_source_refused(self):
         source = self.work / 'invalid.nano'
