@@ -9,7 +9,7 @@ from typing import NamedTuple
 
 RUNNER_LOSS = re.compile(
     r"(?:the runner has received a shutdown signal|"
-    r"the hosted runner (?:has )?lost communication|"
+    r"the hosted runner\b[^\n]*\blost communication|"
     r"the runner has lost communication)", re.I
 )
 RUNNER_CONFIGURATION = re.compile(
