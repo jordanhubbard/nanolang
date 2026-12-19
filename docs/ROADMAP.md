@@ -1,3 +1,10 @@
+## My hosted CI evidence (#1048)
+
+- [ ] Under [#1048](https://github.com/jordanhubbard/nanolang/issues/1048), I classify hosted CI failures from job logs and runner annotations, and allow one targeted rerun per run for a transient infrastructure failure. I require refusal cases for test failures, incomplete evidence, and exhausted retries.
+- [ ] Under #1048 I retain long-job command logs as attempt-specific artifacts, checkpoint the Ubuntu qualification diagnostics before the long tests, and measure memory and CPU on both the Ubuntu compiler-contracts leg and its split contract-effects leg. I compare the effects result with the earlier #1057 allocation failure and record the hosted measurements before closing.
+
+- [x] I align the main-based CI workflow test with the retired coverage jobs under #1661, keeping the existing sanitizer checks. I run the workflow contract in Build and Test before compiler build.
+
 ## My repository storage cleanup (#1678)
 
 - [x] I move the small fixture collections consumed by active tests into `tests/fixtures/legacy-evidence`, remove generated `docs/evidence` artifacts, ignore future evidence output, and verify all 1,547 fixture hashes, parse all 28 updated test modules, and pass 17 CI/checkpoint tests. Compiler execution was not repeated for this path-only migration.

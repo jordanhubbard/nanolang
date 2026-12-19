@@ -87,8 +87,12 @@ jobs:
             arch: x64
       fail-fast: false
 
+    defaults:
+      run:
+        shell: bash scripts/ci-log-step.sh {0} bash -e
     steps:
       - name: Checkout code
+        id: checkout
         uses: actions/checkout@v4
 
       - name: Show platform info
@@ -138,7 +142,7 @@ jobs:
 
       - name: Select native sanitizer tools (macOS)
         if: runner.os == 'macOS'
-        shell: bash
+        shell: bash scripts/ci-log-step.sh {0} bash --noprofile --norc -eo pipefail
         run: |
           llvm_prefix="$(brew --prefix llvm)"
           "$llvm_prefix/bin/clang" --version
@@ -152,7 +156,7 @@ jobs:
           } >> "$GITHUB_ENV"
 
       - name: Install Python dependencies
-        shell: bash
+        shell: bash scripts/ci-log-step.sh {0} bash --noprofile --norc -eo pipefail
         run: |
           # Already satisfied on some images; skip rather than fight the
           # environment. Where pip refuses under PEP 668
@@ -164,8 +168,12 @@ jobs:
             || python3 -m pip install --user --break-system-packages --upgrade pyyaml
           python3 -c 'import yaml'
 
+      - name: Check CI workflow contracts
+        timeout-minutes: 5
+        run: make test-ci-workflow
+
       - name: Check dependencies
-        shell: bash
+        shell: bash scripts/ci-log-step.sh {0} bash --noprofile --norc -eo pipefail
         run: make check-deps
 
       - name: Build - Stage 1 (C Reference Compiler)
@@ -189,7 +197,7 @@ jobs:
         # ubuntu-latest, so seed plus both generations exceeded the old 60-minute
         # step budget and ARM exceeded the 1800-second per-stage bound.
         timeout-minutes: 150
-        shell: bash
+        shell: bash scripts/ci-log-step.sh {0} bash --noprofile --norc -eo pipefail
         env:
           BOOTSTRAP_NANOISA_TIMEOUT: "5400"
         run: make -f Makefile.gnu bootstrap3
@@ -202,7 +210,7 @@ jobs:
 
       - name: Check File TCP and mixed source across both generations
         timeout-minutes: 90
-        shell: bash
+        shell: bash scripts/ci-log-step.sh {0} bash --noprofile --norc -eo pipefail
         env:
           NANO_SHADOW_TIMEOUT_SECONDS: "10"
         run: |
@@ -253,24 +261,9 @@ jobs:
         # command bound on macos-14 (hosted run 38468734010), so this step never reached the snippets there.
         run: make userguide-check CMD_TIMEOUT=1800
 
-      - name: Retain verifier and bootstrap diagnostics
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: verifier-corpus-${{ matrix.os }}-${{ matrix.arch }}
-          path: |
-            .test_output/file-indirect/
-            .test_output/verifier-corpus/
-            obj/component-logs/
-            obj/bootstrap-nanoisa/**/*.log
-            obj/bootstrap-nanoisa/**/manifest.json
-          include-hidden-files: true
-          if-no-files-found: ignore
-          retention-days: 7
-
       - name: Show error logs on failure
-        if: failure()
-        shell: bash
+        if: failure() && steps.checkout.outcome == 'success'
+        shell: bash scripts/ci-log-step.sh {0} bash --noprofile --norc -eo pipefail
         run: |
           echo "=== Showing first failed test logs ==="
           for log in .test_output/*.compile.log; do
@@ -282,19 +275,35 @@ jobs:
           done | head -200
 
       - name: Verify binaries exist
-        shell: bash
+        shell: bash scripts/ci-log-step.sh {0} bash --noprofile --norc -eo pipefail
         run: |
           test -f ./bin/nanoc || exit 1
           echo "✓ Compiler binary built successfully"
 
       - name: Test basic examples
-        shell: bash
+        shell: bash scripts/ci-log-step.sh {0} bash --noprofile --norc -eo pipefail
         run: |
           ./bin/nanoc examples/language/nl_hello.nano -o hello_test
           ./hello_test
           ./bin/nanoc examples/language/nl_factorial.nano -o factorial_test
           ./factorial_test
           rm -f hello_test factorial_test
+
+      - name: Retain job logs and bootstrap diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-logs-${{ matrix.os }}-${{ matrix.arch }}-attempt-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/nanolang-ci-logs/
+            .test_output/file-indirect/
+            .test_output/verifier-corpus/
+            obj/component-logs/
+            obj/bootstrap-nanoisa/**/*.log
+            obj/bootstrap-nanoisa/**/manifest.json
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 7
 
       # Valgrind checks disabled - small leaks acceptable for short-lived compiler
       # - name: Check for memory leaks (Linux only)
@@ -322,6 +331,9 @@ jobs:
           - os: ubuntu-latest
             arch: x64
 
+    defaults:
+      run:
+        shell: bash scripts/ci-log-step.sh {0} bash -e
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -344,6 +356,15 @@ jobs:
         timeout-minutes: 5
         run: make test-examples-regressions
 
+      - name: Retain strict examples log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-logs-examples-${{ matrix.arch }}-attempt-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/nanolang-ci-logs/
+          if-no-files-found: ignore
+          retention-days: 7
+
   instrumented-image:
     name: Immutable instrumented toolchain
     needs: changes
@@ -357,6 +378,9 @@ jobs:
       image-id: ${{ steps.image-build.outputs.image-id }}
       archive-sha256: ${{ steps.image-build.outputs.archive-sha256 }}
       platform: ${{ steps.image-build.outputs.platform }}
+    defaults:
+      run:
+        shell: bash scripts/ci-log-step.sh {0} bash -e
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -379,13 +403,22 @@ jobs:
           compression-level: 0
           retention-days: 7
 
+      - name: Retain instrumented image logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-logs-instrumented-image-attempt-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/nanolang-ci-logs/
+          if-no-files-found: ignore
+          retention-days: 7
+
   sanitizers-stage1:
     name: Memory Sanitizers Stage 1
     needs: [changes, instrumented-image]
     if: needs.changes.outputs.code == 'true'
     defaults:
       run:
-        shell: python3 scripts/ci_container.py shell {0}
+        shell: bash scripts/ci-log-step.sh {0} python3 scripts/ci_container.py shell
     env:
       NANO_CI_IMAGE_ID: ${{ needs.instrumented-image.outputs.image-id }}
       NANO_CI_ARCHIVE_SHA256: ${{ needs.instrumented-image.outputs.archive-sha256 }}
@@ -409,6 +442,7 @@ jobs:
 
     steps:
       - name: Checkout code
+        id: checkout
         uses: actions/checkout@v4
 
       - name: Download the exact instrumented image
@@ -419,7 +453,7 @@ jobs:
           merge-multiple: true
 
       - name: Verify and load the immutable instrumented image
-        shell: bash
+        shell: bash scripts/ci-log-step.sh {0} bash --noprofile --norc -eo pipefail
         run: python3 scripts/ci_container.py load "$RUNNER_TEMP/instrumented-image/instrumented-image.tar"
 
       - name: Build with AddressSanitizer
@@ -450,12 +484,13 @@ jobs:
           compression-level: 0
           retention-days: 7
 
-      - name: Retain verifier and bootstrap diagnostics
-        if: failure()
+      - name: Retain job logs and bootstrap diagnostics
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: verifier-corpus-sanitizers-stage1
+          name: ci-logs-sanitizers-stage1-attempt-${{ github.run_attempt }}
           path: |
+            ${{ runner.temp }}/nanolang-ci-logs/
             .test_output/verifier-corpus/
             obj/component-logs/
             obj/bootstrap-nanoisa/**/*.log
@@ -465,7 +500,8 @@ jobs:
           retention-days: 7
 
       - name: Show sanitizer error logs on failure
-        if: failure()
+        if: failure() && steps.checkout.outcome == 'success'
+        shell: bash
         run: |
           echo "=== Showing first 3 failed test logs ==="
           for log in .test_output/*.compile.log; do
@@ -482,7 +518,7 @@ jobs:
     if: always() && needs.changes.outputs.code == 'true'
     defaults:
       run:
-        shell: python3 scripts/ci_container.py shell {0}
+        shell: bash scripts/ci-log-step.sh {0} python3 scripts/ci_container.py shell
     env:
       NANO_CI_IMAGE_ID: ${{ needs.instrumented-image.outputs.image-id }}
       NANO_CI_ARCHIVE_SHA256: ${{ needs.instrumented-image.outputs.archive-sha256 }}
@@ -509,6 +545,7 @@ jobs:
         run: test '${{ needs.sanitizers-stage1.result }}' = success
 
       - name: Checkout code
+        id: checkout
         uses: actions/checkout@v4
 
       - name: Download the exact instrumented image
@@ -519,7 +556,7 @@ jobs:
           merge-multiple: true
 
       - name: Verify and load the immutable instrumented image
-        shell: bash
+        shell: bash scripts/ci-log-step.sh {0} bash --noprofile --norc -eo pipefail
         run: python3 scripts/ci_container.py load "$RUNNER_TEMP/instrumented-image/instrumented-image.tar"
 
       - name: Download the exact Stage 1 artifact
@@ -560,12 +597,13 @@ jobs:
           export ASAN_OPTIONS=detect_leaks=0
           bash tests/run_negative_tests.sh
 
-      - name: Retain verifier and bootstrap diagnostics
-        if: failure()
+      - name: Retain job logs and bootstrap diagnostics
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: verifier-corpus-sanitizers
+          name: ci-logs-sanitizers-attempt-${{ github.run_attempt }}
           path: |
+            ${{ runner.temp }}/nanolang-ci-logs/
             .test_output/verifier-corpus/
             .test_output/sanitizer-checkpoint-resume-plan.log
             obj/component-logs/
@@ -576,7 +614,8 @@ jobs:
           retention-days: 7
 
       - name: Show sanitizer error logs on failure
-        if: failure()
+        if: failure() && steps.checkout.outcome == 'success'
+        shell: bash
         run: |
           echo "=== Showing first 3 failed test logs ==="
           for log in .test_output/*.compile.log; do
