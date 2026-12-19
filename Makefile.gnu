@@ -7408,3 +7408,10 @@ test-nanovirt-shadow-diagnostics: nano_virt nano_vm
 	python3 -m unittest -v tests.test_nanovirt_shadow_diagnostics_1637
 
 test-units: test-nanovirt-shadow-diagnostics
+
+# #1146: direct-call arguments keep the declared nominal record identity, before publication.
+.PHONY: test-direct-call-record-identity
+test-direct-call-record-identity: $(COMPILER_C) nano_virt nano_vm
+	python3 -m unittest -v tests.test_direct_call_record_identity
+
+test-units: test-direct-call-record-identity

@@ -27,6 +27,25 @@ static bool service_annotation(Environment *env, Type *type, const char *name,
     return true;
 }
 
+/* I accept a bare bound name only when the environment selects the same
+ * declaration for it. A declared owner prefers its own declarations by source
+ * name (see env_get_struct), so a same-named local declaration, still
+ * unregistered while I bind, would capture the bare name there. */
+static bool unique_binding(ASTNode *program, Environment *env, const char *bound,
+                           StructDef *record, EnumDef *enumeration, UnionDef *variant) {
+    for (int i = 0; env->current_module && i < program->as.program.count; ++i) {
+        ASTNode *item = program->as.program.items[i];
+        const char *declared = NULL, *original = NULL;
+        if (item->type == AST_STRUCT_DEF) { declared = item->as.struct_def.name; original = item->as.struct_def.original_name; }
+        else if (item->type == AST_ENUM_DEF) { declared = item->as.enum_def.name; original = item->as.enum_def.original_name; }
+        else if (item->type == AST_UNION_DEF) { declared = item->as.union_def.name; original = item->as.union_def.original_name; }
+        if ((declared && !strcmp(declared, bound)) || (original && !strcmp(original, bound))) return false;
+    }
+    if (record) return env_get_struct(env, bound) == record;
+    if (enumeration) return env_get_enum(env, bound) == enumeration;
+    return env_get_union(env, bound) == variant;
+}
+
 static const char *nominal_name(ASTNode *program, Environment *env, const char *name) {
     if (!name) return NULL;
     TypeInfo service;
@@ -46,12 +65,17 @@ static const char *nominal_name(ASTNode *program, Environment *env, const char *
              (item->as.union_def.original_name && !strcmp(item->as.union_def.original_name, name))))
             return item->as.union_def.name;
     }
+    /* A qualified spelling keeps its namespace unless its bound name selects
+     * the same declaration in this owner, so `library.Function` never
+     * collapses to a caller's own `Function`. */
+    bool qualified = strchr(name, '.') != NULL;
     StructDef *record = env_get_struct(env, name);
-    if (record) return record->name;
+    if (record) return !qualified || unique_binding(program, env, record->name, record, NULL, NULL) ? record->name : name;
     EnumDef *enumeration = env_get_enum(env, name);
-    if (enumeration) return enumeration->name;
+    if (enumeration) return !qualified || unique_binding(program, env, enumeration->name, NULL, enumeration, NULL) ? enumeration->name : name;
     UnionDef *variant = env_get_union(env, name);
-    return variant ? variant->name : name;
+    if (variant) return !qualified || unique_binding(program, env, variant->name, NULL, NULL, variant) ? variant->name : name;
+    return name;
 }
 
 static bool nominal_slot(ASTNode *program, Environment *env, char **slot) {
@@ -318,7 +342,7 @@ static bool nominal_node(ASTNode *program, Environment *env, ASTNode *node) {
     return true;
 }
 
-bool bind_nominal_records(ASTNode *program, Environment *env) {
+static bool bind_nominal_records_owned(ASTNode *program, Environment *env) {
     const char *owner = env->current_module;
     for (int i = 0; i < program->as.program.count; ++i)
         if (program->as.program.items[i]->type == AST_MODULE_DECL) owner = program->as.program.items[i]->as.module_decl.name;
@@ -409,6 +433,23 @@ bool bind_nominal_records(ASTNode *program, Environment *env) {
         return false;
     }
     return true;
+}
+
+
+/* I resolve aliases in the same declared owner that registered imports.
+ * The environment keeps ownership of its original context on every result. */
+bool bind_nominal_records(ASTNode *program, Environment *env) {
+    char *saved_owner = env->current_module;
+    for (int i = 0; i < program->as.program.count; ++i) {
+        ASTNode *item = program->as.program.items[i];
+        if (item->type == AST_MODULE_DECL) {
+            env->current_module = item->as.module_decl.name;
+            break;
+        }
+    }
+    bool result = bind_nominal_records_owned(program, env);
+    env->current_module = saved_owner;
+    return result;
 }
 
 
