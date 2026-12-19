@@ -162,7 +162,7 @@
 
 ## My per-PR user-guide validation concurrency (#1178)
 
-- [ ] Under #1178 `.github/workflows/userguide_pages.yml` stops putting every event in the single `userguide-pages` cancellation group. Pull requests now use `userguide-pages-pr-<number>`, so a newer push replaces only an older run of the same PR; `push` to `main` and `workflow_dispatch` share `userguide-pages-deploy` with `cancel-in-progress: true` unchanged. A YAML structural comparison against the parent shows only `concurrency.group` changed. `tests/test_ci_workflow.py::UserGuidePagesConcurrencyTests` passes and fails against the old group. This was first reviewed as 1bcd6de3 on the still-open PR1176 and is now carried from `main`; I close it after the reviewed merge and a hosted run under the new group. Follow-up #1661: the pre-existing `CIWorkflowTests` drift.
+- [ ] Under [#1178](https://github.com/jordanhubbard/nanolang/issues/1178) I use `userguide-pages-pr-<number>` for PR validation and `userguide-pages-deploy` for pushes to `main` and manual dispatches. I cancel in-progress runs within each group. PyYAML comparison finds only `concurrency.group` changed. Both regression tests pass with the new group and fail with the original one. I carry the change reviewed in `1bcd6de3` through [PR #1662](https://github.com/jordanhubbard/nanolang/pull/1662). Its [Pages build](https://github.com/jordanhubbard/nanolang/actions/runs/50092234639) passed at `59672fd97`. I keep this item open until the PR merges. I track the pre-existing CI workflow test drift under #1661.
 
 ## My CI workflow tests
 

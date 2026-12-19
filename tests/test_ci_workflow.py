@@ -165,7 +165,7 @@ class CIWorkflowTests(unittest.TestCase):
 
 
 class UserGuidePagesConcurrencyTests(unittest.TestCase):
-    """#1178: PR validations must not share the Pages deployment cancel domain."""
+    """I scope user-guide validation and deployment cancellation under #1178."""
 
     @classmethod
     def setUpClass(cls):
@@ -177,17 +177,18 @@ class UserGuidePagesConcurrencyTests(unittest.TestCase):
         cls.events = workflow.get("on", workflow.get(True))
 
     def test_pull_requests_get_their_own_group(self):
-        group = self.concurrency["group"]
-        self.assertIn("github.event_name == 'pull_request'", group)
-        self.assertIn("github.event.pull_request.number", group)
-        self.assertNotEqual(group, "userguide-pages")
+        pr_group, _, _ = self.concurrency["group"].partition(" || ")
+        self.assertEqual(
+            pr_group,
+            "userguide-pages-${{ github.event_name == 'pull_request'"
+            " && format('pr-{0}', github.event.pull_request.number)",
+        )
 
     def test_non_pr_publishing_keeps_one_shared_group(self):
-        group = self.concurrency["group"]
-        self.assertTrue(group.startswith("userguide-pages-"))
-        self.assertIn("|| 'deploy' }}", group)
+        _, _, deploy_group = self.concurrency["group"].partition(" || ")
+        self.assertEqual(deploy_group, "'deploy' }}")
         self.assertIs(self.concurrency["cancel-in-progress"], True)
-        self.assertIn("push", self.events)
+        self.assertEqual(self.events["push"]["branches"], ["main"])
         self.assertIn("workflow_dispatch", self.events)
 
 
