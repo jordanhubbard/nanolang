@@ -6926,6 +6926,10 @@ check-fast:
 test-selfhost-product-derivation: $(SENTINEL_BOOTSTRAP1) nano_vm nvm2c
 	python3 -m unittest -v tests.test_selfhost_product_derivation
 
+.PHONY: test-ci-workflow
+test-ci-workflow:
+	python3 -m unittest -v tests.test_ci_workflow
+
 .PHONY: test-full-suite-workflow
 # I check the scheduled full-suite workflow and the test-impl split it relies on (#1378).
 test-quick test-units: test-full-suite-workflow
