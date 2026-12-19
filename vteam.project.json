@@ -254,7 +254,8 @@
         "clang",
         "python3",
         "sh",
-        "msys2-clangarm64"
+        "llvm-ar",
+        "pkg-config"
       ],
       "artifacts": [
         "zip"

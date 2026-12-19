@@ -272,8 +272,19 @@ class CiStatusDecisionTests(unittest.TestCase):
         self.decl = gate.load_declaration()
 
     def test_all_required_jobs_successful_allows_promotion(self):
-        d = gate.decide_from_ci_status(ci_status([job(p) for p in REQUIRED]), self.decl, SHA)
+        gate_job = {"name": self.decl["release_policy"]["gate_job"],
+                    "status": "completed", "conclusion": "success"}
+        d = gate.decide_from_ci_status(ci_status([job(p) for p in REQUIRED] + [gate_job]), self.decl, SHA)
         self.assertEqual(d["promotion"], "allowed")
+
+    def test_aggregate_verification_is_required_after_all_legs_pass(self):
+        legs = [job(p) for p in REQUIRED]
+        self.assertEqual(gate.decide_from_ci_status(ci_status(legs), self.decl, SHA)["promotion"], "rejected")
+        failed_gate = {"name": self.decl["release_policy"]["gate_job"],
+                       "status": "completed", "conclusion": "failure"}
+        decision = gate.decide_from_ci_status(ci_status(legs + [failed_gate]), self.decl, SHA)
+        self.assertEqual(decision["promotion"], "rejected")
+        self.assertEqual(decision["gate"]["state"], "failure")
 
     def test_partial_platform_success_is_rejected(self):
         jobs = [job("linux-amd64"), job("macos-arm64"), job("windows-arm64", "failure")]

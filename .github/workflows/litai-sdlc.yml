@@ -8,8 +8,8 @@ name: literate-ai SDLC
 # job re-hashes every receipt, log and package and refuses unless every required
 # platform passed at this commit.
 #
-# Windows: I have no native Windows build today (#1685). The windows-arm64 leg
-# still runs the real cycle so its receipt records the truth.
+# My Windows release-platform workflow uses CLANGARM64. This workflow
+# continues to qualify the separate literate-ai lifecycle under #1687.
 on:
   workflow_dispatch:
     inputs:
@@ -46,7 +46,7 @@ jobs:
             runner: xcode-27
           - platform: windows-arm64
             runner: windows-11-arm
-            known_blocker: '#1685'
+            known_blocker: '#1687'
     defaults:
       run:
         shell: bash

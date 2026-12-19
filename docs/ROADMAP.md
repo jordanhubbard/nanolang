@@ -48,6 +48,7 @@
 - [ ] Under #1685 I preserve the 64-bit integer slot in my mixed float/integer VM FFI dispatcher on Windows, where C `long` holds 32 bits.
 - [ ] Under #1685 I require the live CI decision to wait for the aggregate evidence-verification job, including when every individual leg passed.
 - [ ] Under #1685 I require a passing Windows ARM64 `test_suite` receipt at the candidate commit. I verify the runnable Windows ARM64 archive and `SHA256SUMS` through my release platform matrix and keep partial platform promotion disabled.
+- [ ] Under #1687 I bring my pinned Windows ARM64 SDLC lifecycle onto the native toolchain. In [run 50478789872](https://github.com/jordanhubbard/nanolang/actions/runs/50478789872) my authority stage passed. The build stage selected x86_64 MinGW and failed to link `generate_module_index` against Win32 compatibility functions. I keep this release gate open independently of the Windows artifact matrix.
 - [ ] Under #1716 I qualify my isolated FFI coprocess, VM daemon, and service shadows on native Windows ARM64. I exercise child termination and recovery on `windows-11-arm`.
 
 ## My pre-release `make examples` qualification (#1680)

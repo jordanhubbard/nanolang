@@ -205,7 +205,10 @@ jobs:
       - name: Collect and verify release artifacts
         run: |
           mkdir -p "release/$RELEASE"
-          find legs -path '*/dist/*' -type f ! -name SHA256SUMS -exec cp {} "release/$RELEASE/" \;
+          jq -r '.release_artifacts[] | [.platform, .name] | @tsv' "receipt/release-platform-$RELEASE.json" |
+            while IFS=$'\t' read -r platform name; do
+              cp "legs/release-platform-$platform/dist/$name" "release/$RELEASE/"
+            done
           cp receipt/SHA256SUMS "release/$RELEASE/SHA256SUMS"
           (cd "release/$RELEASE" && sha256sum -c SHA256SUMS)
 
