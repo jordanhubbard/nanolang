@@ -62,7 +62,16 @@ IS_SELFHOSTED := $(or $(findstring nanoc_stage1,$(COMPILER)),$(findstring nanoc_
 # The readline module links libreadline via pkg-config. Skip readline-
 # dependent examples when it is not installed so `make examples` stays green
 # on hosts without the development package.
-READLINE_AVAILABLE := $(shell sh -c 'if command -v pkg-config >/dev/null 2>&1; then pkg-config --exists readline >/dev/null 2>&1 && echo yes; elif [ -x /opt/homebrew/bin/pkg-config ]; then /opt/homebrew/bin/pkg-config --exists readline >/dev/null 2>&1 && echo yes; fi')
+READLINE_AVAILABLE := $(shell \
+	if [ "$$(uname -s)" = Darwin ]; then \
+		kegs=/opt/homebrew/opt/readline/lib/pkgconfig:/usr/local/opt/readline/lib/pkgconfig; \
+		export PKG_CONFIG_PATH="$${PKG_CONFIG_PATH:+$$PKG_CONFIG_PATH:}$$kegs"; \
+	fi; \
+	if command -v pkg-config >/dev/null 2>&1; then \
+		pkg-config --exists readline >/dev/null 2>&1 && echo yes; \
+	elif [ -x /opt/homebrew/bin/pkg-config ]; then \
+		/opt/homebrew/bin/pkg-config --exists readline >/dev/null 2>&1 && echo yes; \
+	fi)
 # SDL2 links via pkg-config sdl2; ncurses/mujoco are probed by compiler/loader.
 SDL_AVAILABLE := $(shell sh -c 'if command -v pkg-config >/dev/null 2>&1; then pkg-config --exists sdl2 >/dev/null 2>&1 && echo yes; elif [ -x /opt/homebrew/bin/pkg-config ]; then /opt/homebrew/bin/pkg-config --exists sdl2 >/dev/null 2>&1 && echo yes; fi')
 NCURSES_AVAILABLE := $(shell sh -c 'if command -v pkg-config >/dev/null 2>&1 && (pkg-config --exists ncursesw >/dev/null 2>&1 || pkg-config --exists ncurses >/dev/null 2>&1); then echo yes; elif [ -x /opt/homebrew/bin/pkg-config ] && (/opt/homebrew/bin/pkg-config --exists ncursesw >/dev/null 2>&1 || /opt/homebrew/bin/pkg-config --exists ncurses >/dev/null 2>&1); then echo yes; elif command -v ncurses-config >/dev/null 2>&1; then echo yes; elif [ -f /usr/include/ncurses.h ] || [ -f /usr/local/include/ncurses.h ] || [ -f /opt/homebrew/include/ncurses.h ]; then echo yes; fi')

@@ -1581,8 +1581,15 @@ static bool pkg_config_command(char *cmd, size_t capacity, const char *package, 
 #ifdef __APPLE__
     char search[4096];
     const char *inherited = getenv("PKG_CONFIG_PATH");
-    int n = snprintf(search, sizeof(search), "/opt/homebrew/opt/%s/lib/pkgconfig:/usr/local/opt/%s/lib/pkgconfig:%s",
-                     package, package, inherited ? inherited : "");
+    /* I resolve SDL2_mixer's private fluidsynth dependency, which requires
+     * keg-only readline even for a dynamic build's existence and flag queries. */
+    const char *mixer_deps = strcmp(package, "SDL2_mixer") == 0
+        ? ":/opt/homebrew/opt/readline/lib/pkgconfig:/usr/local/opt/readline/lib/pkgconfig"
+        : "";
+    int n = snprintf(search, sizeof(search),
+                     "/opt/homebrew/opt/%s/lib/pkgconfig:/usr/local/opt/%s/lib/pkgconfig%s%s%s",
+                     package, package, inherited && *inherited ? ":" : "",
+                     inherited ? inherited : "", mixer_deps);
     if (n < 0 || (size_t)n >= sizeof(search) ||
         !module_append_path_flag(cmd, capacity, "PKG_CONFIG_PATH=", search)) return false;
 #endif
