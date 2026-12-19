@@ -2,6 +2,8 @@
 
 - [ ] Under [#1048](https://github.com/jordanhubbard/nanolang/issues/1048), I classify hosted CI failures from job logs and runner annotations, and allow one targeted rerun per run for a transient infrastructure failure. I require refusal cases for test failures, incomplete evidence, and exhausted retries.
 - [ ] Under #1048 I retain long-job command logs as attempt-specific artifacts, checkpoint the Ubuntu qualification diagnostics before the long tests, and measure memory and CPU on both the Ubuntu compiler-contracts leg and its split contract-effects leg. I compare the effects result with the earlier #1057 allocation failure and record the hosted measurements before closing.
+- [x] Under #1048 I remove the undefined `matrix.allow_failure` reference in Build and Test. My sole matrix entry already evaluated the fallback as false. `actionlint` checks both affected workflows.
+- [ ] Under #1048 I distinguish the existing #1718 `lexical_string` test failure from resource starvation. My local NanoVirt effects run reproduced the string-return assertion while the bounded-memory duplicate-field control passed. I still require the hosted resource artifacts.
 
 - [x] I align the main-based CI workflow test with the retired coverage jobs under #1661, keeping the existing sanitizer checks. I run the workflow contract in Build and Test before compiler build.
 
