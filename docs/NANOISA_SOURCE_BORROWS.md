@@ -2,7 +2,7 @@
 
 I implement a first paired ordinary-source NanoISA borrow producer under task_ed70242ac4d83be7b2327da7ece387ad and task_71821d84befc46e198795122c1112a27. Retained metadata alone does not admit source borrows. Both producers now route only my complete closed profile through checked lowering; unsupported shapes still refuse publication. My [measured acceptance](evidence/source-borrow-emission.md) keeps the broader parents open.
 
-## My bounded source profile
+## My initial bounded source profile
 
 I admit finite non-generic resource records whose declared fields are int or bool scalars, one zero-argument int-returning main entry and one directly called nonrecursive int/bool-result helper with one through eight explicit &T or &mut T parameters. No globals, runtime initializers, imports, passive blocks, callbacks, deeper calls, aggregate results, escaping/stored references or heap fields. Borrow arguments initially name a local root; nested paths follow separate acceptance. My [multi-parameter contract](NANOISA_MULTI_SOURCE_BORROWS.md) retains each formal's exact caller-origin mapping. Ordinary scalar locals/expressions and direct borrowed field reads/exclusive writes retain existing source checks.
 
@@ -63,3 +63,28 @@ qualified caller/helper runtime provenance. Temporary observations follow all
 inherited formal descriptors; exact construction, moves and full consumption
 reuse my existing ownership machinery. The helper result remains scalar, and
 additional calls or owned parameters remain outside this bounded profile.
+
+
+## My mixed borrow and value calls (#1691)
+
+I admit up to eight functions in a standalone, acyclic ownership call graph.
+My entry takes no arguments and returns an integer. Other functions can take
+value and borrowed parameters in the same signature. I retain the exact
+nominal layout and shared or exclusive mode for each scalar-leaf borrow.
+I check each live reference against the caller's active holds and check the
+callee against its declared modes. Reference parameters occupy their formal
+reference slots for the activation.
+
+I use the existing `CALL_REF callee base` encoding. A borrowed formal at
+position `i` uses reference slot `base + i`. Mode-zero arguments use a compact
+stack suffix in declaration order. I evaluate source arguments left to right
+and hold each borrowed place through the call. Calls with only mode-zero
+parameters use `CALL`. Both producers emit the same ownership contract, which
+NanoVM and `nvm2c` verify before execution.
+
+I lower branches and early returns through the existing ownership checks.
+I support string concatenation, integer formatting, and string output in
+the standalone graph. My shadow module uses a synthetic entry and retains
+the ordinary functions, so `shadow main` can call `main`. The synthetic entry
+counts toward the eight-function limit. I show these forms together in
+[`nl_ownership_borrows.nano`](../examples/language/nl_ownership_borrows.nano).

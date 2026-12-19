@@ -3862,7 +3862,7 @@ nano-emacs: $(COMPILER_C) check-deps-sdl $(BIN_DIR)/nano_emacs_worker
 
 # Build every example as sandboxed NanoVM bytecode (bin/vm_<name>.nvm), run by
 # bin/nano_vm. Every eligible source must lower successfully.
-examples-vm-build vm-examples: nano_virt nano_vm
+examples-vm-build vm-examples: nano_virt nano_vm $(COMPILER)
 	@echo ""
 	@echo "=========================================="
 	@echo "🧩 Building NanoVM example bytecode"

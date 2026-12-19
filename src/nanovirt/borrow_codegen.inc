@@ -1,6 +1,7 @@
 /* I lower a closed source borrow profile; ordinary lowering stays separate.
  * Every accepted module passes its exact owned or mixed verifier conjunction. */
 #include "nanoisa/retained_layouts.h"
+#include "nanoisa/affine_bytecode.h"
 #include "nanoisa/ownership_contracts.h"
 #include "nanoisa/verifier.h"
 #include "nanoisa/mixed_samples_internal.h"
@@ -47,7 +48,7 @@ typedef struct {
     struct BorrowAffineUse { ASTNode *node; uint32_t function; const char *path; } *affine_uses;
     size_t affine_use_count, affine_use_capacity;
     ASTNode *current_program;
-    ASTNode *records[MAX_STRUCT_DEFS], *helper, *functions[8];
+    ASTNode *records[MAX_STRUCT_DEFS], *functions[NVM_OWNED_MAX_FUNCTIONS];
     BorrowUnion unions[256];
     BorrowEffect effects[256];
     unsigned effect_count, handler_depth;
@@ -59,7 +60,7 @@ typedef struct {
     uint32_t global_layouts[256];
     unsigned global_count;
     unsigned function_count, current_function;
-    bool value_graph, mixed, mixed_arrays, owner_arrays;
+    bool has_borrow, mixed, mixed_arrays, owner_arrays;
     bool ordinary[MAX_STRUCT_DEFS];
     uint32_t result_layout, expression_layout;
     unsigned record_count, union_count, count, control_depth;
@@ -74,7 +75,8 @@ typedef struct {
     uint8_t tags[256], modes[256];
     uint32_t layouts[256];
     int16_t variants[256];
-    bool live[256], disposal_pending[256], mutable[256], helper_body, returned, transferred, consuming;
+    bool live[256], disposal_pending[256], mutable[256], returned, transferred;
+    unsigned next_reference, reference_limit;
     uint8_t result;
     uint8_t *contracts;
     size_t contract_size, contract_capacity;
@@ -188,6 +190,9 @@ static uint8_t borrow_local_tag(Type type) {
 /* I keep parameter transport separate from resource-leaf eligibility. */
 static uint8_t borrow_parameter_tag(Type type) {
     return type==TYPE_STRING?TAG_STRING:borrow_tag(type);
+}
+static uint8_t borrow_parameter_mode(Type type) {
+    return type==TYPE_BORROW_MUT?2:type==TYPE_BORROW_SHARED?1:0;
 }
 static uint8_t borrow_type_info_tag(const TypeInfo *info) {
     if(!info || info->generic_name || info->type_param_count)return TAG_VOID;
@@ -437,6 +442,13 @@ static bool borrow_place(BorrowCG *b,ASTNode *n,BorrowPlace *place) {
         place->fields[place->length++]=(uint16_t)field;place->layout=(unsigned)child;return true;
     }
     borrow_error(b,n,"a root-local resource field chain");return false;
+}
+static unsigned borrow_reserve_references(BorrowCG *b,unsigned count) {
+    unsigned first=b->next_reference;
+    b->next_reference+=count;
+    if(b->next_reference>b->reference_limit)b->reference_limit=b->next_reference;
+    if(b->reference_limit>NVM_AFFINE_MAX_LOCALS)borrow_error(b,NULL,"bounded temporary reference slots");
+    return first;
 }
 static void borrow_reference(BorrowCG *b,const BorrowPlace *place,unsigned reference,uint8_t mode) {
     if(!borrow_leaf(b,place->layout)){borrow_error(b,NULL,"a scalar-leaf resource referent");return;}
@@ -717,7 +729,6 @@ static uint8_t borrow_expr(BorrowCG *b,ASTNode *n) {
         if(borrow_array_builtin(b,n,&array_result))return array_result;
     }
     if(n->type==AST_STRING) {
-        if(!b->value_graph){borrow_error(b,n,"string literals only in a value-call graph");return TAG_VOID;}
         const char *raw=n->as.string_val;
         for(size_t i=0;raw[i];i++)if(raw[i]=='\\' && raw[i+1]) {
             if(raw[++i]=='0'){borrow_error(b,n,"string literals without embedded NUL");return TAG_VOID;}
@@ -801,16 +812,15 @@ static uint8_t borrow_expr(BorrowCG *b,ASTNode *n) {
             for(unsigned i=0;i<place.length;i++)emit_op(cg,OP_AGG_GET,place.fields[i]);
             emit_op(cg,OP_AGG_GET,field);borrow_checked_read(b,n);return tag;
         }
-        if(tag==TAG_STRING && b->value_graph && !place.length && !b->modes[place.root]) {
+        if(tag==TAG_STRING && !b->has_borrow && !place.length && !b->modes[place.root]) {
             emit_op(cg,OP_LOAD_LOCAL,place.root);emit_op(cg,OP_AGG_GET,field);borrow_checked_read(b,n);return TAG_STRING;
         }
         if(!tag || !borrow_leaf(b,place.layout)){borrow_error(b,n,"a scalar field of a leaf resource record");return TAG_VOID;}
         /* I keep temporary local observations after inherited helper formals. */
-        unsigned reference=b->modes[place.root]?(unsigned)place.root:
-            b->helper_body?(unsigned)b->helper->as.function.param_count:0;
+        unsigned reference=b->modes[place.root]?(unsigned)place.root:borrow_reserve_references(b,1);
         if(!b->modes[place.root]) { emit_op(cg,OP_REGION_BEGIN);borrow_reference(b,&place,reference,1); }
         emit_op(cg,OP_REF_GET,reference,field);
-        if(!b->modes[place.root])emit_op(cg,OP_REGION_END);
+        if(!b->modes[place.root]) { emit_op(cg,OP_REGION_END);b->next_reference=reference; }
         borrow_checked_read(b,n);
         return tag;
     }
@@ -847,7 +857,8 @@ static uint8_t borrow_expr(BorrowCG *b,ASTNode *n) {
                 case TOKEN_GT:opcode=OP_F64_GT;result=TAG_BOOL;break;
                 case TOKEN_GE:opcode=OP_F64_GE;result=TAG_BOOL;break;default:break;
             }
-            if(left==TAG_STRING && b->value_graph) {
+            if(left==TAG_STRING) {
+                if(op==TOKEN_PLUS && !borrow_arrays(b))opcode=OP_STR_CONCAT;
                 if(op==TOKEN_EQ){opcode=OP_EQ;result=TAG_BOOL;}
                 if(op==TOKEN_NE){opcode=OP_NE;result=TAG_BOOL;}
             }
@@ -864,7 +875,7 @@ static uint8_t borrow_expr(BorrowCG *b,ASTNode *n) {
         }
         borrow_error(b,n,"supported exact-tag scalar operators");return TAG_VOID;
     }
-    if(n->type==AST_MODULE_QUALIFIED_CALL && b->value_graph) {
+    if(n->type==AST_MODULE_QUALIFIED_CALL) {
         ASTNode call={0};
         call.type=AST_CALL;call.line=n->line;call.column=n->column;
         char qualified[4096];
@@ -899,7 +910,7 @@ static uint8_t borrow_expr(BorrowCG *b,ASTNode *n) {
         /* ARR_GET may produce VOID; the complete mixed verifier retains that obligation. */
         emit_op(cg,OP_ARR_GET);return TAG_FLOAT;
     }
-    if(n->type==AST_CALL && b->value_graph && !n->as.call.func_expr &&
+    if(n->type==AST_CALL && !n->as.call.func_expr &&
        !n->as.call.borrow_mode && n->as.call.name &&
        (!strcmp(n->as.call.name,"print") || !strcmp(n->as.call.name,"println")) &&
        borrow_function_index(b,n->as.call.name)<0 && !borrow_value_bound(b,n->as.call.name)) {
@@ -924,7 +935,15 @@ static uint8_t borrow_expr(BorrowCG *b,ASTNode *n) {
             return result;
         }
     }
-    if(n->type==AST_CALL && b->value_graph) {
+    if(n->type==AST_CALL && !borrow_arrays(b) && !n->as.call.func_expr &&
+       !n->as.call.borrow_mode && n->as.call.name && !strcmp(n->as.call.name,"int_to_string") &&
+       borrow_function_index(b,n->as.call.name)<0 && !borrow_value_bound(b,n->as.call.name)) {
+        if(n->as.call.arg_count!=1 || borrow_expr(b,n->as.call.args[0])!=TAG_INT) {
+            borrow_error(b,n,"one integer to format as a string");return TAG_VOID;
+        }
+        emit_op(cg,OP_STR_FROM_INT);return TAG_STRING;
+    }
+    if(n->type==AST_CALL) {
         int target=n->as.call.func_expr?-1:borrow_function_index(b,n->as.call.name);
         if(target<=0 || n->as.call.borrow_mode || borrow_value_bound(b,n->as.call.name)) {
             borrow_error(b,n,"an unshadowed direct non-entry value-call target");return TAG_VOID;
@@ -933,8 +952,37 @@ static uint8_t borrow_expr(BorrowCG *b,ASTNode *n) {
         if(n->as.call.arg_count!=function->as.function.param_count) {
             borrow_error(b,n,"the exact declared value-call arity");return TAG_VOID;
         }
+        bool borrowed=false;
+        for(int i=0;i<n->as.call.arg_count;i++) borrowed|=borrow_parameter_mode(function->as.function.params[i].type)!=0;
+        unsigned reference=b->next_reference;
+        if(borrowed) {
+            borrow_reserve_references(b,(unsigned)n->as.call.arg_count);
+            emit_op(cg,OP_REGION_BEGIN);
+        }
+        BorrowPlace places[8];uint8_t modes[8]={0};
         for(int i=0;i<n->as.call.arg_count && !cg->had_error;i++) {
             Parameter *p=&function->as.function.params[i];ASTNode *argument=n->as.call.args[i];
+            uint8_t mode=borrow_parameter_mode(p->type);
+            if(mode) {
+                if(argument->type!=AST_CALL || argument->as.call.borrow_mode!=mode || argument->as.call.arg_count!=1) {
+                    borrow_error(b,argument,"an explicit matching borrowed argument");return TAG_VOID;
+                }
+                BorrowPlace place;
+                if(!borrow_place(b,argument->as.call.args[0],&place))return TAG_VOID;
+                int local=place.root;
+                int layout=borrow_record(b,p->struct_type_name);
+                if(!b->live[local] || b->modes[local] || b->disposal_pending[local] ||
+                   layout<0 || place.layout!=(uint32_t)layout || (mode==2 && !b->mutable[local])) {
+                    borrow_error(b,argument,"exact live caller ownership and mutable exclusive authority");return TAG_VOID;
+                }
+                for(int j=0;j<i;j++)if(modes[j] && borrow_overlap(&places[j],&place) && (mode==2 || modes[j]==2)) {
+                    borrow_error(b,argument,"disjoint places for every exclusive argument");return TAG_VOID;
+                }
+                places[i]=place;modes[i]=mode;
+                borrow_checked_place(b,n,argument,(unsigned)i);
+                borrow_reference(b,&place,reference+(unsigned)i,mode);
+                continue;
+            }
             borrow_affine_use(b,argument);
             int union_instance=borrow_named_union_instance(b,p->type_info,p->struct_type_name);
             if(union_instance>=0) {
@@ -961,56 +1009,17 @@ static uint8_t borrow_expr(BorrowCG *b,ASTNode *n) {
         }
         if(cg->had_error)return TAG_VOID;
         borrow_dispose_patterns(b);
-        emit_op(cg,OP_CALL,(uint32_t)target);
+        if(borrowed) {
+            emit_op(cg,OP_CALL_REF,(uint32_t)target,reference);
+            emit_op(cg,OP_REGION_END);
+            b->next_reference=reference;
+        } else emit_op(cg,OP_CALL,(uint32_t)target);
         uint8_t result=borrow_result_tag(b,function);
         b->expression_layout=result==TAG_ARRAY?borrow_array_type(b,function->as.function.return_type_info,n):result==TAG_UNION?(uint32_t)borrow_named_union_instance(b,function->as.function.return_type_info,function->as.function.return_struct_type_name):
             (uint32_t)borrow_record(b,function->as.function.return_struct_type_name);
         return result;
     }
-    if(n->type==AST_CALL && !b->helper_body && !n->as.call.func_expr &&
-       n->as.call.name && !strcmp(n->as.call.name,b->helper->as.function.name) &&
-       n->as.call.arg_count==b->helper->as.function.param_count) {
-        if(b->consuming) {
-            ASTNode *argument=n->as.call.args[0];
-            int local=argument->type==AST_IDENTIFIER?borrow_local(b,argument->as.identifier):-1;
-            int layout=borrow_record(b,b->helper->as.function.params[0].struct_type_name);
-            if(n->as.call.borrow_mode || local<0 || !b->live[local] || b->modes[local] ||
-               b->tags[local]!=TAG_STRUCT || b->disposal_pending[local] || layout<0 ||
-               b->layouts[local]!=(uint32_t)layout) {
-                borrow_error(b,n,"one named live exact whole owner for my consuming helper");return TAG_VOID;
-            }
-            emit_op(cg,OP_OWN_MOVE_LOCAL,local);b->live[local]=false;
-            emit_op(cg,OP_CALL,(uint32_t)1);
-            return borrow_tag(b->helper->as.function.return_type);
-        }
-        BorrowPlace places[8];uint8_t modes[8];
-        emit_op(cg,OP_REGION_BEGIN);
-        for(int i=0;i<n->as.call.arg_count;i++) {
-            ASTNode *arg=n->as.call.args[i];Parameter *parameter=&b->helper->as.function.params[i];
-            uint8_t mode=parameter->type==TYPE_BORROW_MUT?2:1;
-            if(arg->type!=AST_CALL || arg->as.call.borrow_mode!=mode || arg->as.call.arg_count!=1 ||
-               (arg->as.call.args[0]->type!=AST_IDENTIFIER && arg->as.call.args[0]->type!=AST_FIELD_ACCESS)) {
-                borrow_error(b,n,"an explicit matching root-local borrowed argument");return TAG_VOID;
-            }
-            BorrowPlace place;
-            if(!borrow_place(b,arg->as.call.args[0],&place))return TAG_VOID;
-            int local=place.root;
-            int layout=borrow_record(b,parameter->struct_type_name);
-            if(local<0 || !b->live[local] || b->modes[local] || b->tags[local]!=TAG_STRUCT ||
-               layout<0 || place.layout!=(uint32_t)layout || (mode==2 && !b->mutable[local])) {
-                borrow_error(b,n,"exact live caller ownership and mutable exclusive authority");return TAG_VOID;
-            }
-            for(int j=0;j<i;j++)if(borrow_overlap(&places[j],&place) && (mode==2 || modes[j]==2)) {
-                borrow_error(b,n,"disjoint places for every exclusive argument");return TAG_VOID;
-            }
-            places[i]=place;modes[i]=mode;
-            borrow_checked_place(b,n,arg,(unsigned)i);
-            borrow_reference(b,&place,(unsigned)i,mode);
-        }
-        emit_op(cg,OP_CALL_REF,(uint32_t)1,0);emit_op(cg,OP_REGION_END);
-        return borrow_tag(b->helper->as.function.return_type);
-    }
-    borrow_error(b,n,"straight-line scalar expressions and one borrowed helper");return TAG_VOID;
+    borrow_error(b,n,"expressions with exact scalar or ownership types");return TAG_VOID;
 }
 static bool borrow_owner(BorrowCG *b,ASTNode *value,unsigned layout) {
     borrow_affine_use(b,value);
@@ -1057,7 +1066,7 @@ static bool borrow_owner(BorrowCG *b,ASTNode *value,unsigned layout) {
     } else if(value->type==AST_MATCH) {
         if(borrow_match_expr(b,value,TAG_STRUCT,layout)!=TAG_STRUCT)return false;
     } else if((value->type==AST_CALL || value->type==AST_MODULE_QUALIFIED_CALL || value->type==AST_EFFECT_OP ||
-               value->type==AST_HANDLE_EXPR || value->type==AST_EFFECT_HANDLER) && b->value_graph) {
+               value->type==AST_HANDLE_EXPR || value->type==AST_EFFECT_HANDLER)) {
         if(borrow_expr(b,value)!=TAG_STRUCT || b->expression_layout!=layout) {
             borrow_error(b,value,"an exact owned call result");return false;
         }
@@ -1469,8 +1478,8 @@ static void borrow_body(BorrowCG *b,ASTNode *body,bool shadow) {
                     emit_op(cg,owned?OP_OWN_STORE_LOCAL:OP_STORE_LOCAL,slot);borrow_name_begin(b,(unsigned)slot,n->as.let.name);continue;
                 }
                 if(borrow_arrays(b) && n->as.let.var_type==TYPE_ARRAY && n->as.let.element_type==TYPE_FLOAT)declared=TAG_ARRAY;
-                if((n->as.let.var_type!=TYPE_UNKNOWN && tag!=declared) || (tag!=TAG_INT && tag!=TAG_BOOL && tag!=TAG_FLOAT && !(b->value_graph && tag==TAG_STRING) && !(borrow_arrays(b) && tag==TAG_ARRAY))) {
-                    borrow_error(b,n,"int/bool/float locals or value-graph STRING locals");break;
+                if((n->as.let.var_type!=TYPE_UNKNOWN && tag!=declared) || (tag!=TAG_INT && tag!=TAG_BOOL && tag!=TAG_FLOAT && tag!=TAG_STRING && !(borrow_arrays(b) && tag==TAG_ARRAY))) {
+                    borrow_error(b,n,"int, bool, float or string locals");break;
                 }
                 int slot=borrow_slot(b,n->as.let.name,tag,NVM_V2_NO_INDEX,0,n->as.let.is_mut);
                 emit_op(cg,OP_STORE_LOCAL,slot);
@@ -1479,9 +1488,9 @@ static void borrow_body(BorrowCG *b,ASTNode *body,bool shadow) {
         } else if(n->type==AST_PRINT) {
             if(b->owner_arrays){borrow_error(b,n,"STRING print outside the owner ARRAY profile");break;}
             const char *name=n->as.print.is_println?"println":"print";
-            if(!b->value_graph || borrow_function_index(b,name)>=0 || borrow_value_bound(b,name) ||
+            if(borrow_function_index(b,name)>=0 || borrow_value_bound(b,name) ||
                borrow_expr(b,n->as.print.expr)!=TAG_STRING) {
-                borrow_error(b,n,"an unshadowed immutable string print in a value-call graph");break;
+                borrow_error(b,n,"an unshadowed print with one string operand");break;
             }
             emit_op(cg,n->as.print.is_println?OP_PRINTLN:OP_PRINT);
         } else if(n->type==AST_ASSERT) {
@@ -1558,11 +1567,11 @@ static void borrow_body(BorrowCG *b,ASTNode *body,bool shadow) {
             } else if(borrow_expr(b,n->as.return_stmt.value)!=b->result)borrow_error(b,n,"the declared scalar return type");
             if(!borrow_consumed(b,0,n))break;
             borrow_cleanup(b,0);emit_op(cg,OP_RET);b->returned=true;
-        } else if(n->type==AST_CALL || n->type==AST_EFFECT_OP || n->type==AST_HANDLE_EXPR || n->type==AST_EFFECT_HANDLER) {
+        } else if(n->type==AST_CALL || n->type==AST_MODULE_QUALIFIED_CALL || n->type==AST_EFFECT_OP || n->type==AST_HANDLE_EXPR || n->type==AST_EFFECT_HANDLER) {
             uint8_t tag=borrow_expr(b,n);
             if(borrow_owned_type(b,tag,b->expression_layout)){borrow_error(b,n,"explicit consumption of an owned call result");break;}
             if(tag!=TAG_VOID || n->type==AST_EFFECT_OP || n->type==AST_HANDLE_EXPR || n->type==AST_EFFECT_HANDLER)emit_op(cg,OP_POP);
-        } else {borrow_error(b,n,"straight-line let/set/assert/call/return statements");break;}
+        } else {borrow_error(b,n,"supported statements in an owned body");break;}
     }
     if((shadow || b->control_depth) && borrow_consumed(b,first,body))borrow_cleanup(b,first);
     if(shadow || b->control_depth){borrow_names_end(b,first);for(unsigned i=first;i<b->count;i++)b->names[i]=NULL;}
@@ -1570,9 +1579,10 @@ static void borrow_body(BorrowCG *b,ASTNode *body,bool shadow) {
 #include "borrow_effect_codegen.inc"
 
 static void borrow_function(BorrowCG *b,ASTNode *function,bool shadows,unsigned index) {
-    CG *cg=b->cg;b->count=0;b->control_depth=0;b->handler_depth=0;b->returned=false;b->transferred=false;b->loop=NULL;b->helper_body=index!=0;
+    CG *cg=b->cg;b->count=0;b->control_depth=0;b->handler_depth=0;b->returned=false;b->transferred=false;b->loop=NULL;
+    b->next_reference=b->reference_limit=index?(unsigned)function->as.function.param_count:0;
     b->current_program=borrow_defining_program(b,function);
-    b->current_function=index;b->current_source=function;b->affine_synthetic=shadows;if(b->value_graph)b->helper=function;
+    b->current_function=index;b->current_source=function;b->affine_synthetic=shadows;
     b->result=index?borrow_result_tag(b,function):TAG_INT;
     b->result_layout=b->result==TAG_STRUCT?(uint32_t)borrow_record(b,function->as.function.return_struct_type_name):
         b->result==TAG_UNION?(uint32_t)borrow_named_union_instance(b,function->as.function.return_type_info,function->as.function.return_struct_type_name):
@@ -1582,9 +1592,9 @@ static void borrow_function(BorrowCG *b,ASTNode *function,bool shadows,unsigned 
             Parameter *p=&function->as.function.params[i];
             int union_instance=borrow_named_union_instance(b,p->type_info,p->struct_type_name);
             uint8_t tag=b->effect_count && p->type==TYPE_ARRAY?TAG_ARRAY:union_instance>=0?TAG_UNION:
-                b->value_graph && p->type!=TYPE_STRUCT?borrow_parameter_tag(p->type):TAG_STRUCT;
+                p->type==TYPE_STRUCT || borrow_parameter_mode(p->type)?TAG_STRUCT:borrow_parameter_tag(p->type);
             uint32_t layout=tag==TAG_ARRAY?borrow_array_type(b,p->type_info,function):union_instance>=0?(uint32_t)union_instance:(uint32_t)borrow_record(b,p->struct_type_name);
-            borrow_slot(b,p->name,tag,layout,b->value_graph?0:p->type==TYPE_BORROW_MUT?2:1,false);
+            borrow_slot(b,p->name,tag,layout,borrow_parameter_mode(p->type),false);
             borrow_name_begin(b,(unsigned)i,p->name);
         }
     }
@@ -1612,6 +1622,7 @@ static void borrow_function(BorrowCG *b,ASTNode *function,bool shadows,unsigned 
         }
     }
     borrow_names_end(b,0);
+    while(!cg->had_error && b->count<b->reference_limit)borrow_slot(b,NULL,TAG_INT,NVM_V2_NO_INDEX,0,false);
     borrow_word(b,b->count,2);borrow_word(b,index?(uint32_t)function->as.function.param_count:0,2);
     borrow_descriptor(b,b->result,0,b->result_layout);
     for(unsigned i=0;i<b->count;i++)borrow_descriptor(b,b->tags[i],b->modes[i],b->layouts[i]);
@@ -1824,7 +1835,7 @@ static CodegenResult codegen_borrow_compile(ASTNode *program,Environment *env,Mo
     CodegenResult out={0};CG *cg=calloc(1,sizeof(*cg));BorrowCG *b=calloc(1,sizeof(*b));
     if(!cg || !b){free(cg);free(b);snprintf(out.error_msg,sizeof(out.error_msg),"I cannot allocate my source borrow compiler");return out;}
     b->cg=cg;b->env=env;b->checked_borrows=checked_borrows;b->source_modules=modules;b->root_file=env_current_file(env);cg->env=env;cg->module=nvm_module_new();cg->code=malloc(CODE_INITIAL);cg->code_cap=CODE_INITIAL;
-    ASTNode *entry=NULL,*declared[8];unsigned declared_count=0;bool has_borrow=false;
+    ASTNode *entry=NULL,*declared[NVM_OWNED_MAX_FUNCTIONS];unsigned declared_count=0;
     if(!cg->module || !cg->code)borrow_error(b,NULL,"available module storage");
     unsigned module_count=modules && modules->count>0?(unsigned)modules->count:0;
     if(module_count>256)borrow_error(b,NULL,"at most 256 dependency source modules");
@@ -1889,20 +1900,18 @@ static CodegenResult codegen_borrow_compile(ASTNode *program,Environment *env,Mo
                 borrow_error(b,n,"the declared module introspection signature");
         } else if(n->type==AST_FUNCTION && !n->as.function.is_extern) {
             if(b->programs[p]==program && !strcmp(n->as.function.name,"main")){if(entry)borrow_error(b,n,"one main entry");entry=n;}
-            else b->helper=n;
-            if(declared_count==8){borrow_error(b,n,"at most eight emitted functions");break;}
+            if(declared_count==NVM_OWNED_MAX_FUNCTIONS){borrow_error(b,n,"at most eight emitted functions");break;}
             for(unsigned j=0;j<declared_count;j++)if(borrow_defining_program(b,declared[j])==b->programs[p] && !strcmp(declared[j]->as.function.name,n->as.function.name))borrow_error(b,n,"distinct function declarations");
             declared[declared_count++]=n;
-            for(int j=0;j<n->as.function.param_count;j++)if(n->as.function.params[j].type==TYPE_BORROW_SHARED || n->as.function.params[j].type==TYPE_BORROW_MUT)has_borrow=true;
+            for(int j=0;j<n->as.function.param_count;j++)if(n->as.function.params[j].type==TYPE_BORROW_SHARED || n->as.function.params[j].type==TYPE_BORROW_MUT)b->has_borrow=true;
         } else if(n->type!=AST_SHADOW && n->type!=AST_IMPORT && n->type!=AST_MODULE_DECL && n->type!=AST_EFFECT_DECL)
-            borrow_error(b,n,"only resource records, scalar unions, main, one helper and selected shadows");
+            borrow_error(b,n,"resource declarations, exact functions and selected shadows");
     }
     for(unsigned p=0;p<b->program_count && !cg->had_error;p++)borrow_collect_unions(b,b->programs[p]);
     if(b->effect_count)for(unsigned p=0;p<b->program_count && !cg->had_error;p++)borrow_collect_unions(b,b->programs[p]);
-    b->value_graph=!has_borrow;b->consuming=b->value_graph;
-    if(b->effect_count && (!b->value_graph || borrow_arrays(b)))
+    if(b->effect_count && (b->has_borrow || borrow_arrays(b)))
         borrow_error(b,NULL,"effect signatures outside my private array-field profiles");
-    if(b->global_count && (!b->value_graph || borrow_arrays(b)))
+    if(b->global_count && (b->has_borrow || borrow_arrays(b)))
         borrow_error(b,NULL,"typed globals in the standalone owned value graph");
     for(unsigned g=0;g<b->global_count && !cg->had_error;g++) {
         ASTNode *n=b->globals[g];int instance=borrow_named_union_instance(b,n->as.let.type_info,n->as.let.type_name);
@@ -1913,15 +1922,14 @@ static CodegenResult codegen_borrow_compile(ASTNode *program,Environment *env,Mo
         b->global_tags[g]=tag;b->global_layouts[g]=instance>=0?(uint32_t)instance:NVM_V2_NO_INDEX;
         if(instance>=0)b->unions[instance].complete=true;
     }
-    if(borrow_arrays(b) && has_borrow)borrow_error(b,NULL,"managed arrays only in my value graph");
+    if(borrow_arrays(b) && b->has_borrow)borrow_error(b,NULL,"managed arrays only in my value graph");
     if(b->owner_arrays && b->mixed)borrow_error(b,NULL,"separate ordinary Samples and owner ARRAY profiles");
     if(!entry || !b->record_count)borrow_error(b,NULL,"main and exact resource declarations");
     if(!cg->had_error && (entry->as.function.param_count || entry->as.function.return_type!=TYPE_INT))borrow_error(b,entry,"a zero-argument int main");
-    if(!cg->had_error && !b->value_graph && declared_count!=2)borrow_error(b,NULL,"exactly main and one borrowed helper");
     if(!cg->had_error) {
-        b->functions[b->function_count++]=b->value_graph && shadows?NULL:entry;
-        for(unsigned i=0;i<declared_count;i++)if(declared[i]!=entry || (b->value_graph && shadows)) {
-            if(b->function_count==8){borrow_error(b,declared[i],"at most eight emitted functions including shadow entry");break;}
+        b->functions[b->function_count++]=shadows?NULL:entry;
+        for(unsigned i=0;i<declared_count;i++)if(declared[i]!=entry || shadows) {
+            if(b->function_count==NVM_OWNED_MAX_FUNCTIONS){borrow_error(b,declared[i],"at most eight emitted functions including shadow entry");break;}
             b->functions[b->function_count++]=declared[i];
         }
     }
@@ -1929,17 +1937,17 @@ static CodegenResult codegen_borrow_compile(ASTNode *program,Environment *env,Mo
         ASTNode *h=b->functions[f];Parameter *p=h->as.function.params;
         int result_layout=borrow_record(b,h->as.function.return_struct_type_name);
         if(h->as.function.param_count>8 || (h->as.function.param_count && !p))borrow_error(b,h,"at most eight exact parameters");
-        if(b->value_graph) {
-            if(!borrow_result_tag(b,h) && h->as.function.return_type!=TYPE_VOID &&
-               !(h->as.function.return_type==TYPE_STRUCT && result_layout>=0))
-                borrow_error(b,h,"an int/bool/float/string, void, exact declared owner or scalar union result");
-        } else if(h->as.function.param_count<1 || !borrow_tag(h->as.function.return_type))borrow_error(b,h,"a scalar-result borrowed helper");
+        if(!borrow_result_tag(b,h) && h->as.function.return_type!=TYPE_VOID &&
+           !(h->as.function.return_type==TYPE_STRUCT && result_layout>=0))
+            borrow_error(b,h,"a scalar, void, exact declared owner or union result");
         for(int i=0;i<h->as.function.param_count && !cg->had_error;i++) {
             int layout=borrow_record(b,p[i].struct_type_name);
-            bool valid=b->value_graph?((b->effect_count && p[i].type==TYPE_ARRAY) || borrow_parameter_tag(p[i].type) || borrow_named_union_instance(b,p[i].type_info,p[i].struct_type_name)>=0 ||
-                (p[i].type==TYPE_STRUCT && layout>=0)):
-                ((p[i].type==TYPE_BORROW_SHARED || p[i].type==TYPE_BORROW_MUT) && layout>=0 && !b->ordinary[layout] && borrow_leaf(b,(unsigned)layout));
-            if(!valid)borrow_error(b,h,"exact mode-zero scalar/owner or separate borrowed parameters");
+            bool valid=borrow_parameter_mode(p[i].type)
+                ? layout>=0 && !b->ordinary[layout] && borrow_leaf(b,(unsigned)layout)
+                : (b->effect_count && p[i].type==TYPE_ARRAY) || borrow_parameter_tag(p[i].type) ||
+                  borrow_named_union_instance(b,p[i].type_info,p[i].struct_type_name)>=0 ||
+                  (p[i].type==TYPE_STRUCT && layout>=0);
+            if(!valid)borrow_error(b,h,"an exact value parameter or scalar-leaf borrowed parameter");
             for(int j=0;j<i;j++)if(!strcmp(p[i].name,p[j].name))borrow_error(b,h,"distinct parameter names");
         }
     }
@@ -2004,7 +2012,7 @@ static CodegenResult codegen_borrow_compile(ASTNode *program,Environment *env,Mo
                 Parameter *parameter=&source->as.function.params[j];
                 parameters[j]=b->effect_count && parameter->type==TYPE_ARRAY?TAG_ARRAY:
                     borrow_named_union_instance(b,parameter->type_info,parameter->struct_type_name)>=0?TAG_UNION:
-                    b->value_graph && parameter->type!=TYPE_STRUCT?borrow_parameter_tag(parameter->type):TAG_STRUCT;
+                    parameter->type==TYPE_STRUCT || borrow_parameter_mode(parameter->type)?TAG_STRUCT:borrow_parameter_tag(parameter->type);
             }
             if(!nvm_set_function_param_types(cg->module,i,parameters,f.arity))borrow_error(b,NULL,"exact positional parameter tags");
         }

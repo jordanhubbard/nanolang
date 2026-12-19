@@ -1037,9 +1037,11 @@ static bool owned_runtime_opcode(uint8_t op,bool value_graph) {
     case OP_F64_EQ: case OP_F64_NE: case OP_F64_LT: case OP_F64_LE: case OP_F64_GT: case OP_F64_GE:
     case OP_JMP: case OP_JMP_TRUE: case OP_JMP_FALSE: case OP_RET: case OP_ASSERT:
         return true;
+    case OP_STR_FROM_INT: case OP_STR_CONCAT:
+    case OP_PUSH_STR: case OP_PRINT: case OP_PRINTLN:
+        return true;
     case OP_HANDLER_PUSH: case OP_HANDLER_POP: case OP_PERFORM: case OP_EFFECT_RESUME:
     case OP_PUSH_VOID:
-    case OP_PUSH_STR: case OP_PRINT: case OP_PRINTLN:
     case OP_LOAD_GLOBAL: case OP_STORE_GLOBAL:
         return value_graph;
     default: return false;
@@ -1059,14 +1061,15 @@ NvmVerifyResult nvm_verify_owned_module(const NvmModule *mod) {
         if (global_types[g].tag==TAG_STRUCT || (global_types[g].tag==TAG_UNION &&
             (mod->ownership_data[8+global_types[g].layout]&NVM_LAYOUT_RESOURCE)))
             return fail("I require explicit record/resource global transfers and lifetime");
-    bool value_graph=nvm_affine_value_call_graph(mod);
-    if (!value_graph && mod->function_count>2)
-        return fail("I require a bounded acyclic value graph or my separate borrowed helper");
+    bool borrowed;
+    if (!nvm_affine_call_graph(mod,&borrowed) || (borrowed && globals))
+        return fail("I require a bounded acyclic owned call graph with exact parameter modes");
+    bool value_graph=!borrowed;
     for(uint32_t function=0;function<mod->function_count;function++) {
         const NvmFunctionEntry *fn=&mod->functions[function];
         const char *name=nvm_get_string(mod,fn->name_idx);
-        if ((function ? ((!value_graph && !fn->arity) || fn->arity>NVM_AFFINE_MAX_PARAMETERS) : fn->arity!=0) || fn->upvalue_count ||
-            ((!function || !value_graph) && (fn->result_count!=1 ||
+        if ((function ? fn->arity>NVM_AFFINE_MAX_PARAMETERS : fn->arity!=0) || fn->upvalue_count ||
+            (!function && (fn->result_count!=1 ||
              (fn->result_tag!=TAG_INT && fn->result_tag!=TAG_BOOL && fn->result_tag!=TAG_U8))) ||
             fn->local_count>NVM_AFFINE_MAX_LOCALS || (name && !strcmp(name,"__init__")))
             return fail("I require a scalar entry and exact bounded value-result helper signatures");
@@ -1080,15 +1083,12 @@ NvmVerifyResult nvm_verify_owned_module(const NvmModule *mod) {
         bool valid=nvm_affine_value_result(state,&result,&fields);
         for(uint16_t i=0;i<fn->local_count;i++) {
             NvmAffineType type;NvmReferenceMode mode;
-            if(function && !value_graph && i<fn->arity) {
-                if(!nvm_affine_parameter_at(state,i,&type,&mode)) valid=false;
-            } else if(!nvm_affine_local_type(state,i,&type) ||
-                (type.tag!=TAG_INT && type.tag!=TAG_BOOL && type.tag!=TAG_U8 &&
-                 type.tag!=TAG_STRUCT && type.tag!=TAG_UNION &&
-                 !(i>=fn->arity && type.tag==TAG_FLOAT &&
-                                           type.layout==NVM_V2_NO_INDEX) &&
-                 !(value_graph && type.tag==TAG_STRING &&
-                                           type.layout==NVM_V2_NO_INDEX))) valid=false;
+            if(i<fn->arity && nvm_affine_parameter_at(state,i,&type,&mode)) continue;
+            if(!nvm_affine_local_type(state,i,&type) ||
+               (type.tag!=TAG_INT && type.tag!=TAG_BOOL && type.tag!=TAG_U8 &&
+                type.tag!=TAG_STRUCT && type.tag!=TAG_UNION &&
+                !(i>=fn->arity && type.tag==TAG_FLOAT && type.layout==NVM_V2_NO_INDEX) &&
+                !(type.tag==TAG_STRING && type.layout==NVM_V2_NO_INDEX))) valid=false;
         }
         nvm_affine_state_free(state);
         if(!valid) return fail("I require value entry locals and exact borrowed or consuming value helper parameters");
@@ -1143,19 +1143,11 @@ NvmVerifyResult nvm_verify_owned_module(const NvmModule *mod) {
                    !mod->strings[index] ||
                    memchr(mod->strings[index],'\0',mod->string_lengths[index])) supported=false;
             }
-            if(op==OP_CALL_REF && (function || value_graph || mod->function_count!=2 || in->operands[0].u32!=1)) supported=false;
-            if(op==OP_CALL && (!value_graph || !in->operands[0].u32 || in->operands[0].u32>=mod->function_count)) supported=false;
-            if(function && !value_graph && (op==OP_AGG_GET || op==OP_STRUCT_GET || (
-                ((op==OP_LOAD_LOCAL || op==OP_STORE_LOCAL || op==OP_OWN_MOVE_LOCAL ||
-                  op==OP_OWN_STORE_LOCAL || op==OP_OWN_UNPACK_LOCAL) && in->operands[0].u16<mod->functions[function].arity) ||
-                ((op==OP_BORROW_LOCAL_SHARED || op==OP_BORROW_LOCAL_EXCLUSIVE ||
-                  op==OP_BORROW_PATH_SHARED || op==OP_BORROW_PATH_EXCLUSIVE) &&
-                 in->operands[1].u16<mod->functions[function].arity)))) supported=false;
         }
         vm_decoded_function_free(&decoded);
         if(function && !nvm_affine_analyze_function(mod,function).ok) supported=false;
     }
-    if(!supported || !transfer) return fail("I require explicit owned entry execution and a non-escaping scalar helper");
+    if(!supported || !transfer) return fail("I require explicit ownership transfers and verified call bodies");
     return nvm_verify_affine_function(mod, 0);
 }
 

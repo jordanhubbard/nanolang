@@ -43,6 +43,26 @@ class VmExampleReporting(unittest.TestCase):
                 expected = scoped if scoped is not None else ambient
                 self.assertEqual((directory / "observed").read_text(), expected if expected is not None else "unset")
 
+    def test_vm_build_runs_compiler_from_repository_root(self):
+        with tempfile.TemporaryDirectory(prefix="nano-example-cwd-") as tmp:
+            directory = Path(tmp)
+            compiler = directory / "compiler"
+            compiler.write_text(
+                '#!/bin/sh\nprintf "%s\n%s\n" "$PWD" "$1" > "$4.cwd"\n'
+            )
+            compiler.chmod(0o700)
+            result = subprocess.run(
+                ["make", "-C", "examples", "vm-examples",
+                 "ALL_VM_SOURCES=language/nl_ownership_borrows.nano",
+                 f"VM_COMPILER={compiler}", f"VM_RUNNER={compiler}", f"BIN_DIR={directory}"],
+                cwd=ROOT, capture_output=True, text=True, timeout=15,
+            )
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertEqual(
+                (directory / "vm_nl_ownership_borrows.nvm.cwd").read_text().splitlines(),
+                [str(ROOT), "examples/language/nl_ownership_borrows.nano"],
+            )
+
     def test_exit_status_and_modern_diagnostics(self):
         with tempfile.TemporaryDirectory(prefix="nano-example-reporting-") as tmp:
             directory = Path(tmp)

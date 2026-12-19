@@ -73,14 +73,11 @@ int main(void) {
     slot(m->ownership_data+104,TAG_STRUCT,2,2);
     CHECK(!nvm_affine_analyze_function(m,0).ok);nvm_module_free(m);
     m=call_fixture_profile("CALL_REF 1 0","PUSH_STR borrowed\nPRINT\nREF_GET 0 0\nRET",true,true);
-    NvmAffineAnalysis string=nvm_affine_analyze_function(m,1);
-    CHECK(!string.ok&&!strcmp(string.message,
-        "I require string literals inside an owned value-call graph"));
-    CHECK(!nvm_verify_owned_module(m).ok);
-    string=nvm_affine_analyze_function(m,0);
-    CHECK(!string.ok&&!strcmp(string.message,
-        "I require checked caller authority and a non-escaping helper"));
-    char error[256];CHECK(nvm2c_emit(m,error,sizeof(error))==NULL);
+    CHECK(nvm_affine_analyze_function(m,1).ok);
+    CHECK(nvm_affine_analyze_function(m,0).ok);
+    CHECK(nvm_verify_owned_module(m).ok);
+    char error[256];char *native=nvm2c_emit(m,error,sizeof(error));
+    CHECK(native);free(native);
     nvm_module_free(m);
     const char *output_helpers[]={
         "PUSH_I64 1\nPRINT\nREF_GET 0 0\nRET",
@@ -88,9 +85,9 @@ int main(void) {
     };
     for(unsigned i=0;i<2;i++) {
         m=call_fixture("CALL_REF 1 0",output_helpers[i]);
-        string=nvm_affine_analyze_function(m,1);
+        NvmAffineAnalysis string=nvm_affine_analyze_function(m,1);
         CHECK(!string.ok&&!strcmp(string.message,
-            "I require string output inside an owned value-call graph"));
+            "I require one exact immutable string print operand"));
         CHECK(!nvm_verify_owned_module(m).ok);
         CHECK(nvm2c_emit(m,error,sizeof(error))==NULL);
         nvm_module_free(m);

@@ -104,7 +104,10 @@ records the download, checksum, package metadata and Debian quickstart.
 - [ ] Under #1688 I audit `examples/` for 5.2.0. I retire the three MAC-ledger demos (`advanced/mac_*.nano`, which were never built) and `advanced/unsafe_demo.nano` (a duplicate of `language/nl_unsafe_demo.nano`). I rebuild eight language examples that compiled but were silently excluded. I add `language/nl_ownership_borrows.nano`, `language/nl_records_unions.nano`, `nanoisa/nanovirt_stack_machine.nano` (`make -C examples nanoisa-tour`: native, `nano_vm` and `nvm2c` agree), `services/file_service_roundtrip.nano` and `services/socket_service_client.nano` (NSI catalogs plus `# Grants:` headers read by the Makefile and the VM coverage test), `repl/repl_inventory.nano` (`make -C examples repl-session`) and `ffi/ffi_native_module.nano` (an example-local C module). `make test-examples-index` (`scripts/check_examples_index.py`) keeps `docs/EXAMPLES_INDEX.md`, the learning path and the userguide example pages aligned with the tree. A one-line emitter fix stops a spurious E0036 for borrow arguments in emitted bodies (`tests/test_borrow_annotations.py`). This item closes when the change is merged and the pre-release examples workflow passes on it.
 - [ ] #1689: `nanoc_c` fails `-Werror=return-type` on a guarded `match` in return position; `nl_records_unions.nano` works around it with a result variable.
 - [ ] #1690: `nanoc_c` shadows reject `array<U>` of user unions ("Unsupported array element type") while `nano_virt` accepts it.
-- [ ] #1691: NanoVirt's borrow profile admits only `main` plus one all-borrow helper with a straight-line scalar `main`, so `nl_ownership_borrows.nano` is cut down until it widens.
+- [x] Under #1691 I verify bounded acyclic calls with positional value and borrow arguments, and execute them in NanoVM and `nvm2c`.
+- [x] Under #1691 I lower those calls, control flow, string output and executable main shadows with both NanoISA source producers.
+- [x] Under #1725 I run VM example compiler invocations from the repository root and build the compiler the eval shadows invoke.
+- [x] Under #1691 I restore my ownership example and check it with `make vm-examples` and producer and consumer regression tests.
 
 ## My v5.2.0 documentation (#1693)
 

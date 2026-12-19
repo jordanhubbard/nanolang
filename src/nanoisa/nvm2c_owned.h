@@ -32,8 +32,8 @@ static char *emit_owned_function(const NvmModule *mod,uint32_t function,
         nvm_v2_layouts_decode(mod->layout_data,mod->layout_size,&layouts)!=NVM_V2_OK ||
         (!shared && !(state=nvm_affine_state_create(mod,function,fn->local_count)))) goto fail;
     NvmAffineType parameters[NVM_AFFINE_MAX_PARAMETERS];uint16_t parameter_count=0;
-    bool value_graph=shared || nvm_affine_value_call_graph(mod);
-    bool consuming=(function && value_graph) || effects;
+    bool consuming=function || effects;
+    NvmReferenceMode modes[NVM_AFFINE_MAX_PARAMETERS]={0};
     NvmAffineType result_type;uint16_t result_fields=0;
     if(owner_arrays) {
         NvmOwnerSignature signature;
@@ -49,7 +49,7 @@ static char *emit_owned_function(const NvmModule *mod,uint32_t function,
         for(uint16_t n=0;n<parameter_count;n++)parameters[n]=(NvmAffineType){signature.parameters[n].tag,signature.parameters[n].global_layout};
     } else {
         if (!nvm_affine_value_result(state,&result_type,&result_fields)) goto fail;
-        if (function && consuming && (!nvm_affine_value_parameters(state,parameters,NVM_AFFINE_MAX_PARAMETERS,&parameter_count) ||
+        if (function && consuming && (!nvm_affine_call_parameters(state,parameters,modes,NVM_AFFINE_MAX_PARAMETERS,&parameter_count) ||
                           parameter_count!=fn->arity)) goto fail;
     }
     depth=malloc(code.instruction_count*sizeof(*depth));
@@ -113,10 +113,10 @@ static char *emit_owned_function(const NvmModule *mod,uint32_t function,
     if(!function)nvm2c_puts(&b,
         "static inline double nown_float_bits(uint64_t bits) { double value; memcpy(&value,&bits,sizeof(value)); return value; }\n"
         "struct nown_record { size_t refs, count; uint32_t layout, variant; nown_value fields[]; };\n"
-        "typedef struct { unsigned root,region,exclusive,parent,depth,origin; uint64_t generation; uint16_t fields[32]; } nown_reference;\n"
-        "static nown_record *nown_referent(nown_value *const origins[2],const uint64_t generations[2],const nown_reference *ref) {\n"
-        " if(ref->origin>1 || !origins[ref->origin] || ref->generation!=generations[ref->origin])return NULL;\n"
-        " nown_record *record=origins[ref->origin][ref->root].record;\n"
+        "typedef struct { nown_value *owner; unsigned region,exclusive,parent,depth; uint16_t fields[32]; } nown_reference;\n"
+        "static nown_record *nown_referent(const nown_reference *ref) {\n"
+        " if(!ref->owner)return NULL;\n"
+        " nown_record *record=ref->owner->record;\n"
         " for(unsigned i=0;i<ref->depth;i++) record=record->fields[ref->fields[i]].record;\n"
         " return record;\n}\n"
         "static void nown_release(nown_value v) {\n");
@@ -141,6 +141,13 @@ static char *emit_owned_function(const NvmModule *mod,uint32_t function,
         " if(a==b) return 1;\n if(!a || !b) return 0;\n"
         " return a->length==b->length && !memcmp(a->bytes,b->bytes,a->length);\n}\n"
         "/* I return status separately so allocation failure still cleans every root. */\n");
+    if(!function && module_has_opcode(mod,OP_STR_CONCAT)) nvm2c_puts(&b,
+        "static nown_string *nown_concat(const nown_string *left,const nown_string *right) {\n"
+        " if(right->length>SIZE_MAX-sizeof(nown_string)-1-left->length)return NULL;\n"
+        " size_t length=left->length+right->length; nown_string *s=NOWN_ALLOC(1,sizeof(*s)+length+1);\n"
+        " if(!s)return NULL;\n s->refs=1; s->length=length;\n"
+        " memcpy(s->bytes,left->bytes,left->length); memcpy(s->bytes+left->length,right->bytes,right->length);\n"
+        " s->bytes[length]=0; return s;\n}\n");
     if(!function && shared) {
         nvm2c_puts(&b,
             "static int64_t nown_i64_bits(uint64_t bits){return bits<=INT64_MAX?(int64_t)bits:-1-(int64_t)(UINT64_MAX-bits);}\n"
@@ -182,8 +189,8 @@ static char *emit_owned_function(const NvmModule *mod,uint32_t function,
         nvm2c_puts(&b," default:return 3;\n }\n}\n");
     }
     if (!function) {
-        if (value_graph && !effects) for (uint32_t f=1;f<mod->function_count;f++)
-            nvm2c_printf(&b,"static int nown_function_%u(nown_value *argument,uint64_t *next_generation,uint64_t generation,nown_value *result%s%s);\n",f,shared?",NmsRuntime *managed":"",global_count?",nown_value *globals":"");
+        if (!effects) for (uint32_t f=1;f<mod->function_count;f++)
+            nvm2c_printf(&b,"static int nown_function_%u(nown_value *argument,uint64_t *next_generation,uint64_t generation,nown_value *result,const nown_reference *borrowed%s%s);\n",f,shared?",NmsRuntime *managed":"",global_count?",nown_value *globals":"");
         for (uint32_t f=1;f<mod->function_count;f++) {
             char *helper=emit_owned_function(mod,f,mixed,owner_arrays,err,err_len);
             if(!helper) goto fail;
@@ -193,10 +200,8 @@ static char *emit_owned_function(const NvmModule *mod,uint32_t function,
     if (effects)
         nvm2c_printf(&b,"static int nown_function_%u(nown_value *argument,uint64_t *next_generation,uint64_t generation,nown_value *result,nown_effects *effects,const nown_handler *activation) {\n",function);
     else if (consuming)
-        nvm2c_printf(&b,"static int nown_function_%u(nown_value *argument,uint64_t *next_generation,uint64_t generation,nown_value *result%s%s) {\n",function,shared?",NmsRuntime *managed":"",global_count?",nown_value *globals":"");
-    else nvm2c_puts(&b,function?
-        "static int nown_helper(nown_value *origin,const nown_reference *borrowed,uint64_t caller_generation,uint64_t generation,int64_t *result) {\n":
-        "int nvm_owned_entry(int64_t *result) {\n");
+        nvm2c_printf(&b,"static int nown_function_%u(nown_value *argument,uint64_t *next_generation,uint64_t generation,nown_value *result,const nown_reference *borrowed%s%s) {\n",function,shared?",NmsRuntime *managed":"",global_count?",nown_value *globals":"");
+    else nvm2c_puts(&b,"int nvm_owned_entry(int64_t *result) {\n");
     if(effects) nvm2c_printf(&b,
         " if(effects->depth==1024)return 3;\n"
         " nown_effect_storage *storage=NOWN_ALLOC(1,sizeof(*storage));if(!storage)return 1;\n"
@@ -233,27 +238,27 @@ static char *emit_owned_function(const NvmModule *mod,uint32_t function,
         }
     }
     if(function || effects) {
-        nvm2c_puts(&b,effects && !function?
-            " nown_value *origins[2]={l,NULL}; uint64_t generations[2]={generation,0}; (void)argument; (void)next_generation;\n":consuming?
-            " nown_value *origins[2]={NULL,l}; uint64_t generations[2]={0,generation}; (void)argument; (void)next_generation;\n":
-            " nown_value *origins[2]={origin,l}; uint64_t generations[2]={caller_generation,generation};\n");
+        nvm2c_puts(&b," (void)generation; (void)argument; (void)next_generation;\n");
         if(effects)nvm2c_puts(&b," if(!activation){\n");
-        if(consuming) for(uint16_t p=0;p<parameter_count;p++)
-            nvm2c_printf(&b," (*locals[%u])=argument[%u]; argument[%u]=(nown_value){0};\n",p,p,p);
-        for(uint16_t p=0;!consuming && p<fn->arity;p++) {
-            NvmAffineType param;NvmReferenceMode mode;
-            if(!nvm_affine_parameter_at(state,p,&param,&mode)) goto fail;
-            nvm2c_printf(&b," refs[%u]=borrowed[%u]; refs[%u].region=0; refs[%u].parent=UINT16_MAX; refs[%u].exclusive=%u;\n",p,p,p,p,p,mode==NVM_REFERENCE_EXCLUSIVE);
+        else nvm2c_puts(&b," (void)borrowed;\n");
+        unsigned value=0;
+        for(uint16_t p=0;p<parameter_count;p++) {
+            if(modes[p])
+                nvm2c_printf(&b," refs[%u]=borrowed[%u]; refs[%u].region=0; refs[%u].parent=UINT16_MAX; refs[%u].exclusive=%u;\n",
+                             p,p,p,p,p,modes[p]==NVM_REFERENCE_EXCLUSIVE);
+            else {
+                nvm2c_printf(&b," (*locals[%u])=argument[%u]; argument[%u]=(nown_value){0};\n",p,value,value);
+                value++;
+            }
         }
-    } else nvm2c_puts(&b," nown_value *origins[2]={l,NULL}; uint64_t generations[2]={1,0},next_generation=1; (void)next_generation;\n");
+    } else nvm2c_puts(&b," uint64_t next_generation=1; (void)next_generation;\n");
     if(effects) nvm2c_puts(&b,
         " }else{\n for(unsigned i=0;i<activation->first;i++)locals[i]=activation->owner->locals[i];\n"
         " for(unsigned i=0;i<activation->count;i++){l[activation->first+i]=argument[i];argument[i]=(nown_value){0};}\n }\n");
-    if (!function && value_graph) for (uint32_t f=1;f<mod->function_count;f++)
+    if (!function && !effects) for (uint32_t f=1;f<mod->function_count;f++)
         nvm2c_printf(&b," (void)nown_function_%u;\n",f);
     nvm2c_puts(&b," (void)nown_float_bits;\n");
     if(float_arithmetic) nvm2c_puts(&b," (void)nano_rt_f64_add; (void)nano_rt_f64_sub; (void)nano_rt_f64_mul; (void)nano_rt_f64_div;\n");
-    nvm2c_puts(&b," (void)origins; (void)generations;\n");
     if(effects) {
         nvm2c_puts(&b," (void)handler_count;(void)nown_effect_call;if(activation)switch(activation->target){\n");
         for(uint32_t i=0;i<code.instruction_count;i++) if(depth[i]>=0 && code.instructions[i].instruction.opcode==OP_HANDLER_PUSH) {
@@ -275,15 +280,27 @@ static char *emit_owned_function(const NvmModule *mod,uint32_t function,
            op==OP_BOOL_AND || op==OP_BOOL_OR || op==OP_BOOL_NOT))goto fail;
         nvm2c_printf(&b,"L%u:;\n",d->byte_offset);
         switch(op) {
-        case OP_CALL: {
+        case OP_CALL: case OP_CALL_REF: {
             uint32_t target=in->operands[0].u32;
-            int first=n-mod->functions[target].arity;
+            unsigned count=mod->functions[target].arity;
+            if(op==OP_CALL_REF) {
+                NvmAffineState *callee=nvm_affine_state_create(mod,target,mod->functions[target].local_count);
+                if(!callee)goto fail;
+                for(uint16_t p=0;p<mod->functions[target].arity;p++) {
+                    NvmAffineType type;NvmReferenceMode mode;
+                    if(nvm_affine_parameter_at(callee,p,&type,&mode)) count--;
+                }
+                nvm_affine_state_free(callee);
+            }
+            int first=n-(int)count;
             const char *sequence=(function || effects)?"*next_generation":"next_generation";
             nvm2c_printf(&b," if(%s==UINT64_MAX){status=3;goto cleanup;}\n status=nown_function_%u(&t[%d],%s,++%s,",
                 sequence,target,first,(function || effects)?"next_generation":"&next_generation",sequence);
             if (mod->functions[target].result_count) nvm2c_printf(&b,"&t[%d]",first);
             else nvm2c_puts(&b,"NULL");
             if(effects)nvm2c_puts(&b,",effects,NULL");
+            else if(op==OP_CALL_REF)nvm2c_printf(&b,",&refs[%u]",in->operands[1].u16);
+            else nvm2c_puts(&b,",NULL");
             if(shared)nvm2c_puts(&b,",managed");
             if(global_count && !effects)nvm2c_puts(&b,",globals");
             nvm2c_puts(&b,"); if(status)goto cleanup;\n");
@@ -314,9 +331,6 @@ static char *emit_owned_function(const NvmModule *mod,uint32_t function,
         case OP_EFFECT_RESUME:
             if(!effects)goto fail;
             nvm2c_puts(&b," if(!activation){status=3;goto cleanup;}pending=t[0];t[0]=(nown_value){0};goto cleanup;\n");continue;
-        case OP_CALL_REF:
-            nvm2c_printf(&b," if(next_generation==UINT64_MAX){status=3;goto cleanup;}\n status=nown_helper(l,&refs[%u],generations[0],++next_generation,&t[%d].scalar); if(status)goto cleanup;\n",in->operands[1].u16,n);
-            nvm2c_printf(&b," t[%d].tag=%u;\n",n,mod->functions[in->operands[0].u32].result_tag);break;
         case OP_REGION_BEGIN:nvm2c_puts(&b," ++region;\n");break;
         case OP_REGION_END:
             nvm2c_puts(&b," for(unsigned r=0;r<256;r++) if(refs[r].region==region) refs[r].region=0;\n --region;\n");break;
@@ -326,9 +340,8 @@ static char *emit_owned_function(const NvmModule *mod,uint32_t function,
             bool exclusive=op==OP_BORROW_LOCAL_EXCLUSIVE || op==OP_BORROW_PATH_EXCLUSIVE;
             if ((op==OP_BORROW_PATH_SHARED || op==OP_BORROW_PATH_EXCLUSIVE) &&
                 nvm_ownership_path(mod,in->operands[2].u32,fields,NVM_OWNERSHIP_MAX_PATH_DEPTH,&count)!=NVM_V2_OK) goto fail;
-            nvm2c_printf(&b," refs[%u]=(nown_reference){.root=%u,.region=region,.exclusive=%u,.parent=65535,.depth=%u};\n",
+            nvm2c_printf(&b," refs[%u]=(nown_reference){.owner=&l[%u],.region=region,.exclusive=%u,.parent=65535,.depth=%u};\n",
                 local,in->operands[1].u16,exclusive,count);
-            nvm2c_printf(&b," refs[%u].origin=%u; refs[%u].generation=generations[%u];\n",local,function?1u:0u,local,function?1u:0u);
             for (uint16_t j=0;j<count;j++) nvm2c_printf(&b," refs[%u].fields[%u]=%u;\n",local,j,fields[j]);
             break;
         }
@@ -336,9 +349,9 @@ static char *emit_owned_function(const NvmModule *mod,uint32_t function,
             nvm2c_printf(&b," refs[%u]=refs[%u]; refs[%u].region=region; refs[%u].exclusive=%u; refs[%u].parent=%u;\n",
                 local,in->operands[1].u16,local,local,op==OP_REBORROW_EXCLUSIVE,local,in->operands[1].u16);break;
         case OP_REF_GET:
-            nvm2c_printf(&b," { nown_record *record=nown_referent(origins,generations,&refs[%u]); if(!record){status=3;goto cleanup;} t[%d]=record->fields[%u]; }\n",local,n,in->operands[1].u16);break;
+            nvm2c_printf(&b," { nown_record *record=nown_referent(&refs[%u]); if(!record){status=3;goto cleanup;} t[%d]=record->fields[%u]; }\n",local,n,in->operands[1].u16);break;
         case OP_REF_SET:
-            nvm2c_printf(&b," { nown_record *record=nown_referent(origins,generations,&refs[%u]); if(!record){status=3;goto cleanup;} record->fields[%u]=t[%d]; t[%d]=(nown_value){0}; }\n",local,in->operands[1].u16,n-1,n-1);break;
+            nvm2c_printf(&b," { nown_record *record=nown_referent(&refs[%u]); if(!record){status=3;goto cleanup;} record->fields[%u]=t[%d]; t[%d]=(nown_value){0}; }\n",local,in->operands[1].u16,n-1,n-1);break;
         case OP_NOP: break;
         case OP_PUSH_VOID:nvm2c_printf(&b," t[%d]=(nown_value){0};\n",n);break;
         case OP_PUSH_I64:
@@ -352,7 +365,6 @@ static char *emit_owned_function(const NvmModule *mod,uint32_t function,
             break;
         }
         case OP_PUSH_STR: {
-            if(!value_graph) goto fail;
             uint32_t index=in->operands[0].u32;
             if(index>=mod->string_count || !mod->strings || !mod->string_lengths ||
                !mod->strings[index] ||
@@ -362,6 +374,18 @@ static char *emit_owned_function(const NvmModule *mod,uint32_t function,
             nvm2c_printf(&b,",%u); if(!a.string){status=1;goto cleanup;} a.tag=%u; t[%d]=a; a=(nown_value){0};\n",mod->string_lengths[index],TAG_STRING,n);
             break;
         }
+        case OP_STR_FROM_INT:
+            nvm2c_printf(&b," { char number[32]; int length=snprintf(number,sizeof number,\"%%lld\",(long long)t[%d].scalar);\n"
+                " if(length<0 || (size_t)length>=sizeof number){status=3;goto cleanup;}\n"
+                " nown_string *string=nown_string_new((const unsigned char *)number,(size_t)length);\n"
+                " if(!string){status=1;goto cleanup;} t[%d]=(nown_value){.tag=%u,.string=string}; }\n",n-1,n-1,TAG_STRING);
+            break;
+        case OP_STR_CONCAT:
+            nvm2c_printf(&b," { nown_string *string=nown_concat(t[%d].string,t[%d].string);\n"
+                " if(!string){status=1;goto cleanup;} nown_release(t[%d]); nown_release(t[%d]);\n"
+                " t[%d]=(nown_value){.tag=%u,.string=string}; t[%d]=(nown_value){0}; }\n",
+                n-2,n-1,n-2,n-1,n-2,TAG_STRING,n-1);
+            break;
         case OP_LOAD_GLOBAL:
             nvm2c_printf(&b," if(!nown_retain(globals[%u])){status=1;goto cleanup;} t[%d]=globals[%u];\n",in->operands[0].u32,n,in->operands[0].u32);break;
         case OP_STORE_GLOBAL:
@@ -521,7 +545,6 @@ static char *emit_owned_function(const NvmModule *mod,uint32_t function,
         case OP_ASSERT:
             nvm2c_printf(&b," a=t[%d]; t[%d]=(nown_value){0}; if(!a.scalar){status=2;goto cleanup;} a=(nown_value){0};\n",n-1,n-1);break;
         case OP_PRINT: case OP_PRINTLN:
-            if(!value_graph) goto fail;
             if(owner_arrays)nvm2c_printf(&b," if(t[%d].tag!=%u || t[%d].category){status=3;goto cleanup;} (void)fprintf(stdout,\"%%lld\",(long long)t[%d].scalar);",n-1,TAG_INT,n-1,n-1);
             else nvm2c_printf(&b," (void)fwrite(t[%d].string->bytes,1,t[%d].string->length,stdout);",n-1,n-1);
             if(op==OP_PRINTLN) nvm2c_puts(&b," (void)fputc('\\n',stdout);");

@@ -586,6 +586,8 @@ vm-examples: $(VM_COMPILER) $(VM_RUNNER)
 	@echo "Building NanoVM example bytecode (vm_*.nvm)"
 	@echo "=========================================="
 	@built=0; skipped=0; failures=''; \
+	log=$$(mktemp "$${TMPDIR:-/tmp}/nano-vm-examples.XXXXXX") || exit 1; \
+	trap 'rm -f "$$log"' 0; \
 	all='$(ALL_VM_SOURCES)'; \
 	for src in $$all; do \
 	    [ -f "$$src" ] || { echo "  ✗ $$src (listed but missing)"; skipped=$$((skipped+1)); continue; }; \
@@ -596,14 +598,13 @@ vm-examples: $(VM_COMPILER) $(VM_RUNNER)
 	    else \
 	        stem=$$base; \
 	    fi; \
-	    out="$(BIN_DIR)/vm_$$stem.nvm"; \
 	    grants=$$(sed -n 's/^\# Grants:[[:space:]]*//p' "$$src" | head -n 1); \
-	    if $(VM_COMPILER) "$$src" $$grants --emit-nvm -o "$$out" >/tmp/vm_example_build.log 2>&1; then \
+	    if (cd .. && "$(abspath $(VM_COMPILER))" "examples/$$src" $$grants --emit-nvm -o "$(abspath $(BIN_DIR))/vm_$$stem.nvm") >"$$log" 2>&1; then \
 	        echo "  ✓ vm_$$stem.nvm"; \
 	        built=$$((built+1)); \
 	    else \
-	        reason=$$(grep -m1 '^error:' /tmp/vm_example_build.log | sed 's/^error: //'); \
-	        [ -n "$$reason" ] || reason=$$(tail -1 /tmp/vm_example_build.log); \
+	        reason=$$(grep -m1 '^error:' "$$log" | sed 's/^error: //'); \
+	        [ -n "$$reason" ] || reason=$$(tail -1 "$$log"); \
 	        [ -n "$$reason" ] || reason="nano_virt exited $$? with no diagnostic (crash?)"; \
 	        echo "  ⊘ skipped $$src ($$reason)"; \
 	        failures="$$failures\n    $$src: $$reason"; \
