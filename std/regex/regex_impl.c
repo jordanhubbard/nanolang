@@ -104,7 +104,7 @@ DynArray* nl_regex_groups(void* regex, const char* text) {
         if (group) {
             strncpy(group, text + matches[i].rm_so, len);
             group[len] = '\0';
-            groups = dyn_array_push_string(groups, group);
+            groups = dyn_array_push_string_copy(groups, group);
             free(group);
         }
     }
@@ -199,7 +199,6 @@ DynArray* nl_regex_split(void* regex, const char* text) {
     
     const char* p = text;
     regmatch_t match;
-    size_t offset = 0;
     
     while (regexec(&re->compiled, p, 1, &match, 0) == 0) {
         // Add part before match
@@ -208,20 +207,19 @@ DynArray* nl_regex_split(void* regex, const char* text) {
         if (part) {
             strncpy(part, p, len);
             part[len] = '\0';
-            parts = dyn_array_push_string(parts, part);
+            parts = dyn_array_push_string_copy(parts, part);
             free(part);
         }
         
         // Move past match
         p += match.rm_eo;
-        offset += match.rm_eo;
         
         if (match.rm_eo == 0) break;
     }
     
     // Add remaining text
     if (*p) {
-        parts = dyn_array_push_string(parts, p);
+        parts = dyn_array_push_string_copy(parts, p);
     }
     
     return parts;

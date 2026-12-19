@@ -167,7 +167,7 @@
 ## My bounded regex replace_all (#1189)
 
 - [ ] Under #1189 `nl_regex_replace_all` measures and copies each suffix in original-text coordinates (`source_pos`) while it builds the prefix in result coordinates. Before the fix, `"a"`/`"a a"`/`"long"` hit an ASan heap-buffer-overflow at `regex.c:186` (allocation at :181). It now returns `long long`. `make test-regex-replace-all-bounds` checks growing, shrinking, empty, no-match, multiple-match and zero-width cases (including a 200-round differential), plus ownership, split, groups and replace. It runs plain and under ASan/UBSan with leak detection on both regex copies, and the unfixed source fails all four builds. Interpreter, `nanoc_c` with ASan/UBSan, and `nano_virt`→`nano_vm` agree on `regex_demo`, `regex_demo_simple`, `test_split2` and `test_std_regex_groups_uaf`. The self-hosted producer route is still blocked by #1647 (seed typecheck), so this stays open.
-- [ ] Under #1654 I retire or repair the unreferenced `std/regex/regex_impl.c`, whose `nl_regex_split` stores freed parts (ASan heap-use-after-free).
+- [x] Under [#1654](https://github.com/jordanhubbard/nanolang/issues/1654) I copy split segments and capture groups in `std/regex/regex_impl.c` using the same ownership rules as my shared runtime. `make test-regex-replace-all-bounds` runs the same plain and ASan/UBSan checks against both copies and reads every split segment after freeing the input.
 
 ## My exact regex builtin ABI in canonical C AOT (#1187)
 
