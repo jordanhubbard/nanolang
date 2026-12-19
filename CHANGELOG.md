@@ -4785,3 +4785,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-19T11:59:54Z] I restore the replay-qualified Darwin capture tools and Apple ld response grammar, and record why I keep the hosted gate non-blocking under #1049. (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-19T12:15:55Z] I classify hosted CI failures, bound targeted reruns, and retain qualification logs and resource measurements. (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-19T12:55:55Z] I reproduce the original GCC diagnostic and verify my merged disassembly fixture repair under Linux sanitizers (#1036). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-19T13:05:20Z] I resolve my NanoISA foreign-build FFI path header and recheck my GCC and leak-enabled sanitizer harnesses (#982). (task:01a274ef, by:Software Engineer/software_engineer)

@@ -13,7 +13,7 @@
  * pass.
  */
 
-#include "runtime/ffi_path.h"
+#include "../runtime/ffi_path.h"
 #include <stdlib.h>
 #include <string.h>
 #include "nvm_v2_sections.h"

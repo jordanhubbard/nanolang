@@ -10,7 +10,7 @@
 #define _POSIX_C_SOURCE 200809L
 #endif
 
-#include "runtime/ffi_path.h"
+#include "../runtime/ffi_path.h"
 #include "service_bindings_module.h"
 #include "verifier.h"
 #include "portable_read_catalog.h"
