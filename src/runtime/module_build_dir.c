@@ -6,7 +6,9 @@
 #include <unistd.h>
 #include <sys/stat.h>
 #include <errno.h>
-#include <fcntl.h>
+#ifdef _WIN32
+#include <windows.h>
+#endif
 #include <openssl/sha.h>
 
 bool nano_module_build_dir(const char *module_dir, char *dest, size_t dest_size) {
@@ -48,20 +50,34 @@ bool nano_module_build_dir(const char *module_dir, char *dest, size_t dest_size)
     return false;
 }
 
+#ifdef _WIN32
+/* I let a publisher replace the marker while this reader holds the old one. */
+static ssize_t read_generation_marker(const char *path, char *name, DWORD capacity) {
+    HANDLE marker = CreateFileA(path, GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_DELETE,
+                               NULL, OPEN_EXISTING, FILE_FLAG_OPEN_REPARSE_POINT, NULL);
+    if (marker == INVALID_HANDLE_VALUE) {
+        DWORD error = GetLastError();
+        errno = error == ERROR_FILE_NOT_FOUND || error == ERROR_PATH_NOT_FOUND ? ENOENT : EIO;
+        return -1;
+    }
+    BY_HANDLE_FILE_INFORMATION info;
+    DWORD length = 0;
+    BOOL ok = GetFileInformationByHandle(marker, &info) &&
+              !(info.dwFileAttributes & (FILE_ATTRIBUTE_DIRECTORY | FILE_ATTRIBUTE_REPARSE_POINT)) &&
+              ReadFile(marker, name, capacity, &length, NULL);
+    CloseHandle(marker);
+    if (!ok) errno = EIO;
+    return ok ? (ssize_t)length : -1;
+}
+#endif
+
 bool nano_module_artifact_dir(const char *module_dir, char *dest, size_t dest_size) {
     char root[2048], pointer[2048], name[64], generation[2048];
     if (!dest || !dest_size || !nano_module_build_dir(module_dir, root, sizeof(root))) return false;
     int n = snprintf(pointer, sizeof(pointer), "%s/current", root);
     if (n < 0 || (size_t)n >= sizeof(pointer)) return false;
 #ifdef _WIN32
-    int fd = open(pointer, O_RDONLY | O_CLOEXEC | O_NOFOLLOW);
-    ssize_t length = -1;
-    if (fd >= 0) {
-        length = read(fd, name, sizeof(name) - 1);
-        int saved = errno;
-        close(fd);
-        errno = saved;
-    }
+    ssize_t length = read_generation_marker(pointer, name, sizeof(name) - 1);
 #else
     ssize_t length = readlink(pointer, name, sizeof(name) - 1);
 #endif

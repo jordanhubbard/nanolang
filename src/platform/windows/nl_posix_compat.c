@@ -544,37 +544,60 @@ static int nl_win_status_from_exit(DWORD code, int killed_by) {
 }
 
 pid_t waitpid(pid_t pid, int *status, int options) {
+    int slot;
     for (;;) {
-        AcquireSRWLockShared(&nl_win_children_lock);
-        HANDLE handles[MAXIMUM_WAIT_OBJECTS];
-        int slots[MAXIMUM_WAIT_OBJECTS];
-        DWORD count = 0;
-        for (int i = 0; i < NL_WIN_MAX_CHILDREN && count < MAXIMUM_WAIT_OBJECTS; i++) {
-            if (nl_win_children[i].process && (pid == -1 || nl_win_children[i].pid == pid)) {
-                handles[count] = nl_win_children[i].process;
-                slots[count] = i;
-                count++;
+        AcquireSRWLockExclusive(&nl_win_children_lock);
+        slot = nl_win_find_child(pid);
+        if (slot < 0) {
+            ReleaseSRWLockExclusive(&nl_win_children_lock);
+            errno = ECHILD;
+            return -1;
+        }
+
+        if (pid == -1) {
+            for (; slot < NL_WIN_MAX_CHILDREN; slot++) {
+                HANDLE process = nl_win_children[slot].process;
+                if (process && WaitForSingleObject(process, 0) == WAIT_OBJECT_0) break;
             }
         }
-        ReleaseSRWLockShared(&nl_win_children_lock);
-        if (count == 0) { errno = ECHILD; return -1; }
-        DWORD waited = WaitForMultipleObjects(count, handles, FALSE,
-                                              (options & WNOHANG) ? 0 : INFINITE);
-        if (waited == WAIT_TIMEOUT) return 0;
-        if (waited >= WAIT_OBJECT_0 + count) { errno = EINVAL; return -1; }
-        int slot = slots[waited - WAIT_OBJECT_0];
-        AcquireSRWLockExclusive(&nl_win_children_lock);
-        nl_win_child child = nl_win_children[slot];
-        nl_win_children[slot].process = NULL;
+        if (slot < NL_WIN_MAX_CHILDREN &&
+            WaitForSingleObject(nl_win_children[slot].process, 0) == WAIT_OBJECT_0) break;
+        if (options & WNOHANG) {
+            ReleaseSRWLockExclusive(&nl_win_children_lock);
+            return 0;
+        }
+
+        /* I duplicate before unlocking so another waiter can retire the table
+         * entry without invalidating this wait. I never reap by stale slot. */
+        HANDLE waiting = NULL;
+        BOOL copied = pid == -1 ||
+            DuplicateHandle(GetCurrentProcess(), nl_win_children[slot].process,
+                            GetCurrentProcess(), &waiting, SYNCHRONIZE, FALSE, 0);
         ReleaseSRWLockExclusive(&nl_win_children_lock);
-        if (!child.process) continue;
-        DWORD code = 0;
-        GetExitCodeProcess(child.process, &code);
-        CloseHandle(child.process);
-        if (child.job) CloseHandle(child.job);
-        if (status) *status = nl_win_status_from_exit(code, child.killed_by);
-        return child.pid;
+        if (!copied) { errno = EIO; return -1; }
+        if (waiting) {
+            DWORD ready = WaitForSingleObject(waiting, INFINITE);
+            AcquireSRWLockExclusive(&nl_win_children_lock);
+            slot = nl_win_find_child(pid);
+            CloseHandle(waiting);
+            if (ready == WAIT_OBJECT_0 && slot >= 0) break;
+            ReleaseSRWLockExclusive(&nl_win_children_lock);
+            errno = ready == WAIT_OBJECT_0 ? ECHILD : EIO;
+            return -1;
+        }
+        Sleep(1);
     }
+
+    nl_win_child child = nl_win_children[slot];
+    nl_win_children[slot].process = NULL;
+    ReleaseSRWLockExclusive(&nl_win_children_lock);
+    DWORD code = 0;
+    BOOL read_status = GetExitCodeProcess(child.process, &code);
+    CloseHandle(child.process);
+    if (child.job) CloseHandle(child.job);
+    if (!read_status) { errno = EIO; return -1; }
+    if (status) *status = nl_win_status_from_exit(code, child.killed_by);
+    return child.pid;
 }
 
 pid_t wait(int *status) { return waitpid(-1, status, 0); }
@@ -889,11 +912,12 @@ static int nl_win_spawn(pid_t *pid, const char *file, int search_path,
         SIZE_T attribute_size = 0;
         InitializeProcThreadAttributeList(NULL, 1, 0, &attribute_size);
         LPPROC_THREAD_ATTRIBUTE_LIST attributes = (LPPROC_THREAD_ATTRIBUTE_LIST)malloc(attribute_size);
-        BOOL have_list = attributes && InitializeProcThreadAttributeList(attributes, 1, 0, &attribute_size) &&
-                         (inherit_count == 0 ||
-                          UpdateProcThreadAttribute(attributes, 0, PROC_THREAD_ATTRIBUTE_HANDLE_LIST,
-                                                    inherit, inherit_count * sizeof(HANDLE), NULL, NULL));
-        if (have_list && inherit_count) extended.lpAttributeList = attributes;
+        BOOL initialized = attributes &&
+            InitializeProcThreadAttributeList(attributes, 1, 0, &attribute_size);
+        BOOL have_list = initialized && inherit_count &&
+            UpdateProcThreadAttribute(attributes, 0, PROC_THREAD_ATTRIBUTE_HANDLE_LIST,
+                                      inherit, inherit_count * sizeof(HANDLE), NULL, NULL);
+        if (have_list) extended.lpAttributeList = attributes;
         char *script_line = NULL;
         const char *application = program;
         if (is_script) {
@@ -903,14 +927,15 @@ static int nl_win_spawn(pid_t *pid, const char *file, int search_path,
             if (script_line) snprintf(script_line, length, "cmd.exe /c %s", command_line);
             application = NULL;
         }
-        BOOL created = CreateProcessA(application, script_line ? script_line : command_line, NULL, NULL,
+        BOOL created = (!inherit_count || have_list) && (!is_script || script_line) &&
+            CreateProcessA(application, script_line ? script_line : command_line, NULL, NULL,
                                       inherit_count ? TRUE : FALSE,
                                       (extended.lpAttributeList ? EXTENDED_STARTUPINFO_PRESENT : 0) |
                                       (grouped ? CREATE_SUSPENDED : 0),
                                       environment, directory, &extended.StartupInfo, &info);
         DWORD error = GetLastError();
         free(script_line);
-        if (have_list && attributes) DeleteProcThreadAttributeList(attributes);
+        if (initialized) DeleteProcThreadAttributeList(attributes);
         free(attributes);
         if (!created) {
             result = error == ERROR_FILE_NOT_FOUND || error == ERROR_PATH_NOT_FOUND ? ENOENT :

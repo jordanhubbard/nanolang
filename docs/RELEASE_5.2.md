@@ -7,18 +7,17 @@ release matrix, and makes the pinned literate-ai 1.5.2 cycle and the
 that the broader ownership, metadata and File/Socket contracts approved for
 5.2 under #1278 are complete. They remain open, and I list them below.
 
-Until `scripts/release.sh` bumps `src/version.h`, `nanoc --version` on this
-branch still prints `5.1.0`. The [changelog](https://github.com/jordanhubbard/nanolang/blob/main/CHANGELOG.md)
-carries the complete 5.2.0 notes.
+My compiler reports `5.2.0` on the release candidate. My
+[changelog](https://github.com/jordanhubbard/nanolang/blob/main/CHANGELOG.md)
+records the release changes.
 
 ## Platforms
 
 My required release platforms are `linux-amd64`, `macos-arm64` (Xcode 27) and
 `windows-arm64`. I promote only when all three pass at the same commit. The
 [platform matrix](PLATFORMS.md) records the runners, toolchains, artifacts and
-current evidence. **Windows on arm64 does not build natively yet (#1685), so
-5.2.0 promotion stays blocked** until its leg passes or the owner changes the
-required set. On Windows today I run under WSL2.
+current evidence. I build my Windows ARM64 candidate natively in MSYS2
+CLANGARM64 and qualify the ZIP and native suite under #1685.
 
 ## Language and compiler changes
 

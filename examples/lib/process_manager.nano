@@ -446,7 +446,7 @@ shadow pm_kill {
     let pm2: ProcessManager = (pm_kill pm "nonexistent")
     assert (== (array_length pm2.children) 0)
 
-    let raw: array<string> = (spawn_with_pipes "trap 'sleep 0.1; printf terminated-output; printf terminated-error >&2; exit 0' TERM; printf handler-ready; while :; do sleep 1; done")
+    let raw: array<string> = (spawn_with_pipes "trap 'sleep 0.1; printf terminated-output; printf terminated-error >&2; exit 0' TERM; printf before-termination >&2; printf handler-ready; while :; do sleep 1; done")
     let pid: int = (string_to_int (at raw 0))
     let stdout_fd: int = (string_to_int (at raw 1))
     let stderr_fd: int = (string_to_int (at raw 2))
@@ -471,9 +471,18 @@ shadow pm_kill {
     let stopped: ProcessManager = (pm_kill running "termination-handler.nano")
     assert (str_contains ready "handler-ready")
     assert (== (array_length stopped.children) 0)
-    assert (str_contains (read log_path) "terminated-output")
-    assert (str_contains (read log_path) "terminated-error")
-    assert (str_contains (read log_path) "I reaped this process with status 0")
+    let log: string = (read log_path)
+    assert (str_contains log "before-termination")
+    let mut windows: bool = false
+    unsafe { set windows (== (getenv "OS") "Windows_NT") }
+    if windows {
+        # I terminate the Windows job and reap it as a TERM request.
+        assert (str_contains log "I reaped this process with status -15")
+    } else {
+        assert (str_contains log "terminated-output")
+        assert (str_contains log "terminated-error")
+        assert (str_contains log "I reaped this process with status 0")
+    }
     assert (== (is_running pid) -1)
     (delete log_path)
 }

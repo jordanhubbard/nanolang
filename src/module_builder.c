@@ -8,6 +8,7 @@
 #include "module_builder.h"
 #include "module_link_response.h"
 #include "runtime/module_build_dir.h"
+#include "runtime/ffi_path.h"
 #ifdef __linux__
 #include "runtime/assembler_capture.h"
 #include <elf.h>
@@ -2308,13 +2309,8 @@ static bool module_needs_rebuild_with_flags(const char *module_dir, ModuleBuildM
     if (!slib_dir) {
         return true;
     }
-    #if defined(_WIN32)
-    snprintf(shared_lib, sizeof(shared_lib), "%s/lib%s.dll", slib_dir, meta->name);
-    #elif defined(__APPLE__)
-    snprintf(shared_lib, sizeof(shared_lib), "%s/lib%s.dylib", slib_dir, meta->name);
-    #else
-    snprintf(shared_lib, sizeof(shared_lib), "%s/lib%s.so", slib_dir, meta->name);
-    #endif
+    snprintf(shared_lib, sizeof(shared_lib), "%s/lib%s.%s", slib_dir, meta->name,
+             NL_FFI_LIBRARY_EXTENSION);
     free(slib_dir);
     struct stat library_stat;
     if (lstat(shared_lib, &library_stat) != 0 || !S_ISREG(library_stat.st_mode) ||
@@ -5930,16 +5926,8 @@ static ModuleBuildInfo* module_build_staged(ModuleBuilder *builder __attribute__
         
         /* Also create shared library for interpreter FFI */
         char shared_lib[1024] = {0};
-        #if defined(_WIN32)
-        command_ok &= module_build_append(shared_lib, sizeof(shared_lib), "%s/lib%s.dll",
-                 build_dir, meta->name);
-        #elif defined(__APPLE__)
-        command_ok &= module_build_append(shared_lib, sizeof(shared_lib), "%s/lib%s.dylib",
-                 build_dir, meta->name);
-        #else
-        command_ok &= module_build_append(shared_lib, sizeof(shared_lib), "%s/lib%s.so",
-                 build_dir, meta->name);
-        #endif
+        command_ok &= module_build_append(shared_lib, sizeof(shared_lib), "%s/lib%s.%s",
+                                          build_dir, meta->name, NL_FFI_LIBRARY_EXTENSION);
 
         char shared_dir[1024];
         snprintf(shared_dir, sizeof(shared_dir), "%s", build_dir);
@@ -6076,13 +6064,7 @@ static bool module_validate_artifacts(const char *stage, ModuleBuildMetadata *me
     char name[512];
     snprintf(name, sizeof(name), "%s.o", meta->name);
     if (!module_validate_file(stage, name)) return false;
-#if defined(_WIN32)
-    snprintf(name, sizeof(name), "lib%s.dll", meta->name);
-#elif defined(__APPLE__)
-    snprintf(name, sizeof(name), "lib%s.dylib", meta->name);
-#else
-    snprintf(name, sizeof(name), "lib%s.so", meta->name);
-#endif
+    snprintf(name, sizeof(name), "lib%s.%s", meta->name, NL_FFI_LIBRARY_EXTENSION);
     if (!module_validate_file(stage, name)) return false;
     for (size_t i = 0; i < meta->c_sources_count; i++) {
         if (meta->c_sources_count == 1) snprintf(name, sizeof(name), "%s.d", meta->name);

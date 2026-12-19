@@ -16,29 +16,35 @@ same commit. `release_policy.allow_partial_platform_promotion` is `false`.
 | --- | --- | --- | --- | --- | --- |
 | `linux-amd64` | Linux x86_64 | `ubuntu-24.04` | GCC + GNU as 2.42 | `.deb`, `.tar.gz` | Passing: release leg (run 50269726063, on the #1685 qualification branch) and `make examples` (180 examples, run 50247892769) |
 | `macos-arm64` | macOS arm64 (Apple Silicon) | `xcode-27` | Apple clang (Xcode 27) | `.tar.gz` | Passing: release leg on macOS 27 (run 50269726063) and `make examples` (180 examples, run 50247892769) |
-| `windows-arm64` | Windows 11 arm64 | `windows-11-arm` | MSYS2 CLANGARM64 (in progress) | `.zip` | **Not yet passing.** I have no native Windows build on this branch (#1685) |
+| `windows-arm64` | Windows 11 arm64 | `windows-11-arm` | MSYS2 CLANGARM64 | `.zip` | Native candidate under qualification (#1685) |
 
 The evidence for each row is the `Release platform (<id>)` job of the
 `Release platform matrix` workflow
-(`.github/workflows/release-platform-matrix.yml`). Each leg builds stage 1,
-compiles and runs `examples/language/nl_hello.nano`, and bundles `bin/`. Its
-gate job, `Release promotion gate (all required platforms)`, and
-`scripts/release_platform_gate.py ci-status` refuse promotion unless all three
-legs passed at one commit.
+(`.github/workflows/release-platform-matrix.yml`). Each leg builds my C
+reference compiler, interpreter, NanoVirt and NanoVM, runs my native
+platform suite, then packages my toolchain. I publish the suite receipt and
+verify each archive against `SHA256SUMS`. I require all three legs at the
+same commit before the promotion gate passes.
 
-### Windows on arm64
+### Windows on ARM64
 
-Windows/arm64 is a required 5.2.0 platform, and I cannot ship 5.2.0 until its
-leg passes or the owner changes the required set. As of 2026-12-18 the leg still
-fails. The first live run (50252216834) failed in `make stage1` because
-`sys/wait.h` is missing and `strndup` is undeclared. The native port is being
-qualified on `qualify/windows-arm64-1685`; its latest run (50269726063) passed
-linux-amd64 and macos-arm64, failed windows-arm64, and the gate refused
-promotion. The port's approach (a POSIX compatibility layer under
-`src/platform/windows/`, built with MSYS2 CLANGARM64) is tracked in #1685.
+I build on `windows-11-arm` with MSYS2 CLANGARM64. I ship native PE ARM64
+executables and my FFI runtime DLL in the Windows ZIP. I use clang and a
+POSIX shell to compile programs and native modules. The archive includes
+`PLATFORM.md` with the dependency and layout instructions.
 
-Until that lands, I run on Windows through **WSL2 with Ubuntu**, which is the
-`linux-amd64` (or Linux arm64) build. See [BUILDING_WSL2.md](BUILDING_WSL2.md).
+Build my release toolchain from source in that shell.
+
+```bash
+make platform-release-binaries CC=clang AR=llvm-ar
+./bin/nanoc.exe --version
+```
+
+I qualify the Windows ZIP by extracting it, checking the machine type of my
+executables and DLL, and running my compiler, interpreter and VM from the
+extracted files. I track my Windows isolated FFI coprocess, VM daemon, and
+service shadows in #1716. I document the Linux route on Windows through
+[WSL2 with Ubuntu](BUILDING_WSL2.md).
 
 ## Pre-release qualification platforms
 

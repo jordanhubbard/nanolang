@@ -4,6 +4,7 @@
  * Makefile force-includes; on Linux and macOS the same assertions hold for
  * the native libc, so the test documents one contract for every platform.
  * It needs a POSIX sh on PATH for system(), popen() and spawned shells. */
+#include "nanovm/ffi_dispatch_generated.h"
 #include <dirent.h>
 #include <errno.h>
 #include <fcntl.h>
@@ -201,6 +202,37 @@ static void test_environment_and_entropy(void) {
 
 #ifdef _WIN32
 /* The re-executing fork reaches this same call site in a fresh process. */
+static void test_windows_process_group(void) {
+    int channel[2];
+    int opened = pipe(channel);
+    CHECK(opened == 0, "pipe for grouped process");
+    if (opened) return;
+    pid_t child = nl_win_spawn_shell_group("sleep 30 & printf ready; wait", channel[1], -1, 1);
+    close(channel[1]);
+    CHECK(child > 0, "start a process in a Windows job");
+    if (child > 0) {
+        struct pollfd events = {.fd = channel[0], .events = POLLIN};
+        char ready[5] = {0};
+        size_t received = 0;
+        while (received < sizeof ready && poll(&events, 1, 2000) == 1 && (events.revents & POLLIN)) {
+            ssize_t bytes = nl_win_read_available(channel[0], ready + received, sizeof ready - received);
+            if (bytes <= 0) break;
+            received += (size_t)bytes;
+        }
+        CHECK(received == sizeof ready && memcmp(ready, "ready", sizeof ready) == 0,
+              "read pipe data without waiting for child exit");
+        CHECK(nl_win_child_running(child) == 1, "observe a running child without reaping");
+        CHECK(kill(-child, SIGTERM) == 0, "terminate the Windows job");
+        int status = 0;
+        CHECK(waitpid(child, &status, 0) == child && WIFSIGNALED(status) && WTERMSIG(status) == SIGTERM,
+              "reap and retain the requested termination status");
+        CHECK(nl_win_child_running(child) < 0, "observe that the child was reaped");
+        CHECK(poll(&events, 1, 2000) == 1 && (events.revents & POLLHUP),
+              "descendants do not keep the stdout pipe open");
+    }
+    close(channel[0]);
+}
+
 static void test_reexec_fork(void) {
     int channel[2];
     CHECK(pipe(channel) == 0, "pipe for re-exec fork");
@@ -225,6 +257,17 @@ static void test_reexec_fork(void) {
 }
 #endif
 
+static double test_mixed_ffi_value(int64_t integer, double fraction) {
+    return integer + fraction;
+}
+
+static void test_mixed_ffi_width(void) {
+    FfiArgSlot args[] = {{.i = INT64_C(4294967299)}, {.is_float = 1, .f = 0.5}};
+    double result = 0.0;
+    CHECK(ffi_dispatch_fp((void *)test_mixed_ffi_value, args, 2, &result) &&
+          result == 4294967299.5, "mixed FFI keeps all 64 integer bits");
+}
+
 int main(void) {
     const char *tmp = getenv("TMPDIR");
     if (!tmp || !*tmp) tmp = "/tmp";
@@ -235,6 +278,7 @@ int main(void) {
     }
 #ifdef _WIN32
     test_reexec_fork();
+    test_windows_process_group();
 #endif
     test_realpath_and_rename();
     test_memstream_and_getline();
@@ -243,6 +287,7 @@ int main(void) {
     test_shell_and_spawn();
     test_sockets_and_poll();
     test_environment_and_entropy();
+    test_mixed_ffi_width();
     char command[1200];
     snprintf(command, sizeof command, "rm -rf '%s'", scratch);
     CHECK(system(command) == 0, "remove scratch directory");

@@ -1,4 +1,5 @@
 #include "runtime/shadow_timeout.h"
+#include "runtime/ffi_path.h"
 #include "nanoisa/regex_host_contracts.h"
 #include "nanolang.h"
 #include "module_builder.h"
@@ -222,12 +223,8 @@ bool build_ffi_modules(ModuleList *modules, FfiBinding *bindings) {
                 if (ok) {
                     *end = '\0';
                     char library[1024];
-#ifdef __APPLE__
-                    const char *extension = "dylib";
-#else
-                    const char *extension = "so";
-#endif
-                    int n = snprintf(library, sizeof(library), "%s/lib%s.%s", generation, meta->name, extension);
+                    int n = snprintf(library, sizeof(library), "%s/lib%s.%s", generation,
+                                     meta->name, NL_FFI_LIBRARY_EXTENSION);
                     ok = n > 0 && (size_t)n < sizeof(library);
                     if (ok) {
                         bindings[i].artifact = realpath(library, NULL);

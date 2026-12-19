@@ -33,12 +33,12 @@ const char *get_project_root(void) { return g_project_root; }
 double nl_ffi_test_mix_fi(double x, long n);   /* FP,GP -> FP */
 double nl_ffi_test_mix_if(long n, double x);   /* GP,FP -> FP */
 long   nl_ffi_test_mix_fi_gp(double x, long n);/* FP,GP -> GP */
-double nl_ffi_test_mix_iffi(long a, double b, double c, long d); /* mixed -> FP */
+double nl_ffi_test_mix_iffi(int64_t a, double b, double c, int64_t d); /* mixed -> FP */
 
 double nl_ffi_test_mix_fi(double x, long n)    { return x + (double)n; }
 double nl_ffi_test_mix_if(long n, double x)    { return (double)n - x; }
 long   nl_ffi_test_mix_fi_gp(double x, long n) { return (long)(x * 2.0) + n; }
-double nl_ffi_test_mix_iffi(long a, double b, double c, long d) {
+double nl_ffi_test_mix_iffi(int64_t a, double b, double c, int64_t d) {
     return (double)a + b * c + (double)d;
 }
 
@@ -596,8 +596,7 @@ TEST(call_mixed_fp_gp_ret_gp) {
 }
 
 TEST(call_mixed_four_args) {
-    /* nl_ffi_test_mix_iffi(2, 3.0, 4.0, 5) == 2 + 12 + 5 == 19.0
-     * Exercises an interleaved GP/FP/FP/GP pattern at arity 4. */
+    /* Both integer arguments must survive an interleaved FP call on LLP64. */
     vm_ffi_init();
     NvmModule *mod = nvm_module_new();
     ASSERT(mod != NULL);
@@ -607,12 +606,12 @@ TEST(call_mixed_four_args) {
     nvm_add_import(mod, mod_idx, fn_idx, 4, TAG_FLOAT, ptypes);
 
     VmHeap heap; vm_heap_init(&heap);
-    NanoValue args[4] = { val_int(2), val_float(3.0), val_float(4.0), val_int(5) };
+    NanoValue args[4] = { val_int(INT64_C(4294967298)), val_float(3.0), val_float(4.0), val_int(INT64_C(-2147483653)) };
     NanoValue result; char err[256] = "";
     bool ok = vm_ffi_call(mod, 0, args, 4, &result, &heap, err, sizeof(err));
     ASSERT(ok);
     ASSERT(result.tag == TAG_FLOAT);
-    ASSERT(result.as.f64 == 19.0);
+    ASSERT(result.as.f64 == 2147483657.0);
 
     vm_heap_destroy(&heap); nvm_module_free(mod); vm_ffi_shutdown();
 }

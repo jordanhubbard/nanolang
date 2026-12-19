@@ -9,9 +9,6 @@
 #include <sys/wait.h>
 #include <sys/stat.h>
 #include <errno.h>
-#ifdef _WIN32
-#include <poll.h>
-#endif
 
 /* Use runtime DynArray API */
 extern DynArray* dyn_array_new_with_capacity(ElementType elem_type, int64_t initial_capacity);
@@ -199,8 +196,6 @@ const char* nl_os_fd_read_available(int64_t fd_val) {
     static char buf[65536];
     if (fd_val < 0) return "";
 #ifdef _WIN32
-    struct pollfd pipe = {.fd = (int)fd_val, .events = POLLIN};
-    if (poll(&pipe, 1, 0) <= 0 || !(pipe.revents & POLLIN)) return "";
     ssize_t n = nl_win_read_available((int)fd_val, buf, sizeof(buf) - 1);
 #else
     ssize_t n = read((int)fd_val, buf, sizeof(buf) - 1);

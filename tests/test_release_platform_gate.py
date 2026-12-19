@@ -170,7 +170,7 @@ class AggregateTests(unittest.TestCase):
                 {"name": "SHA256SUMS", "sha256": "e" * 64, "bytes": 1, "kind": "checksums"},
             ]
         return {"schema": gate.SCHEMA_LEG, "platform": platform, "status": status, "commit": commit,
-                "test_suite": None if suite_status is None else {"status": suite_status},
+                "release": "v5.2.0", "test_suite": None if suite_status is None else {"status": suite_status},
                 "artifacts": artifacts}
 
     def test_all_platforms_pass_allows_promotion(self):
@@ -213,6 +213,43 @@ class AggregateTests(unittest.TestCase):
         r = gate.aggregate_legs(legs, self.decl, "v5.2.0", SHA)
         self.assertEqual(r["promotion"], "rejected")
         self.assertTrue(r["problems"])
+
+    def test_downloaded_suite_and_package_are_verified(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            platform = "windows-arm64"
+            target = gate.targets_by_platform(self.decl)[platform]
+            folder = pathlib.Path(tmp)
+            dist = folder / "dist"
+            dist.mkdir()
+            leg = self.leg(platform)
+            leg["run_url"] = "https://example.invalid/runs/1"
+            receipt = folder / target["test_suite"]["receipt"]
+            totals = {"runs": 1, "passed": 1, "failed": 0, "backend_disagreements": 0}
+            receipt.write_text(json.dumps({
+                **{key: leg[key] for key in ("commit", "release", "platform", "run_url")},
+                "schema": gate.SCHEMA_SUITE, "kind": "test_suite", "status": "pass",
+                "manifest_sha256": gate._sha256(gate.ROOT / target["test_suite"]["manifest"]),
+                "totals": totals,
+            }))
+            leg["test_suite"].update(receipt=receipt.name, sha256=gate._sha256(receipt), totals=totals)
+            package, sums = leg["artifacts"]
+            archive = dist / package["name"]
+            archive.write_bytes(b"archive")
+            (dist / "SHA256SUMS").write_text(f"{gate._sha256(archive)}  {archive.name}\n")
+            for artifact in (package, sums):
+                source = dist / artifact["name"]
+                artifact.update(path=f"dist/{source.name}", sha256=gate._sha256(source), bytes=source.stat().st_size)
+
+            def verify():
+                return gate._verified_leg_files(leg, folder / "leg.json", target, leg["run_url"])
+
+            self.assertTrue(verify())
+            content = receipt.read_text()
+            receipt.write_text(content + "\n")
+            self.assertFalse(verify())
+            receipt.write_text(content)
+            archive.write_bytes(b"changed")
+            self.assertFalse(verify())
 
     def test_aggregate_cli_exit_code(self):
         with tempfile.TemporaryDirectory() as tmp:

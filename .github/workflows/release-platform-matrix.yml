@@ -153,7 +153,7 @@ jobs:
             --commit "${{ github.sha }}" \
             --run-url "$RUN_URL" \
             --setup-outcome "$SETUP" \
-            --build-cmd "make platform-release-binaries ${{ matrix.make_args }}" \
+            --build-cmd "make platform-release-binaries --jobs=4 ${{ matrix.make_args }}" \
             --suite \
             --package \
             --bundle-format "${{ matrix.bundle }}" \
@@ -195,7 +195,7 @@ jobs:
         run: |
           mkdir -p legs
           python3 scripts/release_platform_gate.py aggregate \
-            --legs-dir legs \
+            --legs-dir legs --check-files \
             --release "$RELEASE" \
             --commit "${{ github.sha }}" \
             --run-url "$RUN_URL" \

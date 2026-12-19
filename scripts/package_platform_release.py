@@ -26,9 +26,10 @@ import io
 import json
 import os
 import subprocess
+import struct
 import sys
 import tarfile
-import time
+import calendar
 import zipfile
 from pathlib import Path
 
@@ -42,28 +43,24 @@ EPOCH = (2026, 1, 1, 0, 0, 0)
 PLATFORM_NOTES = {
     "windows": """# NanoLang {release} for Windows ARM64
 
-This is a native Windows ARM64 (aarch64-w64-mingw32) build of the NanoLang C
-reference toolchain: `nanoc`, `nanoc_c`, `nanoc-ffi`, `nano` (interpreter),
-`nano_virt` and `nano_vm` (NanoISA compiler and VM). My executables
-ship with my FFI runtime DLL and run from any shell.
+I ship my C reference compiler, FFI binding generator, interpreter, NanoVirt
+and NanoVM as native Windows ARM64 executables. Keep `nano_ffi_runtime.dll`
+beside my executables and keep the import library under `lib/windows/`.
 
-`nanoc` compiles NanoLang to C and then calls a C compiler, so compiling
-programs needs, on PATH:
-
-* `clang` (set `CC=clang`, or `NANO_CC`), and
-* a POSIX `sh` for build command lines (`NANO_SH` may name it).
-
-MSYS2's CLANGARM64 environment provides both:
+I build programs using clang and a POSIX shell. Open an MSYS2 CLANGARM64
+shell and install my compiler and native module dependencies.
 
     pacman -S mingw-w64-clang-aarch64-clang mingw-w64-clang-aarch64-libffi \\
               mingw-w64-clang-aarch64-dlfcn mingw-w64-clang-aarch64-libsystre
+    export CC=clang
+    ./bin/nanoc.exe --version
 
-I use the same toolchain when I build native FFI modules.
+I use `NANO_SH` to select a particular POSIX shell when needed. My Windows
+process-group API uses jobs. A termination request stops the job and my wait
+API reports the requested signal as a negative exit status.
 
-Not available on Windows in this release (they fail with an explicit error):
-fork-isolated FFI coprocessing (`nano_cop`), the VM daemon (`nano_vmd`),
-service shadow suites, and Unix-socket fabrics. See issue #1685 and its
-follow-ups.
+My isolated FFI coprocess, VM daemon, and service-shadow support on Windows
+are tracked under #1716.
 """,
 }
 
@@ -74,6 +71,21 @@ def sha256(path: Path) -> str:
         for chunk in iter(lambda: f.read(1 << 20), b""):
             h.update(chunk)
     return h.hexdigest()
+
+
+def read_pe_machine(path: Path) -> int | None:
+    with path.open("rb") as image:
+        if image.read(2) != b"MZ":
+            return None
+        image.seek(0x3C)
+        offset = image.read(4)
+        if len(offset) != 4:
+            return None
+        image.seek(struct.unpack("<I", offset)[0])
+        header = image.read(6)
+        if len(header) != 6 or header[:4] != b"PE\0\0":
+            return None
+        return struct.unpack_from("<H", header, 4)[0]
 
 
 def find_bin(root: Path, name: str) -> Path | None:
@@ -145,7 +157,7 @@ def write_zip(dest: Path, prefix: str, entries) -> None:
 
 
 def write_tar_gz(dest: Path, prefix: str, entries) -> None:
-    mtime = int(time.mktime((*EPOCH, 0, 0, 0)))
+    mtime = calendar.timegm(EPOCH)
     with open(dest, "wb") as raw:
         import gzip
         with gzip.GzipFile(filename="", mode="wb", fileobj=raw, mtime=mtime) as gz:
