@@ -1,3 +1,0 @@
-clang (/usr/bin/clang): 222 compiles, 0 failed, 28.1s
-gcc (/opt/homebrew/bin/gcc-16): 222 compiles, 0 failed, 56.7s
-fast gate: ok

@@ -1,0 +1,64 @@
+{
+  "commit": "5c023d771dded44316a2ae77d1af989afc859a7a",
+  "expected_platforms": [
+    "linux-x64",
+    "linux-arm64",
+    "macos-arm64"
+  ],
+  "failures_by_class": {
+    "build": [],
+    "infra": [],
+    "test": []
+  },
+  "gate": "make examples (pre-release qualification; not a per-PR check)",
+  "generated_at": "2026-12-18T07:35:17Z",
+  "legs": [
+    {
+      "cause": null,
+      "class": null,
+      "commit": "5c023d771dded44316a2ae77d1af989afc859a7a",
+      "evidence": null,
+      "examples_built": 180,
+      "exit_code": 0,
+      "failed_targets": [],
+      "log_sha256": "2298d971a04f7a86491a0c32827e4203f3214f807a2ff12419d8060719241113",
+      "platform": "linux-x64",
+      "run_url": "https://github.com/jordanhubbard/nanolang/actions/runs/50247892769",
+      "seconds": 372.4,
+      "verdict": "pass"
+    },
+    {
+      "cause": null,
+      "class": null,
+      "commit": "5c023d771dded44316a2ae77d1af989afc859a7a",
+      "evidence": null,
+      "examples_built": 180,
+      "exit_code": 0,
+      "failed_targets": [],
+      "log_sha256": "3c5407030ef0645496255991e9238d4464bacc6a71663870dbc9629456046c84",
+      "platform": "linux-arm64",
+      "run_url": "https://github.com/jordanhubbard/nanolang/actions/runs/50247892769",
+      "seconds": 471.7,
+      "verdict": "pass"
+    },
+    {
+      "cause": null,
+      "class": null,
+      "commit": "5c023d771dded44316a2ae77d1af989afc859a7a",
+      "evidence": null,
+      "examples_built": 180,
+      "exit_code": 0,
+      "failed_targets": [],
+      "log_sha256": "b6ca6fa75c4071abf9ac8102937f30c535f3cc7dadf2870fd312c197548cd2ee",
+      "platform": "macos-arm64",
+      "run_url": "https://github.com/jordanhubbard/nanolang/actions/runs/50247892769",
+      "seconds": 409.7,
+      "verdict": "pass"
+    }
+  ],
+  "release": "v5.2.0",
+  "run_url": "https://github.com/jordanhubbard/nanolang/actions/runs/50247892769",
+  "schema": "nanolang/examples-qualification-receipt@1",
+  "unexpected_platforms": [],
+  "verdict": "pass"
+}

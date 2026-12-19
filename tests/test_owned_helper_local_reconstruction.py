@@ -81,7 +81,7 @@ class OwnedHelperLocalReconstruction(unittest.TestCase):
             assembly.write_text(self.command([driver, ANCHOR, '0', 'raw']).stdout)
         else:
             # This is retained original producer output, not recovered source shadows.
-            assembly.write_bytes((ROOT/'docs/evidence/owned-helper-local-baseline-20261019/original-shadows.nasm').read_bytes())
+            assembly.write_bytes((ROOT/'tests/fixtures/legacy-evidence/owned-helper-local-baseline-20261019/original-shadows.nasm').read_bytes())
         module = assembly.with_suffix('.nvm')
         self.command([ROOT/'bin/nanoisa', 'asm', assembly, '-o', module])
         self.command([ROOT/'bin/nano_vm', '--verify-only', module]); self.command([ROOT/'bin/nano_vm', module])

@@ -10,7 +10,7 @@ from nanoisa_owned_reconstruction import OwnedAnalyze, OwnedEmit, reconstruct_ow
 from nanoisa_owned_exits import prove_exit_origins
 from nanoisa_reconstruction import Expr, Function, INT, BOOL, Refusal
 ROOT=support.ROOT
-BASE=ROOT/'docs/evidence/consuming-float-exits-baseline-20261020'
+BASE=ROOT/'tests/fixtures/legacy-evidence/consuming-float-exits-baseline-20261020'
 
 class ConsumingFloatExits(unittest.TestCase):
     setUpClass=support.OwnedFloatReconstruction.__dict__['setUpClass']

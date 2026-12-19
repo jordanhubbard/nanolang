@@ -821,6 +821,14 @@ Symbol *env_get_var(Environment *env, const char *name) {
     return symbol_lookup(env, name, false);
 }
 
+/* I select current storage by declaration identity, independent of caller names. */
+Symbol *env_get_declared_global(Environment *env, const ASTNode *declaration) {
+    if (!env || !declaration) return NULL;
+    for (int i = env->symbol_count - 1; i >= 0; --i)
+        if (env->symbols[i].global_declaration == declaration) return &env->symbols[i];
+    return NULL;
+}
+
 void env_set_current_file(Environment *env, const char *path) {
     if (env) env->current_file = path;
 }
@@ -991,8 +999,7 @@ Symbol *env_get_var_visible_at(Environment *env, const char *name, int line, int
 }
 
 /* Set variable value */
-void env_set_var(Environment *env, const char *name, Value value) {
-    Symbol *sym = env_get_var(env, name);
+static void env_set_binding_impl(Environment *env, Symbol *sym, Value value) {
     if (sym) {
         /* I copy before releasing the old binding, including self-assignment
          * and a record field borrowed from that binding. */
@@ -1017,6 +1024,15 @@ void env_set_var(Environment *env, const char *name, Value value) {
             }
         }
     }
+}
+
+void env_set_var(Environment *env, const char *name, Value value) {
+    env_set_binding_impl(env, env_get_var(env, name), value);
+}
+
+/* I assign the exact binding the checker selected, not a same-named caller local. */
+void env_set_binding(Environment *env, Symbol *binding, Value value) {
+    env_set_binding_impl(env, binding, value);
 }
 
 /* Check if a name is a built-in function (known to the typechecker) */

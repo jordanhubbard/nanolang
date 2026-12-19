@@ -85,7 +85,7 @@ class OwnedFloatReconstruction(unittest.TestCase):
         source = self.work/'original-shadow-source.nano';source.write_text(self.source())
         assembly = self.work/'original-shadow.nasm'
         assembly.write_bytes(self.command([driver,source,'0','raw']) if driver else
-                             (ROOT/'docs/evidence/owned-float-reconstruction-baseline-20261019/original-shadow.nasm').read_bytes())
+                             (ROOT/'tests/fixtures/legacy-evidence/owned-float-reconstruction-baseline-20261019/original-shadow.nasm').read_bytes())
         module = assembly.with_suffix('.nvm')
         self.command([self.tools/'nanoisa','asm',assembly,'-o',module])
         self.command([self.tools/'nano_vm','--verify-only',module]);self.command([self.tools/'nano_vm',module])

@@ -1,2 +1,0 @@
-fn values()->array<u8> { return [true] } fn main()->int { return 0 }
-shadow main { assert true }
