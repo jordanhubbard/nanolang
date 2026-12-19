@@ -102,6 +102,16 @@ static void test_basic_generation(void) {
     ASSERT(program != NULL, "parse_program should succeed");
     if (!program) { free_tokens(tokens, token_count); return; }
 
+    Environment *env = create_environment();
+    bool bound = env && bind_nominal_records(program, env);
+    ASSERT(bound, "I bind nominal declarations before generating the document");
+    if (env) free_environment(env);
+    if (!bound) {
+        free_ast(program);
+        free_tokens(tokens, token_count);
+        return;
+    }
+
     /* Emit HTML to a temp file */
     const char *out_path = "/tmp/test_docgen_out.html";
     bool ok = emit_doc_html(out_path, program, NANO_SRC, "testmod");
@@ -165,6 +175,13 @@ static void test_basic_generation(void) {
            "Sidebar should link to #add");
     ASSERT(strstr(html, "href=\"#Point\"") != NULL,
            "Sidebar should link to #Point");
+
+    ASSERT(strstr(html, "href=\"#Color\"") && strstr(html, "id=\"Color\""),
+           "My enum link and heading use the source name");
+    ASSERT(strstr(html, "href=\"#Maybe\"") && strstr(html, "id=\"Maybe\""),
+           "My union link and heading use the source name");
+    ASSERT(strstr(html, "__nano_root_") == NULL,
+           "I keep owner binding names out of documentation");
 
     /* Self-contained: no external resource references */
     ASSERT(strstr(html, "<link rel=\"stylesheet\"") == NULL,
