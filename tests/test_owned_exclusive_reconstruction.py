@@ -246,7 +246,7 @@ shadow main {{ assert true }}
         self.command([self.compilers[0],source,'--emit-nvm','-o',module])
         facts=self.facts(module)
         for language in ('c','nano'):
-            baseline=ROOT/'docs/evidence/owned-exclusive-helper-20261019'/('shared-baseline.'+language+'.txt')
+            baseline=ROOT/'tests/fixtures/legacy-evidence/owned-exclusive-helper-20261019'/('shared-baseline.'+language+'.txt')
             self.assertEqual(reconstruct_owned(facts,language),baseline.read_text())
 
     def test_generated_local_boundary_is_checked_before_publication(self):

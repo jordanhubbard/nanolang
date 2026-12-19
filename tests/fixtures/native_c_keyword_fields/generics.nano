@@ -1,0 +1,44 @@
+# I keep C-keyword payload fields of generic unions legal in native C
+# (#1632). Monomorphized variant structs, their constructors and match payload
+# reads must agree on one C member spelling.
+
+union Outcome<T, E> {
+    Ok { auto: T },
+    Err { goto: E }
+}
+
+fn halve(n: int) -> Outcome<int, string> {
+    if (== (% n 2) 0) {
+        return Outcome<int, string>.Ok { auto: (/ n 2) }
+    }
+    return Outcome<int, string>.Err { goto: "odd" }
+}
+
+shadow halve {
+    let r: Outcome<int, string> = (halve 8)
+    match r {
+        Ok(v) => { assert (== v.auto 4) }
+        Err(e) => { assert false }
+    }
+}
+
+fn show(r: Outcome<int, string>) -> string {
+    match r {
+        Ok(v) => { return (int_to_string v.auto) }
+        Err(e) => { return e.goto }
+    }
+}
+
+shadow show {
+    assert (== (show (halve 2)) "1")
+    assert (== (show (halve 3)) "odd")
+}
+
+fn main() -> int {
+    (println (show (halve 10)))
+    (println (show (halve 7)))
+    (println (show Outcome<int, string>.Err { goto: "direct" }))
+    return 0
+}
+
+shadow main { assert (== (main) 0) }

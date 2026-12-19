@@ -11,7 +11,7 @@ from nanoisa_owned_origins import prove_owner_reassignment
 from nanoisa_owned_rendering import plan_reassignment_nano
 from nanoisa_reconstruction import Expr, Function, INT, BOOL, Refusal
 ROOT = support.ROOT
-BASELINE = ROOT/'docs/evidence/owned-reassignment-baseline-20261019'
+BASELINE = ROOT/'tests/fixtures/legacy-evidence/owned-reassignment-baseline-20261019'
 
 
 class OwnerRenderingProof(unittest.TestCase):
