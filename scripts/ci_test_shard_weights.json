@@ -1,0 +1,6 @@
+{
+ "_source": "Seconds per test-units prerequisite under ASan+UBSan on ubuntu-latest. Refresh from a Memory Sanitizers run with: python3 scripts/ci_test_shard.py summarize --weights-out scripts/ci_test_shard_weights.json <shard reports>. Seeded from run 48867365808, where tests.test_native_union_padding (reached through test-nvm2c) took about 17 minutes; every unmeasured target is estimated at --default-seconds.",
+ "seconds": {
+  "test-nvm2c": 1020
+ }
+}
