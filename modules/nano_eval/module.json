@@ -2,7 +2,7 @@
   "name": "nano_eval",
   "version": "1.0.0",
   "description": "Persistent NanoLang tree-walker session for the SDL editor",
-  "headers": ["nano_eval.h"],
+  "headers": ["nano_eval_ffi.h"],
   "cflags": ["-Imodules/nano_eval"],
   "c_sources": ["nano_eval_bridge.c", "nano_eval_ipc.c", "nano_eval_freeze.c"],
   "ldflags": [],

@@ -93,7 +93,8 @@ jobs:
       - name: Build C reference compiler
         id: stage1
         timeout-minutes: 30
-        run: make stage1
+        shell: bash
+        run: make stage1 2>&1 | tee "$RUNNER_TEMP/examples-stage1.log"
 
       - name: Run make examples and classify the result
         if: always() && !cancelled()
@@ -107,6 +108,7 @@ jobs:
             --platform "${{ matrix.platform }}" \
             --commit "${{ github.sha }}" \
             --setup-outcome "$SETUP" \
+            --setup-log "$RUNNER_TEMP/examples-stage1.log" \
             --run-url "$RUN_URL" \
             --timeout 2400 \
             --log ".test_output/examples-qualification/${{ matrix.platform }}.log" \
