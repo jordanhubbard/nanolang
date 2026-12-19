@@ -2895,6 +2895,120 @@ os.execv({shutil.which('cc')!r}, [{shutil.which('cc')!r}] + sys.argv[1:])
             self.assertEqual(native.stdout.strip(), b"42")
             self.assertEqual(shlex.split(captured.stdout.decode()), ["-DVALUE=42"])
 
+    def test_response_grammar_follows_each_real_driver(self):
+        # Issue #1158: I classify each selected driver by its observed response
+        # grammar. I never infer it from a version banner.
+        drivers = []
+        for name in ("cc", "gcc", "gcc-15", "gcc-14", "gcc-13",
+                     "clang", "clang-23", "clang-21", "clang-18"):
+            path = shutil.which(name)
+            if path and os.path.realpath(path) not in {os.path.realpath(d) for d in drivers}:
+                drivers.append(path)
+        fragments = [r"'-DVALUE=a\b'", r'"-DVALUE=a\qb"', r'"-DVALUE=e\\f"', r"-DVALUE=g\h",
+                     r'"-DVALUE=a\$b"', r'"-DVALUE=a\`b"', r"""'-DVALUE=x'"y\z"w""",
+                     r"'-DVALUE=a\\b'", r'"-DVALUE=a\\\\b"', r"-DVALUE=one\ two",
+                     r'"-DVALUE=a\"b"', r"-DVALUE=a\'b'c'", "-DVALUE=42\r\n-U VALUE\n-D VALUE=43"]
+        with tempfile.TemporaryDirectory(prefix="nano-response-grammar-") as tmp:
+            directory = Path(tmp)
+            source, response = directory / "input.c", directory / "flags.rsp"
+            source.write_text("VALUE\n")
+            for driver in drivers:
+                env = dict(os.environ, CC=driver)
+                env.pop("NANO_CC", None)
+                def capture(text):
+                    response.write_text(text)
+                    return subprocess.run([str(self.support.probe), "capture-response", "@" + str(response)],
+                                          cwd=directory, env=env, capture_output=True, timeout=30)
+                def native():
+                    return subprocess.run([driver, "-E", "-P", str(source), "@" + str(response)],
+                                          cwd=directory, capture_output=True, timeout=30)
+                posix = None
+                for fragment in fragments:
+                    with self.subTest(driver=driver, fragment=fragment):
+                        captured = capture(fragment)
+                        self.assertEqual(captured.returncode, 0, captured.stderr)
+                        arguments = shlex.split(captured.stdout.decode())
+                        self.assertFalse(any(arg.startswith("@") for arg in arguments))
+                        expected = native()
+                        self.assertEqual(expected.returncode, 0, expected.stderr)
+                        replay = subprocess.run([driver, "-E", "-P", str(source)] + arguments,
+                                                cwd=directory, capture_output=True, timeout=30)
+                        self.assertEqual((replay.returncode, replay.stdout), (0, expected.stdout), replay.stderr)
+                        if fragment == r'"-DVALUE=a\qb"':
+                            posix = expected.stdout.strip() == rb"a\qb"
+                # Line breaks after a backslash or inside quotes are decoded by
+                # the escaped grammar as before; a POSIX-grammar driver keeps them
+                # on the original path because I have not compared them.
+                for fragment in ('"-DVALUE=a\\\nb"', "-DVALUE=a\\\nb", "'-DVALUE=a\nb'"):
+                    with self.subTest(driver=driver, unobserved=fragment):
+                        captured = capture(fragment)
+                        self.assertEqual(captured.returncode, 0, captured.stderr)
+                        if posix:
+                            self.assertEqual(captured.stdout.decode().strip(), "@" + str(response))
+                        else:
+                            self.assertFalse(captured.stdout.decode().strip().startswith("@"))
+                # Nested graphs keep the exact sixteen-level limit under the
+                # selected grammar; a seventeenth level refuses capture.
+                for depth, accepted in ((16, True), (17, False)):
+                    with self.subTest(driver=driver, depth=depth):
+                        chain = [directory / f"level{i}.rsp" for i in range(depth)]
+                        for i, path in enumerate(chain):
+                            path.write_text(f'@{chain[i + 1]}\n' if i + 1 < depth else r"'-DVALUE=n\b'" + "\n")
+                        result = subprocess.run([str(self.support.probe), "capture-response", "@" + str(chain[0])],
+                                                cwd=directory, env=env, capture_output=True, timeout=30)
+                        if accepted:
+                            self.assertEqual(result.returncode, 0, result.stderr)
+                            expected = subprocess.run([driver, "-E", "-P", str(source), "@" + str(chain[0])],
+                                                      cwd=directory, capture_output=True, timeout=30)
+                            replay = subprocess.run([driver, "-E", "-P", str(source)] + shlex.split(result.stdout.decode()),
+                                                    cwd=directory, capture_output=True, timeout=30)
+                            self.assertEqual(replay.stdout, expected.stdout)
+                        else:
+                            self.assertNotEqual(result.returncode, 0, result.stdout)
+                # The shared byte budget stays exact: 65536 bytes are captured,
+                # one more byte keeps the original compiler path.
+                for size, accepted in ((65536, True), (65537, False)):
+                    with self.subTest(driver=driver, size=size):
+                        body = r"'-DVALUE=s\b'" + "\n"
+                        captured = capture(body + " " * (size - len(body)))
+                        self.assertEqual(captured.returncode, 0, captured.stderr)
+                        self.assertEqual(captured.stdout.decode().strip().startswith("@"), not accepted)
+
+    def test_response_unclassified_driver_keeps_the_original_path(self):
+        compiler = shutil.which("cc")
+        with tempfile.TemporaryDirectory(prefix="nano-response-unclassified-") as tmp:
+            directory = Path(tmp)
+            response = directory / "flags.rsp"
+            response.write_text("-DVALUE=42\n")
+            fragment = "@" + str(response)
+            private_tmp = directory / "tmp"
+            private_tmp.mkdir()
+            behaviors = {
+                "refuses-probe": "if '-dM' in sys.argv: sys.exit(1)\n",
+                "mixed-grammar": ("if '-dM' in sys.argv:\n"
+                                  "    print('#define NANO_RESPONSE_PROBE_1 aqb')\n"
+                                  "    print('#define NANO_RESPONSE_PROBE_2 c\\\\d')\n"
+                                  "    print('#define NANO_RESPONSE_PROBE_3 e\\\\f')\n"
+                                  "    print('#define NANO_RESPONSE_PROBE_4 gh')\n"
+                                  "    sys.exit(0)\n"),
+                "duplicate-probe": ("if '-dM' in sys.argv:\n"
+                                    "    for i in (1, 1, 2, 3, 4): print(f'#define NANO_RESPONSE_PROBE_{i} gh')\n"
+                                    "    sys.exit(0)\n"),
+            }
+            for name, behavior in behaviors.items():
+                with self.subTest(driver=name):
+                    driver = directory / name
+                    driver.write_text(f"#!{sys.executable}\nimport os, sys\n{behavior}"
+                                      f"os.execv({compiler!r}, [{compiler!r}] + sys.argv[1:])\n")
+                    driver.chmod(0o700)
+                    env = dict(os.environ, CC=str(driver), TMPDIR=str(private_tmp))
+                    env.pop("NANO_CC", None)
+                    result = subprocess.run([str(self.support.probe), "capture-response", fragment],
+                                            env=env, capture_output=True, timeout=30)
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    self.assertEqual(result.stdout.decode().strip(), fragment)
+            self.assertEqual(list(private_tmp.iterdir()), [])
+
     def test_response_transport_outlives_build_info_and_rejects_changed_sidecars(self):
         platform = "cflags_macos" if sys.platform == "darwin" else "cflags_linux"
         for origin in ("cflags", platform, "pkg_config"):
