@@ -776,6 +776,13 @@ test-repl-callable-lifetimes: repl
 test-units: test-repl-callable-lifetimes
 .PHONY: test-repl-callable-lifetimes
 
+# #1641: I report unchanged reloads and list public module exports.
+.PHONY: test-repl-hotreload
+test-repl-hotreload: repl
+	bash tests/test_hotreload.sh "$(REPL_BINARY)"
+
+test-units: test-repl-hotreload
+
 test-native-map-key-storage: nvm2c nanoisa_dump nano_vm
 	python3 -m unittest -v tests.test_native_map_key_storage
 

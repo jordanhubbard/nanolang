@@ -667,7 +667,8 @@ static ASTNode *load_module_internal(const char *module_path, Environment *env, 
     }
     
     /* Parse */
-    ASTNode *module_ast = parse_program(tokens, token_count);
+    ASTNode *module_ast = env->retain_reload_tokens ? parse_repl_module(tokens, token_count)
+                                                    : parse_program(tokens, token_count);
     if (!module_ast) {
         fprintf(stderr, "Error: Failed to parse module '%s'\n", module_path);
         free_tokens(tokens, token_count);

@@ -138,7 +138,22 @@ class ReplCallableLifetimes(unittest.TestCase):
         out, _ = self.check([":load @lib.nano", ":reload @patch.nano",
                              ":reload @patch.nano", "(extra 1)"],
                             {"lib.nano": LIB, "patch.nano": LIB_PATCH}, ["100"])
-        self.assertIn("2 function(s) hot-patched, 0 new", out)
+        self.assertIn("; base [unchanged]", out)
+        self.assertIn("; extra [unchanged]", out)
+        self.assertIn("0 function(s) hot-patched, 0 new", out)
+
+    def test_reload_of_an_unchanged_lambda(self):
+        factory = """\
+fn make_adder() -> fn(int) -> int {
+    return fn(x: int) -> int { return (+ x 1) }
+}
+shadow make_adder { assert (== ((make_adder) 2) 3) }
+"""
+        out, _ = self.check([":reload @lambda.nano", ":reload @lambda.nano",
+                             "((make_adder) 3)"], {"lambda.nano": factory}, ["4"])
+        self.assertIn("; make_adder [unchanged]", out)
+        self.assertIn("0 function(s) hot-patched, 0 new", out)
+        self.assertNotIn("__lambda_", out)
 
     def test_reload_rejects_a_changed_signature(self):
         out, err = self.check([":load @lib.nano", ":reload @retype.nano",

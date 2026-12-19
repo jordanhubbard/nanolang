@@ -115,6 +115,7 @@ static void print_help(void) {
     printf(":help              -- show this message\n");
     printf(":quit              -- exit the REPL\n");
     printf(":env               -- list bound variable names\n");
+    printf(":modules           -- list loaded modules and their public functions\n");
     printf(":clear             -- clear variable bindings (functions are retained)\n");
     printf(":load <file.nano>  -- load and evaluate a .nano file into this session\n");
     printf(":save <file.nano>  -- save all source typed/loaded this session to a file\n");
@@ -644,6 +645,25 @@ static bool repl_signatures_match(const Function *live, const Function *next) {
     return true;
 }
 
+/* I compare the declaration tokens, including parameter names and contracts
+ * that the parser inserts into the body. Source locations can move. */
+static bool repl_definitions_match(const ASTNode *live, const ASTNode *next) {
+    if (!next || !live->reload_tokens || !next->reload_tokens ||
+        live->reload_token_count != next->reload_token_count) return false;
+    for (int i = 0; i < live->reload_token_count; i++) {
+        const Token *a = &live->reload_tokens[i], *b = &next->reload_tokens[i];
+        if (a->token_type != b->token_type || !repl_names_equal(a->value, b->value))
+            return false;
+    }
+    return true;
+}
+
+typedef struct {
+    ASTNode *item;
+    Type return_type;
+    bool unchanged;
+} ReplPatch;
+
 static void cmd_reload(const char *path, Environment *env) {
     char *src = read_file_contents(path);
     if (!src) { fprintf(stderr, "error: cannot open '%s'\n", path); return; }
@@ -668,9 +688,6 @@ static void cmd_reload(const char *path, Environment *env) {
         return;
     }
 
-    /* Adopt AST + src so replacement function bodies stay live. */
-    repl_track(program, src);
-
     /* I check the replacement functions in a fresh environment, then patch
      * only function bindings into the live one. Variable state is preserved.
      * Live functions the file does not redefine stay callable from it: I lend
@@ -689,6 +706,7 @@ static void cmd_reload(const char *path, Environment *env) {
     typecheck_set_current_file("<repl>");
     if (!ok) {
         free_environment(tmp);
+        free_ast(program); free(src);
         fprintf(stderr, "error: '%s' failed type checking — nothing reloaded\n", path);
         return;
     }
@@ -698,13 +716,13 @@ static void cmd_reload(const char *path, Environment *env) {
      * I decide every patch before touching the live environment. */
     int n_items = program->as.program.count;
     ASTNode **new_items = calloc((size_t)n_items, sizeof *new_items);
-    ASTNode **patch_items = calloc((size_t)n_items, sizeof *patch_items);
-    Type *patch_returns = calloc((size_t)n_items, sizeof *patch_returns);
-    if (!new_items || !patch_items || !patch_returns) {
-        free(new_items); free(patch_items); free(patch_returns);
-        free_environment(tmp); fprintf(stderr, "error: out of memory\n"); return;
+    ReplPatch *patches = calloc((size_t)n_items, sizeof *patches);
+    if (!new_items || !patches) {
+        free(new_items); free(patches);
+        free_environment(tmp); free_ast(program); free(src);
+        fprintf(stderr, "error: out of memory\n"); return;
     }
-    int new_count = 0, patch_count = 0;
+    int new_count = 0, patch_count = 0, unchanged_count = 0;
     for (int i = 0; i < n_items; i++) {
         ASTNode *item = program->as.program.items[i];
         if (item->type != AST_FUNCTION || !item->as.function.name) continue;
@@ -717,12 +735,18 @@ static void cmd_reload(const char *path, Environment *env) {
             if (!repl_signatures_match(live, checked)) {
                 fprintf(stderr, "error: '%s' changes the signature of '%s' — nothing reloaded\n",
                         path, item->as.function.name);
-                free(new_items); free(patch_items); free(patch_returns);
+                free(new_items); free(patches);
                 free_environment(tmp);
+                free_ast(program); free(src);
                 return;
             }
-            patch_items[patch_count] = item;
-            patch_returns[patch_count++] = checked->return_type;
+            bool unchanged = repl_definitions_match(live->body, item->as.function.body);
+            patches[patch_count++] = (ReplPatch){
+                .item = item,
+                .return_type = checked->return_type,
+                .unchanged = unchanged
+            };
+            if (unchanged) unchanged_count++;
         } else if (!live) {
             new_items[new_count++] = item;
         }
@@ -740,6 +764,10 @@ static void cmd_reload(const char *path, Environment *env) {
         }
     }
     free_environment(tmp);
+
+    /* I keep the AST only if the live environment can borrow from it. */
+    bool adopted = new_count > 0 || patch_count > unchanged_count;
+    if (adopted) repl_track(program, src);
 
     /* New functions are registered by the checker in the live environment,
      * which then owns their checker allocations. A rejection withdraws them
@@ -759,7 +787,7 @@ static void cmd_reload(const char *path, Environment *env) {
         if (added_ok) drop_checker_placeholders(env, symbols_before);
         if (!added_ok) {
             repl_checkpoint_restore(env, &checkpoint);
-            free(new_items); free(patch_items); free(patch_returns);
+            free(new_items); free(patches);
             fprintf(stderr, "error: '%s' new functions failed type checking — nothing reloaded\n", path);
             return;
         }
@@ -768,16 +796,23 @@ static void cmd_reload(const char *path, Environment *env) {
     int added = new_fn_count;
     int patched = 0;
     for (int i = 0; i < patch_count; i++) {
-        ASTNode *item = patch_items[i];
+        ReplPatch *patch = &patches[i];
+        ASTNode *item = patch->item;
+        if (patch->unchanged) {
+            if (!item->as.function.is_anonymous)
+                printf("; %s [unchanged]\n", item->as.function.name);
+            continue;
+        }
         Function *live = env_get_function(env, item->as.function.name);
         if (!live || !live->body) continue;
         live->body = item->as.function.body;
         live->params = item->as.function.params;
         live->param_count = item->as.function.param_count;
-        live->return_type = patch_returns[i];
+        live->return_type = patch->return_type;
         patched++;
     }
-    free(new_items); free(patch_items); free(patch_returns);
+    free(new_items); free(patches);
+    if (!adopted) { free_ast(program); free(src); }
     printf("; reload '%s': %d function(s) hot-patched, %d new\n", path, patched, added);
 }
 
@@ -789,6 +824,7 @@ int run_repl(void) {
 
     clear_module_cache();
     Environment *env = create_environment();
+    env->retain_reload_tokens = true;
     (void)ffi_init(false);
     typecheck_set_current_file("<repl>");
 
@@ -839,8 +875,12 @@ int run_repl(void) {
         }
         if (strcmp(trimmed, ":modules") == 0) {
             printf("Loaded modules:\n");
-            for (int i = 0; i < env->module_count; i++)
-                printf("  %s\n", env->modules[i].name ? env->modules[i].name : "<anonymous>");
+            for (int i = 0; i < env->module_count; i++) {
+                const ModuleInfo *module = &env->modules[i];
+                printf("  %s\n", module->name ? module->name : "<anonymous>");
+                for (int j = 0; j < module->function_count; j++)
+                    printf("    %s\n", module->exported_functions[j]);
+            }
             free(src);
             continue;
         }

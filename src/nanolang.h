@@ -273,6 +273,9 @@ struct ASTNode {
     /* Closing brace for parsed lexical blocks; zero for unlocated nodes. */
     int scope_end_line;
     int scope_end_column;
+    /* I own this declaration's token snapshot on REPL function bodies. */
+    Token *reload_tokens;
+    int reload_token_count;
     /* I borrow the hoisted anonymous declaration at its lexical expression.
      * The program owns that declaration; this link does not own or free it. */
     ASTNode *lambda_definition;
@@ -911,6 +914,7 @@ typedef struct {
     const char *profile_output_path;     /* --profile-output: write structured JSON to this file (NULL = stdout only) */
     const char *profile_flamegraph_path; /* --profile-runtime <path>: write flamegraph .nano.prof (NULL = <input>.nano.prof) */
     bool suppress_shadow_warnings;  /* Suppress missing shadow test warnings (for test harnesses) */
+    bool retain_reload_tokens;      /* Keep declaration tokens for REPL imports. */
     bool gpu_target;               /* --target ptx: suppress main() requirement and shadow warnings */
 
     /* Algebraic effects registry (opaque pointer; cast to EffectRegistry* in effects.c) */
@@ -963,6 +967,7 @@ typedef struct {
     int last_error_line;
     int last_error_column;
     const char *last_error_message;
+    bool retain_reload_tokens;
     /* Lambda hoisting: anonymous functions collected during expression parsing */
     struct ASTNode **lambda_functions;
     int lambda_count;
@@ -976,6 +981,7 @@ bool acquire_service_input(ASTNode *program, Environment *env);
 bool ast_is_value_expression(ASTNodeType type);
 bool ast_always_returns(const ASTNode *node);
 ASTNode *parse_repl_input(Token *tokens, int token_count);  /* REPL variant: accepts statements at top level */
+ASTNode *parse_repl_module(Token *tokens, int token_count); /* Strict module syntax with reload tokens. */
 void free_ast(ASTNode *node);
 
 /* Type Checker */

@@ -10,9 +10,6 @@
 /* Maximum recursion depth to prevent stack overflow */
 #define MAX_RECURSION_DEPTH 1000
 
-/* When true, parse_program accepts expressions/statements at top level (REPL mode) */
-static bool g_parse_repl_mode = false;
-
 #define MAX_PARSER_ERRORS 20
 
 static const char *s_parser_last_id = NULL;
@@ -23,6 +20,7 @@ const char *parser_last_error_id(void) {
 
 /* Forward declarations */
 static Type parse_type_with_element(Stage1Parser *p, Type *element_type_out, char **type_param_name_out, FunctionSignature **fn_sig_out, TypeInfo **type_info_out);
+static bool retain_reload_tokens(ASTNode *body, const Token *start, int count);
 
 static void parser_error(Stage1Parser *p, int line, int column, const char *fmt, ...) __attribute__((format(printf, 4, 5)));
 static void parser_error(Stage1Parser *p, int line, int column, const char *fmt, ...) {
@@ -1546,6 +1544,7 @@ static ASTNode *parse_primary(Stage1Parser *p) {
 
         case TOKEN_FN: {
             /* Lambda expression: fn(params) -> return_type { body } */
+            int start_pos = p->pos;
             int lam_line = tok->line;
             int lam_col  = tok->column;
 
@@ -1608,6 +1607,14 @@ static ASTNode *parse_primary(Stage1Parser *p) {
             lam_node->as.function.is_extern             = false;
             lam_node->as.function.is_anonymous          = true;
             lam_node->as.function.is_pub                = false;
+
+            if (p->retain_reload_tokens &&
+                !retain_reload_tokens(lam_body, p->tokens + start_pos, p->pos - start_pos)) {
+                parser_error(p, lam_line, lam_col,
+                             "I cannot retain this lambda for reload comparison.\n");
+                free_ast(lam_node);
+                return NULL;
+            }
 
             /* Hoist to program level (appended after full parse) */
             add_lambda_function(p, lam_node);
@@ -5684,7 +5691,26 @@ invalid:
     return NULL;
 }
 
-ASTNode *parse_program(Token *tokens, int token_count) {
+static bool retain_reload_tokens(ASTNode *body, const Token *start, int count) {
+    Token *copy = calloc((size_t)count, sizeof *copy);
+    if (!copy) return false;
+    for (int i = 0; i < count; i++) {
+        copy[i] = start[i];
+        if (start[i].value) {
+            copy[i].value = strdup(start[i].value);
+            if (!copy[i].value) {
+                free_tokens(copy, i + 1);
+                return false;
+            }
+        }
+    }
+    body->reload_tokens = copy;
+    body->reload_token_count = count;
+    return true;
+}
+
+static ASTNode *parse_program_internal(Token *tokens, int token_count, bool repl_input,
+                                       bool retain_tokens) {
     if (!tokens || token_count <= 0) {
         fprintf(stderr, "Error: Invalid token array\n");
         s_parser_last_id = NL_DIAG_PARSE_TOKENS;
@@ -5700,6 +5726,7 @@ ASTNode *parse_program(Token *tokens, int token_count) {
     parser.last_error_line = -1;
     parser.last_error_column = -1;
     parser.last_error_message = NULL;
+    parser.retain_reload_tokens = retain_tokens;
     parser.lambda_functions = malloc(sizeof(ASTNode*) * 8);
     parser.lambda_count = 0;
     parser.lambda_capacity = 8;
@@ -5752,6 +5779,7 @@ ASTNode *parse_program(Token *tokens, int token_count) {
             items = grown;
         }
 
+        int start_pos = parser.pos;
         ASTNode *parsed = NULL;
         /* Check for unsafe prefix before module */
         if (tok->token_type == TOKEN_IDENTIFIER && !strcmp(tok->value, "service")) {
@@ -6012,7 +6040,7 @@ ASTNode *parse_program(Token *tokens, int token_count) {
             /* Go back one token so parse_statement can handle it properly */
             parser.pos--;
             parsed = parse_statement(&parser);
-        } else if (g_parse_repl_mode) {
+        } else if (repl_input) {
             /* REPL mode: accept any statement or expression at top level */
             parsed = parse_statement(&parser);
             if (!parsed) {
@@ -6033,6 +6061,13 @@ ASTNode *parse_program(Token *tokens, int token_count) {
         
         if (parsed) {
             items[count++] = parsed;
+            if (retain_tokens && parsed->type == AST_FUNCTION && parsed->as.function.body &&
+                !retain_reload_tokens(parsed->as.function.body, tokens + start_pos,
+                                      parser.pos - start_pos)) {
+                parser_error(&parser, parsed->line, parsed->column,
+                             "I cannot retain this function for reload comparison.\n");
+                break;
+            }
         } else {
             /* Parsing failed - advance to avoid infinite loop */
             advance(&parser);
@@ -6087,18 +6122,23 @@ ASTNode *parse_program(Token *tokens, int token_count) {
     return program;
 }
 
-/* REPL variant of parse_program: also accepts statements and expressions at top level */
+ASTNode *parse_program(Token *tokens, int token_count) {
+    return parse_program_internal(tokens, token_count, false, false);
+}
+
 ASTNode *parse_repl_input(Token *tokens, int token_count) {
-    g_parse_repl_mode = true;
-    ASTNode *result = parse_program(tokens, token_count);
-    g_parse_repl_mode = false;
-    return result;
+    return parse_program_internal(tokens, token_count, true, true);
+}
+
+ASTNode *parse_repl_module(Token *tokens, int token_count) {
+    return parse_program_internal(tokens, token_count, false, true);
 }
 
 /* Free AST */
 void free_ast(ASTNode *node) {
     if (!node) return;
     free(node->contextual_func_name);
+    free_tokens(node->reload_tokens, node->reload_token_count);
 
     switch (node->type) {
         case AST_STRING:
