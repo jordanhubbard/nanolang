@@ -260,10 +260,15 @@ class ReceiptTests(unittest.TestCase):
         self.assertTrue(any("pin" in p for p in self.check(fake_receipt(pin=other))))
         self.assertTrue(any("commit" in p for p in self.check(fake_receipt(commit="c" * 40))))
 
-    def run_verify(self, receipts, required="linux-amd64,macos-arm64,windows-arm64", release=None):
+    def run_verify(self, receipts, required="linux-amd64,macos-arm64,windows-arm64", release=None,
+                   with_report=False):
         with tempfile.TemporaryDirectory() as tmp:
             for r in receipts:
                 (pathlib.Path(tmp) / f"litai-sdlc-{r['platform']}.json").write_text(json.dumps(r))
+            if with_report:
+                report = pathlib.Path(tmp) / "litai-sdlc-verification" / "litai-sdlc-test.json"
+                report.parent.mkdir()
+                report.write_text(json.dumps({"schema": sdlc.SCHEMA_VERIFY, "verdict": "pass"}))
             out = pathlib.Path(tmp) / "v.json"
             args = argparse.Namespace(root=str(ROOT), receipts=[tmp], commit=SHA, require_platforms=required,
                                       release=release, check_files=False, output=str(out))
@@ -274,6 +279,12 @@ class ReceiptTests(unittest.TestCase):
     def test_all_platforms_passing_is_accepted(self):
         code, summary = self.run_verify([fake_receipt(p) for p in REQUIRED])
         self.assertEqual((code, summary["verdict"]), (0, "pass"))
+
+    def test_artifact_tree_can_contain_a_report_but_still_requires_receipts(self):
+        code, summary = self.run_verify([fake_receipt(p) for p in REQUIRED], with_report=True)
+        self.assertEqual((code, summary["verdict"]), (0, "pass"))
+        code, summary = self.run_verify([], required=None, with_report=True)
+        self.assertEqual((code, summary["verdict"], summary["problems"]), (1, "refused", ["no receipts found"]))
 
     def test_resealed_receipt_for_wrong_plan_release_or_version_is_refused(self):
         for key, value, reason in (("plan_sha256", "0" * 64, "plan sha256"),

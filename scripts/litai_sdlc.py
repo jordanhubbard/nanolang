@@ -600,9 +600,15 @@ def run_verify(args) -> int:
     commits = set()
     for p in paths:
         receipt = json.loads(p.read_text())
+        if receipt.get("schema") == SCHEMA_VERIFY:
+            # A downloaded artifact tree can also contain my aggregate report.
+            continue
         problems.extend(verify_receipt(receipt, pin, p.parent if args.check_files else None, args.commit,
                                        plan_sha256=plan_sha256, release=release, version=version))
         plat = receipt.get("platform")
+        if not isinstance(plat, str) or not plat:
+            problems.append(f"{p}: I require a platform id in each receipt")
+            continue
         if plat in by_platform:
             problems.append(f"{plat}: more than one receipt")
         by_platform[plat] = receipt
@@ -617,6 +623,8 @@ def run_verify(args) -> int:
                 problems.append(f"{plat}: no receipt")
             elif r.get("status") != "pass":
                 problems.append(f"{plat}: {r.get('status')} ({r.get('reason')})")
+    if not by_platform:
+        problems.append("no receipts found")
     summary = {
         "schema": SCHEMA_VERIFY,
         "verified_at": _now(),
@@ -629,10 +637,8 @@ def run_verify(args) -> int:
                       for k, v in sorted(by_platform.items())},
         "required_platforms": required,
         "problems": problems,
-        "verdict": "pass" if not problems and paths else "refused",
+        "verdict": "pass" if not problems else "refused",
     }
-    if not paths:
-        problems.append("no receipts found")
     text = json.dumps(summary, indent=2) + "\n"
     if args.output:
         Path(args.output).parent.mkdir(parents=True, exist_ok=True)
