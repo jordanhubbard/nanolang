@@ -184,16 +184,11 @@ class NanoisaIntrospection(unittest.TestCase):
     def test_undeclared_root_gains_no_filename_identity(self):
         with tempfile.TemporaryDirectory(prefix='nano-root-undeclared-') as directory:
             work = Path(directory).resolve()
-            source, module = work / 'root_probe.nano', work / 'previous.nvm'
+            source = work / 'root_probe.nano'
             source.write_text(root_source('# no module declaration'))
-            module.write_bytes(b'previous module')
-            result = subprocess.run([COMPILER, source, '--emit-nvm', '-o', module],
-                                    cwd=ROOT, capture_output=True, timeout=120)
-            if result.returncode == 0:
-                lines = self.checked([ROOT / 'bin/nano_vm', module]).stdout.decode().splitlines()
-                self.assertEqual(lines[2:6], ['root_probe', '', '0', '0'])
-            else:
-                self.assertEqual(module.read_bytes(), b'previous module')
+            lines = self.exercise_product(source, work).splitlines()
+            self.assertEqual(lines, ['false', 'false', 'root_probe', '', '0', '0',
+                                     '', '', '[]', '[]', '[]', '[]'])
 
     def test_root_dependency_identity_collision_preserves_output(self):
         with tempfile.TemporaryDirectory(prefix='nano-root-collision-') as directory:

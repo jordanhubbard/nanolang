@@ -4763,3 +4763,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-19T06:25:32Z] I read C bool extern results at their declared width in NanoVM and verify my collections shadows with Clang (#1653). (task:01a283ab, by:Software Engineer/software_engineer)
 - [2026-12-19T06:30:36Z] I retain explicit root module paths and unsafe markers in NanoVirt and reject ambiguous module identities before publication (#1656). (task:01a283e3, by:Software Engineer/software_engineer)
 - [2026-12-19T06:33:13Z] I copy split segments and capture groups in my legacy regex implementation and test both C implementations with the full bounds harness (#1654). (task:01a283e3, by:Software Engineer/software_engineer)
+- [2026-12-19T06:38:51Z] I require the undeclared-root introspection probe to publish and return empty facts on NanoVM and sanitized native (#1188, PR #1657). (task:01a283e3, by:Software Engineer/software_engineer)

@@ -191,7 +191,8 @@
 
 ## My explicit root-module introspection facts (#1188)
 
-- [ ] Under #1188 my pure driver retains an explicitly declared root module's facts before flattening (`mi_capture_root` in `merge_with_imports`): declared name, root path, exported-only function/struct inventory, `unsafe` marker and FFI flag. An undeclared root gains no identity, and a root/dependency name collision stays ambiguous. Module shadows pass on C-produced NanoISA, C native and sanitized `nvm2c` native. Not closed until the pure compiler builds again (blocked by #1647) and the final-source native/Darwin stages pass.
+- [ ] Under #1188 my pure driver retains an explicitly declared root module's name, path, exported inventory and `unsafe` and FFI flags before flattening. An undeclared root gains no identity, and a root/dependency name collision stays ambiguous. The Linux seed built after the #1647 list-owner fix passes all 14 introspection tests through NanoVM and sanitized `nvm2c` products, including the unchanged fixture with 3 exported functions and 2 exported structs. I still require the final-source native bootstrap and paired Darwin qualification. [PR #1657](https://github.com/jordanhubbard/nanolang/pull/1657)
+- [x] I require the undeclared-root probe to publish and return empty inventory and flags on both NanoVM and sanitized native. The rebuilt NanoVirt and the Linux pure seed pass the probe.
 - [x] Under [#1656](https://github.com/jordanhubbard/nanolang/issues/1656) I retain the explicit root's canonical path and `unsafe` marker in `nano_virt`. I reject root/dependency identity collisions before replacing existing output, and an imported filename cannot override the root's declared identity. My Linux NanoVirt run passed all 14 cases in `tests/test_nanoisa_introspection.py`, including VM and sanitized native checks, with no expected failures.
 
 ## My checked StringBuilder handles (#1192)
