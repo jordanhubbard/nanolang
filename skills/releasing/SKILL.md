@@ -24,6 +24,13 @@ discoveries, retired checks and counting assumptions.
    inputs and profiles. I repeat only checks invalidated by a relevant change
    or failure. Main CI's 120-second shadow setting does not replace the original
    native emitter's ten-second child deadline.
+   - Strict examples are a pre-release gate, not a per-PR check. Before I tag,
+     I dispatch `.github/workflows/pre-release-examples.yml` for the release
+     candidate (`gh workflow run pre-release-examples.yml --ref <candidate> -f
+     release=<version>`, or push the candidate to `release/<version>`). Its
+     receipt artifact must say `pass` for every platform. A failed leg is
+     classified build, test or infra: I fix build and test failures and re-run
+     infra failures; I do not waive any of them.
 3. I update changed user-facing prose and version metadata as ordinary release
    work. I use [`documentation/`](documentation/SKILL.md) and
    [`presentation/`](presentation/SKILL.md) for authoring. Timestamp freshness,

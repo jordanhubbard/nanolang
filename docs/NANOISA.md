@@ -152,8 +152,13 @@ For raw VM `ARR_GET`, I require an array and an integer index. I check the
 complete signed index before narrowing; a missing index returns `void`. My
 tagged native array-read helper follows the same rule. Source-level bounds
 panics and statically typed native reads have a separate lowering contract
-under review (`task_c9561b3912a84a67a491cf9a78c1cc4b`); I do not infer their
-behavior from this raw missing-value operation.
+([#1303](https://github.com/jordanhubbard/nanolang/issues/1303), historical
+`task_c9561b3912a84a67a491cf9a78c1cc4b`); I do not infer their behavior from
+this raw missing-value operation. `tests/test_source_array_bounds_routes.py`
+shows the C seed, self-hosted seed and C AOT routes terminating on a missing
+source `at` index. My `nano_virt` VM route still lowers source `at` to this raw
+`ARR_GET`, so its void escapes into a typed binding; that is an open #1303
+defect, not part of the raw contract.
 
 **Struct Ops (0x60-0x67):**
 `STRUCT_NEW`, `STRUCT_GET`, `STRUCT_SET`, `STRUCT_LITERAL`

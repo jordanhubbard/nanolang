@@ -5375,8 +5375,8 @@ static ASTNode *parse_function(Stage1Parser *p, bool is_extern, bool is_pub) {
     return node;
 }
 
-/* Parse module declaration: module my_module */
-static ASTNode *parse_module_decl(Stage1Parser *p) {
+/* Parse a module declaration after any unsafe prefix. */
+static ASTNode *parse_module_decl(Stage1Parser *p, bool is_unsafe) {
     int line = current_token(p)->line;
     int column = current_token(p)->column;
 
@@ -5394,6 +5394,7 @@ static ASTNode *parse_module_decl(Stage1Parser *p) {
 
     ASTNode *node = create_node(AST_MODULE_DECL, line, column);
     node->as.module_decl.name = module_name;
+    node->as.module_decl.is_unsafe = is_unsafe;
     return node;
 }
 
@@ -5757,18 +5758,16 @@ ASTNode *parse_program(Token *tokens, int token_count) {
         if (tok->token_type == TOKEN_IDENTIFIER && !strcmp(tok->value, "service")) {
             parsed = parse_service_declaration(&parser);
         } else if (match(&parser, TOKEN_UNSAFE)) {
-            /* Could be 'unsafe module' import or 'unsafe module name { ... }' declaration */
+            /* An unsafe module can be an import or a declaration. */
             Token *next = peek_token(&parser, 1);
             if (next && next->token_type == TOKEN_MODULE) {
-                /* It's either 'unsafe module "path"' or 'unsafe module name { ... }' */
                 Token *after_module = peek_token(&parser, 2);
                 if (after_module && after_module->token_type == TOKEN_STRING) {
                     /* unsafe module "path" - import */
                     parsed = parse_import(&parser);
                 } else if (after_module && after_module->token_type == TOKEN_IDENTIFIER) {
-                    /* unsafe module name {...} - declaration (TODO: implement) */
                     advance(&parser); /* consume unsafe */
-                    parsed = parse_module_decl(&parser);
+                    parsed = parse_module_decl(&parser, true);
                 } else {
                     advance(&parser); /* consume unsafe */
                     parsed = parse_import(&parser);
@@ -5805,7 +5804,7 @@ ASTNode *parse_program(Token *tokens, int token_count) {
                 parsed = parse_import(&parser);
             } else {
                 /* module name - declaration */
-                parsed = parse_module_decl(&parser);
+                parsed = parse_module_decl(&parser, false);
             }
         } else if (match(&parser, TOKEN_IMPORT) || match(&parser, TOKEN_FROM)) {
             /* Legacy import syntax - still supported for now */
