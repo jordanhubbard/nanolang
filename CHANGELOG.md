@@ -4798,3 +4798,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-19T15:55:16Z] I bind pinned SDLC receipts to my selected release, source version and build plan, and record the native Windows authority pass and parser shadow failure (task:01a28850, by:Software Engineer/software_engineer)
 - [2026-12-19T16:02:18Z] I replay downloaded SDLC receipts alongside their aggregate report and still require receipts for qualification (task:01a28850, by:Software Engineer/software_engineer)
 - [2026-12-19T16:36:08Z] I lower mixed borrow and value calls with control flow, string output and executable main shadows, and run my VM example shadows from the repository root (#1691, #1725) (task:01a288bf, by:Software Engineer/software_engineer)
+- [2026-12-19T17:02:38Z] I preserve user union tags and payloads through C-seed array literals and iteration (#1690) (task:01a288bf, by:Software Engineer/software_engineer)

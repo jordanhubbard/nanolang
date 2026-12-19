@@ -103,7 +103,7 @@ records the download, checksum, package metadata and Debian quickstart.
 
 - [ ] Under #1688 I audit `examples/` for 5.2.0. I retire the three MAC-ledger demos (`advanced/mac_*.nano`, which were never built) and `advanced/unsafe_demo.nano` (a duplicate of `language/nl_unsafe_demo.nano`). I rebuild eight language examples that compiled but were silently excluded. I add `language/nl_ownership_borrows.nano`, `language/nl_records_unions.nano`, `nanoisa/nanovirt_stack_machine.nano` (`make -C examples nanoisa-tour`: native, `nano_vm` and `nvm2c` agree), `services/file_service_roundtrip.nano` and `services/socket_service_client.nano` (NSI catalogs plus `# Grants:` headers read by the Makefile and the VM coverage test), `repl/repl_inventory.nano` (`make -C examples repl-session`) and `ffi/ffi_native_module.nano` (an example-local C module). `make test-examples-index` (`scripts/check_examples_index.py`) keeps `docs/EXAMPLES_INDEX.md`, the learning path and the userguide example pages aligned with the tree. A one-line emitter fix stops a spurious E0036 for borrow arguments in emitted bodies (`tests/test_borrow_annotations.py`). This item closes when the change is merged and the pre-release examples workflow passes on it.
 - [ ] #1689: `nanoc_c` fails `-Werror=return-type` on a guarded `match` in return position; `nl_records_unions.nano` works around it with a result variable.
-- [ ] #1690: `nanoc_c` shadows reject `array<U>` of user unions ("Unsupported array element type") while `nano_virt` accepts it.
+- [x] Under #1690 I preserve user union tags and payloads in `array<U>` literals and restore the checked union type in `for ... in`. With `make test-cseed-union-array` I test interpreted shadows and native execution for named, inferred, inline, returned, and empty arrays. I also test an array payload retained through a call. I track the native aggregate width limit under #1727.
 - [x] Under #1691 I verify bounded acyclic calls with positional value and borrow arguments, and execute them in NanoVM and `nvm2c`.
 - [x] Under #1691 I lower those calls, control flow, string output and executable main shadows with both NanoISA source producers.
 - [x] Under #1725 I run VM example compiler invocations from the repository root and build the compiler the eval shadows invoke.
@@ -286,6 +286,7 @@ records the download, checksum, package metadata and Debian quickstart.
 
 - [x] Under #1383 I split my instrumented `test-units` suite instead of raising its 120-minute step budget. `sanitizers-stage2` continues the Stage 1 checkpoint through `bootstrap3` once, runs the negative tests and retains an exact `--phase stage2` checkpoint. Six `sanitizers-units` shards restore it and run `scripts/ci_test_shard.py`, which reads the goal's prerequisites from make's database, keeps prerequisites that reach each other in one shard, balances shards longest first by `scripts/ci_test_shard_weights.json`, runs each prerequisite alone with a duration line, and passes `-o` for phony helpers already run so a shard does not repeat them. `Memory Sanitizers` now decides from evidence (a Stage 2 receipt and six complete, passing shard reports) because jobs that continue on error can report success to their dependents, ranks every target by duration, and retains refreshed weights. The former `test-units` recipe is now the `test-units-c-transpiler` prerequisite. Local evidence: `tests.test_ci_test_shard` (8 tests) and the repaired `tests.test_ci_workflow` (9 tests, which still asserted the removed coverage jobs) pass, and three real targets ran through the runner. The weights hold one measurement (about 17 minutes through `test-nvm2c`, from run 48867365808); every other target is estimated at 60 seconds.
 - [ ] Under #1383 I confirm on a hosted run that every shard finishes inside 120 minutes and that `Memory Sanitizers` reports a real pass or a real finding, then commit the measured weights from its `sanitizer-units-weights` artifact. If a shard still exceeds the budget, I raise the shard count from that measured ranking rather than the step timeout.
+- [ ] Under #1728 I restore my strict compile recipes under development Clang 23. I reproduce four failures at `b2247081` in the GC shutdown, module generation, and retained image tests, and keep their assertions and host feature selection covered.
 
 ## My sanitizer image-producer correction
 
@@ -4928,9 +4929,9 @@ their individual acceptance evidence closes them.
             under ASan/UBSan. All 26 existing array tests pass. The filesystem
             integration suite passes with its one host-path-limit skip.
             MAC `task_4f3df48b3bb966a5ec5b7239445d09e4`.
-          - [ ] I widen and version native array element-width metadata for
-            general record arrays. Its current one-byte width cannot represent
-            records above 255 bytes; CUDA, OpenCL and SDL helper code duplicate
+          - [ ] Under #1727 I widen and version native array element-width metadata for
+            record and union arrays. My current one-byte width cannot represent
+            aggregates above 255 bytes; CUDA, OpenCL and SDL helper code duplicate
             that native layout. I update those boundaries and their ABI tests
             together, not just the core typedef.
             MAC `task_83bd7cd20fc916a0140dd06c19a3e550`.

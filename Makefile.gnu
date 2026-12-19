@@ -5050,6 +5050,13 @@ test-units: test-concrete-union-array-contracts
 test-concrete-union-array-contracts: $(COMPILER_C) nano_virt
 	python3 tests/test_concrete_union_array_contracts.py
 
+.PHONY: test-cseed-union-array
+test-units: test-cseed-union-array
+test-cseed-union-array: $(COMPILER_C)
+	@work=$$(mktemp -d) && trap 'rm -rf "$$work"' EXIT && \
+		$(COMPILER_C) tests/fixtures/cseed_union_array.nano -o "$$work/union_array" && \
+		"$$work/union_array"
+
 .PHONY: test-selected-variant-patterns
 test-selected-variant-patterns: bootstrap
 	python3 -m unittest -v tests.test_selected_variant_patterns

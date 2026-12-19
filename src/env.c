@@ -520,6 +520,8 @@ static void env_ptrset_add(const void ***set, size_t *count, size_t *cap, const 
     (*set)[(*count)++] = ptr;
 }
 
+static void env_release_value_arrays(EnvArrayReclaim *ctx, Value v);
+
 /* I release one static array's storage, its owned elements and any nested
  * arrays. The freed set keeps shared containers from being released twice. */
 static void env_release_array(EnvArrayReclaim *ctx, Array *arr) {
@@ -528,10 +530,10 @@ static void env_release_array(EnvArrayReclaim *ctx, Array *arr) {
     env_ptrset_add(&ctx->freed, &ctx->freed_count, &ctx->freed_cap, arr);
     s_static_array_reclaims++;
 
-    if (arr->element_type == VAL_ARRAY) {
+    if (arr->element_type == VAL_ARRAY || arr->element_type == VAL_UNION) {
         Value *elems = (Value *)arr->data;
         for (int i = 0; i < arr->length; i++) {
-            if (elems[i].type == VAL_ARRAY) env_release_array(ctx, elems[i].as.array_val);
+            env_release_value_arrays(ctx, elems[i]);
         }
     } else if (arr->element_type == VAL_STRUCT) {
         StructValue **elems = (StructValue **)arr->data;
@@ -1452,6 +1454,7 @@ Value create_array(ValueType elem_type, int length, int capacity) {
         case VAL_BOOL:   elem_size = sizeof(bool); break;
         case VAL_STRING: elem_size = sizeof(char*); break;
         case VAL_ARRAY:
+        case VAL_UNION:
         case VAL_FUNCTION: elem_size = sizeof(Value); break;
         default:         elem_size = sizeof(void*); break;
     }

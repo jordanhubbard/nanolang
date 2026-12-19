@@ -1,0 +1,80 @@
+union Shape {
+    Dot { x: int },
+    Seg { a: int, b: int },
+    Empty {}
+}
+
+fn total(items: array<Shape>) -> int {
+    let mut n: int = 0
+    for shape in items {
+        match shape {
+            Dot(dot) => { set n (+ n dot.x) }
+            Seg(seg) => { set n (+ (* n 10) (- seg.b seg.a)) }
+            Empty(_) => {}
+        }
+    }
+    return n
+}
+
+shadow total {
+    assert (== (total [Shape.Dot { x: 2 }, Shape.Seg { a: 1, b: 4 }, Shape.Empty {}]) 23)
+    assert (== (total [Shape.Seg { a: 1, b: 4 }, Shape.Dot { x: 2 }]) 5)
+    assert (== (total []) 0)
+}
+
+fn make_shapes() -> array<Shape> {
+    let dot: Shape = Shape.Dot { x: 2 }
+    return [dot, Shape.Seg { a: 1, b: 4 }]
+}
+
+shadow make_shapes {
+    assert (== (total (make_shapes)) 23)
+}
+
+union Packet { Data { values: array<int> } }
+
+fn wrap(values: array<int>) -> array<Packet> {
+    return [Packet.Data { values: values }]
+}
+
+shadow wrap {
+    assert (== (array_length (wrap [1, 2])) 1)
+}
+
+fn packet_total() -> int {
+    let packets = (wrap [19, 23])
+    for packet in packets {
+        match packet {
+            Data(data) => { return (+ (at data.values 0) (at data.values 1)) }
+        }
+    }
+    return 0
+}
+
+shadow packet_total {
+    assert (== (packet_total) 42)
+}
+
+fn main() -> int {
+    let empty: array<Shape> = []
+    let dots = [Shape.Dot { x: 1 }]
+    let mut n: int = (total empty)
+    for shape in dots {
+        match shape {
+            Dot(dot) => { set n (+ n dot.x) }
+            Seg(_) => {}
+            Empty(_) => {}
+        }
+    }
+    for shape in (make_shapes) {
+        set n (+ n (total [shape]))
+    }
+    for shape in [Shape.Dot { x: 7 }, Shape.Empty {}] {
+        set n (+ n (total [shape]))
+    }
+    return (- (+ (+ (* 100 (total (make_shapes))) n) (packet_total)) 2355)
+}
+
+shadow main {
+    assert (== (main) 0)
+}

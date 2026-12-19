@@ -4520,8 +4520,19 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
             }
             
             /* Check all remaining elements match first element's type */
+            const char *first_union = first_type == TYPE_UNION
+                ? get_struct_type_name(expr->as.array_literal.elements[0], env) : NULL;
             for (int i = 1; i < element_count; i++) {
                 Type elem_type = check_expression(expr->as.array_literal.elements[i], env);
+                if (first_union && elem_type == TYPE_UNION) {
+                    const char *next_union = get_struct_type_name(expr->as.array_literal.elements[i], env);
+                    if (next_union && strcmp(first_union, next_union) != 0) {
+                        emit_context_error("E001 TYPE MISMATCH", expr->line, expr->column, 1,
+                            "I require the same nominal union type for every array element.",
+                            "Use one union declaration and generic instance for this array.");
+                        return TYPE_UNKNOWN;
+                    }
+                }
                 const char *first_record = first_type == TYPE_STRUCT
                     ? get_struct_type_name(expr->as.array_literal.elements[0], env) : NULL;
                 const char *next_record = elem_type == TYPE_STRUCT
@@ -6003,8 +6014,11 @@ static Type check_statement_impl(TypeChecker *tc, ASTNode *stmt) {
                     }
                 }
                 if (!stmt->as.let.type_info) {
-                    stmt->as.let.type_info = copy_payload_type_info(
-                        try_get_expr_type_info(stmt->as.let.value, tc->env));
+                    if (inferred == TYPE_ARRAY && stmt->as.let.element_type == TYPE_UNION)
+                        stmt->as.let.type_info = copy_generic_argument_info(stmt->as.let.value, tc->env, 0);
+                    else
+                        stmt->as.let.type_info = copy_payload_type_info(
+                            try_get_expr_type_info(stmt->as.let.value, tc->env));
                 }
                 if (!retain_let_function_type(tc, stmt, inferred)) return TYPE_UNKNOWN;
                 /* Register and add to env */

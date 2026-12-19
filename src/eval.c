@@ -2170,7 +2170,8 @@ static void literal_arg_arrays_mark(LiteralArgArrays *set, Value value) {
             Array *array = value.as.array_val;
             if (!array) return;
             for (int i = 0; i < set->count; i++) if (set->items[i] == array) set->live[i] = true;
-            if (array->element_type != VAL_ARRAY && array->element_type != VAL_STRUCT) return;
+            if (array->element_type != VAL_ARRAY && array->element_type != VAL_UNION &&
+                array->element_type != VAL_STRUCT) return;
             for (int i = 0; i < set->visited_count; i++) if (set->visited[i] == array) return;
             if (!literal_arg_ptr_push(&set->visited, &set->visited_count,
                                       &set->visited_capacity, array)) {
@@ -2179,7 +2180,7 @@ static void literal_arg_arrays_mark(LiteralArgArrays *set, Value value) {
                 return;
             }
             for (int i = 0; i < array->length; i++) {
-                if (array->element_type == VAL_ARRAY) {
+                if (array->element_type == VAL_ARRAY || array->element_type == VAL_UNION) {
                     literal_arg_arrays_mark(set, ((Value *)array->data)[i]);
                 } else {
                     StructValue *sv = ((StructValue **)array->data)[i];
@@ -5635,6 +5636,7 @@ static Value eval_expression(ASTNode *expr, Environment *env) {
                     case TYPE_STRING: element = VAL_STRING; break;
                     case TYPE_ARRAY: element = VAL_ARRAY; break;
                     case TYPE_STRUCT: element = VAL_STRUCT; break;
+                    case TYPE_UNION: element = VAL_UNION; break;
                     default: break;
                 }
                 return create_array(element, 0, 0);
@@ -5673,6 +5675,10 @@ static Value eval_expression(ASTNode *expr, Environment *env) {
                             exit(1);
                         }
                         ((Value*)arr.as.array_val->data)[i] = elem;
+                        break;
+                    case VAL_UNION:
+                        /* I share the payload as ordinary union bindings do. */
+                        ((Value *)arr.as.array_val->data)[i] = elem;
                         break;
                     case VAL_INT:
                         ((long long*)arr.as.array_val->data)[i] = elem.as.int_val;
@@ -6542,12 +6548,14 @@ static Value eval_statement(ASTNode *stmt, Environment *env) {
                             case VAL_BOOL:   elem = create_bool(((bool*)arr->data)[idx]); break;
                             case VAL_STRING: elem = create_string(((char**)arr->data)[idx]); break;
                             case VAL_FUNCTION: elem = copy_array_callable(((Value*)arr->data)[idx]); break;
+                            case VAL_UNION: elem = ((Value *)arr->data)[idx]; break;
                             default: break;
                         }
                         env->symbols[loop_var_index].value = elem;
                         env_note_binding_value(elem);
-                        if (elem.type == VAL_FUNCTION)
-                            env->symbols[loop_var_index].type = TYPE_FUNCTION;
+                        if (elem.type == VAL_FUNCTION || elem.type == VAL_UNION)
+                            env->symbols[loop_var_index].type =
+                                elem.type == VAL_FUNCTION ? TYPE_FUNCTION : TYPE_UNION;
                         result = eval_statement(stmt->as.for_stmt.body, env);
                         if (elem.type == VAL_FUNCTION) {
                             /* I keep the loop value alive across mutations of its array slot. */

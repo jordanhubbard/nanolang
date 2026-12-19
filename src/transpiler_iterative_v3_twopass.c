@@ -3352,8 +3352,9 @@ static void build_expr(WorkList *list, ASTNode *expr, Environment *env) {
                     emit_literal(list, "dyn_array_new(ELEM_STRING)");
                 } else if (elem_type == TYPE_BOOL) {
                     emit_literal(list, "dyn_array_new(ELEM_BOOL)");
-                } else if (elem_type == TYPE_STRUCT || elem_type == TYPE_FUNCTION) {
-                    /* Array of structs - size will be set on first push */
+                } else if (elem_type == TYPE_STRUCT || elem_type == TYPE_UNION ||
+                           elem_type == TYPE_FUNCTION) {
+                    /* I set the element width on the first insertion. */
                     emit_literal(list, "dyn_array_new(ELEM_STRUCT)");
                 } else {
                     /* Fallback for other types */
@@ -3403,9 +3404,9 @@ static void build_expr(WorkList *list, ASTNode *expr, Environment *env) {
                         build_expr(list, expr->as.array_literal.elements[i], env);
                     }
                     emit_literal(list, ")");
-                } else if (elem_type == TYPE_STRUCT || elem_type == TYPE_FUNCTION) {
-                    /* I snapshot each record in source order before copying its
-                     * value into a dynamic record array. */
+                } else if (elem_type == TYPE_STRUCT || elem_type == TYPE_UNION ||
+                           elem_type == TYPE_FUNCTION) {
+                    /* I evaluate elements in source order and copy their full C values. */
                     unsigned array_id = next_nested_array_id(env);
                     emit_literal(list, "({ ");
                     unsigned values = build_ordered_call_args(list,
@@ -4667,8 +4668,30 @@ static void build_stmt(WorkList *list, ScopeStack *scopes, ASTNode *stmt, int in
                         fprintf(stderr, "I require checked loop binding metadata at line %d.\n", stmt->line);
                         exit(1);
                     }
-                    if (dyn_elem_type == TYPE_FUNCTION) {
-                        Symbol *binding = env_get_var(env, source_var);
+                    Symbol *binding = env_get_var(env, source_var);
+                    if (binding && binding->type == TYPE_UNION) {
+                        TypeInfo *info = binding->type_info;
+                        if (info && native_generic_bindings) info = native_generic_local(env, info);
+                        const char *name = info ? info->generic_name : binding->struct_type_name;
+                        char concrete[256];
+                        if (info && info->type_param_count &&
+                            build_monomorphized_name_from_typeinfo_iter(concrete, sizeof concrete, info))
+                            name = concrete;
+                        if (!name) {
+                            fprintf(stderr, "I require the checked union loop type at line %d.\n", stmt->line);
+                            exit(1);
+                        }
+                        const char *union_type = get_prefixed_type_name(name);
+                        emit_formatted(list,
+                            "if (!dyn_array_has_storage(__nl_arr, ELEM_STRUCT, sizeof(%s), 0)) { fputs(\"I require the checked union array layout.\\n\", stderr); abort(); }\n",
+                            union_type);
+                        emit_indent_item(list, indent + 2);
+                        emit_literal(list, "void *__nl_slot = dyn_array_get_struct(__nl_arr, __nl_idx);\n");
+                        emit_indent_item(list, indent + 2);
+                        emit_literal(list, "if (!__nl_slot) abort();\n");
+                        emit_indent_item(list, indent + 2);
+                        emit_formatted(list, "%s %s = *((%s *)__nl_slot);\n", union_type, var, union_type);
+                    } else if (dyn_elem_type == TYPE_FUNCTION) {
                         FunctionSignature *signature = binding && binding->type_info
                             ? binding->type_info->fn_sig : NULL;
                         if (!signature) {
