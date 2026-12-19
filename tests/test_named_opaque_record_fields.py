@@ -1,0 +1,133 @@
+"""#1197: I reject distinct named opaque handles at declared record fields.
+
+Named opaque handles flatten to TYPE_STRUCT, so a bare base-type comparison
+accepted `Set { raw: hm.raw }`. I compare the declared names at every
+continuing value arm (if/cond/match/local alias/union variant) and refuse before
+any artifact is published, while same-declaration handles stay accepted.
+"""
+from pathlib import Path
+import subprocess
+import tempfile
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+PRIOR = b"prior output"
+
+PRELUDE = """opaque type HandleA
+opaque type HandleB
+struct Aw { raw: HandleA }
+struct Bw { raw: HandleB }
+union Box { Wrapped { raw: HandleB }, Empty {} }
+"""
+
+# Each body is checked with the distinct handle `a` (refused) and the
+# same-declaration handle `b` (accepted).
+BODIES = {
+    "direct": "return Bw {{ raw: {v}.raw }}",
+    "if": "return Bw {{ raw: if (> n 0) {{ b.raw }} else {{ {v}.raw }} }}",
+    "cond": "return Bw {{ raw: (cond ((> n 0) b.raw) (else {v}.raw)) }}",
+    "match": "return Bw {{ raw: match n {{ 0 => b.raw, _ => {v}.raw }} }}",
+    "alias": "let r: {t} = {v}.raw\n        return Bw {{ raw: r }}",
+    "union": "let u: Box = Box.Wrapped {{ raw: {v}.raw }}\n        return b",
+}
+# nano_virt cannot yet lower `if` as a record field value (pre-existing
+# AGG_PACK verifier underflow), so only its refusal is covered.
+POSITIVE_UNSUPPORTED = {"if"}
+
+COLLECTION = """from "std/collections/hashmap.nano" import HashMap, map_new
+from "std/collections/set.nano" import Set, set_new
+
+fn launder({param}) -> {result} {{
+    unsafe {{ return {result} {{ raw: {source}.raw }} }}
+}}
+shadow launder {{ assert true }}
+
+fn main() -> int {{ return 0 }}
+shadow main {{ assert (== (main) 0) }}
+"""
+
+
+def program(body):
+    return (PRELUDE + "fn f(a: Aw, b: Bw, n: int) -> Bw {\n    unsafe {\n        "
+            + body + "\n    }\n}\nshadow f { assert true }\n"
+            "fn main() -> int { return 0 }\nshadow main { assert (== (main) 0) }\n")
+
+
+class NamedOpaqueRecordFields(unittest.TestCase):
+    def compile(self, tmp, name, source, compiler="nano_virt"):
+        path = Path(tmp) / (name + ".nano")
+        path.write_text(source)
+        output = Path(tmp) / (name + ".out")
+        output.write_bytes(PRIOR)
+        command = [ROOT / "bin" / compiler, path, "-o", output]
+        if compiler != "nanoc_c":
+            command.append("--emit-nvm")
+        run = subprocess.run(list(map(str, command)), cwd=ROOT, capture_output=True,
+                             text=True, timeout=120)
+        return run, output.read_bytes()
+
+    def test_distinct_handles_refuse_before_publication(self):
+        with tempfile.TemporaryDirectory(prefix="nano-1197-") as tmp:
+            for form, body in BODIES.items():
+                with self.subTest(form=form):
+                    run, output = self.compile(tmp, form, program(body.format(v="a", t="HandleA")))
+                    self.assertNotEqual(run.returncode, 0, run.stdout + run.stderr)
+                    self.assertIn("expects named type `HandleB`, got distinct `HandleA`",
+                                  run.stdout + run.stderr)
+                    self.assertEqual(output, PRIOR)
+
+    def test_same_declaration_handles_stay_accepted(self):
+        with tempfile.TemporaryDirectory(prefix="nano-1197-") as tmp:
+            for form, body in BODIES.items():
+                if form in POSITIVE_UNSUPPORTED:
+                    continue
+                with self.subTest(form=form):
+                    run, output = self.compile(tmp, form, program(body.format(v="b", t="HandleB")))
+                    self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+                    self.assertNotEqual(output, PRIOR)
+
+    def test_unnamed_opaque_and_null_rules_unchanged(self):
+        source = """opaque type HandleB
+struct Bw { raw: HandleB }
+extern fn nl_take(_h: HandleB) -> int
+fn g(b: Bw) -> int {
+    unsafe { return (nl_take 0) }
+}
+shadow g { assert true }
+fn main() -> int { return 0 }
+shadow main { assert (== (main) 0) }
+"""
+        with tempfile.TemporaryDirectory(prefix="nano-1197-") as tmp:
+            run, output = self.compile(tmp, "null_arg", source)
+            self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+            self.assertNotEqual(output, PRIOR)
+            run, output = self.compile(tmp, "nonzero_arg", source.replace("(nl_take 0)", "(nl_take 7)"))
+            self.assertNotEqual(run.returncode, 0)
+            self.assertIn("Argument 1 expects opaque type `HandleB` or 0 (null)", run.stdout + run.stderr)
+            self.assertEqual(output, PRIOR)
+
+    def test_original_hashmap_set_red_cases(self):
+        cases = {
+            "set_from_map": dict(param="hm: HashMap", result="Set", source="hm",
+                                 message="`NLStringSet`, got distinct `NLHashMap`"),
+            "map_from_set": dict(param="s: Set", result="HashMap", source="s",
+                                 message="`NLHashMap`, got distinct `NLStringSet`"),
+        }
+        compilers = ["nanoc_c", "nano_virt"]
+        if (ROOT / "bin/nanoc_stage2").exists():
+            compilers.append("nanoc_stage2")
+        with tempfile.TemporaryDirectory(prefix="nano-1197-") as tmp:
+            for name, case in cases.items():
+                for compiler in compilers:
+                    with self.subTest(case=name, compiler=compiler):
+                        run, output = self.compile(tmp, name + "_" + compiler,
+                                                   COLLECTION.format(**case), compiler)
+                        self.assertNotEqual(run.returncode, 0)
+                        self.assertEqual(output, PRIOR)
+                        if compiler != "nanoc_stage2":
+                            self.assertIn("expects named type " + case["message"],
+                                          run.stdout + run.stderr)
+
+
+if __name__ == "__main__":
+    unittest.main()
