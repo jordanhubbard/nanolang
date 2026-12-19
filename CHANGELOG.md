@@ -4765,3 +4765,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-19T06:33:13Z] I copy split segments and capture groups in my legacy regex implementation and test both C implementations with the full bounds harness (#1654). (task:01a283e3, by:Software Engineer/software_engineer)
 - [2026-12-19T06:38:51Z] I require the undeclared-root introspection probe to publish and return empty facts on NanoVM and sanitized native (#1188, PR #1657). (task:01a283e3, by:Software Engineer/software_engineer)
 - [2026-12-19T06:57:56Z] I preserve a preselected POSIX feature level in my generated C and native runtime builds (#1658). (task:01a2841b, by:Software Engineer/software_engineer)
+- [2026-12-19T07:35:59Z] I lower control-flow array_set and array_push receivers in C and NanoVirt, preserving their element layout, selected bindings, and lexical returns (#1660). (task:01a2848c, by:Software Engineer/software_engineer)

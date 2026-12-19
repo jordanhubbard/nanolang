@@ -259,6 +259,11 @@ native execution, including same-line blocks, loop exits and returned local
 strings. These checks do not establish stored-closure lifetime safety or
 complete scope identity for generated nodes.
 
+My C seed and NanoVirt accept bare value blocks as array mutation receivers.
+A continuing block yields its final expression. A `return` inside the block
+exits the enclosing function. When a block, `if`, `cond`, or `match` yields
+an array for mutation, I mutate the selected array in place.
+
 ### Match Selection And Totality
 
 Write match arms in the order I should try them. I evaluate the scrutinee once

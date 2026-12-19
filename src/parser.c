@@ -1775,18 +1775,7 @@ static ASTNode *parse_primary(Stage1Parser *p) {
                 return node;
             }
             
-            /* Otherwise, this is an unexpected '{' in expression context */
-            Token *current_tok = current_token(p);
-            if (!current_tok) {
-                parser_error(p, 0, 0, "Error: Unexpected LBRACE in NULL token state\n");
-                return NULL;
-            }
-            const char *type_name = token_type_name(current_tok->token_type);
-            parser_error(p, current_tok->line, current_tok->column, "Error at line %d, column %d: Unexpected token in expression: %s (type=%d)\n",
-                    current_tok->line, current_tok->column, 
-                    type_name ? type_name : "UNKNOWN", 
-                    current_tok->token_type);
-            return NULL;
+            return parse_block(p);
         }
 
         case TOKEN_IDENTIFIER:
@@ -5067,6 +5056,7 @@ bool ast_is_value_expression(ASTNodeType type) {
         case AST_HANDLE_EXPR:
         case AST_EFFECT_HANDLER:
         case AST_AWAIT:
+        case AST_BLOCK:
             return true;
         default:
             return false;
@@ -5101,7 +5091,7 @@ static void inject_implicit_return(ASTNode *block) {
     ASTNode *stmt = block->as.block.statements[last];
     if (!stmt) return;
 
-    if (stmt->type != AST_MATCH && ast_is_value_expression(stmt->type)) {
+    if (stmt->type != AST_MATCH && stmt->type != AST_BLOCK && ast_is_value_expression(stmt->type)) {
         /* Wrap bare expression in return */
         ASTNode *ret = create_node(AST_RETURN, stmt->line, stmt->column);
         ret->as.return_stmt.value = stmt;

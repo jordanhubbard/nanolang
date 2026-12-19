@@ -4624,22 +4624,24 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
                 }
             }
             
-            /* Type check all values and ensure they have the same type */
+            /* I join the values on continuing paths. A return inside an arm
+             * exits the function before the cond can produce a value. */
             Type result_type = TYPE_UNKNOWN;
-            if (expr->as.cond_expr.clause_count > 0) {
-                result_type = check_expression(expr->as.cond_expr.values[0], env);
-                for (int i = 1; i < expr->as.cond_expr.clause_count; i++) {
-                    Type val_type = check_expression(expr->as.cond_expr.values[i], env);
-                    if (val_type != result_type && result_type != TYPE_UNKNOWN && val_type != TYPE_UNKNOWN) {
-                        emit_context_error("E001 TYPE MISMATCH", expr->line, expr->column, 1,
-                            "I require all cond clause values to have the same type.",
-                            "Use the same type in every cond value arm.");
-                    }
+            for (int i = 0; i < expr->as.cond_expr.clause_count; i++) {
+                ASTNode *arm = expr->as.cond_expr.values[i];
+                Type arm_type = check_expression(arm, env);
+                if (ast_always_returns(arm) || arm_type == TYPE_UNKNOWN) continue;
+                if (result_type == TYPE_UNKNOWN) {
+                    result_type = arm_type;
+                } else if (arm_type != result_type) {
+                    emit_context_error("E001 TYPE MISMATCH", expr->line, expr->column, 1,
+                        "I require all cond clause values to have the same type.",
+                        "Use the same type in every cond value arm.");
                 }
             }
-            
-            /* Type check else value (must match clause values) */
+
             Type else_type = check_expression(expr->as.cond_expr.else_value, env);
+            if (ast_always_returns(expr->as.cond_expr.else_value)) return result_type;
             if (else_type != result_type && result_type != TYPE_UNKNOWN && else_type != TYPE_UNKNOWN) {
                 emit_context_error("E001 TYPE MISMATCH", expr->line, expr->column, 1,
                     "I require the cond else value to match the clause value type.",

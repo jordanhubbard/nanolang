@@ -2590,6 +2590,7 @@ static void compile_value_block(CG *cg, ASTNode *body) {
     bool value = false;
     if (body->type == AST_BLOCK) {
         uint16_t bindings = cg->local_binding_count;
+        int first_symbol = cg->env->symbol_count;
         for (int i = 0; i < body->as.block.count; i++) {
             ASTNode *statement = body->as.block.statements[i];
             value = i == body->as.block.count - 1 && ast_is_value_expression(statement->type);
@@ -2601,6 +2602,7 @@ static void compile_value_block(CG *cg, ASTNode *body) {
         }
         local_names_end(cg, bindings);
         cg->local_binding_count = bindings;
+        bound_emission_symbols(cg, first_symbol, body);
     } else {
         compile_expr(cg, body);
         value = expr_leaves_value(cg, body);
@@ -3135,9 +3137,11 @@ static void compile_expr(CG *cg, ASTNode *node) {
          * (cond (c1 v1) (c2 v2) ... (else ve)) */
         int clause_count = node->as.cond_expr.clause_count;
         /* We need end-patches for each clause's JMP to end */
-        uint32_t end_patches[64];
-        uint32_t end_instrs[64];
-        int end_count = 0;
+        uint32_t *exits = clause_count ? calloc((size_t)clause_count, sizeof(*exits)) : NULL;
+        if (clause_count && !exits) {
+            cg_error(cg, node->line, "I could not allocate cond exit jumps");
+            break;
+        }
 
         for (int i = 0; i < clause_count; i++) {
             compile_expr(cg, node->as.cond_expr.conditions[i]);
@@ -3148,13 +3152,7 @@ static void compile_expr(CG *cg, ASTNode *node) {
             compile_expr(cg, node->as.cond_expr.values[i]);
 
             /* Jump to end */
-            uint32_t je_instr = cg->code_size;
-            uint32_t je_off = emit_op(cg, OP_JMP, (int32_t)0);
-            if (end_count < 64) {
-                end_patches[end_count] = je_off + 1;
-                end_instrs[end_count] = je_instr;
-                end_count++;
-            }
+            exits[i] = emit_op(cg, OP_JMP, (int32_t)0);
 
             /* Patch JMP_FALSE to here (next clause) */
             patch_jump(cg, jf_patch, jf_instr, cg->code_size);
@@ -3168,9 +3166,10 @@ static void compile_expr(CG *cg, ASTNode *node) {
         }
 
         /* Patch all end jumps */
-        for (int i = 0; i < end_count; i++) {
-            patch_jump(cg, end_patches[i], end_instrs[i], cg->code_size);
+        for (int i = 0; i < clause_count; i++) {
+            patch_jump(cg, exits[i] + 1, exits[i], cg->code_size);
         }
+        free(exits);
         break;
     }
 
@@ -3467,8 +3466,11 @@ static void compile_expr(CG *cg, ASTNode *node) {
         compile_expr(cg, node->as.match_expr.expr);
 
         int arm_count = node->as.match_expr.arm_count;
-        uint32_t end_patches[64];
-        uint32_t end_instrs[64];
+        uint32_t *exits = arm_count ? calloc((size_t)arm_count, sizeof(*exits)) : NULL;
+        if (arm_count && !exits) {
+            cg_error(cg, node->line, "I could not allocate match exit jumps");
+            break;
+        }
         int end_count = 0;
 
         /* I retain the registered owner when a checked match names an instance. */
@@ -3581,30 +3583,13 @@ static void compile_expr(CG *cg, ASTNode *node) {
 
             /* Compile arm body */
             ASTNode *body = node->as.match_expr.arm_bodies[i];
-            if (body->type == AST_BLOCK) {
-                bool value = false;
-                for (int j = 0; j < body->as.block.count; j++) {
-                    ASTNode *stmt = body->as.block.statements[j];
-                    value = j == body->as.block.count - 1 && ast_is_value_expression(stmt->type)
-                        && check_expression(stmt, cg->env) != TYPE_VOID;
-                    if (value) compile_expr(cg, stmt);
-                    else compile_stmt(cg, stmt);
-                }
-                if (!value) emit_op(cg, OP_PUSH_VOID);
-            } else {
-                compile_expr(cg, body);
-            }
+            compile_value_block(cg, body);
             /* Runtime slots stay allocated; lexical bindings end with this arm. */
             local_names_end(cg, arm_bindings);
             cg->local_binding_count = arm_bindings;
 
             /* Jump to end */
-            if (end_count < 64) {
-                end_instrs[end_count] = cg->code_size;
-                uint32_t je_off = emit_op(cg, OP_JMP, (int32_t)0);
-                end_patches[end_count] = je_off + 1;
-                end_count++;
-            }
+            exits[end_count++] = emit_op(cg, OP_JMP, (int32_t)0);
 
             /* Patch JMP_FALSE to here */
             patch_jump(cg, jf_off + 1, jf_instr, cg->code_size);
@@ -3628,10 +3613,15 @@ static void compile_expr(CG *cg, ASTNode *node) {
 
         /* Patch all end jumps */
         for (int i = 0; i < end_count; i++) {
-            patch_jump(cg, end_patches[i], end_instrs[i], cg->code_size);
+            patch_jump(cg, exits[i] + 1, exits[i], cg->code_size);
         }
+        free(exits);
         break;
     }
+
+    case AST_BLOCK:
+        compile_value_block(cg, node);
+        break;
 
     default:
         /* Try compiling as a statement (blocks, etc.) */
@@ -3940,10 +3930,11 @@ static void compile_nested_function(CG *cg, ASTNode *node, bool source_binding) 
  * `match` is an exception: its lowering pushes an explicit PUSH_VOID at the
  * end of every arm, so it leaves a value even when that value is void. Asking
  * the type for a match would skip a POP that IS needed, which is the same bug
- * mirrored. An identifier also loads a value, including a stored void value. */
+ * mirrored. Value blocks materialize void in the same way. An identifier
+ * also loads a value, including a stored void value. */
 static bool expr_leaves_value(CG *cg, ASTNode *node) {
     if (!node) return false;
-    if (node->type == AST_MATCH || node->type == AST_IDENTIFIER || node->type == AST_HANDLE_EXPR || node->type == AST_EFFECT_HANDLER || node->type == AST_EFFECT_OP) return true;
+    if (node->type == AST_MATCH || node->type == AST_BLOCK || node->type == AST_IDENTIFIER || node->type == AST_HANDLE_EXPR || node->type == AST_EFFECT_HANDLER || node->type == AST_EFFECT_OP) return true;
     return check_expression(node, cg->env) != TYPE_VOID;
 }
 

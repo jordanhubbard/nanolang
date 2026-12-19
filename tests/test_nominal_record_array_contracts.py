@@ -151,6 +151,7 @@ fn main() -> int {
           '(array_set (cond (c items) (else other)) 0 Second { a: 2 })',
           '(array_set (cond ((not c) other) (c items) (else other)) 0 Second { a: 2 })',
           '(array_set (match 1 { 1 => items, _ => other }) 0 Second { a: 2 })',
+          '(array_set { let alias: array<First> = items alias } 0 Second { a: 2 })',
           'let wrong: Second = Second { a: 2 } (array_set (if c { items } else { items }) 0 wrong)',
           '(array_set (if c { items } else { items }) 0 (make))',
           '(array_push (if c { items } else { other }) Second { a: 2 })',
@@ -166,20 +167,19 @@ fn main() -> int {
                 self.assertIn('declared nominal record type',p.stdout+p.stderr)
                 self.assertEqual(output.read_text(),'prior-output')
     def test_array_set_matching_receivers_pass_source_check(self):
-        # Matching direct/alias/anonymous controls execute on both routes.
         executed=[
           '(array_set items 0 First { a: 2 })',
           'let alias: array<First> = items (array_set alias 0 First { a: 2 })',
           'let value: First = First { a: 2 } (array_set items 0 value)',
-        ]
-        # Matching control-flow receivers pass the source check; their C and
-        # NanoVirt lowering is a separate pre-existing backend limitation
-        # (tracked in #1660), so I only require that no type check refuses them.
-        checked=[
           '(array_set (if c { items } else { other }) 0 First { a: 2 })',
           '(array_set (if c { items } else { return 9 }) 0 First { a: 2 })',
           '(array_set (cond (c items) (else other)) 0 First { a: 2 })',
           '(array_set (match 1 { 1 => items, _ => other }) 0 First { a: 2 })',
+          '(array_set (cond (else items)) 0 First { a: 2 })',
+          '(array_set (cond ' + ' '.join(['(false other)'] * 64)
+          + ' (c items) (else other)) 0 First { a: 2 })',
+          '(array_set (match 64 { ' + ', '.join(f'{i} => other' for i in range(64))
+          + ', 64 => items, _ => other }) 0 First { a: 2 })',
         ]
         with tempfile.TemporaryDirectory() as tmp:
           root=Path(tmp);source=root/'good.nano'
@@ -192,15 +192,138 @@ fn main() -> int {
                 cmd=[output] if compiler=='nanoc_c' else [ROOT/'bin/nano_vm',output]
                 p=subprocess.run(cmd,cwd=ROOT,capture_output=True,text=True,timeout=30)
                 self.assertEqual(p.returncode,0,p.stdout+p.stderr)
-          for statement in checked:
-            source.write_text(self.set_program(statement,'2'))
-            for compiler in ('nanoc_c','nano_virt'):
-              with self.subTest(case=statement,compiler=compiler):
-                p=self.compile(compiler,source,root/compiler)
-                text=p.stdout+p.stderr
-                self.assertNotIn('declared nominal record type',text)
-                self.assertNotIn('Type checking failed',text)
-                self.assertNotIn('type check failed',text)
+
+    def test_control_flow_mutations_evaluate_only_the_selected_receiver(self):
+        receivers = {
+            'if': 'if (== (mark trace 1) choice) { (mark trace 2) items } else { (mark trace 6) other }',
+            'cond': 'cond ((== (mark trace 1) choice) (select trace 2 items)) (else (select trace 6 other))',
+            'match': 'match (+ (mark trace 1) choice) { 0 => (select trace 2 items), _ => (select trace 6 other) }',
+            'match_block': 'match (+ (mark trace 1) choice) { 0 => { let alias: array<First> = items (mark trace 2) alias }, _ => { let alias: array<First> = other (mark trace 6) alias } }',
+            'block': '{ let alias: array<First> = (if (== (mark trace 1) choice) { (mark trace 2) items } else { (mark trace 6) other }) alias }',
+            'block_return': '{ (mark trace 1) if (!= choice 0) { return 9 } (mark trace 2) items }',
+            'cond_return': 'cond ((!= (mark trace 1) choice) { return 9 }) (else { (mark trace 2) items })',
+            'if_return': 'if (!= (mark trace 1) choice) { return 9 } else { (mark trace 2) items }',
+            'match_return': 'match (+ (mark trace 1) choice) { 1 => { return 9 }, _ => { (mark trace 2) items } }',
+        }
+        helpers = '''
+fn mark(trace: array<int>, token: int) -> int {
+    (array_push trace token)
+    return 0
+}
+shadow mark {
+    let trace: array<int> = []
+    assert (== (mark trace 3) 0)
+    assert (== (at trace 0) 3)
+}
+fn select(trace: array<int>, token: int, entries: array<First>) -> array<First> {
+    (mark trace token)
+    return entries
+}
+shadow select {
+    let trace: array<int> = []
+    assert (== (at (select trace 2 [First { a: 5 }]) 0).a 5)
+    assert (== (at trace 0) 2)
+}
+fn stored(trace: array<int>) -> First {
+    (mark trace 4)
+    return First { a: 8 }
+}
+shadow stored {
+    let trace: array<int> = []
+    assert (== (stored trace).a 8)
+    assert (== (at trace 0) 4)
+}
+'''
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root / 'mutation.nano'
+            for form, receiver in receivers.items():
+                for operation in ('array_set', 'array_push'):
+                    push = operation == 'array_push'
+                    exits = form.endswith('_return')
+                    index = '' if push else '(mark trace 3) '
+                    position = int(push)
+                    alternate_length = 1 if exits else (3 if push else 4)
+                    statement = f'({operation} ({receiver}) {index}(stored trace))'
+                    if push:
+                        statement = f'assert (== (array_length {statement}) 2)'
+                    source.write_text(DECL + helpers + f'''
+fn mutate(choice: int, trace: array<int>) -> int {{
+    let mut items: array<First> = [First {{ a: 1 }}]
+    let mut other: array<First> = [First {{ a: 5 }}]
+    let alias: int = 7
+    {statement}
+    assert (== alias 7)
+    assert (== (at trace 0) 1)
+    assert (== (at trace 1) (if (== choice 0) {{ 2 }} else {{ 6 }}))
+    {'assert (== (at trace 2) 3)' if not push else ''}
+    assert (== (at trace {2 if push else 3}) 4)
+    assert (== (array_length trace) {3 if push else 4})
+    if (== choice 0) {{
+        assert (== (at items {position}).a 8)
+        assert (== (at other 0).a 5)
+        assert (== (array_length other) 1)
+    }} else {{
+        assert (== (at other {position}).a 8)
+        assert (== (at items 0).a 1)
+        assert (== (array_length items) 1)
+    }}
+    return 0
+}}
+shadow mutate {{
+    let selected: array<int> = []
+    let alternate: array<int> = []
+    assert (== (mutate 0 selected) 0)
+    assert (== (mutate 1 alternate) {9 if exits else 0})
+    assert (== (array_length alternate) {alternate_length})
+}}
+fn main() -> int {{
+    let selected: array<int> = []
+    let alternate: array<int> = []
+    assert (== (mutate 0 selected) 0)
+    assert (== (mutate 1 alternate) {9 if exits else 0})
+    assert (== (array_length alternate) {alternate_length})
+    return 0
+}}
+''' + END)
+                    for compiler in ('nanoc_c', 'nano_virt'):
+                        with self.subTest(form=form, operation=operation, compiler=compiler):
+                            output = root / compiler
+                            compiled = self.compile(compiler, source, output)
+                            self.assertEqual(compiled.returncode, 0, compiled.stdout + compiled.stderr)
+                            command = [output] if compiler == 'nanoc_c' else [ROOT / 'bin/nano_vm', output]
+                            run = subprocess.run(command, cwd=ROOT, capture_output=True, text=True, timeout=30)
+                            self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+
+    def test_control_flow_mutations_use_float_storage(self):
+        program = '''
+fn main() -> int {
+    let mut first: array<float> = [1.5]
+    let mut second: array<float> = [2.5]
+    (array_set (if false { first } else { second }) 0 3.5)
+    (array_set { let alias: array<float> = first alias } 0 4.5)
+    (array_push (cond (false second) (else first)) 5.5)
+    (array_push (match 1 { 0 => first, _ => second }) 6.5)
+    assert (== (at first 0) 4.5)
+    assert (== (at first 1) 5.5)
+    assert (== (at second 0) 3.5)
+    assert (== (at second 1) 6.5)
+    return 0
+}
+''' + END
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root / 'float.nano'
+            source.write_text(program)
+            for compiler in ('nanoc_c', 'nano_virt'):
+                with self.subTest(compiler=compiler):
+                    output = root / compiler
+                    compiled = self.compile(compiler, source, output)
+                    self.assertEqual(compiled.returncode, 0, compiled.stdout + compiled.stderr)
+                    command = [output] if compiler == 'nanoc_c' else [ROOT / 'bin/nano_vm', output]
+                    run = subprocess.run(command, cwd=ROOT, capture_output=True, text=True, timeout=30)
+                    self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+
     def test_array_set_imported_record_identity(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)
