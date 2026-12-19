@@ -7,7 +7,7 @@ import shlex
 import tempfile
 import unittest
 from tests import test_file_cyclic
-from tests.test_record_array_vm import PROVIDERS
+from tests import union_field_compile_profiles as build
 
 class UnionFieldPreparation(unittest.TestCase):
     command = test_file_cyclic.FileCyclic.command
@@ -18,9 +18,8 @@ class UnionFieldPreparation(unittest.TestCase):
         print(f"I retain union preparation artifacts at {cls.artifacts}", flush=True)
         cls.cc = shlex.split(os.environ.get("RECORD_ARRAY_VM_CC", "cc"))
         cls.flags = [*shlex.split(os.environ.get("RECORD_ARRAY_VM_CFLAGS", "")),
-            "-std=c11", "-D_DEFAULT_SOURCE", "-g", "-O1", "-Wall", "-Wextra", "-Werror",
-            "-DNANO_UNION_FIELD_PRIVATE_PREPARATION", "-DNANO_NO_COMPUTED_GOTO", "-Isrc", "-Isrc/nanoisa"]
-        names = {Path(source).stem for source in PROVIDERS}
+                     *build.PREPARATION_BASE]
+        names = {Path(source).stem for source in build.PROVIDERS}
         objects = [obj for obj in shlex.split(os.environ["RECORD_ARRAY_VM_OBJECTS"])
                    if Path(obj).stem not in names]
         # Only the known Make concatenation duplicate; retain other archive order.
@@ -33,7 +32,7 @@ class UnionFieldPreparation(unittest.TestCase):
             raise ValueError("I require zero or all six retained union original modules.")
         (cls.artifacts / "selection.json").write_text(json.dumps({
             "cc": cls.cc, "flags": cls.flags, "objects": cls.objects,
-            "providers": PROVIDERS, "ldflags": cls.ldflags, "modules": cls.modules,
+            "providers": build.PROVIDERS, "ldflags": cls.ldflags, "modules": cls.modules,
             "instrumentation": "Listed providers; common retained objects keep their recorded attribution."
         }, indent=2) + "\n")
 
@@ -41,18 +40,18 @@ class UnionFieldPreparation(unittest.TestCase):
         for observed in (False, True):
             mode = "observed" if observed else "linked"
             products = []
-            for source in PROVIDERS:
-                if observed and source == "src/nanovm/vm.c":
+            for source in build.PROVIDERS:
+                if observed and source == build.VM_SOURCE:
                     continue
                 obj = self.artifacts / (mode + "-" + Path(source).stem + ".o")
-                hooks = ["-DRA_ALLOC_WRAP", "-include", "tests/nanoisa/record_array_alloc.h"] if observed else []
+                hooks = build.ALLOC_FLAGS if observed else []
                 self.command(mode + "-" + Path(source).stem + "-build",
                     [*self.cc, *self.flags, *hooks, "-c", source, "-o", str(obj)])
                 products.append(str(obj))
             exe = self.artifacts / (mode + "-preparation")
             self.command(mode + "-harness-build", [*self.cc, *self.flags,
-                *(["-DVM_UF_WHITEBOX"] if observed else []),
-                "tests/nanoisa/test_union_field_preparation.c", "tests/nanoisa/record_array_alloc.c",
+                *(build.PREPARATION_FLAGS if observed else []),
+                build.PREPARATION_SOURCE, build.ALLOC_SOURCE,
                 *products, *self.objects, *self.ldflags, "-o", str(exe)])
             output = self.command(mode + "-preparation-run", [str(exe), *(self.modules if not observed else [])])
             self.assertIn(b"union preparation checks; no execution admission", output)

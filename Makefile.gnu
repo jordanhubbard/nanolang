@@ -7149,11 +7149,11 @@ test-owned-effect-c-source: nano_virt nano_vm nvm2c
 	python3 -m unittest -v tests.test_owned_effect_c_source
 
 # I enforce rows 10685 and 10688: native NanoISA products carry no VM and no transpiler source exists.
-# I run my fast pre-push gate: strict GCC and clang compiles of my product tools (about 15 seconds)
-# plus the relink fixture. It finds in seconds what hosted CI otherwise finds after hours.
+# I run strict GCC and Clang diagnostics on my product tools, direct native test
+# recipes and private union profiles. I also run my relink fixture.
 .PHONY: check-fast
 check-fast:
-	python3 scripts/fast_gate.py
+	python3 scripts/fast_gate.py $(FAST_GATE_ARGS)
 	python3 -m unittest tests.test_bootstrap_tools
 
 .PHONY: test-selfhost-product-derivation

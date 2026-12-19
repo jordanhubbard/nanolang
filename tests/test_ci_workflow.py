@@ -3,6 +3,8 @@ import unittest
 
 import yaml
 
+from scripts import fast_gate
+
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 
@@ -46,6 +48,7 @@ class CIWorkflowTests(unittest.TestCase):
     def test_sanitizers_bootstrap_real_generations_before_tests(self):
         for name in ("sanitizers-stage1", "sanitizers-stage2", "sanitizers-units"):
             env = self.jobs[name]["env"]
+            self.assertEqual(env["CFLAGS"].split(), fast_gate.SANITIZER_CFLAGS.split())
             self.assertIn("-O3", env["CFLAGS"].split())
             for flags in ("CFLAGS", "LDFLAGS"):
                 self.assertIn("-fsanitize=address,undefined", env[flags].split())
