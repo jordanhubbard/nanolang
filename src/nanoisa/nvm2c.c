@@ -217,6 +217,14 @@ static int boxed_carrier_tags(uint16_t tags) {
     return (tags & numeric) == numeric && !(tags & ~(numeric | (1u << TAG_VOID)));
 }
 
+/* Issue #1148: an accepted INT/U8 join reaches integer-array storage as a
+ * tagged carrier. I admit only those two payloads (an unset VOID arm aborts
+ * at the checked read), never FLOAT or another numeric variant. */
+static int byte_integer_carrier_tags(uint16_t tags) {
+    const unsigned byte_integer = (1u << TAG_INT) | (1u << TAG_U8);
+    return (tags & (1u << TAG_U8)) && !(tags & ~(byte_integer | (1u << TAG_VOID)));
+}
+
 static int optional_scalar_tags(uint16_t tags) {
     unsigned payload = tags & ~(1u << TAG_VOID);
     return (tags & (1u << TAG_VOID)) && payload && !(payload & (payload - 1)) &&
@@ -274,6 +282,8 @@ typedef struct {
     NvmShapeId *shape_locals, *shape_results, *shape_globals, **shape_outputs;
     NvmShapeId *shape_current;
     Nvm2cJoinShape **join_shapes;
+    uint64_t *byte_integer_writes;
+    size_t byte_integer_write_count, byte_integer_write_capacity;
     int shape_generic_array;
     int track_shapes;
     uint8_t shape_opcode;
@@ -289,6 +299,36 @@ static void nvm2c_fail(Nvm2cBuf *b, const char *fmt, ...) {
     va_start(ap, fmt);
     vsnprintf(b->err, b->err_len, fmt, ap);
     va_end(ap);
+}
+
+static int byte_integer_write_marked(const Nvm2cBuf *b, uint32_t function, size_t offset) {
+    uint64_t key = ((uint64_t)function << 32) | (uint32_t)offset;
+    for (size_t i = 0; i < b->byte_integer_write_count; ++i)
+        if (b->byte_integer_writes[i] == key) return 1;
+    return 0;
+}
+
+/* I record the integer-array writes whose final facts proved an INT/U8
+ * carrier, so emission widens exactly those checked bytes. */
+static int byte_integer_write_mark(Nvm2cBuf *b, uint32_t function, size_t offset) {
+    if (offset > UINT32_MAX) {
+        nvm2c_fail(b, "I cannot record a byte-integer write beyond offset %zu", offset);
+        return 0;
+    }
+    if (byte_integer_write_marked(b, function, offset)) return 1;
+    if (b->byte_integer_write_count == b->byte_integer_write_capacity) {
+        size_t capacity = b->byte_integer_write_capacity ? b->byte_integer_write_capacity * 2 : 8;
+        uint64_t *next = capacity > SIZE_MAX / sizeof *next ? NULL :
+            realloc(b->byte_integer_writes, capacity * sizeof *next);
+        if (!next) {
+            nvm2c_fail(b, "I cannot allocate byte-integer write facts");
+            return 0;
+        }
+        b->byte_integer_writes = next;
+        b->byte_integer_write_capacity = capacity;
+    }
+    b->byte_integer_writes[b->byte_integer_write_count++] = ((uint64_t)function << 32) | (uint32_t)offset;
+    return 1;
 }
 
 static int nvm2c_grow(Nvm2cBuf *b, size_t need) {
@@ -1059,7 +1099,8 @@ static int shape_carrier_box(Nvm2cBuf *b, NvmShapeId id, uint16_t tags) {
     if (!b->track_shapes) return 1;
     return shape_type(b, id, NVM_SHAPE_OPTIONAL) &&
            shape_type(b, shape_child(b, id, 0), variant_payload_tags(tags) ?
-               ((tags & (1u << TAG_ARRAY)) ? NVM_SHAPE_VARIANT_INT_ARRAY : NVM_SHAPE_VARIANT_SCALAR) : NVM_SHAPE_NUMERIC);
+               ((tags & (1u << TAG_ARRAY)) ? NVM_SHAPE_VARIANT_INT_ARRAY : NVM_SHAPE_VARIANT_SCALAR) :
+               byte_integer_carrier_tags(tags) ? NVM_SHAPE_BYTE_INTEGER : NVM_SHAPE_NUMERIC);
 }
 
 /* A flat scalar fact can omit a nested caller's optional representation.
@@ -2861,8 +2902,15 @@ static int classify_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t id
                 /* I propagate scalar writes through shared array handles just
                  * as record writes, without binding an optional source value. */
                 if (b->track_shapes && !nvm_shape_array_write(&b->shapes, arr.shape, element)) return 0;
-                /* An already tagged value retains its known payload contract. */
-                if (val.kind == NVM2C_VK_VALUE &&
+                /* An already tagged value retains its known payload contract.
+                 * Issue #1148: an accepted INT/U8 join keeps its own checked
+                 * carrier; the integer element stays exact, and emission
+                 * widens only the byte arm at this instruction. */
+                if (val.kind == NVM2C_VK_VALUE && written_array == NVM2C_VK_ARR &&
+                    byte_integer_carrier_tags(val.scalar_tags)) {
+                    if (!shape_type(b, val.shape, NVM_SHAPE_OPTIONAL) ||
+                        (facts->final && !byte_integer_write_mark(b, idx, start))) return 0;
+                } else if (val.kind == NVM2C_VK_VALUE &&
                     !shape_equal(b, shape_child(b, arr.shape, 0), shape_child(b, val.shape, 0))) return 0;
             } else if (checked_record_fields && b->track_shapes) {
                 /* A tagged global may contain a checked array handle. Its
@@ -6013,7 +6061,8 @@ static void emit_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t idx,
                 nvm2c_printf(b, "    sa[%d]->data[t[%d]] = nvalue_require_string(v[%d]);\n", arr, ix, val);
             else if (word_array_storage(ak) && vk == NVM2C_VK_VALUE)
                 nvm2c_printf(b, "    a[%d]->data[t[%d]] = nvalue_require_%s(v[%d]);\n",
-                             arr, ix, ak == NVM2C_VK_BARR ? "bool" : "int", val);
+                             arr, ix, ak == NVM2C_VK_BARR ? "bool" :
+                             ak == NVM2C_VK_ARR && byte_integer_write_marked(b, idx, start) ? "byte_integer" : "int", val);
             else nvm2c_printf(b, "    %s[%d]->data[t[%d]] = %s[%d];\n", array, arr, ix, value, val);
             /* The result is the same handle, not a copy: aliases see the write. */
             if (boxed_record_array) {
@@ -6072,7 +6121,8 @@ static void emit_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t idx,
             } else if (word_array_storage(ak) && vk == NVM2C_VK_VALUE) {
                 char expr[96];
                 snprintf(expr, sizeof expr, "narr_push(a[%d], nvalue_require_%s(v[%d]))",
-                         arr, ak == NVM2C_VK_BARR ? "bool" : "int", val);
+                         arr, ak == NVM2C_VK_BARR ? "bool" :
+                         ak == NVM2C_VK_ARR && byte_integer_write_marked(b, idx, start) ? "byte_integer" : "int", val);
                 stack_push_iarray(b, &st, expr, ak);
             } else if ((ak == NVM2C_VK_ARR && vk == NVM2C_VK_INT) ||
                        (ak == NVM2C_VK_BARR && vk == NVM2C_VK_BOOL)) {
@@ -8675,6 +8725,7 @@ static char *nvm2c_emit_core(const NvmModule *mod, char *err, size_t err_len
         free(b.shape_results);
         free(b.shape_globals);
         free(b.shape_outputs);
+        free(b.byte_integer_writes);
         free(b.join_shapes);
         free(b.emitted_functions);
         free(b.required_functions);
@@ -9329,6 +9380,10 @@ static char *nvm2c_emit_core(const NvmModule *mod, char *err, size_t err_len
                 "static inline int64_t nvalue_require_byte(nmap_value value) {\n"
                 "    if (value.kind != 1 && value.kind != 2) NVM2C_ABORT();\n"
                 "    return (uint8_t)value.integer;\n}\n"
+                "static inline int64_t nvalue_require_byte_integer(nmap_value value) {\n"
+                "    if (value.kind == 1) return value.integer;\n"
+                "    if (value.kind == 2) return (uint8_t)value.integer;\n"
+                "    NVM2C_ABORT();\n}\n"
                 "static inline void *nvalue_require_opaque(nmap_value value) {\n"
                 "    if (value.kind == 14) return (void *)value.text;\n"
                 "    if (value.kind == 1 && value.integer == 0) return NULL;\n"
@@ -9705,6 +9760,7 @@ static char *nvm2c_emit_core(const NvmModule *mod, char *err, size_t err_len
     free(b.shape_globals);
     for (uint32_t i = 0; i < mod->function_count; ++i) free(b.shape_outputs[i]);
     free(b.shape_outputs);
+    free(b.byte_integer_writes);
     for (uint32_t i = 0; i < mod->function_count; ++i) {
         while (b.join_shapes[i]) {
             Nvm2cJoinShape *next = b.join_shapes[i]->next;
@@ -9735,6 +9791,7 @@ fail:
     free(b.shape_globals);
     for (uint32_t i = 0; i < mod->function_count; ++i) free(b.shape_outputs[i]);
     free(b.shape_outputs);
+    free(b.byte_integer_writes);
     for (uint32_t i = 0; i < mod->function_count; ++i) {
         while (b.join_shapes[i]) {
             Nvm2cJoinShape *next = b.join_shapes[i]->next;

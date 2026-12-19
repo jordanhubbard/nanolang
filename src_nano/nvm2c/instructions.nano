@@ -54,7 +54,7 @@ pub fn decode(bytes: array<u8>, offset: int, available: int) -> Instruction {
         let size: int = (operand_width kind)
         let mut lo: int = 0
         let mut hi: int = 0
-        if (== size 1) { set lo (cast_int (at bytes cursor)) }
+        if (== size 1) { set lo (at bytes cursor) }
         if (== size 2) { set lo (wire.read_u16 bytes cursor) }
         if (>= size 4) { set lo (wire.read_u32 bytes cursor) }
         if (== size 8) { set hi (wire.read_u32 bytes (+ cursor 4)) }
