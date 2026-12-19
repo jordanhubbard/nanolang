@@ -41,10 +41,8 @@ jobs:
     # Ubuntu 24.04/GNU-as 2.42 image; ubuntu-latest now ships binutils 2.46,
     # which my capture predicate refuses (main run 517a6abef seed failure).
     runs-on: ${{ matrix.os == 'ubuntu-latest' && 'ubuntu-24.04' || matrix.os }}
-    # I do not block on xcode-27: hosted run 40168478499 found no
-    # /Applications/Xcode_27.2_beta_2.app on that runner image. The pin now names
-    # Xcode_27.2.app (docs/evidence/xcode-27-requalification-20261026); I keep
-    # this non-blocking until a full hosted run passes through it.
+    # I keep xcode-27 non-blocking under #1049 until all four corpora pass on
+    # the current hosted image with the qualified capture tools.
     continue-on-error: ${{ matrix.os == 'xcode-27' }}
     # I keep this corpus separate from the already full platform quick job.
     # I split contract-effects from compiler-contracts: hosted jobs on this workflow have been
@@ -95,7 +93,7 @@ jobs:
         if: runner.os == 'macOS'
         continue-on-error: true
         run: |
-          dev=/Applications/Xcode_27.2.app/Contents/Developer
+          dev=/Applications/Xcode_27.2.0.app/Contents/Developer
           tools="$dev/Toolchains/XcodeDefault.xctoolchain/usr/bin"
           echo "image: ${ImageOS:-unknown} ${ImageVersion:-unknown}"
           ls -d /Applications/Xcode*.app || true
