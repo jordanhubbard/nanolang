@@ -4794,3 +4794,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-19T15:08:37Z] I require my pinned SDLC release label to match my source version before build (task:01a28850, by:Software Engineer/software_engineer)
 - [2026-12-19T15:23:26Z] I require a completed release CI run at an identified commit and reject ambiguous platform or gate job evidence (#1684) (task:01a28850, by:Software Engineer/software_engineer)
 - [2026-12-19T15:26:11Z] I resolve Homebrew SDL2_mixer’s keg-only readline dependency during macOS module builds (#1683) (task:01a28850, by:Software Engineer/software_engineer)
+- [2026-12-19T15:51:33Z] I refresh my draft release platform matrix against main and require a completed run, unique passing platform jobs, and aggregate verification (#1684, PR #1686). (task:01a28850, by:Software Engineer/software_engineer)
