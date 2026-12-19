@@ -974,9 +974,10 @@ static bool vm_ffi_call_checked(const NvmModule *module, uint32_t import_idx,
         }
     }
 
-    /* I use typed ABI dispatch for wider signatures, including mixed
-     * integer/pointer and floating-point register classes. */
-    bool typed_abi = imp->return_type == TAG_FLOAT || imp->return_type == TAG_ARRAY;
+    /* I use typed ABI dispatch for C bool results and signatures that need
+     * floating-point registers or array marshaling. */
+    bool typed_abi = imp->return_type == TAG_BOOL ||
+                     imp->return_type == TAG_FLOAT || imp->return_type == TAG_ARRAY;
     for (int i = 0; param_types && i < arg_count && i < desc->param_count; i++)
         if (param_types[i] == TAG_FLOAT || param_types[i] == TAG_ARRAY) typed_abi = true;
     if (arg_count > 10 || typed_abi) {
@@ -987,7 +988,9 @@ static bool vm_ffi_call_checked(const NvmModule *module, uint32_t import_idx,
         ffi_type *types[NANO_MAX_FFI_ARGS];
         void *values[NANO_MAX_FFI_ARGS];
         union { int64_t integer; double floating; void *pointer; uint8_t byte; }
-            storage[NANO_MAX_FFI_ARGS], returned = {0};
+            storage[NANO_MAX_FFI_ARGS];
+        union { int64_t integer; double floating; void *pointer; ffi_arg word; }
+            returned = {0};
         if (!marshal_args(args, arg_count, imp, param_types, arg_ptrs, &arrays, error_msg, error_msg_size))
             goto ffi_array_failure;
         for (int i = 0; i < arg_count; i++) {
@@ -1030,7 +1033,8 @@ static bool vm_ffi_call_checked(const NvmModule *module, uint32_t import_idx,
         ffi_call(&cif, FFI_FN(func_ptr), &returned, values);
         int64_t raw = returned.integer;
         if (imp->return_type == TAG_FLOAT) memcpy(&raw, &returned.floating, sizeof raw);
-        else if (imp->return_type == TAG_BOOL || imp->return_type == TAG_U8) raw = returned.byte;
+        /* libffi widens narrow integer results to ffi_arg. */
+        else if (imp->return_type == TAG_BOOL || imp->return_type == TAG_U8) raw = (uint8_t)returned.word;
         else if (imp->return_type == TAG_ARRAY || imp->return_type == TAG_STRING ||
                  imp->return_type == TAG_BSTRING || imp->return_type == TAG_OPAQUE)
             raw = (int64_t)(intptr_t)returned.pointer;

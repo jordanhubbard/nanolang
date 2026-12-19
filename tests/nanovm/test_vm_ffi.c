@@ -483,32 +483,46 @@ TEST(call_void_return_type) {
     vm_ffi_shutdown();
 }
 
+/* I set bits above the C bool result explicitly so optimization cannot
+ * accidentally make the full return register zero for false. */
+#ifdef __APPLE__
+#define BOOL_RESULT_SYMBOL "_nl_ffi_test_bool_result"
+#else
+#define BOOL_RESULT_SYMBOL "nl_ffi_test_bool_result"
+#endif
+#define BOOL_RESULT_ASM ".text\n.globl " BOOL_RESULT_SYMBOL "\n" BOOL_RESULT_SYMBOL ":\n"
+
+#if defined(__x86_64__) && !defined(_WIN32)
+__asm__(BOOL_RESULT_ASM "movzbl %dil, %eax\n\torl $256, %eax\n\tret");
+#elif defined(__aarch64__)
+__asm__(BOOL_RESULT_ASM "and w0, w0, #1\n\torr x0, x0, #0x100000000\n\tret");
+#else
+bool nl_ffi_test_bool_result(bool value) {
+    return value;
+}
+#endif
+
 TEST(call_bool_return_type) {
-    /* Exercise TAG_BOOL return marshaling */
     vm_ffi_init();
 
     NvmModule *mod = nvm_module_new();
     ASSERT(mod != NULL);
     uint32_t mod_idx = nvm_add_string(mod, "", 0);
-    uint32_t fn_idx  = nvm_add_string(mod, "strlen", 6);
-    uint8_t ptypes[1] = {TAG_STRING};
-    nvm_add_import(mod, mod_idx, fn_idx, 1, TAG_BOOL, ptypes);
+    const char *symbol = "nl_ffi_test_bool_result";
+    uint32_t fn_idx = nvm_add_string(mod, symbol, (uint32_t)strlen(symbol));
+    uint8_t param_type = TAG_BOOL;
+    uint32_t import = nvm_add_import(mod, mod_idx, fn_idx, 1, TAG_BOOL, &param_type);
+    ASSERT(import != UINT32_MAX);
 
     VmHeap heap;
     vm_heap_init(&heap);
 
-    NanoValue str_arg;
-    memset(&str_arg, 0, sizeof(str_arg));
-    str_arg.tag = TAG_STRING;
-    str_arg.as.string = NULL;
-
-    NanoValue result;
-    char err[256] = "";
-    bool ok = vm_ffi_call(mod, 0, &str_arg, 1, &result, &heap, err, sizeof(err));
-    if (ok) {
-        ASSERT(result.tag == TAG_BOOL);
-        /* strlen("") == 0, so bool result is false */
-        ASSERT(result.as.boolean == false);
+    for (int value = 0; value <= 1; value++) {
+        NanoValue arg = val_bool(value != 0), result;
+        char error[256] = {0};
+        ASSERT(vm_ffi_call(mod, import, &arg, 1, &result, &heap, error, sizeof error));
+        ASSERT_EQ(result.tag, TAG_BOOL);
+        ASSERT_EQ(result.as.boolean, arg.as.boolean);
     }
 
     vm_heap_destroy(&heap);
