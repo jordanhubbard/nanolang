@@ -163,12 +163,13 @@ fn main() -> int { return 0 }
 shadow main { assert (== (main) 0) }
 """
         with tempfile.TemporaryDirectory(prefix="nano-1197-") as tmp:
-            run, _ = self.compile(tmp, "null_arg", source)
-            self.assertNotIn("got distinct", run.stdout + run.stderr)
-            self.assertNotIn("Argument 1 expects opaque", run.stdout + run.stderr)
-            run, _ = self.compile(tmp, "nonzero_arg", source.replace("(nl_take 0)", "(nl_take 7)"))
+            run, output = self.compile(tmp, "null_arg", source)
+            self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+            self.assertNotEqual(output, PRIOR)
+            run, output = self.compile(tmp, "nonzero_arg", source.replace("(nl_take 0)", "(nl_take 7)"))
             self.assertNotEqual(run.returncode, 0)
             self.assertIn("Argument 1 expects opaque type `HandleB` or 0 (null)", run.stdout + run.stderr)
+            self.assertEqual(output, PRIOR)
 
     def test_original_hashmap_set_red_cases(self):
         cases = {

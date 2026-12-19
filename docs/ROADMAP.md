@@ -126,6 +126,7 @@
 - [ ] I qualify the full `test-nanoisa-match-guards` setup under the ten-second dependency-shadow deadline. The C seed stops during driver setup on #1650 and on its baseline `6cd5135b`. This is a neighbor of my native shadow setup work under #1298.
 - [ ] Under #1710 I keep earlier record operands off the return stack when an `if` or `match` value arm returns from its enclosing function. My NanoVirt verifier currently refuses this shape because the return stack still contains the preceding field.
 - [ ] Under #1197 the end-to-end HashMap/Set collection runs remain blocked by #1157 (capture refuses GNU as 2.46) on this host.
+- [ ] Under #1711 I enforce named opaque identity at local initialization and reassignment. Both C-backed routes accepted `let raw: HandleB = a.raw` when `a.raw` had type `HandleA`, then published a record containing the relabeled value. I preserve the null and generic rules and verify prior-output preservation.
 
 ## My declared collection results through standard-root re-exports (#1199)
 
