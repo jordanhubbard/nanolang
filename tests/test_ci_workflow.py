@@ -140,7 +140,7 @@ class CIWorkflowTests(unittest.TestCase):
         for job_name in ("sanitizers-stage1", "sanitizers-stage2", "sanitizers-units"):
             job = self.jobs[job_name]
             self.assertIn("instrumented-image", job["needs"])
-            self.assertEqual(job["defaults"]["run"]["shell"], "python3 scripts/ci_container.py shell {0}")
+            self.assertEqual(job["defaults"]["run"]["shell"], "bash scripts/ci-log-step.sh {0} python3 scripts/ci_container.py shell")
             download = next(s for s in job["steps"] if "actions/download-artifact@" in s.get("uses", "") and "image-artifact" in s.get("with", {}).get("artifact-ids", ""))
             self.assertEqual(download["with"]["artifact-ids"], "${{ needs.instrumented-image.outputs.image-artifact }}")
 

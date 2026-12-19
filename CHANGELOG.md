@@ -4783,3 +4783,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-19T11:45:11Z] I use the C seed and module index for my NanoISA module test and prepare hosted sharded sanitizer qualification under #1053 and #1383. (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-19T11:51:27Z] I record the live merge rules and proposed qualification contexts and audit both against GitHub under #1051 (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-19T11:59:54Z] I restore the replay-qualified Darwin capture tools and Apple ld response grammar, and record why I keep the hosted gate non-blocking under #1049. (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-19T12:15:55Z] I classify hosted CI failures, bound targeted reruns, and retain qualification logs and resource measurements. (task:01a274ef, by:Software Engineer/software_engineer)
