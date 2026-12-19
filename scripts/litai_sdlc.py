@@ -404,7 +404,8 @@ def run_cycle(args) -> int:
     platform_id = args.platform or detect_platform()
     commit = args.commit or git_commit(root)
     version = source_version(root, pin)
-    release = args.release or f"v{version}"
+    expected_release = f"v{version}"
+    release = args.release or expected_release
     fmt = args.archive_format or ("zip" if platform_id.startswith("windows") else "tar.gz")
     package_name = f"nanolang-{version}-{platform_id}"
     prefix = out / "prefix" / package_name
@@ -438,6 +439,11 @@ def run_cycle(args) -> int:
                                          Path(args.wheel) if args.wheel else None, log)
                         litai_facts.update({"version_line": boot["version_line"], "reused_venv": boot["reused"]})
                         authority = authority_check(root, Path(boot["litai"]), pin, log)
+                        if release != expected_release:
+                            authority["problems"].append(
+                                f"I require release {expected_release} from {pin['version_authority']['path']}. "
+                                f"The requested release is {release}."
+                            )
                         for p in authority["problems"]:
                             log.write(f"[litai-sdlc] authority: {p}\n")
                         srec["status"] = "fail" if authority["problems"] else "pass"

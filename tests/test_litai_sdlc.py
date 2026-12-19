@@ -304,8 +304,8 @@ class CycleTests(unittest.TestCase):
         (root / "tools/litai/sdlc.json").write_text(json.dumps(plan))
         return root
 
-    def cycle(self, root, out):
-        args = argparse.Namespace(root=str(root), out=str(out), platform="linux-amd64", release="v5.2.0",
+    def cycle(self, root, out, release=None):
+        args = argparse.Namespace(root=str(root), out=str(out), platform="linux-amd64", release=release,
                                   commit=SHA, run_url="", stages=None, archive_format="tar.gz",
                                   known_blocker="", venv=None, wheel=None)
         pin = sdlc.load_pin()
@@ -342,6 +342,21 @@ class CycleTests(unittest.TestCase):
                              ["pass", "fail", "skipped", "skipped", "skipped"])
             self.assertEqual(receipt["artifacts"], [])
             self.assertEqual(receipt["stages"][1]["steps"][0]["exit_code"], 3)
+
+    def test_release_label_must_match_source_version(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = self.make_root(tmp)
+            out = root / "out"
+            code, receipt = self.cycle(root, out, release="v0.0.0")
+            self.assertEqual(code, 1)
+            self.assertEqual(receipt["release"], "v0.0.0")
+            self.assertEqual(receipt["reason"], "authority:fail")
+            self.assertEqual([s["status"] for s in receipt["stages"]],
+                             ["fail", "skipped", "skipped", "skipped", "skipped"])
+            self.assertEqual(receipt["artifacts"], [])
+            expected = f"v{receipt['version']}"
+            self.assertIn(expected, receipt["stages"][0]["steps"][0]["problems"][0])
+            self.assertEqual(sdlc.verify_receipt(receipt, sdlc.load_pin(), sdlc.load_plan(), out, SHA), [])
 
 
 if __name__ == "__main__":
