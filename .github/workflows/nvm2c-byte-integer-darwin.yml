@@ -1,0 +1,47 @@
+name: INT and U8 join on Darwin
+on:
+  push:
+    branches: [verify/1148-byte-integer-darwin]
+permissions:
+  contents: read
+jobs:
+  darwin:
+    runs-on: xcode-27
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 9153f6970a23178557ee231bab6df7f9b8a391d9
+          path: native
+      - name: Run the native integer-array regression
+        working-directory: native
+        run: |
+          uname -sm
+          git rev-parse HEAD
+          command -v pkg-config || ./scripts/ci-brew-install.sh pkg-config
+          make -f Makefile.gnu -j3 test-nvm2c-byte-integer-join test-nvm2c-shapes
+      - uses: actions/checkout@v4
+        with:
+          ref: d75f8c423e48e0d1a33e7b06060445695198ab6a
+          path: decoder
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/
+      - name: Replay the cast-free decoder against the C oracle
+        working-directory: decoder
+        run: |
+          git rev-parse HEAD
+          cp ../native/src/nanoisa/nvm2c{.c,_shape.c,_shape.h} src/nanoisa/
+          python3 - <<'PY'
+          from pathlib import Path
+          path = Path('src_nano/nvm2c/instructions.nano')
+          source = path.read_text()
+          before = 'set lo (cast_int (at bytes cursor))'
+          assert source.count(before) == 1
+          path.write_text(source.replace(before, 'set lo (at bytes cursor)'))
+          PY
+          make -f Makefile.gnu -j3 bin/nanoc_c
+          bin/nanoc_c --root-shadows-only src_nano/nanoisa_emit.nano -o "$RUNNER_TEMP/nanoisa-emit"
+          NANOLANG_TRANSLATOR_SOURCE_COMPILER="$RUNNER_TEMP/nanoisa-emit" \
+            make -f Makefile.gnu -j3 test-nanolang-translator-instructions
