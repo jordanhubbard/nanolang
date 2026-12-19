@@ -7408,3 +7408,10 @@ test-nanovirt-shadow-diagnostics: nano_virt nano_vm
 	python3 -m unittest -v tests.test_nanovirt_shadow_diagnostics_1637
 
 test-units: test-nanovirt-shadow-diagnostics
+
+# Issue #1133: I call real JSON/filesystem array artifacts through their actual
+# DynArray producer/cleanup function types under Clang function-type checks.
+.PHONY: test-array-adapter-function-types
+test-array-adapter-function-types: nvm2c $(BIN_DIR)/nanoisa
+	python3 -m unittest -v tests.test_array_adapter_function_types
+test-nvm2c: test-array-adapter-function-types
