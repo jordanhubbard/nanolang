@@ -17,16 +17,17 @@ class CaptureSelection(unittest.TestCase):
         for name in ('clang', 'as'):
             (tools/name).write_text(name)
         sdk = root/'SDK'; sdk.mkdir()
-        (sdk/'SDKSettings.json').write_text(json.dumps({'Version': '27.0'}))
+        (sdk/'SDKSettings.json').write_text(json.dumps({'Version': '27.2'}))
         pins = {name: selection.digest(tools/name) for name in ('clang', 'as')}
         return developer, tools, sdk, pins
 
     def test_exact_selection_records_tools_and_environment(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp); developer, tools, sdk, pins = self.fixture(root)
-            with patch.dict(os.environ, GITHUB_ENV=str(root/'env'), GITHUB_PATH=str(root/'path')):
+            with patch.dict(os.environ, GITHUB_ENV=str(root/'env'), GITHUB_PATH=str(root/'path')), \
+                    patch.object(selection, 'SDK_SETTINGS_SHA256', selection.digest(sdk/'SDKSettings.json')):
                 with patch.object(selection.subprocess, 'check_output', side_effect=[str(sdk)+'\n',
-                        'Apple clang version 21.0.0 (clang-2100.3.34.1)\n']) as query:
+                        'Apple clang version 21.0.0 (clang-2100.4.1.1)\n']) as query:
                     record = selection.select(root/'out', developer, pins, sdk)
             self.assertEqual(query.call_count, 2)
             self.assertEqual(query.call_args_list[0].args[0],
@@ -52,19 +53,33 @@ class CaptureSelection(unittest.TestCase):
             with tempfile.TemporaryDirectory() as tmp:
                 root = Path(tmp); developer, tools, sdk, pins = self.fixture(root)
                 responses = [str(sdk if sdk_valid else root/'missing'), 'unqualified clang\n']
-                with patch.object(selection.subprocess, 'check_output', side_effect=responses):
-                    with self.assertRaises(ValueError):selection.select(root/'out', developer, pins, sdk)
+                with patch.object(selection.subprocess, 'check_output', side_effect=responses), \
+                        patch.object(selection, 'SDK_SETTINGS_SHA256', selection.digest(sdk/'SDKSettings.json')):
+                    with self.assertRaisesRegex(ValueError, 'SDK path' if not sdk_valid else 'compiler report'):
+                        selection.select(root/'out', developer, pins, sdk)
                 self.assertFalse((root/'out/selected-tools').exists())
 
     def test_different_existing_sdk_or_version_refuses(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp); developer, tools, sdk, pins = self.fixture(root)
             other = root/'other-sdk'; other.mkdir()
-            for responses, version in (([str(other)], '27.0'), ([str(sdk)], '28.0')):
+            for responses, version in (([str(other)], '27.2'), ([str(sdk)], '28.0')):
                 (sdk/'SDKSettings.json').write_text(json.dumps({'Version': version}))
                 with patch.object(selection.subprocess, 'check_output', side_effect=responses):
                     with self.assertRaises(ValueError):selection.select(root/'out', developer, pins, sdk)
                 self.assertFalse((root/'out/selected-tools').exists())
+
+    def test_same_sdk_version_with_changed_settings_refuses(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp); developer, tools, sdk, pins = self.fixture(root)
+            settings = sdk/'SDKSettings.json'
+            expected = selection.digest(settings)
+            settings.write_text(json.dumps({'Version': '27.2', 'CanonicalName': 'changed'}))
+            with patch.object(selection.subprocess, 'check_output', return_value=str(sdk)+'\n'), \
+                    patch.object(selection, 'SDK_SETTINGS_SHA256', expected):
+                with self.assertRaisesRegex(ValueError, 'SDK settings identity'):
+                    selection.select(root/'out', developer, pins, sdk)
+            self.assertFalse((root/'out/selected-tools').exists())
 
     @unittest.skipUnless(selection.sys.platform == 'darwin', 'I require actual xcrun on Darwin.')
     def test_actual_qualified_sdk_path_and_settings(self):
