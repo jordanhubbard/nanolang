@@ -126,6 +126,7 @@
 - [ ] I qualify the full `test-nanoisa-match-guards` setup under the ten-second dependency-shadow deadline. The C seed stops during driver setup on #1650 and on its baseline `6cd5135b`. This is a neighbor of my native shadow setup work under #1298.
 - [ ] Under #1710 I keep earlier record operands off the return stack when an `if` or `match` value arm returns from its enclosing function. My NanoVirt verifier currently refuses this shape because the return stack still contains the preceding field.
 - [x] Under #1197 I compile and run `tests/test_hashmap_set_advanced.nano` through `nanoc_c` and through `nano_virt` with `nano_vm` on Ubuntu x64 with GNU as 2.42. I track GNU as 2.46 qualification under #1157.
+- [ ] Under #1127 I qualify both HashMap/Set swaps through the installed self-hosted producer. My pure seed on `vteam/nanolang-work` refuses the swaps and a same-handle control in the imported `map_new` shadow with `unsupported local type HashMap`. With `--root-shadows-only`, it publishes both swaps. I require the distinct-handle diagnostic and prior-output preservation alongside a passing same-handle control.
 - [ ] Under #1711 I enforce named opaque identity at local initialization and reassignment. Both C-backed routes accepted `let raw: HandleB = a.raw` when `a.raw` had type `HandleA`, then published a record containing the relabeled value. I preserve the null and generic rules and verify prior-output preservation.
 
 ## My declared collection results through standard-root re-exports (#1199)
