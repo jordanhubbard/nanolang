@@ -164,6 +164,10 @@ jobs:
             || python3 -m pip install --user --break-system-packages --upgrade pyyaml
           python3 -c 'import yaml'
 
+      - name: Check CI workflow contracts
+        timeout-minutes: 5
+        run: make test-ci-workflow
+
       - name: Check dependencies
         shell: bash
         run: make check-deps

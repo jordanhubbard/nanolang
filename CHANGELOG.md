@@ -4766,3 +4766,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-19T06:38:51Z] I require the undeclared-root introspection probe to publish and return empty facts on NanoVM and sanitized native (#1188, PR #1657). (task:01a283e3, by:Software Engineer/software_engineer)
 - [2026-12-19T06:57:56Z] I preserve a preselected POSIX feature level in my generated C and native runtime builds (#1658). (task:01a2841b, by:Software Engineer/software_engineer)
 - [2026-12-19T07:35:59Z] I lower control-flow array_set and array_push receivers in C and NanoVirt, preserving their element layout, selected bindings, and lexical returns (#1660). (task:01a2848c, by:Software Engineer/software_engineer)
+- [2026-12-19T07:43:51Z] I check my current CI workflow policy with `make test-ci-workflow` before building in CI (#1661). (task:01a284c3, by:Software Engineer/software_engineer)

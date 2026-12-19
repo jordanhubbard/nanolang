@@ -10,9 +10,12 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 class CIWorkflowTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.text = (ROOT / ".github/workflows/ci.yml").read_text()
-        cls.workflow = yaml.safe_load(cls.text)
-        cls.jobs = cls.workflow["jobs"]
+        workflow = yaml.safe_load((ROOT / ".github/workflows/ci.yml").read_text())
+        cls.jobs = workflow["jobs"]
+
+    def test_ci_omits_retired_coverage_jobs(self):
+        self.assertNotIn("coverage-bootstrap", self.jobs)
+        self.assertNotIn("coverage", self.jobs)
 
     def test_required_test_jobs_use_bounded_suite(self):
         commands = "\n".join(
@@ -141,7 +144,7 @@ class CIWorkflowTests(unittest.TestCase):
             download = next(s for s in job["steps"] if "actions/download-artifact@" in s.get("uses", "") and "image-artifact" in s.get("with", {}).get("artifact-ids", ""))
             self.assertEqual(download["with"]["artifact-ids"], "${{ needs.instrumented-image.outputs.image-artifact }}")
 
-    def test_coverage_dependency_setup_is_pinned_and_separately_bounded(self):
+    def test_sanitizer_dependency_setup_is_pinned_and_separately_bounded(self):
         image = self.jobs["instrumented-image"]
         self.assertGreaterEqual(image["timeout-minutes"], 30)
         self.assertLessEqual(image["timeout-minutes"], 35)

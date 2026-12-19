@@ -164,6 +164,10 @@
 
 - [ ] Under #1178 `.github/workflows/userguide_pages.yml` stops putting every event in the single `userguide-pages` cancellation group. Pull requests now use `userguide-pages-pr-<number>`, so a newer push replaces only an older run of the same PR; `push` to `main` and `workflow_dispatch` share `userguide-pages-deploy` with `cancel-in-progress: true` unchanged. A YAML structural comparison against the parent shows only `concurrency.group` changed. `tests/test_ci_workflow.py::UserGuidePagesConcurrencyTests` passes and fails against the old group. This was first reviewed as 1bcd6de3 on the still-open PR1176 and is now carried from `main`; I close it after the reviewed merge and a hosted run under the new group. Follow-up #1661: the pre-existing `CIWorkflowTests` drift.
 
+## My CI workflow tests
+
+- [x] Under [#1661](https://github.com/jordanhubbard/nanolang/issues/1661) I check my current CI policy after retiring the hosted coverage jobs under #1360. I keep the sanitizer contracts and run `make test-ci-workflow` before the compiler build. I reproduce six stale-job errors at `f6b09534e`. My Make target passes locally with the current workflow.
+
 ## My bounded regex replace_all (#1189)
 
 - [ ] Under #1189 `nl_regex_replace_all` measures and copies each suffix in original-text coordinates (`source_pos`) while it builds the prefix in result coordinates. Before the fix, `"a"`/`"a a"`/`"long"` hit an ASan heap-buffer-overflow at `regex.c:186` (allocation at :181). It now returns `long long`. `make test-regex-replace-all-bounds` checks growing, shrinking, empty, no-match, multiple-match and zero-width cases (including a 200-round differential), plus ownership, split, groups and replace. It runs plain and under ASan/UBSan with leak detection on both regex copies, and the unfixed source fails all four builds. Interpreter, `nanoc_c` with ASan/UBSan, and `nano_virt`→`nano_vm` agree on `regex_demo`, `regex_demo_simple`, `test_split2` and `test_std_regex_groups_uaf`. The self-hosted producer route is still blocked by #1647 (seed typecheck), so this stays open.
