@@ -115,6 +115,10 @@ class TestImplSplitTests(unittest.TestCase):
         self.assertIn("TEST_IMPL_GOAL ?= test-impl\n", text)
         self.assertIn('$(MAKE) $(TEST_IMPL_GOAL) NANOLANG_COMPILER="$(abspath $(COMPILER_C))"', text)
 
+    def test_parallel_test_waits_for_the_guide_checkers_compiler(self):
+        deps, _ = ci_test_shard.parse_rules(ci_test_shard.database("Makefile.gnu", "test"))
+        self.assertIn("bin/nanoc_c", deps["build/userguide/userguide_snippets_check"])
+
     def test_tail_dry_run_reaches_the_complete_suite(self):
         result = make_dry_run("test-impl-tail")
         self.assertEqual(result.returncode, 0, result.stderr[-2000:])
