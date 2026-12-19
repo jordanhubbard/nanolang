@@ -966,6 +966,10 @@
         [
           "is_extern",
           "bool"
+        ],
+        [
+          "is_pub",
+          "bool"
         ]
       ],
       "emit_c": true

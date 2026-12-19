@@ -645,6 +645,7 @@ typedef struct nl_ASTStruct {
     DynArray * field_types;
     bool is_resource;
     bool is_extern;
+    bool is_pub;
 } nl_ASTStruct;
 typedef nl_ASTStruct ASTStruct;
 #endif

@@ -6587,7 +6587,7 @@ shadow parser_store_function {
 /* Helper: Store struct definition node */
 
 /* Helper: Store struct node */
-fn parser_store_struct(p: Parser, name: string, field_count: int, field_names: array<string>, field_types: array<string>, is_resource: bool, is_extern: bool, line: int, column: int) -> Parser {
+fn parser_store_struct(p: Parser, name: string, field_count: int, field_names: array<string>, field_types: array<string>, is_resource: bool, is_extern: bool, is_pub: bool, line: int, column: int) -> Parser {
     let node: ASTStruct = ASTStruct {
         node_type: ParseNodeType.PNODE_STRUCT_DEF,
         line: line,
@@ -6598,7 +6598,8 @@ fn parser_store_struct(p: Parser, name: string, field_count: int, field_names: a
         field_names: field_names,
         field_types: field_types,
         is_resource: is_resource,
-        is_extern: is_extern
+        is_extern: is_extern,
+        is_pub: is_pub
     }
     let node_id: int = p.structs_count
     (list_ASTStruct_push p.structs node)
@@ -6688,9 +6689,10 @@ fn parser_store_struct(p: Parser, name: string, field_count: int, field_names: a
 }
 shadow parser_store_struct {
     let p: Parser = (parser_init_ast_lists)
-    let stored: Parser = (parser_store_struct p "Foreign" 1 ["fd"] ["int"] false true 3 7)
+    let stored: Parser = (parser_store_struct p "Foreign" 1 ["fd"] ["int"] false true true 3 7)
     let record: ASTStruct = (parser_get_struct_def stored 0)
     assert record.is_extern
+    assert record.is_pub
     assert (not record.is_resource)
     assert (== record.line 3)
     assert (== record.column 7)
@@ -7769,7 +7771,7 @@ shadow parse_function_definition {
 }
 
 /* Helper: Parse struct fields iteratively, collecting field names and types */
-fn parse_struct_fields(p: Parser, name: string, is_resource: bool, is_extern: bool, start_line: int, start_column: int) -> Parser {
+fn parse_struct_fields(p: Parser, name: string, is_resource: bool, is_extern: bool, is_pub: bool, start_line: int, start_column: int) -> Parser {
     /* Initialize arrays for field names and types */
     let mut field_names: array<string> = []
     let mut field_types: array<string> = []
@@ -7787,7 +7789,7 @@ fn parse_struct_fields(p: Parser, name: string, is_resource: bool, is_extern: bo
         /* Check for end of struct */
         if (== tok.token_type (token_rbrace)) {
             let p_final: Parser = (parser_advance p_work)  /* consume '}' */
-            return (parser_store_struct p_final name field_count field_names field_types is_resource is_extern start_line start_column)
+            return (parser_store_struct p_final name field_count field_names field_types is_resource is_extern is_pub start_line start_column)
         } else { (print "") }
         
         /* Parse field name */
@@ -7845,7 +7847,7 @@ shadow parse_struct_fields {
 }
 
 /* Parse struct definition: [resource] struct Name { fields } */
-fn parse_struct_definition(p: Parser, is_extern: bool) -> Parser {
+fn parse_struct_definition(p: Parser, is_extern: bool, is_pub: bool) -> Parser {
     if (parser_is_at_end p) {
         return (parser_with_error p true)
     } else {
@@ -7880,7 +7882,7 @@ fn parse_struct_definition(p: Parser, is_extern: bool) -> Parser {
                     if (parser_has_error p3) {
                         return p3
                     } else {
-                        return (parse_struct_fields p3 name is_resource is_extern tok.line tok.column)
+                        return (parse_struct_fields p3 name is_resource is_extern is_pub tok.line tok.column)
                     }
                 } else {
                     return (parser_with_error p1 true)
@@ -7893,13 +7895,15 @@ fn parse_struct_definition(p: Parser, is_extern: bool) -> Parser {
 }
 
 shadow parse_struct_definition {
-    let tokens: List<LexerToken> = (tokenize_string "extern /* retained */\nstruct Foreign { fd: int }\nstruct Local {}\nresource struct Owner { fd: int }" "foreign.nano" (list_CompilerDiagnostic_new))
+    let tokens: List<LexerToken> = (tokenize_string "extern /* retained */\nstruct Foreign { fd: int }\nstruct Local {}\npub /* retained */ resource struct Owner { fd: int }" "foreign.nano" (list_CompilerDiagnostic_new))
     let p: Parser = (parse_program tokens (list_LexerToken_length tokens) "foreign.nano")
     assert (not (parser_has_error p))
     assert (parser_get_struct_def p 0).is_extern
     assert (not (parser_get_struct_def p 1).is_extern)
     assert (not (parser_get_struct_def p 2).is_extern)
     assert (parser_get_struct_def p 2).is_resource
+    assert (not (parser_get_struct_def p 1).is_pub)
+    assert (parser_get_struct_def p 2).is_pub
     assert (== (parser_get_struct_def p 0).line 2)
 }
 
@@ -8665,7 +8669,7 @@ fn parse_definition(p: Parser) -> Parser {
                 } else {
                     if (== next_tok.token_type (token_struct)) {
                         /* I retain foreign declaration identity in the AST. */
-                        return (parse_struct_definition p_after_extern true)
+                        return (parse_struct_definition p_after_extern true is_pub)
                     } else {
                         return (parser_with_error p_after_extern true)
                     }
@@ -8694,7 +8698,7 @@ fn parse_definition(p: Parser) -> Parser {
                 return (parse_function_definition p_work)
             } else {
                 if (or (== tok.token_type (token_struct)) (== tok.token_type LexerTokenType.TOKEN_RESOURCE)) {
-                return (parse_struct_definition p_work false)
+                return (parse_struct_definition p_work false is_pub)
             } else {
                 if (== tok.token_type (token_enum)) {
                     return (parse_enum_definition p_work)
@@ -9200,7 +9204,7 @@ shadow parser_get_struct_def_count {
     set fnames (array_push fnames "x")
     let mut ftypes: array<string> = []
     set ftypes (array_push ftypes "int")
-    let p2: Parser = (parser_store_struct p "Point" 1 fnames ftypes false false 1 1)
+    let p2: Parser = (parser_store_struct p "Point" 1 fnames ftypes false false false 1 1)
     assert (== (parser_get_struct_def_count p2) 1)
 }
 
@@ -9215,7 +9219,7 @@ shadow parser_get_struct_def {
     set fnames (array_push fnames "x")
     let mut ftypes: array<string> = []
     set ftypes (array_push ftypes "int")
-    let p2: Parser = (parser_store_struct p "Point" 1 fnames ftypes false false 1 1)
+    let p2: Parser = (parser_store_struct p "Point" 1 fnames ftypes false false false 1 1)
     let s: ASTStruct = (parser_get_struct_def p2 0)
     assert (== s.name "Point")
 }

@@ -7744,6 +7744,12 @@ test-declared-module-annotation-owner: $(COMPILER_C) nano_virt nano_vm nvm2c tes
 
 test-units: test-declared-module-annotation-owner
 
+.PHONY: test-private-imported-records
+test-private-imported-records: bootstrap1
+	NANOLANG_VISIBILITY_TEST_SEED=$(abspath $(BIN_DIR)/nanoc_seed.nvm) python3 -m unittest -v tests.test_private_imported_records
+
+test-units: test-private-imported-records
+
 .PHONY: test-nvm2c-c-literals
 test-nvm2c-c-literals: nano_virt nano_vm $(BIN_DIR)/nanoisa nvm2c nvm2c-runtime
 	python3 -m unittest -v tests.test_nvm2c_c_literals

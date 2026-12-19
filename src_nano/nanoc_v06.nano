@@ -1408,6 +1408,7 @@ fn bind_merged_functions(parser: Parser, merge: MergeResult) -> bool {
     if (not (bind_public_reexports parser merge originals owners import_targets)) { return false }
     (nb_rewrite parser)
     if (not (eb_rewrite parser)) { return false }
+    if (not (nb_check_visibility)) { return false }
     set i 0
     while (< i parser.shadows_count) {
         let sh: ASTShadow = (list_ASTShadow_get parser.shadows i)

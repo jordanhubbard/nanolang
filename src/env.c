@@ -1225,6 +1225,20 @@ static bool namespace_owned_by(const ModuleNamespace *ns, const char *owner) {
            (ns->owner_module && owner && strcmp(ns->owner_module, owner) == 0);
 }
 
+/* I enforce record privacy at named import boundaries. */
+bool env_record_is_private_import(Environment *env, const StructDef *record) {
+    if (!record || record->is_pub || !record->module_name ||
+        (env->current_module && strcmp(env->current_module, record->module_name) == 0))
+        return false;
+    for (int i = 0; i < env->namespace_count; ++i) {
+        const ModuleNamespace *space = &env->namespaces[i];
+        if (namespace_owned_by(space, env->current_module) && space->module_name &&
+            strcmp(space->module_name, record->module_name) == 0)
+            return true;
+    }
+    return false;
+}
+
 /* Get function */
 Function *env_get_function_at(Environment *env, const char *name, int line, int column) {
     if (!name) {
@@ -1539,16 +1553,7 @@ StructDef *env_get_struct(Environment *env, const char *name) {
                 /* Check if struct is in this namespace */
                 for (int j = 0; j < env->namespaces[i].struct_count; j++) {
                     if (strcmp(env->namespaces[i].struct_names[j], type_name) == 0) {
-                        /* Look up the actual struct by its original name AND module name */
-                        const char *orig_mod = env->namespaces[i].module_name;
-                        for (int k = 0; k < env->struct_count; k++) {
-                            if ((safe_strcmp(env->structs[k].name, type_name) == 0 || (env->structs[k].original_name && strcmp(env->structs[k].original_name, type_name) == 0))) {
-                                if (!orig_mod || !env->structs[k].module_name ||
-                                    strcmp(env->structs[k].module_name, orig_mod) == 0) {
-                                    return &env->structs[k];
-                                }
-                            }
-                        }
+                        return env_get_struct_owned(env, type_name, env->namespaces[i].module_name);
                     }
                 }
                 return NULL;

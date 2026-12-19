@@ -1621,7 +1621,7 @@ static TypeInfo *copy_generic_argument_info(ASTNode *expr, Environment *env, uns
 /* I resolve a record name to its canonical registration. An exact registered
  * name wins over an original-name alias, so an imported `Function` and a
  * caller's renamed `Function` stay distinct. */
-static const StructDef *canonical_return_record(Environment *env, const char *name) {
+static StructDef *canonical_record(Environment *env, const char *name) {
     if (!env || !name) return NULL;
     for (int i = 0; i < env->struct_count; ++i)
         if (env->structs[i].name && !strcmp(env->structs[i].name, name)) return &env->structs[i];
@@ -1636,7 +1636,7 @@ static bool return_record_identity_matches(Environment *env, Type declared_type,
     if (declared_type != TYPE_STRUCT || !declared_name || !value || depth > 128) return true;
     if (env_get_opaque_type(env, declared_name) || env_get_union(env, declared_name) ||
         env_get_enum(env, declared_name)) return true;
-    const StructDef *declared = canonical_return_record(env, declared_name);
+    const StructDef *declared = canonical_record(env, declared_name);
     if (!declared) return true;
     switch (value->type) {
         case AST_IF:
@@ -1665,7 +1665,7 @@ static bool return_record_identity_matches(Environment *env, Type declared_type,
     }
     const char *actual_name = get_struct_type_name(value, env);
     if (!actual_name) return true;
-    const StructDef *actual = canonical_return_record(env, actual_name);
+    const StructDef *actual = canonical_record(env, actual_name);
     return !actual || actual == declared;
 }
 
@@ -5112,7 +5112,16 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
             ;
 
             /* Look up the struct definition */
-            StructDef *sdef = env_get_struct(env, struct_name);
+            StructDef *sdef = canonical_record(env, struct_name);
+            if (env_record_is_private_import(env, sdef)) {
+                char message[512];
+                snprintf(message, sizeof(message),
+                         "I cannot read fields of private record '%s' from module '%s'.",
+                         sdef->original_name ? sdef->original_name : sdef->name, sdef->module_name);
+                emit_context_error("E009 PRIVATE ACCESS", expr->line, expr->column, 1, message,
+                                   "Expose an operation that reads the record in its owning module.");
+                return TYPE_UNKNOWN;
+            }
             if (!sdef) {
                 char message[256];
                 snprintf(message, sizeof(message), "Undefined struct '%s'.", struct_name);

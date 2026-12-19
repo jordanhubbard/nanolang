@@ -379,6 +379,10 @@ Avoid wildcard imports. Keep imports at the top, keep private helpers private,
 and mark only the intended module surface `pub`. A module is a boundary: expose
 domain types and operations, not incidental storage or raw foreign calls.
 
+I require `pub struct` to name an imported record through a module alias or
+read its fields from that importer. The declaring module can construct and
+read its private records.
+
 `std/fs.canonical` resolves an existing path to its physical absolute path,
 including symlinks, and returns an empty string on failure. `std/fs.normalize`
 remains lexical; it does not establish file identity. My self-hosted merger

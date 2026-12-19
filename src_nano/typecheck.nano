@@ -32,6 +32,7 @@ import "src_nano/ast_shared.nano"
 import "src_nano/compiler/ir.nano"
 from "src_nano/compiler/type_substitution.nano" import substitute_type_parameters
 import "src_nano/compiler/module_bindings.nano"
+from "src_nano/compiler/nominal_bindings.nano" import nb_private_field_record
 import "src_nano/generated/purity_intrinsics.nano"
 import "src_nano/compiler/diagnostics.nano" as Diagnostics
 from "src_nano/compiler/error_messages.nano" import encode_type_mismatch_message, encode_undefined_name_message, encode_wrong_arg_count_message, encode_missing_return_message, encode_immutable_assignment_message
@@ -2226,6 +2227,7 @@ fn init_struct_metadata() -> array<FieldMetadata> {
     set m (array_push m FieldMetadata { struct_name: "ASTStruct", field_name: "field_count", field_type_kind: TypeKind.TYPE_INT, field_type_is_list: false, field_type_name: "" })
     set m (array_push m FieldMetadata { struct_name: "ASTStruct", field_name: "is_resource", field_type_kind: TypeKind.TYPE_BOOL, field_type_is_list: false, field_type_name: "" })
     set m (array_push m FieldMetadata { struct_name: "ASTStruct", field_name: "is_extern", field_type_kind: TypeKind.TYPE_BOOL, field_type_is_list: false, field_type_name: "" })
+    set m (array_push m FieldMetadata { struct_name: "ASTStruct", field_name: "is_pub", field_type_kind: TypeKind.TYPE_BOOL, field_type_is_list: false, field_type_name: "" })
     set m (array_push m FieldMetadata { struct_name: "ASTStruct", field_name: "node_id", field_type_kind: TypeKind.TYPE_INT, field_type_is_list: false, field_type_name: "" })
     
     /* ASTEnum fields (enum definitions) */
@@ -5743,6 +5745,12 @@ fn check_expr_node(parser: Parser, node_id: int, node_type: int, symbols: array<
         }
         let obj_t: NSType = (check_expr_node parser fa.object fa.object_type symbols diags file_name)
         if (== obj_t.kind TypeKind.TYPE_STRUCT) {
+            let private_record: string = (nb_private_field_record obj_t.name fa.line)
+            if (!= private_record "") {
+                let message: string = (+ "I cannot read fields of private record '" (+ private_record "'."))
+                (Diagnostics.diag_list_add diags (Diagnostics.diag_typecheck_error "E009" message (Diagnostics.diag_location file_name fa.line fa.column)))
+                return (type_unknown_named obj_t.name)
+            }
             let metadata: array<FieldMetadata> = (merge_struct_metadata parser)
             let field_t: NSType = (lookup_field_type metadata obj_t.name fa.field_name)
             if (== field_t.kind TypeKind.TYPE_UNKNOWN) {

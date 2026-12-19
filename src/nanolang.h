@@ -1075,6 +1075,7 @@ bool is_builtin_function(const char *name);
 void env_define_struct(Environment *env, StructDef struct_def);
 StructDef *env_get_struct(Environment *env, const char *name);
 StructDef *env_get_struct_owned(Environment *env, const char *name, const char *owner);
+bool env_record_is_private_import(Environment *env, const StructDef *record);
 bool bind_nominal_records(ASTNode *program, Environment *env);
 bool bind_service_annotations(ASTNode *program, Environment *env, const char *source);
 void env_register_namespace(Environment *env, const char *alias, const char *module_name,

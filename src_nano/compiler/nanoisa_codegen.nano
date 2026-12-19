@@ -743,7 +743,7 @@ shadow nisa_ordinary_publication {
     let cycle: Parser = (parse_program cycle_tokens (list_LexerToken_length cycle_tokens) "ordinary.nano")
     assert (== (nisa_ordinary_publication cycle false) "")
     let record: ASTStruct = (parser_get_struct_def plain 0)
-    (list_ASTStruct_set plain.structs 0 (ASTStruct { node_type: record.node_type, line: record.line, column: record.column, name: record.name, field_start: record.field_start, field_count: record.field_count, field_names: record.field_names, field_types: record.field_types, is_resource: record.is_resource, is_extern: true }))
+    (list_ASTStruct_set plain.structs 0 (ASTStruct { node_type: record.node_type, line: record.line, column: record.column, name: record.name, field_start: record.field_start, field_count: record.field_count, field_names: record.field_names, field_types: record.field_types, is_resource: record.is_resource, is_extern: true, is_pub: record.is_pub }))
     assert (== (nisa_ordinary_publication plain false) "")
     let _: int = (nisa_reset)
     # I test parsed local declaration rows separately from complete module eligibility.

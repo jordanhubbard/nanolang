@@ -232,7 +232,8 @@ extern struct ASTStruct {
     field_names: array<string>,
     field_types: array<string>,
     is_resource: bool,
-    is_extern: bool
+    is_extern: bool,
+    is_pub: bool
 }
 
 extern struct ASTStructLiteral {

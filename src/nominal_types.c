@@ -70,6 +70,10 @@ static const char *nominal_name(ASTNode *program, Environment *env, const char *
      * collapses to a caller's own `Function`. */
     bool qualified = strchr(name, '.') != NULL;
     StructDef *record = env_get_struct(env, name);
+    if (qualified && env_record_is_private_import(env, record)) {
+        fprintf(stderr, "E009 PRIVATE ACCESS: I cannot name private record '%s'.\n", name);
+        return NULL;
+    }
     if (record) return !qualified || unique_binding(program, env, record->name, record, NULL, NULL) ? record->name : name;
     EnumDef *enumeration = env_get_enum(env, name);
     if (enumeration) return !qualified || unique_binding(program, env, enumeration->name, NULL, enumeration, NULL) ? enumeration->name : name;
@@ -81,6 +85,7 @@ static const char *nominal_name(ASTNode *program, Environment *env, const char *
 static bool nominal_slot(ASTNode *program, Environment *env, char **slot) {
     if (!slot || !*slot) return true;
     const char *name = nominal_name(program, env, *slot);
+    if (!name) return false;
     if (!strcmp(name, *slot)) return true;
     char *bound = strdup(name);
     if (!bound) return false;
@@ -98,6 +103,7 @@ static bool nominal_constructor_slot(ASTNode *program, Environment *env, char **
     char *prefix = strndup(*slot, (size_t)(dot - *slot));
     if (!prefix) return false;
     const char *owner = nominal_name(program, env, prefix);
+    if (!owner) { free(prefix); return false; }
     if (!strcmp(owner, prefix)) { free(prefix); return true; }
     size_t size = strlen(owner) + strlen(dot) + 1;
     char *bound = malloc(size);
@@ -428,11 +434,7 @@ static bool bind_nominal_records_owned(ASTNode *program, Environment *env) {
             item->as.union_def.name = bound;
         }
     }
-    if (!nominal_node(program, env, program)) {
-        fprintf(stderr, "I cannot allocate module-owned nominal identities\n");
-        return false;
-    }
-    return true;
+    return nominal_node(program, env, program);
 }
 
 
