@@ -112,7 +112,8 @@ the checker to reject what it produces.
 - **Lowering** (`src/nanovirt/codegen.c`):
   - `<` emitted as `I64_LE_S`;
   - int `==` emitted as generic `EQ`;
-  - `-` emitted as `I64_ADD`.
+  - `-` emitted as `I64_ADD`;
+  - the two operand-compilation lines swapped (see below).
 - **Decoder** (extracted `production_bridge.ml`):
   - `0xC2` decoded as `IAdd`;
   - `LOAD_LOCAL` decoded as `IStore`.
@@ -121,14 +122,49 @@ the checker to reject what it produces.
   - signed 64-bit overflow (the VM wraps and prints a value, and I refuse it);
   - division, which is outside F1.
 
-One planned control did not work. I swapped the operand-compilation lines in
-`codegen.c`'s generic binary path, but the emitted bytes did not change. #1622
-tracks finding which stage fixes the emitted order.
+### Which stage fixes operand order (#1622)
+
+For F1 binary operators, the emitted operand order comes from
+`compile_expr` in `src/nanovirt/codegen.c`, in its `AST_PREFIX_OP` /
+`argc == 2` branch. That branch calls `compile_numeric_expr` on `args[0]`,
+then on `args[1]`, then emits the operator. No later stage reorders operands.
+`--emit-nvm` serializes those bytes, and `code_fn` reads them back unchanged.
+
+My first operand-swap control seemed to have no effect. Two separate causes
+hid it:
+
+1. **The witness program was mirror-symmetric.** In
+   `(- (- a b) (- b a))`, swapping the operands of every node maps the tree to
+   itself. The two inner subtractions trade places, and each one's operands
+   flip. So the swapped lowering emits exactly the same bytes,
+   `LOAD_LOCAL 0; LOAD_LOCAL 1; I64_SUB; LOAD_LOCAL 1; LOAD_LOCAL 0; I64_SUB;
+   I64_SUB`, and the VM still prints `14`. No program like this can tell the
+   two lowerings apart. It is not evidence that the change was discarded.
+2. **Sequential replacements can cancel.** `_mutant` applies each
+   `(old, new)` pair once, in order. A swap written as two one-line pairs,
+   `[(A, B), (B, A)]`, first turns `A` into `B`. The second pair then finds
+   that first `B` and turns it back into `A`. The mutant is byte-for-byte the
+   original. `_mutant` now refuses any mutation that leaves the source
+   unchanged, and `test_self_cancelling_swap_is_refused` pins that refusal.
+
+`test_operand_order_mutation_is_rejected` replaces the two-line block in one
+pair and builds a real `nano_virt` from it. It then checks both witnesses:
+
+- **Asymmetric witness** `(- (- a b) (* b b))`: production prints `-2`. The
+  mutant emits `... b b I64_MUL ... b a I64_SUB, I64_SUB` and prints `16`. The
+  checker answers `REJECT: emitted NanoISA differs from my reference lowering`.
+- **Symmetric witness** `(- (- a b) (- b a))`: the mutant's bytes equal
+  production's, and it prints `14`. This records why the original control
+  could not fail.
+
+The Coq side already names this defect as `refuses_swapped_operands`. The
+production stage it describes is now named as well, and a real mutation of
+that stage is shown to be rejected.
 
 ## Running it
 
 ```bash
-make -f Makefile.gnu test-production-bridge   # builds tools, runs 10 tests (~1 min)
+make -f Makefile.gnu test-production-bridge   # builds tools, runs 12 tests (~1 min)
 make -C formal production-bridge-check        # Coq theorems, assumption contract, coqchk
 ```
 

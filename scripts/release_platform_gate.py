@@ -30,6 +30,7 @@ import hashlib
 import json
 import os
 import platform as _platform
+import re
 import shutil
 import subprocess
 import sys
@@ -274,8 +275,9 @@ def decide_from_ci_status(status: dict, decl: dict, head_sha: str | None = None,
     """Decide promotion from the hub's live ci/status document.
 
     I look for the release workflow's runs, choose the newest run at
-    `head_sha` (or the newest run at all), and require that each required
-    platform's evidence job completed with conclusion `success`.
+    `head_sha` (or the newest run at all), and require a completed run
+    tied to a commit. Each required platform and the aggregate verification
+    must have exactly one job that completed with conclusion `success`.
     """
     workflow_name = workflow_name or decl.get("release_policy", {}).get(
         "workflow_name", "Release platform matrix")
@@ -284,22 +286,43 @@ def decide_from_ci_status(status: dict, decl: dict, head_sha: str | None = None,
         runs = [r for r in runs if r.get("head_sha") == head_sha]
     runs.sort(key=lambda r: r.get("created_at", ""), reverse=True)
     run = runs[0] if runs else None
+    jobs: dict[str, list[dict]] = {}
+    for job in (run or {}).get("jobs", []):
+        jobs.setdefault(job["name"], []).append(job)
     targets = targets_by_platform(decl)
-    platforms: dict[str, dict] = {}
-    for p in required_platforms(decl):
-        job_name = targets.get(p["id"], {}).get("evidence_job")
-        job = None
-        if run is not None:
-            job = next((j for j in run.get("jobs", []) if j.get("name") == job_name), None)
-        if job is None:
-            state = "missing"
-        elif job.get("status") != "completed":
-            state = job.get("status", "unknown")
+
+    def job_result(name: str) -> dict:
+        matches = jobs.get(name, [])
+        if len(matches) != 1:
+            return {"state": "duplicate" if matches else "missing", "job": name, "url": None}
+        job = matches[0]
+        if job.get("status") == "completed" and job.get("conclusion") == "success":
+            state = "pass"
         else:
-            state = "pass" if job.get("conclusion") == "success" else (job.get("conclusion") or "unknown")
-        platforms[p["id"]] = {"state": state, "job": job_name,
-                              "url": (job or {}).get("url")}
+            field = "conclusion" if job.get("status") == "completed" else "status"
+            state = job.get(field) or "unknown"
+            if state == "pass":
+                state = "unknown"
+        return {"state": state, "job": name, "url": job.get("url")}
+
+    platforms = {p["id"]: job_result(targets[p["id"]]["evidence_job"])
+                 for p in required_platforms(decl)}
+    gate = job_result(decl["release_policy"]["gate_job"])
     blocked = sorted(k for k, v in platforms.items() if v["state"] != "pass")
+    allowed = False
+    if blocked:
+        reason = "partial-platform release promotion refused: " + ", ".join(
+            f"{k}={platforms[k]['state']}" for k in blocked)
+    elif gate["state"] != "pass":
+        reason = f"I require the aggregate verification job to pass. It reports {gate['state']}."
+    elif run is None or not re.fullmatch(r"[0-9a-f]{40}", run.get("head_sha") or ""):
+        reason = "I require the release workflow run to identify its commit."
+    elif run.get("status") != "completed" or run.get("conclusion", "success") != "success":
+        reason = "I require the release workflow run to complete successfully."
+    else:
+        reason = "all required platforms and aggregate verification passed"
+        allowed = True
+
     return {
         "schema": SCHEMA_DECISION, "project": status.get("project_name"),
         "provider": status.get("provider"), "observed_at": status.get("observed_at"),
@@ -307,11 +330,9 @@ def decide_from_ci_status(status: dict, decl: dict, head_sha: str | None = None,
         "workflow_name": workflow_name, "head_sha": head_sha,
         "run": None if run is None else {k: run.get(k) for k in
                                          ("run_id", "head_sha", "branch", "status", "url")},
-        "platforms": platforms, "blocked_platforms": blocked,
-        "promotion": "allowed" if not blocked else "rejected",
-        "reason": ("all required platforms passed" if not blocked else
-                   "partial-platform release promotion refused: " + ", ".join(
-                       f"{k}={platforms[k]['state']}" for k in blocked)),
+        "platforms": platforms, "blocked_platforms": blocked, "gate": gate,
+        "promotion": "allowed" if allowed else "rejected",
+        "reason": reason,
     }
 
 
