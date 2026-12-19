@@ -87,5 +87,51 @@ def main(parent, destination):
             print(f"I could not sample Linux runner resources: {error}", file=sys.stderr)
 
 
+def summarize(directory):
+    measurements = []
+    intervals = []
+    errors = []
+    for log in sorted(directory.rglob("*.resources.jsonl")):
+        samples = []
+        for line in log.read_text().splitlines():
+            row = json.loads(line)
+            if "error" in row:
+                errors.append({"file": log.name, "error": row["error"]})
+            else:
+                samples.append(row)
+        measurements.extend(samples)
+        for before, after in zip(samples, samples[1:]):
+            elapsed_usec = (after["monotonic_time"] - before["monotonic_time"]) * 1_000_000
+            cpu_usec = after["cpu"]["usage_usec"] - before["cpu"]["usage_usec"]
+            if elapsed_usec > 0 and cpu_usec >= 0:
+                intervals.append(cpu_usec / elapsed_usec)
+
+    scopes = {row["scope"] for row in measurements}
+    if len(scopes) != 1 or not intervals:
+        raise ValueError("I require comparable resource samples from one runner job.")
+    first, last = min(measurements, key=lambda row: row["monotonic_time"]), max(
+        measurements, key=lambda row: row["monotonic_time"]
+    )
+    return {
+        "scope": first["scope"],
+        "samples": len(measurements),
+        "peak_memory_bytes": max(row.get("memory_peak_bytes", row["memory_current_bytes"])
+                                 for row in measurements),
+        "memory_limit_bytes": last["memory_limit_bytes"],
+        "peak_interval_cpu_cores": round(max(intervals), 3),
+        "job_window_cpu_seconds": round((last["cpu"]["usage_usec"] - first["cpu"]["usage_usec"])
+                                        / 1_000_000, 3),
+        "cpu_quota": last.get("cpu_quota"),
+        "oom_kills": last["memory_events"]["oom_kill"] - first["memory_events"]["oom_kill"],
+        "errors": errors,
+    }
+
+
 if __name__ == "__main__":
-    main(int(sys.argv[1]), Path(sys.argv[2]))
+    if sys.argv[1] == "summarize":
+        try:
+            print(json.dumps(summarize(Path(sys.argv[2])), indent=2))
+        except (OSError, ValueError) as error:
+            sys.exit(str(error))
+    else:
+        main(int(sys.argv[1]), Path(sys.argv[2]))
