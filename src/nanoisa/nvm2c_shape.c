@@ -18,7 +18,7 @@ struct NvmShapeNode {
 typedef struct { NvmShapeId a, b; } ShapePair;
 
 static const char *kind_name(NvmShapeKind kind) {
-    static const char *names[] = {"unknown", "int", "string", "array", "record", "map", "optional", "bool", "float", "numeric", "variant-scalar", "variant-int-array", "function", "u8"};
+    static const char *names[] = {"unknown", "int", "string", "array", "record", "map", "optional", "bool", "float", "numeric", "variant-scalar", "variant-int-array", "function", "u8", "byte-integer"};
     return names[kind];
 }
 
@@ -69,7 +69,7 @@ void nvm_shape_destroy(NvmShapeGraph *g) {
 
 NvmShapeId nvm_shape_new(NvmShapeGraph *g, NvmShapeKind kind) {
     if (g->error) return 0;
-    if (kind < NVM_SHAPE_UNKNOWN || kind > NVM_SHAPE_U8)
+    if (kind < NVM_SHAPE_UNKNOWN || kind > NVM_SHAPE_BYTE_INTEGER)
         return fail(g, "I cannot create an invalid shape kind");
     if (g->count >= UINT32_MAX)
         return fail(g, "I cannot represent another shape ID");
@@ -477,6 +477,10 @@ static int flow_one(NvmShapeGraph *g, NvmShapeConversion conversion, int *change
          * numeric member without changing the producer or OPTIONAL itself. */
         if (to == NVM_SHAPE_NUMERIC &&
             (from == NVM_SHAPE_INT || from == NVM_SHAPE_FLOAT)) continue;
+        /* Issue #1148: an accepted byte/integer join admits only these two
+         * exact producers; FLOAT and every other kind still refuse. */
+        if (to == NVM_SHAPE_BYTE_INTEGER &&
+            (from == NVM_SHAPE_INT || from == NVM_SHAPE_U8)) continue;
         /* Only an explicitly seeded variant payload set accepts these
          * exact scalar producers. I do not change their source constraints. */
         if (to == NVM_SHAPE_VARIANT_SCALAR &&

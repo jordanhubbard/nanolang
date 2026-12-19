@@ -1,0 +1,50 @@
+fn gather(bytes: array<u8>, from_byte: bool) -> array<int> {
+    let mut value: int = 0
+    if from_byte { set value (at bytes 0) }
+    let mut values: array<int> = []
+    set values (array_push values value)
+    return values
+}
+shadow gather {
+    let bytes: array<u8> = [255]
+    let chosen: array<int> = (gather bytes true)
+    let zero: array<int> = (gather bytes false)
+    assert (== (at chosen 0) 255)
+    assert (== (at zero 0) 0)
+}
+fn decode(bytes: array<u8>, words: array<int>) -> array<int> {
+    let mut out: array<int> = [7, 8]
+    let mut i: int = 0
+    while (< i (array_length words)) {
+        let mut value: int = 0
+        if (< (at words i) 0) { set value (at bytes i) } else { set value (at words i) }
+        set out (array_push out value)
+        (array_set out 0 value)
+        set i (+ i 1)
+    }
+    return out
+}
+shadow decode {
+    let bytes: array<u8> = [200, 9, 1]
+    let out: array<int> = (decode bytes [-1, 300, -1])
+    assert (== (array_length out) 5)
+    assert (== (at out 0) 1)
+    assert (== (at out 1) 8)
+    assert (== (at out 2) 200)
+    assert (== (at out 3) 300)
+    assert (== (at out 4) 1)
+}
+fn main() -> int {
+    let bytes: array<u8> = [255, 4]
+    let chosen: array<int> = (gather bytes true)
+    let zero: array<int> = (gather bytes false)
+    let out: array<int> = (decode bytes [-1, 70000])
+    (println (at chosen 0))
+    (println (at zero 0))
+    (println (+ (at chosen 0) 1))
+    (println (array_length out))
+    (println (at out 0))
+    (println (at out 2))
+    (println (at out 3))
+    return 0
+}
