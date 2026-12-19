@@ -8,7 +8,7 @@ from tests import test_source_borrow_emission as source_support
 from nanoisa_owned_reconstruction import OwnedAnalyze, OwnedEmit
 
 ROOT = support.ROOT
-BASE = ROOT/'docs/evidence/owned-wrapper-complete-inputs-20261020'
+BASE = ROOT/'tests/fixtures/legacy-evidence/owned-wrapper-complete-inputs-20261020'
 
 
 class OwnedWrapperReconstruction(unittest.TestCase):

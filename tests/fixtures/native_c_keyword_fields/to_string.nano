@@ -1,0 +1,24 @@
+# I print records whose fields are C keywords (#1632). The generated native
+# to-string helpers read the private C member but label it with the NanoLang
+# source name.
+
+union Shape {
+    Small { volatile: int },
+    Big { register: string, unsigned: bool }
+}
+
+struct Box {
+    default: int,
+    static: string,
+    signed: bool,
+    double: float
+}
+
+fn main() -> int {
+    (println Box { default: 4, static: "hi", signed: true, double: 1.5 })
+    (println Shape.Small { volatile: 7 })
+    (println Shape.Big { register: "q", unsigned: false })
+    return 0
+}
+
+shadow main { assert (== (main) 0) }

@@ -108,6 +108,13 @@ static const void *g_eval_return_target = NULL;
 static Value call_function_at(const char *name, Value *args, int arg_count,
                              Environment *env, int line, int column);
 
+/* I use checked declaration identity for globals and retain local lookup otherwise. */
+static Symbol *eval_binding(ASTNode *node, Environment *env, const char *name) {
+    if (node->checked_global) return env_get_declared_global(env, node->checked_global);
+    if (node->checked_function_name) return NULL;
+    return env_get_var(env, name);
+}
+
 /* I keep checked dispatch and shadow failure accounting shared by every call route. */
 static Value eval_foreign_call(Function *func, Value *args, int arg_count,
                                Environment *env, int line, int column) {
@@ -192,18 +199,18 @@ char *nl_unescape_string(const char *raw) {
 static Value eval_expression(ASTNode *expr, Environment *env);
 static Value eval_statement(ASTNode *stmt, Environment *env);
 
-/* #1213: I retire a STRING literal that one read-only operation consumed.
+/* #1213: I retire fresh STRINGs that one read-only operation consumed.
  * A frame names the direct operand nodes of one prefix operator, one
- * allowlisted string/print builtin, or one user function that binds string
- * parameters by copy. Only a fresh literal produced for one of those exact
- * nodes is recorded; nested calls record into their own frames. When the
- * operation finishes I release each recorded literal unless the result is
+ * allowlisted string/print builtin, a record or union constructor, or a user
+ * function that binds string parameters by copy. I record fresh values for
+ * those exact nodes; nested operations record into their own frames. When the
+ * operation finishes I release each recorded STRING unless the result is
  * that same STRING, which then transfers to the caller unchanged. */
-#define EVAL_LITERAL_TEMP_MAX 16
 typedef struct EvalLiteralTemps {
     ASTNode **operands;
     int operand_count;
-    char *temps[EVAL_LITERAL_TEMP_MAX];
+    char *inline_temps[16];
+    char **temps;
     int count;
     struct EvalLiteralTemps *prev;
 } EvalLiteralTemps;
@@ -214,6 +221,14 @@ static void eval_literal_temps_begin(EvalLiteralTemps *frame,
                                      ASTNode **operands, int operand_count) {
     frame->operands = operands;
     frame->operand_count = operand_count;
+    frame->temps = frame->inline_temps;
+    if (operand_count > (int)(sizeof(frame->inline_temps) / sizeof(frame->inline_temps[0]))) {
+        frame->temps = calloc((size_t)operand_count, sizeof(*frame->temps));
+        if (!frame->temps) {
+            fprintf(stderr, "I could not track fresh STRING operands.\n");
+            exit(EXIT_FAILURE);
+        }
+    }
     frame->count = 0;
     frame->prev = g_eval_literal_temps;
     g_eval_literal_temps = frame;
@@ -222,7 +237,6 @@ static void eval_literal_temps_begin(EvalLiteralTemps *frame,
 static void eval_literal_temps_note(ASTNode *expr, Value value) {
     EvalLiteralTemps *frame = g_eval_literal_temps;
     if (!frame || value.type != VAL_STRING || !value.as.string_val) return;
-    if (frame->count >= EVAL_LITERAL_TEMP_MAX) return;
     for (int i = 0; i < frame->operand_count; i++) {
         if (frame->operands[i] != expr) continue;
         if (gc_is_managed(value.as.string_val)) frame->temps[frame->count++] = value.as.string_val;
@@ -238,7 +252,7 @@ static Value eval_literal_temps_end(EvalLiteralTemps *frame, Value result) {
         gc_release(temp);
         g_eval_literal_temps_retired++;
     }
-    frame->count = 0;
+    if (frame->temps != frame->inline_temps) free(frame->temps);
     return result;
 }
 
@@ -3277,7 +3291,7 @@ static Value eval_call(ASTNode *node, Environment *env) {
     g_eval_call_site = node;
     char *bound_name = NULL;
     if (!node->as.call.func_expr && node->as.call.name) {
-        Symbol *binding = env_get_var(env, node->as.call.name);
+        Symbol *binding = eval_binding(node, env, node->as.call.name);
         if (binding && binding->value.type == VAL_FUNCTION) {
             bound_name = strdup(binding->value.as.function_val.function_name);
             if (!bound_name) {
@@ -5278,7 +5292,7 @@ static void discard_partial_owned_array(Array *array, int initialized) {
 /* Evaluate expression */
 static Value eval_struct_literal_impl(ASTNode *expr, Environment *env) {
     /* Evaluate struct literal: Point { x: 10, y: 20 } */
-    
+
     const char *struct_name = expr->as.struct_literal.struct_name;
     int field_count = expr->as.struct_literal.field_count;
 
@@ -5332,8 +5346,8 @@ static Value eval_struct_literal_impl(ASTNode *expr, Environment *env) {
             }
         }
     }
-    
-    
+
+
     /* Handle spread syntax: {..base, extra: val}
      * Note: struct_name may be non-NULL here if the typechecker inferred the
      * target type from a 'let x: T = {..base, ...}' declaration. We must
@@ -5403,13 +5417,13 @@ static Value eval_struct_literal_impl(ASTNode *expr, Environment *env) {
         fprintf(stderr, "Error: Undefined struct '%s'\n", struct_name);
         return create_void();
     }
-    
-    
+
+
     /* Allocate arrays for field names and values */
     char **field_names = malloc(sizeof(char*) * field_count);
     Value *field_values = malloc(sizeof(Value) * field_count);
-    
-    
+
+
     /* Evaluate each field value */
     for (int i = 0; i < field_count; i++) {
         field_names[i] = expr->as.struct_literal.field_names[i];
@@ -5426,17 +5440,17 @@ static Value eval_struct_literal_impl(ASTNode *expr, Environment *env) {
             return create_void();
         }
     }
-    
-    
+
+
     /* Create struct value */
     Value result = create_struct(struct_name, field_names, field_values, field_count);
-    
-    
+
+
     /* Free temporary arrays (create_struct makes copies) */
     free(field_names);
     free(field_values);
-    
-    
+
+
     return result;
 }
 
@@ -5473,7 +5487,7 @@ static Value eval_expression(ASTNode *expr, Environment *env) {
 
         case AST_IDENTIFIER: {
             /* First check if it's a variable */
-            Symbol *sym = env_get_var(env, expr->as.identifier);
+            Symbol *sym = eval_binding(expr, env, expr->as.identifier);
             if (strcmp(expr->as.identifier, "array_push") == 0) {
                 Function *declared = env_get_function(env, expr->as.identifier);
                 if (declared && !declared->is_extern && declared->body &&
@@ -5549,6 +5563,19 @@ static Value eval_expression(ASTNode *expr, Environment *env) {
             size_t qlen = strlen(module_alias) + strlen(function_name) + 2;
             char *qualified_name = malloc(qlen);
             snprintf(qualified_name, qlen, "%s.%s", module_alias, function_name);
+            if (expr->checked_global) {
+                Symbol *callable = env_get_declared_global(env, expr->checked_global);
+                free(qualified_name);
+                if (!callable || callable->value.type != VAL_FUNCTION) {
+                    fprintf(stderr, "I cannot call an uninitialized global function value\n");
+                    return create_void();
+                }
+                qualified_name = strdup(callable->value.as.function_val.function_name);
+                if (!qualified_name) {
+                    fprintf(stderr, "I could not retain the global function name\n");
+                    return create_void();
+                }
+            }
 
             Value *args = NULL;
             if (arg_count > 0) {
@@ -5680,12 +5707,16 @@ static Value eval_expression(ASTNode *expr, Environment *env) {
             return eval_struct_literal(expr, env);
 
         case AST_FIELD_ACCESS: {
+            if (expr->checked_global) {
+                Symbol *global = env_get_declared_global(env, expr->checked_global);
+                return global ? global->value : create_void();
+            }
             /* I already know a live record binding denotes a value. Static
              * source visibility is only needed for enum/import spellings.
              * I still evaluate the receiver below, preserving read tracing. */
             ASTNode *receiver = expr->as.field_access.object;
             Symbol *binding = receiver && receiver->type == AST_IDENTIFIER ?
-                env_get_var(env, receiver->as.identifier) : NULL;
+                eval_binding(receiver, env, receiver->as.identifier) : NULL;
             bool live_record = binding && binding->def_line == 0 &&
                 binding->value.type == VAL_STRUCT;
             ASTNode *literal = live_record ? NULL : env_qualified_import_literal(env, expr);
@@ -5779,6 +5810,8 @@ static Value eval_expression(ASTNode *expr, Environment *env) {
             int field_count = expr->as.union_construct.field_count;
             char **field_names = NULL;
             Value *field_values = NULL;
+            EvalLiteralTemps temps;
+            eval_literal_temps_begin(&temps, expr->as.union_construct.field_values, field_count);
             
             if (field_count > 0) {
                 field_names = malloc(sizeof(char*) * field_count);
@@ -5791,7 +5824,7 @@ static Value eval_expression(ASTNode *expr, Environment *env) {
                         Value result = field_values[i];
                         free(field_names);
                         free(field_values);
-                        return result;
+                        return eval_literal_temps_end(&temps, result);
                     }
                 }
             }
@@ -5805,7 +5838,7 @@ static Value eval_expression(ASTNode *expr, Environment *env) {
                 free(field_values);
             }
             
-            return result;
+            return eval_literal_temps_end(&temps, result);
         }
 
         case AST_MATCH: {
@@ -6119,9 +6152,11 @@ static Value eval_expression(ASTNode *expr, Environment *env) {
  * parameters and returned function values already receive. */
 static Value own_function_identifier(ASTNode *expression, Environment *env,
                                      Value value) {
-    if (value.type != VAL_FUNCTION || !expression ||
-        expression->type != AST_IDENTIFIER) return value;
-    Symbol *source = env_get_var(env, expression->as.identifier);
+    if (value.type != VAL_FUNCTION || !expression) return value;
+    Symbol *source = expression->checked_global
+        ? env_get_declared_global(env, expression->checked_global)
+        : expression->type == AST_IDENTIFIER
+            ? eval_binding(expression, env, expression->as.identifier) : NULL;
     if (!source || source->value.type != VAL_FUNCTION ||
         source->value.as.function_val.function_name !=
             value.as.function_val.function_name) return value;
@@ -6171,7 +6206,12 @@ static Value eval_statement(ASTNode *stmt, Environment *env) {
                                          stmt->as.let.type_info,
                                          stmt->as.let.is_mut,
                                          value);
-            
+            if (stmt->checked_global) {
+                Symbol *global = &env->symbols[env->symbol_count - 1];
+                global->is_global = true;
+                global->global_declaration = stmt->checked_global;
+            }
+
             /* Trace variable declaration */
 #ifdef TRACING_ENABLED
             const char *scope = (g_tracing_config.call_stack_size > 0) ?
@@ -6189,8 +6229,8 @@ static Value eval_statement(ASTNode *stmt, Environment *env) {
         case AST_SET: {
             Value value = eval_expression(stmt->as.set.value, env);
             if (value.is_return) return value;
-            if (stmt->as.set.field_name) {
-                Symbol *owner = env_get_var(env, stmt->as.set.name);
+            if (stmt->as.set.field_name && !stmt->as.set.qualified_global) {
+                Symbol *owner = eval_binding(stmt, env, stmt->as.set.name);
                 if (owner && owner->value.type == VAL_STRUCT) {
                     StructValue *record = owner->value.as.struct_val;
                     for (int i = 0; i < record->field_count; ++i) {
@@ -6204,7 +6244,7 @@ static Value eval_statement(ASTNode *stmt, Environment *env) {
                 return create_void();
             }
             value = own_function_identifier(stmt->as.set.value, env, value);
-            env_set_var(env, stmt->as.set.name, value);
+            env_set_binding(env, eval_binding(stmt, env, stmt->as.set.name), value);
             
             /* Trace variable assignment */
 #ifdef TRACING_ENABLED

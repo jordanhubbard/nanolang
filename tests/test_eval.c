@@ -1029,6 +1029,10 @@ void test_eval_string_literal_temporaries_retired(void) {
     RunCtx ctx;
     bool ok = run_ctx_init(&ctx,
         "struct Tag { text: string, n: int }\n"
+        "union Choice { Text { value: string }, Empty {} }\n"
+        "struct Wide { a: string, b: string, c: string, d: string, e: string,\n"
+        "    f: string, g: string, h: string, i: string, j: string, k: string,\n"
+        "    l: string, m: string, n: string, o: string, p: string, q: string }\n"
         "fn shout(s: string) -> string { return (+ s \"!\") }\n"
         "fn word() -> string { return \"abc\" }\n"
         "fn keep(s: string) -> string { return s }\n"
@@ -1051,12 +1055,24 @@ void test_eval_string_literal_temporaries_retired(void) {
         "    let t: Tag = Tag { text: \"tag\", n: 1 }\n"
         "    if (== t.text \"tag\") { return (str_length t.text) } else { return 0 }\n"
         "}\n"
+        "fn choice() -> Choice { return Choice.Text { value: \"payload\" } }\n"
+        "fn wide() -> Wide {\n"
+        "    return Wide { a: \"a\", b: \"b\", c: \"c\", d: \"d\", e: \"e\", f: \"f\",\n"
+        "        g: \"g\", h: \"h\", i: \"i\", j: \"j\", k: \"k\", l: \"l\", m: \"m\",\n"
+        "        n: \"n\", o: \"o\", p: \"p\", q: \"q\" }\n"
+        "}\n"
         "fn main() -> int { return 0 }\n"
         "shadow shout { assert (== (shout \"a\") \"a!\") }\n"
         "shadow word { assert (== (word) \"abc\") }\n"
         "shadow keep { assert (== (keep \"k\") \"k\") }\n"
         "shadow work { assert (== (work) 20) }\n"
         "shadow tagged { assert (== (tagged) 3) }\n"
+        "shadow choice {\n"
+        "    let result: Choice = (choice)\n"
+        "    let ok: bool = match result { Text(payload) => (== payload.value \"payload\"), _ => false }\n"
+        "    assert ok\n"
+        "}\n"
+        "shadow wide { let w: Wide = (wide) assert (== w.q \"q\") }\n"
     );
     ASSERT(ok);
     unsigned long retired_before = g_eval_literal_temps_retired;
@@ -1072,6 +1088,46 @@ void test_eval_string_literal_temporaries_retired(void) {
     unsigned long before_tag = g_eval_literal_temps_retired;
     ASSERT_EQ(call_function("tagged", NULL, 0, ctx.env).as.int_val, 3);
     ASSERT(g_eval_literal_temps_retired - before_tag >= 4u);
+
+    /* The caller owns the record and its copies of all seventeen operands. */
+    GCStats before_wide = gc_get_stats();
+    Value wide = call_function("wide", NULL, 0, ctx.env);
+    ASSERT_EQ(wide.type, VAL_STRUCT);
+    StructValue *record = wide.as.struct_val;
+    ASSERT_EQ(record->field_count, 17);
+    for (int i = 0; i < record->field_count; i++) {
+        Value field = record->field_values[i];
+        char expected[] = { (char)('a' + i), '\0' };
+        ASSERT_EQ(field.type, VAL_STRING);
+        ASSERT(strcmp(field.as.string_val, expected) == 0);
+        gc_release(field.as.string_val);
+        free(record->field_names[i]);
+    }
+    free(record->field_names);
+    free(record->field_values);
+    free(record->struct_name);
+    free(record);
+    GCStats after_wide = gc_get_stats();
+    ASSERT_EQ((long)after_wide.num_objects, (long)before_wide.num_objects);
+    ASSERT_EQ((long)after_wide.current_usage, (long)before_wide.current_usage);
+
+    GCStats before_union = gc_get_stats();
+    Value choice = call_function("choice", NULL, 0, ctx.env);
+    ASSERT_EQ(choice.type, VAL_UNION);
+    UnionValue *variant = choice.as.union_val;
+    ASSERT_EQ(variant->field_count, 1);
+    ASSERT_EQ(variant->field_values[0].type, VAL_STRING);
+    ASSERT(strcmp(variant->field_values[0].as.string_val, "payload") == 0);
+    gc_release(variant->field_values[0].as.string_val);
+    free(variant->field_names[0]);
+    free(variant->field_names);
+    free(variant->field_values);
+    free(variant->variant_name);
+    free(variant->union_name);
+    free(variant);
+    GCStats after_union = gc_get_stats();
+    ASSERT_EQ((long)after_union.num_objects, (long)before_union.num_objects);
+    ASSERT_EQ((long)after_union.current_usage, (long)before_union.current_usage);
     run_ctx_free(&ctx);
 }
 
@@ -3208,7 +3264,84 @@ void test_eval_call_dispatch_names(void) {
     ASSERT(eval_call_name("User.function") == EVAL_CALL_unknown);
 }
 
+/* I retain the callee's global even when an unrelated activation shadows it. */
+void test_eval_global_binding_identity(void) {
+    RunCtx ctx;
+    bool ok = run_ctx_init(&ctx,
+        "let slots: array<int> = [41]\n"
+        "fn fetch() -> int { return (at slots 0) }\n"
+        "shadow fetch { assert (== (fetch) 41) }\n"
+        "fn caller() -> int {\n"
+        "    let slots: array<int> = []\n"
+        "    return (fetch)\n"
+        "}\n"
+        "shadow caller { assert (== (caller) 41) }\n"
+        "fn main() -> int { return 0 }\n");
+    ASSERT(ok);
+    Value result = call_function("caller", NULL, 0, ctx.env);
+    ASSERT_EQ(result.type, VAL_INT);
+    ASSERT_EQ(result.as.int_val, 41);
+    ASSERT(run_shadow_tests(ctx.program, ctx.env, false));
+    run_ctx_free(&ctx);
+}
+
+/* I preserve live lexical captures and parameter/local hiding of a global. */
+void test_eval_global_binding_local_capture(void) {
+    RunCtx ctx;
+    ASSERT(run_ctx_init(&ctx,
+        "let counter: int = 41\n"
+        "fn captured(counter: int) -> int {\n"
+        "  let add = fn(value: int) -> int { return (+ counter value) }\n"
+        "  return (add 2)\n"
+        "}\n"
+        "shadow captured { assert (== (captured 7) 9) }\n"
+        "fn early() -> string { let counter: int = 7 if (== counter 7) { return \"kept\" } return \"bad\" }\n"
+        "shadow early { assert (== (early) \"kept\") }\n"
+        "fn main() -> int { return 0 }\n"));
+    Value argument = create_int(7);
+    Value result = call_function("captured", &argument, 1, ctx.env);
+    ASSERT_EQ(result.type, VAL_INT);
+    ASSERT_EQ(result.as.int_val, 9);
+    ASSERT(run_shadow_tests(ctx.program, ctx.env, false));
+    run_ctx_free(&ctx);
+}
+
+/* I exercise exact global reads/writes without changing caller STRING ownership. */
+void test_eval_global_binding_scalar_ownership(void) {
+    RunCtx ctx;
+    ASSERT(run_ctx_init(&ctx,
+        "let mut counter: int = 40\n"
+        "let label: string = \"global\"\n"
+        "fn read_count() -> int { return counter }\n"
+        "shadow read_count { assert (== (read_count) 40) }\n"
+        "fn step_count() -> int { set counter (+ counter 1) return counter }\n"
+        "shadow step_count { set counter 40 assert (== (step_count) 41) }\n"
+        "fn read_label() -> string { return label }\n"
+        "shadow read_label { assert (== (read_label) \"global\") }\n"
+        "fn exercise() -> int {\n"
+        "  let counter: int = -7 let label: string = \"caller\"\n"
+        "  let seen: string = (read_label)\n"
+        "  assert (== seen \"global\") assert (== label \"caller\")\n"
+        "  let value: int = (step_count)\n"
+        "  assert (== value 41) assert (== counter -7)\n"
+        "  return (read_count)\n"
+        "}\n"
+        "shadow exercise { set counter 40 assert (== (exercise) 41) }\n"
+        "fn main() -> int { return 0 }\n"));
+    Value result = call_function("exercise", NULL, 0, ctx.env);
+    ASSERT_EQ(result.type, VAL_INT);
+    ASSERT_EQ(result.as.int_val, 41);
+    Symbol *global = env_get_var(ctx.env, "counter");
+    ASSERT(global && global->global_declaration);
+    ASSERT(env_get_declared_global(ctx.env, global->global_declaration) == global);
+    ASSERT_EQ(global->value.as.int_val, 41);
+    run_ctx_free(&ctx);
+}
+
 int main(void) {
+    TEST(eval_global_binding_scalar_ownership);
+    TEST(eval_global_binding_local_capture);
+    TEST(eval_global_binding_identity);
     TEST(eval_declared_push_initializer_bindings);
     TEST(eval_file_write_failures);
     TEST(eval_handler_return_async_calls);

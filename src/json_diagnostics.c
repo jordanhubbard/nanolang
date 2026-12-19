@@ -75,7 +75,10 @@ static void print_json_string(FILE *f, const char *s) {
     }
     
     fprintf(f, "\"");
-    for (const char *p = s; *p; p++) {
+    /* Iterate as unsigned char: with a signed plain char, UTF-8 bytes >= 0x80
+     * are negative and would satisfy `< 32`, escaping each byte of valid
+     * multi-byte text as \u00XX and corrupting it (#1374). */
+    for (const unsigned char *p = (const unsigned char *)s; *p; p++) {
         switch (*p) {
             case '"':  fprintf(f, "\\\""); break;
             case '\\': fprintf(f, "\\\\"); break;
@@ -84,7 +87,7 @@ static void print_json_string(FILE *f, const char *s) {
             case '\t': fprintf(f, "\\t"); break;
             default:
                 if (*p < 32) {
-                    fprintf(f, "\\u%04x", (unsigned char)*p);
+                    fprintf(f, "\\u%04x", (unsigned)*p);
                 } else {
                     fputc(*p, f);
                 }

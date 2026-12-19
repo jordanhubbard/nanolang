@@ -5,7 +5,7 @@ from tests import test_owned_nested_path_reconstruction as support
 from nanoisa_owned_reconstruction import OwnedAnalyze, OwnedEmit, reconstruct_owned
 
 ROOT = support.ROOT
-BASELINE = ROOT/'docs/evidence/empty-owned-baseline-20261019'
+BASELINE = ROOT/'tests/fixtures/legacy-evidence/empty-owned-baseline-20261019'
 TWO = '''resource struct EmptyA {}
 resource struct EmptyB {}
 fn main() -> int {
