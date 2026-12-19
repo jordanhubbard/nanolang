@@ -7415,3 +7415,9 @@ test-units: test-nanovirt-shadow-diagnostics
 test-array-adapter-function-types: nvm2c $(BIN_DIR)/nanoisa
 	python3 -m unittest -v tests.test_array_adapter_function_types
 test-nvm2c: test-array-adapter-function-types
+
+.PHONY: test-cstr-substring-bounds
+test-cstr-substring-bounds:
+	python3 -m unittest -v tests.test_cstr_substring_bounds
+
+test-units: test-cstr-substring-bounds
