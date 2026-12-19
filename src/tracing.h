@@ -23,7 +23,7 @@ typedef struct {
     bool enabled;
     bool trace_functions;
     bool trace_variables;
-    bool trace_function_definitions;
+    bool trace_all;
     
     /* Filters */
     char **function_filters;      /* Function names to trace (NULL-terminated) */

@@ -12,7 +12,7 @@ TracingConfig g_tracing_config = {
     .enabled = false,
     .trace_functions = false,
     .trace_variables = false,
-    .trace_function_definitions = false,
+    .trace_all = false,
     .function_filters = NULL,
     .function_filter_count = 0,
     .variable_filters = NULL,
@@ -106,6 +106,7 @@ bool should_trace_function(const char *function_name) {
     if (!g_tracing_config.enabled || !g_tracing_config.trace_functions) {
         return false;
     }
+    if (g_tracing_config.trace_all) return true;
     
     /* If no filters, trace all */
     if (g_tracing_config.function_filter_count == 0 && 
@@ -139,6 +140,7 @@ bool should_trace_variable(const char *variable_name) {
     if (!g_tracing_config.enabled || !g_tracing_config.trace_variables) {
         return false;
     }
+    if (g_tracing_config.trace_all) return true;
     
     /* If no filters, trace all */
     if (g_tracing_config.variable_filter_count == 0 && 
@@ -172,7 +174,7 @@ bool should_trace_in_current_scope(void) {
     if (!g_tracing_config.enabled) return false;
     
     /* If no scope filters, trace everywhere */
-    if (g_tracing_config.scope_function_count == 0) {
+    if (g_tracing_config.trace_all || g_tracing_config.scope_function_count == 0) {
         return true;
     }
     
@@ -360,17 +362,8 @@ void trace_function_call(const char *function_name, Value *args, int arg_count,
 /* Trace function definition */
 void trace_function_def(const char *function_name, Parameter *params, int param_count,
                         Type return_type, int line, int column) {
-    if (!g_tracing_config.enabled || !g_tracing_config.trace_function_definitions) {
-        return;
-    }
-    
-    /* Check filters */
-    if (g_tracing_config.function_filter_count > 0 || g_tracing_config.regex_pattern_count > 0) {
-        if (!should_trace_function(function_name)) {
-            return;
-        }
-    }
-    
+    if (!g_tracing_config.enabled || !g_tracing_config.trace_all) return;
+
     char timestamp[64];
     get_timestamp(timestamp, sizeof(timestamp));
     
@@ -485,12 +478,12 @@ static bool append_regex(const char *pattern) {
     return true;
 }
 
-static void enable_tracing(bool functions, bool variables, bool definitions) {
+static void enable_tracing(bool functions, bool variables, bool all) {
     if (!g_tracing_config.call_stack) tracing_init();
     g_tracing_config.enabled = true;
     g_tracing_config.trace_functions |= functions;
     g_tracing_config.trace_variables |= variables;
-    g_tracing_config.trace_function_definitions |= definitions;
+    g_tracing_config.trace_all |= all;
 }
 
 int tracing_configure_flag(const char *arg) {

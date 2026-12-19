@@ -160,20 +160,24 @@ class NanoCliTracingTest(unittest.TestCase):
         self.assertNotIn("[TRACE]", proc.stdout + proc.stderr)
 
     def test_trace_all_reports_calls_stacks_and_old_new_values(self):
-        proc = self.run_nano("--trace-all", "prog.nano")
-        self.assert_program_output(proc)
-        evs = events(proc.stdout)
-        calls = [e for e in evs if e[0] == "FUNCTION_CALL"]
-        self.assertEqual([e[1] for e in calls], ["main", "outer", "inner", "helper", "helper"])
-        stacks = [field(e, "call_stack") for e in calls]
-        self.assertEqual(stacks[3], '["main", "outer", "inner", "helper"]')
-        self.assertEqual(stacks[4], '["main", "outer", "helper"]')
-        sets = {(e[1], field(e, "old_value"), field(e, "new_value"), field(e, "scope"))
-                for e in evs if e[0] == "VAR_SET"}
-        self.assertIn(("acc", "1", "2", '"inner"'), sets)
-        self.assertIn(("counter", "1", "8", '"main"'), sets)
-        self.assertTrue(any(e[0] == "VAR_DECL" and e[1] == "first" for e in evs))
-        self.assertTrue(any(e[0] == "VAR_READ" and e[1] == "first" for e in evs))
+        filters = ("--trace-function=helper", "--trace-var=acc",
+                   "--trace-scope=helper", "--trace-regex=^helper$")
+        for flags in (("--trace-all",), ("--trace-all", *filters), (*filters, "--trace-all")):
+            with self.subTest(flags=flags):
+                proc = self.run_nano(*flags, "prog.nano")
+                self.assert_program_output(proc)
+                evs = events(proc.stdout)
+                calls = [e for e in evs if e[0] == "FUNCTION_CALL"]
+                self.assertEqual([e[1] for e in calls], ["main", "outer", "inner", "helper", "helper"])
+                stacks = [field(e, "call_stack") for e in calls]
+                self.assertEqual(stacks[3], '["main", "outer", "inner", "helper"]')
+                self.assertEqual(stacks[4], '["main", "outer", "helper"]')
+                sets = {(e[1], field(e, "old_value"), field(e, "new_value"), field(e, "scope"))
+                        for e in evs if e[0] == "VAR_SET"}
+                self.assertIn(("acc", "1", "2", '"inner"'), sets)
+                self.assertIn(("counter", "1", "8", '"main"'), sets)
+                self.assertTrue(any(e[0] == "VAR_DECL" and e[1] == "first" for e in evs))
+                self.assertTrue(any(e[0] == "VAR_READ" and e[1] == "first" for e in evs))
 
     def test_trace_function_selects_only_that_function(self):
         proc = self.run_nano("--trace-function=helper", "prog.nano")
