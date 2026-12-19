@@ -17,7 +17,9 @@ My required release platforms are `linux-amd64`, `macos-arm64` (Xcode 27) and
 `windows-arm64`. I promote only when all three pass at the same commit. The
 [platform matrix](PLATFORMS.md) records the runners, toolchains, artifacts and
 current evidence. I build my Windows ARM64 candidate natively in MSYS2
-CLANGARM64 and qualify the ZIP and native suite under #1685.
+CLANGARM64. I passed 262 native suite runs and ran the extracted ZIP on
+Windows 11 ARM64 in [run 50480604676](https://github.com/jordanhubbard/nanolang/actions/runs/50480604676)
+at `cec7d216dc` (#1685).
 
 ## Language and compiler changes
 
@@ -105,7 +107,8 @@ with the tree.
 
 ## What remains open
 
-- **Windows arm64** (#1685): required, not yet building natively.
+- **Windows ARM64 process isolation** (#1716). I still need to qualify my
+  isolated FFI coprocess, VM daemon, and service shadows.
 - **The 20 primary 5.2 commitments** (#1278, milestones M2–M4 in the
   [release delivery plan](RELEASE_DELIVERY_PLAN.md)): affine acceptance,
   alias/lifetime identity, metadata reconstruction, public File source

@@ -4790,3 +4790,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-19T13:28:27Z] I remove the affine test’s platform-specific compiler path, reuse its self-hosted emitter, balance the full-suite shards with hosted timings, and repair test setup, service fixture linkage, and NanoVirt effect shadow lowering (task:01a287c8, by:Software Engineer/software_engineer)
 - [2026-12-19T14:03:25Z] I extend my fast compiler gate with native Make test recipes, shared private union flags and fortified sanitizer diagnostics (#1046). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-19T14:19:20Z] I select the native Windows ARM64 toolchain for the pinned SDLC and restore the VM example reporting gate (task:01a28850, by:Software Engineer/software_engineer)
+- [2026-12-19T14:49:28Z] I record my passing native Windows ARM64 suite and checksummed v5.2.0 candidate archives (#1685). (task:01a28850, by:Software Engineer/software_engineer)

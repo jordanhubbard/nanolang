@@ -8,7 +8,7 @@
 
 I transpile to C when you need native performance. NanoISA is my verified bytecode VM; it isolates dangerous external calls in a separate process. After 4.0 I added versioned service contracts, unforgeable capabilities, a POSIX fabric, and a trap journal. I do not claim a kernel. My core semantics are mechanically proved in Coq — type soundness, progress, determinism, and the big-step ↔ small-step equivalence proof are all complete and `Admitted`-free.
 
-I published v5.0.0 with the language/runtime changes in [my release contract](docs/RELEASE_5.0.md). I published v5.1.0 with its planned scope deferred: the [full remaining roadmap](docs/ROADMAP.md), including NanoISA-only compilation and matching compiler bytecode, moved to v5.2.0, and my [changelog](CHANGELOG.md) records what was and was not qualified. I am preparing v5.2.0 as a hardening release: [what changes and what remains open](docs/RELEASE_5.2.md). It fixes shipped 5.1 defects, enforces a three-platform release matrix, and gates the tag on the pinned literate-ai 1.5.2 SDLC cycle and `make examples`. The broader 5.2 ownership, metadata and File/Socket contracts and Windows ARM64 release qualification (#1685) are still open.
+I published v5.0.0 with the language/runtime changes in [my release contract](docs/RELEASE_5.0.md). I published v5.1.0 with its planned scope deferred: the [full remaining roadmap](docs/ROADMAP.md), including NanoISA-only compilation and matching compiler bytecode, moved to v5.2.0, and my [changelog](CHANGELOG.md) records what was and was not qualified. I am preparing v5.2.0 as a hardening release: [what changes and what remains open](docs/RELEASE_5.2.md). It fixes shipped 5.1 defects, enforces a three-platform release matrix, and gates the tag on the pinned literate-ai 1.5.2 SDLC cycle and `make examples`. The broader 5.2 ownership, metadata and File/Socket contracts are still open.
 
 ## Documentation
 
@@ -292,7 +292,7 @@ For 5.2.0 my required release platforms are:
 | --- | --- | --- |
 | Linux x86_64 (`linux-amd64`) | Ubuntu 24.04 | Qualified; ships `.deb` and `.tar.gz` |
 | macOS arm64 (`macos-arm64`) | Xcode 27 | Qualified; ships `.tar.gz` |
-| Windows arm64 (`windows-arm64`) | Windows 11 arm64 | Native MSYS2 CLANGARM64 build under qualification (#1685) |
+| Windows arm64 (`windows-arm64`) | Windows 11 arm64 | Qualified candidate in native MSYS2 CLANGARM64 (`.zip`, #1685) |
 
 I also qualify `make examples` on Linux arm64 (Ubuntu 24.04) before each
 release. FreeBSD builds with `gmake` but no workflow qualifies it.

@@ -12,11 +12,11 @@ gate script.
 I promote a 5.2.0 release only when **every** required platform passes at the
 same commit. `release_policy.allow_partial_platform_promotion` is `false`.
 
-| Platform id | OS / arch | Hosted runner | Toolchain | Release artifacts | Latest evidence (2026-12-18) |
+| Platform id | OS / arch | Hosted runner | Toolchain | Release artifacts | Platform qualification (2026-12-19) |
 | --- | --- | --- | --- | --- | --- |
-| `linux-amd64` | Linux x86_64 | `ubuntu-24.04` | GCC + GNU as 2.42 | `.deb`, `.tar.gz` | Passing: release leg (run 50269726063, on the #1685 qualification branch) and `make examples` (180 examples, run 50247892769) |
-| `macos-arm64` | macOS arm64 (Apple Silicon) | `xcode-27` | Apple clang (Xcode 27) | `.tar.gz` | Passing: release leg on macOS 27 (run 50269726063) and `make examples` (180 examples, run 50247892769) |
-| `windows-arm64` | Windows 11 arm64 | `windows-11-arm` | MSYS2 CLANGARM64 | `.zip` | Native candidate under qualification (#1685) |
+| `linux-amd64` | Linux x86_64 | `ubuntu-24.04` | GCC + GNU as 2.42 | `.deb`, `.tar.gz` | Passed the native suite and archive checks |
+| `macos-arm64` | macOS arm64 (Apple Silicon) | `xcode-27` | Apple clang (Xcode 27) | `.tar.gz` | Passed the native suite and archive checks |
+| `windows-arm64` | Windows 11 arm64 | `windows-11-arm` | MSYS2 CLANGARM64 | `.zip` | Passed 262 of 262 native suite runs and the extracted ZIP smoke test (#1685) |
 
 The evidence for each row is the `Release platform (<id>)` job of the
 `Release platform matrix` workflow
@@ -24,7 +24,10 @@ The evidence for each row is the `Release platform (<id>)` job of the
 reference compiler, interpreter, NanoVirt and NanoVM, runs my native
 platform suite, then packages my toolchain. I publish the suite receipt and
 verify each archive against `SHA256SUMS`. I require all three legs at the
-same commit before the promotion gate passes.
+same commit before the promotion gate passes. I verified all three
+checksummed packages at `cec7d216dc9b92013f4a420d59f322e482401a8e` in
+[run 50480604676](https://github.com/jordanhubbard/nanolang/actions/runs/50480604676).
+I require fresh evidence at the commit I promote.
 
 ### Windows on ARM64
 
