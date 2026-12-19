@@ -1352,6 +1352,7 @@ nano_emacs_worker: $(BIN_DIR)/nano_emacs_worker
 $(BIN_DIR)/nano_emacs_worker: modules/nano_eval/nano_emacs_worker.c \
 		modules/nano_eval/nano_eval_ipc.c modules/nano_eval/nano_eval.c \
 		modules/nano_eval/nano_eval_stubs.c modules/nano_eval/nano_eval.h \
+		modules/nano_eval/nano_eval_ffi.h \
 		modules/nano_eval/nano_eval_ipc.h $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) | $(BIN_DIR)
 	$(CC) $(CFLAGS) -Imodules/nano_eval -o $@ \
 		modules/nano_eval/nano_emacs_worker.c modules/nano_eval/nano_eval_ipc.c \
@@ -6930,6 +6931,13 @@ test-selfhost-product-derivation: $(SENTINEL_BOOTSTRAP1) nano_vm nvm2c
 test-quick test-units: test-full-suite-workflow
 test-full-suite-workflow:
 	python3 -m unittest -v tests.test_full_suite_workflow
+
+.PHONY: test-pre-release-examples
+# I check that `make examples` is a pre-release qualification gate, never a per-PR
+# check, and the build/test/infra classification of its receipts (task 01a287cb).
+test-quick test-units: test-pre-release-examples
+test-pre-release-examples:
+	python3 -m unittest -v tests.test_pre_release_examples
 
 .PHONY: test-one-ir-product-invariants
 # I attach this to test-quick too, because my hosted CI runs test-quick and not test-units; it takes under a second.
