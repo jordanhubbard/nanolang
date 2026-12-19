@@ -708,7 +708,7 @@ test-frontend-contract: $(NANOISA_OBJECTS) $(NANOISA_UTF8)
 	@rm -f tests/nanoisa/test_frontend_contract
 
 .PHONY: test-nanoisa-module
-test-nanoisa-module: build
+test-nanoisa-module: $(COMPILER_C) modules-index
 	@mkdir -p build/module_self_tests
 	@$(TIMEOUT_CMD) ./bin/nanoc_c modules/nanoisa/mvp.nano \
 		-o build/module_self_tests/nanoisa

@@ -72,6 +72,14 @@ class ShardTests(unittest.TestCase):
         biggest = max(sum(shard.estimate(n, weights) for n in g) for g in shard.groups(deps, "test-units"))
         self.assertLessEqual(max(loads) - min(loads), biggest)
 
+    def test_nanoisa_module_uses_the_c_seed_without_the_legacy_bootstrap(self):
+        deps, _ = shard.parse_rules(shard.database("Makefile.gnu", "test-units", ROOT))
+        prerequisites = shard.closure(deps, "test-nanoisa-module")
+        self.assertIn("bin/nanoc_c", prerequisites)
+        self.assertIn("modules-index", prerequisites)
+        self.assertNotIn("build", prerequisites)
+        self.assertNotIn(".stage2.built", prerequisites)
+
     def test_run_times_each_target_skips_done_helpers_and_continues_after_failure(self):
         report = self.root / "out" / "report.json"
         with redirect_stdout(io.StringIO()) as out:
