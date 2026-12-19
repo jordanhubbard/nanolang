@@ -7370,6 +7370,12 @@ test-native-c-keyword-fields: $(COMPILER_C) nano_virt nano_vm
 
 test-units: test-native-c-keyword-fields
 
+.PHONY: test-nvm2c-byte-integer-join
+test-nvm2c-byte-integer-join: $(COMPILER_C) nano_virt nano_vm $(BIN_DIR)/nanoisa nvm2c nvm2c-runtime
+	python3 -m unittest -v tests.test_nvm2c_byte_integer_join
+
+test-units: test-nvm2c-byte-integer-join
+
 .PHONY: test-http-server-header
 test-http-server-header:
 	python3 -m unittest -v tests.test_http_server_header
