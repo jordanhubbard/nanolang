@@ -2905,7 +2905,8 @@ os.execv({shutil.which('cc')!r}, [{shutil.which('cc')!r}] + sys.argv[1:])
         # Issue #1158: I classify each selected driver by its observed response
         # grammar. I never infer it from a version banner.
         drivers = []
-        for name in ("cc", "gcc", "gcc-15", "gcc-14", "gcc-13", "clang", "clang-21", "clang-18"):
+        for name in ("cc", "gcc", "gcc-15", "gcc-14", "gcc-13",
+                     "clang", "clang-23", "clang-21", "clang-18"):
             path = shutil.which(name)
             if path and os.path.realpath(path) not in {os.path.realpath(d) for d in drivers}:
                 drivers.append(path)
