@@ -60,3 +60,31 @@ I use the exact proposed payload in my inventory for owner review under #1051.
 I preserve unrelated repository protections. The 5.1 branch also updates its
 merge-context declaration and final publication controller. I do not import
 that branch's unqualified compiler changes into main to land this policy.
+
+## My explicit final publication handoff (#1280)
+
+I carry the reviewed final publication controller from the 5.1 integration
+branch (PR #1335, merge `944633283df`) on main unchanged. It is pure release
+tooling: `skills/releasing/lib/publication.py`, `skills/releasing/publish_handoff.py`,
+its pinned inputs `docs/RELEASE_DELIVERY_PLAN.json` (SHA-256 `989aa828…251f`),
+`docs/RELEASE_SCOPE_SUPPLEMENT.json`, `.github/merge-gates.json` and the plan
+classifier `skills/releasing/lib/scope.py`. My ordinary `scripts/release.sh`
+path and its scope check are unchanged; the handoff is a separate entry point
+and grants no release readiness.
+
+```sh
+./scripts/release.sh --verify-handoff /external/handoff.json
+./scripts/release.sh --publish-handoff /external/handoff.json
+make -f Makefile.gnu test-release-publication   # 58 real-shell controls, fake outward commands
+```
+
+An external handoff binds exact main candidate C and an evidence-only
+descendant E on its fixed evidence branch. Every implementation, candidate,
+corpus, platform, sanitizer, integration and documentation gate must already be
+attested against C; every other current issue/PR must be closed; only the exact,
+still-open release root may remain, with its candidate/evidence marker and
+reviewed body identity. Missing, stale, partial or extra-open-work readiness
+refuses before any outward action. Publication revalidates, pushes one explicit
+non-force tag refspec with follow-tags disabled, creates the release from pinned
+notes, writes an external receipt and never closes the release root. Conflicting
+existing tags or releases are never overwritten.

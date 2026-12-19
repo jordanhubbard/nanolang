@@ -7408,3 +7408,10 @@ test-nanovirt-shadow-diagnostics: nano_virt nano_vm
 	python3 -m unittest -v tests.test_nanovirt_shadow_diagnostics_1637
 
 test-units: test-nanovirt-shadow-diagnostics
+
+# I exercise #1280 publication controls with fake outward commands and no native build.
+.PHONY: test-release-publication
+test-release-publication:
+	@$(TIMEOUT_CMD) python3 -m unittest tests.test_release_publication
+
+test-units: test-release-publication
