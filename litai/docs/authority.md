@@ -1,3 +1,3 @@
 # Documentation authority
 
-<!-- literate-ai:authority-reviewed sha256:b9b9e4efa0d0441cc8a67b6a1314a0b8aee4933317867a842c0d6239a77a5bef -->
+<!-- literate-ai:authority-reviewed sha256:4e113bc1f1bf8fb4159037cc65ddc439a6399221c72d2588e799997b23f9fe3d -->

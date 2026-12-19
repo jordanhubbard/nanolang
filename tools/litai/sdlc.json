@@ -3,7 +3,9 @@
   "description": "My release SDLC cycle under the pinned literate-ai (tools/litai/pin.json). literate-ai owns the pin, authority and version gate and the receipt; my native Make lifecycle executes build, test, qualification and packaging, as the literate-ai 1.5.2 native profile requires.",
   "required_platforms": ["linux-amd64", "macos-arm64", "windows-arm64"],
   "environment": {
-    "NANO_SHADOW_TIMEOUT_SECONDS": "120"
+    "NANO_SHADOW_TIMEOUT_SECONDS": "120",
+    "NANO_VM_EXAMPLE_SHADOW_TIMEOUT_SECONDS": "60",
+    "BOOTSTRAP_NANOISA_TIMEOUT": "5400"
   },
   "stages": [
     {
@@ -17,7 +19,8 @@
       "id": "build",
       "summary": "full three-stage bootstrap build",
       "steps": [
-        {"kind": "command", "argv": ["make", "build"], "timeout_seconds": 5400}
+        {"kind": "command", "argv": ["make", "build"], "timeout_seconds": 5400},
+        {"kind": "command", "argv": ["make", "bootstrap3", "BOOTSTRAP_NANOISA_TIMEOUT=5400"], "timeout_seconds": 5400}
       ]
     },
     {
@@ -41,7 +44,7 @@
       "summary": "make install into a fresh prefix, smoke the installed compiler, archive the prefix with its sha256",
       "steps": [
         {"kind": "command", "argv": ["make", "install", "PREFIX={prefix}"], "timeout_seconds": 3600},
-        {"kind": "hello-smoke", "compiler": "{prefix}/bin/nanoc", "timeout_seconds": 600},
+        {"kind": "hello-smoke", "compiler": "{prefix}/bin/nanoc", "nanolang_root": "{prefix}", "timeout_seconds": 600},
         {"kind": "archive", "source": "{prefix}"}
       ]
     }

@@ -444,7 +444,10 @@ def run_cycle(args) -> int:
                         if not compiler.is_absolute():
                             compiler = root / compiler
                         srec["compiler"] = step["compiler"]
-                        srec["status"], srec["exit_code"] = hello_smoke(compiler, out, log, timeout, root, env)
+                        smoke_env = dict(env)
+                        if step.get("nanolang_root"):
+                            smoke_env["NANOLANG_ROOT"] = expand(step["nanolang_root"], ctx)
+                        srec["status"], srec["exit_code"] = hello_smoke(compiler, out, log, timeout, root, smoke_env)
                     elif kind == "archive":
                         src = Path(expand(step["source"], ctx))
                         if not src.is_dir() or not any(src.rglob("*")):
@@ -618,6 +621,9 @@ def main(argv: list[str] | None = None) -> int:
     a = sub.add_parser("authority", help="run the pinned litai authority and version gate")
     a.add_argument("--venv")
     a.add_argument("--wheel")
+    ra = sub.add_parser("refresh-authority", help="record the current litai authority review marker and verify authority")
+    ra.add_argument("--venv")
+    ra.add_argument("--wheel")
     c = sub.add_parser("cycle", help="run the full SDLC cycle on this host and write a receipt")
     c.add_argument("--platform")
     c.add_argument("--release")
@@ -645,6 +651,18 @@ def main(argv: list[str] | None = None) -> int:
             root = Path(args.root).resolve()
             boot = bootstrap(root, Path(args.venv) if args.venv else None, Path(args.wheel) if args.wheel else None)
             facts = authority_check(root, Path(boot["litai"]), load_pin(root / "tools" / "litai" / "pin.json"), sys.stderr)
+            facts["litai"] = boot["version_line"]
+            print(json.dumps(facts, indent=2))
+            return 1 if facts["problems"] else 0
+        if args.cmd == "refresh-authority":
+            root = Path(args.root).resolve()
+            pin = load_pin(root / "tools" / "litai" / "pin.json")
+            boot = bootstrap(root, Path(args.venv) if args.venv else None, Path(args.wheel) if args.wheel else None)
+            litai = Path(boot["litai"])
+            rec = run_litai_json(litai, ["project", "documentation-review", "--record", "."], root, sys.stderr)
+            if not rec.get("ok"):
+                raise DriverError(f"litai project documentation-review --record failed: {rec.get('error')}")
+            facts = authority_check(root, litai, pin, sys.stderr)
             facts["litai"] = boot["version_line"]
             print(json.dumps(facts, indent=2))
             return 1 if facts["problems"] else 0

@@ -42,7 +42,7 @@
     "remote": "origin",
     "merge_method": "merge",
     "pull_request_labels": [],
-    "release_engineer_source": "README.md#release-engineers",
+    "release_engineer_source": "skills/releasing/SKILL.md#releasing",
     "release_ci_workflow": "CI",
     "patch_authority": "strict",
     "writers": [],

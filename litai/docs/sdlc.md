@@ -27,7 +27,8 @@ declares, in this order:
    `litai status` must report an adopted project whose release authority is
    original-source and whose execution is repository-native. `src/version.h` must
    agree with this project definition's version.
-2. **build**: `make build`.
+2. **build**: `make build` followed by `make bootstrap3` (full three-stage
+   NanoISA bootstrap).
 3. **test**: `make test-quick`.
 4. **qualify**: the release platform declaration, the escaped-example regressions,
    and a hello-program compile and run with the built compiler.

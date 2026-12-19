@@ -81,12 +81,14 @@ jobs:
             sdl2_image sdl2_mixer sdl2_ttf utf8proc glfw glew freeglut readline \
             libevent libuv bullet gforth
           llvm_prefix="$(brew --prefix llvm)"
+          readline_pc="$(brew --prefix readline)/lib/pkgconfig"
           {
             printf 'CC=%s/bin/clang\n' "$llvm_prefix"
             printf 'NANO_NATIVE_TEST_CC=%s/bin/clang\n' "$llvm_prefix"
             printf 'NANOLANG_GUARD_SAN_CC=%s/bin/clang\n' "$llvm_prefix"
             printf 'NMS_RUNTIME_CLANG=%s/bin/clang\n' "$llvm_prefix"
             printf 'NMS_RUNTIME_OPT=%s/bin/opt\n' "$llvm_prefix"
+            printf 'PKG_CONFIG_PATH=%s%s\n' "$readline_pc" "${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"
           } >> "$GITHUB_ENV"
 
       # literate-ai 1.5.2 requires cryptography==50.0.1, which publishes no

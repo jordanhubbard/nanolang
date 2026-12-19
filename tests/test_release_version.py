@@ -34,20 +34,30 @@ int main(void) {
                 directory = Path(temp)
                 package = directory / "package.json"
                 header = directory / "version.h"
+                mirror = directory / "litai" / "literate.project.json"
+                mirror.parent.mkdir(parents=True)
+                mirror.write_text(json.dumps({"project_id": "nanolang", "version": "0.0.0"}, indent=2) + "\n")
                 subprocess.run(["python3", str(ROOT / "scripts/generate_root_package_json.py"),
                                 version, "--output", str(package),
-                                "--version-header", str(header)], check=True)
+                                "--version-header", str(header),
+                                "--litai-pin", str(ROOT / "tools/litai/pin.json"),
+                                "--root", str(directory)], check=True)
                 self.assertEqual(json.loads(package.read_text())["version"], version)
                 self.assertEqual(self.compile_header_version(header, directory), [version, version])
-                before = (package.read_bytes(), header.read_bytes())
+                self.assertEqual(json.loads(mirror.read_text())["version"], version)
+                before = (package.read_bytes(), header.read_bytes(), mirror.read_bytes())
                 result = subprocess.run(["python3", str(ROOT / "scripts/generate_root_package_json.py"),
                                          "invalid", "--output", str(package),
-                                         "--version-header", str(header)], capture_output=True)
+                                         "--version-header", str(header),
+                                         "--litai-pin", str(ROOT / "tools/litai/pin.json"),
+                                         "--root", str(directory)], capture_output=True)
                 self.assertNotEqual(result.returncode, 0)
-                self.assertEqual((package.read_bytes(), header.read_bytes()), before)
+                self.assertEqual((package.read_bytes(), header.read_bytes(), mirror.read_bytes()), before)
 
     def test_current_header_and_compiler_match_release(self):
         version = json.loads((ROOT / "package.json").read_text())["version"]
+        litai_project = json.loads((ROOT / "litai" / "literate.project.json").read_text())
+        self.assertEqual(litai_project["version"], version)
         with tempfile.TemporaryDirectory() as temp:
             self.assertEqual(self.compile_header_version(ROOT / "src/version.h", Path(temp)),
                              [version, version])

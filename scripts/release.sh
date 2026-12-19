@@ -215,13 +215,15 @@ update_changelog() {
     success "CHANGELOG.md updated"
 }
 
-# Refresh root npm metadata for GitHub's dependency graph. The VS Code
-# extension owns the JavaScript dependencies; the release owns the version.
+# Refresh root npm metadata for GitHub's dependency graph, the C version
+# header, and every literate-ai version mirror declared in tools/litai/pin.json.
+# The VS Code extension owns the JavaScript dependencies; the release owns the version.
 update_package_json() {
     local version=$1
-    info "Updating package.json..."
-    python3 scripts/generate_root_package_json.py "$version" --version-header src/version.h
-    success "package.json updated"
+    info "Updating package.json, src/version.h, and literate-ai version mirrors..."
+    python3 scripts/generate_root_package_json.py "$version" --version-header src/version.h --litai-pin tools/litai/pin.json
+    python3 scripts/litai_sdlc.py refresh-authority
+    success "package.json, src/version.h, and literate-ai authority updated"
 }
 
 # Print the status-check contexts that protect a base branch, one per line,
@@ -339,7 +341,7 @@ EOF
     
     # Commit release metadata (if there are changes to commit)
     info "Committing release metadata..."
-    git add CHANGELOG.md package.json src/version.h
+    git add CHANGELOG.md package.json src/version.h litai/literate.project.json litai/docs/authority.md
     if git diff --cached --quiet; then
         info "Release metadata already up to date, skipping commit"
     else
