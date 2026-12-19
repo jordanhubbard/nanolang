@@ -1352,6 +1352,7 @@ nano_emacs_worker: $(BIN_DIR)/nano_emacs_worker
 $(BIN_DIR)/nano_emacs_worker: modules/nano_eval/nano_emacs_worker.c \
 		modules/nano_eval/nano_eval_ipc.c modules/nano_eval/nano_eval.c \
 		modules/nano_eval/nano_eval_stubs.c modules/nano_eval/nano_eval.h \
+		modules/nano_eval/nano_eval_ffi.h \
 		modules/nano_eval/nano_eval_ipc.h $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) | $(BIN_DIR)
 	$(CC) $(CFLAGS) -Imodules/nano_eval -o $@ \
 		modules/nano_eval/nano_emacs_worker.c modules/nano_eval/nano_eval_ipc.c \
