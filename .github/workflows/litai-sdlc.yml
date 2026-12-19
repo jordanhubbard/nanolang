@@ -42,15 +42,23 @@ jobs:
         include:
           - platform: linux-amd64
             runner: ubuntu-24.04
+            shell: bash
           - platform: macos-arm64
             runner: xcode-27
+            shell: bash
           - platform: windows-arm64
             runner: windows-11-arm
+            shell: msys2 {0}
             known_blocker: '#1687'
     defaults:
       run:
         shell: bash
     steps:
+      - name: Keep LF line endings (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: git config --global core.autocrlf false
+
       # docs/evidence holds paths longer than Windows MAX_PATH; no stage reads it.
       - uses: actions/checkout@v4
         with:
@@ -60,6 +68,7 @@ jobs:
             !/docs/evidence/*
 
       - uses: actions/setup-python@v5
+        id: python
         with:
           python-version: '3.12'
 
@@ -114,11 +123,44 @@ jobs:
       - name: Python test dependencies
         run: python -m pip install --upgrade pyyaml
 
+      - name: Install build dependencies (Windows, MSYS2 CLANGARM64)
+        if: runner.os == 'Windows'
+        timeout-minutes: 20
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: CLANGARM64
+          update: false
+          release: true
+          path-type: inherit
+          install: >-
+            make
+            git
+            perl
+            mingw-w64-clang-aarch64-clang
+            mingw-w64-clang-aarch64-python
+            mingw-w64-clang-aarch64-python-yaml
+            mingw-w64-clang-aarch64-openssl
+            mingw-w64-clang-aarch64-libffi
+            mingw-w64-clang-aarch64-dlfcn
+            mingw-w64-clang-aarch64-libsystre
+            mingw-w64-clang-aarch64-pkgconf
+
       - name: Run the SDLC cycle under the pinned literate-ai
+        shell: ${{ matrix.shell }}
         env:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          SDLC_PYTHON: ${{ steps.python.outputs.python-path }}
         run: |
-          python scripts/litai_sdlc.py cycle \
+          if [ "${{ runner.os }}" = Windows ]; then
+            SDLC_PYTHON="$(cygpath -u "$SDLC_PYTHON")"
+            test "$(clang -dumpmachine)" = aarch64-w64-windows-gnu
+            export CC=clang
+            export MAKEFLAGS="CC=clang AR=llvm-ar"
+            checkout_drive="$(pwd -W | cut -d / -f 1)"
+            mkdir -p "$(cygpath -u "$checkout_drive/tmp")"
+            mount -o binary "$checkout_drive/tmp" /tmp
+          fi
+          "$SDLC_PYTHON" scripts/litai_sdlc.py cycle \
             --platform "${{ matrix.platform }}" \
             --release "$RELEASE" \
             --commit "${{ github.sha }}" \

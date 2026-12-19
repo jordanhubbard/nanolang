@@ -353,7 +353,7 @@ $(SRC_DIR)/generated/compiler_schema.h: $(SCHEMA_STAMP)
 GENERATE_MODULE_INDEX = bin/generate_module_index
 MODULE_INDEX = modules/index.json
 MODULE_MANIFESTS := $(shell find modules -name module.manifest.json 2>/dev/null)
-$(GENERATE_MODULE_INDEX): tools/generate_module_index.c modules/std/fs.c src/cJSON.c src/runtime/dyn_array.c src/runtime/gc.c src/runtime/gc_struct.c
+$(GENERATE_MODULE_INDEX): tools/generate_module_index.c modules/std/fs.c src/cJSON.c src/runtime/dyn_array.c src/runtime/gc.c src/runtime/gc_struct.c $(NL_WIN_COMPAT_LIB)
 	@echo "[tool] Building module index generator (C)..."
 	@mkdir -p bin
 	@$(CC) $(CFLAGS) -Isrc -Isrc/runtime -Imodules/std \
@@ -363,7 +363,7 @@ $(GENERATE_MODULE_INDEX): tools/generate_module_index.c modules/std/fs.c src/cJS
 		src/runtime/dyn_array.c \
 		src/runtime/gc.c \
 		src/runtime/gc_struct.c \
-		-o $(GENERATE_MODULE_INDEX)
+		-o $(GENERATE_MODULE_INDEX) $(if $(NL_WINDOWS),$(LDFLAGS))
 
 modules-index: $(MODULE_INDEX)
 

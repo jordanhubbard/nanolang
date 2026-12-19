@@ -175,6 +175,19 @@ class WorkflowTests(unittest.TestCase):
         self.assertNotIn("pip install literate-ai", text)
         self.assertNotIn("pip install literate_ai", text)
 
+    def test_windows_cycle_uses_the_native_make_toolchain(self):
+        job = self.wf["jobs"]["cycle"]
+        windows = next(leg for leg in job["strategy"]["matrix"]["include"]
+                       if leg["platform"] == "windows-arm64")
+        self.assertEqual(windows["shell"], "msys2 {0}")
+        setup = next(step for step in job["steps"] if step.get("uses", "").startswith("msys2/setup-msys2@"))
+        self.assertEqual(setup["with"]["msystem"], "CLANGARM64")
+        cycle = next(step for step in job["steps"] if "scripts/litai_sdlc.py cycle" in step.get("run", ""))
+        self.assertEqual(cycle["shell"], "${{ matrix.shell }}")
+        self.assertIn('test "$(clang -dumpmachine)" = aarch64-w64-windows-gnu', cycle["run"])
+        self.assertIn('export MAKEFLAGS="CC=clang AR=llvm-ar"', cycle["run"])
+        self.assertIn('"$SDLC_PYTHON" scripts/litai_sdlc.py cycle', cycle["run"])
+
     def test_verify_requires_all_platforms_at_one_commit(self):
         job = self.wf["jobs"]["verify"]
         self.assertEqual(job["needs"], "cycle")

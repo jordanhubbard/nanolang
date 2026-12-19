@@ -51,5 +51,7 @@ linux-amd64, macos-arm64 and windows-arm64 all passed at one commit.
 - `make test-litai-sdlc` (part of `make test-quick`) checks the pin, plan, workflow
   and verifier without network access.
 
-Windows on arm64 has no native build yet (#1685). Its receipt records the real
-failing stage. I do not waive it.
+On Windows ARM64 I use native CLANGARM64 for my Make commands and the hosted
+ARM64 CPython for my pinned litai environment. I record the first failing
+stage if the SDLC cycle stops. I require a passing SDLC receipt separately
+from the native release ZIP in #1685.

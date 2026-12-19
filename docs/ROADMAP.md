@@ -75,6 +75,8 @@ records the download, checksum, package metadata and Debian quickstart.
 - [ ] Under #1685 I require the live CI decision to wait for the aggregate evidence-verification job, including when every individual leg passed.
 - [ ] Under #1685 I require a passing Windows ARM64 `test_suite` receipt at the candidate commit. I verify the runnable Windows ARM64 archive and `SHA256SUMS` through my release platform matrix and keep partial platform promotion disabled.
 - [ ] Under #1687 I bring my pinned Windows ARM64 SDLC lifecycle onto the native toolchain. In [run 50478789872](https://github.com/jordanhubbard/nanolang/actions/runs/50478789872) my authority stage passed. The build stage selected x86_64 MinGW and failed to link `generate_module_index` against Win32 compatibility functions. I keep this release gate open independently of the Windows artifact matrix.
+- [x] Under #1687 I keep the grants helper in my extracted VM example reporting fixture. In [run 50440633810](https://github.com/jordanhubbard/nanolang/actions/runs/50440633810) the missing helper polluted compiler diagnostics on Linux and Darwin and stopped both SDLC cycles at the test stage. My local fixture now distinguishes a silent compiler exit from structured and legacy diagnostics.
+- [ ] Under #1687 I rerun the pinned lifecycle and retain Linux, Darwin and Windows ARM64 receipts at one commit. I require a complete cycle through packaging and keep aggregate verification strict about failures.
 - [ ] Under #1716 I qualify my isolated FFI coprocess, VM daemon, and service shadows on native Windows ARM64. I exercise child termination and recovery on `windows-11-arm`.
 
 ## My pre-release `make examples` qualification (#1680)
