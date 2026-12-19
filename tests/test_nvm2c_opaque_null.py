@@ -103,11 +103,19 @@ class Nvm2cOpaqueNull(unittest.TestCase):
         self.assertIn('nvalue_require_opaque(a0)', generated)
 
     def test_nonzero_integer_substitution_is_refused(self):
-        for text in (self.extern() + MAIN + 'PUSH_I64 1\nCALL_EXTERN 0\nPOP\n' + TAIL,
-                     '.entry main\n.function mk 0 0 0 opaque 1\nPUSH_I64 1\nRET\n.end\n'
-                     + MAIN + 'CALL mk\nPOP\n' + TAIL):
-            with self.subTest(text=text):
-                binary, _ = self.native(self.module(text))
+        cases = (
+            ('foreign argument', self.extern() + MAIN + 'PUSH_I64 1\nCALL_EXTERN 0\nPOP\n' + TAIL,
+             'I require an opaque value or integer zero for foreign argument 1'),
+            ('function return', '.entry main\n.function mk 0 0 0 opaque 1\nPUSH_I64 1\nRET\n.end\n'
+             + MAIN + 'CALL mk\nPOP\n' + TAIL, 'Function 0 returned int, expected opaque'),
+        )
+        for boundary, text, vm_error in cases:
+            with self.subTest(boundary=boundary):
+                nvm = self.module(text)
+                vm = self.run_cmd([ROOT / 'bin/nano_vm', nvm], ok=False)
+                self.assertNotEqual(vm.returncode, 0, vm.stdout + vm.stderr)
+                self.assertIn(vm_error, vm.stderr)
+                binary, _ = self.native(nvm)
                 result = self.run_cmd([binary], ok=False)
                 self.assertNotEqual(result.returncode, 0)
                 self.assertIn('nvalue_require_opaque', result.stderr)

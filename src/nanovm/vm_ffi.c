@@ -953,15 +953,23 @@ static bool vm_ffi_call_checked(const NvmModule *module, uint32_t import_idx,
         return true;
     }
 
-    /* A bytecode function index is not an executable C address. I reject it
-     * until a callback bridge owns its ABI, lifetime, and execution context. */
+    /* I check pointer arguments before any of the ordinary ABI paths. */
     for (int i = 0; i < arg_count; i++) {
+        /* I require a callback bridge to own a bytecode callable's ABI,
+         * lifetime, and execution context. */
         if (args[i].tag == TAG_FUNCTION || args[i].tag == TAG_CLOSURE ||
-            (param_types && i < desc->param_count &&
+            (param_types &&
              (param_types[i] == TAG_FUNCTION || param_types[i] == TAG_CLOSURE))) {
             snprintf(error_msg, error_msg_size,
                      "I cannot pass a bytecode function as a native callback (%s argument %d)",
                      func_name, i + 1);
+            return false;
+        }
+        if (param_types && param_types[i] == TAG_OPAQUE && args[i].tag != TAG_OPAQUE &&
+            !(args[i].tag == TAG_INT && args[i].as.i64 == 0)) {
+            snprintf(error_msg, error_msg_size,
+                     "I require an opaque value or integer zero for foreign argument %d of %s",
+                     i + 1, func_name);
             return false;
         }
     }
