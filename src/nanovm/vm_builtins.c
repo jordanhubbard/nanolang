@@ -19,7 +19,6 @@
 #include <dirent.h>
 #include <ctype.h>
 #include <math.h>
-#include <time.h>
 #include "runtime/dyn_array.h"
 #include "runtime/process_capture.h"
 #include "runtime/file_bytes.h"
@@ -51,23 +50,6 @@ const char *nl_exec_capture(const char *command) {
 
 int64_t nl_exec_shell(const char *command) {
     return (int64_t)system(command);
-}
-
-int64_t nl_timing_get_microseconds(void) {
-    struct timespec now;
-    if (clock_gettime(CLOCK_REALTIME, &now)) return -1;
-    return (int64_t)now.tv_sec * 1000000 + now.tv_nsec / 1000;
-}
-
-int64_t nl_timing_get_nanoseconds(void) {
-    struct timespec now;
-    if (clock_gettime(CLOCK_MONOTONIC, &now)) return -1;
-    return (int64_t)now.tv_sec * 1000000000 + now.tv_nsec;
-}
-
-int64_t nl_get_time_ms(void) {
-    int64_t us = nl_timing_get_microseconds();
-    return us < 0 ? -1 : us / 1000;
 }
 
 char *vm_getcwd(void) {
