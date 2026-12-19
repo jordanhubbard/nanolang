@@ -5,6 +5,8 @@
  * requiring a full compiler pipeline.
  */
 
+#define _POSIX_C_SOURCE 200809L  /* dup, dup2, fileno, unlink */
+
 #include "../src/json_diagnostics.h"
 #include "../src/toon_output.h"
 #include <stdio.h>
@@ -183,6 +185,45 @@ void test_json_add_before_init(void) {
     g_json_output_enabled = false;
 }
 
+
+/* Capture json_diagnostics_output() (which writes to stdout) into a buffer. */
+static const char *capture_json_output(void) {
+    const char *path = make_tmp_path(".json");
+    fflush(stdout);
+    int saved = dup(fileno(stdout));
+    if (saved < 0) { printf("\n    FAILED: dup(stdout)\n"); exit(1); }
+    FILE *redir = freopen(path, "w", stdout);
+    if (redir == NULL) { printf("\n    FAILED: freopen\n"); exit(1); }
+    json_diagnostics_output();
+    fflush(stdout);
+    dup2(saved, fileno(stdout));
+    close(saved);
+    clearerr(stdout);
+    const char *content = read_file(path);
+    unlink(path);
+    return content;
+}
+
+void test_json_output_preserves_utf8_and_escapes(void) {
+    /* Regression #1374: print_json_string compared plain char with < 32, so on
+     * signed-char targets every UTF-8 continuation/lead byte (>= 0x80) was
+     * emitted as \u00XX and "é" decoded as "Ã©". Valid UTF-8 must pass through
+     * raw while ASCII controls, quotes and backslashes are still escaped. */
+    json_diagnostics_init();
+    json_diagnostics_enable();
+    json_error("E\xC3\xA9", "caf\xC3\xA9 \xE2\x86\x92 \xF0\x9F\x98\x80 \"q\" \\ \x01\t\n",
+               "\xC3\xA9.nano", 1, 1, "hint \xC3\xA9");
+    const char *out = capture_json_output();
+    ASSERT_CONTAINS(out, "\"code\": \"E\xC3\xA9\"");
+    ASSERT_CONTAINS(out, "\"message\": \"caf\xC3\xA9 \xE2\x86\x92 \xF0\x9F\x98\x80 \\\"q\\\" \\\\ \\u0001\\t\\n\"");
+    ASSERT_CONTAINS(out, "\"file\": \"\xC3\xA9.nano\"");
+    ASSERT_CONTAINS(out, "\"suggestion\": \"hint \xC3\xA9\"");
+    ASSERT(strstr(out, "\\u00c3") == NULL);
+    ASSERT(strstr(out, "\\u00ff") == NULL);
+    json_diagnostics_cleanup();
+    g_json_output_enabled = false;
+}
+
 /* ============================================================================
  * toon_output tests
  * ============================================================================ */
@@ -315,6 +356,7 @@ int main(void) {
     TEST(json_null_suggestion);
     TEST(json_invalid_utf8_replaced);
     TEST(json_add_before_init);
+    TEST(json_output_preserves_utf8_and_escapes);
 
     printf("\n=== TOON Output Tests ===\n");
     /* NOTE: toon tests are order-dependent — disabled-state test MUST run first */
