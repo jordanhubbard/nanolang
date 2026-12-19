@@ -285,6 +285,13 @@ static char *generation_test_strdup(const char *value) {
 #undef fcntl
 #endif
 
+static ModuleLinkResponseGrammar generation_link_grammar(const char *name) {
+    if (!strcmp(name, "gnu")) return MODULE_LINK_RESPONSE_GNU;
+    if (!strcmp(name, "gnu-posix")) return MODULE_LINK_RESPONSE_GNU_POSIX;
+    if (!strcmp(name, "apple")) return MODULE_LINK_RESPONSE_APPLE;
+    return 0;
+}
+
 int main(int argc, char **argv) {
     if (argc == 2 && !strcmp(argv[1], "capture-budget")) {
         int64_t before = module_link_query_clock(), deadline;
@@ -296,7 +303,7 @@ int main(int argc, char **argv) {
         int64_t deadline;
         char report[16384] = {0}, *args[] = {"/bin/sh", "-c", argv[2], NULL};
         if (!module_capture_deadline(&deadline)) return 1;
-        bool ok = module_process_output_options(args, report, sizeof(report), deadline, true, true, -1, true);
+        bool ok = module_process_output_options(args, report, sizeof(report), deadline, true, true, -1, true, 0);
         fputs(report, stdout);
         return ok ? 0 : 1;
     }
@@ -307,7 +314,7 @@ int main(int argc, char **argv) {
         char report[16384] = {0}, *args[] = {"/bin/sh", "-c", argv[2], NULL};
         int64_t now = module_link_query_clock();
         bool ok = now >= 0 && module_process_output_options(args, report, sizeof(report), now + 5000,
-                                                            true, true, -1, true);
+                                                            true, true, -1, true, 0);
         const char *after = getenv("NANO_AS_CAPTURE_PHASE");
         ok = ok && (before ? after && !strcmp(before, after) : !after);
         free(before); fputs(report, stdout); return ok ? 0 : 1;
@@ -369,8 +376,7 @@ int main(int argc, char **argv) {
         (argc >= 5 && !strcmp(argv[1], "capture-link-arguments-allocation"))) {
         bool allocation = !strcmp(argv[1], "capture-link-arguments-allocation");
         size_t first = allocation ? 4 : 3, count = (size_t)argc - first;
-        ModuleLinkResponseGrammar grammar = !strcmp(argv[2], "gnu") ? MODULE_LINK_RESPONSE_GNU :
-            !strcmp(argv[2], "apple") ? MODULE_LINK_RESPONSE_APPLE : 0;
+        ModuleLinkResponseGrammar grammar = generation_link_grammar(argv[2]);
         const char *const *sources = (const char *const *)(argv + first);
         if (allocation) generation_allocation_limit = strtol(argv[3], NULL, 10);
         char **arguments = module_capture_link_arguments(sources, count, grammar);
@@ -408,8 +414,7 @@ int main(int argc, char **argv) {
         return ok ? 0 : 1;
     }
     if (argc == 4 && !strcmp(argv[1], "link-response-words")) {
-        ModuleLinkResponseGrammar grammar = !strcmp(argv[2], "gnu") ? MODULE_LINK_RESPONSE_GNU :
-            !strcmp(argv[2], "apple") ? MODULE_LINK_RESPONSE_APPLE : 0;
+        ModuleLinkResponseGrammar grammar = generation_link_grammar(argv[2]);
         if (!grammar) return 2;
         const char *cursor = argv[3], *begin, *end;
         char word[4096];
@@ -436,8 +441,7 @@ int main(int argc, char **argv) {
         bool allocation = !strcmp(argv[1], "capture-link-responses-allocation");
         size_t first = allocation ? 5 : 4, count = (size_t)argc - first;
         ModuleBuildMetadata meta = {.module_dir = argv[3]};
-        ModuleLinkResponseGrammar grammar = !strcmp(argv[2], "gnu") ? MODULE_LINK_RESPONSE_GNU :
-            !strcmp(argv[2], "apple") ? MODULE_LINK_RESPONSE_APPLE : 0;
+        ModuleLinkResponseGrammar grammar = generation_link_grammar(argv[2]);
         const char *const *sources = (const char *const *)(argv + first);
         if (allocation) generation_allocation_limit = strtol(argv[4], NULL, 10);
         char **paths = module_capture_link_responses(&meta, sources, count, grammar);
@@ -659,8 +663,7 @@ int main(int argc, char **argv) {
     }
     if (argc == 5 && !strcmp(argv[1], "capture-link-response")) {
         ModuleBuildMetadata meta = {.module_dir = argv[3]};
-        ModuleLinkResponseGrammar grammar = !strcmp(argv[2], "gnu") ? MODULE_LINK_RESPONSE_GNU :
-            !strcmp(argv[2], "apple") ? MODULE_LINK_RESPONSE_APPLE : 0;
+        ModuleLinkResponseGrammar grammar = generation_link_grammar(argv[2]);
         char *captured = module_capture_link_response(&meta, argv[4], grammar);
         if (!captured) return 1;
         puts(captured);
@@ -669,8 +672,7 @@ int main(int argc, char **argv) {
     }
     if (argc == 6 && !strcmp(argv[1], "capture-link-response-allocation")) {
         ModuleBuildMetadata meta = {.module_dir = argv[3]};
-        ModuleLinkResponseGrammar grammar = !strcmp(argv[2], "gnu") ? MODULE_LINK_RESPONSE_GNU :
-            !strcmp(argv[2], "apple") ? MODULE_LINK_RESPONSE_APPLE : 0;
+        ModuleLinkResponseGrammar grammar = generation_link_grammar(argv[2]);
         generation_allocation_limit = strtol(argv[5], NULL, 10);
         char *captured = module_capture_link_response(&meta, argv[4], grammar);
         generation_allocation_limit = -1;

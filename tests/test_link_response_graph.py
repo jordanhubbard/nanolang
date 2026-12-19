@@ -22,6 +22,121 @@ class LinkResponseGraph(unittest.TestCase):
         return subprocess.run([*args, *map(str, sources)], cwd=directory, env=env,
                               capture_output=True, timeout=10)
 
+    @unittest.skipUnless(sys.platform == "linux", "I inspect ELF SONAMEs on Linux")
+    def test_selected_gnu_linker_backslash_graph(self):
+        """I can select a linker executable via NANO_TEST_LINKER and a driver via NANO_TEST_LINK_CC."""
+        with tempfile.TemporaryDirectory(prefix="nano-gnu-link-graph-") as tmp:
+            directory = Path(tmp)
+            probe = shadows.ROOT / "obj/test_module_generation_probe"
+            compiler = shutil.which(os.environ.get("NANO_TEST_LINK_CC", "cc"))
+            linker = os.environ.get("NANO_TEST_LINKER")
+            selection = []
+            if linker:
+                (directory / "ld").symlink_to(Path(linker).resolve(strict=True))
+                selection.append("-B" + tmp + "/")
+            reader = shutil.which("readelf")
+            if not compiler or not reader:
+                self.skipTest("I need a compiler and readelf for the ELF link comparison")
+            module, _, env = shadows.BytecodeShadows().foreign_build_fixture(directory)
+            env["NANO_CC"] = compiler
+            source = directory / "probe.c"
+            source.write_text("int probe_symbol;\n")
+            output = directory / "probe.so"
+            command = [compiler, *selection, "-shared", "-fPIC", str(source), "-o", str(output)]
+            outer = directory / "outer.rsp"
+            forwarded = "-Wl,@outer.rsp"
+            (module / "module.json").write_text(json.dumps({"name": "answer_native", "c_sources": [],
+                "cflags": selection, "ldflags": [forwarded]}))
+
+            def run(argv):
+                return subprocess.run(list(map(str, argv)), cwd=directory, env=env,
+                                      capture_output=True, timeout=15)
+
+            def checked(argv):
+                result = run(argv)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                return result.stdout
+
+            def captured_words():
+                info = checked([probe, "build-info", module]).decode()
+                self.assertIn("\nlink:", info)
+                return shlex.split(info.split("\nlink:", 1)[1])
+
+            def soname(options):
+                checked([*command, *options])
+                dynamic = checked([reader, "-dW", output])
+                return dynamic.split(b"Library soname: [", 1)[1].rsplit(b"]", 1)[0].decode()
+
+            version = checked([*command, "-Wl,--version"])
+            if not version.startswith(b"GNU ld ("):
+                self.skipTest("I exercise GNU ld response grammars here")
+            outer.write_text(r'-soname "a\qb"')
+            observed = soname([forwarded])
+            self.assertIn(observed, ("aqb", r"a\qb"))
+            posix = observed == r"a\qb"
+            grammar = "gnu-posix" if posix else "gnu"
+
+            outer.write_text('-soname "a\\\nb"')
+            newline = soname([forwarded])
+            self.assertIn(newline, ("ab", "a\nb"))
+            mixed = not posix and newline == "ab"
+            query = checked([probe, "private-link-response-grammar", shlex.join(command), directory])
+            self.assertEqual(int(query), 0 if mixed else 3 if posix else 1)
+            if posix or mixed:
+                self.assertEqual(captured_words(), [forwarded])
+            if mixed:
+                outer.write_text(r'-soname "a\qb"')
+                self.assertEqual(captured_words(), [forwarded])
+                return
+
+            for spelling, expected in ((r'"a\qb"', r"a\qb" if posix else "aqb"),
+                    (r"'c\d'", r"c\d" if posix else "cd"), (r"g\h", "gh"),
+                    (r'"e\\f"', r"e\f"), (r'"x\$\`\"y"', 'x$`"y')):
+                with self.subTest(spelling=spelling, grammar=grammar):
+                    # I give the two possible nested spellings different contents.
+                    (directory / "in.rsp").write_text("-soname wrong")
+                    inner = directory / ("i\\n.rsp" if posix else "in.rsp")
+                    inner.write_text("-soname " + spelling)
+                    outer.write_text(r'@"i\n.rsp"')
+                    self.assertEqual(soname([forwarded]), expected)
+                    words = captured_words()
+                    self.assertEqual(words, ["-Xlinker", "-soname", "-Xlinker", expected])
+                    graph = self.captured_path(directory, outer, grammar)
+                    outer.unlink()
+                    inner.unlink()
+                    self.assertEqual(soname(words), expected)
+                    self.assertEqual(soname(["-Wl,@" + str(graph)]), expected)
+
+            # I compare admitted bounds with ld, then check atomic refusal one
+            # byte and one response node beyond my respective budgets.
+            links = [directory / f"depth-{i}.rsp" for i in range(16)]
+            leaf = links[-1]
+            for left, right in zip(links, links[1:]):
+                left.write_text("@" + right.name + "\n")
+            payload = '-soname "bounded\\q"'
+            leaf.write_text(payload + " " * (65536 - len(payload) -
+                            sum(path.stat().st_size for path in links[:-1])))
+            response = "-Wl,@" + links[0].name
+            result = self.arguments(directory, [links[0]], grammar)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            expected = soname([response])
+            self.assertEqual(soname(shlex.split(json.loads(result.stdout)[0])), expected)
+            retained = self.captured_path(directory, links[0], grammar)
+            self.assertEqual(soname(["-Wl,@" + str(retained)]), expected)
+            with leaf.open("a") as file:
+                file.write(" ")
+            for overflow in ("bytes", "depth"):
+                if overflow == "depth":
+                    leaf.write_text("@extra.rsp")
+                    (directory / "extra.rsp").write_text(payload)
+                with self.subTest(overflow=overflow, grammar=grammar):
+                    self.assertEqual(soname([response]), expected)
+                    self.assertEqual(self.capture(directory, links[0], grammar).returncode, 1)
+                    result = self.arguments(directory, [links[0]], grammar)
+                    self.assertEqual(result.returncode, 1, result.stderr)
+                    self.assertEqual(result.stdout, b"")
+                    self.assertIn(f"errno={errno.E2BIG}".encode(), result.stderr)
+
     def test_argument_capture_quotes_exact_words_without_sidecars(self):
         with tempfile.TemporaryDirectory(prefix="nano-args-quoted-") as tmp:
             directory = Path(tmp) / "comma, space"

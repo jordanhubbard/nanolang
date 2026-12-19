@@ -25,7 +25,11 @@ class LinkArgumentAcceptance(unittest.TestCase):
             directory = Path(tmp)
             module, _, env = shadows.BytecodeShadows().foreign_build_fixture(directory)
             compiler, pkg = directory / "cc", directory / "pkg-config"
-            compiler.write_text("#!/bin/sh\nif [ \"$1\" = --version ]; then\n"
+            compiler.write_text("#!/bin/sh\n"
+                "for arg do case $arg in -Wl,@*)\n"
+                "printf '%s\\n' 'nano-response-probe=aqb:cd:e\\f:gh:j' 'k:end' >&2; exit 1;;\n"
+                "esac; done\n"
+                "if [ \"$1\" = --version ]; then\n"
                 "printf 'Free Software Foundation\\n'\nelse\nprintf 'GNU ld (fixture) 2.40\\n'\nfi\n")
             pkg.write_text("#!/bin/sh\nprintf '%s\\n' '-Wl,@link.rsp'\n")
             compiler.chmod(0o700)
@@ -162,6 +166,16 @@ class LinkArgumentAcceptance(unittest.TestCase):
                     self.assertFalse(marker.exists())
                     self.assertFalse((directory / "forbidden").exists())
 
+            # I preserve the original response when the selected tool reports
+            # its GNU family but supplies no observable grammar.
+            (directory / "link.rsp").write_text("-lm\n")
+            result = subprocess.run([str(shadows.ROOT / "obj/test_module_generation_probe"),
+                "build-info", str(module)], cwd=directory, env=env, capture_output=True, timeout=15)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn(b"-Wl,@link.rsp", result.stdout)
+            self.assertNotIn(b"-Xlinker", result.stdout)
+            self.assertTrue(marker.exists())
+
     @unittest.skipUnless(sys.platform == "darwin", "I test Apple repeated-root rejection on Darwin")
     def test_forwarded_apple_repeated_root_rejects_and_recovers(self):
         with tempfile.TemporaryDirectory(prefix="nano-forwarded-repeat-") as tmp:
@@ -237,19 +251,22 @@ class LinkArgumentAcceptance(unittest.TestCase):
 
     def test_linker_word_probe_checks_exact_tokens_and_no_partial_result(self):
         probe = str(shadows.ROOT / "obj/test_module_generation_probe")
-        for grammar in ("gnu", "apple"):
+        for grammar in ("gnu", "gnu-posix", "apple"):
             for payload, expected in (("'with space.a' sel\"ected\".a", ["with space.a", "selected.a"]),
                     ("'' -lm", ["", "-lm"]), ("'$;x'", ["$;x"]),
+                    (r"""'a\b' "c\qd" g\h""", [r"a\b", r"c\qd", "gh"] if grammar == "gnu-posix"
+                     else ["ab", "cqd", "gh"]),
                     ("-lm 'last", ["-lm", "last"]), ("-lm last\\", ["-lm", "last"]),
                     ("'@inner.rsp", ["@inner.rsp"]), ("@inner.rsp\\", ["@inner.rsp"]),
-                    ("-lm\v-lc\f", ["-lm", "-lc"] if grammar == "gnu" else ["-lm\v-lc\f"]),
+                    ("-lm\v-lc\f", ["-lm", "-lc"] if grammar != "apple" else ["-lm\v-lc\f"]),
                     ("x" * 4095, ["x" * 4095])):
                 with self.subTest(grammar=grammar, payload=payload[:30]):
                     result = subprocess.run([probe, "link-response-words", grammar, payload],
                         capture_output=True, timeout=10)
                     self.assertEqual(result.returncode, 0, result.stderr)
                     self.assertEqual(json.loads(result.stdout), expected)
-            for payload in ("x" * 4096, "-lm " + "x" * 4096):
+            declined = ('"a\\\nb"', '"a\nb"') if grammar == "gnu-posix" else ()
+            for payload in ("x" * 4096, "-lm " + "x" * 4096, *declined):
                 result = subprocess.run([probe, "link-response-words", grammar, payload],
                     capture_output=True, timeout=10)
                 self.assertNotEqual(result.returncode, 0)

@@ -449,6 +449,7 @@ static uint64_t module_build_context(const ModuleBuildMetadata *meta) {
     hash_context_field(&hash, "retained-callback-adapters-v1");
     /* Response capture now follows the selected driver's observed grammar. */
     hash_context_field(&hash, "driver-response-grammar-v1");
+    hash_context_field(&hash, "linker-response-grammar-v1");
     for (size_t i = 0; i < meta->callback_adapters_count; i++) {
         const ModuleCallbackAdapter *adapter = &meta->callback_adapters[i];
         hash_context_field(&hash, adapter->function_name);
@@ -3192,10 +3193,12 @@ typedef struct {
 } ModuleLinkResponseGraph;
 
 /* I locate nested-reference token spans without rewriting surrounding bytes.
- * These two explicit grammars differ in their unquoted whitespace set. Both
- * tested linkers accept an open quote at EOF and discard a trailing escape. */
+ * Apple uses a smaller whitespace set. The GNU POSIX grammar also keeps
+ * single-quoted backslashes and limits escaping inside double quotes. I leave
+ * line breaks inside words to the original command on the POSIX path. */
 static int module_link_response_word(const char **cursor, const char **begin, const char **end,
                                      char *word, size_t capacity, ModuleLinkResponseGrammar grammar) {
+    bool posix = grammar == MODULE_LINK_RESPONSE_GNU_POSIX;
     const char *space = grammar == MODULE_LINK_RESPONSE_APPLE ? " \t\r\n" : " \t\r\n\v\f";
     const char *p = *cursor;
     while (*p && strchr(space, *p)) p++;
@@ -3206,10 +3209,12 @@ static int module_link_response_word(const char **cursor, const char **begin, co
     while (*p) {
         char c = *p;
         if (!quote && strchr(space, c)) break;
+        if (posix && (c == '\r' || c == '\n')) { errno = EINVAL; return -1; }
         p++;
-        if (c == '\\') {
+        if (c == '\\' && !(posix && quote == '\'')) {
             if (!*p) break;
-            c = *p++;
+            if (posix && (*p == '\r' || *p == '\n')) { errno = EINVAL; return -1; }
+            if (!posix || quote != '"' || strchr("\\\"$`", *p)) c = *p++;
         } else if (quote) {
             if (c == quote) { quote = 0; continue; }
         } else if (c == '\'' || c == '"') { quote = c; continue; }
@@ -3341,7 +3346,8 @@ static const char *module_link_response_node(ModuleLinkResponseGraph *graph, con
 static char **module_capture_link_graph(const ModuleBuildMetadata *meta, const char *const *sources,
                                         size_t count, ModuleLinkResponseGrammar grammar, bool arguments) {
     if ((!arguments && (!meta || !meta->module_dir)) || !sources || !count || count > 64 ||
-        (grammar != MODULE_LINK_RESPONSE_GNU && grammar != MODULE_LINK_RESPONSE_APPLE)) {
+        (grammar != MODULE_LINK_RESPONSE_GNU && grammar != MODULE_LINK_RESPONSE_GNU_POSIX &&
+         grammar != MODULE_LINK_RESPONSE_APPLE)) {
         errno = EINVAL; return NULL;
     }
     for (size_t i = 0; i < count; i++)
@@ -3430,7 +3436,8 @@ invalid:
  * The caller supplies the shared deadline and output policy. Query requests
  * are not universally read-only; their caller owns disposable output paths. */
 static bool module_process_output_options(char **args, char *output, size_t capacity, int64_t deadline,
-                                          bool diagnostics, bool require_output, int input, bool capture_phase) {
+                                          bool diagnostics, bool require_output, int input, bool capture_phase,
+                                          int expected_exit) {
     int64_t now = module_link_query_clock();
     if (now < 0 || now >= deadline) {
         module_trace_evidence("tool-deadline-before-spawn", 0, 0, false);
@@ -3527,7 +3534,7 @@ static bool module_process_output_options(char **args, char *output, size_t capa
         now = module_link_query_clock();
         ok = now >= 0 && now < deadline;
     }
-    ok = ok && eof && reaped && WIFEXITED(status) && WEXITSTATUS(status) == 0 && (!require_output || used);
+    ok = ok && eof && reaped && WIFEXITED(status) && WEXITSTATUS(status) == expected_exit && (!require_output || used);
     /* A successful reporter can leave descendants after closing its pipe too.
      * I retain no background process from this private query group. */
     (void)kill(-child, SIGKILL);
@@ -3553,7 +3560,7 @@ static bool module_process_output_options(char **args, char *output, size_t capa
 
 static bool module_process_output_input(char **args, char *output, size_t capacity, int64_t deadline,
                                         bool diagnostics, bool require_output, int input) {
-    return module_process_output_options(args, output, capacity, deadline, diagnostics, require_output, input, false);
+    return module_process_output_options(args, output, capacity, deadline, diagnostics, require_output, input, false, 0);
 }
 
 static bool module_process_output(char **args, char *output, size_t capacity, int64_t deadline,
@@ -3565,9 +3572,47 @@ static bool module_link_query_output(char **args, char *output, size_t capacity,
     return module_process_output(args, output, capacity, deadline, false, true);
 }
 
+/* I forward one private response through the selected driver. An invalid
+ * emulation makes GNU ld report the decoded word before opening its output.
+ * I keep --version as an output guard if the driver drops the response.
+ * The path has no comma because -Wl splits at commas. A separate -Xlinker
+ * @word would let the compiler driver expand the response at its own layer. */
+static ModuleLinkResponseGrammar module_gnu_link_response_grammar(char **args, size_t count,
+                                                                 int64_t deadline) {
+    static const char probe[] =
+        "-m nano-response-probe=\"a\\qb\":'c\\d':\"e\\\\f\":g\\h:\"j\\\nk\":end\n";
+    static const char escaped[] = "aqb:cd:e\\f:gh:j\nk:end\n";
+    static const char posix[] = "a\\qb:c\\d:e\\f:gh:jk:end\n";
+    static const char marker[] = "nano-response-probe=";
+    char directory[] = "/tmp/nano-link-grammar-XXXXXX";
+    if (!mkdtemp(directory)) return 0;
+    char argument[sizeof(directory) + sizeof("-Wl,@/probe.rsp")];
+    snprintf(argument, sizeof(argument), "-Wl,@%s/probe.rsp", directory);
+    const char *path = argument + sizeof("-Wl,@") - 1;
+    FILE *file = fopen(path, "w");
+    bool ok = file && fputs(probe, file) >= 0;
+    if (file && fclose(file)) ok = false;
+    char output[8193];
+    args[count] = argument;
+    args[count + 1] = "-Wl,--version";
+    if (ok) ok = module_process_output_options(args, output, sizeof(output), deadline,
+                                               true, true, -1, false, 1);
+    args[count] = args[count + 1] = NULL;
+    if (unlink(path) && errno != ENOENT) ok = false;
+    if (rmdir(directory)) ok = false;
+    if (!ok) return 0;
+    char *value = strstr(output, marker);
+    if (!value) return 0;
+    value += sizeof(marker) - 1;
+    if (strstr(value, marker)) return 0;
+    if (!strncmp(value, escaped, sizeof(escaped) - 1)) return MODULE_LINK_RESPONSE_GNU;
+    if (!strncmp(value, posix, sizeof(posix) - 1)) return MODULE_LINK_RESPONSE_GNU_POSIX;
+    return 0;
+}
+
 static ModuleLinkResponseGrammar module_link_response_grammar_command(const char *command) {
     if (!command || strnlen(command, 65537) > 65536) return 0;
-    char **args = calloc(2050, sizeof(char *));
+    char **args = calloc(2051, sizeof(char *));
     if (!args) return 0;
     const char *cursor = command;
     char word[4096];
@@ -3585,8 +3630,9 @@ static ModuleLinkResponseGrammar module_link_response_grammar_command(const char
         char output[8193];
         args[count] = "-Wl,--version";
         if (module_link_query_output(args, output, sizeof(output), deadline) &&
-            !strncmp(output, "GNU ld (", 8) && strchr(output, '\n')) grammar = MODULE_LINK_RESPONSE_GNU;
-        if (!grammar) {
+            !strncmp(output, "GNU ld (", 8) && strchr(output, '\n')) {
+            grammar = module_gnu_link_response_grammar(args, count, deadline);
+        } else {
             args[count] = "-Wl,-version_details";
             if (module_link_query_output(args, output, sizeof(output), deadline)) {
                 const char *end = NULL;
@@ -4585,13 +4631,13 @@ static bool module_clang_native_stdin(char **args, size_t words, char *report, s
                                       int64_t deadline, const char *input, const char *original,
                                       const char *object, uint64_t *fingerprint, bool integrated) {
     args[words] = "-###"; args[words + 1] = NULL;
-    if (!module_process_output_options(args, report, report_size, deadline, true, true, -1, true)) return false;
+    if (!module_process_output_options(args, report, report_size, deadline, true, true, -1, true, 0)) return false;
     char storage[16384], *job[256];
     words = module_assembler_report(report, job, storage, sizeof(storage));
     if (!words || !module_assembler_tool_hash(fingerprint, job[0], deadline)) return false;
     if (!integrated) {
         job[words] = "-###"; job[words + 1] = NULL;
-        if (!module_process_output_options(job, report, report_size, deadline, true, true, -1, true)) return false;
+        if (!module_process_output_options(job, report, report_size, deadline, true, true, -1, true, 0)) return false;
         words = module_assembler_report(report, job, storage, sizeof(storage));
     }
     if (words < 2 || strcmp(job[1], "-cc1as") || !module_assembler_tool_hash(fingerprint, job[0], deadline)) return false;
@@ -4627,7 +4673,7 @@ static bool module_clang_native_stdin(char **args, size_t words, char *report, s
         ok = fd >= 0;
     }
     report[0] = 0;
-    if (ok) ok = module_process_output_options(job, report, report_size, deadline, true, false, fd, true);
+    if (ok) ok = module_process_output_options(job, report, report_size, deadline, true, false, fd, true, 0);
     if (fd >= 0 && close(fd)) ok = false;
     return ok;
 }
@@ -6373,17 +6419,26 @@ static bool module_install_forwarded(const ModuleBuildMetadata *original, Module
         for (size_t i = 0; i < roots.count; i++) free(roots.sources[i]);
         return true; /* I leave the complete previous path intact on decline. */
     }
-    ModuleBuildMetadata candidate[2] = {*meta, *meta};
-    ModulePkgFlags packages[2] = {{0}, {0}};
-    bool ready[2] = {false, false};
-    int capture_error[2] = {0, 0};
-    /* Both candidates own their selected inputs before either tool query can
+    static const ModuleLinkResponseGrammar grammars[] = {
+        MODULE_LINK_RESPONSE_GNU, MODULE_LINK_RESPONSE_APPLE, MODULE_LINK_RESPONSE_GNU_POSIX
+    };
+    enum { grammar_count = sizeof(grammars) / sizeof(grammars[0]) };
+    ModuleBuildMetadata candidate[grammar_count];
+    ModulePkgFlags packages[grammar_count] = {0};
+    bool ready[grammar_count] = {0}, any_ready = false;
+    bool apple_identity_conflict = false;
+    /* All candidates own their selected inputs before either tool query can
      * mutate an original response. I do not claim one filesystem-wide epoch. */
-    for (size_t index = 0; index < 2; index++) {
+    for (size_t index = 0; index < grammar_count; index++) {
+        candidate[index] = *meta;
         roots.arguments = module_capture_link_arguments((const char *const *)roots.sources,
-            roots.count, index == 0 ? MODULE_LINK_RESPONSE_GNU : MODULE_LINK_RESPONSE_APPLE);
-        if (!roots.arguments) { capture_error[index] = errno; continue; }
+            roots.count, grammars[index]);
+        if (!roots.arguments) {
+            if (grammars[index] == MODULE_LINK_RESPONSE_APPLE) apple_identity_conflict = errno == ELOOP;
+            continue;
+        }
         ready[index] = module_forwarded_candidate(meta, flags, &candidate[index], &packages[index], &roots);
+        any_ready |= ready[index];
         for (size_t i = 0; i < roots.count; i++) free(roots.arguments[i]);
         free(roots.arguments);
     }
@@ -6392,7 +6447,7 @@ static bool module_install_forwarded(const ModuleBuildMetadata *original, Module
     bool ok = true;
     char *parent = NULL, *command = NULL;
     char source_dir[2048] = {0}, source_file[2048] = {0};
-    if ((ready[0] || ready[1]) && module_ensure_build_dir(meta->module_dir)) {
+    if (any_ready && module_ensure_build_dir(meta->module_dir)) {
         parent = module_get_build_dir(meta->module_dir);
         command = calloc(65537, 1);
     }
@@ -6408,16 +6463,16 @@ static bool module_install_forwarded(const ModuleBuildMetadata *original, Module
         source_ready = fd >= 0;
         if (fd >= 0 && close(fd)) source_ready = false;
     }
-    for (size_t index = 0; source_ready && index < 2; index++) {
+    for (size_t index = 0; source_ready && index < grammar_count; index++) {
         if (!ready[index]) continue;
         if (!module_shared_link_command(&candidate[index], &packages[index], source_file, NULL, NULL, command, 65537)) continue;
         ModuleLinkResponseGrammar grammar = module_query_link_response_grammar(command, parent);
-        if (grammar == (index == 0 ? MODULE_LINK_RESPONSE_GNU : MODULE_LINK_RESPONSE_APPLE)) {
+        if (grammar == grammars[index]) {
             chosen = (int)index;
             packages[index].linker_grammar = grammar;
             break;
         }
-        if (grammar == MODULE_LINK_RESPONSE_APPLE && capture_error[1] == ELOOP) {
+        if (grammar == MODULE_LINK_RESPONSE_APPLE && apple_identity_conflict) {
             fprintf(stderr, "I reject repeated or cyclic response identities for the selected Apple linker\n");
             ok = false;
             break;
@@ -6426,7 +6481,7 @@ static bool module_install_forwarded(const ModuleBuildMetadata *original, Module
     if (source_owned) module_remove_staging(source_dir);
     free(parent);
     free(command);
-    for (size_t index = 0; index < 2; index++) {
+    for (size_t index = 0; index < grammar_count; index++) {
         if ((int)index == chosen) continue;
         module_response_metadata_free(meta, &candidate[index]);
         module_pkg_flags_free(&packages[index]);
