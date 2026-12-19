@@ -35,14 +35,16 @@ gh run download RUN_ID --pattern 'qualification-*-ubuntu-latest-attempt-1' --dir
 
 I run both original Ubuntu recipes. `compiler-contracts` runs the native and
 managed-runtime corpus and `contract-effects` contains the historical
-`test_selfhost_effects.py` workload. Each `*.resources.jsonl` records Linux
-runner cgroup memory peak and limit, OOM events, cumulative CPU usage and
-throttling, quota, and memory and CPU pressure. I sample every five seconds
-and at step exit. CPU cores used in a sample interval equal the change in
-`cpu.usage_usec` divided by the elapsed monotonic microseconds. This is a
-runner cgroup measurement, which includes other processes in that cgroup.
-Memory peak and OOM counters are cumulative for the cgroup. Read the first
-sample as the baseline. Missing sampler data does not establish headroom.
+`test_selfhost_effects.py` workload. Each `*.resources.jsonl` records resource
+counters every five seconds and at step exit. When the runner exposes resource
+limits, I read the cgroup memory peak and limit, OOM events, cumulative CPU
+usage and throttling, quota, and pressure. I otherwise record whole-runner
+memory in use (total minus available), CPU and OOM counters, and pressure.
+CPU cores used in a sample interval equal the change in `cpu.usage_usec`
+divided by the elapsed monotonic microseconds. The peak on a whole-runner
+sample is the maximum `memory_current_bytes` value. Cgroup `memory_peak_bytes`
+and OOM counters are cumulative. Read the first sample as the baseline.
+Missing measurements do not establish headroom.
 
 I preserve the reproduced parser allocation failure and measured fix under
 [#1057](https://github.com/jordanhubbard/nanolang/issues/1057). My
