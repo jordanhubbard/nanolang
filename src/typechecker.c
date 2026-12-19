@@ -1704,7 +1704,8 @@ static void bound_scope_symbols(Environment *env, int first, ASTNode *scope) {
 }
 
 static void bind_qualified_function_value(ASTNode *expr, Environment *env) {
-    /* I bind an imported function value to the same exact name as its call.
+    /* I bind an imported NanoLang function value to the same exact name as its call.
+     * I leave qualified extern references for the field checker to reject.
      * A visible local receiver keeps ordinary field-access semantics. */
     if (env && expr && expr->type == AST_FIELD_ACCESS) {
         ASTNode *receiver = expr->as.field_access.object;
@@ -1715,7 +1716,8 @@ static void bind_qualified_function_value(ASTNode *expr, Environment *env) {
             char *name = malloc(size);
             if (name) {
                 snprintf(name, size, "%s.%s", receiver->as.identifier, field);
-                if (!env_global_import_symbol(env, name) && env_get_function(env, name)) {
+                Function *function = env_get_function(env, name);
+                if (function && !function->is_extern && !env_global_import_symbol(env, name)) {
                     free_ast(receiver);
                     free(expr->as.field_access.field_name);
                     free_payload_type_info(expr->as.field_access.resolved_type_info);

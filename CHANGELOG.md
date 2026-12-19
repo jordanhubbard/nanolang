@@ -4772,3 +4772,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-19T08:27:07Z] I preserve the selected driver's response-file quoting on main and exercise versioned Clang 23 in the driver comparison (task:01a28562, by:Software Engineer/software_engineer)
 - [2026-12-19T08:59:54Z] I verify that refusing an INT/FLOAT array write preserves prior native output (#1148). (task:01a286ac, by:Software Engineer/software_engineer)
 - [2026-12-19T09:13:16Z] I emit the byte-integer helper for marked array writes and use my shared DynArray type for regex adapters (#1675). (task:01a2871c, by:Software Engineer/software_engineer)
+- [2026-12-19T09:26:45Z] I refuse qualified extern function values before emitting C (#1673). (task:01a2871c, by:Software Engineer/software_engineer)
