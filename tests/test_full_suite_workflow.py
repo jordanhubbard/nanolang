@@ -88,7 +88,8 @@ class FullSuiteWorkflowTests(unittest.TestCase):
 
 def make_dry_run(*args):
     env = {k: v for k, v in os.environ.items() if k not in ("MAKEFLAGS", "MFLAGS", "MAKEOVERRIDES")}
-    return subprocess.run(["make", "-f", "Makefile.gnu", "-n", "--no-print-directory", *args],
+    # I inspect the outer recipe. GNU Make otherwise executes recursive recipes even with -n.
+    return subprocess.run(["make", "-f", "Makefile.gnu", "-n", "--no-print-directory", "MAKE=true", *args],
                           cwd=ROOT, env=env, capture_output=True, text=True, timeout=120)
 
 

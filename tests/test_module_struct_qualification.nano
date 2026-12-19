@@ -1,9 +1,9 @@
-# Test: module-qualified struct type + struct literal sugar (Alias.StructName)
+# I infer a record literal from a module-qualified annotation.
 
-module "modules/vector2d/vector2d.nano" as Vec
+module "tests/fixtures/qualified_record_provider.nano" as vectors
 
 fn main() -> int {
-    let v: Vec.Vector2D = Vector2D { x: 1.0, y: 2.0 }
+    let v: vectors.Vector2D = Vector2D { x: 1.0, y: 2.0 }
     assert (== v.x 1.0)
     assert (== v.y 2.0)
     return 0
