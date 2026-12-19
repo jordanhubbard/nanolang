@@ -52,7 +52,7 @@ jobs:
             known_blocker: '#1687'
     defaults:
       run:
-        shell: bash
+        shell: ${{ matrix.shell }}
     steps:
       - name: Keep LF line endings (Windows)
         if: runner.os == 'Windows'
@@ -121,6 +121,7 @@ jobs:
           "OPENSSL_STATIC=1" >> $env:GITHUB_ENV
 
       - name: Python test dependencies
+        shell: bash
         run: python -m pip install --upgrade pyyaml
 
       - name: Install build dependencies (Windows, MSYS2 CLANGARM64)
@@ -146,7 +147,6 @@ jobs:
             mingw-w64-clang-aarch64-pkgconf
 
       - name: Run the SDLC cycle under the pinned literate-ai
-        shell: ${{ matrix.shell }}
         env:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           SDLC_PYTHON: ${{ steps.python.outputs.python-path }}
