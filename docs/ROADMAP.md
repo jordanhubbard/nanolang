@@ -22,7 +22,8 @@
 
 - [x] Under #1197, `src/typechecker.c` compares declared named opaque handles at record and union-variant fields, so `Set { raw: hm.raw }` and the reverse `HashMap` literal are refused before an artifact is published. Named opaque values flatten to TYPE_STRUCT, so the base-type check used to accept them. `named_opaque_field_mismatch` now visits every continuing direct/if/cond/match/block/local-alias value arm instead of the first arm's name. Unnamed values (literal null, `null_opaque`, generic) keep their existing rules. `make test-named-opaque-record-fields` covers six refused forms (prior output preserved), five same-handle accepted forms, the literal-zero versus nonzero opaque-argument control, and both original HashMap/Set red cases under `nanoc_c` and `nano_virt` (plus `nanoc_stage2` when present). Without the fix it fails 10 subtests. `make test-typechecker` (84 checks), the opaque bytecode shadows, the unit corpus (39/39) and `check-fast` pass.
 - [ ] Under #1650 an `if` expression used as a record field value still fails to lower (nano_virt AGG_PACK underflow, native C `?:` error), even with the same handle in both arms.
-- [ ] Under #1197 the end-to-end HashMap/Set collection runs remain blocked by #1157 (capture refuses GNU as 2.46) on this host.
+- [x] Under #1197 I compile and run `tests/test_hashmap_set_advanced.nano` through `nanoc_c` and through `nano_virt` with `nano_vm` on Ubuntu x64 with GNU as 2.42. I track GNU as 2.46 qualification under #1157.
+- [ ] Under #1711 I enforce named opaque identity at local initialization and reassignment. Both C-backed routes accepted `let raw: HandleB = a.raw` when `a.raw` had type `HandleA`, then published a record containing the relabeled value. I preserve the null and generic rules and verify prior-output preservation.
 
 ## My HTTP server header declarations
 
