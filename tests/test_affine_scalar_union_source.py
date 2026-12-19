@@ -1,6 +1,7 @@
 """I retain distinct concrete scalar-union instances in my affine source path."""
 from pathlib import Path
 import os
+import shlex
 import subprocess
 import tempfile
 import unittest
@@ -132,6 +133,18 @@ shadow main { assert (== (main) 17) }
 
 
 class AffineScalarUnionSource(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        scratch = tempfile.TemporaryDirectory(prefix='nano-affine-union-emitter-')
+        cls.addClassCleanup(scratch.cleanup)
+        cls.selfhost_emitter = Path(scratch.name) / 'stage2-nanoisa-emit'
+        result = subprocess.run(
+            [ROOT / 'bin/nanoc_stage2', ROOT / 'src_nano/nanoisa_emit.nano',
+             '-o', cls.selfhost_emitter],
+            cwd=ROOT, capture_output=True, text=True, timeout=900)
+        if result.returncode:
+            raise AssertionError(result.stdout + result.stderr)
+
     def command(self, *args, env=None, timeout=180):
         result = subprocess.run([str(arg) for arg in args], cwd=ROOT,
                                 capture_output=True, text=True, env=env, timeout=timeout)
@@ -161,10 +174,8 @@ class AffineScalarUnionSource(unittest.TestCase):
         native_source = work / f'{stem}.c'
         native = work / f'{stem}.native'
         self.command(ROOT / 'bin/nvm2c', module, '-o', native_source)
-        compiler = os.environ.get('NANO_NATIVE_TEST_CC') or (
-            '/opt/homebrew/opt/llvm/bin/clang'
-            if Path('/opt/homebrew/opt/llvm/bin/clang').is_file() else 'cc')
-        self.command(compiler, '-std=c11', '-Wall', '-Wextra', '-Werror',
+        compiler = shlex.split(os.environ.get('NANO_NATIVE_TEST_CC') or os.environ.get('CC') or 'cc')
+        self.command(*compiler, '-std=c11', '-Wall', '-Wextra', '-Werror',
                      '-fsanitize=address,undefined', '-fno-omit-frame-pointer',
                      native_source, '-o', native)
         runtime = {**os.environ, 'ASAN_OPTIONS': 'halt_on_error=1'}
@@ -215,11 +226,7 @@ class AffineScalarUnionSource(unittest.TestCase):
         with tempfile.TemporaryDirectory(prefix='nano-affine-union-source-') as raw:
             work = Path(raw)
             expected = 'right\nsemantic-source-parity-pass\n'
-            selfhost = work / 'stage2-nanoisa-emit'
-            self.command(ROOT / 'bin/nanoc_stage2', ROOT / 'src_nano/nanoisa_emit.nano',
-                         '-o', selfhost, timeout=900)
-
-            emitters = (ROOT / 'bin/nanoisa_emit', selfhost)
+            emitters = (ROOT / 'bin/nanoisa_emit', self.selfhost_emitter)
             for index, emitter in enumerate(emitters):
                 with self.subTest(route=f'raw-{index}'):
                     nasm = work / f'raw-{index}.nasm'
@@ -306,12 +313,9 @@ class AffineScalarUnionSource(unittest.TestCase):
     def test_refusals_preserve_prior_output_on_every_frontend(self):
         with tempfile.TemporaryDirectory(prefix='nano-affine-union-refusal-') as raw:
             work = Path(raw)
-            selfhost = work / 'stage2-nanoisa-emit'
-            self.command(ROOT / 'bin/nanoc_stage2', ROOT / 'src_nano/nanoisa_emit.nano',
-                         '-o', selfhost, timeout=900)
             routes = (
                 ('raw-cseed', ROOT / 'bin/nanoisa_emit'),
-                ('raw-selfhost', selfhost),
+                ('raw-selfhost', self.selfhost_emitter),
                 ('nano-virt', ROOT / 'bin/nano_virt'),
                 ('stage1', ROOT / 'bin/nanoc_stage1'),
                 ('stage2', ROOT / 'bin/nanoc_stage2'),

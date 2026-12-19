@@ -52,7 +52,8 @@ class MixedWebSocketRuntime(unittest.TestCase):
         flags = ['-DMIXED_RUNTIME_REAL_TRANSPORT'] if real else []
         self.command(fixture.name+'-build', [*self.compiler, *self.flags, *flags,
             'tests/nanoisa/test_mixed_websocket_runtime.c', *(self.allocated_providers if allocated else self.providers), *self.ordinary,
-            'lib/libnano_services_runtime.a', *self.linkflags, '-o', str(fixture)])
+            'lib/libnano_services_runtime.a', *support.ServiceModule.compiler_archives(self.ordinary),
+            *self.linkflags, '-o', str(fixture)])
         return fixture
 
     def native(self, graph, real=False, allocated=False, installed=False):

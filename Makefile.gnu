@@ -1214,7 +1214,7 @@ test-selfhost-array-compatibility: bootstrap3
 test-units: test-selfhost-array-compatibility test-selfhost-map-types test-selfhost-map-results test-selfhost-returned-calls test-selfhost-rejection-gate
 
 .PHONY: test-selfhost-byte-array-identity
-test-selfhost-byte-array-identity:
+test-selfhost-byte-array-identity: bootstrap3
 	@python3 -m unittest -v tests.test_selfhost_byte_array_identity
 
 test-units: test-selfhost-byte-array-identity
@@ -3056,7 +3056,7 @@ test-impl-tail:
 	@python3 tests/test_test_compiler_selection.py
 	@bash tests/test_make_header_dependencies.sh
 	@$(MAKE) --no-print-directory test-bootstrap-dependencies
-	@python3 tests/test_bootstrap_messages.py
+	@python3 -m unittest tests.test_bootstrap_messages
 	@python3 tests/test_module_compile_invocation.py
 	@$(MAKE) --no-print-directory test-parser-recovery
 	@python3 tests/test_list_generator.py
@@ -3666,8 +3666,8 @@ $(OBJ_DIR)/test_affine_c_frontend: tests/test_affine_c_frontend.c $(COMMON_OBJEC
 test-resource-effect-frontend: $(OBJ_DIR)/test_affine_c_frontend $(BIN_DIR)/nanoc_c
 	NANOLANG_RESOURCE_EFFECT_ROUTES=frontend,native python3 -m unittest tests.test_resource_effect_frontend -v
 
-$(BIN_DIR)/test_resource_effect_checker: $(COMPILER_C) tests/test_resource_effect_checker.nano $(wildcard src_nano/*.nano src_nano/compiler/*.nano src_nano/generated/*.nano)
-	$(COMPILER_C) tests/test_resource_effect_checker.nano -o $@
+$(BIN_DIR)/test_resource_effect_checker: $(COMPILER_C) tests/resource_effect_checker.nano $(wildcard src_nano/*.nano src_nano/compiler/*.nano src_nano/generated/*.nano)
+	$(COMPILER_C) tests/resource_effect_checker.nano -o $@
 
 .PHONY: test-resource-effect-selfhost
 test-resource-effect-selfhost: $(BIN_DIR)/test_resource_effect_checker
@@ -6921,7 +6921,7 @@ $(OBJ_DIR)/nanoisa/services_runtime.o: $(wildcard src/nanoisa/service_*runtime*.
 $(OBJ_DIR)/nanovm/file_indirect_public_vm.o $(OBJ_DIR)/nanovm/socket_indirect_public_vm.o $(OBJ_DIR)/nanoisa/file_indirect_public_native.o $(OBJ_DIR)/nanoisa/socket_indirect_public_native.o: src/nanoisa/service_dispatch_catalog.inc
 .PHONY: test-services-dispatch
 test-services-dispatch: $(NANOISA_OBJECTS) $(NANOISA_UTF8) $(NANOVM_OBJECTS) $(COMMON_OBJECTS) $(RUNTIME_OBJECTS)
-	NANO_SOCKET_DISPATCH_CC="$(CC)" SOCKET_DISPATCH_OBJECTS="$(NANOISA_OBJECTS) $(NANOISA_UTF8)" SOCKET_DISPATCH_LDFLAGS="$(LDFLAGS)" SERVICES_VM_OBJECTS="$(NANOVM_OBJECTS) $(COMMON_OBJECTS) $(RUNTIME_OBJECTS)" python3 -m unittest -f -v tests.test_services_dispatch
+	NANO_SOCKET_DISPATCH_CC="$(CC)" SOCKET_DISPATCH_OBJECTS="$(filter-out $(COMPILER_INPUT_ARCHIVE),$(NANOISA_OBJECTS)) $(NANOISA_UTF8)" SOCKET_DISPATCH_LDFLAGS="$(LDFLAGS)" SERVICES_VM_OBJECTS="$(NANOVM_OBJECTS) $(filter-out $(COMPILER_INPUT_ARCHIVE),$(COMMON_OBJECTS)) $(RUNTIME_OBJECTS) $(COMPILER_INPUT_ARCHIVE)" python3 -m unittest -f -v tests.test_services_dispatch
 
 test-units: test-services-dispatch
 
@@ -6955,7 +6955,7 @@ SERVICES_PUBLIC_TEST_PREFIX ?= $(CURDIR)/obj/services-public-test-install
 .PHONY: test-services-public
 test-services-public: $(NANOISA_OBJECTS) $(NANOISA_UTF8) $(NANOVM_OBJECTS) $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) services-public-runtime
 	$(MAKE) -f Makefile.gnu CC="$(CC)" PREFIX="$(SERVICES_PUBLIC_TEST_PREFIX)" install-services-public-runtime
-	NANO_SOCKET_DISPATCH_CC="$(CC)" SOCKET_DISPATCH_OBJECTS="$(NANOISA_OBJECTS) $(NANOISA_UTF8)" SOCKET_DISPATCH_LDFLAGS="$(LDFLAGS)" SERVICES_VM_OBJECTS="$(NANOVM_OBJECTS) $(COMMON_OBJECTS) $(RUNTIME_OBJECTS)" SERVICES_PUBLIC_TEST_PREFIX="$(SERVICES_PUBLIC_TEST_PREFIX)" python3 -m unittest -f -v tests.test_services_public
+	NANO_SOCKET_DISPATCH_CC="$(CC)" SOCKET_DISPATCH_OBJECTS="$(filter-out $(COMPILER_INPUT_ARCHIVE),$(NANOISA_OBJECTS)) $(NANOISA_UTF8)" SOCKET_DISPATCH_LDFLAGS="$(LDFLAGS)" SERVICES_VM_OBJECTS="$(NANOVM_OBJECTS) $(filter-out $(COMPILER_INPUT_ARCHIVE),$(COMMON_OBJECTS)) $(RUNTIME_OBJECTS) $(COMPILER_INPUT_ARCHIVE)" SERVICES_PUBLIC_TEST_PREFIX="$(SERVICES_PUBLIC_TEST_PREFIX)" python3 -m unittest -f -v tests.test_services_public
 
 test-units: test-services-public
 

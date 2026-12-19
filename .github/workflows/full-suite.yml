@@ -53,7 +53,7 @@ jobs:
         timeout-minutes: 25
         run: |
           ./scripts/ci-apt-install.sh \
-            build-essential valgrind pkg-config \
+            build-essential llvm valgrind pkg-config \
             libssl-dev libffi-dev libsqlite3-dev \
             libsdl2-dev libsdl2-image-dev libsdl2-mixer-dev libsdl2-ttf-dev \
             libncurses-dev libreadline-dev \
@@ -112,7 +112,7 @@ jobs:
         timeout-minutes: 25
         run: |
           ./scripts/ci-apt-install.sh \
-            build-essential valgrind pkg-config \
+            build-essential llvm valgrind pkg-config \
             libssl-dev libffi-dev libsqlite3-dev \
             libsdl2-dev libsdl2-image-dev libsdl2-mixer-dev libsdl2-ttf-dev \
             libncurses-dev libreadline-dev \

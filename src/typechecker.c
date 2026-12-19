@@ -5590,6 +5590,11 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
         }
 
         case AST_HANDLE_EXPR: {
+            /* Lowering can ask for the value type without the lexical return context. */
+            if (!active_statement_checker && expr->as.handle_expr.result_type_checked)
+                return expr->as.handle_expr.result_type;
+            expr->as.handle_expr.result_type_checked = false;
+
             /* handle { body } with { op args -> handler_body ... }
              *
              * Typecheck the body first to determine what effects it may perform.
@@ -5718,6 +5723,8 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
             int saved_body_count = env->symbol_count;
             Type body_type = check_expression(expr->as.handle_expr.body, env);
             env->symbol_count = saved_body_count;
+            expr->as.handle_expr.result_type = body_type;
+            expr->as.handle_expr.result_type_checked = body_type != TYPE_UNKNOWN;
             return body_type;
         }
 

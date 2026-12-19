@@ -4787,3 +4787,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-19T12:55:55Z] I reproduce the original GCC diagnostic and verify my merged disassembly fixture repair under Linux sanitizers (#1036). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-19T13:05:20Z] I resolve my NanoISA foreign-build FFI path header and recheck my GCC and leak-enabled sanitizer harnesses (#982). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-19T13:24:06Z] I record my approved Production installer identity and exact-tag acceptance failures under #976. (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-19T13:28:27Z] I remove the affine test’s platform-specific compiler path, reuse its self-hosted emitter, balance the full-suite shards with hosted timings, and repair test setup, service fixture linkage, and NanoVirt effect shadow lowering (task:01a287c8, by:Software Engineer/software_engineer)

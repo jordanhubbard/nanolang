@@ -109,7 +109,8 @@ class TestImplSplitTests(unittest.TestCase):
     def test_tail_dry_run_reaches_the_complete_suite(self):
         result = make_dry_run("test-impl-tail")
         self.assertEqual(result.returncode, 0, result.stderr[-2000:])
-        for marker in ("./tests/run_all_tests.sh", "test-negative", "tests/test_proptest.sh"):
+        for marker in ("python3 -m unittest tests.test_bootstrap_messages",
+                       "./tests/run_all_tests.sh", "test-negative", "tests/test_proptest.sh"):
             self.assertIn(marker, result.stdout)
 
 
