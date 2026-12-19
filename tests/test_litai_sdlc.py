@@ -10,6 +10,7 @@ together without network access or a real build.
 import argparse
 import copy
 import json
+import os
 import pathlib
 import shutil
 import sys
@@ -84,6 +85,21 @@ class PinTests(unittest.TestCase):
         with mock.patch("subprocess.run", return_value=proc):
             doc = sdlc.run_litai_json(pathlib.Path("litai"), ["status"], ROOT, mock.Mock())
         self.assertEqual(doc, refusal)
+
+    def test_pip_can_use_a_separate_toolchain_from_make(self):
+        version = f"litai {self.pin['version']} (publication unverified; git {self.pin['git_commit']})"
+        native_env = {"PATH": "clangarm64", "CC": "clang", "LITAI_PIP_PATH": "msvc",
+                      "OPENSSL_DIR": "arm64-windows-static-md"}
+        with tempfile.TemporaryDirectory() as tmp, \
+                mock.patch.dict(os.environ, native_env, clear=True), \
+                mock.patch.object(sdlc, "fetch_wheel", return_value=pathlib.Path(self.pin["wheel"]["filename"])), \
+                mock.patch.object(sdlc, "litai_version_line", return_value=version), \
+                mock.patch.object(sdlc.subprocess, "run") as run:
+            sdlc.bootstrap(ROOT, pathlib.Path(tmp), log=mock.Mock())
+            pip = run.call_args_list[1]
+            self.assertEqual(pip.args[0][1:4], ["-m", "pip", "install"])
+            self.assertEqual(pip.kwargs["env"], {"PATH": "msvc", "OPENSSL_DIR": "arm64-windows-static-md"})
+            self.assertEqual(dict(os.environ), native_env)
 
     def test_runtime_directories_are_ignored(self):
         text = (ROOT / ".gitignore").read_text().splitlines()

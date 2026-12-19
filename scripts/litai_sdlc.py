@@ -214,8 +214,15 @@ def bootstrap(root: Path = ROOT, venv: Path | None = None, wheel: Path | None = 
         shutil.rmtree(venv)
     whl = fetch_wheel(pin, root / CACHE, wheel)
     subprocess.run([sys.executable, "-m", "venv", str(venv)], check=True, stdout=out, stderr=out)
+    pip_env = dict(os.environ)
+    if pip_path := pip_env.pop("LITAI_PIP_PATH", None):
+        # My hosted Windows CPython dependencies use MSVC. My Make stages use
+        # CLANGARM64 and keep their own compiler and executable search path.
+        pip_env["PATH"] = pip_path
+        pip_env.pop("CC", None)
     subprocess.run([str(py), "-m", "pip", "install", "--quiet", "--disable-pip-version-check",
-                    "-c", str(root / pin["constraints"]), str(whl)], check=True, stdout=out, stderr=out)
+                    "-c", str(root / pin["constraints"]), str(whl)],
+                   check=True, stdout=out, stderr=out, env=pip_env)
     line = litai_version_line(litai)
     if not version_matches(line, pin):
         raise DriverError(f"installed litai reports {line!r}, pin requires {pin['version']} at {pin['git_commit']}")

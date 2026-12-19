@@ -119,6 +119,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           "OPENSSL_DIR=$root\installed\arm64-windows-static-md" >> $env:GITHUB_ENV
           "OPENSSL_STATIC=1" >> $env:GITHUB_ENV
+          "LITAI_PIP_PATH=$env:Path" >> $env:GITHUB_ENV
 
       - name: Python test dependencies
         shell: bash
@@ -154,6 +155,7 @@ jobs:
           if [ "${{ runner.os }}" = Windows ]; then
             SDLC_PYTHON="$(cygpath -u "$SDLC_PYTHON")"
             test "$(clang -dumpmachine)" = aarch64-w64-windows-gnu
+            export MSYS2_ENV_CONV_EXCL=LITAI_PIP_PATH
             export CC=clang
             export MAKEFLAGS="CC=clang AR=llvm-ar"
             checkout_drive="$(pwd -W | cut -d / -f 1)"
