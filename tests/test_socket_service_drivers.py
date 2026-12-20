@@ -8,6 +8,29 @@ from tests import test_service_drivers as file_drivers
 ROOT = file_drivers.ROOT
 from tests import test_socket_dispatch as socket_dispatch
 
+def tcp_exchange(family, port):
+    endpoint = f'Endpoint {{ family: {family}, address0: {2130706433 if family == 4 else 0}, address1: 0, address2: 0, address3: {1 if family == 6 else 0}, port: {port}, scope_id: 0 }}'
+    return '''pub fn exchange()->int {
+ match (begin_connect ENDPOINT) {
+  Error(e)=>{return -1}
+  Ok(c)=>{
+   let mut conn:Conn=c
+   let mut ready:bool=false
+   while (not ready) {match (finish_connect &mut conn) {Ok()=>{set ready true} Error(e)=>{assert (== e.status 2)}}}
+   let mut sent:bool=false
+   while (not sent) {match (send_byte &mut conn 165) {Ok(n)=>{assert (== n 1) set sent true} Error(e)=>{assert (== e.status 2)}}}
+   let mut done:bool=false
+   let mut value:int=0
+   while (not done) {match (receive_byte &mut conn) {Ok(b)=>{assert (not b.eof) set value b.value set done true} Error(e)=>{assert (== e.status 2)}}}
+   match (close conn) {Ok()=>{} Error(e)=>{assert false}}
+   return value
+  }
+ }
+}
+shadow exchange {assert (== (exchange) 90)}
+'''.replace('ENDPOINT', endpoint)
+
+
 class SocketServiceDrivers(unittest.TestCase):
     run_command = file_drivers.ServiceDrivers.run_command
 
@@ -28,28 +51,9 @@ class SocketServiceDrivers(unittest.TestCase):
 
     def network_source(self, family):
         port, received = socket_dispatch.SocketDispatch.server(self, socket.AF_INET if family == 4 else socket.AF_INET6)
-        endpoint = f'Endpoint {{ family: {family}, address0: {2130706433 if family == 4 else 0}, address1: 0, address2: 0, address3: {1 if family == 6 else 0}, port: {port}, scope_id: 0 }}'
-        text = '''service "nsi:nanolang/net" catalog 1 from "interface.nsi.json"
-fn exchange()->int {
- match (begin_connect ENDPOINT) {
-  Error(e)=>{return -1}
-  Ok(c)=>{
-   let mut conn:Conn=c
-   let mut ready:bool=false
-   while (not ready) {match (finish_connect &mut conn) {Ok()=>{set ready true} Error(e)=>{assert (== e.status 2)}}}
-   let mut sent:bool=false
-   while (not sent) {match (send_byte &mut conn 165) {Ok(n)=>{assert (== n 1) set sent true} Error(e)=>{assert (== e.status 2)}}}
-   let mut done:bool=false
-   let mut value:int=0
-   while (not done) {match (receive_byte &mut conn) {Ok(b)=>{assert (not b.eof) set value b.value set done true} Error(e)=>{assert (== e.status 2)}}}
-   match (close conn) {Ok()=>{} Error(e)=>{assert false}}
-   return value
-  }
- }
-}
-shadow exchange {assert (== (exchange) 90)}
-fn main()->int{return (exchange)}
-'''.replace('ENDPOINT', endpoint)
+        text = ('service "nsi:nanolang/net" catalog 1 from "interface.nsi.json"\n'
+                + tcp_exchange(family, port).removeprefix('pub ')
+                + 'fn main()->int{return (exchange)}\n')
         return text, received
 
     def test_network_shadow_publication_and_invocation(self):

@@ -116,8 +116,13 @@ class CIWorkflowTests(unittest.TestCase):
         generations = next(s for s in steps if "for generation in 1 2" in s.get("run", ""))
         self.assertLess(steps.index(bootstrap), steps.index(generations))
         self.assertNotIn("bootstrap3", generations["run"])
-        for suite in ("test_nano_service_driver", "test_socket_service_drivers", "test_mixed_service_drivers"):
+        for suite in ("test_nano_service_driver", "test_socket_service_drivers", "test_mixed_service_drivers",
+                      "test_websocket_service_drivers", "test_websocket_service_network",
+                      "test_mixed_websocket_source.MixedWebSocketProducts"):
             self.assertIn(suite, generations["run"])
+        self.assertIn('NANO_WEBSOCKET_DRIVER_MODULE="$PWD/bin/nanoc_stage${generation}.nvm"', generations["run"])
+        self.assertIn('NANO_WEBSOCKET_DRIVER_NATIVE="$PWD/bin/nanoc_stage${generation}"', generations["run"])
+        self.assertIn("make -f Makefile.gnu bin/nano-resolver websocket-public-runtime", generations["run"])
         self.assertEqual(generations["env"]["NANO_SHADOW_TIMEOUT_SECONDS"], "10")
         self.assertGreaterEqual(job["timeout-minutes"], bootstrap["timeout-minutes"] + generations["timeout-minutes"] + 75)
 

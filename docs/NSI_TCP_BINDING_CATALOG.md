@@ -16,12 +16,12 @@ process-lifetime data and remain valid after freeing the input document.
 ## I distinguish Conn from the private Socket token
 
 My nominal resource is exactly `nsi:nanolang/net#Conn`, matching the existing
-public declaration. Its future checked TCP binding represents one Conn with one
+public declaration. My checked TCP binding represents one Conn with one
 `NlSocketValue` connection. That value privately retains the adapter's
-`nsi:nanolang/net#Socket` token. This is an explicit implementation relationship,
-not a nominal alias: the catalog rejects Socket spellings, private token shapes
-and substituted resource identifiers. No descriptor or adapter token appears in
-the source resource's fields.
+`nsi:nanolang/net#Socket` token. The catalog rejects Socket spellings, private
+token shapes and substituted resource identifiers. No descriptor or adapter
+token appears in the source resource's fields. I describe my source, VM and
+native entry points in [my TCP host API](SOCKET_HOST_API.md).
 
 My legacy `schema/nsi/modules/net.nsi.json` describes `connect(string) -> Conn`.
 I preserve that separate contract. This catalog instead declares `begin_connect`

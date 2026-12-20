@@ -207,12 +207,13 @@ jobs:
           NANO_SHADOW_TIMEOUT_SECONDS: "10"
         run: python3 -m unittest -v tests.test_service_drivers
 
-      - name: Check File TCP and mixed source across both generations
+      - name: Check File, TCP, WebSocket and mixed source across both generations
         timeout-minutes: 90
         shell: bash scripts/ci-log-step.sh {0} bash --noprofile --norc -eo pipefail
         env:
           NANO_SHADOW_TIMEOUT_SECONDS: "10"
         run: |
+          make -f Makefile.gnu bin/nano-resolver websocket-public-runtime
           for generation in 1 2; do
             NANO_FILE_DRIVER_MODULE="$PWD/bin/nanoc_stage${generation}.nvm" \
             NANO_FILE_DRIVER_NATIVE="$PWD/bin/nanoc_stage${generation}" \
@@ -225,6 +226,10 @@ jobs:
               NANO_TCP_DRIVER_NATIVE="$PWD/bin/nanoc_stage${generation}" \
               NANO_MIXED_INSTALL_PREFIX="$PWD/obj/mixed-service-ci-install" \
               python3 -m unittest -v tests.test_mixed_service_drivers.MixedServiceDrivers
+            NANO_WEBSOCKET_DRIVER_MODULE="$PWD/bin/nanoc_stage${generation}.nvm" \
+            NANO_WEBSOCKET_DRIVER_NATIVE="$PWD/bin/nanoc_stage${generation}" \
+              python3 -m unittest -v tests.test_websocket_service_drivers \
+                tests.test_websocket_service_network tests.test_mixed_websocket_source.MixedWebSocketProducts
           done
 
       - name: Run test suite
