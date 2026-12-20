@@ -10,6 +10,9 @@ jobs:
   repl:
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 35
+    defaults:
+      run:
+        shell: bash
     env:
       PRODUCT: b1f90a75d932c31691b94b6c8884eb02ff258326
       BROKEN: 30ac8a4f67b18790ccecec9c6ffa1a3444852dc6
