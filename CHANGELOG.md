@@ -4825,3 +4825,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-20T19:23:19Z] I resolve late nested-array write shapes and retain the nonrecursive regression and callerless refusal under #1262 (task:01a274ef, by:Software Engineer/software_engineer)
 
 - [2026-12-20T20:18:25Z] I verify the #1741 HashMap destructor port with the focused sanitizer and full normal evaluator gates. (task:01a294ed, by:Software Engineer/software_engineer)
+- [2026-12-20T21:31:55Z] I qualify my PR #1168 affine projection repair with all 20 original consumer methods using my hosted Stage 2 (#1742). (task:01a294ed, by:Software Engineer/software_engineer)
