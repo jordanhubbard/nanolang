@@ -1,0 +1,50 @@
+{
+  "schema": "vteam/project-profile@1",
+  "project": "nanolang",
+  "languages": [
+    "javascript/typescript"
+  ],
+  "build_systems": [
+    "npm",
+    "make"
+  ],
+  "dependencies": [
+    "npm:vscode-languageclient"
+  ],
+  "deployments": [
+    {
+      "kind": "deb_apt",
+      "label": "Debian / APT Repository",
+      "platforms": [
+        "linux"
+      ],
+      "source": ".github/workflows/source-capture-toolchain-diagnostic.yml"
+    }
+  ],
+  "required_workers": [
+    {
+      "os": "linux",
+      "arch": "amd64",
+      "required_tools": [
+        "make",
+        "node",
+        "npm"
+      ],
+      "artifacts": [
+        "deb"
+      ],
+      "release_evidence": [
+        ".github/workflows/source-capture-toolchain-diagnostic.yml"
+      ],
+      "sources": [
+        ".github/workflows/ci.yml",
+        ".github/workflows/full-suite.yml",
+        ".github/workflows/retirement-qualification.yml",
+        ".github/workflows/source-capture-toolchain-diagnostic.yml",
+        ".github/workflows/userguide_pages.yml",
+        "Makefile",
+        "package.json"
+      ]
+    }
+  ]
+}

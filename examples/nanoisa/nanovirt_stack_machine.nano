@@ -1,0 +1,80 @@
+# Example: NanoVirt Stack Machine
+# Purpose: I run one deterministic program natively, as NanoISA bytecode in nano_vm, and as nvm2c-translated C, with identical output
+# Features: arrays, while loops, NanoVirt (nano_virt --emit-nvm), nano_vm, nanoisa dump, nvm2c, shadow tests
+# Difficulty: Intermediate
+# Category: nanoisa
+# Prerequisites: nl_array_complete, nl_control_if_while
+# Track: learn
+# Build: local
+# Dependencies: none
+# Tags: nanoisa, nanovirt, nano_vm, nvm2c, cross-backend, shadow-tested, native-compatible, nanoisa-compatible
+# Expected Output: result 42
+#
+# Try all three routes (from the repository root):
+#   make -C examples nanoisa-tour
+# or by hand:
+#   bin/nano_virt examples/nanoisa/nanovirt_stack_machine.nano --emit-nvm -o /tmp/sm.nvm
+#   bin/nano_vm /tmp/sm.nvm                 # sandboxed bytecode
+#   bin/nanoisa dump /tmp/sm.nvm | head     # the NanoISA it lowered to
+#   bin/nvm2c /tmp/sm.nvm -o /tmp/sm.c && cc -std=c11 /tmp/sm.c -o /tmp/sm -lm && /tmp/sm
+
+# I interpret a tiny stack language. Opcodes:
+#   0 n = PUSH n, 1 = ADD, 2 = MUL, 3 = SUB, 4 = HALT
+let OP_PUSH: int = 0
+let OP_ADD: int = 1
+let OP_MUL: int = 2
+let OP_SUB: int = 3
+let OP_HALT: int = 4
+
+fn apply(op: int, a: int, b: int) -> int {
+    if (== op OP_ADD) { return (+ a b) }
+    if (== op OP_MUL) { return (* a b) }
+    return (- a b)
+}
+
+shadow apply {
+    assert (== (apply OP_ADD 2 3) 5)
+    assert (== (apply OP_MUL 6 7) 42)
+    assert (== (apply OP_SUB 9 4) 5)
+}
+
+fn run_program(code: array<int>) -> int {
+    let mut stack: array<int> = [0, 0, 0, 0, 0, 0, 0, 0]
+    let mut sp: int = 0
+    let mut pc: int = 0
+    let mut running: bool = true
+    while (and running (< pc (array_length code))) {
+        let op: int = (at code pc)
+        if (== op OP_PUSH) {
+            (array_set stack sp (at code (+ pc 1)))
+            set sp (+ sp 1)
+            set pc (+ pc 2)
+        } else {
+            if (== op OP_HALT) {
+                set running false
+            } else {
+                let b: int = (at stack (- sp 1))
+                let a: int = (at stack (- sp 2))
+                (array_set stack (- sp 2) (apply op a b))
+                set sp (- sp 1)
+                set pc (+ pc 1)
+            }
+        }
+    }
+    return (at stack (- sp 1))
+}
+
+shadow run_program {
+    assert (== (run_program [0, 2, 0, 3, 1, 4]) 5)
+    assert (== (run_program [0, 6, 0, 7, 2, 0, 2, 3, 4]) 40)
+}
+
+fn main() -> int {
+    let result: int = (run_program [0, 6, 0, 7, 2, 4])
+    (println (+ "result " (int_to_string result)))
+    return (- result 42)
+}
+
+shadow main {
+    assert (== (main) 0)
+}

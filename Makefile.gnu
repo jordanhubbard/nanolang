@@ -6939,6 +6939,13 @@ test-quick test-units: test-pre-release-examples
 test-pre-release-examples:
 	python3 -m unittest -v tests.test_pre_release_examples
 
+.PHONY: test-examples-index
+# I keep docs/EXAMPLES_INDEX.md, the example docs and examples/ aligned, and run the
+# v5.2.0 REPL session and NanoISA tour when their binaries exist (#1688).
+test-quick test-units: test-examples-index
+test-examples-index:
+	python3 -m unittest -v tests.test_examples_index
+
 .PHONY: test-one-ir-product-invariants
 # I attach this to test-quick too, because my hosted CI runs test-quick and not test-units; it takes under a second.
 test-quick test-units: test-one-ir-product-invariants
@@ -7408,6 +7415,19 @@ test-nanovirt-shadow-diagnostics: nano_virt nano_vm
 	python3 -m unittest -v tests.test_nanovirt_shadow_diagnostics_1637
 
 test-units: test-nanovirt-shadow-diagnostics
+
+# Issue #1133: I call real JSON/filesystem array artifacts through their actual
+# DynArray producer/cleanup function types under Clang function-type checks.
+.PHONY: test-array-adapter-function-types
+test-array-adapter-function-types: nvm2c $(BIN_DIR)/nanoisa
+	python3 -m unittest -v tests.test_array_adapter_function_types
+test-nvm2c: test-array-adapter-function-types
+
+.PHONY: test-cstr-substring-bounds
+test-cstr-substring-bounds:
+	python3 -m unittest -v tests.test_cstr_substring_bounds
+
+test-units: test-cstr-substring-bounds
 
 # I exercise #1280 publication controls with fake outward commands and no native build.
 .PHONY: test-release-publication
