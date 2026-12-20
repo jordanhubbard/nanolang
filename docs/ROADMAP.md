@@ -77,7 +77,7 @@
 
 ## My sanitizer image-producer correction
 
-- [ ] Under [#1736](https://github.com/jordanhubbard/nanolang/issues/1736) I check the #1048 logging wrapper, its container command, and my explicit host shells. I verify the immutable image producer reaches its read-only root, instrumented execution, and checkpoint transport checks in hosted CI.
+- [x] Under [#1736](https://github.com/jordanhubbard/nanolang/issues/1736) I check the #1048 logging wrapper, its container command, and my explicit host shells. My [corrected hosted smoke](https://github.com/jordanhubbard/nanolang/actions/runs/50652881776/job/156298255597) passes 20 enclosed tests, executes instrumented probes in the read-only image, restores the exact checkpoint in a second container, refuses changed identity, and uploads the verified archive.
 
 - [x] Under #1053 I preserve run48002728424's image-build log: Docker exports and unpacks an OCI manifest list, then my archive inspector raises KeyError(config). I distinguish this gate-machinery source failure from a compiler/sanitizer product failure or an infrastructure build failure; my prior log-reader AssertionError was only a bounded-transfer inspection failure.
 - [x] I preserve the passing native config-ID archive control and reproduce the old inspector against its retained nested-index replay fixture and reuse my existing 5.1 OCI index-to-runnable-manifest-to-config repair, retaining digest/size/platform/attestation refusal checks. Under #1360 I remove only stale retired-coverage assertions/probes from the image smoke fixture; sanitizer transport/provenance and product assertions stay required.
