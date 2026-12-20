@@ -1,0 +1,76 @@
+# I keep C-keyword struct and union field names legal in native C (#1632).
+# Declarations, constructors, reads, spread, destructuring and
+# match payloads must all agree on one C member spelling.
+
+union Shape {
+    Small { volatile: int },
+    Big { register: string, unsigned: bool }
+}
+
+struct Box {
+    default: int,
+    static: string,
+    signed: bool
+}
+
+struct Crate {
+    char: Box,
+    typedef: Shape,
+    NULL: int
+}
+
+fn area(s: Shape) -> int {
+    match s {
+        Small(v) => { return v.volatile }
+        Big(b) => {
+            if b.unsigned { return (str_length b.register) }
+            return (- 0 (str_length b.register))
+        }
+    }
+}
+
+shadow area {
+    assert (== (area Shape.Small { volatile: 3 }) 3)
+    assert (== (area Shape.Big { register: "ab", unsigned: false }) -2)
+}
+
+fn widen(b: Box) -> Box {
+    return {..b, default: (* b.default 10)}
+}
+
+shadow widen {
+    let b: Box = (widen Box { default: 2, static: "s", signed: false })
+    assert (== b.default 20)
+    assert (== b.static "s")
+}
+
+fn total(c: Crate) -> int {
+    let Box { default, static, signed } = c.char
+    let mut sum: int = (+ default (+ (str_length static) c.NULL))
+    if signed { set sum (+ sum (area c.typedef)) }
+    return sum
+}
+
+shadow total {
+    let c: Crate = Crate { char: Box { default: 1, static: "x", signed: true },
+                           typedef: Shape.Small { volatile: 5 }, NULL: 100 }
+    assert (== (total c) 107)
+}
+
+fn main() -> int {
+    let b: Box = Box { default: 4, static: "hi", signed: true }
+    (println b.default)
+    (println b.static)
+    (println b.signed)
+    (println (area Shape.Small { volatile: 7 }))
+    (println (area Shape.Big { register: "abcd", unsigned: true }))
+    let w: Box = (widen b)
+    (println w.default)
+    (println w.static)
+    let c: Crate = Crate { char: w, typedef: Shape.Big { register: "xyz", unsigned: true }, NULL: 9 }
+    (println (total c))
+    (println c.char.default)
+    return 0
+}
+
+shadow main { assert (== (main) 0) }

@@ -48,6 +48,8 @@ static struct {
     size_t last_collection_usage; /* Usage at last collection (hysteresis) */
     bool cycle_detection_enabled;
     bool initialized;
+    bool shutting_down;         /* Shutdown finalizers are running */
+    void* shutdown_owner;       /* Owner whose shutdown finalizer is running */
 } gc_state = {
     .all_objects = NULL,
     .stats = {0},
@@ -182,30 +184,65 @@ void gc_init(void) {
     gc_state.initialized = true;
 }
 
-/* Shutdown GC */
+/* Shutdown GC
+ *
+ * Shutdown release/reentry boundary (#1365): finalizers may call gc_release on
+ * other live owners, which frees them immediately. I therefore never keep a
+ * saved next pointer across a finalizer. I detach the current owner from the
+ * live list first, run its finalizer while it is still registered (so it can
+ * see itself and every still-live owner as managed), then unregister and free
+ * it, and pick the next owner from the updated live head.
+ *
+ * While shutdown runs:
+ * - releasing the owner whose finalizer is active is ignored; shutdown
+ *   reclaims it when the callback returns (no double finalization);
+ * - releasing any other owner behaves normally (immediate free at zero);
+ * - retired owners are no longer registered, so releasing them is a no-op;
+ * - gc_alloc refuses new owners and returns NULL (#1364);
+ * - a recursive gc_shutdown is a no-op.
+ */
 void gc_shutdown(void) {
-    if (!gc_state.initialized) {
+    if (!gc_state.initialized || gc_state.shutting_down) {
         return;
     }
-    
-    /* Free all remaining objects */
-    GCHeader* current = gc_state.all_objects;
-    while (current != NULL) {
-        GCHeader* next = current->next;
+    gc_state.shutting_down = true;
+
+    while (gc_state.all_objects != NULL) {
+        GCHeader* current = gc_state.all_objects;
+        void* ptr = gc_header_to_ptr(current);
+
+        gc_state.all_objects = current->next;
+        if (gc_state.all_objects != NULL) {
+            gc_state.all_objects->prev = NULL;
+        }
+        current->next = NULL;
+        current->prev = NULL;
+
+        gc_state.shutdown_owner = ptr;
         gc_destroy_object(current, false);
+        gc_state.shutdown_owner = NULL;
+
+        gc_hash_remove(ptr);
+        gc_state.stats.total_freed += current->size;
+        gc_state.stats.current_usage -= current->size;
+        gc_state.stats.num_objects--;
         free(current);
-        current = next;
     }
-    
+
     /* Clear hash table */
     gc_hash_clear();
-    
+
     gc_state.all_objects = NULL;
     gc_state.initialized = false;
+    gc_state.shutting_down = false;
 }
 
 /* Allocate GC-managed object */
 void* gc_alloc(size_t size, GCObjectType type) {
+    /* I cannot publish a new owner while shutdown finalizers retire my list. */
+    if (gc_state.shutting_down) {
+        return NULL;
+    }
     if (!gc_state.initialized) {
         gc_init();
     }
@@ -263,6 +300,10 @@ void gc_retain(void* ptr) {
 /* Decrement reference count and potentially free */
 void gc_release(void* ptr) {
     if (ptr == NULL) {
+        return;
+    }
+    /* Shutdown reclaims the owner whose finalizer is running when it returns. */
+    if (gc_state.shutting_down && ptr == gc_state.shutdown_owner) {
         return;
     }
 

@@ -1,8 +1,8 @@
 # My Examples Index
 
-Last audited: 2026-09-04.
+Last audited: 2026-12-18 (v5.2.0 refresh, #1688).
 
-I have 247 `.nano` files under `examples/`: 9 at the directory root and 238 below category directories. This count includes the generated OPL output fixture. I count files on disk; deleted sketches do not remain examples by reputation alone.
+I have 252 `.nano` files under `examples/`: 9 at the directory root and 243 below category directories. This count includes the generated OPL output fixture and two library sources that are imported rather than run (`examples/ffi/native_checksum/native_checksum.nano`, `examples/large_project/src/`). I count files on disk; deleted sketches do not remain examples by reputation alone. `make test-examples-index` (`scripts/check_examples_index.py`) fails when these counts, the table below, or any example path cited here drifts from the tree.
 
 This file is the source of truth for my public examples. `examples/README.md` and `docs/LEARNING_PATH.md` point here instead of keeping their own stale catalogs.
 
@@ -58,7 +58,7 @@ Use these build labels:
 | Directory | `.nano` files | Track |
 | --- | ---: | --- |
 | `examples/` | 9 | tools, launchers, root showcases, `bench_sample.nano` |
-| `examples/advanced/` | 25 | modules and advanced language demos |
+| `examples/advanced/` | 21 | modules and advanced language demos |
 | `examples/api_lessons/` | 41 | focused API lessons |
 | `examples/audio/` | 6 | audio modules and showcases |
 | `examples/cross_backend/` | 1 | cross-backend learn fixture |
@@ -66,15 +66,19 @@ Use these build labels:
 | `examples/debug/` | 4 | diagnostics, logging, property tests |
 | `examples/diagnostics/` | 1 | expected-failure diagnostics |
 | `examples/emacs/` | 4 | SDL editor plus keymap and buffer helpers |
+| `examples/ffi/` | 1 | native/FFI program over an example-local C module |
+| `examples/ffi/native_checksum/` | 1 | internal: the imported FFI wrapper module (with `module.json` and C source) |
 | `examples/games/` | 3 | SDL game showcases |
 | `examples/gpu/` | 6 | GPU modules |
 | `examples/graphics/` | 19 | SDL and OpenGL-adjacent visual examples |
 | `examples/hello_pkg/` | 1 | package manifest example |
 | `examples/integration/` | 1 | deterministic integration fixture |
-| `examples/language/` | 69 | core language learning path |
-| `examples/large_project/` | 3 | real multi-file package example |
+| `examples/language/` | 72 | core language learning path |
+| `examples/large_project/` | 1 | real multi-file package example (`main.nano`) |
+| `examples/large_project/src/` | 2 | the package's imported source modules |
 | `examples/lib/` | 5 | internal launcher/editor support |
 | `examples/mujoco/` | 6 | MuJoCo modules |
+| `examples/nanoisa/` | 1 | NanoVirt/NanoISA tour (plus two `.nasm` assembly sources) |
 | `examples/network/` | 2 | HTTP server modules |
 | `examples/opengl/` | 7 | OpenGL modules |
 | `examples/opl/` | 12 | parser/compiler showcase |
@@ -82,6 +86,8 @@ Use these build labels:
 | `examples/physics/` | 6 | Bullet physics modules |
 | `examples/playground/` | 1 | playground server |
 | `examples/properties/` | 1 | formal property illustration |
+| `examples/repl/` | 1 | REPL session library, script and expected results |
+| `examples/services/` | 2 | NSI File and Socket service clients with their catalogs |
 | `examples/terminal/` | 3 | ncurses modules |
 | `examples/verified/` | 9 | verified-subset examples |
 
@@ -113,10 +119,30 @@ Start here. These examples are deterministic and useful for learning the languag
 22. `examples/language/nl_hashmap.nano`
 23. `examples/language/nl_types_tuple.nano`
 24. `examples/language/nl_result_propagation.nano`
-25. `examples/language/nl_affine_resource_demo.nano`
-26. `examples/advanced/testing_strategies.nano`
-27. `examples/cross_backend/hello_cross_backend.nano`
-28. `examples/integration/file_pipeline.nano`
+25. `examples/language/nl_records_unions.nano`
+26. `examples/language/nl_affine_resource_demo.nano`
+27. `examples/language/nl_ownership_borrows.nano`
+28. `examples/repl/repl_inventory.nano`
+29. `examples/advanced/testing_strategies.nano`
+30. `examples/cross_backend/hello_cross_backend.nano`
+31. `examples/nanoisa/nanovirt_stack_machine.nano`
+32. `examples/integration/file_pipeline.nano`
+
+## v5.2.0 Feature Coverage
+
+Each 5.2.0 headline surface has at least one example that `make examples` builds on a stock Linux host and that `make vm-examples` lowers to NanoISA. `scripts/check_examples_index.py` fails if any file in this table disappears or drops out of this index.
+
+| Feature | Examples | How I check it |
+| --- | --- | --- |
+| ownership / affine | `examples/language/nl_affine_resource_demo.nano` (consume once), `examples/language/nl_ownership_borrows.nano` (`&T` and `&mut T` borrows, two resource types) | Native, interpreter and `nano_vm` all exit 0; use-after-consume and a leaked owner are compile errors. |
+| records / unions | `examples/language/nl_records_unions.nano` (nested records, destructuring, union payload records, guarded `match`) | Shadows on every helper; prints `total 48` natively and in `nano_vm`. |
+| NanoISA / NanoVirt | `examples/nanoisa/nanovirt_stack_machine.nano`, `examples/nanoisa/nanolang_shapes.nasm` | `make -C examples nanoisa-tour` compiles once natively, once to `.nvm` for `nano_vm`, and once through `nvm2c`, then requires identical output and prints the `nanoisa dump` of `main`. |
+| File / Result services | `examples/services/file_service_roundtrip.nano` with `examples/services/filesystem.nsi.json` | Service shadows run at build time under `--allow-temporary-files` (declared in its `# Grants:` header). The program exits 42 with the grant and 1 without it. |
+| Socket service | `examples/services/socket_service_client.nano` with `examples/services/net.nsi.json` and `examples/services/byte_echo_server.py` | Built with `--allow-tcp-connections`; only the pure `Endpoint` shadow runs at build time. Exits 42 against the echo peer, 251 (`-5`) with no peer. |
+| REPL | `examples/repl/repl_inventory.nano`, `examples/repl/repl_inventory.session`, `examples/language/full_repl.nano` | `make -C examples repl-session` drives `bin/nanolang-repl` with the session and diffs every `=> ` result against `repl/repl_inventory.expected`. |
+| native / FFI | `examples/ffi/ffi_native_module.nano` over `examples/ffi/native_checksum/module.json` (own C source), `examples/advanced/ffi_tutorial.nano` (libc) | The module build compiles `native_checksum.c`; the same program runs under `nano_vm` through FFI. |
+
+Service examples declare their host grants in a `# Grants:` header line. `examples/Makefile` and `tests/test_vm_examples_coverage.sh` read that line, so a grant is stated once, beside the code that needs it.
 
 ## Progressions
 
@@ -160,7 +186,9 @@ This turns several overlapping math examples into increasing algorithmic weight.
 
 ### REPL
 
-`examples/language/full_repl.nano` is the canonical REPL example. The staged compile-and-execute variants were removed after their useful behavior was consolidated into it.
+`examples/language/full_repl.nano` is the canonical REPL implementation written in NanoLang. The staged compile-and-execute variants were removed after their useful behavior was consolidated into it.
+
+`examples/repl/repl_inventory.nano` teaches the shipped `bin/nanolang-repl`: `:load` a file, build records interactively, call loaded functions, define a function with its shadow on one line, and list bindings with `:env`. `make -C examples repl-session` replays `examples/repl/repl_inventory.session` and checks the results.
 
 ### Forth
 
@@ -173,6 +201,9 @@ These examples demonstrate module surfaces. They are useful, but they are not al
 | Module Area | Examples | Build |
 | --- | --- | --- |
 | JSON | `examples/data/json_demo.nano`, `examples/opl/opl_json.nano` | local |
+| NSI File service | `examples/services/file_service_roundtrip.nano` | local; build grant `--allow-temporary-files` |
+| NSI Socket service | `examples/services/socket_service_client.nano` | network at run time; build grant `--allow-tcp-connections` |
+| native FFI module | `examples/ffi/ffi_native_module.nano` | local; needs a C compiler for `native_checksum.c` |
 | regex | `examples/advanced/regex_demo_simple.nano`, `examples/advanced/regex_demo.nano` | missing or external module status must be checked before claiming local |
 | datetime | `examples/advanced/datetime_demo.nano` | local; included in native and NanoVM example selection |
 | checked math | `examples/language/nl_checked_math_demo.nano` | local |
@@ -273,6 +304,10 @@ These are the overlaps found in the audit and how I now classify them.
 | SDL_image | Keep the demo, sprite animation, and tiled-background progression; the test and effects duplicates are removed. |
 | row polymorphism | Mark conceptual files as `concept` until the compiler accepts them as ordinary examples. |
 | network and AI | Keep the two local HTTP server examples in Modules. Use the rewritten offline issue-triage example for deterministic prompt construction; there is no current live curl, REST API, GitHub, or OpenAI example. |
+| MAC task demos | **Retired** `advanced/mac_assert_with_task.nano`, `advanced/mac_basic_usage.nano` and `advanced/mac_workflow_automation.nano` (v5.2.0). MAC is no longer my task ledger (GitHub Issues is), and all three were permanently excluded from `make examples`. |
+| unsafe blocks | **Retired** `advanced/unsafe_demo.nano` (v5.2.0); it duplicated `examples/language/nl_unsafe_demo.nano`, which is the one the learning path uses. |
+| silently unbuilt language examples | `nl_pi_calculator`, `nl_pi_chudnovsky`, `nl_control_match`, `nl_filter_map_fold`, `nl_first_class_functions` and the `nl_function_*` files compile and run under `nanoc_c`, so `make examples` builds them again (v5.2.0). The old exclusion now applies only to self-hosted compilers. |
+| FFI | Keep `advanced/ffi_tutorial.nano` for direct libc calls and `ffi/ffi_native_module.nano` for shipping your own C through `module.json`; they answer different questions. |
 
 ## Missing Coverage
 
@@ -280,10 +315,10 @@ These gaps remain visible so future work does not rediscover them.
 
 | Gap | Current state | Next useful example |
 | --- | --- | --- |
-| resource and affine types | Added `nl_affine_resource_demo.nano`. | Add negative expected-failure fixtures for leak and use-after-consume diagnostics. |
+| resource and affine types | `nl_affine_resource_demo.nano` and `nl_ownership_borrows.nano`. | Add negative expected-failure fixtures for leak and use-after-consume diagnostics. Widen the borrow example once NanoVirt's borrow profile admits more than one helper, string output in `main`, and a shadow that calls `main`. |
 | LLM diagnostics | Added `examples/diagnostics/llm_diags_type_mismatch.nano`. | Add scripted golden JSON tests for `--llm-diags-json`. |
 | package manifests | Fixed `hello_pkg` and added `examples/large_project/`. | Add registry publish/install dry-run once the registry CLI is stable. |
-| cross-backend execution | Added `hello_cross_backend.nano`. | Add a small runner that executes native, VM, and WASM when those backends are present. |
+| cross-backend execution | `hello_cross_backend.nano`; `make -C examples nanoisa-tour` compares native, `nano_vm` and `nvm2c` output for `nanoisa/nanovirt_stack_machine.nano`. | Add WASM to the tour when that backend is present. |
 | deterministic integrations | Added `file_pipeline.nano`. | Add local HTTP fixture with fixed input and no internet dependency. |
 | stdlib modules | `examples/api_lessons/` covers supported module paths including `modules/std/result.nano`, `modules/std/collections/set.nano`, binary, env, fs, stdio, stringbuilder, array utilities, JSON, logging, math, PEG, and process surfaces. | The deleted root `stdlib/` option, list, iter, map, set, string, result, and async files are not supported modules. Add examples only after a supported module exists under `modules/std/` or the capability is built in. |
 | internal module tools | `modules/tools/dep_locator.nano` is an internal CLI/tool implementation sketch. The supported dependency locator is `modules/tools/dep_locator.sh`, documented in `modules/tools/README.md` and used by the module build flow. | Do not add it to the sample browser as an API lesson unless it becomes an importable module API. |
