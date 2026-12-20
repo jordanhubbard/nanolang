@@ -4831,3 +4831,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-20T23:23:47Z] I verify my original standard-root, direct collection and import-alias fixtures on PR #1168 through legacy native and both NanoVM producers (#1199). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-20T23:39:29Z] I qualify the original collection and checked Builder thread assertions with native Linux ARM64 GCC 13 at unchanged flags and limits (#1198). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-20T23:45:36Z] I retain standalone REPL ASTs and sources beyond 4,096 inputs and release them at session teardown (#1743). (task:01a29595, by:Software Engineer/software_engineer)
+- [2026-12-20T23:54:42Z] I keep unsupported-opcode refusal and prior-output preservation under test beside my opaque-null C AOT checks (#1194). (task:01a274ef, by:Software Engineer/software_engineer)

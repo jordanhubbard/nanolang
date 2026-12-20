@@ -130,6 +130,19 @@ class Nvm2cOpaqueNull(unittest.TestCase):
         self.assertIn('incompatible stack kinds at a join', result.stderr)
         self.assertEqual(output.read_text(), 'prior output')
 
+    def test_unsupported_opcode_preserves_prior_output(self):
+        nvm = self.module('.string sample "sample"\n' + MAIN +
+                          'PUSH_STR sample\nSTR_TO_UPPER\nPRINTLN\n' + TAIL)
+        vm = self.run_cmd([ROOT / 'bin/nano_vm', nvm])
+        self.assertEqual(vm.stdout, 'SAMPLE\n')
+        output = self.work / 'prior.c'
+        prior = b'I preserve prior output.\n'
+        output.write_bytes(prior)
+        result = self.run_cmd([ROOT / 'bin/nvm2c', nvm, '-o', output], ok=False)
+        self.assertEqual(result.returncode, 1, result.stderr)
+        self.assertIn('unsupported opcode STR_TO_UPPER (0x4A)', result.stderr)
+        self.assertEqual(output.read_bytes(), prior)
+
 
 if __name__ == '__main__':
     unittest.main()
