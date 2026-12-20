@@ -813,6 +813,14 @@ test-repl-callable-lifetimes: repl
 test-units: test-repl-callable-lifetimes
 .PHONY: test-repl-callable-lifetimes
 
+# #1743: I check process teardown as well as output on either side of 4,096.
+.PHONY: test-repl-program-lifetimes
+test-repl-program-lifetimes: repl
+	$(if $(filter Linux,$(UNAME_S)),ASAN_OPTIONS="$${ASAN_OPTIONS:+$$ASAN_OPTIONS:}detect_leaks=1") \
+		NANO_REPL=$(REPL_BINARY) python3 -m unittest -v tests.test_repl_callable_lifetimes.ReplProgramLifetimes
+
+test-units: test-repl-program-lifetimes
+
 # #1641: I report unchanged reloads and list public module exports.
 .PHONY: test-repl-hotreload
 test-repl-hotreload: repl

@@ -128,31 +128,50 @@ static void print_help(void) {
 
 /* --- AST lifetime management ---------------------------------------------- */
 /*
- * Function bodies registered in the environment reference nodes inside the
- * program ASTs.  We must keep every program AST alive as long as the
- * environment is alive, then free them all at session end.
+ * I retain programs and their source until the environment that borrows from
+ * them retires.
  */
-#define REPL_MAX_PROGRAMS 4096
+typedef struct {
+    ASTNode *program;
+    char *source;
+} ReplProgram;
 
-static ASTNode *g_repl_programs[REPL_MAX_PROGRAMS];
-static char    *g_repl_sources[REPL_MAX_PROGRAMS];
-static int      g_repl_program_count = 0;
+typedef struct {
+    ReplProgram *items;
+    size_t count, capacity;
+    bool retire;
+} ReplPrograms;
 
-static void repl_track(ASTNode *prog, char *src) {
-    if (g_repl_program_count < REPL_MAX_PROGRAMS) {
-        g_repl_programs[g_repl_program_count] = prog;
-        g_repl_sources[g_repl_program_count]  = src;
-        g_repl_program_count++;
-    }
-    /* Beyond the limit: AST leaks for the session -- acceptable in a REPL. */
+static bool repl_reserve_program(ReplPrograms *programs) {
+    if (programs->count < programs->capacity) return true;
+    size_t max = SIZE_MAX / sizeof *programs->items;
+    if (programs->capacity > max / 2) return false;
+    size_t capacity = programs->capacity ? programs->capacity * 2 : 64;
+    ReplProgram *items = realloc(programs->items, capacity * sizeof *items);
+    if (!items) return false;
+    programs->items = items;
+    programs->capacity = capacity;
+    return true;
 }
 
-static void repl_free_all(void) {
-    for (int i = 0; i < g_repl_program_count; i++) {
-        free_ast(g_repl_programs[i]);
-        free(g_repl_sources[i]);
+/* I consume both allocations even if I cannot admit the input. */
+static bool repl_track(ReplPrograms *programs, ASTNode *program, char *source) {
+    if (!repl_reserve_program(programs)) {
+        free_ast(program);
+        free(source);
+        fprintf(stderr, "error: I rejected this REPL input because I could not retain it\n");
+        return false;
     }
-    g_repl_program_count = 0;
+    programs->items[programs->count++] = (ReplProgram){program, source};
+    return true;
+}
+
+static void repl_free_all(ReplPrograms *programs) {
+    for (size_t i = 0; i < programs->count; i++) {
+        free_ast(programs->items[i].program);
+        free(programs->items[i].source);
+    }
+    free(programs->items);
 }
 
 /* ── Source history for :save ──────────────────────────────────────────────
@@ -219,8 +238,6 @@ typedef struct {
     bool builtins_registered;
 } ReplCheckpoint;
 
-static void repl_track(ASTNode *prog, char *src);
-
 static void repl_checkpoint_take(Environment *env, ReplCheckpoint *cp) {
     memset(cp, 0, sizeof *cp);
     cp->symbols = env->symbol_count;
@@ -286,7 +303,8 @@ static void *repl_take_tail(void *array, int *count, int keep, size_t size, int 
     return tail;
 }
 
-static void repl_checkpoint_restore(Environment *env, ReplCheckpoint *cp) {
+static void repl_checkpoint_restore(Environment *env, ReplCheckpoint *cp,
+                                    ReplPrograms *programs) {
     /* Checker placeholders and header constants: names and nominal names are
      * owned; an unevaluated input never stored a runtime value in them. */
     if (env->symbol_count > cp->symbols) {
@@ -388,10 +406,17 @@ static void repl_checkpoint_restore(Environment *env, ReplCheckpoint *cp) {
     env->builtins_registered = cp->builtins_registered;
 
     while (module_cache_count() > cp->module_cache) {
+        /* If I cannot take ownership, the cache keeps the ASTs until teardown.
+         * I retire the session so a later import cannot see a withdrawn module. */
+        if (!repl_reserve_program(programs)) {
+            fprintf(stderr, "error: I am closing the REPL because I could not retain withdrawn modules\n");
+            programs->retire = true;
+            break;
+        }
         ASTNode *ast = module_cache_pop();
         /* Withdrawn declarations may still be borrowed by diagnostics state;
          * the session frees these ASTs with its own programs. */
-        if (ast) repl_track(ast, NULL);
+        if (ast) programs->items[programs->count++] = (ReplProgram){ast, NULL};
     }
 
     free_environment(scratch);
@@ -480,7 +505,8 @@ static void attach_checked_let(Environment *env, int before_eval, ReplCheckedLet
 }
 
 /* Returns false when the input is rejected by the checker (nothing evaluated). */
-static bool admit_program(ASTNode *program, Environment *env, const char *origin) {
+static bool admit_program(ASTNode *program, Environment *env, const char *origin,
+                          ReplPrograms *programs) {
     ReplCheckpoint checkpoint;
     repl_checkpoint_take(env, &checkpoint);
 
@@ -488,7 +514,7 @@ static bool admit_program(ASTNode *program, Environment *env, const char *origin
     bool imported = process_imports(program, env, mods, origin);
     free_module_list(mods);
     if (!imported) {
-        repl_checkpoint_restore(env, &checkpoint);
+        repl_checkpoint_restore(env, &checkpoint, programs);
         fprintf(stderr, "error: input rejected: an import failed; nothing published\n");
         return false;
     }
@@ -496,7 +522,7 @@ static bool admit_program(ASTNode *program, Environment *env, const char *origin
     int before = env->symbol_count;
     bool ok = type_check_module(program, env);
     if (!ok) {
-        repl_checkpoint_restore(env, &checkpoint);
+        repl_checkpoint_restore(env, &checkpoint, programs);
         fprintf(stderr, "error: input rejected by the type checker; nothing evaluated\n");
         return false;
     }
@@ -531,47 +557,43 @@ static bool admit_program(ASTNode *program, Environment *env, const char *origin
     return true;
 }
 
-/* ── Shared: parse + eval file source into an env ──────────────────────── */
+/* ── :load <file> — eval file contents in current env ─────────────────── */
 
-static int eval_source_into_env(const char *path, const char *src, Environment *env,
-                                 bool adopt_ast) {
+/* I consume the heap-allocated source on each path. */
+static int eval_file_source(const char *path, char *src, Environment *env,
+                            ReplPrograms *programs) {
     int token_count = 0;
     Token *tokens = tokenize(src, &token_count);
     if (!tokens) {
         fprintf(stderr, "error: lexing '%s' failed\n", path);
+        free(src);
         return -1;
     }
     ASTNode *program = parse_repl_input(tokens, token_count);
     free_tokens(tokens, token_count);
     if (!program) {
         fprintf(stderr, "error: parsing '%s' failed\n", path);
+        free(src);
         return -1;
     }
     if (program->type != AST_PROGRAM || program->as.program.count == 0) {
         free_ast(program);
+        free(src);
         return 0;
     }
-    if (adopt_ast) {
-        repl_track(program, (char *)src); /* caller must pass heap-alloc src */
-    }
+    if (!repl_track(programs, program, src)) return -1;
     int count = program->as.program.count;
-    bool ok = admit_program(program, env, path);
-    if (!adopt_ast) free_ast(program);
-    return ok ? count : -1;
+    return admit_program(program, env, path, programs) ? count : -1;
 }
 
-/* ── :load <file> — eval file contents in current env ─────────────────── */
-
-static void cmd_load(const char *path, Environment *env) {
+static void cmd_load(const char *path, Environment *env, ReplPrograms *programs) {
     char *src = read_file_contents(path);
     if (!src) { fprintf(stderr, "error: cannot open '%s'\n", path); return; }
     typecheck_set_current_file(path);
-    int n = eval_source_into_env(path, src, env, /*adopt_ast=*/true);
+    int n = eval_file_source(path, src, env, programs);
     typecheck_set_current_file("<repl>");
     if (n > 0) printf("; loaded %d definition(s) from '%s'\n", n, path);
     else if (n == 0) printf("(empty file '%s' — nothing loaded)\n", path);
-    /* src ownership transferred to repl_track on success; on error n==-1 and src leaked
-     * (acceptable — error path is rare). */
 }
 
 /* ── :save <file> — write session source history to file ──────────────── */
@@ -669,7 +691,7 @@ typedef struct {
     bool unchanged;
 } ReplPatch;
 
-static void cmd_reload(const char *path, Environment *env) {
+static void cmd_reload(const char *path, Environment *env, ReplPrograms *programs) {
     char *src = read_file_contents(path);
     if (!src) { fprintf(stderr, "error: cannot open '%s'\n", path); return; }
 
@@ -772,7 +794,11 @@ static void cmd_reload(const char *path, Environment *env) {
 
     /* I keep the AST only if the live environment can borrow from it. */
     bool adopted = new_count > 0 || patch_count > unchanged_count;
-    if (adopted) repl_track(program, src);
+    if (adopted && !repl_track(programs, program, src)) {
+        free(new_items);
+        free(patches);
+        return;
+    }
 
     /* New functions are registered by the checker in the live environment,
      * which then owns their checker allocations. A rejection withdraws them
@@ -791,7 +817,7 @@ static void cmd_reload(const char *path, Environment *env) {
          * session variables; ordinary admission drops them the same way. */
         if (added_ok) drop_checker_placeholders(env, symbols_before);
         if (!added_ok) {
-            repl_checkpoint_restore(env, &checkpoint);
+            repl_checkpoint_restore(env, &checkpoint, programs);
             free(new_items); free(patches);
             fprintf(stderr, "error: '%s' new functions failed type checking — nothing reloaded\n", path);
             return;
@@ -825,7 +851,7 @@ static void cmd_reload(const char *path, Environment *env) {
 
 int run_repl(void) {
     print_banner();
-    g_repl_program_count = 0;
+    ReplPrograms programs = {0};
 
     clear_module_cache();
     Environment *env = create_environment();
@@ -834,7 +860,7 @@ int run_repl(void) {
     typecheck_set_current_file("<repl>");
 
     bool running = true;
-    while (running) {
+    while (running && !programs.retire) {
         char *src = read_input();
         if (!src) {
             printf("\n");
@@ -898,7 +924,7 @@ int run_repl(void) {
                 fprintf(stderr, "Usage: :reload <file.nano>\n");
             } else {
                 /* [wasm] note: WASM hot-reload is not supported; use interpreter mode */
-                cmd_reload(path, env);
+                cmd_reload(path, env, &programs);
             }
             free(src);
             continue;
@@ -908,7 +934,7 @@ int run_repl(void) {
         if (strncmp(trimmed, ":load ", 6) == 0) {
             const char *path = trimmed + 6;
             while (*path == ' ' || *path == '\t') path++;
-            cmd_load(path, env);
+            cmd_load(path, env, &programs);
             free(src);
             continue;
         }
@@ -926,7 +952,7 @@ int run_repl(void) {
         if (strncmp(trimmed, ":reload ", 8) == 0) {
             const char *path = trimmed + 8;
             while (*path == ' ' || *path == '\t') path++;
-            cmd_reload(path, env);
+            cmd_reload(path, env, &programs);
             free(src);
             continue;
         }
@@ -957,16 +983,16 @@ int run_repl(void) {
 
         /* Keep the AST and source alive: function bodies registered in the env
          * reference nodes inside this program -- freeing early causes crashes. */
-        repl_track(program, src);
+        if (!repl_track(&programs, program, src)) continue;
 
         /* Check, then evaluate with checked nominal metadata retained. Only
          * accepted input enters the :save history (#1225/#1227). */
-        if (admit_program(program, env, "<repl>")) repl_history_append(trimmed);
+        if (admit_program(program, env, "<repl>", &programs)) repl_history_append(trimmed);
     }
 
     free_environment(env);
-    repl_free_all();
+    repl_free_all(&programs);
     repl_history_free();
     clear_module_cache();
-    return 0;
+    return programs.retire ? 1 : 0;
 }

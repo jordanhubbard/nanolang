@@ -180,5 +180,46 @@ shadow pick { assert (== ((pick) 2) 3) }
         self.assertIn("vector2d", listing(out, "Loaded modules:"))
 
 
+class ReplProgramLifetimes(unittest.TestCase):
+    """I check output and process teardown across my former ownership limit."""
+
+    def test_interactive_inputs_at_and_past_old_limit(self):
+        for count in (4096, 4097):
+            with self.subTest(count=count):
+                rc, out, err = run_repl(["42"] * count, {})
+                self.assertEqual(rc, 0, err)
+                self.assertEqual(results(out), ["42"] * count)
+
+    def test_loaded_and_reloaded_functions_past_old_limit(self):
+        original = """\
+fn answer() -> int { return 17 }
+shadow answer { assert (== (answer) 17) }
+"""
+        replacement = """\
+fn answer() -> int { return 23 }
+shadow answer { assert (== (answer) 23) }
+"""
+        rc, out, err = run_repl(
+            ["42"] * 4097 + [
+                ":load @original.nano", "(answer)",
+                ":reload @replacement.nano", "(answer)",
+            ],
+            {"original.nano": original, "replacement.nano": replacement},
+        )
+        self.assertEqual(rc, 0, err)
+        self.assertEqual(results(out), ["42"] * 4097 + ["17", "23"])
+        self.assertIn("1 function(s) hot-patched, 0 new", out)
+
+    def test_load_releases_source_when_no_program_is_admitted(self):
+        rc, out, err = run_repl(
+            [":load @empty.nano", ":load @invalid.nano", "42"],
+            {"empty.nano": "", "invalid.nano": ")"},
+        )
+        self.assertEqual(rc, 0, err)
+        self.assertIn("empty file", out)
+        self.assertIn("parsing", err)
+        self.assertEqual(results(out), ["42"])
+
+
 if __name__ == "__main__":
     unittest.main()
