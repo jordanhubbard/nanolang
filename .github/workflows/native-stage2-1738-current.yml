@@ -1,0 +1,66 @@
+name: Native Stage2 qualification for current issue 1738 candidate
+
+on:
+  push:
+    branches: [verify/1738-current-stage2]
+
+permissions:
+  contents: read
+
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 110
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 895e7c5e7071856242b80930b065c969cff52307
+
+      - name: Install build prerequisites
+        timeout-minutes: 25
+        run: |
+          ./scripts/ci-apt-install.sh build-essential pkg-config libssl-dev libffi-dev \
+            libsqlite3-dev libsdl2-dev libsdl2-image-dev libsdl2-mixer-dev \
+            libsdl2-ttf-dev libutf8proc-dev libreadline-dev python3-yaml
+
+      - name: Build Stage2 and run both unchanged native cohorts
+        shell: bash
+        run: |
+          set -uo pipefail
+          receipt="$RUNNER_TEMP/native-stage2-1738"
+          mkdir -p "$receipt"
+          git rev-parse HEAD > "$receipt/revision.txt"
+          git diff --exit-code HEAD
+          uname -a > "$receipt/host.txt"
+          cc --version > "$receipt/cc.txt"
+          nproc >> "$receipt/host.txt"
+          free -h >> "$receipt/host.txt"
+          git hash-object Makefile.gnu tests/test_native_shadows.py \
+            tests/test_native_shadow_emitter.py tests/selfhost_shadow_emitter.nano \
+            > "$receipt/fixtures.git-hashes"
+          env -u NANO_SHADOW_TIMEOUT_SECONDS -u BOOTSTRAP_NANOISA_TIMEOUT \
+            make -j4 bin/nanoc_c nano_virt nano_vm nanoisa_dump nvm2c nvm2c-runtime \
+            2>&1 | tee "$receipt/tools.log"
+          test "${PIPESTATUS[0]}" = 0 || exit 1
+          /usr/bin/time -v -o "$receipt/bootstrap.time" env -u NANO_SHADOW_TIMEOUT_SECONDS \
+            -u BOOTSTRAP_NANOISA_TIMEOUT make bootstrap3 2>&1 | tee "$receipt/bootstrap.log"
+          test "${PIPESTATUS[0]}" = 0 || exit 1
+          cp bin/nanoc_bootstrap.json "$receipt/"
+          sha256sum bin/nanoc_stage{1,2}{,.nvm} > "$receipt/images.sha256"
+          env -u NANO_SHADOW_TIMEOUT_SECONDS make test-native-shadows 2>&1 | tee "$receipt/native.log"
+          native_rc="${PIPESTATUS[0]}"
+          /usr/bin/time -v -o "$receipt/emitter.time" env -u NANO_SHADOW_TIMEOUT_SECONDS \
+            make test-native-shadow-emitter 2>&1 | tee "$receipt/emitter.log"
+          emitter_rc="${PIPESTATUS[0]}"
+          printf '%s\n' "$native_rc" > "$receipt/native.rc"
+          printf '%s\n' "$emitter_rc" > "$receipt/emitter.rc"
+          sha256sum --check "$receipt/images.sha256"
+          git diff --exit-code HEAD
+          (( native_rc == 0 && emitter_rc == 0 ))
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-stage2-1738-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/native-stage2-1738
+          retention-days: 30
