@@ -297,6 +297,13 @@ release_test_target() {
     printf '%s\n' "${RELEASE_TEST_TARGET:-test-quick}"
 }
 
+stage_release_metadata() {
+    {
+        python3 scripts/litai_sdlc.py check-release-version "$1" --print-mirror-paths &&
+            printf '%s\0' CHANGELOG.md package.json src/version.h litai/docs/authority.md
+    } | git --literal-pathspecs add --pathspec-from-file=- --pathspec-file-nul
+}
+
 # Create git tag and release notes
 create_release() {
     local version=$1
@@ -341,7 +348,7 @@ EOF
     
     # Commit release metadata (if there are changes to commit)
     info "Committing release metadata..."
-    git add CHANGELOG.md package.json src/version.h litai/literate.project.json litai/docs/authority.md
+    stage_release_metadata "$version"
     if git diff --cached --quiet; then
         info "Release metadata already up to date, skipping commit"
     else
@@ -395,6 +402,7 @@ Co-authored-by: factory-droid[bot] <138933559+factory-droid[bot]@users.noreply.g
     git fetch origin
     git switch main
     git reset --hard origin/main
+    python3 scripts/litai_sdlc.py check-release-version "$version"
     info "Creating git tag v$version..."
     git tag -a "v$version" -m "Release v$version"
     git push origin "v$version"

@@ -17,9 +17,9 @@ DEFAULT_OUTPUT = ROOT / "package.json"
 
 
 def _set_json_pointer(doc: dict, pointer: str, value: str) -> None:
-    parts = [p.replace("~1", "/").replace("~0", "~") for p in pointer.lstrip("/").split("/") if p]
-    if not parts:
+    if not pointer.startswith("/"):
         raise ValueError(f"invalid JSON pointer: {pointer!r}")
+    parts = [p.replace("~1", "/").replace("~0", "~") for p in pointer[1:].split("/")]
     node = doc
     for part in parts[:-1]:
         node = node[part]
@@ -45,15 +45,6 @@ def generate(version: str, source: Path = DEFAULT_SOURCE, output: Path = DEFAULT
     if not re.fullmatch(r"\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?", version):
         raise ValueError(f"invalid release version: {version}")
     extension = json.loads(source.read_text())
-    mirror_updates: list[tuple[Path, dict]] = []
-    if litai_pin is not None:
-        pin = json.loads(litai_pin.read_text())
-        base = repo_root if repo_root is not None else ROOT
-        for mirror in pin.get("version_authority", {}).get("mirrors", []):
-            mirror_path = base / mirror["path"]
-            mirror_doc = json.loads(mirror_path.read_text())
-            _set_json_pointer(mirror_doc, mirror["json_pointer"], version)
-            mirror_updates.append((mirror_path, mirror_doc))
     package = {
         "name": "nanolang-repository",
         "version": version,
@@ -62,6 +53,17 @@ def generate(version: str, source: Path = DEFAULT_SOURCE, output: Path = DEFAULT
         "dependencies": extension.get("dependencies", {}),
         "devDependencies": extension.get("devDependencies", {}),
     }
+    output = output.absolute()
+    mirror_updates = {output: package}
+    if litai_pin is not None:
+        pin = json.loads(litai_pin.read_text(encoding="utf-8"))
+        base = repo_root if repo_root is not None else ROOT
+        for mirror in pin["version_authority"].get("mirrors", []):
+            mirror_path = (base / mirror["path"]).absolute()
+            if mirror_path not in mirror_updates:
+                mirror_updates[mirror_path] = json.loads(mirror_path.read_text(encoding="utf-8"))
+            _set_json_pointer(mirror_updates[mirror_path], mirror["json_pointer"], version)
+    del mirror_updates[output]
     _write_json_atomic(output, package, sort_keys=True)
     if version_header is not None:
         core, separator, suffix = version.partition("-")
@@ -87,7 +89,7 @@ def generate(version: str, source: Path = DEFAULT_SOURCE, output: Path = DEFAULT
             handle.write(header)
             temporary = Path(handle.name)
         os.replace(temporary, version_header)
-    for mirror_path, mirror_doc in mirror_updates:
+    for mirror_path, mirror_doc in mirror_updates.items():
         _write_json_atomic(mirror_path, mirror_doc, sort_keys=False)
 
 

@@ -264,7 +264,9 @@ def source_version(root: Path, pin: dict) -> str:
 
 
 def json_pointer(doc, pointer: str):
-    for part in pointer.lstrip("/").split("/"):
+    if not pointer.startswith("/"):
+        raise ValueError(f"invalid JSON pointer: {pointer!r}")
+    for part in pointer[1:].split("/"):
         doc = doc[part.replace("~1", "/").replace("~0", "~")]
     return doc
 
@@ -275,12 +277,13 @@ def version_authority(root: Path, pin: dict) -> dict:
     for m in pin["version_authority"].get("mirrors", []):
         try:
             value = json_pointer(json.loads((root / m["path"]).read_text(encoding="utf-8")), m["json_pointer"])
-        except (OSError, KeyError, ValueError) as exc:
+        except (OSError, KeyError, TypeError, ValueError) as exc:
             value, exc_text = None, str(exc)
             problems.append(f"{m['path']}#{m['json_pointer']} unreadable: {exc_text}")
+        else:
+            if value != version:
+                problems.append(f"{m['path']}#{m['json_pointer']} is {value!r}, {pin['version_authority']['path']} is {version!r}")
         mirrors.append({"path": m["path"], "json_pointer": m["json_pointer"], "value": value})
-        if value is not None and value != version:
-            problems.append(f"{m['path']}#{m['json_pointer']} is {value!r}, {pin['version_authority']['path']} is {version!r}")
     return {"version": version, "source": pin["version_authority"]["path"], "mirrors": mirrors, "problems": problems}
 
 
@@ -702,6 +705,9 @@ def main(argv: list[str] | None = None) -> int:
     ra = sub.add_parser("refresh-authority", help="record the current litai authority review marker and verify authority")
     ra.add_argument("--venv")
     ra.add_argument("--wheel")
+    rv = sub.add_parser("check-release-version", help="check my selected release and every pinned version mirror")
+    rv.add_argument("version")
+    rv.add_argument("--print-mirror-paths", action="store_true", help="write NUL-delimited paths for Git staging")
     c = sub.add_parser("cycle", help="run the full SDLC cycle on this host and write a receipt")
     c.add_argument("--platform")
     c.add_argument("--release")
@@ -722,6 +728,20 @@ def main(argv: list[str] | None = None) -> int:
     v.add_argument("--output")
     args = ap.parse_args(argv)
     try:
+        if args.cmd == "check-release-version":
+            root = Path(args.root).resolve()
+            facts = version_authority(root, load_pin(root / "tools/litai/pin.json"))
+            problems = facts["problems"]
+            if facts["version"] != args.version:
+                problems.append(f"I require version {args.version} in {facts['source']}. I found {facts['version']}.")
+            if problems:
+                for problem in problems:
+                    print(f"litai-sdlc: {problem}", file=sys.stderr)
+                return 1
+            if args.print_mirror_paths:
+                for path in dict.fromkeys(mirror["path"] for mirror in facts["mirrors"]):
+                    sys.stdout.buffer.write(os.fsencode(path) + b"\0")
+            return 0
         if args.cmd == "bootstrap":
             print(json.dumps(bootstrap(Path(args.root).resolve(), Path(args.venv) if args.venv else None,
                                        Path(args.wheel) if args.wheel else None)))

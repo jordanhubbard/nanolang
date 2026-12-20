@@ -4806,3 +4806,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-19T18:29:11Z] Link -lcrypt32 and -lpthread into Windows shared C modules so compiler_support links under MSYS2 CLANGARM64 (#1687, #1724). (task:01a287cb, by:Operations Engineer/operations_engineer)
 - [2026-12-20T04:20:06Z] I record my native Windows ARM64 build, suite receipt and verified v5.2.0 candidate ZIP from run 50579559463. (task:01a287cb, by:Software Engineer/software_engineer)
 - [2026-12-20T04:28:16Z] I record my historical evidence purge plan, rehearsal, and release-tag test dependency under #1695 (task:01a288f7, by:Software Engineer/software_engineer)
+- [2026-12-20T04:32:45Z] I stage every pinned release version mirror and require version agreement again before tagging (#1694). (task:01a288f7, by:Software Engineer/software_engineer)
