@@ -33,15 +33,23 @@ sys.path.insert(0, '/workspace/scripts')
 import ci_bootstrap_checkpoint as checkpoint
 import yaml
 jobs = yaml.safe_load(Path('/workspace/.github/workflows/ci.yml').read_text())['jobs']
+container_shell = 'bash scripts/ci-log-step.sh {0} python3 scripts/ci_container.py shell'
+host_shells = {
+    'Verify and load the immutable instrumented image': 'bash scripts/ci-log-step.sh {0} bash --noprofile --norc -eo pipefail',
+    'Require successful instrumented Stage 1': 'bash',
+    'Require the retained instrumented Stage 2 checkpoint': 'bash',
+    'Show sanitizer error logs on failure': 'bash',
+}
 for name in ('sanitizers-stage1', 'sanitizers-stage2', 'sanitizers-units'):
     job = jobs[name]
     assert 'instrumented-image' in job['needs']
-    assert job['defaults']['run']['shell'] == 'python3 scripts/ci_container.py shell {0}'
+    assert job['defaults']['run']['shell'] == container_shell, f'I require the logged container shell for {name}.'
     assert 'needs.instrumented-image.outputs.image-id' in job['env']['NANO_CI_IMAGE_ID']
     for step in job['steps']:
-        if 'run' in step and 'shell' in step:
-            assert step['shell'] == 'bash' and (step['name'].startswith('Require ') or step['name'] == 'Verify and load the immutable instrumented image')
-        assert step['name'] not in ('Install dependencies', 'Install Python dependencies')
+        step_name = step['name']
+        if 'run' in step:
+            assert step.get('shell') == host_shells.get(step_name), f'I found an unexpected shell for {name}: {step_name}.'
+        assert step_name not in ('Install dependencies', 'Install Python dependencies')
 root = Path('/ci-temp/container-checkpoint-probe')
 (root/'bin').mkdir(parents=True, exist_ok=True)
 (root/'tiny.c').write_text('int main(void) { volatile int n = 7; return n == 7 ? 0 : 1; }\n')
