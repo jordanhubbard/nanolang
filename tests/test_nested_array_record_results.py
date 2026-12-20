@@ -1,11 +1,11 @@
 """I keep nested-array record results that share a type with an empty factory (#1204).
 
-Each valid case runs through the interpreter shadows, the native C compiler,
-the C producer's NanoVM module and the sanitized C AOT translation of that
-module. The matrix varies flat/nested input, direct/sliced return, string or
-integer elements, and absent/present empty-record factory branches in both
-orders. Wrong element types must stay refused by the frontend without
-touching a prior module.
+I run each valid case through the native C compiler and check each producer's
+module in NanoVM and under ASan/UBSan after C AOT translation. I include my
+native Stage 2 producer when NANOLANG_TRANSLATOR_SOURCE_COMPILER names it.
+I check flat and nested input, direct and sliced returns, string and integer
+elements, and empty-record factory branches in both orders. Each selected
+frontend must refuse a wrong element type and preserve the prior module.
 """
 import os
 from pathlib import Path
@@ -77,6 +77,12 @@ CASES = [
 
 
 class NestedArrayRecordResults(unittest.TestCase):
+    def setUp(self):
+        self.producers = {'c': ROOT / 'bin/nano_virt'}
+        stage2 = os.environ.get('NANOLANG_TRANSLATOR_SOURCE_COMPILER')
+        if stage2:
+            self.producers['nanolang'] = Path(stage2).resolve(strict=True)
+
     def command(self, command, expect=0):
         result = subprocess.run(list(map(str, command)), cwd=ROOT,
                                 capture_output=True, text=True, timeout=600)
@@ -84,7 +90,7 @@ class NestedArrayRecordResults(unittest.TestCase):
             self.assertEqual(result.returncode, 0, ' '.join(map(str, command)) + '\n' +
                              result.stdout + result.stderr)
         else:
-            self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertGreater(result.returncode, 0, result.stdout + result.stderr)
         return result
 
     def test_valid_matrix_translates_and_executes(self):
@@ -97,15 +103,19 @@ class NestedArrayRecordResults(unittest.TestCase):
                 native = work / 'native'
                 self.command([ROOT/'bin/nanoc_c', program, '-o', native])
                 self.command([native])
-                module, c, binary = work/'case.nvm', work/'case.c', work/'case'
-                self.command([ROOT/'bin/nano_virt', program, '--emit-nvm', '-o', module])
-                self.command([ROOT/'bin/nano_vm', '--verify-only', module])
-                self.command([ROOT/'bin/nano_vm', module])
-                self.command([ROOT/'bin/nvm2c', module, '-o', c])
-                self.command([*cc, '-std=c11', '-Wall', '-Wextra', '-Werror',
-                              '-fsanitize=address,undefined', '-fno-sanitize-recover=all',
-                              c, ROOT/'bin/nano_aot_runtime.o', '-lm', '-o', binary])
-                self.command([binary])
+                for label, producer in self.producers.items():
+                    with self.subTest(producer=label):
+                        module = work / f'{label}.nvm'
+                        c = module.with_suffix('.c')
+                        binary = module.with_suffix('.native')
+                        self.command([producer, program, '--emit-nvm', '-o', module])
+                        self.command([ROOT/'bin/nano_vm', '--verify-only', module])
+                        self.command([ROOT/'bin/nano_vm', module])
+                        self.command([ROOT/'bin/nvm2c', module, '-o', c])
+                        self.command([*cc, '-std=c11', '-Wall', '-Wextra', '-Werror',
+                                      '-fsanitize=address,undefined', '-fno-sanitize-recover=all',
+                                      c, ROOT/'bin/nano_aot_runtime.o', '-lm', '-o', binary])
+                        self.command([binary])
 
     def test_wrong_element_is_refused_and_prior_module_kept(self):
         with tempfile.TemporaryDirectory(prefix='nano-1204-wrong-') as tmp:
@@ -114,10 +124,14 @@ class NestedArrayRecordResults(unittest.TestCase):
             program.write_text(source(True, False, True, True).replace(
                 'let values: array<int> = (at data.rows 0)',
                 'let values: array<string> = (at data.rows 0)'))
-            module = work / 'wrong.nvm'
-            module.write_bytes(b'prior module bytes')
-            self.command([ROOT/'bin/nano_virt', program, '--emit-nvm', '-o', module], expect=1)
-            self.assertEqual(module.read_bytes(), b'prior module bytes')
+            for label, producer in self.producers.items():
+                with self.subTest(producer=label):
+                    module = work / f'wrong-{label}.nvm'
+                    prior = b'prior module bytes\0\xff\n'
+                    module.write_bytes(prior)
+                    refused = self.command([producer, program, '--emit-nvm', '-o', module], expect=1)
+                    self.assertRegex(refused.stdout + refused.stderr, r'(?i)type|mismatch|expected')
+                    self.assertEqual(module.read_bytes(), prior)
 
 
 if __name__ == '__main__':
