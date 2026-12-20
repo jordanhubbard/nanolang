@@ -11,9 +11,6 @@
 #include <stdint.h>
 #include <stdbool.h>
 
-/* Cleanup function for hashmap (called by ARC wrapper finalizer) */
-void eval_hm_free(NLHashMapCore *hm);  /* Forward declaration */
-
 /* ============================ Core HashMap<K,V> (Interpreter Implementation) ============================
  *
  * NOTE: HashMap<K,V> is supported in BOTH interpreter and compiled modes:
@@ -94,7 +91,6 @@ NLHashMapCore *eval_hm_alloc(NLHashMapKeyType kt, NLHashMapValType vt, int64_t c
     int64_t cap = 1;
     while (cap < capacity) cap <<= 1;
 
-    /* Simple malloc - ARC wrapper will call eval_hm_free when done */
     NLHashMapCore *hm = (NLHashMapCore*)calloc(1, sizeof(NLHashMapCore));
     if (!hm) return NULL;
 
@@ -208,6 +204,7 @@ void eval_hm_clear(NLHashMapCore *hm) {
 
 void eval_hm_free(NLHashMapCore *hm) {
     if (!hm) return;
+    env_release_map(hm->owner, hm);
     /* Clear all entries and free the entries array */
     eval_hm_clear(hm);
     if (hm->entries) {

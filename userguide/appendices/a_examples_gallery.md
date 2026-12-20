@@ -2,7 +2,7 @@
 
 **Selected programs organized by category.**
 
-I require shadow tests, but external dependencies and expected-failure fixtures mean this gallery is not a promise that every file builds on every host. Browse all 241 `.nano` files, including the generated OPL output fixture, at [examples/ on GitHub](https://github.com/jordanhubbard/nanolang/tree/main/examples), and use [My Examples Index](../../docs/EXAMPLES_INDEX.md) for build boundaries.
+I require shadow tests, but external dependencies and expected-failure fixtures mean this gallery is not a promise that every file builds on every host. Browse all 252 `.nano` files, including the generated OPL output fixture, at [examples/ on GitHub](https://github.com/jordanhubbard/nanolang/tree/main/examples), and use [My Examples Index](../../docs/EXAMPLES_INDEX.md) for build boundaries.
 
 ## Getting Started
 
@@ -136,12 +136,24 @@ Both current networking examples serve local static files through libuv. I have 
 | [`examples/debug/property_test_math.nano`](https://github.com/jordanhubbard/nanolang/blob/main/examples/debug/property_test_math.nano) | Property-based testing |
 | [`examples/advanced/testing_strategies.nano`](https://github.com/jordanhubbard/nanolang/blob/main/examples/advanced/testing_strategies.nano) | Testing patterns |
 
+## v5.2.0 Features
+
+| Example | Description |
+|---------|-------------|
+| [`examples/language/nl_ownership_borrows.nano`](https://github.com/jordanhubbard/nanolang/blob/main/examples/language/nl_ownership_borrows.nano) | Affine owners with `&` and `&mut` borrows |
+| [`examples/language/nl_records_unions.nano`](https://github.com/jordanhubbard/nanolang/blob/main/examples/language/nl_records_unions.nano) | Nested records in a union, guarded `match` |
+| [`examples/nanoisa/nanovirt_stack_machine.nano`](https://github.com/jordanhubbard/nanolang/blob/main/examples/nanoisa/nanovirt_stack_machine.nano) | One program natively, in `nano_vm`, and via `nvm2c` |
+| [`examples/services/file_service_roundtrip.nano`](https://github.com/jordanhubbard/nanolang/blob/main/examples/services/file_service_roundtrip.nano) | NSI File service with Result variants |
+| [`examples/services/socket_service_client.nano`](https://github.com/jordanhubbard/nanolang/blob/main/examples/services/socket_service_client.nano) | NSI Socket service loopback client |
+| [`examples/repl/repl_inventory.nano`](https://github.com/jordanhubbard/nanolang/blob/main/examples/repl/repl_inventory.nano) | Scripted `nanolang-repl` session |
+
 ## Advanced
 
 | Example | Description |
 |---------|-------------|
 | [`examples/advanced/ffi_tutorial.nano`](https://github.com/jordanhubbard/nanolang/blob/main/examples/advanced/ffi_tutorial.nano) | FFI tutorial |
-| [`examples/advanced/unsafe_demo.nano`](https://github.com/jordanhubbard/nanolang/blob/main/examples/advanced/unsafe_demo.nano) | Unsafe blocks |
+| [`examples/language/nl_unsafe_demo.nano`](https://github.com/jordanhubbard/nanolang/blob/main/examples/language/nl_unsafe_demo.nano) | Unsafe blocks |
+| [`examples/ffi/ffi_native_module.nano`](https://github.com/jordanhubbard/nanolang/blob/main/examples/ffi/ffi_native_module.nano) | FFI over an example-local C module |
 | [`examples/language/nl_first_class_functions.nano`](https://github.com/jordanhubbard/nanolang/blob/main/examples/language/nl_first_class_functions.nano) | First-class functions |
 | [`examples/opl/opl_parser.nano`](https://github.com/jordanhubbard/nanolang/blob/main/examples/opl/opl_parser.nano) | Language parser |
 | [`examples/language/full_repl.nano`](https://github.com/jordanhubbard/nanolang/blob/main/examples/language/full_repl.nano) | Full REPL implementation |

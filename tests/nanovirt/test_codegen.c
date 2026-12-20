@@ -1809,6 +1809,54 @@ static void test_compiler_local_limit(void) {
     TEST_PASS();
 }
 
+/* #1637: an emission-time type diagnostic is never advisory. I reproduce the
+ * pre-#1183 leak directly: a checked, unbounded non-function local `helper`
+ * that is visible where main calls the function `helper`. Emission rechecks
+ * the call, prints "I require a function value for a bound call", and must
+ * refuse the module instead of publishing it. */
+static void test_emission_diagnostic_fails_closed(void) {
+    fprintf(stderr, "  test_emission_diagnostic_fails_closed... ");
+    const char *source =
+        "fn helper() -> int { return 7 }\n"
+        "shadow helper { assert (== (helper) 7) }\n"
+        "fn main() -> int {\n"
+        "    let value: int = (helper)\n"
+        "    return value\n"
+        "}\n"
+        "shadow main { assert (== (main) 7) }\n";
+    int token_count = 0;
+    Token *tokens = tokenize(source, &token_count);
+    ASSERT(tokens, "lexer failed");
+    ASTNode *program = parse_program(tokens, token_count);
+    ASSERT(program, "parser failed");
+    Environment *env = create_environment();
+    env->suppress_shadow_warnings = true;
+    bool typed = type_check(program, env);
+    CodegenResult clean = typed ? codegen_compile(program, env, NULL, NULL) : (CodegenResult){0};
+    bool clean_ok = clean.ok;
+    if (clean.module) nvm_module_free(clean.module);
+
+    env_define_var(env, "helper", TYPE_INT, false, create_int(0));
+    Symbol *leak = &env->symbols[env->symbol_count - 1];
+    leak->def_line = 1;
+    leak->def_column = 1;
+    leak->def_file = NULL;
+    leak->scope_end_line = 0;
+    CodegenResult leaked = codegen_compile(program, env, NULL, NULL);
+    bool leaked_ok = leaked.ok;
+    bool named = strstr(leaked.error_msg, "type diagnostic") != NULL;
+    if (leaked.module) nvm_module_free(leaked.module);
+    free_ast(program);
+    free_environment(env);
+    free_tokens(tokens, token_count);
+    ASSERT(typed, "typecheck failed");
+    ASSERT(clean_ok, "clean emission failed");
+    ASSERT(!leaked_ok, "emission published a module after a type diagnostic");
+    ASSERT(named, "emission refusal did not name the type diagnostic");
+    fprintf(stderr, "PASS\n");
+    TEST_PASS();
+}
+
 static void test_block_local_shadowing(void) {
     fprintf(stderr, "  test_block_local_shadowing...");
     TestResult tr = compile_and_run(
@@ -2306,6 +2354,7 @@ int main(void) {
     test_closure_capture_local_var();
 
     fprintf(stderr, "\nLexical Blocks:\n");
+    test_emission_diagnostic_fails_closed();
     test_block_local_shadowing();
     test_unsafe_block_local_shadowing();
     test_nested_closure_keeps_block_capture();

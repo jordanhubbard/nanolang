@@ -1,0 +1,7 @@
+I refuse retained-read capture with unqualified assembler /usr/bin/x86_64-linux-gnu-as (GNU assembler (GNU Binutils for Ubuntu) 2.46); I accept only GNU assembler 2.40 or 2.42 here
+I could not retain compiler and assembler inputs for dispatch; I will not compile live sources after capture failure
+Error: Failed to build module 'dispatch'
+Error: Failed to compile modules
+make[1]: *** [Makefile:760: ../bin/nl_dispatch_counter] Error 1
+make[1]: Leaving directory '/repo/examples'
+make: *** [Makefile.gnu:3704: examples-core] Error 2

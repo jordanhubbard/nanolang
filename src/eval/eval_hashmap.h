@@ -37,6 +37,7 @@ typedef struct {
     int64_t size;
     int64_t tombstones;
     NLHashMapEntry *entries;
+    Environment *owner; /* I set this only when map_new registers the core. */
 } NLHashMapCore;
 
 /* HashMap functions */

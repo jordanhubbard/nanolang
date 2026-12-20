@@ -1,0 +1,35 @@
+let __nl_kw_signed: int = 100
+let __nl_kw___nl_kw_signed: int = 200
+
+fn total(signed: int, __nl_kw_signed: int) -> int {
+    let mut result: int = (+ signed __nl_kw_signed)
+    if (> result 0) {
+        let incremented_prefix: int = (+ __nl_kw_signed 1)
+        let incremented_keyword: int = (+ signed 2)
+        let mut __nl_kw_signed: int = incremented_prefix
+        let signed: int = incremented_keyword
+        let __nl_kw___nl_kw_signed: int = 3
+        set __nl_kw_signed (+ __nl_kw_signed __nl_kw___nl_kw_signed)
+        set result (+ signed __nl_kw_signed)
+    }
+    return result
+}
+
+shadow total {
+    assert (== (total 17 25) 48)
+    assert (== (total -4 1) -3)
+}
+
+fn read_globals(signed: int) -> int {
+    return (+ signed (+ __nl_kw_signed __nl_kw___nl_kw_signed))
+}
+
+shadow read_globals { assert (== (read_globals 7) 307) }
+
+fn main() -> int {
+    (println (int_to_string (total 17 25)))
+    (println (int_to_string (read_globals 7)))
+    return 0
+}
+
+shadow main { assert (== (main) 0) }

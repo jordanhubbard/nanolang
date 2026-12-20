@@ -1,0 +1,31 @@
+# Track: internal
+# I wrap two C helpers from native_checksum.c. module.json lists the C source,
+# so importing this file compiles and links it; no system library is needed.
+# Library module for examples/ffi/ffi_native_module.nano, not a standalone program.
+
+extern fn nl_fnv1a32(_text: string) -> int
+extern fn nl_count_byte(_text: string, _value: int) -> int
+
+# I keep every foreign call inside unsafe and expose a checked NanoLang API.
+pub fn fnv1a32(text: string) -> int {
+    let mut hash: int = 0
+    unsafe { set hash (nl_fnv1a32 text) }
+    return hash
+}
+
+shadow fnv1a32 {
+    assert (== (fnv1a32 "") 2166136261)
+    assert (== (fnv1a32 "a") 3826002220)
+}
+
+pub fn count_byte(text: string, value: int) -> int {
+    if (or (< value 0) (> value 255)) { return 0 }
+    let mut count: int = 0
+    unsafe { set count (nl_count_byte text value) }
+    return count
+}
+
+shadow count_byte {
+    assert (== (count_byte "banana" 97) 3)
+    assert (== (count_byte "banana" 300) 0)
+}
