@@ -1,0 +1,120 @@
+name: Issue 1198 GCC 13 TSan qualification
+on:
+  push:
+    branches: [diagnostics/1198-gcc13-arm64-qualification]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 15
+    env:
+      BASELINE: 46df27b0ac1ba95c2591bf2d6cb7efc29b410f4e
+      BUILDER: dde9d40aed0d5a1cd529f69874fd04b3b08f45e5
+      CC: /usr/bin/gcc-13
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Identify the installed native toolchain
+        id: toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/issue-1198"
+          mkdir -p "$evidence"
+          {
+            uname -a
+            cat /etc/os-release
+            printf 'Runner image %s %s\n' "${ImageOS:-}" "${ImageVersion:-}"
+            test "$(uname -s)/$(uname -m)" = Linux/aarch64
+            test "$("$CC" -dumpmachine)" = aarch64-linux-gnu
+            [[ "$("$CC" -dumpfullversion)" == 13.* ]]
+            "$CC" -v
+            dpkg-query -W gcc-13 gcc-13-aarch64-linux-gnu libtsan2 libasan8 libubsan1 libc6
+            for tool in "$CC" "$("$CC" -print-prog-name=cc1)" "$("$CC" -print-prog-name=as)" "$("$CC" -print-prog-name=ld)"; do
+              sha256sum "$(readlink -f "$(command -v "$tool")")"
+            done
+            for library in libtsan.so libasan.so libubsan.so; do
+              sha256sum "$(readlink -f "$("$CC" -print-file-name="$library")")"
+            done
+          } 2>&1 | tee "$evidence/toolchain.log"
+      - name: Run the retained main-entry control
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/issue-1198"
+          cat > tsan-entry-control.c <<'C'
+          #include <unistd.h>
+          int main(void){const char marker[]="I enter my control main.\n"; return write(2,marker,sizeof marker-1)!=(long)(sizeof marker-1);}
+          C
+          printf '%s  %s\n' 9028ef648338d77048029b15eee5665952d9bef3d6a15944b9b2b872ca4ef204 tsan-entry-control.c | sha256sum --check
+          set -x
+          "$CC" -std=c99 -O1 -g -Wall -Wextra -Werror -UNDEBUG -pthread -fsanitize=thread tsan-entry-control.c -o tsan-entry-gcc > gcc-entry-build.stdout 2> gcc-entry-build.stderr
+          sha256sum tsan-entry-gcc > gcc-entry-before.sha256
+          status=0
+          ./tsan-entry-gcc > gcc-entry-run.stdout 2> gcc-entry-run.stderr || status=$?
+          printf '%s\n' "$status" | tee gcc-entry.status
+          sha256sum --check gcc-entry-before.sha256
+          file tsan-entry-gcc
+          ldd tsan-entry-gcc | tee gcc-entry.libraries
+          cat gcc-entry-run.stderr
+          test "$status" = 0
+          grep -Fx 'I enter my control main.' gcc-entry-run.stderr
+      - name: Exercise original collection and checked Builder assertions
+        if: ${{ !cancelled() && steps.toolchain.outcome != 'failure' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/issue-1198"
+          status=0
+          for cohort in original-collection checked-builder; do
+            if [ "$cohort" = original-collection ]; then
+              revision="$BASELINE"
+              module=test_collection_handles
+            else
+              revision="$BUILDER"
+              module=test_builder_handles
+            fi
+            git fetch --no-tags --depth=1 origin "$revision"
+            checkout="$RUNNER_TEMP/$cohort"
+            case_evidence="$evidence/$cohort"
+            git worktree add --detach "$checkout" "$revision"
+            mkdir -p "$case_evidence" "$checkout/.test_output"
+            git archive --format=tar.gz --output="$case_evidence/source.tar.gz" "$revision" src modules/std/collections "tests/$module.py" "tests/$module.c"
+            (
+              cd "$checkout"
+              git rev-parse HEAD > "$case_evidence/source.commit"
+              test "$(cat "$case_evidence/source.commit")" = "$revision"
+              if [ "$cohort" = checked-builder ]; then
+                export ASAN_OPTIONS=detect_leaks=1:halt_on_error=1
+              fi
+              printf 'CC=%s\nASAN_OPTIONS=%s\npython3 -m unittest -v tests.%s\n' "$CC" "${ASAN_OPTIONS:-<unset>}" "$module" > "$case_evidence/command"
+              result=0
+              python3 -m unittest -v "tests.$module" > "$case_evidence/unittest.stdout" 2> "$case_evidence/unittest.stderr" || result=$?
+              printf '%s\n' "$result" > "$case_evidence/unittest.status"
+              cat "$case_evidence/unittest.stdout" "$case_evidence/unittest.stderr"
+              git diff --exit-code
+              cp -a .test_output/. "$case_evidence/"
+              for image in "$case_evidence"/*/{plain,sanitized,threaded}; do
+                [ -f "$image" ] || continue
+                { file "$image"; ldd "$image"; } > "$image.libraries"
+              done
+              exit "$result"
+            ) || status=1
+          done
+          exit "$status"
+      - name: Retain checksummed qualification evidence
+        if: always()
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP/issue-1198"
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+      - name: Upload native controls and evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: issue-1198-native-arm64-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/issue-1198/
+          if-no-files-found: error
+          retention-days: 90
