@@ -4811,3 +4811,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-20T04:57:36Z] I reclaim nested interpreter record copies and fresh builtin callables, and check deferred array ownership with LeakSanitizer (task:01a2899f, by:Software Engineer/software_engineer)
 - [2026-12-20T13:16:24Z] I exercise owned TCP in my live File and WebSocket fixture and check standalone and mixed WebSocket source through both compiler generations in CI (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-20T14:17:14Z] I verify my #1318 POSIX feature guard and paired source custody and record the strict VM string-boundary refusal under #1731. (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-20T14:36:18Z] I keep C-keyword locals and parameters distinct from source names that use my native spelling prefix (#1254) (task:01a274ef, by:Software Engineer/software_engineer)

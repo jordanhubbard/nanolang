@@ -200,6 +200,68 @@ static bool conflicts_with_runtime(const char *name) {
 static _Thread_local uint32_t native_declared_letters;
 static _Thread_local Environment *native_type_environment;
 
+typedef struct NativeLocalAlias {
+    struct NativeLocalAlias *next;
+    char spelling[];
+} NativeLocalAlias;
+
+typedef struct {
+    NativeLocalAlias *aliases;
+    size_t prefix_length;
+} NativeLocalNames;
+
+static _Thread_local NativeLocalNames *native_local_names;
+
+/* I place generated locals beyond any prefix already used by a global. */
+static void reserve_native_local_prefix(const char *name) {
+    const size_t width = sizeof(NL_NATIVE_KEYWORD_PREFIX) - 1;
+    size_t length = 0;
+    while (name && strncmp(name + length, NL_NATIVE_KEYWORD_PREFIX, width) == 0) {
+        length += width;
+    }
+    if (length >= native_local_names->prefix_length) {
+        native_local_names->prefix_length = length + width;
+    }
+}
+
+/* I prepend the same prefix to keywords and to any source local that starts
+ * with it. Both groups then have distinct spellings, including when a source
+ * name repeats the prefix. I own the uncommon allocated names until emission
+ * finishes, so declarations, references, captures and cleanup can borrow them.
+ */
+static const char *nl_native_c_local_name(const char *name) {
+    const size_t width = sizeof(NL_NATIVE_KEYWORD_PREFIX) - 1;
+    const char *keyword = nl_native_c_keyword_name(name);
+    if (keyword == name &&
+        (!name || strncmp(name, NL_NATIVE_KEYWORD_PREFIX, width) != 0)) {
+        return name;
+    }
+
+    size_t prefix_length = native_local_names->prefix_length;
+    if (keyword != name && prefix_length == width) return keyword;
+
+    for (NativeLocalAlias *alias = native_local_names->aliases; alias; alias = alias->next) {
+        if (strcmp(alias->spelling + prefix_length, name) == 0) return alias->spelling;
+    }
+
+    size_t length = strlen(name) + 1;
+    NativeLocalAlias *alias = NULL;
+    if (length <= SIZE_MAX - sizeof(*alias) - prefix_length) {
+        alias = malloc(sizeof(*alias) + prefix_length + length);
+    }
+    if (!alias) {
+        fprintf(stderr, "I cannot allocate a native binding name.\n");
+        exit(1);
+    }
+    for (size_t offset = 0; offset < prefix_length; offset += width) {
+        memcpy(alias->spelling + offset, NL_NATIVE_KEYWORD_PREFIX, width);
+    }
+    memcpy(alias->spelling + prefix_length, name, length);
+    alias->next = native_local_names->aliases;
+    native_local_names->aliases = alias;
+    return alias->spelling;
+}
+
 /* Get prefixed type name for user-defined types */
 /* WARNING: Returns pointer to thread-local static storage. Valid until next call. */
 static const char *get_prefixed_type_name(const char *name) {
@@ -5078,6 +5140,17 @@ static char *transpile_to_c_impl(ASTNode *program, Environment *env, const char 
         return NULL;
     }
 
+    for (int i = 0; i < env->symbol_count; i++) {
+        const Symbol *symbol = &env->symbols[i];
+        if (symbol->is_global || symbol->from_c_header) {
+            reserve_native_local_prefix(symbol->name);
+        }
+    }
+    for (int i = 0; i < program->as.program.count; i++) {
+        const ASTNode *item = program->as.program.items[i];
+        if (item->type == AST_LET) reserve_native_local_prefix(item->as.let.name);
+    }
+
     /* Set source file for #line directive emission */
     g_source_file_for_line_directives = input_file;
 
@@ -5301,6 +5374,9 @@ static char *transpile_to_c_impl(ASTNode *program, Environment *env, const char 
 
 /* I retain no borrowed declaration pointer and restore context on every exit. */
 char *transpile_to_c(ASTNode *program, Environment *env, const char *input_file) {
+    NativeLocalNames names = { .prefix_length = sizeof(NL_NATIVE_KEYWORD_PREFIX) - 1 };
+    NativeLocalNames *previous_names = native_local_names;
+    native_local_names = &names;
     Environment *previous_environment = native_type_environment;
     native_type_environment = env;
     uint32_t previous = native_declared_letters;
@@ -5316,6 +5392,12 @@ char *transpile_to_c(ASTNode *program, Environment *env, const char *input_file)
             native_declared_letters |= UINT32_C(1) << (name[0] - 'A');
     }
     char *result = transpile_to_c_impl(program, env, input_file);
+    while (names.aliases) {
+        NativeLocalAlias *alias = names.aliases;
+        names.aliases = alias->next;
+        free(alias);
+    }
+    native_local_names = previous_names;
     native_declared_letters = previous;
     native_type_environment = previous_environment;
     return result;

@@ -26,8 +26,9 @@ EXPECTED = {
     'bindings.nano': '105\n5\n60\n6\n42\nhey0!0!0!\n',
     'effect_handler.nano': '1004\n1002\n2002\n1000\n',
     'shadow_initializers.nano': 'nanolang\n4\n37\n12\n14\n100\n101\nnano\n4\n7\n10\n7\n5\n42\n',
+    'private_prefix.nano': '48\n307\n',
 }
-SELF_READING_SHADOWS = set(EXPECTED)
+SELF_READING_SHADOWS = set(EXPECTED) - {'private_prefix.nano'}
 HEADER_PROBE = r'''
 #include "native_local_names.h"
 #include <stdio.h>
@@ -38,14 +39,14 @@ int main(void) {
         "register", "volatile", "restrict", "sizeof", "goto", "_Bool", "typeof",
         "__auto_type", "NULL", "true", "bool"};
     for (size_t i = 0; i < sizeof keywords / sizeof keywords[0]; ++i) {
-        const char *mapped = nl_native_c_local_name(keywords[i]);
+        const char *mapped = nl_native_c_keyword_name(keywords[i]);
         CHECK(strncmp(mapped, "__nl_kw_", 8) == 0 && strcmp(mapped + 8, keywords[i]) == 0);
-        CHECK(nl_native_c_local_name(keywords[i]) == mapped);
+        CHECK(nl_native_c_keyword_name(keywords[i]) == mapped);
     }
     static const char *ordinary[] = {"x", "_", "signed_values", "Signed", "int_", "__nl_kw_signed", ""};
     for (size_t i = 0; i < sizeof ordinary / sizeof ordinary[0]; ++i)
-        CHECK(nl_native_c_local_name(ordinary[i]) == ordinary[i]);
-    CHECK(nl_native_c_local_name(NULL) == NULL);
+        CHECK(nl_native_c_keyword_name(ordinary[i]) == ordinary[i]);
+    CHECK(nl_native_c_keyword_name(NULL) == NULL);
     int __nl_kw_signed = 3;  /* the private spelling is itself a legal C identifier */
     CHECK(__nl_kw_signed == 3);
     puts("NATIVE-NAMES-OK");
