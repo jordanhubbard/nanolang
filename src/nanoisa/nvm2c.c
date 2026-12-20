@@ -2732,17 +2732,13 @@ static int classify_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t id
                     }
                 }
             }
-            /* Issue #1262: a recursive caller can leave a nested receiver
-             * unknown on an early pass. I defer it until caller facts
-             * converge; the final pass keeps its original refusal. */
-            if ((b->canonical_records || !facts->final) && arr.kind == NVM2C_VK_UNK &&
+            if (arr.kind == NVM2C_VK_UNK &&
                 (val.kind == NVM2C_VK_ARR || val.kind == NVM2C_VK_SARR ||
                  val.kind == NVM2C_VK_U8ARR || val.kind == NVM2C_VK_FARR ||
                  val.kind == NVM2C_VK_BARR || val.kind == NVM2C_VK_NARR)) {
-                /* A closed nested primitive proof permits this array-valued write,
-                 * but a forward callee may not yet have a result carrier.
-                 * Preserve unknown storage until facts converge; never seed
-                 * an integer-array carrier from the child's carrier. */
+                /* A forward callee may not yet have a result carrier.
+                 * I record the array shape even in the final simulation,
+                 * so the solver can resolve a late projection before I emit. */
                 Nvm2cSimSlot pushed = arr;
                 pushed.origin = -1;
                 if (!sim_push_slot(b, idx, stk, &sp, pushed) ||

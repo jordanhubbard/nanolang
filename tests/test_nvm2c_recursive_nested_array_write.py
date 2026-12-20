@@ -1,4 +1,4 @@
-"""I translate a nested-array write whose receiver facts arrive from a recursive caller (#1262)."""
+"""I translate nested-array writes whose receiver facts arrive through calls (#1262)."""
 import os
 from pathlib import Path
 import shlex
@@ -9,6 +9,7 @@ from tests.native_process import native_link_flags, run_captured
 
 ROOT = Path(__file__).resolve().parents[1]
 BIN = Path(os.environ.get('NANOLANG_NVM2C_TOOLS', ROOT / 'bin'))
+NESTED_FACTORY = ROOT / 'tests/fixtures/nvm2c_nested_array_write/main.nano'
 
 PUT = '''fn put(rows: array<array<int>>, i: int, row: array<int>) -> array<array<int>> {
     let mut out: array<array<int>> = rows
@@ -60,38 +61,50 @@ class RecursiveNestedArrayWrite(unittest.TestCase):
     def module(self, name, text):
         source = self.work / (name + '.nano')
         source.write_text(text)
-        module = source.with_suffix('.nvm')
+        return self.compile_module(source, name, status=7)
+
+    def compile_module(self, source, name, *, status, stdout=b''):
+        module = self.work / (name + '.nvm')
         result = self.run_tool([BIN / 'nano_virt', source, '--emit-nvm', '-o', module])
         self.assertEqual(result.returncode, 0, result.stderr)
         vm = self.run_tool([BIN / 'nano_vm', module])
-        self.assertEqual(vm.returncode, 7, vm.stderr)
+        self.assertEqual(vm.returncode, status, vm.stderr)
+        self.assertEqual(vm.stdout, stdout)
         return module
 
-    def translate_and_run(self, name, text):
-        module = self.module(name, text)
+    def translate_and_run(self, module, *, status, stdout=b''):
         c_file = module.with_suffix('.c')
         result = self.run_tool([BIN / 'nvm2c', module, '-o', c_file])
         self.assertEqual(result.returncode, 0, result.stderr)
         for opt in ('-O0', '-O2'):
-            exe = self.work / (name + opt + '.exe')
+            exe = self.work / (module.stem + opt + '.exe')
             cc = shlex.split(os.environ.get('NANO_NATIVE_TEST_CC', 'cc'))
             build = self.run_tool([*cc, '-std=c11', opt, '-fsanitize=address,undefined',
                                    '-fno-sanitize-recover=all', c_file, BIN / 'nano_aot_runtime.o',
                                    '-lm', *native_link_flags(), '-o', exe], build=True)
             self.assertEqual(build.returncode, 0, build.stderr)
             native = self.run_tool([exe])
-            self.assertEqual(native.returncode, 7, native.stderr)
+            self.assertEqual(native.returncode, status, native.stderr)
+            self.assertEqual(native.stdout, stdout)
 
     def test_recursive_caller_translates_and_matches_vm(self):
-        self.translate_and_run('recursive', RECURSIVE)
+        self.translate_and_run(self.module('recursive', RECURSIVE), status=7)
 
     def test_direct_caller_positive_control(self):
-        self.translate_and_run('direct', DIRECT)
+        self.translate_and_run(self.module('direct', DIRECT), status=7)
+
+    def test_nonrecursive_nested_factory_translates_and_matches_vm(self):
+        module = self.compile_module(NESTED_FACTORY, 'nested-factory', status=0, stdout=b'7\n')
+        self.translate_and_run(module, status=0, stdout=b'7\n')
 
     def test_callerless_write_keeps_final_refusal(self):
         module = self.module('uncalled', UNCALLED)
-        result = self.run_tool([BIN / 'nvm2c', module, '-o', module.with_suffix('.c')])
+        output = module.with_suffix('.c')
+        prior = b'/* I retain prior C output. */\n'
+        output.write_bytes(prior)
+        result = self.run_tool([BIN / 'nvm2c', module, '-o', output])
         self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(output.read_bytes(), prior)
         self.assertIn(b'ARR_SET element representation mismatch', result.stderr)
 
 

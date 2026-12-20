@@ -1,0 +1,10 @@
+module "ops.nano" as ops
+fn main() -> int {
+    let result_context: ops.Context = (ops.apply (ops.create))
+    let result: int = (at (at result_context.cache.rows 0) 0)
+    assert (== result 7)
+    (println (int_to_string result))
+    return 0
+}
+
+shadow main { assert (== (main) 0) }
