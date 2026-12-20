@@ -4823,3 +4823,5 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-20T18:27:39Z] I release the creating environment's interpreter HashMap custody when a second environment or C destroys the map (#1732). (task:01a2940d, by:Software Engineer/software_engineer)
 - [2026-12-20T19:09:09Z] I record the #1295 main merge and track the #1732 destructor follow-up through PR #1741 and final-candidate qualification. (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-20T19:23:19Z] I resolve late nested-array write shapes and retain the nonrecursive regression and callerless refusal under #1262 (task:01a274ef, by:Software Engineer/software_engineer)
+
+- [2026-12-20T20:18:25Z] I verify the #1741 HashMap destructor port with the focused sanitizer and full normal evaluator gates. (task:01a294ed, by:Software Engineer/software_engineer)
