@@ -1,0 +1,9 @@
+{
+  "name": "native_checksum",
+  "version": "1.0.0",
+  "description": "Example-local C helpers for examples/ffi/ffi_native_module.nano",
+  "c_sources": ["native_checksum.c"],
+  "cflags": [],
+  "ldflags": [],
+  "dependencies": []
+}

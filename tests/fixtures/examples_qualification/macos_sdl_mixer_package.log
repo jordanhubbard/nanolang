@@ -1,0 +1,8 @@
+Building ../bin/sdl_nanoviz...
+../bin/nanoc_c graphics/sdl_nanoviz.nano  -o ../bin/sdl_nanoviz
+[Module] Package 'SDL2_mixer' not found for module 'sdl_mixer'
+[Module] I will not install system packages during compilation without NANO_ALLOW_PACKAGE_INSTALL=1. Install dependencies manually or opt in for a trusted build.
+Error: Failed to build module 'sdl_mixer'
+Error: Failed to compile modules
+make[1]: *** [../bin/sdl_nanoviz] Error 1
+make: *** [examples-core] Error 2

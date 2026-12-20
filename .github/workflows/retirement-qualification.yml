@@ -30,6 +30,11 @@ on:
       - 'tests/**'
       - 'scripts/**'
   workflow_dispatch:
+    inputs:
+      ubuntu_contracts:
+        description: Run only the Ubuntu compiler-contracts and contract-effects legs
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -46,24 +51,27 @@ jobs:
     # Xcode_27.2.app (docs/evidence/xcode-27-requalification-20261026); I keep
     # this non-blocking until a full hosted run passes through it.
     continue-on-error: ${{ matrix.os == 'xcode-27' }}
-    # I keep this corpus separate from the already full platform quick job.
-    # I split contract-effects from compiler-contracts: hosted jobs on this workflow have been
-    # killed by a runner shutdown signal about 3h15m after they start (five times, #1048), in
-    # whichever step was running. No corpus may now run past about 3 hours.
+    # I separate long corpora so they each have a hosted job budget.
+    # #1057 fixed the memory blowup that coincided with earlier runner shutdowns.
     timeout-minutes: 360
     strategy:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, xcode-27]
         corpus: [retirement, compiler-contracts, contract-effects, record-maps]
+        exclude:
+          - os: ${{ inputs.ubuntu_contracts && 'xcode-27' || 'unused' }}
+          - corpus: ${{ inputs.ubuntu_contracts && 'retirement' || 'unused' }}
+          - corpus: ${{ inputs.ubuntu_contracts && 'record-maps' || 'unused' }}
     env:
+      NANO_CI_MEASURE_RESOURCES: ${{ matrix.os == 'ubuntu-latest' && (matrix.corpus == 'compiler-contracts' || matrix.corpus == 'contract-effects') }}
       CMD_TIMEOUT: '1800'
       BOOTSTRAP_NANOISA_TIMEOUT: '5400'
       NANO_SHADOW_TIMEOUT_SECONDS: '120'
       NANO_SHADOW_TRACE: '1'
     defaults:
       run:
-        shell: bash
+        shell: bash scripts/ci-log-step.sh {0} bash --noprofile --norc -eo pipefail
     steps:
       - uses: actions/checkout@v4
 
@@ -148,6 +156,19 @@ jobs:
             bin/nanoc_c bin/nanoc_stage1 \
             bin/nanoc_stage2 bin/nanoc_stage1.nvm bin/nanoc_stage2.nvm \
             > .test_output/retirement/providers-before.sha256
+
+      - name: Retain setup and bootstrap evidence before long tests
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: qualification-bootstrap-${{ matrix.corpus }}-${{ matrix.os }}-attempt-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/nanolang-ci-logs/
+            .test_output/retirement/
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 30
 
       - name: Qualify complete File parser retirement
         if: matrix.corpus == 'retirement'
@@ -249,6 +270,19 @@ jobs:
             test-checked-borrow-ledger test-checked-borrow-environment test-checked-borrow-metadata \
             2>&1 | tee .test_output/retirement/metadata-effects.log
 
+      - name: Retain completed effects evidence before reconstruction
+        if: always() && matrix.corpus == 'contract-effects'
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: qualification-effects-${{ matrix.os }}-attempt-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/nanolang-ci-logs/
+            .test_output/retirement/
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 30
+
       - name: Qualify module-derived compiler products
         if: matrix.corpus == 'contract-effects'
         timeout-minutes: 45
@@ -287,11 +321,12 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: qualification-${{ matrix.corpus }}-${{ matrix.os }}
+          name: qualification-${{ matrix.corpus }}-${{ matrix.os }}-attempt-${{ github.run_attempt }}
           path: |
             .test_output/retirement/
             obj/bootstrap-nanoisa/**/manifest.json
             obj/bootstrap-nanoisa/**/*.log
+            ${{ runner.temp }}/nanolang-ci-logs/
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 30

@@ -580,6 +580,65 @@ char *module_program_name(ASTNode *program, const char *module_path) {
     return module_name_from_path(module_path);
 }
 
+/* I compare source identities, including dependencies imported under aliases. */
+static bool module_identity_available(const char *identity, const char *path) {
+    for (int i = 0; module_cache && i < module_cache->count; i++) {
+        const char *other_path = module_cache->loaded_paths[i];
+        if (!module_cache->loaded_asts[i] || strcmp(other_path, path) == 0) continue;
+        char *other = module_program_name(module_cache->loaded_asts[i], other_path);
+        bool duplicate = other && strcmp(identity, other) == 0;
+        free(other);
+        if (duplicate) {
+            fprintf(stderr, "Error: I reject ambiguous module introspection identity: %s\n", identity);
+            return false;
+        }
+    }
+    return true;
+}
+
+bool register_declared_module_metadata(const ASTNode *declaration, Environment *env) {
+    const char *name = declaration->as.module_decl.name;
+    const char *source = env_current_file(env);
+    char *canonical = source ? realpath(source, NULL) : NULL;
+    const char *path = canonical ? canonical : source;
+    if (path && !module_identity_available(name, path)) {
+        free(canonical);
+        return false;
+    }
+
+    ModuleInfo *info = env_get_module(env, name);
+    bool is_unsafe = declaration->as.module_decl.is_unsafe;
+    if (!info) {
+        env_register_module(env, name, path, is_unsafe);
+    } else {
+        if (path && (!info->path || strcmp(info->path, path) != 0)) {
+            char *retained_path = strdup(path);
+            if (!retained_path) {
+                fprintf(stderr, "I cannot retain the declared module path.\n");
+                free(canonical);
+                return false;
+            }
+            /* I replace metadata registered under an import's filename alias. */
+            if (info->path) {
+                for (int i = 0; i < info->function_count; i++) free(info->exported_functions[i]);
+                for (int i = 0; i < info->struct_count; i++) free(info->exported_structs[i]);
+                free(info->exported_functions);
+                free(info->exported_structs);
+                info->exported_functions = NULL;
+                info->exported_structs = NULL;
+                info->function_count = 0;
+                info->struct_count = 0;
+                info->has_ffi = false;
+            }
+            free(info->path);
+            info->path = retained_path;
+        }
+        info->is_unsafe = is_unsafe;
+    }
+    free(canonical);
+    return true;
+}
+
 static Function *find_module_function(Environment *env, const char *module_name, const char *func_name) {
     if (!env || !func_name) {
         return NULL;
@@ -689,23 +748,14 @@ static ASTNode *load_module_internal(const char *module_path, Environment *env, 
     /* I must not merge distinct files into one public introspection identity.
      * Imports are resolved first so this also catches a parent/child clash. */
     char *identity = module_program_name(module_ast, module_path);
-    for (int i = 0; identity && module_cache && i < module_cache->count; i++) {
-        if (!module_cache->loaded_asts[i] ||
-            strcmp(module_cache->loaded_paths[i], module_path) == 0) continue;
-        char *other = module_program_name(module_cache->loaded_asts[i],
-                                          module_cache->loaded_paths[i]);
-        bool duplicate = other && strcmp(identity, other) == 0;
-        free(other);
-        if (duplicate) {
-            fprintf(stderr, "Error: I reject ambiguous module introspection identity: %s\n", identity);
-            free(identity);
-            env->current_module = saved_current_module;
-            free(module_name);
-            free_ast(module_ast);
-            free_tokens(tokens, token_count);
-            free(source);
-            return NULL;
-        }
+    if (identity && !module_identity_available(identity, module_path)) {
+        free(identity);
+        env->current_module = saved_current_module;
+        free(module_name);
+        free_ast(module_ast);
+        free_tokens(tokens, token_count);
+        free(source);
+        return NULL;
     }
     /* I retain the same physical source under its declared introspection name. */
     if (identity && strcmp(identity, module_name) != 0)

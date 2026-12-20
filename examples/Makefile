@@ -70,14 +70,16 @@ MUJOCO_AVAILABLE := $(shell sh -c 'for d in .nanolang/native/mujoco/include /opt
 
 # === Nanolang-Only Compiled Examples (nl_*) ===
 
-NL_SOURCES := $(filter-out \
+NL_SOURCES := $(wildcard language/nl_*.nano)
+# These eight compile and run under nanoc_c (5.2.0 audit, task 01a287cb), so the
+# C build includes them; the self-hosted compilers keep their old exclusion.
+NL_SELFHOSTED_EXCLUDE := \
 	language/nl_pi_calculator.nano \
 	language/nl_pi_chudnovsky.nano \
 	language/nl_control_match.nano \
 	language/nl_filter_map_fold.nano \
 	language/nl_first_class_functions.nano \
-	language/nl_function_%.nano,\
-	$(wildcard language/nl_*.nano))
+	$(wildcard language/nl_function_*.nano)
 # NanoISA backend cannot resolve module imports
 ifeq ($(EXAMPLES_BACKEND_NORMALIZED),nanoisa)
 NL_SOURCES := $(filter-out language/nl_boids.nano language/nl_random_sentence.nano language/nl_demo_selfhosting.nano,$(NL_SOURCES))
@@ -85,7 +87,7 @@ endif
 # Self-hosted compiler can't link C-backed modules (readline, forth_see)
 # Self-hosted compiler also doesn't know newer language keywords (resource, etc.)
 ifneq ($(IS_SELFHOSTED),)
-NL_SOURCES := $(filter-out language/nl_forth_interpreter.nano language/nl_affine_resource_demo.nano,$(NL_SOURCES))
+NL_SOURCES := $(filter-out language/nl_forth_interpreter.nano language/nl_affine_resource_demo.nano language/nl_ownership_borrows.nano $(NL_SELFHOSTED_EXCLUDE),$(NL_SOURCES))
 endif
 # nl_forth_interpreter imports the readline module; skip it when libreadline
 # (pkg-config readline) is unavailable.
@@ -116,8 +118,8 @@ REPL_NAMES := $(sort $(patsubst $(BIN_DIR)/%,%,$(REPL_EXAMPLES)))
 
 # === Advanced Examples ===
 
-# Always exclude: helpers and mac task demos
-ADVANCED_EXCLUDE := advanced/math_helper.nano $(wildcard advanced/mac_*.nano)
+# Always exclude: helper module
+ADVANCED_EXCLUDE := advanced/math_helper.nano
 # Missing modules (regex)
 ADVANCED_EXCLUDE += advanced/regex_demo.nano advanced/regex_demo_simple.nano
 # External C libraries needed (libevent, libuv, libc module, sqlite3, unicode FFI)
@@ -187,6 +189,26 @@ NETWORK_SOURCES :=
 endif
 NETWORK_EXAMPLES := $(patsubst network/%.nano,$(BIN_DIR)/%$(BIN_SUFFIX)$(BIN_EXT),$(NETWORK_SOURCES))
 NETWORK_NAMES := $(sort $(patsubst $(BIN_DIR)/%,%,$(NETWORK_EXAMPLES)))
+
+# === 5.2.0 Feature Examples (nanoisa/, services/, repl/, ffi/) ===
+# One directory per headline surface. Service examples name their compile-time
+# grant in a `# Grants:` header; the build rules and the NanoVM coverage test
+# read that line instead of keeping a second list here.
+NANOISA_SOURCES := $(wildcard nanoisa/*.nano)
+SERVICES_SOURCES := $(wildcard services/*.nano)
+REPL_DEMO_SOURCES := $(wildcard repl/*.nano)
+FFI_SOURCES := $(wildcard ffi/*.nano)
+# Self-hosted compilers cannot link example-local C modules or bind NSI
+# service catalogs.
+ifneq ($(IS_SELFHOSTED),)
+SERVICES_SOURCES :=
+FFI_SOURCES :=
+endif
+FEATURE_SOURCES := $(NANOISA_SOURCES) $(SERVICES_SOURCES) $(REPL_DEMO_SOURCES) $(FFI_SOURCES)
+FEATURE_EXAMPLES := $(foreach src,$(FEATURE_SOURCES),$(BIN_DIR)/$(basename $(notdir $(src)))$(BIN_SUFFIX)$(BIN_EXT))
+FEATURE_NAMES := $(sort $(patsubst $(BIN_DIR)/%,%,$(FEATURE_EXAMPLES)))
+# I read an example's grant flags from its `# Grants:` header line.
+example_grants = $$(sed -n 's/^\# Grants:[[:space:]]*//p' $(1) | head -n 1)
 
 # === Physics Examples ===
 
@@ -353,6 +375,7 @@ ALL_EXAMPLES = \
 	$(REPL_EXAMPLES) \
 	$(ADVANCED_EXAMPLES) \
 	$(DATA_EXAMPLES) \
+	$(FEATURE_EXAMPLES) \
 	$(API_LESSONS_EXAMPLES) \
 	$(VERIFIED_EXAMPLES) \
 	$(DEBUG_EXAMPLES) \
@@ -389,6 +412,7 @@ ALL_EXAMPLES = \
 # the native CLI requires a main function.
 VM_LIBRARY_SOURCES := \
 	emacs/init.nano \
+	ffi/native_checksum/native_checksum.nano \
 	lib/launcher_ui.nano
 
 # Sources the native compiler rejects too, so they are not NanoVirt gaps:
@@ -434,6 +458,9 @@ build: $(COMPILER) $(ALL_EXAMPLES) gpu-kernels
 	@echo ""
 	@echo "Data examples:"
 	@$(if $(strip $(DATA_NAMES)),$(foreach ex,$(DATA_NAMES),echo "  ./bin/$(ex)";),:)
+	@echo ""
+	@echo "5.2.0 feature examples (nanoisa/, services/, repl/, ffi/):"
+	@$(if $(strip $(FEATURE_NAMES)),$(foreach ex,$(FEATURE_NAMES),echo "  ./bin/$(ex)";),:)
 	@echo ""
 	@echo "API lessons (api_lessons/):"
 	@$(if $(strip $(API_LESSONS_NAMES)),$(foreach ex,$(API_LESSONS_NAMES),echo "  ./bin/$(ex)";),:)
@@ -561,7 +588,8 @@ vm-examples: $(VM_COMPILER) $(VM_RUNNER)
 	        stem=$$base; \
 	    fi; \
 	    out="$(BIN_DIR)/vm_$$stem.nvm"; \
-	    if $(VM_COMPILER) "$$src" --emit-nvm -o "$$out" >/tmp/vm_example_build.log 2>&1; then \
+	    grants=$$(sed -n 's/^\# Grants:[[:space:]]*//p' "$$src" | head -n 1); \
+	    if $(VM_COMPILER) "$$src" $$grants --emit-nvm -o "$$out" >/tmp/vm_example_build.log 2>&1; then \
 	        echo "  ✓ vm_$$stem.nvm"; \
 	        built=$$((built+1)); \
 	    else \
@@ -613,6 +641,41 @@ vm-launcher-sdl: $(COMPILER) $(VM_COMPILER) $(VM_RUNNER) $(BIN_DIR)/sdl_example_
 $(BIN_DIR)/vm_sdl_example_launcher.nvm: sdl_example_launcher.nano $(VM_COMPILER) $(BIN_DIR)/sdl_example_launcher
 	@echo "Building $@ (NanoVM bytecode SDL launcher)..."
 	$(VM_COMPILER) $< --emit-nvm -o $@
+
+# NanoISA tour: one source, three execution routes, one expected output.
+# native C (nanoc_c) -> NanoISA bytecode in nano_vm -> nvm2c-translated C.
+NANOISA_TOUR_SRC := nanoisa/nanovirt_stack_machine.nano
+NANOISA_TOUR_DIR := $(BIN_DIR)/nanoisa_tour
+.PHONY: nanoisa-tour repl-session
+nanoisa-tour:
+	@$(MAKE) -C .. bin/nanoc_c nano_virt nano_vm nvm2c nanoisa_dump
+	@mkdir -p $(NANOISA_TOUR_DIR)
+	@$(BIN_DIR)/nanoc_c $(NANOISA_TOUR_SRC) -o $(NANOISA_TOUR_DIR)/native
+	@$(BIN_DIR)/nano_virt $(NANOISA_TOUR_SRC) --emit-nvm -o $(NANOISA_TOUR_DIR)/stack_machine.nvm
+	@$(BIN_DIR)/nvm2c $(NANOISA_TOUR_DIR)/stack_machine.nvm -o $(NANOISA_TOUR_DIR)/stack_machine.c
+	@$(CC) -std=c11 -O1 $(NANOISA_TOUR_DIR)/stack_machine.c -o $(NANOISA_TOUR_DIR)/aot -lm
+	@$(NANOISA_TOUR_DIR)/native > $(NANOISA_TOUR_DIR)/native.out
+	@$(BIN_DIR)/nano_vm $(NANOISA_TOUR_DIR)/stack_machine.nvm > $(NANOISA_TOUR_DIR)/vm.out
+	@$(NANOISA_TOUR_DIR)/aot > $(NANOISA_TOUR_DIR)/aot.out
+	@echo "native : $$(cat $(NANOISA_TOUR_DIR)/native.out)"
+	@echo "nano_vm: $$(cat $(NANOISA_TOUR_DIR)/vm.out)"
+	@echo "nvm2c  : $$(cat $(NANOISA_TOUR_DIR)/aot.out)"
+	@cmp -s $(NANOISA_TOUR_DIR)/native.out $(NANOISA_TOUR_DIR)/vm.out
+	@cmp -s $(NANOISA_TOUR_DIR)/native.out $(NANOISA_TOUR_DIR)/aot.out
+	@echo "NanoISA disassembly (start of main):"
+	@$(BIN_DIR)/nanoisa dump $(NANOISA_TOUR_DIR)/stack_machine.nvm | grep -A6 -m1 '^.function main'
+	@echo "✓ native, nano_vm and nvm2c agree"
+
+# Scripted REPL session: I feed repl/repl_inventory.session to nanolang-repl
+# and compare every `=> ` result line with repl/repl_inventory.expected.
+repl-session:
+	@$(MAKE) -C .. bin/nanolang-repl
+	@cd .. && bin/nanolang-repl < examples/repl/repl_inventory.session > $(abspath $(BIN_DIR))/repl_inventory.transcript
+	@sed 's/nano> /\n/g' $(BIN_DIR)/repl_inventory.transcript | sed -n 's/^=> //p' > $(BIN_DIR)/repl_inventory.results
+	@cat $(BIN_DIR)/repl_inventory.transcript
+	@echo ""
+	@diff -u repl/repl_inventory.expected $(BIN_DIR)/repl_inventory.results
+	@echo "✓ REPL session results match repl/repl_inventory.expected"
 
 # Test: compile and run examples with output verification
 test: $(COMPILER) $(BIN_DIR)/run_examples$(BIN_SUFFIX)$(BIN_EXT)
@@ -768,6 +831,24 @@ $(BIN_DIR)/%$(BIN_SUFFIX)$(BIN_EXT): advanced/%.nano $(COMPILER)
 	@echo "Building $@..."
 	$(COMPILER) $< $(COMPILER_FLAGS) -o $(BIN_DIR)/$(notdir $@)
 
+# 5.2.0 feature examples. Service examples pass their declared grants so the
+# compiler may run their service shadows; the catalog path is source-relative.
+$(BIN_DIR)/%$(BIN_SUFFIX)$(BIN_EXT): nanoisa/%.nano $(COMPILER)
+	@echo "Building $@..."
+	$(COMPILER) $< $(COMPILER_FLAGS) -o $(BIN_DIR)/$(notdir $@)
+
+$(BIN_DIR)/%$(BIN_SUFFIX)$(BIN_EXT): services/%.nano services/filesystem.nsi.json services/net.nsi.json $(COMPILER)
+	@echo "Building $@..."
+	$(COMPILER) $< $(call example_grants,$<) $(COMPILER_FLAGS) -o $(BIN_DIR)/$(notdir $@)
+
+$(BIN_DIR)/%$(BIN_SUFFIX)$(BIN_EXT): repl/%.nano $(COMPILER)
+	@echo "Building $@..."
+	$(COMPILER) $< $(COMPILER_FLAGS) -o $(BIN_DIR)/$(notdir $@)
+
+$(BIN_DIR)/%$(BIN_SUFFIX)$(BIN_EXT): ffi/%.nano $(wildcard ffi/*/*.nano ffi/*/*.c ffi/*/module.json) $(COMPILER)
+	@echo "Building $@..."
+	$(COMPILER) $< $(COMPILER_FLAGS) -o $(BIN_DIR)/$(notdir $@)
+
 # Data examples (in data/ subdirectory)
 $(BIN_DIR)/%$(BIN_SUFFIX)$(BIN_EXT): data/%.nano $(COMPILER)
 	@echo "Building $@..."
@@ -886,6 +967,8 @@ help:
 	@echo "  make forth        - Launch the standalone Forth CLI"
 	@echo "  make forth-ide    - Launch the SDL Forth IDE"
 	@echo "  make nano-emacs   - Launch the SDL Nano Emacs editor"
+	@echo "  make nanoisa-tour - Run nanoisa/ natively, in nano_vm and via nvm2c"
+	@echo "  make repl-session - Drive nanolang-repl with repl/repl_inventory.session"
 	@echo "  make clean        - Remove build artifacts"
 	@echo ""
 	@echo "Naming Convention:"

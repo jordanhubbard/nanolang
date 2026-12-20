@@ -1367,6 +1367,7 @@ nano_emacs_worker: $(BIN_DIR)/nano_emacs_worker
 $(BIN_DIR)/nano_emacs_worker: modules/nano_eval/nano_emacs_worker.c \
 		modules/nano_eval/nano_eval_ipc.c modules/nano_eval/nano_eval.c \
 		modules/nano_eval/nano_eval_stubs.c modules/nano_eval/nano_eval.h \
+		modules/nano_eval/nano_eval_ffi.h \
 		modules/nano_eval/nano_eval_ipc.h $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) | $(BIN_DIR)
 	$(CC) $(CFLAGS) -Imodules/nano_eval -o $@ \
 		modules/nano_eval/nano_emacs_worker.c modules/nano_eval/nano_eval_ipc.c \
@@ -2783,7 +2784,11 @@ test-compiler-contracts: $(COMPILER_C)
 
 # Focused native example regressions that previously escaped CI.
 .PHONY: test-examples-regressions
-test-examples-regressions: $(COMPILER_C)
+$(OBJ_DIR)/test_http_server_boundaries: tests/test_http_server_boundaries.c modules/http_server/http_server.c modules/http_server/http_server.h
+	@mkdir -p $(OBJ_DIR)
+	$(CC) $(CFLAGS) -UNDEBUG $(shell pkg-config --cflags libuv) -o $@ tests/test_http_server_boundaries.c $(shell pkg-config --libs libuv) $(LDFLAGS)
+test-examples-regressions: $(COMPILER_C) $(OBJ_DIR)/test_http_server_boundaries
+	@python3 -c 'import sys; from tests.native_process import run_captured; r=run_captured([sys.argv[1]],timeout=60); sys.stdout.buffer.write(r.stdout); sys.stderr.buffer.write(r.stderr); sys.exit(r.returncode)' $(OBJ_DIR)/test_http_server_boundaries
 	@bash tests/test_examples_regressions.sh
 
 # NanoVM example coverage.
@@ -4800,13 +4805,20 @@ test-selfhost-generic-functions: $(COMPILER_C) nano_vm $(BIN_DIR)/nanoisa nvm2c 
 
 .PHONY: test-cseed-generic-functions
 test-units: test-cseed-generic-functions
-test-cseed-generic-functions: nano_virt nano_vm nvm2c $(BIN_DIR)/nano_aot_runtime.o
+test-cseed-generic-functions: nano_virt nano_vm nvm2c $(BIN_DIR)/nano_aot_runtime.o $(COMPILER_C)
 	python3 tests/test_cseed_generic_functions.py
+	@# #1257: the same cohort through the legacy C-seed native compiler.
+	NANO_CONTEXTUAL_NATIVE_COMPILER="$(CURDIR)/$(COMPILER_C)" python3 tests/test_cseed_generic_functions.py
 
 .PHONY: test-cseed-record-array-literals
 test-units: test-cseed-record-array-literals
 test-cseed-record-array-literals: $(COMPILER_C) nano_virt nano_vm
 	python3 -m unittest tests.test_cseed_record_array_literals tests.test_native_record_names
+
+.PHONY: test-cseed-record-lists
+test-units: test-cseed-record-lists
+test-cseed-record-lists: $(COMPILER_C)
+	NANO_RECORD_LIST_COMPILER="$(abspath $(COMPILER_C))" python3 -m unittest -v tests.test_cseed_record_lists
 
 .PHONY: test-union-resource-collections
 test-union-resource-collections: bootstrap test-resource-classification
@@ -6929,11 +6941,30 @@ check-fast:
 test-selfhost-product-derivation: $(SENTINEL_BOOTSTRAP1) nano_vm nvm2c
 	python3 -m unittest -v tests.test_selfhost_product_derivation
 
+.PHONY: test-ci-workflow
+test-ci-workflow:
+	python3 -m unittest -v tests.test_ci_workflow tests.test_ci_failure
+
+
 .PHONY: test-full-suite-workflow
 # I check the scheduled full-suite workflow and the test-impl split it relies on (#1378).
 test-quick test-units: test-full-suite-workflow
 test-full-suite-workflow:
 	python3 -m unittest -v tests.test_full_suite_workflow
+
+.PHONY: test-pre-release-examples
+# I check that `make examples` is a pre-release qualification gate, never a per-PR
+# check, and the build/test/infra classification of its receipts (task 01a287cb).
+test-quick test-units: test-pre-release-examples
+test-pre-release-examples:
+	python3 -m unittest -v tests.test_pre_release_examples
+
+.PHONY: test-examples-index
+# I keep docs/EXAMPLES_INDEX.md, the example docs and examples/ aligned, and run the
+# v5.2.0 REPL session and NanoISA tour when their binaries exist (#1688).
+test-quick test-units: test-examples-index
+test-examples-index:
+	python3 -m unittest -v tests.test_examples_index
 
 .PHONY: test-one-ir-product-invariants
 # I attach this to test-quick too, because my hosted CI runs test-quick and not test-units; it takes under a second.
@@ -7360,6 +7391,12 @@ test-native-c-keyword-locals: $(COMPILER_C) nano_virt nano_vm
 
 test-units: test-native-c-keyword-locals
 
+.PHONY: test-native-c-keyword-fields
+test-native-c-keyword-fields: $(COMPILER_C) nano_virt nano_vm
+	python3 -m unittest -v tests.test_native_c_keyword_fields
+
+test-units: test-native-c-keyword-fields
+
 .PHONY: test-http-server-header
 test-http-server-header:
 	python3 -m unittest -v tests.test_http_server_header
@@ -7378,3 +7415,43 @@ test-regex-replace-all-bounds:
 	python3 -m unittest -v tests.test_regex_replace_all_bounds
 
 test-units: test-regex-replace-all-bounds
+
+.PHONY: test-source-array-bounds-routes
+test-source-array-bounds-routes: $(COMPILER_C) nano_virt nano_vm nvm2c nvm2c-runtime
+	python3 -m unittest -v tests.test_source_array_bounds_routes
+
+test-units: test-source-array-bounds-routes
+
+# I keep NanoVirt emission parameter/local metadata inside its function scope (#1183).
+.PHONY: test-nanovirt-parameter-scope
+test-nanovirt-parameter-scope: nano_virt nano_vm $(COMPILER_C)
+	@python3 -m unittest -v tests.test_nanovirt_parameter_scope
+
+test-units: test-nanovirt-parameter-scope
+
+# I keep std/env shadows clean and every NanoVirt shadow diagnostic fatal (#1637).
+.PHONY: test-nanovirt-shadow-diagnostics
+test-nanovirt-shadow-diagnostics: nano_virt nano_vm
+	python3 -m unittest -v tests.test_nanovirt_shadow_diagnostics_1637
+
+test-units: test-nanovirt-shadow-diagnostics
+
+# Issue #1133: I call real JSON/filesystem array artifacts through their actual
+# DynArray producer/cleanup function types under Clang function-type checks.
+.PHONY: test-array-adapter-function-types
+test-array-adapter-function-types: nvm2c $(BIN_DIR)/nanoisa
+	python3 -m unittest -v tests.test_array_adapter_function_types
+test-nvm2c: test-array-adapter-function-types
+
+.PHONY: test-cstr-substring-bounds
+test-cstr-substring-bounds:
+	python3 -m unittest -v tests.test_cstr_substring_bounds
+
+test-units: test-cstr-substring-bounds
+
+# I exercise #1280 publication controls with fake outward commands and no native build.
+.PHONY: test-release-publication
+test-release-publication:
+	@$(TIMEOUT_CMD) python3 -m unittest tests.test_release_publication
+
+test-units: test-release-publication

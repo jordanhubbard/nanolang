@@ -33,21 +33,36 @@ sys.path.insert(0, '/workspace/scripts')
 import ci_bootstrap_checkpoint as checkpoint
 import yaml
 jobs = yaml.safe_load(Path('/workspace/.github/workflows/ci.yml').read_text())['jobs']
+container_shell = 'bash scripts/ci-log-step.sh {0} python3 scripts/ci_container.py shell'
+host_shells = {
+    'Verify and load the immutable instrumented image': 'bash scripts/ci-log-step.sh {0} bash --noprofile --norc -eo pipefail',
+    'Require successful instrumented Stage 1': 'bash',
+    'Show sanitizer error logs on failure': 'bash',
+}
 for name in ('sanitizers-stage1', 'sanitizers'):
     job = jobs[name]
     assert 'instrumented-image' in job['needs']
-    assert job['defaults']['run']['shell'] == 'python3 scripts/ci_container.py shell {0}'
+    assert job['defaults']['run']['shell'] == container_shell, f'I require the logged container shell for {name}.'
     assert 'needs.instrumented-image.outputs.image-id' in job['env']['NANO_CI_IMAGE_ID']
     for step in job['steps']:
-        if 'run' in step and 'shell' in step:
-            assert step['shell'] == 'bash' and (step['name'].startswith('Require ') or step['name'] == 'Verify and load the immutable instrumented image')
-        assert step['name'] not in ('Install dependencies', 'Install Python dependencies')
+        step_name = step['name']
+        if 'run' in step:
+            assert step.get('shell') == host_shells.get(step_name), f'I found an unexpected shell for {name}: {step_name}.'
+        assert step_name not in ('Install dependencies', 'Install Python dependencies')
 root = Path('/ci-temp/container-checkpoint-probe')
 (root/'bin').mkdir(parents=True, exist_ok=True)
 (root/'tiny.c').write_text('int main(void) { volatile int n = 7; return n == 7 ? 0 : 1; }\n')
 subprocess.run(['cc','-O1','-g','-fsanitize=address,undefined',str(root/'tiny.c'),'-o',str(root/'bin/nanoc_stage1')],check=True)
 (root/'bin/probe').write_bytes((root/'bin/nanoc_stage1').read_bytes()); (root/'bin/probe').chmod(0o755)
 subprocess.run([str(root/'bin/probe')],check=True)
+clang = ['clang', '-O1', '-g', '-fsanitize=address,undefined,function', '-fno-sanitize-recover=all']
+(root/'provider.c').write_text('int probe(void) { return 7; }\n')
+(root/'caller.c').write_text('int probe(void);\nint main(void) { return probe() == 7 ? 0 : 1; }\n')
+provider = root/'libprobe.so'
+caller = root/'clang-probe'
+subprocess.run([*clang, '-shared', '-fPIC', str(root/'provider.c'), '-o', str(provider)], check=True)
+subprocess.run([*clang, str(root/'caller.c'), str(provider), '-o', str(caller)], check=True)
+subprocess.run([str(caller)], check=True)
 checkpoint.ROOT = root
 receipt = {'tools':['probe'],'hosts':[]}
 identity = checkpoint.environment(receipt)
