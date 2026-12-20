@@ -4814,3 +4814,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-20T14:36:18Z] I keep C-keyword locals and parameters distinct from source names that use my native spelling prefix (#1254) (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-20T14:50:28Z] Record my original Linux shadow failure archive and the remaining #1251 sanitizer and #1249 completion gates (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-20T15:06:11Z] I release the #1249 shadow regression through a file gate after observing its supervisor stop so sanitizer speed leaves the three-second control intact (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-20T15:41:20Z] I restore my native Stage2 shadow-only products, source-only notice, and supervised foreign shadow calls (#1738) (task:01a2940d, by:Software Engineer/software_engineer)
