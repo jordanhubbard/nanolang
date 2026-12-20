@@ -77,9 +77,8 @@ jobs:
           git rev-parse HEAD > "$EVIDENCE/product-revision.txt"
           git rev-parse HEAD:src/repl.c HEAD:Makefile.gnu HEAD:tests/test_repl_callable_lifetimes.py > "$EVIDENCE/product-git-blobs.txt"
           make -f Makefile.gnu -j4 CC=/usr/bin/gcc-13 repl test-repl-callable-lifetimes test-repl-nominal-bindings test-repl-admission-rollback test-repl-hotreload test-eval test-typechecker test-env-scoping 2>&1 | tee "$EVIDENCE/production.log"
-          printf :help
-:quit
- | bin/nanolang-repl 2>&1 | tee "$EVIDENCE/smoke.log"
+          printf ':help\n:quit\n' | bin/nanolang-repl | tee "$EVIDENCE/smoke.log"
+          grep -F ':reload' "$EVIDENCE/smoke.log"
           readelf -h bin/nanolang-repl | tee "$EVIDENCE/production-elf.txt"
           sha256sum bin/nanolang-repl | tee "$EVIDENCE/production-binary.sha256"
       - name: Run the three original production controls unchanged
@@ -89,7 +88,7 @@ jobs:
           sha256sum tests/test_repl_callable_lifetimes.py tests/native_process.py > "$EVIDENCE/original-controls.sha256"
           NANO_REPL="$GITHUB_WORKSPACE/product/bin/nanolang-repl" /usr/bin/python3 -m unittest -v tests.test_repl_callable_lifetimes 2>&1 | tee "$EVIDENCE/original-controls.log"
       - name: Build a fresh ASan and UBSan REPL and run the neighbors
-        if: ${{ !cancelled() && steps.default-build.conclusion != 'skipped' }}
+        if: ${{ !cancelled() && steps.default-build.outcome != 'skipped' && steps.default-build.outcome != '' }}
         working-directory: product
         run: |
           git worktree add --detach "$RUNNER_TEMP/repl-sanitized" "$PRODUCT"
