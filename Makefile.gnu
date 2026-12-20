@@ -7428,3 +7428,10 @@ test-cstr-substring-bounds:
 	python3 -m unittest -v tests.test_cstr_substring_bounds
 
 test-units: test-cstr-substring-bounds
+
+# I exercise #1280 publication controls with fake outward commands and no native build.
+.PHONY: test-release-publication
+test-release-publication:
+	@$(TIMEOUT_CMD) python3 -m unittest tests.test_release_publication
+
+test-units: test-release-publication
