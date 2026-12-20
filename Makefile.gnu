@@ -1458,6 +1458,19 @@ test-eval-scalar-callable-allocations: $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(OB
 
 test-units: test-eval-scalar-callable-allocations
 
+.PHONY: test-eval-temporaries
+test-eval-temporaries: $(COMMON_OBJECTS) $(RUNTIME_OBJECTS)
+	$(CC) $(CFLAGS) -UNDEBUG -O1 $(SANITIZE_FLAGS) -fno-sanitize-recover=all \
+		-o $(OBJ_DIR)/test_eval_temporaries tests/test_eval_temporaries.c \
+		src/eval.c src/env.c src/parser.c src/typechecker.c \
+		$(filter-out $(OBJ_DIR)/eval.o $(OBJ_DIR)/env.o $(OBJ_DIR)/parser.o $(OBJ_DIR)/typechecker.o,$(COMMON_OBJECTS)) \
+		$(RUNTIME_OBJECTS) $(LDFLAGS)
+	ASAN_OPTIONS=detect_leaks=1 $(OBJ_DIR)/test_eval_temporaries
+
+ifeq ($(UNAME_S),Linux)
+test-units: test-eval-temporaries
+endif
+
 .PHONY: test-bench
 test-bench: stage1
 	@echo "Running bench runner unit tests..."

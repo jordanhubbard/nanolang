@@ -1571,9 +1571,6 @@ static ElementType value_type_to_elem_type(ValueType vtype) {
         default: return ELEM_INT; /* Default */
     }
 }
-
-static void discard_literal_record(StructValue *record);
-
 static size_t static_array_element_width(ValueType type) {
     switch (type) {
         case VAL_ARRAY:
@@ -1596,7 +1593,7 @@ static void static_array_remove(Array *arr, int index) {
     if (arr->element_type == VAL_FUNCTION) discard_array_callable(((Value *)arr->data)[index]);
     else if (arr->element_type == VAL_STRING) free(((char**)arr->data)[index]);
     else if (arr->element_type == VAL_STRUCT)
-        discard_literal_record(((StructValue**)arr->data)[index]);
+        nl_record_release(((StructValue**)arr->data)[index]);
     memmove((char*)arr->data + (size_t)index * width,
             (char*)arr->data + ((size_t)index + 1) * width,
             (size_t)(arr->length - index - 1) * width);
@@ -2114,8 +2111,11 @@ static void discard_partial_owned_array(Array *array, int initialized);
  * it, reclaim each one that neither the result nor any caller-visible symbol
  * reaches. Aliased elements (identifiers, call results) are never recorded,
  * so caller-owned arrays are not freed. Opaque retention (List_*_push) or a
- * coroutine spawn during the call makes me keep every temporary instead. */
+ * deferred spawn during the call makes me keep every temporary instead. */
 static unsigned long g_eval_opaque_struct_retains = 0;
+/* I count deferred spawns separately from async calls that I await and release
+ * before returning. Only a deferred spawn can hide a new reference. */
+static unsigned long g_eval_deferred_spawns = 0;
 
 /* #1639: a generic list_<Record> slot owns its own record. I copy the argument
  * through create_struct (strings and nested records cloned, as a binding
@@ -3495,10 +3495,11 @@ static Value eval_prefix_op_impl(ASTNode *node, Environment *env) {
     return create_void();
 }
 
-static Value eval_call_impl(ASTNode *node, Environment *env, const char *bound_name);
+static Value eval_call_impl(ASTNode *node, Environment *env, const char *bound_name,
+                            bool *owned_record);
 
 /* I retain the invoking source node while native builtins call back into me. */
-static Value eval_call(ASTNode *node, Environment *env) {
+static Value eval_call(ASTNode *node, Environment *env, bool *owned_record) {
     ASTNode *saved_site = g_eval_call_site;
     g_eval_call_site = node;
     char *bound_name = NULL;
@@ -3516,16 +3517,17 @@ static Value eval_call(ASTNode *node, Environment *env) {
     EvalStringLeaseFrame frame;
     Value result;
     if (eval_string_lease_open(&frame, node->as.call.args, node->as.call.arg_count))
-        result = eval_string_lease_close(&frame, eval_call_impl(node, env, bound_name));
+        result = eval_string_lease_close(&frame, eval_call_impl(node, env, bound_name, owned_record));
     else
-        result = eval_call_impl(node, env, bound_name);
+        result = eval_call_impl(node, env, bound_name, owned_record);
     free(bound_name);
     g_eval_call_site = saved_site;
     return result;
 }
 
 /* Evaluate function call */
-static Value eval_call_impl(ASTNode *node, Environment *env, const char *bound_name) {
+static Value eval_call_impl(ASTNode *node, Environment *env, const char *bound_name,
+                            bool *owned_record) {
     /* Check if this is a function call returning a function: ((func_call) arg1 arg2) */
     if (node->as.call.func_expr) {
         /* Evaluate the inner function call to get the function */
@@ -3641,6 +3643,7 @@ static Value eval_call_impl(ASTNode *node, Environment *env, const char *bound_n
             free(ca);
             return create_void();
         }
+        g_eval_deferred_spawns++;
 
         Value coro_val;
         memset(&coro_val, 0, sizeof(coro_val));
@@ -3753,8 +3756,12 @@ static Value eval_call_impl(ASTNode *node, Environment *env, const char *bound_n
     if (call_name == EVAL_CALL_result_unwrap) return builtin_result_unwrap(args);
     if (call_name == EVAL_CALL_result_unwrap_err) return builtin_result_unwrap_err(args);
     if (call_name == EVAL_CALL_result_unwrap_or) return builtin_result_unwrap_or(args);
-    if (call_name == EVAL_CALL_result_map) return builtin_result_map(args, env);
-    if (call_name == EVAL_CALL_result_and_then) return builtin_result_and_then(args, env);
+    if (call_name == EVAL_CALL_result_map || call_name == EVAL_CALL_result_and_then) {
+        Value result = call_name == EVAL_CALL_result_map ?
+            builtin_result_map(args, env) : builtin_result_and_then(args, env);
+        if (fresh_args[1]) discard_array_callable(args[1]);
+        return result;
+    }
 
     /* GPU built-in stubs — return 0 in interpreter; real impl is in PTX backend */
     if (call_name == EVAL_CALL_thread_id_x) return create_int(0);
@@ -4180,24 +4187,60 @@ static Value eval_call_impl(ASTNode *node, Environment *env, const char *bound_n
         return create_int(c);
     }
     
-    /* Array operations */
-    if (call_name == EVAL_CALL_at || call_name == EVAL_CALL_array_get) return builtin_at(args);
-    if (call_name == EVAL_CALL_array_length) return builtin_array_length(args);
-    if (call_name == EVAL_CALL_array_new) return builtin_array_new(args);
-    if (call_name == EVAL_CALL_array_set) return builtin_array_set(args);
+    /* I reclaim literal arrays only for consumers with known ownership.
+     * Higher-order callbacks can still publish an alias or queue a coroutine. */
+    Value (*array_callback)(Value *, Environment *) = NULL;
+    if (!named_func || !named_func->body) {
+        if (call_name == EVAL_CALL_map || call_name == EVAL_CALL_array_map)
+            array_callback = builtin_map;
+        else if (call_name == EVAL_CALL_filter || call_name == EVAL_CALL_array_filter)
+            array_callback = builtin_filter;
+        else if (call_name == EVAL_CALL_reduce || call_name == EVAL_CALL_array_fold)
+            array_callback = builtin_reduce;
+    }
+    bool array_read = call_name == EVAL_CALL_at || call_name == EVAL_CALL_array_get;
+    if (array_read || call_name == EVAL_CALL_array_length || array_callback) {
+        LiteralArgArrays literals = {0};
+        if (node->as.call.arg_count > 0)
+            literal_arg_arrays_collect(&literals, node->as.call.args[0], args[0]);
+        unsigned long opaque_retains_before = g_eval_opaque_struct_retains;
+        unsigned long spawns_before = g_eval_deferred_spawns;
+        Value result;
+        if (array_callback) {
+            result = array_callback(args, env);
+            for (int i = 1; i < node->as.call.arg_count; i++)
+                if (fresh_args[i]) discard_array_callable(args[i]);
+        } else if (array_read) {
+            result = builtin_at(args);
+            if (owned_record) *owned_record = result.type == VAL_STRUCT;
+        } else {
+            result = builtin_array_length(args);
+        }
+        literal_arg_arrays_release(&literals, env, env->symbol_count, result,
+                                   g_eval_opaque_struct_retains != opaque_retains_before ||
+                                   g_eval_deferred_spawns != spawns_before);
+        return result;
+    }
+    /* I copy callable values into array slots. The call still owns a fresh
+     * identifier's original signature and name. */
+    if (call_name == EVAL_CALL_array_new) {
+        Value result = builtin_array_new(args);
+        if (fresh_args[1]) discard_array_callable(args[1]);
+        return result;
+    }
+    if (call_name == EVAL_CALL_array_set) {
+        Value result = builtin_array_set(args);
+        if (fresh_args[2]) discard_array_callable(args[2]);
+        return result;
+    }
     if (call_name == EVAL_CALL_array_slice) return builtin_array_slice(args);
-    
-    /* Higher-order array functions */
-    if ((!named_func || !named_func->body) &&
-        (call_name == EVAL_CALL_map || call_name == EVAL_CALL_array_map)) return builtin_map(args, env);
-    if ((!named_func || !named_func->body) &&
-        (call_name == EVAL_CALL_filter || call_name == EVAL_CALL_array_filter)) return builtin_filter(args, env);
-    if ((!named_func || !named_func->body) &&
-        (call_name == EVAL_CALL_reduce || call_name == EVAL_CALL_array_fold)) return builtin_reduce(args, env);
-    
+
     /* Dynamic array operations (GC-managed) */
-    if (call_name == EVAL_CALL_array_push && (!named_func || !named_func->body))
-        return builtin_array_push(args);
+    if (call_name == EVAL_CALL_array_push && (!named_func || !named_func->body)) {
+        Value result = builtin_array_push(args);
+        if (fresh_args[1]) discard_array_callable(args[1]);
+        return result;
+    }
     if (call_name == EVAL_CALL_array_pop) return builtin_array_pop(args);
     if (call_name == EVAL_CALL_array_remove_at) return builtin_array_remove_at(args);
     if (call_name == EVAL_CALL_array_sort) return builtin_array_sort(args);
@@ -5314,7 +5357,7 @@ static Value eval_call_impl(ASTNode *node, Environment *env, const char *bound_n
     for (int i = 0; i < node->as.call.arg_count && i < func->param_count; i++)
         literal_arg_arrays_collect(&literal_args, node->as.call.args[i], args[i]);
     unsigned long opaque_retains_before = g_eval_opaque_struct_retains;
-    int coroutines_before = g_scheduler.count;
+    unsigned long spawns_before = g_eval_deferred_spawns;
 
     /* Bind parameters with copies of string values */
     for (int i = 0; i < func->param_count; i++) {
@@ -5452,30 +5495,9 @@ static Value eval_call_impl(ASTNode *node, Environment *env, const char *bound_n
 
     literal_arg_arrays_release(&literal_args, env, old_symbol_count, return_value,
                                g_eval_opaque_struct_retains != opaque_retains_before ||
-                               g_scheduler.count != coroutines_before);
+                               g_eval_deferred_spawns != spawns_before);
 
     return return_value;
-}
-
-/* I discard only record/string storage cloned by create_struct. Arrays and
- * other referenced fields remain borrowed, as in that constructor. */
-static void discard_literal_record(StructValue *record) {
-    if (!record) return;
-    for (int i = 0; i < record->field_count; i++) {
-        Value field = record->field_values[i];
-        if (field.type == VAL_STRUCT) discard_literal_record(field.as.struct_val);
-        else if (field.type == VAL_STRING) {
-            if (gc_is_managed(field.as.string_val)) gc_release(field.as.string_val);
-            else free(field.as.string_val);
-        }
-        if (!record->names_shared) free(record->field_names[i]);
-    }
-    if (!record->names_shared) {
-        free(record->field_names);
-        free(record->struct_name);
-    }
-    free(record->field_values);
-    free(record);
 }
 
 static void discard_partial_owned_array(Array *array, int initialized) {
@@ -5483,14 +5505,30 @@ static void discard_partial_owned_array(Array *array, int initialized) {
         if (array->element_type == VAL_FUNCTION) discard_array_callable(((Value *)array->data)[i]);
         else if (array->element_type == VAL_STRING) free(((char **)array->data)[i]);
         else if (array->element_type == VAL_STRUCT)
-            discard_literal_record(((StructValue **)array->data)[i]);
+            nl_record_release(((StructValue **)array->data)[i]);
     }
     free(array->data);
     free(array);
 }
 
-/* Evaluate expression */
+/* I release the direct record literals once their parent has copied them,
+ * or if evaluating a later field interrupted the construction. */
+static void release_record_literal_fields(ASTNode **fields, Value *values, int count) {
+    for (int i = 0; i < count; i++)
+        if (fields[i]->type == AST_STRUCT_LITERAL && values[i].type == VAL_STRUCT)
+            nl_record_release(values[i].as.struct_val);
+}
+
+/* A field projection can consume the record returned by an array read. */
+static Value eval_expression_with_record_owner(ASTNode *expr, Environment *env,
+                                               bool *owned_record);
+
 static Value eval_expression(ASTNode *expr, Environment *env) {
+    return eval_expression_with_record_owner(expr, env, NULL);
+}
+
+static Value eval_expression_with_record_owner(ASTNode *expr, Environment *env,
+                                               bool *owned_record) {
     if (!expr) return create_void();
 
 
@@ -5577,7 +5615,7 @@ static Value eval_expression(ASTNode *expr, Environment *env) {
 
         case AST_CALL:
             if (expr->as.call.borrow_mode) return eval_expression(expr->as.call.args[0], env);
-            return eval_call(expr, env);
+            return eval_call(expr, env, owned_record);
 
         case AST_MODULE_QUALIFIED_CALL: {
             const char *module_alias = expr->as.module_qualified_call.module_alias;
@@ -5829,18 +5867,21 @@ static Value eval_expression(ASTNode *expr, Environment *env) {
                     }
                 }
                 /* Add override/new fields */
+                ASTNode **overrides = expr->as.struct_literal.field_values;
+                Value *override_values = merged_values + merged_count;
                 for (int oi = 0; oi < over_count; oi++) {
                     merged_names[merged_count]  = expr->as.struct_literal.field_names[oi];
-                    merged_values[merged_count] = eval_expression(
-                        expr->as.struct_literal.field_values[oi], env);
+                    merged_values[merged_count] = eval_expression(overrides[oi], env);
                     if (merged_values[merged_count].is_return) {
                         Value result = merged_values[merged_count];
+                        release_record_literal_fields(overrides, override_values, oi);
                         free(merged_names);
                         free(merged_values);
                         return result;
                     }
                     if (!eval_record_field_context(context, merged_names[merged_count],
                             &merged_values[merged_count])) {
+                        release_record_literal_fields(overrides, override_values, oi + 1);
                         free(merged_names);
                         free(merged_values);
                         return create_void();
@@ -5854,6 +5895,7 @@ static Value eval_expression(ASTNode *expr, Environment *env) {
                                      : (base_sv ? base_sv->struct_name : NULL);
                 Value result = create_struct(res_name ? res_name : "anonymous",
                                              merged_names, merged_values, merged_count);
+                release_record_literal_fields(overrides, override_values, over_count);
                 free(merged_names);
                 free(merged_values);
                 return result;
@@ -5873,16 +5915,19 @@ static Value eval_expression(ASTNode *expr, Environment *env) {
             
             
             /* Evaluate each field value */
+            ASTNode **fields = expr->as.struct_literal.field_values;
             for (int i = 0; i < field_count; i++) {
                 field_names[i] = expr->as.struct_literal.field_names[i];
-                field_values[i] = eval_expression(expr->as.struct_literal.field_values[i], env);
+                field_values[i] = eval_expression(fields[i], env);
                 if (field_values[i].is_return) {
                     Value result = field_values[i];
+                    release_record_literal_fields(fields, field_values, i);
                     free(field_names);
                     free(field_values);
                     return result;
                 }
                 if (!eval_record_field_context(struct_def, field_names[i], &field_values[i])) {
+                    release_record_literal_fields(fields, field_values, i + 1);
                     free(field_names);
                     free(field_values);
                     return create_void();
@@ -5892,9 +5937,9 @@ static Value eval_expression(ASTNode *expr, Environment *env) {
             
             /* Create struct value */
             Value result = create_struct(struct_name, field_names, field_values, field_count);
-            
-            
-            /* Free temporary arrays (create_struct makes copies) */
+            release_record_literal_fields(fields, field_values, field_count);
+
+            /* I release the staging arrays after copying the fields. */
             free(field_names);
             free(field_values);
             
@@ -5958,9 +6003,8 @@ static Value eval_expression(ASTNode *expr, Environment *env) {
                 }
             }
             
-            /* Regular struct field access */
-            /* Evaluate field access: point.x */
-            Value obj = eval_expression(expr->as.field_access.object, env);
+            bool owns_receiver = false;
+            Value obj = eval_expression_with_record_owner(receiver, env, &owns_receiver);
             if (obj.is_return) return obj;
             
             if (obj.type != VAL_STRUCT) {
@@ -5974,17 +6018,22 @@ static Value eval_expression(ASTNode *expr, Environment *env) {
             /* Find field in struct */
             for (int i = 0; i < sv->field_count; i++) {
                 if (strcmp(sv->field_names[i], field_name) == 0) {
-                    /* I return an owned string, not a record's borrowed storage.
-                     * A local binding releases its value when its call ends. */
-                    if (sv->field_values[i].type == VAL_STRING) {
-                        return create_string(sv->field_values[i].as.string_val);
+                    Value field = sv->field_values[i];
+                    if (owns_receiver) {
+                        /* I move the selected field out before releasing its siblings. */
+                        sv->field_values[i] = create_void();
+                        nl_record_release(sv);
+                        if (owned_record) *owned_record = field.type == VAL_STRUCT;
+                    } else if (field.type == VAL_STRING) {
+                        field = create_string(field.as.string_val);
                     }
-                    return sv->field_values[i];
+                    return field;
                 }
             }
-            
-            fprintf(stderr, "Error: Struct '%s' has no field '%s'\n", 
+
+            fprintf(stderr, "Error: Struct '%s' has no field '%s'\n",
                     sv->struct_name, field_name);
+            if (owns_receiver) nl_record_release(sv);
             return create_void();
         }
 

@@ -540,24 +540,9 @@ static void env_release_array(EnvArrayReclaim *ctx, Array *arr) {
         for (int i = 0; i < arr->length; i++) {
             StructValue *sv = elems[i];
             if (!sv) continue;
-            for (int j = 0; j < sv->field_count; j++) {
-                if (sv->field_values[j].type == VAL_ARRAY)
-                    env_release_array(ctx, sv->field_values[j].as.array_val);
-            }
-            for (int j = 0; j < sv->field_count; j++) {
-                if (!sv->names_shared) free(sv->field_names[j]);
-                Value f = sv->field_values[j];
-                if (f.type == VAL_STRING) {
-                    if (gc_is_managed(f.as.string_val)) gc_release(f.as.string_val);
-                    else free(f.as.string_val);
-                }
-            }
-            if (!sv->names_shared) {
-                free(sv->field_names);
-                free(sv->struct_name);
-            }
-            free(sv->field_values);
-            free(sv);
+            for (int j = 0; j < sv->field_count; j++)
+                env_release_value_arrays(ctx, sv->field_values[j]);
+            nl_record_release(sv);
         }
     } else if (arr->element_type == VAL_FUNCTION) {
         Value *elems = (Value *)arr->data;
@@ -1580,6 +1565,27 @@ Value nl_record_copy(const StructValue *record) {
     }
     v.as.struct_val = copy;
     return v;
+}
+
+/* I discard only record/string storage cloned by create_struct. Arrays and
+ * other referenced fields remain borrowed, as in that constructor. */
+void nl_record_release(StructValue *record) {
+    if (!record) return;
+    for (int i = 0; i < record->field_count; i++) {
+        Value field = record->field_values[i];
+        if (field.type == VAL_STRUCT) nl_record_release(field.as.struct_val);
+        else if (field.type == VAL_STRING) {
+            if (gc_is_managed(field.as.string_val)) gc_release(field.as.string_val);
+            else free(field.as.string_val);
+        }
+        if (!record->names_shared) free(record->field_names[i]);
+    }
+    if (!record->names_shared) {
+        free(record->field_names);
+        free(record->struct_name);
+    }
+    free(record->field_values);
+    free(record);
 }
 
 void nl_record_own_names(StructValue *record) {
