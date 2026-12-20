@@ -2,7 +2,7 @@ name: Current product original ARM qualification
 
 on:
   push:
-    branches: [feat/5.1-service-module-integration]
+    branches: [feat/5.1-service-module-integration, work/1262-arm-qualification-20261220]
     paths:
       - '.github/workflows/shape-flow-hosted-arm.yml'
       - 'scripts/ci_original_native_qualification.py'
@@ -15,7 +15,7 @@ permissions:
   contents: read
 
 env:
-  PRODUCT_REVISION: 099e8db9af1cd5baddecf3b0e531c4a5c837830f
+  PRODUCT_REVISION: 985d9054ba7c192a520f1d06565fb4477bfaa686
   C_REPAIR_OBSERVER_REVISION: ${{ github.sha }}
   CC: /usr/bin/cc
 

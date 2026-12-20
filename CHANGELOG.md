@@ -1089,3 +1089,5 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - complete 3-stage bootstrap verified
 - NanoLang compiler written entirely in NanoLang
 - [2026-12-20T21:31:39Z] I preserve affine consumer storage through checked typed record projections and retain exact array and callable admission (#1742). (task:01a294ed, by:Software Engineer/software_engineer)
+
+- [2026-12-20T21:37:37Z] I pin my original ARM qualification to the integrated affine storage repair (task:01a274ef, by:Software Engineer/software_engineer)
