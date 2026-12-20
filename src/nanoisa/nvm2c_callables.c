@@ -482,8 +482,15 @@ void nvm_callable_destroy(NvmCallableAnalysis *out) {
 NvmShapeId nvm_callable_at(NvmCallableAnalysis *out, uint32_t function, uint32_t offset) {
     if (out->error[0] || function >= out->function_count || offset >= out->code_lengths[function]) return 0;
     NvmShapeId shape = out->callees[function][offset];
-    if (!shape || nvm_shape_kind(&out->shapes, shape) != NVM_SHAPE_FUNCTION) return 0;
-    return shape;
+    if (!shape) return 0;
+    NvmShapeKind kind = nvm_shape_kind(&out->shapes, shape);
+    if (kind == NVM_SHAPE_FUNCTION) return shape;
+    /* I publish variant provenance only when every producer is callable
+     * and I have literal targets to dispatch to. */
+    if (kind == NVM_SHAPE_VARIANT_PROVENANCE &&
+        nvm_shape_tags(&out->shapes, shape) == (1u << TAG_FUNCTION) &&
+        nvm_shape_function_count(&out->shapes, shape)) return shape;
+    return 0;
 }
 
 uint16_t nvm_callable_projection_tags(NvmCallableAnalysis *out, uint32_t function, uint32_t offset) {

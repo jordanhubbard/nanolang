@@ -1023,6 +1023,16 @@ static int merge_record_results(Nvm2cBuf *b, Nvm2cFacts *facts, uint8_t *dest, c
             uint8_t joined = (variant_field(dest[i]) ? dest[i] : fields[i]) |
                              NVM2C_FIELD_VARIANT_OPTIONAL;
             if (dest[i] != joined) { dest[i] = joined; facts->changed = 1; }
+        } else if ((dest[i] == NVM2C_VK_VALUE &&
+                    (word_array_storage(fields[i]) || fields[i] == NVM2C_VK_SARR)) ||
+                   (fields[i] == NVM2C_VK_VALUE &&
+                    (word_array_storage(dest[i]) || dest[i] == NVM2C_VK_SARR))) {
+            /* I join exact array fields with boxed producers at returns.
+             * The graph still checks the exact payload kind at projection. */
+            if (dest[i] != NVM2C_VK_VALUE) {
+                dest[i] = NVM2C_VK_VALUE;
+                facts->changed = 1;
+            }
         } else if (!merge_parameter(b, facts, &dest[i], fields[i])) return 0;
     }
     return 1;
@@ -3167,8 +3177,9 @@ static int classify_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t id
             fk = rec.rec_k[fi];
             uint16_t tags = nvm_callable_projection_tags(&b->callables, idx, (uint32_t)start);
             uint16_t record_tags = (1u << TAG_STRUCT) | (1u << TAG_UNION) | (1u << TAG_TUPLE);
-            int proved_record = tags && !(tags & ~record_tags) &&
-                (variant_field(fk) || fk == NVM2C_VK_UNK || fk == NVM2C_VK_VALUE);
+            /* I narrow a selected record only when the field has variant
+             * storage. A producer tag alone leaves the field's storage open. */
+            int proved_record = variant_field(fk) && tags && !(tags & ~record_tags);
             Nvm2cSimSlot field = {0};
             field.kind = proved_record ? NVM2C_VK_REC : variant_field(fk) ? NVM2C_VK_VALUE : fk;
             NvmShapeId output = shape_variable(b, b->shape_current);
@@ -6359,9 +6370,13 @@ static void emit_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t idx,
                     } else if (fkind[ei] == NVM2C_VK_RARR) {
                         nvm2c_printf(b, "    r[%d].ra[%d] = ra[%d];\n", r, ei, elems[ei]);
                     } else if (fkind[ei] == NVM2C_VK_REC) {
-                        if (boxed_scalar)
+                        if (boxed_scalar) {
+                            /* I store the snapshot where tagged consumers and
+                             * the collector read its pointer. */
                             nvm2c_printf(b, "    r[%d].vk[%d] = r[%d].kind == 0 ? 8 : r[%d].kind == 1 ? 10 : 12;\n", r, ei, elems[ei], elems[ei]);
-                        nvm2c_printf(b, "    r[%d].rec[%d] = nrec_snapshot(r[%d]);\n", r, ei, elems[ei]);
+                            nvm2c_printf(b, "    r[%d].s[%d] = (const char *)nrec_snapshot(r[%d]);\n", r, ei, elems[ei]);
+                        } else
+                            nvm2c_printf(b, "    r[%d].rec[%d] = nrec_snapshot(r[%d]);\n", r, ei, elems[ei]);
                     } else if (fkind[ei] == NVM2C_VK_MAP) {
                         nvm2c_printf(b, "    r[%d].m[%d] = m[%d];\n", r, ei, elems[ei]);
                     } else {
@@ -6590,8 +6605,11 @@ static void emit_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t idx,
                     snprintf(expr, sizeof expr, "r[%d].m[%u]", rec, (unsigned)fi);
                     stack_push_map(b, &st, expr);
                 } else if (st.rec_k[rec][fi] == NVM2C_VK_REC) {
-                    nvm2c_printf(b, "    if (!r[%d].rec[%u]) NVM2C_ABORT();\n", rec, (unsigned)fi);
-                    snprintf(expr, sizeof expr, "*r[%d].rec[%u]", rec, (unsigned)fi);
+                    char field[128];
+                    snprintf(field, sizeof field, "(r[%d].k[%u] == %u ? (const nrec_t *)r[%d].s[%u] : r[%d].rec[%u])",
+                             rec, fi, NVM2C_VK_VALUE, rec, fi, rec, fi);
+                    nvm2c_printf(b, "    if (!%s) NVM2C_ABORT();\n", field);
+                    snprintf(expr, sizeof expr, "*%s", field);
                     int nested = stack_push_rec(b, &st, expr);
                     if (nested >= 0) {
                         NvmShapeId shape = b->shape_outputs[idx][start];
