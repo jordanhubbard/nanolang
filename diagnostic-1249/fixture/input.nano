@@ -1,0 +1,3 @@
+module "/var/tmp/nanolang-shadow-late-exit-helper-20261124-g295yd_o/foreign/delay.nano" as delay
+fn main() -> int { return 0 }
+shadow main { unsafe { assert (== (delay.delayed_finish) 42) } }

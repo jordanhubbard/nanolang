@@ -1,0 +1,94 @@
+name: Issue 1249 gated regression qualification
+on:
+  push:
+    branches: [diagnostics/1249-kqueue-70a9bb86b8]
+permissions:
+  contents: read
+jobs:
+  shadow-deadline:
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - profile: normal
+            runner: ubuntu-24.04-arm
+          - profile: san
+            runner: ubuntu-24.04-arm
+          - profile: o3
+            runner: ubuntu-24.04-arm
+          - profile: darwin
+            runner: xcode-27
+    env:
+      PROFILE: ${{ matrix.profile }}
+      EXPECTED_SOURCE: 70a9bb86b82d82bded3b273d03dad50e1afe16bd
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Verify pinned source and archived fixture inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          report="$RUNNER_TEMP/issue-1249"
+          mkdir -p "$report"
+          git diff --quiet HEAD^ HEAD -- src src_nano tests Makefile.gnu
+          git rev-parse HEAD HEAD^ > "$report/revisions"
+          test "$(git rev-parse HEAD^)" = "$EXPECTED_SOURCE"
+          uname -a > "$report/host"
+          if [ "$RUNNER_OS" = Linux ]; then test "$(uname -m)" = aarch64; fi
+          cd diagnostic-1249/fixture
+          shasum -a 256 --check <<'SHA'
+          82405e453624322b1c17b21e2d0f886430195e91e49d340975c53de1eace1cfb  input.nano
+          48ef88becf067e3a64ca325172ea4dae07f43a1725a1adaf1cfc51e50f6d5b0f  foreign/delay.c
+          9e91cefe8a3d3cbd6025b9cb84c15860f3d6e1d0723a856bb42022ad09f3018f  foreign/delay.nano
+          80a3cfc50fa3aa5bdf6a8a53c0f75a11931f7096848a60f28359ffecc20dc38f  foreign/module.json
+          SHA
+      - name: Install Linux build dependencies
+        if: runner.os == 'Linux'
+        run: ./scripts/ci-apt-install.sh build-essential pkg-config libssl-dev libffi-dev libsqlite3-dev python3-yaml
+      - name: Install Darwin build dependencies
+        if: runner.os == 'macOS'
+        run: |
+          ./scripts/ci-brew-install.sh openssl libffi
+          python3 -c 'import yaml' || python3 -m pip install --user --break-system-packages PyYAML
+      - name: Build full C seed and NanoVirt with selected flags
+        shell: bash
+        run: |
+          set -euo pipefail
+          report="$RUNNER_TEMP/issue-1249"
+          options="-Wall -Wextra -Werror -std=c99 -g -fPIC -Isrc -D_GNU_SOURCE"
+          links="-lm"
+          case "$PROFILE" in
+            normal|darwin) options="$options -O1" ;;
+            o3) options="$options -O3 -ftree-vectorize" ;;
+            san)
+              options="$options -O1 -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer"
+              links="$links -fsanitize=address,undefined"
+              ;;
+          esac
+          { cc --version; if [ "$RUNNER_OS" = Linux ]; then as --version; else xcrun --find as; fi; printf '%s\n' "$options" "$links"; } > "$report/tools-and-flags"
+          make -j2 CFLAGS="$options" LDFLAGS="$links" bin/nanoc_c nano_virt nano_vm nanoisa_dump 2>&1 | tee "$report/build.log"
+          images=(bin/nanoc_c bin/nano_virt bin/nano_vm bin/nanoisa)
+          if [ "$RUNNER_OS" = Linux ]; then images+=(bin/nano_as_capture.so); fi
+          shasum -a 256 "${images[@]}" > "$report/before.sha256"
+      - name: Qualify the gated regression and its enclosing suite
+        shell: bash
+        run: |
+          set -euo pipefail
+          report="$RUNNER_TEMP/issue-1249"
+          python3 -m unittest -v tests.test_vm_shadow_supervision tests.test_shadow_runner tests.test_shadow_late_completion 2>&1 | tee "$report/supervision.log"
+          if [ "$PROFILE" = san ] || [ "$PROFILE" = o3 ]; then
+            python3 -m diagnostic-1249.profile_probes "$PROFILE" 2>&1 | tee "$report/profile-probes.log"
+          fi
+          shasum -a 256 -c "$report/before.sha256"
+          git diff --exit-code HEAD -- src src_nano tests Makefile.gnu
+      - name: Retain streams, identities and process observations
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: issue-1249-gated-${{ matrix.profile }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/issue-1249/
+          if-no-files-found: error
+          retention-days: 90

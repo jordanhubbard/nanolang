@@ -1,0 +1,1 @@
+pub extern fn delayed_finish() -> int
