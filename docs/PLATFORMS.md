@@ -65,11 +65,12 @@ per-PR checks.
 
 I built 194 examples on each of Linux x64, Linux ARM64 and macOS ARM64
 with zero build, test or infrastructure failures in
-[run 50439751551](https://github.com/jordanhubbard/nanolang/actions/runs/50439751551)
-at `309e65ad30f87c4cb21f02eaba6a64066eb9c000`. I verified each leg's log
-checksum against the aggregate receipt. The artifact
-`examples-qualification-receipt` holds `examples-qualification-v5.2.0.json`
-with SHA-256 `2159c6f30a132d665d5f8f11f024c4e18970e261c81deaa6db64f2c1fafc13ab`.
+[run 50579559110](https://github.com/jordanhubbard/nanolang/actions/runs/50579559110)
+at `e28a75528620213aba668d171bdc30faf01f3d54`, the same source as the platform
+matrix run above. I verified each leg's log SHA-256 against the aggregate
+receipt. The artifact `examples-qualification-receipt` holds
+`examples-qualification-v5.2.0.json` with SHA-256
+`7c22e4b537d58f6242dbc0afd6af53b3158b396e31076d8d5d4afbfdbd3f4be2`.
 I require my tagged candidate to qualify at its own source commit.
 
 My [earlier receipt](release-gates/examples-qualification-v5.2.0.json) records

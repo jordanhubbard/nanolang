@@ -9,7 +9,7 @@ lang: zh
 
 # 入门
 
-我在 Linux 和 macOS 上构建。我的 5.2.0 发布平台是 Linux x86_64、macOS arm64 和 Windows arm64，但我尚不能在 Windows 上原生构建（#1685），因此 Windows 用户应使用 WSL2。详情见[平台矩阵](https://github.com/jordanhubbard/nanolang/blob/main/docs/PLATFORMS.md)。
+我在 Linux x86_64、macOS arm64 和原生 Windows 11 arm64 上验证 5.2.0。在 Windows arm64 上，请将我的发布 ZIP 与 MSYS2 CLANGARM64 一起使用。要在 Windows 上使用 Linux 构建，请通过 WSL2 运行 Ubuntu。工具链及支持的功能见我的[平台矩阵](https://github.com/jordanhubbard/nanolang/blob/main/docs/PLATFORMS.md)。
 
 ## 构建
 
@@ -47,7 +47,7 @@ shadow main {
 ./hello
 ```
 
-我把这个程序转译成 C，并调用宿主 C 编译器。影子测试在我编译时执行；生成的程序随后在启动时运行其生成的影子测试套件。失败的影子测试会终止进程。
+我通过 C 参考编译器将该程序转换为 C，并调用宿主 C 编译器。在发布可执行文件前，我会在受监督的子进程中运行其影子测试。测试失败会中止编译。
 
 ## 解释器
 

@@ -5,6 +5,7 @@ from __future__ import annotations
 import importlib.util
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = importlib.util.spec_from_file_location("mkdocs_repo_links", ROOT / "scripts" / "mkdocs_repo_links.py")
@@ -49,6 +50,24 @@ class RepoLinkTests(unittest.TestCase):
     def test_missing_target_is_left_for_the_strict_build_to_refuse(self) -> None:
         text = "[x](../no-such-file-anywhere.md)\n"
         self.assertEqual(rewrite(text), text)
+
+    def test_archived_evidence_uses_pinned_blobs_and_trees(self) -> None:
+        archive = Path("docs/evidence/archive")
+        entries = {archive: "tree", archive / "report.md": "blob"}
+        page = DOCS / "release-gates" / "README.md"
+        base = f"{HOOK.GITHUB_BASE}/"
+        pin = HOOK.EVIDENCE_REVISION
+        with patch.object(HOOK, "_evidence_entries", return_value=entries):
+            self.assertEqual(
+                rewrite("[report](../evidence/archive/report.md?plain=1#result)\n", page),
+                f"[report]({base}blob/{pin}/{archive.as_posix()}/report.md?plain=1#result)\n",
+            )
+            self.assertEqual(
+                rewrite("[archive](../evidence/archive/)\n", page),
+                f"[archive]({base}tree/{pin}/{archive.as_posix()})\n",
+            )
+            missing = "[missing](../evidence/archive/missing.md)\n"
+            self.assertEqual(rewrite(missing, page), missing)
 
     def test_code_is_not_rewritten(self) -> None:
         text = "```md\n[x](../CONTRIBUTING.md)\n```\nUse `[x](../CONTRIBUTING.md)` here.\n"

@@ -9,7 +9,9 @@ MkDocs site only publishes `docs/`, so those links would be broken there and
   to its GitHub `blob/` (file) or `tree/` (directory) URL on `main`;
 * a relative link to a directory inside `docs/` to that directory's
   `README.md` or `index.md` when one exists, and otherwise to its GitHub
-  `tree/` URL.
+  `tree/` URL;
+* a historical `docs/evidence/` link to the pinned pre-cleanup Git tree
+  when that tree contains the target.
 
 I never rewrite a link whose target does not exist, so a genuinely broken link
 still fails the strict build. Fenced and inline code is left untouched. The
@@ -20,11 +22,17 @@ from __future__ import annotations
 
 import os
 import re
+import subprocess
+from functools import lru_cache
 from pathlib import Path
+from urllib.parse import quote
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 GITHUB_BASE = "https://github.com/jordanhubbard/nanolang"
 BRANCH = "main"
+# Parent of the generated-evidence cleanup (#1679).
+EVIDENCE_REVISION = "49e9f24abf90c28473c1c117110cdfb51d8bef7b"
+EVIDENCE_ROOT = Path("docs/evidence")
 
 # [text](target) or ![alt](target), with an optional "title". Targets with
 # spaces or nested parentheses are not used by my docs.
@@ -34,10 +42,29 @@ INLINE_CODE_RE = re.compile(r"(`+)(?:(?!\1).)+?\1")
 SCHEME_RE = re.compile(r"^[a-zA-Z][a-zA-Z0-9+.-]*:")
 
 
-def _github_url(path: Path, fragment: str) -> str:
-    rel = path.relative_to(REPO_ROOT).as_posix()
-    kind = "tree" if path.is_dir() else "blob"
-    return f"{GITHUB_BASE}/{kind}/{BRANCH}/{rel}{fragment}"
+@lru_cache(maxsize=1)
+def _evidence_entries() -> dict[Path, str]:
+    result = subprocess.run(
+        ["git", "ls-tree", "-rtz", EVIDENCE_REVISION, "--", EVIDENCE_ROOT.as_posix()],
+        cwd=REPO_ROOT,
+        capture_output=True,
+        text=True,
+    )
+    if result.returncode != 0:
+        raise RuntimeError(
+            f"I cannot read my archived evidence tree. "
+            f"Run git fetch --depth=1 --filter=blob:none origin {EVIDENCE_REVISION}."
+        )
+    entries = {}
+    for entry in result.stdout.split("\0"):
+        if entry:
+            metadata, path = entry.split("\t", 1)
+            entries[Path(path)] = metadata.split()[1]
+    return entries
+
+
+def _github_url(path: Path, kind: str, revision: str, suffix: str) -> str:
+    return f"{GITHUB_BASE}/{kind}/{revision}/{quote(path.as_posix())}{suffix}"
 
 
 def rewrite_target(target: str, page_src: Path, docs_dir: Path) -> str:
@@ -48,13 +75,17 @@ def rewrite_target(target: str, page_src: Path, docs_dir: Path) -> str:
     path_part, query_mark, query = path_part.partition("?")
     if not path_part:
         return target
-    fragment = f"#{fragment}" if hash_mark else ""
+    suffix = query_mark + query + hash_mark + fragment
     resolved = Path(os.path.normpath(page_src.parent / path_part))
-    if not resolved.exists():
-        return target
     try:
-        resolved.relative_to(REPO_ROOT)
+        repo_path = resolved.relative_to(REPO_ROOT)
     except ValueError:
+        return target
+    if not resolved.exists():
+        if repo_path == EVIDENCE_ROOT or EVIDENCE_ROOT in repo_path.parents:
+            kind = _evidence_entries().get(repo_path)
+            if kind in ("blob", "tree"):
+                return _github_url(repo_path, kind, EVIDENCE_REVISION, suffix)
         return target
     inside_docs = resolved == docs_dir or docs_dir in resolved.parents
     if inside_docs and resolved.is_file():
@@ -63,8 +94,9 @@ def rewrite_target(target: str, page_src: Path, docs_dir: Path) -> str:
         for index in ("README.md", "index.md"):
             if (resolved / index).is_file():
                 rel = os.path.relpath(resolved / index, page_src.parent)
-                return Path(rel).as_posix() + fragment
-    return _github_url(resolved, fragment)
+                return Path(rel).as_posix() + suffix
+    kind = "tree" if resolved.is_dir() else "blob"
+    return _github_url(repo_path, kind, BRANCH, suffix)
 
 
 def rewrite_markdown(markdown: str, page_src: Path, docs_dir: Path) -> str:

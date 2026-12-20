@@ -9,7 +9,7 @@ lang: es
 
 # Primeros pasos
 
-Construyo en Linux y macOS. Mis plataformas de publicación para 5.2.0 son Linux x86_64, macOS arm64 y Windows arm64, pero todavía no construyo de forma nativa en Windows (#1685), así que los usuarios de Windows deben usar WSL2. La [matriz de plataformas](https://github.com/jordanhubbard/nanolang/blob/main/docs/PLATFORMS.md) tiene los detalles.
+Califico mi versión 5.2.0 en Linux x86_64, macOS arm64 y Windows 11 arm64 de forma nativa. En Windows arm64, usa mi ZIP de publicación con MSYS2 CLANGARM64. Para usar mi compilación de Linux en Windows, utiliza WSL2 con Ubuntu. Consulta mi [matriz de plataformas](https://github.com/jordanhubbard/nanolang/blob/main/docs/PLATFORMS.md) para conocer las herramientas y funciones disponibles.
 
 ## Compilación
 
@@ -47,7 +47,7 @@ Compílalo y ejecútalo:
 ./hello
 ```
 
-Transpilo este programa a C e invoco el compilador C del anfitrión. Las sombras se ejecutan mientras compilo; el programa resultante luego ejecuta su arnés de sombras generado como parte del arranque. Una sombra fallida detiene el proceso.
+Con mi compilador de referencia en C, traduzco este programa a C e invoco al compilador de C del sistema. Ejecuto su prueba shadow en un proceso hijo supervisado antes de publicar el ejecutable. Si la prueba falla, detengo la compilación.
 
 ## Intérprete
 

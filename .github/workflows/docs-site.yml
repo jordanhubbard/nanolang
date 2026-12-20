@@ -12,6 +12,7 @@ on:
       - "tools/docs/**"
       - "scripts/mkdocs_repo_links.py"
       - "tests/test_mkdocs_repo_links.py"
+      - "Makefile.gnu"
       - ".github/workflows/docs-site.yml"
   push:
     branches: [ main ]
@@ -21,6 +22,7 @@ on:
       - "tools/docs/**"
       - "scripts/mkdocs_repo_links.py"
       - "tests/test_mkdocs_repo_links.py"
+      - "Makefile.gnu"
       - ".github/workflows/docs-site.yml"
   workflow_dispatch:
 
@@ -43,6 +45,11 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+
+      - name: Fetch the archived evidence tree
+        run: |
+          revision="$(python3 -c 'from scripts.mkdocs_repo_links import EVIDENCE_REVISION; print(EVIDENCE_REVISION)')"
+          git fetch --depth=1 --filter=blob:none origin "$revision"
 
       - name: Test the repository-link hook
         run: make test-mkdocs-repo-links

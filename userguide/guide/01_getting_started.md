@@ -1,6 +1,6 @@
 # Getting Started
 
-I build on Linux and macOS. My 5.2.0 release platforms are Linux x86_64, macOS arm64 and Windows arm64, but I do not build natively on Windows yet (#1685), so Windows users should use WSL2. The [platform matrix](https://github.com/jordanhubbard/nanolang/blob/main/docs/PLATFORMS.md) has the details.
+I qualify 5.2.0 on Linux x86_64, macOS arm64 and native Windows 11 arm64. On Windows arm64, use my release ZIP with MSYS2 CLANGARM64. For the Linux build on Windows, use WSL2 with Ubuntu. See my [platform matrix](https://github.com/jordanhubbard/nanolang/blob/main/docs/PLATFORMS.md) for toolchains and supported features.
 
 ## Build
 
@@ -38,7 +38,7 @@ Compile and run it:
 ./hello
 ```
 
-I transpile this program to C and invoke the host C compiler. Shadows execute while I compile; the resulting program then runs its generated shadow harness as part of startup. A failed shadow stops the process.
+With my C reference compiler, I transpile this program to C and invoke the host C compiler. I run its shadow in a supervised child before I publish the executable. A failed shadow stops compilation.
 
 ## Interpreter
 

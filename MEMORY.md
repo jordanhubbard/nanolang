@@ -9,7 +9,8 @@
 ## 1. PROJECT IDENTITY
 
 **Name:** NanoLang  
-**Version:** 5.2.0 (in preparation; `src/version.h` reads 5.1.0 until the release bump — see `docs/RELEASE_5.2.md`)  
+**Version:** 5.2.0 in `src/version.h` ([candidate notes](docs/RELEASE_5.2.md))
+
 **License:** Apache 2.0  
 **Repo:** `github.com/jordanhubbard/nanolang`  
 **Tagline:** A minimal, LLM-friendly programming language with mandatory testing, unambiguous syntax, and formally verified semantics.
@@ -1278,10 +1279,14 @@ Before generating NanoLang code, verify:
 
 | Platform | Status | Notes |
 |----------|--------|-------|
-| Ubuntu 22.04+ (x86_64, ARM64) | Fully supported | Primary development platform |
-| macOS 14+ (Apple Silicon) | Fully supported | `make` uses GNU make by default |
-| FreeBSD | Fully supported | Use `gmake` instead of `make` |
-| Windows | WSL2 only | Use WSL2 with Ubuntu |
+| Linux x86_64 | Required | Ubuntu 24.04, `.deb` and `.tar.gz` |
+| Linux ARM64 | Examples qualification | Ubuntu 24.04 |
+| macOS ARM64 | Required | Apple Silicon, Xcode 27, `.tar.gz` |
+| Windows 11 ARM64 | Required | Native MSYS2 CLANGARM64, `.zip` |
+| FreeBSD | Source build | Use `gmake` |
+
+I record supported toolchains, archive checks and Windows feature limits in
+[my platform matrix](docs/PLATFORMS.md).
 
 ---
 

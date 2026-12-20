@@ -17,9 +17,10 @@ My required release platforms are `linux-amd64`, `macos-arm64` (Xcode 27) and
 `windows-arm64`. I promote only when all three pass at the same commit. The
 [platform matrix](PLATFORMS.md) records the runners, toolchains, artifacts and
 current evidence. I build my Windows ARM64 candidate natively in MSYS2
-CLANGARM64. I passed 262 native suite runs and ran the extracted ZIP on
-Windows 11 ARM64 in [run 50480604676](https://github.com/jordanhubbard/nanolang/actions/runs/50480604676)
-at `cec7d216dc` (#1685).
+CLANGARM64. I passed 262 Windows suite runs, smoked the extracted ZIP and
+verified the packages for all three platforms against `SHA256SUMS` in
+[run 50579559463](https://github.com/jordanhubbard/nanolang/actions/runs/50579559463)
+at `e28a755286` (#1685). The commit I promote needs its own passing receipts.
 
 ## Language and compiler changes
 
@@ -58,6 +59,11 @@ get a diagnostic before any executable output is published.
   (#1199) and stays within its import budget (#1363).
 - **Tracing.** `bin/nano` regains its tracing options and automatic shadows
   (#1209).
+- **Guarded matches and union arrays.** My C seed preserves control flow
+  after a guarded match arm selects a return and keeps union tags and
+  payloads through array literals and iteration (#1689, #1690).
+- **NanoISA borrows.** Both source producers lower the bounded acyclic
+  borrow-call profile for my VM and `nvm2c` (#1691).
 
 ## Runtime and library hardening
 
@@ -69,6 +75,8 @@ get a diagnostic before any executable output is published.
 - The module hash cache refuses invalid records before allocation (#1252). GC
   shutdown traversal stays safe when finalizers release other owners (#1365).
   JSON diagnostics keep UTF-8 where plain `char` is signed (#1374).
+- My Nano Emacs evaluator keeps its command constants distinct at the C and
+  NanoLang module boundary (#1682).
 - Module builds keep a module's own C headers (#1181). Response-file capture
   follows the selected driver's observed quoting grammar (#1158). Capture
   failures name the refused assembler (#1171), and stock GNU as 2.46 remains
@@ -92,16 +100,18 @@ with the tree.
   [contributor guide](https://github.com/jordanhubbard/nanolang/blob/main/CONTRIBUTING.md#my-build-and-sdlc-cycle-literate-ai-152)
   and in `litai/docs/sdlc.md`. `make litai-sdlc` runs authority → build →
   test → qualify → package and writes a receipt. `litai-sdlc.yml` runs it on all
-  three required platforms.
+  three required platforms. My release script updates every declared version
+  mirror and checks the landed versions before tagging (#1694).
 - **Release platform matrix** (#1684). `release-platform-matrix.yml` and
   `scripts/release_platform_gate.py` refuse partial-platform promotion.
 - **`make examples` is a pre-release gate** (#1680), not a per-PR check.
   `pre-release-examples.yml` runs it on Linux x64, Linux arm64 and macOS arm64
   and classifies each failed leg as build, test or infra.
 - **Local release test gate.** `scripts/release.sh` runs `make test-quick` and
-  waits for the release PR's required checks (#1380). The full `make test` runs
-  daily in nine parallel jobs (`full-suite.yml`, #1378). It is not a release
-  gate until #1378 closes.
+  waits for the release PR's required checks (#1380). I run the full suite
+  daily in `full-suite.yml`, with twelve unit shards, a parallel job for the
+  rest of `make test`, and one aggregate verdict. Hosted Full Suite
+  qualification remains open under #1378.
 - **Packaging.** `make deb` builds a Linux `.deb`, and `make deb-smoke`
   installs and smokes it.
 
@@ -115,11 +125,8 @@ with the tree.
   publication, and live-peer Socket/WebSocket qualification. None is complete.
 - **GNU as 2.46** is still refused by my capture predicate (#1157), so hosted
   Linux legs run on `ubuntu-24.04`.
-- **Known compiler defects** filed while I prepared 5.2.0: guarded match arms
-  in return position under `nanoc_c` (#1689), arrays of user unions in
-  `nanoc_c` shadows (#1690), the narrow NanoVirt borrow profile (#1691), and the
-  `nano_emacs` macro collision (#1682).
-- **v5.1.0 production promotion** (#1630) is still waiting on its human gate.
+- **Native aggregate width** (#1727). My native aggregate carrier has a
+  documented width limit. The C-seed union array fix preserves that limit.
 
 I keep the earlier boundaries in [RELEASE_5.0.md](RELEASE_5.0.md),
 [RELEASE_5.1_SCOPE.md](RELEASE_5.1_SCOPE.md) and

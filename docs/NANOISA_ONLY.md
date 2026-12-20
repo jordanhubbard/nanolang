@@ -9,13 +9,9 @@ carries the broader ownership, metadata and File/Socket work to `v5.2.0` and the
 NanoLang-written NanoISA-to-C translator to `v5.3.0`. The `v5.2.0` hardening
 release does not close this contract either ([5.2.0 notes](RELEASE_5.2.md)).
 
-This is the compilation contract for release **5.1** (`v5.1.0`). I first
-recorded it as my 5.0 architecture target, but the narrower published
-`v5.0.0` did not close it. It is not 4.x work. 4.0 keeps the
-decision and a closed-subset spike (`nvm2c` for i64 arithmetic). 4.x keeps
-Forth, internationalization, services, capabilities, effects, and the
-language laboratory. I do not delete `transpiler.nano` until this contract
-has compiled me.
+I first recorded this architecture target for 5.0. My 4.0 release
+records the design decision and a closed-subset `nvm2c` spike for i64
+arithmetic. I retain `transpiler.nano` until this contract has compiled me.
 
 I speak plainly: C is a substrate, not my IR. NanoISA is my IR. Every
 frontend lowers to one verified module. Every native or portable target

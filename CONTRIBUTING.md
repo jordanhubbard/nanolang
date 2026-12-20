@@ -346,9 +346,9 @@ make test-quick
 
 # The full suite. It reaches test-units, which verifies every program in
 # tests/, round-trips canonical disassembly to byte-identical bytecode, and
-# runs the suite through both dispatch strategies. It takes more than four
-# hours, so full-suite.yml runs it daily in nine parallel jobs (#1378). Run it
-# locally when your change touches the areas it covers.
+# runs the suite through both dispatch strategies. CI runs twelve unit shards
+# and a parallel job for the rest of the suite, then aggregates their verdicts
+# in full-suite.yml (#1378). Run it locally when your change needs that coverage.
 make test
 
 # No warnings from your own program
@@ -419,21 +419,27 @@ make litai-sdlc-verify   # re-check the receipt, its logs and its package digest
 make test-litai-sdlc     # offline checks of the pin, plan, workflow and verifier (in test-quick)
 ```
 
-`tools/litai/sdlc.json` declares the stages. **build** is `make build`.
-**test** is `make test-quick`. **qualify** runs the release platform
-declaration check, `make test-examples-regressions` and a hello-program smoke.
-**package** runs `make install` into a fresh prefix, smokes the installed
-compiler and archives the prefix with its sha256. The first failing stage stops
-the cycle, and the receipt records the later stages as `skipped`, never as
-passed. The `literate-ai SDLC` workflow (`.github/workflows/litai-sdlc.yml`)
-runs the cycle on linux-amd64, macos-arm64 and windows-arm64. Its verify job
-refuses unless all three passed at one commit. See `litai/docs/sdlc.md` for the
-full description.
+[`tools/litai/sdlc.json`](tools/litai/sdlc.json) declares the stages and
+their platform-specific commands.
 
-The authority stage requires `src/version.h` to agree with the version in
-`litai/literate.project.json`. If you change the version, change both. Do not
-edit `litai/docs/` without a fresh `litai` authority review, because the review
-digest covers those files.
+- **Authority.** I validate the pinned project and review digest and compare
+  the release label to `src/version.h` and every version mirror declared in
+  `tools/litai/pin.json`. My release script updates those mirrors and refreshes
+  the authority review. Changes to `litai/docs/` require a fresh review.
+- **Build and test.** On Linux amd64 and macOS arm64 I run `make build`,
+  `make bootstrap3` and `make test-quick`. On Windows arm64 I build the
+  platform tools and Stage 2 and Stage 3 under MSYS2 CLANGARM64, then run
+  `make test-litai-sdlc` and my native platform suite.
+- **Qualify.** I check my release platform declaration and compile and run a
+  hello program on every leg. My Unix legs also run my example regressions.
+- **Package and receipt.** I install or stage into a fresh prefix, smoke the
+  staged compiler and archive the prefix with its SHA-256. I record a failed
+  stage and mark subsequent stages skipped.
+
+My [literate-ai SDLC workflow](.github/workflows/litai-sdlc.yml) runs the cycle
+on all three required platforms. The verify job checks that all receipts,
+logs and archives match their digests and that all legs passed at one commit.
+I describe the adoption in [my literate-ai project](litai/docs/sdlc.md).
 
 ### My pre-release test gates
 
@@ -450,11 +456,16 @@ candidate also needs every gate below before I tag it. The
 | User guide | `make userguide-check userguide-html` | snippets pass and every edition validates |
 | Documentation site | `make docs-site-check` | `mkdocs build --strict` of `docs/` has zero warnings |
 
-A failed leg is classified as build, test or infra. I fix build and test
-failures and re-run infra failures. I do not waive any of them. The full
-`make test` is not a release gate until #1378 closes, and you opt into it with
-`RELEASE_TEST_TARGET=test`. The [platform matrix](docs/PLATFORMS.md) shows the
-current state of each required platform.
+My examples workflow classifies a failed leg as build, test or infrastructure.
+I fix build and test failures and use bounded retries for infrastructure
+failures. Set `RELEASE_TEST_TARGET=test` to run the full suite in place of the
+release script's default quick tier. I track hosted Full Suite qualification
+under #1378. See [my platform matrix](docs/PLATFORMS.md) for candidate evidence.
+
+My strict site build resolves historical evidence links against the Git tree
+before the evidence cleanup. A full clone already has that tree. If a shallow
+checkout lacks it, run the fetch command printed by `make docs-site-check`
+and retry.
 
 ### 4. PR Description
 I expect your description to follow this format:

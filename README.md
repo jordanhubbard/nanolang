@@ -4,11 +4,11 @@
 ![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)
 ![Bootstrap](https://img.shields.io/badge/bootstrap-self--hosting%20in%20progress-yellow.svg)
 
-**I am a programming language designed for machines to write and humans to read, and a secure runtime that hosts least-privilege services on an ordinary kernel.** I require tests, I use unambiguous syntax, and my core is formally proved.
+**I am a programming language designed for machines to write and humans to read.** I use explicit syntax and require shadow tests in my project.
 
-I transpile to C when you need native performance. NanoISA is my verified bytecode VM; it isolates dangerous external calls in a separate process. After 4.0 I added versioned service contracts, unforgeable capabilities, a POSIX fabric, and a trap journal. I do not claim a kernel. My core semantics are mechanically proved in Coq — type soundness, progress, determinism, and the big-step ↔ small-step equivalence proof are all complete and `Admitted`-free.
+I can transpile to C or run verified NanoISA bytecode in NanoVM. I support separate-process FFI on qualified routes. My runtime includes versioned service contracts, capabilities, a POSIX fabric and a trap journal. I track Windows ARM64 isolation and service qualification under #1716. My Coq development proves properties of the formal NanoCore model, including progress, preservation, determinism and equivalence between its evaluation relations. See [my formal development](formal/README.md) for the theorem statements and proof scope.
 
-I published v5.0.0 with the language/runtime changes in [my release contract](docs/RELEASE_5.0.md). I published v5.1.0 with its planned scope deferred: the [full remaining roadmap](docs/ROADMAP.md), including NanoISA-only compilation and matching compiler bytecode, moved to v5.2.0, and my [changelog](CHANGELOG.md) records what was and was not qualified. I am preparing v5.2.0 as a hardening release: [what changes and what remains open](docs/RELEASE_5.2.md). It fixes shipped 5.1 defects, enforces a three-platform release matrix, and gates the tag on the pinned literate-ai 1.5.2 SDLC cycle and `make examples`. The broader 5.2 ownership, metadata and File/Socket contracts are still open.
+I published v5.0.0 with the changes in [my language and runtime contract](docs/RELEASE_5.0.md). I published v5.1.0 with its planned architecture work deferred. My [v5.2.0 hardening release notes](docs/RELEASE_5.2.md) record the fixes, the three-platform matrix and the gates for the pinned literate-ai 1.5.2 cycle and `make examples`. I track the remaining architecture and service work in [my roadmap](docs/ROADMAP.md).
 
 ## Documentation
 

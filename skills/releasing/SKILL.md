@@ -40,24 +40,24 @@ discoveries, retired checks and counting assumptions.
    - The pinned literate-ai 1.5.2 cycle (`litai-sdlc.yml`, or `make litai-sdlc`
      locally) must produce a passing receipt on every required platform, and
      `scripts/litai_sdlc.py verify --require-platforms` must accept the three
-     receipts at one commit (#1687). The authority stage requires
-     `src/version.h` and `litai/literate.project.json` to carry the same version.
+     receipts at one commit (#1687). The authority stage checks the release
+     label against `src/version.h` and every version mirror in
+     `tools/litai/pin.json`. My release script updates the mirrors and the
+     authority review and checks the landed versions before tagging (#1694).
 3. I update changed user-facing prose and version metadata as ordinary release
    work. I use [`documentation/`](documentation/SKILL.md) and
    [`presentation/`](presentation/SKILL.md) for authoring. I keep
    `make docs-site-check` (`mkdocs build --strict` of `docs/`) and
-   `make userguide-html` clean. Timestamp freshness,
-   link checking, API generation, slide counts and separate documentation review
-   attestations no longer block publication.
+   `make userguide-html` clean. I retired the separate timestamp, link-check,
+   API-generation, slide-count and documentation-review publication contexts
+   under #1360.
 4. I publish through `scripts/release.sh` only after the remaining acceptance
    requirements pass. I preserve authentication, exact candidate identity,
    non-force updates, existing-tag collision refusal and recovery checks.
    - My local release test gate is `make test-quick`, the suite CI runs on
-     every PR; `scripts/release.sh` runs it by default (#1380). The full
-     `make test` exceeds four hours and is not CI-qualified (#1378), so it is
-     not a release gate until that issue closes. I opt into it with
-     `RELEASE_TEST_TARGET=test`. On failure the script prints the last 40
-     lines of the gate's output.
+     every PR. I can select the full suite with `RELEASE_TEST_TARGET=test`.
+     I track hosted Full Suite qualification under #1378. On failure the
+     script prints the last 40 lines of the selected gate's output.
    - The script waits for the release PR's checks to register before it
      watches them: every context the `main` rulesets and branch protection
      require, or at least one check when none is required. It waits up to

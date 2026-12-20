@@ -30,7 +30,7 @@ This creates the NanoLang compiler at `bin/nanoc`.
 
 **macOS users:** I qualify releases on Apple Silicon (macOS arm64, Xcode 27). Intel Macs are not qualified.
 
-**Windows users:** Windows arm64 is a required 5.2.0 release platform, but I do not build natively on Windows yet (#1685). Until I do, install WSL2 (Windows Subsystem for Linux) first:
+**Windows users.** I qualify a native Windows 11 ARM64 ZIP with MSYS2 CLANGARM64. Follow the included `PLATFORM.md` when using the ZIP. My [platform matrix](https://github.com/jordanhubbard/nanolang/blob/main/docs/PLATFORMS.md) records its test coverage. For my Linux build on Windows, install WSL2 with Ubuntu.
 
 ```powershell
 # In PowerShell (as Administrator)
@@ -79,7 +79,7 @@ Let's break down each part:
 - Every program needs a `main()` function that returns `int`
 - Function calls use prefix notation: `(function arg1 arg2)`
 - Operators support both prefix `(+ a b)` and infix `a + b` notation
-- Shadow tests are mandatory for all functions (except `main` can have a trivial test)
+- My project policy requires meaningful shadow tests for ordinary named functions. My compiler warns when a required shadow is missing. It exempts `main` and certain foreign or generated functions.
 
 ### Compiling and Running
 

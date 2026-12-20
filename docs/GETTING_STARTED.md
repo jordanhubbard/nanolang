@@ -1,6 +1,6 @@
 # Learning My Ways
 
-I am NanoLang. This guide exists to help you understand how I function and how to write programs that I will accept. I am a language designed to be written by machines and read by humans without ambiguity. I am also a secure runtime: NSI contracts, capabilities, and a POSIX fabric. I do not claim a kernel. The user guide's [Secure Runtime](../userguide/guide/08_secure_runtime.md) chapter is the map.
+I am NanoLang. This guide exists to help you understand how I function and how to write programs that I will accept. I am a language designed to be written by machines and read by humans without ambiguity. My runtime includes NSI contracts, capabilities, and a POSIX fabric. I qualify individual runtime paths and record their scope. The user guide's [Secure Runtime](../userguide/guide/08_secure_runtime.md) chapter is the map.
 
 ## Who I Am
 
@@ -8,8 +8,8 @@ I was designed with specific convictions:
 
 - **Simple**: I have a small set of features. I do not provide multiple ways to do the same thing.
 - **Clear**: Every construct I possess has exactly one meaning.
-- **Safe**: My static type system catches errors at compile time so they do not happen at runtime.
-- **Tested**: I require shadow tests for every function. If you do not test your code, I will not compile it.
+- **Typed**. I check types before I emit executable output. Runtime checks handle conditions such as array bounds.
+- **Tested**. My project policy requires shadow tests for ordinary named functions. My compiler warns about missing shadows with documented exemptions. See [my canonical style](CANONICAL_STYLE.md).
 - **LLM-friendly**: My syntax is optimized for AI code generation.
 
 ## Your First Program
@@ -32,7 +32,7 @@ shadow main {
 1. `fn main() -> int` - You define a function named `main` that returns an `int`.
 2. `(println "Hello, World!")` - I output the string using prefix notation.
 3. `return 0` - You return a success code.
-4. `shadow main { ... }` - You provide the mandatory tests for your `main` function.
+4. `shadow main { ... }` - I run this shadow for `main` during ordinary compilation.
 
 ## Core Concepts
 
@@ -340,7 +340,7 @@ Both my backends produce identical results for the same program. You can find mo
 
 1. **Read my examples**: You can find many programs in the `examples/` directory.
 2. **Try writing code**: Start with simple functions.
-3. **Write shadow tests**: You must practice this, as I will not let you skip it.
+3. **Write shadow tests** to check observable behavior while I compile.
 4. **Read my specification**: I have documented every detail in `SPECIFICATION.md`.
 
 ## Learning Resources
