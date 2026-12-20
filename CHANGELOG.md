@@ -4818,3 +4818,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-20T16:39:33Z] I release C-seed import metadata after collecting native headers, including for C modules without a header list (#1739). (task:01a2940d, by:Software Engineer/software_engineer)
 - [2026-12-20T16:45:41Z] I release my imported parameter record temporaries and NanoVirt qualified lookup names (#1737, #1251) (task:01a2940d, by:Software Engineer/software_engineer)
 - [2026-12-20T16:50:59Z] I check the logged sanitizer shell and known host shells in my immutable image smoke test (#1736). (task:01a2940d, by:Software Engineer/software_engineer)
+- [2026-12-20T17:05:06Z] I lower str_join as a string-producing NanoVM host call in my self-hosted NanoISA emitter and verify the historical C-text record (#1735). (task:01a2940d, by:Software Engineer/software_engineer)

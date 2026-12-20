@@ -7843,6 +7843,12 @@ test-private-imported-records: bootstrap1
 
 test-units: test-private-imported-records
 
+.PHONY: test-selfhost-c-text-join
+test-selfhost-c-text-join: bootstrap1
+	NANOLANG_C_TEXT_TEST_SEED=$(abspath $(BIN_DIR)/nanoc_seed.nvm) python3 -m unittest -v tests.test_selfhost_c_text_join
+
+test-units: test-selfhost-c-text-join
+
 .PHONY: test-nvm2c-c-literals
 test-nvm2c-c-literals: nano_virt nano_vm $(BIN_DIR)/nanoisa nvm2c nvm2c-runtime
 	python3 -m unittest -v tests.test_nvm2c_c_literals

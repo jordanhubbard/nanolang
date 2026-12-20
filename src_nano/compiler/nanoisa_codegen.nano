@@ -3205,6 +3205,7 @@ shadow nisa_regex_result {
 # I name a bounded host ABI. Other externs need an explicit future contract.
 fn nisa_host_result(name: string) -> string {
     if (!= (nisa_regex_result name) "") { return (nisa_regex_result name) }
+    if (== name "vm_str_join") { return "string" }
     if (or (== name "file_read_bytes") (or (== name "vm_file_read_bytes") (== name "nl_os_file_read_bytes"))) { return "array<u8>" }
     if (== name "atan") { return "float" }
     # I match the C frontend's host-runtime clock imports (nanovirt/codegen.c runtime_names).
@@ -3230,6 +3231,7 @@ fn nisa_host_result(name: string) -> string {
     return ""
 }
 shadow nisa_host_result {
+    assert (== (nisa_host_result "vm_str_join") "string")
     assert (== (nisa_host_result "vm_file_read_bytes") "array<u8>")
     assert (== (nisa_host_result "vm_str_index_of") "int")
     assert (== (nisa_host_result "vm_str_last_index_of") "int")
@@ -3252,11 +3254,13 @@ fn nisa_host_arity(name: string) -> int {
     if (or (== name "get_argc") (or (== name "vm_getcwd") (== name "vm_tmp_dir"))) { return 0 }
     if (or (== name "nl_get_time_ms") (or (== name "nl_timing_get_microseconds") (== name "nl_timing_get_nanoseconds"))) { return 0 }
     if (or (== name "vm_str_index_of") (== name "vm_str_last_index_of")) { return 2 }
+    if (== name "vm_str_join") { return 2 }
     if (or (== name "file_write") (or (== name "vm_file_write")
             (or (== name "file_compare_identity") (or (== name "file_compare_destinations") (== name "vm_setenv"))))) { return 2 }
     return 1
 }
 shadow nisa_host_arity {
+    assert (== (nisa_host_arity "vm_str_join") 2)
     assert (== (nisa_host_arity "vm_file_read_bytes") 1)
     assert (== (nisa_host_arity "vm_str_index_of") 2)
     assert (== (nisa_host_arity "vm_str_last_index_of") 2)
@@ -3271,9 +3275,12 @@ shadow nisa_host_arity {
 
 fn nisa_host_parameter_at(name: string, index: int) -> string {
     if (>= (nisa_regex_arity name) 0) { return (nisa_regex_parameter name index) }
+    if (and (== name "vm_str_join") (== index 0)) { return "array<string>" }
     return (nisa_host_parameter name)
 }
 shadow nisa_host_parameter_at {
+    assert (== (nisa_host_parameter_at "vm_str_join" 0) "array<string>")
+    assert (== (nisa_host_parameter_at "vm_str_join" 1) "string")
     assert (== (nisa_host_parameter_at "nl_regex_match" 0) "Regex")
     assert (== (nisa_host_parameter_at "vm_getenv" 0) "string")
 }
@@ -3296,6 +3303,7 @@ shadow nisa_host_parameter {
 }
 
 fn nisa_builtin_host_symbol(name: string) -> string {
+    if (== name "str_join") { return "vm_str_join" }
     let names: array<string> = ["is_alnum", "string_from_char", "getenv", "getcwd", "chdir", "file_read", "file_read_bytes", "file_write", "file_exists", "dir_exists", "dir_create", "tmp_dir", "mktemp", "mktemp_dir", "setenv", "str_index_of", "str_last_index_of"]
     let mut i: int = 0
     while (< i (array_length names)) {
@@ -3305,6 +3313,7 @@ fn nisa_builtin_host_symbol(name: string) -> string {
     return ""
 }
 shadow nisa_builtin_host_symbol {
+    assert (== (nisa_builtin_host_symbol "str_join") "vm_str_join")
     assert (== (nisa_builtin_host_symbol "file_read_bytes") "vm_file_read_bytes")
     assert (== (nisa_builtin_host_symbol "str_index_of") "vm_str_index_of")
     assert (== (nisa_builtin_host_symbol "str_last_index_of") "vm_str_last_index_of")
@@ -3353,15 +3362,16 @@ shadow nisa_import_find {
     let _2: int = (nisa_reset)
 }
 
-fn nisa_regex_wire(type_name: string) -> string {
+fn nisa_host_wire_type(type_name: string) -> string {
     if (== type_name "Regex") { return "opaque" }
     if (str_starts_with type_name "array<") { return "array" }
     return type_name
 }
-shadow nisa_regex_wire {
-    assert (== (nisa_regex_wire "Regex") "opaque")
-    assert (== (nisa_regex_wire "array<int>") "array")
-    assert (== (nisa_regex_wire "string") "string")
+shadow nisa_host_wire_type {
+    assert (== (nisa_host_wire_type "Regex") "opaque")
+    assert (== (nisa_host_wire_type "array<int>") "array")
+    assert (== (nisa_host_wire_type "array<string>") "array")
+    assert (== (nisa_host_wire_type "string") "string")
 }
 
 fn nisa_import_add(symbol: string) -> int {
@@ -3371,18 +3381,13 @@ fn nisa_import_add(symbol: string) -> int {
         let rejected: string = (nisa_fail (+ "unsupported host import " symbol))
         return -1
     }
-    let mut wire_result: string = result
-    if (== result "array<u8>") { set wire_result "array" }
     let path: string = ""
-    if (>= (nisa_regex_arity symbol) 0) {
-        set wire_result (nisa_regex_wire result)
-    }
+    let wire_result: string = (nisa_host_wire_type result)
     set nisa_import_names (array_push nisa_import_names symbol)
     set nisa_import_text (+ nisa_import_text (+ ".import \"" (+ path (+ "\" \"" (+ symbol (+ "\" " wire_result))))))
     let mut i: int = 0
     while (< i (nisa_host_arity symbol)) {
-        let mut wire_parameter: string = (nisa_host_parameter_at symbol i)
-        if (>= (nisa_regex_arity symbol) 0) { set wire_parameter (nisa_regex_wire wire_parameter) }
+        let wire_parameter: string = (nisa_host_wire_type (nisa_host_parameter_at symbol i))
         set nisa_import_text (+ nisa_import_text (+ " " wire_parameter))
         set i (+ i 1)
     }
@@ -3396,6 +3401,8 @@ shadow nisa_import_add {
     let _2: int = (nisa_reset)
     assert (== (nisa_import_add "vm_file_read_bytes") 0)
     assert (== nisa_import_text ".import \"\" \"vm_file_read_bytes\" array string\n")
+    assert (== (nisa_import_add "vm_str_join") 1)
+    assert (str_contains nisa_import_text ".import \"\" \"vm_str_join\" string array string\n")
     let _3: int = (nisa_reset)
     let symbols: array<string> = ["nl_regex_compile", "nl_regex_match", "nl_regex_find", "nl_regex_find_all", "nl_regex_groups", "nl_regex_replace", "nl_regex_replace_all", "nl_regex_split", "nl_regex_free"]
     let mut i: int = 0
@@ -3866,10 +3873,10 @@ fn nisa_register_regex_provider(function: ASTFunction) -> int {
     if (== path "") { return -1 }
     let index: int = (array_length nisa_import_names)
     set nisa_import_names (array_push nisa_import_names key)
-    set nisa_import_text (+ nisa_import_text (+ ".import \"" (+ (nisa_escape_string path) (+ "\" \"" (+ function.name (+ "\" " (nisa_regex_wire (nisa_regex_result function.name))))))))
+    set nisa_import_text (+ nisa_import_text (+ ".import \"" (+ (nisa_escape_string path) (+ "\" \"" (+ function.name (+ "\" " (nisa_host_wire_type (nisa_regex_result function.name))))))))
     let mut i: int = 0
     while (< i (nisa_regex_arity function.name)) {
-        set nisa_import_text (+ nisa_import_text (+ " " (nisa_regex_wire (nisa_regex_parameter function.name i))))
+        set nisa_import_text (+ nisa_import_text (+ " " (nisa_host_wire_type (nisa_regex_parameter function.name i))))
         set i (+ i 1)
     }
     set nisa_import_text (+ nisa_import_text (+ "\n.import_kind " (+ (int_to_string index) " artifact\n")))
@@ -4075,8 +4082,11 @@ fn nisa_emit_host_call(parser: Parser, call: ASTCall, symbol: string) -> string 
     let mut i: int = 0
     while (< i call.arg_count) {
         let argument: ASTStmtRef = (parser_get_call_arg parser (+ call.arg_start i))
-        let argument_type: string = (nisa_expr_type parser argument.node_id argument.node_type)
-        if (!= argument_type (nisa_host_parameter_at symbol i)) { return (nisa_fail "host call parameter type mismatch") }
+        let expected: string = (nisa_host_parameter_at symbol i)
+        let contextual_array: bool = (and (str_starts_with expected "array<") (== argument.node_type ParseNodeType.PNODE_ARRAY_LITERAL))
+        if (and (not contextual_array) (!= (nisa_expr_type parser argument.node_id argument.node_type) expected)) {
+            return (nisa_fail "host call parameter type mismatch")
+        }
         set i (+ i 1)
     }
     let mut index: int = (nisa_import_find symbol)
@@ -4087,7 +4097,13 @@ fn nisa_emit_host_call(parser: Parser, call: ASTCall, symbol: string) -> string 
         if (< index 0) { return "" }
     }
     if (< index 0) { set index (nisa_import_add symbol) }
-    return (+ (nisa_emit_call_args parser call) (nisa_line_imm "CALL_EXTERN" (int_to_string index)))
+    let mut arguments: string = ""
+    for position in (range 0 call.arg_count) {
+        let argument: ASTStmtRef = (parser_get_call_arg parser (+ call.arg_start position))
+        set arguments (+ arguments (nisa_emit_expected_expr parser argument.node_id argument.node_type (nisa_host_parameter_at symbol position)))
+        if (not nisa_ok) { return "" }
+    }
+    return (+ arguments (nisa_line_imm "CALL_EXTERN" (int_to_string index)))
 }
 shadow nisa_emit_host_call {
     let _: int = (nisa_reset)
@@ -4099,6 +4115,15 @@ shadow nisa_emit_host_call {
     assert (str_contains text "CALL_EXTERN 0")
     assert (str_contains nisa_import_text "vm_getenv")
     let _2: int = (nisa_reset)
+    let joined: string = (nanoisa_emit_nasm "fn main() -> string { return (str_join [] \",\") }")
+    assert nisa_ok
+    assert (str_contains joined "ARR_LITERAL 5 0\n  PUSH_STR")
+    assert (str_contains joined "CALL_EXTERN 0")
+    let _3: int = (nisa_reset)
+    let rejected: string = (nanoisa_emit_nasm "fn main() -> string { return (str_join [1] \",\") }")
+    assert (== rejected "")
+    assert (not nisa_ok)
+    let _4: int = (nisa_reset)
 }
 
 # I preserve argument storage while adapting qualified calls to one call path.
