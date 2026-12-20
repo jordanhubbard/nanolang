@@ -4582,4 +4582,5 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-19T17:49:09Z] I reconcile the v5.2.0 examples PR with main and preserve compiler diagnostics in the VM example reporting test (#1688) (task:01a288bf, by:Software Engineer/software_engineer)
 
 - [2026-12-19T12:15:55Z] I classify hosted CI failures, bound targeted reruns, and retain qualification logs and resource measurements. (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-20T16:50:59Z] I check the logged sanitizer shell and known host shells in my immutable image smoke test (#1736). (task:01a2940d, by:Software Engineer/software_engineer)
 - [2026-12-20T14:36:18Z] I keep C-keyword locals and parameters distinct from source names that use my native spelling prefix (#1254) (task:01a274ef, by:Software Engineer/software_engineer)
