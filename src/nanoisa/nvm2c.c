@@ -491,6 +491,7 @@ static const Nvm2cHost host_adapters[] = {
     {"strlen", "nhost_strlen", 1, TAG_STRING, TAG_INT},
     {"vm_str_index_of", "nhost_str_index_of", 2, TAG_STRING, TAG_INT},
     {"vm_str_last_index_of", "nhost_str_last_index_of", 2, TAG_STRING, TAG_INT},
+    {"vm_str_join", "nhost_str_join", 2, TAG_ARRAY, TAG_STRING},
     {"atan", "atan", 1, TAG_FLOAT, TAG_FLOAT},
     {"vm_getcwd", "nhost_getcwd", 0, TAG_VOID, TAG_STRING},
     {"vm_getenv", "nhost_getenv", 1, TAG_STRING, TAG_STRING},
@@ -547,6 +548,10 @@ static int byte_read_adapter(const Nvm2cHost *host) {
 
 static int string_bytes_adapter(const Nvm2cHost *host) {
     return host && !strcmp(host->c_name, "nhost_bytes_from_string");
+}
+
+static bool string_join_adapter(const Nvm2cHost *host) {
+    return host && !strcmp(host->c_name, "nhost_str_join");
 }
 
 /* Builtin array results with a native integer-array adapter, not a walker. */
@@ -732,6 +737,7 @@ static bool regex_integer_array(const Nvm2cHost *host) {
 }
 
 static uint8_t host_parameter(const Nvm2cHost *host, uint8_t index) {
+    if (string_join_adapter(host) && index == 1) return TAG_STRING;
     const NanoRegexHostContract *regex = regex_adapter_contract(host);
     if (regex) return index < regex->argc ? regex->parameters[index] : TAG_VOID;
     if (typed_artifact_adapter(host)) {
@@ -792,7 +798,7 @@ static const Nvm2cHost *import_host(const NvmModule *mod, uint32_t index) {
             imp->return_type != host->result) continue;
         if (host->argc && (!mod->import_param_types || !mod->import_param_types[index])) return NULL;
         for (uint8_t p = 0; p < host->argc; ++p)
-            if (mod->import_param_types[index][p] != host->parameter) return NULL;
+            if (mod->import_param_types[index][p] != host_parameter(host, p)) return NULL;
         return host;
     }
     return NULL;
@@ -3130,6 +3136,7 @@ static int classify_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t id
                 if (!sim_pop(b, idx, stk, &sp, &arg)) return 0;
                 uint8_t parameter = host_parameter(host, host->argc - p - 1);
                 uint8_t expected = parameter == TAG_STRING ? NVM2C_VK_STR :
+                    parameter == TAG_ARRAY ? NVM2C_VK_SARR :
                     parameter == TAG_OPAQUE ? NVM2C_VK_VALUE :
                     parameter == TAG_FLOAT ? NVM2C_VK_FLOAT : NVM2C_VK_INT;
                 if (parameter == TAG_OPAQUE && arg.kind == NVM2C_VK_INT) continue; /* I check null at the native boundary. */
@@ -6485,7 +6492,13 @@ static void emit_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t idx,
                 goto done;
             }
             char expression[256];
-            if (regex_adapter_contract(host)) {
+            if (string_join_adapter(host)) {
+                int separator = stack_pop_expect(b, &st, NVM2C_VK_STR, "vm_str_join separator");
+                int parts = stack_pop_expect(b, &st, NVM2C_VK_SARR, "vm_str_join parts");
+                if (b->failed) goto done;
+                snprintf(expression, sizeof expression, "%s(sa[%d], s[%d])",
+                         host->c_name, parts, separator);
+            } else if (regex_adapter_contract(host)) {
                 char arguments[160] = "";
                 int slots[3] = {0};
                 for (uint8_t p = host->argc; p > 0; --p) {
@@ -7453,6 +7466,32 @@ static void emit_host_file_read_bytes(Nvm2cBuf *b) {
         "    if (fclose(file) != 0) failed = 1;\n"
         "    if (failed) bytes->len = 0;\n"
         "    return bytes;\n}\n");
+}
+
+static void emit_host_str_join(Nvm2cBuf *b) {
+    nvm2c_puts(b,
+        "static inline const char *nhost_str_join(nsarr_t parts, const char *separator) {\n"
+        "    if (!parts || !separator || (parts->len && !parts->data)) NVM2C_ABORT();\n"
+        "    size_t length = 0, separator_length = strlen(separator);\n"
+        "    for (size_t i = 0; i < parts->len; ++i) {\n"
+        "        if (!parts->data[i]) NVM2C_ABORT();\n"
+        "        size_t size = strlen(parts->data[i]);\n"
+        "        if (i) {\n"
+        "            if (separator_length > SIZE_MAX - 1 - length) NVM2C_ABORT();\n"
+        "            length += separator_length;\n"
+        "        }\n"
+        "        if (size > SIZE_MAX - 1 - length) NVM2C_ABORT();\n"
+        "        length += size;\n"
+        "    }\n"
+        "    char *result = nstr_allocate(length), *out = result;\n"
+        "    for (size_t i = 0; i < parts->len; ++i) {\n"
+        "        if (i) { memcpy(out, separator, separator_length); out += separator_length; }\n"
+        "        const char *part = parts->data[i];\n"
+        "        size_t size = strlen(part);\n"
+        "        memcpy(out, part, size); out += size;\n"
+        "    }\n"
+        "    return result;\n"
+        "}\n");
 }
 
 /* I mirror vm_bytes_from_string: a null string yields an empty array. */
@@ -8979,6 +9018,7 @@ static char *nvm2c_emit_core(const NvmModule *mod, char *err, size_t err_len
         if (b.global_count) nvm2c_printf(&b, "static nmap_value nglobal[%zu];\n", b.global_count);
         if (module_uses_host(mod, "nhost_file_read_bytes")) emit_host_file_read_bytes(&b);
         if (module_uses_host(mod, "nhost_bytes_from_string")) emit_host_bytes_from_string(&b);
+        if (module_uses_host(mod, "nhost_str_join")) emit_host_str_join(&b);
         emit_regex_adapters(&b, mod);
         emit_walk_adapters(&b, mod);
         emit_scalar_artifact_adapters(&b, mod);
