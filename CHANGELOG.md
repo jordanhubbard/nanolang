@@ -4821,3 +4821,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-20T17:05:06Z] I lower str_join as a string-producing NanoVM host call in my self-hosted NanoISA emitter and verify the historical C-text record (#1735). (task:01a2940d, by:Software Engineer/software_engineer)
 - [2026-12-20T17:17:33Z] I translate the exact vm_str_join builtin ABI to native C and check VM and sanitized native parity (#1733). (task:01a2940d, by:Software Engineer/software_engineer)
 - [2026-12-20T18:27:39Z] I release the creating environment's interpreter HashMap custody when a second environment or C destroys the map (#1732). (task:01a2940d, by:Software Engineer/software_engineer)
+- [2026-12-20T19:09:09Z] I record the #1295 main merge and track the #1732 destructor follow-up through PR #1741 and final-candidate qualification. (task:01a274ef, by:Software Engineer/software_engineer)
