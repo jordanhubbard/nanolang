@@ -13,9 +13,6 @@ jobs:
       BUILDER: dde9d40aed0d5a1cd529f69874fd04b3b08f45e5
       CC: /usr/bin/gcc-13
     steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
       - name: Identify the installed native toolchain
         id: toolchain
         shell: bash
@@ -61,8 +58,38 @@ jobs:
           cat gcc-entry-run.stderr
           test "$status" = 0
           grep -Fx 'I enter my control main.' gcc-entry-run.stderr
+      - name: Check out original-collection source
+        id: baseline
+        if: ${{ !cancelled() && steps.toolchain.outcome == 'success' }}
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.BASELINE }}
+          path: original-collection
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /src/
+            /modules/std/collections/
+            /tests/__init__.py
+            /tests/test_collection_handles.py
+            /tests/test_collection_handles.c
+      - name: Check out checked-builder source
+        id: builder
+        if: ${{ !cancelled() && steps.toolchain.outcome == 'success' }}
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.BUILDER }}
+          path: checked-builder
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /src/
+            /modules/std/collections/
+            /tests/__init__.py
+            /tests/test_builder_handles.py
+            /tests/test_builder_handles.c
       - name: Exercise original collection and checked Builder assertions
-        if: ${{ !cancelled() && steps.toolchain.outcome != 'failure' }}
+        if: ${{ !cancelled() && steps.baseline.outcome == 'success' && steps.builder.outcome == 'success' }}
         shell: bash
         run: |
           set -euo pipefail
@@ -76,12 +103,10 @@ jobs:
               revision="$BUILDER"
               module=test_builder_handles
             fi
-            git fetch --no-tags --depth=1 origin "$revision"
-            checkout="$RUNNER_TEMP/$cohort"
+            checkout="$GITHUB_WORKSPACE/$cohort"
             case_evidence="$evidence/$cohort"
-            git worktree add --detach "$checkout" "$revision"
             mkdir -p "$case_evidence" "$checkout/.test_output"
-            git archive --format=tar.gz --output="$case_evidence/source.tar.gz" "$revision" src modules/std/collections "tests/$module.py" "tests/$module.c"
+            git -C "$checkout" archive --format=tar.gz --output="$case_evidence/source.tar.gz" "$revision" src modules/std/collections tests/__init__.py "tests/$module.py" "tests/$module.c"
             (
               cd "$checkout"
               git rev-parse HEAD > "$case_evidence/source.commit"
@@ -100,8 +125,10 @@ jobs:
                 [ -f "$image" ] || continue
                 { file "$image"; ldd "$image"; } > "$image.libraries"
               done
-              exit "$result"
-            ) || status=1
+            )
+            if [ "$(cat "$case_evidence/unittest.status")" != 0 ]; then
+              status=1
+            fi
           done
           exit "$status"
       - name: Retain checksummed qualification evidence
