@@ -12,7 +12,7 @@ gate script.
 I promote a 5.2.0 release only when **every** required platform passes at the
 same commit. `release_policy.allow_partial_platform_promotion` is `false`.
 
-| Platform id | OS / arch | Hosted runner | Toolchain | Release artifacts | Platform qualification (2026-12-19) |
+| Platform id | OS / arch | Hosted runner | Toolchain | Release artifacts | Platform qualification (2026-12-20) |
 | --- | --- | --- | --- | --- | --- |
 | `linux-amd64` | Linux x86_64 | `ubuntu-24.04` | GCC + GNU as 2.42 | `.deb`, `.tar.gz` | Passed the native suite and archive checks |
 | `macos-arm64` | macOS arm64 (Apple Silicon) | `xcode-27` | Apple clang (Xcode 27) | `.tar.gz` | Passed the native suite and archive checks |
@@ -25,8 +25,11 @@ reference compiler, interpreter, NanoVirt and NanoVM, runs my native
 platform suite, then packages my toolchain. I publish the suite receipt and
 verify each archive against `SHA256SUMS`. I require all three legs at the
 same commit before the promotion gate passes. I verified all three
-checksummed packages at `cec7d216dc9b92013f4a420d59f322e482401a8e` in
-[run 50480604676](https://github.com/jordanhubbard/nanolang/actions/runs/50480604676).
+checksummed packages at `e28a75528620213aba668d171bdc30faf01f3d54` in
+[run 50579559463](https://github.com/jordanhubbard/nanolang/actions/runs/50579559463).
+I record the Windows results in `windows-arm64-test-suite.json` in the
+`release-platform-windows-arm64` artifact. I publish the candidate ZIP and
+`SHA256SUMS` together in `release-artifacts`.
 I require fresh evidence at the commit I promote.
 
 ### Windows on ARM64
