@@ -8,6 +8,7 @@ compiler, nano_virt and the shipped runtime header) with SIGSTOP while its
 shadow child exits cleanly.
 """
 from pathlib import Path
+import json
 import os
 import signal
 import subprocess
@@ -82,27 +83,28 @@ RUNTIME_PROBE = r'''
 #include <stdio.h>
 #include <unistd.h>
 #include "runtime/shadow_runner.h"
+static const char *gate;
 static int entry(void) {
-    printf("child=%ld\n", (long)getpid());
-    fflush(stdout);
-    nanosleep(&(struct timespec){.tv_nsec = 300000000L}, NULL);
+    while (access(gate, F_OK) != 0) {
+        nanosleep(&(struct timespec){.tv_nsec = 1000000L}, NULL);
+    }
     return 0;
 }
-int main(void) {
+int main(int argc, char **argv) {
+    if (argc != 2) return 2;
+    gate = argv[1];
     int status = nl_run_shadow_entry(entry, 1);
     fprintf(stderr, "result=%d\n", status);
     return status;
 }
 '''
 
-SHADOW_SOURCE = """fn spin(n: int) -> int {
-    let mut i: int = 0
-    while (< i n) { set i (+ i 1) }
-    return i
-}
-shadow spin { assert (== (spin 3) 3) }
-fn main() -> int { return 0 }
-shadow main { assert (== (spin 2000000) 2000000) }
+SHADOW_SOURCE = """extern fn file_exists(path: string) -> bool
+fn main() -> int {{ return 0 }}
+shadow main {{
+    unsafe {{ while (== (file_exists {gate}) false) {{}} }}
+    assert (== (main) 0)
+}}
 """
 
 
@@ -135,7 +137,7 @@ def children(pid):
     return found
 
 
-def paused_until_late(process, deadline_seconds, environment_note):
+def paused_until_late(process, deadline_seconds, environment_note, release_gate):
     """I stop the supervisor while its child runs, wait for the child to exit
     cleanly, hold the supervisor past its deadline, then resume it."""
     observed = time.monotonic()
@@ -150,11 +152,35 @@ def paused_until_late(process, deadline_seconds, environment_note):
                 child = pid
         if child is None:
             time.sleep(0.002)
+    # I wait until the supervisor has started polling before I let the child finish.
+    wait_channel = Path(f"/proc/{process.pid}/wchan")
+    stop_by = time.monotonic() + deadline_seconds
+    while True:
+        if wait_channel.exists():
+            sleeping = wait_channel.read_text() == "hrtimer_nanosleep"
+        else:
+            state = subprocess.check_output(
+                ["ps", "-o", "stat=", "-p", str(process.pid)], text=True, timeout=5)
+            sleeping = state.strip().startswith("S")
+        if sleeping:
+            break
+        if time.monotonic() >= stop_by:
+            raise AssertionError(f"{environment_note}: no supervisor polling sleep observed")
+        time.sleep(0.002)
     os.kill(process.pid, signal.SIGSTOP)
     forked = time.monotonic()
-    while not children(process.pid).get(child, "Z").startswith("Z"):
+    stopped = subprocess.check_output(
+        ["ps", "-o", "stat=", "-p", str(process.pid)], text=True, timeout=5)
+    if not stopped.strip().startswith("T"):
+        raise AssertionError(f"{environment_note}: supervisor did not stop")
+    release_gate.touch()
+    while True:
+        child_state = children(process.pid).get(child, "")
+        if child_state.startswith("Z"):
+            break
+        if not child_state:
+            raise AssertionError(f"{environment_note}: shadow child disappeared before resume")
         if time.monotonic() - forked > deadline_seconds:
-            os.kill(process.pid, signal.SIGCONT)
             raise AssertionError(f"{environment_note}: child did not exit before its deadline")
         time.sleep(0.01)
     exited = time.monotonic() - forked
@@ -183,12 +209,14 @@ class LateShadowCompletion(unittest.TestCase):
                     self.assertEqual(run.returncode, 0, run.stderr)
                     self.assertEqual(run.stdout.strip(), result)
 
-    def supervise(self, args, deadline, environment, note, stop):
+    def supervise(self, args, deadline, environment, note, release_gate=None):
         process = subprocess.Popen(args, cwd=ROOT, env=environment,
                                    stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                                    start_new_session=True)
         try:
-            exited = paused_until_late(process, deadline, note) if stop else None
+            exited = None
+            if release_gate is not None:
+                exited = paused_until_late(process, deadline, note, release_gate)
             stdout, stderr = process.communicate(timeout=90)
         except BaseException:
             os.killpg(process.pid, signal.SIGKILL)
@@ -199,11 +227,15 @@ class LateShadowCompletion(unittest.TestCase):
     def test_runtime_header_rejects_late_reap(self):
         with tempfile.TemporaryDirectory(prefix="nano-late-shadow-") as tmp:
             binary = build(tmp, RUNTIME_PROBE, "runtime")
+            release_gate = Path(tmp) / "release-shadow"
+            args = [str(binary), str(release_gate)]
             env = dict(os.environ)
             env.pop("NANO_SHADOW_TIMEOUT_SECONDS", None)
-            code, output, _ = self.supervise([str(binary)], 1, env, "runtime", False)
+            release_gate.touch()
+            code, output, _ = self.supervise(args, 1, env, "runtime")
             self.assertEqual(code, 0, output)
-            code, output, exited = self.supervise([str(binary)], 1, env, "runtime", True)
+            release_gate.unlink()
+            code, output, exited = self.supervise(args, 1, env, "runtime", release_gate)
             self.assertLess(exited, 1.0)
             self.assertNotEqual(code, 0, output)
             self.assertIn(b"I stopped shadow execution after 1 seconds", output)
@@ -215,15 +247,18 @@ class LateShadowCompletion(unittest.TestCase):
         with tempfile.TemporaryDirectory(prefix="nano-late-shadow-") as tmp:
             directory = Path(tmp)
             source = directory / "input.nano"
-            source.write_text(SHADOW_SOURCE)
+            release_gate = directory / "release-shadow"
+            source.write_text(SHADOW_SOURCE.format(gate=json.dumps(str(release_gate))))
             product = directory / "program"
             env = dict(os.environ, TMPDIR=str(directory), NANO_SHADOW_TIMEOUT_SECONDS="3")
             args = [str(binary), str(source), "-o", str(product)]
-            code, output, _ = self.supervise(args, 3, env, compiler, False)
+            release_gate.touch()
+            code, output, _ = self.supervise(args, 3, env, compiler)
             self.assertEqual(code, 0, output)
             self.assertTrue(product.exists())
             product.write_bytes(b"preserve me")
-            code, output, exited = self.supervise(args, 3, env, compiler, True)
+            release_gate.unlink()
+            code, output, exited = self.supervise(args, 3, env, compiler, release_gate)
             self.assertLess(exited, 3.0)
             self.assertNotEqual(code, 0, output)
             self.assertIn(message, output)
