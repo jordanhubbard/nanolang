@@ -10358,6 +10358,9 @@ register_function_pass2:;
                 } else {
                     env_define_var(env, item->as.function.params[j].name, param_type, false, val);
                 }
+
+                /* I own the temporary record. The binding keeps its own copy. */
+                if (val.type == VAL_STRUCT) nl_record_release(val.as.struct_val);
                 
                 /* If parameter is a struct or union, store the type name */
                 Symbol *param_sym = env_get_var(env, item->as.function.params[j].name);

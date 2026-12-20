@@ -89,6 +89,7 @@ typedef struct {
     ASTNode *body; /* I identify a source function independently of its short name. */
     CgGeneric *generic_owner; /* I keep each instantiation's nested body separate. */
     bool module_intrinsic;
+    bool owns_name;
 } FnEntry;
 
 typedef struct {
@@ -5102,10 +5103,16 @@ static CodegenResult codegen_compile_emit(ASTNode *program, Environment *env,
                                 }
                             }
                             if (!qalready && cg.fn_count < MAX_FUNCTIONS) {
-                                cg.functions[cg.fn_count].name = strdup(qname);
-                                cg.functions[cg.fn_count].fn_idx = idx; /* same fn_idx! */
-                                cg.functions[cg.fn_count].body = mitem->as.function.body;
-                                cg.fn_count++;
+                                char *name = strdup(qname);
+                                if (!name) {
+                                    cg_error(&cg, mitem->line, "I could not retain the qualified function name");
+                                    continue;
+                                }
+                                FnEntry *entry = &cg.functions[cg.fn_count++];
+                                entry->name = name;
+                                entry->fn_idx = idx;
+                                entry->body = mitem->as.function.body;
+                                entry->owns_name = true;
                             }
                         }
                     }
@@ -5679,6 +5686,9 @@ static CodegenResult codegen_compile_emit(ASTNode *program, Environment *env,
     free(cg.code);
     while(cg.generics){CgGeneric *next=cg.generics->next;cg_generic_free(cg.generics);cg.generics=next;}
     cg_extern_names_free(&cg);
+    for (int i = 0; i < cg.fn_count; ++i) {
+        if (cg.functions[i].owns_name) free(cg.functions[i].name);
+    }
 
     if (cg.had_error) {
         result.ok = false;
