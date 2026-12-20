@@ -815,10 +815,10 @@ void free_environment(Environment *env) {
         free(entry->allocation);
         free(entry);
     }
-    /* Maps are opaque integer handles to every value above, so nothing in the
-     * teardown dereferences them; I retire them last. */
-    for (int i = 0; i < env->owned_map_count; i++) {
-        eval_hm_free((NLHashMapCore *)env->owned_maps[i]);
+    /* Maps are opaque handles to the teardown above. I retire them last,
+     * taking the final entry each time because the destructor removes it. */
+    while (env->owned_map_count > 0) {
+        eval_hm_free(env->owned_maps[env->owned_map_count - 1]);
     }
     free(env->owned_maps);
     free(env);
@@ -826,7 +826,8 @@ void free_environment(Environment *env) {
 
 /* I record a map that (map_new) just allocated so free_environment retires it. */
 bool env_own_map(Environment *env, void *map) {
-    if (!env || !map) return false;
+    NLHashMapCore *hm = map;
+    if (!env || !hm || hm->owner) return false;
     if (env->owned_map_count == env->owned_map_capacity) {
         int cap = env->owned_map_capacity ? env->owned_map_capacity * 2 : 8;
         void **grown = realloc(env->owned_maps, sizeof(void *) * (size_t)cap);
@@ -835,16 +836,19 @@ bool env_own_map(Environment *env, void *map) {
         env->owned_map_capacity = cap;
     }
     env->owned_maps[env->owned_map_count++] = map;
+    hm->owner = env;
     return true;
 }
 
-/* I drop custody of a map the program frees explicitly. Returns false when
- * this environment never owned it. */
+/* I drop custody before destruction. I return false if the map is absent. */
 bool env_release_map(Environment *env, void *map) {
     if (!env || !map) return false;
     for (int i = env->owned_map_count - 1; i >= 0; i--) {
         if (env->owned_maps[i] == map) {
             env->owned_maps[i] = env->owned_maps[--env->owned_map_count];
+            env->owned_maps[env->owned_map_count] = NULL;
+            NLHashMapCore *hm = map;
+            hm->owner = NULL;
             return true;
         }
     }

@@ -1388,7 +1388,7 @@ test-coroutine-scheduler: stage1
 	@./tests/test_coroutine_scheduler
 	@rm -f tests/test_coroutine_scheduler
 
-.PHONY: test-eval
+.PHONY: test-eval test-eval-hashmap
 $(OBJ_DIR)/eval_io_faults.o: src/eval/eval_io.c src/runtime/file_write.h tests/support/file_write_faults.h $(HEADERS) Makefile.gnu | $(OBJ_DIR)
 	$(CC) $(CFLAGS) $(DEPFLAGS) -include tests/support/file_write_faults.h -c $< -o $@
 
@@ -1431,12 +1431,15 @@ test-binary64-bits-eval: $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(OBJ_DIR)/test_in
 test-eval-io-features:
 	python3 -m unittest -v tests.test_eval_io_features
 
-test-eval: test-eval-io-features
-test-eval: $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(OBJ_DIR)/test_interpreter_ffi_native.so $(OBJ_DIR)/eval_io_faults.o $(OBJ_DIR)/eval_frame_metadata_test.o $(OBJ_DIR)/env_frame_metadata_test.o
+$(OBJ_DIR)/test_eval: tests/test_eval.c $(filter-out $(OBJ_DIR)/eval.o $(OBJ_DIR)/env.o $(OBJ_DIR)/eval/eval_io.o,$(COMMON_OBJECTS)) $(RUNTIME_OBJECTS) $(OBJ_DIR)/eval_io_faults.o $(OBJ_DIR)/eval_frame_metadata_test.o $(OBJ_DIR)/env_frame_metadata_test.o
+	$(CC) $(CFLAGS) -o $@ $^ $(LDFLAGS)
+
+test-eval: test-eval-io-features $(OBJ_DIR)/test_eval $(OBJ_DIR)/test_interpreter_ffi_native.so
 	@echo "Running interpreter (eval.c) unit tests..."
-	$(CC) $(CFLAGS) -o tests/test_eval tests/test_eval.c $(filter-out $(OBJ_DIR)/eval.o $(OBJ_DIR)/env.o $(OBJ_DIR)/eval/eval_io.o,$(COMMON_OBJECTS)) $(OBJ_DIR)/eval_frame_metadata_test.o $(OBJ_DIR)/env_frame_metadata_test.o $(OBJ_DIR)/eval_io_faults.o $(RUNTIME_OBJECTS) $(LDFLAGS)
-	@./tests/test_eval
-	@rm -f tests/test_eval
+	@$(OBJ_DIR)/test_eval
+
+test-eval-hashmap: $(OBJ_DIR)/test_eval
+	@$(OBJ_DIR)/test_eval --hashmap
 
 # #1147: I resolve a callee's globals by checked declaration, not caller spelling.
 .PHONY: test-eval-global-bindings test-eval-global-binding-ownership

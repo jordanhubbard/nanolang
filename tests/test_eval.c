@@ -12,6 +12,7 @@
 
 #include "../src/nanolang.h"
 #include "../src/builtins_registry.h"
+#include "../src/eval/eval_hashmap.h"
 #include "../src/eval/eval_io.h"
 #include "../src/coroutine.h"
 #include "../src/effects.h"
@@ -1282,6 +1283,91 @@ void test_eval_hashmap_environment_custody(void) {
     ASSERT(!env_own_map(ctx.env, NULL));
 
     run_ctx_free(&ctx);
+}
+
+static const char hashmap_host_source[] =
+    "fn make_map() -> HashMap<string, int> {\n"
+    "    let mut m: HashMap<string, int> = (map_new)\n"
+    "    (map_put m \"k\" 7)\n"
+    "    return m\n"
+    "}\n"
+    "fn read_map(m: HashMap<string, int>) -> int { return (map_get m \"k\") }\n"
+    "fn drop_map(m: HashMap<string, int>) -> void { (map_free m) }\n"
+    "shadow make_map {\n"
+    "    let m: HashMap<string, int> = (make_map)\n"
+    "    assert (== (map_size m) 1)\n"
+    "    (map_free m)\n"
+    "}\n"
+    "shadow read_map {\n"
+    "    let m: HashMap<string, int> = (make_map)\n"
+    "    assert (== (read_map m) 7)\n"
+    "    (map_free m)\n"
+    "}\n"
+    "shadow drop_map {\n"
+    "    let m: HashMap<string, int> = (make_map)\n"
+    "    (drop_map (make_map))\n"
+    "    assert (== (map_size m) 1)\n"
+    "    (map_free m)\n"
+    "}\n"
+    "fn main() -> int { return 0 }\n";
+
+static void test_eval_hashmap_cross_environment(void) {
+    RunCtx creator, borrower;
+    ASSERT(run_ctx_init(&creator, hashmap_host_source));
+    ASSERT(run_ctx_init(&borrower, hashmap_host_source));
+
+    Value retired = call_function("make_map", NULL, 0, creator.env);
+    Value retained = call_function("make_map", NULL, 0, creator.env);
+    Value borrower_map = call_function("make_map", NULL, 0, borrower.env);
+    ASSERT(retired.type == VAL_INT && retired.as.int_val);
+    ASSERT(retained.type == VAL_INT && retained.as.int_val);
+    ASSERT(borrower_map.type == VAL_INT && borrower_map.as.int_val);
+    ASSERT_EQ(creator.env->owned_map_count, 2);
+    ASSERT_EQ(borrower.env->owned_map_count, 1);
+
+    Value read = call_function("read_map", &retired, 1, borrower.env);
+    ASSERT(read.type == VAL_INT);
+    ASSERT_EQ(read.as.int_val, 7);
+    ASSERT_EQ(borrower.env->owned_map_count, 1);
+
+    ASSERT(call_function("drop_map", &retired, 1, borrower.env).type == VAL_VOID);
+    int creator_count = creator.env->owned_map_count;
+    ASSERT_EQ(borrower.env->owned_map_count, 1);
+    run_ctx_free(&borrower);
+
+    read = call_function("read_map", &retained, 1, creator.env);
+    ASSERT(read.type == VAL_INT);
+    ASSERT_EQ(read.as.int_val, 7);
+    run_ctx_free(&creator);
+    ASSERT_EQ(creator_count, 1);
+}
+
+static void test_eval_hashmap_c_destructor(void) {
+    RunCtx ctx;
+    ASSERT(run_ctx_init(&ctx, hashmap_host_source));
+    Value owned = call_function("make_map", NULL, 0, ctx.env);
+    ASSERT(owned.type == VAL_INT && owned.as.int_val);
+    ASSERT_EQ(ctx.env->owned_map_count, 1);
+
+    NLHashMapCore *external = eval_hm_alloc(NL_HM_KEY_STRING, NL_HM_VAL_INT, 16);
+    NLHashMapCore *external_retired = eval_hm_alloc(NL_HM_KEY_STRING, NL_HM_VAL_INT, 16);
+    ASSERT_NOT_NULL(external);
+    ASSERT_NOT_NULL(external_retired);
+    Value borrowed = create_int((intptr_t)external);
+    Value read = call_function("read_map", &borrowed, 1, ctx.env);
+    ASSERT(read.type == VAL_INT);
+    ASSERT_EQ(read.as.int_val, 0);
+    ASSERT_EQ(ctx.env->owned_map_count, 1);
+
+    Value external_handle = create_int((intptr_t)external_retired);
+    ASSERT(call_function("drop_map", &external_handle, 1, ctx.env).type == VAL_VOID);
+    ASSERT_EQ(ctx.env->owned_map_count, 1);
+
+    eval_hm_free((NLHashMapCore *)(intptr_t)owned.as.int_val);
+    int count = ctx.env->owned_map_count;
+    run_ctx_free(&ctx);
+    ASSERT_EQ(count, 0);
+    eval_hm_free(external);
 }
 
 void test_eval_union_types(void) {
@@ -3928,7 +4014,19 @@ void test_eval_global_binding_scalar_ownership(void) {
     run_ctx_free(&ctx);
 }
 
-int main(void) {
+static void test_hashmaps(void) {
+    TEST(eval_hashmap_operations);
+    TEST(eval_hashmap_has_and_remove);
+    TEST(eval_hashmap_environment_custody);
+    TEST(eval_hashmap_cross_environment);
+    TEST(eval_hashmap_c_destructor);
+}
+
+int main(int argc, char **argv) {
+    if (argc == 2 && strcmp(argv[1], "--hashmap") == 0) {
+        test_hashmaps();
+        return 0;
+    }
     TEST(eval_global_binding_scalar_ownership);
     TEST(eval_global_binding_local_capture);
     TEST(eval_global_binding_identity);
@@ -3984,9 +4082,7 @@ int main(void) {
     TEST(eval_multiple_lets);
     TEST(eval_not_operator);
     TEST(builtins_registry_lookup);
-    TEST(eval_hashmap_operations);
-    TEST(eval_hashmap_has_and_remove);
-    TEST(eval_hashmap_environment_custody);
+    test_hashmaps();
     TEST(eval_typed_list_record_roots);
     TEST(eval_union_types);
     TEST(eval_tuple_types);
