@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 35
     env:
-      PRODUCT: 1d84a9b0f0158c29285f2159f1ecbd1c16bdeb92
+      PRODUCT: b1f90a75d932c31691b94b6c8884eb02ff258326
       BROKEN: 30ac8a4f67b18790ccecec9c6ffa1a3444852dc6
       EVIDENCE: ${{ github.workspace }}/evidence
     steps:
@@ -60,6 +60,7 @@ jobs:
         run: |
           test "$(git rev-parse HEAD)" = "$BROKEN"
           cp src/repl.c "$EVIDENCE/original-repl.c"
+          printf '%s  %s\n' a2346379ca0511d9e6654cba545cb1864b8db3022831a153c44f83d2f23c55cb "$EVIDENCE/original-repl.c" | sha256sum -c
           make -f Makefile.gnu -n CC=/usr/bin/gcc-13 obj/repl.o > "$EVIDENCE/original-command.txt"
           status=0
           make -f Makefile.gnu CC=/usr/bin/gcc-13 obj/repl.o > "$EVIDENCE/original.stdout" 2> "$EVIDENCE/original.stderr" || status=$?
@@ -76,7 +77,7 @@ jobs:
           test "$(git rev-parse HEAD)" = "$PRODUCT"
           git rev-parse HEAD > "$EVIDENCE/product-revision.txt"
           git rev-parse HEAD:src/repl.c HEAD:Makefile.gnu HEAD:tests/test_repl_callable_lifetimes.py > "$EVIDENCE/product-git-blobs.txt"
-          make -f Makefile.gnu -j4 CC=/usr/bin/gcc-13 repl test-repl-callable-lifetimes test-repl-nominal-bindings test-repl-admission-rollback test-repl-hotreload test-eval test-typechecker test-env-scoping 2>&1 | tee "$EVIDENCE/production.log"
+          make -f Makefile.gnu -j4 CC=/usr/bin/gcc-13 repl test-repl-callable-lifetimes test-repl-nominal-bindings test-repl-admission-rollback test-repl-hotreload 2>&1 | tee "$EVIDENCE/production.log"
           printf ':help\n:quit\n' | bin/nanolang-repl | tee "$EVIDENCE/smoke.log"
           grep -F ':reload' "$EVIDENCE/smoke.log"
           readelf -h bin/nanolang-repl | tee "$EVIDENCE/production-elf.txt"
@@ -87,6 +88,10 @@ jobs:
           git rev-parse HEAD > "$EVIDENCE/original-controls-revision.txt"
           sha256sum tests/test_repl_callable_lifetimes.py tests/native_process.py > "$EVIDENCE/original-controls.sha256"
           NANO_REPL="$GITHUB_WORKSPACE/product/bin/nanolang-repl" /usr/bin/python3 -m unittest -v tests.test_repl_callable_lifetimes 2>&1 | tee "$EVIDENCE/original-controls.log"
+      - name: Run ordinary interpreter, typechecker and environment neighbors
+        working-directory: product
+        run: |
+          make -f Makefile.gnu -j4 CC=/usr/bin/gcc-13 test-eval test-typechecker test-env-scoping 2>&1 | tee "$EVIDENCE/neighbors.log"
       - name: Build a fresh ASan and UBSan REPL and run the neighbors
         if: ${{ !cancelled() && steps.default-build.outcome != 'skipped' && steps.default-build.outcome != '' }}
         working-directory: product
@@ -95,7 +100,7 @@ jobs:
           cd "$RUNNER_TEMP/repl-sanitized"
           flags='-fsanitize=address,undefined -fno-sanitize-recover=undefined -fno-omit-frame-pointer'
           export ASAN_OPTIONS=detect_leaks=0
-          make -f Makefile.gnu -j4 CC=/usr/bin/gcc-13 CFLAGS="-Wall -Wextra -Werror -std=c99 -g -O3 -ftree-vectorize -fPIC -Isrc -D_GNU_SOURCE $flags" LDFLAGS="-lm -lffi $flags" repl test-repl-callable-lifetimes test-repl-nominal-bindings test-repl-admission-rollback test-repl-hotreload 2>&1 | tee "$EVIDENCE/sanitized.log"
+          make -f Makefile.gnu -j4 CC=/usr/bin/gcc-13 CFLAGS="-Wall -Wextra -Werror -std=c99 -g -O3 -ftree-vectorize -fPIC -Isrc -D_GNU_SOURCE $flags" LDFLAGS="-lm -lffi -no-pie $flags" repl test-repl-callable-lifetimes test-repl-nominal-bindings test-repl-admission-rollback test-repl-hotreload 2>&1 | tee "$EVIDENCE/sanitized.log"
           readelf -d bin/nanolang-repl | tee "$EVIDENCE/sanitized-elf.txt"
           sha256sum bin/nanolang-repl > "$EVIDENCE/sanitized-binary.sha256"
       - name: Run original controls with leak detection and record complete callable LSan
@@ -108,9 +113,19 @@ jobs:
           /usr/bin/python3 -m unittest -v tests.test_repl_callable_lifetimes 2>&1 | tee "$EVIDENCE/original-controls-lsan.log"
           cd "$GITHUB_WORKSPACE/product"
           status=0
-          /usr/bin/python3 -m unittest -v tests.test_repl_callable_lifetimes > "$EVIDENCE/all-callable-lsan.log" 2>&1 || status=$?
+          /usr/bin/python3 -m unittest -v tests.test_repl_callable_lifetimes tests.test_repl_callable_display > "$EVIDENCE/all-callable-lsan.log" 2>&1 || status=$?
           printf '%s\n' "$status" > "$EVIDENCE/all-callable-lsan.status"
           cat "$EVIDENCE/all-callable-lsan.log"
+          if [ "$status" -ne 0 ]; then
+            test "$status" -eq 1
+            grep -F 'ERROR: LeakSanitizer: detected memory leaks' "$EVIDENCE/all-callable-lsan.log"
+            test "$(grep -E '^FAIL: |^ERROR: ' "$EVIDENCE/all-callable-lsan.log")" = 'FAIL: test_modules_reports_imports (tests.test_repl_callable_lifetimes.ReplCallableLifetimes.test_modules_reports_imports)'
+            grep -F 'FAILED (failures=1)' "$EVIDENCE/all-callable-lsan.log"
+          fi
+      - name: Checksum the files in my observation
+        if: ${{ always() }}
+        working-directory: evidence
+        run: find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
       - uses: actions/upload-artifact@v4
         if: ${{ always() }}
         with:
