@@ -92,8 +92,9 @@ jobs:
         if: ${{ !cancelled() && steps.baseline.outcome == 'success' && steps.builder.outcome == 'success' }}
         shell: bash
         run: |
-          set -euo pipefail
+          set -euxo pipefail
           evidence="$RUNNER_TEMP/issue-1198"
+          export GIT_NO_LAZY_FETCH=1
           status=0
           for cohort in original-collection checked-builder; do
             if [ "$cohort" = original-collection ]; then
@@ -106,9 +107,9 @@ jobs:
             checkout="$GITHUB_WORKSPACE/$cohort"
             case_evidence="$evidence/$cohort"
             mkdir -p "$case_evidence" "$checkout/.test_output"
-            git -C "$checkout" archive --format=tar.gz --output="$case_evidence/source.tar.gz" "$revision" src modules/std/collections tests/__init__.py "tests/$module.py" "tests/$module.c"
             (
               cd "$checkout"
+              tar -czf "$case_evidence/source.tar.gz" src modules/std/collections tests/__init__.py "tests/$module.py" "tests/$module.c"
               git rev-parse HEAD > "$case_evidence/source.commit"
               test "$(cat "$case_evidence/source.commit")" = "$revision"
               if [ "$cohort" = checked-builder ]; then
