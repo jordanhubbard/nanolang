@@ -1566,6 +1566,7 @@ shadow nisa_list_element_tag {
 
 # I preserve exact two-string operations without replacing declared functions.
 fn nisa_string_binary_opcode(name: string) -> string {
+    if (== name "str_split") { return "STR_SPLIT" }
     if (== name "str_concat") { return "STR_CONCAT" }
     if (== name "str_starts_with") { return "STR_STARTS_WITH" }
     if (== name "str_ends_with") { return "STR_ENDS_WITH" }
@@ -1574,6 +1575,7 @@ fn nisa_string_binary_opcode(name: string) -> string {
     return ""
 }
 shadow nisa_string_binary_opcode {
+    assert (== (nisa_string_binary_opcode "str_split") "STR_SPLIT")
     assert (== (nisa_string_binary_opcode "str_concat") "STR_CONCAT")
     assert (== (nisa_string_binary_opcode "str_starts_with") "STR_STARTS_WITH")
     assert (== (nisa_string_binary_opcode "str_ends_with") "STR_ENDS_WITH")
@@ -3206,6 +3208,7 @@ shadow nisa_regex_result {
 fn nisa_host_result(name: string) -> string {
     if (!= (nisa_regex_result name) "") { return (nisa_regex_result name) }
     if (== name "vm_str_join") { return "string" }
+    if (== name "vm_bytes_from_string") { return "array<u8>" }
     if (or (== name "file_read_bytes") (or (== name "vm_file_read_bytes") (== name "nl_os_file_read_bytes"))) { return "array<u8>" }
     if (== name "atan") { return "float" }
     # I match the C frontend's host-runtime clock imports (nanovirt/codegen.c runtime_names).
@@ -3231,6 +3234,7 @@ fn nisa_host_result(name: string) -> string {
     return ""
 }
 shadow nisa_host_result {
+    assert (== (nisa_host_result "vm_bytes_from_string") "array<u8>")
     assert (== (nisa_host_result "vm_str_join") "string")
     assert (== (nisa_host_result "vm_file_read_bytes") "array<u8>")
     assert (== (nisa_host_result "vm_str_index_of") "int")
@@ -3304,6 +3308,7 @@ shadow nisa_host_parameter {
 
 fn nisa_builtin_host_symbol(name: string) -> string {
     if (== name "str_join") { return "vm_str_join" }
+    if (== name "bytes_from_string") { return "vm_bytes_from_string" }
     let names: array<string> = ["is_alnum", "string_from_char", "getenv", "getcwd", "chdir", "file_read", "file_read_bytes", "file_write", "file_exists", "dir_exists", "dir_create", "tmp_dir", "mktemp", "mktemp_dir", "setenv", "str_index_of", "str_last_index_of"]
     let mut i: int = 0
     while (< i (array_length names)) {
@@ -3313,6 +3318,7 @@ fn nisa_builtin_host_symbol(name: string) -> string {
     return ""
 }
 shadow nisa_builtin_host_symbol {
+    assert (== (nisa_builtin_host_symbol "bytes_from_string") "vm_bytes_from_string")
     assert (== (nisa_builtin_host_symbol "str_join") "vm_str_join")
     assert (== (nisa_builtin_host_symbol "file_read_bytes") "vm_file_read_bytes")
     assert (== (nisa_builtin_host_symbol "str_index_of") "vm_str_index_of")
@@ -4606,6 +4612,7 @@ fn nisa_expr_type(parser: Parser, node_id: int, node_type: int) -> string {
         let target_name: string = (nisa_call_name parser call)
         if (and (!= (nisa_string_binary_opcode target_name) "") (< (nisa_call_index parser call) 0)) {
             if (== target_name "str_concat") { return "string" }
+            if (== target_name "str_split") { return "array<string>" }
             return "bool"
         }
         if (< (nisa_call_index parser call) 0) {
@@ -6638,6 +6645,8 @@ shadow nisa_emit_call {
     assert nisa_ok
     assert (str_contains trimmed "STR_TRIM")
     assert (str_contains trimmed "STR_CONCAT")
+    let split: string = (nanoisa_emit_nasm "fn main() -> int { let parts = (str_split \"a,b\" \",\") return (array_length parts) }")
+    assert (str_contains split "STR_SPLIT")
     let joined: string = (nanoisa_emit_nasm (+ "f" "n main() -> string { return (str_concat \"a\" \"b\") }"))
     assert (str_contains joined "STR_CONCAT")
     let parsed: string = (nanoisa_emit_nasm "fn main() -> float { return (string_to_float \"2.5tail\") }")

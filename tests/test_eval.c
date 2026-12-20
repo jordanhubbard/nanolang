@@ -853,6 +853,7 @@ void test_eval_string_builtins(void) {
     bool ok = run_ctx_init(&ctx,
         "fn first_char(s: string) -> string { return (str_substring s 0 1) }\n"
         "fn char_code(s: string) -> int { return (char_at s 0) }\n"
+        "fn split_text(s: string, d: string) -> array<string> { return (str_split s d) }\n"
         "fn main() -> int { return 0 }\n"
         "shadow first_char { assert (== (first_char \"hello\") \"h\") }\n"
         "shadow char_code { assert (== (char_code \"A\") 65) }\n"
@@ -862,6 +863,34 @@ void test_eval_string_builtins(void) {
     Value hello = {.type = VAL_STRING, .as.string_val = "hello"};
     Value r = call_function("first_char", &hello, 1, ctx.env);
     ASSERT(r.type == VAL_STRING);
+
+    char input[] = "::a::";
+    Value arguments[] = {
+        {.type = VAL_STRING, .as.string_val = input},
+        {.type = VAL_STRING, .as.string_val = "::"},
+    };
+    Value segments = call_function("split_text", arguments, 2, ctx.env);
+    ASSERT(segments.type == VAL_DYN_ARRAY);
+    DynArray *parts = segments.as.dyn_array_val;
+    ASSERT(dyn_array_length(parts) == 3);
+    const char *expected[] = {"", "a", ""};
+    for (int i = 0; i < 3; i++) {
+        const char *part = dyn_array_get_string(parts, i);
+        ASSERT(gc_is_managed((void *)part));
+        ASSERT(strcmp(part, expected[i]) == 0);
+    }
+    arguments[0].as.string_val = "ab";
+    arguments[1].as.string_val = "";
+    segments = call_function("split_text", arguments, 2, ctx.env);
+    ASSERT(segments.type == VAL_DYN_ARRAY);
+    parts = segments.as.dyn_array_val;
+    ASSERT(dyn_array_length(parts) == 2);
+    const char *first_byte = dyn_array_get_string(parts, 0);
+    const char *second_byte = dyn_array_get_string(parts, 1);
+    ASSERT(gc_is_managed((void *)first_byte));
+    ASSERT(gc_is_managed((void *)second_byte));
+    ASSERT(strcmp(first_byte, "a") == 0);
+    ASSERT(strcmp(second_byte, "b") == 0);
 
     run_ctx_free(&ctx);
 }

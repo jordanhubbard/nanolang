@@ -2259,6 +2259,15 @@ static int classify_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t id
             if (!sim_push(b, idx, stk, &sp, NVM2C_VK_STR, -1)) return 0;
             break;
         }
+        case OP_STR_SPLIT: {
+            Nvm2cSimSlot delimiter, source;
+            if (!sim_pop(b, idx, stk, &sp, &delimiter) ||
+                !sim_pop(b, idx, stk, &sp, &source)) return 0;
+            if (!mark_string_operand(b, local_kind, nloc, delimiter) ||
+                !mark_string_operand(b, local_kind, nloc, source)) return 0;
+            if (!sim_push(b, idx, stk, &sp, NVM2C_VK_SARR, -1)) return 0;
+            break;
+        }
         case OP_STR_TRIM: {
             Nvm2cSimSlot value;
             if (!sim_pop(b, idx, stk, &sp, &value)) return 0;
@@ -5264,6 +5273,15 @@ static void emit_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t idx,
             stack_push_str(b, &st, expr);
             break;
         }
+        case OP_STR_SPLIT: {
+            int delimiter = stack_pop_expect(b, &st, NVM2C_VK_STR, "STR_SPLIT delimiter");
+            int source = stack_pop_expect(b, &st, NVM2C_VK_STR, "STR_SPLIT source");
+            if (b->failed) goto done;
+            char expr[96];
+            snprintf(expr, sizeof expr, "nstr_split(s[%d], s[%d])", source, delimiter);
+            stack_push_sarr(b, &st, expr);
+            break;
+        }
         case OP_STR_TRIM: {
             int value = stack_pop_expect(b, &st, NVM2C_VK_STR, "STR_TRIM");
             if (b->failed) goto done;
@@ -6888,6 +6906,34 @@ static void emit_nstr_trim(Nvm2cBuf *b) {
         "    return result;\n}\n\n");
 }
 
+static void emit_nstr_split(Nvm2cBuf *b) {
+    nvm2c_puts(b,
+        "static nsarr_t nstr_split(const char *source, const char *delimiter) {\n"
+        "    const char *src = source ? source : \"\";\n"
+        "    const char *separator = delimiter ? delimiter : \"\";\n"
+        "    size_t width = strlen(separator);\n"
+        "    nsarr_t result = nsarr_new();\n"
+        "    if (!width) {\n"
+        "        for (const char *cursor = src; *cursor; ++cursor) {\n"
+        "            char *part = nstr_allocate(1); part[0] = *cursor;\n"
+        "            nsarr_push(result, part);\n"
+        "        }\n"
+        "        return result;\n"
+        "    }\n"
+        "    const char *cursor = src, *found;\n"
+        "    while ((found = strstr(cursor, separator)) != NULL) {\n"
+        "        size_t length = (size_t)(found - cursor);\n"
+        "        char *part = nstr_allocate(length);\n"
+        "        memcpy(part, cursor, length);\n"
+        "        nsarr_push(result, part);\n"
+        "        cursor = found + width;\n"
+        "    }\n"
+        "    nsarr_push(result, nstr_copy(cursor));\n"
+        "    return result;\n"
+        "}\n"
+    );
+}
+
 static void emit_nstr_substr(Nvm2cBuf *b) {
     nvm2c_puts(b,
         "static const char *nstr_substr(const char *s, int64_t start, int64_t len) {\n"
@@ -8212,7 +8258,7 @@ static char *nvm2c_emit_core(const NvmModule *mod, char *err, size_t err_len
         module_has_opcode(mod, OP_HANDLER_POP) || module_has_opcode(mod, OP_EFFECT_RESUME) ||
         module_has_opcode(mod, OP_HALT);
     if (b.has_unwind) b.has_maps = 1;
-    b.has_owned_strings = module_has_opcode(mod, OP_STR_CONCAT) ||
+    b.has_owned_strings = module_has_opcode(mod, OP_STR_CONCAT) || module_has_opcode(mod, OP_STR_SPLIT) ||
         module_has_opcode(mod, OP_STR_SUBSTR) || module_has_opcode(mod, OP_STR_TRIM) || module_has_opcode(mod, OP_CAST_STRING) ||
         module_uses_host(mod, "nhost_from_char");
     /* I reserve string roots for explicit artifact cleanup companions too;
@@ -8230,6 +8276,7 @@ static char *nvm2c_emit_core(const NvmModule *mod, char *err, size_t err_len
     if (b.has_owned_strings) b.has_maps = 1;
     b.has_owned_aggregates = private_maps || (module_has_opcode(mod, OP_AGG_PACK) || module_has_opcode(mod, OP_CLOSURE_NEW) || module_has_opcode(mod, OP_ARR_POP) || module_has_opcode(mod, OP_ARR_GET)) ||
         module_has_opcode(mod, OP_ARR_NEW) || module_has_opcode(mod, OP_ARR_LITERAL) ||
+        module_has_opcode(mod, OP_STR_SPLIT) ||
         module_has_opcode(mod, OP_ARR_PUSH) || module_has_opcode(mod, OP_ARR_GET) ||
         module_has_opcode(mod, OP_ARR_SET) || module_has_opcode(mod, OP_ARR_LEN) || module_has_opcode(mod, OP_ARR_SLICE) || module_has_opcode(mod, OP_ARR_REMOVE) || module_has_opcode(mod, OP_ARR_POP) ||
         module_uses_host(mod, "nhost_walk");
@@ -8584,6 +8631,7 @@ static char *nvm2c_emit_core(const NvmModule *mod, char *err, size_t err_len
         need_byte_integer = b.emitted_functions[b.byte_integer_writes[i] >> 32];
 
     {
+        int need_split = module_has_opcode(mod, OP_STR_SPLIT);
         int need_concat = module_has_opcode(mod, OP_STR_CONCAT);
         int need_cast = module_has_opcode(mod, OP_CAST_STRING);
         int need_contains = module_has_opcode(mod, OP_STR_CONTAINS);
@@ -8592,7 +8640,7 @@ static char *nvm2c_emit_core(const NvmModule *mod, char *err, size_t err_len
         int need_substr = module_has_opcode(mod, OP_STR_SUBSTR);
         int need_trim = module_has_opcode(mod, OP_STR_TRIM);
         int need_char_at = module_has_opcode(mod, OP_STR_CHAR_AT);
-        int need_string = need_concat || need_cast || need_contains || need_substr || need_trim ||
+        int need_string = need_split || need_concat || need_cast || need_contains || need_substr || need_trim ||
             need_starts || need_ends ||
             need_char_at ||
             module_has_opcode(mod, OP_PUSH_STR) ||
@@ -8624,7 +8672,7 @@ static char *nvm2c_emit_core(const NvmModule *mod, char *err, size_t err_len
             module_has_local_kind(&b, kinds, mod->function_count, NVM2C_VK_FNARR) ||
             module_has_local_kind(&b, kinds, mod->function_count, NVM2C_VK_U8ARR) ||
             module_has_local_kind(&b, kinds, mod->function_count, NVM2C_VK_NARR);
-        int need_sarr = need_sarr_new || need_sarr_lit || module_uses_host(mod, "nhost_walk") ||
+        int need_sarr = need_split || need_sarr_new || need_sarr_lit || module_uses_host(mod, "nhost_walk") ||
             (b.array_shape_kinds & (1u << NVM2C_VK_SARR)) ||
             module_has_local_kind(&b, kinds, mod->function_count, NVM2C_VK_SARR);
         /* I emit retained adapters even when no instruction calls them. */
@@ -8640,7 +8688,7 @@ static char *nvm2c_emit_core(const NvmModule *mod, char *err, size_t err_len
         int need_iarr_get = need_arr_get && need_iarr;
         int need_sarr_get = need_arr_get && need_sarr;
         int need_iarr_push = need_arr_push && need_iarr;
-        int need_sarr_push = need_arr_push && need_sarr;
+        int need_sarr_push = need_split || (need_arr_push && need_sarr);
         int need_agg_get = module_has_opcode(mod, OP_AGG_GET) || module_has_opcode(mod, OP_AGG_TAG);
         int need_print = module_has_opcode(mod, OP_PRINT) ||
             module_has_opcode(mod, OP_PRINTLN);
@@ -9128,6 +9176,7 @@ static char *nvm2c_emit_core(const NvmModule *mod, char *err, size_t err_len
         if (need_sarr_lit) emit_nsarr_lit(&b);
         if (need_sarr_get) emit_nsarr_get(&b);
         if (need_sarr_push) emit_nsarr_push(&b);
+        if (need_split) emit_nstr_split(&b);
         if (b.has_maps) emit_tagged_array_helpers(&b, need_iarr_push, need_sarr_push,
                                                 need_iarr_get, need_sarr_get, need_print, need_arr_get);
         if (need_arr_slice) emit_array_slices(&b, need_iarr, need_sarr, need_rarr);
