@@ -1,0 +1,118 @@
+name: Strict standalone REPL native Linux ARM64 evidence
+on:
+  push:
+    branches: [work/1205-arm64-qualification-20261220]
+    paths: [.github/workflows/repl-1205-native-evidence.yml]
+permissions:
+  contents: read
+
+jobs:
+  repl:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 35
+    env:
+      PRODUCT: 1d84a9b0f0158c29285f2159f1ecbd1c16bdeb92
+      BROKEN: 30ac8a4f67b18790ccecec9c6ffa1a3444852dc6
+      EVIDENCE: ${{ github.workspace }}/evidence
+    steps:
+      - name: Record native architecture and install the recorded toolchain
+        run: |
+          mkdir "$EVIDENCE"
+          test '${{ runner.environment }}' = github-hosted
+          test '${{ runner.arch }}' = ARM64
+          test "$(uname -m)" = aarch64
+          test "$(uname -s)" = Linux
+          sudo apt-get -o Acquire::Retries=3 update
+          sudo apt-get -o Acquire::Retries=3 install -y gcc-13 binutils make pkg-config libssl-dev libffi-dev python3-yaml
+          {
+            uname -a
+            /usr/bin/gcc-13 --version
+            /usr/bin/gcc-13 -dumpmachine
+            /usr/bin/as --version
+            dpkg-query -W gcc-13 binutils
+            sha256sum "$(readlink -f /usr/bin/gcc-13)" "$(readlink -f /usr/bin/as)"
+          } | tee "$EVIDENCE/host-tools.txt"
+          test "$(/usr/bin/gcc-13 -dumpfullversion)" = 13.3.0
+          /usr/bin/as --version | head -1 | grep -E ' 2\.42([[:space:]]|$)'
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.BROKEN }}
+          path: historical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/
+      - uses: actions/checkout@v4
+        with:
+          ref: 315d9375c4
+          path: controls
+          persist-credentials: false
+          sparse-checkout: |
+            tests
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.PRODUCT }}
+          path: product
+          persist-credentials: false
+      - name: Reproduce the original strict translation-unit failure
+        working-directory: historical
+        run: |
+          test "$(git rev-parse HEAD)" = "$BROKEN"
+          cp src/repl.c "$EVIDENCE/original-repl.c"
+          make -f Makefile.gnu -n CC=/usr/bin/gcc-13 obj/repl.o > "$EVIDENCE/original-command.txt"
+          status=0
+          make -f Makefile.gnu CC=/usr/bin/gcc-13 obj/repl.o > "$EVIDENCE/original.stdout" 2> "$EVIDENCE/original.stderr" || status=$?
+          printf '%s\n' "$status" > "$EVIDENCE/original.status"
+          cat "$EVIDENCE/original.stderr"
+          test "$status" -eq 2
+          test "$(grep -c 'error:.*no member named.*parent' "$EVIDENCE/original.stderr")" -eq 2
+          grep -E 'error:.*g_mod_count.*undeclared' "$EVIDENCE/original.stderr"
+          grep -E 'error:.*implicit declaration.*cmd_modules' "$EVIDENCE/original.stderr"
+      - name: Build production REPL and run the ordinary neighbors
+        id: default-build
+        working-directory: product
+        run: |
+          test "$(git rev-parse HEAD)" = "$PRODUCT"
+          git rev-parse HEAD > "$EVIDENCE/product-revision.txt"
+          git rev-parse HEAD:src/repl.c HEAD:Makefile.gnu HEAD:tests/test_repl_callable_lifetimes.py > "$EVIDENCE/product-git-blobs.txt"
+          make -f Makefile.gnu -j4 CC=/usr/bin/gcc-13 repl test-repl-callable-lifetimes test-repl-nominal-bindings test-repl-admission-rollback test-repl-hotreload test-eval test-typechecker test-env-scoping 2>&1 | tee "$EVIDENCE/production.log"
+          bash tests/test_repl_smoke.sh ./bin/nanolang-repl 2>&1 | tee "$EVIDENCE/smoke.log"
+          readelf -h bin/nanolang-repl | tee "$EVIDENCE/production-elf.txt"
+          sha256sum bin/nanolang-repl | tee "$EVIDENCE/production-binary.sha256"
+      - name: Run the three original production controls unchanged
+        working-directory: controls
+        run: |
+          git rev-parse HEAD > "$EVIDENCE/original-controls-revision.txt"
+          sha256sum tests/test_repl_callable_lifetimes.py tests/native_process.py > "$EVIDENCE/original-controls.sha256"
+          NANO_REPL="$GITHUB_WORKSPACE/product/bin/nanolang-repl" /usr/bin/python3 -m unittest -v tests.test_repl_callable_lifetimes 2>&1 | tee "$EVIDENCE/original-controls.log"
+      - name: Build a fresh ASan and UBSan REPL and run the neighbors
+        if: ${{ !cancelled() && steps.default-build.conclusion != 'skipped' }}
+        working-directory: product
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/repl-sanitized" "$PRODUCT"
+          cd "$RUNNER_TEMP/repl-sanitized"
+          flags='-fsanitize=address,undefined -fno-sanitize-recover=undefined -fno-omit-frame-pointer'
+          export ASAN_OPTIONS=detect_leaks=0
+          make -f Makefile.gnu -j4 CC=/usr/bin/gcc-13 CFLAGS="-Wall -Wextra -Werror -std=c99 -g -O3 -ftree-vectorize -fPIC -Isrc -D_GNU_SOURCE $flags" LDFLAGS="-lm -lffi $flags" repl test-repl-callable-lifetimes test-repl-nominal-bindings test-repl-admission-rollback test-repl-hotreload 2>&1 | tee "$EVIDENCE/sanitized.log"
+          readelf -d bin/nanolang-repl | tee "$EVIDENCE/sanitized-elf.txt"
+          sha256sum bin/nanolang-repl > "$EVIDENCE/sanitized-binary.sha256"
+      - name: Run original controls with leak detection and record complete callable LSan
+        if: ${{ !cancelled() }}
+        working-directory: controls
+        run: |
+          export ASAN_OPTIONS=detect_leaks=1
+          export NANO_REPL="$RUNNER_TEMP/repl-sanitized/bin/nanolang-repl"
+          test -x "$NANO_REPL"
+          /usr/bin/python3 -m unittest -v tests.test_repl_callable_lifetimes 2>&1 | tee "$EVIDENCE/original-controls-lsan.log"
+          cd "$GITHUB_WORKSPACE/product"
+          status=0
+          /usr/bin/python3 -m unittest -v tests.test_repl_callable_lifetimes > "$EVIDENCE/all-callable-lsan.log" 2>&1 || status=$?
+          printf '%s\n' "$status" > "$EVIDENCE/all-callable-lsan.status"
+          cat "$EVIDENCE/all-callable-lsan.log"
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() }}
+        with:
+          name: repl-1205-linux-arm64-evidence
+          path: evidence
+          if-no-files-found: error
