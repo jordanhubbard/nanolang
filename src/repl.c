@@ -514,12 +514,17 @@ static bool admit_program(ASTNode *program, Environment *env, const char *origin
             continue;
         }
         int before_eval = env->symbol_count;
-        Value result = repl_eval_node(node, env);
+        bool owns_callable;
+        Value result = repl_eval_node_with_callable_owner(node, env, &owns_callable);
         if (node->type == AST_LET && let_index < let_count) {
             attach_checked_let(env, before_eval, &lets[let_index]);
         }
         if (node->type == AST_LET) let_index++;
         show_result(result);
+        if (owns_callable) {
+            free(result.as.function_val.function_name);
+            free_function_signature(result.as.function_val.signature);
+        }
     }
     for (int i = 0; i < let_count; i++) free(lets[i].nominal);
     free(lets);

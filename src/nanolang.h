@@ -1014,6 +1014,8 @@ bool run_program(ASTNode *program, Environment *env);
 Value call_function(const char *name, Value *args, int arg_count, Environment *env);
 /* REPL support */
 Value repl_eval_node(ASTNode *node, Environment *env);
+/* I identify fresh callable results that the display caller must release. */
+Value repl_eval_node_with_callable_owner(ASTNode *node, Environment *env, bool *owned_callable);
 void  repl_print_value(Value val);
 
 /* C Transpiler */

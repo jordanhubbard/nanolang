@@ -155,6 +155,17 @@ shadow make_adder { assert (== ((make_adder) 2) 3) }
         self.assertIn("0 function(s) hot-patched, 0 new", out)
         self.assertNotIn("__lambda_", out)
 
+    def test_displayed_factory_result_keeps_callable_binding_live(self):
+        factory = LIB + """\
+fn pick() -> fn(int) -> int { return base }
+shadow pick { assert (== ((pick) 2) 3) }
+(pick)
+"""
+        self.check([":load @factory.nano", "let action: fn(int) -> int = (pick)",
+                    "(pick)", "action", "(action 7)", "((pick) 7)"],
+                   {"factory.nano": factory},
+                   ["<function base>", "<function base>", "<function base>", "8", "8"])
+
     def test_reload_rejects_a_changed_signature(self):
         out, err = self.check([":load @lib.nano", ":reload @retype.nano",
                                "(base 3)", "(twice 3)"],

@@ -808,7 +808,7 @@ test-units: test-repl-admission-rollback
 # #1205: callable results through REPL display, :load and :reload, on the
 # strict-built bin/nanolang-repl (original -Wall -Wextra -Werror flags).
 test-repl-callable-lifetimes: repl
-	NANO_REPL=$(REPL_BINARY) python3 -m unittest -v tests.test_repl_callable_lifetimes
+	NANO_REPL=$(REPL_BINARY) python3 -m unittest -v tests.test_repl_callable_lifetimes tests.test_repl_callable_display
 
 test-units: test-repl-callable-lifetimes
 .PHONY: test-repl-callable-lifetimes

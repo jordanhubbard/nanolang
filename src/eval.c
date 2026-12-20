@@ -3495,11 +3495,13 @@ static Value eval_prefix_op_impl(ASTNode *node, Environment *env) {
     return create_void();
 }
 
+static Value eval_expression_with_ownership(ASTNode *expr, Environment *env,
+                                            bool *owned_record, bool *owned_callable);
 static Value eval_call_impl(ASTNode *node, Environment *env, const char *bound_name,
-                            bool *owned_record);
+                            bool *owned_record, bool *owned_callable);
 
 /* I retain the invoking source node while native builtins call back into me. */
-static Value eval_call(ASTNode *node, Environment *env, bool *owned_record) {
+static Value eval_call(ASTNode *node, Environment *env, bool *owned_record, bool *owned_callable) {
     ASTNode *saved_site = g_eval_call_site;
     g_eval_call_site = node;
     char *bound_name = NULL;
@@ -3517,9 +3519,10 @@ static Value eval_call(ASTNode *node, Environment *env, bool *owned_record) {
     EvalStringLeaseFrame frame;
     Value result;
     if (eval_string_lease_open(&frame, node->as.call.args, node->as.call.arg_count))
-        result = eval_string_lease_close(&frame, eval_call_impl(node, env, bound_name, owned_record));
+        result = eval_string_lease_close(&frame,
+            eval_call_impl(node, env, bound_name, owned_record, owned_callable));
     else
-        result = eval_call_impl(node, env, bound_name, owned_record);
+        result = eval_call_impl(node, env, bound_name, owned_record, owned_callable);
     free(bound_name);
     g_eval_call_site = saved_site;
     return result;
@@ -3527,11 +3530,13 @@ static Value eval_call(ASTNode *node, Environment *env, bool *owned_record) {
 
 /* Evaluate function call */
 static Value eval_call_impl(ASTNode *node, Environment *env, const char *bound_name,
-                            bool *owned_record) {
+                            bool *owned_record, bool *owned_callable) {
     /* Check if this is a function call returning a function: ((func_call) arg1 arg2) */
     if (node->as.call.func_expr) {
         /* Evaluate the inner function call to get the function */
-        Value func_val = eval_expression(node->as.call.func_expr, env);
+        bool owns_callee = false;
+        Value func_val = eval_expression_with_ownership(node->as.call.func_expr, env,
+                                                        NULL, &owns_callee);
         if (func_val.is_return) return func_val;
         if (func_val.type != VAL_FUNCTION) {
             fprintf(stderr, "Error: Expression does not return a function\n");
@@ -3541,6 +3546,7 @@ static Value eval_call_impl(ASTNode *node, Environment *env, const char *bound_n
         /* Get the function name from the function value */
         const char *borrowed_name = func_val.as.function_val.function_name;
         char *func_name = borrowed_name ? strdup(borrowed_name) : NULL;
+        if (owns_callee) discard_array_callable(func_val);
         if (!func_name) {
             fprintf(stderr, "Error: Cannot get function name from function value\n");
             return create_void();
@@ -3579,6 +3585,7 @@ static Value eval_call_impl(ASTNode *node, Environment *env, const char *bound_n
         
         Value result = call_function_at(func_name, args, node->as.call.arg_count, env,
                                         node->line, node->column);
+        if (owned_callable) *owned_callable = result.type == VAL_FUNCTION;
         free(args);
         free(func_name);
         return result;
@@ -5496,6 +5503,7 @@ static Value eval_call_impl(ASTNode *node, Environment *env, const char *bound_n
                                g_eval_opaque_struct_retains != opaque_retains_before ||
                                g_eval_deferred_spawns != spawns_before);
 
+    if (owned_callable) *owned_callable = return_value.type == VAL_FUNCTION;
     return return_value;
 }
 
@@ -5518,16 +5526,13 @@ static void release_record_literal_fields(ASTNode **fields, Value *values, int c
             nl_record_release(values[i].as.struct_val);
 }
 
-/* A field projection can consume the record returned by an array read. */
-static Value eval_expression_with_record_owner(ASTNode *expr, Environment *env,
-                                               bool *owned_record);
-
 static Value eval_expression(ASTNode *expr, Environment *env) {
-    return eval_expression_with_record_owner(expr, env, NULL);
+    return eval_expression_with_ownership(expr, env, NULL, NULL);
 }
 
-static Value eval_expression_with_record_owner(ASTNode *expr, Environment *env,
-                                               bool *owned_record) {
+/* I report ownership where I create or take ownership of the result. */
+static Value eval_expression_with_ownership(ASTNode *expr, Environment *env,
+                                            bool *owned_record, bool *owned_callable) {
     if (!expr) return create_void();
 
 
@@ -5601,6 +5606,7 @@ static Value eval_expression_with_record_owner(ASTNode *expr, Environment *env,
                         }
                     }
                 }
+                if (owned_callable) *owned_callable = true;
                 return create_function(expr->as.identifier, sig);
             }
             
@@ -5614,7 +5620,7 @@ static Value eval_expression_with_record_owner(ASTNode *expr, Environment *env,
 
         case AST_CALL:
             if (expr->as.call.borrow_mode) return eval_expression(expr->as.call.args[0], env);
-            return eval_call(expr, env, owned_record);
+            return eval_call(expr, env, owned_record, owned_callable);
 
         case AST_MODULE_QUALIFIED_CALL: {
             const char *module_alias = expr->as.module_qualified_call.module_alias;
@@ -6003,7 +6009,7 @@ static Value eval_expression_with_record_owner(ASTNode *expr, Environment *env,
             }
             
             bool owns_receiver = false;
-            Value obj = eval_expression_with_record_owner(receiver, env, &owns_receiver);
+            Value obj = eval_expression_with_ownership(receiver, env, &owns_receiver, NULL);
             if (obj.is_return) return obj;
             
             if (obj.type != VAL_STRUCT) {
@@ -6407,7 +6413,8 @@ static Value own_function_identifier(ASTNode *expression, Environment *env,
 }
 
 /* Evaluate statement */
-static Value eval_statement(ASTNode *stmt, Environment *env) {
+static Value eval_statement_with_callable_owner(ASTNode *stmt, Environment *env,
+                                                bool *owned_callable) {
     if (!stmt) return create_void();
 
     /* DAP breakpoint/step hook — fires before each statement when debugging */
@@ -6954,10 +6961,13 @@ static Value eval_statement(ASTNode *stmt, Environment *env) {
 
         default:
             /* Expression statements */
-            return eval_expression(stmt, env);
+            return eval_expression_with_ownership(stmt, env, NULL, owned_callable);
     }
 }
 
+static Value eval_statement(ASTNode *stmt, Environment *env) {
+    return eval_statement_with_callable_owner(stmt, env, NULL);
+}
 
 /* Run shadow tests */
 bool run_shadow_tests(ASTNode *program, Environment *env, bool verbose) {
@@ -7384,6 +7394,11 @@ Value call_function(const char *name, Value *args, int arg_count, Environment *e
 
 Value repl_eval_node(ASTNode *node, Environment *env) {
     return eval_statement(node, env);
+}
+
+Value repl_eval_node_with_callable_owner(ASTNode *node, Environment *env, bool *owned_callable) {
+    *owned_callable = false;
+    return eval_statement_with_callable_owner(node, env, owned_callable);
 }
 
 void repl_print_value(Value val) {
