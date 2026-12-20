@@ -7,9 +7,11 @@ shared helper deterministically, then pause each real supervisor (the C seed
 compiler, nano_virt and the shipped runtime header) with SIGSTOP while its
 shadow child exits cleanly.
 """
+from contextlib import closing
 from pathlib import Path
 import json
 import os
+import select
 import signal
 import subprocess
 import tempfile
@@ -137,6 +139,31 @@ def children(pid):
     return found
 
 
+def release_and_observe_exit(process, child, release_gate, deadline, note):
+    if hasattr(select, "kqueue"):
+        # My Darwin process list can omit a zombie. I subscribe while it lives.
+        with closing(select.kqueue()) as queue:
+            event = select.kevent(child, filter=select.KQ_FILTER_PROC,
+                                  flags=select.KQ_EV_ADD | select.KQ_EV_ONESHOT,
+                                  fflags=select.KQ_NOTE_EXIT)
+            queue.control([event], 0, 0)
+            release_gate.touch()
+            events = queue.control(None, 1, deadline)
+            if events and events[0].fflags & select.KQ_NOTE_EXIT:
+                return
+    else:
+        release_gate.touch()
+        stop_by = time.monotonic() + deadline
+        while time.monotonic() < stop_by:
+            child_state = children(process.pid).get(child, "")
+            if child_state.startswith("Z"):
+                return
+            if not child_state:
+                raise AssertionError(f"{note}: shadow child disappeared before resume")
+            time.sleep(0.01)
+    raise AssertionError(f"{note}: child did not exit before its deadline")
+
+
 def paused_until_late(process, deadline_seconds, environment_note, release_gate):
     """I stop the supervisor while its child runs, wait for the child to exit
     cleanly, hold the supervisor past its deadline, then resume it."""
@@ -173,16 +200,7 @@ def paused_until_late(process, deadline_seconds, environment_note, release_gate)
         ["ps", "-o", "stat=", "-p", str(process.pid)], text=True, timeout=5)
     if not stopped.strip().startswith("T"):
         raise AssertionError(f"{environment_note}: supervisor did not stop")
-    release_gate.touch()
-    while True:
-        child_state = children(process.pid).get(child, "")
-        if child_state.startswith("Z"):
-            break
-        if not child_state:
-            raise AssertionError(f"{environment_note}: shadow child disappeared before resume")
-        if time.monotonic() - forked > deadline_seconds:
-            raise AssertionError(f"{environment_note}: child did not exit before its deadline")
-        time.sleep(0.01)
+    release_and_observe_exit(process, child, release_gate, deadline_seconds, environment_note)
     exited = time.monotonic() - forked
     time.sleep(max(0.0, deadline_seconds + 0.3 - (time.monotonic() - forked)))
     os.kill(process.pid, signal.SIGCONT)
