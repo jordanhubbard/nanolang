@@ -323,6 +323,8 @@ jobs:
           path: |
             .test_output/retirement/
             obj/bootstrap-nanoisa/**/manifest.json
+            obj/bootstrap-nanoisa/**/retained-host-inputs.json
+            obj/bootstrap-nanoisa/**/unexpected-native-compiler
             obj/bootstrap-nanoisa/**/*.log
             ${{ runner.temp }}/nanolang-ci-logs/
           include-hidden-files: true

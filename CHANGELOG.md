@@ -4844,3 +4844,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-21T02:49:49Z] I qualify my NanoVirt lexical scope repair on Linux and Darwin and record a separate NanoVM argument dispatch UBSan failure (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-21T02:58:16Z] I preserve NanoVirt source files when bytecode or wrapper output names the same file (#1747). (task:01a29675, by:Software Engineer/software_engineer)
 - [2026-12-21T03:48:02Z] I record the isolated Linux Stage 1 timeout and the separate hosted cached-link refusal (#1746, #1749). (task:01a29675, by:Software Engineer/software_engineer)
+- [2026-12-21T03:57:36Z] I retain bootstrap compiler refusals and reproduce the cached file_source_inputs link rejection after host generation changes (task:01a296b8, by:Software Engineer/software_engineer)
