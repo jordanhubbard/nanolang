@@ -6,8 +6,8 @@
  * live under <root>. A shell that finds me on PATH passes argv[0] as the bare
  * name ("nanoc"), and realpath() would resolve that against the working
  * directory, so I ask the operating system first: /proc/self/exe on Linux,
- * _NSGetExecutablePath on macOS. Only when that fails do I fall back to
- * argv[0] -- resolved directly when it names a path, searched on PATH when it
+ * _NSGetExecutablePath on macOS, or GetModuleFileName on Windows. Only when
+ * that fails do I fall back to argv[0], resolved directly when it names a path and searched on PATH when it
  * is a bare name. Every path I return has symlinks resolved, so a symlink to
  * my binary (for example /usr/local/bin/nanoc -> <root>/bin/nanoc_c) still
  * finds <root>. */
@@ -75,6 +75,11 @@ static inline bool nl_self_exe_path(const char *argv0, char *out, size_t out_siz
         if (realpath(candidate, resolved) && nl_self_exe_copy(out, out_size, resolved)) {
             return true;
         }
+    }
+#elif defined(_WIN32)
+    if (nl_win_self_exe(candidate, sizeof candidate) == 0 && realpath(candidate, resolved) &&
+        nl_self_exe_copy(out, out_size, resolved)) {
+        return true;
     }
 #endif
     (void)candidate;

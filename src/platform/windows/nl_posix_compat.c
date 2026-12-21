@@ -109,6 +109,13 @@ static void nl_win_forward_slashes(char *path) {
     for (char *p = path; p && *p; p++) if (*p == '\\') *p = '/';
 }
 
+int nl_win_self_exe(char *path, size_t size) {
+    DWORD length = GetModuleFileNameA(NULL, path, (DWORD)size);
+    if (!length || length >= size) return -1;
+    nl_win_forward_slashes(path);
+    return 0;
+}
+
 char *realpath(const char *path, char *resolved) {
     if (!path) { errno = EINVAL; return NULL; }
     if (!*path) { errno = ENOENT; return NULL; }
@@ -1784,6 +1791,19 @@ int nl_win_fstat(int fd, struct stat *st) {
         return rc;
     }
     return fstat(fd, st);
+}
+
+int nl_win_directory_identity(const char *path, uint64_t *device, uint64_t *inode) {
+    HANDLE handle = CreateFileA(path, 0, FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE,
+                                NULL, OPEN_EXISTING, FILE_FLAG_BACKUP_SEMANTICS, NULL);
+    if (handle == INVALID_HANDLE_VALUE) return -1;
+    BY_HANDLE_FILE_INFORMATION info;
+    BOOL found = GetFileInformationByHandle(handle, &info);
+    CloseHandle(handle);
+    if (!found || !(info.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY)) return -1;
+    *device = info.dwVolumeSerialNumber;
+    *inode = ((uint64_t)info.nFileIndexHigh << 32) | info.nFileIndexLow;
+    return 0;
 }
 
 int openat(int dirfd, const char *path, int flags, ...) {
