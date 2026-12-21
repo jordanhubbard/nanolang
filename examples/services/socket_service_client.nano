@@ -1,0 +1,91 @@
+# Example: Socket Service Client
+# Purpose: I send one byte to a loopback TCP peer through the NSI Socket service and return its reply
+# Features: service declaration, NSI catalog, resource Conn owner, mutable borrows, Result variants, retry on pending status
+# Difficulty: Advanced
+# Category: services
+# Prerequisites: file_service_roundtrip, nl_ownership_borrows
+# Track: modules
+# Build: network
+# Dependencies: net.nsi.json (nsi:nanolang/net catalog 1); a TCP peer on 127.0.0.1:47070 at run time
+# Grants: --allow-tcp-connections
+# Tags: nsi, socket-service, tcp, result, affine, native-compatible, nanoisa-compatible
+# Expected Output: exit status 42 with byte_echo_server.py running; 251 (-5) when no peer is listening
+#
+# Building runs the Endpoint shadow and one refused loopback connection (port
+# 1) to check the error path. Running needs a peer, so main has no shadow.
+#
+#   cd examples/services
+#   ../../bin/nanoc_c socket_service_client.nano --allow-tcp-connections -o /tmp/sock
+#   python3 byte_echo_server.py 47070 &
+#   /tmp/sock --allow-tcp-connections; echo $?    # 42
+
+service "nsi:nanolang/net" catalog 1 from "net.nsi.json"
+
+# 127.0.0.1 is 2130706433 as a 32-bit IPv4 address.
+fn loopback_v4(port: int) -> Endpoint {
+    return Endpoint { family: 4, address0: 2130706433, address1: 0, address2: 0, address3: 0, port: port, scope_id: 0 }
+}
+
+shadow loopback_v4 {
+    let endpoint: Endpoint = (loopback_v4 8080)
+    assert (== endpoint.family 4)
+    assert (== endpoint.address0 2130706433)
+    assert (== endpoint.port 8080)
+}
+
+# Connect, send `value`, read one byte back, and always close the owner.
+# Status 2 means "pending" on a non-blocking socket, so I retry; any other
+# error stops the exchange. Negative results name the failing step.
+fn exchange(endpoint: Endpoint, value: int) -> int {
+    match (begin_connect endpoint) {
+        Error(error) => { return -1 }
+        Ok(connection) => {
+            let mut conn: Conn = connection
+            let mut ready: bool = false
+            let mut failed: bool = false
+            while (and (not ready) (not failed)) {
+                match (finish_connect &mut conn) {
+                    Ok() => { set ready true }
+                    Error(error) => { if (!= error.status 2) { set failed true } }
+                }
+            }
+            let mut sent: bool = false
+            while (and (not sent) (not failed)) {
+                match (send_byte &mut conn value) {
+                    Ok(count) => { set sent (== count 1) }
+                    Error(error) => { if (!= error.status 2) { set failed true } }
+                }
+            }
+            let mut reply: int = -2
+            let mut done: bool = false
+            while (and (not done) (not failed)) {
+                match (receive_byte &mut conn) {
+                    Ok(read) => {
+                        if read.eof { set reply -3 } else { set reply read.value }
+                        set done true
+                    }
+                    Error(error) => { if (!= error.status 2) { set failed true } }
+                }
+            }
+            match (close conn) {
+                Ok() => {}
+                Error(error) => { return -4 }
+            }
+            if failed { return -5 }
+            return reply
+        }
+    }
+}
+
+# Port 1 on loopback has no listener on an ordinary host, so the connection
+# is refused at once. I check that the refusal reaches a negative result
+# through the Error arms and that the Conn owner is still closed on that path.
+shadow exchange {
+    assert (< (exchange (loopback_v4 1) 42) 0)
+}
+
+# main needs a live peer on port 47070, so it has no compile-time shadow; run
+# it against byte_echo_server.py as shown in the header.
+fn main() -> int {
+    return (exchange (loopback_v4 47070) 42)
+}

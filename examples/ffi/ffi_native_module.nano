@@ -1,0 +1,39 @@
+# Example: Native FFI Module
+# Purpose: I import an example-local module whose module.json compiles my own C source, and call it through checked wrappers
+# Features: extern fn, unsafe blocks, module.json c_sources, imports, shadow tests
+# Difficulty: Intermediate
+# Category: ffi
+# Prerequisites: ffi_tutorial, nl_unsafe_demo
+# Track: modules
+# Build: local
+# Dependencies: a C compiler (native_checksum/native_checksum.c is built from module.json)
+# Tags: ffi, native, extern, unsafe, modules, shadow-tested, native-compatible, nanoisa-compatible
+# Expected Output: fnv1a32(NanoLang) = 2350544527
+#
+# advanced/ffi_tutorial.nano calls libc directly. Here I ship the C next to the
+# NanoLang wrapper, which is how a project adds its own native code:
+#   examples/ffi/native_checksum/module.json      -> c_sources: native_checksum.c
+#   examples/ffi/native_checksum/native_checksum.nano -> extern fn + safe wrappers
+# The same import works under nano_virt: nano_vm calls the built helper through FFI.
+
+from "native_checksum/native_checksum.nano" import fnv1a32, count_byte
+
+fn checksum_line(text: string) -> string {
+    return (+ (+ "fnv1a32(" text) (+ ") = " (int_to_string (fnv1a32 text))))
+}
+
+shadow checksum_line {
+    assert (== (checksum_line "a") "fnv1a32(a) = 3826002220")
+}
+
+fn main() -> int {
+    (println (checksum_line "NanoLang"))
+    let spaces: int = (count_byte "a b c" 32)
+    (println (+ "spaces = " (int_to_string spaces)))
+    if (!= (fnv1a32 "NanoLang") 2350544527) { return 1 }
+    return (- spaces 2)
+}
+
+shadow main {
+    assert (== (main) 0)
+}

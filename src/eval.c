@@ -4846,7 +4846,6 @@ static Value eval_call_impl(ASTNode *node, Environment *env, const char *bound_n
             NLHashMapCore *hm = (NLHashMapCore*)args[0].as.int_val;
             if (!hm) return create_void();
             if (call_name == EVAL_CALL_map_free) {
-                env_release_map(env, hm);
                 eval_hm_free(hm);
             } else {
                 eval_hm_clear(hm);

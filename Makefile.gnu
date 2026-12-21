@@ -888,6 +888,21 @@ test-gc-struct: $(RUNTIME_OBJECTS) $(COMMON_OBJECTS)
 	@./tests/test_gc_struct
 	@rm -f tests/test_gc_struct
 
+# #1365: shutdown finalizers that release other owners must not make
+# gc_shutdown follow freed list nodes or finalize an owner twice.
+.PHONY: test-gc-shutdown-release
+test-gc-shutdown-release: | $(OBJ_DIR)
+	@echo "Running GC shutdown release tests (#1365)..."
+	$(CC) $(CFLAGS) -UNDEBUG tests/test_gc_shutdown_release.c src/runtime/dyn_array.c src/runtime/gc_struct.c \
+		-o $(OBJ_DIR)/test_gc_shutdown_release $(LDFLAGS)
+	$(OBJ_DIR)/test_gc_shutdown_release
+	$(CC) $(CFLAGS) -UNDEBUG -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer \
+		tests/test_gc_shutdown_release.c src/runtime/dyn_array.c src/runtime/gc_struct.c \
+		-o $(OBJ_DIR)/test_gc_shutdown_release_sanitized $(LDFLAGS)
+	ASAN_OPTIONS=detect_leaks=$(if $(filter Darwin,$(UNAME_S)),0,1) $(OBJ_DIR)/test_gc_shutdown_release_sanitized
+
+test-units: test-gc-shutdown-release
+
 .PHONY: test-vm-ffi
 .PHONY: test-collection-array-exports
 test-collection-array-exports:
@@ -1274,7 +1289,7 @@ test-coroutine-scheduler: stage1
 	@./tests/test_coroutine_scheduler
 	@rm -f tests/test_coroutine_scheduler
 
-.PHONY: test-eval
+.PHONY: test-eval test-eval-hashmap
 $(OBJ_DIR)/eval_io_faults.o: src/eval/eval_io.c src/runtime/file_write.h tests/support/file_write_faults.h Makefile.gnu | $(OBJ_DIR)
 	$(CC) $(CFLAGS) -include tests/support/file_write_faults.h -c $< -o $@
 
@@ -1316,6 +1331,16 @@ test-binary64-bits-eval: $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(OBJ_DIR)/test_in
 .PHONY: test-eval-io-features
 test-eval-io-features:
 	python3 -m unittest -v tests.test_eval_io_features
+
+$(OBJ_DIR)/test_eval: tests/test_eval.c $(filter-out $(OBJ_DIR)/eval.o $(OBJ_DIR)/eval/eval_io.o,$(COMMON_OBJECTS)) $(OBJ_DIR)/eval_clock_test.o $(OBJ_DIR)/eval_io_faults.o $(RUNTIME_OBJECTS) Makefile.gnu
+	$(CC) $(CFLAGS) -o $@ $(filter-out Makefile.gnu,$^) $(LDFLAGS)
+
+test-eval: test-eval-io-features $(OBJ_DIR)/test_eval $(OBJ_DIR)/test_interpreter_ffi_native.so
+	@echo "Running interpreter (eval.c) unit tests..."
+	@$(OBJ_DIR)/test_eval
+
+test-eval-hashmap: $(OBJ_DIR)/test_eval
+	@$(OBJ_DIR)/test_eval --hashmap
 
 test-eval: test-eval-io-features
 test-eval: $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(OBJ_DIR)/test_interpreter_ffi_native.so $(OBJ_DIR)/eval_io_faults.o $(OBJ_DIR)/eval_frame_metadata_test.o $(OBJ_DIR)/env_frame_metadata_test.o
@@ -6932,6 +6957,11 @@ check-fast:
 test-selfhost-product-derivation: $(SENTINEL_BOOTSTRAP1) nano_vm nvm2c
 	python3 -m unittest -v tests.test_selfhost_product_derivation
 
+.PHONY: test-ci-workflow
+test-ci-workflow:
+	python3 -m unittest -v tests.test_ci_workflow tests.test_ci_failure
+
+
 .PHONY: test-full-suite-workflow
 # I check the scheduled full-suite workflow and the test-impl split it relies on (#1378).
 test-quick test-units: test-full-suite-workflow
@@ -6944,6 +6974,13 @@ test-full-suite-workflow:
 test-quick test-units: test-pre-release-examples
 test-pre-release-examples:
 	python3 -m unittest -v tests.test_pre_release_examples
+
+.PHONY: test-examples-index
+# I keep docs/EXAMPLES_INDEX.md, the example docs and examples/ aligned, and run the
+# v5.2.0 REPL session and NanoISA tour when their binaries exist (#1688).
+test-quick test-units: test-examples-index
+test-examples-index:
+	python3 -m unittest -v tests.test_examples_index
 
 .PHONY: test-one-ir-product-invariants
 # I attach this to test-quick too, because my hosted CI runs test-quick and not test-units; it takes under a second.
@@ -7376,6 +7413,12 @@ test-native-c-keyword-fields: $(COMPILER_C) nano_virt nano_vm
 
 test-units: test-native-c-keyword-fields
 
+.PHONY: test-native-result-string-equality
+test-native-result-string-equality: $(COMPILER_C) nano_virt nano_vm
+	python3 -m unittest -v tests.test_native_result_string_equality
+
+test-units: test-native-result-string-equality
+
 .PHONY: test-http-server-header
 test-http-server-header:
 	python3 -m unittest -v tests.test_http_server_header
@@ -7414,3 +7457,29 @@ test-nanovirt-shadow-diagnostics: nano_virt nano_vm
 	python3 -m unittest -v tests.test_nanovirt_shadow_diagnostics_1637
 
 test-units: test-nanovirt-shadow-diagnostics
+
+# Issue #1133: I call real JSON/filesystem array artifacts through their actual
+# DynArray producer/cleanup function types under Clang function-type checks.
+.PHONY: test-array-adapter-function-types
+test-array-adapter-function-types: nvm2c $(BIN_DIR)/nanoisa
+	python3 -m unittest -v tests.test_array_adapter_function_types
+test-nvm2c: test-array-adapter-function-types
+
+.PHONY: test-cstr-substring-bounds
+test-cstr-substring-bounds:
+	python3 -m unittest -v tests.test_cstr_substring_bounds
+
+test-units: test-cstr-substring-bounds
+
+# I exercise #1280 publication controls with fake outward commands and no native build.
+.PHONY: test-release-publication
+test-release-publication:
+	@$(TIMEOUT_CMD) python3 -m unittest tests.test_release_publication
+
+test-units: test-release-publication
+
+.PHONY: test-nanovirt-qualified-call-projection
+test-nanovirt-qualified-call-projection: nano_virt nano_vm
+	python3 -m unittest -v tests.test_nanovirt_qualified_call_projection
+
+test-units: test-nanovirt-qualified-call-projection
