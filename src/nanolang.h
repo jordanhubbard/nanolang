@@ -572,6 +572,8 @@ struct ASTNode {
             char ***handler_param_names;/* Parameter names for each handler */
             int *handler_param_counts;  /* Parameter count for each handler */
             ASTNode **handler_bodies;   /* Handler body expressions */
+            Type result_type;           /* Checked value of the handled body */
+            bool result_type_checked;
         } handle_expr;
 
         /* ── Row-poly / effect extension union fields ─────────────────────── */

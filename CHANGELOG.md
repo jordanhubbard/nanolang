@@ -4592,3 +4592,5 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 
 - [2026-12-19T10:03:42Z] I release activation-owned binding metadata in C interpreter calls, handlers, and for-in loops, with exact allocation checks in test-eval (#1139) (task:01a2871c, by:Software Engineer/software_engineer)
 - [2026-12-19T11:59:54Z] I restore the replay-qualified Darwin capture tools and Apple ld response grammar, and record why I keep the hosted gate non-blocking under #1049. (task:01a274ef, by:Software Engineer/software_engineer)
+
+- [2026-12-21T06:50:58Z] I record the Darwin qualification failures and keep the gate non-blocking while I qualify the lexical handler repair on the integrated source. (task:01a274ef, by:Software Engineer/software_engineer)
