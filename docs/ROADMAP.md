@@ -372,6 +372,10 @@ My [retained diagnosis, controls and review](release-gates/oci-index-producer-co
 
 ## My blocking Memory Sanitizers check (#1053)
 
+- [ ] I qualify the sharded sanitizer workflow on current main with the corrected image smoke check. I preserve the image and checkpoint identity checks, the Stage 2 bootstrap, the negative suite, all unit targets, and their existing compile and test limits.
+- [x] I remove job-level failure tolerance from the sanitizer stages, shards, and aggregate. My aggregate requires successful dependency results, a Stage 2 receipt for this commit, and six complete passing shard reports. I exercise the aggregate shell with a passing receipt, failed classification, missing classification output, skipped Stage 2, failed units, a stale receipt, and a missing receipt.
+- [ ] I integrate the blocking workflow after the exact hosted candidate passes. I track merge rules in #1051.
+
 - [x] I align the immutable image smoke test with the sanitizer shell after adding the #1048 logging wrapper (#1736). The [PR #1734 job](https://github.com/jordanhubbard/nanolang/actions/runs/50638495671/job/156253112747) verifies the transported image and passes 20 unit tests, then refuses the wrapped shell because the embedded producer requires the old literal command. My [corrected hosted smoke](https://github.com/jordanhubbard/nanolang/actions/runs/50652881776/job/156298255597) passes 20 enclosed tests, executes instrumented probes in the read-only image, restores the exact checkpoint in a second container, refuses changed identity, and uploads the verified archive.
 
 - [x] I verify the published v5.1.0 tag points to `8e56a27ab538f7b8727009d33ad999dac177b122`. Its [CI run](https://github.com/jordanhubbard/nanolang/actions/runs/48867193551/job/150365223221) reports a 3600-second `nanoisa_emitter` component alarm in the instrumented unit step after `bootstrap3` passed. I retain the Production promotion recorded in #1630 and keep sanitizer restoration open as post-release work.

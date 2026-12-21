@@ -528,7 +528,7 @@ jobs:
   sanitizers-stage2:
     name: Memory Sanitizers Stage 2
     needs: [changes, instrumented-image, sanitizers-stage1]
-    if: always() && needs.changes.outputs.code == 'true'
+    if: needs.changes.outputs.code == 'true'
     defaults:
       run:
         shell: bash scripts/ci-log-step.sh {0} python3 scripts/ci_container.py shell
@@ -546,9 +546,6 @@ jobs:
       LDFLAGS: "-lm -lcrypto -fsanitize=address,undefined"
     runs-on: ubuntu-latest
     timeout-minutes: 270
-    # I report the sanitizer jobs but do not let them hold back the rest of the 5.1 pipeline while their
-    # findings are fixed in one batch. 5.1 does not ship without them: they return to blocking under #1053.
-    continue-on-error: true
     permissions:
       contents: read
 
@@ -665,7 +662,7 @@ jobs:
   sanitizers-units:
     name: Memory Sanitizers Units (shard ${{ matrix.shard }}/6)
     needs: [changes, instrumented-image, sanitizers-stage2]
-    if: always() && needs.changes.outputs.code == 'true'
+    if: needs.changes.outputs.code == 'true'
     defaults:
       run:
         shell: bash scripts/ci-log-step.sh {0} python3 scripts/ci_container.py shell
@@ -683,7 +680,6 @@ jobs:
       LDFLAGS: "-lm -lcrypto -fsanitize=address,undefined"
     runs-on: ubuntu-latest
     timeout-minutes: 150
-    continue-on-error: true
     permissions:
       contents: read
     strategy:
@@ -694,8 +690,6 @@ jobs:
         shard: [1, 2, 3, 4, 5, 6]
 
     steps:
-      # Stage 2 continues on error, so its result can read as success after a failure. Its checkpoint
-      # output exists only when the bootstrap and verification steps before the upload passed.
       - name: Require the retained instrumented Stage 2 checkpoint
         shell: bash
         run: test -n '${{ needs.sanitizers-stage2.outputs.checkpoint-artifact }}'
@@ -782,10 +776,10 @@ jobs:
   sanitizers:
     name: Memory Sanitizers
     needs: [changes, sanitizers-stage2, sanitizers-units]
-    if: always() && needs.changes.outputs.code == 'true'
+    # I report dependency failures even if a producer prevents the shards from starting.
+    if: always() && (needs.changes.result != 'success' || needs.changes.outputs.code != 'false')
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    continue-on-error: true
     permissions:
       contents: read
 
@@ -826,9 +820,17 @@ jobs:
           if-no-files-found: ignore
           retention-days: 14
 
-      # The jobs I need continue on error, so their needs results can read as success after a failure.
-      # I decide from evidence instead: the Stage 2 receipt and six complete, passing shard reports
-      # (checked by the ranking step above).
-      - name: Require the bootstrap and negative tests
+      - name: Require successful sanitizer jobs and the Stage 2 receipt
         if: always()
-        run: test -f "$RUNNER_TEMP/receipt/stage2-passed.txt"
+        env:
+          CLASSIFICATION: ${{ needs.changes.result }}
+          CODE_CHANGED: ${{ needs.changes.outputs.code }}
+          STAGE2: ${{ needs.sanitizers-stage2.result }}
+          UNITS: ${{ needs.sanitizers-units.result }}
+        run: |
+          test "$CLASSIFICATION" = success
+          test "$CODE_CHANGED" = true
+          test "$STAGE2" = success
+          test "$UNITS" = success
+          grep -Fx -- "$GITHUB_SHA sanitizer Stage 2 and negative tests passed" \
+            "$RUNNER_TEMP/receipt/stage2-passed.txt"

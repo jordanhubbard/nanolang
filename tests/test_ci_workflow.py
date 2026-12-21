@@ -63,7 +63,7 @@ class CIWorkflowTests(unittest.TestCase):
         self.assertIn("sanitizers-stage1", second["needs"])
         self.assertIn("sanitizers-stage2", units["needs"])
         for job in (second, units):
-            self.assertIn("always()", job["if"])
+            self.assertEqual(job["if"], "needs.changes.outputs.code == 'true'")
             self.assertEqual(first["env"], job["env"])
         first_commands = "\n".join(s.get("run", "") for s in first["steps"])
         self.assertIn("make bootstrap1 ", first_commands)
@@ -106,8 +106,23 @@ class CIWorkflowTests(unittest.TestCase):
         self.assertNotIn("continue-on-error", rank)
         receipt = next(s for s in self.jobs["sanitizers-stage2"]["steps"] if s["name"] == "Retain the Stage 2 pass receipt")
         self.assertNotIn("if", receipt)
-        require = next(s for s in final["steps"] if s["name"] == "Require the bootstrap and negative tests")
+        require = next(s for s in final["steps"] if s["name"] == "Require successful sanitizer jobs and the Stage 2 receipt")
+        self.assertEqual(require["if"], "always()")
         self.assertIn("stage2-passed.txt", require["run"])
+        self.assertIn("$GITHUB_SHA", require["run"])
+        self.assertEqual(require["env"]["STAGE2"], "${{ needs.sanitizers-stage2.result }}")
+        self.assertEqual(require["env"]["UNITS"], "${{ needs.sanitizers-units.result }}")
+
+    def test_sanitizer_jobs_are_blocking(self):
+        for name in ("instrumented-image", "sanitizers-stage1", "sanitizers-stage2",
+                     "sanitizers-units", "sanitizers"):
+            job = self.jobs[name]
+            self.assertFalse(job.get("continue-on-error", False), name)
+            for step in job["steps"]:
+                if step.get("continue-on-error"):
+                    self.assertTrue(step.get("uses", "").startswith("actions/download-artifact@"))
+        self.assertIn("needs.changes.result != 'success'", self.jobs["sanitizers"]["if"])
+        self.assertIn("needs.changes.outputs.code != 'false'", self.jobs["sanitizers"]["if"])
 
     def test_service_generations_have_a_budget_after_bootstrap(self):
         job = self.jobs["build-and-test"]

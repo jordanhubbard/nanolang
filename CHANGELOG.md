@@ -4848,3 +4848,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-21T05:24:12Z] I keep the nominal record declaration through ordinary array mutation receivers, reject conflicting continuing arms, and check contextual records on native C, NanoVirt, and my self-hosted source route. (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-21T06:07:04Z] I require passing candidate examples before tagging, classify GNU Make deadlines, and add Windows ARM64 to the matrix (task:01a287cb, by:QA Engineer/qa_engineer)
 - [2026-12-21T06:17:46Z] I bind my v5.1.1 publication handoff to exact release work, reviewed readiness, and checksummed assets (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-21T06:37:32Z] I propagate failures from my Memory Sanitizers bootstrap and unit shards to the aggregate CI check (task:01a274ef, by:Software Engineer/software_engineer)
