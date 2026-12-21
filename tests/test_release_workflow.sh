@@ -123,12 +123,12 @@ fi
 
 # The ordinary 30-minute deadline would expire before the verdict's
 # third observation. Advance the clock without sleeping.
-SIMULATED_POLL_TIME=5400 run_wait $'Build\nBuild\nBuild,Memory Sanitizers' $'Build\nMemory Sanitizers' \
+SIMULATED_POLL_TIME=21900 run_wait $'Build\nBuild\nBuild,Memory Sanitizers' $'Build\nMemory Sanitizers' \
     || fail "did not wait for the delayed sanitizer verdict"
 if SIMULATED_POLL_TIME=5400 WAIT=1800 run_wait $'Build\nBuild\nBuild,Memory Sanitizers' 'Memory Sanitizers'; then
     fail "ignored the operator's registration deadline"
 fi
-if SIMULATED_POLL_TIME=21600 run_wait 'Build' 'Memory Sanitizers'; then
+if SIMULATED_POLL_TIME=50400 run_wait 'Build' 'Memory Sanitizers'; then
     fail "accepted a missing sanitizer verdict"
 fi
 grep -q '^Memory Sanitizers$' "$work/out" || fail "did not name the missing sanitizer verdict"

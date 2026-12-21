@@ -49,7 +49,7 @@ discoveries, retired checks and counting assumptions.
      watches them: every context the `main` rulesets and branch protection
      require, or at least one check when none is required. It waits up to
      `RELEASE_CHECKS_WAIT_SECONDS` and names any required check still
-     missing. I default to 30 minutes, or six hours when the live policy
+     missing. I default to 30 minutes, or 14 hours when the live policy
      requires `Memory Sanitizers`. In that case I require a successful
      verdict from CI before merging. If my wait expires, I resume the
      same release PR and use my required publication path for that version.
