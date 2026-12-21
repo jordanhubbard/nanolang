@@ -1,9 +1,11 @@
 ## My hosted CI evidence (#1048)
 
-- [ ] Under [#1048](https://github.com/jordanhubbard/nanolang/issues/1048), I classify hosted CI failures from job logs and runner annotations, and allow one targeted rerun per run for a transient infrastructure failure. I require refusal cases for test failures, incomplete evidence, and exhausted retries.
-- [ ] Under #1048 I retain long-job command logs as attempt-specific artifacts, checkpoint the Ubuntu qualification diagnostics before the long tests, and measure memory and CPU on both the Ubuntu compiler-contracts leg and its split contract-effects leg. I compare the effects result with the earlier #1057 allocation failure and record the hosted measurements before closing.
+- [x] Under #1048 I classify the [PR #1644 instrumented toolchain timeout](https://github.com/jordanhubbard/nanolang/actions/runs/50006129060/job/154144294753) as infrastructure. Its image build spent the 1,500-second budget fetching from the Ubuntu snapshot and stopped before the sanitizer tests.
+- [x] Under [#1048](https://github.com/jordanhubbard/nanolang/issues/1048), I classify hosted CI failures from job logs and runner annotations, and allow one targeted rerun per run for a transient infrastructure failure. I verify refusal cases for test failures, incomplete evidence, and exhausted retries.
+- [x] Under #1048 I replay the archived jobs with GitHub CLI 2.46 and recognize a pinned snapshot download that stalls until Docker's build deadline. I classify Darwin capture-tool identity refusals as infrastructure requiring requalification under #1049.
+- [x] Under #1048 I download the retained bootstrap checkpoints, final command logs, and CPU and memory samples from both hosted Ubuntu qualification legs. I record the results and the comparison with #1057 in my [hosted CI evidence runbook](release-gates/hosted-ci-failures.md).
 - [x] Under #1048 I remove the undefined `matrix.allow_failure` reference in Build and Test. My sole matrix entry already evaluated the fallback as false. `actionlint` checks both affected workflows.
-- [ ] Under #1048 I distinguish the existing #1718 `lexical_string` test failure from resource starvation. My local NanoVirt effects run reproduced the string-return assertion while the bounded-memory duplicate-field control passed. I still require the hosted resource artifacts.
+- [x] Under #1048 I distinguish the existing #1718 `lexical_string` test failure from resource starvation. My hosted compiler-contracts job passes, and my hosted contract-effects job reaches the string-return assertion. Both record zero OOM kills and CPU throttling.
 
 - [x] I align the main-based CI workflow test with the retired coverage jobs under #1661, keeping the existing sanitizer checks. I run the workflow contract in Build and Test before compiler build.
 

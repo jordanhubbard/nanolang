@@ -27,6 +27,22 @@ class HostedFailureTests(unittest.TestCase):
         self.assertTrue(classify(job("Build and inspect the pinned image"), [], log).retryable)
         self.assertEqual(classify(job(), [], log).category, "test")
 
+    def test_docker_deadline_classifies_an_active_snapshot_fetch(self):
+        fetch = "#11 1479.2 Ign:324 https://snapshot.ubuntu.com/ubuntu/20261019T000000Z noble/main"
+        timeout = "Command '['docker', 'build', '.github/containers/instrumented']' timed out after 1500 seconds"
+        image = job("Build and inspect the pinned image")
+        self.assertTrue(classify(image, [], fetch + "\n" + timeout).retryable)
+        self.assertFalse(classify(image, [], timeout).retryable)
+        self.assertFalse(classify(image, [], fetch + "\n#11 DONE 1480.0s\n" + timeout).retryable)
+        self.assertFalse(classify(job(), [], fetch + "\n" + timeout).retryable)
+
+    def test_capture_tool_identity_failure_requires_requalification(self):
+        log = "ValueError: I require the qualified capture clang identity; requalify changed tools."
+        result = classify(job("Select qualified Darwin capture tools"), [], log)
+        self.assertEqual(result.category, "infrastructure")
+        self.assertFalse(result.retryable)
+        self.assertEqual(classify(job(), [], log).category, "test")
+
     def test_missing_log_does_not_infer_runner_loss(self):
         cancelled = job(None, "cancelled")
         self.assertEqual(classify(cancelled, [], "").category, "unknown")
