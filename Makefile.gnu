@@ -1296,6 +1296,12 @@ $(OBJ_DIR)/eval_io_faults.o: src/eval/eval_io.c src/runtime/file_write.h tests/s
 $(OBJ_DIR)/eval_clock_test.o: src/eval.c src/runtime/binary64_parse.h $(NANOISA_DIR)/binary64_parse.h $(HEADERS) Makefile.gnu | $(OBJ_DIR)
 	$(CC) $(CFLAGS) $(DEPFLAGS) -Dclock_gettime=nano_test_clock_gettime -c $< -o $@
 
+$(OBJ_DIR)/eval_frame_metadata_test.o: src/eval.c tests/support/eval_frame_metadata.h src/runtime/binary64_parse.h $(NANOISA_DIR)/binary64_parse.h $(HEADERS) Makefile.gnu | $(OBJ_DIR)
+	$(CC) $(CFLAGS) $(DEPFLAGS) -Dclock_gettime=nano_test_clock_gettime -include tests/support/eval_frame_metadata.h -c $< -o $@
+
+$(OBJ_DIR)/env_frame_metadata_test.o: src/env.c tests/support/eval_frame_metadata.h $(HEADERS) Makefile.gnu | $(OBJ_DIR)
+	$(CC) $(CFLAGS) $(DEPFLAGS) -DNANO_TEST_BINDING_ALLOCATIONS -include tests/support/eval_frame_metadata.h -c $< -o $@
+
 .PHONY: test-binary64-bit-transport test-binary64-source-transport test-binary64-bits-eval
 test-binary64-bit-transport: nvm2hl nvm2c nvm2llvm nvm2wasm nanoisa_dump nano_vm test-binary64-bits-eval
 	python3 -m unittest -v tests.test_binary64_bit_transport tests.test_managed_binary64_bits
@@ -1335,6 +1341,13 @@ test-eval: test-eval-io-features $(OBJ_DIR)/test_eval $(OBJ_DIR)/test_interprete
 
 test-eval-hashmap: $(OBJ_DIR)/test_eval
 	@$(OBJ_DIR)/test_eval --hashmap
+
+test-eval: test-eval-io-features
+test-eval: $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(OBJ_DIR)/test_interpreter_ffi_native.so $(OBJ_DIR)/eval_io_faults.o $(OBJ_DIR)/eval_frame_metadata_test.o $(OBJ_DIR)/env_frame_metadata_test.o
+	@echo "Running interpreter (eval.c) unit tests..."
+	$(CC) $(CFLAGS) -o tests/test_eval tests/test_eval.c $(filter-out $(OBJ_DIR)/eval.o $(OBJ_DIR)/env.o $(OBJ_DIR)/eval/eval_io.o,$(COMMON_OBJECTS)) $(OBJ_DIR)/eval_frame_metadata_test.o $(OBJ_DIR)/env_frame_metadata_test.o $(OBJ_DIR)/eval_io_faults.o $(RUNTIME_OBJECTS) $(LDFLAGS)
+	@./tests/test_eval
+	@rm -f tests/test_eval
 
 # #1147: I resolve a callee's globals by checked declaration, not caller spelling.
 .PHONY: test-eval-global-bindings test-eval-global-binding-ownership

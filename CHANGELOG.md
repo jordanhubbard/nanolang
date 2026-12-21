@@ -4589,3 +4589,5 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-20T14:36:18Z] I keep C-keyword locals and parameters distinct from source names that use my native spelling prefix (#1254) (task:01a274ef, by:Software Engineer/software_engineer)
 
 - [2026-12-18T17:30:52Z] Issue #1635: type result_unwrap payloads of module-bound std Result so native == on Result<string,...> lowers to strcmp (clang -Wstring-compare, GCC pointer compare); add make test-native-result-string-equality; split macOS-only resource-effect-checker shadow failure to #1702 (task:01a28259, by:Software Engineer/software_engineer)
+
+- [2026-12-19T10:03:42Z] I release activation-owned binding metadata in C interpreter calls, handlers, and for-in loops, with exact allocation checks in test-eval (#1139) (task:01a2871c, by:Software Engineer/software_engineer)
