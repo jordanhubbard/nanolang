@@ -372,7 +372,8 @@ My [retained diagnosis, controls and review](release-gates/oci-index-producer-co
 
 ## My blocking Memory Sanitizers check (#1053)
 
-- [ ] I qualify the sharded sanitizer workflow on current main with the corrected image smoke check. I preserve the image and checkpoint identity checks, the Stage 2 bootstrap, the negative suite, all unit targets, and their existing compile and test limits.
+- [ ] I qualify the sharded sanitizer workflow on current main with the corrected image smoke check. I preserve the image and checkpoint identity checks, the Stage 2 bootstrap, the negative suite, all unit targets, and their existing compile and test limits. My [main candidate](https://github.com/jordanhubbard/nanolang/pull/1752) passes the ASan/UBSan C-seed module smoke, C transpiler tests, and evaluator tests locally. I await its [hosted workflow](https://github.com/jordanhubbard/nanolang/actions/runs/50744283647).
+- [ ] Under [#1753](https://github.com/jordanhubbard/nanolang/issues/1753) I port my shared evaluator fixture to main. GNU make currently reports an overridden `test-eval` recipe and builds both fixture variants while the full target runs only the second. I preserve the full frame-metadata and clock tests and the focused HashMap route.
 - [x] I remove job-level failure tolerance from the sanitizer stages, shards, and aggregate. My aggregate requires successful dependency results, a Stage 2 receipt for this commit, and six complete passing shard reports. I exercise the aggregate shell with a passing receipt, failed classification, missing classification output, skipped Stage 2, failed units, a stale receipt, and a missing receipt.
 - [ ] I integrate the blocking workflow after the exact hosted candidate passes. I track merge rules in #1051.
 
