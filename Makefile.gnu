@@ -7458,3 +7458,9 @@ test-release-publication:
 	@$(TIMEOUT_CMD) python3 -m unittest tests.test_release_publication
 
 test-units: test-release-publication
+
+.PHONY: test-nanovirt-qualified-call-projection
+test-nanovirt-qualified-call-projection: nano_virt nano_vm
+	python3 -m unittest -v tests.test_nanovirt_qualified_call_projection
+
+test-units: test-nanovirt-qualified-call-projection
