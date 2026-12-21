@@ -143,9 +143,10 @@ jobs:
         timeout-minutes: 30
         run: |
           set -o pipefail
-          if [ "$RUNNER_OS" = Windows ]; then export CC=clang AR=llvm-ar; fi
+          make_args=()
+          if [ "$RUNNER_OS" = Windows ]; then make_args=(CC=clang AR=llvm-ar); fi
           mkdir -p .test_output
-          make stage1 2>&1 | tee .test_output/examples-stage1.log
+          make stage1 "${make_args[@]}" 2>&1 | tee .test_output/examples-stage1.log
 
       - name: Run make examples and classify the result
         if: always() && !cancelled()
@@ -154,7 +155,8 @@ jobs:
           SETUP: ${{ (steps.deps-linux.outcome == 'failure' || steps.deps-macos.outcome == 'failure' || steps.deps-windows.outcome == 'failure') && 'dependency-install-failure' || (steps.stage1.outcome != 'success' && format('stage1-{0}', steps.stage1.outcome)) || 'success' }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
-          if [ "$RUNNER_OS" = Windows ]; then export CC=clang AR=llvm-ar; fi
+          make_args=()
+          if [ "$RUNNER_OS" = Windows ]; then make_args=(CC=clang AR=llvm-ar); fi
           python3 scripts/examples_qualification.py run \
             --release "$RELEASE" \
             --platform "${{ matrix.platform }}" \
@@ -164,7 +166,8 @@ jobs:
             --run-url "$RUN_URL" \
             --timeout 2400 \
             --log ".test_output/examples-qualification/${{ matrix.platform }}.log" \
-            --receipt ".test_output/examples-qualification/${{ matrix.platform }}.json"
+            --receipt ".test_output/examples-qualification/${{ matrix.platform }}.json" \
+            -- make examples EXAMPLES_TIMEOUT=2400 "${make_args[@]}"
 
       - name: Upload leg log and receipt
         if: always()
