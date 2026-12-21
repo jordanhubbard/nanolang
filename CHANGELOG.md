@@ -4851,3 +4851,5 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-21T06:37:32Z] I propagate failures from my Memory Sanitizers bootstrap and unit shards to the aggregate CI check (task:01a274ef, by:Software Engineer/software_engineer)
 
 - [2026-12-21T06:50:58Z] I record the Darwin qualification failures and keep the gate non-blocking while I qualify the lexical handler repair on the integrated source. (task:01a274ef, by:Software Engineer/software_engineer)
+
+- [2026-12-21T07:07:06Z] I verify my hosted Ubuntu qualification resource and log receipts and classify stalled snapshot downloads and Darwin capture-tool refusals (task:01a274ef, by:Software Engineer/software_engineer)
