@@ -16382,6 +16382,13 @@ I reproduced the coverage packaging failure after all seventeen bootstrap steps 
 
 - I integrate shared-path reconstruction as e473681c1, pass 24 aggregate methods in 352.096s through current NanoVirt and both retained fresh stages, and wire its suite into test-owned-reconstruction. I retain docs/evidence/owned-shared-path-aggregate-20261019/. Full #999 and hosted qualification remain open.
 - I repair the coverage checkpoint representation in 754840536 with version-two indexed tracked membership, preserving the 32 MiB bound and all identity checks. Twenty archive/workflow tests pass; the exact old path set measures 21,833,358 representative manifest bytes after correction versus 37,200,653 before. Independent review finds no blocking issue. Hosted full checkpoint transfer remains required.
+
+#### Complete instrumented checkpoints ([#1190](https://github.com/jordanhubbard/nanolang/issues/1190))
+
+- [x] I retain the [original pack refusal](https://github.com/jordanhubbard/nanolang/actions/runs/45031237345/job/137237681361) at `6d8eeacce5`. All 17 coverage bootstrap steps complete and the raw modules match. The unchanged stage-2 pack command then refuses the manifest before upload.
+- [x] I qualify the complete tracked source metadata at `0147a23f4b` in [CI 45123800085](https://github.com/jordanhubbard/nanolang/actions/runs/45123800085). All 357,103 tracked files and 92 source directories round-trip. Version 2 measures 87,810,293 bytes and version 3 measures 30,687,179 bytes against the unchanged 33,554,432-byte limit. My archive suite exercises legacy readers and verifies that mutations are refused.
+- [ ] I verify native checkpoint pack, upload, restore and the complete Code Coverage and Memory Sanitizers jobs at `e07b984a75`. In [CI 50042795838 attempt 1](https://github.com/jordanhubbard/nanolang/actions/runs/50042795838/attempts/1), Ubuntu Snapshot returns HTTP 503, 504 and 504 on the pinned CA package, before either checkpoint producer starts. I retry the toolchain job and its dependents in [attempt 2](https://github.com/jordanhubbard/nanolang/actions/runs/50042795838/attempts/2) with the original workflow, commands and deadlines.
+
 ### Checked resource field-read projection design (#998)
 
 - [x] I record contract-only ownership by `workspace_repairs` on

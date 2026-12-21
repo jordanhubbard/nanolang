@@ -4834,3 +4834,5 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-20T23:54:42Z] I keep unsupported-opcode refusal and prior-output preservation under test beside my opaque-null C AOT checks (#1194). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-21T00:11:33Z] I verify my full advanced collection assertion body on NanoVM and sanitized C AOT and extend my CAST_STRING guards for byte and boxed values, source effects, and prior output (#1193). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-21T00:40:02Z] I route declared StringBuilder calls through my checked provider and require canonical collection owners and exact artifact signatures in my pure producer (#1192). (task:01a274ef, by:Software Engineer/software_engineer)
+
+- [2026-12-21T00:54:46Z] Issue #1190: I verify the original pack refusal and bounded metadata round trip, and retry the pinned hosted checkpoint jobs after an Ubuntu Snapshot outage (task:01a274ef, by:Software Engineer/software_engineer)
