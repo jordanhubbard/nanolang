@@ -1332,8 +1332,8 @@ test-binary64-bits-eval: $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(OBJ_DIR)/test_in
 test-eval-io-features:
 	python3 -m unittest -v tests.test_eval_io_features
 
-$(OBJ_DIR)/test_eval: tests/test_eval.c $(filter-out $(OBJ_DIR)/eval.o $(OBJ_DIR)/eval/eval_io.o,$(COMMON_OBJECTS)) $(OBJ_DIR)/eval_clock_test.o $(OBJ_DIR)/eval_io_faults.o $(RUNTIME_OBJECTS) Makefile.gnu
-	$(CC) $(CFLAGS) -o $@ $(filter-out Makefile.gnu,$^) $(LDFLAGS)
+$(OBJ_DIR)/test_eval: tests/test_eval.c $(filter-out $(OBJ_DIR)/eval.o $(OBJ_DIR)/env.o $(OBJ_DIR)/eval/eval_io.o,$(COMMON_OBJECTS)) $(RUNTIME_OBJECTS) $(OBJ_DIR)/eval_io_faults.o $(OBJ_DIR)/eval_frame_metadata_test.o $(OBJ_DIR)/env_frame_metadata_test.o
+	$(CC) $(CFLAGS) -o $@ $^ $(LDFLAGS)
 
 test-eval: test-eval-io-features $(OBJ_DIR)/test_eval $(OBJ_DIR)/test_interpreter_ffi_native.so
 	@echo "Running interpreter (eval.c) unit tests..."
@@ -1341,13 +1341,6 @@ test-eval: test-eval-io-features $(OBJ_DIR)/test_eval $(OBJ_DIR)/test_interprete
 
 test-eval-hashmap: $(OBJ_DIR)/test_eval
 	@$(OBJ_DIR)/test_eval --hashmap
-
-test-eval: test-eval-io-features
-test-eval: $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(OBJ_DIR)/test_interpreter_ffi_native.so $(OBJ_DIR)/eval_io_faults.o $(OBJ_DIR)/eval_frame_metadata_test.o $(OBJ_DIR)/env_frame_metadata_test.o
-	@echo "Running interpreter (eval.c) unit tests..."
-	$(CC) $(CFLAGS) -o tests/test_eval tests/test_eval.c $(filter-out $(OBJ_DIR)/eval.o $(OBJ_DIR)/env.o $(OBJ_DIR)/eval/eval_io.o,$(COMMON_OBJECTS)) $(OBJ_DIR)/eval_frame_metadata_test.o $(OBJ_DIR)/env_frame_metadata_test.o $(OBJ_DIR)/eval_io_faults.o $(RUNTIME_OBJECTS) $(LDFLAGS)
-	@./tests/test_eval
-	@rm -f tests/test_eval
 
 # #1147: I resolve a callee's globals by checked declaration, not caller spelling.
 .PHONY: test-eval-global-bindings test-eval-global-binding-ownership
@@ -6721,7 +6714,7 @@ $(OBJ_DIR)/nanoisa/services_runtime.o: $(wildcard src/nanoisa/service_*runtime*.
 $(OBJ_DIR)/nanovm/file_indirect_public_vm.o $(OBJ_DIR)/nanovm/socket_indirect_public_vm.o $(OBJ_DIR)/nanoisa/file_indirect_public_native.o $(OBJ_DIR)/nanoisa/socket_indirect_public_native.o: src/nanoisa/service_dispatch_catalog.inc
 .PHONY: test-services-dispatch
 test-services-dispatch: $(NANOISA_OBJECTS) $(NANOISA_UTF8) $(NANOVM_OBJECTS) $(COMMON_OBJECTS) $(RUNTIME_OBJECTS)
-	NANO_SOCKET_DISPATCH_CC="$(CC)" SOCKET_DISPATCH_OBJECTS="$(NANOISA_OBJECTS) $(NANOISA_UTF8)" SOCKET_DISPATCH_LDFLAGS="$(LDFLAGS)" SERVICES_VM_OBJECTS="$(NANOVM_OBJECTS) $(COMMON_OBJECTS) $(RUNTIME_OBJECTS)" python3 -m unittest -f -v tests.test_services_dispatch
+	NANO_SOCKET_DISPATCH_CC="$(CC)" SOCKET_DISPATCH_OBJECTS="$(filter-out $(COMPILER_INPUT_ARCHIVE),$(NANOISA_OBJECTS)) $(NANOISA_UTF8)" SOCKET_DISPATCH_LDFLAGS="$(LDFLAGS)" SERVICES_VM_OBJECTS="$(NANOVM_OBJECTS) $(filter-out $(COMPILER_INPUT_ARCHIVE),$(COMMON_OBJECTS)) $(RUNTIME_OBJECTS) $(COMPILER_INPUT_ARCHIVE)" python3 -m unittest -f -v tests.test_services_dispatch
 
 test-units: test-services-dispatch
 
@@ -6755,7 +6748,7 @@ SERVICES_PUBLIC_TEST_PREFIX ?= $(CURDIR)/obj/services-public-test-install
 .PHONY: test-services-public
 test-services-public: $(NANOISA_OBJECTS) $(NANOISA_UTF8) $(NANOVM_OBJECTS) $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) services-public-runtime
 	$(MAKE) -f Makefile.gnu CC="$(CC)" PREFIX="$(SERVICES_PUBLIC_TEST_PREFIX)" install-services-public-runtime
-	NANO_SOCKET_DISPATCH_CC="$(CC)" SOCKET_DISPATCH_OBJECTS="$(NANOISA_OBJECTS) $(NANOISA_UTF8)" SOCKET_DISPATCH_LDFLAGS="$(LDFLAGS)" SERVICES_VM_OBJECTS="$(NANOVM_OBJECTS) $(COMMON_OBJECTS) $(RUNTIME_OBJECTS)" SERVICES_PUBLIC_TEST_PREFIX="$(SERVICES_PUBLIC_TEST_PREFIX)" python3 -m unittest -f -v tests.test_services_public
+	NANO_SOCKET_DISPATCH_CC="$(CC)" SOCKET_DISPATCH_OBJECTS="$(filter-out $(COMPILER_INPUT_ARCHIVE),$(NANOISA_OBJECTS)) $(NANOISA_UTF8)" SOCKET_DISPATCH_LDFLAGS="$(LDFLAGS)" SERVICES_VM_OBJECTS="$(NANOVM_OBJECTS) $(filter-out $(COMPILER_INPUT_ARCHIVE),$(COMMON_OBJECTS)) $(RUNTIME_OBJECTS) $(COMPILER_INPUT_ARCHIVE)" SERVICES_PUBLIC_TEST_PREFIX="$(SERVICES_PUBLIC_TEST_PREFIX)" python3 -m unittest -f -v tests.test_services_public
 
 test-units: test-services-public
 

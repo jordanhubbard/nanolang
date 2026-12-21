@@ -91,7 +91,10 @@
 
 ## My blocking Memory Sanitizers check (#1053)
 
+- [ ] Under [#1757](https://github.com/jordanhubbard/nanolang/issues/1757) I restore sanitizer shard fixture setup. I verify LLVM runtime IR generation inside my pinned image, isolate default shadow-deadline controls from the job override, preserve native fixture instrumentation at link time, and verify the query library, service fixture closure, and strict file-product bridge on current main. I preserve my original assertions and CI budgets. My local LLVM 18, Wasmtime 50.0.1, and Node probes pass. My 11 artifact string methods pass with position-independent runtime sources. My query shared-library PIC failure and hosted acceptance remain open.
+- [ ] Under [#1753](https://github.com/jordanhubbard/nanolang/issues/1753) I share one evaluator image between the full and HashMap entry points and pass both entry points locally under ASan/UBSan with their original clock and allocation checks. Integration remains open.
 - [ ] I qualify the sharded sanitizer workflow on current main with the corrected image smoke check. I preserve the image and checkpoint identity checks, the Stage 2 bootstrap, the negative suite, all unit targets, and their existing compile and test limits.
+- [ ] I retain the [six-shard failure](https://github.com/jordanhubbard/nanolang/actions/runs/50744283647) and fix the remaining findings. My Stage 2 and negative-test receipt passes on merge checkout `75d2601accb1`. My aggregate fails after 42 failed target records and three 120-minute timeouts. I track timeout measurement in #1383, ownership in #1251 and #1700, the legacy generic recursion stack overflow in #1257, and the effect-return refusal in #1718.
 - [ ] I make a failed producer or shard fail my aggregate check. I integrate the blocking workflow after the exact hosted candidate passes. I track merge rules in #1051.
 
 ## My sanitizer image-producer correction

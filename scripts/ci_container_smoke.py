@@ -67,6 +67,17 @@ subprocess.run([str(caller)], check=True)
 subprocess.run([sys.executable, 'scripts/embed_managed_runtime.py',
                 '--header', str(root/'managed_runtime_ir.h'),
                 '--manifest', str(root/'managed_runtime_ir.json')], check=True)
+wasm = root/'probe.wasm'
+(root/'wasm.c').write_text('int nano_entry(void) { return 42; }\n')
+subprocess.run(['clang', '--target=wasm32-unknown-unknown', '-nostdlib',
+                '-Wl,--no-entry', '-Wl,--export=nano_entry', str(root/'wasm.c'), '-o', str(wasm)], check=True)
+run = subprocess.run(['wasmtime', 'run', '--invoke', 'nano_entry', str(wasm)],
+                     check=True, capture_output=True, text=True)
+assert run.stdout.strip() == '42'
+subprocess.run(['node', '-e',
+                'const m = new WebAssembly.Module(require("fs").readFileSync(process.argv[1]));'
+                'if (new WebAssembly.Instance(m).exports.nano_entry() !== 42) process.exit(1);',
+                str(wasm)], check=True)
 checkpoint.ROOT = root
 receipt = {'tools':['probe'],'hosts':[]}
 identity = checkpoint.environment(receipt)
