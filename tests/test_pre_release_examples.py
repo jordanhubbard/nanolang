@@ -137,7 +137,7 @@ class ClassificationTests(unittest.TestCase):
         self.check("x\n", 137, "infra", "out-of-memory")
         self.check("x\n", 142, "infra", "deadline-exceeded")
         self.check("Alarm clock\nmake: *** [all] Error 142\n", 2, "infra", "deadline-exceeded")
-        for diagnostic in ("Alarm clock", "Error 142"):
+        for diagnostic in ("Alarm clock", "Alarm clock: 14", "Error 142"):
             with self.subTest(diagnostic=diagnostic):
                 result = self.check(f"make: *** [Makefile.gnu:3823: examples-core] {diagnostic}\n",
                                     2, "infra", "deadline-exceeded")
@@ -170,6 +170,8 @@ class ClassificationTests(unittest.TestCase):
         self.check("Error at line 4: Type mismatch\n", 2, "build", "nanoc")
         self.check("seed.c:12:3: error: unknown type name 'foo'\n", 1,
                    "build", "c-compile", setup="stage1-failure")
+        self.check("D:/a/nanolang/modules/readline/readline_helpers.c:14:10: fatal error: "
+                   "'sys/select.h' file not found\n", 2, "build", "unsupported-platform-header")
 
     def test_stage1_receipt_preserves_and_classifies_setup_log(self):
         with tempfile.TemporaryDirectory() as tmp:

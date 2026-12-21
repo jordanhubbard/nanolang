@@ -63,7 +63,9 @@ RULES: list[tuple[str, str, re.Pattern[str]]] = [
          r"Connection (timed out|refused|reset)|Unable to connect to|TLS handshake"),
         ("infra", "deadline-exceeded",
          r"^\s*Alarm clock\b|qualification deadline of \d+ seconds expired|"
-         r"^make(?:\[\d+\])?: \*\*\* \[[^\n]+\] (?:Alarm clock|Error 142)(?:\s|$)"),
+         r"^make(?:\[\d+\])?: \*\*\* \[[^\n]+\] (?:Alarm clock\b|Error 142\b)"),
+        ("build", "unsupported-platform-header",
+         r"^[a-z]:[/\\][^\n]*fatal error: 'sys/select\.h' file not found"),
         ("infra", "missing-dependency",
          r"Package '?[\w.+-]+'? was not found|No package '[\w.+-]+' found|"
          r"Package '[\w.+-]+' not found for module|"

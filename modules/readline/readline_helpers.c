@@ -9,16 +9,21 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#ifdef _WIN32
+#include <io.h>
+#include <windows.h>
+#else
 #include <sys/types.h>
 #include <sys/time.h>
 #include <sys/select.h>
 #include <unistd.h>
+#endif
 
 #ifdef __APPLE__
 /* macOS uses libedit with readline compatibility */
 #include <editline/readline.h>
 #else
-/* Linux uses GNU readline */
+/* I use GNU Readline on Linux and Windows. */
 #include <readline/readline.h>
 #include <readline/history.h>
 #endif
@@ -150,6 +155,24 @@ void rl_cleanup_wrapper(void) {
 
 /* Check if input is available (non-blocking) */
 int64_t rl_input_available_wrapper(void) {
+#ifdef _WIN32
+    HANDLE input = (HANDLE)_get_osfhandle(_fileno(stdin));
+    if (input == INVALID_HANDLE_VALUE) return 0;
+    switch (GetFileType(input)) {
+        case FILE_TYPE_PIPE: {
+            DWORD available = 0;
+            if (PeekNamedPipe(input, NULL, 0, NULL, &available, NULL)) return available > 0;
+            const DWORD error = GetLastError();
+            return error == ERROR_BROKEN_PIPE || error == ERROR_PIPE_NOT_CONNECTED;
+        }
+        case FILE_TYPE_CHAR:
+            return WaitForSingleObject(input, 0) == WAIT_OBJECT_0;
+        case FILE_TYPE_DISK:
+            return 1;
+        default:
+            return 0;
+    }
+#else
     /* Use select() to check if stdin has data */
     fd_set fds;
     struct timeval tv;
@@ -161,6 +184,7 @@ int64_t rl_input_available_wrapper(void) {
     tv.tv_usec = 0;
     
     return select(fileno(stdin) + 1, &fds, NULL, NULL, &tv) > 0 ? 1 : 0;
+#endif
 }
 
 /* Set the prompt (for next readline call) */
