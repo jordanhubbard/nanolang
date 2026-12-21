@@ -7250,6 +7250,9 @@ static int import_declaration_only(const NvmModule *mod, uint32_t index) {
         mod->string_lengths[imp->function_name_idx] != strlen(name) ||
         !((imp->kind == NVM_IMPORT_FFI && !module[0]) ||
           (imp->kind == NVM_IMPORT_ARTIFACT && module[0] == '/'))) return 0;
+    /* I require exact builtin names throughout my reserved regex family. */
+    if (imp->kind == NVM_IMPORT_FFI && !strncmp(name, "nl_regex_", sizeof "nl_regex_" - 1))
+        return 0;
     const Nvm2cHost *groups[] = {host_adapters, artifact_adapters, regex_adapters, bstring_adapters};
     const size_t counts[] = {sizeof host_adapters / sizeof host_adapters[0],
         sizeof artifact_adapters / sizeof artifact_adapters[0],
