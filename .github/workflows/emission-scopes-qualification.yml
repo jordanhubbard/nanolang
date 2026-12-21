@@ -1,0 +1,103 @@
+name: NanoVirt lexical scope qualification on Darwin
+
+on:
+  push:
+    branches: [qualify/1183-emission-scopes-darwin]
+
+permissions:
+  contents: read
+
+jobs:
+  emission-scopes:
+    runs-on: xcode-27
+    timeout-minutes: 180
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: fc3d08072a861f95bdb98a243565b473401a404f
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/
+      - name: Record the exact integration source
+        run: |
+          test "${{ runner.environment }}" = github-hosted
+          mkdir -p .test_output/scope-qualification
+          git rev-parse HEAD | tee .test_output/scope-qualification/revision.txt
+          uname -a | tee .test_output/scope-qualification/host.txt
+          git ls-tree -r HEAD -- src src_nano tests Makefile.gnu > .test_output/scope-qualification/inputs.txt
+      - name: Install build dependencies
+        run: ./scripts/ci-brew-install.sh pkg-config openssl sqlite sdl2 sdl2_image sdl2_mixer sdl2_ttf utf8proc
+      - name: Select the capture compiler and SDK
+        run: python3 scripts/ci_select_capture_clang.py
+      - name: Build fresh compiler stages and run the original shadows
+        run: |
+          set -o pipefail
+          make -f Makefile.gnu -j2 CC="${CC:-cc}" bootstrap 2>&1 | tee .test_output/scope-qualification/bootstrap.log
+          python3 - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          receipt = json.loads(Path('bin/nanoc_bootstrap.json').read_text())
+          assert receipt['phase'] == 'stage2' and receipt['raw_stage1_stage2_equal']
+          assert receipt['stage_timeout_seconds'] == 1800 and receipt['shadow_timeout_seconds'] == 30
+          assert len(receipt['steps']) == 17 and all(step['exit_code'] == 0 for step in receipt['steps'])
+          assert len(receipt['hosts']) == 6
+          for name, sha in receipt['artifacts'].items():
+              assert hashlib.sha256((Path('bin') / name).read_bytes()).hexdigest() == sha, name
+          for name, sha in receipt['hosts'].items():
+              assert hashlib.sha256(Path(name).read_bytes()).hexdigest() == sha, name
+          PY
+      - name: Run the original scope and affine neighbors with their original limits
+        env:
+          ASAN_OPTIONS: detect_leaks=0
+        run: |
+          set -o pipefail
+          export NANO_NATIVE_TEST_CC="${CC:-cc}" NANO_SHADOW_TRACE=1
+          export NANOLANG_ROOT="$PWD" NANO_MODULE_PATH="$PWD/modules"
+          export TMPDIR="$RUNNER_TEMP/nano-scope"
+          mkdir -p "$TMPDIR"
+          shasum -a 256 bin/{nanoc_c,nano_virt,nano_vm,nvm2c,nanoisa,nano_aot_runtime.o,nanoc_seed.nvm,nanoc_stage{1,2}} src_nano/nvm2c/affine_state.nano > .test_output/scope-qualification/products.sha256
+          cat > "$TMPDIR/nanoc-pure" <<'SH'
+          #!/bin/sh
+          exec "$NANOLANG_ROOT/bin/nano_vm" "$NANOLANG_ROOT/bin/nanoc_seed.nvm" -- "$@"
+          SH
+          chmod +x "$TMPDIR/nanoc-pure"
+          export NANOLANG_SELFHOST_COMPILER="$TMPDIR/nanoc-pure"
+          export NANOLANG_TRANSLATOR_SOURCE_MODULE="$PWD/bin/nanoc_seed.nvm"
+          make -f Makefile.gnu -j2 test-nanovirt-emission-scopes test-nanolang-translator-affine-state test-nanolang-translator-functions test-nanolang-translator-ownership test-nanolang-translator-affine-graph test-affine-state 2>&1 | tee .test_output/scope-qualification/seed-and-neighbors.log
+          unset NANOLANG_TRANSLATOR_SOURCE_MODULE
+          for stage in nanoc_stage1 nanoc_stage2; do
+            export NANOLANG_SELFHOST_COMPILER="$PWD/bin/$stage"
+            export NANOLANG_TRANSLATOR_SOURCE_COMPILER="$NANOLANG_SELFHOST_COMPILER"
+            make -f Makefile.gnu test-nanovirt-emission-scopes 2>&1 | tee ".test_output/scope-qualification/$stage.log"
+          done
+          mkdir -p .test_output/scope-qualification/commands
+          find "$TMPDIR" -name commands.json | while IFS= read -r file; do
+            dir="$(dirname "$file")"
+            dest=".test_output/scope-qualification/commands/$(basename "$dir")"
+            mkdir -p "$dest"
+            cp "$file" "$dest/"
+            find "$dir" -maxdepth 1 \( -name '*.stdout' -o -name '*.stderr' \) -exec cp {} "$dest/" \;
+          done
+      - name: Check source and tool identity after execution
+        if: always()
+        run: |
+          git diff --exit-code HEAD
+          if test -f .test_output/scope-qualification/products.sha256; then
+            shasum -c .test_output/scope-qualification/products.sha256
+          fi
+      - name: Retain exact-source receipts and diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: emission-scopes-darwin-${{ github.run_id }}
+          path: |
+            .test_output/scope-qualification/
+            bin/nanoc_bootstrap.json
+            obj/bootstrap-nanoisa/run-*/*.log
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30
