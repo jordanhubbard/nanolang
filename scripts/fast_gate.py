@@ -137,6 +137,10 @@ def diagnostic_command(compiler, flags, source, optimize, fortify=False):
     return [compiler, *flags, optimize, '-S', source, '-o', os.devnull]
 
 
+def recipe_optimization(flags, default):
+    return next((flag for flag in reversed(flags) if OPTIMIZATION.fullmatch(flag)), default)
+
+
 def preview_tests(compiler, assignments):
     pending = TEST_TARGETS
     seen = set(pending)
@@ -344,15 +348,13 @@ def compile_commands(compiler, family, temp, optimize, clang_only=False):
     hosted = fast_gate_harnesses.profiles(
         temp, ROOT, pkg_cflags, stage_public_headers,
         shlex.split(record_map_objects[1]) if record_map_objects else [])
-    # I keep the effective optimization of standalone record recipes, which
-    # can override the Make CFLAGS even in the hosted sanitizer job.
-    strict_profiles = ((source, flags, '-O3') for source, flags in
-                       chain(private_union, private_file_profiles(base), binding_profiles(temp)))
-    standalone = ((source, flags, next((flag for flag in reversed(flags)
-                                       if OPTIMIZATION.fullmatch(flag)), '-O3'))
-                  for source, flags in chain(private_record_profiles(base, temp), hosted))
-    for source, flags, level in chain(strict_profiles, standalone):
+    for source, flags in chain(private_union, private_file_profiles(base), binding_profiles(temp),
+                               private_record_profiles(base, temp), hosted):
+        level = recipe_optimization(flags, '-O3')
         commands.append(diagnostic_command(compiler, flags, source, level, fortify=True))
+        # I also check the private union VM at O3 for GCC's format diagnostics.
+        if source == union_field_compile_profiles.VM_SOURCE and '-DNANO_UNION_FIELD_PRIVATE_PREPARATION' in flags:
+            commands.append(diagnostic_command(compiler, flags, source, '-O3', fortify=True))
         if source.startswith('tests/'):
             covered.add(source)
     return list(dict.fromkeys(map(tuple, commands))), covered
@@ -371,6 +373,17 @@ def preprocessor_independent_flags(command, track_macro_uses):
             next(args)
         elif not flag.startswith(attached):
             compiler_flags.append(flag)
+    if track_macro_uses:
+        # GCC applies the last -std option. These three positive warning
+        # groups commute when the recipe has no other warning options.
+        if '-ansi' not in compiler_flags:
+            standards = [flag for flag in compiler_flags if flag.startswith('-std=')]
+            if standards:
+                compiler_flags = [flag for flag in compiler_flags if flag not in standards]
+                compiler_flags.append(standards[-1])
+        warnings = {flag for flag in compiler_flags if flag.startswith('-W')}
+        if warnings <= {'-Wall', '-Wextra', '-Werror'}:
+            compiler_flags = [flag for flag in compiler_flags if flag not in warnings] + sorted(warnings)
     return command[0], source_of(command), tuple(compiler_flags)
 
 

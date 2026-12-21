@@ -14,7 +14,7 @@ from tests import (
 STRICT = '-Wall -Wextra -Werror'.split()
 SANITIZERS = '-fsanitize=address,undefined -fno-omit-frame-pointer'.split()
 DEFAULT = ['-std=c11', '-D_DEFAULT_SOURCE']
-SERVICE = [*DEFAULT, '-Isrc', '-Isrc/nanoisa', '-Imodules/nanoisa']
+SERVICE = [*DEFAULT, '-O1', '-Isrc', '-Isrc/nanoisa', '-Imodules/nanoisa']
 SERVICE_ALLOC = ('-include tests/nanoisa/service_alloc_hooks.h '
                  '-Dmalloc=service_test_malloc -Dcalloc=service_test_calloc '
                  '-Drealloc=service_test_realloc').split()
@@ -39,7 +39,7 @@ def file_and_dispatch(temp, stage_headers):
             yield f'src/nanoisa/{name}.c', [*flags, *hosted.provider_hooks(instrument)]
         yield hosted.FIXTURE, [*flags, *hosted.fixture_hooks(instrument)]
 
-    parser_flags = ['-std=c99', '-D_GNU_SOURCE', '-D_DARWIN_C_SOURCE', '-Isrc', *SANITIZERS]
+    parser_flags = ['-std=c99', '-O1', '-D_GNU_SOURCE', '-D_DARWIN_C_SOURCE', '-Isrc', *SANITIZERS]
     for name in ('lexer', 'utf8', 'transpiler'):
         yield f'src/{name}.c', parser_flags
     for name in ('env', 'nominal_types'):
@@ -49,9 +49,9 @@ def file_and_dispatch(temp, stage_headers):
         yield source, parser_flags
 
     for source in test_file_source_plan.PROVIDERS:
-        yield source, ['-std=c99', '-I.', *SANITIZERS]
+        yield source, ['-std=c99', '-O1', '-I.', *SANITIZERS]
     for mode in ([], ['-DSOURCE_PLAN_INSTRUMENT']):
-        yield 'tests/nanoisa/test_file_source_plan.c', ['-std=c99', '-I.', *SANITIZERS, *mode]
+        yield 'tests/nanoisa/test_file_source_plan.c', ['-std=c99', '-O1', '-I.', *SANITIZERS, *mode]
     for source in ('src/lexer.c', 'src/utf8.c', 'src/runtime/list_LexerToken.c', 'src/runtime/list_token.c',
                    'src/runtime/token_helpers.c', 'tests/test_token_value_bytes.c', 'tests/test_fstring_lexer.c'):
         yield source, parser_flags
@@ -79,7 +79,7 @@ def file_and_dispatch(temp, stage_headers):
             for source in [harness.GRANT_FIXTURE, *harness.dispatch_sources]:
                 yield source, [*flags, '-pthread']
 
-    flags = [*DEFAULT, *SANITIZERS]
+    flags = [*DEFAULT, '-O1', *SANITIZERS]
     socket_base = ['src/nanoisa/service_socket_nominal.c', 'src/nsi_file_plan.c', 'src/nsi_socket_plan.c']
     socket_linked = ['src/nanoisa/service_socket_nominal_plan.c', 'src/nanoisa/socket_flow.c']
     for name in ('nominal', 'flow', 'code', 'body', 'hosted'):
@@ -132,26 +132,27 @@ def service_profiles(temp, pkg_cflags, stage_headers):
     crypto = pkg_cflags('libcrypto')
     for instrument in (False, True):
         for name in mixed_values:
-            yield f'src/{name}.c', [*DEFAULT, *SANITIZERS, *(mixed_hooks if instrument else [])]
+            yield f'src/{name}.c', [*DEFAULT, '-O1', *SANITIZERS, *(mixed_hooks if instrument else [])]
         mode = ['-DMIXED_VALUES_INSTRUMENT'] if instrument else []
-        yield 'tests/test_nsi_mixed_websocket_values.c', [*DEFAULT, *SANITIZERS, *mode]
+        yield 'tests/test_nsi_mixed_websocket_values.c', [*DEFAULT, '-O1', *SANITIZERS, *mode]
         if crypto is not None:
             for name in [*mixed_values, *transport]:
-                yield f'src/{name}.c', [*DEFAULT, *SANITIZERS, *crypto, *(value_hooks if instrument else [])]
+                yield f'src/{name}.c', [*DEFAULT, '-O1', *SANITIZERS, *crypto, *(value_hooks if instrument else [])]
             mode = ['-DSERVICES_ALLOC_TEST'] if instrument else []
-            yield 'tests/test_nsi_services_values.c', [*DEFAULT, *SANITIZERS, *mode]
+            yield 'tests/test_nsi_services_values.c', [*DEFAULT, '-O1', *SANITIZERS, *mode]
     if crypto is not None:
         yield 'tests/mixed_websocket_values_probe.c', [*DEFAULT, *SANITIZERS, *crypto]
 
     for name in ['nanoisa/services_runtime', 'nanoisa/services_host_grant', *mixed_values]:
         yield f'src/{name}.c', flags
-        yield f'src/{name}.c', [*flags, '-Dmalloc=mixed_runtime_malloc', '-Dcalloc=mixed_runtime_calloc']
+        yield f'src/{name}.c', [*flags, '-include', 'tests/nanoisa/mixed_websocket_runtime_alloc.h',
+                               '-Dmalloc=mixed_runtime_malloc', '-Dcalloc=mixed_runtime_calloc']
     for mode in ([], ['-DMIXED_RUNTIME_REAL_TRANSPORT']):
         yield 'tests/nanoisa/test_mixed_websocket_runtime.c', [*flags, *mode]
 
     if crypto is None:
         return
-    common = [*DEFAULT, *SANITIZERS, '-I.', *crypto]
+    common = [*DEFAULT, '-O1', *SANITIZERS, '-I.', *crypto]
     stems = ['nanoisa/services_nominal', 'nanoisa/services_flow', 'nanoisa/services_runtime',
              *mixed_values, 'nsi_file_plan', 'nsi_socket_plan', *transport]
     for public in (False, True):
@@ -272,6 +273,10 @@ def adapter_profiles(temp, root, pkg_cflags):
         (test_builder_handles.SOURCES, [*test_builder_handles.BASE, *test_builder_handles.SAN]),
         (test_builder_handles.SOURCES, [*test_builder_handles.BASE, *test_builder_handles.SAN, '-DNL_SB_TEST_ID_LIMIT=8']),
         (test_builder_handles.SOURCES, [*test_builder_handles.BASE, '-fsanitize=thread']),
+        (['tests/test_native_effect_runtime.c', 'src/runtime/effect_runtime.c', *rt],
+         ['-std=gnu11', '-Isrc']),
+        (['tests/test_string_list_failure.c'],
+         ['-std=c99', '-O2', '-fsanitize=address,undefined', '-fno-sanitize-recover=undefined']),
         (['tests/fs_walk_probe.c', 'modules/std/fs.c', *rt], [*c99, '-D_POSIX_C_SOURCE=200809L']),
         (['tests/fs_walk_probe.c', *rt], [*c99, '-D_POSIX_C_SOURCE=200809L', '-DWALK_HEADER']),
         (['tests/test_collection_array_exports.c', 'modules/std/collections/collections.c',
@@ -294,7 +299,7 @@ def adapter_profiles(temp, root, pkg_cflags):
         (['tests/test_file_source_snapshot.c', *(f'src/{stem}.c' for stem in
            ('nsi_file_binding', 'nsi_file_plan', 'nsi_socket_binding', 'nsi_socket_plan',
             'nsi_websocket_binding', 'nsi_websocket_plan', 'nsi', 'cJSON', 'utf8'))],
-         ['-std=c11', '-Isrc', '-D_GNU_SOURCE', '-D_DARWIN_C_SOURCE', *SANITIZERS, RECOVER]),
+         ['-std=c11', '-O1', '-Isrc', '-D_GNU_SOURCE', '-D_DARWIN_C_SOURCE', *SANITIZERS, RECOVER]),
     ):
         for source in sources:
             yield source, flags
@@ -323,7 +328,8 @@ def adapter_profiles(temp, root, pkg_cflags):
                 yield source, [*c99, *mixer, '-pthread', *mode]
 
     if sys.platform == 'darwin' and pkg_cflags('sdl3') is not None:
-        yield 'tests/nanovm/sdl_library_probe.c', []
+        for mode in ([], ['-O1', '-fsanitize=address,undefined'], ['-O1', '-fsanitize=thread']):
+            yield 'tests/nanovm/sdl_library_probe.c', mode
 
     sdl = pkg_cflags('sdl2')
     if sdl is not None:

@@ -525,8 +525,10 @@ static cl_kernel ocl_get_kernel(const char *cl_path, const char *kernel_name) {
 
     if (g_ocl_nkernels < MAX_OCL_KERNELS) {
         int i = g_ocl_nkernels++;
-        strncpy(g_ocl_kernels[i].cl_path, cl_path, sizeof(g_ocl_kernels[i].cl_path)-1);
-        strncpy(g_ocl_kernels[i].kname,   kernel_name, sizeof(g_ocl_kernels[i].kname)-1);
+        snprintf(g_ocl_kernels[i].cl_path, sizeof(g_ocl_kernels[i].cl_path), "%.*s",
+                 (int)sizeof(g_ocl_kernels[i].cl_path) - 1, cl_path);
+        snprintf(g_ocl_kernels[i].kname, sizeof(g_ocl_kernels[i].kname), "%.*s",
+                 (int)sizeof(g_ocl_kernels[i].kname) - 1, kernel_name);
         g_ocl_kernels[i].prog   = prog;
         g_ocl_kernels[i].kernel = kern;
     }

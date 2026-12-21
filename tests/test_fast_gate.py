@@ -72,6 +72,18 @@ class FastGateTests(unittest.TestCase):
         self.assertIn(profiles[3], selected)
         self.assertEqual(len(selected), 3)
 
+    def test_gcc_dedup_preserves_effective_standard_and_warning_overrides(self):
+        def key(flags):
+            command = fast_gate.diagnostic_command('gcc', flags, 'check.c', '-O3')
+            return fast_gate.preprocessor_independent_flags(command, track_macro_uses=True)
+
+        strict = key(['-Wall', '-Wextra', '-Werror', '-std=c11'])
+        self.assertEqual(strict, key(['-std=c99', '-Werror', '-std=c11',
+                                      '-Wall', '-Wextra', '-Werror']))
+        self.assertNotEqual(strict, key(['-Wall', '-Wextra', '-Werror', '-std=c99']))
+        self.assertNotEqual(key(['-Werror', '-Wno-error']), key(['-Wno-error', '-Werror']))
+        self.assertNotEqual(key(['-std=c11', '-ansi']), key(['-ansi', '-std=c11']))
+
     @unittest.skipUnless(shutil.which('make'), 'I need Make.')
     def test_ordinary_preview_retains_defines_hidden_by_sanitizer_cflags(self):
         with tempfile.TemporaryDirectory() as directory, ExitStack() as stack:
@@ -97,16 +109,18 @@ class FastGateTests(unittest.TestCase):
     def test_current_make_plan_covers_reported_regressions_and_private_profiles(self):
         compiler = shutil.which('cc')
         with tempfile.TemporaryDirectory() as directory:
-            commands, covered = fast_gate.compile_commands(compiler, 'gcc', Path(directory), '-O2')
+            commands, covered = fast_gate.compile_commands(compiler, 'gcc', Path(directory), '-Og')
         disasm = 'tests/nanoisa/test_disasm_roundtrip.c'
         self.assertIn(disasm, covered)
         self.assertIn('tests/nanoisa/test_union_field_vm.c', covered)
+        self.assertIn('tests/test_native_effect_runtime.c', covered)
+        self.assertIn('tests/test_string_list_failure.c', covered)
         strict = {'-fsanitize=address,undefined', '-D_FORTIFY_SOURCE=2', '-Werror', '-S'}
         sanitized = {}
         for command in commands:
             if strict <= set(command):
                 sanitized.setdefault(fast_gate.source_of(command), []).append(set(command))
-        product = {fast_gate.source_of(command) for command in commands if '-O2' in command}
+        product = {fast_gate.source_of(command) for command in commands if '-Og' in command}
         missing_o3 = {source for source in product
                       if not any('-O3' in profile for profile in sanitized.get(source, []))}
         self.assertFalse(missing_o3, sorted(missing_o3))
@@ -123,11 +137,13 @@ class FastGateTests(unittest.TestCase):
             ('tests/nanoisa/test_record_map_delete.c', {'-DNANO_RECORD_MAP_PRIVATE_RUNTIME', '-O1'}),
             ('tests/forth/test_forth_include_gap.c', set()),
             ('tests/forth/test_forth_core_load.c', set()),
-            ('tests/nanoisa/test_file_hosted.c', {'-DHOSTED_INSTRUMENT'}),
+            ('tests/nanoisa/test_file_hosted.c', {'-DHOSTED_INSTRUMENT', '-O1'}),
             ('src/nanoisa/file_flow.c', {'-Dmalloc=file_test_malloc'}),
             ('tests/test_file_service_parser.c', set()),
             ('src/nominal_types.c', {'-DNANO_FILE_SERVICE_PARSER_OBSERVE_FREE=1'}),
             ('tests/nanoisa/test_socket_dispatch.c', {'-DNVM_SOCKET_INDIRECT_VM_PRIVATE'}),
+            ('tests/nanoisa/test_socket_runtime.c', {'-DSOCKET_RUNTIME_INSTRUMENT', '-O1'}),
+            ('tests/nanoisa/test_services_flow.c', {'-DSERVICE_ALLOC_TEST', '-O1'}),
             ('src/nsi_socket.c', {'-Dsocket=dispatch_socket', '-Dclose=dispatch_close'}),
             ('tests/nanoisa/test_websocket_dispatch.c', {'-DNVM_WEBSOCKET_INDIRECT_NATIVE_PRIVATE'}),
             ('tests/nanoisa/test_record_array_nested.c', {
@@ -141,7 +157,7 @@ class FastGateTests(unittest.TestCase):
             self.assertTrue(any(defines <= profile for profile in sanitized.get(source, [])), source)
         vm_profiles = {tuple(command) for command in commands
                        if fast_gate.source_of(command) == 'src/nanovm/vm.c'}
-        self.assertTrue(any('-O2' in command and '-DNANO_UNION_FIELD_PRIVATE_PREPARATION' not in command
+        self.assertTrue(any('-Og' in command and '-DNANO_UNION_FIELD_PRIVATE_PREPARATION' not in command
                             for command in vm_profiles))
 
     @unittest.skipUnless(shutil.which('make'), 'I need Make.')
