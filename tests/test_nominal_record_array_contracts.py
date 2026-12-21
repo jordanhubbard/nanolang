@@ -42,15 +42,19 @@ class NominalRecordArrays(unittest.TestCase):
           'fn take(values: array<First>) -> int { return 0 } shadow take { assert true } fn main() -> int { return (take [Second { a: 2 }]) }',
           'fn main() -> int { let wrong: array<Second> = [Second { a: 2 }] let values: array<First> = wrong return 0 }',
         ]
+        compilers = self.mutation_compilers()
         with tempfile.TemporaryDirectory() as tmp:
           root=Path(tmp);source=root/'bad.nano';output=root/'prior'
           for i,program in enumerate(programs):
             source.write_text(DECL+program+END)
-            for compiler in ('nanoc_c','nano_virt'):
+            for compiler in compilers:
               with self.subTest(case=i,compiler=compiler):
                 output.write_text('prior-output');p=self.compile(compiler,source,output)
                 self.assertNotEqual(p.returncode,0)
-                self.assertIn('declared nominal record type',p.stdout+p.stderr)
+                if compiler == 'selfhost':
+                    self.assertIn('NSType checking failed', p.stdout+p.stderr)
+                else:
+                    self.assertIn('declared nominal record type',p.stdout+p.stderr)
                 self.assertEqual(output.read_text(),'prior-output')
     def test_matching_and_empty_contexts_execute(self):
         source_text=DECL+'''let initial: array<First> = [First { a: 7 }]
@@ -126,6 +130,7 @@ fn main() -> int {
                     self.assertEqual(run.returncode,0,run.stdout+run.stderr)
 
     def test_imported_push_identity(self):
+        compilers = self.mutation_compilers()
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)
             for module in ('Left','Right'):
@@ -137,12 +142,15 @@ fn main() -> int {
                     'fn main() -> int { let values: array<left.Entry> = '
                     '(array_push [] '+stored+'.Entry { a: 42 }) '
                     'assert (== (at values 0).a 42) return 0 }'+END)
-                for compiler in ('nanoc_c','nano_virt'):
+                for compiler in compilers:
                     with self.subTest(wrong=wrong,compiler=compiler):
                         output.write_text('prior-output');p=self.compile(compiler,source,output)
                         if wrong:
                             self.assertNotEqual(p.returncode,0)
-                            self.assertIn('declared nominal record type',p.stdout+p.stderr)
+                            if compiler == 'selfhost':
+                                self.assertIn('NSType checking failed', p.stdout+p.stderr)
+                            else:
+                                self.assertIn('declared nominal record type',p.stdout+p.stderr)
                             self.assertEqual(output.read_text(),'prior-output')
                         else:
                             self.assertEqual(p.returncode,0,p.stdout+p.stderr)
@@ -167,6 +175,8 @@ fn main() -> int {
           '(array_set (cond ((not c) other) (c items) (else other)) 0 Second { a: 2 })',
           '(array_set (match 1 { 1 => items, _ => other }) 0 Second { a: 2 })',
           '(array_set { let alias: array<First> = items alias } 0 Second { a: 2 })',
+          '(array_set (array_new 1 First { a: 1 }) 0 Second { a: 2 })',
+          '(array_set (array_slice items 0 1) 0 Second { a: 2 })',
           'let wrong: Second = Second { a: 2 } (array_set (if c { items } else { items }) 0 wrong)',
           '(array_set (if c { items } else { items }) 0 (make))',
           '(array_set items 0 (cond (true First { a: 2 }) (else Second { a: 9 })))',

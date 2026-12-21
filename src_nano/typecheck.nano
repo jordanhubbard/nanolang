@@ -5553,6 +5553,19 @@ fn check_expr_node(parser: Parser, node_id: int, node_type: int, symbols: array<
         if (and (or (== fn_name "array_push") (== fn_name "array_set")) (< (env_lookup symbols fn_name) 0)) {
             return (check_array_mutation_call parser call_node symbols diags file_name (== fn_name "array_set"))
         }
+        if (and (and (== fn_name "array_new") (== call_node.arg_count 2)) (< (env_lookup symbols fn_name) 0)) {
+            let fill: ASTStmtRef = (parser_get_call_arg parser (+ call_node.arg_start 1))
+            let element: NSType = (check_expr_node parser fill.node_id fill.node_type symbols diags file_name)
+            if (and (== element.kind TypeKind.TYPE_STRUCT) (reduce_type_known parser element)) {
+                return (type_array_of element)
+            }
+        }
+        if (and (and (== fn_name "array_slice") (== call_node.arg_count 3)) (< (env_lookup symbols fn_name) 0)) {
+            let source: ASTStmtRef = (parser_get_call_arg parser call_node.arg_start)
+            let container: NSType = (check_expr_node parser source.node_id source.node_type symbols diags file_name)
+            if (and (and (== container.kind TypeKind.TYPE_ARRAY) (== container.element_type_kind TypeKind.TYPE_STRUCT))
+                (reduce_type_known parser container)) { return container }
+        }
         if (or (== fn_name "at") (== fn_name "array_get")) {
             if (>= call_node.arg_count 1) {
                 let first_arg: ASTStmtRef = (parser_get_call_arg parser call_node.arg_start)
@@ -5953,6 +5966,13 @@ fn check_expr_node(parser: Parser, node_id: int, node_type: int, symbols: array<
 }
 
 shadow check_expr_node {
+    let record_arrays: Parser = (resource_test_parser "struct Entry { value: int } fn f() -> int { let values: array<Entry> = (array_new 2 Entry { value: 1 }) (array_set (array_slice values 0 1) 0 Entry { value: 7 }) return 0 }")
+    assert (not (typecheck_phase record_arrays "record-arrays.nano").had_error)
+    let wrong_fill: Parser = (resource_test_parser "struct First { value: int } struct Second { value: int } fn f() -> int { let values: array<First> = (array_new 2 Second { value: 1 }) return 0 }")
+    assert (typecheck_phase wrong_fill "record-arrays.nano").had_error
+    let wrong_slice: Parser = (resource_test_parser "struct First { value: int } struct Second { value: int } fn f(values: array<Second>) -> int { let sliced: array<First> = (array_slice values 0 1) return 0 }")
+    assert (typecheck_phase wrong_slice "record-arrays.nano").had_error
+
     # I check record identity on qualified calls before either backend sees them.
     let nominal_parser: Parser = (resource_test_parser "fn main()->int{return (lib.accept value)}")
     let nominal_return: ASTReturn = (parser_get_return nominal_parser 0)
