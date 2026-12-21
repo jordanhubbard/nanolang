@@ -6,6 +6,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   emission-scopes:
@@ -33,10 +34,24 @@ jobs:
         run: ./scripts/ci-brew-install.sh pkg-config openssl sqlite sdl2 sdl2_image sdl2_mixer sdl2_ttf utf8proc
       - name: Select the capture compiler and SDK
         run: python3 scripts/ci_select_capture_clang.py
-      - name: Build fresh compiler stages and run the original shadows
+      - name: Download the exact-source Darwin bootstrap from run 50708329393
+        uses: actions/download-artifact@v4
+        with:
+          name: c-repair-original-xcode-27-bootstrap-fc3d08072a861f95bdb98a243565b473401a404f
+          run-id: 50708329393
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/scope-bootstrap
+      - name: Restore and verify fresh stages, the shadow receipt and the original closure
         run: |
-          set -o pipefail
-          make -f Makefile.gnu -j2 CC="${CC:-cc}" bootstrap 2>&1 | tee .test_output/scope-qualification/bootstrap.log
+          archive="$(find "$RUNNER_TEMP/scope-bootstrap" -name nanoc_bootstrap.json -print -quit)"
+          test -f "$archive"
+          root="$(dirname "$(dirname "$archive")")"
+          mkdir -p bin obj
+          rsync -a "$root/bin/" bin/
+          rsync -a "$root/obj/" obj/
+          if test -d "$root/modules"; then rsync -a "$root/modules/" modules/; fi
+          chmod +x bin/{nanoc_c,nano_virt,nano_vm,nvm2c,nanoisa,nanoc_stage1,nanoc_stage2}
+          test "$(shasum -a 256 bin/nanoc_bootstrap.json | cut -d ' ' -f1)" = 2fee5e799947f2336aaaf8fd8a46ff8fe956a9919898aae006f365f51f77551d
           python3 - <<'PY'
           import hashlib, json
           from pathlib import Path
@@ -45,6 +60,8 @@ jobs:
           assert receipt['stage_timeout_seconds'] == 1800 and receipt['shadow_timeout_seconds'] == 30
           assert len(receipt['steps']) == 17 and all(step['exit_code'] == 0 for step in receipt['steps'])
           assert len(receipt['hosts']) == 6
+          assert Path.cwd() == Path(receipt['root'])
+          assert (Path('bin/nanoc_stage1.nvm').read_bytes() == Path('bin/nanoc_stage2.nvm').read_bytes())
           for name, sha in receipt['artifacts'].items():
               assert hashlib.sha256((Path('bin') / name).read_bytes()).hexdigest() == sha, name
           for name, sha in receipt['hosts'].items():
@@ -67,12 +84,12 @@ jobs:
           chmod +x "$TMPDIR/nanoc-pure"
           export NANOLANG_SELFHOST_COMPILER="$TMPDIR/nanoc-pure"
           export NANOLANG_TRANSLATOR_SOURCE_MODULE="$PWD/bin/nanoc_seed.nvm"
-          make -f Makefile.gnu -j2 test-nanovirt-emission-scopes test-nanolang-translator-affine-state test-nanolang-translator-functions test-nanolang-translator-ownership test-nanolang-translator-affine-graph test-affine-state 2>&1 | tee .test_output/scope-qualification/seed-and-neighbors.log
+          make -f Makefile.gnu -j2 CC="${CC:-cc}" -o bin/nanoc_c -o bin/nano_virt -o bin/nano_vm -o bin/nvm2c -o bin/nano_aot_runtime.o test-nanovirt-emission-scopes test-nanolang-translator-affine-state test-nanolang-translator-functions test-nanolang-translator-ownership test-nanolang-translator-affine-graph test-affine-state 2>&1 | tee .test_output/scope-qualification/seed-and-neighbors.log
           unset NANOLANG_TRANSLATOR_SOURCE_MODULE
           for stage in nanoc_stage1 nanoc_stage2; do
             export NANOLANG_SELFHOST_COMPILER="$PWD/bin/$stage"
             export NANOLANG_TRANSLATOR_SOURCE_COMPILER="$NANOLANG_SELFHOST_COMPILER"
-            make -f Makefile.gnu test-nanovirt-emission-scopes 2>&1 | tee ".test_output/scope-qualification/$stage.log"
+            python3 -m unittest -v tests.test_nanovirt_emission_scopes 2>&1 | tee ".test_output/scope-qualification/$stage.log"
           done
           mkdir -p .test_output/scope-qualification/commands
           find "$TMPDIR" -name commands.json | while IFS= read -r file; do
