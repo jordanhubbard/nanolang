@@ -10,7 +10,7 @@
 # Tags: api-lesson, filesystem, shadow-tested
 # Expected Output: fs file: ok
 
-from "modules/std/fs.nano" import normalize, join, basename, dirname, relpath, cwd, glob_match, write, read, append, exists, delete, mkdir_p, copy_file
+from "modules/std/fs.nano" import normalize, join, basename, dirname, relpath, cwd, glob_match, write, read, append, exists, delete, copy_file
 
 fn path_summary() -> string {
     let path: string = (join "/tmp" "nano_api/file.txt")
@@ -29,9 +29,10 @@ shadow path_summary {
 }
 
 fn file_round_trip() -> string {
-    (mkdir_p "/tmp/nano_api")
-    let path: string = (path_summary)
-    let copy: string = (join "/tmp/nano_api" "copy.txt")
+    let directory: string = (mktemp_dir "nanolang_fs_api_")
+    assert (!= directory "")
+    let path: string = (join directory "file.txt")
+    let copy: string = (join directory "copy.txt")
     assert (== (write path "o") 0)
     assert (== (append path "k") 0)
     assert (exists path)
@@ -39,6 +40,7 @@ fn file_round_trip() -> string {
     let text: string = (read copy)
     (delete path)
     (delete copy)
+    (delete directory)
     return text
 }
 

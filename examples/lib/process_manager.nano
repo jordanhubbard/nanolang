@@ -11,7 +11,7 @@
 # Expected Output: none
 
 from "modules/std/process.nano" import spawn, is_running, wait, exec, run, spawn_with_pipes, fd_read_available, fd_close, kill_group, Output
-from "modules/std/fs.nano" import exists, read, write, append, delete, basename, dirname, mkdir_p
+from "modules/std/fs.nano" import exists, read, write, append, delete, basename, dirname, join, mkdir_p
 from "modules/std/env.nano" import get as env_get
 
 struct ModeConfig {
@@ -92,12 +92,13 @@ shadow pm_shell_quote {
 }
 
 fn pm_runtime_log_path(example_path: string, pid: int) -> string {
-    return (+ "/tmp/nanolang-launcher-" (+ (int_to_string pid) (+ "-" (+ (basename example_path) ".log"))))
+    let name: string = (+ "nanolang-launcher-" (+ (int_to_string pid) (+ "-" (+ (basename example_path) ".log"))))
+    return (join (tmp_dir) name)
 }
 
 shadow pm_runtime_log_path {
     assert (== (pm_runtime_log_path "examples/games/sdl_pong.nano" 42)
-        "/tmp/nanolang-launcher-42-sdl_pong.nano.log")
+        (join (tmp_dir) "nanolang-launcher-42-sdl_pong.nano.log"))
 }
 
 # I drain a non-blocking pipe until it reports nothing more.
@@ -152,12 +153,12 @@ shadow pm_tail {
 # broken example do not create duplicate tasks, even across launcher restarts
 # and even when the `mac` CLI is unavailable.
 fn pm_failure_marker_path(example_path: string) -> string {
-    return (+ "/tmp/nanolang-launcher-filed-" (+ (basename example_path) ".marker"))
+    return (join (tmp_dir) (+ "nanolang-launcher-filed-" (+ (basename example_path) ".marker")))
 }
 
 shadow pm_failure_marker_path {
     assert (== (pm_failure_marker_path "examples/games/sdl_pong.nano")
-        "/tmp/nanolang-launcher-filed-sdl_pong.nano.marker")
+        (join (tmp_dir) "nanolang-launcher-filed-sdl_pong.nano.marker"))
 }
 
 fn pm_output_has_error(output: string) -> bool {
@@ -221,17 +222,21 @@ fn pm_file_failure_task(example_path: string, log_path: string, exit_code: int, 
 }
 
 shadow pm_file_failure_task {
-    let example: string = "examples/internal/pm_shadow_probe.nano"
+    let example: string = (mktemp "nanolang_launcher_probe_")
+    assert (!= example "")
     let marker: string = (pm_failure_marker_path example)
-    let log_path: string = "/tmp/nanolang-launcher-shadow-pm_file_failure_task.log"
-    (write marker "pre-existing\n")
-    (write log_path "[launcher]\n")
-    # The marker short-circuits the filing path, so this shadow never shells out
-    # to `mac` and never creates a duplicate task.
-    assert (== (pm_file_failure_task example log_path 1 "fatal error: probe") 0)
-    assert (str_contains (read log_path) "I already filed a task")
+    let log_path: string = (mktemp "nanolang_launcher_log_")
+    let wrote_marker: bool = (== (write marker "pre-existing\n") 0)
+    assert wrote_marker
+    assert (== (write log_path "[launcher]\n") 0)
+    # I exercise the existing-marker path without invoking the task CLI.
+    if wrote_marker {
+        assert (== (pm_file_failure_task example log_path 1 "fatal error: probe") 0)
+        assert (str_contains (read log_path) "I already filed a task")
+    }
     (delete marker)
     (delete log_path)
+    (delete example)
 }
 
 fn get_binary_name(example_path: string, mode: ModeConfig) -> string {
@@ -309,7 +314,7 @@ fn pm_launch(pm: ProcessManager, example_path: string, mode: ModeConfig, default
     let pipe_result: array<string> = (spawn_with_pipes launch_cmd)
     let pid: int = (string_to_int (at pipe_result 0))
     if (<= pid 0) {
-        let spawn_log_path: string = (+ "/tmp/nanolang-launcher-spawn-" (+ (basename example_path) ".log"))
+        let spawn_log_path: string = (join (tmp_dir) (+ "nanolang-launcher-spawn-" (+ (basename example_path) ".log")))
         let spawn_error: string = (+ "I could not spawn " (+ launch_cmd ".\n"))
         (write spawn_log_path spawn_error)
         (pm_file_failure_task example_path spawn_log_path -1 spawn_error)
