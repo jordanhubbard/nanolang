@@ -35,9 +35,7 @@
 #include <sys/wait.h>
 #include <unistd.h>
 #include <time.h>
-#ifdef _WIN32
-#include <windows.h>
-#else
+#ifndef _WIN32
 #include <sys/stat.h>
 #endif
 
@@ -103,26 +101,15 @@ typedef struct {
  * I return zero for an absent path and -1 when lookup fails. */
 static int file_identity(const char *path, FileIdentity *identity) {
 #ifdef _WIN32
-    HANDLE handle = CreateFileA(path, 0, FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE,
-                                NULL, OPEN_EXISTING, FILE_FLAG_BACKUP_SEMANTICS, NULL);
-    if (handle == INVALID_HANDLE_VALUE) {
-        DWORD error = GetLastError();
-        return error == ERROR_FILE_NOT_FOUND || error == ERROR_PATH_NOT_FOUND ? 0 : -1;
-    }
-    BY_HANDLE_FILE_INFORMATION info;
-    BOOL ok = GetFileInformationByHandle(handle, &info);
-    CloseHandle(handle);
-    if (!ok) return -1;
-    identity->device = info.dwVolumeSerialNumber;
-    identity->file = ((uint64_t)info.nFileIndexHigh << 32) | info.nFileIndexLow;
+    return nl_win_file_identity(path, &identity->device, &identity->file);
 #else
     struct stat info;
     if (stat(path, &info) != 0)
         return errno == ENOENT || errno == ENOTDIR ? 0 : -1;
     identity->device = (uint64_t)info.st_dev;
     identity->file = (uint64_t)info.st_ino;
-#endif
     return 1;
+#endif
 }
 
 /* I check the paths as they resolve before publication. */

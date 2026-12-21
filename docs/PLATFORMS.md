@@ -76,6 +76,18 @@ I require my tagged candidate to qualify at its own source commit.
 My [earlier receipt](release-gates/examples-qualification-v5.2.0.json) records
 180 examples per platform in run 50247892769 at `5c023d77`.
 
+I completed the full pinned `literate-ai 1.5.2` SDLC cycle (`authority -> build
+-> test -> qualify -> package -> receipt`) on `linux-amd64`, `macos-arm64`, and
+`windows-arm64` at `e28a75528620213aba668d171bdc30faf01f3d54` in
+[run 50579559207](https://github.com/jordanhubbard/nanolang/actions/runs/50579559207)
+(#1687, #1724). All three platform receipts, all 15 stage logs, and all three
+packaged archives verified with `verdict: pass` under `scripts/litai_sdlc.py
+verify --check-files`; the verified aggregate receipt is recorded in
+[litai-sdlc-v5.2.0.json](release-gates/litai-sdlc-v5.2.0.json) (SHA-256
+`26978868a93113c5bcf235e2a8d21896278602153b5932e23794c6dd59beeb88`). My tagged
+release candidate still requires its own passing receipts at the promoted
+commit.
+
 ## Other platforms
 
 | Platform | State |

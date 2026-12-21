@@ -3935,7 +3935,7 @@ static void compile_nested_function(CG *cg, ASTNode *node, bool source_binding) 
  * also loads a value, including a stored void value. */
 static bool expr_leaves_value(CG *cg, ASTNode *node) {
     if (!node) return false;
-    if (node->type == AST_MATCH || node->type == AST_BLOCK || node->type == AST_IDENTIFIER || node->type == AST_HANDLE_EXPR || node->type == AST_EFFECT_HANDLER || node->type == AST_EFFECT_OP) return true;
+    if (node->type == AST_MATCH || node->type == AST_BLOCK || (node->type == AST_IF && node->as.if_stmt.else_branch) || node->type == AST_IDENTIFIER || node->type == AST_HANDLE_EXPR || node->type == AST_EFFECT_HANDLER || node->type == AST_EFFECT_OP) return true;
     return check_expression(node, cg->env) != TYPE_VOID;
 }
 

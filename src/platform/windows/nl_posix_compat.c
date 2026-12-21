@@ -1806,6 +1806,22 @@ int nl_win_directory_identity(const char *path, uint64_t *device, uint64_t *inod
     return 0;
 }
 
+int nl_win_file_identity(const char *path, uint64_t *device, uint64_t *inode) {
+    HANDLE handle = CreateFileA(path, 0, FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE,
+                                NULL, OPEN_EXISTING, FILE_FLAG_BACKUP_SEMANTICS, NULL);
+    if (handle == INVALID_HANDLE_VALUE) {
+        DWORD error = GetLastError();
+        return error == ERROR_FILE_NOT_FOUND || error == ERROR_PATH_NOT_FOUND ? 0 : -1;
+    }
+    BY_HANDLE_FILE_INFORMATION info;
+    BOOL ok = GetFileInformationByHandle(handle, &info);
+    CloseHandle(handle);
+    if (!ok) return -1;
+    *device = info.dwVolumeSerialNumber;
+    *inode = ((uint64_t)info.nFileIndexHigh << 32) | info.nFileIndexLow;
+    return 1;
+}
+
 int openat(int dirfd, const char *path, int flags, ...) {
     int mode = 0;
     if (flags & O_CREAT) {

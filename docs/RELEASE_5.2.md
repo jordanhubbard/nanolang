@@ -100,8 +100,11 @@ with the tree.
   [contributor guide](https://github.com/jordanhubbard/nanolang/blob/main/CONTRIBUTING.md#my-build-and-sdlc-cycle-literate-ai-152)
   and in `litai/docs/sdlc.md`. `make litai-sdlc` runs authority → build →
   test → qualify → package and writes a receipt. `litai-sdlc.yml` runs it on all
-  three required platforms. My release script updates every declared version
-  mirror and checks the landed versions before tagging (#1694).
+  three required platforms; [run 50579559207](https://github.com/jordanhubbard/nanolang/actions/runs/50579559207)
+  at `e28a755286` verified passing receipts and packages for `linux-amd64`,
+  `macos-arm64`, and `windows-arm64` ([receipt](release-gates/litai-sdlc-v5.2.0.json)).
+  My release script updates every declared version mirror and checks the landed
+  versions before tagging (#1694).
 - **Release platform matrix** (#1684). `release-platform-matrix.yml` and
   `scripts/release_platform_gate.py` refuse partial-platform promotion.
 - **`make examples` is a pre-release gate** (#1680), not a per-PR check.

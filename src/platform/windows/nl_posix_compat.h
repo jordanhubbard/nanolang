@@ -282,6 +282,7 @@ int nl_win_open(const char *path, int flags, ...);
 int nl_win_close(int fd);
 int nl_win_fstat(int fd, struct stat *st);
 int nl_win_directory_identity(const char *path, uint64_t *device, uint64_t *inode);
+int nl_win_file_identity(const char *path, uint64_t *device, uint64_t *inode);
 int nl_win_self_exe(char *path, size_t size);
 int openat(int dirfd, const char *path, int flags, ...);
 int unlinkat(int dirfd, const char *path, int flags);

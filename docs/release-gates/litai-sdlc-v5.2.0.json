@@ -1,0 +1,56 @@
+{
+  "schema": "nanolang/litai-sdlc-verification@1",
+  "verified_at": "2026-12-20T06:11:20Z",
+  "release": "v5.2.0",
+  "plan_sha256": "f0e5ccd648a301d4a0b2c5511c809b00d179373dcac7fecd118aca6188449a0a",
+  "litai": {
+    "version": "1.5.2",
+    "git_commit": "b0d7fd041e8baed7e85a34f4c22ae300013d2243",
+    "wheel_sha256": "63f713c5c1dc9681adc101b7cc6303cdff44752d3d1fc0eae45f84d0e1a668e9"
+  },
+  "platforms": {
+    "linux-amd64": {
+      "status": "pass",
+      "reason": "",
+      "commit": "e28a75528620213aba668d171bdc30faf01f3d54",
+      "receipt_identity": "sha256:a049a5b6d73dd5d14980e96ae6387862006648d9fa8599512f17d2ed04f7b93c",
+      "artifacts": [
+        {
+          "name": "nanolang-5.2.0-linux-amd64.tar.gz",
+          "sha256": "ae164daf36b8d4fca46e6e4337ac9c4e4a0367e304f10e69fc01eb350049c682"
+        }
+      ]
+    },
+    "macos-arm64": {
+      "status": "pass",
+      "reason": "",
+      "commit": "e28a75528620213aba668d171bdc30faf01f3d54",
+      "receipt_identity": "sha256:eeb4832e608c95f8c84ebbed13b2f925ce921c7984f61f2d49d6cf9368d5d088",
+      "artifacts": [
+        {
+          "name": "nanolang-5.2.0-macos-arm64.tar.gz",
+          "sha256": "4a456f68923edb4d338f7fe6bf225263631685a3ddff8d7ba4ab533b4e2d4add"
+        }
+      ]
+    },
+    "windows-arm64": {
+      "status": "pass",
+      "reason": "",
+      "commit": "e28a75528620213aba668d171bdc30faf01f3d54",
+      "receipt_identity": "sha256:a8c80f1cdc96edf027c365db67b77ed1dcd3c2f4fdddc5d1c56d86eb12139b8f",
+      "artifacts": [
+        {
+          "name": "nanolang-5.2.0-windows-arm64.zip",
+          "sha256": "b053d5bad56efd545ac0d9f68a8211f4c94ec0e66f0fd7dd22c34fd2082cb416"
+        }
+      ]
+    }
+  },
+  "required_platforms": [
+    "linux-amd64",
+    "macos-arm64",
+    "windows-arm64"
+  ],
+  "problems": [],
+  "verdict": "pass"
+}
