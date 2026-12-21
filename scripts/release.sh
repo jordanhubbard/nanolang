@@ -411,11 +411,11 @@ Co-authored-by: factory-droid[bot] <138933559+factory-droid[bot]@users.noreply.g
 
 # Main script
 main() {
+    local publication_root publication_mode
     if [[ "${1:-}" == "--publish-handoff" || "${1:-}" == "--verify-handoff" ]]; then
         if [[ "$#" -ne 2 || -z "$2" ]]; then
             error "I require exactly one external handoff file."
         fi
-        local publication_root publication_mode
         publication_root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
         publication_mode=verify
         if [[ "$1" == "--publish-handoff" ]]; then publication_mode=publish; fi
@@ -459,6 +459,12 @@ main() {
     else
         error "Invalid argument: $ARG (use major, minor, patch, or X.Y.Z)"
     fi
+    case "$NEXT_VERSION" in
+        5.1.0|5.1.1)
+            publication_root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
+            exec python3 -I -B "$publication_root/skills/releasing/publish_handoff.py" ordinary-scope "v$NEXT_VERSION"
+            ;;
+    esac
     check_release_github_work "$NEXT_VERSION"
     
     echo ""
