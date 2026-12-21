@@ -477,7 +477,7 @@ static VOID CALLBACK nl_win_alarm_fired(PVOID context, BOOLEAN fired) {
     TerminateProcess(GetCurrentProcess(), 128 + SIGALRM);
 }
 
-unsigned int alarm(unsigned int seconds) {
+unsigned int nl_win_alarm(unsigned int seconds) {
     if (nl_win_alarm_timer) {
         DeleteTimerQueueTimer(NULL, nl_win_alarm_timer, NULL);
         nl_win_alarm_timer = NULL;

@@ -156,7 +156,9 @@ pid_t nl_win_spawn_shell_group(const char *command, int stdout_fd, int stderr_fd
 int nl_win_child_running(pid_t pid);
 ssize_t nl_win_read_available(int fd, void *buffer, size_t count);
 int kill(pid_t pid, int sig);
-unsigned int alarm(unsigned int seconds);
+/* I keep the compatibility symbol distinct from alarms in static libraries. */
+unsigned int nl_win_alarm(unsigned int seconds);
+#define alarm(seconds) nl_win_alarm(seconds)
 pid_t setsid(void);
 int setpgid(pid_t pid, pid_t pgid);
 pid_t getppid(void);
