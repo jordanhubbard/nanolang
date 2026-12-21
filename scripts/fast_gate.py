@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
-"""I run my fast pre-push gate: strict compiles of my product tools and native test recipes with every available compiler.
+"""I run strict pre-push compiles with every available compiler.
 
-I read direct C recipes from Make previews and share the private union harness flags. I stop at
-assembly and use O3 with Fortify level two for test diagnostics."""
+I preview Make's product and native test recipes and share compile inputs with
+selected private harnesses. I stop at assembly and check optimized ASan/UBSan
+profiles at Fortify level two. When GCC and Clang are both available, I use
+GCC for the common optimized profiles and Clang for my product sweep and
+Clang-specific recipes."""
 import argparse
 import concurrent.futures
-from contextlib import nullcontext
+import hashlib
 import os
 import re
 import shlex
@@ -14,6 +17,9 @@ import subprocess
 import sys
 import tempfile
 import time
+from contextlib import nullcontext
+from functools import partial
+from itertools import chain
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -22,17 +28,31 @@ PAIRED_DROP = {'-o', '-MF', '-MT', '-MQ', '-L', '-l', '-framework', '-Xlinker',
                '-undefined', '-install_name'}
 PAIRED_KEEP = {'-I', '-isystem', '-iquote', '-include', '-imacros', '-isysroot',
                '--sysroot', '-x', '-D', '-U', '-Xpreprocessor'}
-DROP = {'-c', '-S', '-MD', '-MMD', '-MP', '-shared', '-dynamiclib', '-rdynamic',
+DROP = {'-c', '-S', '-fsyntax-only', '-MD', '-MMD', '-MP', '-shared', '-dynamiclib', '-rdynamic',
         '-static', '-pie', '-no-pie'}
 SANITIZER_CFLAGS = ('-Wall -Wextra -Werror -std=c99 -O3 -g -Isrc -D_GNU_SOURCE '
                     '-fsanitize=address,undefined -fno-omit-frame-pointer')
 FORTIFY = ['-U_FORTIFY_SOURCE', '-D_FORTIFY_SOURCE=2']
-TEST_TARGETS = ['test-units', 'test-quick', 'test-file-indirect-queries',
+TEST_TARGETS = ['test-units', 'test-quick', 'test-impl-tail', 'test-examples-regressions',
+                'test-file-indirect-queries',
                 'test-file-indirect-runtime', 'test-file-indirect-dispatch',
                 'test-file-indirect-public']
 
 sys.path.insert(0, str(ROOT))
-from tests import union_field_compile_profiles
+from tests import (
+    binding_compile_profile, record_heap_compile_profiles, record_query_compile_profiles,
+    test_file_cyclic_runtime, test_file_indirect_dispatch, test_file_indirect_flow,
+    test_file_indirect_hosted, test_file_indirect_public, test_file_indirect_runtime,
+    test_file_indirect_targets, test_record_array_vm, test_record_map_borrowed,
+    test_record_map_boundary, test_record_map_delete, test_record_map_execution,
+    test_record_map_heap, test_record_map_image, test_record_map_import, test_record_map_native,
+    test_record_map_observation, test_record_map_ordinary_heap, test_record_map_origins,
+    test_record_map_preparation, test_record_map_public_prepare, test_record_map_publication,
+    test_record_map_runtime, test_record_map_string, test_record_map_string_heap,
+    test_union_field_execution, test_union_field_image, test_union_field_native_target,
+    test_union_field_proof, union_field_compile_profiles,
+)
+from tests.file_binding_corpus import corpus
 
 
 def make_env():
@@ -72,6 +92,8 @@ def recipe_commands(compiler, text):
         for end, word in enumerate([*words, ';']):
             if word and set(word) <= set(';&|'):
                 recipe = words[start:end]
+                if recipe and recipe[0] in {'then', 'do', 'else'}:
+                    recipe = recipe[1:]
                 if recipe and recipe[0] == compiler:
                     yield recipe[1:]
                 start = end + 1
@@ -100,11 +122,151 @@ def compile_profile(words):
 
 
 def diagnostic_command(compiler, flags, source, optimize, fortify=False):
-    flags = [word for word in flags if not re.fullmatch(r'-O(?:[0-3sgz]|fast)?', word)]
+    # I need optimization diagnostics and sanitizer instrumentation. I omit debug info
+    # because these assembly outputs are discarded.
+    flags = [word for word in flags if not re.fullmatch(r'-O(?:[0-3sgz]|fast)?|-g[0-3]?', word)]
     if fortify:
         flags.extend(FORTIFY)
     # I stop before assembly so the host assembler cannot mask compiler diagnostics.
     return [compiler, *flags, optimize, '-S', source, '-o', os.devnull]
+
+
+def preview_tests(compiler, assignments):
+    pending = TEST_TARGETS
+    seen = set(pending)
+    previews = []
+    while pending:
+        preview = make_preview(compiler, pending, assignments)
+        previews.append(preview)
+        recursive = set(re.findall(r'^make --no-print-directory (test-[\w-]+)$', preview, re.M))
+        pending = sorted(recursive - seen)
+        seen.update(pending)
+    return '\n'.join(previews)
+
+
+def binding_profiles(temp):
+    for kind in binding_compile_profile.KINDS:
+        work = temp / ('binding-' + kind)
+        work.mkdir()
+        corpus(ROOT, work, kind)
+        flags = binding_compile_profile.compile_flags(ROOT, work, shlex.split(SANITIZER_CFLAGS))
+        for mode in ('linked', 'instrumented'):
+            hooks = binding_compile_profile.provider_hooks(ROOT, mode)
+            for source in binding_compile_profile.provider_sources(kind):
+                yield source, [*flags, *hooks]
+            yield f'tests/test_nsi_{kind}_binding.c', [
+                *flags, *binding_compile_profile.fixture_hooks(mode)]
+        for source in ('tests/test_nsi.c', 'tests/test_nsi_gen.c', 'src/nsi_gen.c',
+                       f'tests/test_nsi_{kind}_plan.c', *binding_compile_profile.neighbor_sources(kind)):
+            yield source, flags
+
+
+def private_file_profiles(base):
+    dispatch = test_file_indirect_dispatch
+    public = test_file_indirect_public
+    hosted = test_file_indirect_hosted
+    carrier = test_file_cyclic_runtime
+    for harness in (test_file_indirect_targets, test_file_indirect_flow):
+        flags = harness.compile_flags(base)
+        for instrument in (False, True):
+            sources, mode = harness.compile_inputs(instrument)
+            for source in sources:
+                yield source, [*flags, *mode]
+    for instrument in (False, True):
+        mode = ['-DHOSTED_INSTRUMENT'] if instrument else []
+        for harness, fixture in ((hosted, hosted.FIXTURE),
+                                 (carrier, test_file_indirect_runtime.FileIndirectRuntime.fixture)):
+            flags = harness.compile_flags(base, False)
+            for _, source, hooks in harness.provider_profiles(instrument):
+                yield source, [*flags, *hooks]
+            yield fixture, [*flags, *mode]
+
+    for providers, fixtures, is_public in (
+        (dispatch.PROVIDERS, [dispatch.DISPATCH_FIXTURE], False),
+        (public.PROVIDERS, [dispatch.DISPATCH_FIXTURE, public.PUBLIC_FIXTURE], True),
+    ):
+        flags = dispatch.compile_flags(base, False, public=is_public)
+        for instrument in (False, True):
+            for _, source, hooks in dispatch.provider_profiles(providers, instrument):
+                yield source, [*flags, *hooks]
+            mode = ['-DHOSTED_INSTRUMENT'] if instrument else []
+            for source in [*fixtures, dispatch.NATIVE_BUFFER]:
+                yield source, [*flags, *mode, '-DFILE_INDIRECT_CAPTURE']
+            yield fixtures[-1], [*flags, *mode]
+
+
+def private_record_profiles(base, temp):
+    runtime = test_record_map_runtime
+    fixtures = [
+        runtime.RecordMapRuntime, test_record_map_delete.RecordMapDelete,
+        test_record_map_string.RecordMapString, test_record_map_observation.RecordMapObservation,
+        test_record_map_import.RecordMapImport, test_record_map_public_prepare.RecordMapPublicPrepare,
+        test_record_map_borrowed.RecordMapBorrowed,
+    ]
+    for threaded in (False, True):
+        flags = runtime.compile_flags(base, threaded)
+        for source in test_record_array_vm.PROVIDERS:
+            if source != 'src/nanovm/vm.c':
+                yield source, [*flags, *runtime.ALLOCATION_FLAGS]
+        yield runtime.ALLOCATOR, flags
+        for fixture in fixtures:
+            yield fixture.harness_source, flags
+
+    for harness in (test_record_array_vm, test_record_map_preparation):
+        for threaded in ((False, True) if harness is test_record_array_vm else (False,)):
+            dispatch_flags = ['-DNANO_NO_COMPUTED_GOTO'] if harness is test_record_array_vm and not threaded else []
+            flags = [*harness.compile_flags(base), *dispatch_flags]
+            for observed in (False, True):
+                hooks = runtime.ALLOCATION_FLAGS if observed else ()
+                for source in harness.PROVIDERS:
+                    if not observed or source != 'src/nanovm/vm.c':
+                        yield source, [*flags, *hooks]
+                fixture_flags = [*flags, *([harness.WHITEBOX] if observed else [])]
+                yield harness.FIXTURE, fixture_flags
+                yield runtime.ALLOCATOR, fixture_flags
+
+    query = record_query_compile_profiles
+    flags = query.compile_flags(base)
+    queries = (
+        test_record_map_boundary, test_record_map_execution, test_record_map_image,
+        test_record_map_origins, test_record_map_publication, test_union_field_execution,
+        test_union_field_image, test_union_field_native_target, test_union_field_proof,
+    )
+    for observed in (False, True):
+        hooks = query.ALLOCATION_FLAGS if observed else ()
+        for source in query.provider_sources(observed):
+            yield source, [*flags, *hooks]
+        for harness in queries:
+            mode = [harness.WHITEBOX] if observed else []
+            yield harness.FIXTURE, [*flags, *mode]
+            yield query.ALLOCATOR, [*flags, *mode]
+
+    native = test_record_map_native
+    flags = native.compile_flags(base)
+    for allocator in (False, True):
+        hooks = query.ALLOCATION_FLAGS if allocator else ()
+        for source in native.provider_sources(allocator):
+            yield source, [*flags, *hooks]
+        fixture, mode = native.fixture_profile(allocator)
+        yield fixture, [*flags, *mode]
+        yield query.ALLOCATOR, [*flags, *mode]
+
+    heap = record_heap_compile_profiles
+    work = temp / 'record-map-heap'
+    work.mkdir()
+    for harness in (test_record_map_heap, test_record_map_ordinary_heap, test_record_map_string_heap):
+        flags = heap.compile_flags(base, harness.RUNTIME)
+        for source in heap.PROVIDERS:
+            yield heap.provider_input(ROOT, work, source), [*flags, *query.ALLOCATION_FLAGS]
+        yield harness.FIXTURE, flags
+        yield query.ALLOCATOR, flags
+
+
+def define_options(flags):
+    """I keep the order of recipe definitions and undefinitions."""
+    args = iter(flags)
+    return tuple(arg + next(args) if arg in ('-D', '-U') else arg
+                 for arg in args if arg.startswith(('-D', '-U')))
 
 
 def detect_compilers():
@@ -122,7 +284,7 @@ def detect_compilers():
     return found
 
 
-def compile_commands(compiler, family, temp, optimize):
+def compile_commands(compiler, family, temp, optimize, clang_only=False):
     commands = []
     for words in recipe_commands(compiler, make_preview(compiler, TARGETS)):
         if '-c' not in words:
@@ -132,34 +294,91 @@ def compile_commands(compiler, family, temp, optimize):
                         for source in sources)
     if not commands:
         raise ValueError('I found no product compile commands in my dry run.')
+    if clang_only and sys.platform != 'darwin':
+        return list(dict.fromkeys(map(tuple, commands))), set()
 
     prefix = temp / 'websocket'
-    assignments = [f'WEBSOCKET_PUBLIC_TEST_PREFIX={prefix}', f'CFLAGS={SANITIZER_CFLAGS}']
-    text = make_preview(compiler, TEST_TARGETS, assignments)
-    recursive = sorted(set(re.findall(r'^make --no-print-directory (test-[\w-]+)$', text, re.M))
-                       - set(TEST_TARGETS))
-    if recursive:
-        text += '\n' + make_preview(compiler, recursive, assignments)
+    obj_dir = temp / 'objects'
+    assignments = [f'WEBSOCKET_PUBLIC_TEST_PREFIX={prefix}', f'OBJ_DIR={obj_dir}']
+    text = preview_tests(compiler, [*assignments, f'CFLAGS={SANITIZER_CFLAGS}'])
     stage_public_headers(prefix)
     covered = set()
+    managed = 'src/nanoisa/nvm2llvm.c'
+    sanitizer_profiles = set()
     for words in recipe_commands(compiler, resolve_pkg_config(text)):
-        if not any(word.startswith('tests/') and word.endswith('.c') for word in words):
+        flags, sources = compile_profile(words)
+        if ('-fblocks' in flags and family != 'clang') or (clang_only and '-fblocks' not in flags):
             continue
+        for source in sources:
+            includes = [f'-I{obj_dir / "nanoisa"}'] if source == managed else []
+            commands.append(diagnostic_command(compiler, [*flags, *includes], source, '-O3', fortify=True))
+            sanitizer_profiles.add((source, define_options(flags)))
+        covered.update(source for source in sources if source.startswith('tests/'))
+    if not covered:
+        raise ValueError('I found no native C fixtures in my Make test preview.')
+    if clang_only:
+        return list(dict.fromkeys(map(tuple, commands))), covered
+
+    # A command-line CFLAGS assignment takes precedence over target-specific Make flags.
+    for words in recipe_commands(compiler, resolve_pkg_config(preview_tests(compiler, assignments))):
         flags, sources = compile_profile(words)
         if '-fblocks' in flags and family != 'clang':
             continue
         for source in sources:
-            commands.append(diagnostic_command(compiler, flags, source, '-O3', fortify=True))
-        covered.update(source for source in sources if source.startswith('tests/'))
-    if not covered:
-        raise ValueError('I found no native C fixtures in my Make test preview.')
+            if (source, define_options(flags)) not in sanitizer_profiles:
+                flags_with_sanitizers = [*flags, '-fsanitize=address,undefined', '-fno-omit-frame-pointer']
+                commands.append(diagnostic_command(compiler, flags_with_sanitizers, source, '-O3', fortify=True))
+                if source.startswith('tests/'):
+                    covered.add(source)
 
-    for source, flags in union_field_compile_profiles.profiles():
-        commands.append(diagnostic_command(compiler, [*shlex.split(SANITIZER_CFLAGS), *flags],
-                                           source, '-O3', fortify=True))
+    base = shlex.split(SANITIZER_CFLAGS)
+    private_union = ((source, [*base, *flags]) for source, flags in union_field_compile_profiles.profiles())
+    for source, flags in chain(private_union, private_file_profiles(base),
+                               private_record_profiles(base, temp), binding_profiles(temp)):
+        commands.append(diagnostic_command(compiler, flags, source, '-O3', fortify=True))
         if source.startswith('tests/'):
             covered.add(source)
     return list(dict.fromkeys(map(tuple, commands))), covered
+
+
+def preprocessor_independent_flags(command, track_macro_uses):
+    args = iter(command[1:-4])
+    compiler_flags = []
+    paired = {'-I', '-isystem', '-iquote'}
+    attached = ('-I',)
+    if track_macro_uses:
+        paired.update(('-D', '-U'))
+        attached += ('-D', '-U')
+    for flag in args:
+        if flag in paired:
+            next(args)
+        elif not flag.startswith(attached):
+            compiler_flags.append(flag)
+    return command[0], source_of(command), tuple(compiler_flags)
+
+
+def preprocessed_input(command, track_macro_uses):
+    # GCC -dU emits definitions that expand and definitions or undefinitions whose
+    # presence is tested. The digest preserves those differences as well as the tokens.
+    macro_dump = ['-dU'] if track_macro_uses else []
+    result = subprocess.run([command[0], *command[1:-4], '-E', *macro_dump, source_of(command)],
+                            cwd=ROOT, capture_output=True)
+    if result.returncode or result.stderr:
+        # The original command reports preprocessing diagnostics with its own options.
+        return tuple(command)
+    return preprocessor_independent_flags(command, track_macro_uses), hashlib.sha256(result.stdout).digest()
+
+
+def unique_inputs(pool, commands, track_macro_uses=False):
+    """I share assembly compiles after checking equivalent preprocessor inputs."""
+    repeated = {}
+    for command in commands:
+        key = preprocessor_independent_flags(command, track_macro_uses)
+        repeated.setdefault(key, []).append(command)
+    variants = [command for group in repeated.values() if len(group) > 1 for command in group]
+    fingerprint = partial(preprocessed_input, track_macro_uses=track_macro_uses)
+    unique = dict(zip(pool.map(fingerprint, variants), variants))
+    return [group[0] for group in repeated.values() if len(group) == 1] + list(unique.values())
 
 
 def stage_public_headers(prefix):
@@ -210,11 +429,30 @@ def source_of(command):
     return command[-3]
 
 
+def prepare_compiler_inputs(directory, commands):
+    if 'src/nanoisa/nvm2llvm.c' not in map(source_of, commands):
+        return
+    obj_dir = directory / 'objects'
+    environment = make_env()
+    if 'NMS_RUNTIME_OPT' not in environment and not shutil.which('opt'):
+        clang = shlex.split(environment.get('NMS_RUNTIME_CLANG', 'clang'))
+        version = subprocess.check_output([*clang, '--version'], text=True, timeout=10)
+        major = re.search(r'clang version (\d+)', version)
+        if major and (opt := shutil.which('opt-' + major[1])):
+            environment['NMS_RUNTIME_OPT'] = opt
+    result = subprocess.run(
+        ['make', '--no-print-directory', f'OBJ_DIR={obj_dir}', 'managed-runtime-package'],
+        cwd=ROOT, env=environment, text=True, capture_output=True, timeout=180)
+    if result.returncode:
+        raise ValueError('I could not generate my managed runtime header:\n' + result.stdout + result.stderr)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     # I can see the host CPU count even when a container grants only four cores.
     parser.add_argument('--jobs', type=int, default=min(os.cpu_count() or 1, 4))
-    parser.add_argument('--compilers', default='', help='I limit the run to a comma-separated subset of gcc,clang.')
+    parser.add_argument('--compilers', default='',
+                        help='I run all applicable profiles for the selected gcc,clang subset.')
     parser.add_argument('--optimize', default='-O2', help='I add this level so uninitialized analysis runs.')
     parser.add_argument('--source', action='append', metavar='PATH',
                         help='I compile only this planned translation unit. I accept repeated paths.')
@@ -232,32 +470,43 @@ def main():
     failed = 0
     for name in wanted:
         started = time.monotonic()
-        with tempfile.TemporaryDirectory(prefix='nanolang-fast-') as directory:
+        with tempfile.TemporaryDirectory(prefix='nanolang-fast-') as storage:
+            directory = Path(storage)
             try:
-                commands, covered = compile_commands(available[name], name, Path(directory), args.optimize)
+                # GCC supplies the optimized hosted diagnostics when both compilers are
+                # available. I keep Clang's product sweep and its Darwin Blocks recipes.
+                clang_only = name == 'clang' and 'gcc' in wanted and not (args.compilers or args.source)
+                commands, covered = compile_commands(
+                    available[name], name, directory, args.optimize, clang_only=clang_only)
+                if args.source:
+                    missing_sources = set(args.source) - {source_of(command) for command in commands}
+                    if missing_sources:
+                        parser.error('I found no compiler recipes for ' + ', '.join(sorted(missing_sources)))
+                    commands = [command for command in commands if source_of(command) in args.source]
+                    covered.intersection_update(args.source)
+                prepare_compiler_inputs(directory, commands)
             except (ValueError, OSError, subprocess.SubprocessError) as error:
                 print(str(error), file=sys.stderr)
                 return 2
-            if args.source:
-                missing_sources = set(args.source) - {source_of(command) for command in commands}
-                if missing_sources:
-                    parser.error('I found no compiler recipes for ' + ', '.join(sorted(missing_sources)))
-                commands = [command for command in commands if source_of(command) in args.source]
-                covered.intersection_update(args.source)
-            print(f'{name}: I selected {len(commands)} compiles covering {len(covered)} test C files.',
+            print(f'{name}: I planned {len(commands)} profiles covering {len(covered)} test C files.',
                   flush=True)
+            bad = 0
             with concurrent.futures.ThreadPoolExecutor(args.jobs) as pool:
-                results = list(pool.map(run, commands))
-        bad = [item for item in results if item[1] != 0]
-        failed += len(bad)
-        print(f'{name} ({available[name]}): {len(results)} compiles, {len(bad)} failed, '
-              f'{time.monotonic() - started:.1f}s')
-        for command, _, output in bad[:20]:
-            lines = output.splitlines()
-            errors = [line for line in lines if 'error' in line][:3] or lines[-3:]
-            print(f'  FAIL {source_of(command)} ({shlex.join(command)})')
-            for line in errors:
-                print('    ' + line[:200])
+                unique = unique_inputs(pool, commands, track_macro_uses=name == 'gcc')
+                print(f'{name}: I compile {len(unique)} distinct inputs after preprocessing.', flush=True)
+                for command, status, output in pool.map(run, unique):
+                    if not status:
+                        continue
+                    bad += 1
+                    if bad <= 20:
+                        lines = output.splitlines()
+                        errors = [line for line in lines if 'error' in line][:3] or lines[-3:]
+                        print(f'  FAIL {source_of(command)} ({shlex.join(command)})')
+                        for line in errors:
+                            print('    ' + line[:200], flush=True)
+        failed += bad
+        print(f'{name} ({available[name]}): {len(unique)} compiles, {bad} failed, '
+              f'{time.monotonic() - started:.1f}s', flush=True)
     print('fast gate: ' + ('FAILED' if failed else 'ok'))
     return 1 if failed else 0
 

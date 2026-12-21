@@ -7199,7 +7199,7 @@ test-owned-effect-c-source: nano_virt nano_vm nvm2c
 
 # I enforce rows 10685 and 10688: native NanoISA products carry no VM and no transpiler source exists.
 # I run strict GCC and Clang diagnostics on my product tools, direct native test
-# recipes and private union profiles. I also run my relink fixture.
+# recipes and shared private harness profiles. I also run my relink fixture.
 .PHONY: check-fast
 check-fast:
 	python3 scripts/fast_gate.py $(FAST_GATE_ARGS)

@@ -12,14 +12,24 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def compile_flags(extra):
+    return ["-std=c11", "-D_DEFAULT_SOURCE", "-g", "-O1", "-Wall", "-Wextra", "-Werror", *extra]
+
+
+def compile_inputs(instrument):
+    sources = ["tests/nanoisa/test_file_indirect_targets.c", "src/nanoisa/service_file_nominal.c", "src/nsi_file_plan.c"]
+    if not instrument:
+        sources += ["src/nanoisa/service_file_nominal_plan.c", "src/nanoisa/file_flow.c"]
+    return sources, (["-DFLOW_INSTRUMENT"] if instrument else [])
+
+
 class FileIndirectTargets(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.artifacts = Path(tempfile.mkdtemp(prefix="nano-file-indirect_targets-"))
         print(f"I retain indirect target query artifacts at {cls.artifacts}", flush=True)
         cls.compiler = shlex.split(os.environ.get("NANO_FILE_INDIRECT_TARGETS_CC", "cc"))
-        cls.flags = ["-std=c11", "-D_DEFAULT_SOURCE", "-g", "-O1", "-Wall", "-Wextra", "-Werror"]
-        cls.flags += shlex.split(os.environ.get("NANO_FILE_INDIRECT_TARGETS_CFLAGS", ""))
+        cls.flags = compile_flags(shlex.split(os.environ.get("NANO_FILE_INDIRECT_TARGETS_CFLAGS", "")))
         cls.objects = shlex.split(os.environ["FILE_INDIRECT_TARGETS_OBJECTS"])
         cls.ldflags = shlex.split(os.environ.get("FILE_INDIRECT_TARGETS_LDFLAGS", "-lm -lcrypto"))
 
@@ -88,11 +98,9 @@ class FileIndirectTargets(unittest.TestCase):
 
     def qualify(self, name, instrument):
         executable = self.artifacts / name
-        sources = ["tests/nanoisa/test_file_indirect_targets.c", "src/nanoisa/service_file_nominal.c", "src/nsi_file_plan.c"]
-        if not instrument:
-            sources += ["src/nanoisa/service_file_nominal_plan.c", "src/nanoisa/file_flow.c"]
-        command = [*self.compiler, *self.flags, *(["-DFLOW_INSTRUMENT"] if instrument else []),
-                   *sources, *self.objects, *self.ldflags, "-o", str(executable)]
+        sources, mode = compile_inputs(instrument)
+        command = [*self.compiler, *self.flags, *mode, *sources,
+                   *self.objects, *self.ldflags, "-o", str(executable)]
         self.command(f"{name}-build", command)
         stdout = self.command(f"{name}-run", [str(executable)])
         self.assertIn(b"private indirect target checks; no pending module execution", stdout)

@@ -11,6 +11,17 @@ from tests import test_record_array_vm
 
 PROVIDERS = test_record_array_vm.PROVIDERS
 
+FIXTURE = 'tests/nanoisa/test_record_map_preparation.c'
+WHITEBOX = '-DVM_RM_WHITEBOX'
+
+
+def compile_flags(extra):
+    flags = [*extra,
+        '-std=c11', '-D_DEFAULT_SOURCE', '-g', '-O1', '-Wall', '-Wextra', '-Werror',
+        '-DNANO_RECORD_MAP_PRIVATE_PREPARATION', '-DNANO_NO_COMPUTED_GOTO', '-Isrc', '-Isrc/nanoisa']
+    return flags
+
+
 class RecordMapPreparation(unittest.TestCase):
     command = test_file_cyclic.FileCyclic.command
 
@@ -19,9 +30,7 @@ class RecordMapPreparation(unittest.TestCase):
         cls.artifacts = Path(tempfile.mkdtemp(prefix='nano-record-map-preparation-'))
         print(f'I retain preparation artifacts at {cls.artifacts}', flush=True)
         cls.cc = shlex.split(os.environ.get('RECORD_ARRAY_VM_CC', 'cc'))
-        cls.flags = [*shlex.split(os.environ.get('RECORD_ARRAY_VM_CFLAGS', '')),
-            '-std=c11', '-D_DEFAULT_SOURCE', '-g', '-O1', '-Wall', '-Wextra', '-Werror',
-            '-DNANO_RECORD_MAP_PRIVATE_PREPARATION', '-DNANO_NO_COMPUTED_GOTO', '-Isrc', '-Isrc/nanoisa']
+        cls.flags = compile_flags(shlex.split(os.environ.get('RECORD_ARRAY_VM_CFLAGS', '')))
         names = {Path(source).stem for source in PROVIDERS}
         cls.objects = [obj for obj in shlex.split(os.environ['RECORD_ARRAY_VM_OBJECTS'])
                        if Path(obj).stem not in names]
@@ -42,8 +51,8 @@ class RecordMapPreparation(unittest.TestCase):
                 [*self.cc, *self.flags, *(['-DRA_ALLOC_WRAP', '-include', 'tests/nanoisa/record_array_alloc.h'] if observed else []), '-c', source, '-o', str(obj)])
             products.append(str(obj))
         exe = self.artifacts / (mode + '-preparation')
-        self.command(mode + '-harness-build', [*self.cc, *self.flags, *(['-DVM_RM_WHITEBOX'] if observed else []),
-            'tests/nanoisa/test_record_map_preparation.c', 'tests/nanoisa/record_array_alloc.c',
+        self.command(mode + '-harness-build', [*self.cc, *self.flags, *([WHITEBOX] if observed else []),
+            FIXTURE, 'tests/nanoisa/record_array_alloc.c',
             *products, *self.objects, *self.ldflags, '-o', str(exe)])
         output = self.command(mode + '-preparation-run', [str(exe), *shlex.split(os.environ.get('RECORD_MAP_MODULES', ''))])
         self.assertIn(b'private map preparation and independence; execution remains refused', output)
