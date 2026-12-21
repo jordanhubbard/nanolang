@@ -4878,3 +4878,5 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-21T23:01:33Z] I wait for delayed release PR checks and require a successful sanitizer verdict under the proposed merge policy (#1051, #1755). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-21T23:02:46Z] I size the sanitizer registration wait for both bootstrap stages and the unit-shard stage in the #1053 producer (#1755). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-21T23:21:35Z] I honor hosted optimization flags in my fast gate, share equivalent compiler inputs, and clear GCC 15 diagnostics (#1046). (task:01a274ef, by:Software Engineer/software_engineer)
+
+- [2026-12-21T23:26:16Z] I verify both complete Darwin snapshot receipts, locate the October refusal at the selected cc1as hash check, and record the integrated rerun for #980. (task:01a274ef, by:Software Engineer/software_engineer)
