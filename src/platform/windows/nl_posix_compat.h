@@ -153,6 +153,8 @@ int nl_win_is_reexec_role(const char *role);
  * to the given descriptors (-1 inherits). */
 pid_t nl_win_spawn_shell(const char *command, int stdout_fd, int stderr_fd);
 pid_t nl_win_spawn_shell_group(const char *command, int stdout_fd, int stderr_fd, int grouped);
+int nl_win_spawn_pty(pid_t *pid, const char *file, char *const argv[],
+                     char *const envp[], void *console);
 int nl_win_child_running(pid_t pid);
 ssize_t nl_win_read_available(int fd, void *buffer, size_t count);
 int kill(pid_t pid, int sig);

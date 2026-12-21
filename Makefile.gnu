@@ -2383,6 +2383,9 @@ $(BIN_DIR)/nano_forth: $(FORTH_DIR)/forth_repl.c $(FORTH_OBJECTS) $(NANOVM_OBJEC
 
 $(BIN_DIR)/forth: $(BIN_DIR)/nano_forth
 	cp $< $@
+ifeq ($(NL_WINDOWS),1)
+	cp $< $@$(EXE)
+endif
 
 .PHONY: nano_forth
 nano_forth: $(BIN_DIR)/forth

@@ -6,6 +6,10 @@
  * pretending to succeed. */
 #if defined(_WIN32)
 
+#ifndef NTDDI_VERSION
+#define NTDDI_VERSION NTDDI_WIN10_RS5
+#endif
+
 /* I need the real CRT names inside this file. */
 #undef system
 #undef popen
@@ -843,6 +847,46 @@ static HANDLE nl_win_open_for_child(const char *path, int oflag) {
     SECURITY_ATTRIBUTES security = { sizeof(security), NULL, TRUE };
     return CreateFileA(target, access, FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE,
                        &security, disposition, FILE_ATTRIBUTE_NORMAL, NULL);
+}
+
+/* I attach the child to its pseudoconsole and retain normal wait/kill ownership. */
+int nl_win_spawn_pty(pid_t *pid, const char *file, char *const argv[],
+                     char *const envp[], void *console) {
+    char program[PATH_MAX];
+    if (nl_win_resolve_program(file, 1, program, sizeof(program)) != 0) return ENOENT;
+    char *command = nl_win_command_line(argv);
+    char *environment = envp ? nl_win_environment_block(envp) : NULL;
+    SIZE_T size = 0;
+    InitializeProcThreadAttributeList(NULL, 1, 0, &size);
+    LPPROC_THREAD_ATTRIBUTE_LIST attributes = malloc(size);
+    BOOL initialized = attributes && InitializeProcThreadAttributeList(attributes, 1, 0, &size);
+    int result = ENOMEM;
+    if (initialized && command && (!envp || environment)) {
+        STARTUPINFOEXA startup = {0};
+        startup.StartupInfo.cb = sizeof(startup);
+        startup.lpAttributeList = attributes;
+        PROCESS_INFORMATION child = {0};
+        result = ENOEXEC;
+        if (UpdateProcThreadAttribute(attributes, 0, PROC_THREAD_ATTRIBUTE_PSEUDOCONSOLE,
+                                      console, sizeof(HANDLE), NULL, NULL) &&
+            CreateProcessA(program, command, NULL, NULL, FALSE, EXTENDED_STARTUPINFO_PRESENT,
+                           environment, NULL, &startup.StartupInfo, &child)) {
+            CloseHandle(child.hThread);
+            if (nl_win_track_child((pid_t)child.dwProcessId, child.hProcess, NULL)) {
+                *pid = (pid_t)child.dwProcessId;
+                result = 0;
+            } else {
+                TerminateProcess(child.hProcess, 127);
+                CloseHandle(child.hProcess);
+                result = EAGAIN;
+            }
+        }
+    }
+    if (initialized) DeleteProcThreadAttributeList(attributes);
+    free(attributes);
+    free(environment);
+    free(command);
+    return result;
 }
 
 static int nl_win_spawn(pid_t *pid, const char *file, int search_path,
