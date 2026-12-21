@@ -4593,6 +4593,8 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-19T10:03:42Z] I release activation-owned binding metadata in C interpreter calls, handlers, and for-in loops, with exact allocation checks in test-eval (#1139) (task:01a2871c, by:Software Engineer/software_engineer)
 
 - [2026-12-21T07:07:06Z] I verify my hosted Ubuntu qualification resource and log receipts and classify stalled snapshot downloads and Darwin capture-tool refusals (task:01a274ef, by:Software Engineer/software_engineer)
+
+- [2026-12-21T19:38:33Z] I read ANSI job logs with current and older GitHub CLI versions and report unexpected retrieval errors (#1048). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-21T06:36:15Z] I split my instrumented unit suite into six checkpoint-backed shards and make sanitizer failures block CI (task:01a274ef, by:Software Engineer/software_engineer)
 
 - [2026-12-21T19:21:36Z] I restore sanitizer fixture tool and link closure, exercise default shadow deadlines, and share my evaluator fixture (#1053, #1753, #1757) (task:01a274ef, by:Software Engineer/software_engineer)
