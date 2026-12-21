@@ -5,8 +5,23 @@ import shlex
 import subprocess
 import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def native_test_cc():
+    return shlex.split(os.environ.get('NANO_NATIVE_TEST_CC') or os.environ.get('CC') or 'cc')
+
+
+def leak_check_env():
+    env = os.environ.copy()
+    # I require an exit-time leak check even when the surrounding suite disables it.
+    required = 'detect_leaks=1:leak_check_at_exit=1:exitcode=23'
+    for name in ('ASAN_OPTIONS', 'LSAN_OPTIONS'):
+        inherited = env.get(name)
+        env[name] = f'{inherited}:{required}' if inherited else required
+    return env
 
 
 class NativeCallables(unittest.TestCase):
@@ -27,10 +42,24 @@ class NativeCallables(unittest.TestCase):
         return source
 
     def sanitized(self, source, binary):
-        self.checked([*shlex.split(os.environ.get('NANO_NATIVE_TEST_CC', os.environ.get('CC', 'cc'))),
+        self.checked([*native_test_cc(),
                       '-std=c11', '-O0', '-g', '-Wall', '-Wextra', '-Werror',
                       '-fsanitize=address,undefined', '-fno-sanitize-recover=all', source, '-o', binary])
-        return self.checked([binary], env={**os.environ})
+        return self.checked([binary], env=leak_check_env())
+
+    def test_sanitized_runner_reports_leaks_despite_inherited_options(self):
+        with tempfile.TemporaryDirectory(prefix='nano-native-leak-') as tmp:
+            work = Path(tmp)
+            source = work / 'leak.c'
+            source.write_text('#include <stdlib.h>\n'
+                              'int main(void) {\n'
+                              '    void *volatile leaked = malloc(64);\n'
+                              '    return leaked == NULL;\n'
+                              '}\n')
+            disabled = 'detect_leaks=0:leak_check_at_exit=0:exitcode=0'
+            with patch.dict(os.environ, ASAN_OPTIONS=disabled, LSAN_OPTIONS=disabled):
+                with self.assertRaisesRegex(AssertionError, 'LeakSanitizer: detected memory leaks'):
+                    self.sanitized(source, work / 'program')
 
     def test_many_targets_share_exclusive_dispatch_temporaries(self):
         branches = ''.join(f'LOAD_LOCAL 0\nPUSH_I64 {i}\nEQ\nJMP_FALSE next{i}\n'
@@ -150,9 +179,9 @@ class NativeCallables(unittest.TestCase):
                 '    int result = got.kind == 11 && got.integer == 0 ? 0 : 3;\n'
                 '    narr_release_owned(); return result;\n}\n')
             binary = work / 'program'
-            self.checked([*shlex.split(os.environ.get('NANO_NATIVE_TEST_CC', os.environ.get('CC', 'cc'))), '-std=c11', '-O0', '-g', '-Wall', '-Wextra', '-Werror',
+            self.checked([*native_test_cc(), '-std=c11', '-O0', '-g', '-Wall', '-Wextra', '-Werror',
                           '-fsanitize=address,undefined', '-fno-sanitize-recover=all', source, '-o', binary])
-            env = {**os.environ}
+            env = leak_check_env()
             for push in (0, 1):
                 self.checked([binary, 11, push], env=env)
                 for tag in (0, 1, 5):
@@ -215,9 +244,9 @@ class NativeCallables(unittest.TestCase):
                 '    r.f[0] = strtoll(argv[3], NULL, 10);\n'
                 '    return nl_apply(&r) == 42 ? 0 : 3;\n}\n')
             binary = work / 'program'
-            self.checked([*shlex.split(os.environ.get('NANO_NATIVE_TEST_CC', os.environ.get('CC', 'cc'))), '-std=c11', '-O0', '-g', '-Wall', '-Wextra', '-Werror',
+            self.checked([*native_test_cc(), '-std=c11', '-O0', '-g', '-Wall', '-Wextra', '-Werror',
                           '-fsanitize=address,undefined', '-fno-sanitize-recover=all', source, '-o', binary])
-            env = {**os.environ}
+            env = leak_check_env()
             self.checked([binary, 13, 11, 0], env=env)
             for storage, tag, target in ((0, 11, 0), (13, 1, 0), (13, 0, 0),
                                          (13, 11, -1), (13, 11, 999), (13, 11, 1)):
@@ -244,9 +273,9 @@ class NativeCallables(unittest.TestCase):
                 '    nmap_value f = {(uint8_t)atoi(argv[1]), strtoll(argv[2], NULL, 10), NULL};\n'
                 '    return nl_apply(f, 42) == 42 ? 0 : 3;\n}\n')
             binary = work / 'program'
-            self.checked([*shlex.split(os.environ.get('NANO_NATIVE_TEST_CC', os.environ.get('CC', 'cc'))), '-std=c11', '-O0', '-g', '-Wall', '-Wextra', '-Werror',
+            self.checked([*native_test_cc(), '-std=c11', '-O0', '-g', '-Wall', '-Wextra', '-Werror',
                           '-fsanitize=address,undefined', '-fno-sanitize-recover=all', source, '-o', binary])
-            env = {**os.environ}
+            env = leak_check_env()
             self.checked([binary, 11, 0], env=env)
             for tag, target in ((1, 0), (0, 0), (11, -1), (11, 999), (11, 1)):
                 with self.subTest(tag=tag, target=target):

@@ -615,7 +615,7 @@ test-field-metadata-lookup: nano_virt nano_vm nvm2c nvm2c-runtime
 test-quick: test-field-metadata-lookup
 
 .PHONY: test-native-callables
-test-native-callables: nvm2c nanoisa_dump nano_vm
+test-native-callables: nvm2c nanoisa_dump nano_vm nano_virt
 	@python3 -m unittest -v tests.test_native_callables tests.test_native_closures tests.test_native_closure_arrays
 
 .PHONY: test-native-callable-arrays

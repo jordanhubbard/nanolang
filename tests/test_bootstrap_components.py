@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from tests.test_native_callables import leak_check_env, native_test_cc
 
 ROOT = Path(__file__).resolve().parents[1]
 STUB = '''#!/usr/bin/env python3
@@ -53,8 +54,7 @@ class BootstrapComponents(unittest.TestCase):
         with tempfile.TemporaryDirectory(prefix='nano-make-link-flags-') as tmp:
             root = Path(tmp)
             shutil.copyfile(ROOT / 'Makefile.gnu', root / 'Makefile.gnu')
-            cc = shlex.split(os.environ.get('NANO_NATIVE_TEST_CC') or
-                            os.environ.get('CC') or 'cc')
+            cc = native_test_cc()
             (root / 'main.c').write_text('int main(void) { return 0; }\n')
             (root / 'probe.py').write_text(
                 'import os, shlex, subprocess\n'
@@ -77,7 +77,7 @@ class BootstrapComponents(unittest.TestCase):
             root = Path(tmp)
             module, source, obj, binary = [root / name for name in
                                            ('emitter.nvm', 'emitter.c', 'emitter.o', 'emitter')]
-            compiler = shlex.split(os.environ.get('NANO_NATIVE_TEST_CC', os.environ.get('CC', 'cc')))
+            compiler = native_test_cc()
             commands = [
                 [ROOT / 'bin/nano_virt', ROOT / 'src_nano/nanoisa_driver.nano', '--emit-nvm', '-o', module],
                 [ROOT / 'bin/nvm2c', module, '-o', source],
@@ -99,7 +99,7 @@ class BootstrapComponents(unittest.TestCase):
             for command in ([ROOT / 'bin/nano_vm', module], [binary]):
                 result = subprocess.run(list(map(str, command)), cwd=ROOT, capture_output=True,
                                         text=True, timeout=180,
-                                        env={**os.environ})
+                                        env=leak_check_env() if command[0] == binary else None)
                 self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
                 self.assertEqual(result.stdout, 'I passed my NanoISA emitter entry assertions.\n')
 
