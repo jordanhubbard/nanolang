@@ -117,7 +117,7 @@ fn main() -> int {
 }'''+END
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);source=root/'declared.nano';source.write_text(text)
-            for compiler in ('nanoc_c','nano_virt'):
+            for compiler in self.mutation_compilers():
                 with self.subTest(compiler=compiler):
                     output=root/compiler;compiled=self.compile(compiler,source,output)
                     self.assertEqual(compiled.returncode,0,compiled.stdout+compiled.stderr)
@@ -173,15 +173,23 @@ fn main() -> int {
           '(array_set items 0 (match 1 { 1 => First { a: 2 }, _ => Second { a: 9 } }))',
           '(array_push (if c { items } else { other }) Second { a: 2 })',
         ]
+        compilers = self.mutation_compilers()
         with tempfile.TemporaryDirectory() as tmp:
           root=Path(tmp);source=root/'bad.nano';output=root/'prior'
-          for i,statement in enumerate(statements):
+          for statement in statements:
             source.write_text(self.set_program(statement,'1'))
-            for compiler in ('nanoc_c','nano_virt'):
+            for compiler in compilers:
               with self.subTest(case=statement,compiler=compiler):
                 output.write_text('prior-output');p=self.compile(compiler,source,output)
                 self.assertNotEqual(p.returncode,0,p.stdout+p.stderr)
-                self.assertIn('declared nominal record type',p.stdout+p.stderr)
+                diagnostics = p.stdout+p.stderr
+                if compiler == 'selfhost':
+                    self.assertIn('NSType checking failed', diagnostics)
+                    self.assertRegex(diagnostics, r'I require the array mutation value|'
+                                     r'value arms of an if expression to have the same type|'
+                                     r'match arms must return same type')
+                else:
+                    self.assertIn('declared nominal record type', diagnostics)
                 self.assertEqual(output.read_text(),'prior-output')
     def test_array_set_matching_receivers_pass_source_check(self):
         executed=[
@@ -198,11 +206,12 @@ fn main() -> int {
           '(array_set (match 64 { ' + ', '.join(f'{i} => other' for i in range(64))
           + ', 64 => items, _ => other }) 0 First { a: 2 })',
         ]
+        compilers = self.mutation_compilers()
         with tempfile.TemporaryDirectory() as tmp:
           root=Path(tmp);source=root/'good.nano'
           for statement in executed:
             source.write_text(self.set_program(statement,'2'))
-            for compiler in ('nanoc_c','nano_virt'):
+            for compiler in compilers:
               with self.subTest(case=statement,compiler=compiler):
                 output=root/compiler;p=self.compile(compiler,source,output)
                 self.assertEqual(p.returncode,0,p.stdout+p.stderr)
@@ -370,6 +379,7 @@ shadow stored {
     assert (== (at trace 0) 4)
 }
 '''
+        compilers = self.mutation_compilers()
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             source = root / 'mutation.nano'
@@ -422,7 +432,7 @@ fn main() -> int {{
     return 0
 }}
 ''' + END)
-                    for compiler in ('nanoc_c', 'nano_virt'):
+                    for compiler in compilers:
                         with self.subTest(form=form, operation=operation, compiler=compiler):
                             output = root / compiler
                             compiled = self.compile(compiler, source, output)
@@ -451,7 +461,7 @@ fn main() -> int {
             root = Path(tmp)
             source = root / 'float.nano'
             source.write_text(program)
-            for compiler in ('nanoc_c', 'nano_virt'):
+            for compiler in self.mutation_compilers():
                 with self.subTest(compiler=compiler):
                     output = root / compiler
                     compiled = self.compile(compiler, source, output)

@@ -2306,6 +2306,24 @@ fn parse_cond_expression(p: Parser) -> Parser {
     }
 }
 
+# I give a cond value one branch scope and keep an explicit block as that scope.
+fn parser_cond_arm_block(p: Parser, id: int, kind: int, line: int, column: int) -> Parser {
+    if (== kind ParseNodeType.PNODE_BLOCK) { return (parser_with_node p kind id) }
+    let statements: List<ASTStmtRef> = (list_ASTStmtRef_new)
+    (list_ASTStmtRef_push statements ASTStmtRef { node_id: id, node_type: kind })
+    return (parser_store_block p statements line column)
+}
+
+shadow parser_cond_arm_block {
+    let tokens: List<LexerToken> = (tokenize_string "{ return 9 }" "cond-block.nano" (list_CompilerDiagnostic_new))
+    let block: Parser = (parse_expression (parser_new tokens (list_LexerToken_length tokens) "cond-block.nano"))
+    assert (not block.has_error)
+    let arm: Parser = (parser_cond_arm_block block block.last_expr_node_id block.last_expr_node_type 1 1)
+    assert (== arm.last_expr_node_id block.last_expr_node_id)
+    assert (== arm.blocks_count block.blocks_count)
+    assert (parser_always_returns arm arm.last_expr_node_id ParseNodeType.PNODE_BLOCK)
+}
+
 /* Helper: Parse cond clauses recursively */
 fn parse_cond_clauses(p: Parser, line: int, column: int) -> Parser {
     if (parser_is_at_end p) {
@@ -2354,22 +2372,9 @@ fn parse_cond_clauses(p: Parser, line: int, column: int) -> Parser {
                                 if (parser_has_error p_rest) {
                                     return p_rest
                                 } else {
-                                    let else_id: int = p_rest.last_expr_node_id
-                                    let else_type: int = p_rest.last_expr_node_type
-                                    /* Build if expression with single-statement blocks */
-                                    /* Create single-statement blocks for then and else */
-                                    let then_stmts: List<ASTStmtRef> = (list_ASTStmtRef_new)
-                                    let then_stmt: ASTStmtRef = ASTStmtRef { node_id: val_id, node_type: val_type }
-                                    (list_ASTStmtRef_push then_stmts then_stmt)
-                                    let p_then_block: Parser = (parser_store_block p_rest then_stmts line column)
-                                    let then_id: int = p_then_block.last_expr_node_id
-                                    
-                                    let else_stmts: List<ASTStmtRef> = (list_ASTStmtRef_new)
-                                    let else_stmt: ASTStmtRef = ASTStmtRef { node_id: else_id, node_type: else_type }
-                                    (list_ASTStmtRef_push else_stmts else_stmt)
-                                    let p_else_block: Parser = (parser_store_block p_then_block else_stmts line column)
-                                    let else_block_id: int = p_else_block.last_expr_node_id
-                                    return (parser_store_if p_else_block cond_id cond_type then_id else_block_id line column)
+                                    let then_block: Parser = (parser_cond_arm_block p_rest val_id val_type line column)
+                                    let else_block: Parser = (parser_cond_arm_block then_block p_rest.last_expr_node_id p_rest.last_expr_node_type line column)
+                                    return (parser_store_if else_block cond_id cond_type then_block.last_expr_node_id else_block.last_expr_node_id line column)
                                 }
                             }
                         }
@@ -2385,7 +2390,14 @@ shadow parse_cond_expression {
 }
 
 shadow parse_cond_clauses {
-    assert (== 1 1)
+    let tokens: List<LexerToken> = (tokenize_string "(true { return 9 }) (else entries))" "cond-clause.nano" (list_CompilerDiagnostic_new))
+    let parsed: Parser = (parse_cond_clauses (parser_new tokens (list_LexerToken_length tokens) "cond-clause.nano") 1 1)
+    assert (not parsed.has_error)
+    let branch: ASTIf = (parser_get_if parsed parsed.last_expr_node_id)
+    let exiting: ASTBlock = (parser_get_block parsed branch.then_body)
+    assert (== (list_ASTStmtRef_get exiting.statements 0).node_type ParseNodeType.PNODE_RETURN)
+    let continuing: ASTBlock = (parser_get_block parsed branch.else_body)
+    assert (== (list_ASTStmtRef_get continuing.statements 0).node_type ParseNodeType.PNODE_IDENTIFIER)
 }
 
 fn parser_expect_match_arrow(p: Parser) -> Parser { return (parser_expect p (token_arrow)) }
