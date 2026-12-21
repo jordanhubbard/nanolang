@@ -7,6 +7,7 @@
     "cflags": ["-Imodules/readline", "-I/opt/homebrew/opt/readline/include"],
     "c_sources": ["readline_helpers.c"],
     "ldflags": ["-lreadline", "-L/opt/homebrew/opt/readline/lib"],
+    "ldflags_windows": ["-ltermcap"],
     "system_packages": ["readline"],
     "install": {
         "macos": { "brew": "readline" },

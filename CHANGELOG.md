@@ -4870,3 +4870,5 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 
 - [2026-12-21T19:38:33Z] I read ANSI job logs with current and older GitHub CLI versions and report unexpected retrieval errors (#1048). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-21T20:20:43Z] I qualify my expanded GCC fast gate against the 1,200-second budget and make my OpenCL kernel cache copy bounds explicit (#1046). (task:01a274ef, by:Software Engineer/software_engineer)
+
+- [2026-12-21T20:53:33Z] I link my Windows Readline module with Termcap for strict examples qualification (#1750). (task:01a287cb, by:QA Engineer/qa_engineer)

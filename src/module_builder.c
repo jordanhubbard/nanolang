@@ -333,6 +333,9 @@ static char **module_platform_ldflags(const ModuleBuildMetadata *meta, size_t *c
 #elif defined(__FreeBSD__)
     *count = meta->ldflags_freebsd_count;
     return meta->ldflags_freebsd;
+#elif defined(_WIN32)
+    *count = meta->ldflags_windows_count;
+    return meta->ldflags_windows;
 #else
     *count = meta->ldflags_linux_count;
     return meta->ldflags_linux;
@@ -2032,6 +2035,7 @@ static ModuleBuildMetadata* module_load_metadata_at_directory(const char *module
     PARSE_STRING_ARRAY("ldflags_macos", ldflags_macos, ldflags_macos_count);
     PARSE_STRING_ARRAY("ldflags_linux", ldflags_linux, ldflags_linux_count);
     PARSE_STRING_ARRAY("ldflags_freebsd", ldflags_freebsd, ldflags_freebsd_count);
+    PARSE_STRING_ARRAY("ldflags_windows", ldflags_windows, ldflags_windows_count);
     PARSE_STRING_ARRAY("frameworks", frameworks, frameworks_count);
     PARSE_STRING_ARRAY("dependencies", dependencies, dependencies_count);
     PARSE_STRING_ARRAY("system_packages", system_packages, system_packages_count);
@@ -2245,6 +2249,7 @@ void module_metadata_free(ModuleBuildMetadata *meta) {
     FREE_STRING_ARRAY(ldflags_macos, ldflags_macos_count);
     FREE_STRING_ARRAY(ldflags_linux, ldflags_linux_count);
     FREE_STRING_ARRAY(ldflags_freebsd, ldflags_freebsd_count);
+    FREE_STRING_ARRAY(ldflags_windows, ldflags_windows_count);
     FREE_STRING_ARRAY(frameworks, frameworks_count);
     FREE_STRING_ARRAY(dependencies, dependencies_count);
     FREE_STRING_ARRAY(system_packages, system_packages_count);
@@ -3021,6 +3026,8 @@ static char ***module_response_group_slot(ModuleBuildMetadata *meta, size_t grou
     return group == 1 ? &meta->cflags_macos : &meta->ldflags_macos;
 #elif defined(__FreeBSD__)
     return group == 1 ? &meta->cflags_freebsd : &meta->ldflags_freebsd;
+#elif defined(_WIN32)
+    return group == 1 ? &meta->cflags_linux : &meta->ldflags_windows;
 #else
     return group == 1 ? &meta->cflags_linux : &meta->ldflags_linux;
 #endif
