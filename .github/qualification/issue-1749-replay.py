@@ -54,6 +54,8 @@ def rejected_input_identity(value, admitted):
 
 class PhaseReplay(Bootstrap):
     def run(self, label, argv, env=None):
+        if label == "seed":
+            instrument_guard(self.work / "guard-native-compiler")
         if label != "stage1":
             return super().run(label, argv, env)
         assert git("rev-parse", "HEAD") == start
@@ -64,7 +66,6 @@ class PhaseReplay(Bootstrap):
         self.check_inputs()
         print(f"I reach test-only {git('rev-parse', 'HEAD')} with my guarded inputs unchanged.",
               flush=True)
-        instrument_guard(self.work / "guard-native-compiler")
         try:
             super().run(label, ["stdbuf", "-oL", *argv, "--verbose"], env)
         finally:
