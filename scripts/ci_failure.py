@@ -20,6 +20,16 @@ MIRROR_FAILURE = re.compile(
     r"(?:\b50[234]\b|connection (?:timed out|failed|refused)|"
     r"could not connect|temporary failure resolving)", re.I
 )
+SNAPSHOT_TIMEOUT = re.compile(
+    r"^#\d+ \d+\.\d+ Ign:\d+ https://snapshot\.ubuntu\.com/\S+[^\n]*\n"
+    r"^Command '\['docker', 'build', [^\n]+\]' timed out after \d+ seconds$",
+    re.M,
+)
+CAPTURE_TOOL_FAILURE = re.compile(
+    r"^ValueError: I require the qualified "
+    r"(?:capture (?:clang|llvm-profdata|llvm-cov)|macOS SDK settings) identity;",
+    re.M,
+)
 APT_STATUS = re.compile(r"^apt attempt \d+ failed \(exit (\d+)\)$", re.M)
 TEST_FAILURE = re.compile(
     r"^(?:FAILED \((?:failures|errors)=|(?:FAIL|ERROR): test_|"
@@ -58,6 +68,10 @@ def classify(job, annotations, log):
         return Classification("infrastructure", "runner image unavailable for this configuration")
     if RUNNER_LOSS.search(errors + "\n" + runner_errors):
         return Classification("infrastructure", "runner shutdown or communication loss", True)
+    if "Select qualified Darwin capture tools" in failed_steps and CAPTURE_TOOL_FAILURE.search(log):
+        return Classification("infrastructure", "Darwin capture tool identity requires requalification")
+    if failed_steps & IMAGE_SETUP and SNAPSHOT_TIMEOUT.search(log):
+        return Classification("infrastructure", "Docker build timed out fetching the pinned Ubuntu snapshot", True)
     if failed_steps & (APT_SETUP | IMAGE_SETUP) and MIRROR_FAILURE.search(log):
         return Classification("infrastructure", "Ubuntu archive or snapshot fetch failed", True)
     apt_statuses = APT_STATUS.findall(log)
@@ -103,13 +117,14 @@ def main():
     job = json.loads(api(args.repo, base))
     if job["status"] != "completed":
         parser.exit(1, "I classify completed jobs.\n")
-    raw = api(args.repo, f"check-runs/{args.job}/annotations", "--paginate", "--slurp")
-    annotations = [annotation for page in json.loads(raw) for annotation in page]
+    raw = api(args.repo, f"check-runs/{args.job}/annotations", "--paginate",
+              "--jq", ".[] | @json")
+    annotations = [json.loads(line) for line in raw.splitlines()]
     if args.log:
         log = args.log.read()
     else:
         try:
-            log = api(args.repo, f"{base}/logs", "--allow-escape-sequences")
+            log = api(args.repo, f"{base}/logs")
         except subprocess.CalledProcessError as error:
             if not re.search(r"\b(?:404|410)\b|BlobNotFound", error.stderr):
                 raise
