@@ -7866,6 +7866,12 @@ test-selfhost-c-text-join: bootstrap1
 
 test-units: test-selfhost-c-text-join
 
+.PHONY: test-conditional-return
+test-conditional-return: nano_virt nano_vm
+	python3 -m unittest -v tests.test_conditional_return
+
+test-units: test-conditional-return
+
 .PHONY: test-nvm2c-c-literals
 test-nvm2c-c-literals: nano_virt nano_vm $(BIN_DIR)/nanoisa nvm2c nvm2c-runtime
 	python3 -m unittest -v tests.test_nvm2c_c_literals

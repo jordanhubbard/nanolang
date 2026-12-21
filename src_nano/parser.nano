@@ -3582,6 +3582,9 @@ fn parse_expression_recursive(p: Parser, left_parsed: bool) -> Parser {
 }
 
 fn parse_expression(p: Parser) -> Parser {
+    if (== (parser_current p).token_type (token_if)) {
+        return (parse_if_statement p)
+    }
     return (parse_expression_recursive p false)
 }
 
@@ -3591,8 +3594,17 @@ shadow parse_expression_recursive {
 }
 
 shadow parse_expression {
-    /* Tested via integration tests in tokenization and parsing pipeline */
-    assert (== 1 1)
+    let tokens: List<LexerToken> = (tokenize_string "if flag { 1 } else if other { 2 } else { 3 }" "conditional.nano" (list_CompilerDiagnostic_new))
+    let parsed: Parser = (parse_expression (parser_new tokens (list_LexerToken_length tokens) "conditional.nano"))
+    assert (not (parser_has_error parsed))
+    assert (parser_is_at_end parsed)
+    assert (== parsed.last_expr_node_type ParseNodeType.PNODE_IF)
+    let branch: ASTIf = (parser_get_if parsed parsed.last_expr_node_id)
+    assert (== branch.condition_type ParseNodeType.PNODE_IDENTIFIER)
+    let then_block: ASTBlock = (parser_get_block parsed branch.then_body)
+    assert (== (list_ASTStmtRef_get then_block.statements 0).node_type ParseNodeType.PNODE_NUMBER)
+    let else_block: ASTBlock = (parser_get_block parsed branch.else_body)
+    assert (== (list_ASTStmtRef_get else_block.statements 0).node_type ParseNodeType.PNODE_IF)
 }
 
 /* ========== Statement Parsing ========== */
