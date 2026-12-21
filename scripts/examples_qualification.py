@@ -84,7 +84,9 @@ RULES: list[tuple[str, str, re.Pattern[str]]] = [
                           r"ld returned \d+ exit status|linker command failed"),
         ("build", "nanoc",
          r"^(Error|error)( at line \d+)?[:,]|Type error|Parse error|"
-         r"\.nano:\d+(:\d+)?: error|I cannot compile|Compilation failed"),
+         r"\.nano:\d+(:\d+)?: error|I cannot compile|Compilation failed|"
+         r"I cannot retain the original source of this File service declaration|"
+         r"I cannot acquire the immutable companion of this File service declaration"),
         ("build", "make", r"make(\[\d+\])?: \*\*\* .*Error \d+"),
     ]
 ]

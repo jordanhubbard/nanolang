@@ -23,6 +23,14 @@ struct NlFileSourceSnapshots {
 static bool snapshot_span(const char *p,size_t n) {
  return p && n && n<=NL_FILE_BINDING_MAX_BYTES && !memchr(p,0,n) && nl_utf8_validate(p,n,NULL);
 }
+bool nl_file_source_is_absolute(const char *path, size_t size) {
+ if (!path || !size) return false;
+#ifdef _WIN32
+ if (size >= 3 && path[1] == ':' && path[2] == '/' &&
+     ((path[0] >= 'A' && path[0] <= 'Z') || (path[0] >= 'a' && path[0] <= 'z'))) return true;
+#endif
+ return path[0] == '/';
+}
 NlFileBindingStatus nl_file_source_snapshots_new(NlFileSourceSnapshots **out) {
  if(!out)return NL_FILE_BINDING_INVALID;
  NlFileSourceSnapshots *p=calloc(1,sizeof(*p));
@@ -44,7 +52,10 @@ NlBindingStatus nl_service_source_snapshot_open(NlFileSourceSnapshots *p,int64_t
  const char *origin,size_t no,const char *relative,size_t nr,size_t *index) {
  if((catalog!=NL_SOURCE_CATALOG_FILE && catalog!=NL_SOURCE_CATALOG_SOCKET && catalog!=NL_SOURCE_CATALOG_WEBSOCKET) ||
     !p || !index || !snapshot_span(origin,no) || !snapshot_span(relative,nr) ||
-    origin[0]!='/' || relative[0]=='/' || origin[no-1]=='/')return NL_FILE_BINDING_INVALID;
+    !nl_file_source_is_absolute(origin,no) || relative[0]=='/' || origin[no-1]=='/')return NL_FILE_BINDING_INVALID;
+#ifdef _WIN32
+ if(memchr(relative,'\\',nr) || memchr(relative,':',nr))return NL_FILE_BINDING_INVALID;
+#endif
  if(p->count==NL_FILE_SOURCE_SNAPSHOT_LIMIT)return NL_FILE_BINDING_LIMIT;
  size_t parent=no;
  while(parent && origin[parent-1]!='/')parent--;
@@ -65,7 +76,11 @@ NlBindingStatus nl_service_source_snapshot_open(NlFileSourceSnapshots *p,int64_t
  next.path=malloc(path_size+1u);
  if(!next.path)return NL_FILE_BINDING_MEMORY;
  memcpy(next.path,origin,parent);memcpy(next.path+parent,relative,nr);next.path[path_size]=0;
+#ifdef _WIN32
+ int fd=nl_win_open_regular_nofollow(next.path);
+#else
  int fd=open(next.path,O_RDONLY|O_CLOEXEC|O_NOFOLLOW|O_NONBLOCK);
+#endif
  NlFileBindingStatus status=NL_FILE_BINDING_IO;
  if(fd<0)goto done;
  struct stat st;

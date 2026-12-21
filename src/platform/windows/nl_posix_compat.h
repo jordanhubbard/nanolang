@@ -237,6 +237,7 @@ int nl_win_rename(const char *from, const char *to);
 #define rename(from, to) nl_win_rename((from), (to))
 int nl_win_pipe(int fds[2]);
 #define pipe(fds) nl_win_pipe(fds)
+int nl_win_open_regular_nofollow(const char *path);
 
 /* A bit the UCRT never uses. nl_win_open strips it; fcntl(F_SETFL) applies
  * it to sockets through FIONBIO. */

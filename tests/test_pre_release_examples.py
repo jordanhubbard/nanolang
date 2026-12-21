@@ -168,6 +168,9 @@ class ClassificationTests(unittest.TestCase):
         self.check("/tmp/x.c:12:3: error: unknown type name 'foo'\n", 2, "build", "c-compile")
         self.check("x.o: undefined reference to `bar'\n", 2, "build", "link")
         self.check("Error at line 4: Type mismatch\n", 2, "build", "nanoc")
+        self.check("I cannot retain the original source of this File service declaration.\n"
+                   "make[1]: *** [Makefile:852: ../bin/file_service_roundtrip] Error 1\n",
+                   2, "build", "nanoc")
         self.check("seed.c:12:3: error: unknown type name 'foo'\n", 1,
                    "build", "c-compile", setup="stage1-failure")
         self.check("D:/a/nanolang/modules/readline/readline_helpers.c:14:10: fatal error: "

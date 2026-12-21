@@ -1802,6 +1802,23 @@ int nl_win_open(const char *path, int flags, ...) {
     return _open(path, (flags & ~O_NONBLOCK) | _O_BINARY, crt_mode);
 }
 
+/* I validate the opened handle without following its final reparse point. */
+int nl_win_open_regular_nofollow(const char *path) {
+    HANDLE handle = CreateFileA(path, GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE,
+                                NULL, OPEN_EXISTING, FILE_FLAG_OPEN_REPARSE_POINT, NULL);
+    if (handle == INVALID_HANDLE_VALUE) { errno = EIO; return -1; }
+    BY_HANDLE_FILE_INFORMATION info;
+    if (GetFileType(handle) != FILE_TYPE_DISK || !GetFileInformationByHandle(handle, &info) ||
+        (info.dwFileAttributes & (FILE_ATTRIBUTE_REPARSE_POINT | FILE_ATTRIBUTE_DIRECTORY))) {
+        CloseHandle(handle);
+        errno = EINVAL;
+        return -1;
+    }
+    int fd = _open_osfhandle((intptr_t)handle, _O_RDONLY | _O_BINARY | _O_NOINHERIT);
+    if (fd < 0) CloseHandle(handle);
+    return fd;
+}
+
 int nl_win_close(int fd) {
     DIR *adopted = NULL;
     char *path = NULL;

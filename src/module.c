@@ -984,7 +984,7 @@ bool bind_service_origin(ASTNode *program, Environment *env, const char *source_
     char *canonical = realpath(source_file, NULL);
     if (!canonical) return false;
     size_t size = strlen(canonical);
-    if (!size || size > 4096 || canonical[0] != '/' || !nl_utf8_validate(canonical, size, NULL)) {
+    if (size > 4096 || !nl_file_source_is_absolute(canonical, size) || !nl_utf8_validate(canonical, size, NULL)) {
         free(canonical);
         return false;
     }
