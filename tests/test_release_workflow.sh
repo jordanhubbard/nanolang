@@ -37,7 +37,8 @@ require_line 'gh issue list --repo "$repo" --state open'
 require_line 'gh pr list --repo "$repo" --state open'
 require_line 'Release-scoped GitHub issues or pull requests remain open.'
 require_line 'git reset --hard origin/main'
-require_line 'git tag -a "v$version" -m "Release v$version"'
+require_line 'git tag -a "v$version" "$candidate" -m "Release v$version"'
+require_line 'qualify_release_examples "$version" "$candidate" || error'
 require_line 'python3 scripts/generate_root_package_json.py "$version" --version-header src/version.h --litai-pin tools/litai/pin.json'
 require_line 'python3 scripts/litai_sdlc.py refresh-authority'
 require_line 'stage_release_metadata "$version"'
@@ -50,9 +51,10 @@ merge_line=$(grep -nF 'gh pr merge "$pr_url"' "$release_script" | cut -d: -f1)
 reset_line=$(grep -nF 'git reset --hard origin/main' "$release_script" | cut -d: -f1)
 version_line=$(grep -nFx '    python3 scripts/litai_sdlc.py check-release-version "$version"' "$release_script" | cut -d: -f1)
 tag_line=$(grep -nF 'git tag -a "v$version"' "$release_script" | cut -d: -f1)
+examples_line=$(grep -nF 'qualify_release_examples "$version" "$candidate" || error' "$release_script" | cut -d: -f1)
 
-if (( pr_line >= merge_line || merge_line >= reset_line || reset_line >= version_line || version_line >= tag_line )); then
-    printf 'I require the release PR to merge and landed versions to agree before tagging\n' >&2
+if (( pr_line >= merge_line || merge_line >= reset_line || reset_line >= version_line || version_line >= examples_line || examples_line >= tag_line )); then
+    printf 'I require the release PR to merge, landed versions to agree and examples to qualify before tagging\n' >&2
     exit 1
 fi
 

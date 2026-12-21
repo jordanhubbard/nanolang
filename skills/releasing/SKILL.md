@@ -31,6 +31,9 @@ discoveries, retired checks and counting assumptions.
      receipt artifact must say `pass` for every platform. A failed leg is
      classified build, test or infra: I fix build and test failures and re-run
      infra failures; I do not waive any of them.
+     After the release PR lands, my ordinary release script dispatches the
+     workflow on `main` and waits for its receipt. I verify the release label,
+     run identity, exact landed commit and every examples platform before tagging.
    - Every required platform in `vteam.project.json` (linux-amd64,
      macos-arm64, windows-arm64 for 5.2.0) must pass the
      `release-platform-matrix.yml` legs at the candidate commit, and its

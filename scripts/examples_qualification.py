@@ -9,6 +9,7 @@ request (task 01a287cb). This helper has three subcommands:
   classify   Classify an existing log (for re-reading a downloaded CI log).
   aggregate  Combine the per-platform leg receipts into one release receipt.
              It passes only when every expected platform reports a pass.
+  verify     Require a passing hosted receipt for the commit I will tag.
 
 Every failure gets exactly one class:
 
@@ -43,6 +44,7 @@ from pathlib import Path
 SCHEMA_LEG = "nanolang/examples-qualification-leg@1"
 SCHEMA_RELEASE = "nanolang/examples-qualification-receipt@1"
 CLASSES = ("build", "test", "infra")
+PLATFORMS = ("linux-x64", "linux-arm64", "macos-arm64", "windows-arm64")
 
 # (class, cause, regex). Order matters: the first match wins.
 RULES: list[tuple[str, str, re.Pattern[str]]] = [
@@ -60,7 +62,8 @@ RULES: list[tuple[str, str, re.Pattern[str]]] = [
          r"Could not resolve host|Temporary failure in resolving|Failed to fetch|"
          r"Connection (timed out|refused|reset)|Unable to connect to|TLS handshake"),
         ("infra", "deadline-exceeded",
-         r"^Alarm clock|qualification deadline of \d+ seconds expired"),
+         r"^\s*Alarm clock\b|qualification deadline of \d+ seconds expired|"
+         r"^make(?:\[\d+\])?: \*\*\* \[[^\n]+\] (?:Alarm clock|Error 142)(?:\s|$)"),
         ("infra", "missing-dependency",
          r"Package '?[\w.+-]+'? was not found|No package '[\w.+-]+' found|"
          r"Package '[\w.+-]+' not found for module|"
@@ -85,7 +88,8 @@ RULES: list[tuple[str, str, re.Pattern[str]]] = [
 ]
 
 FAILED_TARGET = re.compile(
-    r"make(?:\[\d+\])?: \*\*\* \[(?:[^\]:]+:\d+: )?(?:[^\]]*/)?([^\]/]+)\] Error \d+")
+    r"make(?:\[\d+\])?: \*\*\* \[(?:[^\]:]+:\d+: )?(?:[^\]]*/)?([^\]/]+)\] "
+    r"(?:Error \d+|Alarm clock)")
 
 
 def _now() -> str:
@@ -207,10 +211,10 @@ def aggregate(legs: list[dict], expected: list[str], release: str, commit: str |
                          "cause": "missing-receipt",
                          "evidence": "no leg receipt was produced (runner loss or cancelled job)"})
             continue
-        if commit and leg.get("commit") and leg["commit"] != commit:
+        if commit and leg.get("commit") != commit:
             rows.append({"platform": name, "verdict": "fail", "class": "infra",
                          "cause": "commit-mismatch",
-                         "evidence": f"leg ran {leg['commit']}, receipt is for {commit}"})
+                         "evidence": f"leg ran {leg.get('commit')}, receipt is for {commit}"})
             continue
         rows.append({k: leg.get(k) for k in (
             "platform", "verdict", "class", "cause", "evidence", "exit_code",
@@ -273,6 +277,32 @@ def _summarize(rows: list[dict], receipt: dict | None = None) -> None:
             fh.write(text + "\n")
 
 
+def cmd_verify(a: argparse.Namespace) -> int:
+    try:
+        receipt = json.loads(Path(a.receipt).read_text(encoding="utf-8"))
+        if (receipt["schema"] != SCHEMA_RELEASE or receipt["release"] != a.release
+                or receipt["commit"] != a.commit or receipt["run_url"] != a.run_url
+                or receipt["verdict"] != "pass"
+                or sorted(receipt["expected_platforms"]) != sorted(PLATFORMS)
+                or receipt["unexpected_platforms"] != []
+                or receipt["failures_by_class"] != {cls: [] for cls in CLASSES}):
+            raise ValueError("I require a passing receipt bound to this release, commit and run.")
+        legs = receipt["legs"]
+        if sorted(leg["platform"] for leg in legs) != sorted(PLATFORMS):
+            raise ValueError("I require exactly one receipt per examples platform.")
+        for leg in legs:
+            if (leg["verdict"] != "pass" or leg["exit_code"] != 0 or leg["class"] is not None
+                    or leg["commit"] != a.commit or leg["run_url"] != a.run_url
+                    or leg["failed_targets"] != [] or leg["examples_built"] <= 0
+                    or not re.fullmatch(r"[0-9a-f]{64}", leg["log_sha256"])):
+                raise ValueError(f"I require a passing leg with log evidence for {leg['platform']}.")
+    except (OSError, ValueError, TypeError, KeyError) as exc:
+        print(f"I could not verify my examples receipt: {exc}", file=sys.stderr)
+        return 1
+    _summarize(legs, receipt)
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -304,6 +334,13 @@ def main(argv: list[str] | None = None) -> int:
     g.add_argument("--output", required=True)
     g.add_argument("--run-url")
     g.set_defaults(func=cmd_aggregate)
+
+    v = sub.add_parser("verify")
+    v.add_argument("--receipt", required=True)
+    v.add_argument("--release", required=True)
+    v.add_argument("--commit", required=True)
+    v.add_argument("--run-url", required=True)
+    v.set_defaults(func=cmd_verify)
 
     a = p.parse_args(argv)
     return a.func(a)

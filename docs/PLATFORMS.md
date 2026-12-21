@@ -59,7 +59,7 @@ per-PR checks.
 
 | Workflow | Linux x86_64 | Linux arm64 | macOS arm64 | Windows arm64 |
 | --- | --- | --- | --- | --- |
-| `pre-release-examples.yml` (`make examples`) | `ubuntu-24.04` | `ubuntu-24.04-arm` | `xcode-27` | not run |
+| `pre-release-examples.yml` (`make examples`) | `ubuntu-24.04` | `ubuntu-24.04-arm` | `xcode-27` | `windows-11-arm` (qualification pending) |
 | `litai-sdlc.yml` (literate-ai 1.5.2 SDLC cycle) | `ubuntu-24.04` | not run | `xcode-27` | `windows-11-arm` |
 | `release-platform-matrix.yml` (promotion gate) | `ubuntu-24.04` | not run | `xcode-27` | `windows-11-arm` |
 

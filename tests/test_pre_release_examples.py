@@ -55,7 +55,7 @@ class PreReleaseWorkflowTests(unittest.TestCase):
         job = self.jobs["examples"]
         legs = job["strategy"]["matrix"]["include"]
         platforms = [leg["platform"] for leg in legs]
-        self.assertEqual(platforms, ["linux-x64", "linux-arm64", "macos-arm64"])
+        self.assertEqual(platforms, list(eq.PLATFORMS))
         self.assertEqual(self.workflow["env"]["EXPECTED_PLATFORMS"], ",".join(platforms))
         self.assertFalse(job["strategy"]["fail-fast"])
         runners = {leg["platform"]: leg["runner"] for leg in legs}
@@ -64,6 +64,7 @@ class PreReleaseWorkflowTests(unittest.TestCase):
         self.assertEqual(runners["linux-arm64"], "ubuntu-24.04-arm")
         # macos-14 is retired on hosted runners (run 50244377612).
         self.assertEqual(runners["macos-arm64"], "xcode-27")
+        self.assertEqual(runners["windows-arm64"], "windows-11-arm")
         self.assertIn("examples_qualification.py run", runs(job))
 
     def test_receipt_requires_every_leg(self):
@@ -136,6 +137,11 @@ class ClassificationTests(unittest.TestCase):
         self.check("x\n", 137, "infra", "out-of-memory")
         self.check("x\n", 142, "infra", "deadline-exceeded")
         self.check("Alarm clock\nmake: *** [all] Error 142\n", 2, "infra", "deadline-exceeded")
+        for diagnostic in ("Alarm clock", "Error 142"):
+            with self.subTest(diagnostic=diagnostic):
+                result = self.check(f"make: *** [Makefile.gnu:3823: examples-core] {diagnostic}\n",
+                                    2, "infra", "deadline-exceeded")
+                self.assertEqual(result["failed_targets"], ["examples-core"])
         self.check("curl: (6) Could not resolve host: github.com\n", 2, "infra", "network")
         self.check("API rate limit exceeded\n", 1, "infra", "rate-limited")
         self.check("Package sdl2 was not found in the pkg-config search path.\n", 2,
@@ -238,6 +244,28 @@ class AggregateTests(unittest.TestCase):
                 capture_output=True, text=True)
             self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
             self.assertEqual(json.loads(out.read_text())["verdict"], "pass")
+
+    def test_publication_receipt_must_match_run_release_commit_and_platforms(self):
+        commit = "a" * 40
+        run_url = "https://github.com/jordanhubbard/nanolang/actions/runs/42"
+        legs = [dict(self.leg(p, commit=commit), exit_code=0, failed_targets=[],
+                     log_sha256="b" * 64, run_url=run_url) for p in eq.PLATFORMS]
+        receipt = eq.aggregate(legs, list(eq.PLATFORMS), "v5.2.0", commit)
+        receipt["run_url"] = run_url
+        with tempfile.TemporaryDirectory() as tmp:
+            path = pathlib.Path(tmp, "receipt.json")
+            args = ["verify", "--receipt", str(path), "--release", "v5.2.0",
+                    "--commit", commit, "--run-url", run_url]
+            self.assertEqual(eq.main(args), 1)
+            path.write_text(json.dumps(receipt))
+            self.assertEqual(eq.main(args), 0)
+            for changes in ({"commit": "c" * 40}, {"release": "v5.2.1"},
+                            {"run_url": run_url + "0"}, {"verdict": "fail"},
+                            {"legs": receipt["legs"][:-1]},
+                            {"legs": [dict(receipt["legs"][0], exit_code=2), *receipt["legs"][1:]]}):
+                with self.subTest(changes=changes):
+                    path.write_text(json.dumps({**receipt, **changes}))
+                    self.assertEqual(eq.main(args), 1)
 
 
 if __name__ == "__main__":
