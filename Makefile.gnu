@@ -7058,9 +7058,22 @@ test-one-ir-compiler test-units: test-native-process
 $(BIN_DIR)/libnanoisa_query.so: $(NANOISA_OBJECTS) $(NANOISA_UTF8) | $(BIN_DIR)
 	$(CC) $(CFLAGS) -fPIC $(if $(filter Darwin,$(UNAME_S)),-dynamiclib,-shared) -o $@ $(NANOISA_OBJECTS) $(NANOISA_UTF8) $(LDFLAGS)
 
+.PHONY: nanoisa-query-library
+nanoisa-query-library:
+	$(MAKE) OBJ_DIR="$(OBJ_DIR)/query-pic" COMPILER_INPUT_ARCHIVE="$(OBJ_DIR)/query-pic/libnano_compiler_inputs.a" \
+		CFLAGS="$(CFLAGS) -fPIC" "$(BIN_DIR)/libnanoisa_query.so"
+
+ifeq ($(UNAME_S),Linux)
+ifneq ($(findstring address,$(filter -fsanitize=%,$(CFLAGS) $(LDFLAGS))),)
+# I load the GCC sanitizer runtime before Python opens the instrumented provider.
+FLAT_ARRAY_QUERY_ENV = NANO_QUERY_PREVIOUS_LD_PRELOAD="$${LD_PRELOAD-}" \
+	LD_PRELOAD="$$($(CC) -print-file-name=libasan.so)$${LD_PRELOAD:+:$$LD_PRELOAD}"
+endif
+endif
+
 .PHONY: test-flat-array-source-publication
 test-flat-array-source-publication: $(BIN_DIR)/nanoc_c nano_virt nano_vm nanoisa_dump nvm2c
-	CC="$(CC)" python3 -m unittest -v tests.test_flat_array_source_publication
+	CC="$(CC)" $(FLAT_ARRAY_QUERY_ENV) python3 -m tests.test_flat_array_source_publication -v
 test-units: test-flat-array-source-publication
 
 .PHONY: test-publication-allocation

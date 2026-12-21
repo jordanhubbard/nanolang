@@ -4596,3 +4596,5 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-21T06:36:15Z] I split my instrumented unit suite into six checkpoint-backed shards and make sanitizer failures block CI (task:01a274ef, by:Software Engineer/software_engineer)
 
 - [2026-12-21T19:21:36Z] I restore sanitizer fixture tool and link closure, exercise default shadow deadlines, and share my evaluator fixture (#1053, #1753, #1757) (task:01a274ef, by:Software Engineer/software_engineer)
+
+- [2026-12-21T21:59:00Z] I build the flat-array query fixture as PIC and load ASan before Python opens it (#1757). (task:01a274ef, by:Software Engineer/software_engineer)
