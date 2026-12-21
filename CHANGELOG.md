@@ -4587,3 +4587,5 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-20T19:08:31Z] I carry the #1732 interpreter HashMap destructor repair onto main for #1295 and keep the C and cross-environment custody checks. (task:01a274ef, by:Software Engineer/software_engineer)
 
 - [2026-12-20T14:36:18Z] I keep C-keyword locals and parameters distinct from source names that use my native spelling prefix (#1254) (task:01a274ef, by:Software Engineer/software_engineer)
+
+- [2026-12-18T17:30:52Z] Issue #1635: type result_unwrap payloads of module-bound std Result so native == on Result<string,...> lowers to strcmp (clang -Wstring-compare, GCC pointer compare); add make test-native-result-string-equality; split macOS-only resource-effect-checker shadow failure to #1702 (task:01a28259, by:Software Engineer/software_engineer)
