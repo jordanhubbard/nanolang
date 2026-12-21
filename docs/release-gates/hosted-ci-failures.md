@@ -7,6 +7,13 @@ python3 scripts/ci_failure.py 154144294753
 ```
 
 I read the job conclusion, step outcomes, runner annotations, and command log.
+I capture the job log for classification and remove ANSI color codes before
+matching failure signatures. GitHub CLI 2.106.1 requires an explicit option
+to return these logs. With GitHub CLI 2.46.0 I retry the read without that
+option after the CLI rejects the flag. I replayed the same 12 hosted jobs
+with both versions, including the three commands above. An expired or
+unavailable log leaves the runner annotations available for classification.
+
 I classify a reported runner shutdown or lost communication and a failed
 Ubuntu package fetch during setup as infrastructure. I also recognize a Docker
 build deadline while the pinned Ubuntu snapshot is still retrying a package
