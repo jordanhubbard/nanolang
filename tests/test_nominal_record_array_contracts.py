@@ -231,19 +231,21 @@ fn main() -> int {
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             for form, receiver in receivers.items():
-                for alternate_type, stored, diagnostic in (
-                    ('First', '{ a: 2 }', None),
-                    ('First', 'Second { a: 2 }', 'declared nominal record type'),
-                    ('Second', 'First { a: 2 }', 'same nominal array element type'),
+                for alternate_type, initial, stored, diagnostic in (
+                    ('First', 'First { a: 5 }', '{ a: 2 }', None),
+                    ('First', 'First { a: 5 }', 'Second { a: 2 }', 'declared nominal record type'),
+                    ('Second', 'Second { a: 5 }', 'First { a: 2 }', 'same nominal array element type'),
+                    ('int', '5', 'First { a: 2 }', 'same nominal array element type'),
                 ):
                     source = root / 'receiver.nano'
+                    untouched = '(at alternate 0)' if alternate_type == 'int' else '(at alternate 0).a'
                     source.write_text(DECL + f"""
 fn main() -> int {{
     let items: array<First> = [First {{ a: 1 }}]
-    let alternate: array<{alternate_type}> = [{alternate_type} {{ a: 5 }}]
+    let alternate: array<{alternate_type}> = [{initial}]
     (array_set {receiver} 0 {stored})
     assert (== (at items 0).a 2)
-    assert (== (at alternate 0).a 5)
+    assert (== {untouched} 5)
     return 0
 }}
 """ + END)
