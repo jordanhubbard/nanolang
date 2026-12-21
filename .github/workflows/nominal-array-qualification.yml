@@ -1,0 +1,73 @@
+name: Nominal array qualification for issue 1179
+
+on:
+  push:
+    branches: ['qualify/1179-nominal-arrays-*']
+
+permissions:
+  contents: read
+
+jobs:
+  nominal-array:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, xcode-27]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Record the source pin
+        run: |
+          mkdir -p .test_output/nominal-array
+          git rev-parse HEAD^ > .test_output/nominal-array/source-revision
+          git diff --exit-code HEAD^ -- src src_nano modules std stdlib tests Makefile.gnu
+          uname -a > .test_output/nominal-array/platform
+      - name: Install Linux dependencies
+        if: runner.os == 'Linux'
+        run: |
+          ./scripts/ci-apt-install.sh clang-18 build-essential pkg-config libssl-dev libffi-dev libsqlite3-dev libsdl2-dev libsdl2-image-dev libsdl2-mixer-dev libsdl2-ttf-dev libutf8proc-dev
+          printf 'CC=clang-18\n' >> "$GITHUB_ENV"
+      - name: Install Darwin dependencies
+        if: runner.os == 'macOS'
+        run: |
+          ./scripts/ci-brew-install.sh llvm pkg-config openssl sqlite sdl2 sdl2_image sdl2_mixer sdl2_ttf utf8proc readline
+          sqlite_header="$(brew --prefix)/include/sqlite3.h"
+          if [[ ! -e "$sqlite_header" ]]; then
+            ln -s "$(brew --prefix sqlite)/include/sqlite3.h" "$sqlite_header"
+          fi
+          printf 'CC=%s/bin/clang\n' "$(brew --prefix llvm)" >> "$GITHUB_ENV"
+      - name: Build and verify the three source producers
+        id: seed
+        run: |
+          set -o pipefail
+          "${CC:-cc}" --version > .test_output/nominal-array/compiler
+          make -f Makefile.gnu -j4 CC="${CC:-cc}" bin/nanoc_c nano_virt nano_vm nanoisa_dump nvm2c nvm2c-runtime \
+            2>&1 | tee .test_output/nominal-array/build.log
+          python3 scripts/qualify_1179.py seed 2>&1 | tee .test_output/nominal-array/seed.log
+      - name: Execute source-boundary cases and original neighbors
+        if: steps.seed.outcome == 'success'
+        run: |
+          set -o pipefail
+          env -u NANO_SHADOW_TIMEOUT_SECONDS -u NANO_SHADOW_TRACE \
+            python3 scripts/qualify_1179.py matrix 2>&1 | tee .test_output/nominal-array/matrix.log
+      - name: Hash retained evidence
+        if: always()
+        run: |
+          cd .test_output/nominal-array
+          find . -type f ! -name SHA256SUMS | LC_ALL=C sort | while IFS= read -r file; do
+            shasum -a 256 "$file"
+          done > SHA256SUMS
+      - name: Upload source-route evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nominal-array-${{ matrix.os }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .test_output/nominal-array
+          retention-days: 90
+          include-hidden-files: true
