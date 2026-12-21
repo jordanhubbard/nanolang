@@ -13,6 +13,80 @@
 #include <stdio.h>
 #include <stdint.h>
 
+#ifdef _WIN32
+#include <ctype.h>
+
+/* I parse the numeric formats my Windows CRT provides no strptime for. */
+static const char *nl_datetime_strptime(const char *input, const char *format, struct tm *parts) {
+    while (*format) {
+        if (isspace((unsigned char)*format)) {
+            while (isspace((unsigned char)*input)) input++;
+            format++;
+            continue;
+        }
+        if (*format != '%') {
+            if (*input++ != *format++) return NULL;
+            continue;
+        }
+
+        char code = *++format;
+        if (!code) return NULL;
+        format++;
+        if (code == '%') {
+            if (*input++ != '%') return NULL;
+            continue;
+        }
+        if (code == 'n' || code == 't') {
+            while (isspace((unsigned char)*input)) input++;
+            continue;
+        }
+        const char *expanded = code == 'F' ? "%Y-%m-%d" : code == 'T' ? "%H:%M:%S" :
+                               code == 'R' ? "%H:%M" : code == 'D' ? "%m/%d/%y" : NULL;
+        if (expanded) {
+            input = nl_datetime_strptime(input, expanded, parts);
+            if (!input) return NULL;
+            continue;
+        }
+
+        int digits = code == 'Y' ? 4 : 2;
+        int value = 0;
+        while (isspace((unsigned char)*input)) input++;
+        if (*input < '0' || *input > '9') return NULL;
+        while (digits-- > 0 && *input >= '0' && *input <= '9') {
+            value = value * 10 + (*input++ - '0');
+        }
+        switch (code) {
+            case 'Y': parts->tm_year = value - 1900; break;
+            case 'y': parts->tm_year = value + (value <= 68 ? 100 : 0); break;
+            case 'm':
+                if (value < 1 || value > 12) return NULL;
+                parts->tm_mon = value - 1;
+                break;
+            case 'd': case 'e':
+                if (value < 1 || value > 31) return NULL;
+                parts->tm_mday = value;
+                break;
+            case 'H':
+                if (value > 23) return NULL;
+                parts->tm_hour = value;
+                break;
+            case 'M':
+                if (value > 59) return NULL;
+                parts->tm_min = value;
+                break;
+            case 'S':
+                if (value > 60) return NULL;
+                parts->tm_sec = value;
+                break;
+            default: return NULL;
+        }
+    }
+    return input;
+}
+#else
+#define nl_datetime_strptime strptime
+#endif
+
 typedef struct {
     struct tm tm;
     time_t timestamp;
@@ -47,14 +121,14 @@ void* nl_datetime_parse_iso(const char* datetime_str) {
     dt->tm.tm_isdst = -1;
     
     // Try full ISO format: YYYY-MM-DDTHH:MM:SS
-    if (strptime(datetime_str, "%Y-%m-%dT%H:%M:%S", &dt->tm) != NULL) {
+    if (nl_datetime_strptime(datetime_str, "%Y-%m-%dT%H:%M:%S", &dt->tm) != NULL) {
         dt->timestamp = mktime(&dt->tm);
         dt->is_valid = 1;
         return dt;
     }
     
     // Try date only: YYYY-MM-DD
-    if (strptime(datetime_str, "%Y-%m-%d", &dt->tm) != NULL) {
+    if (nl_datetime_strptime(datetime_str, "%Y-%m-%d", &dt->tm) != NULL) {
         dt->timestamp = mktime(&dt->tm);
         dt->is_valid = 1;
         return dt;
@@ -73,7 +147,7 @@ void* nl_datetime_parse_format(const char* datetime_str, const char* format) {
     memset(&dt->tm, 0, sizeof(struct tm));
     dt->tm.tm_isdst = -1;
     
-    if (strptime(datetime_str, format, &dt->tm) != NULL) {
+    if (nl_datetime_strptime(datetime_str, format, &dt->tm) != NULL) {
         dt->timestamp = mktime(&dt->tm);
         dt->is_valid = 1;
         return dt;
