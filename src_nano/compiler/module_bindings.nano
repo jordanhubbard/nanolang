@@ -1,5 +1,6 @@
 # I share one invocation's function bindings between checking and C emission.
 # Like the bootstrap compiler's other phase state, this is sequential, not reentrant.
+let mut mb_tool_directory: string = ""
 let mut mb_global_import_owners: array<int> = []
 let mut mb_global_import_names: array<string> = []
 let mut mb_global_import_targets: array<string> = []
@@ -64,6 +65,7 @@ shadow mb_active {
 }
 
 pub fn mb_reset(starts: array<int>) -> void {
+    set mb_tool_directory ""
     set mb_binding_indices (map_new)
     set mb_global_import_owners []
     set mb_global_import_names []
@@ -295,6 +297,29 @@ shadow mb_target_owner {
     assert (== (mb_target_owner 1 "local") 1)
     (mb_reset [])
     assert (== (mb_target_owner 1 "alias") -1)
+}
+
+# I retain the compiler-selected standard module root separately from user sources.
+pub fn mb_set_tool_root(root: string) -> void {
+    set mb_tool_directory root
+}
+shadow mb_set_tool_root {
+    (mb_reset [1])
+    (mb_set_tool_root "/retained/compiler")
+    assert (== (mb_tool_root) "/retained/compiler")
+    (mb_reset [])
+    assert (== (mb_tool_root) "")
+}
+
+pub fn mb_tool_root() -> string {
+    return mb_tool_directory
+}
+shadow mb_tool_root {
+    (mb_reset [])
+    assert (== (mb_tool_root) "")
+    (mb_set_tool_root "/different/compiler")
+    assert (== (mb_tool_root) "/different/compiler")
+    (mb_reset [])
 }
 
 pub fn mb_set_sources(paths: array<string>) -> void {

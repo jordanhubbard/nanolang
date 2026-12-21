@@ -1002,6 +1002,12 @@ test-builder-handles:
 	python3 -m unittest tests.test_builder_handles
 
 test-units: test-builder-handles
+
+.PHONY: test-builder-source-routes
+test-builder-source-routes: $(COMPILER_C) nano_virt nano_vm nanoisa_dump
+	python3 -m unittest tests.test_builder_source_routes.BuilderSourceRoutes
+
+test-units: test-builder-source-routes
 .PHONY: test-filesystem-array-exports
 test-filesystem-array-exports:
 	python3 -m unittest tests.test_filesystem_array_exports

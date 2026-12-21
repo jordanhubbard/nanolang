@@ -152,7 +152,7 @@ static void case_snapshot(void) {
     nl_sb_clear(sb);
     nl_sb_free(sb);
     assert(strcmp(a, "one") == 0 && strcmp(b, "one") == 0);
-    free(a);
+    nl_sb_to_string__nano_string_release_v1(a);
     free(b);
 }
 

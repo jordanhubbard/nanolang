@@ -3698,6 +3698,20 @@ static Value eval_call_impl(ASTNode *node, Environment *env, const char *bound_n
 
     /* Infer anonymous struct literal names from parameter types before evaluating */
     Function *named_func = env_get_function(env, name);
+    /* I honor declared Builder callables before legacy unbound intrinsics.
+     * Standard wrappers must use their selected checked foreign provider. */
+    if (named_func) {
+        switch (call_name) {
+        case EVAL_CALL_nl_sb_new: case EVAL_CALL_nl_sb_with_capacity:
+        case EVAL_CALL_nl_sb_append: case EVAL_CALL_nl_sb_append_char:
+        case EVAL_CALL_nl_sb_clear: case EVAL_CALL_nl_sb_length:
+        case EVAL_CALL_nl_sb_capacity: case EVAL_CALL_nl_sb_to_string:
+        case EVAL_CALL_nl_sb_free:
+            call_name = EVAL_CALL_unknown;
+            break;
+        default: break;
+        }
+    }
     for (int i = 0; i < node->as.call.arg_count && named_func && i < named_func->param_count; i++) {
         ASTNode *arg = node->as.call.args[i];
         if (arg->type == AST_STRUCT_LITERAL && arg->as.struct_literal.struct_name == NULL) {

@@ -15,7 +15,9 @@ void nl_sb_append_char(void* sb, int64_t ch);
 void nl_sb_clear(void* sb);
 int64_t nl_sb_length(void* sb);
 int64_t nl_sb_capacity(void* sb);
+/* I return independently owned text. My caller releases it after copying. */
 const char* nl_sb_to_string(void* sb);
+void nl_sb_to_string__nano_string_release_v1(const char *result);
 void nl_sb_free(void* sb);
 
 /* ============================ HashMap<string,string> ============================ */
