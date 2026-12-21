@@ -65,8 +65,8 @@ discoveries, retired checks and counting assumptions.
      watches them: every context the `main` rulesets and branch protection
      require, or at least one check when none is required. It waits up to
      `RELEASE_CHECKS_WAIT_SECONDS` (default 1800) and names any required check
-     still missing. If it stops there, I finish the merge, tag and release by
-     hand from the same release PR.
+     still missing. If it stops there, I resume the same release PR and use
+     my required publication path for that version.
 5. I publish the deck to the existing Google destinations only when explicitly
    authorized. A repository release grants no authority to write a personal Drive.
 
@@ -138,28 +138,54 @@ provide no native evidence.
 
 ## My explicit final publication handoff (#1280)
 
-I carry the reviewed final publication controller from the 5.1 integration
-branch (PR #1335, merge `944633283df`) on main unchanged. It is pure release
-tooling: `skills/releasing/lib/publication.py`, `skills/releasing/publish_handoff.py`,
-its pinned inputs `docs/RELEASE_DELIVERY_PLAN.json` (SHA-256 `989aa828…251f`),
-`docs/RELEASE_SCOPE_SUPPLEMENT.json`, `.github/merge-gates.json` and the plan
-classifier `skills/releasing/lib/scope.py`. My ordinary `scripts/release.sh`
-path and its scope check are unchanged; the handoff is a separate entry point
-and grants no release readiness.
+For v5.1.0 and v5.1.1 my ordinary `scripts/release.sh` entry point checks
+live scope against the pinned `docs/RELEASE_DELIVERY_PLAN.json` (SHA-256
+`989aa828…251f`) and its supplement. It requires my explicit handoff even
+when the ordinary scope check finds zero open items. My patch keeps the
+approved 5.1 commitments and gate set and also checks explicit patch scope.
 
 ```sh
 ./scripts/release.sh --verify-handoff /external/handoff.json
 ./scripts/release.sh --publish-handoff /external/handoff.json
-make -f Makefile.gnu test-release-publication   # 58 real-shell controls, fake outward commands
+make -f Makefile.gnu test-release-publication
 ```
 
 An external handoff binds exact main candidate C and an evidence-only
 descendant E on its fixed evidence branch. Every implementation, candidate,
-corpus, platform, sanitizer, integration and documentation gate must already be
-attested against C; every other current issue/PR must be closed; only the exact,
-still-open release root may remain, with its candidate/evidence marker and
-reviewed body identity. Missing, stale, partial or extra-open-work readiness
-refuses before any outward action. Publication revalidates, pushes one explicit
-non-force tag refspec with follow-tags disabled, creates the release from pinned
-notes, writes an external receipt and never closes the release root. Conflicting
-existing tags or releases are never overwritten.
+corpus, platform, sanitizer, integration and documentation gate must already
+be attested against C. I require the exact open root (#976 for v5.1.0, #1610
+for v5.1.1) and #1280, with exact `number`, `title_sha256` and `body_sha256`
+values in the handoff's `root` and `coordination` fields. Their reviewed
+bodies must contain one marker each with the same full candidate C and evidence E.
+
+```text
+<!-- publication-only: candidate=C evidence=E -->
+<!-- publication-coordination: version=v5.1.1 candidate=C evidence=E -->
+```
+
+Before recording these markers I independently establish that only the
+publication operation remains on those issues. An open #976 still blocks a
+v5.1.1 handoff. Any other open current issue or PR blocks both versions.
+I reject missing, stale or partial readiness before writing a tag.
+
+For v5.1.1 my release-readiness report also claims
+`owner-approved-continuation:v5.1.1`, `patch-pr-and-test-quick:v5.1.1`, and
+`patch-package-acceptance:v5.1.1`. I cite the owner's scope decision, the
+landed #1609 checks, the exact-candidate test-quick and version checks, the
+passing hosted examples receipt for every required platform, and the package
+and smoke-test receipts. I store my reviewed claims and release notes under
+`docs/release-reviews/release-publication-v5.1.1-C/` on the evidence branch.
+I link my CI artifacts and record their digests in the review. I include a
+one-line record of the reviewed `SHA256SUMS` digest in that report's evidence
+and reference it again as `patch_sha256sums` in the handoff. I place the
+matching external `SHA256SUMS`, `nanolang-5.1.1-src.tar.gz`, and
+`nanolang-5.1.1-linux-x86_64.tar.gz` beside the external handoff file. I check
+their bytes before tagging and verify GitHub's uploaded asset digests before
+I record publication. Independent reviews establish what passed. My
+controller checks their identities and custody.
+
+I revalidate, push one non-force tag refspec with follow-tags disabled,
+create the release from pinned notes and assets, and write an external
+receipt. I keep both issues open through publication. I refuse conflicting
+existing tags and releases. If an asset upload leaves a draft, I retain the
+refusal receipt and review the draft and its assets before retrying.

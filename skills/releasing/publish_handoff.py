@@ -5,10 +5,17 @@ import subprocess
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from releasing.lib.publication import Publisher, PublicationError, atomic_receipt
+from releasing.lib.publication import Publisher, atomic_receipt, ordinary_scope
 
 
 def main():
+    root = Path(__file__).resolve().parents[2]
+    if len(sys.argv) == 3 and sys.argv[1] == "ordinary-scope":
+        try:
+            ordinary_scope(root, sys.argv[2])
+        except (ValueError, KeyError, OSError, subprocess.SubprocessError) as error:
+            print(f"I refuse ordinary release: {error}", file=sys.stderr)
+            return 1
     if len(sys.argv) != 3 or sys.argv[1] not in {"verify", "publish"}:
         print("I require verify|publish and one external handoff file.", file=sys.stderr)
         return 2
@@ -18,7 +25,6 @@ def main():
     publisher = None
     receipt_allowed = False
     try:
-        root = Path(__file__).resolve().parents[2]
         receipt_allowed = not receipt.parent.resolve().is_relative_to(root)
         publisher = Publisher(root, source)
         result = publisher.run(publish=mode == "publish")
@@ -31,7 +37,8 @@ def main():
                 atomic_receipt(receipt, {
                     "schema": 1, "state": "refused",
                     "candidate": publisher.candidate if publisher else None,
-                    "root_closed": False, "attempted": publisher.attempted if publisher else [],
+                    "root_closed": False, "coordination_closed": False,
+                    "attempted": publisher.attempted if publisher else [],
                     "publication_may_have_started": bool(publisher and publisher.attempted),
                     "error": str(error),
                 })

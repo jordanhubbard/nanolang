@@ -35,13 +35,12 @@ def fail(message):
 def output(data,code=0):
     save();print(json.dumps(data));raise SystemExit(code)
 def absent(message="Not Found",status="404"):output({"message":message,"status":status},1)
-tag="v5.1.0";ref="refs/tags/"+tag
+tag="v"+s["version"];ref="refs/tags/"+tag
 tag_oid=hashlib.sha1(("tag:"+s["candidate"]).encode()).hexdigest()
 if tool=="git":
-    if a==["show-ref","--verify","--hash",ref]:
+    if a[:1]==["show-ref"] and a[-1]==ref and s.get("local_tag"):
         save()
-        if s.get("local_tag"):print(tag_oid);raise SystemExit(0)
-        raise SystemExit(1)
+        raise SystemExit(0)
     if a==["cat-file","-t",ref]:
         save();print("commit" if s.get("local_lightweight") else "tag");raise SystemExit(0)
     if a==["cat-file","tag",ref]:
@@ -52,6 +51,7 @@ if tool=="git":
         raise SystemExit(0)
     if a==["rev-parse",ref+"^{commit}"]:
         save();print(s.get("local_target",s["candidate"]));raise SystemExit(0)
+    if a==["tag","-l","v*"]:save();print("v5.1.0");raise SystemExit(0)
     if a and a[0]=="tag":
         if a!=["tag","-a",tag,s["candidate"],"-m","Release "+tag]:fail("unexpected tag command")
         s["actions"].append("tag")
@@ -63,26 +63,31 @@ if tool=="git":
         if s.get("fail")=="push":save();raise SystemExit(1)
         s["remote_tag"]=True;save();raise SystemExit(0)
     if not a or a[0] not in {"rev-parse","symbolic-ref","status","remote","ls-tree",
-                            "cat-file","merge-base","rev-list","diff"}:
+                            "cat-file","merge-base","rev-list","diff","show","show-ref"}:
         fail("unexpected Git command")
     save()
     env=dict(os.environ,GIT_CONFIG_GLOBAL=os.devnull,GIT_CONFIG_NOSYSTEM="1")
     raise SystemExit(subprocess.run([os.environ["NANO_REAL_GIT"],*a],env=env).returncode)
 if tool!="gh":fail("unexpected executable")
+if a==["auth","status"]:output({})
+if a==["repo","view","--json","url","-q",".url"]:output({})
 if a==["repo","view","--json","nameWithOwner"]:output({"nameWithOwner":s.get("repo","jordanhubbard/nanolang")})
 for kind in ("issue","pr"):
     if a==[kind,"list","--repo","jordanhubbard/nanolang","--state","open","--limit","1000",
            "--json","number,title,body,url,labels,milestone"]:
+        if s.get("fail_list")==kind:fail("scope lookup unavailable")
         output(s["issues"] if kind=="issue" else s["prs"])
 if a[:2]==["release","create"]:
     if a[:11]!=["release","create",tag,"--repo","jordanhubbard/nanolang","--verify-tag",
-                "--target",s["candidate"],"--title",tag,"--notes-file"] or len(a)!=12:
+                "--target",s["candidate"],"--title",tag,"--notes-file"] :
         fail("unexpected release command")
     s["actions"].append("release")
     if s.get("fail")=="release":save();raise SystemExit(1)
-    notes=Path(a[-1]);s["notes_mode"]=notes.stat().st_mode & 0o777
+    notes=Path(a[11]);s["notes_mode"]=notes.stat().st_mode & 0o777
     s["release"]={"id":42,"tag_name":tag,"name":tag,"target_commitish":s["candidate"],
                   "draft":False,"prerelease":False,"body":notes.read_text()}
+    s["release"]["assets"]=[dict(name=Path(asset).name,state="uploaded",
+        digest="sha256:"+hashlib.sha256(Path(asset).read_bytes()).hexdigest()) for asset in a[12:]]
     save();print("https://example.invalid/release");raise SystemExit(0)
 if len(a)!=4 or a[:3]!=["api","--hostname","github.com"]:fail("unexpected GitHub command")
 base="repos/jordanhubbard/nanolang/"
@@ -131,9 +136,10 @@ output(part)
 '''
 
 
-@unittest.skipUnless(os.name == "posix" and REAL_GIT and shutil.which("bash"),
-                     "I exercise the POSIX Bash publication entry point.")
-class PublicationShellTest(unittest.TestCase):
+class PublicationFixture:
+    version = "5.1.0"
+    root_number = 976
+
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory(prefix="nano-publication-")
         self.directory = Path(self.temporary.name)
@@ -167,18 +173,18 @@ class PublicationShellTest(unittest.TestCase):
             shutil.copyfile(supplement, self.repo / "docs" / supplement.name)
         (self.repo / "src").mkdir()
         (self.repo / "src/version.h").write_text(
-            '#define NANOLANG_VERSION "5.1.0"\n#define NANOLANG_VERSION_MAJOR 5\n'
-            '#define NANOLANG_VERSION_MINOR 1\n#define NANOLANG_VERSION_PATCH 0\n'
+            f'#define NANOLANG_VERSION "{self.version}"\n#define NANOLANG_VERSION_MAJOR 5\n'
+            f'#define NANOLANG_VERSION_MINOR 1\n#define NANOLANG_VERSION_PATCH {self.version[-1]}\n'
             '#define NANOLANG_VERSION_SUFFIX ""\n')
-        (self.repo / "package.json").write_text('{"version":"5.1.0"}\n')
-        (self.repo / "CHANGELOG.md").write_text("## [5.1.0] - 2026-12-03\n\nI retain my release contract.\n")
+        (self.repo / "package.json").write_text(json.dumps({"version": self.version}) + "\n")
+        (self.repo / "CHANGELOG.md").write_text(f"## [{self.version}] - 2026-12-03\n\nI retain my release contract.\n")
         self.git("remote", "add", "origin", "https://github.com/" + REPOSITORY + ".git")
         self.commit("candidate")
         self.candidate = self.git("rev-parse", "HEAD").stdout.strip()
         self.plan = json.loads((self.repo / "docs/RELEASE_DELIVERY_PLAN.json").read_text())
         self.commitments = [r["id"] for r in self.plan["entries"]
                             if r.get("primary_gate") is True and r.get("delivery") == "v5.1.0"]
-        self.state = dict(candidate=self.candidate, issues=[], prs=[], calls=[], actions=[],
+        self.state = dict(candidate=self.candidate, version=self.version, issues=[], prs=[], calls=[], actions=[],
                           validations=0, rules=[dict(type="required_status_checks", parameters={
                               "required_status_checks": [{"context": "Fast gate (GCC and clang)",
                                                           "integration_id": 15368}]})],
@@ -221,10 +227,11 @@ class PublicationShellTest(unittest.TestCase):
     def digest(raw):
         return hashlib.sha256(raw).hexdigest()
 
-    def build_evidence(self, report_changes=None):
+    def build_evidence(self, report_changes=None, review_checksums=True):
         self.evidence_count += 1
         self.git("checkout", "-qb", "review-test-" + str(self.evidence_count), self.candidate)
-        prefix = "docs/evidence/release-publication-v5.1.0-" + self.candidate + "/"
+        records = "release-reviews" if self.version == "5.1.1" else "evidence"
+        prefix = f"docs/{records}/release-publication-v{self.version}-{self.candidate}/"
         directory = self.repo / prefix
         directory.mkdir(parents=True)
         payload = b"I am hermetic evidence, not real release acceptance.\n"
@@ -236,6 +243,20 @@ class PublicationShellTest(unittest.TestCase):
                    ["gate:" + gate for gate in sorted(ATTESTED_GATES)] + ["release-readiness"],
             reviewer="Hermetic test reviewer", summary="I claim only this synthetic fixture.",
             evidence=[ref("payload.txt", payload)])
+        if self.version == "5.1.1":
+            report["claims"].extend(["owner-approved-continuation:v5.1.1", "patch-package-acceptance:v5.1.1",
+                                     "patch-pr-and-test-quick:v5.1.1"])
+            sums = []
+            for suffix in ("src", "linux-x86_64"):
+                asset = self.external / f"nanolang-{self.version}-{suffix}.tar.gz"
+                asset.write_text(f"synthetic {suffix} archive")
+                sums.append(f"{self.digest(asset.read_bytes())}  {asset.name}\n")
+            manifest = "".join(sums).encode()
+            (self.external / "SHA256SUMS").write_bytes(manifest)
+            manifest_review = (self.digest(manifest) + "\n").encode()
+            (directory / "checksums-reviewed.txt").write_bytes(manifest_review)
+            if review_checksums:
+                report["evidence"].append(ref("checksums-reviewed.txt", manifest_review))
         report.update(report_changes or {})
         raw = json.dumps(report).encode()
         for name, body in (("payload.txt", payload), ("notes.md", notes), ("report.json", raw)):
@@ -245,20 +266,32 @@ class PublicationShellTest(unittest.TestCase):
         self.git("checkout", "-q", "main")
         root_body = ("<!-- publication-only: candidate=" + self.candidate + " evidence=" +
                      evidence + " -->\nI retain only synthetic publication work.")
-        issue = dict(number=976, title="Release5.1", body=root_body,
-            url="https://example.invalid/976", labels=[], milestone={"title": "v5.1.0", "number": 3})
+        issue = dict(number=self.root_number, title=f"Release {self.version}", body=root_body,
+            url=f"https://example.invalid/{self.root_number}", labels=[], milestone=None)
+        coordination = dict(number=1280, title="Coordinate my final publication",
+            body=self.coordination_body(evidence), url="https://example.invalid/1280",
+            labels=[], milestone=None)
         supplement = self.repo / "docs/RELEASE_SCOPE_SUPPLEMENT.json"
-        self.handoff = dict(schema=1, repository=REPOSITORY, version="5.1.0",
+        self.handoff = dict(schema=1, repository=REPOSITORY, version=self.version,
             candidate=self.candidate, evidence_commit=evidence, plan_sha256=PLAN_SHA256,
             supplement_sha256=self.digest(supplement.read_bytes()) if supplement.exists() else None,
-            root=dict(number=976, title_sha256=self.digest(issue["title"].encode()),
-                      body_sha256=self.digest(root_body.encode())),
+            root=self.issue_identity(issue), coordination=self.issue_identity(coordination),
             notes=ref("notes.md", notes), reviewer_report=ref("report.json", raw),
             commitments=[dict(id=number, report=ref("report.json", raw)) for number in self.commitments],
             attested_gates={gate: ref("report.json", raw) for gate in ATTESTED_GATES})
-        self.state.update(evidence=evidence, evidence_branch="release-evidence/v5.1.0-" + self.candidate,
-                          issues=[issue], notes=notes.decode(), handoff=str(self.handoff_path))
+        if self.version == "5.1.1":
+            self.handoff["patch_sha256sums"] = ref("checksums-reviewed.txt", manifest_review)
+        self.state.update(evidence=evidence, evidence_branch=f"release-evidence/v{self.version}-{self.candidate}",
+                          issues=[issue, coordination], notes=notes.decode(), handoff=str(self.handoff_path))
         self.save()
+
+    def coordination_body(self, evidence):
+        return (f"<!-- publication-coordination: version=v{self.version} candidate={self.candidate} "
+                f"evidence={evidence} -->\nI retain only coordination for this publication.")
+
+    def issue_identity(self, issue):
+        return dict(number=issue["number"], title_sha256=self.digest(issue["title"].encode()),
+                    body_sha256=self.digest(issue["body"].encode()))
 
     def save(self):
         self.state_path.write_text(json.dumps(self.state))
@@ -296,6 +329,8 @@ class PublicationShellTest(unittest.TestCase):
                 evidence + " -->\nI retain only synthetic publication work.")
         self.state["issues"][0]["body"] = body
         self.handoff["root"]["body_sha256"] = self.digest(body.encode())
+        self.state["issues"][1]["body"] = self.coordination_body(evidence)
+        self.handoff["coordination"] = self.issue_identity(self.state["issues"][1])
 
     def refuse(self, needle=None):
         result = self.invoke("--publish-handoff", str(self.handoff_path), success=False)
@@ -303,6 +338,24 @@ class PublicationShellTest(unittest.TestCase):
         if needle:
             self.assertIn(needle, result.stderr)
         return result
+
+@unittest.skipUnless(os.name == "posix" and REAL_GIT and shutil.which("bash"),
+                     "I exercise the POSIX Bash publication entry point.")
+class PublicationShellTest(PublicationFixture, unittest.TestCase):
+    def test_ordinary_scope_keeps_unqualified_root_with_future_milestone(self):
+        self.state["issues"][0].update(title="Release 5.1", body="I still owe corpus and platform qualification.",
+                                       milestone={"number": 4, "title": "v5.2.0"})
+        result = self.invoke("5.1.0", success=False)
+        self.assertIn("issue #976", result.stderr)
+        self.assertEqual(self.state["actions"], [])
+        self.assertEqual(self.git("status", "--porcelain").stdout, "")
+
+    def test_ordinary_scope_fails_closed_on_unreadable_list(self):
+        self.state.update(issues=[], fail_list="pr")
+        result = self.invoke("5.1.0", success=False)
+        self.assertIn("I refuse ordinary release", result.stderr)
+        self.assertEqual(self.state["actions"], [])
+        self.assertEqual(self.git("status", "--porcelain").stdout, "")
 
     def test_real_check_runs_do_not_require_creation_timestamps(self):
         self.assertTrue(all("created_at" not in row for row in self.state["checks"]))
@@ -563,7 +616,7 @@ class PublicationShellTest(unittest.TestCase):
         self.refuse("explicit publication-only handoff")
 
     def test_version_metadata_mismatch_refuses(self):
-        self.handoff["version"] = "5.1.1"
+        self.handoff["version"] = "5.1.2"
         self.refuse("prepared package/header version")
 
     def test_malformed_local_tag_header_refuses_before_push(self):
@@ -660,6 +713,103 @@ class PublicationShellTest(unittest.TestCase):
         self.invoke("--publish-handoff", str(inside), success=False)
         self.assertFalse(inside.with_name(inside.name + ".publication.json").exists())
         self.assertEqual(self.state["actions"], [])
+
+
+@unittest.skipUnless(os.name == "posix" and REAL_GIT and shutil.which("bash"),
+                     "I exercise the POSIX Bash publication entry point.")
+class PatchPublicationShellTest(PublicationFixture, unittest.TestCase):
+    version = "5.1.1"
+    root_number = 1610
+
+    def test_patch_verification_publication_and_recovery(self):
+        self.invoke("--verify-handoff", str(self.handoff_path))
+        self.assertEqual(self.state["actions"], [])
+        self.invoke("--publish-handoff", str(self.handoff_path))
+        self.assertEqual(self.state["actions"], ["tag", "push", "release"])
+        receipt = self.receipt()
+        self.assertEqual((receipt["version"], receipt["root"], receipt["coordination"]),
+                         ("5.1.1", 1610, 1280))
+        self.assertEqual(set(receipt["assets_sha256"]),
+                         {"SHA256SUMS", "nanolang-5.1.1-src.tar.gz", "nanolang-5.1.1-linux-x86_64.tar.gz"})
+        self.assertFalse(receipt["root_closed"])
+        self.assertFalse(receipt["coordination_closed"])
+        self.state["actions"] = []
+        self.invoke("--publish-handoff", str(self.handoff_path))
+        self.assertEqual(self.state["actions"], [])
+        self.state["release"]["assets"].pop()
+        self.refuse("missing, extra or changed published patch assets")
+
+    def test_patch_ordinary_path_requires_handoff_with_or_without_open_work(self):
+        result = self.invoke("patch", success=False)
+        self.assertIn("issue #1610", result.stderr)
+        self.assertIn("issue #1280", result.stderr)
+        self.state["issues"] = []
+        result = self.invoke("patch", success=False)
+        self.assertIn("require the explicit publication handoff", result.stderr)
+        self.assertEqual(self.state["actions"], [])
+        self.assertEqual(self.git("status", "--porcelain").stdout, "")
+
+    def test_patch_rejects_early_coordination_closure(self):
+        self.state["issues"].pop()
+        self.refuse("only remaining release work")
+
+    def test_patch_rejects_stale_coordination_even_with_matching_body_hash(self):
+        issue = self.state["issues"][1]
+        issue["body"] = self.coordination_body("0" * 40)
+        self.handoff["coordination"] = self.issue_identity(issue)
+        self.refuse("explicit publication-coordination handoff")
+
+    def test_patch_rejects_unqualified_coordination_even_with_matching_body_hash(self):
+        issue = self.state["issues"][1]
+        issue["body"] = "I still owe independent release qualification."
+        self.handoff["coordination"] = self.issue_identity(issue)
+        self.refuse("explicit publication-coordination handoff")
+
+    def test_patch_retains_open_historical_root(self):
+        self.state["issues"].append(dict(number=976, title="Release 5.1", body="My corpus is unqualified.",
+                                         labels=[], milestone={"number": 4, "title": "v5.2.0"}))
+        self.refuse("only remaining release work")
+
+    def test_patch_retains_newly_open_work(self):
+        self.state["extra_issue_at"] = 2
+        self.state["extra_issue"] = dict(number=2020, title="New mixed product bug", body="",
+                                         labels=[], milestone=None)
+        self.refuse("only remaining release work")
+
+    def test_patch_preserves_approved_future_scope_until_explicitly_patch_scoped(self):
+        row = next(row for row in self.plan["github_assignments"]
+                   if row["kind"] == "issue" and row["delivery"] == "v5.2.0")
+        item = dict(number=row["number"], title=row["original_title"], labels=[],
+                    body="<!-- approved-delivery-split-20261128 -->\n"
+                         "**Current delivery: v5.2.0**\nI keep all 5.1 shipped-path gates.",
+                    milestone={"number": row["milestone_number"], "title": row["delivery"]})
+        self.state["issues"].append(item)
+        self.invoke("--verify-handoff", str(self.handoff_path))
+        self.state["issues"][-1]["labels"] = [{"name": "release/v5.1.1"}]
+        self.refuse("only remaining release work")
+
+    def test_patch_requires_review_of_owner_approval(self):
+        path = self.handoff["reviewer_report"]["path"]
+        raw = json.loads(self.git("show", f'{self.state["evidence"]}:{path}').stdout)
+        raw["claims"].remove("owner-approved-continuation:v5.1.1")
+        self.build_evidence({"claims": raw["claims"]})
+        self.refuse("require review of the patch continuation")
+
+    def test_patch_requires_review_of_exact_checksums(self):
+        self.build_evidence(review_checksums=False)
+        self.refuse("require review of the patch continuation and exact package checksums")
+
+    def test_patch_refuses_changed_or_missing_package(self):
+        asset = self.external / "nanolang-5.1.1-src.tar.gz"
+        asset.write_text("changed bytes")
+        self.refuse("changed patch asset bytes")
+        asset.unlink()
+        self.refuse("nanolang-5.1.1-src.tar.gz")
+
+    def test_patch_refuses_changed_checksum_manifest(self):
+        manifest = self.external / "SHA256SUMS"
+        manifest.write_bytes(manifest.read_bytes() + b"\n")
+        self.refuse("changed patch checksum manifest bytes")
 
 
 if __name__ == "__main__":

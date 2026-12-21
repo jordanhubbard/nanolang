@@ -23,9 +23,12 @@ read the repository and close issues or pull requests.
    label, the `v$RELEASE_VERSION` milestone, or explicitly names the release
    in its title or body.
 
-The release gate reports all open items, but only release-scoped items block
-the release. Unscoped work remains visible and must not be closed merely to
-make the gate green.
+For v5.1.0 and v5.1.1 I use my pinned delivery plan and supplement.
+I retain current, mixed and unclassified work until I have an approved
+disposition. Moving the release root to another milestone still leaves
+its approved obligations in scope. My [final handoff](../releasing/SKILL.md#my-explicit-final-publication-handoff-1280)
+requires exact current acceptance and keeps the reviewed root and publication
+coordination issue open through the release.
 
 ## Triage
 
@@ -57,9 +60,9 @@ gh issue list --state open --limit 1000 --json number,title,body,url,labels,mile
 gh pr list --state open --limit 1000 --json number,title,body,url,labels,milestone
 ```
 
-The gate passes only when no release-scoped issue or pull request remains
-open. Save the query output and the triage comments in the release evidence;
-the absence of an item from a list is not evidence that it was reviewed.
+I save the query output and triage comments in the release evidence. I
+require an explicit review for each disposition and the final handoff for
+the managed 5.1 releases.
 
 This skill requires an LLM coding CLI. Human-only release handling is not a
 supported path because the review requires repository context, roadmap
