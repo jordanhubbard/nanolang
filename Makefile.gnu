@@ -5153,6 +5153,12 @@ test-map-constructor-contexts: $(COMPILER_C) nano_virt nano_vm
 
 test-units: test-map-constructor-contexts
 
+.PHONY: test-nanovirt-source-aliases
+test-nanovirt-source-aliases: nano_virt nano_vm
+	python3 -m unittest -v tests.test_nanovirt_source_aliases
+
+test-units: test-nanovirt-source-aliases
+
 .PHONY: test-match-aggregate-results
 test-units: test-match-aggregate-results
 test-match-aggregate-results: bootstrap

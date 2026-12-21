@@ -35,6 +35,11 @@
 #include <sys/wait.h>
 #include <unistd.h>
 #include <time.h>
+#ifdef _WIN32
+#include <windows.h>
+#else
+#include <sys/stat.h>
+#endif
 
 /* Forward declarations for interpreter FFI (already linked) */
 extern bool ffi_init(bool verbose);
@@ -87,6 +92,63 @@ static void usage(const char *prog) {
 static bool has_nvm_extension(const char *path) {
     size_t len = strlen(path);
     return (len >= 4 && strcmp(path + len - 4, ".nvm") == 0);
+}
+
+typedef struct {
+    uint64_t device;
+    uint64_t file;
+} FileIdentity;
+
+/* I follow links and compare the identity of the files they name.
+ * I return zero for an absent path and -1 when lookup fails. */
+static int file_identity(const char *path, FileIdentity *identity) {
+#ifdef _WIN32
+    HANDLE handle = CreateFileA(path, 0, FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE,
+                                NULL, OPEN_EXISTING, FILE_FLAG_BACKUP_SEMANTICS, NULL);
+    if (handle == INVALID_HANDLE_VALUE) {
+        DWORD error = GetLastError();
+        return error == ERROR_FILE_NOT_FOUND || error == ERROR_PATH_NOT_FOUND ? 0 : -1;
+    }
+    BY_HANDLE_FILE_INFORMATION info;
+    BOOL ok = GetFileInformationByHandle(handle, &info);
+    CloseHandle(handle);
+    if (!ok) return -1;
+    identity->device = info.dwVolumeSerialNumber;
+    identity->file = ((uint64_t)info.nFileIndexHigh << 32) | info.nFileIndexLow;
+#else
+    struct stat info;
+    if (stat(path, &info) != 0)
+        return errno == ENOENT || errno == ENOTDIR ? 0 : -1;
+    identity->device = (uint64_t)info.st_dev;
+    identity->file = (uint64_t)info.st_ino;
+#endif
+    return 1;
+}
+
+/* I check the paths as they resolve before publication. */
+static bool output_preserves_sources(const char *output, const char *input,
+                                     const ModuleList *modules) {
+    FileIdentity destination;
+    int exists = file_identity(output, &destination);
+    if (exists == 0) return true;
+    if (exists < 0) {
+        fprintf(stderr, "I cannot check output file identity: %s\n", output);
+        return false;
+    }
+
+    for (int i = -1; i < modules->count; i++) {
+        const char *source = i < 0 ? input : modules->module_paths[i];
+        FileIdentity identity;
+        if (file_identity(source, &identity) != 1) {
+            fprintf(stderr, "I cannot check source file identity: %s\n", source);
+            return false;
+        }
+        if (identity.device == destination.device && identity.file == destination.file) {
+            fprintf(stderr, "I will not overwrite a source file: %s\n", source);
+            return false;
+        }
+    }
+    return true;
 }
 
 #include "shadow_runner.h"
@@ -275,6 +337,17 @@ int main(int argc, char **argv) {
 
     /* Write output if requested */
     if (output) {
+        if (!output_preserves_sources(output, input, modules)) {
+            nvm_module_free(cg.module);
+            free_ast(program);
+            free_environment(env);
+            free_module_list(modules);
+            clear_module_cache();
+            free_tokens(tokens, token_count);
+            free(source);
+            return 1;
+        }
+
         uint32_t size = 0;
         NanoisaErr save_error;
         uint8_t *blob = nanoisa_save_bytes(cg.module, &size, &save_error);
