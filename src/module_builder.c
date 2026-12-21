@@ -1580,8 +1580,7 @@ static const char* ensure_pkg_config(void) {
 static bool module_build_append(char *buffer, size_t capacity, const char *format, ...);
 
 /* I preserve executable, package and search-path bytes as shell words. */
-static bool pkg_config_command(char *cmd, size_t capacity, const char *package, const char *mode,
-                               bool static_link) {
+static bool pkg_config_command(char *cmd, size_t capacity, const char *package, const char *mode) {
     const char *tool = ensure_pkg_config();
     if (!tool || !package || !mode) return false;
     cmd[0] = 0;
@@ -1600,9 +1599,12 @@ static bool pkg_config_command(char *cmd, size_t capacity, const char *package, 
     if (n < 0 || (size_t)n >= sizeof(search) ||
         !module_append_path_flag(cmd, capacity, "PKG_CONFIG_PATH=", search)) return false;
 #endif
-    return module_append_path_flag(cmd, capacity, "", tool) &&
-           (!static_link || module_build_append(cmd, capacity, " --static")) &&
-           module_append_path_flag(cmd, capacity, "", mode) &&
+    if (!module_append_path_flag(cmd, capacity, "", tool)) return false;
+#ifdef _WIN32
+    /* I use the private flags when linking Windows static archives. */
+    if (strcmp(mode, "--exists") != 0 && !module_build_append(cmd, capacity, " --static")) return false;
+#endif
+    return module_append_path_flag(cmd, capacity, "", mode) &&
            module_append_path_flag(cmd, capacity, "-- ", package) &&
            module_build_append(cmd, capacity, " 2>/dev/null");
 }
@@ -1610,7 +1612,7 @@ static bool pkg_config_command(char *cmd, size_t capacity, const char *package, 
 // Check if a pkg-config package is available (returns true if installed)
 static bool check_pkg_config_package(const char *package) {
     char cmd[8192];
-    return pkg_config_command(cmd, sizeof(cmd), package, "--exists", false) && system(cmd) == 0;
+    return pkg_config_command(cmd, sizeof(cmd), package, "--exists") && system(cmd) == 0;
 }
 
 // Check all pkg-config dependencies for a module, return true if all available
@@ -1637,13 +1639,7 @@ static bool check_module_pkg_dependencies(ModuleBuildMetadata *meta, const char 
 /* I query compiler/linker flags through the authority-aware tool lookup. */
 static char* get_pkg_config_flags(const char *package, const char *flag_type) {
     char cmd[8192];
-#ifdef _WIN32
-    /* I link Windows module DLLs and native programs against static archives. */
-    const bool static_link = true;
-#else
-    const bool static_link = false;
-#endif
-    if (!pkg_config_command(cmd, sizeof(cmd), package, flag_type, static_link)) return NULL;
+    if (!pkg_config_command(cmd, sizeof(cmd), package, flag_type)) return NULL;
     FILE *pipe = popen(cmd, "r");
     if (!pipe) return NULL;
     enum { MAX_FLAGS = 65536 };

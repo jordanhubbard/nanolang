@@ -10,7 +10,7 @@ from "modules/readline/readline.nano" import rl_readline, rl_add_history, rl_rea
 from "modules/nano_tools/nano_tools.nano" import eval_internal
 from "modules/std/collections/stringbuilder.nano" import StringBuilder, sb_new, sb_append, sb_to_string, sb_clear
 from "modules/std/env.nano" import nl_os_getenv
-from "modules/std/fs.nano" import file_read, file_write
+from "modules/std/fs.nano" import file_read, file_write, delete
 
 fn print_banner() -> void {
     (println "")
@@ -644,8 +644,11 @@ fn save_session(preamble_sb: StringBuilder, path: string) -> int {
 shadow save_session {
     let sb: StringBuilder = (sb_new)
     (sb_append sb "let x: int = 42\n")
-    let r: int = (save_session sb "/tmp/nano_repl_save_test.nano")
+    let path: string = (mktemp "nano_repl_save_")
+    assert (!= path "")
+    let r: int = (save_session sb path)
     assert (== r 0)
+    assert (== (delete path) 0)
 }
 
 /* ── :load — read and eval a .nano source file into the session ──────── */
@@ -671,13 +674,16 @@ fn load_session(preamble_sb: StringBuilder, path: string) -> int {
 }
 
 shadow load_session {
-    # Write a temp file and load it
-    let ok: int = (file_write "/tmp/nano_repl_load_test.nano" "let y: int = 99\n")
+    let path: string = (mktemp "nano_repl_load_")
+    assert (!= path "")
+    let source: string = "let y: int = 99\nfn main() -> int { return 0 }\nshadow main { assert (== (main) 0) }\n"
+    let ok: int = (file_write path source)
     assert (== ok 0)
     let sb: StringBuilder = (sb_new)
-    let r: int = (load_session sb "/tmp/nano_repl_load_test.nano")
-    # r may be non-zero if eval_internal can't run headlessly — that's OK
-    assert (>= r 0)
+    let r: int = (load_session sb path)
+    assert (== r 0)
+    assert (str_contains (sb_to_string sb) "let y: int = 99")
+    assert (== (delete path) 0)
 }
 
 fn run_repl() -> int {
