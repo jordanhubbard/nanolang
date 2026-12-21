@@ -1,0 +1,81 @@
+name: Exact builtin HashMap joins on Darwin
+
+on:
+  push:
+    branches: [qualify/1186-map-contexts-darwin]
+
+permissions:
+  contents: read
+
+jobs:
+  map-contexts:
+    runs-on: xcode-27
+    timeout-minutes: 180
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: fc3d08072a861f95bdb98a243565b473401a404f
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/
+      - name: Record the pinned source and check worker headroom
+        run: |
+          test '${{ runner.environment }}' = github-hosted
+          mkdir -p .test_output/map-qualification
+          git rev-parse HEAD | tee .test_output/map-qualification/revision.txt
+          uname -a | tee .test_output/map-qualification/host.txt
+          python3 - <<'PY'
+          import os, shutil, tempfile
+          for path in ['.', tempfile.gettempdir(), os.environ['RUNNER_TEMP']]:
+              disk = shutil.disk_usage(path)
+              assert disk.free >= 20*1024**3 and disk.free/disk.total >= .10, (path, disk)
+          PY
+      - name: Install the qualification tools
+        run: ./scripts/ci-brew-install.sh pkg-config openssl sqlite sdl2 sdl2_image sdl2_mixer sdl2_ttf utf8proc
+      - name: Select the pinned Darwin compiler and SDK
+        run: python3 scripts/ci_select_capture_clang.py
+      - name: Build both fresh stages with the original shadow and compiler budgets
+        run: |
+          set -o pipefail
+          make -f Makefile.gnu -j2 CC="${CC:-cc}" bootstrap 2>&1 | tee .test_output/map-qualification/bootstrap.log
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          receipt = json.loads(Path('bin/nanoc_bootstrap.json').read_text())
+          assert receipt['phase'] == 'stage2' and receipt['raw_stage1_stage2_equal']
+          assert receipt['stage_timeout_seconds'] == 1800 and receipt['shadow_timeout_seconds'] == 30
+          assert len(receipt['steps']) == 17 and all(step['exit_code'] == 0 for step in receipt['steps'])
+          PY
+      - name: Run all seven map methods through native, NanoVirt and the pure compiler
+        env:
+          ASAN_OPTIONS: detect_leaks=0
+        run: |
+          set -o pipefail
+          export NANO_NATIVE_TEST_CC="${CC:-cc}" NANO_SHADOW_TRACE=1
+          export NANOLANG_TRANSLATOR_SOURCE_MODULE="$PWD/bin/nanoc_seed.nvm"
+          shasum -a 256 bin/{nanoc_c,nano_virt,nano_vm,nvm2c,nanoisa,nano_aot_runtime.o,nanoc_seed.nvm,nanoc_stage{1,2}} tests/unit/test_map_constructor_contexts.nano > .test_output/map-qualification/products.sha256
+          python3 -m unittest -v tests.test_map_constructor_contexts 2>&1 | tee .test_output/map-qualification/matrix.log
+      - name: Check the pinned sources and products after the run
+        if: always()
+        run: |
+          git diff --exit-code HEAD
+          if test -f .test_output/map-qualification/products.sha256; then
+            shasum -c .test_output/map-qualification/products.sha256
+          fi
+      - name: Retain the qualification receipt and command evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: map-contexts-darwin-${{ github.run_id }}
+          path: |
+            .test_output/map-qualification/
+            .test_output/map-constructor-contexts/
+            bin/nanoc_bootstrap.json
+            obj/bootstrap-nanoisa/run-*/*.log
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30
