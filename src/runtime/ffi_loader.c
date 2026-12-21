@@ -17,7 +17,9 @@
 #ifndef _DARWIN_C_SOURCE
 #define _DARWIN_C_SOURCE 1
 #endif
+#ifndef _POSIX_C_SOURCE
 #define _POSIX_C_SOURCE 200809L  /* For strdup(), pthread_rwlock_t */
+#endif
 
 #include "ffi_path.h"
 #include "ffi_loader.h"

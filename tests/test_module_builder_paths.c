@@ -32,6 +32,9 @@ int main(void) {
 
     char small[4] = {0};
     assert(!module_append_path_flag(small, sizeof(small), "", "too long"));
+    assert(small[0] == '\0');
+    assert(module_append_path_flag(small, sizeof(small), "", ""));
+    assert(strcmp(small, " ''") == 0);
     assert(chdir(previous) == 0);
     free(previous);
     assert(rmdir(directory) == 0);

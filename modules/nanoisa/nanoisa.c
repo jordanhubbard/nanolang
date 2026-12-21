@@ -1,4 +1,6 @@
+#ifndef _POSIX_C_SOURCE
 #define _POSIX_C_SOURCE 200809L
+#endif
 
 #include "../../src/nanoisa/record_array_admission.h"
 #include "../../src/nanoisa/record_map_admission.h"

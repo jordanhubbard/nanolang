@@ -72,6 +72,25 @@ class FastGateTests(unittest.TestCase):
         self.assertIn(profiles[3], selected)
         self.assertEqual(len(selected), 3)
 
+    def test_gcc_dedup_preserves_forced_header_effects(self):
+        compiler = fast_gate.detect_compilers().get('gcc')
+        if compiler is None:
+            self.skipTest('I need GCC with -dU support.')
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / 'check.c').write_text('int check = VALUE;\n')
+            (root / 'value.h').write_text('#undef VALUE\n#define VALUE 2\n')
+            ordinary = fast_gate.diagnostic_command(compiler, ['-DVALUE=1'], 'check.c', '-O3')
+            forced = fast_gate.diagnostic_command(compiler, ['-DVALUE=1', '-include', 'value.h'],
+                                                  'check.c', '-O3')
+            self.assertEqual(
+                fast_gate.preprocessor_independent_flags(ordinary, track_macro_uses=True),
+                fast_gate.preprocessor_independent_flags(forced, track_macro_uses=True),
+            )
+            with patch.object(fast_gate, 'ROOT', root), ThreadPoolExecutor(2) as pool:
+                self.assertEqual(fast_gate.unique_inputs(pool, [ordinary, forced], track_macro_uses=True),
+                                 [ordinary, forced])
+
     def test_gcc_dedup_preserves_effective_standard_and_warning_overrides(self):
         def key(flags):
             command = fast_gate.diagnostic_command('gcc', flags, 'check.c', '-O3')
@@ -83,6 +102,8 @@ class FastGateTests(unittest.TestCase):
         self.assertNotEqual(strict, key(['-Wall', '-Wextra', '-Werror', '-std=c99']))
         self.assertNotEqual(key(['-Werror', '-Wno-error']), key(['-Wno-error', '-Werror']))
         self.assertNotEqual(key(['-std=c11', '-ansi']), key(['-ansi', '-std=c11']))
+        self.assertNotEqual(key(['-fsanitize=undefined']),
+                            key(['-fsanitize=undefined', '-fno-sanitize-recover=all']))
 
     @unittest.skipUnless(shutil.which('make'), 'I need Make.')
     def test_ordinary_preview_retains_defines_hidden_by_sanitizer_cflags(self):
@@ -93,7 +114,8 @@ class FastGateTests(unittest.TestCase):
             (root / 'Makefile.gnu').write_text(
                 'CFLAGS = -Werror\n'
                 'main: CFLAGS += -DNATIVE_ONLY\n'
-                'main:\n\t$(CC) $(CFLAGS) -c tests/provider.c -o provider.o\n')
+                'main:\n\t$(CC) $(CFLAGS) -c tests/provider.c -o provider.o\n'
+                '\t$(CC) $(CFLAGS) -DLOW_OPT -O1 -c tests/provider.c -o low.o\n')
             for name, value in (('ROOT', root), ('TARGETS', ['main']), ('TEST_TARGETS', ['main'])):
                 stack.enter_context(patch.object(fast_gate, name, value))
             stack.enter_context(patch.object(fast_gate, 'stage_public_headers'))
@@ -103,6 +125,8 @@ class FastGateTests(unittest.TestCase):
             stack.enter_context(patch.object(fast_gate.fast_gate_harnesses, 'profiles', return_value=()))
             commands, _ = fast_gate.compile_commands('cc', 'gcc', root, '-O2')
         self.assertTrue(any({'-DNATIVE_ONLY', '-O3', '-fsanitize=address,undefined'} <= set(command)
+                            for command in commands))
+        self.assertTrue(any({'-DLOW_OPT', '-O1', '-fsanitize=address,undefined'} <= set(command)
                             for command in commands))
 
     @unittest.skipUnless(shutil.which('make') and shutil.which('cc'), 'I need Make and a C compiler.')
@@ -132,6 +156,8 @@ class FastGateTests(unittest.TestCase):
             ('tests/nanoisa/test_file_indirect_targets.c', {'-DFLOW_INSTRUMENT'}),
             ('tests/nanoisa/test_file_indirect_runtime.c', {'-DHOSTED_INSTRUMENT'}),
             ('tests/nanoisa/test_file_indirect_public.c', {'-DNVM_FILE_PUBLIC_ENGINE', '-DFILE_INDIRECT_CAPTURE'}),
+            ('tests/nanoisa/test_file_indirect_public.c', {'-DNVM_FILE_PUBLIC_ENGINE', '-O2'}),
+            ('src/nanoisa/file_flow.c', {'-DNVM_FILE_PUBLIC_ENGINE', '-O1'}),
             ('tests/nanoisa/test_record_array_vm.c', {'-DNANO_RECORD_ARRAY_PRIVATE_RUNTIME', '-DVM_RA_WHITEBOX', '-O1'}),
             ('tests/nanoisa/test_record_map_preparation.c', {'-DNANO_RECORD_MAP_PRIVATE_PREPARATION', '-DVM_RM_WHITEBOX'}),
             ('tests/nanoisa/test_record_map_delete.c', {'-DNANO_RECORD_MAP_PRIVATE_RUNTIME', '-O1'}),

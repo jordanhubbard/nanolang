@@ -29,12 +29,20 @@ static inline char *module_quote_path(const char *path) {
 }
 
 static inline bool module_append_path_flag(char *buffer, size_t capacity, const char *prefix, const char *path) {
+    size_t used = strlen(buffer);
+    size_t prefix_length = strlen(prefix);
+    if (used >= capacity || prefix_length >= capacity - used - 1) return false;
     char *quoted = module_quote_path(path);
     if (!quoted) return false;
-    size_t used = strlen(buffer);
-    int written = snprintf(buffer + used, capacity - used, " %s%s", prefix, quoted);
+    size_t length = strlen(quoted);
+    bool fits = length < capacity - used - prefix_length - 1;
+    if (fits) {
+        buffer[used++] = ' ';
+        memcpy(buffer + used, prefix, prefix_length);
+        memcpy(buffer + used + prefix_length, quoted, length + 1);
+    }
     free(quoted);
-    return written >= 0 && (size_t)written < capacity - used;
+    return fits;
 }
 
 static inline bool module_append_include(char *buffer, size_t capacity, const char *path) {

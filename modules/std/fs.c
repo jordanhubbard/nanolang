@@ -1,5 +1,9 @@
+#ifndef _POSIX_C_SOURCE
 #define _POSIX_C_SOURCE 200809L  /* For strdup(), strtok_r() */
+#endif
+#ifndef _XOPEN_SOURCE
 #define _XOPEN_SOURCE 700       /* For realpath() */
+#endif
 
 #include "fs.h"
 #include <stdio.h>

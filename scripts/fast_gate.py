@@ -195,14 +195,16 @@ def private_file_profiles(base):
         (dispatch.PROVIDERS, [dispatch.DISPATCH_FIXTURE], False),
         (public.PROVIDERS, [dispatch.DISPATCH_FIXTURE, public.PUBLIC_FIXTURE], True),
     ):
-        flags = dispatch.compile_flags(base, False, public=is_public)
+        # The harness appends -O1 when it builds its providers and capture fixture.
+        flags = [*dispatch.compile_flags(base, False, public=is_public), '-O1']
         for instrument in (False, True):
             for _, source, hooks in dispatch.provider_profiles(providers, instrument):
                 yield source, [*flags, *hooks]
             mode = ['-DHOSTED_INSTRUMENT'] if instrument else []
             for source in [*fixtures, dispatch.NATIVE_BUFFER]:
                 yield source, [*flags, *mode, '-DFILE_INDIRECT_CAPTURE']
-            yield fixtures[-1], [*flags, *mode]
+            for level in ('-O0', '-O2'):
+                yield fixtures[-1], [*flags, *mode, level]
 
 
 def private_record_profiles(base, temp):
@@ -321,7 +323,8 @@ def compile_commands(compiler, family, temp, optimize, clang_only=False):
             continue
         for source in sources:
             includes = [f'-I{obj_dir / "nanoisa"}'] if source == managed else []
-            commands.append(diagnostic_command(compiler, [*flags, *includes], source, '-O3', fortify=True))
+            level = recipe_optimization(flags, '-O3')
+            commands.append(diagnostic_command(compiler, [*flags, *includes], source, level, fortify=True))
             sanitizer_profiles.add((source, define_options(flags)))
         covered.update(source for source in sources if source.startswith('tests/'))
     if not covered:
@@ -350,8 +353,9 @@ def compile_commands(compiler, family, temp, optimize, clang_only=False):
         shlex.split(record_map_objects[1]) if record_map_objects else [])
     for source, flags in chain(private_union, private_file_profiles(base), binding_profiles(temp),
                                private_record_profiles(base, temp), hosted):
-        level = recipe_optimization(flags, '-O3')
-        commands.append(diagnostic_command(compiler, flags, source, level, fortify=True))
+        # I enable optimization diagnostics for standalone recipes with no -O option.
+        level = recipe_optimization(flags, '-O1')
+        commands.append(diagnostic_command(compiler, flags, source, level, fortify=level != '-O0'))
         # I also check the private union VM at O3 for GCC's format diagnostics.
         if source == union_field_compile_profiles.VM_SOURCE and '-DNANO_UNION_FIELD_PRIVATE_PREPARATION' in flags:
             commands.append(diagnostic_command(compiler, flags, source, '-O3', fortify=True))
@@ -363,7 +367,7 @@ def compile_commands(compiler, family, temp, optimize, clang_only=False):
 def preprocessor_independent_flags(command, track_macro_uses):
     args = iter(command[1:-4])
     compiler_flags = []
-    paired = {'-I', '-isystem', '-iquote'}
+    paired = {'-I', '-isystem', '-iquote', '-include', '-imacros'}
     attached = ('-I',)
     if track_macro_uses:
         paired.update(('-D', '-U'))
@@ -532,6 +536,9 @@ def main():
             with concurrent.futures.ThreadPoolExecutor(args.jobs) as pool:
                 unique = unique_inputs(pool, commands, track_macro_uses=name == 'gcc')
                 print(f'{name}: I compile {len(unique)} distinct inputs after preprocessing.', flush=True)
+                # I start larger units first so they do not leave the other workers idle at the end.
+                sizes = {source: (ROOT / source).stat().st_size for source in set(map(source_of, unique))}
+                unique.sort(key=lambda command: sizes[source_of(command)], reverse=True)
                 compiles = [pool.submit(run, command) for command in unique]
                 for compile_result in concurrent.futures.as_completed(compiles):
                     command, status, output = compile_result.result()
