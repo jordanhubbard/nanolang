@@ -295,6 +295,8 @@ records the download, checksum, package metadata and Debian quickstart.
 - [x] Under [#1660](https://github.com/jordanhubbard/nanolang/issues/1660) I lower `if`, `cond`, `match` and their value blocks as array mutation receivers in C and NanoVirt. I use the receiver layout and preserve the selected array and lexical exits.
 - [x] Under #1660 I accept a bare value block in a receiver position and join the continuing `cond` arms when another arm returns. I also emit an else-only `cond` in C and retain exit jumps beyond arm 64 in NanoVirt `cond` and `match`.
 - [x] Under #1660 I execute the matching receiver regressions on both routes and check `array_set` and `array_push` for alias visibility, lazy arms and nonlocal returns. `make -f Makefile.gnu test-nominal-record-array-contracts` runs both backends with matching records and floats. I retain the nominal mismatch and prior-output checks.
+- [x] Under #1179 I reject distinct nominal declarations across continuing receiver arms, including a conflict nested inside another receiver arm. I also check continuing arms of a stored value before lowering, including a `cond` whose selected arm matches the receiver and whose other arm yields a different declaration. I use the joined receiver declaration to check an anonymous stored literal and retain runtime checks for matching receivers and nonlocal returns.
+- [ ] Under #1179 I qualify the same source cases on my current verified self-hosted producer and retain exact-source Linux and Darwin results. I distinguish parser, source checker and backend limitations in the route results.
 
 ## My NanoVirt emission parameter scope (#1183)
 

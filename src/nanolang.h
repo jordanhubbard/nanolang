@@ -989,6 +989,7 @@ bool ast_has_service_declaration(const ASTNode *program);
 bool bind_service_origin(ASTNode *program, Environment *env, const char *source_file);
 bool acquire_service_input(ASTNode *program, Environment *env);
 bool ast_is_value_expression(ASTNodeType type);
+bool ast_is_value_block_tail(const ASTNode *node);
 bool ast_always_returns(const ASTNode *node);
 ASTNode *parse_repl_input(Token *tokens, int token_count);  /* REPL variant: accepts statements at top level */
 ASTNode *parse_repl_module(Token *tokens, int token_count); /* Strict module syntax with reload tokens. */

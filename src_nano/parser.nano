@@ -2698,6 +2698,13 @@ fn parse_primary(p: Parser) -> Parser {
         let tok: LexerToken = (parser_current p)
 
         if (and (== tok.token_type (token_lbrace)) (and (== (parser_peek p 1) (token_dot)) (== (parser_peek p 2) (token_dot)))) { return (parse_record_spread p) }
+        if (== tok.token_type (token_lbrace)) {
+            if (and (== (parser_peek p 1) (token_identifier)) (== (parser_peek p 2) (token_colon))) {
+                return (parse_struct_literal (parser_advance p) "" tok.line tok.column)
+            }
+            let block: Parser = (parse_block p)
+            return (parser_with_node block ParseNodeType.PNODE_BLOCK block.last_expr_node_id)
+        }
         if (== tok.token_type LexerTokenType.TOKEN_HANDLE) { return (parse_effect_handle p) }
         if (and (== tok.token_type LexerTokenType.TOKEN_IDENTIFIER) (== tok.value "perform")) { return (parse_effect_perform p false) }
         if (and (== tok.token_type LexerTokenType.TOKEN_LPAREN) (== (parser_peek p 1) LexerTokenType.TOKEN_IDENTIFIER)) {

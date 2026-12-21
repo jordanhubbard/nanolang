@@ -5063,6 +5063,11 @@ bool ast_is_value_expression(ASTNodeType type) {
     }
 }
 
+bool ast_is_value_block_tail(const ASTNode *node) {
+    return node && (ast_is_value_expression(node->type) ||
+        (node->type == AST_IF && node->as.if_stmt.else_branch));
+}
+
 /* I recognize definite function exits, without assuming that loops terminate. */
 bool ast_always_returns(const ASTNode *node) {
     if (!node) return false;

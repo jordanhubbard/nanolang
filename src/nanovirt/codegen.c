@@ -2594,7 +2594,7 @@ static void compile_value_block(CG *cg, ASTNode *body) {
         int first_symbol = cg->env->symbol_count;
         for (int i = 0; i < body->as.block.count; i++) {
             ASTNode *statement = body->as.block.statements[i];
-            value = i == body->as.block.count - 1 && ast_is_value_expression(statement->type);
+            value = i == body->as.block.count - 1 && ast_is_value_block_tail(statement);
             if (value) {
                 compile_expr(cg, statement);
                 value = expr_leaves_value(cg, statement);

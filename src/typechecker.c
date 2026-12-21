@@ -654,46 +654,58 @@ static bool hashmap_extract_kv(TypeInfo *hm_info, Type *out_key, Type *out_value
 /* I borrow nominal element identity from the array declaration. */
 static const char *array_record_name(ASTNode *array, Environment *env);
 
-/* I join record identity across control-flow receiver arms. Arms without a
- * value (nonlocal return, unknown) contribute nothing; distinct declarations
- * leave no identity so contract checks refuse the join. */
-static const char *array_record_join(const char *joined, bool *seen, ASTNode *arm,
-                                     Environment *env) {
-    const char *name = array_record_name(arm, env);
-    if (!name) return joined;
-    if (!*seen) { *seen = true; return name; }
-    if (!joined) return NULL;
-    StructDef *left = env_get_struct(env, joined);
+typedef struct {
+    const char *name;
+    bool conflict;
+} RecordJoin;
+
+/* I carry a conflict out of nested arms and skip paths that exit the function. */
+static void join_record_arms(ASTNode *expr, Environment *env,
+                             const char *(*record_name)(ASTNode *, Environment *),
+                             RecordJoin *join) {
+    if (!expr || join->conflict || ast_always_returns(expr)) return;
+    switch (expr->type) {
+        case AST_BLOCK:
+            if (expr->as.block.count > 0) {
+                ASTNode *tail = expr->as.block.statements[expr->as.block.count - 1];
+                if (ast_is_value_block_tail(tail)) join_record_arms(tail, env, record_name, join);
+            }
+            return;
+        case AST_IF:
+            join_record_arms(expr->as.if_stmt.then_branch, env, record_name, join);
+            join_record_arms(expr->as.if_stmt.else_branch, env, record_name, join);
+            return;
+        case AST_COND:
+            for (int i = 0; i < expr->as.cond_expr.clause_count; i++)
+                join_record_arms(expr->as.cond_expr.values[i], env, record_name, join);
+            join_record_arms(expr->as.cond_expr.else_value, env, record_name, join);
+            return;
+        case AST_MATCH:
+            for (int i = 0; i < expr->as.match_expr.arm_count; i++)
+                join_record_arms(expr->as.match_expr.arm_bodies[i], env, record_name, join);
+            return;
+        default:
+            break;
+    }
+
+    const char *name = record_name(expr, env);
+    if (!name) return;
+    if (!join->name) {
+        join->name = name;
+        return;
+    }
+    StructDef *left = env_get_struct(env, join->name);
     StructDef *right = env_get_struct(env, name);
-    if (left && right ? left == right : !strcmp(joined, name)) return joined;
-    return NULL;
+    join->conflict = left && right ? left != right : strcmp(join->name, name) != 0;
 }
 
 static const char *array_record_name(ASTNode *array, Environment *env) {
     if (!array) return NULL;
-    if (array->type == AST_BLOCK) {
-        if (array->as.block.count <= 0) return NULL;
-        ASTNode *tail = array->as.block.statements[array->as.block.count - 1];
-        return tail && ast_is_value_expression(tail->type) ? array_record_name(tail, env) : NULL;
-    }
-    if (array->type == AST_IF && array->as.if_stmt.else_branch) {
-        bool seen = false;
-        const char *name = array_record_join(NULL, &seen, array->as.if_stmt.then_branch, env);
-        return array_record_join(name, &seen, array->as.if_stmt.else_branch, env);
-    }
-    if (array->type == AST_COND) {
-        bool seen = false;
-        const char *name = NULL;
-        for (int i = 0; i < array->as.cond_expr.clause_count; i++)
-            name = array_record_join(name, &seen, array->as.cond_expr.values[i], env);
-        return array_record_join(name, &seen, array->as.cond_expr.else_value, env);
-    }
-    if (array->type == AST_MATCH) {
-        bool seen = false;
-        const char *name = NULL;
-        for (int i = 0; i < array->as.match_expr.arm_count; i++)
-            name = array_record_join(name, &seen, array->as.match_expr.arm_bodies[i], env);
-        return name;
+    if (array->type == AST_BLOCK || array->type == AST_IF ||
+        array->type == AST_COND || array->type == AST_MATCH) {
+        RecordJoin join = {0};
+        join_record_arms(array, env, array_record_name, &join);
+        return join.conflict ? NULL : join.name;
     }
     if (array->type == AST_ARRAY_LITERAL && array->as.array_literal.element_count > 0)
         return get_struct_type_name(array->as.array_literal.elements[0], env);
@@ -1154,7 +1166,7 @@ const char *get_struct_type_name(ASTNode *expr, Environment *env) {
         case AST_BLOCK:
             if (expr->as.block.count > 0) {
                 ASTNode *tail = expr->as.block.statements[expr->as.block.count - 1];
-                if (ast_is_value_expression(tail->type)) return get_struct_type_name(tail, env);
+                if (ast_is_value_block_tail(tail)) return get_struct_type_name(tail, env);
             }
             return NULL;
         case AST_IF: {
@@ -3398,13 +3410,23 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
                  * value, including conditional/block/cond/match receivers. */
                 if ((!func || (!func->body && !func->is_extern)) &&
                     !env_get_var_visible_at(env, expr->as.call.name, expr->line, expr->column)) {
-                    const char *expected_name = array_record_name(array, env);
-                    StructDef *expected = expected_name ? env_get_struct(env, expected_name) : NULL;
+                    RecordJoin join = {0};
+                    join_record_arms(array, env, array_record_name, &join);
+                    if (join.conflict) {
+                        emit_context_error("E001 TYPE MISMATCH", array->line, array->column, 1,
+                            "I require the same nominal array element type in every continuing receiver arm.",
+                            "Use the same element declaration, including its module identity.");
+                        return TYPE_UNKNOWN;
+                    }
+                    StructDef *expected = join.name ? env_get_struct(env, join.name) : NULL;
                     if (expected) {
+                        if (stored->type == AST_STRUCT_LITERAL && !stored->as.struct_literal.struct_name)
+                            stored->as.struct_literal.struct_name = strdup(join.name);
                         check_expression(stored, env);
-                        const char *actual_name = get_struct_type_name(stored, env);
-                        StructDef *actual = actual_name ? env_get_struct(env, actual_name) : NULL;
-                        if (actual && actual != expected) {
+                        RecordJoin values = {0};
+                        join_record_arms(stored, env, get_struct_type_name, &values);
+                        StructDef *actual = values.name ? env_get_struct(env, values.name) : NULL;
+                        if (values.conflict || (actual && actual != expected)) {
                             emit_context_error("E001 TYPE MISMATCH", stored->line, stored->column, 1,
                                 "I require the declared nominal record type for this array element.",
                                 "Store a value of the array's declared element record, including its module identity.");
@@ -5469,7 +5491,7 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
             
             for (int i = 0; i < expr->as.block.count; i++) {
                 ASTNode *stmt = expr->as.block.statements[i];
-                if (i == expr->as.block.count - 1 && ast_is_value_expression(stmt->type)) {
+                if (i == expr->as.block.count - 1 && ast_is_value_block_tail(stmt)) {
                     block_type = check_expression(stmt, env);
                 } else {
                     check_statement(&temp_tc, stmt);

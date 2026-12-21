@@ -1,4 +1,5 @@
-"""I check nominal array identity at declared C-frontend boundaries."""
+"""I check nominal identity at declared record array boundaries."""
+import os
 from pathlib import Path
 import subprocess
 import tempfile
@@ -6,11 +7,25 @@ import unittest
 ROOT=Path(__file__).resolve().parents[1]
 DECL='struct First { a: int } struct Second { a: int } struct Holder { values: array<First> } union Values { Some { values: array<First> } }\n'
 END='\nshadow main { assert (== (main) 0) }\n'
+SELFHOST = os.environ.get('NANO_NOMINAL_ARRAY_SELFHOST')
+
 class NominalRecordArrays(unittest.TestCase):
     def compile(self, compiler, source, output):
-        cmd=[ROOT/'bin'/compiler,source,'-o',output]
-        if compiler=='nano_virt':cmd.append('--emit-nvm')
+        cmd = [ROOT/'bin/nano_vm', Path(SELFHOST).resolve(), '--'] if compiler == 'selfhost' else [ROOT/'bin'/compiler]
+        cmd.extend([source, '-o', output])
+        if compiler != 'nanoc_c':
+            cmd.append('--emit-nvm')
         return subprocess.run(cmd,cwd=ROOT,capture_output=True,text=True,timeout=120)
+
+    def mutation_compilers(self):
+        compilers = ['nanoc_c', 'nano_virt']
+        if SELFHOST:
+            subprocess.run(
+                [ROOT/'bin/nano_vm', '--verify-only', Path(SELFHOST).resolve()],
+                cwd=ROOT, check=True, timeout=30,
+            )
+            compilers.append('selfhost')
+        return compilers
     def test_wrong_nominal_contexts(self):
         programs=[
           'fn main() -> int { let values: array<First> = (array_push [] Second { a: 2 }) return 0 }',
@@ -63,7 +78,7 @@ fn main() -> int {
 }'''+END
         with tempfile.TemporaryDirectory() as tmp:
           root=Path(tmp);source=root/'good.nano';source.write_text(source_text)
-          for compiler in ('nanoc_c','nano_virt'):
+          for compiler in self.mutation_compilers():
             with self.subTest(compiler=compiler):
               output=root/compiler;p=self.compile(compiler,source,output)
               self.assertEqual(p.returncode,0,p.stdout+p.stderr)
@@ -154,6 +169,8 @@ fn main() -> int {
           '(array_set { let alias: array<First> = items alias } 0 Second { a: 2 })',
           'let wrong: Second = Second { a: 2 } (array_set (if c { items } else { items }) 0 wrong)',
           '(array_set (if c { items } else { items }) 0 (make))',
+          '(array_set items 0 (cond (true First { a: 2 }) (else Second { a: 9 })))',
+          '(array_set items 0 (match 1 { 1 => First { a: 2 }, _ => Second { a: 9 } }))',
           '(array_push (if c { items } else { other }) Second { a: 2 })',
         ]
         with tempfile.TemporaryDirectory() as tmp:
@@ -192,6 +209,125 @@ fn main() -> int {
                 cmd=[output] if compiler=='nanoc_c' else [ROOT/'bin/nano_vm',output]
                 p=subprocess.run(cmd,cwd=ROOT,capture_output=True,text=True,timeout=30)
                 self.assertEqual(p.returncode,0,p.stdout+p.stderr)
+
+    def test_array_set_joins_every_continuing_receiver_arm(self):
+        receivers = {
+            'if': '(if true { items } else { alternate })',
+            'cond': '(cond (false alternate) (else items))',
+            'match': '(match 1 { 1 => items, _ => alternate })',
+            'block': '{ let alias = items (if true { alias } else { alternate }) }',
+            'nested': '(if true { items } else { (if true { items } else { alternate }) })',
+        }
+        compilers = self.mutation_compilers()
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for form, receiver in receivers.items():
+                for alternate_type, stored, diagnostic in (
+                    ('First', '{ a: 2 }', None),
+                    ('First', 'Second { a: 2 }', 'declared nominal record type'),
+                    ('Second', 'First { a: 2 }', 'same nominal array element type'),
+                ):
+                    source = root / 'receiver.nano'
+                    source.write_text(DECL + f"""
+fn main() -> int {{
+    let items: array<First> = [First {{ a: 1 }}]
+    let alternate: array<{alternate_type}> = [{alternate_type} {{ a: 5 }}]
+    (array_set {receiver} 0 {stored})
+    assert (== (at items 0).a 2)
+    assert (== (at alternate 0).a 5)
+    return 0
+}}
+""" + END)
+                    for compiler in compilers:
+                        with self.subTest(form=form, stored=stored, alternate=alternate_type, compiler=compiler):
+                            output = root / compiler
+                            prior = b'prior-output\n\0'
+                            output.write_bytes(prior)
+                            compiled = self.compile(compiler, source, output)
+                            if diagnostic:
+                                if compiler == 'selfhost':
+                                    self.assertIn('NSType checking failed', compiled.stdout + compiled.stderr)
+                                    expected_diagnostic = {
+                                        'declared nominal record type': 'I require the array mutation value',
+                                        'same nominal array element type': (
+                                            'match arms must return same type' if form == 'match'
+                                            else 'value arms of an if expression to have the same type'
+                                        ),
+                                    }[diagnostic]
+                                else:
+                                    expected_diagnostic = diagnostic
+                                self.assertNotEqual(compiled.returncode, 0)
+                                self.assertIn(expected_diagnostic, compiled.stdout + compiled.stderr)
+                                self.assertEqual(output.read_bytes(), prior)
+                            else:
+                                self.assertEqual(compiled.returncode, 0, compiled.stdout + compiled.stderr)
+                                command = [output] if compiler == 'nanoc_c' else [ROOT / 'bin/nano_vm', output]
+                                run = subprocess.run(command, cwd=ROOT, capture_output=True, text=True, timeout=30)
+                                self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+
+    def test_array_set_rejects_the_reported_source_before_publication(self):
+        source_text = """struct First { a: int }
+struct Second { a: int }
+fn main() -> int {
+    let items: array<First> = [First { a: 1 }]
+    (array_set (if true { items } else { items }) 0 Second { a: 2 })
+    return 0
+}
+shadow main { assert (== (main) 0) }
+"""
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root / 'reported.nano'
+            source.write_text(source_text)
+            for compiler in self.mutation_compilers():
+                with self.subTest(compiler=compiler):
+                    output = root / compiler
+                    prior = b'prior-output\n\0'
+                    output.write_bytes(prior)
+                    compiled = self.compile(compiler, source, output)
+                    self.assertNotEqual(compiled.returncode, 0)
+                    diagnostics = compiled.stdout + compiled.stderr
+                    if compiler == 'selfhost':
+                        self.assertIn('NSType checking failed', diagnostics)
+                        self.assertIn('I require the array mutation value', diagnostics)
+                    else:
+                        self.assertIn('declared nominal record type', diagnostics)
+                    self.assertEqual(output.read_bytes(), prior)
+
+    def test_array_set_uses_the_continuing_nonlocal_return_receiver(self):
+        source_text = """struct Entry { value: int }
+fn replace(entries: array<Entry>, leave: bool) -> int {
+    (array_set (if leave { return 9 } else { let alias = entries alias }) 0 { value: 7 })
+    return 0
+}
+shadow replace {
+    let entries: array<Entry> = [Entry { value: 1 }]
+    assert (== (replace entries true) 9)
+    assert (== (at entries 0).value 1)
+    assert (== (replace entries false) 0)
+    assert (== (at entries 0).value 7)
+}
+fn main() -> int {
+    let entries: array<Entry> = [Entry { value: 1 }]
+    assert (== (replace entries true) 9)
+    assert (== (at entries 0).value 1)
+    assert (== (replace entries false) 0)
+    return (- (at entries 0).value 7)
+}
+shadow main { assert (== (main) 0) }
+"""
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root / 'exits.nano'
+            source.write_text(source_text)
+            for compiler in self.mutation_compilers():
+                with self.subTest(compiler=compiler):
+                    output = root / compiler
+                    compiled = self.compile(compiler, source, output)
+                    self.assertEqual(compiled.returncode, 0, compiled.stdout + compiled.stderr)
+                    command = [output] if compiler == 'nanoc_c' else [ROOT / 'bin/nano_vm', output]
+                    run = subprocess.run(command, cwd=ROOT, capture_output=True, text=True, timeout=30)
+                    self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
 
     def test_control_flow_mutations_evaluate_only_the_selected_receiver(self):
         receivers = {
@@ -325,6 +461,7 @@ fn main() -> int {
                     self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
 
     def test_array_set_imported_record_identity(self):
+        compilers = self.mutation_compilers()
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)
             for module in ('Left','Right'):
@@ -336,12 +473,16 @@ fn main() -> int {
                     'fn main() -> int { let mut values: array<left.Entry> = [left.Entry { a: 1 }] '
                     '(array_set values 0 '+stored+'.Entry { a: 42 }) '
                     'assert (== (at values 0).a 42) return 0 }'+END)
-                for compiler in ('nanoc_c','nano_virt'):
+                for compiler in compilers:
                     with self.subTest(wrong=wrong,compiler=compiler):
                         output.write_text('prior-output');p=self.compile(compiler,source,output)
                         if wrong:
                             self.assertNotEqual(p.returncode,0)
-                            self.assertIn('declared nominal record type',p.stdout+p.stderr)
+                            if compiler == 'selfhost':
+                                self.assertIn('NSType checking failed', p.stdout+p.stderr)
+                                self.assertIn('I require the array mutation value', p.stdout+p.stderr)
+                            else:
+                                self.assertIn('declared nominal record type',p.stdout+p.stderr)
                             self.assertEqual(output.read_text(),'prior-output')
                         else:
                             self.assertEqual(p.returncode,0,p.stdout+p.stderr)

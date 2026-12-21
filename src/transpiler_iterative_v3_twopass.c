@@ -1221,7 +1221,7 @@ static void build_value_arm(WorkList *list, ASTNode *body, Environment *env, con
     scope_stack_push(scopes, list);
     for (int i = 0; i < body->as.block.count; i++) {
         ASTNode *stmt = body->as.block.statements[i];
-        if (out && i == body->as.block.count - 1 && ast_is_value_expression(stmt->type)) {
+        if (out && i == body->as.block.count - 1 && ast_is_value_block_tail(stmt)) {
             emit_formatted(list, "%s = ", out);
             build_expr(list, stmt, env);
             emit_literal(list, "; ");
