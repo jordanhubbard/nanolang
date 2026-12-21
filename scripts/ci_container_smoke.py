@@ -25,7 +25,7 @@ def main():
     producer = temporary / 'container-smoke-producer.sh'
     producer.write_text(r'''echo 'container-output=retained' >> "$GITHUB_OUTPUT"
 echo 'I retained the container summary.' >> "$GITHUB_STEP_SUMMARY"
-python3 -m unittest tests.test_ci_container tests.test_ci_bootstrap_checkpoint
+python3 -m unittest tests.test_ci_container tests.test_ci_bootstrap_checkpoint tests.test_ci_test_shard tests.test_ci_workflow
 python3 - <<'INNER'
 import json, os, subprocess, sys
 from pathlib import Path
@@ -37,9 +37,10 @@ container_shell = 'bash scripts/ci-log-step.sh {0} python3 scripts/ci_container.
 host_shells = {
     'Verify and load the immutable instrumented image': 'bash scripts/ci-log-step.sh {0} bash --noprofile --norc -eo pipefail',
     'Require successful instrumented Stage 1': 'bash',
+    'Require the retained instrumented Stage 2 checkpoint': 'bash',
     'Show sanitizer error logs on failure': 'bash',
 }
-for name in ('sanitizers-stage1', 'sanitizers'):
+for name in ('sanitizers-stage1', 'sanitizers-stage2', 'sanitizers-units'):
     job = jobs[name]
     assert 'instrumented-image' in job['needs']
     assert job['defaults']['run']['shell'] == container_shell, f'I require the logged container shell for {name}.'
