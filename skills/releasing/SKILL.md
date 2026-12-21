@@ -82,10 +82,12 @@ requirements under [my per-leg #1360 decisions](../../docs/release-gates/matrix-
 
 Before I add the nine contexts, I verify blocking Darwin qualification (#1049),
 the blocking sanitizer result (#1053) and the Linux contract-effects repair
-(#1718). I verify that code and documentation-only PRs both report each required
-name. The qualification workflow's path filter currently prevents that on
-documentation-only PRs. After the owner approves the exact payload, I preserve
-unrelated rules and check bindings and read back the applied settings.
+(#1718). I schedule the native qualification matrix and ordinary sanitizer
+pipeline on every PR to main, including documentation-only PRs. I keep path
+filtering for qualification pushes and allow CI to skip long jobs on
+documentation-only pushes. I verify that both PR paths report each required
+name. After the owner approves the exact payload, I preserve unrelated rules
+and check bindings and read back the applied settings.
 
 I run this read-only audit before release and for every proposed check rename,
 matrix edit or ruleset change. I set `candidate_sha` to the commit SHA GitHub
@@ -119,3 +121,31 @@ I stop on drift and reconcile the workflow names and approved ruleset. A
 reported name verifies registration. Release acceptance requires successful
 native jobs on the exact candidate. Skipped jobs and documentation stand-ins
 provide no native evidence.
+
+## My explicit final publication handoff (#1280)
+
+I carry the reviewed final publication controller from the 5.1 integration
+branch (PR #1335, merge `944633283df`) on main unchanged. It is pure release
+tooling: `skills/releasing/lib/publication.py`, `skills/releasing/publish_handoff.py`,
+its pinned inputs `docs/RELEASE_DELIVERY_PLAN.json` (SHA-256 `989aa828…251f`),
+`docs/RELEASE_SCOPE_SUPPLEMENT.json`, `.github/merge-gates.json` and the plan
+classifier `skills/releasing/lib/scope.py`. My ordinary `scripts/release.sh`
+path and its scope check are unchanged; the handoff is a separate entry point
+and grants no release readiness.
+
+```sh
+./scripts/release.sh --verify-handoff /external/handoff.json
+./scripts/release.sh --publish-handoff /external/handoff.json
+make -f Makefile.gnu test-release-publication   # 58 real-shell controls, fake outward commands
+```
+
+An external handoff binds exact main candidate C and an evidence-only
+descendant E on its fixed evidence branch. Every implementation, candidate,
+corpus, platform, sanitizer, integration and documentation gate must already be
+attested against C; every other current issue/PR must be closed; only the exact,
+still-open release root may remain, with its candidate/evidence marker and
+reviewed body identity. Missing, stale, partial or extra-open-work readiness
+refuses before any outward action. Publication revalidates, pushes one explicit
+non-force tag refspec with follow-tags disabled, creates the release from pinned
+notes, writes an external receipt and never closes the release root. Conflicting
+existing tags or releases are never overwritten.

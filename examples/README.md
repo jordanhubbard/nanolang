@@ -36,6 +36,13 @@ Use this first path:
 
 After that, use `docs/EXAMPLES_INDEX.md` for the array, function, algorithm, REPL, module, and showcase progressions.
 
+For the v5.2.0 surfaces (ownership and borrows, records and unions, NanoISA/NanoVirt, the NSI File and Socket services, the REPL, and native FFI), see the "v5.2.0 Feature Coverage" table in `docs/EXAMPLES_INDEX.md`. Two runnable checks live here:
+
+```bash
+make -C examples nanoisa-tour   # nanoisa/: native, nano_vm and nvm2c must agree
+make -C examples repl-session   # repl/: scripted nanolang-repl session vs expected results
+```
+
 ## Commands
 
 ```bash
