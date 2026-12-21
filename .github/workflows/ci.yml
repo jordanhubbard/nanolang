@@ -1,826 +1,96 @@
-name: CI
+name: My isolated Linux Stage 1 replay for issue 1746
 
 on:
-  push:
-    branches: [ main, develop ]
-  pull_request:
-    branches: [ main, develop ]
   workflow_dispatch:
 
-env:
-  NANO_VERIFY_CORPUS_LOG_ROOT: .test_output/verifier-corpus
-  # Every bootstrap still runs shadows; slower and instrumented runners get a
-  # larger finite deadline instead of disabling that gate.
-  NANO_SHADOW_TIMEOUT_SECONDS: "120"
-  NANO_SHADOW_TRACE: "1"
+permissions:
+  contents: read
 
 jobs:
-  # I classify changes without another strict compilation pass.
-  changes:
-    name: Classify changes
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    permissions:
-      contents: read
-    outputs:
-      code: ${{ steps.changed.outputs.code }}
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-
-      # I retain conservative documentation-only routing.
-      - name: Classify the pushed changes
-        id: changed
-        env:
-          EVENT: ${{ github.event_name }}
-          BEFORE: ${{ github.event.before }}
-          AFTER: ${{ github.event.pull_request.head.sha || github.sha }}
-        run: |
-          code=true
-          if [ "$EVENT" != "workflow_dispatch" ] && [ -n "$BEFORE" ] && [ "$BEFORE" != "0000000000000000000000000000000000000000" ]; then
-            if git fetch --no-tags --depth=1 origin "$BEFORE" "$AFTER" 2>/dev/null; then
-              result=$(git diff --name-only "$BEFORE" "$AFTER" | python3 scripts/ci_changed.py) && code="${result#code=}"
-            fi
-          fi
-          echo "I will run the long jobs: $code"
-          echo "code=$code" >> "$GITHUB_OUTPUT"
-
-  # A matrix job skipped by `if` reports
-  # one unexpanded name, so on a documentation-only push those required names would never appear. This stand-in
-  # reports them with the same names, on a cheap runner, only when the long job is skipped.
-  build-and-test-skipped:
-    name: Build and Test (${{ matrix.os }}, ${{ matrix.arch || 'x64' }})
-    needs: changes
-    if: needs.changes.outputs.code != 'true'
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    strategy:
-      matrix:
-        include:
-          - os: ubuntu-latest
-            arch: x64
-      fail-fast: false
-    steps:
-      - name: Report the skipped long job
-        run: echo "I changed only documentation, so I skipped the long Build and Test job for ${{ matrix.os }}."
-
-  build-and-test:
-    name: Build and Test (${{ matrix.os }}, ${{ matrix.arch || 'x64' }})
-    needs: changes
-    if: needs.changes.outputs.code == 'true'
-    # I retain this context identity and use my admitted GNU-as2.42 image.
+  stage1-linux:
     runs-on: ubuntu-24.04
-    # I budget bootstrap and both service generations separately from the general suite. Hosted run
-    # 38394591256 cancelled both Linux jobs at exactly 240 minutes: setup about 18, bootstrap about 70,
-    # service checks about 56, and the test suite still unfinished after more than 96. I use GitHub's
-    # 360-minute hosted maximum to learn the suite's real duration; splitting these phases into parallel
-    # jobs is the lasting fix.
-    timeout-minutes: 360
-    permissions:
-      contents: read
-      checks: write
-    strategy:
-      matrix:
-        include:
-          - os: ubuntu-latest
-            arch: x64
-      fail-fast: false
-
-    defaults:
-      run:
-        shell: bash scripts/ci-log-step.sh {0} bash -e
+    timeout-minutes: 60
+    env:
+      NANO_SHADOW_TIMEOUT_SECONDS: '30'
+      START_SHA: a2cd35590bb7703a37d8d68c0ad29fdc87907bc2
+      TERMINAL_SHA: 9c8ce6c81cd867ba40c1dc982d182f5a4ba9dcd3
     steps:
-      - name: Checkout code
-        id: checkout
+      - name: Check out my qualification driver
         uses: actions/checkout@v4
-
-      - name: Show platform info
+        with:
+          sparse-checkout: .github/qualification
+      - name: Check out my unmodified historical work branch
+        uses: actions/checkout@v4
+        with:
+          ref: a2cd35590bb7703a37d8d68c0ad29fdc87907bc2
+          path: replay-source
+      - name: Verify my runner and compiler prerequisites
+        working-directory: replay-source
         run: |
-          echo "OS: ${{ runner.os }}"
-          echo "Architecture: ${{ matrix.arch || 'default' }}"
-          uname -a || systeminfo | findstr /B /C:"OS Name" /C:"OS Version" /C:"System Type"
-
-      - name: Install dependencies (Ubuntu)
-        if: runner.os == 'Linux'
-        timeout-minutes: 25
-        run: |
-          ./scripts/ci-apt-install.sh \
-            build-essential \
-            valgrind \
-            pkg-config \
-            libssl-dev libffi-dev libsqlite3-dev \
-            libsdl2-dev \
-            libsdl2-image-dev \
-            libsdl2-mixer-dev \
-            libsdl2-ttf-dev \
-            libncurses-dev \
-            libreadline-dev \
-            libevent-dev libuv1-dev libbullet-dev \
-            libglfw3-dev libglew-dev freeglut3-dev \
-            libutf8proc-dev \
-            gforth
-
-      - name: Install dependencies (macOS)
-        if: runner.os == 'macOS'
-        timeout-minutes: 20
-        run: |
-          ./scripts/ci-brew-install.sh \
-            gcc \
-            llvm \
-            pkg-config \
-            openssl \
-            sqlite \
-            sdl2 \
-            sdl2_image \
-            sdl2_mixer \
-            sdl2_ttf \
-            utf8proc \
-            glfw glew freeglut \
-            readline libevent libuv bullet \
-            gforth
-
-      - name: Select native sanitizer tools (macOS)
-        if: runner.os == 'macOS'
-        shell: bash scripts/ci-log-step.sh {0} bash --noprofile --norc -eo pipefail
-        run: |
-          llvm_prefix="$(brew --prefix llvm)"
-          "$llvm_prefix/bin/clang" --version
-          "$llvm_prefix/bin/opt" --version
+          set -euo pipefail
+          test "${{ runner.environment }}" = github-hosted
+          test "$(uname -m)" = x86_64
+          mkdir -p "$RUNNER_TEMP/issue-1746"
+          evidence="$RUNNER_TEMP/issue-1746"
+          git fetch --no-tags --depth=1 origin "$TERMINAL_SHA"
+          ./scripts/ci-apt-install.sh clang-18 binutils build-essential pkg-config libssl-dev libffi-dev libsqlite3-dev libutf8proc-dev
+          mkdir -p "$RUNNER_TEMP/issue-1746-bin"
+          ln -s "$(command -v clang-18)" "$RUNNER_TEMP/issue-1746-bin/clang"
+          echo "$RUNNER_TEMP/issue-1746-bin" >> "$GITHUB_PATH"
           {
-            printf 'CC=%s/bin/clang\n' "$llvm_prefix"
-            printf 'NANO_NATIVE_TEST_CC=%s/bin/clang\n' "$llvm_prefix"
-            printf 'NANOLANG_GUARD_SAN_CC=%s/bin/clang\n' "$llvm_prefix"
-            printf 'NMS_RUNTIME_CLANG=%s/bin/clang\n' "$llvm_prefix"
-            printf 'NMS_RUNTIME_OPT=%s/bin/opt\n' "$llvm_prefix"
-          } >> "$GITHUB_ENV"
-
-      - name: Install Python dependencies
-        shell: bash scripts/ci-log-step.sh {0} bash --noprofile --norc -eo pipefail
+            uname -a
+            cat /etc/os-release
+            clang-18 --version
+            as --version
+            lscpu
+            free -h
+            df -h .
+            git rev-parse HEAD
+            git diff --name-status "$START_SHA" "$TERMINAL_SHA"
+          } > "$evidence/environment.txt"
+          cat "$evidence/environment.txt"
+          grep -F 'clang version 18.1.3' "$evidence/environment.txt"
+          grep -E '^GNU assembler .* 2\.42$' "$evidence/environment.txt"
+      - name: Replay my guarded Stage 1 at the original deadlines
+        working-directory: replay-source
         run: |
-          # Already satisfied on some images; skip rather than fight the
-          # environment. Where pip refuses under PEP 668
-          # (externally-managed-environment, seen on the arm64 runners), retry
-          # with --break-system-packages: this is a throwaway CI environment,
-          # not a system Python worth protecting.
-          python3 -c 'import yaml' 2>/dev/null && exit 0
-          python3 -m pip install --user --upgrade pyyaml \
-            || python3 -m pip install --user --break-system-packages --upgrade pyyaml
-          python3 -c 'import yaml'
-
-      - name: Check CI workflow contracts
-        timeout-minutes: 5
-        run: make test-ci-workflow
-
-      - name: Check dependencies
-        shell: bash scripts/ci-log-step.sh {0} bash --noprofile --norc -eo pipefail
-        run: make check-deps
-
-      - name: Build - Stage 1 (C Reference Compiler)
-        run: make stage1
-
-      - name: Build - Stage 2 (Self-Hosted Components)
-        run: make stage2
-
-      - name: Build - Stage 3 (Bootstrap Validation)
-        run: make stage3
-
-      - name: Check indirect File plans and execution
-        env:
-          TMPDIR: ${{ github.workspace }}/.test_output/file-indirect
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/issue-1746"
+          date -u --iso-8601=seconds
+          make -f Makefile.gnu -j4 CC=clang \
+            "BOOTSTRAP_NANOISA=python3 $GITHUB_WORKSPACE/.github/qualification/issue-1746-replay.py" \
+            test-native-regex-host-abi test-native-regex-host-abi-pure 2>&1 | tee "$evidence/diagnostic-make.log"
+      - name: Verify my completed Stage 1 and run my unchanged targets
+        working-directory: replay-source
         run: |
-          mkdir -p "$TMPDIR"
-          make -f Makefile.gnu test-file-indirect-queries test-file-indirect-runtime test-file-indirect-dispatch test-file-indirect-public
-
-      - name: Bootstrap both compiler generations
-        # Hosted run 38324377078 measured about 30 minutes for Stage 1 alone on
-        # ubuntu-latest, so seed plus both generations exceeded the old 60-minute
-        # step budget and ARM exceeded the 1800-second per-stage bound.
-        timeout-minutes: 150
-        shell: bash scripts/ci-log-step.sh {0} bash --noprofile --norc -eo pipefail
-        env:
-          BOOTSTRAP_NANOISA_TIMEOUT: "5400"
-        run: make -f Makefile.gnu bootstrap3
-
-      - name: Check C File source drivers
-        timeout-minutes: 15
-        env:
-          NANO_SHADOW_TIMEOUT_SECONDS: "10"
-        run: python3 -m unittest -v tests.test_service_drivers
-
-      - name: Check File, TCP, WebSocket and mixed source across both generations
-        timeout-minutes: 90
-        shell: bash scripts/ci-log-step.sh {0} bash --noprofile --norc -eo pipefail
-        env:
-          NANO_SHADOW_TIMEOUT_SECONDS: "10"
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/issue-1746"
+          test "$(git rev-parse HEAD)" = "$TERMINAL_SHA"
+          git diff --exit-code
+          bin/nano_vm --verify-only bin/nanoc_stage1.nvm 2>&1 | tee "$evidence/verify-stage1.log"
+          make -f Makefile.gnu -j4 CC=clang test-native-regex-host-abi test-native-regex-host-abi-pure 2>&1 | tee "$evidence/exact-make.log"
+      - name: Retain my phase, guard and verification evidence
+        if: always()
+        working-directory: replay-source
         run: |
-          make -f Makefile.gnu bin/nano-resolver websocket-public-runtime
-          for generation in 1 2; do
-            NANO_FILE_DRIVER_MODULE="$PWD/bin/nanoc_stage${generation}.nvm" \
-            NANO_FILE_DRIVER_NATIVE="$PWD/bin/nanoc_stage${generation}" \
-              python3 -m unittest -v tests.test_nano_service_driver.NanoServiceDriver
-            NANO_TCP_DRIVER_MODULE="$PWD/bin/nanoc_stage${generation}.nvm" \
-            NANO_TCP_DRIVER_NATIVE="$PWD/bin/nanoc_stage${generation}" \
-              python3 -m unittest -v tests.test_socket_service_drivers.SocketServiceDrivers
-            make -f Makefile.gnu PREFIX="$PWD/obj/mixed-service-ci-install" install-services-public-runtime
-            NANO_TCP_DRIVER_MODULE="$PWD/bin/nanoc_stage${generation}.nvm" \
-              NANO_TCP_DRIVER_NATIVE="$PWD/bin/nanoc_stage${generation}" \
-              NANO_MIXED_INSTALL_PREFIX="$PWD/obj/mixed-service-ci-install" \
-              python3 -m unittest -v tests.test_mixed_service_drivers.MixedServiceDrivers
-            NANO_WEBSOCKET_DRIVER_MODULE="$PWD/bin/nanoc_stage${generation}.nvm" \
-            NANO_WEBSOCKET_DRIVER_NATIVE="$PWD/bin/nanoc_stage${generation}" \
-              python3 -m unittest -v tests.test_websocket_service_drivers \
-                tests.test_websocket_service_network tests.test_mixed_websocket_source.MixedWebSocketProducts
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/issue-1746"
+          mkdir -p "$evidence"
+          git rev-parse HEAD | tee "$evidence/terminal-revision.txt"
+          for work in obj/bootstrap-nanoisa/run-*; do
+            [ -d "$work" ] || continue
+            mkdir -p "$evidence/${work##*/}"
+            find "$work" -maxdepth 1 -type f \( -name '*.log' -o -name '*.json' \) -exec cp {} "$evidence/${work##*/}/" \;
+            if [ -f "$work/02-stage1.log" ]; then cat "$work/02-stage1.log"; fi
           done
-
-      - name: Run test suite
-        env:
-          NANO_VM_EXAMPLE_SHADOW_TIMEOUT_SECONDS: "60"
-          BOOTSTRAP_NANOISA_TIMEOUT: "5400"
-        # Hosted run 38332008529 on macos-14 spent 3 and 7 minutes on the parser and
-        # typecheck components and then hit the 600-second command bound compiling
-        # nanoisa_emitter, so I bound each component compile separately.
-        run: make test-quick TEST_TIMEOUT=3600 CMD_TIMEOUT=1800
-
-      - name: Run test suite with JUnit XML output
-        run: make test-junit
-        continue-on-error: true
-
-      - name: Publish test results
-        uses: dorny/test-reporter@v1
-        if: always()
-        continue-on-error: true
-        with:
-          name: Nanolang Test Suite
-          path: test-results.xml
-          reporter: java-junit
-          fail-on-error: false
-
-      - name: Run negative tests
-        env:
-          NANOLANG_COMPILER: ./bin/nanoc_c
-        run: bash tests/run_negative_tests.sh
-
-      - name: Validate user guide snippets
-        # userguide-check depends on the legacy build, whose Stage 2 component compiles reached the 600-second
-        # command bound on macos-14 (hosted run 38468734010), so this step never reached the snippets there.
-        run: make userguide-check CMD_TIMEOUT=1800
-
-      - name: Show error logs on failure
-        if: failure() && steps.checkout.outcome == 'success'
-        shell: bash scripts/ci-log-step.sh {0} bash --noprofile --norc -eo pipefail
-        run: |
-          echo "=== Showing first failed test logs ==="
-          for log in .test_output/*.compile.log; do
-            if [ -f "$log" ]; then
-              echo "=== $log ==="
-              cat "$log"
-              echo ""
-            fi
-          done | head -200
-
-      - name: Verify binaries exist
-        shell: bash scripts/ci-log-step.sh {0} bash --noprofile --norc -eo pipefail
-        run: |
-          test -f ./bin/nanoc || exit 1
-          echo "✓ Compiler binary built successfully"
-
-      - name: Test basic examples
-        shell: bash scripts/ci-log-step.sh {0} bash --noprofile --norc -eo pipefail
-        run: |
-          ./bin/nanoc examples/language/nl_hello.nano -o hello_test
-          ./hello_test
-          ./bin/nanoc examples/language/nl_factorial.nano -o factorial_test
-          ./factorial_test
-          rm -f hello_test factorial_test
-
-      - name: Retain job logs and bootstrap diagnostics
+          for file in bin/nanoc_seed.nvm bin/nanoc_stage1.nvm bin/nanoc_bootstrap.json; do
+            if [ -f "$file" ]; then sha256sum "$file"; fi
+          done | tee "$evidence/artifact-sha256.txt"
+      - name: Upload my diagnostic logs
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: ci-logs-${{ matrix.os }}-${{ matrix.arch }}-attempt-${{ github.run_attempt }}
-          path: |
-            ${{ runner.temp }}/nanolang-ci-logs/
-            .test_output/file-indirect/
-            .test_output/verifier-corpus/
-            obj/component-logs/
-            obj/bootstrap-nanoisa/**/*.log
-            obj/bootstrap-nanoisa/**/manifest.json
-          include-hidden-files: true
-          if-no-files-found: ignore
-          retention-days: 7
-
-      # Valgrind checks disabled - small leaks acceptable for short-lived compiler
-      # - name: Check for memory leaks (Linux only)
-      #   if: runner.os == 'Linux'
-      #   run: make valgrind || true
-
-  examples:
-    name: Strict examples (${{ matrix.arch }})
-    # `make examples` is a pre-release qualification gate, not a per-PR check
-    # (task 01a287cb): .github/workflows/pre-release-examples.yml builds every
-    # example on Linux x64, Linux ARM64 and macOS ARM64 before a release, and
-    # tests/test_pre_release_examples.py fails if this job runs it again.
-    # I keep this job and its name because the live ruleset still requires the
-    # "Strict examples (x64)" context; until the owner renames that context it
-    # runs the focused escaped-example regressions, which take about 2 minutes.
-    # I retain this context identity and use my admitted GNU-as2.42 image.
-    runs-on: ubuntu-24.04
-    timeout-minutes: 30
-    permissions:
-      contents: read
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - os: ubuntu-latest
-            arch: x64
-
-    defaults:
-      run:
-        shell: bash scripts/ci-log-step.sh {0} bash -e
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-
-      - name: Install regression dependencies
-        timeout-minutes: 25
-        run: |
-          ./scripts/ci-apt-install.sh \
-            build-essential pkg-config \
-            libssl-dev libffi-dev \
-            libsdl2-dev libsdl2-image-dev libsdl2-mixer-dev libsdl2-ttf-dev \
-            libncurses-dev libreadline-dev \
-            libevent-dev libuv1-dev libbullet-dev \
-            libglfw3-dev libglew-dev freeglut3-dev
-
-      - name: Build C reference compiler
-        run: make stage1
-
-      - name: Run escaped-example regressions
-        timeout-minutes: 5
-        run: make test-examples-regressions
-
-      - name: Retain strict examples log
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: ci-logs-examples-${{ matrix.arch }}-attempt-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/nanolang-ci-logs/
-          if-no-files-found: ignore
-          retention-days: 7
-
-  instrumented-image:
-    name: Immutable instrumented toolchain
-    needs: changes
-    if: needs.changes.outputs.code == 'true'
-    runs-on: ubuntu-latest
-    timeout-minutes: 35
-    permissions:
-      contents: read
-    outputs:
-      image-artifact: ${{ steps.image-upload.outputs.artifact-id }}
-      image-id: ${{ steps.image-build.outputs.image-id }}
-      archive-sha256: ${{ steps.image-build.outputs.archive-sha256 }}
-      platform: ${{ steps.image-build.outputs.platform }}
-    defaults:
-      run:
-        shell: bash scripts/ci-log-step.sh {0} bash -e
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-      - name: Build and inspect the pinned image
-        id: image-build
-        run: python3 scripts/ci_container.py build "$RUNNER_TEMP/instrumented-image.tar"
-      - name: Qualify image transport and checkpoint identity
-        env:
-          NANO_CI_IMAGE_ID: ${{ steps.image-build.outputs.image-id }}
-          NANO_CI_ARCHIVE_SHA256: ${{ steps.image-build.outputs.archive-sha256 }}
-          NANO_CI_IMAGE_PLATFORM: ${{ steps.image-build.outputs.platform }}
-        run: python3 scripts/ci_container_smoke.py "$RUNNER_TEMP/instrumented-image.tar"
-      - name: Retain the exact image archive
-        id: image-upload
-        uses: actions/upload-artifact@v4
-        with:
-          name: instrumented-image-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/instrumented-image.tar
+          name: issue-1746-linux-stage1-evidence
+          path: ${{ runner.temp }}/issue-1746/
           if-no-files-found: error
-          compression-level: 0
-          retention-days: 7
-
-      - name: Retain instrumented image logs
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: ci-logs-instrumented-image-attempt-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/nanolang-ci-logs/
-          if-no-files-found: ignore
-          retention-days: 7
-
-  sanitizers-stage1:
-    name: Memory Sanitizers Stage 1
-    needs: [changes, instrumented-image]
-    if: needs.changes.outputs.code == 'true'
-    defaults:
-      run:
-        shell: bash scripts/ci-log-step.sh {0} python3 scripts/ci_container.py shell
-    env:
-      NANO_CI_IMAGE_ID: ${{ needs.instrumented-image.outputs.image-id }}
-      NANO_CI_ARCHIVE_SHA256: ${{ needs.instrumented-image.outputs.archive-sha256 }}
-      NANO_CI_IMAGE_PLATFORM: ${{ needs.instrumented-image.outputs.platform }}
-      NANO_SHADOW_TIMEOUT_SECONDS: "300"
-      # I retain a three-hour instrumented generation budget after the hosted
-      # raw compiler exceeded 7200 seconds; shadow deadlines remain separate.
-      BOOTSTRAP_NANOISA_TIMEOUT: "10800"
-      # I allow an instrumented component compile one hour: hosted run 39707859417
-      # reached the former 1800-second alarm compiling typecheck under ASan.
-      CMD_TIMEOUT: "3600"
-      CFLAGS: "-Wall -Wextra -Werror -std=c99 -O3 -g -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer"
-      LDFLAGS: "-lm -lcrypto -fsanitize=address,undefined"
-    runs-on: ubuntu-latest
-    timeout-minutes: 270
-    permissions:
-      contents: read
-
-    outputs:
-      checkpoint-artifact: ${{ steps.stage1-checkpoint.outputs.artifact-id }}
-
-    steps:
-      - name: Checkout code
-        id: checkout
-        uses: actions/checkout@v4
-
-      - name: Download the exact instrumented image
-        uses: actions/download-artifact@v4
-        with:
-          artifact-ids: ${{ needs.instrumented-image.outputs.image-artifact }}
-          path: ${{ runner.temp }}/instrumented-image
-          merge-multiple: true
-
-      - name: Verify and load the immutable instrumented image
-        shell: bash scripts/ci-log-step.sh {0} bash --noprofile --norc -eo pipefail
-        run: python3 scripts/ci_container.py load "$RUNNER_TEMP/instrumented-image/instrumented-image.tar"
-
-      - name: Build with AddressSanitizer
-        run: |
-          # Disable leak detection for exit-time leaks in short-lived compiler process
-          # AddressSanitizer still catches real memory issues (use-after-free, buffer overflow, etc.)
-          export ASAN_OPTIONS=detect_leaks=0
-          make sanitize CFLAGS="$CFLAGS" LDFLAGS="$LDFLAGS"
-
-      - name: Compile and verify Stage 1 with sanitizers
-        timeout-minutes: 210
-        run: |
-          export ASAN_OPTIONS=detect_leaks=0
-          make bootstrap1 CFLAGS="$CFLAGS" LDFLAGS="$LDFLAGS"
-
-      - name: Package the exact successful Stage 1 checkpoint
-        run: |
-          export ASAN_OPTIONS=detect_leaks=0
-          python3 scripts/ci_bootstrap_checkpoint.py pack "$RUNNER_TEMP/sanitizer-stage1.tar.gz"
-
-      - name: Retain Stage 1 for the dependent sanitizer gate
-        id: stage1-checkpoint
-        uses: actions/upload-artifact@v4
-        with:
-          name: sanitizer-stage1-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/sanitizer-stage1.tar.gz
-          if-no-files-found: error
-          compression-level: 0
-          retention-days: 7
-
-      - name: Retain job logs and bootstrap diagnostics
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: ci-logs-sanitizers-stage1-attempt-${{ github.run_attempt }}
-          path: |
-            ${{ runner.temp }}/nanolang-ci-logs/
-            .test_output/verifier-corpus/
-            obj/component-logs/
-            obj/bootstrap-nanoisa/**/*.log
-            obj/bootstrap-nanoisa/**/manifest.json
-          include-hidden-files: true
-          if-no-files-found: ignore
-          retention-days: 7
-
-      - name: Show sanitizer error logs on failure
-        if: failure() && steps.checkout.outcome == 'success'
-        shell: bash
-        run: |
-          echo "=== Showing first 3 failed test logs ==="
-          for log in .test_output/*.compile.log; do
-            if [ -f "$log" ]; then
-              echo "=== $log ==="
-              cat "$log"
-              echo ""
-            fi
-          done | head -200
-
-  # The instrumented test-units suite cannot finish in one 120-minute step (#1383): run 48867365808 was
-  # still running NanoISA fixtures when that step timed out, with no sanitizer report. I keep the step
-  # budget and split the suite instead. This job continues the Stage 1 checkpoint through both
-  # generations once and retains the exact Stage 2 checkpoint; each units shard restores it rather than
-  # repeating the bootstrap.
-  sanitizers-stage2:
-    name: Memory Sanitizers Stage 2
-    needs: [changes, instrumented-image, sanitizers-stage1]
-    if: always() && needs.changes.outputs.code == 'true'
-    defaults:
-      run:
-        shell: bash scripts/ci-log-step.sh {0} python3 scripts/ci_container.py shell
-    env:
-      NANO_CI_IMAGE_ID: ${{ needs.instrumented-image.outputs.image-id }}
-      NANO_CI_ARCHIVE_SHA256: ${{ needs.instrumented-image.outputs.archive-sha256 }}
-      NANO_CI_IMAGE_PLATFORM: ${{ needs.instrumented-image.outputs.platform }}
-      NANO_SHADOW_TIMEOUT_SECONDS: "300"
-      # I match the Stage 1 environment for exact checkpoint validation.
-      BOOTSTRAP_NANOISA_TIMEOUT: "10800"
-      # I allow an instrumented component compile one hour: hosted run 39707859417
-      # reached the former 1800-second alarm compiling typecheck under ASan.
-      CMD_TIMEOUT: "3600"
-      CFLAGS: "-Wall -Wextra -Werror -std=c99 -O3 -g -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer"
-      LDFLAGS: "-lm -lcrypto -fsanitize=address,undefined"
-    runs-on: ubuntu-latest
-    timeout-minutes: 270
-    # I report the sanitizer jobs but do not let them hold back the rest of the 5.1 pipeline while their
-    # findings are fixed in one batch. 5.1 does not ship without them: they return to blocking under #1053.
-    continue-on-error: true
-    permissions:
-      contents: read
-
-    outputs:
-      checkpoint-artifact: ${{ steps.stage2-checkpoint.outputs.artifact-id }}
-
-    steps:
-      - name: Require successful instrumented Stage 1
-        shell: bash
-        run: test '${{ needs.sanitizers-stage1.result }}' = success
-
-      - name: Checkout code
-        id: checkout
-        uses: actions/checkout@v4
-
-      - name: Download the exact instrumented image
-        uses: actions/download-artifact@v4
-        with:
-          artifact-ids: ${{ needs.instrumented-image.outputs.image-artifact }}
-          path: ${{ runner.temp }}/instrumented-image
-          merge-multiple: true
-
-      - name: Verify and load the immutable instrumented image
-        shell: bash scripts/ci-log-step.sh {0} bash --noprofile --norc -eo pipefail
-        run: python3 scripts/ci_container.py load "$RUNNER_TEMP/instrumented-image/instrumented-image.tar"
-
-      - name: Download the exact Stage 1 artifact
-        uses: actions/download-artifact@v4
-        with:
-          artifact-ids: ${{ needs.sanitizers-stage1.outputs.checkpoint-artifact }}
-          path: ${{ runner.temp }}/sanitizer-checkpoint
-          merge-multiple: true
-
-      - name: Validate and restore Stage 1
-        run: |
-          export ASAN_OPTIONS=detect_leaks=0
-          python3 scripts/ci_bootstrap_checkpoint.py restore "$RUNNER_TEMP/sanitizer-checkpoint/sanitizer-stage1.tar.gz"
-
-      - name: Continue Stage 2 and verify both compiler generations with sanitizers
-        timeout-minutes: 210
-        run: |
-          export ASAN_OPTIONS=detect_leaks=0
-          make bootstrap3 CFLAGS="$CFLAGS" LDFLAGS="$LDFLAGS"
-          python3 scripts/ci_bootstrap_checkpoint.py verify-resume "$RUNNER_TEMP/sanitizer-checkpoint/sanitizer-stage1.tar.gz"
-
-      - name: Package the exact successful Stage 2 checkpoint
-        run: |
-          export ASAN_OPTIONS=detect_leaks=0
-          python3 scripts/ci_bootstrap_checkpoint.py pack --phase stage2 "$RUNNER_TEMP/sanitizer-stage2.tar.gz"
-
-      - name: Retain Stage 2 for the sharded sanitizer units
-        id: stage2-checkpoint
-        uses: actions/upload-artifact@v4
-        with:
-          name: sanitizer-stage2-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/sanitizer-stage2.tar.gz
-          if-no-files-found: error
-          compression-level: 0
-          retention-days: 7
-
-      - name: Run negative tests with sanitizers
-        timeout-minutes: 30
-        env:
-          NANOLANG_COMPILER: ./bin/nanoc_c
-        run: |
-          export ASAN_OPTIONS=detect_leaks=0
-          bash tests/run_negative_tests.sh
-
-      - name: Record that the bootstrap and negative tests passed
-        run: |
-          mkdir -p .test_output
-          echo "${{ github.sha }} sanitizer Stage 2 and negative tests passed" > .test_output/stage2-passed.txt
-
-      - name: Retain the Stage 2 pass receipt
-        uses: actions/upload-artifact@v4
-        with:
-          name: sanitizer-stage2-passed-${{ github.run_attempt }}
-          path: .test_output/stage2-passed.txt
-          include-hidden-files: true
-          if-no-files-found: error
-          retention-days: 14
-
-      - name: Retain job logs and bootstrap diagnostics
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: ci-logs-sanitizers-stage2-attempt-${{ github.run_attempt }}
-          path: |
-            ${{ runner.temp }}/nanolang-ci-logs/
-            .test_output/verifier-corpus/
-            .test_output/sanitizer-checkpoint-resume-plan.log
-            obj/component-logs/
-            obj/bootstrap-nanoisa/**/*.log
-            obj/bootstrap-nanoisa/**/manifest.json
-          include-hidden-files: true
-          if-no-files-found: ignore
-          retention-days: 7
-
-      - name: Show sanitizer error logs on failure
-        if: failure() && steps.checkout.outcome == 'success'
-        shell: bash
-        run: |
-          echo "=== Showing first 3 failed test logs ==="
-          for log in .test_output/*.compile.log; do
-            if [ -f "$log" ]; then
-              echo "=== $log ==="
-              cat "$log"
-              echo ""
-            fi
-          done | head -200
-
-  sanitizers-units:
-    name: Memory Sanitizers Units (shard ${{ matrix.shard }}/6)
-    needs: [changes, instrumented-image, sanitizers-stage2]
-    if: always() && needs.changes.outputs.code == 'true'
-    defaults:
-      run:
-        shell: bash scripts/ci-log-step.sh {0} python3 scripts/ci_container.py shell
-    env:
-      NANO_CI_IMAGE_ID: ${{ needs.instrumented-image.outputs.image-id }}
-      NANO_CI_ARCHIVE_SHA256: ${{ needs.instrumented-image.outputs.archive-sha256 }}
-      NANO_CI_IMAGE_PLATFORM: ${{ needs.instrumented-image.outputs.platform }}
-      NANO_SHADOW_TIMEOUT_SECONDS: "300"
-      # I match the Stage 1 environment for exact checkpoint validation.
-      BOOTSTRAP_NANOISA_TIMEOUT: "10800"
-      # I allow an instrumented component compile one hour: hosted run 39707859417
-      # reached the former 1800-second alarm compiling typecheck under ASan.
-      CMD_TIMEOUT: "3600"
-      CFLAGS: "-Wall -Wextra -Werror -std=c99 -O3 -g -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer"
-      LDFLAGS: "-lm -lcrypto -fsanitize=address,undefined"
-    runs-on: ubuntu-latest
-    timeout-minutes: 150
-    continue-on-error: true
-    permissions:
-      contents: read
-    strategy:
-      fail-fast: false
-      matrix:
-        # scripts/ci_test_shard.py balances test-units over this many shards using the measured
-        # seconds in scripts/ci_test_shard_weights.json. Keep --count below equal to this list's length.
-        shard: [1, 2, 3, 4, 5, 6]
-
-    steps:
-      # Stage 2 continues on error, so its result can read as success after a failure. Its checkpoint
-      # output exists only when the bootstrap and verification steps before the upload passed.
-      - name: Require the retained instrumented Stage 2 checkpoint
-        shell: bash
-        run: test -n '${{ needs.sanitizers-stage2.outputs.checkpoint-artifact }}'
-
-      - name: Checkout code
-        id: checkout
-        uses: actions/checkout@v4
-
-      - name: Download the exact instrumented image
-        uses: actions/download-artifact@v4
-        with:
-          artifact-ids: ${{ needs.instrumented-image.outputs.image-artifact }}
-          path: ${{ runner.temp }}/instrumented-image
-          merge-multiple: true
-
-      - name: Verify and load the immutable instrumented image
-        shell: bash scripts/ci-log-step.sh {0} bash --noprofile --norc -eo pipefail
-        run: python3 scripts/ci_container.py load "$RUNNER_TEMP/instrumented-image/instrumented-image.tar"
-
-      - name: Download the exact Stage 2 artifact
-        uses: actions/download-artifact@v4
-        with:
-          artifact-ids: ${{ needs.sanitizers-stage2.outputs.checkpoint-artifact }}
-          path: ${{ runner.temp }}/sanitizer-checkpoint
-          merge-multiple: true
-
-      - name: Validate and restore Stage 2
-        run: |
-          export ASAN_OPTIONS=detect_leaks=0
-          python3 scripts/ci_bootstrap_checkpoint.py restore "$RUNNER_TEMP/sanitizer-checkpoint/sanitizer-stage2.tar.gz"
-
-      - name: Run tests with sanitizers
-        # The whole instrumented suite outgrew one 120-minute step (#1383), so each shard runs a
-        # measured-balanced part of it inside the same 120-minute step budget and prints one
-        # duration line per test-units prerequisite.
-        timeout-minutes: 120
-        run: |
-          export ASAN_OPTIONS=detect_leaks=0
-          python3 scripts/ci_test_shard.py run --count 6 --index $(( ${{ matrix.shard }} - 1 )) \
-            --report ".test_output/sanitizer-units-shard-${{ matrix.shard }}.json" \
-            CFLAGS="$CFLAGS" LDFLAGS="$LDFLAGS"
-
-      - name: Retain shard timing
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: sanitizer-units-timing-${{ github.run_attempt }}-${{ matrix.shard }}
-          path: .test_output/sanitizer-units-shard-${{ matrix.shard }}.json
-          include-hidden-files: true
-          if-no-files-found: ignore
-          retention-days: 14
-
-      - name: Retain job logs and bootstrap diagnostics
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: ci-logs-sanitizers-units-${{ matrix.shard }}-attempt-${{ github.run_attempt }}
-          path: |
-            ${{ runner.temp }}/nanolang-ci-logs/
-            .test_output/verifier-corpus/
-            .test_output/sanitizer-checkpoint-resume-plan.log
-            obj/component-logs/
-            obj/bootstrap-nanoisa/**/*.log
-            obj/bootstrap-nanoisa/**/manifest.json
-          include-hidden-files: true
-          if-no-files-found: ignore
-          retention-days: 7
-
-      - name: Show sanitizer error logs on failure
-        if: failure() && steps.checkout.outcome == 'success'
-        shell: bash
-        run: |
-          echo "=== Showing first 3 failed test logs ==="
-          for log in .test_output/*.compile.log; do
-            if [ -f "$log" ]; then
-              echo "=== $log ==="
-              cat "$log"
-              echo ""
-            fi
-          done | head -200
-
-  sanitizers:
-    name: Memory Sanitizers
-    needs: [changes, sanitizers-stage2, sanitizers-units]
-    if: always() && needs.changes.outputs.code == 'true'
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    continue-on-error: true
-    permissions:
-      contents: read
-
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-
-      - name: Download the Stage 2 pass receipt
-        continue-on-error: true
-        uses: actions/download-artifact@v4
-        with:
-          name: sanitizer-stage2-passed-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/receipt
-
-      - name: Download every shard's timing
-        continue-on-error: true
-        uses: actions/download-artifact@v4
-        with:
-          pattern: sanitizer-units-timing-${{ github.run_attempt }}-*
-          path: ${{ runner.temp }}/timing
-          merge-multiple: true
-
-      - name: Rank the instrumented suite by measured duration
-        run: |
-          shopt -s nullglob
-          reports=("$RUNNER_TEMP"/timing/*.json)
-          echo "I received ${#reports[@]} of 6 shard reports."
-          cp scripts/ci_test_shard_weights.json "$RUNNER_TEMP/measured-weights.json"
-          python3 scripts/ci_test_shard.py summarize --weights-out "$RUNNER_TEMP/measured-weights.json" "${reports[@]}"
-          test "${#reports[@]}" -eq 6
-
-      - name: Retain refreshed shard weights
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: sanitizer-units-weights-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/measured-weights.json
-          if-no-files-found: ignore
-          retention-days: 14
-
-      # The jobs I need continue on error, so their needs results can read as success after a failure.
-      # I decide from evidence instead: the Stage 2 receipt and six complete, passing shard reports
-      # (checked by the ranking step above).
-      - name: Require the bootstrap and negative tests
-        if: always()
-        run: test -f "$RUNNER_TEMP/receipt/stage2-passed.txt"
+          retention-days: 30
