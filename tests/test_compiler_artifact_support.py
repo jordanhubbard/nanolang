@@ -32,11 +32,15 @@ class CompilerArtifactSupport(unittest.TestCase):
     def tearDownClass(cls):
         cls.temporary.cleanup()
 
-    def invoke(self, source, cache):
+    def invoke(self, source, cache, guarded=False, pins=None):
         env = os.environ.copy()
         env["NANO_BUILD_CACHE"] = str(cache)
         # A moved compiler receives its installed capture helper explicitly.
         env["NANO_AS_CAPTURE_HELPER"] = str(ROOT / "bin/nano_as_capture.so")
+        if guarded:
+            env["NANOLANG_BOOTSTRAP_NO_CC"] = "1"
+            if pins is not None:
+                env["NANOLANG_BOOTSTRAP_PINNED_HOSTS"] = json.dumps(pins)
         result = subprocess.run([self.driver, source], cwd=ROOT, env=env,
                                 capture_output=True, text=True, timeout=120)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
@@ -97,6 +101,27 @@ class CompilerArtifactSupport(unittest.TestCase):
             self.assertEqual(failed, "", error)
             self.assertEqual(Path(first).read_bytes(), original)
             self.assertEqual(self.answer(first), 37)
+
+    def test_guarded_artifact_lookup_uses_the_seed_generation(self):
+        with tempfile.TemporaryDirectory(prefix="nano-artifact-pins-") as tmp:
+            directory = Path(tmp)
+            source, c_source = self.fixture(directory)
+            cache = directory / "cache"
+            seed, error = self.invoke(source, cache)
+            self.assertTrue(seed, error)
+            c_source.write_text("long long answer(void) { return 42; }\n")
+            current, error = self.invoke(source, cache)
+            self.assertTrue(current, error)
+            self.assertNotEqual(seed, current)
+            owner = str(source.parent.resolve())
+            result, error = self.invoke(source, cache, guarded=True, pins={owner: seed})
+            self.assertEqual(result, seed, error)
+            self.assertEqual(self.answer(result), 37)
+            for pins in (None, {}, {owner: str(directory / "missing.so")}):
+                with self.subTest(pins=pins):
+                    result, error = self.invoke(source, cache, guarded=True, pins=pins)
+                    self.assertEqual(result, "", error)
+            self.assertEqual(self.invoke(source, cache)[0], current)
 
     def test_missing_source_manifest_and_non_file_are_refused(self):
         with tempfile.TemporaryDirectory(prefix="nano-artifact-missing-") as tmp:
