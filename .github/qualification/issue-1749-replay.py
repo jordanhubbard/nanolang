@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""I replay the Stage 1 recipe and retain the compiler guard refusal."""
+"""I replay the Stage 1 recipe with the compiler's existing phase output."""
 import os
 from pathlib import Path
 import subprocess
@@ -23,39 +23,8 @@ def git(*args):
     return subprocess.check_output(["git", *args], text=True).strip()
 
 
-def instrument_guard(guard):
-    source = guard.read_text()
-    anchor = "                                      'inputs': inputs, 'options':"
-    assert source.count(anchor) == 1
-    helper = r"""
-from hashlib import file_digest
-
-def rejected_input_identity(value, admitted):
-    path = Path(value).resolve()
-    result = {'argument': value, 'resolved': str(path), 'admitted': admitted}
-    try:
-        if path.is_file():
-            with path.open('rb') as handle:
-                result['sha256'] = file_digest(handle, 'sha256').hexdigest()
-    except OSError as error:
-        result['read_error'] = str(error)
-    return result
-
-"""
-    source = source.replace('def main(config):', helper + 'def main(config):', 1)
-    guard.write_text(source.replace(anchor, """                                      'argv': sys.argv,
-                                      'compiler': config['compiler'],
-                                      'cwd': os.getcwd(),
-                                      'input_identities': [
-                                          rejected_input_identity(value, host_input(value))
-                                          for value in inputs],
-""" + anchor, 1))
-
-
 class PhaseReplay(Bootstrap):
     def run(self, label, argv, env=None):
-        if label == "seed":
-            instrument_guard(self.work / "guard-native-compiler")
         if label != "stage1":
             return super().run(label, argv, env)
         assert git("rev-parse", "HEAD") == start

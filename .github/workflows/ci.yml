@@ -1,4 +1,4 @@
-name: My isolated Linux Stage 1 replay for issue 1749
+name: My pinned host closure check for issue 1749
 
 on:
   workflow_dispatch:
@@ -51,6 +51,15 @@ jobs:
           cat "$evidence/environment.txt"
           grep -F 'clang version 18.1.3' "$evidence/environment.txt"
           grep -E '^GNU assembler .* 2\.42$' "$evidence/environment.txt"
+      - name: Apply and verify my pinned host closure candidate
+        working-directory: replay-source
+        run: |
+          set -euo pipefail
+          patch="$GITHUB_WORKSPACE/.github/qualification/issue-1749-candidate.patch"
+          git apply --check "$patch"
+          git apply "$patch"
+          git diff --binary --full-index | cmp "$patch" -
+          sha256sum "$patch" > "$RUNNER_TEMP/issue-1749/candidate-sha256.txt"
       - name: Replay my guarded Stage 1 at the original deadlines
         working-directory: replay-source
         run: |
@@ -66,7 +75,7 @@ jobs:
           set -euo pipefail
           evidence="$RUNNER_TEMP/issue-1749"
           test "$(git rev-parse HEAD)" = "$TERMINAL_SHA"
-          git diff --exit-code
+          git diff --binary --full-index | cmp "$GITHUB_WORKSPACE/.github/qualification/issue-1749-candidate.patch" -
           bin/nano_vm --verify-only bin/nanoc_stage1.nvm 2>&1 | tee "$evidence/verify-stage1.log"
           make -f Makefile.gnu -j4 CC=clang test-native-regex-host-abi test-native-regex-host-abi-pure 2>&1 | tee "$evidence/exact-make.log"
       - name: Retain my phase, guard and verification evidence
@@ -90,7 +99,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: issue-1749-linux-stage1-evidence
+          name: issue-1749-pinned-host-stage1-evidence
           path: ${{ runner.temp }}/issue-1749/
           if-no-files-found: error
           retention-days: 30
