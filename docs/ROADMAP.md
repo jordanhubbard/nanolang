@@ -22,6 +22,25 @@ records the download, checksum, package metadata and Debian quickstart.
   [Memory Sanitizers job](https://github.com/jordanhubbard/nanolang/actions/runs/48867193551/job/150365223221)
   hits the 3600-second emitter alarm (#1053). I keep the candidate, security
   (#1076) and publication handoff (#1280) obligations open.
+- [ ] I carry the remaining qualification and publication obligations into a
+  reviewed release candidate. GitHub records #976 closed on December 20 after
+  PR #1624 merged. I verify that the public tag still points to `8e56a27ab538`
+  and that the GitHub release lists zero attached assets. My later [User Guide
+  run](https://github.com/jordanhubbard/nanolang/actions/runs/50722319895)
+  validates snippets and builds HTML at `83b751e06e2a`. The failed tag run
+  remains my exact-tag evidence. I also require live Production inventory
+  confirmation under #1699. My installer identity comes from the retained
+  #1630 receipt.
+- [x] I verify all 18 ZIP digests from my [eight-leg qualification
+  run](https://github.com/jordanhubbard/nanolang/actions/runs/50746271170)
+  for draft PR #1720. Across 41,139,538 ZIP bytes and 1,184 members, I read
+  the eight final receipts and match each 6,307-entry source inventory to my
+  Git tree. The tested merge checkout `5fa8e327f0ba` has the same tree as
+  PR head `1ee719b3acfb`. Each manifest reports 17 successful bootstrap
+  steps and equal raw Stage 1 and Stage 2 NanoISA outputs under the corpus
+  workflow's 5,400-second stage and 120-second shadow limits. Each receipt
+  reports nine successful provider checks. The PR has merge conflicts, and
+  this evidence applies to that tested tree and workflow.
 
 ## My repository storage cleanup (#1678)
 
@@ -163,6 +182,12 @@ records the download, checksum, package metadata and Debian quickstart.
 
 - [x] Under #1257 I confirm on main (`403eabbb`) that both retained legacy-native generic failures from the PR1168 qualification are gone: through `NANO_CONTEXTUAL_NATIVE_COMPILER=bin/nanoc_c`, `test_imported_qualified_and_selective_owners` prints 11/12/left (the selective `second` owner is no longer 11), and `test_typed_locals_transitive_calls_and_recursion` passes its mandatory shadows before native publication. All 23 methods pass on the legacy-native route and all 23 pass on the default NanoVirt/VM/nvm2c AOT route, with the original assertions and 120-second limits. An expected-value mutant fails each test. `make test-cseed-generic-functions` (in `test-units`) now runs both routes, so main is guarded against these failures coming back.
 - [ ] Under #1257 the PR1168 owner (`feat/5.1-service-module-integration`) reruns the same complete cohort on that branch's actual compiler before #1257 closes. A shallow fetch of the branch timed out at 400 s from my worker, so this repair makes no claim about that branch.
+- [ ] Under #1257 and #1053 I qualify the legacy C-seed generic recursion case
+  under the hosted sanitizer profile. On merge checkout `75d2601accb1`,
+  [shard 6](https://github.com/jordanhubbard/nanolang/actions/runs/50744283647/job/156750205178)
+  reports an ASan stack overflow during the mandatory interpreted shadow in
+  `test_typed_locals_transitive_calls_and_recursion`. I retain the original
+  assertion and require both producer routes.
 
 ## My qualified-call field projection in NanoVirt (#1259)
 
@@ -381,7 +406,7 @@ My [retained diagnosis, controls and review](release-gates/oci-index-producer-co
 
 ## My blocking Memory Sanitizers check (#1053)
 
-- [ ] I qualify the sharded sanitizer workflow on current main with the corrected image smoke check. I preserve the image and checkpoint identity checks, the Stage 2 bootstrap, the negative suite, all unit targets, and their existing compile and test limits. My [main candidate](https://github.com/jordanhubbard/nanolang/pull/1752) passes the ASan/UBSan C-seed module smoke, C transpiler tests, and evaluator tests locally. I await its [hosted workflow](https://github.com/jordanhubbard/nanolang/actions/runs/50744283647).
+- [ ] I qualify the sharded sanitizer workflow on current main with the corrected image smoke check. I preserve the image and checkpoint identity checks, the Stage 2 bootstrap, the negative suite, all unit targets, and their existing compile and test limits. My [main candidate](https://github.com/jordanhubbard/nanolang/pull/1752) passes the ASan/UBSan C-seed module smoke, C transpiler tests, and evaluator tests locally. In the [hosted workflow](https://github.com/jordanhubbard/nanolang/actions/runs/50744283647) I verify the checksummed Stage 2 and negative-test receipt for checkout `75d2601accb1`. All six unit shards fail, with 42 failed target records across the logs. Shards 1, 2 and 4 also reach the unchanged 120-minute step limit (#1383). I track the reported extern and qualified-name leaks under #1251, match-arm binding leaks under #1700, and the generic recursion stack overflow under #1257. The aggregate fails.
 - [ ] Under [#1753](https://github.com/jordanhubbard/nanolang/issues/1753) I port my shared evaluator fixture to main. GNU make currently reports an overridden `test-eval` recipe and builds both fixture variants while the full target runs only the second. I preserve the full frame-metadata and clock tests and the focused HashMap route.
 - [x] I remove job-level failure tolerance from the sanitizer stages, shards, and aggregate. My aggregate requires successful dependency results, a Stage 2 receipt for this commit, and six complete passing shard reports. I exercise the aggregate shell with a passing receipt, failed classification, missing classification output, skipped Stage 2, failed units, a stale receipt, and a missing receipt.
 - [ ] I integrate the blocking workflow after the exact hosted candidate passes. I track merge rules in #1051.
