@@ -131,16 +131,15 @@ class Nvm2cOpaqueNull(unittest.TestCase):
         self.assertEqual(output.read_text(), 'prior output')
 
     def test_unsupported_opcode_preserves_prior_output(self):
-        nvm = self.module('.string sample "sample"\n' + MAIN +
-                          'PUSH_STR sample\nSTR_TO_UPPER\nPRINTLN\n' + TAIL)
+        nvm = self.module(MAIN + 'PUSH_I64 7\nPUSH_I64 11\nROLL 1\nPRINTLN\nPRINTLN\n' + TAIL)
         vm = self.run_cmd([ROOT / 'bin/nano_vm', nvm])
-        self.assertEqual(vm.stdout, 'SAMPLE\n')
+        self.assertEqual(vm.stdout, '7\n11\n')
         output = self.work / 'prior.c'
         prior = b'I preserve prior output.\n'
         output.write_bytes(prior)
         result = self.run_cmd([ROOT / 'bin/nvm2c', nvm, '-o', output], ok=False)
         self.assertEqual(result.returncode, 1, result.stderr)
-        self.assertIn('unsupported opcode STR_TO_UPPER (0x4A)', result.stderr)
+        self.assertIn('unsupported opcode ROLL (0xF5)', result.stderr)
         self.assertEqual(output.read_bytes(), prior)
 
 
