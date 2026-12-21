@@ -4862,3 +4862,5 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-21T18:29:23Z] I replay standalone hosted C fixtures and their private defines in check-fast (task:01a274ef, by:Software Engineer/software_engineer)
 
 - [2026-12-21T19:16:59Z] I restore LLVM runtime IR verification, default shadow deadlines, and native link flags in my sanitizer fixtures (#1053, #1757) (task:01a274ef, by:Software Engineer/software_engineer)
+
+- [2026-12-21T19:20:59Z] I restore the pinned LLVM, LLD, Wasmtime, and Node closure and preserve sanitizer link flags for managed fixtures (#1757) (task:01a274ef, by:Software Engineer/software_engineer)
