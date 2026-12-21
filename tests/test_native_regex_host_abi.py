@@ -8,6 +8,7 @@ an artifact or coprocess import, a wrong arity/tag, an unknown nl_regex_
 symbol, an explicit provider manifest, a wrong array family or a non-opaque
 Regex -- stays refused and leaves my prior output bytes unchanged.
 """
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -20,6 +21,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 CC = shlex.split(os.environ.get('NANO_NATIVE_TEST_CC', os.environ.get('CC', 'cc')))
 STAGE1 = ROOT / 'bin' / 'nanoc_stage1.nvm'
+SPLIT_OUTPUT = 'Parts: 3\nPart 0: a\nPart 1: b\nPart 2: c\n'
 CONTRACTS = [
     ('nl_regex_compile', 'opaque', ['string']),
     ('nl_regex_match', 'int', ['opaque', 'string']),
@@ -68,7 +70,7 @@ fn main()->int{
  assert (== (replace_all invalid "text" "long") "text")
  assert (== (array_length (split invalid "text")) 0)
  (free invalid)
- println "family ok"
+ (println "family ok")
  return 0
 }
 shadow main{assert (== (main) 0)}
@@ -162,12 +164,14 @@ class NativeRegexHostAbi(unittest.TestCase):
                 self.refuses_natively(module)
 
     def test_original_path_bearing_split_module_stays_refused(self):
-        """The exact pre-repair descriptor of test_split2 is retained as a refusal."""
-        lines = [import_line('./std/regex/regex.nano', name, result, parameters)
-                 for name, result, parameters in CONTRACTS]
-        module = self.assemble('.entry main\n' + '\n'.join(lines) + '\n'
-                               '.function main 0 0 0 int 1\nPUSH_I64 0\nRET\n.end\n')
-        self.assertIn('import 0 (nl_regex_compile) requires an exact builtin host ABI', self.refuses_natively(module))
+        """I run the exact pre-repair module in the VM and retain its C-AOT refusal."""
+        module = ROOT / 'tests/fixtures/native-regex/test_split2-806668bb3.nvm'
+        self.assertEqual(hashlib.sha256(module.read_bytes()).hexdigest(),
+                         '7d51fa0ffe3d783e5dd7342fa3d9151f7834baf9cab9a589bf3d9814d7c6fc18')
+        self.run_cmd([ROOT / 'bin/nano_vm', '--verify-only', module])
+        self.assertEqual(self.run_cmd([ROOT / 'bin/nano_vm', module], timeout=60).stdout, SPLIT_OUTPUT)
+        self.assertIn('import 0 (nl_regex_compile) requires an exact builtin host ABI; nvm2c refuses CALL_EXTERN',
+                      self.refuses_natively(module))
 
     def test_duplicate_exact_builtin_imports_execute(self):
         module = self.assemble('''.entry main
@@ -194,6 +198,9 @@ RET
         """C native, C/pure NanoISA on the VM, and C/pure NanoISA through sanitized C AOT."""
         source_path = self.work / 'main.nano'
         source_path.write_text(source)
+        self.check_source_routes(source_path, expected)
+
+    def check_source_routes(self, source_path, expected):
         legacy = self.work / 'legacy'
         self.run_cmd([ROOT / 'bin/nanoc_c', source_path, '-o', legacy])
         self.assertEqual(self.run_cmd([legacy], timeout=30).stdout, expected)
@@ -210,10 +217,10 @@ RET
                 self.assertEqual(native.stdout, expected)
 
     def test_original_split_and_groups_all_source_routes(self):
-        for name, expected in [('test_split2.nano', 'Parts: 3\nPart 0: a\nPart 1: b\nPart 2: c\n'),
+        for name, expected in [('test_split2.nano', SPLIT_OUTPUT),
                                ('test_std_regex_groups_uaf.nano', '')]:
             with self.subTest(source=name):
-                self.five_routes((ROOT / 'tests' / name).read_text(), expected)
+                self.check_source_routes(ROOT / 'tests' / name, expected)
 
     def test_complete_regex_family_and_result_lifetimes(self):
         self.five_routes(FAMILY, 'family ok\n')
@@ -255,7 +262,7 @@ RET
                          'let chosen:fn()->int=regex_compile\nassert (== (chosen) 11)\n'
                          'assert (== (apply regex_compile) 11)\n'
                          'let re:Regex=(compile "a")\nassert (matches re "a")\n(free re)\n'
-                         'println "ordinary ok"\nreturn 0}\nshadow main{assert (== (main) 0)}\n', 'ordinary ok\n')
+                         '(println "ordinary ok")\nreturn 0}\nshadow main{assert (== (main) 0)}\n', 'ordinary ok\n')
 
     # --- providers that must not become the runtime ------------------------------------
 

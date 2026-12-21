@@ -4836,3 +4836,5 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-21T00:40:02Z] I route declared StringBuilder calls through my checked provider and require canonical collection owners and exact artifact signatures in my pure producer (#1192). (task:01a274ef, by:Software Engineer/software_engineer)
 
 - [2026-12-21T00:54:46Z] Issue #1190: I verify the original pack refusal and bounded metadata round trip, and retry the pinned hosted checkpoint jobs after an Ubuntu Snapshot outage (task:01a274ef, by:Software Engineer/software_engineer)
+
+- [2026-12-21T01:12:56Z] Issue #1187: I replay my exact pre-repair split module in NanoVM and keep its C-AOT refusal, run the unchanged regex sources in place, and use canonical print calls in my generated controls (task:01a274ef, by:Software Engineer/software_engineer)
