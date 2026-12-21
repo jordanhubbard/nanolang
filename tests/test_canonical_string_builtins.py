@@ -6,6 +6,8 @@ import sys
 import tempfile
 import unittest
 
+from tests.native_process import native_link_flags
+
 ROOT = Path(__file__).resolve().parents[1]
 COMPILER = Path(os.environ.get('NANOLANG_SELFHOST_COMPILER', ROOT / 'bin/nanoc_stage2')).resolve()
 
@@ -23,7 +25,7 @@ class CanonicalStringBuiltins(unittest.TestCase):
         vm = self.command([ROOT / 'bin/nano_vm', module])
         self.command([ROOT / 'bin/nvm2c', module, '-o', c_source])
         self.command(['cc', '-std=c11', '-Wall', '-Wextra', '-Werror', c_source,
-                      ROOT / 'bin/nano_aot_runtime.o', '-lm',
+                      ROOT / 'bin/nano_aot_runtime.o', *native_link_flags(), '-lm',
                       *(['-Wl,--export-dynamic', '-ldl'] if sys.platform.startswith('linux') else []),
                       '-o', native])
         self.assertEqual(self.command([native]).stdout, vm.stdout)

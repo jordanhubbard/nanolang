@@ -64,6 +64,9 @@ caller = root/'clang-probe'
 subprocess.run([*clang, '-shared', '-fPIC', str(root/'provider.c'), '-o', str(provider)], check=True)
 subprocess.run([*clang, str(root/'caller.c'), str(provider), '-o', str(caller)], check=True)
 subprocess.run([str(caller)], check=True)
+subprocess.run([sys.executable, 'scripts/embed_managed_runtime.py',
+                '--header', str(root/'managed_runtime_ir.h'),
+                '--manifest', str(root/'managed_runtime_ir.json')], check=True)
 checkpoint.ROOT = root
 receipt = {'tools':['probe'],'hosts':[]}
 identity = checkpoint.environment(receipt)
