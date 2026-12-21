@@ -254,10 +254,11 @@ wait_for_release_pr_checks() {
     local pr_url=$1
     local required_contexts=${2:-}
     local default_wait=1800
-    # The classifier, image and Stage 1 can take 310 minutes before the CI
-    # verdict is created. Allow six hours including runner queue time.
+    # The #1053 producer can take 730 minutes before the verdict is
+    # created: classifier (5), image (35), two bootstrap stages (270
+    # each), and parallel unit shards (150). Allow queue time as well.
     if grep -Fxq 'Memory Sanitizers' <<< "$required_contexts"; then
-        default_wait=21600
+        default_wait=50400
     fi
     local wait_seconds=${RELEASE_CHECKS_WAIT_SECONDS:-$default_wait}
     local poll_seconds=${RELEASE_CHECKS_POLL_SECONDS:-15}
