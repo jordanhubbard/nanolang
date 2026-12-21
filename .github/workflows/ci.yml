@@ -1,4 +1,4 @@
-name: My isolated Linux Stage 1 replay for issue 1746
+name: My isolated Linux Stage 1 replay for issue 1749
 
 on:
   workflow_dispatch:
@@ -30,13 +30,13 @@ jobs:
           set -euo pipefail
           test "${{ runner.environment }}" = github-hosted
           test "$(uname -m)" = x86_64
-          mkdir -p "$RUNNER_TEMP/issue-1746"
-          evidence="$RUNNER_TEMP/issue-1746"
+          mkdir -p "$RUNNER_TEMP/issue-1749"
+          evidence="$RUNNER_TEMP/issue-1749"
           git fetch --no-tags --depth=1 origin "$TERMINAL_SHA"
           ./scripts/ci-apt-install.sh clang-18 binutils build-essential pkg-config libssl-dev libffi-dev libsqlite3-dev libutf8proc-dev
-          mkdir -p "$RUNNER_TEMP/issue-1746-bin"
-          ln -s "$(command -v clang-18)" "$RUNNER_TEMP/issue-1746-bin/clang"
-          echo "$RUNNER_TEMP/issue-1746-bin" >> "$GITHUB_PATH"
+          mkdir -p "$RUNNER_TEMP/issue-1749-bin"
+          ln -s "$(command -v clang-18)" "$RUNNER_TEMP/issue-1749-bin/clang"
+          echo "$RUNNER_TEMP/issue-1749-bin" >> "$GITHUB_PATH"
           {
             uname -a
             cat /etc/os-release
@@ -55,16 +55,16 @@ jobs:
         working-directory: replay-source
         run: |
           set -euo pipefail
-          evidence="$RUNNER_TEMP/issue-1746"
+          evidence="$RUNNER_TEMP/issue-1749"
           date -u --iso-8601=seconds
           make -f Makefile.gnu -j4 CC=clang \
-            "BOOTSTRAP_NANOISA=python3 $GITHUB_WORKSPACE/.github/qualification/issue-1746-replay.py" \
+            "BOOTSTRAP_NANOISA=python3 $GITHUB_WORKSPACE/.github/qualification/issue-1749-replay.py" \
             test-native-regex-host-abi test-native-regex-host-abi-pure 2>&1 | tee "$evidence/diagnostic-make.log"
       - name: Verify my completed Stage 1 and run my unchanged targets
         working-directory: replay-source
         run: |
           set -euo pipefail
-          evidence="$RUNNER_TEMP/issue-1746"
+          evidence="$RUNNER_TEMP/issue-1749"
           test "$(git rev-parse HEAD)" = "$TERMINAL_SHA"
           git diff --exit-code
           bin/nano_vm --verify-only bin/nanoc_stage1.nvm 2>&1 | tee "$evidence/verify-stage1.log"
@@ -74,13 +74,13 @@ jobs:
         working-directory: replay-source
         run: |
           set -euo pipefail
-          evidence="$RUNNER_TEMP/issue-1746"
+          evidence="$RUNNER_TEMP/issue-1749"
           mkdir -p "$evidence"
           git rev-parse HEAD | tee "$evidence/terminal-revision.txt"
           for work in obj/bootstrap-nanoisa/run-*; do
             [ -d "$work" ] || continue
             mkdir -p "$evidence/${work##*/}"
-            find "$work" -maxdepth 1 -type f \( -name '*.log' -o -name '*.json' \) -exec cp {} "$evidence/${work##*/}/" \;
+            find "$work" -maxdepth 1 -type f \( -name '*.log' -o -name '*.json' -o -name 'unexpected-native-compiler' \) -exec cp {} "$evidence/${work##*/}/" \;
             if [ -f "$work/02-stage1.log" ]; then cat "$work/02-stage1.log"; fi
           done
           for file in bin/nanoc_seed.nvm bin/nanoc_stage1.nvm bin/nanoc_bootstrap.json; do
@@ -90,7 +90,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: issue-1746-linux-stage1-evidence
-          path: ${{ runner.temp }}/issue-1746/
+          name: issue-1749-linux-stage1-evidence
+          path: ${{ runner.temp }}/issue-1749/
           if-no-files-found: error
           retention-days: 30
