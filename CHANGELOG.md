@@ -4841,3 +4841,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-21T01:52:32Z] Issue #1745: I parse unparenthesized conditional returns in my pure producer and verify scalar and record branch results and prior-output preservation. (task:01a2963d, by:Software Engineer/software_engineer)
 
 - [2026-12-21T02:07:24Z] I verify exact HashMap joins on the pinned integration source and record the separate NanoVirt source-alias defect (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-21T02:49:49Z] I qualify my NanoVirt lexical scope repair on Linux and Darwin and record a separate NanoVM argument dispatch UBSan failure (task:01a274ef, by:Software Engineer/software_engineer)
