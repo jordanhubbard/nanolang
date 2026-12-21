@@ -1,0 +1,30 @@
+# I compare unwrapped Result<string, string> payloads by content (#1635).
+import "std/result.nano"
+
+fn decode(ok: bool, text: string) -> Result<string, string> {
+    if ok { return Result.Ok { value: text } }
+    return Result.Err { error: text }
+}
+shadow decode {
+    assert (result_is_ok (decode true "x"))
+    assert (result_is_err (decode false "x"))
+}
+
+fn flag(value: bool) -> int {
+    if value { return 1 }
+    return 0
+}
+shadow flag { assert (== (flag true) 1) }
+
+fn main() -> int {
+    let built: string = (+ "hel" "lo")
+    let ok: Result<string, string> = (decode true built)
+    let err: Result<string, string> = (decode false (+ "ba" "d"))
+    assert (== (result_unwrap ok) "hello")
+    assert (!= (result_unwrap ok) "help")
+    (println (flag (== (result_unwrap ok) (+ "he" "llo"))))
+    (println (flag (!= (result_unwrap ok) built)))
+    (println (flag (== (result_unwrap_err err) "bad")))
+    return 0
+}
+shadow main { assert (== (main) 0) }

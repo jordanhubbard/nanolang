@@ -52,7 +52,7 @@ int main(void) {
         const char *mapped = nl_native_c_field_name(keywords[i]);
         CHECK(strncmp(mapped, "__nl_kw_", 8) == 0 && strcmp(mapped + 8, keywords[i]) == 0);
         /* One spelling policy: a field and a local of the same name agree. */
-        CHECK(strcmp(mapped, nl_native_c_local_name(keywords[i])) == 0);
+        CHECK(strcmp(mapped, nl_native_c_keyword_name(keywords[i])) == 0);
     }
     /* Every legal C member keeps its name, so existing layouts are unchanged. */
     static const char *ordinary[] = {"x", "value", "error", "default_value", "Static",

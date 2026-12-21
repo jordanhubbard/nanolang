@@ -565,6 +565,21 @@ static const char *infer_expr_struct_type(CG *cg, ASTNode *node) {
         if (fn) return fn->return_struct_type_name;
     }
 
+    /* I resolve a qualified record result from its own callee, so a field
+     * projection never falls back to an unrelated record sharing the name. */
+    if (node->type == AST_MODULE_QUALIFIED_CALL) {
+        if (node->as.module_qualified_call.return_struct_type_name)
+            return node->as.module_qualified_call.return_struct_type_name;
+        char qualified[512];
+        snprintf(qualified, sizeof(qualified), "%s.%s",
+                 node->as.module_qualified_call.module_alias,
+                 node->as.module_qualified_call.function_name);
+        Function *fn = env_get_function(cg->env, qualified);
+        if (!fn) fn = env_get_function(cg->env, node->as.module_qualified_call.function_name);
+        if (fn && fn->return_type == TYPE_STRUCT) return fn->return_struct_type_name;
+        return NULL;
+    }
+
     if (node->type == AST_FIELD_ACCESS) {
         /* Recursively determine: what struct type does the object have? */
         const char *obj_type = infer_expr_struct_type(cg, node->as.field_access.object);

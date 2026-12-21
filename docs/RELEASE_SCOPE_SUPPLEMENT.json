@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "repository": "jordanhubbard/nanolang",
+  "review_issue": 1289,
+  "base_plan_sha256": "989aa8288e7a78ee733a2ef0e355e0b8228e3ef0c5d4a3d925703f5d5bac251f",
+  "approval": {
+    "approved": true,
+    "owner_message": "Future formal backlog (Recommended)",
+    "source": "User reply to request_user_input_async call_8e635f8e8ee7460eaa2502afba703773, item 0",
+    "issue_numbers": [
+      1286,
+      1287
+    ],
+    "recorded_at_utc": "2026-11-30T02:01:09.912362+00:00",
+    "question": "Should #1286 (machine-integer correspondence) and #1287 (broader representation/VM proofs) stay in a future formal-assurance backlog, or become requirements for 5.1?",
+    "current_product_defects_waived": false
+  },
+  "assignments": [
+    {
+      "kind": "issue",
+      "number": 1286,
+      "delivery": null,
+      "milestone_number": null,
+      "original_title": "State and prove my model-to-machine integer correspondence",
+      "reviewed_body_sha256": "5b839a276a741fabe7085abb51f4016e5d62689ea8f243ed21310b77497ccf62",
+      "rationale": "My owner selects the future formal backlog after independent review. I preserve every existing 5.1 product gate; a discovered shipped-path defect requires current release tracking.",
+      "review_kind": "future-formal-assurance"
+    },
+    {
+      "kind": "issue",
+      "number": 1287,
+      "delivery": null,
+      "milestone_number": null,
+      "original_title": "Reduce my trusted AST export and execution correspondence boundary",
+      "reviewed_body_sha256": "4c57a68a85a379dda410468dfc81b3a44d38454255610c161795107d503d2aa2",
+      "rationale": "My owner selects the future formal backlog after independent review. I preserve every existing 5.1 product gate; a discovered shipped-path defect requires current release tracking.",
+      "review_kind": "future-formal-assurance"
+    }
+  ],
+  "primary_allocation_changed": false,
+  "current_product_defects_waived": false,
+  "test_selections_changed": false,
+  "assertions_changed": false,
+  "timeouts_changed": false,
+  "ruleset_changed": false
+}
