@@ -86,8 +86,9 @@ the blocking sanitizer result (#1053) and the Linux contract-effects repair
 pipeline on every PR to main, including documentation-only PRs. I keep path
 filtering for qualification pushes and allow CI to skip long jobs on
 documentation-only pushes. I verify that both PR paths report each required
-name. After the owner approves the exact payload, I preserve unrelated rules
-and check bindings and read back the applied settings.
+name and that the release PR check wait admits the delayed sanitizer verdict
+(#1755). After the owner approves the exact payload, I preserve unrelated
+rules and check bindings and read back the applied settings.
 
 I run this read-only audit before release and for every proposed check rename,
 matrix edit or ruleset change. I set `candidate_sha` to the commit SHA GitHub
