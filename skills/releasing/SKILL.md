@@ -64,9 +64,11 @@ discoveries, retired checks and counting assumptions.
    - The script waits for the release PR's checks to register before it
      watches them: every context the `main` rulesets and branch protection
      require, or at least one check when none is required. It waits up to
-     `RELEASE_CHECKS_WAIT_SECONDS` (default 1800) and names any required check
-     still missing. If it stops there, I resume the same release PR and use
-     my required publication path for that version.
+     `RELEASE_CHECKS_WAIT_SECONDS` and names any required check still
+     missing. I default to 30 minutes, or six hours when the live policy
+     requires `Memory Sanitizers`. In that case I require a successful
+     verdict from CI before merging. If my wait expires, I resume the
+     same release PR and use my required publication path for that version.
 5. I publish the deck to the existing Google destinations only when explicitly
    authorized. A repository release grants no authority to write a personal Drive.
 
