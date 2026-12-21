@@ -4860,3 +4860,5 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-21T10:41:08Z] I verify the #980 source-snapshot corrections and record the remaining Darwin and reconstruction gates (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-21T18:00:38Z] I verify Linux and Darwin corpus receipts and record hosted sanitizer shard failures and outstanding Production verification (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-21T18:29:23Z] I replay standalone hosted C fixtures and their private defines in check-fast (task:01a274ef, by:Software Engineer/software_engineer)
+
+- [2026-12-21T19:16:59Z] I restore LLVM runtime IR verification, default shadow deadlines, and native link flags in my sanitizer fixtures (#1053, #1757) (task:01a274ef, by:Software Engineer/software_engineer)

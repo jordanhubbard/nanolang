@@ -56,6 +56,9 @@ root = Path('/ci-temp/container-checkpoint-probe')
 subprocess.run(['cc','-O1','-g','-fsanitize=address,undefined',str(root/'tiny.c'),'-o',str(root/'bin/nanoc_stage1')],check=True)
 (root/'bin/probe').write_bytes((root/'bin/nanoc_stage1').read_bytes()); (root/'bin/probe').chmod(0o755)
 subprocess.run([str(root/'bin/probe')],check=True)
+subprocess.run([sys.executable, 'scripts/embed_managed_runtime.py',
+                '--header', str(root/'managed_runtime_ir.h'),
+                '--manifest', str(root/'managed_runtime_ir.json')], check=True)
 checkpoint.ROOT = root
 receipt = {'tools':['probe'],'hosts':[]}
 identity = checkpoint.environment(receipt)
