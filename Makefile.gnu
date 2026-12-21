@@ -7211,7 +7211,7 @@ test-selfhost-product-derivation: $(SENTINEL_BOOTSTRAP1) nano_vm nvm2c
 
 .PHONY: test-ci-workflow
 test-ci-workflow:
-	python3 -m unittest -v tests.test_ci_workflow tests.test_ci_failure
+	python3 -m unittest -v tests.test_ci_workflow tests.test_ci_failure tests.test_ci_shadow_timeout
 
 .PHONY: test-full-suite-workflow
 # I check the scheduled full-suite workflow and the test-impl split it relies on (#1378).
