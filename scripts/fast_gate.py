@@ -33,12 +33,17 @@ DROP = {'-c', '-S', '-fsyntax-only', '-MD', '-MMD', '-MP', '-shared', '-dynamicl
 SANITIZER_CFLAGS = ('-Wall -Wextra -Werror -std=c99 -O3 -g -Isrc -D_GNU_SOURCE '
                     '-fsanitize=address,undefined -fno-omit-frame-pointer')
 FORTIFY = ['-U_FORTIFY_SOURCE', '-D_FORTIFY_SOURCE=2']
+OPTIMIZATION = re.compile(r'-O(?:[0-3sgz]|fast)?')
 TEST_TARGETS = ['test-units', 'test-quick', 'test-impl-tail', 'test-examples-regressions',
+                'nsi-file-binding', 'test-file-service-parser',
+                'test-one-ir-compiler', 'test-bootstrap-components', 'test-native-callables',
+                'test-native-array-pop',
                 'test-file-indirect-queries',
                 'test-file-indirect-runtime', 'test-file-indirect-dispatch',
                 'test-file-indirect-public']
 
 sys.path.insert(0, str(ROOT))
+from scripts import fast_gate_harnesses
 from tests import (
     binding_compile_profile, record_heap_compile_profiles, record_query_compile_profiles,
     test_file_cyclic_runtime, test_file_indirect_dispatch, test_file_indirect_flow,
@@ -72,6 +77,7 @@ def make_preview(compiler, targets, assignments=()):
         makefile.flush()
         result = subprocess.run(
             ['make', '-n', '-B', '-f', makefile.name, 'NANO_FAST_PREVIEW_MAKE=make',
+             'TIMEOUT_CMD=',
              f'CC={compiler}', *assignments, *targets],
             cwd=ROOT, text=True, capture_output=True, timeout=300, env=make_env())
     if result.returncode:
@@ -124,7 +130,7 @@ def compile_profile(words):
 def diagnostic_command(compiler, flags, source, optimize, fortify=False):
     # I need optimization diagnostics and sanitizer instrumentation. I omit debug info
     # because these assembly outputs are discarded.
-    flags = [word for word in flags if not re.fullmatch(r'-O(?:[0-3sgz]|fast)?|-g[0-3]?', word)]
+    flags = [word for word in flags if not (OPTIMIZATION.fullmatch(word) or re.fullmatch(r'-g[0-3]?', word))]
     if fortify:
         flags.extend(FORTIFY)
     # I stop before assembly so the host assembler cannot mask compiler diagnostics.
@@ -333,9 +339,20 @@ def compile_commands(compiler, family, temp, optimize, clang_only=False):
 
     base = shlex.split(SANITIZER_CFLAGS)
     private_union = ((source, [*base, *flags]) for source, flags in union_field_compile_profiles.profiles())
-    for source, flags in chain(private_union, private_file_profiles(base),
-                               private_record_profiles(base, temp), binding_profiles(temp)):
-        commands.append(diagnostic_command(compiler, flags, source, '-O3', fortify=True))
+    record_map_objects = re.search(
+        r'RECORD_ARRAY_VM_OBJECTS="([^"]*)"[^\n]*tests\.test_record_map_public\s*$', text, re.M)
+    hosted = fast_gate_harnesses.profiles(
+        temp, ROOT, pkg_cflags, stage_public_headers,
+        shlex.split(record_map_objects[1]) if record_map_objects else [])
+    # I keep the effective optimization of standalone record recipes, which
+    # can override the Make CFLAGS even in the hosted sanitizer job.
+    strict_profiles = ((source, flags, '-O3') for source, flags in
+                       chain(private_union, private_file_profiles(base), binding_profiles(temp)))
+    standalone = ((source, flags, next((flag for flag in reversed(flags)
+                                       if OPTIMIZATION.fullmatch(flag)), '-O3'))
+                  for source, flags in chain(private_record_profiles(base, temp), hosted))
+    for source, flags, level in chain(strict_profiles, standalone):
+        commands.append(diagnostic_command(compiler, flags, source, level, fortify=True))
         if source.startswith('tests/'):
             covered.add(source)
     return list(dict.fromkeys(map(tuple, commands))), covered
@@ -381,17 +398,25 @@ def unique_inputs(pool, commands, track_macro_uses=False):
     return [group[0] for group in repeated.values() if len(group) == 1] + list(unique.values())
 
 
-def stage_public_headers(prefix):
+def stage_public_headers(prefix, service='websocket'):
     preview = (ROOT / 'Makefile.gnu').read_text()
-    manifest = re.search(r'^WEBSOCKET_PUBLIC_HEADERS = (.+)$',
+    manifest = re.search(rf'^{service.upper()}_PUBLIC_HEADERS = (.+)$',
                          preview.replace('\\\n', ' '), re.M)
     if not manifest:
-        raise ValueError('I cannot find my public WebSocket header manifest.')
+        raise ValueError(f'I cannot find my public {service} header manifest.')
     headers = manifest[1].split()
     for header in headers:
-        target = prefix / 'include/nanolang/websocket' / header
+        target = prefix / 'include/nanolang' / service / header
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / 'src' / header, target)
+
+
+def pkg_cflags(package):
+    if not shutil.which('pkg-config') or subprocess.run(
+            ['pkg-config', '--exists', package], cwd=ROOT).returncode:
+        print(f'I skip a native recipe because pkg-config cannot find {package}', flush=True)
+        return None
+    return shlex.split(subprocess.check_output(['pkg-config', '--cflags', package], cwd=ROOT, text=True))
 
 
 def resolve_pkg_config(text):
@@ -494,7 +519,9 @@ def main():
             with concurrent.futures.ThreadPoolExecutor(args.jobs) as pool:
                 unique = unique_inputs(pool, commands, track_macro_uses=name == 'gcc')
                 print(f'{name}: I compile {len(unique)} distinct inputs after preprocessing.', flush=True)
-                for command, status, output in pool.map(run, unique):
+                compiles = [pool.submit(run, command) for command in unique]
+                for compile_result in concurrent.futures.as_completed(compiles):
+                    command, status, output = compile_result.result()
                     if not status:
                         continue
                     bad += 1

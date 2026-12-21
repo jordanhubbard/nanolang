@@ -14,6 +14,24 @@ PROVIDERS = [
     'nvm_v2_functions', 'nvm_v2_imports', 'nvm_v2_module',
     'nvm_v2_convert', 'retained_layouts', 'ownership_contracts',
 ]
+FIXTURE = 'tests/nanoisa/test_file_hosted.c'
+
+
+def compile_flags(base, sanitizers):
+    flags = [*base, '-std=c11', '-D_DEFAULT_SOURCE', '-g', '-O1', '-Wall', '-Wextra', '-Werror']
+    if sanitizers:
+        flags += ['-fsanitize=address,undefined', '-fno-omit-frame-pointer']
+    return flags
+
+
+def provider_hooks(instrument):
+    return (['-include', 'tests/nanoisa/file_hosted_alloc.h',
+             '-Dmalloc=file_test_malloc', '-Dcalloc=file_test_calloc',
+             '-Drealloc=file_test_realloc', '-Dfree=file_test_free'] if instrument else [])
+
+
+def fixture_hooks(instrument):
+    return ['-DHOSTED_INSTRUMENT'] if instrument else []
 
 class FileHosted(unittest.TestCase):
     @classmethod
@@ -21,10 +39,8 @@ class FileHosted(unittest.TestCase):
         cls.artifacts = Path(tempfile.mkdtemp(prefix='nano-file-hosted-'))
         print(f'I retain hosted-plan artifacts at {cls.artifacts}', flush=True)
         cls.compiler = shlex.split(os.environ.get('NANO_FILE_HOSTED_CC', 'cc'))
-        cls.flags = shlex.split(os.environ.get('NANO_FILE_HOSTED_CFLAGS', ''))
-        cls.flags += ['-std=c11', '-D_DEFAULT_SOURCE', '-g', '-O1', '-Wall', '-Wextra', '-Werror']
-        if os.environ.get('NANO_FILE_HOSTED_SANITIZERS', '1') != '0':
-            cls.flags += ['-fsanitize=address,undefined', '-fno-omit-frame-pointer']
+        cls.flags = compile_flags(shlex.split(os.environ.get('NANO_FILE_HOSTED_CFLAGS', '')),
+                                  os.environ.get('NANO_FILE_HOSTED_SANITIZERS', '1') != '0')
         cls.objects = [p for p in shlex.split(os.environ['FILE_HOSTED_OBJECTS'])
                        if Path(p).stem not in PROVIDERS]
         cls.ldflags = shlex.split(os.environ.get('FILE_HOSTED_LDFLAGS', '-lm -lcrypto'))
@@ -43,9 +59,7 @@ class FileHosted(unittest.TestCase):
 
     def qualify(self, name, instrument):
         objects = []
-        hooks = (['-include', 'tests/nanoisa/file_hosted_alloc.h',
-                  '-Dmalloc=file_test_malloc', '-Dcalloc=file_test_calloc',
-                  '-Drealloc=file_test_realloc', '-Dfree=file_test_free'] if instrument else [])
+        hooks = provider_hooks(instrument)
         for provider in PROVIDERS:
             obj = self.artifacts / f'{name}-{provider}.o'
             self.command(f'{name}-{provider}-build', [*self.compiler, *self.flags, *hooks,
@@ -53,8 +67,7 @@ class FileHosted(unittest.TestCase):
             objects.append(str(obj))
         exe = self.artifacts / name
         self.command(f'{name}-link', [*self.compiler, *self.flags,
-                     *(['-DHOSTED_INSTRUMENT'] if instrument else []),
-                     'tests/nanoisa/test_file_hosted.c', *objects, *self.objects,
+                     *fixture_hooks(instrument), FIXTURE, *objects, *self.objects,
                      *self.ldflags, '-o', str(exe)])
         self.command(f'{name}-run', [str(exe)], run=True)
 

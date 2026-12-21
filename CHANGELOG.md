@@ -4859,3 +4859,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-21T09:49:21Z] I enforce leak detection in my native sanitizer fixtures and qualify them on hosted Linux and Darwin (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-21T10:41:08Z] I verify the #980 source-snapshot corrections and record the remaining Darwin and reconstruction gates (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-21T18:00:38Z] I verify Linux and Darwin corpus receipts and record hosted sanitizer shard failures and outstanding Production verification (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-21T18:29:23Z] I replay standalone hosted C fixtures and their private defines in check-fast (task:01a274ef, by:Software Engineer/software_engineer)

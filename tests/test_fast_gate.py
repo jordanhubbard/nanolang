@@ -88,6 +88,7 @@ class FastGateTests(unittest.TestCase):
             for name in ('binding_profiles', 'private_file_profiles', 'private_record_profiles'):
                 stack.enter_context(patch.object(fast_gate, name, return_value=()))
             stack.enter_context(patch.object(fast_gate.union_field_compile_profiles, 'profiles', return_value=()))
+            stack.enter_context(patch.object(fast_gate.fast_gate_harnesses, 'profiles', return_value=()))
             commands, _ = fast_gate.compile_commands('cc', 'gcc', root, '-O2')
         self.assertTrue(any({'-DNATIVE_ONLY', '-O3', '-fsanitize=address,undefined'} <= set(command)
                             for command in commands))
@@ -100,22 +101,40 @@ class FastGateTests(unittest.TestCase):
         disasm = 'tests/nanoisa/test_disasm_roundtrip.c'
         self.assertIn(disasm, covered)
         self.assertIn('tests/nanoisa/test_union_field_vm.c', covered)
-        strict = {'-fsanitize=address,undefined', '-O3', '-D_FORTIFY_SOURCE=2', '-Werror', '-S'}
+        strict = {'-fsanitize=address,undefined', '-D_FORTIFY_SOURCE=2', '-Werror', '-S'}
         sanitized = {}
         for command in commands:
             if strict <= set(command):
                 sanitized.setdefault(fast_gate.source_of(command), []).append(set(command))
+        product = {fast_gate.source_of(command) for command in commands if '-O2' in command}
+        missing_o3 = {source for source in product
+                      if not any('-O3' in profile for profile in sanitized.get(source, []))}
+        self.assertFalse(missing_o3, sorted(missing_o3))
         for source, defines in (
-            (disasm, set()),
-            ('src/nanovm/vm.c', {'-DNANO_UNION_FIELD_PRIVATE_PREPARATION'}),
+            (disasm, {'-O3'}),
+            ('src/nanovm/vm.c', {'-DNANO_UNION_FIELD_PRIVATE_PREPARATION', '-O3'}),
             ('src/parser.c', set()),
             ('src/env.c', {'-DNANO_TEST_BINDING_ALLOCATIONS'}),
             ('tests/nanoisa/test_file_indirect_targets.c', {'-DFLOW_INSTRUMENT'}),
             ('tests/nanoisa/test_file_indirect_runtime.c', {'-DHOSTED_INSTRUMENT'}),
             ('tests/nanoisa/test_file_indirect_public.c', {'-DNVM_FILE_PUBLIC_ENGINE', '-DFILE_INDIRECT_CAPTURE'}),
-            ('tests/nanoisa/test_record_array_vm.c', {'-DNANO_RECORD_ARRAY_PRIVATE_RUNTIME', '-DVM_RA_WHITEBOX'}),
+            ('tests/nanoisa/test_record_array_vm.c', {'-DNANO_RECORD_ARRAY_PRIVATE_RUNTIME', '-DVM_RA_WHITEBOX', '-O1'}),
             ('tests/nanoisa/test_record_map_preparation.c', {'-DNANO_RECORD_MAP_PRIVATE_PREPARATION', '-DVM_RM_WHITEBOX'}),
-            ('tests/nanoisa/test_record_map_delete.c', {'-DNANO_RECORD_MAP_PRIVATE_RUNTIME'}),
+            ('tests/nanoisa/test_record_map_delete.c', {'-DNANO_RECORD_MAP_PRIVATE_RUNTIME', '-O1'}),
+            ('tests/forth/test_forth_include_gap.c', set()),
+            ('tests/forth/test_forth_core_load.c', set()),
+            ('tests/nanoisa/test_file_hosted.c', {'-DHOSTED_INSTRUMENT'}),
+            ('src/nanoisa/file_flow.c', {'-Dmalloc=file_test_malloc'}),
+            ('tests/test_file_service_parser.c', set()),
+            ('src/nominal_types.c', {'-DNANO_FILE_SERVICE_PARSER_OBSERVE_FREE=1'}),
+            ('tests/nanoisa/test_socket_dispatch.c', {'-DNVM_SOCKET_INDIRECT_VM_PRIVATE'}),
+            ('src/nsi_socket.c', {'-Dsocket=dispatch_socket', '-Dclose=dispatch_close'}),
+            ('tests/nanoisa/test_websocket_dispatch.c', {'-DNVM_WEBSOCKET_INDIRECT_NATIVE_PRIVATE'}),
+            ('tests/nanoisa/test_record_array_nested.c', {
+                '-DNANO_RECORD_ARRAY_PRIVATE_RUNTIME', '-DRA_NESTED_WHITEBOX',
+                '-DNESTED_TEST_DEPTH=3', '-DNESTED_TEST_LEAF=TAG_STRING', '-O1',
+            }),
+            ('src/nanoisa/disassembler.c', {'-DNANO_NO_COMPUTED_GOTO', '-DRA_ALLOC_WRAP'}),
             *((f'tests/test_nsi_{kind}_binding.c', {'-DBINDING_INSTRUMENT'})
               for kind in ('file', 'socket', 'websocket')),
         ):
@@ -124,3 +143,17 @@ class FastGateTests(unittest.TestCase):
                        if fast_gate.source_of(command) == 'src/nanovm/vm.c'}
         self.assertTrue(any('-O2' in command and '-DNANO_UNION_FIELD_PRIVATE_PREPARATION' not in command
                             for command in vm_profiles))
+
+    @unittest.skipUnless(shutil.which('make'), 'I need Make.')
+    def test_preview_unwraps_timed_compiler_recipe(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / 'check.c').touch()
+            (root / 'Makefile.gnu').write_text(
+                "TIMEOUT_CMD ?= perl -e 'alarm 600; exec @ARGV'\n"
+                "check:\n\t@$(TIMEOUT_CMD) $(CC) -DTIMED check.c -o check\n")
+            with patch.object(fast_gate, 'ROOT', root):
+                commands = list(fast_gate.recipe_commands('cc', fast_gate.make_preview('cc', ['check'])))
+                self.assertEqual([fast_gate.compile_profile(command) for command in commands],
+                                 [(['-DTIMED'], ['check.c'])])
+            self.assertFalse((root / 'check').exists())
