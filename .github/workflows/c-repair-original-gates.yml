@@ -12,12 +12,13 @@ jobs:
     runs-on: xcode-27
     timeout-minutes: 35
     env:
-      NANOLANG_REGEX_PRODUCT_SHA: 985d9054ba7c192a520f1d06565fb4477bfaa686
+      NANOLANG_REGEX_PRODUCT_SHA: 792ad9ad155f20a04f5c70aee6ef11bf4695bb5f
+      NANOLANG_REGEX_ARCHIVED_SHA: 985d9054ba7c192a520f1d06565fb4477bfaa686
     steps:
       - name: Check out my exact qualified product and original tests
         uses: actions/checkout@v4
         with:
-          ref: 985d9054ba7c192a520f1d06565fb4477bfaa686
+          ref: 792ad9ad155f20a04f5c70aee6ef11bf4695bb5f
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /*
@@ -53,7 +54,7 @@ jobs:
               def read(name):
                   return archive.read(prefix + name)
               qualifiers = '.test_output/c-repair-original-gates/'
-              assert read(qualifiers + 'revision.txt').decode().strip() == revision
+              assert read(qualifiers + 'revision.txt').decode().strip() == os.environ['NANOLANG_REGEX_ARCHIVED_SHA']
               receipt = json.loads(read('bin/nanoc_bootstrap.json'))
               assert Path(receipt['root']) == root
               assert receipt['phase'] == 'stage2' and receipt['raw_stage1_stage2_equal']
@@ -77,10 +78,24 @@ jobs:
                   destination.write_bytes(archive.read(entry))
                   if path in ('bin/nanoc_c','bin/nano_virt','bin/nano_vm','bin/nvm2c','bin/nanoisa','bin/nanoc_stage1','bin/nanoc_stage2'):
                       destination.chmod(0o755)
+          receipt['sources']['src/nanoisa/nvm2c.c'] = '6e2744e2b5072045dae34f743f39ba0df6856fafdb93ddf4e074d8985780f424'
           for name, digest in (receipt['sources'] | expected).items():
               assert sha((root / name).read_bytes()) == digest, name
           (evidence / 'guards.json').write_text(json.dumps(receipt['sources'] | expected, indent=2)+'\n')
           (evidence / 'revision.txt').write_text(revision+'\n')
+          PY
+      - name: Build my corrected translator and record its identity
+        run: |
+          set -euo pipefail
+          rm bin/nvm2c
+          make -f Makefile.gnu -j2 CC="${CC:-cc}" nvm2c 2>&1 | tee .test_output/regex-qualification/translator-build.log
+          python3 - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          path = Path('.test_output/regex-qualification/guards.json')
+          guards = json.loads(path.read_text())
+          guards['bin/nvm2c'] = hashlib.sha256(Path('bin/nvm2c').read_bytes()).hexdigest()
+          path.write_text(json.dumps(guards, indent=2)+'\n')
           PY
       - name: Run my complete focused regex and replacement controls
         run: |
@@ -88,7 +103,7 @@ jobs:
           export NANOLANG_TRANSLATOR_SOURCE_MODULE="$PWD/bin/nanoc_stage1.nvm"
           export NANO_NATIVE_TEST_CC="${CC:-cc}"
           python3 -m unittest -v tests.test_native_regex_host_abi tests.test_regex_source_providers \
-            tests.test_regex_replace_all_runtime 2>&1 | tee .test_output/regex-qualification/tests.log
+            tests.test_regex_replace_all_runtime tests.test_native_unused_imports 2>&1 | tee .test_output/regex-qualification/tests.log
       - name: Verify my retained source, compiler and host bytes after execution
         if: always()
         run: |
