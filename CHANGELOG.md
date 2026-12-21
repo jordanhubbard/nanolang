@@ -4857,3 +4857,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-21T08:58:54Z] I bind my final publication handoff to the reviewed issue discussion, landed release PR and hosted pre-tag evidence (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-21T09:34:00Z] I schedule all proposed merge checks on documentation-only pull requests and test the workflow names against the ruleset proposal. (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-21T09:49:21Z] I enforce leak detection in my native sanitizer fixtures and qualify them on hosted Linux and Darwin (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-21T10:41:08Z] I verify the #980 source-snapshot corrections and record the remaining Darwin and reconstruction gates (task:01a274ef, by:Software Engineer/software_engineer)
