@@ -94,6 +94,23 @@ def api(repo, route, *options):
     ).stdout
 
 
+def fetch_job_log(repo, route):
+    option = "--allow-escape-sequences"
+    try:
+        try:
+            # I capture the log as classification input and never print it to the terminal.
+            return api(repo, route, option)
+        except subprocess.CalledProcessError as error:
+            if f"unknown flag: {option}" not in error.stderr.splitlines():
+                raise
+            return api(repo, route)
+    except subprocess.CalledProcessError as error:
+        if not re.search(r"\bHTTP (?:404|410)\b|BlobNotFound", error.stderr):
+            raise
+        print("I could not retrieve the step log (expired or unavailable).", file=sys.stderr)
+        return ""
+
+
 def rerun_refusal(job, run, result):
     if not result.retryable:
         return "I require evidence of a transient infrastructure failure."
@@ -120,16 +137,7 @@ def main():
     raw = api(args.repo, f"check-runs/{args.job}/annotations", "--paginate",
               "--jq", ".[] | @json")
     annotations = [json.loads(line) for line in raw.splitlines()]
-    if args.log:
-        log = args.log.read()
-    else:
-        try:
-            log = api(args.repo, f"{base}/logs")
-        except subprocess.CalledProcessError as error:
-            if not re.search(r"\b(?:404|410)\b|BlobNotFound", error.stderr):
-                raise
-            log = ""
-            print("I could not retrieve the step log.", file=sys.stderr)
+    log = args.log.read() if args.log else fetch_job_log(args.repo, f"{base}/logs")
     result = classify(job, annotations, log)
     print(json.dumps({"job": args.job, "name": job["name"], **result._asdict()}), flush=True)
     if args.rerun:
@@ -144,5 +152,8 @@ def main():
 if __name__ == "__main__":
     try:
         main()
-    except (subprocess.CalledProcessError, subprocess.TimeoutExpired, OSError) as error:
+    except subprocess.CalledProcessError as error:
+        diagnostic = ascii(error.stderr.strip()) if error.stderr.strip() else str(error)
+        sys.exit(f"I could not complete the GitHub CLI request: {diagnostic}")
+    except (subprocess.TimeoutExpired, OSError) as error:
         sys.exit(f"I could not complete the evidence request: {error}")
