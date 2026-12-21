@@ -98,10 +98,12 @@ requirements under [my per-leg #1360 decisions](../../docs/release-gates/matrix-
 
 Before I add the nine contexts, I verify blocking Darwin qualification (#1049),
 the blocking sanitizer result (#1053) and the Linux contract-effects repair
-(#1718). I verify that code and documentation-only PRs both report each required
-name. The qualification workflow's path filter currently prevents that on
-documentation-only PRs. After the owner approves the exact payload, I preserve
-unrelated rules and check bindings and read back the applied settings.
+(#1718). I schedule the native qualification matrix and ordinary sanitizer
+pipeline on every PR to main, including documentation-only PRs. I keep path
+filtering for qualification pushes and allow CI to skip long jobs on
+documentation-only pushes. I verify that both PR paths report each required
+name. After the owner approves the exact payload, I preserve unrelated rules
+and check bindings and read back the applied settings.
 
 I run this read-only audit before release and for every proposed check rename,
 matrix edit or ruleset change. I set `candidate_sha` to the commit SHA GitHub
