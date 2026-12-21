@@ -4598,3 +4598,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - true 100% self-hosting achieved
 - complete 3-stage bootstrap verified
 - NanoLang compiler written entirely in NanoLang
+- [2026-12-21T23:45:04Z] I package an exact pre-tag release candidate with version checks, a fresh-extraction quickstart and checksummed archives (#1610). (task:01a274ef, by:Software Engineer/software_engineer)

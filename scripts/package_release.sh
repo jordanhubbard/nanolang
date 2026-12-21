@@ -1,42 +1,18 @@
 #!/bin/bash
-# Package one tagged NanoLang release into checksummed deliverables.
-#
-# Usage: scripts/package_release.sh VERSION OUTDIR
-#
-# I refuse to package anything but the exact tagged commit: HEAD must be
-# vVERSION, the tree must be clean, and src/version.h, package.json and
-# CHANGELOG.md must all name VERSION. I then write to OUTDIR:
-#   nanolang-VERSION-src.tar.gz            git archive of the tag
-#   nanolang-VERSION-OS-ARCH.tar.gz         `make install` tree plus docs
-#   SHA256SUMS                              sha256sum of both archives
-# and smoke-test the binary archive by compiling and running a program with
-# the nanoc it contains, from a fresh extraction.
-
+# I package a release from its tag or an explicitly pinned pre-tag checkout.
+# I build and check my binary archive on Linux with GNU tar and coreutils.
 set -euo pipefail
 
-die() { echo "package_release: $*" >&2; exit 1; }
+die() { printf 'package_release: %s\n' "$*" >&2; exit 1; }
 
-# Print the version every release mirror names, one "file version" per line.
-release_version_mirrors() {
-    local root=$1
-    printf 'src/version.h %s\n' \
-        "$(sed -n 's/^#define NANOLANG_VERSION "\(.*\)"$/\1/p' "$root/src/version.h")"
-    printf 'package.json %s\n' \
-        "$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["version"])' "$root/package.json")"
-    printf 'CHANGELOG.md %s\n' \
-        "$(sed -n 's/^## \[\([0-9][0-9.]*\)\].*/\1/p' "$root/CHANGELOG.md" | head -1)"
-}
-
-# Fail unless every mirror names VERSION (zero version drift).
 check_version_mirrors() {
-    local root=$1 version=$2 drift=0 file found
-    while read -r file found; do
-        if [[ "$found" != "$version" ]]; then
-            echo "package_release: $file names '${found}', not $version" >&2
-            drift=1
-        fi
-    done < <(release_version_mirrors "$root")
-    return "$drift"
+    local version=$1 header package changelog
+    header=$(sed -n 's/^#define NANOLANG_VERSION "\(.*\)"$/\1/p' src/version.h)
+    package=$(python3 -c 'import json,sys; print(json.load(sys.stdin)["version"])' < package.json)
+    changelog=$(sed -n 's/^## \[\([0-9][0-9.]*\)\].*/\1/p' CHANGELOG.md | sed -n '1p')
+    [[ "$header" == "$version" ]] || die "I read '$header' in src/version.h. I require $version."
+    [[ "$package" == "$version" ]] || die "I read '$package' in package.json. I require $version."
+    [[ "$changelog" == "$version" ]] || die "I read '$changelog' in CHANGELOG.md. I require $version."
 }
 
 release_platform() {
@@ -50,58 +26,101 @@ release_platform() {
     printf '%s-%s\n' "$os" "$arch"
 }
 
-main() {
-    [[ $# -eq 2 ]] || die "usage: $0 VERSION OUTDIR"
-    local version=$1 outdir=$2
-    [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || die "VERSION must be X.Y.Z, got '$version'"
-
-    local root
-    root=$(git rev-parse --show-toplevel)
-    cd "$root"
-    [[ -z "$(git status --porcelain --untracked-files=no)" ]] || die "working tree has tracked changes"
-    local tag_commit head
-    tag_commit=$(git rev-parse -q --verify "refs/tags/v$version^{commit}") || die "tag v$version does not exist"
-    head=$(git rev-parse HEAD)
-    [[ "$head" == "$tag_commit" ]] || die "HEAD $head is not v$version ($tag_commit)"
-    check_version_mirrors "$root" "$version" || die "version mirrors disagree with $version"
-
-    mkdir -p "$outdir"
-    outdir=$(cd "$outdir" && pwd)
-    local platform name src_archive bin_archive
-    platform=$(release_platform)
-    name="nanolang-$version"
-    src_archive="$name-src.tar.gz"
-    bin_archive="$name-$platform.tar.gz"
-
-    echo "Packaging $name ($head) for $platform into $outdir"
-    git archive --format=tar.gz --prefix="$name/" -o "$outdir/$src_archive" "v$version"
-
-    local stage
-    stage=$(mktemp -d)
-    trap 'rm -rf "$stage"' EXIT
-    make -j"${PACKAGE_JOBS:-4}" install PREFIX="$stage/$name"
-    cp LICENSE README.md CHANGELOG.md "$stage/$name/"
-    tar -C "$stage" --owner=0 --group=0 --numeric-owner --sort=name \
-        --mtime="@$(git log -1 --format=%ct "v$version")" \
-        -czf "$outdir/$bin_archive" "$name"
-
-    # Smoke-test a fresh extraction: the shipped nanoc reports this version
-    # and compiles and runs a program.
-    local smoke
-    smoke=$(mktemp -d)
-    tar -C "$smoke" -xzf "$outdir/$bin_archive"
-    local nanoc="$smoke/$name/bin/nanoc"
-    "$nanoc" --version | tee "$smoke/version.txt"
-    grep -q "$version" "$smoke/version.txt" || die "packaged nanoc does not report $version"
-    "$nanoc" examples/language/nl_hello.nano -o "$smoke/hello"
-    "$smoke/hello" | tee "$smoke/hello.txt"
-    [[ -s "$smoke/hello.txt" ]] || die "packaged hello program printed nothing"
-    rm -rf "$smoke"
-
-    (cd "$outdir" && sha256sum "$src_archive" "$bin_archive" > SHA256SUMS && sha256sum -c SHA256SUMS)
-    echo "Packaged $name: $outdir/$src_archive $outdir/$bin_archive"
-}
-
-if [[ "${BASH_SOURCE[0]}" == "$0" ]]; then
-    main "$@"
+candidate=
+if [[ ${1:-} == --candidate && $# -eq 4 ]]; then
+    candidate=$2
+    [[ "$candidate" =~ ^[0-9a-f]{40}$ ]] || die "I require the full candidate commit SHA."
+    shift 2
 fi
+[[ $# -eq 2 ]] || die "Usage: $0 [--candidate SHA] VERSION OUTDIR"
+[[ $(uname -s) == Linux ]] || die "I require Linux for this archive."
+version=$1
+[[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || die "I require a version in X.Y.Z form."
+
+root=$(git rev-parse --show-toplevel)
+cd "$root"
+[[ -z "$(git status --porcelain --untracked-files=no)" ]] || die "I require a clean tracked tree."
+head=$(git rev-parse HEAD)
+tag="refs/tags/v$version"
+if [[ -n "$candidate" ]]; then
+    [[ "$candidate" == "$head" ]] || die "I require candidate $candidate at HEAD. I found $head."
+    if git show-ref --verify --quiet "$tag"; then
+        tag_commit=$(git rev-parse --verify "$tag^{commit}")
+        [[ "$tag_commit" == "$head" ]] || die "I found a conflicting tag $tag at $tag_commit."
+    fi
+else
+    tag_commit=$(git rev-parse --quiet --verify "$tag^{commit}") || die "I require tag v$version."
+    [[ "$tag_commit" == "$head" ]] || die "I require the checkout of v$version ($tag_commit)."
+fi
+
+# Read the version mirrors and build from a fresh checkout of the same Git
+# object. I exclude local ignored files and outputs from earlier builds.
+work=$(mktemp -d)
+output_stage=
+cleanup() {
+    if [[ -e "$work/source/.git" ]]; then
+        git -C "$root" worktree remove --force "$work/source"
+    fi
+    rm -rf -- "$work"
+    if [[ -n "$output_stage" ]]; then
+        rm -rf -- "$output_stage"
+    fi
+}
+trap cleanup EXIT
+git worktree add --quiet --detach "$work/source" "$head"
+cd "$work/source"
+check_version_mirrors "$version"
+
+# OUTDIR is relative to my repository root, as in my tagged entry point.
+# I publish the entire directory after checking the smoke and checksum results.
+case "$2" in
+    /*) outdir=$2 ;;
+    *) outdir="$root/$2" ;;
+esac
+outdir=${outdir%/}
+[[ -n "$outdir" && ! -L "$outdir" ]] || die "I require a new or empty output directory."
+if [[ -e "$outdir" ]]; then
+    [[ -d "$outdir" && -z "$(find "$outdir" -mindepth 1 -maxdepth 1 -print -quit)" ]] ||
+        die "I require a new or empty output directory."
+fi
+mkdir -p -- "$(dirname -- "$outdir")"
+output_stage=$(mktemp -d "$(dirname -- "$outdir")/.nanolang-package.XXXXXXXX")
+
+name="nanolang-$version"
+platform=$(release_platform)
+src_archive="$name-src.tar.gz"
+bin_archive="$name-$platform.tar.gz"
+printf 'I package %s at %s for %s.\n' "$name" "$head" "$platform"
+git archive --format=tar.gz --prefix="$name/" -o "$output_stage/$src_archive" "$head"
+
+prefix="$work/install/$name"
+make -j"${PACKAGE_JOBS:-4}" install PREFIX="$prefix"
+# My C-backed compiler locates these files relative to its own bin/ path.
+git archive "$head" -- src modules std stdlib include | tar -x -C "$prefix"
+cp LICENSE README.md CHANGELOG.md "$prefix/"
+tar -C "$work/install" --owner=0 --group=0 --numeric-owner --sort=name \
+    --mtime="@$(git log -1 --format=%ct "$head")" -czf "$output_stage/$bin_archive" "$name"
+
+mkdir "$work/smoke"
+tar -C "$work/smoke" -xzf "$output_stage/$bin_archive"
+cp examples/language/nl_hello.nano "$work/smoke/hello.nano"
+(
+    cd "$work/smoke"
+    nanoc="$PWD/$name/bin/nanoc"
+    observed=$("$nanoc" --version)
+    printf '%s\n' "$observed"
+    [[ "${observed%%$'\n'*}" == "nanoc $version" ]] ||
+        die "I require nanoc $version in the extracted archive."
+    "$nanoc" hello.nano -o hello
+    observed=$(./hello)
+    printf '%s\n' "$observed"
+    [[ "$observed" == "Hello from NanoLang!" ]] || die "I require the expected output from the extracted compiler's quickstart."
+)
+
+(
+    cd "$output_stage"
+    sha256sum "$src_archive" "$bin_archive" > SHA256SUMS
+    sha256sum -c SHA256SUMS
+)
+mv -T -- "$output_stage" "$outdir"
+printf 'I packaged %s at %s in %s.\n' "$name" "$head" "$outdir"
