@@ -4922,6 +4922,7 @@ test-units: test-release-version
 test-release-version: $(COMPILER_C)
 	@$(TIMEOUT_CMD) python3 -m unittest tests.test_release_version tests.test_generate_root_package_json
 	@bash tests/test_release_workflow.sh
+	@bash tests/test_package_release.sh
 	@bash tests/test_package_deb.sh
 
 

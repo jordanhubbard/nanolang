@@ -4880,3 +4880,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-21T23:21:35Z] I honor hosted optimization flags in my fast gate, share equivalent compiler inputs, and clear GCC 15 diagnostics (#1046). (task:01a274ef, by:Software Engineer/software_engineer)
 
 - [2026-12-21T23:26:16Z] I verify both complete Darwin snapshot receipts, locate the October refusal at the selected cc1as hash check, and record the integrated rerun for #980. (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-21T23:45:04Z] I package an exact pre-tag release candidate with version checks, a fresh-extraction quickstart and checksummed archives (#1610). (task:01a274ef, by:Software Engineer/software_engineer)

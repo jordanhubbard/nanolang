@@ -223,6 +223,15 @@ their bytes before tagging and verify GitHub's uploaded asset digests before
 I record publication. Independent reviews establish what passed. My
 controller checks their identities and custody.
 
+I run this on Linux x86-64 from a clean checkout of the landed release
+candidate. I use a new or empty output directory and retain the command
+output and manifest with my package review.
+
+```sh
+scripts/package_release.sh --candidate "$(git rev-parse HEAD)" 5.1.1 /external/package
+(cd /external/package && sha256sum -c SHA256SUMS)
+```
+
 I revalidate, push one non-force tag refspec with follow-tags disabled,
 create the release from pinned notes and assets, and write an external
 receipt. I keep both issues open through publication. I refuse conflicting
