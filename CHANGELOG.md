@@ -4592,3 +4592,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 
 - [2026-12-19T10:03:42Z] I release activation-owned binding metadata in C interpreter calls, handlers, and for-in loops, with exact allocation checks in test-eval (#1139) (task:01a2871c, by:Software Engineer/software_engineer)
 - [2026-12-21T06:17:46Z] I bind my v5.1.1 publication handoff to exact release work, reviewed readiness, and checksummed assets (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-21T08:58:54Z] I bind my final publication handoff to the reviewed issue discussion, landed release PR and hosted pre-tag evidence (task:01a274ef, by:Software Engineer/software_engineer)

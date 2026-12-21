@@ -75,7 +75,7 @@ approved 5.1 commitments and gate set and also checks explicit patch scope.
 make -f Makefile.gnu test-release-publication
 ```
 
-An external handoff binds exact main candidate C and an evidence-only
+An external schema 2 handoff binds exact main candidate C and an evidence-only
 descendant E on its fixed evidence branch. Every implementation, candidate,
 corpus, platform, sanitizer, integration and documentation gate must already
 be attested against C. I require the exact open root (#976 for v5.1.0, #1610
@@ -89,9 +89,43 @@ bodies must contain one marker each with the same full candidate C and evidence 
 ```
 
 Before recording these markers I independently establish that only the
-publication operation remains on those issues. An open #976 still blocks a
-v5.1.1 handoff. Any other open current issue or PR blocks both versions.
-I reject missing, stale or partial readiness before writing a tag.
+publication operation remains on those issues. I read both issues and every
+page of their comments. For each issue my release-readiness report includes
+the claim returned by `issue_review_claim` in `skills/releasing/lib/publication.py`.
+I pass the issue's number, title, body, labels and milestone, comments projected
+to `id`, `user_id`, `body` and `updated_at`, and the marker prefix
+`<!-- publication-only:` or `<!-- publication-coordination:`. This binds the
+substantive body and full discussion before I know E. I then retain the review,
+record the markers with E, and record the exact live body hashes in the handoff.
+A new or edited comment or a change to the reviewed issue requires fresh review.
+An open #976 still blocks a v5.1.1 handoff. Any other open current issue or PR
+blocks both versions.
+
+I record the landed release PR number in `release_pr` (#1609 for v5.1.1). I
+verify its merge commit and require its live merge checks and GitGuardian
+check on the identical source tree. I also verify my live required contexts
+on C and read the actual CI job's `Run test suite` step for `make test-quick`. A documentation-only
+Build and Test alias fails this check.
+
+I dispatch `pre-release-examples.yml` on `main` after the release PR lands.
+My `examples` object contains the integer `run_id` and a path/digest
+`receipt` reference included in the independent review. I download that
+successful run's artifact, match its reviewed bytes, and use the candidate's
+examples receipt verifier to check the version, landed commit, run and all legs.
+I check all pinned version mirrors when the candidate has a literate-ai version
+authority. These are pre-tag checks. I read existing results during the handoff.
+
+I use the [#1360 disposition ledger](../../docs/release-gates/README.md) for
+retired context names. Live rules still apply. I require the surviving build,
+strict-example regression, sanitizer and eight corpus contexts. My reviewed
+`target_platforms` and `integration` gates cover mandatory target-host and
+integration acceptance. I require candidate reports for the four original
+C-repair gates (`c_repair_linux_bootstrap`, `c_repair_linux_cache`,
+`c_repair_darwin_bootstrap`, `c_repair_darwin_cache`). Each cites passing
+evidence from the original recipe, with its input identity, assertion set and
+deadlines. My receipt from the isolated C-seed emitter diagnostic cannot
+substitute for any of those gates. I retain #1298 until the original acceptance
+passes.
 
 For v5.1.1 my release-readiness report also claims
 `owner-approved-continuation:v5.1.1`, `patch-pr-and-test-quick:v5.1.1`, and
