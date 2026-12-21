@@ -4594,3 +4594,9 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-19T11:59:54Z] I restore the replay-qualified Darwin capture tools and Apple ld response grammar, and record why I keep the hosted gate non-blocking under #1049. (task:01a274ef, by:Software Engineer/software_engineer)
 
 - [2026-12-21T06:50:58Z] I record the Darwin qualification failures and keep the gate non-blocking while I qualify the lexical handler repair on the integrated source. (task:01a274ef, by:Software Engineer/software_engineer)
+
+- [2026-12-21T07:07:06Z] I verify my hosted Ubuntu qualification resource and log receipts and classify stalled snapshot downloads and Darwin capture-tool refusals (task:01a274ef, by:Software Engineer/software_engineer)
+
+- [2026-12-21T19:38:33Z] I read ANSI job logs with current and older GitHub CLI versions and report unexpected retrieval errors (#1048). (task:01a274ef, by:Software Engineer/software_engineer)
+
+- [2026-12-21T23:25:05Z] I integrate the latest main log-verification changes into my Darwin qualification candidate and retain both changelog histories. (task:01a274ef, by:Software Engineer/software_engineer)

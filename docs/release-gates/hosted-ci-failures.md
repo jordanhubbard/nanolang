@@ -3,15 +3,25 @@
 ```sh
 python3 scripts/ci_failure.py 123908578784
 python3 scripts/ci_failure.py 148088096898
+python3 scripts/ci_failure.py 154144294753
 ```
 
 I read the job conclusion, step outcomes, runner annotations, and command log.
+I capture the job log for classification and remove ANSI color codes before
+matching failure signatures. GitHub CLI 2.106.1 requires an explicit option
+to return these logs. With GitHub CLI 2.46.0 I retry the read without that
+option after the CLI rejects the flag. I replayed the same 12 hosted jobs
+with both versions, including the three commands above. An expired or
+unavailable log leaves the runner annotations available for classification.
+
 I classify a reported runner shutdown or lost communication and a failed
-Ubuntu package fetch during setup as infrastructure. A failed gate or explicit
+Ubuntu package fetch during setup as infrastructure. I also recognize a Docker
+build deadline while the pinned Ubuntu snapshot is still retrying a package
+fetch. A failed gate or explicit
 assertion or sanitizer report counts as a test failure. I keep missing evidence,
 ambiguous signals such as exit 143 alone, and prerequisite refusals unresolved.
-I record an unsupported runner image as infrastructure and require an image
-configuration change.
+I record an unsupported runner image or a Darwin capture-tool identity refusal
+as infrastructure requiring a configuration change or requalification.
 
 I permit one targeted rerun per workflow run for a transient infrastructure
 failure. Once the first attempt has completed, run the inspection command again
@@ -58,3 +68,31 @@ I preserve the reproduced parser allocation failure and measured fix under
 passed all four effects methods after the fix. That run did not measure
 whole-job memory or CPU, and it does not establish the cause of every
 historical runner loss.
+
+### Hosted Ubuntu receipt
+
+I measured the original qualification recipes in
+[run 50590689639](https://github.com/jordanhubbard/nanolang/actions/runs/50590689639)
+at `a3ea84bb5f3c451c763b178955cf97b820c40cd3`. I downloaded the bootstrap
+checkpoints and the final logs and samples from both four-CPU runners.
+
+| Job | Cgroup memory peak | Peak interval CPU cores | Sampled window CPU seconds | OOM kills | Result |
+| --- | ---: | ---: | ---: | ---: | --- |
+| [Compiler-contracts](https://github.com/jordanhubbard/nanolang/actions/runs/50590689639/job/156103757594) | 15,752,970,240 bytes | 1.150 | 7,221.261 | 0 | Passed |
+| [Contract-effects](https://github.com/jordanhubbard/nanolang/actions/runs/50590689639/job/156103757404) | 10,971,815,936 bytes | 1.216 | 3,677.445 | 0 | `lexical_string` assertion under #1718 |
+
+During the 4,975.6-second compiler-contracts test step, the cgroup recorded
+6.67 seconds of partial CPU pressure, 0.93 seconds of partial memory pressure,
+and zero CPU throttling. The effects test step recorded 0.26 seconds of
+partial CPU pressure and zero memory pressure or CPU throttling. Neither
+runner reported a finite cgroup memory limit or CPU quota. I did not reproduce
+resource starvation. The effects job reached its string-return assertion
+without the OOM behavior previously addressed under #1057. These measurements
+cannot determine why the historical runner stopped communicating.
+
+I verified the retained compiler-contracts [bootstrap checkpoint](https://github.com/jordanhubbard/nanolang/actions/runs/50590689639/artifacts/17352847999)
+and [final archive](https://github.com/jordanhubbard/nanolang/actions/runs/50590689639/artifacts/17355733148),
+the contract-effects [bootstrap checkpoint](https://github.com/jordanhubbard/nanolang/actions/runs/50590689639/artifacts/17352813062)
+and [final archive](https://github.com/jordanhubbard/nanolang/actions/runs/50590689639/artifacts/17353797085),
+and the failed [instrumented image job archive](https://github.com/jordanhubbard/nanolang/actions/runs/50590689612/artifacts/17351548437).
+I replayed the effects failure directly from the archived command log.
