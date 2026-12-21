@@ -245,21 +245,26 @@ release_required_contexts() {
 # A fresh branch reports "no checks" for a while, and some checks register
 # before the required ones; `gh pr checks --watch` returns as soon as every
 # check it can see has finished, so watching too early lets the merge race the
-# required checks. `gh pr checks` also exits 8 while checks are pending, so its
-# exit status cannot decide readiness. I read check names from its JSON output
-# instead, and wait until every required context (or, with none required, at
-# least one check) is present. RELEASE_CHECKS_WAIT_SECONDS (default 1800) and
-# RELEASE_CHECKS_POLL_SECONDS (default 15) bound the wait.
+# required checks. I read the PR's check rollup until every required context
+# (or, with none required, at least one check) is present.
+# RELEASE_CHECKS_WAIT_SECONDS and RELEASE_CHECKS_POLL_SECONDS bound the wait.
 wait_for_release_pr_checks() {
     local pr_url=$1
     local required_contexts=${2:-}
-    local wait_seconds=${RELEASE_CHECKS_WAIT_SECONDS:-1800}
+    local default_wait=1800
+    # The classifier, image and Stage 1 can take 310 minutes before the CI
+    # verdict is created. Allow six hours including runner queue time.
+    if grep -Fxq 'Memory Sanitizers' <<< "$required_contexts"; then
+        default_wait=21600
+    fi
+    local wait_seconds=${RELEASE_CHECKS_WAIT_SECONDS:-$default_wait}
     local poll_seconds=${RELEASE_CHECKS_POLL_SECONDS:-15}
     local deadline=$(( SECONDS + wait_seconds ))
     local names missing="" last_error="" error_file
     error_file=$(mktemp)
     while :; do
-        names=$(gh pr checks "$pr_url" --json name --jq '.[].name' 2>"$error_file" || true)
+        names=$(gh pr view "$pr_url" --json statusCheckRollup \
+            --jq '.statusCheckRollup[] | .name // .context' 2>"$error_file") || names=""
         last_error=$(cat "$error_file")
         if [[ -n "$names" ]]; then
             if [[ -z "$required_contexts" ]]; then
@@ -286,6 +291,20 @@ wait_for_release_pr_checks() {
         printf 'Last gh pr checks error: %s\n' "$last_error" >&2
     fi
     return 1
+}
+
+# GitHub accepts a skipped required check for merge. I require the CI
+# sanitizer verdict to finish successfully when it is a live requirement.
+verify_required_sanitizer_verdict() {
+    local pr_url=$1 required_contexts=$2 verdict
+    if ! grep -Fxq 'Memory Sanitizers' <<< "$required_contexts"; then
+        return 0
+    fi
+    verdict=$(gh pr view "$pr_url" --json statusCheckRollup --jq '
+        .statusCheckRollup
+        | map(select(.name == "Memory Sanitizers" and .workflowName == "CI"))
+        | .[].conclusion') || return 1
+    [[ "$verdict" == SUCCESS ]]
 }
 
 # The local release test gate. I default to `test-quick`: the same suite CI
@@ -382,6 +401,8 @@ Co-authored-by: factory-droid[bot] <138933559+factory-droid[bot]@users.noreply.g
     else
         gh pr checks "$pr_url" --watch --fail-fast
     fi
+    verify_required_sanitizer_verdict "$pr_url" "$required_contexts" \
+        || error "I require a successful Memory Sanitizers verdict from CI on $pr_url."
 
     info "Merging release PR..."
     gh pr merge "$pr_url" --squash --delete-branch
