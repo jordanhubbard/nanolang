@@ -8,6 +8,7 @@ import shlex
 import struct
 import sys
 import tempfile
+import time
 import unittest
 from tests.native_process import run_captured, native_compile_timeout
 from tests import test_record_map_native as native
@@ -66,10 +67,14 @@ os.execv(os.environ['MAP_REAL_VM'],[os.environ['MAP_REAL_VM']]+args)
     def command(cls, name, args, *, build=False, env=None, fail=False):
         args = list(map(str, args))
         budget = native_compile_timeout(default=900 if name.startswith('raw-build-') else 600) if build else 180
+        print(f'I start {name} with {args[0]} and a {budget}s deadline.', flush=True)
+        started = time.monotonic()
         p = run_captured(args, cwd=ROOT, env=env or cls.env, timeout=budget)
+        seconds = time.monotonic() - started
+        print(f'I finished {name} in {seconds:.1f}s with status {p.returncode}.', flush=True)
         (cls.work/(name+'.stdout')).write_bytes(p.stdout)
         (cls.work/(name+'.stderr')).write_bytes(p.stderr)
-        cls.status.append(dict(name=name, argv=args, status=p.returncode, timeout=budget))
+        cls.status.append(dict(name=name, argv=args, status=p.returncode, timeout=budget, seconds=seconds))
         (cls.work/'status.json').write_text(json.dumps(cls.status, indent=2)+'\n')
         if (p.returncode == 0) == fail:
             raise AssertionError(f'{name}: {p.returncode}\n{p.stdout.decode(errors="replace")}\n{p.stderr.decode(errors="replace")}')

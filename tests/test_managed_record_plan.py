@@ -5,6 +5,8 @@ import shlex
 import subprocess
 import tempfile
 import unittest
+
+from tests.native_process import native_link_flags
 ROOT=Path(__file__).resolve().parents[1]
 class RecordPlan(unittest.TestCase):
     def run_command(self,args,success=True):
@@ -21,7 +23,7 @@ class RecordPlan(unittest.TestCase):
                     obj=work/(compiler+'-'+name+'.o');objects.append(obj)
                     self.run_command([*common,'-Dcalloc=nrp_test_calloc','-c','src/nanoisa/'+name+'.c','-o',obj])
                 self.run_command([*common,'tests/nanoisa/test_managed_record_plan.c',*objects,
-                    *shlex.split(os.environ['NRP_LINK_OBJECTS']),'-lm','-lcrypto','-o',executable])
+                    *shlex.split(os.environ['NRP_LINK_OBJECTS']),*native_link_flags(),'-lm','-lcrypto','-o',executable])
                 result=self.run_command([executable,module]);self.assertIn('record plan checks passed',result.stdout)
                 self.run_command([ROOT/'bin/nano_vm',module])
                 for tool in ('nvm2llvm','nvm2wasm'):

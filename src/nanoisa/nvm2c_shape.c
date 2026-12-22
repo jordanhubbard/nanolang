@@ -412,11 +412,19 @@ static int flow_one(NvmShapeGraph *g, NvmShapeConversion conversion, int *change
         FlowPair pair = queue[cursor++];
         NvmShapeId source = nvm_shape_root(g, pair.source), target = nvm_shape_root(g, pair.target);
         if (!source || !target) break;
+        /* I do not join shape roots during a conversion walk. Reuse the
+         * resolved roots when checking pairs processed by this walk. */
+        queue[cursor - 1].source = source;
+        queue[cursor - 1].target = target;
         if (source == target) continue;
         int seen = 0;
-        for (size_t i = 0; i + 1 < cursor; ++i)
-            if (nvm_shape_root(g, queue[i].source) == source &&
-                nvm_shape_root(g, queue[i].target) == target && queue[i].exact == pair.exact && queue[i].alias_view == pair.alias_view) seen = 1;
+        for (size_t i = 0; i + 1 < cursor; ++i) {
+            if (queue[i].source == source && queue[i].target == target &&
+                queue[i].exact == pair.exact && queue[i].alias_view == pair.alias_view) {
+                seen = 1;
+                break;
+            }
+        }
         if (seen) continue;
         uint16_t tags = g->nodes[source - 1].value_tags;
         if (tags & ~g->nodes[target - 1].value_tags) {

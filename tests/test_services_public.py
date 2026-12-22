@@ -30,7 +30,8 @@ class ServicesPublic(unittest.TestCase):
         self.artifacts=Path(tempfile.mkdtemp(prefix='nano-services-public-'))
         print(f'I retain mixed public evidence at {self.artifacts}',flush=True)
         prefix=Path(os.environ['SERVICES_PUBLIC_TEST_PREFIX'])
-        compiler=shlex.split(os.environ.get('NANO_SOCKET_DISPATCH_CC','cc'))
+        compiler=shlex.split(os.environ.get('NANO_NATIVE_TEST_CC') or
+                             os.environ.get('NANO_SOCKET_DISPATCH_CC','cc'))
         flags=['-std=c11','-D_DEFAULT_SOURCE','-Wall','-Wextra','-Werror','-g','-O1','-I.',
             '-I'+str(prefix/'include'),'-fsanitize=address,undefined','-fno-omit-frame-pointer']
         flags+=shlex.split(subprocess.check_output(['pkg-config','--cflags','libcrypto'],text=True))
@@ -42,6 +43,7 @@ class ServicesPublic(unittest.TestCase):
             'nsi_websocket_protocol','nsi_socket_resolver','utf8']
         ordinary=[p for p in shlex.split(os.environ['SOCKET_DISPATCH_OBJECTS']) if not any(p.endswith('/'+s+'.o') for s in sources)]
         fixture_objects=[p for p in shlex.split(os.environ['SERVICES_VM_OBJECTS']) if p not in ordinary and not any(p.endswith('/'+s+'.o') for s in sources)]
+        native_objects=ordinary+[path for path in fixture_objects if path.endswith('.a')]
         providers=[]
         for source in sources:
             obj=self.artifacts/(Path(source).name+'.o');hooks=[]
@@ -91,7 +93,7 @@ class ServicesPublic(unittest.TestCase):
                         'extern NvmServicesIndirectExecutionReport nvm_services_indirect_program_test(NvmServicesHostGrant *,const NvmServicesIndirectOptions *,NvmServicesScalar *);\n'+
                         'int main(int argc,char **argv){if(argc!=3)return 2;return public_run(nvm_services_indirect_program_test,(unsigned)strtoul(argv[1],NULL,10),strtoull(argv[2],NULL,10));}\n')
                     native=self.artifacts/(label+'-native')
-                    self.command(label+'-native-build',[*compiler,*flags,str(generated),str(driver),*providers,*ordinary,*ldflags,'-o',str(native)])
+                    self.command(label+'-native-build',[*compiler,*flags,str(generated),str(driver),*providers,*native_objects,*ldflags,'-o',str(native)])
                     modes=[(0,100000)] if program!=3 else [(0,100000),*( (m,100000) for m in range(1,10)),(0,0),(0,45)]
                     original=generated.read_bytes()
                     for mode,fuel in modes:

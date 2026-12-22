@@ -25,7 +25,8 @@ def main():
     producer = temporary / 'container-smoke-producer.sh'
     producer.write_text(r'''echo 'container-output=retained' >> "$GITHUB_OUTPUT"
 echo 'I retained the container summary.' >> "$GITHUB_STEP_SUMMARY"
-python3 -m unittest tests.test_ci_container tests.test_ci_bootstrap_checkpoint
+python3 -m unittest tests.test_ci_container tests.test_ci_bootstrap_checkpoint tests.test_ci_test_shard tests.test_ci_workflow
+bash tests/test_release_workflow.sh
 python3 - <<'INNER'
 import json, os, subprocess, sys
 from pathlib import Path
@@ -37,9 +38,10 @@ container_shell = 'bash scripts/ci-log-step.sh {0} python3 scripts/ci_container.
 host_shells = {
     'Verify and load the immutable instrumented image': 'bash scripts/ci-log-step.sh {0} bash --noprofile --norc -eo pipefail',
     'Require successful instrumented Stage 1': 'bash',
+    'Require the retained instrumented Stage 2 checkpoint': 'bash',
     'Show sanitizer error logs on failure': 'bash',
 }
-for name in ('sanitizers-stage1', 'sanitizers'):
+for name in ('sanitizers-stage1', 'sanitizers-stage2', 'sanitizers-units'):
     job = jobs[name]
     assert 'instrumented-image' in job['needs']
     assert job['defaults']['run']['shell'] == container_shell, f'I require the logged container shell for {name}.'
@@ -63,6 +65,20 @@ caller = root/'clang-probe'
 subprocess.run([*clang, '-shared', '-fPIC', str(root/'provider.c'), '-o', str(provider)], check=True)
 subprocess.run([*clang, str(root/'caller.c'), str(provider), '-o', str(caller)], check=True)
 subprocess.run([str(caller)], check=True)
+subprocess.run([sys.executable, 'scripts/embed_managed_runtime.py',
+                '--header', str(root/'managed_runtime_ir.h'),
+                '--manifest', str(root/'managed_runtime_ir.json')], check=True)
+wasm = root/'probe.wasm'
+(root/'wasm.c').write_text('int nano_entry(void) { return 42; }\n')
+subprocess.run(['clang', '--target=wasm32-unknown-unknown', '-nostdlib',
+                '-Wl,--no-entry', '-Wl,--export=nano_entry', str(root/'wasm.c'), '-o', str(wasm)], check=True)
+run = subprocess.run(['wasmtime', 'run', '--invoke', 'nano_entry', str(wasm)],
+                     check=True, capture_output=True, text=True)
+assert run.stdout.strip() == '42'
+subprocess.run(['node', '-e',
+                'const m = new WebAssembly.Module(require("fs").readFileSync(process.argv[1]));'
+                'if (new WebAssembly.Instance(m).exports.nano_entry() !== 42) process.exit(1);',
+                str(wasm)], check=True)
 checkpoint.ROOT = root
 receipt = {'tools':['probe'],'hosts':[]}
 identity = checkpoint.environment(receipt)
