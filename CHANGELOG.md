@@ -4886,3 +4886,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-22T09:18:38Z] I retire NanoVM file-read buffers after copying the text and record producer timings in two sanitizer fixtures (#1053, #1383, #1760). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-22T09:38:07Z] I document how I verify hosted merge-check registration on a prose-only PR. (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-22T09:39:58Z] I record the hosted prose-only merge-check evidence and the recurring Darwin One IR deadline in my roadmap. (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-22T10:03:20Z] I verify the #980 Linux and Darwin retirement receipts and update the Darwin qualification draft against main. (task:01a274ef, by:Software Engineer/software_engineer)
