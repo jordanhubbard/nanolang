@@ -4610,3 +4610,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 
 - [2026-12-22T09:18:38Z] I retire NanoVM file-read buffers after copying the text and record producer timings in two sanitizer fixtures (#1053, #1383, #1760). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-22T10:17:02Z] I rebalance my instrumented unit suite across eight shards using hosted timings and retain the 120-minute step limit. (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-22T10:26:54Z] I reuse resolved shape roots during C translation and preserve the generated C in both public-global controls. (task:01a274ef, by:Software Engineer/software_engineer)
