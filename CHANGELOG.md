@@ -4595,3 +4595,9 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-21T07:07:06Z] I verify my hosted Ubuntu qualification resource and log receipts and classify stalled snapshot downloads and Darwin capture-tool refusals (task:01a274ef, by:Software Engineer/software_engineer)
 
 - [2026-12-21T19:38:33Z] I read ANSI job logs with current and older GitHub CLI versions and report unexpected retrieval errors (#1048). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-19T11:51:27Z] I record the live merge rules and proposed qualification contexts and audit both against GitHub under #1051 (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-21T09:34:00Z] I schedule all proposed merge checks on documentation-only pull requests and test the workflow names against the ruleset proposal. (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-21T19:34:22Z] I check the active bootstrap shadow deadlines and reconcile my proposed merge-check workflows with main (#1051). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-21T22:57:58Z] I reconcile the proposed merge-check workflows with main and preserve its changelog entries (#1051). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-21T23:01:33Z] I wait for delayed release PR checks and require a successful sanitizer verdict under the proposed merge policy (#1051, #1755). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-21T23:02:46Z] I size the sanitizer registration wait for both bootstrap stages and the unit-shard stage in the #1053 producer (#1755). (task:01a274ef, by:Software Engineer/software_engineer)
