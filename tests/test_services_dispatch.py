@@ -85,11 +85,14 @@ class ServicesDispatch(unittest.TestCase):
 #include <stdio.h>
 #include <stdlib.h>
 int main(int argc,char **argv){
- if(argc!=3)return 2;unsigned expected=(unsigned)strtoul(argv[2],NULL,10);
+ if (argc != 3) {
+     return 2;
+ }
+ unsigned expected=(unsigned)strtoul(argv[2],NULL,10);
  NvmServicesIndirectOptions options={1,strtoull(argv[1],NULL,10)};NvmServicesRuntimeView out={.values={999}};
  NvmServicesIndirectExecutionReport r=nvm_services_native_indirect_execute(&options,&out);
- if(r.runtime.status!=expected || r.runtime.cleanup.cleanup_failures || r.runtime.cleanup.count!=3 ||
-    out.values[0]!=(expected?999:42)){fprintf(stderr,"status=%u core=%u site=%u:%u value=%lld\\n",r.runtime.status,r.runtime.core_status,r.runtime.function,r.runtime.instruction,(long long)out.values[0]);return 1;}
+ if((unsigned)r.runtime.status!=expected || r.runtime.cleanup.cleanup_failures || r.runtime.cleanup.count!=3 ||
+    out.values[0]!=(expected?999:42)){fprintf(stderr,"status=%u core=%u site=%u:%u value=%lld\\n",(unsigned)r.runtime.status,r.runtime.core_status,r.runtime.function,r.runtime.instruction,(long long)out.values[0]);return 1;}
  puts("PASS mixed generated native");return 0;}
 ''')
                     key=(ipv6,mode)
