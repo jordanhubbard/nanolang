@@ -8,6 +8,8 @@ import unittest
 
 import yaml
 
+from scripts.ci_container_smoke import assert_sanitizer_shells
+
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 
@@ -243,6 +245,9 @@ class CIWorkflowTests(unittest.TestCase):
                     else:
                         self.assertNotEqual(restored.returncode, 0)
                         self.assertFalse((consumer / "tracked.txt").exists())
+
+    def test_sanitizer_shells_pass_the_image_admission_check(self):
+        assert_sanitizer_shells(self.jobs)
 
     def test_memory_sanitizers_reports_from_evidence_of_every_shard(self):
         final = self.jobs["sanitizers"]

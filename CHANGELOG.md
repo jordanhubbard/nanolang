@@ -4615,3 +4615,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-22T14:25:50Z] I restore jq to my pinned sanitizer image, run the release workflow controls at image admission, and refuse a missing fixture dependency before polling. (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-22T17:48:09Z] I isolate dispatch-equivalence VM builds and restore the socket and mixed WebSocket fixture link order (#1053, #1383, #1757). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-22T19:42:03Z] I retain the exact sanitizer run source for delayed jobs (#1763). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-22T19:53:17Z] I admit the retained-source host steps in my instrumented image smoke check (#1763). (task:01a274ef, by:Software Engineer/software_engineer)
