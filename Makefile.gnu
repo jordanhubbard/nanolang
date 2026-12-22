@@ -1147,10 +1147,23 @@ VMD_OBJECTS = $(patsubst $(NANOVM_DIR)/%.c,$(OBJ_DIR)/nanovm/%.o,$(VMD_SOURCES))
 
 nano_vm: $(BIN_DIR)/nano_vm$(EXE)
 
-$(BIN_DIR)/nano_vm$(EXE): $(NANOVM_OBJECTS) $(NANOISA_OBJECTS) $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(OBJ_DIR)/nanovm/vmd_protocol.o $(OBJ_DIR)/nanovm/vmd_client.o $(OBJ_DIR)/nanovm/main.o $(FILE_CLI_OBJECT) $(FILE_PUBLIC_LIBRARY) lib/libnano_socket_runtime.a lib/libnano_services_runtime.a lib/libnano_websocket_runtime.a $(NL_WIN_FFI_IMPORT) $(NL_WIN_FFI_DLL) | bin
-	$(CC) $(CFLAGS) -o $@ $(NANOVM_OBJECTS) $(NANOISA_OBJECTS) $(COMMON_OBJECTS) $(filter-out $(NL_WIN_FFI_OBJECTS),$(RUNTIME_OBJECTS)) \
-		$(OBJ_DIR)/nanovm/vmd_protocol.o $(OBJ_DIR)/nanovm/vmd_client.o \
-		$(OBJ_DIR)/nanovm/main.o $(FILE_CLI_OBJECT) $(FILE_PUBLIC_LIBRARY) lib/libnano_socket_runtime.a lib/libnano_services_runtime.a lib/libnano_websocket_runtime.a $(NL_WIN_FFI_LINK) $(LDFLAGS) $(EXPORT_DYNAMIC_LDFLAGS)
+NANO_VM_LINK_INPUTS = $(NANOISA_OBJECTS) $(COMMON_OBJECTS) $(filter-out $(NL_WIN_FFI_OBJECTS),$(RUNTIME_OBJECTS)) \
+	$(OBJ_DIR)/nanovm/vmd_protocol.o $(OBJ_DIR)/nanovm/vmd_client.o \
+	$(OBJ_DIR)/nanovm/main.o $(FILE_CLI_OBJECT) $(FILE_PUBLIC_LIBRARY) \
+	lib/libnano_socket_runtime.a lib/libnano_services_runtime.a lib/libnano_websocket_runtime.a
+
+$(BIN_DIR)/nano_vm$(EXE): $(NANOVM_OBJECTS) $(NANO_VM_LINK_INPUTS) $(NL_WIN_FFI_OBJECTS) $(NL_WIN_FFI_IMPORT) $(NL_WIN_FFI_DLL) | bin
+	$(CC) $(CFLAGS) -o $@ $(NANOVM_OBJECTS) $(NANO_VM_LINK_INPUTS) $(NL_WIN_FFI_LINK) $(LDFLAGS) $(EXPORT_DYNAMIC_LDFLAGS)
+
+# I build dispatch variants in the fixture's temporary directory.
+NANO_VM_FP_FLAGS = -ffp-contract=off -fno-fast-math
+ifneq ($(NANO_DISPATCH_TEST_DIR),)
+NANO_DISPATCH_FLAGS = $(NANO_DISPATCH_TEST_CFLAGS) $(NANO_DISPATCH_DEFINE) $(NL_WIN_COMPAT_CFLAGS) $(LIBFFI_CFLAGS) $(if $(OPENSSL_PREFIX),-I$(OPENSSL_PREFIX)/include)
+$(NANO_DISPATCH_TEST_DIR)/vm_switch: NANO_DISPATCH_DEFINE = -DNANO_NO_COMPUTED_GOTO
+$(NANO_DISPATCH_TEST_DIR)/vm_goto $(NANO_DISPATCH_TEST_DIR)/vm_switch: $(NANOVM_DIR)/vm.c $(filter-out $(OBJ_DIR)/nanovm/vm.o,$(NANOVM_OBJECTS)) $(NANO_VM_LINK_INPUTS) $(NL_WIN_FFI_OBJECTS) $(NL_WIN_FFI_IMPORT) $(NL_WIN_FFI_DLL)
+	$(CC) $(NANO_DISPATCH_FLAGS) $(DEPFLAGS) $(NANO_VM_FP_FLAGS) -c $< -o $@.o
+	$(CC) $(NANO_DISPATCH_FLAGS) -o $@ $(subst $(OBJ_DIR)/nanovm/vm.o,$@.o,$(NANOVM_OBJECTS)) $(NANO_VM_LINK_INPUTS) $(NL_WIN_FFI_LINK) $(LDFLAGS) $(EXPORT_DYNAMIC_LDFLAGS)
+endif
 
 nano_vmd: $(NANOVM_OBJECTS) $(NANOISA_OBJECTS) $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(VMD_OBJECTS) $(OBJ_DIR)/nanovm/vmd_main.o | bin
 	$(CC) $(CFLAGS) -o bin/$@ $(NANOVM_OBJECTS) $(NANOISA_OBJECTS) $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) \
@@ -5937,7 +5950,7 @@ test-owned-value-graphs: $(NANOVM_OBJECTS) $(NANOISA_OBJECTS) $(COMMON_OBJECTS) 
 
 # I rebuild scalar dispatch when its reviewed arithmetic policy changes.
 $(OBJ_DIR)/nanovm/vm.o: src/binary64_arithmetic.h
-$(OBJ_DIR)/nanovm/vm.o: CFLAGS += -ffp-contract=off -fno-fast-math
+$(OBJ_DIR)/nanovm/vm.o: CFLAGS += $(NANO_VM_FP_FLAGS)
 
 .PHONY: test-owned-result-descriptors
 test-units: test-owned-result-descriptors

@@ -4,6 +4,7 @@ from pathlib import Path
 import tempfile
 import unittest
 from tests import test_service_bindings_module as support
+from tests.native_process import objects_before_archives
 ROOT = Path(__file__).resolve().parents[1]
 
 class SocketNominalModule(unittest.TestCase):
@@ -32,15 +33,12 @@ class SocketNominalModule(unittest.TestCase):
                       "-Dcalloc=service_test_calloc", "-Drealloc=service_test_realloc"] if instrument else [])
             self.command(f"{name}-{source}-compile", [*self.compiler, *self.flags, *hooks,
                 "-c", f"src/nanoisa/{source}.c", "-o", str(obj)])
-            # I place a recompiled object before the first archive so that it,
-            # not the archive's copy of the same member, satisfies its symbols;
-            # the archive stays after it to supply what remains (#1378).
-            first_archive = next((i for i, p in enumerate(objects) if p.endswith(".a")), len(objects))
-            objects.insert(first_archive, str(obj))
+            objects.append(str(obj))
         exe = self.artifacts / name
         self.command(f"{name}-build", [*self.compiler, *self.flags,
             *(["-DSERVICE_ALLOC_TEST"] if instrument else []),
-            "tests/nanoisa/test_socket_nominal_module.c", *objects, *self.linkflags, "-o", str(exe)])
+            "tests/nanoisa/test_socket_nominal_module.c", *objects_before_archives(objects),
+            *self.linkflags, "-o", str(exe)])
         wire = self.artifacts / f"{name}.nvm"
         output = self.command(f"{name}-run", [str(exe), "tests/fixtures/nsi_socket_plan.json"],
                               extra={"NOMINAL_MODULE_WIRE": str(wire)})
