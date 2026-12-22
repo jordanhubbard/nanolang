@@ -115,6 +115,14 @@ readback and the intended payload for job names. I confirm that `ci.yml` and
 `retirement-qualification.yml` produced their respective checks. Before applying
 a change I repeat the name check on a code PR and a documentation-only PR.
 
+I use a PR to `main` whose entire Files changed list is prose to verify the
+documentation-only path. I read the PR head SHA and use it to locate both
+`pull_request` workflow runs. I record both run URLs and check the names in
+their job lists, including the final `Memory Sanitizers` verdict once its
+prerequisites finish. If GitHub runs my workflows on the synthetic merge commit,
+I verify that the checkout belongs to the same PR head before using its checks.
+I record missing, skipped and failed jobs separately from successful native runs.
+
 ```bash
 set -euo pipefail
 repo=jordanhubbard/nanolang
