@@ -4612,3 +4612,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-22T10:17:02Z] I rebalance my instrumented unit suite across eight shards using hosted timings and retain the 120-minute step limit. (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-22T10:26:54Z] I reuse resolved shape roots during C translation and preserve the generated C in both public-global controls. (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-22T09:38:07Z] I document how I verify hosted merge-check registration on a prose-only PR. (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-22T14:25:50Z] I restore jq to my pinned sanitizer image, run the release workflow controls at image admission, and refuse a missing fixture dependency before polling. (task:01a274ef, by:Software Engineer/software_engineer)

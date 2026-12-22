@@ -26,6 +26,7 @@ def main():
     producer.write_text(r'''echo 'container-output=retained' >> "$GITHUB_OUTPUT"
 echo 'I retained the container summary.' >> "$GITHUB_STEP_SUMMARY"
 python3 -m unittest tests.test_ci_container tests.test_ci_bootstrap_checkpoint tests.test_ci_test_shard tests.test_ci_workflow
+bash tests/test_release_workflow.sh
 python3 - <<'INNER'
 import json, os, subprocess, sys
 from pathlib import Path

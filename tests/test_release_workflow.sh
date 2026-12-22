@@ -2,6 +2,11 @@
 
 set -euo pipefail
 
+if ! command -v jq >/dev/null; then
+    echo 'I require jq to generate the release workflow fixture responses.' >&2
+    exit 1
+fi
+
 release_script="scripts/release.sh"
 
 require_line() {
