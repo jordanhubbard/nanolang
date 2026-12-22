@@ -6,6 +6,7 @@ import sys
 import tempfile
 import unittest
 from contextlib import redirect_stdout
+from unittest.mock import patch
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -111,6 +112,32 @@ class ShardTests(unittest.TestCase):
         self.assertEqual(cli("--count", "4", "--index", "3"), 1)  # shard holding fails
         self.assertEqual(cli("--count", "2", "--index", "2"), 2)
         self.assertEqual(cli("--count", "2", "--index", "0", "clean"), 2)
+
+    def test_interrupted_first_target_leaves_an_incomplete_report(self):
+        report = self.root / "report.json"
+        report.write_text("stale result")
+
+        def interrupted(argv, cwd):
+            raise KeyboardInterrupt
+
+        with redirect_stdout(io.StringIO()), self.assertRaises(KeyboardInterrupt):
+            shard.run_shard("Makefile", ["a", "b"], [], self.deps, self.phony,
+                            report, "shard 1/1", runner=interrupted, root=self.root)
+        self.assertEqual(json.loads(report.read_text()),
+                         dict(label="shard 1/1", planned=2, seconds=0, results=[]))
+        with redirect_stdout(io.StringIO()):
+            self.assertEqual(shard.summarize([report], None, 40), 1)
+
+    def test_failed_report_replace_preserves_the_previous_report(self):
+        report = self.root / "report.json"
+        shard.write_report(report, "shard 1/1", [], 0, 1)
+        previous = report.read_bytes()
+        with patch.object(pathlib.Path, "replace", side_effect=PermissionError):
+            with self.assertRaises(PermissionError):
+                shard.write_report(report, "shard 1/1",
+                                   [dict(target="a", seconds=1.0, status="pass", exit_code=0)], 1, 1)
+        self.assertEqual(report.read_bytes(), previous)
+        self.assertEqual(list(self.root.glob(".report.json.*")), [])
 
     def test_summarize_ranks_flags_incomplete_and_refreshes_weights(self):
         first = self.root / "one.json"

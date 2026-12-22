@@ -25,6 +25,7 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+import tempfile
 import time
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -149,6 +150,7 @@ def run_shard(makefile, targets, make_args, deps, phony, report, label, runner=s
     done_phony = set()
     results = []
     started = time.monotonic()
+    write_report(report, label, results, 0, len(targets))
     for position, target in enumerate(targets, 1):
         skip = sorted(done_phony - {target})
         argv = ['make', '-f', makefile] + [f'-o{name}' for name in skip] + [target] + list(make_args)
@@ -173,8 +175,19 @@ def write_report(path, label, results, seconds, planned):
         return
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(dict(label=label, planned=planned, seconds=round(seconds, 1),
-                                    results=results), indent=1, sort_keys=True) + '\n')
+    data = json.dumps(dict(label=label, planned=planned, seconds=round(seconds, 1),
+                           results=results), indent=1, sort_keys=True) + '\n'
+    # I leave the last complete report in place until its replacement is ready.
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(mode='w', encoding='utf-8', dir=path.parent,
+                                         prefix=f'.{path.name}.', delete=False) as stream:
+            temporary = Path(stream.name)
+            stream.write(data)
+        temporary.replace(path)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
 
 
 def ranking(results, limit):
