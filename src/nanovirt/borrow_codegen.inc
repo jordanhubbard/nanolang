@@ -1008,7 +1008,7 @@ static uint8_t borrow_expr(BorrowCG *b,ASTNode *n) {
             }
         }
         if(cg->had_error)return TAG_VOID;
-        borrow_dispose_patterns(b);
+        if(b->effect_count)borrow_dispose_patterns(b);
         if(borrowed) {
             emit_op(cg,OP_CALL_REF,(uint32_t)target,reference);
             emit_op(cg,OP_REGION_END);

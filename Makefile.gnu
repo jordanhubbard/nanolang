@@ -5226,7 +5226,7 @@ test-borrow-annotations: bootstrap
 
 .PHONY: test-shared-borrows
 test-units: test-shared-borrows
-test-shared-borrows: bootstrap nano_virt
+test-shared-borrows: bootstrap nano_virt nano_vm
 	python3 tests/test_shared_borrows.py
 .PHONY: test-selfhost-range-bounds
 test-selfhost-range-bounds: bootstrap
@@ -5240,7 +5240,7 @@ test-units: test-selfhost-native-u8
 
 .PHONY: test-exclusive-borrows
 test-units: test-exclusive-borrows
-test-exclusive-borrows: bootstrap nano_virt
+test-exclusive-borrows: bootstrap nano_virt nano_vm
 	python3 tests/test_exclusive_borrows.py
 .PHONY: test-native-floats
 test-native-floats: nvm2c nanoisa_dump nano_vm
@@ -5648,13 +5648,13 @@ test-underscore-payload: bootstrap bin/nano nano_virt nano_vm
 test-units: test-underscore-payload
 .PHONY: test-source-borrow-emission
 test-units: test-source-borrow-emission
-test-source-borrow-emission: bootstrap nanoisa_emit nano_virt nano_vm nvm2c nanoisa_dump test-local-binding-metadata
+test-source-borrow-emission: bootstrap nanoisa_emit nano_virt nano_vm nvm2c nanoisa_dump $(OBJ_DIR)/test_local_bindings
 	$(CC) $(CFLAGS) -o obj/borrow_shadow_names tests/nanovirt/borrow_shadow_names.c $(NANOVIRT_OBJECTS) $(NANOVM_OBJECTS) $(NANOISA_OBJECTS) $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(LDFLAGS)
 	@python3 -m unittest -v tests.test_source_borrow_emission
 
 .PHONY: test-inline-owned-construction
 test-units: test-inline-owned-construction
-test-inline-owned-construction: bootstrap nanoisa_emit nano_virt nano_vm nvm2c nanoisa_dump test-local-binding-metadata
+test-inline-owned-construction: bootstrap nanoisa_emit nano_virt nano_vm nvm2c nanoisa_dump $(OBJ_DIR)/test_local_bindings
 	$(CC) $(CFLAGS) -o obj/borrow_shadow_names tests/nanovirt/borrow_shadow_names.c $(NANOVIRT_OBJECTS) $(NANOVM_OBJECTS) $(NANOISA_OBJECTS) $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(LDFLAGS)
 	python3 -m unittest -v tests.test_inline_owned_construction
 
@@ -5666,9 +5666,11 @@ test-owned-assertions: $(NANOVM_OBJECTS) $(NANOISA_OBJECTS) $(COMMON_OBJECTS) $(
 
 .PHONY: test-local-binding-metadata
 test-units: test-local-binding-metadata
-test-local-binding-metadata: $(NANOISA_OBJECTS) $(NANOISA_UTF8)
-	$(CC) $(CFLAGS) -I$(NANOISA_DIR) -o $(OBJ_DIR)/test_local_bindings tests/nanoisa/test_local_bindings.c $(NANOISA_OBJECTS) $(NANOISA_UTF8) $(LDFLAGS)
+test-local-binding-metadata: $(OBJ_DIR)/test_local_bindings
 	@$(OBJ_DIR)/test_local_bindings
+
+$(OBJ_DIR)/test_local_bindings: tests/nanoisa/test_local_bindings.c $(NANOISA_OBJECTS) $(NANOISA_UTF8)
+	$(CC) $(CFLAGS) -I$(NANOISA_DIR) -o $@ $^ $(LDFLAGS)
 
 .PHONY: test-local-binding-producers
 test-units: test-local-binding-producers
@@ -7376,7 +7378,7 @@ test-publication-allocation: nano_virt nanoisa_dump
 test-units: test-publication-allocation
 
 .PHONY: test-owned-reconstruction
-test-owned-reconstruction: nvm2hl nano_virt nano_vm nvm2c
+test-owned-reconstruction: nvm2hl nano_virt nano_vm nanoisa_dump nvm2c nvm2c-runtime
 	python3 -m unittest -v tests.test_owned_reconstruction tests.test_owned_call_reconstruction tests.test_owned_branch_reconstruction tests.test_owned_loop_reconstruction tests.test_owned_void_reconstruction tests.test_owned_shared_reconstruction tests.test_owned_nested_reconstruction tests.test_owned_mixed_reconstruction tests.test_owned_observation_reconstruction tests.test_owned_wrapping_reconstruction tests.test_owned_exclusive_reconstruction tests.test_owned_extracted_reconstruction tests.test_owned_depth_three_reconstruction tests.test_owned_multi_reference_reconstruction tests.test_owned_nested_path_reconstruction tests.test_owned_shared_path_reconstruction tests.test_owned_call_pretest_reconstruction tests.test_owned_double_call_pretest_reconstruction tests.test_owned_loop_first_witness_reconstruction tests.test_owned_shared_control_reconstruction tests.test_owned_exclusive_control_reconstruction tests.test_owned_reassignment_reconstruction tests.test_owned_loop_exit_reconstruction tests.test_owned_string_reconstruction tests.test_owned_float_reconstruction tests.test_consuming_float_exits_reconstruction tests.test_owned_helper_local_witness tests.test_owned_helper_local_reconstruction tests.test_single_exclusive_helper_local_reconstruction tests.test_empty_owned_reconstruction tests.test_borrowed_empty_local_reconstruction tests.test_owned_wrapper_reconstruction tests.test_eight_shared_reconstruction tests.test_borrowed_float_local_reconstruction
 test-units: test-owned-reconstruction
 

@@ -119,6 +119,16 @@ class TestImplSplitTests(unittest.TestCase):
         deps, _ = ci_test_shard.parse_rules(ci_test_shard.database("Makefile.gnu", "test"))
         self.assertIn("bin/nanoc_c", deps["build/userguide/userguide_snippets_check"])
 
+    def test_source_borrow_and_inline_owned_tests_can_run_on_separate_shards(self):
+        deps, _ = ci_test_shard.parse_rules(ci_test_shard.database("Makefile.gnu", "test-units"))
+        source = "test-source-borrow-emission"
+        inline = "test-inline-owned-construction"
+        for target in (source, inline, "test-local-binding-metadata"):
+            self.assertIn(target, deps["test-units"])
+            self.assertIn("obj/test_local_bindings", deps[target])
+        source_group = next(group for group in ci_test_shard.groups(deps, "test-units") if source in group)
+        self.assertNotIn(inline, source_group)
+
     def test_tail_dry_run_reaches_the_complete_suite(self):
         result = make_dry_run("test-impl-tail")
         self.assertEqual(result.returncode, 0, result.stderr[-2000:])

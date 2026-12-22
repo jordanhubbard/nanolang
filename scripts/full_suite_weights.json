@@ -1,5 +1,8 @@
 {
- "_source": "Passing test-units prerequisites from uninstrumented Full Suite run 50437071163 on ubuntu-24.04. I refresh these seconds with the full-suite-weights artifact. Unmeasured targets use --default-seconds.",
+ "_source": "Passing test-units prerequisites from uninstrumented Full Suite run 50437071163 on ubuntu-24.04. I provisionally budget source-borrow emission using its complete failing target duration from run 50526493248. Passing measurements replace estimates when I refresh from the full-suite-weights artifact.",
+ "estimated_seconds": {
+  "test-source-borrow-emission": 8240.2
+ },
  "seconds": {
   "test-actor": 0.9,
   "test-advisory-metadata": 3.7,
@@ -389,7 +392,6 @@
   "test-socket-service-drivers": 26.4,
   "test-socket-service-source": 290.0,
   "test-source-array-bounds-routes": 40.7,
-  "test-source-borrow-emission": 3160.9,
   "test-std-fs-write-failures": 0.5,
   "test-string-boundaries": 2.3,
   "test-transpiler": 3.6,

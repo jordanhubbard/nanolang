@@ -1590,7 +1590,7 @@ fn nb_value_call(parser: Parser, name: string, arg_start: int, arg_count: int, c
     }
     if (!= nb_error "") { return 0 }
     (array_set nb_edges (+ (* nb_current_function 8) target) true)
-    let _: int = (nb_effect_dispose parser)
+    if (> (array_length nb_effect_keys) 0) { let _: int = (nb_effect_dispose parser) }
     if borrowed {
         let _: int = (nb_op2 "CALL_REF" target reference)
         let _: int = (nb_emit "REGION_END")
@@ -3582,6 +3582,18 @@ shadow nb_value_call {
     assert (== nb_code "")
     set nb_functions saved_functions set nb_global_names saved_globals set nb_names saved_names
     set nb_code saved_code set nb_error saved_error
+
+    let text: string = ("resource struct R { value: int }\n" +
+        "fn read(view: &R) -> int { return view.value }\n" +
+        "fn main() -> int {\n" +
+        "    let stale: R = R { value: 1 } let R { value } = stale\n" +
+        "    let live: R = R { value: 2 } let mut n: int = 0\n" +
+        "    while (< n 1) { assert (== (read &live) 2) set n (+ n 1) }\n" +
+        "    let R { value } = live return value\n}")
+    let tokens: List<LexerToken> = (tokenize_string text "borrow-loop-cleanup.nano" (list_CompilerDiagnostic_new))
+    let parser: Parser = (parse_program tokens (list_LexerToken_length tokens) "borrow-loop-cleanup.nano")
+    let assembly: string = (nanoisa_borrow_emit parser false 0)
+    assert (str_contains assembly "CALL_REF")
 }
 
 fn nb_union_owner_fixture() -> Parser {

@@ -552,7 +552,7 @@ class SourceBorrowEmission(unittest.TestCase):
             # execution markers (assembler.c) legitimately shift PCs by a NOP.
             self.assertEqual([row[:2] + row[4:] for row in records],
                              [row[:2] + row[4:] for row in baseline])
-            owners = [row for row in records if row[4] == 'owner']
+            owners = [row for row in records if row[0] == '__nanoisa_shadow_entry' and row[4] == 'owner']
             self.assertEqual(len(owners), 2)
             self.assertNotEqual(owners[0][1], owners[1][1])
             self.assertLessEqual(int(owners[0][3]), int(owners[1][2]))
@@ -1055,7 +1055,7 @@ shadow main { assert true }
         text = (FIXTURES / 'source_borrow_control_flow.nano').read_text()
         cases = {
             'branch_mixed_float': text.replace('set total (+ total 2)', 'let value: float = (+ 2.0 1)'),
-            'loop_string': text.replace('set j 0', 'let value: string = "unsupported"'),
+            'loop_string_assignment': text.replace('set j 0', 'set j "wrong type"'),
             'branch_owner': text.replace('set total (+ total 2)', 'let moved: Pair = root'),
             'branch_destructure': text.replace('set total (+ total 2)', 'let Pair { left, right } = root'),
             'loop_destructure': text.replace('set j 0', 'let Pair { left, right } = root'),
@@ -1507,8 +1507,6 @@ shadow main { assert true }
             'moved': base.replace('return 0', 'assert (== (take item) 7) return 0'),
             'nominal': base.replace('let item: Leaf = Leaf {', 'let item: Other = Other {'),
             'unconsumed': base.replace('let Leaf { value, active } = owner return value', 'return owner.value'),
-            'mixed': base.replace('take(owner: Leaf)', 'take(owner: Leaf, view: &Leaf)')
-                .replace('assert (== (take item) 7)', 'let view: Leaf = Leaf { value: 1, active: true } assert (== (take item &view) 7) let Leaf { value, active } = view'),
             'projected': base.replace('fn take', 'resource struct Pair { left: Leaf, right: Leaf }\nfn take', 1)
                 .replace('assert (== (take item) 7)', 'let second: Leaf = Leaf { value: 1, active: true } let pair: Pair = Pair { left: item, right: second } assert (== (take pair.left) 7)'),
         }
@@ -1520,6 +1518,9 @@ shadow main { assert true }
             'two_owned': base.replace('take(owner: Leaf)', 'take(owner: Leaf, second: Leaf)')
                 .replace('let Leaf { value, active } = owner', 'let Leaf { value, active } = second let Leaf { value, active } = owner')
                 .replace('assert (== (take item) 7)', 'let second: Leaf = Leaf { value: 1, active: true } assert (== (take item second) 7)'),
+            'mixed': base.replace('take(owner: Leaf)', 'take(owner: Leaf, view: &Leaf)')
+                .replace('return value', 'return (+ value view.value)')
+                .replace('assert (== (take item) 7)', 'let other: Leaf = Leaf { value: 1, active: true } assert (== (take item &other) 8) let Leaf { value, active } = other assert (== value 1) assert active'),
         }
         for name, text in positives.items():
             self.graph_positive('former-' + name, text)
