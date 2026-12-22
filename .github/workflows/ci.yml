@@ -652,7 +652,7 @@ jobs:
           done | head -200
 
   sanitizers-units:
-    name: Memory Sanitizers Units (shard ${{ matrix.shard }}/6)
+    name: Memory Sanitizers Units (shard ${{ matrix.shard }}/8)
     needs: [changes, instrumented-image, sanitizers-stage2]
     if: needs.changes.outputs.code == 'true'
     defaults:
@@ -679,7 +679,7 @@ jobs:
       matrix:
         # scripts/ci_test_shard.py balances test-units over this many shards using the measured
         # seconds in scripts/ci_test_shard_weights.json. Keep --count below equal to this list's length.
-        shard: [1, 2, 3, 4, 5, 6]
+        shard: [1, 2, 3, 4, 5, 6, 7, 8]
 
     steps:
       - name: Require the retained instrumented Stage 2 checkpoint
@@ -720,7 +720,7 @@ jobs:
         timeout-minutes: 120
         run: |
           export ASAN_OPTIONS=detect_leaks=0
-          python3 scripts/ci_test_shard.py run --count 6 --index $(( ${{ matrix.shard }} - 1 )) \
+          python3 scripts/ci_test_shard.py run --count 8 --index $(( ${{ matrix.shard }} - 1 )) \
             --report ".test_output/sanitizer-units-shard-${{ matrix.shard }}.json" \
             CFLAGS="$CFLAGS" LDFLAGS="$LDFLAGS"
 
@@ -798,10 +798,10 @@ jobs:
         run: |
           shopt -s nullglob
           reports=("$RUNNER_TEMP"/timing/*.json)
-          echo "I received ${#reports[@]} of 6 shard reports."
+          echo "I received ${#reports[@]} of 8 shard reports."
           cp scripts/ci_test_shard_weights.json "$RUNNER_TEMP/measured-weights.json"
           python3 scripts/ci_test_shard.py summarize --weights-out "$RUNNER_TEMP/measured-weights.json" "${reports[@]}"
-          test "${#reports[@]}" -eq 6
+          test "${#reports[@]}" -eq 8
 
       - name: Retain refreshed shard weights
         if: always()
