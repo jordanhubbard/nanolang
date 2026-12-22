@@ -22,6 +22,10 @@ class ServiceModule(unittest.TestCase):
         cls.objects = shlex.split(os.environ["SERVICE_MODULE_OBJECTS"])
         cls.linkflags = shlex.split(os.environ.get("SERVICE_MODULE_LDFLAGS", ""))
 
+    @staticmethod
+    def compiler_archives(objects):
+        return list(dict.fromkeys(path for path in objects if path.endswith('.a')))
+
     def command(self, name, command, *, expected=0, extra=None):
         env = dict(os.environ, ASAN_OPTIONS="halt_on_error=1",
                    UBSAN_OPTIONS="halt_on_error=1:print_stacktrace=1")

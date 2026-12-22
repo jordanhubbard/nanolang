@@ -25,6 +25,7 @@ class CompoundListDispatch(unittest.TestCase):
         sentinel = b'I retain my previous compound-list product.\n'
         output.write_bytes(sentinel)
         env = dict(os.environ, NANO_SHADOW_TRACE='1')
+        env.pop('NANO_SHADOW_TIMEOUT_SECONDS', None)
         self.assertNotIn('NANO_SHADOW_TIMEOUT_SECONDS', env)
         result = subprocess.run([ROOT/'bin/nanoc_c', path, '-o', output,
                                  '--llm-shadow-json', report], cwd=ROOT, env=env,
@@ -60,6 +61,7 @@ class CompoundListDispatch(unittest.TestCase):
         sentinel = b'I retain my previous compound-list module.\n'
         module.write_bytes(sentinel)
         env = dict(os.environ)
+        env.pop('NANO_SHADOW_TIMEOUT_SECONDS', None)
         self.assertNotIn('NANO_SHADOW_TIMEOUT_SECONDS', env)
         producer = ([ROOT/'bin/nanoisa', 'asm', path, '-o', module] if assembly else
                     [ROOT/'bin/nano_virt', path, '--emit-nvm', '-o', module])

@@ -91,49 +91,102 @@ class CIWorkflowTests(unittest.TestCase):
         self.assertIn("make test-quick", commands)
         self.assertNotIn("make test ", commands)
 
-    def test_sanitizers_have_instrumented_runtime_budget(self):
-        job = self.jobs["sanitizers"]
-        self.assertGreaterEqual(job["timeout-minutes"], 150)
-        test_step = next(
-            step for step in job["steps"] if step["name"] == "Run tests with sanitizers"
-        )
-        self.assertGreaterEqual(test_step["timeout-minutes"], 120)
+    def test_sanitizer_units_are_sharded_inside_the_unchanged_step_budget(self):
+        job = self.jobs["sanitizers-units"]
+        shards = job["strategy"]["matrix"]["shard"]
+        self.assertEqual(shards, list(range(1, len(shards) + 1)))
+        self.assertFalse(job["strategy"]["fail-fast"])
+        test_step = next(s for s in job["steps"] if s["name"] == "Run tests with sanitizers")
+        self.assertEqual(test_step["timeout-minutes"], 120)
+        self.assertGreaterEqual(job["timeout-minutes"], test_step["timeout-minutes"] + 20)
+        run = test_step["run"]
+        self.assertIn("ci_test_shard.py run", run)
+        self.assertIn(f"--count {len(shards)} ", run)
+        self.assertIn("--index $(( ${{ matrix.shard }} - 1 ))", run)
+        self.assertIn('CFLAGS="$CFLAGS" LDFLAGS="$LDFLAGS"', run)
+        self.assertNotIn("make test-units", "\n".join(s.get("run", "") for s in job["steps"]))
+        timing = next(s for s in job["steps"] if s["name"] == "Retain shard timing")
+        self.assertEqual(timing["if"], "always()")
+        self.assertIn("matrix.shard", timing["with"]["path"])
+        self.assertIn("--report", run)
 
     def test_sanitizers_bootstrap_real_generations_before_tests(self):
-        job=self.jobs["sanitizers"]
-        env=job["env"]
-        self.assertIn("-O3",env["CFLAGS"].split())
-        for flags in ("CFLAGS","LDFLAGS"):
-            self.assertIn("-fsanitize=address,undefined",env[flags].split())
-        commands=[str(step.get("run","")) for step in job["steps"]]
-        bootstrap=next(i for i,c in enumerate(commands) if "make bootstrap3 " in c)
-        tests=next(i for i,c in enumerate(commands) if "make test-units " in c)
-        self.assertLess(bootstrap,tests)
-        for command in commands:
-            if any(target in command for target in ("make sanitize ","make bootstrap3 ","make test-units ")):
-                self.assertIn('CFLAGS="$CFLAGS" LDFLAGS="$LDFLAGS"',command)
+        for name in ("sanitizers-stage1", "sanitizers-stage2", "sanitizers-units"):
+            env = self.jobs[name]["env"]
+            self.assertIn("-O3", env["CFLAGS"].split())
+            for flags in ("CFLAGS", "LDFLAGS"):
+                self.assertIn("-fsanitize=address,undefined", env[flags].split())
+            for command in (str(step.get("run", "")) for step in self.jobs[name]["steps"]):
+                if any(t in command for t in ("make sanitize ", "make bootstrap1 ", "make bootstrap3 ", "ci_test_shard.py run")):
+                    self.assertIn('CFLAGS="$CFLAGS" LDFLAGS="$LDFLAGS"', command)
 
     def test_sanitizer_continuation_requires_the_successful_exact_checkpoint(self):
         first = self.jobs["sanitizers-stage1"]
-        final = self.jobs["sanitizers"]
-        self.assertIn("sanitizers-stage1", final["needs"])
-        self.assertIn("always()", final["if"])
+        second = self.jobs["sanitizers-stage2"]
+        units = self.jobs["sanitizers-units"]
+        self.assertIn("sanitizers-stage1", second["needs"])
+        self.assertIn("sanitizers-stage2", units["needs"])
+        for job in (second, units):
+            self.assertEqual(job["if"], "needs.changes.outputs.code == 'true'")
+            self.assertEqual(first["env"], job["env"])
         first_commands = "\n".join(s.get("run", "") for s in first["steps"])
         self.assertIn("make bootstrap1 ", first_commands)
         self.assertNotIn("make bootstrap3 ", first_commands)
         self.assertIn("ci_bootstrap_checkpoint.py pack", first_commands)
-        steps = final["steps"]
-        commands = [s.get("run", "") for s in steps]
-        restore = next(i for i,c in enumerate(commands) if "ci_bootstrap_checkpoint.py restore" in c)
-        bootstrap = next(i for i,c in enumerate(commands) if "make bootstrap3 " in c)
+        commands = [s.get("run", "") for s in second["steps"]]
+        restore = next(i for i, c in enumerate(commands) if "ci_bootstrap_checkpoint.py restore" in c)
+        bootstrap = next(i for i, c in enumerate(commands) if "make bootstrap3 " in c)
+        pack = next(i for i, c in enumerate(commands) if "ci_bootstrap_checkpoint.py pack --phase stage2" in c)
+        negative = next(i for i, c in enumerate(commands) if "run_negative_tests.sh" in c)
         self.assertLess(restore, bootstrap)
+        self.assertLess(bootstrap, pack)
+        self.assertLess(pack, negative)
         self.assertIn("verify-resume", commands[bootstrap])
         self.assertIn("needs.sanitizers-stage1.result", commands[0])
-        self.assertEqual(first["env"], final["env"])
-        upload = next(s for s in first["steps"] if s.get("id") == "stage1-checkpoint")
-        download = next(s for s in steps if "actions/download-artifact@" in s.get("uses", "") and "checkpoint-artifact" in s.get("with", {}).get("artifact-ids", ""))
-        self.assertEqual(upload["with"]["if-no-files-found"], "error")
-        self.assertIn("needs.sanitizers-stage1.outputs.checkpoint-artifact", download["with"]["artifact-ids"])
+        for producer, consumer, phase in ((first, second, "stage1"), (second, units, "stage2")):
+            upload = next(s for s in producer["steps"] if s.get("id") == f"{phase}-checkpoint")
+            self.assertEqual(upload["with"]["if-no-files-found"], "error")
+            self.assertEqual(producer["outputs"]["checkpoint-artifact"],
+                             "${{ steps.%s-checkpoint.outputs.artifact-id }}" % phase)
+            steps = consumer["steps"]
+            download = next(s for s in steps if "actions/download-artifact@" in s.get("uses", "") and "checkpoint-artifact" in s.get("with", {}).get("artifact-ids", ""))
+            producer_name = "sanitizers-stage1" if phase == "stage1" else "sanitizers-stage2"
+            self.assertIn(f"needs.{producer_name}.outputs.checkpoint-artifact", download["with"]["artifact-ids"])
+            runs = [s.get("run", "") for s in steps]
+            restore = next(i for i, c in enumerate(runs) if f"restore \"$RUNNER_TEMP/sanitizer-checkpoint/sanitizer-{phase}.tar.gz\"" in c)
+            self.assertLess(steps.index(download), restore)
+        self.assertIn("needs.sanitizers-stage2.outputs.checkpoint-artifact", units["steps"][0]["run"])
+
+    def test_memory_sanitizers_reports_from_evidence_of_every_shard(self):
+        final = self.jobs["sanitizers"]
+        self.assertEqual(final["name"], "Memory Sanitizers")
+        self.assertIn("sanitizers-units", final["needs"])
+        self.assertIn("sanitizers-stage2", final["needs"])
+        self.assertIn("always()", final["if"])
+        shards = len(self.jobs["sanitizers-units"]["strategy"]["matrix"]["shard"])
+        rank = next(s for s in final["steps"] if s["name"] == "Rank the instrumented suite by measured duration")
+        self.assertIn("ci_test_shard.py summarize", rank["run"])
+        self.assertIn(f'-eq {shards}', rank["run"])
+        self.assertNotIn("continue-on-error", rank)
+        receipt = next(s for s in self.jobs["sanitizers-stage2"]["steps"] if s["name"] == "Retain the Stage 2 pass receipt")
+        self.assertNotIn("if", receipt)
+        require = next(s for s in final["steps"] if s["name"] == "Require successful sanitizer jobs and the Stage 2 receipt")
+        self.assertEqual(require["if"], "always()")
+        self.assertIn("stage2-passed.txt", require["run"])
+        self.assertIn("$GITHUB_SHA", require["run"])
+        self.assertEqual(require["env"]["STAGE2"], "${{ needs.sanitizers-stage2.result }}")
+        self.assertEqual(require["env"]["UNITS"], "${{ needs.sanitizers-units.result }}")
+
+    def test_sanitizer_jobs_are_blocking(self):
+        for name in ("instrumented-image", "sanitizers-stage1", "sanitizers-stage2",
+                     "sanitizers-units", "sanitizers"):
+            job = self.jobs[name]
+            self.assertFalse(job.get("continue-on-error", False), name)
+            for step in job["steps"]:
+                if step.get("continue-on-error"):
+                    self.assertTrue(step.get("uses", "").startswith("actions/download-artifact@"))
+        self.assertIn("needs.changes.result != 'success'", self.jobs["sanitizers"]["if"])
+        self.assertIn("needs.changes.outputs.code != 'false'", self.jobs["sanitizers"]["if"])
 
     def test_service_generations_have_a_budget_after_bootstrap(self):
         job = self.jobs["build-and-test"]
@@ -148,16 +201,14 @@ class CIWorkflowTests(unittest.TestCase):
         self.assertGreaterEqual(job["timeout-minutes"], bootstrap["timeout-minutes"] + generations["timeout-minutes"] + 75)
 
     def test_instrumented_bootstrap_and_suite_budgets_fit_jobs(self):
-        job = self.jobs["sanitizers"]
-        steps = job["steps"]
-        bootstrap = next(s for s in steps if "make bootstrap3 " in s.get("run", ""))
-        tests = next(s for s in steps if any(t in s.get("run", "") for t in ("make test-units ", "make test-quick ")))
-        self.assertLess(steps.index(bootstrap), steps.index(tests))
-        command_limit = int(job["env"].get("BOOTSTRAP_NANOISA_TIMEOUT", "1800"))
-        self.assertGreater(bootstrap["timeout-minutes"] * 60, command_limit)
-        self.assertGreaterEqual(job["timeout-minutes"], bootstrap["timeout-minutes"] + tests["timeout-minutes"] + 20)
-        self.assertIn('CFLAGS="$CFLAGS" LDFLAGS="$LDFLAGS"', bootstrap["run"])
-        self.assertEqual(job["env"]["NANO_SHADOW_TIMEOUT_SECONDS"], "300")
+        for name in ("sanitizers-stage1", "sanitizers-stage2"):
+            job = self.jobs[name]
+            bootstrap = next(s for s in job["steps"] if any(t in s.get("run", "") for t in ("make bootstrap1 ", "make bootstrap3 ")))
+            self.assertGreater(bootstrap["timeout-minutes"] * 60, int(job["env"]["BOOTSTRAP_NANOISA_TIMEOUT"]))
+            bounded = sum(s.get("timeout-minutes", 0) for s in job["steps"])
+            self.assertGreaterEqual(job["timeout-minutes"], bounded + 20, name)
+            self.assertIn('CFLAGS="$CFLAGS" LDFLAGS="$LDFLAGS"', bootstrap["run"])
+            self.assertEqual(job["env"]["NANO_SHADOW_TIMEOUT_SECONDS"], "300")
 
     def test_sqlite_headers_are_installed_for_test_jobs(self):
         build_commands = "\n".join(
@@ -168,7 +219,7 @@ class CIWorkflowTests(unittest.TestCase):
         recipe = (ROOT / ".github/containers/instrumented/Dockerfile").read_text()
         self.assertIn("libsqlite3-dev", recipe)
         self.assertIn("python3-yaml", recipe)
-        for job_name in ("sanitizers-stage1", "sanitizers"):
+        for job_name in ("sanitizers-stage1", "sanitizers-stage2", "sanitizers-units"):
             job = self.jobs[job_name]
             self.assertIn("instrumented-image", job["needs"])
             self.assertEqual(job["defaults"]["run"]["shell"], "bash scripts/ci-log-step.sh {0} python3 scripts/ci_container.py shell")
@@ -186,7 +237,7 @@ class CIWorkflowTests(unittest.TestCase):
         self.assertIn("APT::Update::Error-Mode=any", recipe)
         self.assertIn("https://snapshot.ubuntu.com/ubuntu/20261019T000000Z", sources)
         self.assertIn("Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg", sources)
-        for name in ("sanitizers-stage1", "sanitizers"):
+        for name in ("sanitizers-stage1", "sanitizers-stage2", "sanitizers-units"):
             commands = "\n".join(s.get("run", "") for s in self.jobs[name]["steps"])
             self.assertNotIn("apt-get", commands)
             self.assertNotIn("pip install", commands)

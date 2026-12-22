@@ -8,6 +8,8 @@ import subprocess
 import tempfile
 import unittest
 
+from tests.native_process import native_link_flags
+
 ROOT = Path(__file__).resolve().parents[1]
 
 @contextlib.contextmanager
@@ -52,7 +54,7 @@ class OwnedArrayOrigins(unittest.TestCase):
             executable = work / 'describe'
             self.command([*common, 'tests/nanoisa/test_owned_array_origins.c', *objects,
                           *shlex.split(os.environ['OWNED_ARRAY_ORIGIN_LINK_OBJECTS']),
-                          '-lm', '-lcrypto', '-o', executable])
+                          *native_link_flags(), '-lm', '-lcrypto', '-o', executable])
             result = self.command([executable])
             self.assertIn('owner ARRAY origin checks passed; no pending module execution', result.stdout)
             print(result.stdout, end='')

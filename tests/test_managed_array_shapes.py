@@ -5,6 +5,8 @@ import shlex
 import subprocess
 import tempfile
 import unittest
+
+from tests.native_process import native_link_flags
 ROOT=Path(__file__).resolve().parents[1]
 
 class ArrayShapes(unittest.TestCase):
@@ -19,7 +21,7 @@ class ArrayShapes(unittest.TestCase):
             exe=cls.work/name
             subprocess.run([compiler,*flags,'-std=c11','-O1','-Wall','-Wextra','-Werror','-DNMA_TESTING',
                 ROOT/'src/nanoisa/managed_array_shapes.c',ROOT/'tests/nanoisa/test_managed_array_shapes.c',
-                *objects,'-lm','-lcrypto','-o',exe],cwd=ROOT,check=True,capture_output=True,text=True)
+                *objects,*native_link_flags(),'-lm','-lcrypto','-o',exe],cwd=ROOT,check=True,capture_output=True,text=True)
             cls.probes.append(exe)
     @classmethod
     def tearDownClass(cls):cls.temp.cleanup()
