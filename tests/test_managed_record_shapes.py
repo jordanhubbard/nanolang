@@ -7,6 +7,8 @@ import subprocess
 import tempfile
 import unittest
 
+from tests.native_process import native_link_flags
+
 ROOT = Path(__file__).resolve().parents[1]
 NO = 0xffffffff
 TAGS = ['void', 'int', 'u8', 'float', 'bool', 'string', 'function', 'array', 'struct', 'enum']
@@ -59,7 +61,7 @@ class RecordShapes(unittest.TestCase):
             subprocess.run([compiler, *flags, '-std=c11', '-O1', '-Wall', '-Wextra', '-Werror',
                 '-DNMA_TESTING', ROOT/'src/nanoisa/managed_array_shapes.c',
                 ROOT/'tests/nanoisa/test_managed_record_shapes.c', *objects,
-                '-lm', '-lcrypto', '-o', probe], cwd=ROOT, check=True, capture_output=True, text=True)
+                *native_link_flags(), '-lm', '-lcrypto', '-o', probe], cwd=ROOT, check=True, capture_output=True, text=True)
             cls.probes.append(probe)
 
     @classmethod

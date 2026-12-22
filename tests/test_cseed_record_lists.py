@@ -64,6 +64,7 @@ class CseedRecordLists(unittest.TestCase):
         sentinel = b'I retain prior record-list output.\n'
         output.write_bytes(sentinel)
         env = os.environ.copy()
+        env.pop('NANO_SHADOW_TIMEOUT_SECONDS', None)
         self.assertNotIn('NANO_SHADOW_TIMEOUT_SECONDS', env)
         env.update(NANO_SHADOW_TRACE='1', NANO_SHADOW_PHASE_TRACE='1')
         args = [str(COMPILER), str(work/'main.nano'), '-o', str(output)]

@@ -5,6 +5,8 @@ import shlex
 import subprocess
 import tempfile
 import unittest
+
+from tests.native_process import native_link_flags
 ROOT=Path(__file__).resolve().parents[1]
 class OrdinaryAuthority(unittest.TestCase):
     def command(self,args,success=True,expected=None):
@@ -20,7 +22,7 @@ class OrdinaryAuthority(unittest.TestCase):
             for compiler,flags in [('cc',[]),('clang',shlex.split(os.environ.get('NMS_NATIVE_CLANG_FLAGS',''))+['-fsanitize=address,undefined','-fno-sanitize-recover=all'])]:
                 exe=work/compiler;module=work/(compiler+'.nvm')
                 self.command([compiler,*flags,'-std=c11','-O1','-Wall','-Wextra','-Werror','-Isrc/nanoisa',
-                    'tests/nanoisa/test_ordinary_record_authority.c',*shlex.split(os.environ['NOA_LINK_OBJECTS']),'-lm','-lcrypto','-o',exe])
+                    'tests/nanoisa/test_ordinary_record_authority.c',*shlex.split(os.environ['NOA_LINK_OBJECTS']),*native_link_flags(),'-lm','-lcrypto','-o',exe])
                 forward=work/(compiler+'-forward.nvm')
                 owned_forward=work/(compiler+'-owned-forward.nvm')
                 owned_prior=work/(compiler+'-owned-prior.nvm')
