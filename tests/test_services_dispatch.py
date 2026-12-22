@@ -16,7 +16,8 @@ class ServicesDispatch(unittest.TestCase):
     def test_mixed_vm_and_native(self):
         self.artifacts = Path(tempfile.mkdtemp(prefix='nano-services-dispatch-'))
         print(f'I retain mixed dispatch evidence at {self.artifacts}', flush=True)
-        compiler = shlex.split(os.environ.get('NANO_SOCKET_DISPATCH_CC', 'cc'))
+        compiler = shlex.split(os.environ.get('NANO_NATIVE_TEST_CC') or
+                               os.environ.get('NANO_SOCKET_DISPATCH_CC', 'cc'))
         flags = ['-std=c11', '-D_DEFAULT_SOURCE', '-Wall', '-Wextra', '-Werror', '-g', '-O1', '-I.',
                  '-DNVM_SERVICES_INDIRECT_VM_PRIVATE', '-DNVM_SERVICES_INDIRECT_NATIVE_PRIVATE',
                  '-fsanitize=address,undefined', '-fno-omit-frame-pointer']
@@ -35,6 +36,7 @@ class ServicesDispatch(unittest.TestCase):
             providers.append(str(obj))
         fixture = self.artifacts/'fixture'
         fixture_objects = [p for p in shlex.split(os.environ['SERVICES_VM_OBJECTS']) if p not in ordinary and not any(p.endswith('/'+s+'.o') for s in sources)]
+        native_objects = ordinary + [path for path in fixture_objects if path.endswith('.a')]
         self.command('fixture-build', [*compiler, *flags, 'tests/nanoisa/test_services_dispatch.c',
             'src/nanovm/services_vm_indirect_private.c', 'src/nanoisa/nvm2c_services_indirect_private.c',
             *providers, *ordinary, *fixture_objects, *ldflags, '-o', str(fixture)])
@@ -83,11 +85,14 @@ class ServicesDispatch(unittest.TestCase):
 #include <stdio.h>
 #include <stdlib.h>
 int main(int argc,char **argv){
- if(argc!=3)return 2;unsigned expected=(unsigned)strtoul(argv[2],NULL,10);
+ if (argc != 3) {
+     return 2;
+ }
+ unsigned expected=(unsigned)strtoul(argv[2],NULL,10);
  NvmServicesIndirectOptions options={1,strtoull(argv[1],NULL,10)};NvmServicesRuntimeView out={.values={999}};
  NvmServicesIndirectExecutionReport r=nvm_services_native_indirect_execute(&options,&out);
- if(r.runtime.status!=expected || r.runtime.cleanup.cleanup_failures || r.runtime.cleanup.count!=3 ||
-    out.values[0]!=(expected?999:42)){fprintf(stderr,"status=%u core=%u site=%u:%u value=%lld\\n",r.runtime.status,r.runtime.core_status,r.runtime.function,r.runtime.instruction,(long long)out.values[0]);return 1;}
+ if((unsigned)r.runtime.status!=expected || r.runtime.cleanup.cleanup_failures || r.runtime.cleanup.count!=3 ||
+    out.values[0]!=(expected?999:42)){fprintf(stderr,"status=%u core=%u site=%u:%u value=%lld\\n",(unsigned)r.runtime.status,r.runtime.core_status,r.runtime.function,r.runtime.instruction,(long long)out.values[0]);return 1;}
  puts("PASS mixed generated native");return 0;}
 ''')
                     key=(ipv6,mode)
@@ -95,7 +100,7 @@ int main(int argc,char **argv){
                         native,prior_text=native_cache[key];self.assertEqual(text,prior_text)
                     else:
                         native=self.artifacts/(label+'-native')
-                        self.command(label+'-native-build',[*compiler,*flags,str(generated),str(driver),*providers,*ordinary,*ldflags,'-o',str(native)])
+                        self.command(label+'-native-build',[*compiler,*flags,str(generated),str(driver),*providers,*native_objects,*ldflags,'-o',str(native)])
                         native_cache[key]=(native,text)
                     self.command(label+'-native',[str(native),str(fuel),str(expected)])
                     if mode==0 and not ipv6:
@@ -114,7 +119,7 @@ int main(int argc,char **argv){
                                 .replace('int main(', 'static unsigned services_tmpfiles;\nFILE *services_test_tmpfile(void){services_tmpfiles++;return tmpfile();}\nint main(')
                                 .replace(' puts("PASS mixed generated native");',' if(services_tmpfiles)return 3;\n puts("PASS mixed generated native");'))
                             exe=self.artifacts/name
-                            self.command(name+'-build',[*compiler,*flags,str(bad),str(bad_driver),*probe_providers,*ordinary,*ldflags,'-o',str(exe)])
+                            self.command(name+'-build',[*compiler,*flags,str(bad),str(bad_driver),*probe_providers,*native_objects,*ldflags,'-o',str(exe)])
                             self.command(name+'-run',[str(exe),str(fuel),str(status)])
                     if mode==0:
                         symbols=self.command(label+'-symbols',['nm',str(native)])

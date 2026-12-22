@@ -4601,3 +4601,12 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-21T22:57:58Z] I reconcile the proposed merge-check workflows with main and preserve its changelog entries (#1051). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-21T23:01:33Z] I wait for delayed release PR checks and require a successful sanitizer verdict under the proposed merge policy (#1051, #1755). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-21T23:02:46Z] I size the sanitizer registration wait for both bootstrap stages and the unit-shard stage in the #1053 producer (#1755). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-21T06:36:15Z] I split my instrumented unit suite into six checkpoint-backed shards and make sanitizer failures block CI (task:01a274ef, by:Software Engineer/software_engineer)
+
+- [2026-12-21T19:21:36Z] I restore sanitizer fixture tool and link closure, exercise default shadow deadlines, and share my evaluator fixture (#1053, #1753, #1757) (task:01a274ef, by:Software Engineer/software_engineer)
+
+- [2026-12-21T21:59:00Z] I build the flat-array query fixture as PIC and load ASan before Python opens it (#1757). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-22T06:52:43Z] I keep the mixed-service dispatch driver warning-clean and record the hosted sanitizer results (#1053, #1757). (task:01a274ef, by:Software Engineer/software_engineer)
+
+- [2026-12-22T09:18:38Z] I retire NanoVM file-read buffers after copying the text and record producer timings in two sanitizer fixtures (#1053, #1383, #1760). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-22T10:17:02Z] I rebalance my instrumented unit suite across eight shards using hosted timings and retain the 120-minute step limit. (task:01a274ef, by:Software Engineer/software_engineer)
