@@ -1,4 +1,9 @@
+import itertools
+import json
+import os
 import pathlib
+import subprocess
+import tempfile
 import unittest
 
 import yaml
@@ -12,6 +17,68 @@ class CIWorkflowTests(unittest.TestCase):
     def setUpClass(cls):
         workflow = yaml.safe_load((ROOT / ".github/workflows/ci.yml").read_text())
         cls.jobs = workflow["jobs"]
+
+    def test_proposed_merge_contexts_have_pr_producers(self):
+        workflows = ROOT / ".github/workflows"
+        qualification = yaml.load(
+            (workflows / "retirement-qualification.yml").read_text(encoding="utf-8"),
+            Loader=yaml.BaseLoader,
+        )
+        events = qualification["on"]
+        self.assertIn("main", events["pull_request"]["branches"])
+        self.assertNotIn("paths", events["pull_request"])
+        self.assertNotIn("paths-ignore", events["pull_request"])
+        self.assertIn("paths", events["push"])
+        job = qualification["jobs"]["retirement"]
+        self.assertNotIn("if", job)
+        matrix = job["strategy"]["matrix"]
+        names = {
+            job["name"].replace("${{ matrix.corpus }}", corpus).replace("${{ matrix.os }}", os_name)
+            for corpus, os_name in itertools.product(matrix["corpus"], matrix["os"])
+        }
+        build = self.jobs["build-and-test"]
+        for leg in build["strategy"]["matrix"]["include"]:
+            names.add(build["name"].replace("${{ matrix.os }}", leg["os"]).replace(
+                "${{ matrix.arch || 'x64' }}", leg.get("arch", "x64")
+            ))
+        examples = self.jobs["examples"]
+        for leg in examples["strategy"]["matrix"]["include"]:
+            names.add(examples["name"].replace("${{ matrix.arch }}", leg["arch"]))
+        names.add(self.jobs["sanitizers"]["name"])
+        payload = json.loads((ROOT / "docs/release-gates/proposed-ruleset.json").read_text())
+        required = next(rule for rule in payload["rules"] if rule["type"] == "required_status_checks")
+        self.assertCountEqual(names, [check["context"] for check in required["parameters"]["required_status_checks"]])
+
+    def test_prs_cannot_skip_long_jobs_after_a_documentation_push(self):
+        command = next(step["run"] for step in self.jobs["changes"]["steps"] if step.get("id") == "changed")
+        with tempfile.TemporaryDirectory() as directory:
+            work = pathlib.Path(directory)
+
+            def git(*args):
+                return subprocess.check_output(
+                    ["git", "-c", "user.name=CI Test", "-c", "user.email=ci@example.invalid", *args],
+                    cwd=work,
+                    text=True,
+                ).strip()
+
+            git("init", "--quiet")
+            git("remote", "add", "origin", ".")
+            git("commit", "--quiet", "--allow-empty", "-m", "Base")
+            before = git("rev-parse", "HEAD")
+            (work / "README.md").write_text("Documentation\n", encoding="utf-8")
+            git("add", "README.md")
+            git("commit", "--quiet", "-m", "Documentation")
+            after = git("rev-parse", "HEAD")
+            (work / "scripts").mkdir()
+            (work / "scripts/ci_changed.py").write_bytes((ROOT / "scripts/ci_changed.py").read_bytes())
+            output = work / "github-output"
+            for event, expected in (("pull_request", "true"), ("push", "false"), ("workflow_dispatch", "true")):
+                with self.subTest(event=event):
+                    output.write_text("", encoding="utf-8")
+                    env = dict(os.environ, EVENT=event, BEFORE=before, AFTER=after, GITHUB_OUTPUT=str(output))
+                    subprocess.run(["bash", "-e", "-c", command], cwd=work, env=env, check=True,
+                                   capture_output=True, text=True)
+                    self.assertEqual(output.read_text(encoding="utf-8"), f"code={expected}\n")
 
     def test_ci_omits_retired_coverage_jobs(self):
         self.assertNotIn("coverage-bootstrap", self.jobs)
