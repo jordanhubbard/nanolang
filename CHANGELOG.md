@@ -4897,3 +4897,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-22T17:48:09Z] I isolate dispatch-equivalence VM builds and order rebuilt socket fixture objects before their compiler archives (#1053, #1383, #1757). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-22T19:42:03Z] I retain the exact sanitizer run source for delayed jobs (#1763). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-22T19:53:17Z] I admit the retained-source host steps in my instrumented image smoke check (#1763). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-22T20:40:58Z] I record the hosted #1051 registration evidence and the outstanding sanitizer wait and producer requirements. (task:01a274ef, by:Software Engineer/software_engineer)
