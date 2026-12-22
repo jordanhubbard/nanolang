@@ -4891,3 +4891,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-22T10:26:54Z] I reuse resolved shape roots during C translation and preserve the generated C in both public-global controls. (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-22T12:46:19Z] I verify the #980 shell-fragment correction, bound the October hash diagnosis, and record my current Ubuntu retirement receipts. (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-22T13:12:37Z] I isolate the longest Full Suite shard, preserve live borrow paths across ordinary calls, and repair the calculator and release-gate fixtures. (task:01a287c8, by:Software Engineer/software_engineer)
+- [2026-12-22T14:25:50Z] I restore jq to my pinned sanitizer image, run the release workflow controls at image admission, and refuse a missing fixture dependency before polling. (task:01a274ef, by:Software Engineer/software_engineer)

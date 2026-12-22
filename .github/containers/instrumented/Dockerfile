@@ -12,7 +12,7 @@ COPY ubuntu.sources /etc/apt/sources.list.d/ubuntu.sources
 RUN rm -f /etc/apt/sources.list \
     && apt-get -o Acquire::Retries=2 -o APT::Update::Error-Mode=any update \
     && DEBIAN_FRONTEND=noninteractive apt-get -o Acquire::Retries=2 install -y --no-install-recommends \
-       build-essential git ca-certificates python3 python3-yaml pkg-config \
+       build-essential git ca-certificates jq python3 python3-yaml pkg-config \
        libssl-dev libffi-dev libsqlite3-dev lcov bc \
        libsdl2-dev libsdl2-image-dev libsdl2-mixer-dev libsdl2-ttf-dev libutf8proc-dev \
        libncurses-dev libreadline-dev libevent-dev libuv1-dev libbullet-dev \
