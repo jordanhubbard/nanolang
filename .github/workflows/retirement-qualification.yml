@@ -2,19 +2,8 @@ name: Release qualification
 
 on:
   pull_request:
+    # I register every proposed qualification context on every merge candidate.
     branches: [main, develop]
-    paths:
-      - '.github/workflows/retirement-qualification.yml'
-      - 'Makefile.gnu'
-      - 'src/**'
-      - 'src_nano/**'
-      - 'modules/**'
-      - 'spec/**'
-      - 'schema/**'
-      - 'std/**'
-      - 'stdlib/**'
-      - 'tests/**'
-      - 'scripts/**'
   push:
     branches: [main]
     paths:
