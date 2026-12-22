@@ -770,6 +770,7 @@ TEST(artifact_and_logical_array_abi) {
             for (int i = 0; i < 2; ++i) {
                 ASSERT(vm_ffi_call(mod, i, NULL, 0, &result, &heap, err, sizeof err));
                 ASSERT_EQ(result.tag, TAG_ARRAY);
+                vm_release(&heap, result);
             }
             ASSERT(!vm_ffi_call(mod, 2, NULL, 0, &result, &heap, err, sizeof err));
             if (!repeat) ASSERT(strstr(err, "native array ABI") != NULL);
@@ -1277,6 +1278,64 @@ TEST(builtin_path_normalize_aliases) {
     vm_heap_destroy(&heap); vm_ffi_shutdown();
 }
 
+TEST(builtin_file_read_owns_text) {
+    char path[] = "/tmp/nano-vm-file-read-XXXXXX";
+    int fd = mkstemp(path);
+    ASSERT(fd >= 0);
+    close(fd);
+
+    vm_ffi_init();
+    NvmModule *module = nvm_module_new();
+    ASSERT(module);
+    uint32_t library = nvm_add_string(module, "", 0);
+    uint32_t symbol = nvm_add_string(module, "vm_file_read", sizeof("vm_file_read") - 1);
+    uint8_t tag = TAG_STRING;
+    uint32_t imported = nvm_add_import(module, library, symbol, 1, TAG_STRING, &tag);
+    ASSERT(imported != UINT32_MAX);
+
+    VmHeap heap;
+    vm_heap_init(&heap);
+    NanoValue argument = val_string(vm_string_new(&heap, path, (uint32_t)strlen(path)));
+    ASSERT(argument.as.string);
+    const char bytes[] = "first line\nsecond line\n";
+    const char binary[] = {'a', '\0', 'b'};
+    const struct {
+        const char *data;
+        size_t size;
+        const char *expected;
+    } cases[] = {
+        {bytes, sizeof(bytes) - 1, bytes},
+        {binary, sizeof(binary), ""},
+        {"", 0, ""},
+        {NULL, 0, ""},
+    };
+    NanoValue first = val_void();
+    for (size_t i = 0; i < sizeof(cases) / sizeof(cases[0]); i++) {
+        if (cases[i].data) {
+            FILE *file = fopen(path, "wb");
+            ASSERT(file);
+            ASSERT_EQ(fwrite(cases[i].data, 1, cases[i].size, file), cases[i].size);
+            ASSERT_EQ(fclose(file), 0);
+        } else {
+            ASSERT_EQ(unlink(path), 0);
+        }
+        NanoValue result = val_void();
+        char error[256] = {0};
+        ASSERT(vm_ffi_call(module, imported, &argument, 1, &result, &heap, error, sizeof error));
+        ASSERT(result.tag == TAG_STRING && result.as.string);
+        ASSERT_EQ(strcmp(vmstring_cstr(result.as.string), cases[i].expected), 0);
+        if (i == 0) first = result;
+        else vm_release(&heap, result);
+    }
+    ASSERT_EQ(strcmp(vmstring_cstr(first.as.string), bytes), 0);
+    vm_release(&heap, first);
+    vm_release(&heap, argument);
+    ASSERT_EQ(heap.stats.num_objects, 0);
+    vm_heap_destroy(&heap);
+    nvm_module_free(module);
+    vm_ffi_shutdown();
+}
+
 int main(void) {
     if (getenv("NANO_TEST_PATH_ALIASES_ONLY")) {
         RUN(builtin_path_normalize_aliases);
@@ -1293,6 +1352,7 @@ int main(void) {
     RUN(active_native_code_mutation);
     RUN(scoped_service_dispatch);
     RUN(builtin_path_normalize_aliases);
+    RUN(builtin_file_read_owns_text);
     RUN(retained_native_strings);
     printf("\n[vm_ffi] FFI bridge unit tests...\n\n");
     RUN(init_shutdown_set_env);

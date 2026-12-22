@@ -6,6 +6,7 @@ import struct
 import os
 import subprocess
 import tempfile
+import time
 import unittest
 from unittest import mock
 
@@ -418,11 +419,19 @@ class SourceBorrowEmission(unittest.TestCase):
         for compiler in ('nanoc_c', 'nanoc_stage1', 'nanoc_stage2'):
             if compiler != 'nanoc_c':
                 emitter = cls.work / (compiler + '-emit')
-                cls.command(ROOT / 'bin' / compiler, ROOT / 'src_nano/nanoisa_emit.nano', '-o', emitter, timeout=int(os.environ.get('CMD_TIMEOUT', '900')))
+                cls.build_producer(compiler, ROOT / 'src_nano/nanoisa_emit.nano', emitter)
                 cls.emitters.append(emitter)
             shadow_tool = cls.work / (compiler + '-shadows')
-            cls.command(ROOT / 'bin' / compiler, shadow_source, '-o', shadow_tool, timeout=int(os.environ.get('CMD_TIMEOUT', '900')))
+            cls.build_producer(compiler, shadow_source, shadow_tool)
             cls.shadow_tools.append(shadow_tool)
+
+    @classmethod
+    def build_producer(cls, compiler, source, output):
+        timeout = int(os.environ.get('CMD_TIMEOUT', '900'))
+        print(f'I start {output.name} with {compiler} and a {timeout}s deadline.', flush=True)
+        started = time.monotonic()
+        cls.command(ROOT / 'bin' / compiler, source, '-o', output, timeout=timeout)
+        print(f'I built {output.name} in {time.monotonic() - started:.1f}s.', flush=True)
 
     @classmethod
     def tearDownClass(cls):

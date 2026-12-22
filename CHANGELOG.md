@@ -4882,3 +4882,5 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-21T23:26:16Z] I verify both complete Darwin snapshot receipts, locate the October refusal at the selected cc1as hash check, and record the integrated rerun for #980. (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-21T23:45:04Z] I package an exact pre-tag release candidate with version checks, a fresh-extraction quickstart and checksummed archives (#1610). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-22T06:52:43Z] I keep the mixed-service dispatch driver warning-clean and record the hosted sanitizer results (#1053, #1757). (task:01a274ef, by:Software Engineer/software_engineer)
+
+- [2026-12-22T09:18:38Z] I retire NanoVM file-read buffers after copying the text and record producer timings in two sanitizer fixtures (#1053, #1383, #1760). (task:01a274ef, by:Software Engineer/software_engineer)
