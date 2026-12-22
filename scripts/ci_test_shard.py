@@ -19,6 +19,7 @@ Operations:
 """
 import argparse
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -107,10 +108,16 @@ def load_weights(path):
     if path is None or not Path(path).is_file():
         return {}
     value = json.loads(Path(path).read_text())
-    weights = value.get('seconds', {})
-    if not all(isinstance(k, str) and isinstance(v, (int, float)) and v >= 0 for k, v in weights.items()):
-        raise RuntimeError(f'{path} must map target names to non-negative seconds')
-    return {k: float(v) for k, v in weights.items()}
+    weights = {}
+    for field in ('estimated_seconds', 'seconds'):
+        entries = value.get(field, {})
+        if not isinstance(entries, dict) or not all(
+            type(seconds) in (int, float) and math.isfinite(seconds) and seconds >= 0
+            for seconds in entries.values()
+        ):
+            raise RuntimeError(f'{path}: {field} must map target names to finite non-negative seconds')
+        weights.update({name: float(seconds) for name, seconds in entries.items()})
+    return weights
 
 
 def estimate(name, weights, default=DEFAULT_SECONDS):
@@ -193,10 +200,8 @@ def summarize(reports, weights_out, limit):
         seconds = {r['target']: r['seconds'] for r in results if r['status'] == 'pass'}
         previous = json.loads(Path(weights_out).read_text()) if Path(weights_out).is_file() else {}
         merged = {**previous.get('seconds', {}), **seconds}
-        value = {'seconds': dict(sorted(merged.items()))}
-        if '_source' in previous:
-            value['_source'] = previous['_source']
-        Path(weights_out).write_text(json.dumps(value, indent=1, sort_keys=True) + '\n')
+        previous['seconds'] = merged
+        Path(weights_out).write_text(json.dumps(previous, indent=1, sort_keys=True) + '\n')
     for line in incomplete:
         print(f'::error::{line}')
     for target in failed:

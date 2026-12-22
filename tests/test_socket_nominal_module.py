@@ -4,6 +4,7 @@ from pathlib import Path
 import tempfile
 import unittest
 from tests import test_service_bindings_module as support
+from tests.native_process import objects_before_archives
 ROOT = Path(__file__).resolve().parents[1]
 
 class SocketNominalModule(unittest.TestCase):
@@ -36,7 +37,8 @@ class SocketNominalModule(unittest.TestCase):
         exe = self.artifacts / name
         self.command(f"{name}-build", [*self.compiler, *self.flags,
             *(["-DSERVICE_ALLOC_TEST"] if instrument else []),
-            "tests/nanoisa/test_socket_nominal_module.c", *objects, *self.linkflags, "-o", str(exe)])
+            "tests/nanoisa/test_socket_nominal_module.c", *objects_before_archives(objects),
+            *self.linkflags, "-o", str(exe)])
         wire = self.artifacts / f"{name}.nvm"
         output = self.command(f"{name}-run", [str(exe), "tests/fixtures/nsi_socket_plan.json"],
                               extra={"NOMINAL_MODULE_WIRE": str(wire)})
