@@ -72,6 +72,14 @@ class ShardTests(unittest.TestCase):
         biggest = max(sum(shard.estimate(n, weights) for n in g) for g in shard.groups(deps, "test-units"))
         self.assertLessEqual(max(loads) - min(loads), biggest)
 
+    def test_measured_weights_take_precedence_over_estimates(self):
+        weights = self.root / "weights.json"
+        weights.write_text(json.dumps({"estimated_seconds": {"a": 600, "d": 300}, "seconds": {"a": 30}}))
+        self.assertEqual(shard.load_weights(weights), {"a": 30.0, "d": 300.0})
+        weights.write_text('{"estimated_seconds": {"d": Infinity}}')
+        with self.assertRaisesRegex(RuntimeError, "estimated_seconds"):
+            shard.load_weights(weights)
+
     def test_nanoisa_module_uses_the_c_seed_without_the_legacy_bootstrap(self):
         deps, _ = shard.parse_rules(shard.database("Makefile.gnu", "test-units", ROOT))
         prerequisites = shard.closure(deps, "test-nanoisa-module")
@@ -113,7 +121,8 @@ class ShardTests(unittest.TestCase):
         second.write_text(json.dumps(dict(label="shard 2/2", planned=2, seconds=5,
                                           results=[dict(target="d", seconds=5.0, status="pass", exit_code=0)])))
         weights = self.root / "weights.json"
-        weights.write_text(json.dumps({"_source": "kept", "seconds": {"old": 3}}))
+        estimates = {"a": 70, "c": 30}
+        weights.write_text(json.dumps({"_source": "kept", "estimated_seconds": estimates, "seconds": {"old": 3}}))
         with redirect_stdout(io.StringIO()) as out:
             code = shard.summarize([first, second], weights, 2)
         self.assertEqual(code, 1)
@@ -122,7 +131,8 @@ class ShardTests(unittest.TestCase):
         self.assertLess(text.index("a\n"), text.index("d\n"))
         self.assertNotIn("  b\n", text.split("Slowest")[1])
         self.assertEqual(json.loads(weights.read_text()),
-                         {"_source": "kept", "seconds": {"a": 7.0, "b": 2.0, "d": 5.0, "old": 3}})
+                         {"_source": "kept", "estimated_seconds": estimates,
+                          "seconds": {"a": 7.0, "b": 2.0, "d": 5.0, "old": 3}})
 
     def test_script_runs_as_a_program(self):
         result = subprocess.run([sys.executable, str(ROOT / "scripts/ci_test_shard.py"), "plan", "--count", "6"],

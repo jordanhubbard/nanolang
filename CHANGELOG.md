@@ -4887,3 +4887,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-22T09:38:07Z] I document how I verify hosted merge-check registration on a prose-only PR. (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-22T09:39:58Z] I record the hosted prose-only merge-check evidence and the recurring Darwin One IR deadline in my roadmap. (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-22T10:03:20Z] I verify the #980 Linux and Darwin retirement receipts and update the Darwin qualification draft against main. (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-22T10:17:02Z] I rebalance my instrumented unit suite across eight shards using hosted timings and retain the 120-minute step limit. (task:01a274ef, by:Software Engineer/software_engineer)
