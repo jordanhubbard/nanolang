@@ -11,6 +11,7 @@
 #include "../nanoisa/service_bindings_module.h"
 #include "vm_ffi_private.h"
 #include "vm_ffi_arrays.h"
+#include "vm_builtins.h"
 #include "module_builder.h"
 #include "runtime/dyn_array.h"
 #include "runtime/ffi_loader.h"
@@ -964,6 +965,23 @@ static bool vm_ffi_call_checked(const NvmModule *module, uint32_t import_idx,
                      func_name, i + 1);
             return false;
         }
+    }
+
+    /* I release the buffer returned by my own file reader after taking the
+     * VM snapshot. A provider with the same symbol keeps its own contract. */
+    if (imp->kind == NVM_IMPORT_FFI && func_ptr == (void *)vm_file_read) {
+        if (arg_count != 1 || !param_types || param_types[0] != TAG_STRING ||
+            imp->return_type != TAG_STRING) {
+            snprintf(error_msg, error_msg_size, "I require file reading to take and return a string");
+            return false;
+        }
+        const char *path = args[0].tag == TAG_STRING && args[0].as.string
+            ? vmstring_cstr(args[0].as.string) : "";
+        char *text = vm_file_read(path);
+        bool ok = finish_foreign_arrays(&arrays, (int64_t)(intptr_t)text, TAG_STRING,
+                                        result, error_msg, error_msg_size);
+        free(text);
+        return ok;
     }
 
     /* I use typed ABI dispatch for wider signatures, including mixed
