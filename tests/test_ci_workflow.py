@@ -160,6 +160,93 @@ class CIWorkflowTests(unittest.TestCase):
             self.assertLess(steps.index(download), restore)
         self.assertIn("needs.sanitizers-stage2.outputs.checkpoint-artifact", units["steps"][0]["run"])
 
+    def test_sanitizer_consumers_restore_the_exact_run_source(self):
+        first = self.jobs["sanitizers-stage1"]
+        self.assertEqual(first["outputs"]["source-artifact"],
+                         "${{ steps.retained-source.outputs.artifact-id }}")
+        pack = next(s["run"] for s in first["steps"] if s["name"] == "Pack the exact sanitizer source")
+        restore = None
+        for name in ("sanitizers-stage2", "sanitizers-units", "sanitizers"):
+            job = self.jobs[name]
+            self.assertIn("sanitizers-stage1", job["needs"])
+            steps = job["steps"]
+            download = next(s for s in steps if s["name"] == "Download the exact sanitizer source")
+            checkout = next(s for s in steps if s["name"] == "Check out the retained sanitizer source")
+            self.assertEqual(download["with"]["artifact-ids"],
+                             "${{ needs.sanitizers-stage1.outputs.source-artifact }}")
+            self.assertLess(steps.index(download), steps.index(checkout))
+            first_repository_step = next(s for s in steps if "scripts/" in s.get("run", ""))
+            self.assertLess(steps.index(checkout), steps.index(first_repository_step))
+            if restore is None:
+                restore = checkout["run"]
+            self.assertEqual(checkout["run"], restore)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            source = root / "source"
+            source.mkdir()
+            download_dir = root / "sanitizer-source"
+            download_dir.mkdir()
+            retained_pack = root / "sanitizer-source.pack"
+            downloaded_pack = download_dir / retained_pack.name
+
+            def git(directory, *args):
+                return subprocess.check_output(["git", *args], cwd=directory, text=True).strip()
+
+            def shell(directory, sha, script):
+                return subprocess.run(
+                    ["bash", "-eo", "pipefail", "-c", script], cwd=directory,
+                    env={**os.environ, "RUNNER_TEMP": root.as_posix(), "GITHUB_SHA": sha},
+                    capture_output=True, text=True,
+                )
+
+            git(source, "init", "--quiet")
+            git(source, "config", "user.name", "CI source test")
+            git(source, "config", "user.email", "ci@example.invalid")
+            git(source, "commit", "--quiet", "--allow-empty", "-m", "base")
+            base = git(source, "rev-parse", "HEAD")
+            tracked = source / "tracked.txt"
+            tracked.write_bytes(b"original source\n")
+            git(source, "add", "tracked.txt")
+            git(source, "commit", "--quiet", "-m", "original")
+            original = git(source, "rev-parse", "HEAD")
+            original_tree = git(source, "rev-parse", "HEAD^{tree}")
+            packed = shell(source, original, pack)
+            self.assertEqual(packed.returncode, 0, packed.stderr)
+            original_pack = retained_pack.read_bytes()
+
+            git(source, "reset", "--hard", base)
+            tracked.write_bytes(b"replacement source\n")
+            git(source, "add", "tracked.txt")
+            git(source, "commit", "--quiet", "-m", "replacement")
+            replacement = git(source, "rev-parse", "HEAD")
+            self.assertNotEqual(shell(source, original, pack).returncode, 0)
+            packed = shell(source, replacement, pack)
+            self.assertEqual(packed.returncode, 0, packed.stderr)
+            git(source, "reflog", "expire", "--expire=now", "--all")
+            git(source, "gc", "--prune=now", "--quiet")
+            missing_commit = subprocess.run(["git", "cat-file", "-e", original],
+                                            cwd=source, capture_output=True)
+            self.assertNotEqual(missing_commit.returncode, 0)
+
+            for case, data in (("missing", None), ("corrupt", original_pack[:-4]),
+                               ("replacement", retained_pack.read_bytes()), ("original", original_pack)):
+                with self.subTest(case=case):
+                    consumer = root / case
+                    consumer.mkdir()
+                    if data is not None:
+                        downloaded_pack.write_bytes(data)
+                    restored = shell(consumer, original, restore)
+                    if case == "original":
+                        self.assertEqual(restored.returncode, 0, restored.stderr)
+                        self.assertEqual(git(consumer, "rev-parse", "HEAD"), original)
+                        self.assertEqual(git(consumer, "rev-parse", "HEAD^{tree}"), original_tree)
+                        self.assertEqual(git(consumer, "status", "--porcelain"), "")
+                        self.assertEqual((consumer / "tracked.txt").read_bytes(), b"original source\n")
+                    else:
+                        self.assertNotEqual(restored.returncode, 0)
+                        self.assertFalse((consumer / "tracked.txt").exists())
+
     def test_memory_sanitizers_reports_from_evidence_of_every_shard(self):
         final = self.jobs["sanitizers"]
         self.assertEqual(final["name"], "Memory Sanitizers")

@@ -446,11 +446,29 @@ jobs:
 
     outputs:
       checkpoint-artifact: ${{ steps.stage1-checkpoint.outputs.artifact-id }}
+      source-artifact: ${{ steps.retained-source.outputs.artifact-id }}
 
     steps:
       - name: Checkout code
         id: checkout
         uses: actions/checkout@v4
+
+      - name: Pack the exact sanitizer source
+        shell: bash
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git rev-list --objects --no-object-names --max-count=1 "$GITHUB_SHA" |
+            git pack-objects --stdout > "$RUNNER_TEMP/sanitizer-source.pack"
+
+      - name: Retain the exact sanitizer source
+        id: retained-source
+        uses: actions/upload-artifact@v4
+        with:
+          name: sanitizer-source-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/sanitizer-source.pack
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
 
       - name: Download the exact instrumented image
         uses: actions/download-artifact@v4
@@ -558,9 +576,28 @@ jobs:
         shell: bash
         run: test '${{ needs.sanitizers-stage1.result }}' = success
 
-      - name: Checkout code
+      - &download_sanitizer_source
+        name: Download the exact sanitizer source
+        if: needs.sanitizers-stage1.outputs.source-artifact != ''
+        uses: actions/download-artifact@v4
+        with:
+          artifact-ids: ${{ needs.sanitizers-stage1.outputs.source-artifact }}
+          path: ${{ runner.temp }}/sanitizer-source
+          merge-multiple: true
+
+      - &restore_sanitizer_source
+        name: Check out the retained sanitizer source
         id: checkout
-        uses: actions/checkout@v4
+        shell: bash
+        run: |
+          # The PR merge ref can move before I start this job (#1763).
+          # I reconstruct a depth-one checkout from its commit, trees and blobs.
+          git init --quiet
+          git index-pack --stdin < "$RUNNER_TEMP/sanitizer-source/sanitizer-source.pack"
+          git cat-file -e "$GITHUB_SHA^{commit}"
+          printf '%s\n' "$GITHUB_SHA" > .git/shallow
+          git fsck --no-dangling "$GITHUB_SHA"
+          git checkout --quiet --detach "$GITHUB_SHA"
 
       - name: Download the exact instrumented image
         uses: actions/download-artifact@v4
@@ -662,7 +699,7 @@ jobs:
 
   sanitizers-units:
     name: Memory Sanitizers Units (shard ${{ matrix.shard }}/8)
-    needs: [changes, instrumented-image, sanitizers-stage2]
+    needs: [changes, instrumented-image, sanitizers-stage1, sanitizers-stage2]
     if: needs.changes.outputs.code == 'true'
     defaults:
       run:
@@ -695,9 +732,8 @@ jobs:
         shell: bash
         run: test -n '${{ needs.sanitizers-stage2.outputs.checkpoint-artifact }}'
 
-      - name: Checkout code
-        id: checkout
-        uses: actions/checkout@v4
+      - *download_sanitizer_source
+      - *restore_sanitizer_source
 
       - name: Download the exact instrumented image
         uses: actions/download-artifact@v4
@@ -776,7 +812,7 @@ jobs:
 
   sanitizers:
     name: Memory Sanitizers
-    needs: [changes, sanitizers-stage2, sanitizers-units]
+    needs: [changes, sanitizers-stage1, sanitizers-stage2, sanitizers-units]
     # I report dependency failures even if a producer prevents the shards from starting.
     if: always() && (needs.changes.result != 'success' || needs.changes.outputs.code != 'false')
     runs-on: ubuntu-latest
@@ -785,8 +821,8 @@ jobs:
       contents: read
 
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
+      - *download_sanitizer_source
+      - *restore_sanitizer_source
 
       - name: Download the Stage 2 pass receipt
         continue-on-error: true
