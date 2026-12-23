@@ -59,9 +59,17 @@ per-PR checks.
 
 | Workflow | Linux x86_64 | Linux arm64 | macOS arm64 | Windows arm64 |
 | --- | --- | --- | --- | --- |
-| `pre-release-examples.yml` (`make examples`) | `ubuntu-24.04` | `ubuntu-24.04-arm` | `xcode-27` | `windows-11-arm` (qualification pending) |
+| `pre-release-examples.yml` (`make examples`) | `ubuntu-24.04` | `ubuntu-24.04-arm` | `xcode-27` | `windows-11-arm` |
 | `litai-sdlc.yml` (literate-ai 1.5.2 SDLC cycle) | `ubuntu-24.04` | not run | `xcode-27` | `windows-11-arm` |
 | `release-platform-matrix.yml` (promotion gate) | `ubuntu-24.04` | not run | `xcode-27` | `windows-11-arm` |
+
+I built the same 194 examples on all four platforms in my
+[v5.2.0 work-branch run](https://github.com/jordanhubbard/nanolang/actions/runs/51409060396)
+at `e77b2363c5a58ac1846ed5d5e3a1a97715911f28`. I verified the four log
+digests and accepted the [aggregate receipt](https://github.com/jordanhubbard/nanolang/actions/runs/51409060396/artifacts/17697585612)
+with JSON SHA-256 `b3737cbec7a748b89f5405d0890c1304e7bf20ca8dba0878ddc83818bc644ebe`.
+Before tagging, I require a fresh passing receipt from a `main` dispatch at
+the landed release commit (#1750).
 
 I built 194 examples on each leg of my earlier three-leg examples matrix
 (Linux x64, Linux ARM64 and macOS ARM64)
@@ -72,8 +80,6 @@ matrix run above. I verified each leg's log SHA-256 against the aggregate
 receipt. The artifact `examples-qualification-receipt` holds
 `examples-qualification-v5.2.0.json` with SHA-256
 `7c22e4b537d58f6242dbc0afd6af53b3158b396e31076d8d5d4afbfdbd3f4be2`.
-I require a passing four-leg receipt, including Windows ARM64 (#1750), at the
-commit I tag.
 
 My [earlier receipt](release-gates/examples-qualification-v5.2.0.json) records
 180 examples per platform in run 50247892769 at `5c023d77`.
