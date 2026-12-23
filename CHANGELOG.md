@@ -93,6 +93,14 @@ commitments approved under #1278 (delivery milestones M2–M4); they remain open
   evidence link to a receipt that is now only in history.
 
 ### Known state at this candidate
+
+I now build natively on Windows 11 ARM64 with MSYS2 CLANGARM64. In
+[run 50579559463](https://github.com/jordanhubbard/nanolang/actions/runs/50579559463),
+at `e28a75528620213aba668d171bdc30faf01f3d54`, I passed all 262 Windows suite runs
+and ran my tools from the extracted, checksummed ZIP. Windows ARM64 stays
+required, and I require fresh evidence from every required platform at the
+commit I promote. The #1685 bullet below records the original blocker.
+
 - windows-arm64 is a required platform but has no native build yet (#1685). The
   promotion gate refuses v5.2.0 until that leg passes or the owner changes the
   required set. On Windows I run under WSL2.
@@ -4902,3 +4910,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-23T00:09:05Z] I retain the hosted pinned-image timeout and the exact sanitizer qualification still due (#1053, #1048). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-23T02:12:38Z] I reuse one signed snapshot index refresh for both instrumented-image installs and record my hosted sanitizer retry (#1053, #1048). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-23T04:28:52Z] I retire C parser record-spread operands and statements in rejected blocks (#1765, #1053). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-23T05:42:26Z] I record native Windows ARM64 qualification in my Unreleased notes and retain the original blocker as history (#1685). (task:01a28850, by:Software Engineer/software_engineer)
