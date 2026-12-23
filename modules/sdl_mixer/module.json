@@ -4,6 +4,7 @@
   "description": "Audio mixing and playback for SDL - music and sound effects",
   "headers": ["SDL2/SDL_mixer.h", "sdl_mixer_callbacks.h", "sdl_mixer_operations.h"],
   "c_sources": ["sdl_mixer_anchor.c", "sdl_mixer_callbacks.c", "sdl_mixer_operations.c"],
+  "shared_c_sources": ["windows_exports.c"],
   "callback_adapters": {
     "nl_mix_set_post_mix": {"symbol": "nl_mix_set_post_mix_retained", "abi": "retained_v1", "execution": "worker"},
     "nl_mix_clear_post_mix": {"symbol": "nl_mix_clear_post_mix", "abi": "retained_v1", "execution": "worker"},

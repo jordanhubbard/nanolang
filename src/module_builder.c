@@ -3726,6 +3726,22 @@ static char *module_shared_link_fragment(const ModuleBuildMetadata *meta, const 
 #endif
     };
     bool ok = true;
+#ifdef _WIN32
+    /* My FFI DLLs share SDL's window, renderer and event state. I resolve
+     * their SDL references from import archives before my static flags. */
+    bool uses_sdl = false;
+    for (size_t i = 0; i < meta->pkg_config_count && ok; i++) {
+        const char *package = meta->pkg_config[i];
+        if (!strcmp(package, "sdl2")) {
+            uses_sdl = true;
+        } else if (!strcmp(package, "SDL2_ttf") || !strcmp(package, "SDL2_image") ||
+                   !strcmp(package, "SDL2_mixer")) {
+            uses_sdl = true;
+            ok = module_build_append(fragment, capacity, " -l:lib%s.dll.a", package);
+        }
+    }
+    if (uses_sdl) ok &= module_build_append(fragment, capacity, " -l:libSDL2.dll.a");
+#endif
     for (size_t group = 0; group < 5 && ok; group++) {
         for (size_t i = 0; i < counts[group] && ok; i++) {
 #ifdef __APPLE__

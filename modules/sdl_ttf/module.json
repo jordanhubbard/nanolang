@@ -12,6 +12,7 @@
   "c_sources": [
     "sdl_ttf_helpers.c"
   ],
+  "shared_c_sources": ["windows_exports.c"],
   "pkg_config": [
     "SDL2_ttf"
   ],

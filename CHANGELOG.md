@@ -4940,3 +4940,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-23T14:02:49Z] I resolve record fields directly from parsed declarations and verify my Linux Stage 1 and regex targets at the original deadlines (#1746). (task:01a29675, by:Software Engineer/software_engineer)
 - [2026-12-23T14:11:53Z] I bind pre-release examples receipts to the landed commit and repair strict examples portability for v5.2.0 (task:01a2973a, by:Software Engineer/software_engineer)
 - [2026-12-23T15:32:22Z] I resolve Windows widget text input through my loaded SDL helpers and link my SDL_ttf consumers with libc++ (task:01a2973a, by:Software Engineer/software_engineer)
+- [2026-12-23T16:02:27Z] I forward Windows SDL-family FFI exports to the installed package DLLs and share SDL state across module DLLs (task:01a2973a, by:Software Engineer/software_engineer)

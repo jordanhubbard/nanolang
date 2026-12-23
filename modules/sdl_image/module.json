@@ -13,6 +13,7 @@
     "sdl_image_helpers.c",
     "sdl_image_arrays.c"
   ],
+  "shared_c_sources": ["windows_exports.c"],
   "pkg_config": [
     "sdl2",
     "SDL2_image"
