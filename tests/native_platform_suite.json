@@ -1,6 +1,6 @@
 {
   "schema": "nanolang/native-test-suite@1",
-  "description": "My native platform test suite (#1685). Every case must exit 0 (shadow tests included) on each listed backend (default: c, interp, vm) on every release platform, and its backends must print identical stdout. Cases are tests/unit and examples/language programs that pass on linux-amd64; scripts/native_platform_suite.py runs them and writes the test_suite receipt. The interp backend is omitted for programs whose interpreted run needs native FFI modules that only a prior nanoc build places in the module cache. Cases marked serial write fixed /tmp paths and run one at a time after the parallel pool.",
+  "description": "My native platform test suite (#1685). Every case must exit 0 (shadow tests included) on each listed backend (default: c, interp, vm) on every release platform, and its backends must print identical stdout. I run test fixtures and language examples with scripts/native_platform_suite.py and record the test_suite receipt. My interpreter uses a prebuilt native library for foreign calls. I run the serial checked_builder case before nl_forth_interpreter so a cold module cache has its checked collections provider. Serial cases run in manifest order after the parallel pool.",
   "cases": [
     {
       "id": "test_c_backend",
@@ -282,8 +282,18 @@
       "source": "examples/language/nl_for_in_array.nano"
     },
     {
+      "id": "checked_builder",
+      "source": "tests/fixtures/builder_source/checked_builder.nano",
+      "serial": true,
+      "backends": [
+        "c",
+        "interp"
+      ]
+    },
+    {
       "id": "nl_forth_interpreter",
       "source": "examples/language/nl_forth_interpreter.nano",
+      "serial": true,
       "backends": [
         "interp"
       ]
