@@ -5,7 +5,10 @@
     "headers": ["ncurses_helpers.h"],
     "cflags": ["-Imodules/ncurses"],
     "c_sources": ["ncurses_helpers.c"],
-    "ldflags": ["-lncurses"],
+    "ldflags_linux": ["-lncurses"],
+    "ldflags_macos": ["-lncurses"],
+    "ldflags_freebsd": ["-lncurses"],
+    "ldflags_windows": ["-lncursesw", "-lsystre", "-ltre", "-lintl", "-liconv", "-lpcre2-posix"],
     "system_packages": ["ncurses"],
     "dependencies": []
 }
