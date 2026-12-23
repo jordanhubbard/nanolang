@@ -1658,6 +1658,16 @@ static char* get_pkg_config_flags(const char *package, const char *flag_type) {
     while (count > first && strchr(" \t\r\n", result[count - 1])) count--;
     memmove(result, result + first, count - first);
     result[count - first] = 0;
+#ifdef _WIN32
+    /* CLANGARM64 Bullet ships DLL import archives without static archives. */
+    if (!strcmp(package, "bullet") && !strcmp(flag_type, "--libs") && result[0]) {
+        size_t size = strlen(result) + sizeof("-Wl,-Bdynamic  -Wl,-Bstatic");
+        char *dynamic = malloc(size);
+        if (dynamic) snprintf(dynamic, size, "-Wl,-Bdynamic %s -Wl,-Bstatic", result);
+        free(result);
+        return dynamic;
+    }
+#endif
     /* An allocated empty string is success; NULL is always a failed query. */
     return result;
 }
@@ -5472,7 +5482,8 @@ static bool module_shared_link_command(ModuleBuildMetadata *meta, const ModulePk
                                 "%s/../../../lib/windows/libnano_ffi_runtime.dll.a", dir) &&
             module_build_append(compat, sizeof(compat), "%s/nl_posix_compat.c", dir) &&
             module_append_platform_cflags(lib_cmd, capacity) &&
-            module_append_path_flag(lib_cmd, capacity, "", compat) &&
+            module_append_path_flag(lib_cmd, capacity, "-x c ", compat) &&
+            module_build_append(lib_cmd, capacity, " -x none") &&
             module_append_path_flag(lib_cmd, capacity, "", import_lib) &&
             module_build_append(lib_cmd, capacity, " -lws2_32 -lbcrypt -lcrypt32 -luser32 -ladvapi32 -lpthread");
     }
