@@ -1750,6 +1750,7 @@ static ASTNode *parse_primary(Stage1Parser *p) {
                 }
 
                 if (!expect(p, TOKEN_RBRACE, "Expected '}' after struct literal fields")) {
+                    free_ast(spread_src);
                     for (int i = 0; i < count; i++) {
                         free(field_names[i]);
                         free_ast(field_values[i]);
@@ -3157,6 +3158,9 @@ static ASTNode *parse_block(Stage1Parser *p) {
     
     Token *scope_end = current_token(p);
     if (!expect(p, TOKEN_RBRACE, "Expected '}'")) {
+        for (int i = 0; i < count; i++) {
+            free_ast(statements[i]);
+        }
         free(statements);
         p->recursion_depth--;
         return NULL;
@@ -6385,6 +6389,7 @@ void free_ast(ASTNode *node) {
             break;
         case AST_STRUCT_LITERAL:
             free(node->as.struct_literal.struct_name);
+            free_ast(node->as.struct_literal.spread_source);
             for (int i = 0; i < node->as.struct_literal.field_count; i++) {
                 free(node->as.struct_literal.field_names[i]);
                 free_ast(node->as.struct_literal.field_values[i]);
