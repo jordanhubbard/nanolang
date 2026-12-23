@@ -61,7 +61,8 @@ get a diagnostic before any executable output is published.
   (#1209).
 - **Guarded matches and union arrays.** My C seed preserves control flow
   after a guarded match arm selects a return and keeps union tags and
-  payloads through array literals and iteration (#1689, #1690).
+  payloads through array literals and iteration (#1689, #1690). My native
+  record and union arrays support elements wider than 255 bytes (#1727).
 - **NanoISA borrows.** Both source producers lower the bounded acyclic
   borrow-call profile for my VM and `nvm2c` (#1691).
 
@@ -108,8 +109,9 @@ with the tree.
 - **Release platform matrix** (#1684). `release-platform-matrix.yml` and
   `scripts/release_platform_gate.py` refuse partial-platform promotion.
 - **`make examples` is a pre-release gate** (#1680), not a per-PR check.
-  `pre-release-examples.yml` runs it on Linux x64, Linux arm64 and macOS arm64
-  and classifies each failed leg as build, test or infra.
+  `pre-release-examples.yml` runs it on Linux x64, Linux ARM64, macOS ARM64
+  and Windows ARM64. I classify failures as build, test or infrastructure
+  and require a passing receipt for every leg at the commit I tag (#1750).
 - **Local release test gate.** `scripts/release.sh` runs `make test-quick` and
   waits for the release PR's required checks (#1380). I run the full suite
   daily in `full-suite.yml`, with twelve unit shards, a parallel job for the
@@ -120,6 +122,9 @@ with the tree.
 
 ## What remains open
 
+- **User-guide snippet qualification** (#1769). My HTML guide validates in all
+  six editions. On Linux x86_64 my native snippet checker aborts at the
+  `std/fs.walkdir` array ABI check before executing any snippets.
 - **Windows ARM64 process isolation** (#1716). I still need to qualify my
   isolated FFI coprocess, VM daemon, and service shadows.
 - **The 20 primary 5.2 commitments** (#1278, milestones M2–M4 in the
@@ -128,8 +133,6 @@ with the tree.
   publication, and live-peer Socket/WebSocket qualification. None is complete.
 - **GNU as 2.46** is still refused by my capture predicate (#1157), so hosted
   Linux legs run on `ubuntu-24.04`.
-- **Native aggregate width** (#1727). My native aggregate carrier has a
-  documented width limit. The C-seed union array fix preserves that limit.
 
 I keep the earlier boundaries in [RELEASE_5.0.md](RELEASE_5.0.md),
 [RELEASE_5.1_SCOPE.md](RELEASE_5.1_SCOPE.md) and

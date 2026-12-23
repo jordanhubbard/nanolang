@@ -63,7 +63,8 @@ per-PR checks.
 | `litai-sdlc.yml` (literate-ai 1.5.2 SDLC cycle) | `ubuntu-24.04` | not run | `xcode-27` | `windows-11-arm` |
 | `release-platform-matrix.yml` (promotion gate) | `ubuntu-24.04` | not run | `xcode-27` | `windows-11-arm` |
 
-I built 194 examples on each of Linux x64, Linux ARM64 and macOS ARM64
+I built 194 examples on each leg of my earlier three-leg examples matrix
+(Linux x64, Linux ARM64 and macOS ARM64)
 with zero build, test or infrastructure failures in
 [run 50579559110](https://github.com/jordanhubbard/nanolang/actions/runs/50579559110)
 at `e28a75528620213aba668d171bdc30faf01f3d54`, the same source as the platform
@@ -71,7 +72,8 @@ matrix run above. I verified each leg's log SHA-256 against the aggregate
 receipt. The artifact `examples-qualification-receipt` holds
 `examples-qualification-v5.2.0.json` with SHA-256
 `7c22e4b537d58f6242dbc0afd6af53b3158b396e31076d8d5d4afbfdbd3f4be2`.
-I require my tagged candidate to qualify at its own source commit.
+I require a passing four-leg receipt, including Windows ARM64 (#1750), at the
+commit I tag.
 
 My [earlier receipt](release-gates/examples-qualification-v5.2.0.json) records
 180 examples per platform in run 50247892769 at `5c023d77`.

@@ -20,6 +20,8 @@ commitments approved under #1278 (delivery milestones M2–M4); they remain open
   `vteam.project.json`. `release-platform-matrix.yml` and
   `scripts/release_platform_gate.py` refuse partial-platform promotion
   (#1684); `make test-release-platform-gate`.
+- Native PE ARM64 tools and the FFI runtime DLL in a checksummed Windows ZIP
+  built with MSYS2 CLANGARM64 (#1685).
 - literate-ai 1.5.2 as the pinned build and SDLC driver (#1687). The wheel,
   sha256 and commit are pinned in `tools/litai/pin.json`. The adoption is
   native (`litai/`). `scripts/litai_sdlc.py` runs authority → build → test →
@@ -28,13 +30,13 @@ commitments approved under #1278 (delivery milestones M2–M4); they remain open
   `litai-sdlc.yml` runs the cycle on all three required platforms and verifies
   the receipts together.
 - `make examples` as a pre-release qualification gate (#1680):
-  `pre-release-examples.yml` runs it on Linux x64, Linux arm64 and macOS arm64,
-  classifies failures as build, test or infra, and writes one receipt. The 5.2.0
-  receipt (run 50247892769) built 180 examples on each platform with zero
-  failures.
+  `pre-release-examples.yml` runs it on Linux x64, Linux ARM64, macOS ARM64 and
+  Windows ARM64. I classify failures as build, test or infrastructure and
+  require a passing aggregate receipt for the commit I tag (#1750).
 - Linux `.deb` packaging: `make deb` and `make deb-smoke`.
-- Daily full `make test` in nine parallel jobs (`full-suite.yml`, #1378) and
-  sharded instrumented `test-units` (#1383).
+- Daily Full Suite in twelve unit shards, one parallel job for the rest of
+  `make test`, and one aggregate verdict (`full-suite.yml`, #1378). I also
+  shard instrumented `test-units` (#1383).
 - New examples for 5.2.0 (#1688): ownership and borrows, records and unions, a
   NanoISA tour in which native, `nano_vm` and `nvm2c` agree, NSI File and Socket
   services, a scripted REPL session and an example-local native FFI module.
@@ -50,6 +52,9 @@ commitments approved under #1278 (delivery milestones M2–M4); they remain open
 ### Changed
 - `scripts/release.sh` gates on `make test-quick` and waits for the release
   PR's required checks (#1380). Use `RELEASE_TEST_TARGET=test` for the full suite.
+- My release script stages the C version header, root package metadata, and
+  every literate-ai version mirror declared in `tools/litai/pin.json`. It checks
+  the landed versions against the release before tagging (#1694).
 - Hosted Linux qualification and user-guide legs run on `ubuntu-24.04`
   because stock GNU as 2.46 is still refused (#1376, #1382, #1157).
 - Per-PR `Strict examples (x64)` runs only `make test-examples-regressions`;
@@ -89,30 +94,38 @@ commitments approved under #1278 (delivery milestones M2–M4); they remain open
   capture failures name the refused assembler (#1171), and module builds keep a
   module's own C headers (#1181).
 - `bin/nano` tracing options and automatic shadows are restored (#1209).
+- My C seed preserves control flow when a guarded match arm returns (#1689).
+  It preserves union tags and payloads in array literals and iteration (#1690).
+  Native record and union arrays support elements wider than 255 bytes (#1727).
+- Both source producers lower bounded acyclic borrow calls for NanoVM and
+  `nvm2c` (#1691).
+- My Nano Emacs evaluator keeps its C and NanoLang command constants
+  distinct at the module boundary (#1682).
 - Broken links in the specification, debugging and namespace guides, and an
   evidence link to a receipt that is now only in history.
 
-### Known state at this candidate
+### Qualification and remaining work
 
 I now build natively on Windows 11 ARM64 with MSYS2 CLANGARM64. In
 [run 50579559463](https://github.com/jordanhubbard/nanolang/actions/runs/50579559463),
 at `e28a75528620213aba668d171bdc30faf01f3d54`, I passed all 262 Windows suite runs
 and ran my tools from the extracted, checksummed ZIP. Windows ARM64 stays
 required, and I require fresh evidence from every required platform at the
-commit I promote. The #1685 bullet below records the original blocker.
+commit I promote.
 
-- windows-arm64 is a required platform but has no native build yet (#1685). The
-  promotion gate refuses v5.2.0 until that leg passes or the owner changes the
-  required set. On Windows I run under WSL2.
+In [examples run 50579559110](https://github.com/jordanhubbard/nanolang/actions/runs/50579559110)
+at the same commit I built 194 examples per leg with zero failures on the
+then-current Linux x64, Linux ARM64 and macOS ARM64 matrix. I still need a
+passing four-leg examples receipt that includes Windows ARM64 (#1750).
+
+- I still need to qualify Windows ARM64 isolated FFI, my VM daemon and service
+  shadows (#1716). I document my Linux build on Windows through WSL2 in
+  [the platform matrix](docs/PLATFORMS.md#windows-on-arm64).
 - The 20 primary 5.2 commitments (#1278: M2 ownership and lifetime, M3
   metadata and reconstruction, M4 File/Result and Socket) are open.
-- Open compiler defects found while I prepared 5.2.0: #1689, #1690, #1691 and
-  #1682.
-- The full `make test` is not a release gate until #1378 closes.
-- `scripts/release.sh` bumps `src/version.h` and `package.json` but not the
-  literate-ai version mirror in `litai/literate.project.json`. The litai
-  authority stage refuses a mismatch, so the release must update both (#1694).
-- v5.1.0 production promotion (#1630) is still waiting on its human gate.
+- I track hosted Full Suite qualification separately under #1378.
+- I promoted [v5.1.0](https://github.com/jordanhubbard/nanolang/releases/tag/v5.1.0)
+  to Production (#1630).
 
 ## [5.1.0] - 2026-12-11
 
@@ -4923,3 +4936,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-23T13:00:55Z] I verify my NanoVirt checked handler-result repair for the sanitizer candidate and record the retained effects leaks and compiler deadlines (#1053, #1718). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-23T13:12:46Z] I release generated list metadata, retain one checked list result name, and borrow nested field type names for my leak-enabled record gates (#1053, #1149). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-23T13:16:43Z] I reproduce both installed enum compiler deadlines from my exact hosted sanitizer checkpoint and record the remaining fixture cutoffs (#1053, #1065, #1378). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-23T13:26:54Z] I reconcile my 5.2.0 release notes, platform guidance and pre-release gates with the current candidate (#1693). (task:01a288f7, by:Software Engineer/software_engineer)

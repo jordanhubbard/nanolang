@@ -164,7 +164,7 @@ For experienced users:
     - Automatic module building
     - [Namespace Usage](NAMESPACE_USAGE.md) - Import patterns and best practices
 
-13. **[Platform Compatibility](PLATFORM_COMPATIBILITY.md)** - Cross-platform guide
+13. **[Platform Compatibility](PLATFORMS.md)** - My release platforms, build instructions and qualification evidence
     - macOS and Linux support
     - SDL software renderer fallback
     - Troubleshooting platform issues
@@ -239,7 +239,7 @@ How to help me:
 [Extern FFI](EXTERN_FFI.md) -> [Module System](MODULE_SYSTEM.md) -> [Building Hybrid Apps](BUILDING_HYBRID_APPS.md)
 
 **I am having platform or compatibility issues:**
-[Platform Compatibility](PLATFORM_COMPATIBILITY.md) -> [Module System](MODULE_SYSTEM.md)
+[Platform Compatibility](PLATFORMS.md) -> [Module System](MODULE_SYSTEM.md)
 
 ## Planning Documents
 

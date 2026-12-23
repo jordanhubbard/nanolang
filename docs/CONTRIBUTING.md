@@ -13,6 +13,9 @@ I am designed with these convictions:
 
 ## How to Contribute
 
+I document my pinned literate-ai 1.5.2 build and SDLC cycle and the
+pre-release test gates in [my contributor guide](../CONTRIBUTING.md#my-build-and-sdlc-cycle-literate-ai-152).
+
 ### Reporting Issues
 
 If you find a bug or have a suggestion:

@@ -450,7 +450,7 @@ candidate also needs every gate below before I tag it. The
 | Gate | How to run it | What must hold |
 | --- | --- | --- |
 | Per-PR suite | `make test-quick` (also run by `scripts/release.sh`) | passes |
-| Strict examples | `gh workflow run pre-release-examples.yml --ref <candidate> -f release=<version>`, or push `release/<version>` | the `examples-qualification-<version>.json` receipt says `pass` on Linux x64, Linux arm64 and macOS arm64 (#1680) |
+| Strict examples | `gh workflow run pre-release-examples.yml --ref <candidate> -f release=<version>`, or push `release/<version>` | the `examples-qualification-<version>.json` receipt passes on Linux x64, Linux ARM64, macOS ARM64 and Windows ARM64 at the commit I tag (#1680, #1750) |
 | Release platform matrix | `release-platform-matrix.yml` on the candidate | linux-amd64, macos-arm64 and windows-arm64 all pass at one commit, and the promotion gate job passes (#1684) |
 | literate-ai SDLC | `litai-sdlc.yml` on the candidate | three platform receipts that `scripts/litai_sdlc.py verify --require-platforms` accepts (#1687) |
 | User guide | `make userguide-check userguide-html` | snippets pass and every edition validates |

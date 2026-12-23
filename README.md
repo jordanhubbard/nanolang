@@ -237,7 +237,7 @@ make lsp            # Build my language server (bin/nanolang-lsp)
 make dap            # Build my debugger (bin/nanolang-dap)
 make vm             # Build my VM backend (bin/nano_virt, bin/nano_vm, bin/nano_cop, bin/nano_vmd)
 make test-quick     # Run my per-PR test tier (what CI and scripts/release.sh run)
-make test           # Run my full test suite (4+ hours; CI runs it daily in nine jobs)
+make test           # Run my full suite (daily CI uses 12 unit shards and one job for the rest)
 make test-vm        # Run my tests through the NanoVM backend
 make examples       # Build my examples (a pre-release qualification gate)
 make litai-sdlc     # Run my pinned literate-ai 1.5.2 build/test/qualify/package cycle

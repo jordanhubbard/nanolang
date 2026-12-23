@@ -9,14 +9,14 @@ Welcome to NanoLang! This chapter will get you up and running with a working Nan
 ### Prerequisites
 
 Before installing NanoLang, ensure you have:
-- Linux or macOS (FreeBSD builds with `gmake` but is not qualified; on Windows use WSL2). See [docs/PLATFORMS.md](https://github.com/jordanhubbard/nanolang/blob/main/docs/PLATFORMS.md).
+- I qualify my 5.2.0 toolchain on Linux x86_64, macOS arm64, and native Windows 11 ARM64 with MSYS2 CLANGARM64. See [my platform matrix](https://github.com/jordanhubbard/nanolang/blob/main/docs/PLATFORMS.md).
 - GCC or Clang compiler
 - Make build tool
 - Git
 
 ### Installing NanoLang
 
-Clone the repository and build the compiler:
+On Linux and macOS, clone my repository and build my compiler.
 
 ```bash
 git clone https://github.com/jordanhubbard/nanolang.git
@@ -24,7 +24,7 @@ cd nanolang
 make build
 ```
 
-This creates the NanoLang compiler at `bin/nanoc`.
+I install my compiler in `bin/nanoc` in the checkout.
 
 ### Platform-Specific Notes
 
