@@ -134,6 +134,10 @@ class ClassificationTests(unittest.TestCase):
 
     def test_infra_signals(self):
         self.check("cc1: fatal error: No space left on device\n", 2, "infra", "disk-full")
+        quota = self.check("program.c:1:1: fatal error: Disk quota exceeded\n"
+                           "make: *** [Makefile:3: examples-core] Error 1\n",
+                           2, "infra", "disk-full")
+        self.assertEqual(quota["failed_targets"], ["examples-core"])
         self.check("x\n", 137, "infra", "out-of-memory")
         self.check("x\n", 142, "infra", "deadline-exceeded")
         self.check("Alarm clock\nmake: *** [all] Error 142\n", 2, "infra", "deadline-exceeded")
@@ -168,6 +172,9 @@ class ClassificationTests(unittest.TestCase):
 
     def test_build_signals(self):
         self.check("/tmp/x.c:12:3: error: unknown type name 'foo'\n", 2, "build", "c-compile")
+        self.check("D:/a/_temp/msys64/clangarm64/include/c++/v1/fstream:1116:9: error: "
+                   "no member named 'nl_win_fflush' in namespace 'std'\r\n"
+                   "Error: Failed to compile module bullet\n", 2, "build", "c-compile")
         self.check("x.o: undefined reference to `bar'\n", 2, "build", "link")
         self.check("Error at line 4: Type mismatch\n", 2, "build", "nanoc")
         self.check("I cannot retain the original source of this File service declaration.\n"

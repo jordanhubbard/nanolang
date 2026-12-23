@@ -50,7 +50,7 @@ PLATFORMS = ("linux-x64", "linux-arm64", "macos-arm64", "windows-arm64")
 RULES: list[tuple[str, str, re.Pattern[str]]] = [
     (c, cause, re.compile(rx, re.IGNORECASE | re.MULTILINE))
     for c, cause, rx in [
-        ("infra", "disk-full", r"No space left on device|ENOSPC"),
+        ("infra", "disk-full", r"No space left on device|ENOSPC|Disk quota exceeded|EDQUOT"),
         ("infra", "out-of-memory",
          r"Cannot allocate memory|out of memory|Killed signal terminated program|"
          r"virtual memory exhausted|^Killed$"),
@@ -82,7 +82,9 @@ RULES: list[tuple[str, str, re.Pattern[str]]] = [
          r"I will not publish after (?:File|TCP|WebSocket|mixed-service) shadow failure"),
         ("test", "assertion", r"Assertion failed|AssertionError"),
         ("test", "crash", r"Segmentation fault|Abort trap|Aborted \(core dumped\)|Bus error"),
-        ("build", "c-compile", r"^[^\s:]+\.(c|h):\d+:\d+: error:|\berror: .*\[-W"),
+        ("build", "c-compile",
+         r"^(?:[a-z]:[/\\])?[^\s:]+(?:\.(?:c|cc|cpp|cxx|h|hpp)|[/\\]c\+\+[/\\][^\s:]+)"
+         r":\d+:\d+: error:|\berror: .*\[-W"),
         ("build", "link", r"undefined reference to|Undefined symbols for architecture|"
                           r"ld returned \d+ exit status|linker command failed"),
         ("build", "nanoc",

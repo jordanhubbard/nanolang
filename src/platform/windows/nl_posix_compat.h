@@ -324,8 +324,12 @@ int vdprintf(int fd, const char *format, va_list args);
 FILE *open_memstream(char **bufp, size_t *sizep);
 int nl_win_fclose(FILE *stream);
 int nl_win_fflush(FILE *stream);
+/* I leave std::fclose and std::fflush to the C++ library. C++ callers that
+ * open my memory streams call nl_win_fclose and nl_win_fflush explicitly. */
+#ifndef __cplusplus
 #define fclose(stream) nl_win_fclose(stream)
 #define fflush(stream) nl_win_fflush(stream)
+#endif
 
 /* system() and popen() run POSIX shell command lines (single quotes,
  * 2>/dev/null, &&). I route them through sh (NANO_SH, then sh on PATH) and
