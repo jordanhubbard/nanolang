@@ -8534,11 +8534,8 @@ bool type_check(ASTNode *program, Environment *env) {
         
         /* Handle module declaration */
         if (item->type == AST_MODULE_DECL) {
-            /* Set current module context */
-            if (env->current_module) {
-                free(env->current_module);
-            }
-            env->current_module = strdup(item->as.module_decl.name);
+            /* I retain the declaration name for callers that save the current context. */
+            env->current_module = env_own_checker_allocation(env, strdup(item->as.module_decl.name));
             continue;
         }
         
@@ -9419,11 +9416,8 @@ bool type_check_module(ASTNode *program, Environment *env) {
         
         /* Handle module declaration */
         if (item->type == AST_MODULE_DECL) {
-            /* Set current module context */
-            if (env->current_module) {
-                free(env->current_module);
-            }
-            env->current_module = strdup(item->as.module_decl.name);
+            /* I retain the declaration name for callers that save the current context. */
+            env->current_module = env_own_checker_allocation(env, strdup(item->as.module_decl.name));
             continue;
         }
         
@@ -9693,8 +9687,7 @@ sdef.is_pub = item->as.struct_def.is_pub;            /* Propagate public visibil
                 }
             }
             
-            /* Duplicate variant values */
-            edef.variant_values = malloc(sizeof(int) * edef.variant_count);
+            /* Copy the variant values into the existing buffer. */
             if (item->as.enum_def.variant_values) {
                 for (int j = 0; j < edef.variant_count; j++) {
                     edef.variant_values[j] = item->as.enum_def.variant_values[j];
@@ -10037,6 +10030,7 @@ register_function_pass2:;
                 Type element_type = item->as.function.params[j].element_type;
                 TypeInfo *param_type_info = item->as.function.params[j].type_info;
                 Value val;
+                StructValue record_placeholder = {0};
 
                 /* Register HashMap<K,V> instantiation for parameters */
                 if (param_type == TYPE_HASHMAP && param_type_info) {
@@ -10075,7 +10069,9 @@ register_function_pass2:;
                     env_own_checker_allocation(env, val.as.array_val);
                     env_own_checker_allocation(env, val.as.array_val->data);
                 } else if (param_type == TYPE_STRUCT) {
-                    val = create_struct(item->as.function.params[j].struct_type_name, NULL, NULL, 0);
+                    /* The environment copies this placeholder when it binds the parameter. */
+                    record_placeholder.struct_name = item->as.function.params[j].struct_type_name;
+                    val = (Value){.type = VAL_STRUCT, .as.struct_val = &record_placeholder};
                 } else if (param_type == TYPE_UNION) {
                     /* For union parameters, create empty union value */
                     val = create_void();  /* Placeholder */
@@ -10100,6 +10096,7 @@ register_function_pass2:;
                 } else {
                     env_define_var(env, item->as.function.params[j].name, param_type, false, val);
                 }
+
                 
                 /* If parameter is a struct or union, store the type name */
                 Symbol *param_sym = env_get_var(env, item->as.function.params[j].name);

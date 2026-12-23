@@ -485,6 +485,18 @@ void env_reclaim_static_arrays(Environment *env) {
 }
 
 /* Free environment */
+/* Every EnumDef producer (typechecker, eval) hands me heap copies of all of
+ * its strings, including module_name (#1638). */
+static void env_release_enum_def(EnumDef *enum_def) {
+    free(enum_def->name);
+    free(enum_def->original_name);
+    free(enum_def->module_name);
+    for (int j = 0; enum_def->variant_names && j < enum_def->variant_count; j++)
+        free(enum_def->variant_names[j]);
+    free(enum_def->variant_names);
+    free(enum_def->variant_values);
+}
+
 void free_environment(Environment *env) {
     checked_borrow_end(env);
     nl_service_ownership_free(env->service_ownership);
@@ -545,15 +557,7 @@ void free_environment(Environment *env) {
         env->enum_imports = item->next;
         free(item->name); free(item->owner_module); free(item->target_name); free(item);
     }
-    for (int i = 0; i < env->enum_count; i++) {
-        free(env->enums[i].name);
-        free(env->enums[i].original_name);
-        for (int j = 0; j < env->enums[i].variant_count; j++) {
-            free(env->enums[i].variant_names[j]);
-        }
-        free(env->enums[i].variant_names);
-        free(env->enums[i].variant_values);
-    }
+    for (int i = 0; i < env->enum_count; i++) env_release_enum_def(&env->enums[i]);
     free(env->enums);
     
     /* Free unions */
@@ -1446,12 +1450,14 @@ StructDef *env_get_struct(Environment *env, const char *name) {
 /* Define enum */
 void env_define_enum(Environment *env, EnumDef enum_def) {
     if (!env || !enum_def.name) {
+        env_release_enum_def(&enum_def);
         return;  /* Invalid enum definition */
     }
     
     /* Check if enum already exists - prevent duplicates */
     if (env_get_enum(env, enum_def.name) != NULL) {
-        /* Enum already defined - skip duplicate registration */
+        /* I own the rejected duplicate's copies and release them (#1638). */
+        env_release_enum_def(&enum_def);
         return;
     }
     
