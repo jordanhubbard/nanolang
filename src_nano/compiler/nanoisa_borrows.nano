@@ -3089,6 +3089,28 @@ pub fn nanoisa_borrow_lower(parser: Parser, shadows: bool, first_shadow: int, co
     set nb_borrow_calls [] set nb_borrow_arguments [] set nb_borrow_ordinals [] set nb_read_ids [] set nb_write_ids []
     return NanoisaBorrowLowering { text: result, sites: sites, reads: reads, writes: writes, sources: sources }
 }
+# I split byte metadata into even hexadecimal chunks below the assembler limit.
+pub fn nisa_metadata_chunks(name: string, bytes: string) -> string {
+    let mut out: string = ""
+    let mut start: int = 0
+    while (< start (str_length bytes)) {
+        let mut length: int = (- (str_length bytes) start)
+        if (> length 2048) { set length 2048 }
+        set out (+ out (+ (+ "." name) (+ " \"" (+ (str_substring bytes start length) "\"\n"))))
+        set start (+ start length)
+    }
+    return out
+}
+shadow nisa_metadata_chunks {
+    assert (== (nisa_metadata_chunks "layouts" "0102") ".layouts \"0102\"\n")
+    assert (== (nisa_metadata_chunks "layouts" "") "")
+    let mut bytes: string = ""
+    let mut i: int = 0
+    while (< i 1025) { set bytes (+ bytes "ab") set i (+ i 1) }
+    let first: string = (+ ".ownership \"" (+ (str_substring bytes 0 2048) "\"\n"))
+    assert (== (nisa_metadata_chunks "ownership" bytes) (+ first ".ownership \"ab\"\n"))
+}
+
 fn nanoisa_borrow_emit_impl(parser: Parser, shadows: bool, first_shadow: int) -> string {
     if (> parser.services_count 0) { let _: int = (nb_fail "resolved File service declarations") return "" }
     set nb_effect_keys [] set nb_effect_owners [] set nb_effect_operations []
@@ -3368,8 +3390,8 @@ fn nanoisa_borrow_emit_impl(parser: Parser, shadows: bool, first_shadow: int) ->
         set prelude (+ prelude (+ ".string \"" (+ (nb_escape_string (at nb_strings i)) "\"\n")))
         set i (+ i 1)
     }
-    set prelude (+ prelude (+ ".layouts \"" (+ layouts "\"\n")))
-    set prelude (+ prelude (+ ".ownership \"" (+ ownership "\"\n")))
+    set prelude (+ prelude (nisa_metadata_chunks "layouts" layouts))
+    set prelude (+ prelude (nisa_metadata_chunks "ownership" ownership))
     return (+ prelude (+ functions (+ parameters affine_uses)))
 }
 fn nb_fixture() -> Parser {
