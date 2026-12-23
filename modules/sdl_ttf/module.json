@@ -15,6 +15,7 @@
   "pkg_config": [
     "SDL2_ttf"
   ],
+  "ldflags_windows": ["-lc++"],
   "system_packages": [
     "sdl2",
     "sdl2_ttf"
