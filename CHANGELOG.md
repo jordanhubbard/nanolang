@@ -4914,3 +4914,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-23T05:48:56Z] I build and test my checked StringBuilder provider before the Forth interpreter case in the native release suite (#1685, #1192). (task:01a28850, by:Software Engineer/software_engineer)
 - [2026-12-23T06:47:33Z] I drain deferred NanoVM arrays before tearing down the VM heap (#1766, #1053). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-23T08:49:20Z] I inherit native link flags in my mixed-layout descriptor fixture and record the hosted sanitizer cutoff (#1757, #1053). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-23T09:01:51Z] I replay my three-platform release gate (#1684) against passing and partial GitHub runs and record the remaining main integration and hub verification. (task:01a28850, by:Software Engineer/software_engineer)
