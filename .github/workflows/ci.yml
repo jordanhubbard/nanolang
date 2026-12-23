@@ -1,0 +1,76 @@
+name: My Linux Stage 1 comparison at a fixed CPU budget
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pair:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    env:
+      START_SHA: a2cd35590bb7703a37d8d68c0ad29fdc87907bc2
+      TERMINAL_SHA: 9c8ce6c81cd867ba40c1dc982d182f5a4ba9dcd3
+    steps:
+      - name: Check out my replay driver
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Prepare three independent historical checkouts
+        run: |
+          set -euo pipefail
+          runs="$RUNNER_TEMP/issue-1746"
+          mkdir -p "$runs/evidence"
+          {
+            date -u --iso-8601=seconds
+            uname -a
+            lscpu
+            docker version
+            git rev-parse HEAD
+            sha256sum replay/*.patch replay/*.py replay/*.sh replay/Dockerfile
+          } > "$runs/evidence/worker.txt"
+          test "${{ runner.environment }}" = github-hosted
+          test "$(uname -m)" = x86_64
+          git init -q "$runs/historical"
+          git -C "$runs/historical" fetch --depth=1 --no-tags https://github.com/jordanhubbard/nanolang "$START_SHA" "$TERMINAL_SHA"
+          git -C "$runs/historical" switch --detach "$START_SHA"
+          cp -a "$runs/historical" "$runs/host-closure"
+          cp -a "$runs/historical" "$runs/field-lookup"
+          for label in historical host-closure field-lookup; do
+            mkdir -p "$runs/evidence/$label"
+          done
+          docker build -t stage1-replay:1746 replay 2>&1 | tee "$runs/evidence/image-build.log"
+          docker image inspect --format '{{.Id}} {{json .RepoDigests}}' stage1-replay:1746 > "$runs/evidence/image.txt"
+      - name: Observe my historical, host-closure and field-lookup runs
+        run: |
+          set -euo pipefail
+          runs="$RUNNER_TEMP/issue-1746"
+          python3 "$GITHUB_WORKSPACE/replay/observe.py" "$runs" &
+          observer=$!
+          trap 'kill "$observer" 2>/dev/null || true' EXIT
+          declare -a pids=()
+          for label in historical host-closure field-lookup; do
+            docker run --rm --network none --cpus=.55 --user "$(id -u):$(id -g)" -e HOME=/tmp \
+              -v "$runs:/runs" -v "$GITHUB_WORKSPACE/replay:/driver:ro" stage1-replay:1746 \
+              bash /driver/observe-generation.sh "$label" > "$runs/evidence/$label/terminal.log" 2>&1 &
+            pids+=("$!")
+          done
+          failed=0
+          for pid in "${pids[@]}"; do
+            if ! wait "$pid"; then failed=1; fi
+          done
+          for label in historical host-closure field-lookup; do
+            echo "$label"
+            tail -35 "$runs/evidence/$label/terminal.log"
+          done
+          exit "$failed"
+      - name: Retain my command, phase, guard and verification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: issue-1746-linux-cpu-budget-replays
+          path: ${{ runner.temp }}/issue-1746/evidence/
+          if-no-files-found: error
+          retention-days: 90

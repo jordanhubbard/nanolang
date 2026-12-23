@@ -1,0 +1,162 @@
+diff --git a/modules/compiler_support/compiler_support.c b/modules/compiler_support/compiler_support.c
+index d39b27a5ea015c16c255a1f6ef1b2c4ab0191176..a68b01e9e48dcdf951d14e3180d4cbf0a6441a72 100644
+--- a/modules/compiler_support/compiler_support.c
++++ b/modules/compiler_support/compiler_support.c
+@@ -2,6 +2,7 @@
+ #define _GNU_SOURCE
+ #endif
+ #include "compiler_support.h"
++#include "../../src/cJSON.h"
+ #include "../../src/module_builder.h"
+ #include <stdio.h>
+ #include <stdlib.h>
+@@ -69,6 +70,25 @@ const char *nlc_module_artifact(const char *source_path) {
+     metadata = module_load_metadata(source);
+     if (!metadata || !metadata->name || !metadata->name[0] ||
+         metadata->c_sources_count == 0) goto done;
++    const char *guard = getenv("NANOLANG_BOOTSTRAP_NO_CC");
++    const char *pins = getenv("NANOLANG_BOOTSTRAP_PINNED_HOSTS");
++    if (guard && !strcmp(guard, "1")) {
++        /* I reuse the bootstrap driver's verified seed closure. An absent
++         * binding cannot request a build from the mutable cache pointer. */
++        if (!pins) goto done;
++        cJSON *closure = cJSON_ParseWithOpts(pins, NULL, 1);
++        const char *path = cJSON_GetStringValue(
++            cJSON_GetObjectItemCaseSensitive(closure, metadata->module_dir));
++        if (path && path[0] == '/') {
++            snapshot = realpath(path, NULL);
++            if (snapshot && strcmp(snapshot, path) != 0) {
++                free(snapshot);
++                snapshot = NULL;
++            }
++        }
++        cJSON_Delete(closure);
++        goto verify;
++    }
+     build = module_build(NULL, metadata);
+     if (!build || !build->object_file || !(generation = strdup(build->object_file))) goto done;
+     slash = strrchr(generation, '/');
+@@ -92,6 +112,7 @@ const char *nlc_module_artifact(const char *source_path) {
+         goto done;
+     }
+     snapshot = realpath(library, NULL);
++verify:
+     if (snapshot && (stat(snapshot, &st) != 0 || !S_ISREG(st.st_mode))) {
+         free(snapshot);
+         snapshot = NULL;
+diff --git a/scripts/bootstrap_nanoisa.py b/scripts/bootstrap_nanoisa.py
+index a55454bfbd2a09c73e1e00e9649d794016f73e73..099a11ae31c0bb62d9d1725c3a7e84e69ce1b6db 100644
+--- a/scripts/bootstrap_nanoisa.py
++++ b/scripts/bootstrap_nanoisa.py
+@@ -21,6 +21,20 @@ HOST_MODULES = ('compiler_support', 'nanoisa', 'std', 'file_source_inputs',
+                 'file_source_catalog', 'file_product')
+ 
+ 
++def pinned_host_libraries(root, hosts):
++    """I bind each declared compiler module directory to its verified seed library."""
++    libraries = {}
++    for library in hosts:
++        path = Path(library)
++        name = path.name.removeprefix('lib').split('.')[0]
++        directory = str((root / 'modules' / name).resolve())
++        if (name not in HOST_MODULES or not path.is_absolute() or
++                not path.parent.name.startswith('.nano-gen-') or directory in libraries):
++            raise RuntimeError(f'I cannot pin this host artifact: {library}.')
++        libraries[directory] = library
++    return libraries
++
++
+ def digest(path):
+     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+ 
+@@ -141,7 +155,10 @@ class Bootstrap:
+     def generation(self, label, compiler):
+         self.check_inputs()
+         output = self.work / f'{label}.nvm'
+-        env = {**self.guarded_environment(), 'NANOLANG_BOOTSTRAP_NO_CC': '1'}
++        pins = pinned_host_libraries(self.root, self.manifest['hosts'])
++        env = {**self.guarded_environment(),
++               'NANOLANG_BOOTSTRAP_NO_CC': '1',
++               'NANOLANG_BOOTSTRAP_PINNED_HOSTS': json.dumps(pins)}
+         self.run(label, [self.root / 'bin/nano_vm', compiler, '--',
+                         'src_nano/nanoc_v06.nano', '--emit-nvm', '-o', output], env)
+         self.run(label + '-verify', [self.root / 'bin/nano_vm', '--verify-only', output])
+@@ -205,11 +222,9 @@ class Bootstrap:
+         self.run('seed-verify', [self.root / 'bin/nano_vm', '--verify-only', seed])
+         self.manifest['hosts'] = self.imports(seed)
+         retained = {}
+-        for library in self.manifest['hosts']:
++        for library in pinned_host_libraries(self.root, self.manifest['hosts']).values():
+             path = Path(library)
+             name = path.name.removeprefix('lib').split('.')[0]
+-            if not path.parent.name.startswith('.nano-gen-') or name not in metadata:
+-                raise RuntimeError(f'I cannot pin this host artifact: {library}.')
+             inputs = retained_input_names(name, metadata[name])
+             retained[str(path.parent.parent)] = inputs
+             retained[str(path.parent)] = [value for value in inputs if value.endswith(".o")]
+diff --git a/tests/bootstrap_native_guard.py b/tests/bootstrap_native_guard.py
+index 621a1d87586d47157fda13ff0a92811fb178ed54..82f9231c30aef74a4582b792c577f4c27d958c3d 100644
+--- a/tests/bootstrap_native_guard.py
++++ b/tests/bootstrap_native_guard.py
+@@ -1,4 +1,5 @@
+ """I distinguish native host artifact work from NanoLang-generated C in bootstrap checks."""
++import hashlib
+ import json
+ import os
+ import sys
+@@ -17,14 +18,27 @@ def retained_input_names(name, metadata):
+     return sorted(set(names))
+ 
+ 
++def rejected_input_identity(argument, path, admitted):
++    identity = {'argument': argument, 'resolved': str(path), 'admitted': admitted}
++    try:
++        if path.is_file():
++            digest = hashlib.sha256()
++            with path.open('rb') as source:
++                for block in iter(lambda: source.read(65536), b''):
++                    digest.update(block)
++            identity['sha256'] = digest.hexdigest()
++    except OSError as error:
++        identity['read_error'] = str(error)
++    return identity
++
++
+ def main(config):
+     args = sys.argv[1:]
+     probe = any(arg in ('-E', '-###', '-print-prog-name=as', '--version',
+                                   '-Wl,--version', '-Wl,-version_details') for arg in args)
+     active = os.environ.get('NANOLANG_BOOTSTRAP_NO_CC') == '1'
+ 
+-    def host_input(value):
+-        path = Path(value).resolve()
++    def host_input(path):
+         if str(path) in config['native_sources']:
+             return True
+         retained_file = config.get('retained_host_inputs')
+@@ -59,11 +73,20 @@ def main(config):
+         primary = os.environ.get('NANO_AS_CAPTURE_PRIMARY')
+         if primary:
+             inputs.append(primary)
+-        if not probe and (not inputs or not all(host_input(value) for value in inputs)):
+-            with open(config['native_marker'], 'a') as log:
+-                log.write(json.dumps({'message': 'I rejected unclassified compiler work.',
+-                                      'inputs': inputs, 'options': [arg for arg in args if arg.startswith('-')]}) + '\n')
+-            sys.exit(91)
++        if not probe:
++            paths = [Path(value).resolve() for value in inputs]
++            admitted = [host_input(path) for path in paths]
++            if not admitted or not all(admitted):
++                identities = [rejected_input_identity(value, path, allowed)
++                              for value, path, allowed in zip(inputs, paths, admitted)]
++                record = {'message': 'I rejected unclassified compiler work.',
++                          'argv': sys.argv, 'compiler_argv': config['compiler'] + args,
++                          'cwd': os.getcwd(), 'assembler_primary': primary,
++                          'inputs': inputs, 'options': [arg for arg in args if arg.startswith('-')],
++                          'input_identities': identities}
++                with open(config['native_marker'], 'a') as log:
++                    log.write(json.dumps(record) + '\n')
++                sys.exit(91)
+         with open(config['probe_log'], 'a') as log:
+             log.write('host-cache-probe\n' if probe else 'native-host-artifact\n')
+     os.execvp(config['compiler'][0], config['compiler'] + args)
