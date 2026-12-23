@@ -9,6 +9,8 @@ RUN echo "641de77d8f142cfd62a1a6f964ba67b20754d3337c480efb529d086075a06c9a  /tmp
     && cat /usr/share/ca-certificates/mozilla/*.crt > /etc/ssl/certs/ca-certificates.crt \
     && rm /tmp/ca-certificates.deb
 COPY ubuntu.sources /etc/apt/sources.list.d/ubuntu.sources
+# I reuse the signed indexes for both installs. I keep compiler alternatives,
+# process diagnostics, and the hosted runner's numeric account identity.
 RUN rm -f /etc/apt/sources.list \
     && apt-get -o Acquire::Retries=2 -o APT::Update::Error-Mode=any update \
     && DEBIAN_FRONTEND=noninteractive apt-get -o Acquire::Retries=2 install -y --no-install-recommends \
@@ -17,12 +19,7 @@ RUN rm -f /etc/apt/sources.list \
        libsdl2-dev libsdl2-image-dev libsdl2-mixer-dev libsdl2-ttf-dev libutf8proc-dev \
        libncurses-dev libreadline-dev libevent-dev libuv1-dev libbullet-dev \
        libglfw3-dev libglew-dev freeglut3-dev gforth \
-    && dpkg-query -W -f='${Package}\t${Version}\t${Architecture}\n' > /etc/nanolang-ci-packages \
     && git config --system --add safe.directory /workspace \
-    && rm -rf /var/lib/apt/lists/*
-# I retain compiler alternatives and process diagnostics previously supplied by
-# the outer hosted image, and the hosted runner's numeric account identity.
-RUN apt-get -o Acquire::Retries=2 -o APT::Update::Error-Mode=any update \
     && DEBIAN_FRONTEND=noninteractive apt-get -o Acquire::Retries=2 install -y --no-install-recommends clang llvm lld nodejs libclang-rt-18-dev procps passwd \
     && useradd --uid 1001 --create-home --shell /bin/bash runner \
     && dpkg-query -W -f='${Package}\t${Version}\t${Architecture}\n' > /etc/nanolang-ci-packages \
