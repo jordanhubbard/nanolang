@@ -4621,3 +4621,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-23T02:12:38Z] I reuse one signed snapshot index refresh for both instrumented-image installs and record my hosted sanitizer retry (#1053, #1048). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-23T04:28:52Z] I retire C parser record-spread operands and statements in rejected blocks (#1765, #1053). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-23T06:47:33Z] I drain deferred NanoVM arrays before tearing down the VM heap (#1766, #1053). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-23T08:49:20Z] I inherit native link flags in my mixed-layout descriptor fixture and record the hosted sanitizer cutoff (#1757, #1053). (task:01a274ef, by:Software Engineer/software_engineer)
