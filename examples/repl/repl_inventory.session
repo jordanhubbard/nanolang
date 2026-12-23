@@ -1,0 +1,10 @@
+:load examples/repl/repl_inventory.nano
+let crate: Item = Item { name: "bolt", count: 10, price: 3 }
+(line_total crate)
+let topped: Item = (restock crate 4)
+topped.count
+(line_total topped)
+fn discount(total: int) -> int { return (- total (/ total 10)) } shadow discount { assert (== (discount 50) 45) }
+(discount (line_total topped))
+:env
+:quit

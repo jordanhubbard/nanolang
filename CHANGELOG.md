@@ -4578,5 +4578,31 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-19T06:38:51Z] I require the undeclared-root introspection probe to publish and return empty facts on NanoVM and sanitized native (#1188, PR #1657). (task:01a283e3, by:Software Engineer/software_engineer)
 - [2026-12-18T02:37:32Z] Issue #1133: JSON/filesystem native array adapters call producers/cleanups through the runtime's actual DynArray C types (shared NANO_DYN_ARRAY_ABI_TYPES declaration, ABI v1 unchanged); Clang function-type UBSan regression make test-array-adapter-function-types; follow-up #1673 (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-19T09:58:56Z] I verify the DynArray adapter fix and provision Clang's sanitizer runtime in my instrumented CI image (#1133, #1714). (task:01a2871c, by:Software Engineer/software_engineer)
+- [2026-12-18T10:27:05Z] v5.2.0 examples refresh (#1688): retired the MAC-ledger advanced/mac_* demos and the duplicate advanced/unsafe_demo; rebuilt 8 silently-excluded language examples; added ownership/borrows, records/unions, NanoISA tour (native = nano_vm = nvm2c), NSI File and Socket service, scripted REPL session and example-local native FFI examples; `# Grants:` headers drive service builds and VM coverage; `make test-examples-index` keeps docs/EXAMPLES_INDEX.md and the userguide pages aligned; fixed a spurious E0036 for borrow arguments in emitted C bodies (task:01a287cb, by:Software Engineer/software_engineer)
+- [2026-12-19T17:49:09Z] I reconcile the v5.2.0 examples PR with main and preserve compiler diagnostics in the VM example reporting test (#1688) (task:01a288bf, by:Software Engineer/software_engineer)
+
+- [2026-12-19T12:15:55Z] I classify hosted CI failures, bound targeted reruns, and retain qualification logs and resource measurements. (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-20T16:50:59Z] I check the logged sanitizer shell and known host shells in my immutable image smoke test (#1736). (task:01a2940d, by:Software Engineer/software_engineer)
+
+- [2026-12-20T19:08:31Z] I carry the #1732 interpreter HashMap destructor repair onto main for #1295 and keep the C and cross-environment custody checks. (task:01a274ef, by:Software Engineer/software_engineer)
+
+- [2026-12-20T14:36:18Z] I keep C-keyword locals and parameters distinct from source names that use my native spelling prefix (#1254) (task:01a274ef, by:Software Engineer/software_engineer)
+
+- [2026-12-18T17:30:52Z] Issue #1635: type result_unwrap payloads of module-bound std Result so native == on Result<string,...> lowers to strcmp (clang -Wstring-compare, GCC pointer compare); add make test-native-result-string-equality; split macOS-only resource-effect-checker shadow failure to #1702 (task:01a28259, by:Software Engineer/software_engineer)
+
+- [2026-12-19T10:03:42Z] I release activation-owned binding metadata in C interpreter calls, handlers, and for-in loops, with exact allocation checks in test-eval (#1139) (task:01a2871c, by:Software Engineer/software_engineer)
+
+- [2026-12-21T07:07:06Z] I verify my hosted Ubuntu qualification resource and log receipts and classify stalled snapshot downloads and Darwin capture-tool refusals (task:01a274ef, by:Software Engineer/software_engineer)
+
+- [2026-12-21T19:38:33Z] I read ANSI job logs with current and older GitHub CLI versions and report unexpected retrieval errors (#1048). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-19T11:51:27Z] I record the live merge rules and proposed qualification contexts and audit both against GitHub under #1051 (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-21T09:34:00Z] I schedule all proposed merge checks on documentation-only pull requests and test the workflow names against the ruleset proposal. (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-21T19:34:22Z] I check the active bootstrap shadow deadlines and reconcile my proposed merge-check workflows with main (#1051). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-21T22:57:58Z] I reconcile the proposed merge-check workflows with main and preserve its changelog entries (#1051). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-21T23:01:33Z] I wait for delayed release PR checks and require a successful sanitizer verdict under the proposed merge policy (#1051, #1755). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-21T23:02:46Z] I size the sanitizer registration wait for both bootstrap stages and the unit-shard stage in the #1053 producer (#1755). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-22T09:38:07Z] I document how I verify hosted merge-check registration on a prose-only PR. (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-22T20:40:58Z] I record the hosted #1051 registration evidence and the outstanding sanitizer wait and producer requirements. (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-18T07:53:20Z] Declared v5.2.0 required release platforms linux/amd64, macos/arm64 (xcode-27) and windows/arm64 with release targets and release/pre-release workflows in vteam.project.json; added release-platform-matrix.yml and scripts/release_platform_gate.py, which refuse partial-platform promotion from leg receipts and live hub ci/status; make test-release-platform-gate (#1684, follow-up #1685) (task:01a287c8, by:Operations Engineer/operations_engineer)
 - [2026-12-19T15:51:33Z] I refresh my draft release platform matrix against main and require a completed run, unique passing platform jobs, and aggregate verification (#1684, PR #1686). (task:01a28850, by:Software Engineer/software_engineer)
+- [2026-12-23T10:06:18Z] I reconcile my three-platform release gate draft with main and verify it against the merged publication workflow (#1684). (task:01a28850, by:Software Engineer/software_engineer)
