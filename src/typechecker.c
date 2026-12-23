@@ -1094,6 +1094,7 @@ static const char *inferred_list_constructor_element(ASTNode *expr, Environment 
     return sdef ? sdef->name : edef ? edef->name : NULL;
 }
 
+/* I borrow names from the AST or the environment. */
 const char *get_struct_type_name(ASTNode *expr, Environment *env) {
     if (expr && expr->type == AST_IDENTIFIER) {
         Symbol *symbol = env_get_var_visible_at(env, expr->as.identifier, expr->line, expr->column);
@@ -1263,7 +1264,7 @@ const char *get_struct_type_name(ASTNode *expr, Environment *env) {
                                                     if ((concrete->base_type == TYPE_STRUCT || concrete->base_type == TYPE_UNION) &&
                                                         concrete->generic_name) {
                                                         free(union_name);
-                                                        return strdup(concrete->generic_name);
+                                                        return concrete->generic_name;
                                                     }
                                                 }
                                             }
@@ -1276,7 +1277,7 @@ const char *get_struct_type_name(ASTNode *expr, Environment *env) {
                             /* Non-generic union (or unresolved generic): return declared struct/union name when available */
                             if ((field_type == TYPE_STRUCT || field_type == TYPE_UNION || field_type == TYPE_ENUM) && field_type_name) {
                                 free(union_name);
-                                return strdup(field_type_name);
+                                return field_type_name;
                             }
                         }
                     }
@@ -1299,7 +1300,7 @@ const char *get_struct_type_name(ASTNode *expr, Environment *env) {
                     if ((sdef->field_types[i] == TYPE_STRUCT || sdef->field_types[i] == TYPE_UNION || sdef->field_types[i] == TYPE_ENUM) &&
                         sdef->field_type_names && sdef->field_type_names[i]) {
                         /* Return the struct type name for this field */
-                        return strdup(sdef->field_type_names[i]);
+                        return sdef->field_type_names[i];
                     }
                     /* Field is not a struct, or type name not available */
                     return NULL;
@@ -3745,11 +3746,13 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
                                     free(type_name);
                                     return TYPE_LIST_GENERIC;  /* Returns List<Type> */
                                 } else if (strcmp(operation, "get") == 0) {
-                                    /* Set struct type name on the call node for field access */
-                                    if (!edef && sdef) {
-                                        expr->as.call.return_struct_type_name = strdup(type_name);
+                                    char **result_name = &expr->as.call.return_struct_type_name;
+                                    if (!edef && sdef && (!*result_name || strcmp(*result_name, type_name))) {
+                                        free(*result_name);
+                                        *result_name = type_name;
+                                    } else {
+                                        free(type_name);
                                     }
-                                    free(type_name);
                                     return edef ? TYPE_ENUM : TYPE_STRUCT;  /* Returns element type */
                                 } else if (strcmp(operation, "length") == 0 || strcmp(operation, "capacity") == 0) {
                                     free(type_name);
