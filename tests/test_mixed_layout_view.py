@@ -6,6 +6,8 @@ import subprocess
 import tempfile
 import unittest
 
+from tests.native_process import native_link_flags
+
 ROOT = Path(__file__).resolve().parents[1]
 
 class MixedLayoutView(unittest.TestCase):
@@ -32,7 +34,7 @@ class MixedLayoutView(unittest.TestCase):
             executable = work / 'describe'
             self.command([*common, 'tests/nanoisa/test_mixed_layout_view.c', *objects,
                           *shlex.split(os.environ['MIXED_LINK_OBJECTS']),
-                          '-lm', '-lcrypto', '-o', executable])
+                          *native_link_flags(), '-lm', '-lcrypto', '-o', executable])
             result = self.command([executable])
             self.assertIn('mixed descriptor checks passed; no module execution', result.stdout)
             print(result.stdout, end='')
