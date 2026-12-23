@@ -1808,6 +1808,10 @@ static int compile_file(const char *input_file, const char *output_file, Compile
 
 /* Main entry point */
 int main(int argc, char *argv[]) {
+#ifdef _WIN32
+    int worker_status = nl_service_shadow_worker();
+    if (worker_status >= 0) return worker_status;
+#endif
     /* Store argc/argv for runtime access */
     g_argc = argc;
     g_argv = argv;

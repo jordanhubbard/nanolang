@@ -160,7 +160,12 @@ int nl_service_publish(const uint8_t *bytes,size_t size,const NlServiceShadow *s
     if(emitted!=0) {
         fprintf(stderr,"I cannot validate service output: %s\n",diagnostic);return 1;
     }
-    char *parent=strdup(options->output?options->output:"/tmp/nano-file-run");
+    const char *temporary = "/tmp";
+#ifdef _WIN32
+    temporary = getenv("TMPDIR");
+    if (!temporary || !*temporary) { free(native); return 1; }
+#endif
+    char *parent=options->output?strdup(options->output):joined(temporary,"nano-file-run");
     if(!parent){free(native);return 1;}
     char *slash=strrchr(parent,'/');
     if(!slash)strcpy(parent,".");else if(slash==parent)slash[1]=0;else *slash=0;
@@ -208,9 +213,15 @@ int nl_service_publish(const uint8_t *bytes,size_t size,const NlServiceShadow *s
             int fd=open(source,O_CREAT|O_EXCL|O_WRONLY,0600);if(fd<0)goto done;
             bool written=write_bytes(fd,native,strlen(native)) && (mixed?write_mixed_launcher(fd,&policy):write_bytes(fd,websocket?websocket_launcher:tcp?socket_launcher:launcher,strlen(websocket?websocket_launcher:tcp?socket_launcher:launcher)));
             if(close(fd))written=false;
-            if(!written || mkdir(include,0700) || symlink(root_source,link))goto done;
+            if(!written)goto done;
+#ifdef _WIN32
+            char *qinclude=module_quote_path(root_source);
+#else
+            if(mkdir(include,0700) || symlink(root_source,link))goto done;
+            char *qinclude=module_quote_path(directory);
+#endif
             char *qsource=module_quote_path(source),*qproduct=module_quote_path(product);
-            char *qinclude=module_quote_path(directory),*qarchive=module_quote_path(archive);
+            char *qarchive=module_quote_path(archive);
             char *command=NULL;
             /* I inherit build instrumentation unless my caller explicitly overrides it. */
             const char *ldflags=options->ldflags;
@@ -218,6 +229,9 @@ int nl_service_publish(const uint8_t *bytes,size_t size,const NlServiceShadow *s
             bool ready=qsource&&qproduct&&qinclude&&qarchive;
             if(ready)ready=module_append_fragment(&command,options->compiler?options->compiler:"cc") &&
                 module_append_fragment(&command,"-std=c11") &&
+#ifdef _WIN32
+                module_append_fragment(&command,"-DNL_SERVICE_SOURCE_TREE") &&
+#endif
                 module_append_fragment(&command,options->cflags?options->cflags:"-O1") &&
                 module_append_fragment(&command,"-I") && module_append_fragment(&command,qinclude) &&
                 module_append_fragment(&command,qsource) && module_append_fragment(&command,qarchive) &&
@@ -228,7 +242,13 @@ int nl_service_publish(const uint8_t *bytes,size_t size,const NlServiceShadow *s
             bool compiled=ready && compile_native(command);
             free(command);free(qsource);free(qproduct);free(qinclude);free(qarchive);
             if(!compiled || chmod(product,0700))goto done;
-            int completed=open(product,O_RDONLY);
+            int completed=open(product,
+#ifdef _WIN32
+                               O_RDWR
+#else
+                               O_RDONLY
+#endif
+                               );
             if(completed<0)goto done;
             bool synced=fsync(completed)==0;
             if(close(completed))synced=false;

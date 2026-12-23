@@ -229,6 +229,7 @@ ssize_t readlink(const char *path, char *buf, size_t size);
 int symlink(const char *target, const char *linkpath);
 int link(const char *target, const char *linkpath);
 char *mkdtemp(char *templ);
+FILE *nl_win_tmpfile(void);
 int fsync(int fd);
 int fdatasync(int fd);
 ssize_t pread(int fd, void *buf, size_t count, off_t offset);

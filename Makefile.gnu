@@ -89,7 +89,7 @@ override CFLAGS += $(NL_WIN_COMPAT_CFLAGS)
 # Windows gives the main thread 1 MiB of stack; Linux gives 8 MiB. My
 # recursive compiler passes overflowed it (0xC00000FD), so I reserve 16 MiB.
 NL_WIN_STACK_LDFLAGS := -Wl,--stack,16777216
-override LDFLAGS += $(NL_WIN_COMPAT_LIB) $(NL_WIN_SYSTEM_LIBS) $(NL_WIN_STACK_LDFLAGS) -static
+override LDFLAGS += $(abspath $(NL_WIN_COMPAT_LIB)) $(NL_WIN_SYSTEM_LIBS) $(NL_WIN_STACK_LDFLAGS) -static
 export NL_WINDOWS
 else
 NL_WINDOWS :=

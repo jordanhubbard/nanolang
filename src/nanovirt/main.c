@@ -141,6 +141,10 @@ static bool output_preserves_sources(const char *output, const char *input,
 #include "shadow_runner.h"
 
 int main(int argc, char **argv) {
+#ifdef _WIN32
+    int worker_status = nl_service_shadow_worker();
+    if (worker_status >= 0) return worker_status;
+#endif
     g_argc = argc;
     g_argv = argv;
     const char *input = NULL;

@@ -21,6 +21,10 @@ typedef struct {
     NlServiceShadowStatus status;
     size_t completed;
 } NlServiceShadowReport;
+#ifdef _WIN32
+/* I return -1 in the ordinary driver and a process exit code in my worker. */
+int nl_service_shadow_worker(void);
+#endif
 /* I create log_path exclusively, mode 0600, within the caller's private staging
  * directory. Existing paths are never replaced. The caller owns log cleanup.
  * Names and origins are hex encoded in durable selection/start/done records.

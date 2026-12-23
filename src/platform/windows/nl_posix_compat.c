@@ -238,6 +238,32 @@ char *mkdtemp(char *templ) {
     return NULL;
 }
 
+FILE *nl_win_tmpfile(void) {
+    char directory[MAX_PATH + 1], path[MAX_PATH + 1];
+    DWORD length = GetTempPathA((DWORD)sizeof(directory), directory);
+    if (length == 0 || length >= sizeof(directory)) { errno = ENOENT; return NULL; }
+    for (int attempt = 0; attempt < 100; ++attempt) {
+        unsigned long long random;
+        if (getentropy(&random, sizeof random) != 0) return NULL;
+        int n = snprintf(path, sizeof path, "%snano-%016llx.tmp", directory, random);
+        if (n < 0 || (size_t)n >= sizeof path) { errno = ENAMETOOLONG; return NULL; }
+        HANDLE handle = CreateFileA(path, GENERIC_READ | GENERIC_WRITE | DELETE, 0, NULL,
+                                    CREATE_NEW, FILE_ATTRIBUTE_TEMPORARY | FILE_FLAG_DELETE_ON_CLOSE, NULL);
+        if (handle == INVALID_HANDLE_VALUE) {
+            if (GetLastError() == ERROR_FILE_EXISTS) continue;
+            errno = EIO;
+            return NULL;
+        }
+        int fd = _open_osfhandle((intptr_t)handle, _O_RDWR | _O_BINARY | _O_NOINHERIT);
+        if (fd < 0) { CloseHandle(handle); return NULL; }
+        FILE *stream = _fdopen(fd, "w+b");
+        if (!stream) _close(fd);
+        return stream;
+    }
+    errno = EEXIST;
+    return NULL;
+}
+
 int fsync(int fd) {
     HANDLE handle = (HANDLE)_get_osfhandle(fd);
     if (handle == INVALID_HANDLE_VALUE) { errno = EBADF; return -1; }
@@ -1324,22 +1350,8 @@ static int nl_win_memstream_publish(nl_win_memstream *entry) {
 
 FILE *open_memstream(char **bufp, size_t *sizep) {
     if (!bufp || !sizep) { errno = EINVAL; return NULL; }
-    FILE *stream = tmpfile();
-    if (!stream) {
-        /* tmpfile() writes to the drive root; I fall back to TMPDIR. */
-        char directory[MAX_PATH + 1];
-        char path[MAX_PATH + 1];
-        DWORD length = GetTempPathA((DWORD)sizeof(directory), directory);
-        if (length == 0 || length >= sizeof(directory)) return NULL;
-        if (!GetTempFileNameA(directory, "nlm", 0, path)) return NULL;
-        HANDLE handle = CreateFileA(path, GENERIC_READ | GENERIC_WRITE, 0, NULL, CREATE_ALWAYS,
-                                    FILE_ATTRIBUTE_TEMPORARY | FILE_FLAG_DELETE_ON_CLOSE, NULL);
-        if (handle == INVALID_HANDLE_VALUE) return NULL;
-        int fd = _open_osfhandle((intptr_t)handle, _O_RDWR | _O_BINARY);
-        if (fd < 0) { CloseHandle(handle); return NULL; }
-        stream = _fdopen(fd, "w+b");
-        if (!stream) { _close(fd); return NULL; }
-    }
+    FILE *stream = nl_win_tmpfile();
+    if (!stream) return NULL;
     *bufp = NULL;
     *sizep = 0;
     AcquireSRWLockExclusive(&nl_win_memstream_lock);

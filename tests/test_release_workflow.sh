@@ -93,9 +93,26 @@ if [[ "$1 $2" == "pr view" && "$4 $5 $6" == "--json statusCheckRollup --jq" ]]; 
 fi
 if [[ "$1" == api ]]; then
     case "$2" in
+        --method) printf '%s\n' '42'; exit 0 ;;
+        repos/example/nanolang/actions/runs/42)
+            printf '%s\n' "$FAKE_EXAMPLES_RUN" | jq -r "$4"; exit ;;
         */rules/branches/*) printf '%s' "${FAKE_GH_RULES:-}" | tr ',' '\n'; exit 0 ;;
         *) echo '{"message":"Branch not protected","status":"404"}'; exit 1 ;;
     esac
+fi
+if [[ "$1 $2" == "repo view" ]]; then
+    printf '%s\n' 'example/nanolang'
+    exit 0
+fi
+if [[ "$1 $2" == "run watch" ]]; then
+    [[ "${FAKE_EXAMPLES_MODE:-}" != failed-run ]]
+    exit
+fi
+if [[ "$1 $2" == "run download" && "$3" == 42 && "$7" == examples-qualification-receipt ]]; then
+    if [[ "${FAKE_EXAMPLES_MODE:-}" != missing-receipt ]]; then
+        cp "$FAKE_EXAMPLES_RECEIPT" "$9/examples-qualification-v5.2.0.json"
+    fi
+    exit
 fi
 echo "unexpected gh call: $*" >&2
 exit 2
@@ -181,5 +198,38 @@ contexts=$(PATH="$work/bin:$PATH" bash -c 'source scripts/release.sh; release_re
     || fail "default release test target is not test-quick"
 [[ $(RELEASE_TEST_TARGET='test' bash -c 'source scripts/release.sh; release_test_target') == test ]] \
     || fail "RELEASE_TEST_TARGET is not honoured"
+
+candidate=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+run_url=https://github.com/example/nanolang/actions/runs/42
+run=$(jq -nc --arg sha "$candidate" --arg url "$run_url" '{
+    head_sha: $sha, html_url: $url, head_branch: "main", event: "workflow_dispatch",
+    path: ".github/workflows/pre-release-examples.yml"
+}')
+jq -n --arg sha "$candidate" --arg url "$run_url" '{
+    schema: "nanolang/examples-qualification-receipt@1", release: "v5.2.0", commit: $sha,
+    run_url: $url, verdict: "pass", unexpected_platforms: [],
+    failures_by_class: {build: [], test: [], infra: []},
+    expected_platforms: ["linux-x64", "linux-arm64", "macos-arm64", "windows-arm64"]
+} | .legs = [.expected_platforms[] | {platform: ., commit: $sha, run_url: $url,
+    verdict: "pass", exit_code: 0, class: null, failed_targets: [], examples_built: 194,
+    log_sha256: ("a" * 64)}]' > "$work/examples.json"
+
+run_examples() {
+    PATH="$work/bin:$PATH" FAKE_EXAMPLES_RUN="$1" FAKE_EXAMPLES_MODE="${2:-}" \
+        FAKE_EXAMPLES_RECEIPT="$work/examples.json" \
+        bash -c 'source scripts/release.sh; qualify_release_examples 5.2.0 "$1"' _ "$candidate" \
+        > "$work/out" 2>&1
+}
+run_examples "$run" || fail "refused the matching successful examples receipt"
+for mode in failed-run missing-receipt; do
+    if run_examples "$run" "$mode"; then fail "accepted examples in mode $mode"; fi
+done
+for selector in '.path = "other.yml"' '.head_branch = "qualify/other"' '.event = "push"' '.head_sha = "other"'; do
+    if run_examples "$(jq "$selector" <<< "$run")"; then fail "accepted different run metadata ($selector)"; fi
+done
+jq '(.legs[] | select(.platform == "windows-arm64") | .exit_code) = 2' \
+    "$work/examples.json" > "$work/failing-examples.json"
+mv "$work/failing-examples.json" "$work/examples.json"
+if run_examples "$run"; then fail "accepted a failed Windows leg"; fi
 
 printf 'release workflow checks passed\n'
