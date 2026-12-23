@@ -321,26 +321,25 @@ static void test_owned_artifact_execution(void) {
     FILE *file = fopen(path, "w");
     CHECK(file != NULL, "I write an owned artifact fixture");
     if (!file) { rmdir(directory); return; }
-    fputs("#include <stdint.h>\n#include <stdbool.h>\n#include <string.h>\n"
+    fputs("#include \"runtime/dyn_array.h\"\n#include <string.h>\n"
           "#include <stdlib.h>\n"
-          "typedef struct { int64_t length, capacity; int type; uint8_t width; void *data; } A;\n"
-          "#ifndef ABI_VERSION\n#define ABI_VERSION 1\n#endif\n"
+          "#ifndef ABI_VERSION\n#define ABI_VERSION NANO_DYN_ARRAY_ABI_VERSION\n#endif\n"
           "const uint32_t fs_walkdir__nano_array_abi = ABI_VERSION;\n"
           "static char value[] = \"retained\"; static char *items[] = {value};\n"
-          "static A array = {1, 1, 3, sizeof(char *), items};\n"
-          "A *fs_walkdir(const char *root) {\n"
-          " if (!strcmp(root, \"bad-layout\")) array.width = 1;\n"
+          "static DynArray array = {1, 1, ELEM_STRING, sizeof(char *), items};\n"
+          "DynArray *fs_walkdir(const char *root) {\n"
+          " if (!strcmp(root, \"bad-layout\")) array.elem_size = 1;\n"
           " return &array; }\n"
           "#ifndef OMIT_RELEASE\n"
-          "bool fs_walkdir_release(A *a) { if (a != &array) abort();\n"
+          "bool fs_walkdir_release(DynArray *a) { if (a != &array) abort();\n"
           " memset(value, 'x', sizeof(value)-1); return true; }\n#endif\n", file);
     CHECK(fclose(file) == 0, "I finish the artifact fixture");
-    snprintf(command, sizeof command, "cc -shared -fPIC -o %s %s", library, path);
+    snprintf(command, sizeof command, "cc -shared -fPIC -Isrc -o %s %s", library, path);
     CHECK(system(command) == 0, "I build the artifact fixture");
     for (int variant = 0; variant < 5; ++variant) {
         if (variant >= 3) {
-            snprintf(command, sizeof command, "cc -shared -fPIC %s -o %s %s",
-                     variant == 3 ? "-DABI_VERSION=99" : "-DOMIT_RELEASE", library, path);
+            snprintf(command, sizeof command, "cc -shared -fPIC -Isrc %s -o %s %s",
+                     variant == 3 ? "-DABI_VERSION=1" : "-DOMIT_RELEASE", library, path);
             CHECK(system(command) == 0, "I build an incompatible artifact fixture");
         }
         NvmModule *module = assemble_ok(

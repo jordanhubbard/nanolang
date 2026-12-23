@@ -74,10 +74,11 @@ static void empty_struct(void) {
     dyn_array_push_struct(a, &value, 0);
 }
 
-static void excessive_struct_width(void) {
+static void mismatched_struct_width(void) {
     DynArray *a = dyn_array_new(ELEM_STRUCT);
     char value[256] = {0};
     dyn_array_push_struct(a, value, sizeof value);
+    dyn_array_push_struct(a, value, sizeof value - 1);
 }
 
 static void expect_abort(void (*operation)(void)) {
@@ -117,11 +118,22 @@ int main(void) {
     gc_release(copy);
     gc_release(a);
 
-    struct Record { int64_t key, value; } record = {7, 42};
+    struct Record { int64_t key, padding[32], value; } record = {.key = 7, .value = 42};
     a = dyn_array_new(ELEM_STRUCT);
     for (int i = 0; i < 8; ++i) dyn_array_push_struct(a, &record, sizeof record);
     dyn_array_push_struct(a, dyn_array_get_struct(a, 0), sizeof record);
     assert(((struct Record *)dyn_array_get_struct(a, 8))->value == 42);
+    dyn_array_reserve(a, 40);
+    record.value = 99;
+    dyn_array_set_struct(a, 1, &record, sizeof record);
+    dyn_array_remove_at(a, 0);
+    assert(((struct Record *)dyn_array_get_struct(a, 0))->value == 99);
+    bool popped;
+    struct Record tail;
+    dyn_array_pop_struct(a, &tail, sizeof tail, &popped);
+    assert(popped && tail.key == 7 && tail.value == 42);
+    assert(dyn_array_length(a) == 7);
+    record.value = 42;
     gc_release(a);
     a = dyn_array_new(ELEM_STRUCT);
     dyn_array_reserve(a, 40);
@@ -163,7 +175,7 @@ int main(void) {
     expect_abort(overflow_reserve);
     expect_abort(overflow_struct);
     expect_abort(empty_struct);
-    expect_abort(excessive_struct_width);
+    expect_abort(mismatched_struct_width);
     gc_shutdown();
     puts("I passed native array allocation boundary tests.");
     return 0;

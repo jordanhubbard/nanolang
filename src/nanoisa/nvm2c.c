@@ -7728,10 +7728,13 @@ static void emit_regex_adapters(Nvm2cBuf *b, const NvmModule *mod) {
         if (host->result == TAG_VOID) nvm2c_printf(b, "    %s(%s);\n", host->name, arguments);
         else if (host->result == TAG_OPAQUE)
             nvm2c_printf(b, "    return (nmap_value){14, 0, (char *)%s(%s)};\n", host->name, arguments);
-        else if (host->result == TAG_ARRAY)
+        else if (host->result == TAG_ARRAY) {
+            nvm2c_printf(b, "    extern const uint32_t %s__nano_array_abi;\n"
+                "    if (%s__nano_array_abi != %u) NVM2C_ABORT();\n",
+                host->name, host->name, NANO_DYN_ARRAY_ABI_VERSION);
             nvm2c_printf(b, "    return %s(%s(%s));\n", contract->array_element == TAG_INT ?
                 "nhost_regex_integer_snapshot" : "nhost_regex_string_snapshot", host->name, arguments);
-        else if (host->result == TAG_STRING) {
+        } else if (host->result == TAG_STRING) {
             /* Both replacements return the borrowed input on refusal, else malloc-owned text. */
             nvm2c_printf(b, "    const char *value = %s(%s);\n", host->name, arguments);
             nvm2c_puts(b, "    if (value == a1) return nstr_copy(value);\n"
@@ -7820,10 +7823,10 @@ static void emit_walk_adapters(Nvm2cBuf *b, const NvmModule *mod) {
             "        if (!library) NVM2C_ABORT();\n");
         nvm2c_printf(b,
             "        const uint32_t *abi = (const uint32_t *)dlsym(library, \"%s__nano_array_abi\");\n"
-            "        if (!abi || *abi != 1) NVM2C_ABORT();\n"
+            "        if (!abi || *abi != %u) NVM2C_ABORT();\n"
             "        walk = (DynArray *(*)(%s))dlsym(library, \"%s\");\n"
             "        release = (bool (*)(DynArray *))dlsym(library, \"%s\");\n",
-            host->name, types, host->name, release_name);
+            host->name, NANO_DYN_ARRAY_ABI_VERSION, types, host->name, release_name);
         nvm2c_puts(b,
             "        if (!walk || !release) NVM2C_ABORT();\n"
             "        Dl_info producer, marker, companion;\n"

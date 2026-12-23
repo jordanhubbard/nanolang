@@ -8,6 +8,10 @@
 #include <stdint.h>
 #include "runtime/dyn_array.h"
 
+NANO_EXPORT_ARRAY_ABI(nl_regex_find_all);
+NANO_EXPORT_ARRAY_ABI(nl_regex_groups);
+NANO_EXPORT_ARRAY_ABI(nl_regex_split);
+
 typedef struct {
     regex_t compiled;
     int is_valid;

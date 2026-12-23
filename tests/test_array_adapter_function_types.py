@@ -27,7 +27,7 @@ RUNTIME = ["src/runtime/dyn_array.c", "src/runtime/gc.c", "src/runtime/gc_struct
 LOOK_ALIKE = ("typedef enum { nh_int=1, nh_float=2, nh_string=3, nh_bool=4,\n"
               "    nh_array=5, nh_struct=6, nh_pointer=7, nh_u8=8 } nh_element;\n"
               "typedef struct { int64_t length, capacity; nh_element elem_type;\n"
-              "    uint8_t elem_size; void *data; } nh_array_value;\n"
+              "    size_t elem_size; void *data; } nh_array_value;\n"
               "#define ELEM_STRING nh_string\n")
 
 
@@ -141,12 +141,13 @@ class ArrayAdapterFunctionTypes(unittest.TestCase):
         probe = self.work / "abi.c"
         probe.write_text(
             '#include "runtime/dyn_array.h"\n#include <stddef.h>\n'
-            '_Static_assert(NANO_DYN_ARRAY_ABI_VERSION == 1u, "version");\n'
+            '_Static_assert(NANO_DYN_ARRAY_ABI_VERSION == 2u, "version");\n'
             '_Static_assert(ELEM_INT == 1 && ELEM_FLOAT == 2 && ELEM_STRING == 3 && ELEM_BOOL == 4 &&\n'
             '  ELEM_ARRAY == 5 && ELEM_STRUCT == 6 && ELEM_POINTER == 7 && ELEM_U8 == 8, "values");\n'
             '_Static_assert(offsetof(DynArray, length) == 0 && offsetof(DynArray, capacity) == 8 &&\n'
-            '  offsetof(DynArray, elem_type) == 16 && offsetof(DynArray, elem_size) == 20 &&\n'
-            '  offsetof(DynArray, data) == 24 && sizeof(DynArray) == 32, "layout");\n'
+            '  offsetof(DynArray, elem_type) == 16 && offsetof(DynArray, elem_size) == 24 &&\n'
+            '  offsetof(DynArray, data) == 32 && sizeof(DynArray) == 40, "layout");\n'
+            '_Static_assert(sizeof(((DynArray *)0)->elem_size) == sizeof(size_t), "width");\n'
             'int main(void) { return 0; }\n')
         self.run_checked([*CLANG, "-std=c11", "-Wall", "-Wextra", "-Werror", "-Isrc", "-fsyntax-only", probe])
 

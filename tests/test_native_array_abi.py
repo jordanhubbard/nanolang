@@ -64,14 +64,14 @@ class NativeArrayAbi(unittest.TestCase):
         build_env = dict(os.environ)
         if sys.platform == "linux":
             build_env.setdefault("NANO_AS_CAPTURE_HELPER", str(ROOT / "bin/nano_as_capture.so"))
-        for version in (None, 1, 99):
+        for version in (None, 1, 2, 99):
             with self.subTest(route="artifact", version=version):
                 marker = "" if version is None else f"\nconst uint32_t fs_walkdir__nano_array_abi = {version};\n"
                 (provider / "walk.c").write_text(foreign + marker)
                 executable = directory / f"artifact-{version}"
                 self.run_ok([compiler, str(source), "-o", str(executable)], env=build_env)
                 result = subprocess.run([str(executable)], cwd=directory, capture_output=True, text=True, timeout=15)
-                if version == 1:
+                if version == 2:
                     self.assertEqual(result.returncode, 0, result.stderr)
                     self.assertIn("foreign entered", result.stderr)
                 else:
@@ -134,11 +134,11 @@ class NativeArrayAbi(unittest.TestCase):
                     continue
                 # I exercise deliberately incompatible FFI in subprocesses;
                 # these are native boundary fixtures, not interpreter shadows.
-                variants = [(version, False) for version in (None, 1, 99)]
+                variants = [(version, False) for version in (None, 1, 2, 99)]
                 if route == "shadow":
                     variants = [(99, False)]
                 if route == "direct":
-                    variants += [(version, True) for version in (None, 1, 99)]
+                    variants += [(version, True) for version in (None, 1, 2, 99)]
                 for version, static in variants:
                     with self.subTest(route=route, version=version, static=static):
                         library = directory / ("libfixture.dylib" if sys.platform == "darwin" else "libfixture.so")
@@ -175,7 +175,7 @@ class NativeArrayAbi(unittest.TestCase):
                         if route == "shadow":
                             self.assertEqual(result.returncode, 0, result.stderr)
                             self.assertNotIn("foreign entered", result.stdout)
-                        elif version == 99:
+                        elif version != 2:
                             self.assertNotEqual(result.returncode, 0)
                             self.assertNotIn("foreign entered", result.stdout)
                             self.assertIn("native array ABI", result.stderr)

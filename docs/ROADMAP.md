@@ -182,7 +182,9 @@ records the download, checksum, package metadata and Debian quickstart.
 - [x] Under #1688 I restore the grant reader in the isolated VM example reporting test on [PR #1692](https://github.com/jordanhubbard/nanolang/pull/1692). I reproduced the original missing-helper failure on the PR and verified the unchanged diagnostic expectations with the production helper loaded.
 - [x] I recheck the working branch at `dfed19aad`. My index covers 252 NanoLang sources in 33 directories, I lower all seven headline examples with their declared grants, and my File and Socket service demos both exit 42. My live NanoISA tour and scripted REPL pass. The [working-branch pre-release examples receipt](https://github.com/jordanhubbard/nanolang/actions/runs/50504816833) passes on all three platforms at `1f7e99ad1`. I track qualification of the updated PR separately in [run 50519583566](https://github.com/jordanhubbard/nanolang/actions/runs/50519583566).
 - [x] Under [#1689](https://github.com/jordanhubbard/nanolang/issues/1689) I emit an explicit continuation for successful guarded match arms and trap if a checked exhaustive match reaches the end without selecting an arm. I compiled and ran the reproduction under `nanoc_c` with its default warning policy on GCC and Clang. My `make test-cseed-match-totality` gate checks guard selection, fallback returns and continuation after a nested match.
-- [x] Under #1690 I preserve user union tags and payloads in `array<U>` literals and restore the checked union type in `for ... in`. With `make test-cseed-union-array` I test interpreted shadows and native execution for named, inferred, inline, returned, and empty arrays. I also test an array payload retained through a call. I track the native aggregate width limit under #1727.
+- [x] Under #1690 I preserve user union tags and payloads in `array<U>` literals and restore the checked union type in `for ... in`. With `make test-cseed-union-array` I test interpreted shadows and native execution for named, inferred, inline, returned, and empty arrays. I also test an array payload retained through a call. I verify wide union elements under #1727.
+- [x] Under #1690 and #1727 I test native union iteration and indexed record reads with elements wider than 255 bytes. My regression passes C-seed shadows, native execution, NanoVirt and NanoVM. My allocation gate checks wide strides through growth, reserve, clone, set, removal and pop.
+- [ ] Under [#1768](https://github.com/jordanhubbard/nanolang/issues/1768) I bind ordinary record values during C-seed shadow `for ... in`. At `184d8e53` a checked loop over `[Point { x: 42 }]` evaluates its binding as void and refuses publication. I require the shadow and native executable to observe the same field value.
 - [x] Under #1691 I verify bounded acyclic calls with positional value and borrow arguments, and execute them in NanoVM and `nvm2c`.
 - [x] Under #1691 I lower those calls, control flow, string output and executable main shadows with both NanoISA source producers.
 - [x] Under #1725 I run VM example compiler invocations from the repository root and build the compiler the eval shadows invoke.
@@ -5158,11 +5160,10 @@ their individual acceptance evidence closes them.
             under ASan/UBSan. All 26 existing array tests pass. The filesystem
             integration suite passes with its one host-path-limit skip.
             MAC `task_4f3df48b3bb966a5ec5b7239445d09e4`.
-          - [ ] Under #1727 I widen and version native array element-width metadata for
-            record and union arrays. My current one-byte width cannot represent
-            aggregates above 255 bytes; CUDA, OpenCL and SDL helper code duplicate
-            that native layout. I update those boundaries and their ABI tests
-            together, not just the core typedef.
+          - [x] Under #1727 I store native record and union array strides as
+            `size_t` in ABI version 2. I share the declaration with CUDA, OpenCL,
+            SDL and generated C adapters. My native and VM dispatch tests reject
+            legacy markers before entry, and my regex providers export version 2.
             MAC `task_83bd7cd20fc916a0140dd06c19a3e550`.
             - [x] I first remove duplicated GPU/SDL layouts and validate host
               transfer lengths against the declared integer-array storage.

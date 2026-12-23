@@ -128,8 +128,8 @@ DynArray* dyn_array_new_with_capacity(ElementType elem_type, int64_t initial_cap
     return arr;
 }
 
-/* Grow array capacity (maintains 32-byte alignment for SIMD) */
-static void dyn_array_grow(DynArray* arr) {
+/* I return the old buffer so an aggregate push can still copy a borrowed element. */
+static void *dyn_array_grow_storage(DynArray* arr) {
     if (arr->capacity <= 0 || arr->capacity > INT64_MAX / GROWTH_FACTOR)
         darray_allocation_failure();
     int64_t new_capacity = arr->capacity * GROWTH_FACTOR;
@@ -141,10 +141,15 @@ static void dyn_array_grow(DynArray* arr) {
         darray_allocation_failure();
     }
 
-    if (arr->length) memcpy(new_data, arr->data, (size_t)arr->length * arr->elem_size);
-    free(arr->data);
+    void *old_data = arr->data;
+    if (arr->length) memcpy(new_data, old_data, (size_t)arr->length * arr->elem_size);
     arr->data = new_data;
     arr->capacity = new_capacity;
+    return old_data;
+}
+
+static void dyn_array_grow(DynArray* arr) {
+    free(dyn_array_grow_storage(arr));
 }
 
 /* Push int */
@@ -594,25 +599,23 @@ DynArray *dyn_array_sorted(DynArray *arr) {
 DynArray* dyn_array_push_struct(DynArray* arr, const void* struct_ptr, size_t struct_size) {
     assert(arr != NULL && "DynArray: NULL array");
     assert(struct_ptr != NULL && "DynArray: NULL struct pointer");
-    /* My current native array ABI stores width in one byte. */
-    if (struct_size == 0 || struct_size > UINT8_MAX) darray_allocation_failure();
-    /* I snapshot a borrowed element before growth can invalidate its address. */
-    unsigned char snapshot[UINT8_MAX];
-    memcpy(snapshot, struct_ptr, struct_size);
+    if (struct_size == 0) darray_allocation_failure();
+    void *old_data = NULL;
     /* Auto-promote empty arrays to ELEM_STRUCT on first struct push.
      * This handles empty array literals [] whose element type couldn't
      * be inferred at compile time (e.g. bare [] passed as function args). */
     if (arr->length == 0 && arr->elem_type != ELEM_STRUCT) {
         arr->elem_type = ELEM_STRUCT;
-        if (arr->data) { free(arr->data); arr->data = NULL; }
+        old_data = arr->data;
+        arr->data = NULL;
         arr->elem_size = 0;
     }
-    assert(arr->elem_type == ELEM_STRUCT && "DynArray: Type mismatch");
+    if (arr->elem_type != ELEM_STRUCT) darray_allocation_failure();
 
     /* Set struct size and allocate on first push */
     if (arr->elem_size == 0) {
         size_t bytes;
-        if (!struct_size || !darray_storage_size(arr->capacity, struct_size, &bytes))
+        if (!darray_storage_size(arr->capacity, struct_size, &bytes))
             darray_allocation_failure();
         arr->data = darray_aligned_alloc(bytes);
         if (arr->data == NULL) {
@@ -624,12 +627,13 @@ DynArray* dyn_array_push_struct(DynArray* arr, const void* struct_ptr, size_t st
     if (arr->elem_size != struct_size) darray_allocation_failure();
     
     if (arr->length >= arr->capacity) {
-        dyn_array_grow(arr);
+        old_data = dyn_array_grow_storage(arr);
     }
     
     /* Copy struct into array */
     void* dest = (uint8_t*)arr->data + (arr->length * arr->elem_size);
-    memcpy(dest, snapshot, struct_size);
+    memmove(dest, struct_ptr, struct_size);
+    free(old_data);
     arr->length++;
     
     return arr;

@@ -9,7 +9,7 @@
 #include <string.h>
 
 /* I check linked references before calling or exposing a foreign function.
- * Missing declarations denote version 1, including in a future v2 host. */
+ * I treat a missing declaration as legacy ABI version 1. */
 static inline void nano_require_native_array_abi(void *function,
                                                 const char *declaration_name,
                                                 uint32_t expected,
