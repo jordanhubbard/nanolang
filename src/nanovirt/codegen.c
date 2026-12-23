@@ -89,6 +89,7 @@ typedef struct {
     ASTNode *body; /* I identify a source function independently of its short name. */
     CgGeneric *generic_owner; /* I keep each instantiation's nested body separate. */
     bool module_intrinsic;
+    bool owns_name;
 } FnEntry;
 
 typedef struct {
@@ -871,10 +872,32 @@ static void register_extern(CG *cg, const char *name, const char *module_name,
     ExternFn *ef = &cg->externs[cg->extern_count];
     ef->name = strdup(name);
     ef->module_name = strdup(module_name);
+    if (!ef->name || !ef->module_name) {
+        free(ef->name);
+        free(ef->module_name);
+        ef->name = NULL;
+        ef->module_name = NULL;
+        cg_error(cg, 0, "I could not retain foreign import lookup names");
+        return;
+    }
     ef->import_idx = imp_idx;
     ef->param_count = param_count;
     ef->return_tag = return_tag;
     cg->extern_count++;
+}
+
+/* register_extern is the only writer of the extern table and it owns
+ * private strdup copies of each lookup name. The NVM string pool already
+ * holds its own copies, and closure snapshots borrow this table, so I retire
+ * these names once, after every emission and metadata publication step. */
+static void cg_extern_names_free(CG *cg) {
+    for (int i = 0; i < cg->extern_count; i++) {
+        free(cg->externs[i].name);
+        free(cg->externs[i].module_name);
+        cg->externs[i].name = NULL;
+        cg->externs[i].module_name = NULL;
+    }
+    cg->extern_count = 0;
 }
 
 /* ── Module introspection inline compilation ───────────────────── */
@@ -5096,10 +5119,16 @@ static CodegenResult codegen_compile_emit(ASTNode *program, Environment *env,
                                 }
                             }
                             if (!qalready && cg.fn_count < MAX_FUNCTIONS) {
-                                cg.functions[cg.fn_count].name = strdup(qname);
-                                cg.functions[cg.fn_count].fn_idx = idx; /* same fn_idx! */
-                                cg.functions[cg.fn_count].body = mitem->as.function.body;
-                                cg.fn_count++;
+                                char *name = strdup(qname);
+                                if (!name) {
+                                    cg_error(&cg, mitem->line, "I could not retain the qualified function name");
+                                    continue;
+                                }
+                                FnEntry *entry = &cg.functions[cg.fn_count++];
+                                entry->name = name;
+                                entry->fn_idx = idx;
+                                entry->body = mitem->as.function.body;
+                                entry->owns_name = true;
                             }
                         }
                     }
@@ -5672,6 +5701,10 @@ static CodegenResult codegen_compile_emit(ASTNode *program, Environment *env,
     publish_passive(&cg);
     free(cg.code);
     while(cg.generics){CgGeneric *next=cg.generics->next;cg_generic_free(cg.generics);cg.generics=next;}
+    cg_extern_names_free(&cg);
+    for (int i = 0; i < cg.fn_count; ++i) {
+        if (cg.functions[i].owns_name) free(cg.functions[i].name);
+    }
 
     if (cg.had_error) {
         result.ok = false;

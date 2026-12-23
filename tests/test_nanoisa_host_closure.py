@@ -56,17 +56,18 @@ fn main() -> int {{
 
     def test_examples_shared_library_loads(self):
         # I exercise the examples rule as well as the compiler's module manifest.
-        library = ROOT / "modules/forth_see/.build/libforth_see.so"
-        built = subprocess.run([os.environ.get("MAKE", "make"), "-C", ROOT / "examples",
-                                "../modules/forth_see/.build/libforth_see.so"],
-                               cwd=ROOT, capture_output=True, timeout=180)
-        self.assertEqual(built.returncode, 0, built.stdout + built.stderr)
-        host = ctypes.CDLL(str(library))
-        see = host.nl_forth_see
-        see.argtypes = [ctypes.c_char_p, ctypes.c_char_p]
-        see.restype = ctypes.c_char_p
         with tempfile.TemporaryDirectory(prefix="nano-forth-load-") as tmp:
-            detail = see(b"dup", os.fsencode(Path(tmp) / "missing.nvm"))
+            work = Path(tmp).resolve()
+            library = work / "libforth_see.so"
+            built = subprocess.run([os.environ.get("MAKE", "make"), "-C", ROOT / "examples",
+                                    f"FORTH_SEE_BUILD_DIR={work}", library],
+                                   cwd=ROOT, capture_output=True, timeout=180)
+            self.assertEqual(built.returncode, 0, built.stdout + built.stderr)
+            host = ctypes.CDLL(str(library))
+            see = host.nl_forth_see
+            see.argtypes = [ctypes.c_char_p, ctypes.c_char_p]
+            see.restype = ctypes.c_char_p
+            detail = see(b"dup", os.fsencode(work / "missing.nvm"))
             self.assertIn(b"SEE: cannot load", detail)
 
 

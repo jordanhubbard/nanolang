@@ -7,6 +7,8 @@ import sys
 import tempfile
 import unittest
 
+from tests.native_process import native_link_flags
+
 ROOT = Path(__file__).resolve().parents[1]
 BIN = ROOT/'bin'
 
@@ -89,7 +91,7 @@ class EvalGlobalBindings(unittest.TestCase):
         yield 'nanoisa-vm', self.checked([BIN/'nano_vm', module])
         generated, native = directory/'nvm2c.c', directory/'nvm2c.native'
         self.checked([BIN/'nvm2c', module, '-o', generated])
-        runtime = [BIN/'nano_aot_runtime.o', '-lm']
+        runtime = [BIN/'nano_aot_runtime.o', *native_link_flags(), '-lm']
         if sys.platform.startswith('linux'):
             runtime += ['-Wl,--export-dynamic', '-ldl']
         self.checked([*shlex.split(os.environ.get('CC', 'cc')), '-std=c11', '-Wall', '-Wextra',
