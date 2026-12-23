@@ -325,16 +325,18 @@ stage_release_metadata() {
 }
 
 qualify_release_examples() (
-    local version=$1 candidate=$2 repo run_id run_url run_sha receipt_dir
+    local version=$1 candidate=$2 repo run_id run_url receipt_dir
     repo=$(gh repo view --json nameWithOwner -q .nameWithOwner) || return 1
     run_id=$(gh api --method POST \
         -H 'X-GitHub-Api-Version: 2026-03-10' \
         "repos/$repo/actions/workflows/pre-release-examples.yml/dispatches" \
         -f ref=main -f "inputs[release]=v$version" --jq .workflow_run_id) || return 1
     [[ "$run_id" =~ ^[0-9]+$ ]] || error "I require the hosted examples workflow run ID."
-    run_url=$(gh run view "$run_id" --repo "$repo" --json url -q .url) || return 1
-    run_sha=$(gh run view "$run_id" --repo "$repo" --json headSha -q .headSha) || return 1
-    [[ "$run_sha" == "$candidate" ]] || error "I dispatched examples for $run_sha, but I will tag $candidate. See $run_url."
+    run_url=$(gh api "repos/$repo/actions/runs/$run_id" --jq "
+        select(.path == \".github/workflows/pre-release-examples.yml\"
+            and .event == \"workflow_dispatch\" and .head_branch == \"main\"
+            and .head_sha == \"$candidate\") | .html_url") || return 1
+    [[ -n "$run_url" ]] || error "I require a main examples dispatch for $candidate (run $run_id)."
     info "I am qualifying examples at $candidate. See $run_url."
     gh run watch "$run_id" --repo "$repo" --exit-status || error "My examples workflow failed. See $run_url."
     receipt_dir=$(mktemp -d) || return 1

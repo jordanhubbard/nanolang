@@ -157,10 +157,15 @@ jobs:
         run: |
           make_args=()
           if [ "$RUNNER_OS" = Windows ]; then make_args=(CC=clang AR=llvm-ar); fi
+          checked_out=$(git rev-parse HEAD) || exit 1
+          if [ "$checked_out" != "$GITHUB_SHA" ]; then
+            echo "I require the workflow commit $GITHUB_SHA, got $checked_out." >&2
+            exit 1
+          fi
           python3 scripts/examples_qualification.py run \
             --release "$RELEASE" \
             --platform "${{ matrix.platform }}" \
-            --commit "${{ github.sha }}" \
+            --commit "$checked_out" \
             --setup-outcome "$SETUP" \
             --setup-log .test_output/examples-stage1.log \
             --run-url "$RUN_URL" \

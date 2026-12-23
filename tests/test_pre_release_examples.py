@@ -163,6 +163,8 @@ class ClassificationTests(unittest.TestCase):
                    "test", "shadow-test")
         self.check("Assertion failed at line 3, column 5\n", 2, "test", "assertion")
         self.check("Segmentation fault (core dumped)\n", 139, "test", "crash")
+        self.check("I will not publish after File shadow failure (status 3).\n",
+                   2, "test", "shadow-test")
 
     def test_build_signals(self):
         self.check("/tmp/x.c:12:3: error: unknown type name 'foo'\n", 2, "build", "c-compile")
@@ -175,6 +177,9 @@ class ClassificationTests(unittest.TestCase):
                    "build", "c-compile", setup="stage1-failure")
         self.check("D:/a/nanolang/modules/readline/readline_helpers.c:14:10: fatal error: "
                    "'sys/select.h' file not found\n", 2, "build", "unsupported-platform-header")
+        self.check("I cannot start my shadow child: Function not implemented.\n"
+                   "I will not publish after File shadow failure (status 5).\n",
+                   2, "build", "unsupported-shadow-supervisor")
 
     def test_stage1_receipt_preserves_and_classifies_setup_log(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -207,7 +212,7 @@ class AggregateTests(unittest.TestCase):
     EXPECTED = ["linux-x64", "linux-arm64", "macos-arm64"]
 
     def leg(self, platform, verdict="pass", cls=None, commit="abc"):
-        return {"schema": eq.SCHEMA_LEG, "platform": platform, "verdict": verdict,
+        return {"schema": eq.SCHEMA_LEG, "platform": platform, "verdict": verdict, "release": "v5.2.0",
                 "class": cls, "cause": None, "commit": commit, "examples_built": 100}
 
     def test_all_legs_pass(self):
@@ -233,6 +238,18 @@ class AggregateTests(unittest.TestCase):
         r = eq.aggregate(legs, self.EXPECTED, "v5.2.0", "abc")
         self.assertEqual(r["verdict"], "fail")
         self.assertEqual(r["legs"][2]["cause"], "commit-mismatch")
+
+    def test_aggregate_rejects_duplicate_and_mismatched_leg_receipts(self):
+        legs = [dict(self.leg(p), run_url="run/42") for p in self.EXPECTED]
+        for replacement, cause in (
+            ([legs[-1], legs[-1]], "duplicate-receipt"),
+            ([dict(legs[-1], release="v5.2.1")], "receipt-identity-mismatch"),
+            ([dict(legs[-1], run_url="run/41")], "receipt-identity-mismatch"),
+        ):
+            with self.subTest(replacement=replacement):
+                r = eq.aggregate(legs[:-1] + replacement, self.EXPECTED, "v5.2.0", "abc", "run/42")
+                self.assertEqual(r["verdict"], "fail")
+                self.assertEqual(r["legs"][-1]["cause"], cause)
 
     def test_aggregate_cli_reads_leg_files_and_sets_exit_status(self):
         with tempfile.TemporaryDirectory() as tmp:

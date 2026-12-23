@@ -4938,3 +4938,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-23T13:16:43Z] I reproduce both installed enum compiler deadlines from my exact hosted sanitizer checkpoint and record the remaining fixture cutoffs (#1053, #1065, #1378). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-23T13:26:54Z] I reconcile my 5.2.0 release notes, platform guidance and pre-release gates with the current candidate (#1693). (task:01a288f7, by:Software Engineer/software_engineer)
 - [2026-12-23T14:02:49Z] I resolve record fields directly from parsed declarations and verify my Linux Stage 1 and regex targets at the original deadlines (#1746). (task:01a29675, by:Software Engineer/software_engineer)
+- [2026-12-23T14:11:53Z] I bind pre-release examples receipts to the landed commit and repair strict examples portability for v5.2.0 (task:01a2973a, by:Software Engineer/software_engineer)

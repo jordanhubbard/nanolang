@@ -1,3 +1,6 @@
+#ifdef __APPLE__
+#define _DARWIN_C_SOURCE 1
+#endif
 #include "nano_tools.h"
 #include <stdio.h>
 #include <stdlib.h>
