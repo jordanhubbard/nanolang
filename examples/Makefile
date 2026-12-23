@@ -697,8 +697,9 @@ test: $(COMPILER) $(BIN_DIR)/run_examples$(BIN_SUFFIX)$(BIN_EXT)
 
 # I derive my standalone provider closure from the compiler's module manifest.
 FORTH_SEE_SOURCES = $(addprefix ../modules/forth_see/,$(shell python3 -c 'import json; print(" ".join(json.load(open("../modules/forth_see/module.json"))["c_sources"]))'))
-../modules/forth_see/.build/libforth_see.so: $(FORTH_SEE_SOURCES) ../modules/forth_see/module.json ../modules/forth_see/forth_see.h ../modules/nanoisa/nanoisa.h
-	@mkdir -p ../modules/forth_see/.build
+FORTH_SEE_BUILD_DIR ?= ../modules/forth_see/.build
+$(FORTH_SEE_BUILD_DIR)/libforth_see.so: $(FORTH_SEE_SOURCES) ../modules/forth_see/module.json ../modules/forth_see/forth_see.h ../modules/nanoisa/nanoisa.h
+	@mkdir -p "$(@D)"
 	$(CC) -Wall -Wextra -Werror -std=c99 -D_GNU_SOURCE -fPIC -shared \
 	    -I../modules/forth_see -I../modules/nanoisa -I../src/nanoisa -I../src \
 	    -o $@ $(FORTH_SEE_SOURCES) -lm
@@ -709,15 +710,15 @@ $(BIN_DIR)/nl_forth_interpreter_vm: language/nl_forth_interpreter.nano $(BIN_DIR
 	@echo "Building $@..."
 	$(BIN_DIR)/nano_virt $< --emit-nvm -o $@
 
-../build/test_forth_see: ../tests/nanoisa/test_forth_see.c ../modules/forth_see/.build/libforth_see.so
+../build/test_forth_see: ../tests/nanoisa/test_forth_see.c $(FORTH_SEE_BUILD_DIR)/libforth_see.so
 	@mkdir -p ../build
 	$(CC) -Wall -Wextra -Werror -std=c99 -I../modules/forth_see \
-	    -o $@ $< -L../modules/forth_see/.build -lforth_see
+	    -o $@ $< -L$(FORTH_SEE_BUILD_DIR) -lforth_see
 
 .PHONY: test-forth-see
 test-forth-see: $(BIN_DIR)/nl_forth_interpreter_vm ../build/test_forth_see
-	@DYLD_LIBRARY_PATH=../modules/forth_see/.build \
-	    LD_LIBRARY_PATH=../modules/forth_see/.build \
+	@DYLD_LIBRARY_PATH=$(FORTH_SEE_BUILD_DIR) \
+	    LD_LIBRARY_PATH=$(FORTH_SEE_BUILD_DIR) \
 	    ../build/test_forth_see $(BIN_DIR)/nl_forth_interpreter_vm
 
 test-forth: test-forth-see
@@ -727,7 +728,7 @@ test-forth: test-forth-see
 	@echo "=========================================="
 	@cd .. && FORTH_FILE=examples/language/forth/run_tests.fs bin/nano_vm bin/nl_forth_interpreter_vm
 
-run-forth: $(BIN_DIR)/nl_forth_interpreter_vm ../modules/forth_see/.build/libforth_see.so
+run-forth: $(BIN_DIR)/nl_forth_interpreter_vm $(FORTH_SEE_BUILD_DIR)/libforth_see.so
 	@cd .. && FORTH_INTERACTIVE=1 bin/nano_vm bin/nl_forth_interpreter_vm
 
 $(BIN_DIR)/forth:
