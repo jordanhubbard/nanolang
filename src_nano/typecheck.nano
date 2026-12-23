@@ -2382,61 +2382,6 @@ shadow capitalize_first {
     assert (== (capitalize_first "tok") "LexerToken")
 }
 
-/* Extract user-defined struct metadata from parser */
-fn extract_user_struct_metadata(parser: Parser) -> array<FieldMetadata> {
-    let mut metadata: array<FieldMetadata> = []
-    let struct_count: int = (list_ASTStruct_length parser.structs)
-    let mut i: int = 0
-    
-    while (< i struct_count) {
-        let s: ASTStruct = (list_ASTStruct_get parser.structs i)
-        let struct_name: string = s.name
-        let field_count: int = s.field_count
-        
-        /* Extract metadata for each field */
-        let mut j: int = 0
-        while (< j field_count) {
-            let field_name: string = (at s.field_names j)
-            let field_type: string = (at s.field_types j)
-            let field_type_kind: int = (type_kind_from_string field_type)
-            
-    set metadata (array_push metadata FieldMetadata {
-        struct_name: struct_name,
-        field_name: field_name,
-        field_type_kind: field_type_kind,
-        field_type_is_list: false,
-        field_type_name: field_type
-    })
-            
-            set j (+ j 1)
-        }
-        
-        set i (+ i 1)
-    }
-    
-    return metadata
-}
-
-shadow extract_user_struct_metadata { assert true }
-
-/* Merge built-in and user-defined struct metadata */
-fn merge_struct_metadata(parser: Parser) -> array<FieldMetadata> {
-    let builtin: array<FieldMetadata> = (init_struct_metadata)
-    let user: array<FieldMetadata> = (extract_user_struct_metadata parser)
-    
-    /* Combine both arrays */
-    let mut merged: array<FieldMetadata> = builtin
-    let mut i: int = 0
-    while (< i (array_length user)) {
-        set merged (array_push merged (at user i))
-        set i (+ i 1)
-    }
-    
-    return merged
-}
-
-shadow merge_struct_metadata { assert true }
-
 fn field_metadata_key(struct_name: string, field_name: string) -> string {
     return (+ struct_name (+ "." field_name))
 }
@@ -2534,42 +2479,70 @@ shadow lookup_field_type_kind {
     assert (== kind TypeKind.TYPE_INT)
 }
 
-fn lookup_field_type(metadata: array<FieldMetadata>, struct_name: string, field_name: string) -> NSType {
-    # I search newest declarations first, matching map replacement precedence.
-    # Exact spelling wins before I try the legacy capitalization fallback.
+fn lookup_declared_field_type(parser: Parser, struct_name: string, field_name: string) -> OptionType {
+    # I search declarations and their fields from newest to oldest.
+    let mut i: int = (parser_get_struct_def_count parser)
+    while (> i 0) {
+        set i (- i 1)
+        let record: ASTStruct = (parser_get_struct_def parser i)
+        if (== record.name struct_name) {
+            let mut j: int = record.field_count
+            while (> j 0) {
+                set j (- j 1)
+                if (== (at record.field_names j) field_name) {
+                    let spelling: string = (at record.field_types j)
+                    if (== spelling "") { return (option_type_some (type_unknown_named "unknown")) }
+                    return (option_type_some (type_from_string spelling))
+                }
+            }
+        }
+    }
+    return (option_type_none)
+}
+
+shadow lookup_declared_field_type {
+    let parser: Parser = (resource_test_parser "struct Entry { value: int, items: array<string> } struct Entry { value: bool }")
+    assert (not parser.has_error)
+    assert (== (lookup_declared_field_type parser "Entry" "value").value.kind TypeKind.TYPE_BOOL)
+    assert (== (type_to_string (lookup_declared_field_type parser "Entry" "items").value) "array<string>")
+    assert (not (lookup_declared_field_type parser "entry" "value").has_value)
+}
+
+fn lookup_field_type(parser: Parser, struct_name: string, field_name: string) -> NSType {
+    # I try exact spelling before the legacy capitalization fallback.
     let mut spelling: string = struct_name
+    let mut builtin: array<FieldMetadata> = []
     let mut pass: int = 0
     while (< pass 2) {
-        let mut i: int = (array_length metadata)
+        let declared: OptionType = (lookup_declared_field_type parser spelling field_name)
+        if declared.has_value { return declared.value }
+        if (== pass 0) { set builtin (init_struct_metadata) }
+        let mut i: int = (array_length builtin)
         while (> i 0) {
             set i (- i 1)
-            let entry: FieldMetadata = (at metadata i)
+            let entry: FieldMetadata = (at builtin i)
             if (and (== entry.struct_name spelling) (== entry.field_name field_name)) {
                 return (type_from_string (field_metadata_type_string entry))
             }
         }
-        set spelling (capitalize_first struct_name)
+        if (== pass 0) {
+            set spelling (capitalize_first struct_name)
+            if (== spelling struct_name) { return (type_unknown_named "field_type") }
+        }
         set pass (+ pass 1)
     }
     return (type_unknown_named "field_type")
 }
 
 shadow lookup_field_type {
-    let m: array<FieldMetadata> = (init_struct_metadata)
-    assert (== (lookup_field_type m "ASTPrint" "value").kind TypeKind.TYPE_INT)
-    assert (== (lookup_field_type m "parser" "position").kind TypeKind.TYPE_INT)
-    assert (== (lookup_field_type [] "Parser" "position").kind TypeKind.TYPE_UNKNOWN)
-    assert (== (lookup_field_type m "Parser" "absent").name "field_type")
-    let mut custom: array<FieldMetadata> = []
-    set custom (array_push custom FieldMetadata { struct_name: "parser", field_name: "value", field_type_kind: TypeKind.TYPE_BOOL, field_type_is_list: false, field_type_name: "" })
-    set custom (array_push custom FieldMetadata { struct_name: "Parser", field_name: "value", field_type_kind: TypeKind.TYPE_INT, field_type_is_list: false, field_type_name: "" })
-    set custom (array_push custom FieldMetadata { struct_name: "Parser", field_name: "value", field_type_kind: TypeKind.TYPE_STRING, field_type_is_list: false, field_type_name: "" })
-    assert (== (lookup_field_type custom "Parser" "value").kind TypeKind.TYPE_STRING)
-    assert (== (lookup_field_type custom "parser" "value").kind TypeKind.TYPE_BOOL)
-    set custom (array_push custom FieldMetadata { struct_name: "Parser", field_name: "values", field_type_kind: TypeKind.TYPE_ARRAY, field_type_is_list: false, field_type_name: "string" })
-    assert (== (type_to_string (lookup_field_type custom "parser" "values")) "array<string>")
-    set custom (array_push custom FieldMetadata { struct_name: "provider.Record", field_name: "items", field_type_kind: TypeKind.TYPE_VOID, field_type_is_list: true, field_type_name: "ASTPrint" })
-    assert (== (type_to_string (lookup_field_type custom "provider.Record" "items")) "List<ASTPrint>")
+    let parser: Parser = (resource_test_parser "struct Parser { position: string, items: List<ASTPrint> }")
+    assert (== (lookup_field_type parser "ASTPrint" "value").kind TypeKind.TYPE_INT)
+    assert (== (lookup_field_type parser "Parser" "position").kind TypeKind.TYPE_STRING)
+    assert (== (lookup_field_type parser "parser" "position").kind TypeKind.TYPE_STRING)
+    assert (== (type_to_string (lookup_field_type parser "Parser" "items")) "List<ASTPrint>")
+    assert (== (lookup_field_type parser "Parser" "absent").name "field_type")
+    let empty: Parser = (resource_test_parser "")
+    assert (== (lookup_field_type empty "parser" "position").kind TypeKind.TYPE_INT)
 }
 
 fn option_type_some(value: NSType) -> OptionType {
@@ -5668,17 +5641,14 @@ fn check_expr_node(parser: Parser, node_id: int, node_type: int, symbols: array<
         }
         let obj_t: NSType = (check_expr_node parser fa.object fa.object_type symbols diags file_name)
         if (== obj_t.kind TypeKind.TYPE_STRUCT) {
-            let metadata: array<FieldMetadata> = (merge_struct_metadata parser)
-            let field_t: NSType = (lookup_field_type metadata obj_t.name fa.field_name)
+            let field_t: NSType = (lookup_field_type parser obj_t.name fa.field_name)
             if (== field_t.kind TypeKind.TYPE_UNKNOWN) {
                 return (check_variant_field_type parser obj_t.name fa.field_name obj_t.element_type_name)
             }
             return (type_from_string_with_parser parser (type_to_string field_t))
         } else {
             if (== obj_t.kind TypeKind.TYPE_UNION) {
-                let metadata: array<FieldMetadata> = (merge_struct_metadata parser)
-                let variant_t: NSType = (lookup_field_type metadata obj_t.name fa.field_name)
-                return variant_t
+                return (lookup_field_type parser obj_t.name fa.field_name)
             } else {
                 return (type_unknown_named "field_access")
             }
