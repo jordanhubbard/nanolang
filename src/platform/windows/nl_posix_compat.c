@@ -890,6 +890,10 @@ int nl_win_spawn_pty(pid_t *pid, const char *file, char *const argv[],
     if (initialized && command && (!envp || environment)) {
         STARTUPINFOEXA startup = {0};
         startup.StartupInfo.cb = sizeof(startup);
+        /* I leave all three handles null so the pseudoconsole supplies them.
+         * A runner's redirected standard handles would carry the child I/O
+         * past my ConPTY pipes. */
+        startup.StartupInfo.dwFlags = STARTF_USESTDHANDLES;
         startup.lpAttributeList = attributes;
         PROCESS_INFORMATION child = {0};
         result = ENOEXEC;

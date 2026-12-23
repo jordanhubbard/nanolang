@@ -4941,3 +4941,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-23T14:11:53Z] I bind pre-release examples receipts to the landed commit and repair strict examples portability for v5.2.0 (task:01a2973a, by:Software Engineer/software_engineer)
 - [2026-12-23T15:32:22Z] I resolve Windows widget text input through my loaded SDL helpers and link my SDL_ttf consumers with libc++ (task:01a2973a, by:Software Engineer/software_engineer)
 - [2026-12-23T16:02:27Z] I forward Windows SDL-family FFI exports to the installed package DLLs and share SDL state across module DLLs (task:01a2973a, by:Software Engineer/software_engineer)
+- [2026-12-23T16:19:37Z] I give my ConPTY child console-owned standard streams when the host redirects its own (task:01a2973a, by:Software Engineer/software_engineer)
