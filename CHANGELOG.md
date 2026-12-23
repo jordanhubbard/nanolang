@@ -4628,3 +4628,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-23T16:53:16Z] I reuse direct declaration field lookup in my blocking sanitizer candidate while preserving the original shard limits (#1053, #1383, #1746). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-23T19:38:00Z] I exercise direct field lookup with parser declarations and keep my native allocation controls. (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-23T21:29:41Z] I retire headerless module manifests and inferred loop type trees in the blocking sanitizer candidate (#1053, #1214, #1739). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-23T22:54:43Z] I build the Forth SEE closure fixture in a private directory so it preserves my sanitizer bootstrap prerequisites. (task:01a274ef, by:Software Engineer/software_engineer)
