@@ -3959,11 +3959,13 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
                                     free(type_name);
                                     return TYPE_LIST_GENERIC;  /* Returns List<Type> */
                                 } else if (strcmp(operation, "get") == 0) {
-                                    /* Set struct type name on the call node for field access */
-                                    if (!edef && sdef) {
-                                        expr->as.call.return_struct_type_name = strdup(type_name);
+                                    char **result_name = &expr->as.call.return_struct_type_name;
+                                    if (!edef && sdef && (!*result_name || strcmp(*result_name, type_name))) {
+                                        free(*result_name);
+                                        *result_name = type_name;
+                                    } else {
+                                        free(type_name);
                                     }
-                                    free(type_name);
                                     return edef ? TYPE_ENUM : TYPE_STRUCT;  /* Returns element type */
                                 } else if (strcmp(operation, "length") == 0 || strcmp(operation, "capacity") == 0) {
                                     free(type_name);
