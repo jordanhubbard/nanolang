@@ -202,13 +202,14 @@ static Function *function_named(Environment *env, const char *name,
 }
 
 /* I retain checker allocations independently of mutable symbol/function slots.
- * Every registered block is unique and shallowly freed; borrowed subgraphs are
- * never traversed. This deliberately does not change runtime value ownership. */
+ * Untyped blocks are shallowly freed. Only explicitly copied TypeInfo roots
+ * use recursive retirement. Ordinary borrowed AST annotations stay borrowed. */
 struct EnvCheckerAllocation {
     void *allocation;
+    void (*release)(void *);
     struct EnvCheckerAllocation *next;
 };
-void *env_own_checker_allocation(Environment *env, void *allocation) {
+static void *own_checker_payload(Environment *env, void *allocation, void (*release)(void *)) {
     if (!allocation) return NULL;
     struct EnvCheckerAllocation *entry = malloc(sizeof *entry);
     if (!entry) {
@@ -216,9 +217,22 @@ void *env_own_checker_allocation(Environment *env, void *allocation) {
         exit(1);
     }
     entry->allocation = allocation;
+    entry->release = release;
     entry->next = env->checker_allocations;
     env->checker_allocations = entry;
     return allocation;
+}
+
+void *env_own_checker_allocation(Environment *env, void *allocation) {
+    return own_checker_payload(env, allocation, free);
+}
+
+static void release_checker_type_info(void *allocation) {
+    free_payload_type_info(allocation);
+}
+
+TypeInfo *env_own_checker_type_info(Environment *env, TypeInfo *info) {
+    return own_checker_payload(env, info, release_checker_type_info);
 }
 
 /* Create environment */
@@ -812,7 +826,7 @@ void free_environment(Environment *env) {
     while (env->checker_allocations) {
         struct EnvCheckerAllocation *entry = env->checker_allocations;
         env->checker_allocations = entry->next;
-        free(entry->allocation);
+        entry->release(entry->allocation);
         free(entry);
     }
     /* Maps are opaque handles to the teardown above. I retire them last,
