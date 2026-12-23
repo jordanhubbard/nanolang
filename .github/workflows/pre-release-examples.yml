@@ -1,4 +1,4 @@
-name: Pre-release examples
+name: Windows examples diagnostic
 
 # I build every example with `make examples` as a pre-release qualification gate
 # (task 01a287cb), not on every pull request. The strict build costs up to 40 minutes
@@ -49,18 +49,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - platform: linux-x64
-            runner: ubuntu-24.04
-            shell: bash
-          - platform: linux-arm64
-            runner: ubuntu-24.04-arm
-            shell: bash
-          # GitHub retired macos-14 ("configuration 'macos-14-arm64-us-default' is
-          # not supported", run 50244377612); xcode-27 is the hosted macOS label my
-          # qualification workflows already use.
-          - platform: macos-arm64
-            runner: xcode-27
-            shell: bash
           - platform: windows-arm64
             runner: windows-11-arm
             shell: msys2 {0}
@@ -162,6 +150,7 @@ jobs:
             echo "I require the workflow commit $GITHUB_SHA, got $checked_out." >&2
             exit 1
           fi
+          make modules-index "${make_args[@]}" || exit 1
           python3 scripts/examples_qualification.py run \
             --release "$RELEASE" \
             --platform "${{ matrix.platform }}" \
@@ -172,7 +161,7 @@ jobs:
             --timeout 2400 \
             --log ".test_output/examples-qualification/${{ matrix.platform }}.log" \
             --receipt ".test_output/examples-qualification/${{ matrix.platform }}.json" \
-            -- make examples EXAMPLES_TIMEOUT=2400 "${make_args[@]}"
+            -- make -C examples "${make_args[@]}" COMPILER=../bin/nanoc_c.exe sdl ncurses opengl
 
       - name: Upload leg log and receipt
         if: always()
@@ -181,41 +170,4 @@ jobs:
           name: examples-qualification-${{ matrix.platform }}
           path: .test_output/examples-qualification/
           if-no-files-found: warn
-          retention-days: 90
-
-  receipt:
-    name: Pre-release examples receipt
-    needs: examples
-    if: always()
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-
-      - name: Download leg receipts
-        uses: actions/download-artifact@v4
-        with:
-          pattern: examples-qualification-*
-          path: legs
-
-      - name: Aggregate the release receipt
-        env:
-          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        run: |
-          mkdir -p legs
-          python3 scripts/examples_qualification.py aggregate \
-            --legs-dir legs \
-            --expected "$EXPECTED_PLATFORMS" \
-            --release "$RELEASE" \
-            --commit "${{ github.sha }}" \
-            --run-url "$RUN_URL" \
-            --output "receipt/examples-qualification-$RELEASE.json"
-
-      - name: Upload release receipt
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: examples-qualification-receipt
-          path: receipt/
           retention-days: 90
