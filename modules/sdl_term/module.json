@@ -7,6 +7,7 @@
     "cflags": ["-Imodules/sdl_term"],
     "c_sources": ["tmt.c", "sdl_term.c"],
     "ldflags": ["-lSDL2", "-lSDL2_ttf"],
+    "ldflags_windows": ["-lc++"],
     "system_packages": ["sdl2", "sdl2_ttf"],
     "dependencies": ["sdl", "sdl_ttf"]
 }

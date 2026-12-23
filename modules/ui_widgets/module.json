@@ -13,10 +13,14 @@
   "c_sources": [
     "ui_widgets.c"
   ],
+  "shared_c_sources": [
+    "windows_text_input.c"
+  ],
   "pkg_config": [
     "sdl2",
     "SDL2_ttf"
   ],
+  "ldflags_windows": ["-lc++"],
   "system_packages": [
     "sdl2",
     "sdl2_ttf"
