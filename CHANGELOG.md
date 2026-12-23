@@ -4919,3 +4919,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-23T10:15:03Z] I verify the three-platform release gate at the work-branch candidate and reconcile the main integration draft (#1684). (task:01a28850, by:Software Engineer/software_engineer)
 - [2026-12-23T11:30:36Z] I preserve wide record and union elements in native arrays and check the version 2 layout at foreign boundaries (#1690, #1727). (task:01a288bf, by:Software Engineer/software_engineer)
 - [2026-12-23T12:04:12Z] I verify my NanoVirt and checker ownership port locally and record the exact hosted qualification for my blocking sanitizer check (#1053). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-23T12:08:05Z] I record my remaining standalone NanoVirt C leak control under #1149. (task:01a274ef, by:Software Engineer/software_engineer)
