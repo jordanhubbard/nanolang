@@ -94,6 +94,9 @@
 
 ## My blocking Memory Sanitizers check (#1053)
 
+- [ ] I bring the existing #1718 checked handler-result repair into PR #1752. I require the original lexical string return and invalid-handler cases on NanoVirt, plus the exact hosted Linux contract-effects result and sanitizer verdict.
+  - [x] I reproduce E001 on PR base `3abbb6292935` and pass all four original NanoVirt methods after the port with GCC 13 ASan/UBSan at the hosted base leak setting. I execute the successful cases in NanoVM and in sanitized native binaries. Under explicit leak detection, the same 34 positive cases fail with the same per-case byte and allocation totals on both builds. I track those allocations under #1149.
+- [ ] Under #1065 and #1378 I account for the installed compiler deadlines in [run 51269694034, shard 6](https://github.com/jordanhubbard/nanolang/actions/runs/51269694034/job/158540507328). Both enum metadata compiler invocations reach 180 seconds. The checked owner selection setup reaches 900 seconds in Stage 1 before any method runs. I keep the fixture deadlines and require terminal results under #1053.
 - [ ] I port the existing #1251, #1638 and #1737 ownership repairs to PR #1752. I check the original header constants and BytecodeShadows fixtures with leak detection, keep the 465-target plan and existing deadlines, and require the exact hosted aggregate.
   - [x] I retire private extern and qualified lookup names after emission, keep borrowed module context backed by environment-owned names, and let imported parameter bindings copy a stack placeholder for empty records. My eight original header-constant methods and three NanoVirt JSON artifact routes pass with leak detection on Linux x86-64. My #1638 control reports 104 leaked bytes in 10 allocations on the preceding PR and zero after correction.
 
