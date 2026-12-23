@@ -132,7 +132,8 @@
       "platforms": [
         "linux-amd64",
         "linux-arm64",
-        "macos-arm64"
+        "macos-arm64",
+        "windows-arm64"
       ]
     },
     {
@@ -261,10 +262,12 @@
         "zip"
       ],
       "release_evidence": [
-        ".github/workflows/release-platform-matrix.yml"
+        ".github/workflows/release-platform-matrix.yml",
+        ".github/workflows/pre-release-examples.yml"
       ],
       "sources": [
         ".github/workflows/release-platform-matrix.yml",
+        ".github/workflows/pre-release-examples.yml",
         "Makefile",
         "Makefile.gnu",
         "src/platform/windows/nl_posix_compat.c"

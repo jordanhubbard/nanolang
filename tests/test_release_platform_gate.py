@@ -63,6 +63,21 @@ class DeclarationTests(unittest.TestCase):
         self.assertEqual(roles[".github/workflows/pre-release-examples.yml"], "pre_release")
         self.assertEqual(roles[".github/workflows/release-publication.yml"], "pre_release")
 
+    def test_pre_release_examples_profile_matches_workflow_matrix(self):
+        path = ".github/workflows/pre-release-examples.yml"
+        workflow = yaml.safe_load((ROOT / path).read_text())
+        legs = workflow["jobs"]["examples"]["strategy"]["matrix"]["include"]
+        aliases = {"linux-x64": "linux-amd64"}
+        platforms = [aliases.get(leg["platform"], leg["platform"]) for leg in legs]
+        profile = next(entry for entry in self.decl["ci_workflows"] if entry["path"] == path)
+        self.assertCountEqual(profile["platforms"], platforms)
+        for worker in self.decl["required_workers"]:
+            platform = f"{worker['os']}-{worker['arch']}"
+            if platform in platforms:
+                with self.subTest(platform=platform):
+                    self.assertIn(path, worker["release_evidence"])
+                    self.assertIn(path, worker["sources"])
+
     def test_checked_in_declaration_is_valid(self):
         self.assertEqual(gate.validate(self.decl), [])
 
