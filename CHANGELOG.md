@@ -4952,3 +4952,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-23T22:54:43Z] I build the Forth SEE closure fixture in a private directory so it preserves my sanitizer bootstrap prerequisites. (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-23T23:09:20Z] I verify the hosted sanitizer fixture setup repairs and record the remaining compile deadlines (#1757, #1383). (task:01a29a36, by:Software Engineer/software_engineer)
 - [2026-12-23T23:27:41Z] I verify my instrumented shape conversion on all three hosted fixtures within their original translator deadlines (#1762). (task:01a29d61, by:Software Engineer/software_engineer)
+- [2026-12-23T23:48:04Z] I verify the retained sanitizer checkout, checkpoint and receipt contract after the PR merge ref moves (#1763). (task:01a29e93, by:Software Engineer/software_engineer)
