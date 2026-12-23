@@ -4912,3 +4912,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-23T04:28:52Z] I retire C parser record-spread operands and statements in rejected blocks (#1765, #1053). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-23T05:42:26Z] I record native Windows ARM64 qualification in my Unreleased notes and retain the original blocker as history (#1685). (task:01a28850, by:Software Engineer/software_engineer)
 - [2026-12-23T05:48:56Z] I build and test my checked StringBuilder provider before the Forth interpreter case in the native release suite (#1685, #1192). (task:01a28850, by:Software Engineer/software_engineer)
+- [2026-12-23T06:47:33Z] I drain deferred NanoVM arrays before tearing down the VM heap (#1766, #1053). (task:01a274ef, by:Software Engineer/software_engineer)

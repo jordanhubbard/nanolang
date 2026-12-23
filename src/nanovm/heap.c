@@ -25,9 +25,11 @@ void vm_heap_init(VmHeap *heap) {
 }
 
 void vm_heap_destroy(VmHeap *heap) {
-    /* Reclaim cycles before tearing anything else down, so their members get
-     * their normal release path rather than being abandoned. */
-    vm_gc_collect_cycles(heap);
+    /* Releasing a deferred parent can buffer its children for the next pass.
+     * Drain those candidates while the string table is still available. */
+    while (heap->cycle_count > 0) {
+        vm_gc_collect_cycles(heap);
+    }
     vm_gc_cycle_buffer_free(heap);
     /* Release all interned strings by walking each bucket chain. */
     for (uint32_t b = 0; b < heap->intern_bucket_count; b++) {
