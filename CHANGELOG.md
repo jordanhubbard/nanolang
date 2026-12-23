@@ -4946,3 +4946,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-23T18:01:33Z] I retain fresh Linux Stage 1 replay evidence, verify the field lookup fix, and compare deadline behavior under a fixed CPU budget (#1746). (task:01a29675, by:Software Engineer/software_engineer)
 
 - [2026-12-23T18:38:39Z] I link and compile my Windows NCurses examples against the installed CLANGARM64 package. (task:01a2973a, by:Software Engineer/software_engineer)
+- [2026-12-23T19:41:34Z] I update my field lookup fixture for parser declarations and record the #1053 hosted qualification. (task:01a274ef, by:Software Engineer/software_engineer)
