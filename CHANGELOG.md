@@ -4899,3 +4899,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-22T19:53:17Z] I admit the retained-source host steps in my instrumented image smoke check (#1763). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-22T20:40:58Z] I record the hosted #1051 registration evidence and the outstanding sanitizer wait and producer requirements. (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-22T21:59:06Z] I isolate my native-link fixtures from bootstrap inputs and retain timing reports before my first shard target finishes (#1053, #1383). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-23T00:09:05Z] I retain the hosted pinned-image timeout and the exact sanitizer qualification still due (#1053, #1048). (task:01a274ef, by:Software Engineer/software_engineer)
