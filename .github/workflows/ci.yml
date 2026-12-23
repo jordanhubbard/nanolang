@@ -1,4 +1,4 @@
-name: My pinned host closure check for issue 1749
+name: My guarded field lookup check for issue 1746
 
 on:
   workflow_dispatch:
@@ -30,13 +30,13 @@ jobs:
           set -euo pipefail
           test "${{ runner.environment }}" = github-hosted
           test "$(uname -m)" = x86_64
-          mkdir -p "$RUNNER_TEMP/issue-1749"
-          evidence="$RUNNER_TEMP/issue-1749"
+          mkdir -p "$RUNNER_TEMP/issue-1746"
+          evidence="$RUNNER_TEMP/issue-1746"
           git fetch --no-tags --depth=1 origin "$TERMINAL_SHA"
           ./scripts/ci-apt-install.sh clang-18 binutils build-essential pkg-config libssl-dev libffi-dev libsqlite3-dev libutf8proc-dev
-          mkdir -p "$RUNNER_TEMP/issue-1749-bin"
-          ln -s "$(command -v clang-18)" "$RUNNER_TEMP/issue-1749-bin/clang"
-          echo "$RUNNER_TEMP/issue-1749-bin" >> "$GITHUB_PATH"
+          mkdir -p "$RUNNER_TEMP/issue-1746-bin"
+          ln -s "$(command -v clang-18)" "$RUNNER_TEMP/issue-1746-bin/clang"
+          echo "$RUNNER_TEMP/issue-1746-bin" >> "$GITHUB_PATH"
           {
             uname -a
             cat /etc/os-release
@@ -51,31 +51,34 @@ jobs:
           cat "$evidence/environment.txt"
           grep -F 'clang version 18.1.3' "$evidence/environment.txt"
           grep -E '^GNU assembler .* 2\.42$' "$evidence/environment.txt"
-      - name: Apply and verify my pinned host closure candidate
+      - name: Apply and verify my host closure and field lookup corrections
         working-directory: replay-source
         run: |
           set -euo pipefail
           patch="$GITHUB_WORKSPACE/.github/qualification/issue-1749-candidate.patch"
           git apply --check "$patch"
           git apply "$patch"
-          git diff --binary --full-index | cmp "$patch" -
-          sha256sum "$patch" > "$RUNNER_TEMP/issue-1749/candidate-sha256.txt"
+          lookup="$GITHUB_WORKSPACE/.github/qualification/issue-1746-field-lookup.patch"
+          git apply --check "$lookup"
+          git apply "$lookup"
+          git diff --binary --full-index > "$RUNNER_TEMP/issue-1746/overlay.patch"
+          sha256sum "$patch" "$lookup" "$RUNNER_TEMP/issue-1746/overlay.patch" > "$RUNNER_TEMP/issue-1746/candidate-sha256.txt"
       - name: Replay my guarded Stage 1 at the original deadlines
         working-directory: replay-source
         run: |
           set -euo pipefail
-          evidence="$RUNNER_TEMP/issue-1749"
+          evidence="$RUNNER_TEMP/issue-1746"
           date -u --iso-8601=seconds
           make -f Makefile.gnu -j4 CC=clang \
-            "BOOTSTRAP_NANOISA=python3 $GITHUB_WORKSPACE/.github/qualification/issue-1749-replay.py" \
+            "BOOTSTRAP_NANOISA=python3 $GITHUB_WORKSPACE/.github/qualification/issue-1746-replay.py" \
             test-native-regex-host-abi test-native-regex-host-abi-pure 2>&1 | tee "$evidence/diagnostic-make.log"
       - name: Verify my completed Stage 1 and run my unchanged targets
         working-directory: replay-source
         run: |
           set -euo pipefail
-          evidence="$RUNNER_TEMP/issue-1749"
+          evidence="$RUNNER_TEMP/issue-1746"
           test "$(git rev-parse HEAD)" = "$TERMINAL_SHA"
-          git diff --binary --full-index | cmp "$GITHUB_WORKSPACE/.github/qualification/issue-1749-candidate.patch" -
+          git diff --binary --full-index | cmp "$evidence/overlay.patch" -
           bin/nano_vm --verify-only bin/nanoc_stage1.nvm 2>&1 | tee "$evidence/verify-stage1.log"
           make -f Makefile.gnu -j4 CC=clang test-native-regex-host-abi test-native-regex-host-abi-pure 2>&1 | tee "$evidence/exact-make.log"
       - name: Retain my phase, guard and verification evidence
@@ -83,7 +86,7 @@ jobs:
         working-directory: replay-source
         run: |
           set -euo pipefail
-          evidence="$RUNNER_TEMP/issue-1749"
+          evidence="$RUNNER_TEMP/issue-1746"
           mkdir -p "$evidence"
           git rev-parse HEAD | tee "$evidence/terminal-revision.txt"
           for work in obj/bootstrap-nanoisa/run-*; do
@@ -99,7 +102,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: issue-1749-pinned-host-stage1-evidence
-          path: ${{ runner.temp }}/issue-1749/
+          name: issue-1746-verified-stage1-evidence
+          path: ${{ runner.temp }}/issue-1746/
           if-no-files-found: error
           retention-days: 30
