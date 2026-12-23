@@ -1513,7 +1513,7 @@ NANO_EVAL_EXPORT = -Wl,-export_dynamic
 NANO_SESSION_LIB = $(BIN_DIR)/libnano_session.dylib
 NANO_SESSION_LINKFLAGS = -dynamiclib -install_name @rpath/libnano_session.dylib
 else
-NANO_EVAL_EXPORT = -Wl,--export-dynamic
+NANO_EVAL_EXPORT = -Wl,$(if $(NL_WINDOWS),--export-all-symbols,--export-dynamic)
 NANO_SESSION_LIB = $(BIN_DIR)/libnano_session.so
 NANO_SESSION_LINKFLAGS = -shared
 endif

@@ -9,7 +9,6 @@
 #include <stdbool.h>
 #include <sys/wait.h>
 #include <windows.h>
-#include "nl_posix_compat.h"
 
 typedef struct WindowsPty {
     int64_t id;

@@ -77,7 +77,7 @@ int main(void) {
                 ne_buf_u8(&out, NE_ERR);
             } else if (src && strcmp(src, "__hang__") == 0) {
                 for (;;) {
-                    pause();
+                    sleep(1);
                 }
             } else {
                 const char *result;
