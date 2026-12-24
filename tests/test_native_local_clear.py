@@ -5,6 +5,7 @@ import shlex
 import subprocess
 import tempfile
 import unittest
+from tests.native_test_tools import BIN
 
 ROOT = Path(__file__).resolve().parents[1]
 RECORD = "PUSH_I64 7\nAGG_PACK 0 0 0 1\nSTORE_LOCAL 0\n"
@@ -21,8 +22,8 @@ class NativeLocalClear(unittest.TestCase):
     def module(self, work, body):
         assembly, module = work/'input.nasm', work/'input.nvm'
         assembly.write_text('.entry 0\n.function main 0 2 0 int 1\n'+body+'.end\n')
-        self.checked(ROOT/'bin/nanoisa', 'asm', assembly, '-o', module)
-        self.checked(ROOT/'bin/nano_vm', '--verify-only', module)
+        self.checked(BIN / 'nanoisa', 'asm', assembly, '-o', module)
+        self.checked(BIN / 'nano_vm', '--verify-only', module)
         return module
 
     def test_dead_clear_and_reassignment_across_control_flow(self):
@@ -35,10 +36,10 @@ class NativeLocalClear(unittest.TestCase):
         for name, body in cases.items():
             with self.subTest(case=name), tempfile.TemporaryDirectory(prefix='native-local-clear-') as tmp:
                 work=Path(tmp);module=self.module(work,body)
-                expected=self.checked(ROOT/'bin/nano_vm',module).stdout
+                expected=self.checked(BIN / 'nano_vm',module).stdout
                 self.assertEqual(expected, '7\n'*(3 if name=='loop' else 1))
                 c,native=work/'native.c',work/'native'
-                self.checked(ROOT/'bin/nvm2c',module,'-o',c)
+                self.checked(BIN / 'nvm2c',module,'-o',c)
                 self.checked(*shlex.split(os.environ.get('CC','clang')),'-std=c11','-Wall','-Wextra','-Werror',
                              '-fsanitize=address,undefined','-fno-sanitize-recover=all',c,'-lm','-o',native)
                 self.assertEqual(self.checked(native).stdout,expected)
@@ -54,7 +55,7 @@ class NativeLocalClear(unittest.TestCase):
             with self.subTest(case=name), tempfile.TemporaryDirectory(prefix='native-observed-clear-') as tmp:
                 work=Path(tmp);module=self.module(work,body);c=work/'native.c'
                 c.write_text('previous output\n')
-                p=subprocess.run([str(ROOT/'bin/nvm2c'),str(module),'-o',str(c)],cwd=ROOT,capture_output=True,text=True,timeout=120)
+                p=subprocess.run([str(BIN / 'nvm2c'),str(module),'-o',str(c)],cwd=ROOT,capture_output=True,text=True,timeout=120)
                 self.assertNotEqual(p.returncode,0)
                 self.assertEqual(c.read_text(),'previous output\n')
                 self.assertIn('cannot',p.stderr)

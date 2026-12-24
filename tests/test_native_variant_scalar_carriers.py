@@ -4,8 +4,8 @@ import subprocess
 import tempfile
 import unittest
 from tests import test_native_optional_array_reads as base
+from tests.native_test_tools import BIN
 
-ROOT = Path(__file__).resolve().parents[1]
 HEADER = '.types 1 0 1\n.string kept "kept"\n.string seven "7"\n.string truth "true"\n.string real "1.5"\n.entry main\n'
 
 
@@ -144,9 +144,9 @@ RET
                     f'PUSH_I64 7\nAGG_PACK {kind} 0 0 1\nCALL relay\nPOP\n'
                     f'{second}\nAGG_PACK {kind} 0 0 1\nCALL relay\nPOP\nPUSH_I64 0\nRET\n.end\n'
                     f'.function relay 1 1 0 {result_tag} 1\nLOAD_LOCAL 0\nRET\n.end\n')
-                self.checked([ROOT/'bin/nanoisa','asm',assembly,'-o',module])
+                self.checked([BIN / 'nanoisa','asm',assembly,'-o',module])
                 output.write_text('previous')
-                result=subprocess.run([ROOT/'bin/nvm2c',module,'-o',output],capture_output=True,text=True)
+                result=subprocess.run([BIN / 'nvm2c',module,'-o',output],capture_output=True,text=True)
                 self.assertEqual(result.returncode,1,result.stdout+result.stderr)
                 self.assertTrue('conflicting' in result.stderr or 'cannot convert aggregate storage' in result.stderr or 'require proved scalar producers' in result.stderr,result.stderr)
                 self.assertEqual(output.read_text(),'previous')

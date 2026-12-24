@@ -1,9 +1,11 @@
 """I leave absent variant fields without fabricated scalar type facts."""
 from pathlib import Path
 import os
+import shlex
 import subprocess
 import tempfile
 import unittest
+from tests.native_test_tools import BIN
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -18,7 +20,7 @@ class NativeUnionPadding(unittest.TestCase):
     def module(self, directory, text):
         source, module = directory/'input.nasm', directory/'input.nvm'
         source.write_text(text)
-        self.command(ROOT/'bin/nanoisa', 'asm', source, '-o', module)
+        self.command(BIN / 'nanoisa', 'asm', source, '-o', module)
         return module
 
     def test_empty_and_scalar_data_calls_returns_and_join_orders(self):
@@ -63,10 +65,10 @@ RET
                     text += f'PUSH_BOOL {select}\nCALL 1\nCALL 2\nRET\n.end\n'
                     text += '.function choose 1 1 0 union 1\nLOAD_LOCAL 0\nJMP_FALSE other\n'+left+'JMP result\nother:\n'+right+'result:\nRET\n.end\n'+read
                     module = self.module(directory, text)
-                    vm = self.command(ROOT/'bin/nano_vm', module)
+                    vm = self.command(BIN / 'nano_vm', module)
                     source, binary = directory/'native.c', directory/'native'
-                    self.command(ROOT/'bin/nvm2c', module, '-o', source)
-                    self.command(os.environ.get('CC', 'cc'), '-std=c11', '-Wall', '-Wextra', '-Werror',
+                    self.command(BIN / 'nvm2c', module, '-o', source)
+                    self.command(*shlex.split(os.environ.get('CC', 'cc')), '-std=c11', '-Wall', '-Wextra', '-Werror',
                                  '-fsanitize=address,undefined', '-fno-omit-frame-pointer', source, '-lm', '-o', binary)
                     native = self.command(binary)
                     self.assertEqual(vm.stdout, native.stdout)
@@ -97,7 +99,7 @@ RET
             module = self.module(directory, text)
             output = directory/'retained.c'
             output.write_text('retained')
-            result = subprocess.run([ROOT/'bin/nvm2c', module, '-o', output], cwd=ROOT,
+            result = subprocess.run([BIN / 'nvm2c', module, '-o', output], cwd=ROOT,
                                     capture_output=True, text=True, timeout=120)
             self.assertNotEqual(result.returncode, 0, result.stdout+result.stderr)
             self.assertIn('conflicting kinds', result.stderr)

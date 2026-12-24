@@ -6,6 +6,7 @@ import subprocess
 import tempfile
 import unittest
 from unittest.mock import patch
+from tests.native_test_tools import BIN
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -34,11 +35,11 @@ class NativeCallables(unittest.TestCase):
     def emit(self, work, text, expected_stdout=None):
         assembly, module, source = (work / name for name in ('input.nasm', 'input.nvm', 'input.c'))
         assembly.write_text(text)
-        self.checked([ROOT / 'bin/nanoisa', 'asm', assembly, '-o', module])
-        result = self.checked([ROOT / 'bin/nano_vm', module])
+        self.checked([BIN / 'nanoisa', 'asm', assembly, '-o', module])
+        result = self.checked([BIN / 'nano_vm', module])
         if expected_stdout is not None:
             self.assertEqual(result.stdout, expected_stdout)
-        self.checked([ROOT / 'bin/nvm2c', module, '-o', source])
+        self.checked([BIN / 'nvm2c', module, '-o', source])
         return source
 
     def sanitized(self, source, binary):
@@ -81,9 +82,9 @@ class NativeCallables(unittest.TestCase):
         module = ROOT / 'tests/fixtures/legacy-evidence/native-callable-execution-20261007/function-containers.nvm'
         with tempfile.TemporaryDirectory(prefix='nano-source-callable-containers-') as tmp:
             work = Path(tmp)
-            self.checked([ROOT / 'bin/nano_vm', module])
+            self.checked([BIN / 'nano_vm', module])
             source = work / 'source.c'
-            self.checked([ROOT / 'bin/nvm2c', module, '-o', source])
+            self.checked([BIN / 'nvm2c', module, '-o', source])
             self.sanitized(source, work / 'program')
 
     def test_function_array_aliases_globals_and_missing_elements(self):

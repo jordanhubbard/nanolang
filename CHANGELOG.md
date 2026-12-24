@@ -5001,3 +5001,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-24T18:59:09Z] I release replaced match-arm type names and replay my sanitizer reports against their exact Make plan (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-24T19:14:48Z] I track repeated source-borrow and inline-owned fixture producer builds in the six-shard sanitizer plan (#1790). (task:01a2a842, by:Software Engineer/software_engineer)
 - [2026-12-24T20:09:08Z] I replay my eight-shard sanitizer failure and verify the refreshed six-shard source and plan under #1053. (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-24T20:25:17Z] I isolate my private ASan/UBSan tools and archives and verify that my ordinary tools still link against warm archives (#1785). (task:01a2a8b4, by:Software Engineer/software_engineer)

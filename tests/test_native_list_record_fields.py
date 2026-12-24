@@ -4,6 +4,7 @@ import subprocess
 import tempfile
 import unittest
 from tests import test_native_closures as base
+from tests.native_test_tools import BIN
 
 ROOT = base.ROOT
 
@@ -42,8 +43,8 @@ class NativeListRecordFields(unittest.TestCase):
             source.write_text('.types 1 0 0\n.entry main\n'
                 '.function main 1 1 0 int 1\nLOAD_LOCAL 0\nARR_LEN\nPOP\n'
                 'LOAD_LOCAL 0\nAGG_PACK 0 0 0 1\nPOP\nPUSH_I64 0\nRET\n.end\n')
-            self.checked([ROOT/'bin/nanoisa','asm',source,'-o',module])
-            result=subprocess.run([str(ROOT/'bin/nvm2c'),str(module),'-o',str(output)],capture_output=True,text=True,timeout=30)
+            self.checked([BIN / 'nanoisa','asm',source,'-o',module])
+            result=subprocess.run([str(BIN / 'nvm2c'),str(module),'-o',str(output)],capture_output=True,text=True,timeout=30)
             self.assertNotEqual(result.returncode,0,result.stdout+result.stderr)
             self.assertIn('cannot resolve AGG_PACK field',result.stdout+result.stderr)
 
@@ -61,7 +62,7 @@ class NativeListRecordFields(unittest.TestCase):
             source.write_text('.string text "kept"\n.types 1 0 0\n.entry main\n'
                 '.function write 1 1 0 void 0\nLOAD_LOCAL 0\nAGG_GET 0\nPUSH_I64 7\nARR_PUSH\nPOP\nRET\n.end\n'
                 '.function main 0 0 0 int 1\nPUSH_STR text\nARR_LITERAL 5 1\nAGG_PACK 0 0 0 1\nCALL write\nPUSH_I64 0\nRET\n.end\n')
-            self.checked([ROOT/'bin/nanoisa','asm',source,'-o',module])
-            result=subprocess.run([str(ROOT/'bin/nvm2c'),str(module),'-o',str(output)],capture_output=True,text=True,timeout=30)
+            self.checked([BIN / 'nanoisa','asm',source,'-o',module])
+            result=subprocess.run([str(BIN / 'nvm2c'),str(module),'-o',str(output)],capture_output=True,text=True,timeout=30)
             self.assertNotEqual(result.returncode,0,result.stdout+result.stderr)
             self.assertRegex(result.stdout+result.stderr,'shape|representation|storage')

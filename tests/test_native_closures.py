@@ -4,6 +4,7 @@ import subprocess
 import tempfile
 import unittest
 from tests import test_native_callables as callables
+from tests.native_test_tools import BIN
 ROOT = callables.ROOT
 
 
@@ -39,9 +40,9 @@ class NativeClosures(unittest.TestCase):
         with tempfile.TemporaryDirectory(prefix='nano-native-capture-source-') as tmp:
             work = Path(tmp)
             module = ROOT / 'tests/fixtures/legacy-evidence/captured-closure-baseline-20261008/capture.nvm'
-            self.assertEqual(self.checked([ROOT / 'bin/nano_vm', module]).stdout, '42\n')
+            self.assertEqual(self.checked([BIN / 'nano_vm', module]).stdout, '42\n')
             source = work / 'capture.c'
-            self.checked([ROOT / 'bin/nvm2c', module, '-o', source])
+            self.checked([BIN / 'nvm2c', module, '-o', source])
             self.assertEqual(self.sanitized(source, work / 'program').stdout, '42\n')
 
     def test_instances_aliases_mutation_and_record_global_roots(self):
@@ -139,9 +140,9 @@ class NativeClosures(unittest.TestCase):
                 text += f'.function {name} 0 0 1 int 1\nPUSH_I64 0\nRET\n.end\n'
                 assembly, module, source = work / 'input.nasm', work / 'input.nvm', work / 'prior.c'
                 assembly.write_text(text)
-                self.checked([ROOT / 'bin/nanoisa', 'asm', assembly, '-o', module])
+                self.checked([BIN / 'nanoisa', 'asm', assembly, '-o', module])
                 source.write_text('prior output\n')
-                result = subprocess.run([str(ROOT / 'bin/nvm2c'), str(module), '-o', str(source)],
+                result = subprocess.run([str(BIN / 'nvm2c'), str(module), '-o', str(source)],
                                         capture_output=True, text=True, timeout=15)
                 self.assertNotEqual(result.returncode, 0)
                 self.assertIn('capture-free native entry', result.stderr)

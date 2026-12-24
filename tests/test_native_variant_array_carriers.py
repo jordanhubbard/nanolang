@@ -1,10 +1,12 @@
 """I retain exact integer-array handles in finite generic variant payloads."""
 import unittest
 import os
+import shlex
 import subprocess
 import tempfile
 from pathlib import Path
 from tests import test_native_variant_scalar_carriers as base
+from tests.native_test_tools import BIN
 HEADER = base.HEADER
 
 
@@ -211,12 +213,12 @@ RET
                     + 'PUSH_I64 7\nAGG_PACK 1 0 0 1\nCALL relay\nAGG_GET 0\n'
                     + operation + '\nPOP\nPUSH_I64 0\nRET\n.end\n'
                     + '.function relay 1 1 0 union 1\nLOAD_LOCAL 0\nRET\n.end\n')
-                self.checked([base.ROOT / 'bin/nanoisa', 'asm', assembly, '-o', module])
-                self.checked([base.ROOT / 'bin/nano_vm', '--verify-only', module])
-                self.checked([base.ROOT / 'bin/nvm2c', module, '-o', source])
-                self.checked([os.environ.get('CC', 'cc'), '-std=c11', '-Wall', '-Wextra', '-Werror',
+                self.checked([BIN / 'nanoisa', 'asm', assembly, '-o', module])
+                self.checked([BIN / 'nano_vm', '--verify-only', module])
+                self.checked([BIN / 'nvm2c', module, '-o', source])
+                self.checked([*shlex.split(os.environ.get('CC', 'cc')), '-std=c11', '-Wall', '-Wextra', '-Werror',
                     '-fsanitize=address,undefined', '-fno-sanitize-recover=all', source, '-o', binary])
-                for command in ([base.ROOT / 'bin/nano_vm', module], [binary]):
+                for command in ([BIN / 'nano_vm', module], [binary]):
                     result = subprocess.run(list(map(str, command)), capture_output=True, text=True,
                         timeout=60, env={**os.environ, 'ASAN_OPTIONS':'detect_leaks=0'})
                     self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)

@@ -17,6 +17,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from tests.native_test_tools import BIN
 
 ROOT = Path(__file__).resolve().parents[1]
 CLANG = shlex.split(os.environ.get("NANO_FUNCTION_TYPE_CC") or (shutil.which("clang") or ""))
@@ -70,9 +71,9 @@ class ArrayAdapterFunctionTypes(unittest.TestCase):
     def module(self, name, text):
         source, module = self.work / f"{name}.nasm", self.work / f"{name}.nvm"
         source.write_text(text)
-        self.run_checked([ROOT / "bin/nanoisa", "asm", source, "-o", module])
+        self.run_checked([BIN / "nanoisa", "asm", source, "-o", module])
         generated = self.work / f"{name}.c"
-        self.run_checked([ROOT / "bin/nvm2c", module, "-o", generated])
+        self.run_checked([BIN / "nvm2c", module, "-o", generated])
         return generated.read_text()
 
     def execute(self, name, source, optimization):
