@@ -147,6 +147,47 @@ static int compile_and_run_capture(const char *c_src, int *status_out,
 
 static char *emit_or_fail(NvmModule *m, const char *label);
 
+static void test_local_record_projection(void) {
+    const char *source =
+        ".entry 0\n"
+        ".function main 0 1 0 int 1\n"
+        "  PUSH_I64 5\n"
+        "  AGG_PACK 0 0 0 1\n"
+        "  STORE_LOCAL 0\n"
+        "  LOAD_LOCAL 0\n"
+        "  PUSH_I64 7\n"
+        "  AGG_PACK 0 0 0 1\n"
+        "  STORE_LOCAL 0\n"
+        "  AGG_GET 0\n"
+        "  LOAD_LOCAL 0\n"
+        "  AGG_GET 0\n"
+        "  PUSH_I64 10\n"
+        "  I64_MUL\n"
+        "  I64_ADD\n"
+        "  LOAD_LOCAL 0\n"
+        "  PUSH_BOOL 1\n"
+        "  JMP_TRUE joined\n"
+        "  POP\n"
+        "  LOAD_LOCAL 0\n"
+        "joined:\n"
+        "  AGG_GET 0\n"
+        "  I64_ADD\n"
+        "  RET\n"
+        ".end\n";
+    NvmModule *m = assemble_ok(source, "local record projection");
+    if (!m) return;
+    char *c = emit_or_fail(m, "I emit immediate and deferred local record projections");
+    if (c) {
+        CHECK(strstr(c, "projected = &rl[0]") && strstr(c, "projected = &r["),
+              "I read an immediate projection in place and snapshot a deferred projection");
+        int status = -1;
+        CHECK(compile_and_run(c, &status) == 0 && status == 82,
+              "I preserve a deferred projection across a store and a projection at a join");
+        free(c);
+    }
+    nvm_module_free(m);
+}
+
 static void test_record_result_crosses_direct_call(void) {
     const char *src =
         ".string seven \"seven\"\n"
@@ -6700,6 +6741,7 @@ int main(int argc, char **argv) {
     printf("\n[nvm2c] structured C11 from NanoISA...\n\n");
     test_1024_locals_compile_and_run();
     test_arity_exceeding_locals_is_refused();
+    test_local_record_projection();
     test_record_result_crosses_direct_call();
     test_add_is_structured_c_and_runs();
     test_store_load_local();

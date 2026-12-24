@@ -4641,3 +4641,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-24T10:27:20Z] I extend my release Make targets to accommodate delayed sanitizer check registration. (task:01a2a6ae, by:Software Engineer/software_engineer)
 - [2026-12-24T13:18:55Z] I verify each release timeout override and preserve the publication test deadline when integrating #1755 with main. (task:01a2a79b, by:Software Engineer/software_engineer)
 - [2026-12-24T17:00:08Z] I integrate the delayed release-check registration fix into my blocking sanitizer candidate (#1053, #1755). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-24T17:06:35Z] I read immediate local record fields in place on the blocking sanitizer candidate and preserve by-value reads across stores and joins (#1053, #1784). (task:01a274ef, by:Software Engineer/software_engineer)
