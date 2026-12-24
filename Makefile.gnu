@@ -1519,9 +1519,9 @@ NANO_SESSION_LINKFLAGS = -shared
 endif
 
 .PHONY: nano_emacs_worker
-nano_emacs_worker: $(BIN_DIR)/nano_emacs_worker
+nano_emacs_worker: $(BIN_DIR)/nano_emacs_worker$(EXE)
 
-$(BIN_DIR)/nano_emacs_worker: modules/nano_eval/nano_emacs_worker.c \
+$(BIN_DIR)/nano_emacs_worker$(EXE): modules/nano_eval/nano_emacs_worker.c \
 		modules/nano_eval/nano_eval_ipc.c modules/nano_eval/nano_eval.c \
 		modules/nano_eval/nano_eval_stubs.c modules/nano_eval/nano_eval.h \
 		modules/nano_eval/nano_eval_ffi.h \
@@ -1549,21 +1549,22 @@ $(NANO_SESSION_LIB): modules/nano_eval/nano_eval.c modules/nano_eval/nano_eval_s
 		$(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(LDFLAGS)
 
 .PHONY: test-nano-emacs-worker
-test-nano-emacs-worker: stage1 $(BIN_DIR)/nano_emacs_worker nano_virt nano_vm
+test-nano-emacs-worker: $(BIN_DIR)/nano_emacs_worker$(EXE) nano_virt nano_vm
 	@echo "Running isolated nano_emacs_worker tests..."
 	@grep -q dlopen modules/nano_eval/nano_eval_bridge.c && { echo "FAIL: frame still dlopens"; exit 1; } || true
-	$(CC) $(CFLAGS) -Imodules/nano_eval -o tests/test_nano_emacs_worker \
+	$(CC) $(CFLAGS) -Imodules/nano_eval -o $(BIN_DIR)/test_nano_emacs_worker$(EXE) \
 		tests/test_nano_emacs_worker.c modules/nano_eval/nano_eval_bridge.c \
 		modules/nano_eval/nano_eval_ipc.c modules/nano_eval/nano_eval_freeze.c \
+		modules/nano_eval/nano_eval_process.c \
 		$(LDFLAGS) -lpthread
-	NANO_EMACS_WORKER="$(CURDIR)/bin/nano_emacs_worker" \
-		NANO_VIRT="$(CURDIR)/bin/nano_virt" \
-		NANO_VM="$(CURDIR)/bin/nano_vm" \
-		./tests/test_nano_emacs_worker
-	@rm -f tests/test_nano_emacs_worker
+	NANO_EMACS_WORKER="$(abspath $(BIN_DIR))/nano_emacs_worker$(EXE)" \
+		NANO_VIRT="$(abspath $(BIN_DIR))/nano_virt$(EXE)" \
+		NANO_VM="$(abspath $(BIN_DIR))/nano_vm$(EXE)" \
+		$(BIN_DIR)/test_nano_emacs_worker$(EXE)
+	@rm -f $(BIN_DIR)/test_nano_emacs_worker$(EXE)
 
 .PHONY: test-nano-emacs
-test-nano-emacs: stage1 $(BIN_DIR)/nano_emacs_worker
+test-nano-emacs: stage1 $(BIN_DIR)/nano_emacs_worker$(EXE)
 	@echo "Compiling Nano Emacs (timeout 120s)..."
 	perl -e 'alarm 120; exec @ARGV; die "I cannot execute the requested command: $$!\n"' ./bin/nanoc_c examples/emacs/nano_emacs.nano -o bin/nano_emacs
 	@test -x bin/nano_emacs
@@ -3904,7 +3905,7 @@ forth: $(BIN_DIR)/forth
 forth-ide: $(COMPILER_C) check-deps-sdl $(BIN_DIR)/forth
 	@$(MAKE) -C examples forth-ide COMPILER=../bin/nanoc_c EXAMPLES_BACKEND=c NANO_MODULE_PATH="$(NANO_MODULES_ABS)"
 
-nano-emacs: $(COMPILER_C) check-deps-sdl $(BIN_DIR)/nano_emacs_worker
+nano-emacs: $(COMPILER_C) check-deps-sdl $(BIN_DIR)/nano_emacs_worker$(EXE)
 	@$(MAKE) -C examples nano-emacs COMPILER=../bin/nanoc_c EXAMPLES_BACKEND=c NANO_MODULE_PATH="$(NANO_MODULES_ABS)"
 
 # Build every example as sandboxed NanoVM bytecode (bin/vm_<name>.nvm), run by

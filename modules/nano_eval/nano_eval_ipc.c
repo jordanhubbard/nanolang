@@ -1,43 +1,74 @@
+#define _POSIX_C_SOURCE 200809L
+
 #include "nano_eval_ipc.h"
 
 #include <ctype.h>
 #include <errno.h>
+#include <poll.h>
 #include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
+#include <time.h>
 #include <unistd.h>
 
-int ne_write_all(int fd, const void *p, size_t n) {
-    const unsigned char *b = (const unsigned char *)p;
-    size_t off = 0;
-    while (off < n) {
-        ssize_t w = write(fd, b + off, n - off);
-        if (w < 0) {
-            if (errno == EINTR) {
-                continue;
-            }
-            return -1;
-        }
-        if (w == 0) {
-            return -1;
-        }
-        off += (size_t)w;
-    }
-    return 0;
+#ifdef _WIN32
+#include <windows.h>
+#endif
+
+int64_t ne_now_ms(void) {
+#ifdef _WIN32
+    return (int64_t)GetTickCount64();
+#else
+    struct timespec ts;
+    clock_gettime(CLOCK_MONOTONIC, &ts);
+    return (int64_t)ts.tv_sec * 1000 + ts.tv_nsec / 1000000;
+#endif
 }
 
-int ne_read_all(int fd, void *p, size_t n) {
-    unsigned char *b = (unsigned char *)p;
-    size_t off = 0;
-    while (off < n) {
-        ssize_t r = read(fd, b + off, n - off);
-        if (r < 0) {
-            if (errno == EINTR) {
-                continue;
-            }
+static int await_pipe(int fd, short events, int64_t deadline) {
+    struct pollfd pfd = {fd, events, 0};
+    for (;;) {
+        int64_t remaining = deadline - ne_now_ms();
+        if (remaining <= 0) {
+            errno = ETIMEDOUT;
             return -1;
         }
-        if (r == 0) {
+        int rc = poll(&pfd, 1, (int)remaining);
+        if (rc > 0) return 0;
+        if (rc < 0 && errno != EINTR) return -1;
+    }
+}
+
+ssize_t ne_read_until(int fd, void *buf, size_t size, int64_t deadline) {
+    for (;;) {
+        if (deadline && await_pipe(fd, POLLIN, deadline) != 0) return -1;
+#ifdef _WIN32
+        /* A blocking CRT read can outlive readiness if I ask for more than
+         * the pipe contains. I read only the bytes available now. */
+        if (deadline) {
+            DWORD available = 0;
+            if (!PeekNamedPipe((HANDLE)_get_osfhandle(fd), NULL, 0, NULL, &available, NULL)) {
+                DWORD error = GetLastError();
+                if (error == ERROR_BROKEN_PIPE || error == ERROR_PIPE_NOT_CONNECTED) return 0;
+                errno = EIO;
+                return -1;
+            }
+            if (available == 0) continue;
+            if (size > available) size = available;
+        }
+#endif
+        ssize_t n = read(fd, buf, size);
+        if (n >= 0 || errno != EINTR) return n;
+    }
+}
+
+static int read_all(int fd, void *p, size_t n, int64_t deadline) {
+    unsigned char *bytes = p;
+    size_t off = 0;
+    while (off < n) {
+        ssize_t r = ne_read_until(fd, bytes + off, n - off, deadline);
+        if (r <= 0) {
+            if (r == 0) errno = EPIPE;
             return -1;
         }
         off += (size_t)r;
@@ -45,46 +76,87 @@ int ne_read_all(int fd, void *p, size_t n) {
     return 0;
 }
 
-int ne_write_frame(int fd, const void *p, uint32_t n) {
+static int write_all(int fd, const void *p, size_t n, int64_t deadline) {
+    const unsigned char *bytes = p;
+    size_t off = 0;
+    while (off < n) {
+        ssize_t w;
+#ifdef _WIN32
+        if (deadline) {
+            if (ne_now_ms() >= deadline) {
+                errno = ETIMEDOUT;
+                return -1;
+            }
+            DWORD written = 0;
+            if (!WriteFile((HANDLE)_get_osfhandle(fd), bytes + off,
+                           (DWORD)(n - off), &written, NULL)) {
+                errno = EPIPE;
+                return -1;
+            }
+            if (written == 0) {
+                Sleep(1);
+                continue;
+            }
+            w = written;
+        } else
+#else
+        if (deadline && await_pipe(fd, POLLOUT, deadline) != 0) return -1;
+#endif
+        {
+            w = write(fd, bytes + off, n - off);
+            if (w < 0 && (errno == EINTR || (deadline && errno == EAGAIN))) continue;
+        }
+        if (w <= 0) {
+            if (w == 0) errno = EPIPE;
+            return -1;
+        }
+        off += (size_t)w;
+    }
+    return 0;
+}
+
+int ne_write_frame_until(int fd, const void *p, uint32_t n, int64_t deadline) {
     unsigned char hdr[4];
+    if (n > NE_MAX_FRAME) {
+        errno = EINVAL;
+        return -1;
+    }
     hdr[0] = (unsigned char)(n & 0xffu);
     hdr[1] = (unsigned char)((n >> 8) & 0xffu);
     hdr[2] = (unsigned char)((n >> 16) & 0xffu);
     hdr[3] = (unsigned char)((n >> 24) & 0xffu);
-    if (ne_write_all(fd, hdr, 4) != 0) {
-        return -1;
-    }
-    if (n == 0) {
-        return 0;
-    }
-    return ne_write_all(fd, p, n);
+    if (write_all(fd, hdr, sizeof(hdr), deadline) != 0) return -1;
+    return write_all(fd, p, n, deadline);
 }
 
-int ne_read_frame(int fd, unsigned char **out, uint32_t *n) {
+int ne_read_frame_until(int fd, unsigned char **out, uint32_t *n, int64_t deadline) {
     unsigned char hdr[4];
-    uint32_t len;
-    unsigned char *buf;
-    if (ne_read_all(fd, hdr, 4) != 0) {
-        return -1;
-    }
-    len = (uint32_t)hdr[0]
-        | ((uint32_t)hdr[1] << 8)
-        | ((uint32_t)hdr[2] << 16)
-        | ((uint32_t)hdr[3] << 24);
+    if (read_all(fd, hdr, sizeof(hdr), deadline) != 0) return -1;
+    uint32_t len = (uint32_t)hdr[0]
+                 | ((uint32_t)hdr[1] << 8)
+                 | ((uint32_t)hdr[2] << 16)
+                 | ((uint32_t)hdr[3] << 24);
     if (len > NE_MAX_FRAME) {
+        errno = EINVAL;
         return -1;
     }
-    buf = (unsigned char *)malloc(len == 0 ? 1 : len);
-    if (!buf) {
-        return -1;
-    }
-    if (len > 0 && ne_read_all(fd, buf, len) != 0) {
+    unsigned char *buf = malloc(len == 0 ? 1 : len);
+    if (!buf) return -1;
+    if (read_all(fd, buf, len, deadline) != 0) {
         free(buf);
         return -1;
     }
     *out = buf;
     *n = len;
     return 0;
+}
+
+int ne_write_frame(int fd, const void *p, uint32_t n) {
+    return ne_write_frame_until(fd, p, n, 0);
+}
+
+int ne_read_frame(int fd, unsigned char **out, uint32_t *n) {
+    return ne_read_frame_until(fd, out, n, 0);
 }
 
 void ne_buf_init(NeBuf *b) {

@@ -1,17 +1,19 @@
-/*
- * Isolated SDL-editor walker: length-prefixed pipe to bin/nano_emacs_worker.
- * The frame must not dlopen the interpreter. C-x C-e stays walker eval.
- * Freeze is a nano_vm grandchild. I do not claim GNU Emacs compatibility.
- */
+#define _DARWIN_C_SOURCE
+#define _DEFAULT_SOURCE
+#define _POSIX_C_SOURCE 200809L
 
+/* I exercise the editor bridge against the worker and the freeze tools. */
 #include "../modules/nano_eval/nano_eval.h"
 #include "../modules/nano_eval/nano_eval_ipc.h"
 
+#include <errno.h>
+#include <limits.h>
 #include <pthread.h>
 #include <signal.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/wait.h>
 #include <unistd.h>
 
 static int g_pass = 0;
@@ -78,13 +80,13 @@ static void test_worker_eval(void) {
         FAIL(name, "nano_eval_create returned 0 (build bin/nano_emacs_worker)");
         return;
     }
-    if (nano_eval_worker_pid(session) <= 1) {
+    if (nano_eval_worker_pid(session) <= 1 || nano_eval_worker_pid(session) == getpid()) {
         FAIL(name, "worker pid missing");
         nano_eval_destroy(session);
         return;
     }
     out = nano_eval_string(session, "(+ 1 2)");
-    if (out == NULL || strstr(out, "3") == NULL) {
+    if (strcmp(out, "3") != 0) {
         FAIL(name, out ? out : "NULL");
         nano_eval_destroy(session);
         return;
@@ -151,6 +153,51 @@ static void test_ed_message_queues(void) {
     }
     nano_eval_destroy(session);
     PASS(name);
+}
+
+static void test_large_buffer(void) {
+    const char *name = "worker round-trips a large buffer byte for byte";
+    char text[256 * 1024];
+    for (size_t i = 0; i < sizeof(text) - 1; i++) text[i] = "abc\r\n\x1a"[i % 6];
+    text[sizeof(text) - 1] = '\0';
+    int64_t session = nano_eval_create();
+    if (session == 0) {
+        FAIL(name, "I could not start the worker.");
+        return;
+    }
+    nano_eval_bind_buffer(session, text, 300);
+    if (strcmp(nano_eval_string(session, "(+ 1 2)"), "3") != 0 ||
+        strcmp(nano_eval_buffer(session), text) != 0 || nano_eval_point(session) != 300) {
+        FAIL(name, "My buffer, point or evaluation changed in transit.");
+    } else {
+        PASS(name);
+    }
+    nano_eval_destroy(session);
+}
+
+static void test_eval_timeout(void) {
+    const char *name = "worker deadline replaces and reaps a stalled worker";
+    int64_t session = nano_eval_create();
+    if (session == 0) {
+        FAIL(name, "I could not start the worker.");
+        return;
+    }
+    pid_t original = (pid_t)nano_eval_worker_pid(session);
+    nano_eval_bind_buffer(session, "kept-buffer", 4);
+    int64_t start = ne_now_ms();
+    (void)nano_eval_string(session, "__hang__");
+    int64_t elapsed = ne_now_ms() - start;
+    pid_t replacement = (pid_t)nano_eval_worker_pid(session);
+    if (!strstr(nano_eval_error(session), "timed out") || elapsed < 3000 || elapsed > 15000 ||
+        replacement <= 0 || replacement == original ||
+        waitpid(original, NULL, WNOHANG) != -1 || errno != ECHILD ||
+        strcmp(nano_eval_string(session, "(+ 2 3)"), "5") != 0 ||
+        strcmp(nano_eval_buffer(session), "kept-buffer") != 0 || nano_eval_point(session) != 4) {
+        FAIL(name, "I did not recover the buffer and point within the deadline.");
+    } else {
+        PASS(name);
+    }
+    nano_eval_destroy(session);
 }
 
 static void test_kill_mid_eval(void) {
@@ -243,17 +290,91 @@ static void test_freeze_does_not_kill_frame(void) {
     PASS(name);
 }
 
-int main(void) {
+static int freeze_child(const char *path) {
+    FILE *nvm = fopen(path, "rb");
+    if (!nvm) return 2;
+    fclose(nvm);
+    if (getenv("NANO_TEST_FREEZE_STALL")) {
+        fclose(stdout);
+        fclose(stderr);
+        sleep(30);
+        return 3;
+    }
+    fputs("I reached the freeze VM child.\n", stderr);
+    for (int i = 0; i < 10000; i++) fputs("I can fill the diagnostics pipe.\n", stderr);
+    return 7;
+}
+
+static void test_freeze_child(const char *self) {
+    const char *name = "freeze captures and drains a failing VM child";
+    const char *vm = getenv("NANO_VM");
+    char *saved = vm ? strdup(vm) : NULL;
+    if (setenv("NANO_VM", self, 1) != 0) {
+        FAIL(name, "I could not select the VM fixture.");
+        free(saved);
+        return;
+    }
+    const char *out = nano_eval_freeze(k_add_src, 20);
+    if (!strstr(out, "frozen child failed: I reached the freeze VM child.")) {
+        FAIL(name, out);
+    } else {
+        PASS(name);
+    }
+
+    name = "freeze times out after the child closes its output";
+    if (setenv("NANO_TEST_FREEZE_STALL", "1", 1) != 0) {
+        FAIL(name, "I could not configure the VM fixture.");
+    } else {
+        int64_t start = ne_now_ms();
+        out = nano_eval_freeze(k_add_src, 20);
+        int64_t elapsed = ne_now_ms() - start;
+        if (!strstr(out, "I timed out running the frozen fn.") || elapsed > 20000) {
+            FAIL(name, out);
+        } else {
+            PASS(name);
+        }
+        unsetenv("NANO_TEST_FREEZE_STALL");
+    }
+    if (saved) {
+        setenv("NANO_VM", saved, 1);
+    } else {
+        unsetenv("NANO_VM");
+    }
+    free(saved);
+}
+
+int main(int argc, char *argv[]) {
+    if (argc == 2) return freeze_child(argv[1]);
+    const char *tmp = getenv("TMPDIR");
+#ifndef _WIN32
+    if (!tmp || !*tmp) tmp = "/tmp";
+#endif
+    char directory[PATH_MAX];
+    int length = tmp ? snprintf(directory, sizeof(directory), "%s/editor test-XXXXXX", tmp) : -1;
+    if (length < 0 || (size_t)length >= sizeof(directory) || !mkdtemp(directory) ||
+        setenv("TMPDIR", directory, 1) != 0) {
+        fprintf(stderr, "I could not set up the worker test directory.\n");
+        return 1;
+    }
+
     printf("nano_emacs_worker isolation tests\n");
     test_extract_defun();
     test_reject_ed();
     test_worker_eval();
     test_defn_survives();
     test_ed_message_queues();
+    test_large_buffer();
     test_kill_mid_eval();
+    test_eval_timeout();
     test_freeze_pure();
     test_freeze_rejects_ed();
+    test_freeze_child(argv[0]);
     test_freeze_does_not_kill_frame();
+    if (rmdir(directory) == 0) {
+        PASS("freeze removes its temporary workspace");
+    } else {
+        FAIL("freeze removes its temporary workspace", strerror(errno));
+    }
     printf("%d passed, %d failed\n", g_pass, g_fail);
     return g_fail ? 1 : 0;
 }

@@ -3,6 +3,7 @@
 
 #include <stddef.h>
 #include <stdint.h>
+#include <sys/types.h>
 
 #define NE_OP_CREATE 1
 #define NE_OP_DESTROY 2
@@ -17,8 +18,10 @@
 #define NE_MAX_FRAME (16u * 1024u * 1024u)
 #define NE_MAX_CMD 64
 
-int ne_write_all(int fd, const void *p, size_t n);
-int ne_read_all(int fd, void *p, size_t n);
+int64_t ne_now_ms(void);
+ssize_t ne_read_until(int fd, void *buf, size_t size, int64_t deadline);
+int ne_write_frame_until(int fd, const void *p, uint32_t n, int64_t deadline);
+int ne_read_frame_until(int fd, unsigned char **out, uint32_t *n, int64_t deadline);
 int ne_write_frame(int fd, const void *p, uint32_t n);
 int ne_read_frame(int fd, unsigned char **out, uint32_t *n);
 

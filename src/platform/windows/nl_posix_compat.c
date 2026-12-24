@@ -1062,6 +1062,11 @@ int posix_spawnp(pid_t *pid, const char *file, const posix_spawn_file_actions_t 
     return nl_win_spawn(pid, file, 1, actions, argv, envp, 0);
 }
 
+int nl_win_spawn_group(pid_t *pid, const char *path, const posix_spawn_file_actions_t *actions,
+                       char *const argv[]) {
+    return nl_win_spawn(pid, path, 0, actions, argv, NULL, 1);
+}
+
 /* ======================================================================
  * Re-executing fork for supervised children
  * ====================================================================== */

@@ -14,7 +14,9 @@
 
 int main(void) {
     int64_t session = 0;
+#ifndef _WIN32
     signal(SIGPIPE, SIG_IGN);
+#endif
     for (;;) {
         unsigned char *frame = NULL;
         uint32_t n = 0;

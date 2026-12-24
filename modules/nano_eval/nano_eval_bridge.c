@@ -6,24 +6,24 @@
 #include "nano_eval.h"
 #include "nano_eval_freeze.h"
 #include "nano_eval_ipc.h"
+#include "nano_eval_process.h"
 
-#include <fcntl.h>
+#include <errno.h>
 #include <signal.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <sys/socket.h>
-#include <sys/wait.h>
 #include <unistd.h>
 
 #define MAX_SESS 8
-#define CRASH_MSG "The walker crashed. I restarted it and kept your buffers."
+#define WORKER_TIMEOUT_MS 5000
 
 typedef struct {
     int used;
     pid_t pid;
-    int fd;
+    int input;
+    int output;
     uint64_t remote;
     char *buffer;
     int64_t point;
@@ -36,13 +36,11 @@ typedef struct {
 
 static ParentSess g_sess[MAX_SESS];
 static char g_freeze_out[8192];
-static int g_sigpipe_ok = 0;
 
 static void ignore_sigpipe(void) {
-    if (!g_sigpipe_ok) {
-        signal(SIGPIPE, SIG_IGN);
-        g_sigpipe_ok = 1;
-    }
+#ifndef _WIN32
+    signal(SIGPIPE, SIG_IGN);
+#endif
 }
 
 static void set_str(char **dst, const char *s) {
@@ -72,91 +70,48 @@ static ParentSess *sess_from(int64_t handle) {
     return &g_sess[slot];
 }
 
-static int copy_path(char *dst, size_t n, const char *src) {
-    size_t len;
-    if (!src || !dst || n == 0) {
-        return -1;
-    }
-    len = strlen(src);
-    if (len + 1 > n) {
-        return -1;
-    }
-    memcpy(dst, src, len + 1);
-    return 0;
-}
-
-static int find_worker(char *out, size_t n) {
-    const char *e = getenv("NANO_EMACS_WORKER");
-    if (e && e[0] && access(e, X_OK) == 0) {
-        return copy_path(out, n, e);
-    }
-    if (access("bin/nano_emacs_worker", X_OK) == 0) {
-        return copy_path(out, n, "bin/nano_emacs_worker");
-    }
-    if (access("./bin/nano_emacs_worker", X_OK) == 0) {
-        return copy_path(out, n, "./bin/nano_emacs_worker");
-    }
-    return -1;
-}
-
 static void close_worker(ParentSess *s) {
-    if (s->fd >= 0) {
-        close(s->fd);
-        s->fd = -1;
+    if (s->input >= 0) {
+        close(s->input);
+        s->input = -1;
+    }
+    if (s->output >= 0) {
+        close(s->output);
+        s->output = -1;
     }
     if (s->pid > 0) {
-        kill(s->pid, SIGKILL);
-        waitpid(s->pid, NULL, 0);
+        ne_terminate(s->pid);
         s->pid = 0;
     }
 }
 
+static int exchange(ParentSess *s, const NeBuf *req, unsigned char **resp, uint32_t *rn) {
+    if (s->input < 0 || s->output < 0) {
+        errno = EPIPE;
+        return -1;
+    }
+    int64_t deadline = ne_now_ms() + WORKER_TIMEOUT_MS;
+    if (ne_write_frame_until(s->input, req->p, (uint32_t)req->n, deadline) != 0) return -1;
+    return ne_read_frame_until(s->output, resp, rn, deadline);
+}
+
 static int spawn_worker(ParentSess *s) {
-    int sv[2];
-    pid_t pid;
     char path[1024];
-    char *argv[2];
+    char *argv[] = {path, NULL};
     NeBuf req;
     unsigned char *resp = NULL;
     uint32_t rn = 0;
     NeCur c;
     unsigned st = 0;
     uint64_t remote = 0;
-    if (find_worker(path, sizeof(path)) != 0) {
+    if (ne_find_program("NANO_EMACS_WORKER", "bin/nano_emacs_worker" NE_EXE,
+                        path, sizeof(path)) != 0 ||
+        ne_spawn(argv, &s->pid, &s->input, &s->output) != 0) {
         return -1;
     }
-    if (socketpair(AF_UNIX, SOCK_STREAM, 0, sv) != 0) {
-        return -1;
-    }
-    pid = fork();
-    if (pid < 0) {
-        close(sv[0]);
-        close(sv[1]);
-        return -1;
-    }
-    if (pid == 0) {
-        close(sv[0]);
-        if (dup2(sv[1], STDIN_FILENO) < 0 || dup2(sv[1], STDOUT_FILENO) < 0) {
-            _exit(127);
-        }
-        if (sv[1] != STDIN_FILENO && sv[1] != STDOUT_FILENO) {
-            close(sv[1]);
-        }
-        argv[0] = path;
-        argv[1] = NULL;
-        execv(path, argv);
-        _exit(127);
-    }
-    close(sv[1]);
-    s->pid = pid;
-    s->fd = sv[0];
-#ifdef FD_CLOEXEC
-    fcntl(s->fd, F_SETFD, FD_CLOEXEC);
-#endif
     ne_buf_init(&req);
     ne_buf_u8(&req, NE_OP_CREATE);
-    if (ne_write_frame(s->fd, req.p, (uint32_t)req.n) != 0 ||
-        ne_read_frame(s->fd, &resp, &rn) != 0) {
+    if (exchange(s, &req, &resp, &rn) != 0) {
         ne_buf_free(&req);
         close_worker(s);
         return -1;
@@ -186,8 +141,7 @@ static int bind_remote(ParentSess *s) {
     ne_buf_u64(&req, s->remote);
     ne_buf_i64(&req, s->point);
     ne_buf_str(&req, s->buffer ? s->buffer : "");
-    if (ne_write_frame(s->fd, req.p, (uint32_t)req.n) != 0 ||
-        ne_read_frame(s->fd, &resp, &rn) != 0) {
+    if (exchange(s, &req, &resp, &rn) != 0) {
         ne_buf_free(&req);
         return -1;
     }
@@ -197,6 +151,7 @@ static int bind_remote(ParentSess *s) {
     c.off = 0;
     if (ne_cur_u8(&c, &st) != 0 || st != NE_OK) {
         free(resp);
+        errno = EPROTO;
         return -1;
     }
     free(resp);
@@ -213,6 +168,16 @@ static int restart_keep_buffers(ParentSess *s) {
         return -1;
     }
     return 0;
+}
+
+static void recover_worker(ParentSess *s, int timed_out) {
+    const char *reason = timed_out ? "The walker timed out." : "The walker crashed.";
+    const char *recovery = restart_keep_buffers(s) == 0
+        ? "I restarted it and kept your buffers."
+        : "I kept your buffers, but I could not restart it.";
+    char message[128];
+    snprintf(message, sizeof(message), "%s %s", reason, recovery);
+    set_str(&s->error, message);
 }
 
 static int parse_eval_reply(ParentSess *s, unsigned char *resp, uint32_t rn) {
@@ -271,13 +236,14 @@ int64_t nano_eval_create(void) {
     for (i = 0; i < MAX_SESS; i++) {
         if (!g_sess[i].used) {
             memset(&g_sess[i], 0, sizeof(g_sess[i]));
-            g_sess[i].fd = -1;
+            g_sess[i].input = -1;
+            g_sess[i].output = -1;
             g_sess[i].used = 1;
             set_str(&g_sess[i].buffer, "");
             set_str(&g_sess[i].result, "");
             set_str(&g_sess[i].error, "");
             if (spawn_worker(&g_sess[i]) != 0) {
-                g_sess[i].used = 0;
+                nano_eval_destroy((int64_t)(i + 1));
                 return 0;
             }
             return (int64_t)(i + 1);
@@ -292,10 +258,11 @@ void nano_eval_destroy(int64_t session) {
     if (!s) {
         return;
     }
-    if (s->fd >= 0) {
+    if (s->input >= 0) {
         ne_buf_init(&req);
         ne_buf_u8(&req, NE_OP_DESTROY);
-        (void)ne_write_frame(s->fd, req.p, (uint32_t)req.n);
+        (void)ne_write_frame_until(s->input, req.p, (uint32_t)req.n,
+                                   ne_now_ms() + WORKER_TIMEOUT_MS);
         ne_buf_free(&req);
     }
     close_worker(s);
@@ -304,7 +271,8 @@ void nano_eval_destroy(int64_t session) {
     free(s->result);
     free(s->error);
     memset(s, 0, sizeof(*s));
-    s->fd = -1;
+    s->input = -1;
+    s->output = -1;
 }
 
 void nano_eval_bind_buffer(int64_t session, const char *text, int64_t point) {
@@ -315,8 +283,7 @@ void nano_eval_bind_buffer(int64_t session, const char *text, int64_t point) {
     set_str(&s->buffer, text ? text : "");
     s->point = point;
     if (bind_remote(s) != 0) {
-        set_str(&s->error, CRASH_MSG);
-        (void)restart_keep_buffers(s);
+        recover_worker(s, errno == ETIMEDOUT);
     }
 }
 
@@ -332,20 +299,18 @@ const char *nano_eval_string(int64_t session, const char *source) {
     ne_buf_u8(&req, NE_OP_EVAL);
     ne_buf_u64(&req, s->remote);
     ne_buf_str(&req, source ? source : "");
-    if (ne_write_frame(s->fd, req.p, (uint32_t)req.n) != 0 ||
-        ne_read_frame(s->fd, &resp, &rn) != 0) {
+    if (exchange(s, &req, &resp, &rn) != 0) {
+        int timed_out = errno == ETIMEDOUT;
         ne_buf_free(&req);
         set_str(&s->result, "");
-        set_str(&s->error, CRASH_MSG);
-        (void)restart_keep_buffers(s);
+        recover_worker(s, timed_out);
         return s->result ? s->result : "";
     }
     ne_buf_free(&req);
     if (parse_eval_reply(s, resp, rn) != 0) {
         free(resp);
         set_str(&s->result, "");
-        set_str(&s->error, CRASH_MSG);
-        (void)restart_keep_buffers(s);
+        recover_worker(s, 0);
         return s->result ? s->result : "";
     }
     free(resp);
@@ -411,10 +376,8 @@ void nano_eval_cmd_clear(int64_t session) {
     free_cmds(s);
     ne_buf_init(&req);
     ne_buf_u8(&req, NE_OP_CLEAR);
-    if (ne_write_frame(s->fd, req.p, (uint32_t)req.n) == 0) {
-        (void)ne_read_frame(s->fd, &resp, &rn);
-        free(resp);
-    }
+    if (exchange(s, &req, &resp, &rn) != 0) recover_worker(s, errno == ETIMEDOUT);
+    free(resp);
     ne_buf_free(&req);
 }
 
