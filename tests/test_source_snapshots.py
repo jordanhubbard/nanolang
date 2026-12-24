@@ -17,6 +17,7 @@ import unittest
 from concurrent.futures import ThreadPoolExecutor
 
 from tests import test_module_cache_publication as cache
+from tests.assembler_fixture import GNU_STACK_NOTE
 from tests.characterize_source_snapshot import measure, require_consistent
 
 
@@ -106,7 +107,7 @@ class SourceSnapshots(unittest.TestCase):
             module, _, env = self.support.support.foreign_build_fixture(root)
             symbol = "_snapshot_payload" if sys.platform == "darwin" else "snapshot_payload"
             assembly = f'.macro emit number\n.byte \\number\n.endm\n.data\n.globl {symbol}\n{symbol}:\nemit 42\n'
-            (module / "payload.s").write_text(assembly)
+            (module / "payload.s").write_text(assembly + GNU_STACK_NOTE)
             (module / "answer.c").write_text('extern unsigned char snapshot_payload[];\n'
                                              'long long nano_build_answer(void) { return snapshot_payload[0]; }\n')
             (module / "module.json").write_text(json.dumps({"name": "answer_native",
@@ -374,6 +375,7 @@ class SourceSnapshots(unittest.TestCase):
                         symbol = "_snapshot_payload" if sys.platform == "darwin" else "snapshot_payload"
                         # I require native expansion, not the literal-capture fast path.
                         contents = f'.macro emit number\n.byte \\number\n.endm\n.data\n.globl {symbol}\n{symbol}:\nemit 42\n'
+                        contents += GNU_STACK_NOTE
                         metadata.setdefault("shared_c_sources" if shared_unit else "c_sources", []).append(source.name)
                         temporary = root / "temporary"
                         temporary.mkdir()
@@ -571,7 +573,7 @@ class SourceSnapshots(unittest.TestCase):
                     if unit == "S":
                         assembly = '#define PAYLOAD ' + json.dumps(str(payload)) + '\n' + assembly.replace('emit "' + str(payload) + '"', 'emit PAYLOAD')
                     assembly_source = module / ("payload." + unit)
-                    assembly_source.write_text(assembly)
+                    assembly_source.write_text(assembly + GNU_STACK_NOTE)
                     extra_sources = [str(assembly_source)]
                 source = module / "answer.c"
                 source.write_text('extern const unsigned char snapshot_payload[];\n'
@@ -723,7 +725,8 @@ class SourceSnapshots(unittest.TestCase):
                         nested.write_text('.macro emit path\n.incbin "\\path"\n.endm\n')
                         source = module / ("payload" + suffix)
                         symbol = "_snapshot_payload" if sys.platform == "darwin" else "snapshot_payload"
-                        source.write_text(f'.include "{nested}"\n.data\n.globl {symbol}\n{symbol}:\nemit "{payload}"\n')
+                        source.write_text(f'.include "{nested}"\n.data\n.globl {symbol}\n{symbol}:\nemit "{payload}"\n'
+                                          + GNU_STACK_NOTE)
                         (module / "answer.c").write_text('extern unsigned char snapshot_payload[];\n'
                             'long long nano_build_answer(void) { return snapshot_payload[0]; }\n')
                         metadata = {"name": "answer_native", "c_sources": ["answer.c"],
@@ -863,6 +866,7 @@ os.execv({compiler!r}, [{compiler!r}] + sys.argv[1:])
                     assembly = f'.data\n.globl {symbol}\n{symbol}:\n.byte 42\n'
                     if macro:
                         assembly = '.macro emit number\n.byte \\number\n.endm\n' + assembly.replace('.byte 42', 'emit 42')
+                    assembly += GNU_STACK_NOTE
                     source.write_text(assembly)
                     (module / "answer.c").write_text('extern unsigned char snapshot_payload[];\n'
                         'long long nano_build_answer(void) { return snapshot_payload[0]; }\n')
@@ -1008,7 +1012,8 @@ os.execv({compiler!r}, [{compiler!r}] + sys.argv[1:])
                     '__asm__(' + json.dumps(inline) + ');\n'
                     'long long nano_build_answer(void) { return snapshot_payload[0] + sibling_payload[0]; }\n')
                 unit = module / "payload.s"
-                unit.write_text(f'.data\n.globl {prefix}snapshot_payload\n{prefix}snapshot_payload:\n.byte 42\n')
+                unit.write_text(f'.data\n.globl {prefix}snapshot_payload\n{prefix}snapshot_payload:\n.byte 42\n'
+                                + GNU_STACK_NOTE)
                 flags = ["-g", "-Wa,-I," + str(includes)]
                 (module / "module.json").write_text(json.dumps({"name": "answer_native", "c_sources": [csource.name, unit.name],
                     "cflags": [shlex.quote(flag) for flag in flags]}))
@@ -1376,7 +1381,7 @@ os.execv({compiler!r}, [{compiler!r}] + sys.argv[1:])
                 sources = [str(source)]
                 if suffix:
                     unit = module / ("payload" + suffix)
-                    unit.write_text(assembly)
+                    unit.write_text(assembly + GNU_STACK_NOTE)
                     metadata.setdefault("shared_c_sources" if shared_unit else "c_sources", []).append(unit.name)
                     sources.append(str(unit))
                 (module / "module.json").write_text(json.dumps(metadata))
@@ -1869,7 +1874,7 @@ os.execv({shutil.which('cc')!r}, [{shutil.which('cc')!r}] + sys.argv[1:])
                 data = f'{directive} "{octets}"\n'
                 if directive == ".ascii":
                     data = '.macro data_bytes file\n' + data + '.endm\ndata_bytes unused\n'
-                source.write_text(f'.data\n.globl {symbol}\n{symbol}:\n' + data)
+                source.write_text(f'.data\n.globl {symbol}\n{symbol}:\n' + data + GNU_STACK_NOTE)
                 flags = ["-fno-integrated-as"] if self.clang else []
                 def assemble(path, name):
                     library = directory / name

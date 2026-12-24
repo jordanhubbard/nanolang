@@ -24,6 +24,7 @@ import subprocess
 import sys
 import tempfile
 
+from tests.assembler_fixture import GNU_STACK_NOTE
 from tests.characterize_linker_inputs import run
 from tests import test_bytecode_shadows as shadows
 
@@ -144,7 +145,7 @@ def measure(compiler, kinds=("source", "header"), payload_name=None, remove_inpu
                         unit = module / ("payload.S" if "preprocessed" in kind else "payload.s")
                         if "preprocessed" in kind or preprocess_raw:
                             assembly = '#define PAYLOAD ' + json.dumps(str(target)) + '\n' + assembly.replace(directive, '.incbin PAYLOAD')
-                        unit.write_text(assembly)
+                        unit.write_text(assembly + GNU_STACK_NOTE)
                         extra_sources.append(unit)
                         metadata = json.loads((module / "module.json").read_text())
                         metadata.setdefault("shared_c_sources" if shared_unit else "c_sources", []).append(str(unit) if shared_unit else unit.name)

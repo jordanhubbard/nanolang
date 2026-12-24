@@ -42,6 +42,8 @@ def measure(compiler, text_instruction=False):
                 if text_instruction: assembly += 'nop\n'
                 if suffix == "S":
                     assembly = '#define SECTION .data\n' + assembly.replace('.data', 'SECTION', 1)
+                if sys.platform == "linux":
+                    assembly += '.section .note.GNU-stack,"",%progbits\n'
                 source.write_text(assembly)
                 flags = ["-g"] if debug else []
                 search = "-Wa,-I," + str(included)

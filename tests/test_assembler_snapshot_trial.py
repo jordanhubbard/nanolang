@@ -103,7 +103,8 @@ class AssemblerSnapshotTrial(unittest.TestCase):
             binary, assembly = directory / "payload.bin", directory / "input.s"
             binary.write_bytes(b"42")
             assembly.write_text('.data\n.globl snapshot_payload\nsnapshot_payload:\n' +
-                                f'.incbin "{binary}"\n.incbin "{binary}"\n')
+                                f'.incbin "{binary}"\n.incbin "{binary}"\n'
+                                '.section .note.GNU-stack,"",%progbits\n')
             notify_read, notify_write = os.pipe()
             release_read, release_write = os.pipe()
             env = os.environ.copy()
