@@ -4966,3 +4966,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-24T08:22:24Z] I record my passing four-platform examples receipt for the v5.2.0 work-branch candidate. (task:01a2a6ae, by:Software Engineer/software_engineer)
 - [2026-12-24T09:22:14Z] I retain my dedicated Linux Stage 1 deadline replay, verified corrected module, and unchanged regex test receipts (#1746). (task:01a2a6ae, by:Software Engineer/software_engineer)
 - [2026-12-24T09:43:07Z] I verify the shared evaluator fixture on the main port in PR #1776 (#1753). (task:01a2a6ae, by:Software Engineer/software_engineer)
+- [2026-12-24T09:46:37Z] I verify the incremental evaluator fixture upgrade and record the separate sanitizer AOT link failure (#1753, #1777). (task:01a2a6ae, by:Software Engineer/software_engineer)
