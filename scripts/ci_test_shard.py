@@ -197,20 +197,46 @@ def ranking(results, limit):
     return lines
 
 
+def valid_duration(value):
+    return type(value) in (int, float) and math.isfinite(value) and value >= 0
+
+
+def read_verified_report(path):
+    report = json.loads(Path(path).read_text(encoding='utf-8'))
+    if (not isinstance(report, dict) or not isinstance(report.get('label'), str)
+            or type(report.get('planned')) is not int or not valid_duration(report.get('seconds'))
+            or not isinstance(report.get('results'), list)):
+        raise ValueError('I require a shard label, planned count, duration and result list')
+    for index, row in enumerate(report['results'], 1):
+        if (not isinstance(row, dict) or not isinstance(row.get('target'), str)
+                or not valid_duration(row.get('seconds')) or row.get('status') not in ('pass', 'fail')
+                or type(row.get('exit_code')) is not int):
+            raise ValueError(f'I require a target, duration, status and integer exit code in result {index}')
+    return report
+
+
 def summarize(reports, weights_out, limit, expected_shards=None):
     results, failed, incomplete = [], [], []
     pending = dict(expected_shards or {})
     for path in reports:
-        value = json.loads(Path(path).read_text())
+        if expected_shards is None:
+            value = json.loads(Path(path).read_text())
+        else:
+            try:
+                value = read_verified_report(path)
+            except (OSError, ValueError, OverflowError) as error:
+                incomplete.append(f'{path}: invalid timing report: {error}')
+                continue
         label, planned, rows = value['label'], value['planned'], value['results']
         if expected_shards is not None:
-            targets = pending.pop(label, None)
+            targets = pending.get(label)
             if targets is None:
                 incomplete.append(f'{path}: unexpected or repeated report for {label}')
                 continue
             if planned != len(targets) or [row['target'] for row in rows] != targets[:len(rows)]:
                 incomplete.append(f'{path}: {label} does not match my Make shard plan')
                 continue
+            del pending[label]
         results.extend(rows)
         if len(rows) != planned:
             incomplete.append(f"{label}: {len(rows)}/{planned} targets finished")

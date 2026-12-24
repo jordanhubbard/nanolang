@@ -4984,3 +4984,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-24T12:20:51Z] I bind SDL-family error clears, verify the mixer channel query, and document the TGA loader (task:01a2a3b9, by:Software Engineer/software_engineer)
 - [2026-12-24T12:29:33Z] I report ordinary nvm2c file and stdout output failures without changing successful C bytes (#1774). (task:01a2a49a, by:Software Engineer/software_engineer)
 - [2026-12-24T12:42:19Z] I reconcile my blocking sanitizer candidate with the publication handoff and verify the preserved shard plans (#1053). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-24T13:08:08Z] I retain valid sanitizer shard timing when another report is malformed or misassigned (#1778). (task:01a2a79b, by:Software Engineer/software_engineer)
