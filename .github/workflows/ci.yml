@@ -1,4 +1,4 @@
-name: My Linux Stage 1 comparison at a fixed CPU budget
+name: My dedicated Linux Stage 1 deadline replay
 
 on:
   workflow_dispatch:
@@ -7,9 +7,9 @@ permissions:
   contents: read
 
 jobs:
-  pair:
+  historical:
     runs-on: ubuntu-24.04
-    timeout-minutes: 70
+    timeout-minutes: 55
     env:
       START_SHA: a2cd35590bb7703a37d8d68c0ad29fdc87907bc2
       TERMINAL_SHA: 9c8ce6c81cd867ba40c1dc982d182f5a4ba9dcd3
@@ -18,7 +18,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Prepare three independent historical checkouts
+      - name: Prepare my historical checkout
         run: |
           set -euo pipefail
           runs="$RUNNER_TEMP/issue-1746"
@@ -36,41 +36,37 @@ jobs:
           git init -q "$runs/historical"
           git -C "$runs/historical" fetch --depth=1 --no-tags https://github.com/jordanhubbard/nanolang "$START_SHA" "$TERMINAL_SHA"
           git -C "$runs/historical" switch --detach "$START_SHA"
-          cp -a "$runs/historical" "$runs/host-closure"
-          cp -a "$runs/historical" "$runs/field-lookup"
-          for label in historical host-closure field-lookup; do
-            mkdir -p "$runs/evidence/$label"
-          done
+          mkdir -p "$runs/evidence/historical"
           docker build -t stage1-replay:1746 replay 2>&1 | tee "$runs/evidence/image-build.log"
           docker image inspect --format '{{.Id}} {{json .RepoDigests}}' stage1-replay:1746 > "$runs/evidence/image.txt"
-      - name: Observe my historical, host-closure and field-lookup runs
+      - name: Verify my unmodified historical deadline and seed control
         run: |
           set -euo pipefail
           runs="$RUNNER_TEMP/issue-1746"
+          receipt="$runs/evidence/historical"
           python3 "$GITHUB_WORKSPACE/replay/observe.py" "$runs" &
           observer=$!
           trap 'kill "$observer" 2>/dev/null || true' EXIT
-          declare -a pids=()
-          for label in historical host-closure field-lookup; do
-            docker run --rm --network none --cpus=.50 --user "$(id -u):$(id -g)" -e HOME=/tmp \
-              -v "$runs:/runs" -v "$GITHUB_WORKSPACE/replay:/driver:ro" stage1-replay:1746 \
-              bash /driver/observe-generation.sh "$label" > "$runs/evidence/$label/terminal.log" 2>&1 &
-            pids+=("$!")
-          done
-          failed=0
-          for pid in "${pids[@]}"; do
-            if ! wait "$pid"; then failed=1; fi
-          done
-          for label in historical host-closure field-lookup; do
-            echo "$label"
-            tail -35 "$runs/evidence/$label/terminal.log"
-          done
-          exit "$failed"
+          docker run --rm --network none --cpus=.50 --user "$(id -u):$(id -g)" -e HOME=/tmp \
+            -v "$runs:/runs" -v "$GITHUB_WORKSPACE/replay:/driver:ro" stage1-replay:1746 \
+            bash /driver/observe-generation.sh historical 2>&1 | tee "$receipt/terminal.log"
+          test ! -s "$receipt/overlay.patch"
+          test "$(cat "$receipt/terminal-revision.txt")" = "$TERMINAL_SHA"
+          jq -e '
+            .stage_timeout_seconds == 1800 and .shadow_timeout_seconds == 30
+            and ([.steps[] | select(.label == "seed" or .label == "seed-verify") | .exit_code] == [0, 0])
+            and (.steps[-1] | .label == "stage1" and .interrupted_or_timed_out and .elapsed_seconds >= 1800)
+            and ((.sources | length) + (.tools | length) + (.hosts | length) + 1 == 1337)
+          ' "$receipt"/run-*/manifest.json
+          jq -se 'last.marker == "[3/5] NSType checking..."' "$receipt/phases.jsonl"
+          grep -F 'Ran 7 tests' "$receipt/seed-pure-control.log"
+          cp "$runs/historical/bin/nanoc_seed.nvm" "$receipt/"
+          (cd "$receipt" && sed 's|bin/nanoc_seed.nvm|nanoc_seed.nvm|' artifact-sha256.txt | sha256sum -c -)
       - name: Retain my command, phase, guard and verification evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: issue-1746-linux-cpu-budget-replays
+          name: issue-1746-dedicated-linux-deadline
           path: ${{ runner.temp }}/issue-1746/evidence/
           if-no-files-found: error
           retention-days: 90
