@@ -166,6 +166,50 @@ class ShardTests(unittest.TestCase):
                                 cwd=ROOT, capture_output=True, text=True, check=True)
         self.assertEqual(result.stdout.count("shard "), 6)
 
+    def test_verify_plan_requires_each_exact_passing_report(self):
+        paths = [self.root / f"report-{index}.json" for index in (1, 2)]
+        weights = self.root / "measured.json"
+
+        def write(path, label, targets, planned, exit_code=0):
+            rows = [dict(target=name, status="pass", seconds=1, exit_code=exit_code) for name in targets]
+            shard.write_report(path, label, rows, len(rows), planned)
+
+        def verify():
+            with redirect_stdout(io.StringIO()) as out:
+                code = shard.main([
+                    "summarize", "--verify-plan", "--count", "2", "--root", str(self.root),
+                    "--makefile", "Makefile", "--goal", "goal", "--weights", str(self.root / "none.json"),
+                    "--weights-out", str(weights), *(str(path) for path in paths),
+                ])
+            return code, out.getvalue()
+
+        write(paths[0], "shard 1/2", ["a", "b", "fails"], 3)
+        write(paths[1], "shard 2/2", ["c", "d"], 2)
+        self.assertEqual(verify()[0], 0)
+
+        for label, targets, planned, exit_code, message in [
+            ("shard 1/2", ["a", "b", "fails"], 3, 0, "repeated report"),
+            ("shard 2/2", ["c"], 1, 0, "does not match my Make shard plan"),
+            ("shard 2/2", ["c", "b"], 2, 0, "does not match my Make shard plan"),
+            ("shard 2/2", ["c"], 2, 0, "1/2 targets finished"),
+            ("shard 2/2", ["c", "d"], 2, 1, "c failed"),
+        ]:
+            with self.subTest(label=label, targets=targets, planned=planned, exit_code=exit_code):
+                weights.unlink(missing_ok=True)
+                write(paths[1], label, targets, planned, exit_code)
+                code, output = verify()
+                self.assertEqual(code, 1)
+                self.assertIn(message, output)
+                measured = json.loads(weights.read_text())["seconds"]
+                self.assertIn("a", measured)
+                self.assertEqual("c" in measured, message == "1/2 targets finished")
+
+        paths[1].unlink()
+        paths.pop()
+        code, output = verify()
+        self.assertEqual(code, 1)
+        self.assertIn("shard 2/2: missing report", output)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -260,7 +260,7 @@ class CIWorkflowTests(unittest.TestCase):
         shards = len(self.jobs["sanitizers-units"]["strategy"]["matrix"]["shard"])
         rank = next(s for s in final["steps"] if s["name"] == "Rank the instrumented suite by measured duration")
         self.assertIn("ci_test_shard.py summarize", rank["run"])
-        self.assertIn(f'-eq {shards}', rank["run"])
+        self.assertIn(f'--verify-plan --count {shards}', rank["run"])
         self.assertNotIn("continue-on-error", rank)
         receipt = next(s for s in self.jobs["sanitizers-stage2"]["steps"] if s["name"] == "Retain the Stage 2 pass receipt")
         self.assertNotIn("if", receipt)
