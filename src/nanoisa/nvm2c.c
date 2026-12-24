@@ -4564,6 +4564,7 @@ static void emit_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t idx,
     int terminated = 0;
     int previous_false_push = 0;
     int previous_void_push = 0;
+    int projected_local = -1;
     /* A decoded self-tail instruction may be unreachable. Keep its label
      * syntactically referenced without executing an extra jump. */
     nvm2c_puts(b, "    if (0) goto L_return;\n");
@@ -4900,6 +4901,14 @@ static void emit_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t idx,
             } else if (fn_local_kind(b, kinds, idx, slot) == NVM2C_VK_SARR) {
                 stack_push_sarr(b, &st, rhs);
             } else if (fn_local_kind(b, kinds, idx, slot) == NVM2C_VK_REC) {
+                /* I read a local directly only when the next instruction
+                 * consumes it without a call, write, or incoming edge. */
+                DecodedInstruction next;
+                if (pc < remaining && !is_target[pc] &&
+                    isa_decode(code + pc, remaining - pc, &next) && next.opcode == OP_AGG_GET) {
+                    projected_local = slot;
+                    break;
+                }
                 int r = stack_push_rec(b, &st, rhs);
                 if (r >= 0) {
                     memcpy(st.rec_k[r], fn_rec_k_const(b, rec_fields, idx, slot),
@@ -6093,115 +6102,93 @@ static void emit_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t idx,
                 for (uint16_t u = 0; u < fn->upvalue_count; ++u)
                     st.rec_k[capture][u] = resolved_shape_kind(b, b->shape_locals[(size_t)idx * b->local_width + fn->local_count + u]);
             }
-            int rec = stack_pop_expect(b, &st, NVM2C_VK_REC, "AGG_GET");
-            if (b->failed) goto done;
+            char operand[32];
+            const uint8_t *fields;
+            if (projected_local >= 0) {
+                local_operand(operand, b, kinds, idx, (uint16_t)projected_local);
+                fields = fn_rec_k_const(b, rec_fields, idx, (uint16_t)projected_local);
+                projected_local = -1;
+            } else {
+                int rec = stack_pop_expect(b, &st, NVM2C_VK_REC, "AGG_GET");
+                if (b->failed) goto done;
+                snprintf(operand, sizeof operand, "r[%d]", rec);
+                fields = st.rec_k[rec];
+            }
             if (fi >= b->record_width) {
                 nvm2c_fail(b, "function %u: AGG_GET field is out of range", idx);
                 goto done;
             }
             uint8_t resolved = resolved_shape_kind(b, b->shape_outputs[idx][start]);
             if (!shape_ok(b)) goto done;
+            nvm2c_printf(b, "    { const nrec_t *projected = &%s; const unsigned field = %u;\n",
+                         operand, (unsigned)fi);
+            nvm2c_puts(b, "    if (field >= projected->n) NVM2C_ABORT();\n");
             if (resolved == NVM2C_VK_UNK &&
                 nvm_shape_kind(&b->shapes, b->shape_outputs[idx][start]) == NVM_SHAPE_ARRAY) {
                 /* I retain the record's runtime array storage tag instead of
                  * defaulting an unresolved element shape to integer storage. */
-                nvm2c_printf(b, "    if (%u >= r[%d].n) NVM2C_ABORT();\n", (unsigned)fi, rec);
-                nvm2c_printf(b, "    if (r[%d].k[%u] != 3 && r[%d].k[%u] != 10 && r[%d].k[%u] != 12 && r[%d].k[%u] != 14 && r[%d].k[%u] != 15 && r[%d].k[%u] != 16 && r[%d].k[%u] != 5 && r[%d].k[%u] != 6) NVM2C_ABORT();\n",
-                             rec, (unsigned)fi, rec, (unsigned)fi, rec, (unsigned)fi, rec, (unsigned)fi, rec, (unsigned)fi, rec, (unsigned)fi, rec, (unsigned)fi, rec, (unsigned)fi);
-                char expr[384];
-                snprintf(expr, sizeof expr,
-                         "(nmap_value){7, r[%d].k[%u], (char *)(r[%d].k[%u] == 5 ? (void *)r[%d].sa[%u] : r[%d].k[%u] == 6 ? (void *)r[%d].ra[%u] : (void *)r[%d].a[%u])}",
-                         rec, (unsigned)fi, rec, (unsigned)fi, rec, (unsigned)fi,
-                         rec, (unsigned)fi, rec, (unsigned)fi, rec, (unsigned)fi);
-                stack_push_value(b, &st, expr);
+                nvm2c_puts(b, "    if (projected->k[field] != 3 && projected->k[field] != 10 && projected->k[field] != 12 && projected->k[field] != 14 && projected->k[field] != 15 && projected->k[field] != 16 && projected->k[field] != 5 && projected->k[field] != 6) NVM2C_ABORT();\n");
+                stack_push_value(b, &st,
+                         "(nmap_value){7, projected->k[field], (char *)(projected->k[field] == 5 ? (void *)projected->sa[field] : projected->k[field] == 6 ? (void *)projected->ra[field] : (void *)projected->a[field])}");
+                nvm2c_puts(b, "    }\n");
                 break;
             }
-            if (resolved != NVM2C_VK_UNK) st.rec_k[rec][fi] = resolved;
-            if (st.rec_k[rec][fi] == NVM2C_VK_UNK) {
+            uint8_t field_kind = resolved != NVM2C_VK_UNK ? resolved : fields[fi];
+            if (field_kind == NVM2C_VK_UNK) {
                 /* I preserve an unconstrained scalar's runtime tag. Unknown
                  * is an inference marker, never a valid record storage tag. */
-                nvm2c_printf(b, "    if (%u >= r[%d].n) NVM2C_ABORT();\n", (unsigned)fi, rec);
-                nvm2c_printf(b, "    if (r[%d].k[%u] != 0 && r[%d].k[%u] != 9 && r[%d].k[%u] != 1 && r[%d].k[%u] != 11 && r[%d].k[%u] != 8) NVM2C_ABORT();\n",
-                             rec, fi, rec, fi, rec, fi, rec, fi, rec, fi);
-                nvm2c_printf(b, "    if (r[%d].k[%u] == 8 && r[%d].vk[%u] != 0 && r[%d].vk[%u] != 1 && r[%d].vk[%u] != 3 && r[%d].vk[%u] != 4 && r[%d].vk[%u] != 5) NVM2C_ABORT();\n",
-                             rec, fi, rec, fi, rec, fi, rec, fi, rec, fi, rec, fi);
-                nvm2c_printf(b, "    if ((r[%d].k[%u] == 1 || (r[%d].k[%u] == 8 && r[%d].vk[%u] == 5)) && !r[%d].s[%u]) NVM2C_ABORT();\n",
-                             rec, fi, rec, fi, rec, fi, rec, fi);
-                char expr[384];
-                snprintf(expr, sizeof expr,
-                         "(nmap_value){r[%d].k[%u] == 0 ? 1 : r[%d].k[%u] == 9 ? 4 : r[%d].k[%u] == 1 ? 5 : r[%d].k[%u] == 11 ? 3 : r[%d].vk[%u], r[%d].f[%u], (char *)r[%d].s[%u]}",
-                         rec, fi, rec, fi, rec, fi, rec, fi, rec, fi, rec, fi, rec, fi);
-                stack_push_value(b, &st, expr);
+                nvm2c_puts(b, "    if (projected->k[field] != 0 && projected->k[field] != 9 && projected->k[field] != 1 && projected->k[field] != 11 && projected->k[field] != 8) NVM2C_ABORT();\n");
+                nvm2c_puts(b, "    if (projected->k[field] == 8 && projected->vk[field] != 0 && projected->vk[field] != 1 && projected->vk[field] != 3 && projected->vk[field] != 4 && projected->vk[field] != 5) NVM2C_ABORT();\n");
+                nvm2c_puts(b, "    if ((projected->k[field] == 1 || (projected->k[field] == 8 && projected->vk[field] == 5)) && !projected->s[field]) NVM2C_ABORT();\n");
+                stack_push_value(b, &st,
+                         "(nmap_value){projected->k[field] == 0 ? 1 : projected->k[field] == 9 ? 4 : projected->k[field] == 1 ? 5 : projected->k[field] == 11 ? 3 : projected->vk[field], projected->f[field], (char *)projected->s[field]}");
+                nvm2c_puts(b, "    }\n");
                 break;
             }
-            nvm2c_printf(b, "    if (%u >= r[%d].n) NVM2C_ABORT();\n", (unsigned)fi, rec);
-            if (st.rec_k[rec][fi] == NVM2C_VK_VALUE && b->boxed_record_arrays)
-                nvm2c_printf(b, "    if (r[%d].k[%u] != %u && r[%d].k[%u] != %u && r[%d].k[%u] != %u && r[%d].k[%u] != %u && "
-                                "r[%d].k[%u] != 3 && r[%d].k[%u] != 5 && r[%d].k[%u] != 10 && r[%d].k[%u] != 12 && "
-                                "r[%d].k[%u] != 14 && r[%d].k[%u] != 15 && r[%d].k[%u] != 16) NVM2C_ABORT();\n",
-                             rec, (unsigned)fi, NVM2C_VK_VALUE, rec, (unsigned)fi, NVM2C_VK_STR,
-                             rec, (unsigned)fi, NVM2C_VK_INT, rec, (unsigned)fi, NVM2C_VK_BOOL,
-                             rec, (unsigned)fi, rec, (unsigned)fi, rec, (unsigned)fi, rec, (unsigned)fi,
-                             rec, (unsigned)fi, rec, (unsigned)fi, rec, (unsigned)fi);
-            else if (st.rec_k[rec][fi] == NVM2C_VK_VALUE)
-                nvm2c_printf(b, "    if (r[%d].k[%u] != %u && r[%d].k[%u] != %u && r[%d].k[%u] != %u && r[%d].k[%u] != %u) NVM2C_ABORT();\n",
-                             rec, (unsigned)fi, NVM2C_VK_VALUE, rec, (unsigned)fi, NVM2C_VK_STR,
-                             rec, (unsigned)fi, NVM2C_VK_INT, rec, (unsigned)fi, NVM2C_VK_BOOL);
-            else if (st.rec_k[rec][fi] == NVM2C_VK_STR ||
-                     st.rec_k[rec][fi] == NVM2C_VK_INT ||
-                     st.rec_k[rec][fi] == NVM2C_VK_BOOL) {
+            if (field_kind == NVM2C_VK_VALUE && b->boxed_record_arrays)
+                nvm2c_printf(b, "    if (projected->k[field] != %u && projected->k[field] != %u && projected->k[field] != %u && projected->k[field] != %u && "
+                                "projected->k[field] != 3 && projected->k[field] != 5 && projected->k[field] != 10 && projected->k[field] != 12 && "
+                                "projected->k[field] != 14 && projected->k[field] != 15 && projected->k[field] != 16) NVM2C_ABORT();\n", NVM2C_VK_VALUE, NVM2C_VK_STR, NVM2C_VK_INT, NVM2C_VK_BOOL);
+            else if (field_kind == NVM2C_VK_VALUE)
+                nvm2c_printf(b, "    if (projected->k[field] != %u && projected->k[field] != %u && projected->k[field] != %u && projected->k[field] != %u) NVM2C_ABORT();\n", NVM2C_VK_VALUE, NVM2C_VK_STR, NVM2C_VK_INT, NVM2C_VK_BOOL);
+            else if (field_kind == NVM2C_VK_STR ||
+                     field_kind == NVM2C_VK_INT ||
+                     field_kind == NVM2C_VK_BOOL) {
                 /* Inferred storage can retain a boxed present scalar even
                  * when this projection has an exact scalar consumer. I check
                  * its payload tag before reading the same record slot. */
-                unsigned tag = st.rec_k[rec][fi] == NVM2C_VK_STR ? TAG_STRING :
-                               st.rec_k[rec][fi] == NVM2C_VK_BOOL ? TAG_BOOL : TAG_INT;
-                nvm2c_printf(b, "    if (r[%d].k[%u] != %u && !(r[%d].k[%u] == %u && r[%d].vk[%u] == %u)) NVM2C_ABORT();\n",
-                             rec, (unsigned)fi, (unsigned)st.rec_k[rec][fi],
-                             rec, (unsigned)fi, NVM2C_VK_VALUE, rec, (unsigned)fi, tag);
-                if (st.rec_k[rec][fi] == NVM2C_VK_STR)
-                    nvm2c_printf(b, "    if (!r[%d].s[%u]) NVM2C_ABORT();\n", rec, (unsigned)fi);
-            } else nvm2c_printf(b, "    if (r[%d].k[%u] != %u) NVM2C_ABORT();\n", rec, (unsigned)fi,
-                               (unsigned)st.rec_k[rec][fi]);
+                unsigned tag = field_kind == NVM2C_VK_STR ? TAG_STRING :
+                               field_kind == NVM2C_VK_BOOL ? TAG_BOOL : TAG_INT;
+                nvm2c_printf(b, "    if (projected->k[field] != %u && !(projected->k[field] == %u && projected->vk[field] == %u)) NVM2C_ABORT();\n", (unsigned)field_kind, NVM2C_VK_VALUE, tag);
+                if (field_kind == NVM2C_VK_STR)
+                    nvm2c_puts(b, "    if (!projected->s[field]) NVM2C_ABORT();\n");
+            } else nvm2c_printf(b, "    if (projected->k[field] != %u) NVM2C_ABORT();\n",
+                               (unsigned)field_kind);
             {
                 char expr[256];
-                if (st.rec_k[rec][fi] == NVM2C_VK_STR) {
-                    snprintf(expr, sizeof expr, "r[%d].s[%u]", rec, (unsigned)fi);
-                    stack_push_str(b, &st, expr);
-                } else if (st.rec_k[rec][fi] == NVM2C_VK_FLOAT) {
-                    snprintf(expr, sizeof expr, "nrec_f64(r[%d].f[%u])", rec, (unsigned)fi);
-                    stack_push_float(b, &st, expr);
-                } else if (st.rec_k[rec][fi] == NVM2C_VK_FUNC) {
-                    nvm2c_printf(b, "    if (r[%d].vk[%u] != 11 && r[%d].vk[%u] != 15) NVM2C_ABORT();\n",
-                                 rec, (unsigned)fi, rec, (unsigned)fi);
-                    snprintf(expr, sizeof expr, "(nmap_value){r[%d].vk[%u], r[%d].f[%u], (char *)r[%d].s[%u]}",
-                             rec, (unsigned)fi, rec, (unsigned)fi, rec, (unsigned)fi);
-                    stack_push_function(b, &st, expr);
-                } else if (st.rec_k[rec][fi] == NVM2C_VK_VALUE && b->boxed_record_arrays) {
+                if (field_kind == NVM2C_VK_STR) {
+                    stack_push_str(b, &st, "projected->s[field]");
+                } else if (field_kind == NVM2C_VK_FLOAT) {
+                    stack_push_float(b, &st, "nrec_f64(projected->f[field])");
+                } else if (field_kind == NVM2C_VK_FUNC) {
+                    nvm2c_puts(b, "    if (projected->vk[field] != 11 && projected->vk[field] != 15) NVM2C_ABORT();\n");
+                    stack_push_function(b, &st, "(nmap_value){projected->vk[field], projected->f[field], (char *)projected->s[field]}");
+                } else if (field_kind == NVM2C_VK_VALUE && b->boxed_record_arrays) {
                     /* Exact array storage is boxed as an array value whose
                      * integer carries the storage kind, as in nested reads. */
-                    char boxed[640];
-                    snprintf(boxed, sizeof boxed,
-                             "(r[%d].k[%u] == 8 || r[%d].k[%u] == 0 || r[%d].k[%u] == 1 || r[%d].k[%u] == 9 ? "
-                             "(nmap_value){r[%d].k[%u] == 1 ? 5 : r[%d].k[%u] == 0 ? 1 : r[%d].k[%u] == 9 ? 4 : r[%d].vk[%u], r[%d].f[%u], (char *)r[%d].s[%u]} : "
-                             "(nmap_value){7, r[%d].k[%u], r[%d].k[%u] == 5 ? (char *)r[%d].sa[%u] : (char *)r[%d].a[%u]})",
-                             rec, fi, rec, fi, rec, fi, rec, fi,
-                             rec, fi, rec, fi, rec, fi, rec, fi, rec, fi, rec, fi,
-                             rec, fi, rec, fi, rec, fi, rec, fi);
-                    stack_push_value(b, &st, boxed);
-                } else if (st.rec_k[rec][fi] == NVM2C_VK_VALUE) {
+                    stack_push_value(b, &st,
+                             "(projected->k[field] == 8 || projected->k[field] == 0 || projected->k[field] == 1 || projected->k[field] == 9 ? "
+                             "(nmap_value){projected->k[field] == 1 ? 5 : projected->k[field] == 0 ? 1 : projected->k[field] == 9 ? 4 : projected->vk[field], projected->f[field], (char *)projected->s[field]} : "
+                             "(nmap_value){7, projected->k[field], projected->k[field] == 5 ? (char *)projected->sa[field] : (char *)projected->a[field]})");
+                } else if (field_kind == NVM2C_VK_VALUE) {
                     snprintf(expr, sizeof expr,
-                             "(nmap_value){r[%d].k[%u] == %u ? 5 : r[%d].k[%u] == %u ? 1 : r[%d].k[%u] == %u ? 4 : r[%d].vk[%u], r[%d].f[%u], (char *)r[%d].s[%u]}",
-                             rec, (unsigned)fi, NVM2C_VK_STR,
-                             rec, (unsigned)fi, NVM2C_VK_INT, rec, (unsigned)fi, NVM2C_VK_BOOL,
-                             rec, (unsigned)fi, rec, (unsigned)fi, rec, (unsigned)fi);
+                             "(nmap_value){projected->k[field] == %u ? 5 : projected->k[field] == %u ? 1 : projected->k[field] == %u ? 4 : projected->vk[field], projected->f[field], (char *)projected->s[field]}", NVM2C_VK_STR, NVM2C_VK_INT, NVM2C_VK_BOOL);
                     stack_push_value(b, &st, expr);
-                } else if (st.rec_k[rec][fi] == NVM2C_VK_MAP) {
-                    snprintf(expr, sizeof expr, "r[%d].m[%u]", rec, (unsigned)fi);
-                    stack_push_map(b, &st, expr);
-                } else if (st.rec_k[rec][fi] == NVM2C_VK_REC) {
-                    nvm2c_printf(b, "    if (!r[%d].rec[%u]) NVM2C_ABORT();\n", rec, (unsigned)fi);
-                    snprintf(expr, sizeof expr, "*r[%d].rec[%u]", rec, (unsigned)fi);
-                    int nested = stack_push_rec(b, &st, expr);
+                } else if (field_kind == NVM2C_VK_MAP) {
+                    stack_push_map(b, &st, "projected->m[field]");
+                } else if (field_kind == NVM2C_VK_REC) {
+                    nvm2c_puts(b, "    if (!projected->rec[field]) NVM2C_ABORT();\n");
+                    int nested = stack_push_rec(b, &st, "*projected->rec[field]");
                     if (nested >= 0) {
                         NvmShapeId shape = b->shape_outputs[idx][start];
                         for (size_t f = 0; f < b->record_width; ++f)
@@ -6209,15 +6196,12 @@ static void emit_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t idx,
                                 nvm_shape_lookup(&b->shapes, shape, (uint32_t)f));
                         if (!shape_ok(b)) goto done;
                     }
-                } else if (word_array_storage(st.rec_k[rec][fi])) {
-                    snprintf(expr, sizeof expr, "r[%d].a[%u]", rec, (unsigned)fi);
-                    stack_push_iarray(b, &st, expr, st.rec_k[rec][fi]);
-                } else if (st.rec_k[rec][fi] == NVM2C_VK_SARR) {
-                    snprintf(expr, sizeof expr, "r[%d].sa[%u]", rec, (unsigned)fi);
-                    stack_push_sarr(b, &st, expr);
-                } else if (st.rec_k[rec][fi] == NVM2C_VK_RARR) {
-                    snprintf(expr, sizeof expr, "r[%d].ra[%u]", rec, (unsigned)fi);
-                    int array = stack_push_rarr(b, &st, expr);
+                } else if (word_array_storage(field_kind)) {
+                    stack_push_iarray(b, &st, "projected->a[field]", field_kind);
+                } else if (field_kind == NVM2C_VK_SARR) {
+                    stack_push_sarr(b, &st, "projected->sa[field]");
+                } else if (field_kind == NVM2C_VK_RARR) {
+                    int array = stack_push_rarr(b, &st, "projected->ra[field]");
                     if (array >= 0) {
                         NvmShapeId element = nvm_shape_lookup(&b->shapes, b->shape_outputs[idx][start], 0);
                         for (size_t f = 0; f < b->record_width; ++f) {
@@ -6227,11 +6211,11 @@ static void emit_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t idx,
                         if (!shape_ok(b)) goto done;
                     }
                 } else {
-                    snprintf(expr, sizeof expr, "r[%d].f[%u]", rec, (unsigned)fi);
-                    if (st.rec_k[rec][fi] == NVM2C_VK_BOOL) stack_push_bool(b, &st, expr);
-                    else stack_push_temp(b, &st, expr);
+                    if (field_kind == NVM2C_VK_BOOL) stack_push_bool(b, &st, "projected->f[field]");
+                    else stack_push_temp(b, &st, "projected->f[field]");
                 }
             }
+            nvm2c_puts(b, "    }\n");
             break;
         }
         case OP_HANDLER_PUSH:
