@@ -4989,3 +4989,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-24T13:30:36Z] I refresh the shared evaluator port on current main and verify that both test entry points reuse one instrumented fixture (#1753). (task:01a2a79b, by:Software Engineer/software_engineer)
 - [2026-12-24T13:36:18Z] I require a successful real VM exit in my Nano Emacs freeze gate and report silent child failures (#1771). (task:01a2a381, by:Software Engineer/software_engineer)
 - [2026-12-24T14:03:50Z] I verify the current sanitizer candidate source and record the six-shard budget and Darwin qualification failures (#1053). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-24T14:06:44Z] I export the native array ABI declaration for my compiled-in vm_str_join so NanoVirt shadows can use it (#1780). (task:01a2a7d3, by:Software Engineer/software_engineer)

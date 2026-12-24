@@ -301,6 +301,8 @@ char *vm_format(const char *template, DynArray *arguments) {
     return result;
 }
 
+NANO_EXPORT_ARRAY_ABI(vm_str_join);
+
 char *vm_str_join(DynArray *parts, const char *separator) {
     if (!parts || !separator || parts->elem_type != ELEM_STRING ||
         parts->elem_size != sizeof(char *) || parts->length < 0 ||
