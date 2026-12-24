@@ -5169,6 +5169,7 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
                         /* Format: "UnionName.VariantName" */
                         char *type_name = malloc(strlen(union_base_name) + strlen(variant_name_i) + 2);
                         sprintf(type_name, "%s.%s", union_base_name, variant_name_i);
+                        free(binding_sym->struct_type_name);
                         binding_sym->struct_type_name = type_name;
 
                         /* Ensure bindings participate in visibility disambiguation */
@@ -6744,6 +6745,7 @@ static Type check_statement_impl(TypeChecker *tc, ASTNode *stmt) {
                         Symbol *binding_sym = &tc->env->symbols[tc->env->symbol_count - 1];
                         char *type_name = malloc(strlen(union_base_name) + strlen(variant_name_s) + 2);
                         sprintf(type_name, "%s.%s", union_base_name, variant_name_s);
+                        free(binding_sym->struct_type_name);
                         binding_sym->struct_type_name = type_name;
 
                         /* Ensure bindings participate in visibility disambiguation */

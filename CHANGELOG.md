@@ -4644,3 +4644,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-24T17:06:35Z] I read immediate local record fields in place on the blocking sanitizer candidate and preserve by-value reads across stores and joins (#1053, #1784). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-24T18:05:20Z] I share input-slot and frame checks in emitted indirect-service C while preserving the original checks and limits (#1383, #1053). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-24T18:19:01Z] I require six verified sanitizer shard reports with every unit target and the existing deadlines (#1784). (task:01a2a842, by:Software Engineer/software_engineer)
+- [2026-12-24T18:58:36Z] I release replaced match-arm type names in my C checker and retain the six-shard sanitizer qualification (task:01a274ef, by:Software Engineer/software_engineer)
