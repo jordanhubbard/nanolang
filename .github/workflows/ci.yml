@@ -1,13 +1,22 @@
-name: My dedicated Linux Stage 1 deadline replay
+name: My dedicated Linux Stage 1 qualification
 
 on:
   workflow_dispatch:
+    inputs:
+      replay:
+        description: Checkout to qualify
+        type: choice
+        default: historical
+        options:
+          - historical
+          - corrected
 
 permissions:
   contents: read
 
 jobs:
   historical:
+    if: inputs.replay == 'historical'
     runs-on: ubuntu-24.04
     timeout-minutes: 55
     env:
@@ -68,5 +77,79 @@ jobs:
         with:
           name: issue-1746-dedicated-linux-deadline
           path: ${{ runner.temp }}/issue-1746/evidence/
+          if-no-files-found: error
+          retention-days: 90
+
+  corrected:
+    if: inputs.replay == 'corrected'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      FIXED_SHA: bdcf650e90626a4545261736ab3be5a0c36262c6
+    steps:
+      - name: Check out my replay driver
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build the toolchain image and check out my field lookup correction
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/issue-1746-fixed"
+          mkdir -p "$root/evidence"
+          git init -q "$root/checkout"
+          git -C "$root/checkout" fetch --depth=1 --no-tags https://github.com/jordanhubbard/nanolang "$FIXED_SHA"
+          git -C "$root/checkout" switch --detach "$FIXED_SHA"
+          docker build -t stage1-replay:1746 replay 2>&1 | tee "$root/evidence/image-build.log"
+          docker image inspect --format '{{.Id}} {{json .RepoDigests}}' stage1-replay:1746 > "$root/evidence/image.txt"
+      - name: Build and verify my corrected Stage 1 with the unchanged regex Make invocation
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/issue-1746-fixed"
+          docker run --rm --network none --user "$(id -u):$(id -g)" \
+            -v "$root:/runs" -w /runs/checkout stage1-replay:1746 bash -s <<'BASH'
+          set -euo pipefail
+          evidence=/runs/evidence
+          retain() {
+              for work in obj/bootstrap-nanoisa/run-*; do
+                  [ -d "$work" ] || continue
+                  mkdir -p "$evidence/${work##*/}"
+                  find "$work" -maxdepth 1 -type f \( -name '*.log' -o -name '*.json' \) \
+                      -exec cp {} "$evidence/${work##*/}/" \;
+              done
+          }
+          trap retain EXIT
+          {
+              date -u --iso-8601=seconds
+              uname -a
+              cat /etc/os-release /sys/fs/cgroup/cpu.max
+              clang --version
+              as --version
+              git rev-parse HEAD
+          } > "$evidence/environment.txt"
+          grep -F 'clang version 18.1.3' "$evidence/environment.txt"
+          grep -E '^GNU assembler .* 2\.42$' "$evidence/environment.txt"
+          test ! -e bin/nanoc_stage1.nvm
+          test ! -e .bootstrap1.built
+          command=(make -f Makefile.gnu -j4 CC=clang test-native-regex-host-abi test-native-regex-host-abi-pure)
+          printf '%s\n' "${command[*]}" > "$evidence/exact-command.txt"
+          "${command[@]}" 2>&1 | tee "$evidence/exact-make.log"
+          test -f .bootstrap1.built
+          bin/nano_vm --verify-only bin/nanoc_stage1.nvm > "$evidence/verify-stage1.log" 2>&1
+          cp bin/nanoc_stage1.nvm bin/nanoc_bootstrap.json "$evidence/"
+          (cd "$evidence" && sha256sum nanoc_stage1.nvm nanoc_bootstrap.json > SHA256SUMS)
+          BASH
+          receipt="$root/evidence"
+          jq -e '
+            .stage_timeout_seconds == 1800 and .shadow_timeout_seconds == 30
+            and ([.steps[] | select(.label == "stage1" or .label == "stage1-verify") | .exit_code] == [0, 0])
+          ' "$receipt/nanoc_bootstrap.json"
+          grep -F 'Ran 10 tests' "$receipt/exact-make.log"
+          grep -F 'Ran 7 tests' "$receipt/exact-make.log"
+      - name: Retain my Stage 1 module and verification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: issue-1746-dedicated-linux-correction
+          path: ${{ runner.temp }}/issue-1746-fixed/evidence/
           if-no-files-found: error
           retention-days: 90
