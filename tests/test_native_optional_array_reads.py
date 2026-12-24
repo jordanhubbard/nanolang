@@ -5,7 +5,12 @@ import shlex
 import subprocess
 import tempfile
 import unittest
-from tests.native_test_tools import BIN
+
+if __package__:
+    from .native_test_tools import BIN
+else:
+    from native_test_tools import BIN
+
 ROOT=Path(__file__).resolve().parents[1]
 
 class OptionalArrayReads(unittest.TestCase):

@@ -17,7 +17,11 @@ import subprocess
 import sys
 import tempfile
 import unittest
-from tests.native_test_tools import BIN
+
+if __package__:
+    from .native_test_tools import BIN
+else:
+    from native_test_tools import BIN
 
 ROOT = Path(__file__).resolve().parents[1]
 CLANG = shlex.split(os.environ.get("NANO_FUNCTION_TYPE_CC") or (shutil.which("clang") or ""))
