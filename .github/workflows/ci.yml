@@ -105,7 +105,7 @@ jobs:
         run: |
           set -euo pipefail
           root="$RUNNER_TEMP/issue-1746-fixed"
-          docker run --rm --network none --user "$(id -u):$(id -g)" \
+          docker run --rm -i --network none --user "$(id -u):$(id -g)" -e HOME=/tmp \
             -v "$root:/runs" -w /runs/checkout stage1-replay:1746 bash -s <<'BASH'
           set -euo pipefail
           evidence=/runs/evidence
