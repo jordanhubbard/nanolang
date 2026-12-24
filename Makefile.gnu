@@ -7821,7 +7821,7 @@ test-units: test-debugger-observer
 # I exercise #1280 publication controls with fake outward commands and no native build.
 .PHONY: test-release-publication
 test-release-publication:
-	@$(TIMEOUT_CMD) python3 -m unittest tests.test_release_publication
+	@$(RELEASE_TIMEOUT_CMD) python3 -m unittest tests.test_release_publication
 
 test-units: test-release-publication
 
