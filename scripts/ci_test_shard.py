@@ -18,6 +18,7 @@ Operations:
   summarize  merge shard reports into one ranked table, and optionally refresh weights
 """
 import argparse
+from contextlib import nullcontext
 import json
 import math
 import os
@@ -32,6 +33,8 @@ ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_WEIGHTS = ROOT / 'scripts' / 'ci_test_shard_weights.json'
 DEFAULT_SECONDS = 60.0
 RULE = re.compile(r'^([^\s:=#][^:=]*?)::?(?!=)\s*(.*)$')
+SOURCE_BORROW_TARGETS = ('test-source-borrow-emission', 'test-inline-owned-construction')
+SOURCE_BORROW_PRODUCER_DIR = 'NANO_SHARD_SOURCE_BORROW_PRODUCERS'
 
 
 def database(makefile, goal, root=ROOT):
@@ -95,7 +98,11 @@ def groups(deps, goal):
         return i
 
     for name in items:
-        for reached in closure(deps, name) & index.keys():
+        related = closure(deps, name)
+        # I keep the fixtures together without making either suite run the other.
+        if name in SOURCE_BORROW_TARGETS:
+            related.update(SOURCE_BORROW_TARGETS)
+        for reached in related & index.keys():
             a, b = find(index[name]), find(index[reached])
             if a != b:
                 parent[max(a, b)] = min(a, b)
@@ -147,27 +154,34 @@ def plan(deps, goal, count, weights, default=DEFAULT_SECONDS):
 
 def run_shard(makefile, targets, make_args, deps, phony, report, label, runner=subprocess.run, root=ROOT):
     """I run each target alone, record its seconds and status, and keep going after a failure."""
-    done_phony = set()
-    results = []
-    started = time.monotonic()
-    write_report(report, label, results, 0, len(targets))
-    for position, target in enumerate(targets, 1):
-        skip = sorted(done_phony - {target})
-        argv = ['make', '-f', makefile] + [f'-o{name}' for name in skip] + [target] + list(make_args)
-        print(f'::group::[{label}] {position}/{len(targets)} {target}', flush=True)
-        begin = time.monotonic()
-        code = runner(argv, cwd=root).returncode
-        seconds = time.monotonic() - begin
-        print('::endgroup::', flush=True)
-        status = 'pass' if code == 0 else 'fail'
-        print(f'[{label}] {status.upper()} {seconds:8.1f}s {target}', flush=True)
-        if code != 0:
-            print(f'::error::{target} failed with exit status {code} in {label}', flush=True)
-        else:
-            done_phony.update(n for n in closure(deps, target) | {target} if n in phony)
-        results.append(dict(target=target, seconds=round(seconds, 1), status=status, exit_code=code))
-        write_report(report, label, results, time.monotonic() - started, len(targets))
-    return results
+    storage = (tempfile.TemporaryDirectory(prefix='nano-shard-borrow-')
+               if set(SOURCE_BORROW_TARGETS).issubset(targets) else nullcontext())
+    with storage as producer_dir:
+        env = os.environ.copy()
+        env.pop(SOURCE_BORROW_PRODUCER_DIR, None)
+        shared_env = {**env, SOURCE_BORROW_PRODUCER_DIR: producer_dir} if producer_dir else env
+        done_phony = set()
+        results = []
+        started = time.monotonic()
+        write_report(report, label, results, 0, len(targets))
+        for position, target in enumerate(targets, 1):
+            skip = sorted(done_phony - {target})
+            argv = ['make', '-f', makefile] + [f'-o{name}' for name in skip] + [target] + list(make_args)
+            print(f'::group::[{label}] {position}/{len(targets)} {target}', flush=True)
+            begin = time.monotonic()
+            target_env = shared_env if target in SOURCE_BORROW_TARGETS else env
+            code = runner(argv, cwd=root, env=target_env).returncode
+            seconds = time.monotonic() - begin
+            print('::endgroup::', flush=True)
+            status = 'pass' if code == 0 else 'fail'
+            print(f'[{label}] {status.upper()} {seconds:8.1f}s {target}', flush=True)
+            if code != 0:
+                print(f'::error::{target} failed with exit status {code} in {label}', flush=True)
+            else:
+                done_phony.update(n for n in closure(deps, target) | {target} if n in phony)
+            results.append(dict(target=target, seconds=round(seconds, 1), status=status, exit_code=code))
+            write_report(report, label, results, time.monotonic() - started, len(targets))
+        return results
 
 
 def write_report(path, label, results, seconds, planned):

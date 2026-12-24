@@ -5005,3 +5005,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-24T20:30:09Z] I declare a non-executable stack in my standalone Linux assembler fixtures (#1788). (task:01a2a924, by:Software Engineer/software_engineer)
 - [2026-12-24T20:39:49Z] I restore standalone Python fixture imports while keeping private tool selection available to my native tests (#1785). (task:01a2a8b4, by:Software Engineer/software_engineer)
 - [2026-12-24T21:14:22Z] I record the Apple ld 27106.1 admission port and pending exact sanitizer and Darwin qualification (#980, #1053). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-24T21:22:57Z] I share the five source-borrow fixture producers with the inline-owned suite within one CI shard (#1790). (task:01a2a995, by:Software Engineer/software_engineer)

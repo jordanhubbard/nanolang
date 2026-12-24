@@ -1,5 +1,6 @@
 import io
 import json
+import os
 import pathlib
 import subprocess
 import sys
@@ -103,6 +104,28 @@ class ShardTests(unittest.TestCase):
         self.assertEqual(saved["planned"], 4)
         self.assertEqual([r["target"] for r in saved["results"]], ["a", "fails", "b", "c"])
 
+    def test_source_borrow_storage_is_scoped_to_one_shard_and_its_two_targets(self):
+        source, inline = shard.SOURCE_BORROW_TARGETS
+        seen = []
+
+        def capture(argv, cwd, env):
+            directory = env.get(shard.SOURCE_BORROW_PRODUCER_DIR)
+            if directory:
+                self.assertTrue(pathlib.Path(directory).is_dir())
+            seen.append(directory)
+            return subprocess.CompletedProcess(argv, 0)
+
+        with patch.dict(os.environ, {shard.SOURCE_BORROW_PRODUCER_DIR: "foreign"}):
+            for targets in ([source, "c", inline], [source, inline], [inline]):
+                with redirect_stdout(io.StringIO()):
+                    shard.run_shard("Makefile", targets, [], self.deps, self.phony,
+                                    None, "shard 1/1", runner=capture, root=self.root)
+        self.assertEqual(seen, [seen[0], None, seen[0], seen[3], seen[3], None])
+        self.assertNotEqual(seen[0], seen[3])
+        for directory in (seen[0], seen[3]):
+            self.assertIsNotNone(directory)
+            self.assertFalse(pathlib.Path(directory).exists())
+
     def test_cli_run_reports_failure_and_rejects_non_variables(self):
         def cli(*args):
             with redirect_stdout(io.StringIO()):
@@ -117,7 +140,7 @@ class ShardTests(unittest.TestCase):
         report = self.root / "report.json"
         report.write_text("stale result")
 
-        def interrupted(argv, cwd):
+        def interrupted(argv, cwd, env):
             raise KeyboardInterrupt
 
         with redirect_stdout(io.StringIO()), self.assertRaises(KeyboardInterrupt):
