@@ -276,6 +276,12 @@ For `owner` policy, the adapter executes directly and may invoke callbacks on
 that thread. It must not wait for a foreign-thread callback: that would deadlock.
 Native adapter declarations remain trusted; this is not native-code isolation.
 
+A retained adapter's native image may export
+`void nano_retained_worker_cleanup_v1(void)`. I call it on the worker after
+the adapter returns and after copying any borrowed string result, before I
+publish completion. I resolve it only in the adapter's image. Owner calls
+skip the hook.
+
 I retain one additional loader reference for each native image used by a
 retained adapter. That reference survives VM and loader-registry shutdown and
 lasts until process exit. Repeated use of the same loaded image shares the
@@ -395,6 +401,9 @@ error state; mixer resource access still requires application coordination.
 The getter lends a per-thread copy until its next call, which my VM string
 boundary copies immediately. This intentionally differs from SDL's thread-local,
 sticky-error convention. Errors from unrelated raw SDL calls are not included.
+My SDL_mixer image uses the worker cleanup hook to release SDL thread-local
+storage after the operation snapshots its error. The hook uses
+`SDL_TLSCleanup`, available since SDL 2.0.16.
 
 I test playback changes with the hook active and worker error transport.
 General C-native language closure capture parity remains open release work;
@@ -408,6 +417,9 @@ fixture uses a real SDL dummy audio device and a captured VM array, executes
 dependency/root shadows, receives at least eight callbacks per run, clears and
 closes audio, and checks isolated-call refusal. This is not a hardware latency
 or sound-quality test.
+I can run that same integration with a leak-enabled NanoVM by setting
+`NANO_VM` to its path and running
+`ASAN_OPTIONS=detect_leaks=1 python3 -m unittest tests.test_mixer_callbacks.MixerCallbacks.test_audio_callbacks_and_isolation`.
 It also loads and frees chunks/music, plays, pauses, resumes, rewinds, fades,
 changes channels and volumes, checks missing-file errors across workers and
 rejects oversized integers while leaving the hook registered. A separate

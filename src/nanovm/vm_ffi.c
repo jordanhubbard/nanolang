@@ -562,6 +562,7 @@ typedef union {
 typedef struct {
     ffi_cif *cif;
     void *function;
+    void (*worker_cleanup)(void);
     void **arguments;
     CallbackNativeSlot returned;
     pthread_mutex_t mutex;
@@ -595,6 +596,7 @@ static void callback_native_invoke(CallbackNativeCall *call) {
 static void *callback_native_worker(void *opaque) {
     CallbackNativeCall *call = opaque;
     callback_native_invoke(call);
+    if (call->worker_cleanup) call->worker_cleanup();
     pthread_mutex_lock(&call->mutex);
     call->done = true;
     pthread_mutex_unlock(&call->mutex);
@@ -734,9 +736,10 @@ bool vm_ffi_call_vm_classified(VmState *vm, const NvmModule *module,
     }
     const char *symbol = nvm_get_string(module, policy->adapter_name_idx);
     const char *library = nvm_get_string(module, import->module_name_idx);
+    bool on_worker = policy->execution == NVM_FOREIGN_WORKER_THREAD;
     if (!ffi_loader_is_initialized()) vm_ffi_init();
     void *function = vm_ffi_load_import(module, import_idx) && library && library[0]
-        ? ffi_loader_resolve_retained(symbol, library) : NULL;
+        ? ffi_loader_resolve_retained(symbol, library, on_worker ? &call.worker_cleanup : NULL) : NULL;
     if (!function) {
         snprintf(error_msg, error_msg_size, "I could not resolve retained adapter %s in its selected module", symbol);
         goto cleanup;
@@ -749,7 +752,7 @@ bool vm_ffi_call_vm_classified(VmState *vm, const NvmModule *module,
     call.cif = &cif;
     call.function = function;
     call.arguments = values;
-    if (policy->execution == NVM_FOREIGN_WORKER_THREAD) {
+    if (on_worker) {
         if (!vm->callbacks) vm->callbacks = nano_callback_runtime_create();
         if (!vm->callbacks || pthread_mutex_init(&call.mutex, NULL)) {
             snprintf(error_msg, error_msg_size, "I could not prepare the native-call worker");

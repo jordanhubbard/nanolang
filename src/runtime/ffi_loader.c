@@ -318,7 +318,9 @@ bool ffi_loader_check_array_abi(const char *module_name, const char *symbol_name
     return valid;
 }
 
-void *ffi_loader_resolve_retained(const char *symbol_name, const char *module_name) {
+void *ffi_loader_resolve_retained(const char *symbol_name, const char *module_name,
+                                  void (**worker_cleanup)(void)) {
+    if (worker_cleanup) *worker_cleanup = NULL;
     if (!symbol_name || !module_name) return NULL;
     void *ptr = NULL;
     pthread_rwlock_wrlock(&ffi_lock);
@@ -341,6 +343,14 @@ void *ffi_loader_resolve_retained(const char *symbol_name, const char *module_na
             }
             image->next = retained_images;
             retained_images = image;
+        }
+        if (worker_cleanup) {
+            void *cleanup = dlsym(module->handle, "nano_retained_worker_cleanup_v1");
+            Dl_info adapter_image, cleanup_image;
+            if (cleanup && dladdr(ptr, &adapter_image) && dladdr(cleanup, &cleanup_image) &&
+                adapter_image.dli_fbase == cleanup_image.dli_fbase) {
+                *worker_cleanup = (void (*)(void))cleanup;
+            }
         }
         break;
     }

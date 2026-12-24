@@ -4991,3 +4991,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-24T14:03:50Z] I verify the current sanitizer candidate source and record the six-shard budget and Darwin qualification failures (#1053). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-24T14:06:44Z] I export the native array ABI declaration for my compiled-in vm_str_join so NanoVirt shadows can use it (#1780). (task:01a2a7d3, by:Software Engineer/software_engineer)
 - [2026-12-24T15:14:21Z] I free the concrete generic call name when I destroy its call AST (#1783). (task:01a2a80b, by:Software Engineer/software_engineer)
+- [2026-12-24T15:22:35Z] I release SDL error TLS when my retained mixer worker finishes (#1782). (task:01a2a80b, by:Software Engineer/software_engineer)
