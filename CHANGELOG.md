@@ -4603,5 +4603,8 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-21T23:02:46Z] I size the sanitizer registration wait for both bootstrap stages and the unit-shard stage in the #1053 producer (#1755). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-22T09:38:07Z] I document how I verify hosted merge-check registration on a prose-only PR. (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-22T20:40:58Z] I record the hosted #1051 registration evidence and the outstanding sanitizer wait and producer requirements. (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-21T06:17:46Z] I bind my v5.1.1 publication handoff to exact release work, reviewed readiness, and checksummed assets (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-21T08:58:54Z] I bind my final publication handoff to the reviewed issue discussion, landed release PR and hosted pre-tag evidence (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-24T10:06:00Z] I verify that a renamed and moved #976 blocks both 5.1 release paths and give my publication suite the release timeout (#1280) (task:01a2a6ae, by:Software Engineer/software_engineer)
 
 - [2026-12-24T09:42:33Z] I share one instrumented evaluator fixture between the full evaluator and focused HashMap tests (#1753). (task:01a2a6ae, by:Software Engineer/software_engineer)
