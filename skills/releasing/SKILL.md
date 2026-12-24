@@ -53,6 +53,9 @@ discoveries, retired checks and counting assumptions.
      requires `Memory Sanitizers`. In that case I require a successful
      verdict from CI before merging. If my wait expires, I resume the
      same release PR and use my required publication path for that version.
+   - My patch, minor and major release Make targets allow 24 hours for
+     the entire command. I can adjust that deadline with `RELEASE_TIMEOUT`
+     in seconds.
 5. I publish the deck to the existing Google destinations only when explicitly
    authorized. A repository release grants no authority to write a personal Drive.
 

@@ -225,19 +225,23 @@ update_package_json() {
 }
 
 # Print the status-check contexts that protect a base branch, one per line,
-# from its rulesets and from classic branch protection. Empty output means the
-# branch requires none (or I cannot read them; the merge itself still enforces
-# protection).
+# from its rulesets and from classic branch protection. Empty output means
+# the API reads succeeded and the branch requires none.
 release_required_contexts() {
     local base=$1
-    local rules="" classic=""
-    # gh api prints an error body (for example "Branch not protected") on
-    # stdout, so I keep a query's output only when it succeeds.
-    rules=$(gh api "repos/{owner}/{repo}/rules/branches/$base" \
-        --jq '.[] | select(.type == "required_status_checks") | .parameters.required_status_checks[].context' \
-        2>/dev/null) || rules=""
-    classic=$(gh api "repos/{owner}/{repo}/branches/$base/protection/required_status_checks" \
-        --jq '.contexts[]' 2>/dev/null) || classic=""
+    local rules classic_enabled classic=""
+    rules=$(gh api --paginate "repos/{owner}/{repo}/rules/branches/$base" \
+        --jq '.[] | select(.type == "required_status_checks") | .parameters.required_status_checks[].context') || return 1
+    classic_enabled=$(gh api "repos/{owner}/{repo}/branches/$base" \
+        --jq '.protection.enabled') || return 1
+    case "$classic_enabled" in
+        true)
+            classic=$(gh api "repos/{owner}/{repo}/branches/$base/protection" \
+                --jq '.required_status_checks | (.contexts[]?, .checks[]?.context)') || return 1
+            ;;
+        false) ;;
+        *) return 1 ;;
+    esac
     printf '%s\n%s\n' "$rules" "$classic" | sed '/^$/d' | sort -u
 }
 
@@ -389,7 +393,8 @@ Co-authored-by: factory-droid[bot] <138933559+factory-droid[bot]@users.noreply.g
 
     info "Waiting for release PR checks..."
     local required_contexts
-    required_contexts=$(release_required_contexts main)
+    required_contexts=$(release_required_contexts main) \
+        || error "I could not read the required checks for main."
     if ! wait_for_release_pr_checks "$pr_url" "$required_contexts"; then
         error "Release PR checks did not register on $pr_url. Rerun the remaining steps by hand or raise RELEASE_CHECKS_WAIT_SECONDS."
     fi
