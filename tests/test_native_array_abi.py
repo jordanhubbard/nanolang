@@ -31,7 +31,7 @@ class NativeArrayAbi(unittest.TestCase):
         self.assertIn(diagnostic, details)
         self.assertFalse(output.exists())
 
-    def check_selfhost_array_artifact(self, compiler, directory):
+    def check_array_artifact(self, compiler, directory):
         provider = directory / "walk"
         provider.mkdir()
         (provider / "module.json").write_text(json.dumps({"name": "abi_fixture", "c_sources": ["walk.c"]}))
@@ -78,12 +78,24 @@ class NativeArrayAbi(unittest.TestCase):
                     self.assertEqual(result.returncode, -signal.SIGABRT, result.stderr)
                     self.assertNotIn("foreign entered", result.stderr)
 
+    @unittest.skipIf(os.environ.get("NANO_TEST_SELFHOST") == "1", "I emit these static shims in my C seed")
+    def test_generated_os_array_helpers(self):
+        compiler = os.environ.get("NANO_TEST_NATIVE_COMPILER", str(ROOT / "bin/nanoc_c"))
+        with tempfile.TemporaryDirectory(prefix="nano-native-array-helpers-") as tmp:
+            for fixture in ("test_fs_walkdir", "test_process"):
+                with self.subTest(fixture=fixture):
+                    source = ROOT / "tests" / (fixture + ".nano")
+                    executable = Path(tmp) / fixture
+                    self.run_ok([compiler, str(source), "--keep-c", "-o", str(executable)])
+                    self.run_ok([str(executable)])
+
     def test_generated_references(self):
         compiler = os.environ.get("NANO_TEST_NATIVE_COMPILER", str(ROOT / "bin/nanoc_c"))
         selfhost = os.environ.get("NANO_TEST_SELFHOST") == "1"
         cc = shlex.split(os.environ.get("CC", "cc"))
         with tempfile.TemporaryDirectory(prefix="nano-native-array-abi-") as tmp:
             directory = Path(tmp)
+            self.check_array_artifact(compiler, directory)
             foreign = directory / "foreign.c"
             foreign.write_text('''
                 #include "runtime/dyn_array.h"
@@ -103,7 +115,6 @@ class NativeArrayAbi(unittest.TestCase):
             routes = ["direct", "qualified", "value", "qualified_value", "parameter"]
             if selfhost:
                 routes.append("shadow")
-                self.check_selfhost_array_artifact(compiler, directory)
             for route in routes:
                 source = directory / (route + ".nano")
                 declaration = (f'module "{module}" as foreign\n' if route.startswith("qualified")

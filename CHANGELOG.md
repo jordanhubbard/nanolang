@@ -4958,3 +4958,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-24T00:40:19Z] I bind ordinary record array elements in C-seed shadows and native for-in loops (#1768). (task:01a2a2d8, by:Software Engineer/software_engineer)
 - [2026-12-24T01:06:35Z] I retry the exact sanitizer image after the pinned snapshot cutoff and verify all eight preceding shard reports (#1053). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-24T01:29:13Z] I record the exhausted pinned-image retry and reproduce the generic shadow stack overflow with the hosted C seed (#1053, #1257). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-24T01:47:04Z] I restore my compiled-in walkdir and other static OS array shims and enforce native array ABI 2 for linked foreign providers (#1769). (task:01a2a349, by:Software Engineer/software_engineer)

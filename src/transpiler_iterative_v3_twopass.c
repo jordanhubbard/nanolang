@@ -643,7 +643,12 @@ static bool foreign_function_has_array(const Function *fn) {
 }
 
 static void emit_foreign_reference(WorkList *list, const char *name, const Function *fn) {
-    if (foreign_function_has_array(fn)) {
+    /* I emit these OS shims as static definitions in the caller's C file.
+     * The resolved C symbol distinguishes them from linked providers such as fs_walkdir. */
+    bool generated_array_helper = strcmp(name, "nl_os_walkdir") == 0 ||
+                                  strcmp(name, "nl_os_process_run") == 0 ||
+                                  strcmp(name, "nl_os_file_read_bytes") == 0;
+    if (!generated_array_helper && foreign_function_has_array(fn)) {
         emit_formatted(list,
             "(nano_require_native_array_abi((void*)%s, \"%s__nano_array_abi\", NANO_DYN_ARRAY_ABI_VERSION, \"%s\"), %s)",
             name, name, name, name);
