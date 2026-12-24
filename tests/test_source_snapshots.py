@@ -1,8 +1,11 @@
 """I compile retained translation units and keep failed replacements private."""
 
+import hashlib
 import json
+import mmap
 import os
 import re
+import select
 from pathlib import Path
 import shutil
 import shlex
@@ -2338,6 +2341,9 @@ os.execv({shutil.which("cc")!r}, [{shutil.which("cc")!r}] + sys.argv[1:])
             for byte in data:
                 value = ((value ^ byte) * 1099511628211) & ((1 << 64) - 1)
             return value
+        def fingerprint(path, data):
+            digest = int.from_bytes(hashlib.sha256(data).digest()[:8], "big")
+            return fnv(str(digest).encode() + b'\0', fnv(os.fsencode(path) + b'\0'))
         with tempfile.TemporaryDirectory(prefix="nano-tool-hash-") as tmp:
             root = Path(tmp)
             tool = root / "tool"
@@ -2356,18 +2362,14 @@ os.execv({shutil.which("cc")!r}, [{shutil.which("cc")!r}] + sys.argv[1:])
                 with self.subTest(path=path):
                     result = check(path)
                     self.assertEqual(result.returncode, 0, result.stderr)
-                    expected = fnv(str(path).encode() + b'\0')
-                    expected = fnv(str(fnv(contents)).encode() + b'\0', expected)
-                    self.assertEqual(int(result.stdout), expected)
+                    self.assertEqual(int(result.stdout), fingerprint(path, contents))
             result = subprocess.run([str(self.support.probe), "assembler-tool-hash",
                                      str(tool), "5000", str(alias), "5000", str(tool), "0"],
                                     env=dict(os.environ, NANO_TRACE_BUILD="1"), capture_output=True, timeout=2)
             self.assertEqual(result.returncode, 1, result.stderr)
             self.assertEqual([int(line) for line in result.stdout.splitlines()],
-                             [fnv(str(fnv(contents)).encode() + b'\0', fnv(str(path).encode() + b'\0'))
-                              for path in (tool, alias)] + [seed])
-            if sys.platform in ("linux", "darwin") and tool.stat().st_ctime_ns % 1_000_000_000:
-                self.assertEqual(result.stderr.count(b"phase=tool-digest-read"), 1)
+                             [fingerprint(path, contents) for path in (tool, alias)] + [seed])
+            self.assertEqual(result.stderr.count(b"phase=tool-digest-read"), 2)
             self.assertIn(b"phase=tool-hash-deadline", result.stderr)
             for path in (fifo, fifo_alias, root, root / "missing", Path('/dev/zero'), Path('relative-tool')):
                 with self.subTest(path=path):
@@ -2384,7 +2386,7 @@ os.execv({shutil.which("cc")!r}, [{shutil.which("cc")!r}] + sys.argv[1:])
             self.assertEqual(result.returncode, 1, result.stderr)
             self.assertEqual(tool.read_bytes(), b"-lc\n")
             self.assertEqual([int(line) for line in result.stdout.splitlines()],
-                             [seed, fnv(str(fnv(b"-lc\n")).encode() + b'\0', fnv(str(tool).encode() + b'\0'))])
+                             [seed, fingerprint(tool, b"-lc\n")])
             self.assertIn(b"phase=tool-hash-input", result.stderr)
             # A sparse regular input exercises expiry inside the read loop;
             # I do not allocate its logical length in memory or on disk.
@@ -2395,6 +2397,73 @@ os.execv({shutil.which("cc")!r}, [{shutil.which("cc")!r}] + sys.argv[1:])
             self.assertEqual(result.returncode, 1, result.stderr)
             self.assertEqual(int(result.stdout), seed)
             self.assertIn(b'phase=tool-hash-deadline', result.stderr)
+
+    @unittest.skipUnless(sys.platform == "linux", "I exercise Linux shared mapping timestamps")
+    def test_tool_digest_observes_write_to_already_dirty_mapping(self):
+        with tempfile.TemporaryDirectory(prefix="nano-mapped-tool-") as tmp:
+            tool = Path(tmp) / "tool"
+            tool.write_bytes(b"tool A\n")
+            with tool.open("r+b") as stream, mmap.mmap(stream.fileno(), 0) as mapping:
+                # I dirty the page before the first tool observation.
+                mapping[5] = ord("A")
+                with subprocess.Popen(
+                    [str(self.support.probe), "assembler-tool-hash", str(tool), "5000", str(tool), "wait"],
+                    stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                ) as probe:
+                    try:
+                        self.assertTrue(select.select([probe.stdout], [], [], 5)[0])
+                        first = probe.stdout.readline()
+                        self.assertTrue(first)
+                        before = tool.stat()
+                        mapping[5] = ord("B")
+                        after = tool.stat()
+                        fields = ("st_dev", "st_ino", "st_mode", "st_size", "st_ctime_ns", "st_mtime_ns")
+                        self.assertEqual([getattr(before, field) for field in fields],
+                                         [getattr(after, field) for field in fields])
+                        second, diagnostics = probe.communicate(input=b"\n", timeout=5)
+                        self.assertEqual(probe.returncode, 0, diagnostics)
+                    finally:
+                        if probe.poll() is None:
+                            probe.kill()
+                            probe.communicate()
+                reference = subprocess.run(
+                    [str(self.support.probe), "assembler-tool-hash", str(tool), "5000"],
+                    capture_output=True, timeout=5, check=True,
+                )
+                self.assertNotEqual(first, reference.stdout)
+                self.assertEqual(second, reference.stdout)
+
+    @unittest.skipUnless(sys.platform == "linux", "I exercise Linux fs-verity")
+    def test_verity_tool_hash_reuses_kernel_digest(self):
+        with tempfile.TemporaryDirectory(prefix="nano-verity-tool-") as tmp:
+            root = Path(tmp)
+            tool, alias, replacement = (root / name for name in ("tool", "alias", "replacement"))
+            for path, data in ((tool, b"tool A\n"), (replacement, b"tool B\n")):
+                path.write_bytes(data)
+                enabled = subprocess.run([str(self.support.probe), "enable-tool-verity", str(path)],
+                                         capture_output=True, timeout=5)
+                if enabled.returncode == 77:
+                    self.skipTest("I need fs-verity support in the fixture filesystem")
+                self.assertEqual(enabled.returncode, 0, enabled.stderr)
+                with self.assertRaises(PermissionError):
+                    path.open("r+b").close()
+            alias.symlink_to(tool)
+            cmd = [str(self.support.probe), "assembler-tool-hash", str(tool), "5000"]
+            env = dict(os.environ, NANO_TRACE_BUILD="1")
+            result = subprocess.run(cmd + [str(tool), "5000", str(alias), "5000", str(tool), "0"],
+                                    env=env, capture_output=True, timeout=5)
+            self.assertEqual(result.returncode, 1, result.stderr)
+            first, repeated, via_alias, expired = result.stdout.splitlines()
+            self.assertEqual(first, repeated)
+            self.assertNotEqual(first, via_alias)
+            self.assertEqual(int(expired), 14695981039346656037)
+            self.assertEqual(result.stderr.count(b"phase=tool-digest-verity"), 3)
+            self.assertNotIn(b"phase=tool-digest-read", result.stderr)
+            self.assertIn(b"phase=tool-hash-deadline", result.stderr)
+            replacement.replace(tool)
+            result = subprocess.run(cmd, env=env, capture_output=True, timeout=5, check=True)
+            self.assertNotEqual(first, result.stdout.strip())
+            self.assertIn(b"phase=tool-digest-verity", result.stderr)
 
     def test_selected_clang_assembler_report_boundaries(self):
         banner = "Apple clang version 21.0.0 (fixture)\nTarget: arm64-apple-darwin\nThread model: posix\nInstalledDir: /fixture\n"

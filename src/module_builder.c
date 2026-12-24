@@ -12,6 +12,10 @@
 #ifdef __linux__
 #include "runtime/assembler_capture.h"
 #include <elf.h>
+#if defined(__has_include) && __has_include(<linux/fsverity.h>)
+#include <linux/fsverity.h>
+#include <sys/ioctl.h>
+#endif
 #endif
 #include "utf8.h"
 #include "shell_path.h"
@@ -35,6 +39,7 @@
 #include <spawn.h>
 #include <poll.h>
 #include <signal.h>
+#include <openssl/evp.h>
 
 // JSON parsing (simple, minimal implementation for module.json)
 #include "cJSON.h"
@@ -403,26 +408,54 @@ static bool module_same_tool_file(const struct stat *a, const struct stat *b) {
         ;
 }
 
-static bool module_tool_has_precise_identity(const struct stat *st) {
-#ifdef _WIN32
-    (void)st;
-    return false;
-#elif defined(__APPLE__)
-    return st->st_ino && st->st_ctimespec.tv_nsec;
-#else
-    return st->st_ino && st->st_ctim.tv_nsec;
-#endif
+/* My existing context and assembler fingerprints carry 64-bit fields. */
+static uint64_t module_tool_digest_prefix(const unsigned char *bytes) {
+    uint64_t digest = 0;
+    for (size_t i = 0; i < sizeof(digest); i++) digest = (digest << 8) | bytes[i];
+    return digest;
 }
 
-/* I reuse only tool digests in this thread. I reopen the selected path for
- * every observation, so a replaced tool or a retargeted symlink is checked
- * even after a fork for shadows. My persisted records still use byte hashes. */
+static uint64_t module_verity_tool_digest(int fd) {
+#ifdef FS_IOC_MEASURE_VERITY
+    union {
+        struct fsverity_digest header;
+        unsigned char bytes[sizeof(struct fsverity_digest) + 64];
+    } measurement = {0};
+    measurement.header.digest_size = sizeof(measurement.bytes) - sizeof(measurement.header);
+    if (ioctl(fd, FS_IOC_MEASURE_VERITY, &measurement) == 0 &&
+        measurement.header.digest_size >= sizeof(uint64_t))
+        return module_tool_digest_prefix(measurement.bytes + sizeof(measurement.header));
+#else
+    (void)fd;
+#endif
+    return 0;
+}
+
+static uint64_t module_read_tool_digest(int fd, off_t remaining, int64_t deadline) {
+    EVP_MD_CTX *context = EVP_MD_CTX_new();
+    if (!context) return 0;
+    bool ok = EVP_DigestInit_ex(context, EVP_sha256(), NULL) == 1;
+    unsigned char buffer[65536];
+    while (ok && remaining) {
+        int64_t now = deadline != INT64_MAX ? module_link_query_clock() : 0;
+        if (now < 0 || now >= deadline) { ok = false; break; }
+        size_t wanted = remaining < (off_t)sizeof(buffer) ? (size_t)remaining : sizeof(buffer);
+        ssize_t count = read(fd, buffer, wanted);
+        if (count < 0 && errno == EINTR) continue;
+        if (count <= 0) { ok = false; break; }
+        ok = EVP_DigestUpdate(context, buffer, (size_t)count) == 1;
+        remaining -= count;
+    }
+    unsigned char bytes[EVP_MAX_MD_SIZE];
+    ok = ok && EVP_DigestFinal_ex(context, bytes, NULL) == 1;
+    EVP_MD_CTX_free(context);
+    return ok ? module_tool_digest_prefix(bytes) : 0;
+}
+
+/* I reopen the selected path for each observation. Linux fs-verity supplies
+ * a content digest for an immutable inode. Ordinary files need a fresh hash:
+ * writes to an already dirty shared mapping can leave stat fields unchanged. */
 static uint64_t module_tool_digest(const char *path, int64_t deadline) {
-    static _Thread_local struct {
-        struct stat identity;
-        uint64_t digest;
-    } cache[4];
-    static _Thread_local size_t next;
     const bool bounded = deadline != INT64_MAX;
     int64_t now = bounded ? module_link_query_clock() : 0;
     if (now < 0 || now >= deadline) {
@@ -438,35 +471,9 @@ static uint64_t module_tool_digest(const char *path, int64_t deadline) {
     if (fd < 0) return 0;
     struct stat before, after;
     bool ok = !fstat(fd, &before) && S_ISREG(before.st_mode) && before.st_size >= 0;
-    bool reusable = ok && module_tool_has_precise_identity(&before);
-    uint64_t digest = 0;
-    if (reusable) {
-        for (size_t i = 0; i < sizeof(cache) / sizeof(cache[0]); i++) {
-            if (cache[i].digest && module_same_tool_file(&cache[i].identity, &before)) {
-                digest = cache[i].digest;
-                break;
-            }
-        }
-    }
-    const bool read_bytes = !digest;
-    if (ok && read_bytes) {
-        digest = 14695981039346656037ULL;
-        off_t remaining = before.st_size;
-        unsigned char buffer[4096];
-        while (remaining) {
-            if (bounded) now = module_link_query_clock();
-            if (now < 0 || now >= deadline) { ok = false; break; }
-            size_t wanted = remaining < (off_t)sizeof(buffer) ? (size_t)remaining : sizeof(buffer);
-            ssize_t count = read(fd, buffer, wanted);
-            if (count < 0 && errno == EINTR) continue;
-            if (count <= 0) { ok = false; break; }
-            for (ssize_t i = 0; i < count; i++) {
-                digest ^= buffer[i];
-                digest *= 1099511628211ULL;
-            }
-            remaining -= count;
-        }
-    }
+    uint64_t digest = ok ? module_verity_tool_digest(fd) : 0;
+    const bool verity = digest != 0;
+    if (ok && !verity) digest = module_read_tool_digest(fd, before.st_size, deadline);
     ok = ok && !fstat(fd, &after) && module_same_tool_file(&before, &after);
 #ifndef _WIN32
     struct stat named;
@@ -479,14 +486,8 @@ static uint64_t module_tool_digest(const char *path, int64_t deadline) {
         module_trace_evidence(now >= deadline ? "tool-hash-deadline" : "tool-hash-input", 1, 0, false);
         return 0;
     }
-    if (read_bytes) {
-        module_trace_evidence("tool-digest-read", before.st_size, before.st_size, true);
-        if (reusable) {
-            cache[next].identity = before;
-            cache[next].digest = digest;
-            next = (next + 1) % (sizeof(cache) / sizeof(cache[0]));
-        }
-    }
+    module_trace_evidence(verity ? "tool-digest-verity" : "tool-digest-read",
+                          before.st_size, before.st_size, true);
     return digest;
 }
 
@@ -555,6 +556,7 @@ static uint64_t module_build_context(const ModuleBuildMetadata *meta) {
     if (!cwd || !driver_hash) { free(driver); free(cwd); return 0; }
     uint64_t hash = 14695981039346656037ULL;
     hash_context_field(&hash, "nanolang-c-build-context-v46-aliasing-snapshot-flags");
+    hash_context_field(&hash, "tool-digest-sha256-or-fsverity-v1");
     hash_context_field(&hash, "retained-callback-adapters-v1");
     /* Response capture now follows the selected driver's observed grammar. */
     hash_context_field(&hash, "driver-response-grammar-v1");
@@ -5854,6 +5856,7 @@ failed:
 
 static ModuleBuildInfo* module_build_staged(ModuleBuilder *builder __attribute__((unused)),
                                            ModuleBuildMetadata *meta, const char *staging,
+                                           uint64_t *context_before,
                                            uint64_t *preprocessing_before,
                                            const ModulePkgFlags *flags,
                                            cJSON **link_observation __attribute__((unused))) {
@@ -5880,7 +5883,6 @@ static ModuleBuildInfo* module_build_staged(ModuleBuilder *builder __attribute__
         return NULL;
     }
 
-    // Check if rebuild needed
     bool needs_rebuild = module_needs_rebuild_with_flags(meta->module_dir, meta, flags);
 
     char *build_dir = needs_rebuild && staging ? strdup(staging) : module_get_artifact_dir(meta->module_dir);
@@ -5915,6 +5917,13 @@ static ModuleBuildInfo* module_build_staged(ModuleBuilder *builder __attribute__
 #endif
 
     if (needs_rebuild) {
+        /* I observe a publication context only when I will compile. A cache
+         * hit already brackets its preprocessing check with tool observations. */
+        *context_before = module_build_context(meta);
+        if (!*context_before) {
+            preprocessing_before = NULL;
+            link_observation = NULL;
+        }
         ModuleSnapshotMode mode = preprocessing_before ? module_snapshot_mode(meta, flags) : MODULE_SNAPSHOT_NONE;
         bool external_capture = mode == MODULE_SNAPSHOT_CLANG_EXTERNAL;
         bool admitted = mode != MODULE_SNAPSHOT_NONE;
@@ -6358,7 +6367,7 @@ static bool module_sync_generation(const char *path) {
 
 static ModuleBuildInfo* module_build_with_flags(ModuleBuilder *builder, ModuleBuildMetadata *meta,
                                                const ModulePkgFlags *flags) {
-    if (meta->c_sources_count == 0) return module_build_staged(builder, meta, NULL, NULL, flags, NULL);
+    if (meta->c_sources_count == 0) return module_build_staged(builder, meta, NULL, NULL, NULL, flags, NULL);
     /* Names become artifact basenames, never paths or shell fragments. */
     if (!meta->name || !meta->name[0] || strlen(meta->name) > 255 ||
         strspn(meta->name, "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_.-") != strlen(meta->name)) {
@@ -6399,11 +6408,11 @@ static ModuleBuildInfo* module_build_with_flags(ModuleBuilder *builder, ModuleBu
     if (!staged)
         module_trace_evidence(locked != 0 ? "build-lock-acquire" : "build-stage-create", 1, 0, false);
     if (staged) {
-        uint64_t context_before = module_build_context(meta);
+        uint64_t context_before = 0;
         uint64_t preprocessing_before = 0;
         cJSON *link_observation = NULL;
-        info = module_build_staged(builder, meta, stage, context_before ? &preprocessing_before : NULL,
-                                   flags, context_before ? &link_observation : NULL);
+        info = module_build_staged(builder, meta, stage, &context_before, &preprocessing_before,
+                                   flags, &link_observation);
         if (info && info->needs_rebuild) {
             char generation[2048], pointer[2048], temporary[2048], target[2048];
             int g = snprintf(generation, sizeof(generation), "%s/.nano-gen-%s", cache, stage + strlen(stage) - 6);

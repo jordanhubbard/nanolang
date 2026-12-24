@@ -974,9 +974,8 @@ sys.exit(status)
                 self.assertTrue((second / "source_hashes.json").is_file())
                 self.probe_path("build", module, env)
                 self.assertIn(b"phase=reuse expected=1 observed=1 accepted=1", self.last_build_diagnostics)
-                if sys.platform in ("linux", "darwin") and driver.stat().st_ctime_ns % 1_000_000_000:
-                    read = f"phase=tool-digest-read expected={initial.st_size} ".encode()
-                    self.assertEqual(self.last_build_diagnostics.count(read), 1)
+                read = f"phase=tool-digest-read expected={initial.st_size} ".encode()
+                self.assertEqual(self.last_build_diagnostics.count(read), 2)
                 self.assertEqual(self.probe_path("directory", module, env), second)
 
     def test_new_earlier_header_invalidates_unchanged_search_path(self):

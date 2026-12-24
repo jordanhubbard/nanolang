@@ -474,13 +474,39 @@ int main(int argc, char **argv) {
         return status;
     }
 #endif
+    if (argc == 3 && !strcmp(argv[1], "enable-tool-verity")) {
+#ifdef FS_IOC_ENABLE_VERITY
+        int fd = open(argv[2], O_RDONLY | O_CLOEXEC);
+        if (fd < 0) { perror("open"); return 1; }
+        struct fsverity_enable_arg enable = {
+            .version = 1, .hash_algorithm = FS_VERITY_HASH_ALG_SHA256, .block_size = 4096,
+        };
+        int status = ioctl(fd, FS_IOC_ENABLE_VERITY, &enable);
+        int error = errno;
+        if (close(fd)) { perror("close"); return 1; }
+        if (!status) return 0;
+        if (error == EOPNOTSUPP || error == ENOTTY || error == ENOSYS) return 77;
+        errno = error;
+        perror("FS_IOC_ENABLE_VERITY");
+        return 1;
+#else
+        return 77;
+#endif
+    }
     if (argc >= 4 && argc % 2 == 0 && !strcmp(argv[1], "assembler-tool-hash")) {
         bool ok = true;
         for (int i = 2; i < argc; i += 2) {
             uint64_t hash = 14695981039346656037ULL;
-            int64_t deadline = module_link_query_clock() + strtoll(argv[i + 1], NULL, 10);
+            const char *budget = argv[i + 1];
+            /* I can pause between tool observations while the test edits the file. */
+            if (!strcmp(budget, "wait")) {
+                if (getchar() != '\n') return 2;
+                budget = "5000";
+            }
+            int64_t deadline = module_link_query_clock() + strtoll(budget, NULL, 10);
             if (!module_assembler_tool_hash(&hash, argv[i], deadline)) ok = false;
             printf("%llu\n", (unsigned long long)hash);
+            if (fflush(stdout)) return 2;
         }
         return ok ? 0 : 1;
     }
