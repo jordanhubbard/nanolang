@@ -62,15 +62,19 @@ def module_roots(root):
 
 
 def native_inputs(root):
-    """I keep the immutable library paths used by a completed build under observation."""
+    """I check retained library paths and the bytes at the cache's selected paths."""
     cache = os.environ.get('NANO_BUILD_CACHE')
-    paths = {path.resolve() for directory in module_roots(root) for pattern in (
-        '*/.build/**/*.so', '*/.build/**/*.dylib', '*/.build/**/*.a')
-        for path in directory.glob(pattern)}
+    stores = {store for directory in module_roots(root) for store in directory.glob('*/.build')}
     if cache:
-        paths.update(path.resolve() for pattern in ('**/*.so', '**/*.dylib', '**/*.a')
-                     for path in (root / cache).glob(pattern))
-    return {str(path): identity(path) for path in sorted(paths) if path.is_file()}
+        stores.update((root / cache).glob('*'))
+    patterns = ('*.so', '*.dylib', '*.a')
+    selected = {path for store in stores for directory in (store, store / 'current')
+                for pattern in patterns for path in directory.glob(pattern) if path.is_file()}
+    retained = {path.resolve() for path in selected}
+    retained.update(path.resolve() for store in stores for pattern in patterns
+                    for path in store.glob(f'.nano-gen-*/{pattern}') if path.is_file())
+    return ({str(path): identity(path) for path in retained},
+            {str(path): digest(path) for path in selected})
 
 
 def identity(path):
@@ -78,8 +82,8 @@ def identity(path):
     return [stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime_ns, stat.st_ctime_ns]
 
 
-def same_files(files):
-    return all(identity(Path(path)) == stamp for path, stamp in files.items())
+def matches(previous, current):
+    return all(current.get(path) == stamp for path, stamp in previous.items())
 
 
 def producers(root, work, shadow_fixture, build):
@@ -93,7 +97,7 @@ def producers(root, work, shadow_fixture, build):
     receipt = directory / 'ready.json'
     try:
         key = fingerprint(root, shadow_fixture)
-        before = native_inputs(root)
+        before, selection = native_inputs(root)
     except (OSError, ValueError):
         receipt.unlink(missing_ok=True)
         build(work)
@@ -103,7 +107,8 @@ def producers(root, work, shadow_fixture, build):
         saved = json.loads(receipt.read_text())
         published = directory / saved['directory']
         if (saved['key'] == key
-                and all(before.get(path) == stamp for path, stamp in saved['native'].items())
+                and matches(saved['native'], before)
+                and matches(saved['selection'], selection)
                 and all(identity(published / name) == saved['products'][name] for name in PRODUCTS)):
             print(f'I reuse the shard source-borrow producers at {published}.', flush=True)
             return published
@@ -117,10 +122,11 @@ def producers(root, work, shadow_fixture, build):
     try:
         build(published)
         products = {name: identity(published / name) for name in PRODUCTS}
-        if fingerprint(root, shadow_fixture) == key and same_files(before):
+        native, selection = native_inputs(root)
+        if fingerprint(root, shadow_fixture) == key and matches(before, native):
             pending = published / 'ready.json'
             pending.write_text(json.dumps(dict(key=key, directory=published.name,
-                                               native=native_inputs(root), products=products)))
+                                               native=native, selection=selection, products=products)))
             pending.replace(receipt)
     except BaseException:
         shutil.rmtree(published, ignore_errors=True)

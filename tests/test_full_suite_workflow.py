@@ -205,6 +205,25 @@ class BorrowProducerTests(unittest.TestCase):
         self.assertNotEqual(self.get(), original)
         self.assertEqual(len(self.builds), 2)
 
+    def test_native_reselection_checks_content_and_retains_original_inputs(self):
+        store = self.root / "modules" / "nanoisa" / ".build"
+        current = store / "current"
+
+        def select(generation, content):
+            directory = store / f".nano-gen-{generation}"
+            directory.mkdir(parents=True)
+            (directory / "libnanoisa.so").write_text(content)
+            current.unlink(missing_ok=True)
+            current.symlink_to(directory.name, target_is_directory=True)
+
+        select("first", "binary")
+        first = self.get()
+        select("equivalent", "binary")
+        self.assertEqual(self.get(), first)
+        select("different", "another binary")
+        self.assertNotEqual(self.get(), first)
+        self.assertEqual(len(self.builds), 2)
+
     def test_input_change_during_setup_prevents_publication(self):
         def change_fixture(directory):
             self.build(directory)
