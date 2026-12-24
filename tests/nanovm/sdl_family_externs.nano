@@ -1,0 +1,38 @@
+module "modules/sdl/sdl.nano"
+module "modules/sdl_mixer/sdl_mixer.nano"
+module "modules/sdl_ttf/sdl_ttf.nano"
+
+fn check_sdl_family_externs() -> void {
+    unsafe {
+        assert (== (SDL_Init 16) 0)
+        assert (== (Mix_OpenAudio 22050 32784 1 128) 0)
+        assert (== (Mix_AllocateChannels 5) 5)
+        assert (== (Mix_GetNumChannels) 5)
+        assert (== (Mix_GetNumChannels) 5)
+        assert (== (Mix_AllocateChannels 11) 11)
+        assert (== (Mix_GetNumChannels) 11)
+
+        assert (== (Mix_LoadWAV "examples/audio/nanolang-test-tone.wav/missing") 0)
+        assert (> (str_length (Mix_GetError)) 0)
+        (Mix_ClearError)
+        assert (== (str_length (Mix_GetError)) 0)
+        (Mix_CloseAudio)
+
+        assert (== (TTF_Init) 0)
+        assert (== (TTF_OpenFont "examples/audio/nanolang-test-tone.wav/missing" 12) 0)
+        assert (> (str_length (TTF_GetError)) 0)
+        (TTF_ClearError)
+        assert (== (str_length (TTF_GetError)) 0)
+        (TTF_Quit)
+        (SDL_Quit)
+    }
+}
+
+shadow check_sdl_family_externs {
+    (check_sdl_family_externs)
+}
+
+fn main() -> int {
+    (check_sdl_family_externs)
+    return 0
+}

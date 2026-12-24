@@ -382,13 +382,13 @@ SDK integer results to 64 bits and reject integer arguments outside the SDK
 range. `Mix_FreeChunk` and `Mix_RewindMusic` preserve their source-level integer
 result by explicitly returning zero after the SDK's void call. Native-C header
 aliases use the same conversions and error handling without a VM scheduler.
-`Mix_GetNumChannels` queries `Mix_AllocateChannels(-1)` rather than assuming a
-nonexistent SDK symbol.
+I query my mixer channel count with `Mix_AllocateChannels(-1)`.
 
 My adapter error snapshot belongs to SDL's process-global mixer. Each operation
 clears its executing thread's SDL error first and copies the resulting message
 before returning. `Mix_GetError` returns the last completed operation's snapshot,
-at most 1023 bytes; `Mix_ClearError` clears it and returns zero. A successful
+up to 1023 bytes. `Mix_ClearError` returns `void` and clears both the snapshot
+and the calling thread's SDL error. A successful
 operation without an SDL error clears an older failure. Read the message before
 starting another operation. Concurrent users share this snapshot, not per-VM
 error state; mixer resource access still requires application coordination.

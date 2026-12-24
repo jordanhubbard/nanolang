@@ -7,7 +7,7 @@ void nl_mix_begin_operation(void);
 void nl_mix_finish_operation(void);
 void nl_mix_record_error(const char *message);
 const char *nl_mix_GetError(void);
-int64_t nl_mix_ClearError(void);
+void nl_mix_ClearError(void);
 int64_t nl_mix_Init(int64_t flags);
 void nl_mix_Quit(void);
 int64_t nl_mix_OpenAudio(int64_t frequency, int64_t format, int64_t channels, int64_t chunksize);

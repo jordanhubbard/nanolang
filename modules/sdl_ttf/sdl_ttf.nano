@@ -72,9 +72,9 @@ extern fn TTF_SetFontStyle(_font: TTF_Font, _style: int) -> void
 
 # === Error Handling ===
 
-# Get last SDL_ttf error message
+# I read the calling thread's SDL error string.
 extern fn TTF_GetError() -> string
 
-# Clear error message
+# I clear the calling thread's SDL error string.
 extern fn TTF_ClearError() -> void
 

@@ -1,13 +1,11 @@
 #include "../sdl/windows_package_exports.h"
 
 #ifdef _WIN32
-NANO_PACKAGE_EXPORT_AS(SDL2, SDL_ClearError, TTF_ClearError)
 NANO_PACKAGE_EXPORT(SDL2_ttf, TTF_CloseFont)
 NANO_PACKAGE_EXPORT(SDL2_ttf, TTF_FontAscent)
 NANO_PACKAGE_EXPORT(SDL2_ttf, TTF_FontDescent)
 NANO_PACKAGE_EXPORT(SDL2_ttf, TTF_FontHeight)
 NANO_PACKAGE_EXPORT(SDL2_ttf, TTF_FontLineSkip)
-NANO_PACKAGE_EXPORT_AS(SDL2, SDL_GetError, TTF_GetError)
 NANO_PACKAGE_EXPORT(SDL2_ttf, TTF_GetFontStyle)
 NANO_PACKAGE_EXPORT(SDL2_ttf, TTF_Init)
 NANO_PACKAGE_EXPORT(SDL2_ttf, TTF_OpenFont)

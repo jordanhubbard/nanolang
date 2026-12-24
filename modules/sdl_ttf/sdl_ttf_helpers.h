@@ -5,6 +5,12 @@
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_ttf.h>
 
+/* I give my TTF error functions real symbols in the module library. */
+#undef TTF_GetError
+#undef TTF_ClearError
+const char *TTF_GetError(void);
+void TTF_ClearError(void);
+
 /* SDL_ttf Helper Functions - nanolang FFI bindings */
 
 /* Render text to texture (blended, anti-aliased) */

@@ -1070,6 +1070,18 @@ test-dispatch-retained:
 test-dispatch-callbacks: nano_virt nano_vm test-dispatch-retained
 	@python3 -m unittest tests.test_dispatch_callbacks
 
+.PHONY: test-sdl-family-externs
+test-sdl-family-externs: stage1 nano_virt nano_vm
+	$(CC) -std=c11 -fsyntax-only $$(pkg-config --cflags SDL2_mixer SDL2_ttf) tests/nanovm/sdl_family_externs.c
+	@set -eu; \
+	  test_dir=$$(mktemp -d); trap 'rm -rf "$$test_dir"' EXIT; \
+	  export SDL_AUDIODRIVER=dummy CC="$(CC)"; \
+	  $(COMPILER_C) tests/nanovm/sdl_family_externs.nano -o "$$test_dir/native$(EXE)"; \
+	  "$$test_dir/native$(EXE)"; \
+	  $(BIN_DIR)/nano_virt$(EXE) tests/nanovm/sdl_family_externs.nano --emit-nvm -o "$$test_dir/ffi.nvm"; \
+	  $(BIN_DIR)/nano_vm$(EXE) "$$test_dir/ffi.nvm"; \
+	  echo "I passed my SDL-family native and manifest-bound checks."
+
 .PHONY: test-mixer-callbacks
 test-mixer-callbacks: nano_virt nano_vm
 	@pkg-config --exists SDL2_mixer || { echo "I require SDL2_mixer development headers for this integration gate."; exit 1; }

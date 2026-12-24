@@ -9,6 +9,14 @@
 #include <stdio.h>
 #include "sdl_ttf_helpers.h"
 
+const char *TTF_GetError(void) {
+    return SDL_GetError();
+}
+
+void TTF_ClearError(void) {
+    SDL_ClearError();
+}
+
 // Platform detection
 #ifdef __APPLE__
 #define PLATFORM_MACOS

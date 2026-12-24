@@ -149,8 +149,3 @@ const char* Mix_GetError(void) {
     return Mix_GetError();
 }
 
-int64_t Mix_ClearError(void) {
-    SDL_ClearError();
-    return 0;
-}
-

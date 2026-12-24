@@ -26,7 +26,8 @@ int main(void) {
     assert(Mix_GetNumChannels() == 16);
     assert(Mix_PlayChannel(-1, NULL, 0) == -1);
     assert(strlen(Mix_GetError()) > 0);
-    assert(Mix_ClearError() == 0 && !*Mix_GetError());
+    Mix_ClearError();
+    assert(!*Mix_GetError());
     assert(Mix_AllocateChannels(INT64_MAX) == -1);
     assert(strstr(Mix_GetError(), "SDK range"));
     pthread_t worker;

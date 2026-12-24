@@ -171,6 +171,8 @@
 
 #### `extern fn TTF_ClearError() -> void`
 
+I clear the calling thread's SDL error, which `TTF_GetError` reads.
+
 **Returns:** `void`
 
 
