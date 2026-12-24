@@ -197,20 +197,31 @@ def ranking(results, limit):
     return lines
 
 
-def summarize(reports, weights_out, limit):
+def summarize(reports, weights_out, limit, expected_shards=None):
     results, failed, incomplete = [], [], []
+    pending = dict(expected_shards or {})
     for path in reports:
         value = json.loads(Path(path).read_text())
-        results.extend(value['results'])
-        if len(value['results']) != value['planned']:
-            incomplete.append(f"{value['label']}: {len(value['results'])}/{value['planned']} targets finished")
-        print(f"{value['label']}: {len(value['results'])}/{value['planned']} targets, {value['seconds']:.1f}s")
-        failed.extend(r['target'] for r in value['results'] if r['status'] != 'pass')
+        label, planned, rows = value['label'], value['planned'], value['results']
+        if expected_shards is not None:
+            targets = pending.pop(label, None)
+            if targets is None:
+                incomplete.append(f'{path}: unexpected or repeated report for {label}')
+                continue
+            if planned != len(targets) or [row['target'] for row in rows] != targets[:len(rows)]:
+                incomplete.append(f'{path}: {label} does not match my Make shard plan')
+                continue
+        results.extend(rows)
+        if len(rows) != planned:
+            incomplete.append(f"{label}: {len(rows)}/{planned} targets finished")
+        print(f"{label}: {len(rows)}/{planned} targets, {value['seconds']:.1f}s")
+        failed.extend(row['target'] for row in rows if row['status'] != 'pass' or row['exit_code'] != 0)
+    incomplete.extend(f'{label}: missing report' for label in pending)
     print(f'Slowest {limit} of {len(results)} targets:')
     print('\n'.join(ranking(results, limit)))
     if weights_out:
         # I record only passing targets: a failure's duration does not predict a pass.
-        seconds = {r['target']: r['seconds'] for r in results if r['status'] == 'pass'}
+        seconds = {r['target']: r['seconds'] for r in results if r['status'] == 'pass' and r['exit_code'] == 0}
         previous = json.loads(Path(weights_out).read_text()) if Path(weights_out).is_file() else {}
         merged = {**previous.get('seconds', {}), **seconds}
         previous['seconds'] = merged
@@ -233,12 +244,14 @@ def main(argv=None):
     parser.add_argument('--default-seconds', type=float, default=DEFAULT_SECONDS)
     parser.add_argument('--report', help='JSON report written after every target')
     parser.add_argument('--weights-out', help='summarize: write measured seconds as a new weights file')
+    parser.add_argument('--verify-plan', action='store_true',
+                        help='summarize: require reports for the exact Make plan selected by --count')
     parser.add_argument('--root', default=str(ROOT), help='directory make runs in')
     parser.add_argument('--top', type=int, default=40)
     parser.add_argument('rest', nargs='*', help='run: make variables (NAME=value); summarize: report files')
     args = parser.parse_intermixed_args(argv)
     try:
-        if args.operation == 'summarize':
+        if args.operation == 'summarize' and not args.verify_plan:
             return summarize(args.rest, args.weights_out, args.top)
         root = Path(args.root).resolve()
         deps, phony = parse_rules(database(args.makefile, args.goal, root))
@@ -247,6 +260,9 @@ def main(argv=None):
             return 0
         weights = load_weights(args.weights)
         shards, loads = plan(deps, args.goal, args.count, weights, args.default_seconds)
+        if args.operation == 'summarize':
+            expected = {f'shard {index}/{args.count}': targets for index, targets in enumerate(shards, 1)}
+            return summarize(args.rest, args.weights_out, args.top, expected)
         if args.operation == 'plan':
             for i, (shard, load) in enumerate(zip(shards, loads)):
                 print(f'shard {i + 1}/{args.count}: {len(shard)} targets, about {load / 60:.1f} minutes')

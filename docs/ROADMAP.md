@@ -94,6 +94,9 @@
 
 ## My blocking Memory Sanitizers check (#1053)
 
+- [ ] Under [#1778](https://github.com/jordanhubbard/nanolang/issues/1778) I require each shard report to match the ordered Make plan. I replay all eight checksum-verified timing reports and the Stage 2 receipt from [51520355943](https://github.com/jordanhubbard/nanolang/actions/runs/51520355943). My aggregate accepts their assigned prefixes and fails on 15 target failures and two incomplete reports. I require hosted verification of this port.
+- [ ] Under [#1383](https://github.com/jordanhubbard/nanolang/issues/1383) I qualify all 465 targets in six 120-minute steps. Run 51520355943 reports 41,988.6 seconds across 442 finished targets. The unreported shard 1 cutoff brings the accounted time to 49,188.6 seconds, above the 43,200 seconds available in six steps. I need to reduce the workload duration before I can qualify it in six shards.
+
 - [ ] I fetch the instrumented image's APT package archives with bounded concurrency after my signed snapshot refresh. I preserve both package transactions and their order. I require hash-verified downloads, refusal on failed fetches, the same package inventory, and hosted image admission within 1,500 seconds before I qualify the eight sanitizer shards.
 
 - [ ] I verify generated-list descriptors and record type names under LeakSanitizer. On my #1053 candidate I reproduce the five NanoVirt U8 record subcase leaks from [run 51269694034, shard 5](https://github.com/jordanhubbard/nanolang/actions/runs/51269694034/job/158540507302). I port the scoped #1212 and #1698 ownership repairs and account for repeated list-get result annotations under #1149. I require the original assertions locally and the complete hosted matrix.
