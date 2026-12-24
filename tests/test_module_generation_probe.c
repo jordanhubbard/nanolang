@@ -474,6 +474,16 @@ int main(int argc, char **argv) {
         return status;
     }
 #endif
+    if (argc >= 4 && argc % 2 == 0 && !strcmp(argv[1], "assembler-tool-hash")) {
+        bool ok = true;
+        for (int i = 2; i < argc; i += 2) {
+            uint64_t hash = 14695981039346656037ULL;
+            int64_t deadline = module_link_query_clock() + strtoll(argv[i + 1], NULL, 10);
+            if (!module_assembler_tool_hash(&hash, argv[i], deadline)) ok = false;
+            printf("%llu\n", (unsigned long long)hash);
+        }
+        return ok ? 0 : 1;
+    }
     if (argc != 3 && argc != 4 &&
         !(argc == 5 && !strcmp(argv[1], "capture-link-response")) &&
         !(argc == 5 && !strcmp(argv[1], "private-link-response-allocation")) &&
@@ -689,12 +699,6 @@ int main(int argc, char **argv) {
     if (argc == 3 && !strcmp(argv[1], "assembler-version"))
         return module_assembler_version_supported(argv[2]) ? 0 : 1;
 #endif
-    if (argc == 4 && !strcmp(argv[1], "assembler-tool-hash")) {
-        uint64_t hash = 14695981039346656037ULL;
-        bool ok = module_assembler_tool_hash(&hash, argv[2], module_link_query_clock() + strtoll(argv[3], NULL, 10));
-        printf("%llu\n", (unsigned long long)hash);
-        return ok ? 0 : 1;
-    }
     if (argc == 3 && !strcmp(argv[1], "assembler-report")) {
         char *report = strdup(argv[2]);
         if (!report) return 1;

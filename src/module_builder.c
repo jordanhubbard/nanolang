@@ -51,6 +51,9 @@ static bool module_flags_need_capture(char **flags, size_t count);
 static bool module_coalesce_cflags(char **flags, size_t count);
 static bool module_flag_operand_state(const char *fragment, bool *operand);
 static char **module_response_group(const ModuleBuildMetadata *meta, size_t group, size_t *count);
+static int64_t module_link_query_clock(void);
+static void module_trace_evidence(const char *phase, uint64_t expected,
+                                  uint64_t observed, bool accepted);
 
 /* I require explicit host authority before running package-registry probes,
  * install overrides, package managers, or sudo from the module builder. */
@@ -386,6 +389,107 @@ static uint64_t hash_file_fnv1a(const char *path) {
     return failed ? 0 : h;
 }
 
+static bool module_same_tool_file(const struct stat *a, const struct stat *b) {
+    return a->st_dev == b->st_dev && a->st_ino == b->st_ino &&
+        a->st_mode == b->st_mode && a->st_size == b->st_size &&
+        a->st_ctime == b->st_ctime && a->st_mtime == b->st_mtime
+#ifdef __APPLE__
+        && a->st_ctimespec.tv_nsec == b->st_ctimespec.tv_nsec
+        && a->st_mtimespec.tv_nsec == b->st_mtimespec.tv_nsec
+#elif !defined(_WIN32)
+        && a->st_ctim.tv_nsec == b->st_ctim.tv_nsec
+        && a->st_mtim.tv_nsec == b->st_mtim.tv_nsec
+#endif
+        ;
+}
+
+static bool module_tool_has_precise_identity(const struct stat *st) {
+#ifdef _WIN32
+    (void)st;
+    return false;
+#elif defined(__APPLE__)
+    return st->st_ino && st->st_ctimespec.tv_nsec;
+#else
+    return st->st_ino && st->st_ctim.tv_nsec;
+#endif
+}
+
+/* I reuse only tool digests in this thread. I reopen the selected path for
+ * every observation, so a replaced tool or a retargeted symlink is checked
+ * even after a fork for shadows. My persisted records still use byte hashes. */
+static uint64_t module_tool_digest(const char *path, int64_t deadline) {
+    static _Thread_local struct {
+        struct stat identity;
+        uint64_t digest;
+    } cache[4];
+    static _Thread_local size_t next;
+    const bool bounded = deadline != INT64_MAX;
+    int64_t now = bounded ? module_link_query_clock() : 0;
+    if (now < 0 || now >= deadline) {
+        module_trace_evidence("tool-hash-deadline", 1, 0, false);
+        return 0;
+    }
+    /* I follow installed tool symlinks and admit only regular descriptors. */
+    int flags = O_RDONLY | O_NONBLOCK | O_CLOEXEC;
+#ifdef _WIN32
+    flags |= O_BINARY;
+#endif
+    int fd = open(path, flags);
+    if (fd < 0) return 0;
+    struct stat before, after;
+    bool ok = !fstat(fd, &before) && S_ISREG(before.st_mode) && before.st_size >= 0;
+    bool reusable = ok && module_tool_has_precise_identity(&before);
+    uint64_t digest = 0;
+    if (reusable) {
+        for (size_t i = 0; i < sizeof(cache) / sizeof(cache[0]); i++) {
+            if (cache[i].digest && module_same_tool_file(&cache[i].identity, &before)) {
+                digest = cache[i].digest;
+                break;
+            }
+        }
+    }
+    const bool read_bytes = !digest;
+    if (ok && read_bytes) {
+        digest = 14695981039346656037ULL;
+        off_t remaining = before.st_size;
+        unsigned char buffer[4096];
+        while (remaining) {
+            if (bounded) now = module_link_query_clock();
+            if (now < 0 || now >= deadline) { ok = false; break; }
+            size_t wanted = remaining < (off_t)sizeof(buffer) ? (size_t)remaining : sizeof(buffer);
+            ssize_t count = read(fd, buffer, wanted);
+            if (count < 0 && errno == EINTR) continue;
+            if (count <= 0) { ok = false; break; }
+            for (ssize_t i = 0; i < count; i++) {
+                digest ^= buffer[i];
+                digest *= 1099511628211ULL;
+            }
+            remaining -= count;
+        }
+    }
+    ok = ok && !fstat(fd, &after) && module_same_tool_file(&before, &after);
+#ifndef _WIN32
+    struct stat named;
+    ok = ok && !stat(path, &named) && module_same_tool_file(&after, &named);
+#endif
+    if (close(fd)) ok = false;
+    if (bounded) now = module_link_query_clock();
+    ok = ok && now >= 0 && now < deadline && digest;
+    if (!ok) {
+        module_trace_evidence(now >= deadline ? "tool-hash-deadline" : "tool-hash-input", 1, 0, false);
+        return 0;
+    }
+    if (read_bytes) {
+        module_trace_evidence("tool-digest-read", before.st_size, before.st_size, true);
+        if (reusable) {
+            cache[next].identity = before;
+            cache[next].digest = digest;
+            next = (next + 1) % (sizeof(cache) / sizeof(cache[0]));
+        }
+    }
+    return digest;
+}
+
 /* I preserve an explicit module driver (including C++) before the default CC.
  * NANO_CC remains my deliberate override for every module. */
 static const char *module_selected_compiler(const ModuleBuildMetadata *meta) {
@@ -447,9 +551,7 @@ static uint64_t module_build_context(const ModuleBuildMetadata *meta) {
     const char *cc = module_selected_compiler(meta);
     char *driver = module_compiler_path(cc);
     char *cwd = getcwd(NULL, 0);
-    struct stat st;
-    uint64_t driver_hash = driver && stat(driver, &st) == 0 && S_ISREG(st.st_mode)
-        ? hash_file_fnv1a(driver) : 0;
+    uint64_t driver_hash = driver && cwd ? module_tool_digest(driver, INT64_MAX) : 0;
     if (!cwd || !driver_hash) { free(driver); free(cwd); return 0; }
     uint64_t hash = 14695981039346656037ULL;
     hash_context_field(&hash, "nanolang-c-build-context-v46-aliasing-snapshot-flags");
@@ -977,12 +1079,12 @@ static uint64_t module_source_hash(const char *directory, const char *source) {
     return n >= 0 && (size_t)n < sizeof(path) ? hash_file_fnv1a(path) : 0;
 }
 
-/* Update the on-disk hash cache after a successful build */
+/* I write the context checked around the build. Resampling here could
+ * associate a newly installed tool with objects from the previous one. */
 static void module_update_hash_cache(const char *module_dir, ModuleBuildMetadata *meta,
-                                     const char *build_dir, uint64_t preprocessing,
+                                     const char *build_dir, uint64_t context, uint64_t preprocessing,
                                      const cJSON *link_observation __attribute__((unused))) {
     if (!meta || meta->c_sources_count == 0) return;
-    uint64_t context = module_build_context(meta);
     if (!context) return;
     cJSON *root = cJSON_CreateObject();
     if (!root) return;
@@ -4630,43 +4732,9 @@ static size_t module_assembler_report(char *report, char **args, char *storage, 
 }
 
 static bool module_assembler_tool_hash(uint64_t *hash, const char *tool, int64_t deadline) {
-    int64_t now = module_link_query_clock();
-    if (now < 0 || now >= deadline) {
-        module_trace_evidence("tool-hash-deadline", 1, 0, false);
-        return false;
-    }
     if (tool[0] != '/') return false;
-    /* I allow installed tool symlinks, but never wait for a FIFO writer or
-     * hash an endless device. The descriptor determines the admitted kind.
-     * Regular-file I/O still relies on the host filesystem returning. */
-    int fd = open(tool, O_RDONLY | O_NONBLOCK | O_CLOEXEC);
-    if (fd < 0) return false;
-    struct stat before, after;
-    bool ok = !fstat(fd, &before) && S_ISREG(before.st_mode) && before.st_size >= 0;
-    off_t remaining = ok ? before.st_size : 0;
-    uint64_t bytes = 14695981039346656037ULL;
-    unsigned char buffer[4096];
-    while (ok && remaining) {
-        now = module_link_query_clock();
-        if (now < 0 || now >= deadline) { ok = false; break; }
-        size_t wanted = remaining < (off_t)sizeof(buffer) ? (size_t)remaining : sizeof(buffer);
-        ssize_t count = read(fd, buffer, wanted);
-        if (count < 0 && errno == EINTR) continue;
-        if (count <= 0) { ok = false; break; }
-        for (ssize_t i = 0; i < count; i++) {
-            bytes ^= buffer[i];
-            bytes *= 1099511628211ULL;
-        }
-        remaining -= count;
-    }
-    now = module_link_query_clock();
-    ok = ok && now >= 0 && now < deadline && !fstat(fd, &after) &&
-        before.st_size == after.st_size;
-    if (close(fd)) ok = false;
-    if (!ok || !bytes) {
-        module_trace_evidence(now >= deadline ? "tool-hash-deadline" : "tool-hash-input", 1, 0, false);
-        return false;
-    }
+    uint64_t bytes = module_tool_digest(tool, deadline);
+    if (!bytes) return false;
     char digest[24];
     snprintf(digest, sizeof(digest), "%llu", (unsigned long long)bytes);
     hash_context_field(hash, tool);
@@ -4915,7 +4983,8 @@ static uint64_t module_gcc_read_capture(ModuleBuildMetadata *meta, const ModuleP
                 assembler, (int)(banner > 200 ? 200 : banner), version);
         ok = false;
     }
-    uint64_t assembler_hash = ok && module_dynamic_elf(assembler) ? hash_file_fnv1a(assembler) : 0;
+    uint64_t assembler_hash = ok && module_dynamic_elf(assembler)
+        ? module_tool_digest(assembler, INT64_MAX) : 0;
     char copied[2048] = {0}, wrapper[2048] = {0};
     ModuleAssemblyCapture bytes = {directory, 0, 0, fingerprint};
     ok = assembler_hash && module_build_append(copied, sizeof(copied), "%s/__as_helper.so", directory) &&
@@ -6362,7 +6431,8 @@ static ModuleBuildInfo* module_build_with_flags(ModuleBuilder *builder, ModuleBu
             module_trace_evidence("publish-context", context_before, context_after,
                                  same_inputs && context_before == context_after);
             if (same_inputs && context_before == context_after)
-                module_update_hash_cache(meta->module_dir, meta, stage, preprocessing_before, link_observation);
+                module_update_hash_cache(meta->module_dir, meta, stage, context_after,
+                                         preprocessing_before, link_observation);
             /* I never mutate a published generation. The old pointer remains
              * valid until the complete replacement is visible in one rename. */
             bool renamed = false, linked = false, published = false;

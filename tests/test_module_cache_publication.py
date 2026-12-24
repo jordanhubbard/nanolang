@@ -930,6 +930,55 @@ os.execv({shutil.which('cc')!r}, [{shutil.which('cc')!r}, "-DANSWER={answer}"] +
                 self.assertEqual(execution.returncode, 43, execution.stderr)
                 self.assertEqual(calls.read_text().splitlines(), ["compile"] * (5 if self.gcc_validation else 2))
 
+    def test_compiler_replaced_during_build_refuses_reuse_record(self):
+        for replacement_mode in ("rename", "overwrite"):
+            with self.subTest(replacement_mode=replacement_mode), tempfile.TemporaryDirectory(prefix="nano-tool-change-") as tmp:
+                directory = Path(tmp)
+                module, _, env = self.support.foreign_build_fixture(directory)
+                driver, marker = directory / "driver", directory / "changed"
+                driver.write_text(f'''#!{sys.executable}
+import os, pathlib, subprocess, sys
+path, marker = pathlib.Path(sys.argv[0]), pathlib.Path({str(marker)!r})
+args = sys.argv[1:]
+status = subprocess.call([{shutil.which("cc")!r}] + args)
+if status == 0 and not marker.exists() and ("-shared" in args or "-dynamiclib" in args):
+    stamp = path.stat()
+    contents = path.read_bytes().replace(b"# revision " + b"A", b"# revision " + b"B")
+    target = path.with_suffix(".next") if {replacement_mode!r} == "rename" else path
+    target.write_bytes(contents)
+    target.chmod(0o700)
+    os.utime(target, ns=(stamp.st_atime_ns, stamp.st_mtime_ns))
+    if target != path:
+        target.replace(path)
+    marker.touch()
+sys.exit(status)
+# revision A
+''')
+                driver.chmod(0o700)
+                initial = driver.stat()
+                env.update(NANO_CC=str(driver), NANO_TRACE_BUILD="1")
+                self.probe_path("build", module, env)
+                self.assertTrue(marker.is_file())
+                self.assertIn(b"# revision B", driver.read_bytes())
+                self.assertEqual(driver.stat().st_size, initial.st_size)
+                self.assertEqual(driver.stat().st_mtime_ns, initial.st_mtime_ns)
+                self.assertRegex(self.last_build_diagnostics,
+                                 rb"phase=publish-context expected=[1-9]\d* observed=[1-9]\d* accepted=0")
+                first = self.probe_path("directory", module, env)
+                self.assertFalse((first / "source_hashes.json").exists())
+                self.assertEqual(self.library_answer(self.probe_path("library", module, env)), 42)
+
+                self.probe_path("build", module, env)
+                second = self.probe_path("directory", module, env)
+                self.assertNotEqual(first, second)
+                self.assertTrue((second / "source_hashes.json").is_file())
+                self.probe_path("build", module, env)
+                self.assertIn(b"phase=reuse expected=1 observed=1 accepted=1", self.last_build_diagnostics)
+                if sys.platform in ("linux", "darwin") and driver.stat().st_ctime_ns % 1_000_000_000:
+                    read = f"phase=tool-digest-read expected={initial.st_size} ".encode()
+                    self.assertEqual(self.last_build_diagnostics.count(read), 1)
+                self.assertEqual(self.probe_path("directory", module, env), second)
+
     def test_new_earlier_header_invalidates_unchanged_search_path(self):
         for phase in ("single", "multi", "shared"):
             for route in ("include_dirs", "cflags", "CPATH", "quote"):

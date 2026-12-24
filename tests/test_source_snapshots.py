@@ -2359,12 +2359,33 @@ os.execv({shutil.which("cc")!r}, [{shutil.which("cc")!r}] + sys.argv[1:])
                     expected = fnv(str(path).encode() + b'\0')
                     expected = fnv(str(fnv(contents)).encode() + b'\0', expected)
                     self.assertEqual(int(result.stdout), expected)
+            result = subprocess.run([str(self.support.probe), "assembler-tool-hash",
+                                     str(tool), "5000", str(alias), "5000", str(tool), "0"],
+                                    env=dict(os.environ, NANO_TRACE_BUILD="1"), capture_output=True, timeout=2)
+            self.assertEqual(result.returncode, 1, result.stderr)
+            self.assertEqual([int(line) for line in result.stdout.splitlines()],
+                             [fnv(str(fnv(contents)).encode() + b'\0', fnv(str(path).encode() + b'\0'))
+                              for path in (tool, alias)] + [seed])
+            if sys.platform in ("linux", "darwin") and tool.stat().st_ctime_ns % 1_000_000_000:
+                self.assertEqual(result.stderr.count(b"phase=tool-digest-read"), 1)
+            self.assertIn(b"phase=tool-hash-deadline", result.stderr)
             for path in (fifo, fifo_alias, root, root / "missing", Path('/dev/zero'), Path('relative-tool')):
                 with self.subTest(path=path):
                     result = check(path)
                     self.assertEqual(result.returncode, 1, result.stderr)
                     self.assertEqual(int(result.stdout), seed)
             self.assertEqual(check(tool, 0).returncode, 1)
+            tool.write_bytes(b"old\n")
+            result = subprocess.run([str(self.support.probe), "assembler-tool-hash",
+                                     str(tool), "5000", str(tool), "5000"],
+                                    env=dict(os.environ, NANO_TEST_RESPONSE_MUTATE=str(tool),
+                                             NANO_TEST_RESPONSE_ON_READ="1", NANO_TRACE_BUILD="1"),
+                                    capture_output=True, timeout=2)
+            self.assertEqual(result.returncode, 1, result.stderr)
+            self.assertEqual(tool.read_bytes(), b"-lc\n")
+            self.assertEqual([int(line) for line in result.stdout.splitlines()],
+                             [seed, fnv(str(fnv(b"-lc\n")).encode() + b'\0', fnv(str(tool).encode() + b'\0'))])
+            self.assertIn(b"phase=tool-hash-input", result.stderr)
             # A sparse regular input exercises expiry inside the read loop;
             # I do not allocate its logical length in memory or on disk.
             with tool.open('wb') as stream:
