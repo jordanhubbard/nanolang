@@ -4999,3 +4999,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-24T18:14:39Z] I share input-slot and frame checks in emitted indirect-service C and qualify the original native fixtures (#1383, #1053). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-24T18:19:01Z] I require six verified sanitizer shard reports and check that the SDL Forth IDE launches its resolved executable (#1784, #1789). (task:01a2a842, by:Software Engineer/software_engineer)
 - [2026-12-24T18:59:09Z] I release replaced match-arm type names and replay my sanitizer reports against their exact Make plan (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-24T19:14:48Z] I track repeated source-borrow and inline-owned fixture producer builds in the six-shard sanitizer plan (#1790). (task:01a2a842, by:Software Engineer/software_engineer)
