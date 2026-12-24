@@ -96,7 +96,8 @@ class CIWorkflowTests(unittest.TestCase):
     def test_sanitizer_units_are_sharded_inside_the_unchanged_step_budget(self):
         job = self.jobs["sanitizers-units"]
         shards = job["strategy"]["matrix"]["shard"]
-        self.assertEqual(shards, list(range(1, len(shards) + 1)))
+        self.assertEqual(shards, [1, 2, 3, 4, 5, 6])
+        self.assertTrue(job["name"].endswith(f"/{len(shards)})"))
         self.assertFalse(job["strategy"]["fail-fast"])
         test_step = next(s for s in job["steps"] if s["name"] == "Run tests with sanitizers")
         self.assertEqual(test_step["timeout-minutes"], 120)
@@ -257,6 +258,7 @@ class CIWorkflowTests(unittest.TestCase):
         self.assertIn("always()", final["if"])
         shards = len(self.jobs["sanitizers-units"]["strategy"]["matrix"]["shard"])
         rank = next(s for s in final["steps"] if s["name"] == "Rank the instrumented suite by measured duration")
+        self.assertIn(f"of {shards} shard reports.", rank["run"])
         self.assertIn("ci_test_shard.py summarize", rank["run"])
         self.assertIn(f'--verify-plan --count {shards}', rank["run"])
         self.assertNotIn("continue-on-error", rank)
