@@ -1,0 +1,23 @@
+struct Point { x: int }
+
+fn sum(points: array<Point>) -> int {
+    let mut result: int = 0
+    for point in points {
+        set result (+ result point.x)
+    }
+    return result
+}
+shadow sum {
+    let points: array<Point> = [Point { x: 42 }]
+    assert (== (sum points) 42)
+    let empty: array<Point> = []
+    assert (== (sum empty) 0)
+}
+
+fn main() -> int {
+    let points: array<Point> = [Point { x: 42 }, Point { x: 7 }]
+    assert (== (at points 0).x 42)
+    assert (== (at points 1).x 7)
+    return (- (sum points) 49)
+}
+shadow main { assert (== (main) 0) }

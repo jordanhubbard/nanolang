@@ -4955,3 +4955,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-23T23:48:04Z] I verify the retained sanitizer checkout, checkpoint and receipt contract after the PR merge ref moves (#1763). (task:01a29e93, by:Software Engineer/software_engineer)
 
 - [2026-12-23T23:54:29Z] I recognize apt package progress before the pinned image build deadline (#1775) (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-24T00:40:19Z] I bind ordinary record array elements in C-seed shadows and native for-in loops (#1768). (task:01a2a2d8, by:Software Engineer/software_engineer)

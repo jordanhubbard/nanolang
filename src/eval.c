@@ -6618,6 +6618,11 @@ static Value eval_statement_with_callable_owner(ASTNode *stmt, Environment *env,
                             case VAL_STRING: elem = create_string(((char**)arr->data)[idx]); break;
                             case VAL_FUNCTION: elem = copy_array_callable(((Value*)arr->data)[idx]); break;
                             case VAL_UNION: elem = ((Value *)arr->data)[idx]; break;
+                            case VAL_STRUCT: {
+                                Value args[] = {iter_val, create_int(idx)};
+                                elem = builtin_at(args);
+                                break;
+                            }
                             default: break;
                         }
                         env->symbols[loop_var_index].value = elem;
@@ -6625,6 +6630,8 @@ static Value eval_statement_with_callable_owner(ASTNode *stmt, Environment *env,
                         if (elem.type == VAL_FUNCTION || elem.type == VAL_UNION)
                             env->symbols[loop_var_index].type =
                                 elem.type == VAL_FUNCTION ? TYPE_FUNCTION : TYPE_UNION;
+                        else if (elem.type == VAL_STRUCT)
+                            env->symbols[loop_var_index].type = TYPE_STRUCT;
                         result = eval_statement(stmt->as.for_stmt.body, env);
                         if (elem.type == VAL_FUNCTION) {
                             /* I keep the loop value alive across mutations of its array slot. */
@@ -6655,10 +6662,17 @@ static Value eval_statement_with_callable_owner(ASTNode *stmt, Environment *env,
                             case ELEM_FLOAT:  elem = create_float(dyn_array_get_float(arr, idx)); break;
                             case ELEM_BOOL:   elem = create_bool(dyn_array_get_bool(arr, idx)); break;
                             case ELEM_STRING: elem = create_string(dyn_array_get_string(arr, idx)); break;
+                            case ELEM_STRUCT: {
+                                Value args[] = {iter_val, create_int(idx)};
+                                elem = builtin_at(args);
+                                break;
+                            }
                             default: break;
                         }
                         env->symbols[loop_var_index].value = elem;
                         env_note_binding_value(elem);
+                        if (elem.type == VAL_STRUCT)
+                            env->symbols[loop_var_index].type = TYPE_STRUCT;
                         result = eval_statement(stmt->as.for_stmt.body, env);
                         if (result.is_return) { eval_pop_binding_metadata(env, loop_var_index); return result; }
                         if (result.is_break) { result = create_void(); break; }

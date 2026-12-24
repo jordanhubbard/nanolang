@@ -4676,28 +4676,29 @@ static void build_stmt(WorkList *list, ScopeStack *scopes, ASTNode *stmt, int in
                         exit(1);
                     }
                     Symbol *binding = env_get_var(env, source_var);
-                    if (binding && binding->type == TYPE_UNION) {
+                    if (binding && (binding->type == TYPE_UNION || binding->type == TYPE_STRUCT)) {
                         TypeInfo *info = binding->type_info;
                         if (info && native_generic_bindings) info = native_generic_local(env, info);
-                        const char *name = info ? info->generic_name : binding->struct_type_name;
+                        const char *name = info && info->generic_name
+                            ? info->generic_name : binding->struct_type_name;
                         char concrete[256];
                         if (info && info->type_param_count &&
                             build_monomorphized_name_from_typeinfo_iter(concrete, sizeof concrete, info))
                             name = concrete;
                         if (!name) {
-                            fprintf(stderr, "I require the checked union loop type at line %d.\n", stmt->line);
+                            fprintf(stderr, "I require the checked record or union loop type at line %d.\n", stmt->line);
                             exit(1);
                         }
-                        const char *union_type = get_prefixed_type_name(name);
+                        const char *element_type = get_prefixed_type_name(name);
                         emit_formatted(list,
-                            "if (!dyn_array_has_storage(__nl_arr, ELEM_STRUCT, sizeof(%s), 0)) { fputs(\"I require the checked union array layout.\\n\", stderr); abort(); }\n",
-                            union_type);
+                            "if (!dyn_array_has_storage(__nl_arr, ELEM_STRUCT, sizeof(%s), 0)) { fputs(\"I require the checked record or union array layout.\\n\", stderr); abort(); }\n",
+                            element_type);
                         emit_indent_item(list, indent + 2);
                         emit_literal(list, "void *__nl_slot = dyn_array_get_struct(__nl_arr, __nl_idx);\n");
                         emit_indent_item(list, indent + 2);
                         emit_literal(list, "if (!__nl_slot) abort();\n");
                         emit_indent_item(list, indent + 2);
-                        emit_formatted(list, "%s %s = *((%s *)__nl_slot);\n", union_type, var, union_type);
+                        emit_formatted(list, "%s %s = *((%s *)__nl_slot);\n", element_type, var, element_type);
                     } else if (dyn_elem_type == TYPE_FUNCTION) {
                         FunctionSignature *signature = binding && binding->type_info
                             ? binding->type_info->fn_sig : NULL;

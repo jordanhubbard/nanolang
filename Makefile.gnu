@@ -5110,6 +5110,13 @@ test-cseed-union-array: $(COMPILER_C)
 		$(COMPILER_C) tests/fixtures/cseed_union_array.nano -o "$$work/union_array" && \
 		"$$work/union_array"
 
+.PHONY: test-cseed-record-for
+test-units: test-cseed-record-for
+test-cseed-record-for: $(COMPILER_C)
+	@work=$$(mktemp -d) && trap 'rm -rf "$$work"' EXIT && \
+		$(COMPILER_C) tests/fixtures/record_for.nano -o "$$work/record_for" && \
+		"$$work/record_for"
+
 .PHONY: test-selected-variant-patterns
 test-selected-variant-patterns: bootstrap
 	python3 -m unittest -v tests.test_selected_variant_patterns
