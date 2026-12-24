@@ -4631,3 +4631,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-23T22:54:43Z] I build the Forth SEE closure fixture in a private directory so it preserves my sanitizer bootstrap prerequisites. (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-24T03:42:41Z] I fetch my instrumented image packages concurrently from the signed Ubuntu snapshot and install them from the verified cache (#1053). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-24T05:41:55Z] I restore the replay-qualified Xcode 27.2 capture selector for Darwin qualification (#1049). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-24T09:55:59Z] I link the array-bounds AOT fixture with the active sanitizer flags and record the remaining qualification failures (#1777, #1053). (task:01a2a6ae, by:Software Engineer/software_engineer)
