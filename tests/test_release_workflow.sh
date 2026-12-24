@@ -135,10 +135,13 @@ for bump in patch minor major; do
     env -u RELEASE_TIMEOUT -u RELEASE_TIMEOUT_CMD make -n -f Makefile.gnu "$target" > "$work/out" 2>&1
     grep -F 'alarm 86400;' "$work/out" | grep -Fq "./scripts/release.sh $bump" \
         || fail "I require the 24-hour deadline on $target"
+    env -u RELEASE_TIMEOUT_CMD make -n -f Makefile.gnu "$target" RELEASE_TIMEOUT=7200 > "$work/out" 2>&1
+    grep -F 'alarm 7200;' "$work/out" | grep -Fq "./scripts/release.sh $bump" \
+        || fail "I require $target to honor RELEASE_TIMEOUT"
 done
-env -u RELEASE_TIMEOUT_CMD make -n -f Makefile.gnu release RELEASE_TIMEOUT=7200 > "$work/out" 2>&1
-grep -F 'alarm 7200;' "$work/out" | grep -Fq './scripts/release.sh patch' \
-    || fail "I require the release command to honor RELEASE_TIMEOUT"
+env -u RELEASE_TIMEOUT -u RELEASE_TIMEOUT_CMD make -n -f Makefile.gnu test-release-publication > "$work/out" 2>&1
+grep -F 'alarm 2400;' "$work/out" | grep -Fq 'python3 -m unittest tests.test_release_publication' \
+    || fail "I require the publication controls to retain their 40-minute deadline"
 
 # Checks that register late (the PR #1377 failure) are waited for.
 run_wait $'none\nnone\nnone\nA' "" || fail "did not wait for late checks"
