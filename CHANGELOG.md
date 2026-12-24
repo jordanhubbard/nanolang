@@ -4962,3 +4962,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-24T03:42:41Z] I fetch my instrumented image packages concurrently from the signed Ubuntu snapshot and install them from the verified cache (#1053). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-24T03:53:03Z] I verify hosted instrumented image admission and offline source restoration for my blocking sanitizer candidate (#1053). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-24T05:50:45Z] I record Darwin capture-tool admission and the pending blocking sanitizer qualification (#1053). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-24T07:44:24Z] I retain the guarded #1746 deadline reproduction and verify the unchanged Linux regex targets from a clean Stage 1 build. (task:01a2a6ae, by:Software Engineer/software_engineer)
