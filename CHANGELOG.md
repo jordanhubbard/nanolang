@@ -4994,3 +4994,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-24T15:22:35Z] I release SDL error TLS when my retained mixer worker finishes (#1782). (task:01a2a80b, by:Software Engineer/software_engineer)
 - [2026-12-24T15:35:47Z] I read immediately projected local record fields without copying the whole record in native lowering (#1784). (task:01a2a842, by:Software Engineer/software_engineer)
 - [2026-12-24T16:43:36Z] I reuse native tool digests across module build checks while validating executable identity and retaining the compiler context checked around each build (#1781). (task:01a2a80b, by:Software Engineer/software_engineer)
+- [2026-12-24T17:13:00Z] I qualify the record projection port locally, refresh the blocking sanitizer candidate, and retain its hosted gate evidence (#1053, #1784). (task:01a274ef, by:Software Engineer/software_engineer)
