@@ -153,6 +153,20 @@ run_wait() {
 
 fail() { printf 'release PR check wait: %s\n' "$1" >&2; cat "$work/out" >&2 2>/dev/null || true; exit 1; }
 
+# Verify the outer deadline through the Make targets without starting a release.
+for bump in patch minor major; do
+    target=release
+    if [[ "$bump" != patch ]]; then
+        target="release-$bump"
+    fi
+    env -u RELEASE_TIMEOUT -u RELEASE_TIMEOUT_CMD make -n -f Makefile.gnu "$target" > "$work/out" 2>&1
+    grep -F 'alarm 86400;' "$work/out" | grep -Fq "./scripts/release.sh $bump" \
+        || fail "I require the 24-hour deadline on $target"
+done
+env -u RELEASE_TIMEOUT_CMD make -n -f Makefile.gnu release RELEASE_TIMEOUT=7200 > "$work/out" 2>&1
+grep -F 'alarm 7200;' "$work/out" | grep -Fq './scripts/release.sh patch' \
+    || fail "I require the release command to honor RELEASE_TIMEOUT"
+
 # Checks that register late (the PR #1377 failure) are waited for.
 run_wait $'none\nnone\nnone\nA' "" || fail "did not wait for late checks"
 [[ $(cat "$work/state") == 4 ]] || fail "expected 4 polls, saw $(cat "$work/state")"
