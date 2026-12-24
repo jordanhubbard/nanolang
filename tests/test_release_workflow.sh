@@ -264,6 +264,7 @@ jq -n --arg sha "$candidate" --arg url "$run_url" '{
 
 run_examples() {
     PATH="$work/bin:$PATH" FAKE_EXAMPLES_RUN="$1" FAKE_EXAMPLES_MODE="${2:-}" \
+        GITHUB_STEP_SUMMARY="$work/examples-summary.md" \
         FAKE_EXAMPLES_RECEIPT="$work/examples.json" \
         bash -c 'source scripts/release.sh; qualify_release_examples 5.2.0 "$1"' _ "$candidate" \
         > "$work/out" 2>&1
