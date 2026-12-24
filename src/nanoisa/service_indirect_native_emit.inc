@@ -49,10 +49,25 @@ static void fn_declaration(Fne *b,const char *prefix,SERVICE_TYPE(FlowDeclaratio
 }
 #include "service_indirect_dispatch.inc"
 
-static void fn_value(Fne *b,SERVICE_TYPE(FlowValue) value) {
-    fn_declaration(b,"value.type.",value.type);
-    FN_FIELD(b,"value.",value,initialized);FN_FIELD(b,"value.",value,owner);
-    FN_FIELD(b,"value.",value,arm);
+static void fn_input_values(Fne *b,const SERVICE_TYPE(IndirectHostedPlan) *p,
+    uint32_t f,uint16_t i,uint8_t v,uint16_t count,bool locals) {
+    if(!count)return;
+    /* I keep slot data separate from the code the host compiler instruments. */
+    fn_text(b,"{static const " SERVICE_TYPE_TEXT "FlowValue expected[]={\n");
+    for(uint16_t n=0;n<count;n++) {
+        SERVICE_TYPE(FlowValue) value;
+        bool found=locals?SERVICE_FN(indirect_hosted_input_local)(p,f,i,v,n,&value):
+                          SERVICE_FN(indirect_hosted_input_stack)(p,f,i,v,n,&value);
+        if(!found){b->status=SERVICE_CONST(RUNTIME_UNRESOLVED);return;}
+        fn_text(b,"{.type={.tag=%u,.mode=%u,.global_index=UINT32_C(%" PRIu32 "),"
+            ".catalog_ordinal=UINT32_C(%" PRIu32 "),.category=%u},"
+            ".initialized=%u,.owner=UINT64_C(%" PRIu64 "),.arm=%u},\n",
+            (unsigned)value.type.tag,(unsigned)value.type.mode,value.type.global_index,
+            value.type.catalog_ordinal,(unsigned)value.type.category,(unsigned)value.initialized,
+            value.owner,(unsigned)value.arm);
+    }
+    fn_text(b,"};\nif(!nf_inputs_match(p,%u,%u,%u,%s,expected,%u))return false;\n}\n",
+        f,i,v,locals?"true":"false",count);
 }
 static void fn_variant(Fne *b,const SERVICE_TYPE(IndirectHostedPlan) *p,uint32_t f,uint16_t i,uint8_t v) {
     SERVICE_TYPE(CyclicVariant) variant;
@@ -89,18 +104,8 @@ static void fn_variant(Fne *b,const SERVICE_TYPE(IndirectHostedPlan) *p,uint32_t
         fn_declaration(b,"call.common.result.",call.common.result);
         fn_text(b,"}\n");
     }
-    for(uint16_t n=0;n<variant.input.locals;n++) {
-        SERVICE_TYPE(FlowValue) value;
-        if(!SERVICE_FN(indirect_hosted_input_local)(p,f,i,v,n,&value)){b->status=SERVICE_CONST(RUNTIME_UNRESOLVED);return;}
-        fn_text(b,"if(!" SERVICE_FN_TEXT "indirect_hosted_input_local(p,%u,%u,%u,%u,&value))return false;\n",f,i,v,n);
-        fn_value(b,value);
-    }
-    for(uint16_t n=0;n<variant.input.stack;n++) {
-        SERVICE_TYPE(FlowValue) value;
-        if(!SERVICE_FN(indirect_hosted_input_stack)(p,f,i,v,n,&value)){b->status=SERVICE_CONST(RUNTIME_UNRESOLVED);return;}
-        fn_text(b,"if(!" SERVICE_FN_TEXT "indirect_hosted_input_stack(p,%u,%u,%u,%u,&value))return false;\n",f,i,v,n);
-        fn_value(b,value);
-    }
+    fn_input_values(b,p,f,i,v,variant.input.locals,true);
+    fn_input_values(b,p,f,i,v,variant.input.stack,false);
     /* I compare every reference slot. Empty canonical slots share an explicit
      * zero-field predicate, keeping output bounded without omitting relations. */
     fn_text(b,"for(uint16_t n=0;n<" SERVICE_CONST_TEXT "FLOW_REFERENCES;n++){\n"
@@ -130,9 +135,9 @@ static void fn_variant(Fne *b,const SERVICE_TYPE(IndirectHostedPlan) *p,uint32_t
 static void fn_instruction_agreement(Fne *b,const SERVICE_TYPE(IndirectHostedPlan) *p,uint32_t index,uint16_t j) {
     fn_text(b,"static bool nf_agrees_%u_%u(const " SERVICE_TYPE_TEXT "IndirectHostedPlan *p){\n"
         "" SERVICE_TYPE_TEXT "CodeInstruction in;" SERVICE_TYPE_TEXT "CyclicVariant variant;\n"
-        "" SERVICE_TYPE_TEXT "FlowValue value;" SERVICE_TYPE_TEXT "FlowReference reference;\n"
+        "" SERVICE_TYPE_TEXT "FlowReference reference;\n"
         "uint32_t ordinal;uint16_t component;uint8_t count;uint64_t region;\n"
-        "(void)variant;(void)value;(void)reference;(void)ordinal;(void)region;\n",index,j);
+        "(void)variant;(void)reference;(void)ordinal;(void)region;\n",index,j);
     SERVICE_TYPE(CodeInstruction) in;uint8_t count;uint16_t component;
     if(!SERVICE_FN(indirect_hosted_instruction)(p,index,j,&in) ||
        !SERVICE_FN(indirect_hosted_variant_count)(p,index,j,&count) ||
@@ -181,7 +186,7 @@ static void fn_agreement(Fne *b,const SERVICE_TYPE(IndirectHostedPlan) *p,SERVIC
     fn_text(b,"static bool nf_agrees(const " SERVICE_TYPE_TEXT "IndirectHostedPlan *p){\n"
         "" SERVICE_TYPE_TEXT "IndirectHostedStartup s;" SERVICE_TYPE_TEXT "IndirectHostedFunction f;" SERVICE_TYPE_TEXT "FlowDeclaration l;\n"
         "" SERVICE_TYPE_TEXT "NominalLayout t;uint32_t ordinal;uint8_t byte;\n"
-        "(void)l;\n"
+        "(void)l;(void)nf_inputs_match;\n"
         "if(!" SERVICE_FN_TEXT "indirect_hosted_startup(p,&s))return false;\n");
 #define START(m) FN_FIELD(b,"s.",start,m)
     START(revision);START(entry);START(initializer);START(functions);START(features);
@@ -244,6 +249,32 @@ static void fn_preamble(Fne *b,FileIndirectNativeSurface surface) {
     fn_text(b,"%s","#ifndef " SERVICE_CONST_TEXT "INDIRECT_NATIVE_PRIVATE\n#error I require private indirect " SERVICE_NAME_TEXT " providers\n#endif\n#if " SERVICE_CONST_TEXT "INDIRECT_NATIVE_ABI != 1u\n#error I require indirect native ABI revision 1\n#endif\n");
     }
     fn_text(b,"%s","#define NF_TRY(expr) do { " SERVICE_TYPE_TEXT "RuntimeStatus nf_status_=(expr); if(nf_status_!=" SERVICE_CONST_TEXT "RUNTIME_OK)return nf_status_; } while(0)\n");
+    fn_text(b,"%s","static bool nf_value_matches(const " SERVICE_TYPE_TEXT "FlowValue *actual,const " SERVICE_TYPE_TEXT "FlowValue *expected){\n"
+        " return actual->type.tag==expected->type.tag && actual->type.mode==expected->type.mode &&\n"
+        "  actual->type.global_index==expected->type.global_index && actual->type.catalog_ordinal==expected->type.catalog_ordinal &&\n"
+        "  actual->type.category==expected->type.category && actual->initialized==expected->initialized &&\n"
+        "  actual->owner==expected->owner && actual->arm==expected->arm;\n"
+        "}\n");
+    fn_text(b,"%s","static bool nf_inputs_match(const " SERVICE_TYPE_TEXT "IndirectHostedPlan *p,\n"
+        " uint32_t f,uint16_t i,uint8_t v,bool locals,const " SERVICE_TYPE_TEXT "FlowValue *expected,uint16_t count){\n"
+        " for(uint16_t n=0;n<count;n++){\n"
+        "  " SERVICE_TYPE_TEXT "FlowValue actual;\n"
+        "  bool found=locals?" SERVICE_FN_TEXT "indirect_hosted_input_local(p,f,i,v,n,&actual):\n"
+        "                    " SERVICE_FN_TEXT "indirect_hosted_input_stack(p,f,i,v,n,&actual);\n"
+        "  if(!found || !nf_value_matches(&actual,&expected[n]))return false;\n"
+        " }\n"
+        " return true;\n"
+        "}\n");
+    fn_text(b,"%s","static bool nf_stack_count(" SERVICE_TYPE_TEXT "Runtime *c,uint32_t f,uint16_t i,uint32_t *count){\n"
+        " " SERVICE_TYPE_TEXT "IndirectFrameView current;\n"
+        " " SERVICE_TYPE_TEXT "CyclicVariant variant;\n"
+        " if(!" SERVICE_FN_TEXT "runtime_indirect_frame_view(c,&current) || current.instruction_open ||\n"
+        "    current.frame.mode!=" SERVICE_CONST_TEXT "RUNTIME_NATIVE || current.frame.function!=f || current.frame.instruction!=i ||\n"
+        "    !" SERVICE_FN_TEXT "indirect_hosted_variant(" SERVICE_FN_TEXT "runtime_indirect_plan(c),f,i,current.variant,&variant) ||\n"
+        "    !variant.body.reachable || variant.input.stack!=current.frame.stack_count)return false;\n"
+        " *count=current.frame.stack_count;\n"
+        " return true;\n"
+        "}\n");
     fn_text(b,"%s","static " SERVICE_TYPE_TEXT "RuntimeStatus nf_bad(" SERVICE_TYPE_TEXT "Runtime *c){return " SERVICE_FN_TEXT "runtime_fail(c," SERVICE_CONST_TEXT "RUNTIME_STATE);}\n");
     fn_text(b,"%s","static int64_t nf_bits(uint64_t x){int64_t y;memcpy(&y,&x,sizeof y);return y;}\n");
     fn_text(b,"%s","static bool nf_scalar(const " SERVICE_TYPE_TEXT "RuntimeView *v,uint8_t tag){\n");
@@ -279,9 +310,9 @@ static void fn_numeric(Fne *b,uint8_t op) {
     case OP_NOT:expression="!a";result=TAG_BOOL;break;
     default:b->status=SERVICE_CONST(RUNTIME_UNRESOLVED);return;
     }
-    fn_text(b,"if(f.stack_count<%u)return nf_bad(c);\n",count);
+    fn_text(b,"if(stack_count<%u)return nf_bad(c);\n",count);
     for(uint16_t k=0;k<count;k++)fn_text(b,
-        "if(!" SERVICE_FN_TEXT "runtime_frame_operand(c,(uint16_t)(f.stack_count-%u),&roots[%u]) || !" SERVICE_FN_TEXT "runtime_view(c,roots[%u],&values[%u]))return nf_bad(c);\n",count-k,k,k,k);
+        "if(!" SERVICE_FN_TEXT "runtime_frame_operand(c,(uint16_t)(stack_count-%u),&roots[%u]) || !" SERVICE_FN_TEXT "runtime_view(c,roots[%u],&values[%u]))return nf_bad(c);\n",count-k,k,k,k);
     fn_text(b,"tag=%u;\n",logic?TAG_BOOL:TAG_INT);
     if(op==OP_EQ || op==OP_NE)fn_text(b,"if(values[0].type.tag==TAG_BOOL)tag=TAG_BOOL;\n");
     for(uint16_t k=0;k<count;k++)fn_text(b,"if(!nf_scalar(&values[%u],tag))return " SERVICE_FN_TEXT "runtime_fail(c," SERVICE_CONST_TEXT "RUNTIME_TYPE);\n",k);
@@ -295,32 +326,32 @@ static void fn_instruction(Fne *b,const SERVICE_TYPE(IndirectHostedPlan) *p,uint
     switch(op) {
     case OP_NOP:case OP_JMP:break;
     case OP_PUSH_STR:
-        fn_text(b,"if(!" SERVICE_FN_TEXT "runtime_frame_reserve(c,(uint16_t)f.stack_count,&dst))return nf_bad(c);\n"
+        fn_text(b,"if(!" SERVICE_FN_TEXT "runtime_frame_reserve(c,(uint16_t)stack_count,&dst))return nf_bad(c);\n"
             "NF_TRY(" SERVICE_FN_TEXT "runtime_string_literal(c,dst));\n");break;
     case OP_STR_EQ:case OP_STR_LEN: {
         unsigned count=op==OP_STR_EQ?2:1;
         fn_text(b,"{uint32_t other=" SERVICE_CONST_TEXT "RUNTIME_NO_SLOT;\n"
-            "if(f.stack_count<%u || !" SERVICE_FN_TEXT "runtime_frame_operand(c,(uint16_t)(f.stack_count-%u),&src))return nf_bad(c);\n",count,count);
-        if(count==2)fn_text(b,"if(!" SERVICE_FN_TEXT "runtime_frame_operand(c,(uint16_t)(f.stack_count-1),&other))return nf_bad(c);\n");
+            "if(stack_count<%u || !" SERVICE_FN_TEXT "runtime_frame_operand(c,(uint16_t)(stack_count-%u),&src))return nf_bad(c);\n",count,count);
+        if(count==2)fn_text(b,"if(!" SERVICE_FN_TEXT "runtime_frame_operand(c,(uint16_t)(stack_count-1),&other))return nf_bad(c);\n");
         fn_text(b,"NF_TRY(" SERVICE_FN_TEXT "runtime_string_operation(c,%u,src,other,src));}\n",op);break;
     }
     case OP_PUSH_I64:case OP_PUSH_BOOL:case OP_PUSH_VOID:
-        fn_text(b,"if(!" SERVICE_FN_TEXT "runtime_frame_reserve(c,(uint16_t)f.stack_count,&dst))return nf_bad(c);\n"
+        fn_text(b,"if(!" SERVICE_FN_TEXT "runtime_frame_reserve(c,(uint16_t)stack_count,&dst))return nf_bad(c);\n"
             "NF_TRY(" SERVICE_FN_TEXT "runtime_scalar(c,dst,%u,nf_bits(UINT64_C(%" PRIu64 "))));\n",
             op==OP_PUSH_I64?TAG_INT:op==OP_PUSH_BOOL?TAG_BOOL:TAG_VOID,
             op==OP_PUSH_I64?(uint64_t)d->operands[0].i64:op==OP_PUSH_BOOL?(uint64_t)d->operands[0].u8:UINT64_C(0));break;
     case OP_FUNCREF:
-        fn_text(b,"if(!" SERVICE_FN_TEXT "runtime_frame_reserve(c,(uint16_t)f.stack_count,&dst))return nf_bad(c);\n"
+        fn_text(b,"if(!" SERVICE_FN_TEXT "runtime_frame_reserve(c,(uint16_t)stack_count,&dst))return nf_bad(c);\n"
             "NF_TRY(" SERVICE_FN_TEXT "runtime_indirect_funcref(c,dst));\n");break;
     case OP_DUP:
-        fn_text(b,"if(!f.stack_count || !" SERVICE_FN_TEXT "runtime_frame_operand(c,(uint16_t)(f.stack_count-1),&src) || !" SERVICE_FN_TEXT "runtime_frame_reserve(c,(uint16_t)f.stack_count,&dst))return nf_bad(c);\n"
+        fn_text(b,"if(!stack_count || !" SERVICE_FN_TEXT "runtime_frame_operand(c,(uint16_t)(stack_count-1),&src) || !" SERVICE_FN_TEXT "runtime_frame_reserve(c,(uint16_t)stack_count,&dst))return nf_bad(c);\n"
             "NF_TRY(" SERVICE_FN_TEXT "runtime_copy(c,src,dst));\n");break;
     case OP_POP:case OP_FILE_DROP_STACK:
-        fn_text(b,"if(!f.stack_count || !" SERVICE_FN_TEXT "runtime_frame_operand(c,(uint16_t)(f.stack_count-1),&src) || !" SERVICE_FN_TEXT "runtime_view(c,src,&value))return nf_bad(c);\n");
+        fn_text(b,"if(!stack_count || !" SERVICE_FN_TEXT "runtime_frame_operand(c,(uint16_t)(stack_count-1),&src) || !" SERVICE_FN_TEXT "runtime_view(c,src,&value))return nf_bad(c);\n");
         if(op==OP_POP)fn_text(b,"if(value.owning || value.formal)return " SERVICE_FN_TEXT "runtime_fail(c," SERVICE_CONST_TEXT "RUNTIME_TYPE);\n");
         fn_text(b,"NF_TRY(" SERVICE_FN_TEXT "runtime_drop(c,src));\n");break;
     case OP_LOAD_LOCAL:case OP_OWN_MOVE_LOCAL:
-        fn_text(b,"if(!" SERVICE_FN_TEXT "runtime_frame_local(c,%u,&src) || !" SERVICE_FN_TEXT "runtime_frame_reserve(c,(uint16_t)f.stack_count,&dst) || !" SERVICE_FN_TEXT "runtime_view(c,src,&value))return nf_bad(c);\n"
+        fn_text(b,"if(!" SERVICE_FN_TEXT "runtime_frame_local(c,%u,&src) || !" SERVICE_FN_TEXT "runtime_frame_reserve(c,(uint16_t)stack_count,&dst) || !" SERVICE_FN_TEXT "runtime_view(c,src,&value))return nf_bad(c);\n"
             "if(!value.initialized || value.formal || value.owning!=%u)return " SERVICE_FN_TEXT "runtime_fail(c," SERVICE_CONST_TEXT "RUNTIME_TYPE);\n"
             "NF_TRY(" SERVICE_FN_TEXT "runtime_%s(c,src,dst));\n",d->operands[0].u16,op==OP_OWN_MOVE_LOCAL,op==OP_OWN_MOVE_LOCAL?"move":"copy");break;
     case OP_STORE_LOCAL:case OP_OWN_STORE_LOCAL:fn_text(b,"NF_TRY(" SERVICE_FN_TEXT "runtime_frame_store(c));\n");break;
@@ -333,7 +364,7 @@ static void fn_instruction(Fne *b,const SERVICE_TYPE(IndirectHostedPlan) *p,uint
     case OP_FILE_RESULT_BRANCH:
         fn_text(b,"if(!" SERVICE_FN_TEXT "runtime_frame_local(c,%u,&src))return nf_bad(c);\nNF_TRY(" SERVICE_FN_TEXT "runtime_result_arm(c,src,&arm));\nedge=arm==" SERVICE_CONST_TEXT "FLOW_ARM_ERROR;\n",d->operands[0].u16);branch=true;break;
     case OP_FILE_RESULT_TAKE:
-        fn_text(b,"if(!" SERVICE_FN_TEXT "runtime_frame_local(c,%u,&src) || !" SERVICE_FN_TEXT "runtime_frame_reserve(c,(uint16_t)f.stack_count,&dst))return nf_bad(c);\n"
+        fn_text(b,"if(!" SERVICE_FN_TEXT "runtime_frame_local(c,%u,&src) || !" SERVICE_FN_TEXT "runtime_frame_reserve(c,(uint16_t)stack_count,&dst))return nf_bad(c);\n"
             "NF_TRY(" SERVICE_FN_TEXT "runtime_take(c,src,%u,dst));\n",d->operands[0].u16,d->operands[1].u8?SERVICE_CONST(FLOW_ARM_ERROR):SERVICE_CONST(FLOW_ARM_OK));break;
     case OP_FILE_SERVICE: {
 #if SERVICE_ORDERED_ARGUMENTS
@@ -343,25 +374,25 @@ static void fn_instruction(Fne *b,const SERVICE_TYPE(IndirectHostedPlan) *p,uint
         size_t count=method->param_count-1-(borrowed?1:0);
         if(count>2){b->status=SERVICE_CONST(RUNTIME_UNRESOLVED);return;}
         fn_text(b,"{uint32_t inputs[2]={0};reference=" SERVICE_CONST_TEXT "RUNTIME_NO_SLOT;\n");
-        if(count)fn_text(b,"if(f.stack_count<%zu)return nf_bad(c);\n",count);
+        if(count)fn_text(b,"if(stack_count<%zu)return nf_bad(c);\n",count);
         fn_text(b,"if(!" SERVICE_FN_TEXT "runtime_frame_scratch(c,&dst))return nf_bad(c);\n");
-        for(size_t i=0;i<count;i++)fn_text(b,"if(!" SERVICE_FN_TEXT "runtime_frame_operand(c,(uint16_t)(f.stack_count-%zu),&inputs[%zu]))return nf_bad(c);\n",count-i,i);
+        for(size_t i=0;i<count;i++)fn_text(b,"if(!" SERVICE_FN_TEXT "runtime_frame_operand(c,(uint16_t)(stack_count-%zu),&inputs[%zu]))return nf_bad(c);\n",count-i,i);
         if(borrowed)fn_text(b,"if(!" SERVICE_FN_TEXT "runtime_frame_reference(c,%u,&reference))return nf_bad(c);\n",d->operands[1].u16);
         fn_text(b,"NF_TRY(" SERVICE_FN_TEXT SERVICE_ORDERED_CALL_TEXT "(c,%u,reference,inputs,%zu,dst));\n"
-            "if(!" SERVICE_FN_TEXT "runtime_frame_reserve(c,(uint16_t)(f.stack_count-%zu),&output))return nf_bad(c);\n"
+            "if(!" SERVICE_FN_TEXT "runtime_frame_reserve(c,(uint16_t)(stack_count-%zu),&output))return nf_bad(c);\n"
             "NF_TRY(" SERVICE_FN_TEXT "runtime_move(c,dst,output));}\n",d->operands[0].u32,count,count);break;
 #else
         uint32_t ordinal=in->catalog_ordinal,method=DISPATCH_METHOD_LOCAL(ordinal);bool consumes=method==1 || method==4 || (DISPATCH_ENDPOINT(p,ordinal) && method==0);
         fn_text(b,"src=reference=" SERVICE_CONST_TEXT "RUNTIME_NO_SLOT;\nif(!" SERVICE_FN_TEXT "runtime_frame_scratch(c,&dst))return nf_bad(c);\n");
-        if(consumes)fn_text(b,"if(!f.stack_count || !" SERVICE_FN_TEXT "runtime_frame_operand(c,(uint16_t)(f.stack_count-1),&src))return nf_bad(c);\n");
+        if(consumes)fn_text(b,"if(!stack_count || !" SERVICE_FN_TEXT "runtime_frame_operand(c,(uint16_t)(stack_count-1),&src))return nf_bad(c);\n");
         if(method>=1 && method<=3)fn_text(b,"if(!" SERVICE_FN_TEXT "runtime_frame_reference(c,%u,&reference))return nf_bad(c);\n",d->operands[1].u16);
         fn_text(b,"NF_TRY(" SERVICE_FN_TEXT "runtime_service(c,%u,reference,src,dst));\n"
-            "if(!" SERVICE_FN_TEXT "runtime_frame_reserve(c,(uint16_t)(f.stack_count-%u),&output))return nf_bad(c);\n"
+            "if(!" SERVICE_FN_TEXT "runtime_frame_reserve(c,(uint16_t)(stack_count-%u),&output))return nf_bad(c);\n"
             "NF_TRY(" SERVICE_FN_TEXT "runtime_move(c,dst,output));\n",d->operands[0].u32,consumes?1u:0u);break;
 #endif
     }
     case OP_JMP_TRUE:case OP_JMP_FALSE:case OP_ASSERT:
-        fn_text(b,"if(!f.stack_count || !" SERVICE_FN_TEXT "runtime_frame_operand(c,(uint16_t)(f.stack_count-1),&src) || !" SERVICE_FN_TEXT "runtime_view(c,src,&value))return nf_bad(c);\n"
+        fn_text(b,"if(!stack_count || !" SERVICE_FN_TEXT "runtime_frame_operand(c,(uint16_t)(stack_count-1),&src) || !" SERVICE_FN_TEXT "runtime_view(c,src,&value))return nf_bad(c);\n"
             "if(!nf_scalar(&value,TAG_BOOL))return " SERVICE_FN_TEXT "runtime_fail(c," SERVICE_CONST_TEXT "RUNTIME_TYPE);\n"
             "NF_TRY(" SERVICE_FN_TEXT "runtime_drop(c,src));\n");
         if(op==OP_ASSERT)fn_text(b,"if(!value.values[0])return " SERVICE_FN_TEXT "runtime_fail(c," SERVICE_CONST_TEXT "RUNTIME_ASSERT);\n");
@@ -370,13 +401,13 @@ static void fn_instruction(Fne *b,const SERVICE_TYPE(IndirectHostedPlan) *p,uint
     case OP_AGG_PACK:case OP_UNION_CONSTRUCT: {
         uint16_t variant=d->operands[op==OP_AGG_PACK?2:1].u16,count=d->operands[op==OP_AGG_PACK?3:2].u16;
         if(count>SERVICE_CONST(RUNTIME_FIELDS)){b->status=SERVICE_CONST(RUNTIME_UNRESOLVED);return;}
-        if(count)fn_text(b,"if(f.stack_count<%u)return nf_bad(c);\n",count);
-        for(uint16_t k=0;k<count;k++)fn_text(b,"if(!" SERVICE_FN_TEXT "runtime_frame_operand(c,(uint16_t)(f.stack_count-%u),&inputs[%u]))return nf_bad(c);\n",count-k,k);
-        if(count)fn_text(b,"dst=inputs[0];\n");else fn_text(b,"if(!" SERVICE_FN_TEXT "runtime_frame_reserve(c,(uint16_t)f.stack_count,&dst))return nf_bad(c);\n");
+        if(count)fn_text(b,"if(stack_count<%u)return nf_bad(c);\n",count);
+        for(uint16_t k=0;k<count;k++)fn_text(b,"if(!" SERVICE_FN_TEXT "runtime_frame_operand(c,(uint16_t)(stack_count-%u),&inputs[%u]))return nf_bad(c);\n",count-k,k);
+        if(count)fn_text(b,"dst=inputs[0];\n");else fn_text(b,"if(!" SERVICE_FN_TEXT "runtime_frame_reserve(c,(uint16_t)stack_count,&dst))return nf_bad(c);\n");
         fn_text(b,"NF_TRY(" SERVICE_FN_TEXT "runtime_construct(c,%u,%u,inputs,%u,dst));\n",in->catalog_ordinal,variant,count);break;
     }
     case OP_AGG_GET:case OP_UNION_FIELD:case OP_AGG_TAG:case OP_UNION_TAG:
-        fn_text(b,"if(!f.stack_count || !" SERVICE_FN_TEXT "runtime_frame_operand(c,(uint16_t)(f.stack_count-1),&src))return nf_bad(c);\n");
+        fn_text(b,"if(!stack_count || !" SERVICE_FN_TEXT "runtime_frame_operand(c,(uint16_t)(stack_count-1),&src))return nf_bad(c);\n");
         if(op==OP_AGG_GET || op==OP_UNION_FIELD)fn_text(b,"NF_TRY(" SERVICE_FN_TEXT "runtime_project(c,src,%u,src));\n",d->operands[0].u16);
         else fn_text(b,"if(!" SERVICE_FN_TEXT "runtime_view(c,src,&value))return nf_bad(c);\n"
             "if(value.owning || value.formal || value.type.category!=" SERVICE_CONST_TEXT "CATEGORY_SCALAR_RESULT)return " SERVICE_FN_TEXT "runtime_fail(c," SERVICE_CONST_TEXT "RUNTIME_TYPE);\n"
@@ -422,11 +453,11 @@ static void fn_function(Fne *b,const SERVICE_TYPE(IndirectHostedPlan) *p,uint32_
     SERVICE_TYPE(IndirectHostedFunction) function;
     if(!SERVICE_FN(indirect_hosted_function)(p,index,&function)){b->status=SERVICE_CONST(RUNTIME_UNRESOLVED);return;}
     fn_text(b,"static " SERVICE_TYPE_TEXT "RuntimeStatus nf_function_%u(" SERVICE_TYPE_TEXT "Runtime *c){\n"
-        "" SERVICE_TYPE_TEXT "IndirectFrameView current;" SERVICE_TYPE_TEXT "CyclicVariant variant;" SERVICE_TYPE_TEXT "RuntimeFrameView f;\n"
+        "" SERVICE_TYPE_TEXT "IndirectFrameView current;uint32_t stack_count=0;\n"
         "" SERVICE_TYPE_TEXT "RuntimeView value,values[2];" SERVICE_TYPE_TEXT "FlowArm arm;\n"
         "uint32_t src=0,dst=0,output=0,reference=0,roots[2],inputs[" SERVICE_CONST_TEXT "RUNTIME_FIELDS];\n"
         "uint8_t edge=0,tag=0;int64_t a=0,z=0,r=0;\n"
-        "(void)value;(void)values;(void)arm;(void)src;(void)dst;(void)output;(void)reference;\n"
+        "(void)current;(void)value;(void)values;(void)arm;(void)src;(void)dst;(void)output;(void)reference;\n"
         "(void)roots;(void)inputs;(void)edge;(void)tag;(void)a;(void)z;(void)r;\n",index);
     for(uint16_t i=0;i<function.code.instruction_count;i++)fn_text(b,"if(0)goto nf_label_%u;\n",i);
     fn_text(b,"goto nf_label_0;\n");
@@ -436,8 +467,8 @@ static void fn_function(Fne *b,const SERVICE_TYPE(IndirectHostedPlan) *p,uint32_
            !SERVICE_FN(indirect_hosted_variant_count)(p,index,i,&count)){b->status=SERVICE_CONST(RUNTIME_UNRESOLVED);return;}
         fn_text(b,"nf_label_%u:\n",i);
         if(!count){fn_text(b,"return nf_bad(c);\n");continue;}
-        fn_text(b,"if(!" SERVICE_FN_TEXT "runtime_indirect_frame_view(c,&current) || current.instruction_open || current.frame.mode!=" SERVICE_CONST_TEXT "RUNTIME_NATIVE || current.frame.function!=%u || current.frame.instruction!=%u || !" SERVICE_FN_TEXT "indirect_hosted_variant(" SERVICE_FN_TEXT "runtime_indirect_plan(c),%u,%u,current.variant,&variant) || !variant.body.reachable || variant.input.stack!=current.frame.stack_count)return nf_bad(c);\n"
-            "f=current.frame;(void)f;NF_TRY(" SERVICE_FN_TEXT "runtime_indirect_enter(c));\n",index,i,index,i);
+        fn_text(b,"if(!nf_stack_count(c,%u,%u,&stack_count))return nf_bad(c);\n"
+            "NF_TRY(" SERVICE_FN_TEXT "runtime_indirect_enter(c));\n",index,i);
         fn_instruction(b,p,index,i,&in);
     }
     fn_text(b,"}\n");
@@ -493,7 +524,7 @@ static SERVICE_TYPE(RuntimeStatus) file_indirect_native_emit_serialized(const ui
         else fn_text(&b,"%s","status=" SERVICE_FN_TEXT "runtime_policy(c,policy);\n");
         fn_text(&b,"%s","if(status!=" SERVICE_CONST_TEXT "RUNTIME_OK){(void)" SERVICE_FN_TEXT "runtime_indirect_destroy(&c,NULL);return nf_refused(status,options); }\n");
     }
-    fn_text(&b,"%s","status=" SERVICE_FN_TEXT "runtime_begin(c);\n(void)nf_bits;(void)nf_scalar;\n");
+    fn_text(&b,"%s","status=" SERVICE_FN_TEXT "runtime_begin(c);\n(void)nf_bits;(void)nf_scalar;(void)nf_stack_count;\n");
     for(uint32_t f=0;f<startup.functions;f++)fn_text(&b,"(void)nf_function_%u;\n",f);
     if(startup.initializer!=NVM_V2_NO_INDEX)fn_text(&b,
         "if(status==" SERVICE_CONST_TEXT "RUNTIME_OK)status=" SERVICE_FN_TEXT "runtime_frame_start(c);\n"
