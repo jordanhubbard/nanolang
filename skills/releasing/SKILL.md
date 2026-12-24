@@ -48,18 +48,90 @@ discoveries, retired checks and counting assumptions.
    - The script waits for the release PR's checks to register before it
      watches them: every context the `main` rulesets and branch protection
      require, or at least one check when none is required. It waits up to
-     `RELEASE_CHECKS_WAIT_SECONDS` (default 1800) and names any required check
-     still missing. If it stops there, I resume the same release PR and use
-     my required publication path for that version.
+     `RELEASE_CHECKS_WAIT_SECONDS` and names any required check still
+     missing. I default to 30 minutes, or 14 hours when the live policy
+     requires `Memory Sanitizers`. In that case I require a successful
+     verdict from CI before merging. If my wait expires, I resume the
+     same release PR and use my required publication path for that version.
 5. I publish the deck to the existing Google destinations only when explicitly
    authorized. A repository release grants no authority to write a personal Drive.
 
-## My ruleset change
+## My merge ruleset (#1051)
 
-I use the exact proposed payload in my inventory for owner review under #1051.
-I preserve unrelated repository protections. The 5.1 branch also updates its
-merge-context declaration and final publication controller. I do not import
-that branch's unqualified compiler changes into main to land this policy.
+My active `sanity` ruleset (21250292) requires `Build and Test (ubuntu-latest, x64)`
+and `Strict examples (x64)` on my default branch. The latter runs the example
+regressions. My [approved #1360 payload](../../docs/release-gates/retirement-only-ruleset.json)
+records these exact contexts and the retained protections.
+
+I published v5.1.0 with those two merge requirements. My pending
+[5.1 restoration proposal](../../docs/release-gates/proposed-ruleset.json) keeps
+both and adds `Memory Sanitizers` and eight native qualification contexts:
+
+| Linux context | Darwin context |
+|---|---|
+| `Qualification (retirement, ubuntu-latest)` | `Qualification (retirement, xcode-27)` |
+| `Qualification (compiler-contracts, ubuntu-latest)` | `Qualification (compiler-contracts, xcode-27)` |
+| `Qualification (contract-effects, ubuntu-latest)` | `Qualification (contract-effects, xcode-27)` |
+| `Qualification (record-maps, ubuntu-latest)` | `Qualification (record-maps, xcode-27)` |
+
+For later releases I keep the two approved merge contexts until the owner
+approves a replacement. I qualify sanitizers and the native corpora on the
+exact candidate as part of release acceptance. `Immutable instrumented
+toolchain` and `Memory Sanitizers Stage 1` are prerequisites of the sanitizer
+consumer. I leave `Fast gate (GCC and clang)`, `Coverage compiler generations`,
+`Performance Benchmarks` and `Benchmark measurement check` out of the merge
+requirements under [my per-leg #1360 decisions](../../docs/release-gates/matrix-leg-decisions.md).
+
+Before I add the nine contexts, I verify blocking Darwin qualification (#1049),
+the blocking sanitizer result (#1053) and the Linux contract-effects repair
+(#1718). I schedule the native qualification matrix and ordinary sanitizer
+pipeline on every PR to main, including documentation-only PRs. I keep path
+filtering for qualification pushes and allow CI to skip long jobs on
+documentation-only pushes. I verify that both PR paths report each required
+name and that the release PR check wait admits the delayed sanitizer verdict
+(#1755). After the owner approves the exact payload, I preserve unrelated
+rules and check bindings and read back the applied settings.
+
+I run this read-only audit before release and for every proposed check rename,
+matrix edit or ruleset change. I set `candidate_sha` to the commit SHA GitHub
+used for the checks under review. I use the last approved payload for live
+readback and the intended payload for job names. I confirm that `ci.yml` and
+`retirement-qualification.yml` produced their respective checks. Before applying
+a change I repeat the name check on a code PR and a documentation-only PR.
+
+I use a PR to `main` whose entire Files changed list is prose to verify the
+documentation-only path. I read the PR head SHA and use it to locate both
+`pull_request` workflow runs. I record both run URLs and check the names in
+their job lists, including the final `Memory Sanitizers` verdict once its
+prerequisites finish. If GitHub runs my workflows on the synthetic merge commit,
+I verify that the checkout belongs to the same PR head before using its checks.
+I record missing, skipped and failed jobs separately from successful native runs.
+
+```bash
+set -euo pipefail
+repo=jordanhubbard/nanolang
+candidate_sha='<exact check SHA>'
+[[ "$candidate_sha" =~ ^[0-9a-f]{40}$ ]]
+approved=docs/release-gates/retirement-only-ruleset.json
+intended="$approved"  # For restoration testing, use docs/release-gates/proposed-ruleset.json.
+live=$(gh api "repos/$repo/rulesets/21250292" |
+  jq -S '{name, target, enforcement, bypass_actors, conditions, rules}')
+diff -u <(jq -S . "$approved") <(printf '%s\n' "$live")
+gh api --paginate "repos/$repo/commits/$candidate_sha/check-runs?per_page=100" |
+  jq -es --slurpfile policy "$intended" '
+    ([ $policy[0].rules[] | select(.type == "required_status_checks")
+       | .parameters.required_status_checks[].context ] | unique) as $required
+    | ([ .[].check_runs[] | select(.app.slug == "github-actions") | .name ] | unique) as $reported
+    | ($required - $reported) as $missing
+    | if ($required | length) == 0 then error("I require a nonempty merge policy")
+      elif ($missing | length) > 0 then error("I am missing checks: \($missing | join(", "))")
+      else $required end'
+```
+
+I stop on drift and reconcile the workflow names and approved ruleset. A
+reported name verifies registration. Release acceptance requires successful
+native jobs on the exact candidate. Skipped jobs and documentation stand-ins
+provide no native evidence.
 
 ## My explicit final publication handoff (#1280)
 

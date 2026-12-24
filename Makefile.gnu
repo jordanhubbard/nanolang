@@ -6959,7 +6959,7 @@ test-selfhost-product-derivation: $(SENTINEL_BOOTSTRAP1) nano_vm nvm2c
 
 .PHONY: test-ci-workflow
 test-ci-workflow:
-	python3 -m unittest -v tests.test_ci_workflow tests.test_ci_failure
+	python3 -m unittest -v tests.test_ci_workflow tests.test_ci_failure tests.test_ci_shadow_timeout
 
 
 .PHONY: test-full-suite-workflow
@@ -7474,7 +7474,7 @@ test-units: test-cstr-substring-bounds
 # I exercise #1280 publication controls with fake outward commands and no native build.
 .PHONY: test-release-publication
 test-release-publication:
-	@$(TIMEOUT_CMD) python3 -m unittest tests.test_release_publication
+	@$(RELEASE_TIMEOUT_CMD) python3 -m unittest tests.test_release_publication
 
 test-units: test-release-publication
 

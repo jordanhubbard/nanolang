@@ -417,9 +417,9 @@ class PublicationFixture:
 @unittest.skipUnless(os.name == "posix" and REAL_GIT and shutil.which("bash"),
                      "I exercise the POSIX Bash publication entry point.")
 class PublicationShellTest(PublicationFixture, unittest.TestCase):
-    def test_ordinary_scope_keeps_unqualified_root_with_future_milestone(self):
-        self.state["issues"][0].update(title="Release 5.1", body="I still owe corpus and platform qualification.",
-                                       milestone={"number": 4, "title": "v5.2.0"})
+    def test_ordinary_scope_keeps_renamed_root_with_future_milestone(self):
+        self.state["issues"][0].update(title="Historical tracking record", body="I still owe work.",
+                                       labels=[], milestone={"number": 4, "title": "v5.2.0"})
         result = self.invoke("5.1.0", success=False)
         self.assertIn("issue #976", result.stderr)
         self.assertEqual(self.state["actions"], [])
@@ -842,9 +842,13 @@ class PatchPublicationShellTest(PublicationFixture, unittest.TestCase):
         self.refuse("missing, extra or changed published patch assets")
 
     def test_patch_ordinary_path_requires_handoff_with_or_without_open_work(self):
+        self.state["issues"].append(dict(number=976, title="Historical tracking record",
+                                         body="I still owe work.", labels=[],
+                                         milestone={"number": 4, "title": "v5.2.0"}))
         result = self.invoke("patch", success=False)
         self.assertIn("issue #1610", result.stderr)
         self.assertIn("issue #1280", result.stderr)
+        self.assertIn("issue #976", result.stderr)
         self.state["issues"] = []
         result = self.invoke("patch", success=False)
         self.assertIn("require the explicit publication handoff", result.stderr)
