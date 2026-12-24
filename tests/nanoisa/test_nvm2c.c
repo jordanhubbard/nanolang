@@ -4487,11 +4487,37 @@ static void test_cli_translates_add_and_does_not_name_nano_vm(const char *cli) {
     char *qcli = quote_path(cli);
     char cmd[512];
     snprintf(cmd, sizeof cmd, "%s '%s' -o '%s'", qcli, nvm_path, c_path);
-    free(qcli);
     char out[256];
     int status = -1;
     CHECK(capture_cmd(cmd, out, sizeof out, &status) == 0, "nvm2c CLI runs");
     CHECK(status == 0, "nvm2c CLI exits 0 on the closed subset");
+
+    char stdout_path[] = "/tmp/nanolang_nvm2c_stdout.XXXXXX";
+    int stdout_fd = mkstemp(stdout_path);
+    CHECK(stdout_fd >= 0, "I can create a file to capture stdout");
+    if (stdout_fd >= 0) {
+        close(stdout_fd);
+        snprintf(cmd, sizeof cmd, "%s '%s' > '%s' && cmp -s '%s' '%s'",
+                 qcli, nvm_path, stdout_path, c_path, stdout_path);
+        CHECK(system(cmd) == 0, "I emit identical C to stdout and a file");
+        unlink(stdout_path);
+    }
+
+    struct stat full;
+    if (stat("/dev/full", &full) == 0 && S_ISCHR(full.st_mode)) {
+        snprintf(cmd, sizeof cmd, "%s '%s' -o /dev/full 2>&1", qcli, nvm_path);
+        CHECK(capture_cmd(cmd, out, sizeof out, &status) == 0 && status == 1,
+              "I fail when writing C to /dev/full");
+        CHECK(strstr(out, "C output '/dev/full'") != NULL,
+              "I name the failed file destination");
+
+        snprintf(cmd, sizeof cmd, "%s '%s' 2>&1 > /dev/full", qcli, nvm_path);
+        CHECK(capture_cmd(cmd, out, sizeof out, &status) == 0 && status == 1,
+              "I fail when stdout is redirected to /dev/full");
+        CHECK(strstr(out, "C output 'stdout'") != NULL,
+              "I name stdout as the failed destination");
+    }
+    free(qcli);
 
     FILE *f = fopen(c_path, "r");
     CHECK(f != NULL, "nvm2c wrote C");

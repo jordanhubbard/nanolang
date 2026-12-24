@@ -4982,3 +4982,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 
 - [2026-12-24T12:11:59Z] I supervise my Nano Emacs worker and freeze tools on Windows and restore editor buffers after a worker deadline (task:01a2a381, by:Software Engineer/software_engineer)
 - [2026-12-24T12:20:51Z] I bind SDL-family error clears, verify the mixer channel query, and document the TGA loader (task:01a2a3b9, by:Software Engineer/software_engineer)
+- [2026-12-24T12:29:33Z] I report ordinary nvm2c file and stdout output failures without changing successful C bytes (#1774). (task:01a2a49a, by:Software Engineer/software_engineer)
