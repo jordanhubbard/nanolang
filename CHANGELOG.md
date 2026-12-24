@@ -4964,3 +4964,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-24T05:50:45Z] I record Darwin capture-tool admission and the pending blocking sanitizer qualification (#1053). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-24T07:44:24Z] I retain the guarded #1746 deadline reproduction and verify the unchanged Linux regex targets from a clean Stage 1 build. (task:01a2a6ae, by:Software Engineer/software_engineer)
 - [2026-12-24T08:22:24Z] I record my passing four-platform examples receipt for the v5.2.0 work-branch candidate. (task:01a2a6ae, by:Software Engineer/software_engineer)
+- [2026-12-24T09:22:14Z] I retain my dedicated Linux Stage 1 deadline replay, verified corrected module, and unchanged regex test receipts (#1746). (task:01a2a6ae, by:Software Engineer/software_engineer)
