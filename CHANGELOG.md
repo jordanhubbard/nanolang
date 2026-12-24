@@ -4998,3 +4998,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-24T17:39:08Z] I rehash mutable native tools, reuse fs-verity digests, and skip the publication hash on module cache hits (#1781). (task:01a2a80b, by:Software Engineer/software_engineer)
 - [2026-12-24T18:14:39Z] I share input-slot and frame checks in emitted indirect-service C and qualify the original native fixtures (#1383, #1053). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-24T18:19:01Z] I require six verified sanitizer shard reports and check that the SDL Forth IDE launches its resolved executable (#1784, #1789). (task:01a2a842, by:Software Engineer/software_engineer)
+- [2026-12-24T18:59:09Z] I release replaced match-arm type names and replay my sanitizer reports against their exact Make plan (task:01a274ef, by:Software Engineer/software_engineer)
