@@ -4637,3 +4637,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-21T08:58:54Z] I bind my final publication handoff to the reviewed issue discussion, landed release PR and hosted pre-tag evidence (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-24T10:06:00Z] I verify that a renamed and moved #976 blocks both 5.1 release paths and give my publication suite the release timeout (#1280) (task:01a2a6ae, by:Software Engineer/software_engineer)
 - [2026-12-24T12:35:38Z] I reconcile the blocking sanitizer candidate with the publication handoff on main (#1053, #1280). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-24T13:08:08Z] I retain valid sanitizer shard timing when another report is malformed or misassigned (#1778). (task:01a2a79b, by:Software Engineer/software_engineer)

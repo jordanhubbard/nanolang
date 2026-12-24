@@ -103,6 +103,7 @@
 ## My blocking Memory Sanitizers check (#1053)
 
 - [ ] Under [#1778](https://github.com/jordanhubbard/nanolang/issues/1778) I require each shard report to match the ordered Make plan. I replay all eight checksum-verified timing reports and the Stage 2 receipt from [51520355943](https://github.com/jordanhubbard/nanolang/actions/runs/51520355943). My aggregate accepts their assigned prefixes and fails on 15 target failures and two incomplete reports. I require hosted verification of this port.
+  - [x] I reject a malformed report or a report with the wrong targets without losing a valid partial report that follows it. I rank 442 results and retain 427 passing weights in the archived timing replay. My complete control covers all 465 Make targets and my duplicate-report control fails closed.
 - [ ] Under [#1383](https://github.com/jordanhubbard/nanolang/issues/1383) I qualify all 465 targets in six 120-minute steps. Run 51520355943 reports 41,988.6 seconds across 442 finished targets. The unreported shard 1 cutoff brings the accounted time to 49,188.6 seconds, above the 43,200 seconds available in six steps. I need to reduce the workload duration before I can qualify it in six shards.
 
 - [ ] I fetch the instrumented image's APT package archives with bounded concurrency after my signed snapshot refresh. I preserve both package transactions and their order. I require hash-verified downloads, refusal on failed fetches, the same package inventory, and hosted image admission within 1,500 seconds before I qualify the eight sanitizer shards.

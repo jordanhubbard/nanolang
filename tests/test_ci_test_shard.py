@@ -189,8 +189,10 @@ class ShardTests(unittest.TestCase):
 
         for label, targets, planned, exit_code, message in [
             ("shard 1/2", ["a", "b", "fails"], 3, 0, "repeated report"),
+            ("shard 3/2", ["c", "d"], 2, 0, "unexpected or repeated report"),
             ("shard 2/2", ["c"], 1, 0, "does not match my Make shard plan"),
             ("shard 2/2", ["c", "b"], 2, 0, "does not match my Make shard plan"),
+            ("shard 2/2", ["d", "c"], 2, 0, "does not match my Make shard plan"),
             ("shard 2/2", ["c"], 2, 0, "1/2 targets finished"),
             ("shard 2/2", ["c", "d"], 2, 1, "c failed"),
         ]:
@@ -209,6 +211,32 @@ class ShardTests(unittest.TestCase):
         code, output = verify()
         self.assertEqual(code, 1)
         self.assertIn("shard 2/2: missing report", output)
+
+    def test_verify_plan_keeps_a_valid_prefix_after_an_invalid_report(self):
+        invalid = self.root / "invalid.json"
+        partial = self.root / "partial.json"
+        weights = self.root / "measured.json"
+        expected = {"shard 1/1": ["a", "b"]}
+        rows = [dict(target="a", status="pass", seconds=3.0, exit_code=0)]
+        shard.write_report(partial, "shard 1/1", rows, 3.0, 2)
+
+        for contents, message in [
+            ('{"label":', "invalid timing report"),
+            (json.dumps(dict(label="shard 1/1", planned=2, seconds=1.0,
+                             results=[dict(rows[0], exit_code=False)])), "invalid timing report"),
+            (json.dumps(dict(label="shard 1/1", planned=2, seconds=1.0,
+                             results=[dict(rows[0], target="c")])), "does not match my Make shard plan"),
+        ]:
+            with self.subTest(message=message, contents=contents):
+                weights.unlink(missing_ok=True)
+                invalid.write_text(contents)
+                with redirect_stdout(io.StringIO()) as out:
+                    code = shard.summarize([invalid, partial], weights, 10, expected)
+                self.assertEqual(code, 1)
+                self.assertIn(message, out.getvalue())
+                self.assertIn("shard 1/1: 1/2 targets finished", out.getvalue())
+                self.assertIn("3.0s  pass  a", out.getvalue())
+                self.assertEqual(json.loads(weights.read_text())["seconds"], {"a": 3.0})
 
 
 if __name__ == "__main__":
