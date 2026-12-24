@@ -94,6 +94,8 @@
 
 ## My blocking Memory Sanitizers check (#1053)
 
+- [ ] I fetch the instrumented image's APT package archives with bounded concurrency after my signed snapshot refresh. I preserve both package transactions and their order. I require hash-verified downloads, refusal on failed fetches, the same package inventory, and hosted image admission within 1,500 seconds before I qualify the eight sanitizer shards.
+
 - [ ] I verify generated-list descriptors and record type names under LeakSanitizer. On my #1053 candidate I reproduce the five NanoVirt U8 record subcase leaks from [run 51269694034, shard 5](https://github.com/jordanhubbard/nanolang/actions/runs/51269694034/job/158540507302). I port the scoped #1212 and #1698 ownership repairs and account for repeated list-get result annotations under #1149. I require the original assertions locally and the complete hosted matrix.
   - [x] On Linux x86-64 with GCC 13 ASan/UBSan and leak detection, I pass all 13 U8 record and field-context methods restricted to the NanoVirt and original C-seed routes on both branches. The four conditional cases previously reported 362 bytes in 19 allocations each and the nested list case reported 402 bytes in 27 allocations. The original #1212 control passes eight environment teardowns with all four generated signatures and borrowed declarations intact. I also pass the original seed SQLite artifact method, including both sources, after the preceding NanoVirt ownership port.
 - [ ] I bring the existing #1718 checked handler-result repair into PR #1752. I require the original lexical string return and invalid-handler cases on NanoVirt, plus the exact hosted Linux contract-effects result and sanitizer verdict.

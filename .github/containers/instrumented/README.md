@@ -11,6 +11,11 @@ keep TLS and apt signature verification enabled. Only snapshot expiration is
 ignored, because the package archive is deliberately historical. I fail if any
 apt index cannot be fetched. [Ubuntu snapshot documentation](https://snapshot.ubuntu.com/)
 
+I use APT's SHA-256 package plan to fetch up to eight archives at a time.
+APT checks each archive against the signed index before I put it in the
+cache. I finish each download batch before installing from that cache with
+downloads disabled.
+
 `scripts/ci_container.py build` records the archive SHA256, image content ID,
 config digest and platform. Each consumer downloads the producer's exact
 artifact ID, verifies the archive before loading, and verifies the loaded image.
