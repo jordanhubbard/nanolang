@@ -4972,3 +4972,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-24T10:06:00Z] I verify that a renamed and moved #976 blocks both 5.1 release paths and give my publication suite the release timeout (#1280) (task:01a2a6ae, by:Software Engineer/software_engineer)
 - [2026-12-24T10:24:44Z] I stop release PR checks when I cannot read the required-check policy and verify refusal of a hosted failed sanitizer verdict (#1755). (task:01a2a6ae, by:Software Engineer/software_engineer)
 - [2026-12-24T10:27:20Z] I extend my release Make targets to accommodate delayed sanitizer check registration. (task:01a2a6ae, by:Software Engineer/software_engineer)
+- [2026-12-24T10:35:04Z] I verify all 334 unchanged reconstruction methods on Ubuntu and Darwin at my repaired shared source and PR #1720 integration. #1756 (task:01a2a6ae, by:Software Engineer/software_engineer)
