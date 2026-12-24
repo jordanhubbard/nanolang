@@ -89,6 +89,16 @@ class ShardTests(unittest.TestCase):
         self.assertNotIn("build", prerequisites)
         self.assertNotIn(".stage2.built", prerequisites)
 
+    def test_source_borrow_and_inline_owned_can_run_on_separate_shards(self):
+        deps, _ = shard.parse_rules(shard.database("Makefile.gnu", "test-units", ROOT))
+        source = "test-source-borrow-emission"
+        inline = "test-inline-owned-construction"
+        for target in (source, inline, "test-local-binding-metadata"):
+            self.assertIn(target, deps["test-units"])
+            self.assertIn("obj/test_local_bindings", deps[target])
+        source_group = next(group for group in shard.groups(deps, "test-units") if source in group)
+        self.assertNotIn(inline, source_group)
+
     def test_run_times_each_target_skips_done_helpers_and_continues_after_failure(self):
         report = self.root / "out" / "report.json"
         with redirect_stdout(io.StringIO()) as out:
