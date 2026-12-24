@@ -3026,8 +3026,9 @@ BOOTSTRAP2_TIMEOUT_CMD ?= perl -e 'alarm $(BOOTSTRAP2_TIMEOUT); exec @ARGV; die 
 # Examples need extended timeout since they build 100+ programs across multiple compilers
 EXAMPLES_TIMEOUT ?= 2400
 EXAMPLES_TIMEOUT_CMD ?= perl -e 'alarm $(EXAMPLES_TIMEOUT); exec @ARGV; die "I cannot execute the requested command: $$!\n"'
-# Release needs extended timeout since it runs tests + git/gh operations
-RELEASE_TIMEOUT ?= 2400
+# I allow 24 hours for the release commands, including up to 14 hours for
+# required checks to register and time for local tests and hosted qualification.
+RELEASE_TIMEOUT ?= $(if $(filter release release-minor release-major,$@),86400,2400)
 RELEASE_TIMEOUT_CMD ?= perl -e 'alarm $(RELEASE_TIMEOUT); exec @ARGV; die "I cannot execute the requested command: $$!\n"'
 test: build shadow-check userguide-export
 	@echo ""

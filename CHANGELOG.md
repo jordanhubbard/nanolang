@@ -4606,5 +4606,6 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-21T06:17:46Z] I bind my v5.1.1 publication handoff to exact release work, reviewed readiness, and checksummed assets (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-21T08:58:54Z] I bind my final publication handoff to the reviewed issue discussion, landed release PR and hosted pre-tag evidence (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-24T10:06:00Z] I verify that a renamed and moved #976 blocks both 5.1 release paths and give my publication suite the release timeout (#1280) (task:01a2a6ae, by:Software Engineer/software_engineer)
-
+- [2026-12-24T10:27:20Z] I extend my release Make targets to accommodate delayed sanitizer check registration. (task:01a2a6ae, by:Software Engineer/software_engineer)
+- [2026-12-24T13:18:55Z] I verify each release timeout override and preserve the publication test deadline when integrating #1755 with main. (task:01a2a79b, by:Software Engineer/software_engineer)
 - [2026-12-24T09:42:33Z] I share one instrumented evaluator fixture between the full evaluator and focused HashMap tests (#1753). (task:01a2a6ae, by:Software Engineer/software_engineer)
