@@ -4976,3 +4976,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-24T10:38:37Z] I verify the pinned-image fixture reports and record the remaining compiler deadlines under #1383 (#1757). (task:01a2a6ae, by:Software Engineer/software_engineer)
 - [2026-12-24T10:54:34Z] I verify file-text retirement and all six original JSON artifact methods under ASan/UBSan with leak detection (#1760). (task:01a2a6ae, by:Software Engineer/software_engineer)
 - [2026-12-24T11:21:02Z] I account for the original parenthesized parser fixture leaks and verify the unchanged assertions under ASan/UBSan with leak detection (#1767). (task:01a2a6ae, by:Software Engineer/software_engineer)
+- [2026-12-24T11:48:51Z] I verify my compiled-in walkdir fix and foreign array ABI refusals on Ubuntu 24.04 x86-64 (#1769). (task:01a2a6ae, by:Software Engineer/software_engineer)
