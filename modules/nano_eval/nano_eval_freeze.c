@@ -36,7 +36,10 @@ static int run_timeout(char *const argv[], int timeout_sec, char *out, size_t ou
     int status;
     int64_t deadline = ne_now_ms() + timeout_sec * 1000;
     out[0] = '\0';
-    if (ne_spawn(argv, &pid, NULL, &output) != 0) return -1;
+    if (ne_spawn(argv, &pid, NULL, &output) != 0) {
+        snprintf(out, outn, "I could not start the child.");
+        return -1;
+    }
 
     /* I keep draining after the diagnostic buffer fills, under the same
      * deadline as the child wait. */
@@ -55,9 +58,19 @@ static int run_timeout(char *const argv[], int timeout_sec, char *out, size_t ou
     if (!error && ne_wait_until(pid, &status, deadline) != 0) error = errno;
     if (error) {
         ne_terminate(pid);
-        return error == ETIMEDOUT ? -2 : -1;
+        if (error == ETIMEDOUT) return -2;
+        if (!out[0]) snprintf(out, outn, "I could not supervise the child: %s.", strerror(error));
+        return -1;
     }
-    return WIFEXITED(status) && WEXITSTATUS(status) == 0 ? 0 : -3;
+    if (WIFEXITED(status) && WEXITSTATUS(status) == 0) return 0;
+    if (!out[0]) {
+        if (WIFEXITED(status)) {
+            snprintf(out, outn, "I exited with status %d.", WEXITSTATUS(status));
+        } else if (WIFSIGNALED(status)) {
+            snprintf(out, outn, "I was killed by signal %d.", WTERMSIG(status));
+        }
+    }
+    return -3;
 }
 
 static int fn_name_from_extract(const char *src, char *name, size_t n) {

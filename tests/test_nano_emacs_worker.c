@@ -246,15 +246,10 @@ static void test_kill_mid_eval(void) {
 }
 
 static void test_freeze_pure(void) {
-    const char *name = "freeze-defun of a pure fn";
+    const char *name = "real freeze VM exits successfully for a pure fn";
     const char *out = nano_eval_freeze(k_add_src, 20);
-    if (out == NULL) {
-        FAIL(name, "NULL");
-        return;
-    }
-    if (strstr(out, "cannot") != NULL || strstr(out, "refuse") != NULL ||
-        strstr(out, "failed") != NULL || strstr(out, "timed out") != NULL) {
-        FAIL(name, out);
+    if (out == NULL || strcmp(out, "froze add") != 0) {
+        FAIL(name, out ? out : "NULL");
         return;
     }
     PASS(name);
@@ -294,7 +289,9 @@ static int freeze_child(const char *path) {
     FILE *nvm = fopen(path, "rb");
     if (!nvm) return 2;
     fclose(nvm);
-    if (getenv("NANO_TEST_FREEZE_STALL")) {
+    const char *mode = getenv("NANO_TEST_FREEZE_MODE");
+    if (mode && strcmp(mode, "silent") == 0) return 7;
+    if (mode && strcmp(mode, "stall") == 0) {
         fclose(stdout);
         fclose(stderr);
         sleep(30);
@@ -321,8 +318,20 @@ static void test_freeze_child(const char *self) {
         PASS(name);
     }
 
+    name = "freeze reports a silent VM failure";
+    if (setenv("NANO_TEST_FREEZE_MODE", "silent", 1) != 0) {
+        FAIL(name, "I could not configure the VM fixture.");
+    } else {
+        out = nano_eval_freeze(k_add_src, 20);
+        if (strcmp(out, "The frozen child failed: I exited with status 7.") != 0) {
+            FAIL(name, out);
+        } else {
+            PASS(name);
+        }
+    }
+
     name = "freeze times out after the child closes its output";
-    if (setenv("NANO_TEST_FREEZE_STALL", "1", 1) != 0) {
+    if (setenv("NANO_TEST_FREEZE_MODE", "stall", 1) != 0) {
         FAIL(name, "I could not configure the VM fixture.");
     } else {
         int64_t start = ne_now_ms();
@@ -333,8 +342,8 @@ static void test_freeze_child(const char *self) {
         } else {
             PASS(name);
         }
-        unsetenv("NANO_TEST_FREEZE_STALL");
     }
+    unsetenv("NANO_TEST_FREEZE_MODE");
     if (saved) {
         setenv("NANO_VM", saved, 1);
     } else {

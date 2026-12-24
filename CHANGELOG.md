@@ -4987,3 +4987,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-24T13:08:08Z] I retain valid sanitizer shard timing when another report is malformed or misassigned (#1778). (task:01a2a79b, by:Software Engineer/software_engineer)
 - [2026-12-24T13:18:55Z] I verify each release timeout override and preserve the publication test deadline when integrating #1755 with main. (task:01a2a79b, by:Software Engineer/software_engineer)
 - [2026-12-24T13:30:36Z] I refresh the shared evaluator port on current main and verify that both test entry points reuse one instrumented fixture (#1753). (task:01a2a79b, by:Software Engineer/software_engineer)
+- [2026-12-24T13:36:18Z] I require a successful real VM exit in my Nano Emacs freeze gate and report silent child failures (#1771). (task:01a2a381, by:Software Engineer/software_engineer)
