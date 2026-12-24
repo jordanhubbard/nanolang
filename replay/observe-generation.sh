@@ -35,7 +35,7 @@ cat /sys/fs/cgroup/cpu.max > "$result/cpu-max.txt"
 cat /sys/fs/cgroup/cpu.stat > "$result/cpu-stat-before.txt"
 grep -F 'clang version 18.1.3' "$result/environment.txt"
 grep -E '^GNU assembler .* 2\.42$' "$result/environment.txt"
-test "$(cat "$result/cpu-max.txt")" = '55000 100000'
+test "$(cat "$result/cpu-max.txt")" = '50000 100000'
 test "$(git rev-parse HEAD)" = "$base"
 if [ "$label" != historical ]; then
     git apply /driver/issue-1749-candidate.patch
@@ -61,6 +61,7 @@ if [ "$label" = field-lookup ]; then
     test -f bin/nanoc_stage1.nvm
     test -f .bootstrap1.built
     bin/nano_vm --verify-only bin/nanoc_stage1.nvm > "$result/verify-stage1.log" 2>&1
+    cp bin/nanoc_stage1.nvm "$result/nanoc_stage1.nvm"
     printf '%q ' "${command[@]}" > "$result/exact-command.txt"
     printf '\n' >> "$result/exact-command.txt"
     "${command[@]}" 2>&1 | tee "$result/exact-make.log"

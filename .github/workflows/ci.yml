@@ -52,7 +52,7 @@ jobs:
           trap 'kill "$observer" 2>/dev/null || true' EXIT
           declare -a pids=()
           for label in historical host-closure field-lookup; do
-            docker run --rm --network none --cpus=.55 --user "$(id -u):$(id -g)" -e HOME=/tmp \
+            docker run --rm --network none --cpus=.50 --user "$(id -u):$(id -g)" -e HOME=/tmp \
               -v "$runs:/runs" -v "$GITHUB_WORKSPACE/replay:/driver:ro" stage1-replay:1746 \
               bash /driver/observe-generation.sh "$label" > "$runs/evidence/$label/terminal.log" 2>&1 &
             pids+=("$!")
