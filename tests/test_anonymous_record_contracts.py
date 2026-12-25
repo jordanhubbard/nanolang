@@ -226,6 +226,113 @@ fn main() -> int {
 shadow main { assert (== (main) 0) }
 """, check_direct=True)
 
+    def test_declared_match_record_values(self):
+        output = ROOT / ".test_output" / self.artifact_directory
+        output.mkdir(parents=True, exist_ok=True)
+        work = Path(tempfile.mkdtemp(prefix="match-record-", dir=output))
+        (work / "left.nano").write_text("pub struct Entry { value: int }\n")
+        (work / "right.nano").write_text("pub struct Entry { value: int }\n")
+        source = work / "main.nano"
+        source.write_text("""module "left.nano" as left
+module "right.nano" as right
+
+struct Point { x: int }
+union Choice { Number { value: int }, Named { point: Point }, Stop {} }
+
+fn from_int(selector: int) -> int {
+    let point: Point = (match selector {
+        0 => { { x: 7 } }
+        _ => { { x: 9 } }
+    })
+    return point.x
+}
+shadow from_int {
+    assert (== (from_int 0) 7)
+    assert (== (from_int 1) 9)
+}
+
+fn from_union(choice: Choice) -> int {
+    let point: Point = (match choice {
+        Stop(_) => { return 13 }
+        Number(payload) if (> payload.value 0) => {
+            let x: int = (+ payload.value 1)
+            { x: x }
+        }
+        Number(_) => { Point { x: 0 } }
+        Named(payload) => payload.point
+    })
+    return point.x
+}
+shadow from_union {
+    assert (== (from_union Choice.Stop {}) 13)
+    assert (== (from_union Choice.Number { value: 16 }) 17)
+    assert (== (from_union Choice.Number { value: -1 }) 0)
+    assert (== (from_union Choice.Named { point: Point { x: 19 } }) 19)
+}
+
+fn main() -> int {
+    let named: left.Entry = left.Entry { value: 23 }
+    let entry: left.Entry = (match 1 { 0 => named _ => { { value: 29 } } })
+    let other: right.Entry = (match 0 { 0 => { { value: 31 } } _ => { { value: 37 } } })
+    assert (== entry.value 29)
+    assert (== other.value 31)
+    assert (== (from_int 0) 7)
+    assert (== (from_int 1) 9)
+    assert (== (from_union Choice.Stop {}) 13)
+    assert (== (from_union Choice.Number { value: 16 }) 17)
+    assert (== (from_union Choice.Number { value: -1 }) 0)
+    assert (== (from_union Choice.Named { point: Point { x: 19 } }) 19)
+    return 0
+}
+shadow main { assert (== (main) 0) }
+""")
+        self.exercise(None, source_path=source, check_direct=True, expected_opcodes=("AGG_PACK", "AGG_GET"))
+        if not self.direct_seed:
+            product = work / "direct-native"
+            self.command(work, "build-direct", [self.compiler, source, "-o", product], build=True)
+            pin = hashlib.sha256(product.read_bytes()).hexdigest()
+            self.command(work, "run-direct", [product])
+            self.assertEqual(hashlib.sha256(product.read_bytes()).hexdigest(), pin)
+
+    def test_declared_match_record_refusals_preserve_output(self):
+        output = ROOT / ".test_output" / self.artifact_directory
+        output.mkdir(parents=True, exist_ok=True)
+        work = Path(tempfile.mkdtemp(prefix="match-record-refusal-", dir=output))
+        for label, arm in (
+            ("missing", "{ x: 9 }"),
+            ("extra", "{ x: 9, y: 11, z: 13 }"),
+            ("duplicate", "{ x: 9, x: 11 }"),
+            ("wrong-field-type", "{ x: true, y: 11 }"),
+            ("wrong-named-value", "other"),
+            ("wrong-named-literal", "Other { x: 9, y: 11 }"),
+        ):
+            source = work / f"{label}.nano"
+            source.write_text(f"""struct Point {{ x: int, y: int }}
+struct Other {{ x: int, y: int }}
+fn main() -> int {{
+    let other: Other = Other {{ x: 9, y: 11 }}
+    let point: Point = (match 0 {{
+        0 => {{ {{ x: 7, y: 8 }} }}
+        _ => {{ {arm} }}
+    }})
+    return (- point.x 7)
+}}
+""")
+            self.assert_refusal(work, label, source, diagnostic=r"\b(?:E0001|E0010|E001)\b")
+
+        for name in ("left", "right"):
+            (work / f"{name}.nano").write_text("pub struct Entry { value: int }\n")
+        source = work / "wrong-module.nano"
+        source.write_text("""module "left.nano" as left
+module "right.nano" as right
+fn main() -> int {
+    let other: right.Entry = right.Entry { value: 9 }
+    let entry: left.Entry = (match 0 { 0 => { { value: 7 } } _ => other })
+    return (- entry.value 7)
+}
+""")
+        self.assert_refusal(work, "wrong-module", source, diagnostic=r"\b(?:E0001|E0010|E001)\b")
+
     def test_incompatible_tuple_and_match_records_preserve_output(self):
         declarations = """struct Point { x: int }
 struct Other { x: int }

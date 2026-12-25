@@ -4760,6 +4760,9 @@ fn tc_declared_value_context(parser: Parser, node_id: int, node_type: int, expec
         return (check_match_expr_with_context parser node_id symbols diags file_name expected)
     }
     let actual: NSType = (check_expr_node parser node_id node_type symbols diags file_name)
+    if (and (== expected.kind TypeKind.TYPE_STRUCT) (== node_type ParseNodeType.PNODE_STRUCT_LITERAL)) {
+        return (check_anonymous_record_context parser node_id actual expected symbols diags file_name)
+    }
     if (== expected.kind TypeKind.TYPE_ARRAY) {
         return (check_array_literal_context parser node_id node_type actual expected symbols diags file_name)
     }
@@ -4777,6 +4780,10 @@ shadow tc_declared_value_context {
     assert (not (typecheck_phase conditional "string-context.nano").had_error)
     assert (== (parser_get_array_literal conditional 0).element_type "string")
     assert (== (parser_get_array_literal conditional 1).element_type "string")
+    let records: Parser = (resource_test_parser "struct Point{x:int} fn main()->int{let point:Point=(match 0{0=>{{x:7}} _=>{{x:9}}}) return point.x}")
+    assert (not (typecheck_phase records "match-record.nano").had_error)
+    assert (== (parser_get_struct_literal records 0).struct_name "Point")
+    assert (== (parser_get_struct_literal records 1).struct_name "Point")
 }
 
 # I bind an anonymous literal only to its declared nominal context.
@@ -5189,14 +5196,15 @@ fn check_match_expr_with_context(parser: Parser, node_id: int, symbols: array<Sy
 
         let body_id: int = (at m.arm_body_ids i)
         let body_type: int = (at m.arm_body_types i)
+        let exits: bool = (parser_always_returns parser body_id body_type)
         let mut arm_type: NSType = (type_void)
-        if contextual {
+        if (and contextual (or (not exits) (or array_context (tc_builtin_map_context parser expected)))) {
             set arm_type (tc_declared_value_context parser body_id body_type expected arm_symbols diags file_name)
         } else {
             set arm_type (check_expr_node parser body_id body_type arm_symbols diags file_name)
         }
 
-        if (parser_always_returns parser body_id body_type) {
+        if exits {
             set i (+ i 1)
             continue
         }
@@ -5226,6 +5234,12 @@ fn check_match_expr_with_context(parser: Parser, node_id: int, symbols: array<Sy
     }
 
     return first_arm_type
+}
+
+shadow check_match_expr_with_context {
+    let parsed: Parser = (resource_test_parser "struct Point{x:int} fn main()->int{let point:Point=(match 0{0=>{return 7} _=>{{x:9}}}) return point.x}")
+    assert (not (typecheck_phase parsed "match-record.nano").had_error)
+    assert (== (parser_get_struct_literal parsed 0).struct_name "Point")
 }
 
 shadow check_match_expr {
@@ -7032,6 +7046,10 @@ fn check_let_statement_named(parser: Parser, let_node: ASTLet, node_id: int, sym
             if (not (tc_constructor_value_exact parser init_type_raw declared_type)) {
                 (Diagnostics.diag_list_add diags (Diagnostics.diag_typecheck_error "E0010" "I require the declared map key and value types." (Diagnostics.diag_location file_name let_node.line let_node.column)))
             }
+        } else if (and (== declared_type.kind TypeKind.TYPE_STRUCT)
+                       (and (== let_node.value_type ParseNodeType.PNODE_MATCH)
+                            (str_starts_with (resource_type_identity parser declared_type.name let_node.line) "#record:"))) {
+            set init_type_raw (check_match_expr_with_context parser let_node.value symbols diags file_name declared_type)
         } else {
             set init_type_raw (check_expr_node parser let_node.value let_node.value_type symbols diags file_name)
         }
@@ -7107,6 +7125,9 @@ shadow check_let_statement_named {
     assert (>= (env_lookup checked "module_answer") 0)
     assert (< (env_lookup symbols "answer") 0)
     assert (== (parser_get_let parser 0).name "answer")
+    let wrong: Parser = (resource_test_parser "struct First{x:int} struct Second{x:int} fn main()->int{let value:First=(match 0{0=>{{x:7}} _=>{Second{x:9}}}) return value.x}")
+    assert (typecheck_phase wrong "match-record.nano").had_error
+    assert (== (parser_get_struct_literal wrong 1).struct_name "Second")
 }
 
 shadow check_let_statement {

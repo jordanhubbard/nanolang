@@ -317,6 +317,9 @@ return (+ doubled 100)
 
 Here a negative value returns `-1` from the function; other paths continue
 after the match. I do not use `return value` to yield an arm-local value.
+When a `let` declares a record type for a match, I use that declaration to
+check brace-only record literals in its continuing value arms. A named value
+keeps its own record identity and must match the declaration.
 My backend acceptance work, including control-flow and ownership boundaries,
 is tracked in `docs/ROADMAP.md`.
 

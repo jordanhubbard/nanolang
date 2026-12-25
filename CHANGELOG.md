@@ -5229,3 +5229,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T12:44:26Z] I assert the per-element refusal in my record-array literal regressions (#1832). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T12:48:10Z] I bind source 869 qualification to the compiler source inventory in my completed bootstrap receipt (#1127). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T12:52:41Z] I retain my Linux grouped-match qualification and repair the shared direct-C test opt-in (#1123, #1117). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-25T12:53:16Z] I carry declared record types into anonymous match value arms and keep their exact nominal identity (#1829). (task:01a2ad21, by:Software Engineer/software_engineer)

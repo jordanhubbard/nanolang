@@ -1931,6 +1931,22 @@ static void check_record_binding_identity(TypeChecker *tc, ASTNode *binding, Typ
     tc->has_error = true;
 }
 
+/* I supply the nominal annotation that a plain record let stores outside TypeInfo. */
+static Type check_binding_value(Environment *env, ASTNode *binding) {
+    ASTNode *value = binding->as.let.value;
+    const TypeInfo *expected = binding->as.let.type_info;
+    StructDef *record = NULL;
+    if (value && value->type == AST_MATCH && binding->as.let.var_type == TYPE_STRUCT &&
+        binding->as.let.type_name)
+        record = canonical_record(env, binding->as.let.type_name);
+    TypeInfo nominal = {.base_type = TYPE_STRUCT};
+    if (record && !record->is_extern) {
+        nominal.generic_name = record->name;
+        expected = &nominal;
+    }
+    return check_expression_with_context(value, env, expected, 0);
+}
+
 /* I compare tuple contents at each declared value boundary. */
 static bool check_tuple_contract(Environment *env, const TypeInfo *expected, ASTNode *value) {
     TypeInfo *declared = copy_payload_type_info(expected);
@@ -2020,6 +2036,11 @@ static Type check_expression_with_match_array(ASTNode *expr, Environment *env,
     }
 
     const TypeInfo *value_context = NULL;
+    if (expected && expected->base_type == TYPE_STRUCT && depth <= 128 &&
+        !retain_anonymous_record_context(env, expected->generic_name, expr)) {
+        g_check_expr_depth--;
+        return TYPE_UNKNOWN;
+    }
     if (expected && expression_checks_result_context(expr, env) && expected->base_type != TYPE_FUNCTION &&
         depth <= 128) {
         register_native_union_context(env, expected, 0);
@@ -6066,8 +6087,11 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
                 TypeInfo *arm_info = collect_array && !exits
                     ? copy_argument_info(arm, env, context_depth + 1, match_array_info->infer_empty)
                     : NULL;
+                const TypeInfo *arm_context = value_context;
+                if (exits && arm_context && arm_context->base_type == TYPE_STRUCT)
+                    arm_context = NULL;
                 Type arm_type = arm_info ? arm_info->base_type
-                    : check_expression_with_context(arm, env, value_context, context_depth + 1);
+                    : check_expression_with_context(arm, env, arm_context, context_depth + 1);
 
                 /* I join full types before checking another arm with the same binding name. */
                 if (collect_array && !exits)
@@ -6758,8 +6782,7 @@ static Type check_statement_impl(TypeChecker *tc, ASTNode *stmt) {
             }
             
             /* Now check the expression - the specialized functions are registered */
-            Type value_type = check_expression_with_context(stmt->as.let.value, tc->env,
-                stmt->as.let.type_info, 0);
+            Type value_type = check_binding_value(tc->env, stmt);
             check_record_binding_identity(tc, stmt, value_type);
             /* A projected concrete union retains its complete annotation; I
              * do not accept a different instantiation merely because both are unions. */
@@ -9392,7 +9415,7 @@ static Type check_global_initializer(TypeChecker *tc, ASTNode *item) {
     }
     TypeChecker *previous = active_statement_checker;
     active_statement_checker = tc;
-    Type result = check_expression_with_context(value, tc->env, item->as.let.type_info, 0);
+    Type result = check_binding_value(tc->env, item);
     active_statement_checker = previous;
     check_record_binding_identity(tc, item, result);
     if (result == TYPE_STRUCT && destination && value->as.struct_literal.spread_source &&
