@@ -124,6 +124,7 @@ records the download, checksum, package metadata and Debian quickstart.
 
 - [x] I retain the original [#1081 checkpoint](https://github.com/jordanhubbard/nanolang/tree/e241c2cb1/docs/evidence/junit-route-checkpoints-20261107/78d) at `78d5181ac15116d3928c96a3409f5b574154cc4d`. Both fresh stages refuse `tests/test_opaque_basic.nano` at line 4, column 37 with `unexpected token 'opaque'`. Both C routes pass the whole fixture. I keep its Git blob `8a8051ffc6463df75142742d05fa06cf1fef7546`.
 - [x] Under [#1098](https://github.com/jordanhubbard/nanolang/issues/1098) I carry the draft type-start repair into my work branch. My bootstrap seed runs parser shadows that check bare and nested spellings, the original parameter's name and source position, named opaque declarations and malformed syntax. I keep my existing host ABI, pointer and nominal opaque admission rules.
+- [ ] I require execution traces for all four opaque parser shadows and both shadows in the unchanged fixture from each installed stage on Linux and Apple.
 - [ ] I execute the parser shadows and the whole unchanged fixture through both fresh stages, then run my original corpus, C units and Linux and Apple platform gates under #1081.
 
 ## My uppercase condition source routes (#1107)

@@ -8,6 +8,8 @@ on:
       - scripts/qualify_collection_corpus.py
       - tests/test_qualify_collection_corpus.py
       - tests/test_collection_source_routes.py
+      - tests/test_opaque_basic.nano
+      - tests/test_selfhost_opaque_imports.py
       - tests/test_cast_float_contracts.py
       - tests/test_casting.nano
       - tests/test_cseed_extern_unsafe_context.py
@@ -176,6 +178,36 @@ jobs:
             tests/test_stdlib_arrays.nano tests/test_stdlib_strings.nano tests/test_symbol_scoping.nano tests/test_top_level_constants.nano \
             tests/test_array_search_reverse.nano tests/test_dynamic_arrays.nano src_nano/compiler/lexer.nano \
             > .test_output/collection-qualification/products.sha256
+
+      - name: Execute my opaque parser shadows and original fixture through both fresh stages
+        if: always() && steps.bootstrap.outcome == 'success'
+        timeout-minutes: 15
+        env:
+          NANO_SHADOW_TIMEOUT_SECONDS: '120'
+          NANO_SHADOW_TRACE: '1'
+        run: |
+          set -euo pipefail
+          logs=.test_output/collection-qualification
+          products=$(mktemp -d)
+          trap 'rm -rf "$products"' EXIT
+          printf '%s  %s\n' 5cd50077d862bb1e380e4a4823e91f99c6c7b2cb70a0018194067e7c8d9f7d9c \
+            tests/test_opaque_basic.nano | shasum -a 256 -c -
+          for stage in stage1 stage2; do
+            parser_log="$logs/opaque-parser-$stage.log"
+            fixture_log="$logs/opaque-fixture-$stage.log"
+            "./bin/nanoc_$stage" src_nano/parser_driver.nano --emit-nvm -o "$products/parser.nvm" \
+              2>&1 | tee "$parser_log"
+            for shadow in is_type_start_token_type parse_type_string parse_extern_function_definition parse_opaque_type; do
+              grep -Ex "I am testing shadow (__nano_module__[0-9]+_)?$shadow" "$parser_log"
+            done
+            ./bin/nano_vm --verify-only "$products/parser.nvm"
+            ./bin/nano_vm "$products/parser.nvm" 2>&1 | tee -a "$parser_log"
+            "./bin/nanoc_$stage" tests/test_opaque_basic.nano -o "$products/opaque" 2>&1 | tee "$fixture_log"
+            grep -Fx 'I am testing shadow test_param' "$fixture_log"
+            grep -Fx 'I am testing shadow main' "$fixture_log"
+            "$products/opaque" 2>&1 | tee -a "$fixture_log"
+          done
+          python3 -m unittest -v tests.test_selfhost_opaque_imports 2>&1 | tee "$logs/opaque-imports.log"
 
       - name: Verify typed array arithmetic through both seeds and both fresh stages
         if: always() && steps.bootstrap.outcome != 'skipped'
