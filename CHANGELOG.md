@@ -5024,3 +5024,5 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T01:32:24Z] I restore my original #1318 argument and STRING controls, including checked call storage, ordered computed calls, and prior-output refusal. (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T01:40:05Z] I replay my five original affine array-write refusals and align my ARM qualification observers with PR #1168. (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T01:42:22Z] I verify all five HashMap cases under strict Clang sanitizers and record the separate full evaluator leak reports under #1149 (task:01a274ef, by:Software Engineer/software_engineer)
+
+- [2026-12-25T01:47:22Z] I add checksummed Linux component qualification and offline readback for #1251. (task:01a274ef, by:Software Engineer/software_engineer)
