@@ -1,15 +1,15 @@
-name: NanoVirt lexical scope qualification on Darwin
+name: Issue #1184 exact source-call replay on Darwin
 
 on:
   push:
-    branches: [qualify/1183-emission-scopes-darwin]
+    branches: [qualify/1184-source-call-darwin]
 
 permissions:
   contents: read
   actions: read
 
 jobs:
-  emission-scopes:
+  source-call:
     runs-on: xcode-27
     timeout-minutes: 180
     defaults:
@@ -67,38 +67,57 @@ jobs:
           for name, sha in receipt['hosts'].items():
               assert hashlib.sha256(Path(name).read_bytes()).hexdigest() == sha, name
           PY
-      - name: Run the original scope and affine neighbors with their original limits
+      - name: Refuse the exact issue source before publication
         env:
           ASAN_OPTIONS: detect_leaks=0
         run: |
-          set -o pipefail
           export NANO_NATIVE_TEST_CC="${CC:-cc}" NANO_SHADOW_TRACE=1
           export NANOLANG_ROOT="$PWD" NANO_MODULE_PATH="$PWD/modules"
-          export TMPDIR="$RUNNER_TEMP/nano-scope"
-          mkdir -p "$TMPDIR"
-          shasum -a 256 bin/{nanoc_c,nano_virt,nano_vm,nvm2c,nanoisa,nano_aot_runtime.o,nanoc_seed.nvm,nanoc_stage{1,2}} src_nano/nvm2c/affine_state.nano > .test_output/scope-qualification/products.sha256
-          cat > "$TMPDIR/nanoc-pure" <<'SH'
-          #!/bin/sh
-          exec "$NANOLANG_ROOT/bin/nano_vm" "$NANOLANG_ROOT/bin/nanoc_seed.nvm" -- "$@"
-          SH
-          chmod +x "$TMPDIR/nanoc-pure"
-          export NANOLANG_SELFHOST_COMPILER="$TMPDIR/nanoc-pure"
-          export NANOLANG_TRANSLATOR_SOURCE_MODULE="$PWD/bin/nanoc_seed.nvm"
-          make -f Makefile.gnu -j2 CC="${CC:-cc}" -o bin/nanoc_c -o bin/nano_virt -o bin/nano_vm -o bin/nvm2c -o bin/nano_aot_runtime.o test-nanovirt-emission-scopes test-nanolang-translator-affine-state test-nanolang-translator-functions test-nanolang-translator-ownership test-nanolang-translator-affine-graph test-affine-state 2>&1 | tee .test_output/scope-qualification/seed-and-neighbors.log
-          unset NANOLANG_TRANSLATOR_SOURCE_MODULE
-          for stage in nanoc_stage1 nanoc_stage2; do
-            export NANOLANG_SELFHOST_COMPILER="$PWD/bin/$stage"
-            export NANOLANG_TRANSLATOR_SOURCE_COMPILER="$NANOLANG_SELFHOST_COMPILER"
-            python3 -m unittest -v tests.test_nanovirt_emission_scopes 2>&1 | tee ".test_output/scope-qualification/$stage.log"
-          done
-          mkdir -p .test_output/scope-qualification/commands
-          find "$TMPDIR" -name commands.json | while IFS= read -r file; do
-            dir="$(dirname "$file")"
-            dest=".test_output/scope-qualification/commands/$(basename "$dir")"
-            mkdir -p "$dest"
-            cp "$file" "$dest/"
-            find "$dir" -maxdepth 1 \( -name '*.stdout' -o -name '*.stderr' \) -exec cp {} "$dest/" \;
-          done
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          import subprocess
+          from tests.test_nanovirt_emission_scopes import EmissionScopes
+
+          evidence = Path('.test_output/scope-qualification').resolve()
+          source = evidence / 'issue-1184.nano'
+          source.write_text('fn compute(value:bool)->bool{return value}\n'
+                            'shadow compute{assert (compute true)}\n'
+                            'fn forward(compute:bool)->bool{return (compute true)}\n'
+                            'shadow forward{assert true}\n'
+                            'fn main()->int{return 0}\n'
+                            'shadow main{assert true}\n')
+          prior = b'prior module\0'
+          grouping = ("fn main()->int{assert (== ((+ 1 2)) 3) return 0}\n"
+                      "shadow main{assert (== (main) 0)}\n")
+          root = Path.cwd()
+          seed = root / 'bin/nanoc_seed.nvm'
+          for label, compiler in (
+              ('seed', [root / 'bin/nano_vm', seed, '--']),
+              ('stage1', [root / 'bin/nanoc_stage1']),
+              ('stage2', [root / 'bin/nanoc_stage2']),
+          ):
+              for kind, options in (('nvm', ['--emit-nvm']), ('native', [])):
+                  output = evidence / f'{label}-{kind}.out'
+                  output.write_bytes(prior)
+                  result = subprocess.run([*compiler, source, *options, '-o', output],
+                                          capture_output=True, timeout=300)
+                  diagnostic = result.stdout + result.stderr
+                  (evidence / f'{label}-{kind}.log').write_bytes(diagnostic)
+                  assert result.returncode > 0, diagnostic
+                  assert b'E0010' in diagnostic, diagnostic
+                  assert b'I require a function value for this bound call.' in diagnostic, diagnostic
+                  assert output.read_bytes() == prior
+                  output.unlink()
+                  print(label, kind, 'E0010 and prior bytes identical', flush=True)
+              if label == 'seed':
+                  os.environ['NANOLANG_TRANSLATOR_SOURCE_MODULE'] = str(seed)
+              else:
+                  os.environ.pop('NANOLANG_TRANSLATOR_SOURCE_MODULE', None)
+                  os.environ['NANOLANG_TRANSLATOR_SOURCE_COMPILER'] = str(compiler[0])
+              EmissionScopes().exercise(grouping)
+              print(label, 'grouped expression passed original VM and AOT routes', flush=True)
+          PY
       - name: Check source and tool identity after execution
         if: always()
         run: |
@@ -110,7 +129,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: emission-scopes-darwin-${{ github.run_id }}
+          name: source-call-darwin-${{ github.run_id }}
           path: |
             .test_output/scope-qualification/
             bin/nanoc_bootstrap.json
