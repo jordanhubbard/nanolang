@@ -41,6 +41,13 @@ records the download, checksum, package metadata and Debian quickstart.
   workflow's 5,400-second stage and 120-second shadow limits. Each receipt
   reports nine successful provider checks. The PR has merge conflicts, and
   this evidence applies to that tested tree and workflow.
+## My original JUnit corpus ([#1081](https://github.com/jordanhubbard/nanolang/issues/1081))
+
+- [x] I recover the exact Linux x64 job metadata and raw log for job `128477711690` at requested head `435dae34cc2c`. The blocking language selection passes 19 of 19. My later JUnit selection reports 173 passes, 64 compile failures and zero skips. Its command exits 2 under `continue-on-error` and GitHub records a successful step conclusion. Both suite commands invoke the installed Stage 2 driver through `./bin/nanoc` with runner backend `c`. [Original diagnostics and checkout identity](https://github.com/jordanhubbard/nanolang/tree/2f31bb7c9/docs/evidence/junit-failures-20261107)
+- [x] I reconcile all 64 original source identities with the existing 5.1 contracts and my four-route Linux reports at `e018e5b18893`. All 64 original source blobs match the replay inputs. I retain the positive, verified-refusal and unexpected-failure outcomes in [my case index](release-gates/junit-1081.md).
+- [x] I restore inferred integer results for enum scalar arithmetic in my self-hosted checker. My verified source driver at `54e9f0238` refuses the unchanged `tests/unit/test_enums_comprehensive.nano` with `unsupported local type unknown`. My corrected Linux seed runs the checker shadow, lowers the whole original fixture and executes it through NanoVM and sanitized C AOT. My mixed scalar control covers five operators, and the invalid bool operand keeps its verifier refusal and preserves prior output. [Compiler and module checksums](release-gates/junit-1081.md#my-enum-arithmetic-repair)
+- [ ] I requalify all 237 ordered cases on current Linux and Darwin products with the original deadlines. I retain full JUnit reports, compiler and input identities, and the terminal outcome of each route.
+
 ## My builtin map constructor, snapshots and clear ([#1083](https://github.com/jordanhubbard/nanolang/issues/1083))
 
 - [x] At `4f32eb431f8b`, I verify construction from concrete contexts for all four integer/string pairs, with declaration identity and prior-output refusal guards intact. I recheck both archived ZIP digests, all 34 bootstrap log hashes, and each leg's 420 matrix command records, including the 50 expected refusals. [Linux and Darwin receipts](https://github.com/jordanhubbard/nanolang/actions/runs/51728780831)

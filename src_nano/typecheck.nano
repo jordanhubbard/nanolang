@@ -4260,8 +4260,10 @@ fn check_binary_op(op: string, left_type: NSType, right_type: NSType) -> NSType 
     
     /* Arithmetic ops: +, -, *, /, % */
     if (or (or (or (or (== op "+") (== op "-")) (== op "*")) (== op "/")) (== op "%")) {
-        /* Both operands must be int or float */
-        if (and (== left_type.kind TypeKind.TYPE_INT) (== right_type.kind TypeKind.TYPE_INT)) {
+        # I use integer storage for enum operands and infer an int result.
+        let left_integer: bool = (or (== left_type.kind TypeKind.TYPE_INT) (== left_type.kind TypeKind.TYPE_ENUM))
+        let right_integer: bool = (or (== right_type.kind TypeKind.TYPE_INT) (== right_type.kind TypeKind.TYPE_ENUM))
+        if (and left_integer right_integer) {
             return (type_int)
         } else {
             if (or (== left_type.kind TypeKind.TYPE_FLOAT) (== right_type.kind TypeKind.TYPE_FLOAT)) {
@@ -4315,6 +4317,15 @@ shadow check_binary_op {
     /* Test arithmetic */
     let result1: NSType = (check_binary_op "+" int_t int_t)
     assert (== result1.kind TypeKind.TYPE_INT)
+    let enum_parser: Parser = (resource_test_parser "enum Mode { Off = 0, On = 1 }")
+    let mode: NSType = (type_from_string_with_parser enum_parser "Mode")
+    assert (== mode.kind TypeKind.TYPE_ENUM)
+    for op in ["+", "-", "*", "/", "%"] {
+        assert (== (check_binary_op op mode mode).kind TypeKind.TYPE_INT)
+        assert (== (check_binary_op op mode int_t).kind TypeKind.TYPE_INT)
+        assert (== (check_binary_op op int_t mode).kind TypeKind.TYPE_INT)
+        assert (== (check_binary_op op mode bool_t).kind TypeKind.TYPE_UNKNOWN)
+    }
     
     let floats: NSType = (type_array TypeKind.TYPE_FLOAT "float")
     let broadcast: NSType = (check_binary_op "-" (type_float) floats)

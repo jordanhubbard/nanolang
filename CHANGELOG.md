@@ -5279,3 +5279,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T16:05:04Z] I verify the #1084 seed refusal and symbol index at c9324fd47 and pin my fresh-stage and release platform runs (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T16:07:59Z] I share my NanoVirt source float formatter and verify both generic casts, exact float transport and unchanged raw formatting (#1082). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T16:13:01Z] I preserve imported extern record annotations and C ABI names beside opaque declarations in either load order (#1835) (task:01a2adcd, by:Software Engineer/software_engineer)
+- [2026-12-25T16:15:39Z] I restore self-hosted enum arithmetic inference and reconcile all 64 historical JUnit cases with their replay contracts (task:01a274ef, by:Software Engineer/software_engineer)
