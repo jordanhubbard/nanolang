@@ -124,10 +124,26 @@ class NanoLangTranslatorConversion(unittest.TestCase):
             routes = build_routes(ROOT/'tests/nvm2c_module_driver.nano', directory)
             oracle = ROOT/'obj/nvm2c_module_reference'
 
+            def conversion_batches(selected, interpreted):
+                batch = []
+                batch_bytes = 0
+                for path in selected:
+                    size = path.stat().st_size if interpreted else 0
+                    # I give each large constructor-budget case its own VM
+                    # invocation and retain its original 120-second deadline.
+                    if batch and (len(batch) == 64 or batch_bytes + size > 64 * 1024):
+                        yield batch
+                        batch, batch_bytes = [], 0
+                    batch.append(path)
+                    batch_bytes += size
+                if batch:
+                    yield batch
+
             def reports(command, selected):
                 rows = []
-                for start in range(0, len(selected), 64):
-                    rows += checked([*command, '--conversion', *selected[start:start+64]], timeout=120).splitlines()
+                interpreted = command[0] == ROOT/'bin/nano_vm'
+                for batch in conversion_batches(selected, interpreted):
+                    rows += checked([*command, '--conversion', *batch], timeout=120).splitlines()
                 self.assertEqual(len(rows), len(selected))
                 return rows
 

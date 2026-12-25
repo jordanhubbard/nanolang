@@ -17,6 +17,7 @@
 #include <errno.h>
 #include <libgen.h>
 #include <stdio.h>
+#include <openssl/sha.h>
 
 /* mkdtemp declaration (if not available via headers) */
 #ifndef _DARWIN_C_SOURCE
@@ -1880,7 +1881,25 @@ static bool native_module_object_path(const char *module_dir, const char *base,
         fprintf(stderr, "I cannot prepare the native module object directory\n");
         return false;
     }
-    int length = snprintf(destination, size, "%s/nanolang_%s.o", directory, base);
+    int length;
+    if (strlen(base) <= 255 - (sizeof("nanolang_.o") - 1)) {
+        length = snprintf(destination, size, "%s/nanolang_%s.o", directory, base);
+    } else {
+        /* I retain the whole basename in the key, including its final bytes. */
+        unsigned char digest[SHA256_DIGEST_LENGTH];
+        if (!SHA256((const unsigned char *)base, strlen(base), digest)) {
+            fprintf(stderr, "I cannot identify the native module object basename\n");
+            return false;
+        }
+        static const char hex[] = "0123456789abcdef";
+        char key[SHA256_DIGEST_LENGTH * 2 + 1];
+        for (size_t index = 0; index < sizeof(digest); index++) {
+            key[index * 2] = hex[digest[index] >> 4];
+            key[index * 2 + 1] = hex[digest[index] & 15];
+        }
+        key[sizeof(key) - 1] = '\0';
+        length = snprintf(destination, size, "%s/long-%s.o", directory, key);
+    }
     if (length < 0 || (size_t)length >= size) {
         fprintf(stderr, "I cannot represent the native module object path\n");
         return false;
