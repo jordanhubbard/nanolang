@@ -2,7 +2,7 @@ name: C repair original qualification
 
 on:
   push:
-    branches: [feat/5.1-service-module-integration]
+    branches: [feat/5.1-service-module-integration, qualify/1184-builtin-lexical]
     paths:
       - '.github/workflows/c-repair-original-gates.yml'
       - 'src/env.c'
@@ -41,6 +41,9 @@ on:
       - 'tests/test_module_assembly_workers.*'
       - 'src_nano/compiler/native_product.nano'
       - 'src_nano/nanoc_v06.nano'
+      - 'src_nano/typecheck.nano'
+      - 'tests/test_selfhost_nonfunction_calls.py'
+      - 'tests/test_nanovirt_emission_scopes.py'
       - 'tests/test_compiler_line_splitting.py'
       - 'tests/test_eval_string_split.c'
       - 'tests/fixtures/compiler_line_splitting_prior.nano'
@@ -193,6 +196,27 @@ jobs:
           assert len(q['steps'])==17 and all(r['exit_code']==0 for r in q['steps'])
           assert Path('bin/nanoc_stage1.nvm').read_bytes()==Path('bin/nanoc_stage2.nvm').read_bytes()
           PY
+      - name: Replay the source-call and scope gates on the seed and both generations
+        if: matrix.gate == 'bootstrap'
+        timeout-minutes: 30
+        env:
+          ASAN_OPTIONS: detect_leaks=0
+        run: |
+          set -o pipefail
+          export NANOLANG_ROOT="$PWD" NANO_MODULE_PATH="$PWD/modules"
+          for generation in seed stage1 stage2; do
+            if test "$generation" = seed; then
+              export NANOLANG_SELFHOST_SOURCE_MODULE="$PWD/bin/nanoc_seed.nvm"
+              export NANOLANG_TRANSLATOR_SOURCE_MODULE="$NANOLANG_SELFHOST_SOURCE_MODULE"
+              unset NANOLANG_SELFHOST_COMPILER NANOLANG_TRANSLATOR_SOURCE_COMPILER
+            else
+              export NANOLANG_SELFHOST_COMPILER="$PWD/bin/nanoc_$generation"
+              export NANOLANG_TRANSLATOR_SOURCE_COMPILER="$NANOLANG_SELFHOST_COMPILER"
+              unset NANOLANG_SELFHOST_SOURCE_MODULE NANOLANG_TRANSLATOR_SOURCE_MODULE
+            fi
+            python3 -m unittest -v tests.test_selfhost_nonfunction_calls tests.test_nanovirt_emission_scopes \
+              2>&1 | tee ".test_output/c-repair-original-gates/source-calls-$generation.log"
+          done
       - name: Execute the original native compiler and emitter suites
         id: native_suites
         if: matrix.gate == 'bootstrap'
