@@ -5009,3 +5009,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-24T22:19:02Z] I record my shard-local producer port and verify the earlier hosted sanitizer timeouts against its exact Make plan (#1053, #1065, #1790). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-24T22:23:08Z] I keep verified seed host-library generations during guarded bootstrap on PR #1752. (task:01a2aa03, by:Software Engineer/software_engineer)
 - [2026-12-24T22:43:21Z] I verify my shared evaluator fixture against updated main and record the required merge checks (#1753). (task:01a2a6ae, by:Software Engineer/software_engineer)
+- [2026-12-25T00:00:29Z] I replay the first six-shard sanitizer verdict and verify the current candidate's source and toolchain receipts (task:01a274ef, by:Software Engineer/software_engineer)
