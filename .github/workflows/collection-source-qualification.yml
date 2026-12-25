@@ -200,49 +200,7 @@ jobs:
             src_nano/compiler/lexer.nano \
             > .test_output/collection-qualification/products.sha256
 
-      # I retain my source 869 evidence before I run supplemental qualification.
-      - name: Verify the original advanced case and collection boundary controls
-        if: always() && steps.bootstrap.outcome == 'success'
-        run: |
-          set -o pipefail
-          export NANO_NATIVE_TEST_CC="$CC"
-          python3 -m unittest -v tests.test_collection_source_routes \
-            2>&1 | tee .test_output/collection-qualification/focused.log
-
-      - name: Apply the source 869 acceptance contract through the four producer routes
-        if: always() && steps.bootstrap.outcome == 'success'
-        timeout-minutes: 180
-        run: python3 scripts/qualify_collection_corpus.py
-
-      - name: Retain source 869 replay and bootstrap products
-        if: always() && steps.bootstrap.outcome != 'skipped'
-        uses: actions/upload-artifact@v4
-        with:
-          name: source-869-${{ matrix.os }}-${{ github.sha }}
-          path: |
-            .test_output/collection-qualification/
-            .test_output/collection-source-routes/
-            .test_output/collection-original-corpus/
-            bin/nanoc_c
-            bin/nano_virt
-            bin/nano_vm
-            bin/nanoisa
-            bin/nvm2c
-            bin/nano_aot_runtime.o
-            bin/nano_as_capture.so
-            bin/nanoc_bootstrap.json
-            bin/nanoc_seed.nvm
-            bin/nanoc_stage1
-            bin/nanoc_stage1.nvm
-            bin/nanoc_stage2
-            bin/nanoc_stage2.nvm
-            obj/bootstrap-nanoisa/run-*/manifest.json
-            obj/bootstrap-nanoisa/run-*/*.log
-            tests/test_hashmap_set_advanced.nano
-          include-hidden-files: true
-          if-no-files-found: error
-          retention-days: 30
-
+      # I retain the opaque parser and C unit evidence before the long source 869 replay.
       - name: Execute my opaque parser shadows and original fixture through both fresh stages
         if: always() && steps.bootstrap.outcome == 'success'
         timeout-minutes: 15
@@ -293,6 +251,49 @@ jobs:
             .test_output/collection-qualification/compiler.txt
             .test_output/collection-qualification/products.sha256
             bin/nanoc_bootstrap.json
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30
+
+      # I retain my source 869 evidence before I run supplemental qualification.
+      - name: Verify the original advanced case and collection boundary controls
+        if: always() && steps.bootstrap.outcome == 'success'
+        run: |
+          set -o pipefail
+          export NANO_NATIVE_TEST_CC="$CC"
+          python3 -m unittest -v tests.test_collection_source_routes \
+            2>&1 | tee .test_output/collection-qualification/focused.log
+
+      - name: Apply the source 869 acceptance contract through the four producer routes
+        if: always() && steps.bootstrap.outcome == 'success'
+        timeout-minutes: 180
+        run: python3 scripts/qualify_collection_corpus.py
+
+      - name: Retain source 869 replay and bootstrap products
+        if: always() && steps.bootstrap.outcome != 'skipped'
+        uses: actions/upload-artifact@v4
+        with:
+          name: source-869-${{ matrix.os }}-${{ github.sha }}
+          path: |
+            .test_output/collection-qualification/
+            .test_output/collection-source-routes/
+            .test_output/collection-original-corpus/
+            bin/nanoc_c
+            bin/nano_virt
+            bin/nano_vm
+            bin/nanoisa
+            bin/nvm2c
+            bin/nano_aot_runtime.o
+            bin/nano_as_capture.so
+            bin/nanoc_bootstrap.json
+            bin/nanoc_seed.nvm
+            bin/nanoc_stage1
+            bin/nanoc_stage1.nvm
+            bin/nanoc_stage2
+            bin/nanoc_stage2.nvm
+            obj/bootstrap-nanoisa/run-*/manifest.json
+            obj/bootstrap-nanoisa/run-*/*.log
+            tests/test_hashmap_set_advanced.nano
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 30
