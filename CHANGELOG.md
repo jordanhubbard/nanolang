@@ -5221,3 +5221,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T11:58:56Z] I restore known STRING operand refusals for length, containment and substring in my NanoLang checker (#1106). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T12:03:03Z] I keep the interpreter's local path_join distinct from the filesystem extern and mark the tracing fixture's argument-reading extern calls unsafe (#1825, #1830). (task:01a2ace8, by:Software Engineer/software_engineer)
 - [2026-12-25T12:24:32Z] I record my exact-revision Linux qualification evidence for legacy par-let (#1099). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-25T12:30:10Z] I retain the source-checker deadline refusal and unchanged retry seen during bare opaque qualification (#1098, #1298). (task:01a274ef, by:Software Engineer/software_engineer)
