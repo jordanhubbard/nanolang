@@ -87,6 +87,12 @@ records the download, checksum, package metadata and Debian quickstart.
 - [x] I refuse direct and transitive C seed declarations that claim my character host symbols before registering or deduplicating imports. At `aade071177cda` I replaced prior output in eight of twelve unused-declaration controls, including when an exact root declaration hid the foreign provider. I now preserve prior output in all twelve, including the four conflicting duplicate declarations my checker already refused.
 - [ ] I qualify both fresh stages and integrated platforms separately, keeping the full route and original budget under [#1081](https://github.com/jordanhubbard/nanolang/issues/1081).
 
+## My bare opaque type token (#1098)
+
+- [x] I retain the original [#1081 checkpoint](https://github.com/jordanhubbard/nanolang/tree/e241c2cb1/docs/evidence/junit-route-checkpoints-20261107/78d) at `78d5181ac15116d3928c96a3409f5b574154cc4d`. Both fresh stages refuse `tests/test_opaque_basic.nano` at line 4, column 37 with `unexpected token 'opaque'`. Both C routes pass the whole fixture. I keep its Git blob `8a8051ffc6463df75142742d05fa06cf1fef7546`.
+- [ ] Under [#1098](https://github.com/jordanhubbard/nanolang/issues/1098) I carry the draft type-start repair into my work branch. I check bare and nested spellings, the original parameter's name and source position, named opaque declarations and malformed syntax. I keep my existing host ABI, pointer and nominal opaque admission rules.
+- [ ] I execute the parser shadows and the whole unchanged fixture through both fresh stages, then run my original corpus, C units and Linux and Apple platform gates under #1081.
+
 ## My uppercase condition source routes (#1107)
 
 - [x] Under [#1081](https://github.com/jordanhubbard/nanolang/issues/1081#issuecomment-8061713928) I retain the complete `tests/test_top_level_constants.nano` at Git blob `274e882f1a4315f15b01b790080489adda08d73f`. In [run 42475960040](https://github.com/jordanhubbard/nanolang/actions/runs/42475960040) at `c003d0d9776cbef3368ee685fe2260b24a7cd8e5`, both seeds pass and both fresh stages stop on `return` at line 47, column 9. I recheck the hashes and the 237 ordered cases of all four [original reports](https://github.com/jordanhubbard/nanolang/tree/7d020ab46/docs/evidence/fresh-source-contracts-20261108/c003-full).
