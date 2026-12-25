@@ -160,6 +160,8 @@ records the download, checksum, package metadata and Debian quickstart.
 - [x] Under [#1098](https://github.com/jordanhubbard/nanolang/issues/1098) I carry the draft type-start repair into my work branch. My bootstrap seed runs parser shadows that check bare and nested spellings, the original parameter's name and source position, named opaque declarations and malformed syntax. I keep my existing host ABI, pointer and nominal opaque admission rules.
 - [ ] I require execution traces for all four opaque parser shadows and both shadows in the unchanged fixture from each installed stage on Linux and Apple.
 - [ ] I execute the parser shadows and the whole unchanged fixture through both fresh stages, then run my original corpus, C units and Linux and Apple platform gates under #1081.
+  - [x] At `cb26c826e153` I verify and install my fresh Linux Stage 1. I execute all four opaque parser shadows, both original fixture shadows, the parser component, the complete native fixture and the named-opaque controls. My raw Stage 1 module has SHA-256 `96781982e721244a1868f5a22aead317821abd4d09392024d8def3f915eeb217`.
+  - [ ] I resolve my original Stage 1 corpus refusals under [#1081](https://github.com/jordanhubbard/nanolang/issues/1081#issuecomment-8066935246). At `cb26c826e153` I replay all 237 ordered cases. I pass 212, verify my expected private-record refusal, and record 24 other failures. The complete opaque and advanced collection fixtures and the public-record counterpart pass. I preserve all selections and deadlines.
 
 ## My uppercase condition source routes (#1107)
 
