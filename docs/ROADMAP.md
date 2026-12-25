@@ -304,6 +304,16 @@ checks in that gate.
   [#999](https://github.com/jordanhubbard/nanolang/issues/999) and
   [#1081](https://github.com/jordanhubbard/nanolang/issues/1081).
 
+## Typed dynamic-array pop and removal (#1096)
+
+- [x] I retain the original [#1081 four-route checkpoint](https://github.com/jordanhubbard/nanolang/tree/e241c2cb1/docs/evidence/junit-route-checkpoints-20261107/78d) at `78d5181ac15116d3928c96a3409f5b574154cc4d`. Both fresh stages refuse undefined `array_pop` in the complete `tests/test_dynamic_arrays.nano` while both C routes pass. I retain the fixture blob `919df560a1f891338184c98288a35316ec15b7ca` and the [draft's paired C-frontend and consumer results](https://github.com/jordanhubbard/nanolang/actions/runs/42469754394).
+- [x] Under [#1096](https://github.com/jordanhubbard/nanolang/issues/1096) I port exact receiver and element types, source operand checks, and canonical `ARR_POP` and `ARR_REMOVE` lowering with lexical binding identity and checker and emitter shadows.
+- [x] I keep declared and lexical `array_pop` calls on my ordinary direct C call path. Both controls execute through my direct C seed and NanoISA routes.
+- [x] I retain nominal and callable element metadata for inferred C-frontend locals. I execute field access on a popped record, indexing on a popped nested array, and invocation of a popped callback through my C and Nano producers.
+- [ ] I execute the whole original fixture and exact output through both C routes and both fresh stages, with NanoVM and sanitized C AOT. I check aliases, operand order, existing empty and out-of-range behavior, and malformed-call output preservation.
+  - [x] On Linux I pass eight focused methods each through my C routes and my C-created Nano compiler. I verify the original fixture, exact output and both opcodes, and execute malformed-call checks with prior-output preservation.
+- [ ] I run the unchanged translator, C parser and checker units, and alias gates. I retain integrated Linux and Darwin evidence and the original four-route corpus under #1081.
+
 ## My compiler import budget on main
 
 - [x] Under [#1102](https://github.com/jordanhubbard/nanolang/issues/1102) I port my exact bare `byte` alias to the team source parser and checker. In [fresh run 42468190057](https://github.com/jordanhubbard/nanolang/actions/runs/42468190057), both original C routes pass the unchanged `test_u8_basic.nano`, and both fresh stages treat the declared `byte` local as a nominal record. I preserve qualified names, function identity, array storage, literal range checks and computed narrowing. My parser and checker shadows and six native checker production cases pass with my 120-second qualification setting. My first local native checker and source CLI builds hit the default shadow deadline, which I track under #1298.

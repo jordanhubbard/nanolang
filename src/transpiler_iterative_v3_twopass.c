@@ -755,6 +755,14 @@ static const char *map_function_name(const char *name, Environment *env) {
     return name;
 }
 
+/* I reserve array-pop lowering for the unbound array operation. */
+static bool native_array_pop_is_builtin(ASTNode *call, Environment *env) {
+    const char *name = call->as.call.name;
+    if (env_get_var_visible_at(env, name, call->line, call->column)) return false;
+    Function *function = env_get_function_at(env, name, call->line, call->column);
+    return !function || (!function->body && !function->is_extern && !function->params);
+}
+
 static const TypeInfo *array_expr_type_info(ASTNode *expr, Environment *env) {
     if (expr && expr->type == AST_TUPLE_INDEX) {
         const TypeInfo *tuple = array_expr_type_info(expr->as.tuple_index.tuple, env);
@@ -2704,7 +2712,8 @@ static void build_expr(WorkList *list, ASTNode *expr, Environment *env) {
                                    array_scalar_suffix(elem_type), call_id, call_id);
                 }
             }
-            else if (strcmp(func_name, "array_pop") == 0 && expr->as.call.arg_count == 1) {
+            else if (strcmp(func_name, "array_pop") == 0 && expr->as.call.arg_count == 1 &&
+                     native_array_pop_is_builtin(expr, env)) {
                 /* Detect element type from array argument */
                 Type elem_type = TYPE_INT;  /* Default to int */
                 const char *struct_name = NULL;

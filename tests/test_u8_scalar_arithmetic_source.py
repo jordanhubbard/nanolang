@@ -76,7 +76,7 @@ def whole_fixture_program():
 
 
 def fixture_scalar_program():
-    """I keep the fixture through its last assertion before dynamic array_pop (#1096)."""
+    """I keep the arithmetic and storage prefix for the historical emitter control."""
     head, tail = whole_fixture_program().split("    let v: u8 = (array_pop arr)", 1)
     return head + "    return 0\n}" + tail.split("    return 0\n}", 1)[1]
 
@@ -159,22 +159,8 @@ class U8ScalarArithmeticSource(unittest.TestCase):
         self.assertIn("let d: byte = 7", prefix)
         self.execute("fixture-scalar", prefix, opcodes=("CAST_INT", "I64_ADD", "CAST_U8"))
 
-        source = self.work / "whole.nano"
-        source.write_text(whole_fixture_program())
-        module = self.work / "whole.nvm"
-        prior = b"prior output\n"
-        module.write_bytes(prior)
-        result = self.emit(EMITTER, source, module, expected=None)
-        output = result.stdout + result.stderr
-        if result.returncode == 0:
-            self.run_tool(ROOT / "bin/nano_vm", "--verify-only", module)
-            self.run_tool(ROOT / "bin/nano_vm", module)
-        else:
-            # I reach dynamic array_pop (#1096) only after the passing prefix above.
-            # The older arithmetic refusal and this tail refusal share the diagnostic.
-            self.assertEqual(result.returncode, 1, output)
-            self.assertEqual(output, f"I refused that program: {ORIGINAL_REFUSAL}\n")
-            self.assertEqual(module.read_bytes(), prior)
+        self.execute("fixture-complete", whole_fixture_program(),
+                     opcodes=("CAST_INT", "I64_ADD", "CAST_U8", "ARR_POP"))
 
     @unittest.skipUnless(BASELINE, "set NANOISA_EMIT_BASELINE to retain the original refusal")
     def test_baseline_emitter_retains_original_refusal(self):

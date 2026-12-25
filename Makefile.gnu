@@ -5077,6 +5077,15 @@ test-byte-conversion-stages: bootstrap3 nano_virt nano_vm nvm2c nvm2c-runtime
 	NANO_BYTE_COMPILER=$(CURDIR)/$(NANOC_STAGE2) python3 -m unittest -v tests.test_byte_conversion_contracts.SourceByteConversion
 
 test-units: test-byte-conversion-cseed
+
+.PHONY: test-dynamic-array-contracts test-dynamic-array-fresh
+test-dynamic-array-contracts: $(COMPILER_C) nano_virt nano_vm nvm2c nvm2c-runtime $(BIN_DIR)/nanoisa
+	NANO_NATIVE_TEST_CC="$(CC)" python3 -m unittest -v tests.test_dynamic_array_contracts.CSeedDynamicArrayContracts
+
+test-dynamic-array-fresh: bootstrap3 nano_vm nvm2c nvm2c-runtime $(BIN_DIR)/nanoisa
+	NANO_DYNAMIC_ARRAY_COMPILER=$(CURDIR)/$(NANOC_STAGE1) NANO_NATIVE_TEST_CC="$(CC)" python3 -m unittest -v tests.test_dynamic_array_contracts.SourceDynamicArrayContracts
+	NANO_DYNAMIC_ARRAY_COMPILER=$(CURDIR)/$(NANOC_STAGE2) NANO_NATIVE_TEST_CC="$(CC)" python3 -m unittest -v tests.test_dynamic_array_contracts.SourceDynamicArrayContracts
+
 .PHONY: test-anonymous-record-contracts test-anonymous-record-fresh
 test-anonymous-record-contracts: $(COMPILER_C) nano_virt nano_vm nvm2c nvm2c-runtime nanoisa_dump
 	python3 -m unittest -v tests.test_anonymous_record_contracts.CSeedAnonymousRecords tests.test_source_checker_component

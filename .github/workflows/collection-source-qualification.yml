@@ -47,6 +47,8 @@ on:
       - tests/test_legacy_print_statements.py
       - tests/test_legacy_par_let_contracts.py
       - tests/test_par_let.nano
+      - tests/test_dynamic_array_contracts.py
+      - tests/test_dynamic_arrays.nano
       - scripts/gen_reserved_builtins.py
       - spec/reserved_builtin_names.json
       - src/generated/reserved_builtin_names.h
@@ -172,7 +174,7 @@ jobs:
           shasum -a 256 bin/{nanoc_c,nano_virt,nano_vm,nvm2c,nanoisa,nano_aot_runtime.o,nanoc_seed.nvm,nanoc_stage{1,2},nanoc_stage{1,2}.nvm} \
             tests/test_hashmap_set_advanced.nano tests/test_async.nano tests/test_casting.nano tests/unit/test_match_orpatterns.nano \
             tests/test_stdlib_arrays.nano tests/test_stdlib_strings.nano tests/test_symbol_scoping.nano tests/test_top_level_constants.nano \
-            tests/test_array_search_reverse.nano src_nano/compiler/lexer.nano \
+            tests/test_array_search_reverse.nano tests/test_dynamic_arrays.nano src_nano/compiler/lexer.nano \
             > .test_output/collection-qualification/products.sha256
 
       - name: Verify typed array arithmetic through both seeds and both fresh stages
@@ -288,6 +290,27 @@ jobs:
           fi
           exit "$status"
 
+      - name: Verify typed dynamic-array removal through both C routes and both fresh stages
+        if: always() && steps.bootstrap.outcome != 'skipped'
+        env:
+          BOOTSTRAP_OUTCOME: ${{ steps.bootstrap.outcome }}
+          NANO_SHADOW_TIMEOUT_SECONDS: '120'
+        run: |
+          set -o pipefail
+          export NANO_NATIVE_TEST_CC="$CC"
+          evidence=.test_output/collection-qualification
+          status=0
+          python3 -m unittest -v tests.test_dynamic_array_contracts.CSeedDynamicArrayContracts \
+            2>&1 | tee "$evidence/dynamic-array-seeds.log" || status=1
+          if [[ "$BOOTSTRAP_OUTCOME" == success ]]; then
+            for stage in 1 2; do
+              NANO_DYNAMIC_ARRAY_COMPILER="$PWD/bin/nanoc_stage$stage" \
+                python3 -m unittest -v tests.test_dynamic_array_contracts.SourceDynamicArrayContracts \
+                2>&1 | tee "$evidence/dynamic-array-stage$stage.log" || status=1
+            done
+          fi
+          exit "$status"
+
       - name: Apply the source 869 acceptance contract through the four producer routes
         if: always() && steps.bootstrap.outcome == 'success'
         timeout-minutes: 180
@@ -302,6 +325,10 @@ jobs:
             .test_output/collection-qualification/
             .test_output/collection-source-routes/
             .test_output/cast-float-*/
+            .test_output/dynamic-array-*/**/*.json
+            .test_output/dynamic-array-*/**/*.jsonl
+            .test_output/dynamic-array-*/**/*.stdout
+            .test_output/dynamic-array-*/**/*.stderr
             .test_output/collection-original-corpus/
             bin/nanoc_bootstrap.json
             bin/nanoc_seed.nvm
