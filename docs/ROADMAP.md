@@ -79,6 +79,7 @@ records the download, checksum, package metadata and Debian quickstart.
 - [x] I retain the two original failures and the unchanged whole fixture in my [array sort contract](SOURCE_ARRAY_SORT_CONTRACT.md).
 - [ ] Under #1093 I port the existing typed reverse and first-match search lowering needed by the unchanged array fixture. I keep its wider qualification under #1093.
 - [ ] I carry exact scalar and nominal element identity from the source checker through native storage analysis. I admit the closed `vm_array_sort` builtin and keep its generated programs free of a foreign host descriptor.
+- [ ] Under [#1109](https://github.com/jordanhubbard/nanolang/issues/1109) I preserve the float array result through my Nano source emitter. At `6d288e628` my C-seed-created Nano compiler refuses four valid sort programs, including my whole array fixture, with `I require the declared float array element type`.
 - [ ] I run the original fixture, checker entry assertions, independent source/VM/sanitized-native controls, and the original C/alias/translator gates.
 - [ ] I qualify sorting through both fresh stages on Linux and Apple. I keep the original-route selections and budgets under #1081.
 - [x] Under [#1814](https://github.com/jordanhubbard/nanolang/issues/1814) I check the builtin's receiver and exact result in my C seed after lexical resolution. I retain the full scalar or nominal enum element identity.
