@@ -5068,3 +5068,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T04:01:06Z] I verify my archived ARM qualification and bind the original ARM gates to the projection-guard revision (#1262). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T04:09:10Z] I restore and verify my original AArch64 provider toolchain inputs and record the hosted pin differences under #1234. (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T04:15:48Z] I retain both native checkpoint manifests, recheck the original refusal, and verify the hosted consumer rerun uses the same workflow (#1190). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-25T04:23:49Z] I complete the #1204 affine global and array qualification and verify every report against the historical digests. (task:01a274ef, by:Software Engineer/software_engineer)
