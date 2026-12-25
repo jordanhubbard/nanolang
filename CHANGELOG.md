@@ -5072,3 +5072,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T04:24:08Z] I verify the public union sentinel refusal across the five original Linux ownership-query routes and both C references (#1203). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T04:25:48Z] I preserve exact builtin HashMap pairs at contextual value joins and exercise them through NanoVM and sanitized C AOT (#1186). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T04:26:16Z] I resolve lexical value calls before builtin dispatch and check both arities before publication (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-25T04:29:52Z] I verify eight hosted qualification archives for #1171 and record the remaining Darwin cache and current PR gates. (task:01a274ef, by:Software Engineer/software_engineer)
