@@ -109,7 +109,7 @@ shadow main { assert (== (main) 0) }
 """)
         self.assert_refusal(work, "wrong-module", invalid)
 
-    def assert_refusal(self, work, label, source):
+    def assert_refusal(self, work, label, source, diagnostic=r"\b(?:E0001|E0010|E00[134])\b"):
         previous = b"I retain my previous program.\0\n"
         for route, compiler, options in self.refusal_routes:
             with self.subTest(case=label, route=route):
@@ -120,7 +120,7 @@ shadow main { assert (== (main) 0) }
                                       build=True, accepted=False)
                 self.assertGreater(result.returncode, 0, result.stdout + result.stderr)
                 self.assertEqual(product.read_bytes(), previous)
-                self.assertRegex(result.stdout + result.stderr, r"\b(?:E0001|E0010|E00[134])\b")
+                self.assertRegex(result.stdout + result.stderr, diagnostic)
 
     def test_invalid_contexts_refuse_before_replacing_output(self):
         cases = (
@@ -171,6 +171,53 @@ shadow make_other { assert (== (make_other).x 7) }
             source = work / f"{label}.nano"
             source.write_text(declarations + f"{global_binding}\nfn main() -> int {{ {local_binding} return 0 }}\n")
             self.assert_refusal(work, label, source)
+
+    def test_tuple_and_match_record_values(self):
+        self.exercise("""struct Point { x: int }
+struct Outer { child: Point }
+fn main() -> int {
+    let pair: (Point, int) = (Point { x: 7 }, 0)
+    let projected: Outer = { child: pair.0 }
+    let selected: Outer = { child: (match 0 {
+        0 => { Point { x: 9 } }
+        _ => { Point { x: 11 } }
+    }) }
+    assert (== projected.child.x 7)
+    assert (== selected.child.x 9)
+    return 0
+}
+shadow main { assert (== (main) 0) }
+""", check_direct=True)
+
+    def test_incompatible_tuple_and_match_records_preserve_output(self):
+        declarations = """struct Point { x: int }
+struct Other { x: int }
+struct Outer { child: Point }
+union Choice { Like { value: Point } Unlike { value: Other } }
+"""
+        cases = (
+            ("tuple-field", "let pair: (Other, int) = (Other { x: 7 }, 0)", "pair.0"),
+            ("match-field", "", "(match 0 { 0 => { Other { x: 7 } } _ => { Other { x: 9 } } })"),
+            ("later-match-arm", "", "(match 0 { 0 => { Point { x: 7 } } _ => { Other { x: 9 } } })"),
+            ("inferred-match", "let selected = match 0 { 0 => { Point { x: 7 } } _ => { Other { x: 9 } } }",
+             "selected"),
+            ("payload-match", """let choice: Choice = Choice.Like { value: Point { x: 7 } }
+    let selected = match choice { Like(payload) => payload.value Unlike(payload) => payload.value }
+""", "selected"),
+        )
+        output = ROOT / ".test_output" / self.artifact_directory
+        output.mkdir(parents=True, exist_ok=True)
+        work = Path(tempfile.mkdtemp(prefix="derived-record-refusal-", dir=output))
+        for label, setup, child in cases:
+            source = work / f"{label}.nano"
+            source.write_text(declarations + f"""fn main() -> int {{
+    {setup}
+    let bad: Outer = {{ child: {child} }}
+    return (- bad.child.x 7)
+}}
+shadow main {{ assert (== (main) 0) }}
+""")
+            self.assert_refusal(work, label, source, diagnostic=r"\b(?:E0001|E0010|E001)\b")
 
 
 class CSeedAnonymousRecords(AnonymousRecordContracts, unittest.TestCase):

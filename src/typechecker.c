@@ -1278,8 +1278,10 @@ const char *get_struct_type_name(ASTNode *expr, Environment *env) {
         }
         
         case AST_TUPLE_INDEX: {
-            TypeInfo *info = try_get_expr_type_info(expr,env);
-            return info ? info->generic_name : NULL;
+            TypeInfo *tuple = try_get_expr_type_info(expr->as.tuple_index.tuple, env);
+            TypeInfo fallback;
+            const TypeInfo *element = tuple_element_info(tuple, expr->as.tuple_index.index, &fallback);
+            return element ? element->generic_name : NULL;
         }
         case AST_MODULE_QUALIFIED_CALL: {
             TypeInfo *info = try_get_expr_type_info(expr, env);
@@ -1837,9 +1839,8 @@ static StructDef *canonical_record(Environment *env, const char *name) {
     return env_get_struct(env, name);
 }
 
-/* I keep the declared nominal record identity at a value boundary through
- * literals, locals, forwarded calls and if/cond/block value arms. An arm whose
- * record identity I cannot name is left to the existing checks. */
+/* I keep the declared nominal record identity through projections, calls and
+ * continuing value arms. I leave unnamed values to the existing checks. */
 static bool record_identity_matches(Environment *env, Type declared_type,
                                            const char *declared_name, ASTNode *value, unsigned depth) {
     if (declared_type != TYPE_STRUCT || !declared_name || !value || depth > 128) return true;
@@ -1857,6 +1858,14 @@ static bool record_identity_matches(Environment *env, Type declared_type,
                 if (!record_identity_matches(env, declared_type, declared_name, value->as.cond_expr.values[i], depth + 1))
                     return false;
             return record_identity_matches(env, declared_type, declared_name, value->as.cond_expr.else_value, depth + 1);
+        case AST_MATCH:
+            for (int i = 0; i < value->as.match_expr.arm_count; ++i) {
+                ASTNode *arm = value->as.match_expr.arm_bodies[i];
+                if (!ast_always_returns(arm) &&
+                    !record_identity_matches(env, declared_type, declared_name, arm, depth + 1))
+                    return false;
+            }
+            return true;
         case AST_BLOCK:
             if (value->as.block.count <= 0) return true;
             return record_identity_matches(env, declared_type, declared_name,
@@ -1868,6 +1877,7 @@ static bool record_identity_matches(Environment *env, Type declared_type,
         case AST_CALL:
         case AST_MODULE_QUALIFIED_CALL:
         case AST_FIELD_ACCESS:
+        case AST_TUPLE_INDEX:
             break;
         default:
             return true;
@@ -5943,6 +5953,7 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
             /* Check each arm and infer return type from first arm */
             Type return_type = TYPE_UNKNOWN;
             TypeInfo *joined_array = NULL;
+            RecordJoin joined_record = {0};
             bool collect_array = match_array_info != NULL;
             for (int i = 0; i < expr->as.match_expr.arm_count; i++) {
                 int arm_first_symbol = env->symbol_count;
@@ -5998,6 +6009,8 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
                 if (collect_array && !exits)
                     collect_array = join_array_value_info(&joined_array, arm_info, env,
                                                          match_array_info->infer_empty);
+                if (!exits && arm_type == TYPE_STRUCT)
+                    join_record_arms(arm, env, false, true, &joined_record);
                 
                 /* I retain emission metadata within its lexical arm only. */
                 bound_scope_symbols(env, arm_first_symbol, arm);
@@ -6014,6 +6027,13 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
             }
 
             check_match_totality(expr, env, union_base_name, match_domain);
+
+            if (joined_record.conflict && canonical_record(env, joined_record.name)) {
+                emit_context_error("E001 TYPE MISMATCH", expr->line, expr->column, 1,
+                    "I require the same nominal record type in every continuing match arm.",
+                    "Use values from the same record declaration in each continuing arm.");
+                return_type = TYPE_UNKNOWN;
+            }
 
             if (collect_array) match_array_info->type = joined_array;
             else free_payload_type_info(joined_array);

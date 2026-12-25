@@ -2399,7 +2399,13 @@ fn nisa_match_result_type(parser: Parser, node_id: int) -> string {
         set nisa_types saved_types
         let scalar: bool = (or (or (== arm_type "int") (== arm_type "bool"))
             (or (== arm_type "float") (== arm_type "string")))
-        if (not (or scalar (and (str_starts_with arm_type "array<") (nisa_type_ok parser arm_type)))) { return "" }
+        let array_result: bool = (and (str_starts_with arm_type "array<") (nisa_type_ok parser arm_type))
+        if (not (or scalar array_result)) {
+            let record_index: int = (nisa_struct_index parser arm_type)
+            if (< record_index 0) { return "" }
+            let record: ASTStruct = (parser_get_struct_def parser record_index)
+            if (or record.is_extern (or record.is_resource (not (nisa_is_pin_record parser arm_type)))) { return "" }
+        }
         if (== result "") { set result arm_type }
         if (!= arm_type result) { return "" }
         set i (+ i 1)
@@ -2433,6 +2439,12 @@ shadow nisa_match_result_type {
     assert (== (at nisa_names 0) "outer")
     assert (== (at nisa_types 0) "bool")
     assert (== (nisa_reset) 0)
+    let same_tokens: List<LexerToken> = (tokenize_string "struct Point{x:int} fn pick()->Point{return match 0 {0=>{Point{x:7}} _=>{Point{x:9}}}}" "record-match.nano" (diag_list_new))
+    let same: Parser = (parse_program same_tokens (list_LexerToken_length same_tokens) "record-match.nano")
+    assert (== (nisa_match_result_type same 0) "Point")
+    let mixed_tokens: List<LexerToken> = (tokenize_string "struct Point{x:int} struct Other{x:int} fn pick()->Point{return match 0 {0=>{Point{x:7}} _=>{Other{x:9}}}}" "record-match.nano" (diag_list_new))
+    let mixed: Parser = (parse_program mixed_tokens (list_LexerToken_length mixed_tokens) "record-match.nano")
+    assert (== (nisa_match_result_type mixed 0) "")
 }
 
 fn nisa_emit_match_value(parser: Parser, node_id: int) -> string {
