@@ -62,17 +62,21 @@ fn main() -> int {
     def test_malformed_literal_and_conditions_preserve_prior_output(self):
         cases = (
             ("statement-head", "struct Point { value: int } "
-             "fn main() -> int { let point: Point = Point { return 1 } return 0 }"),
+             "fn main() -> int { let point: Point = Point { return 1 } return 0 }",
+             r"I cannot find (?:a variable named `Point`|this name in the current scope: Point)"),
             ("missing-colon", "struct Point { value: int } "
-             "fn main() -> int { let point: Point = Point { value 1 } return 0 }"),
-            ("malformed-block", "fn main() -> int { let FLAG: bool = true if FLAG { let } return 0 }"),
-            ("wrong-condition-type", "fn main() -> int { let FLAG: int = 1 if FLAG { return 1 } return 0 }"),
+             "fn main() -> int { let point: Point = Point { value 1 } return 0 }",
+             r"Expected ':' after field name|unexpected token '1'"),
+            ("malformed-block", "fn main() -> int { let FLAG: bool = true if FLAG { let } return 0 }",
+             r"Expected variable name|unexpected token ''"),
+            ("wrong-condition-type", "fn main() -> int { let FLAG: int = 1 if FLAG { return 1 } return 0 }",
+             r"[Ii]f condition must be (?:a )?bool"),
         )
         output = ROOT / ".test_output" / self.artifact_directory
         output.mkdir(parents=True, exist_ok=True)
         work = Path(tempfile.mkdtemp(prefix="refusal-", dir=output))
         previous = b"I retain my previous program.\n"
-        for label, source in cases:
+        for label, source, diagnostic in cases:
             path = work / f"{label}.nano"
             path.write_text(source + "\n")
             for route, compiler, options in self.refusal_routes:
@@ -83,9 +87,8 @@ fn main() -> int {
                                           [compiler, path, *options, "-o", product],
                                           build=True, accepted=False)
                     self.assertGreater(result.returncode, 0, result.stdout + result.stderr)
-                    self.assertRegex(result.stdout + result.stderr,
-                                     r"(?i)\b(pars(?:e|er|ing)|expected|unexpected|type|identifier)\b")
                     self.assertEqual(product.read_bytes(), previous)
+                    self.assertRegex(result.stdout + result.stderr, diagnostic)
 
 
 class CSeedUppercaseConditions(UppercaseConditionContracts, unittest.TestCase):
