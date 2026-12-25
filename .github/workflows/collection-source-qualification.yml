@@ -15,6 +15,12 @@ on:
       - tests/test_match_or_source_contracts.py
       - tests/test_bootstrap_components.py
       - tests/test_environment_contracts.py
+      - tests/test_native_record_variant.py
+      - tests/test_all_imports.nano
+      - tests/test_std_modules_env_process_fs_binary.nano
+      - tests/selfhost/test_std_modules_env_fs_binary.nano
+      - src/nanoisa/nvm2c_shape.c
+      - src/nanoisa/nvm2c_shape.h
       - tests/test_env.nano
       - tests/test_setenv_shadow.nano
       - tests/test_std_modules_simple.nano
@@ -110,6 +116,23 @@ jobs:
             tests/test_hashmap_set_advanced.nano tests/test_async.nano tests/unit/test_match_orpatterns.nano \
             tests/test_stdlib_arrays.nano \
             > .test_output/collection-qualification/products.sha256
+
+      - name: Replay original C-produced imports and result payloads
+        if: always() && steps.bootstrap.outcome != 'skipped'
+        run: |
+          set -o pipefail
+          evidence="$PWD/.test_output/collection-qualification"
+          export NANO_RECORD_VARIANT_EVIDENCE="$PWD/.test_output/record-variant"
+          make -f Makefile.gnu -j2 CC="$CC" nano_virt nano_vm nvm2c nvm2c-runtime nanoisa_dump \
+            2>&1 | tee "$evidence/record-variant-build.log"
+          shasum -a 256 bin/{nano_virt,nano_vm,nvm2c,nano_aot_runtime.o} \
+            > "$evidence/record-variant-tools.sha256"
+          make -f Makefile.gnu CC="$CC" test-native-record-variant \
+            2>&1 | tee "$evidence/record-variant.log"
+          python3 -m unittest -v \
+            tests.test_environment_contracts.EnvironmentContracts.test_bad_imports_preserve_prior_translation \
+            tests.test_byte_conversion_contracts.NativeByteConversionRefusals \
+            2>&1 | tee "$evidence/record-variant-abi.log"
 
       - name: Qualify exact sorting through both seeds and the source compiler
         if: always() && steps.bootstrap.outcome != 'skipped'
@@ -274,6 +297,10 @@ jobs:
           name: collection-source-${{ matrix.os }}-${{ github.sha }}
           path: |
             .test_output/collection-qualification/
+            .test_output/record-variant/**/command-*.json
+            .test_output/record-variant/**/command-*.stdout
+            .test_output/record-variant/**/command-*.stderr
+            .test_output/record-variant/**/inputs.sha256
             .test_output/collection-source-routes/
             .test_output/collection-original-corpus/
             .test_output/match-or-*/**/*.json

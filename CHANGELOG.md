@@ -5148,3 +5148,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T07:34:31Z] I preserve exact environment mutation signatures and copied getter results through source and native routes (#1113). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T07:45:47Z] I reject dangling symlinks at archived extern refusal output paths (task:01a2ac09, by:Software Engineer/software_engineer)
 - [2026-12-25T07:49:17Z] I mark all six standalone NanoISA emitter driver extern calls with explicit unsafe blocks (#1816). (task:01a2ac29, by:Software Engineer/software_engineer)
+- [2026-12-25T07:52:02Z] I preserve selected record payloads and checked byte storage in my native environment and binary fixtures (#1815). (task:01a2ac29, by:Software Engineer/software_engineer)
