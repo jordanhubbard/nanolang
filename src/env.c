@@ -1328,29 +1328,40 @@ Function *env_get_function_at(Environment *env, const char *name, int line, int 
         if (function) return function;
     }
 
+    /* I keep the signature of a visible declaration that shares a builtin name. */
+    Function *local = function_named(env, name, env->current_module, true, false, line, column);
+    if (local && (local->body || local->is_extern)) return local;
+
     /* Check built-in functions via unified registry (only BUILTIN_LANG entries) */
-    {
-        int i = builtin_lang_registry_index(name);
-        if (i >= 0) {
-            /* Create static function objects for built-ins */
-            static Function func_cache[256];
-            static bool initialized[256] = {false};
-
-            if (!initialized[i]) {
-                func_cache[i].name = (char *)builtin_registry[i].name;
-                func_cache[i].param_count = builtin_registry[i].arity;
-                func_cache[i].return_type = builtin_registry[i].return_type;
-                func_cache[i].params = NULL;  /* Built-ins don't need param names */
-                func_cache[i].body = NULL;
-                func_cache[i].shadow_test = NULL;
-                initialized[i] = true;
+    static Function func_cache[256];
+    static Parameter string_params[256][sizeof builtin_registry[0].param_types / sizeof(Type)];
+    static bool initialized[256];
+    int i = builtin_lang_registry_index(name);
+    if (i >= 0 && (size_t)i < sizeof func_cache / sizeof func_cache[0]) {
+        if (!initialized[i]) {
+            const BuiltinEntry *entry = &builtin_registry[i];
+            Function *function = &func_cache[i];
+            function->name = (char *)entry->name;
+            function->param_count = entry->arity;
+            function->return_type = entry->return_type;
+            /* I check declared STRING operands and keep the existing
+             * compatibility of all other builtin operands. */
+            if (entry->arity <= sizeof string_params[i] / sizeof string_params[i][0]) {
+                for (int p = 0; p < entry->arity; ++p) {
+                    bool string_operand = entry->param_types[p] == TYPE_STRING;
+                    string_params[i][p] = (Parameter){
+                        .name = "argument",
+                        .type = string_operand ? TYPE_STRING : TYPE_UNKNOWN,
+                        .element_type = TYPE_UNKNOWN,
+                    };
+                    if (string_operand) function->params = string_params[i];
+                }
             }
-
-            return &func_cache[i];
+            initialized[i] = true;
         }
+        return &func_cache[i];
     }
 
-    Function *local = function_named(env, name, env->current_module, true, false, line, column);
     return local ? local : function_named(env, name, NULL, false, false, line, column);
 }
 

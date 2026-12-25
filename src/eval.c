@@ -3,6 +3,7 @@
 #endif
 
 #include "eval/call_dispatch.h"
+#include "eval/call_arguments.h"
 
 #include "nanolang.h"
 #include "generic_list_operation.h"
@@ -3499,6 +3500,9 @@ static Value eval_expression_with_ownership(ASTNode *expr, Environment *env,
                                             bool *owned_record, bool *owned_callable);
 static Value eval_call_impl(ASTNode *node, Environment *env, const char *bound_name,
                             bool *owned_record, bool *owned_callable);
+static Value eval_dispatch_call(ASTNode *node, Environment *env, const char *name,
+                                EvalCallName call_name, Value *args, const bool *fresh_args,
+                                bool *owned_record, bool *owned_callable);
 
 /* I retain the invoking source node while native builtins call back into me. */
 static Value eval_call(ASTNode *node, Environment *env, bool *owned_record, bool *owned_callable) {
@@ -3556,7 +3560,7 @@ static Value eval_call_impl(ASTNode *node, Environment *env, const char *bound_n
         Function *func = env_get_function(env, func_name);
 
         /* Infer anonymous struct literal names from parameter types before evaluating */
-        for (int i = 0; i < node->as.call.arg_count && func && i < func->param_count; i++) {
+        for (int i = 0; i < node->as.call.arg_count && func && func->params && i < func->param_count; i++) {
             ASTNode *arg = node->as.call.args[i];
             if (arg->type == AST_STRUCT_LITERAL && arg->as.struct_literal.struct_name == NULL) {
                 if (func->params[i].type == TYPE_STRUCT && func->params[i].struct_type_name) {
@@ -3566,19 +3570,20 @@ static Value eval_call_impl(ASTNode *node, Environment *env, const char *bound_n
         }
 
         /* Evaluate arguments */
-        Value *args = malloc(sizeof(Value) * node->as.call.arg_count);
+        Value inline_args[EVAL_CALL_INLINE_ARGUMENTS];
+        Value *args = eval_call_arguments_acquire(inline_args, node->as.call.arg_count);
         for (int i = 0; i < node->as.call.arg_count; i++) {
             args[i] = eval_expression(node->as.call.args[i], env);
             if (args[i].is_return) {
                 Value result = args[i];
-                free(args);
+                eval_call_arguments_release(args, inline_args);
                 free(func_name);
                 return result;
             }
         }
         if (!func) {
             fprintf(stderr, "Error: Function '%s' not found\n", func_name);
-            free(args);
+            eval_call_arguments_release(args, inline_args);
             free(func_name);
             return create_void();
         }
@@ -3586,7 +3591,7 @@ static Value eval_call_impl(ASTNode *node, Environment *env, const char *bound_n
         Value result = call_function_at(func_name, args, node->as.call.arg_count, env,
                                         node->line, node->column);
         if (owned_callable) *owned_callable = result.type == VAL_FUNCTION;
-        free(args);
+        eval_call_arguments_release(args, inline_args);
         free(func_name);
         return result;
     }
@@ -3698,6 +3703,7 @@ static Value eval_call_impl(ASTNode *node, Environment *env, const char *bound_n
 
     /* Infer anonymous struct literal names from parameter types before evaluating */
     Function *named_func = env_get_function(env, name);
+    if (named_func && named_func->body) call_name = EVAL_CALL_unknown;
     /* I honor declared Builder callables before legacy unbound intrinsics.
      * Standard wrappers must use their selected checked foreign provider. */
     if (named_func) {
@@ -3712,7 +3718,7 @@ static Value eval_call_impl(ASTNode *node, Environment *env, const char *bound_n
         default: break;
         }
     }
-    for (int i = 0; i < node->as.call.arg_count && named_func && i < named_func->param_count; i++) {
+    for (int i = 0; i < node->as.call.arg_count && named_func && named_func->params && i < named_func->param_count; i++) {
         ASTNode *arg = node->as.call.args[i];
         if (arg->type == AST_STRUCT_LITERAL && arg->as.struct_literal.struct_name == NULL) {
             if (named_func->params[i].type == TYPE_STRUCT && named_func->params[i].struct_type_name) {
@@ -3722,15 +3728,39 @@ static Value eval_call_impl(ASTNode *node, Environment *env, const char *bound_n
     }
 
     /* Evaluate arguments */
-    Value args[16];  /* Max args for function calls */
-    bool fresh_args[16] = {false};
-    for (int i = 0; i < node->as.call.arg_count; i++) {
-        args[i] = eval_expression(node->as.call.args[i], env);
-        if (args[i].is_return) return args[i];
-        fresh_args[i] = i < 16 &&
-            eval_fresh_function_identifier(node->as.call.args[i], env, args[i]);
+    int count = node->as.call.arg_count;
+    Value inline_args[EVAL_CALL_INLINE_ARGUMENTS];
+    Value *args = eval_call_arguments_acquire(inline_args, count);
+    bool inline_fresh[EVAL_CALL_INLINE_ARGUMENTS] = {false};
+    bool *fresh_args = count <= EVAL_CALL_INLINE_ARGUMENTS ? inline_fresh
+        : calloc((size_t)count, sizeof *fresh_args);
+    if (!fresh_args) {
+        eval_call_arguments_release(args, inline_args);
+        fprintf(stderr, "I cannot allocate this call's argument storage.\n");
+        exit(EXIT_FAILURE);
     }
+    Value result;
+    for (int i = 0; i < count; i++) {
+        args[i] = eval_expression(node->as.call.args[i], env);
+        if (args[i].is_return) {
+            for (int j = 0; j < i; ++j)
+                if (fresh_args[j]) discard_array_callable(args[j]);
+            result = args[i];
+            goto release_arguments;
+        }
+        fresh_args[i] = eval_fresh_function_identifier(node->as.call.args[i], env, args[i]);
+    }
+    result = eval_dispatch_call(node, env, name, call_name, args, fresh_args,
+                                owned_record, owned_callable);
+release_arguments:
+    if (fresh_args != inline_fresh) free(fresh_args);
+    eval_call_arguments_release(args, inline_args);
+    return result;
+}
 
+static Value eval_dispatch_call(ASTNode *node, Environment *env, const char *name,
+                                EvalCallName call_name, Value *args, const bool *fresh_args,
+                                bool *owned_record, bool *owned_callable) {
     /* File operations */
     if (call_name == EVAL_CALL_file_read) return builtin_file_read(args);
     if (call_name == EVAL_CALL_file_read_bytes) return builtin_file_read_bytes(args);
@@ -4210,6 +4240,7 @@ static Value eval_call_impl(ASTNode *node, Environment *env, const char *bound_n
     
     /* I reclaim literal arrays only for consumers with known ownership.
      * Higher-order callbacks can still publish an alias or queue a coroutine. */
+    Function *named_func = env_get_function(env, name);
     Value (*array_callback)(Value *, Environment *) = NULL;
     if (!named_func || !named_func->body) {
         if (call_name == EVAL_CALL_map || call_name == EVAL_CALL_array_map)
@@ -5002,7 +5033,7 @@ static Value eval_call_impl(ASTNode *node, Environment *env, const char *bound_n
     }
 
     /* Get user-defined function */
-    Function *func = env_get_function(env, name);
+    Function *func = named_func;
 
     /* HashMap<K,V> core built-ins (only when not shadowed by a user-defined function) */
     if (!func) {
@@ -5388,7 +5419,7 @@ static Value eval_call_impl(ASTNode *node, Environment *env, const char *bound_n
             param_value = create_string(args[i].as.string_val);
         }
         /* #1140: I adopt a fresh callable argument; a borrowed one is copied. */
-        if (param_value.type == VAL_FUNCTION && !(i < 16 && fresh_args[i])) {
+        if (param_value.type == VAL_FUNCTION && !fresh_args[i]) {
             FunctionSignature *sig_copy = copy_function_signature(param_value.as.function_val.signature);
             param_value = create_function(param_value.as.function_val.function_name, sig_copy);
         }

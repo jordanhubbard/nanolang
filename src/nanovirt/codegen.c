@@ -1347,6 +1347,26 @@ static bool compile_builtin_call(CG *cg, ASTNode *node) {
             patch_jump(cg, done[i] + 1, done[i], cg->code_size);
         return true;
     }
+    /* I keep source float text distinct from the raw CAST_STRING contract. */
+    if (argc == 1 && (strcmp(name, "float_to_string") == 0 ||
+        ((strcmp(name, "to_string") == 0 || strcmp(name, "cast_string") == 0) &&
+         check_expression(args[0], cg->env) == TYPE_FLOAT))) {
+        compile_expr(cg, args[0]);
+        emit_op(cg, OP_CAST_STRING);
+        const char *markers[] = {".", "e", "n", "i"};
+        uint32_t done[4];
+        for (int i = 0; i < 4; i++) {
+            emit_op(cg, OP_DUP);
+            emit_op(cg, OP_PUSH_STR, nvm_add_string(cg->module, markers[i], 1));
+            emit_op(cg, OP_STR_CONTAINS);
+            done[i] = emit_op(cg, OP_JMP_TRUE, (int32_t)0);
+        }
+        emit_op(cg, OP_PUSH_STR, nvm_add_string(cg->module, ".0", 2));
+        emit_op(cg, OP_STR_CONCAT);
+        for (int i = 0; i < 4; i++)
+            patch_jump(cg, done[i] + 1, done[i], cg->code_size);
+        return true;
+    }
     if ((strcmp(name, "cast_string") == 0 || strcmp(name, "to_string") == 0 ||
          strcmp(name, "int_to_string") == 0 ||
          strcmp(name, "bool_to_string") == 0) && argc == 1) {
