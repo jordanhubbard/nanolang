@@ -27,12 +27,9 @@ static bool service_annotation(Environment *env, Type *type, const char *name,
     return true;
 }
 
-/* I accept a bare bound name only when the environment selects the same
- * declaration for it. A declared owner prefers its own declarations by source
- * name (see env_get_struct), so a same-named local declaration, still
- * unregistered while I bind, would capture the bare name there. */
-static bool unique_binding(ASTNode *program, Environment *env, const char *bound,
-                           StructDef *record, EnumDef *enumeration, UnionDef *variant) {
+/* I account for local declarations that have yet to be registered. */
+static bool unique_variant_binding(ASTNode *program, Environment *env, const char *bound,
+                                   EnumDef *enumeration, UnionDef *variant) {
     for (int i = 0; env->current_module && i < program->as.program.count; ++i) {
         ASTNode *item = program->as.program.items[i];
         const char *declared = NULL, *original = NULL;
@@ -41,7 +38,6 @@ static bool unique_binding(ASTNode *program, Environment *env, const char *bound
         else if (item->type == AST_UNION_DEF) { declared = item->as.union_def.name; original = item->as.union_def.original_name; }
         if ((declared && !strcmp(declared, bound)) || (original && !strcmp(original, bound))) return false;
     }
-    if (record) return env_get_struct(env, bound) == record;
     if (enumeration) return env_get_enum(env, bound) == enumeration;
     return env_get_union(env, bound) == variant;
 }
@@ -74,11 +70,13 @@ static const char *nominal_name(ASTNode *program, Environment *env, const char *
         fprintf(stderr, "E009 PRIVATE ACCESS: I cannot name private record '%s'.\n", name);
         return NULL;
     }
-    if (record) return !qualified || unique_binding(program, env, record->name, record, NULL, NULL) ? record->name : name;
+    if (record) {
+        return !qualified || env_get_struct(env, record->name) == record ? record->name : name;
+    }
     EnumDef *enumeration = env_get_enum(env, name);
-    if (enumeration) return !qualified || unique_binding(program, env, enumeration->name, NULL, enumeration, NULL) ? enumeration->name : name;
+    if (enumeration) return !qualified || unique_variant_binding(program, env, enumeration->name, enumeration, NULL) ? enumeration->name : name;
     UnionDef *variant = env_get_union(env, name);
-    if (variant) return !qualified || unique_binding(program, env, variant->name, NULL, NULL, variant) ? variant->name : name;
+    if (variant) return !qualified || unique_variant_binding(program, env, variant->name, NULL, variant) ? variant->name : name;
     return name;
 }
 
@@ -350,8 +348,6 @@ static bool nominal_node(ASTNode *program, Environment *env, ASTNode *node) {
 
 static bool bind_nominal_records_owned(ASTNode *program, Environment *env) {
     const char *owner = env->current_module;
-    for (int i = 0; i < program->as.program.count; ++i)
-        if (program->as.program.items[i]->type == AST_MODULE_DECL) owner = program->as.program.items[i]->as.module_decl.name;
     {
         const char hex[] = "0123456789abcdef";
         size_t length = owner ? strlen(owner) : 0;

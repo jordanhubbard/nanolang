@@ -5,6 +5,7 @@ on:
     branches: [vteam/nanolang-work]
     paths:
       - .github/workflows/declared-module-owner.yml
+      - src/env.c
       - src/nominal_types.c
       - src/typechecker.c
       - src_nano/typecheck.nano
@@ -62,7 +63,7 @@ jobs:
             git -C "$NANOLANG_ORIGINAL_DECODER_ROOT" rev-parse HEAD
             uname -a
             cc --version
-            shasum -a 256 src/nominal_types.c src/typechecker.c src_nano/typecheck.nano \
+            shasum -a 256 src/env.c src/nominal_types.c src/typechecker.c src_nano/typecheck.nano \
               src_nano/compiler/nanoisa_codegen.nano "$NANOLANG_ORIGINAL_DECODER_ROOT"/src_nano/nvm2c/*.nano
           } | tee "$evidence/inputs.log"
           make -j2 bin/nanoc_c nano_virt nano_vm nvm2c nvm2c-runtime 2>&1 | tee "$evidence/build.log"

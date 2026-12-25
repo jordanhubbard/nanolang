@@ -41,13 +41,18 @@ shadow make_table { assert (== (make_table 2).count 2) }
 # A distinct owner declares the same record name and shape.
 OTHER = '''module other_payload
 pub struct PayloadTable { count: int, width: int }
+struct HiddenTable { count: int }
 pub fn make_table(count: int) -> PayloadTable { return PayloadTable { count: count, width: 100 } }
 shadow make_table { assert (== (make_table 2).width 100) }
 '''
 # The file name infers owner `module`; the declaration says `nvm2c_module`.
 HEADER = ('module nvm2c_module\nmodule "payload.nano" as payload\n'
           'module "other.nano" as other\n')
-MODULE = HEADER + '''pub fn decode(count: int) -> payload.PayloadTable { return (payload.make_table count) }
+MODULE = HEADER + '''struct PayloadTable { local_count: int }
+pub fn decode(count: int) -> payload.PayloadTable {
+    let local: PayloadTable = PayloadTable { local_count: count }
+    return (payload.make_table local.local_count)
+}
 shadow decode { assert (== (decode 3).count 3) }
 pub fn forward(table: payload.PayloadTable) -> payload.PayloadTable { return table }
 shadow forward { assert (== (forward (decode 2)).count 2) }
@@ -112,6 +117,10 @@ REFUSALS = {
                            'return out }\nshadow tables { assert (== (array_length (tables)) 1) }\n',
                            'I require every record array element to retain its declared nominal identity.'),
 }
+PRIVATE_RECORD = HEADER + (
+    'pub fn leak(table: other.HiddenTable) -> other.HiddenTable { return table }\n'
+    'shadow leak { assert true }\n'
+)
 PRIVATE = HEADER + 'fn hidden() -> int { return 1 }\nshadow hidden { assert (== (hidden) 1) }\n'
 PRIVATE_MAIN = 'module "module.nano" as m\nfn main() -> int { (println (m.hidden)) return 0 }\nshadow main { assert (== (main) 0) }\n'
 ROOT_MAIN = 'module "module.nano" as m\nfn main() -> int { return 0 }\nshadow main { assert (== (main) 0) }\n'
@@ -198,6 +207,8 @@ class DeclaredModuleAnnotationOwner(unittest.TestCase):
 
     def test_nominal_and_visibility_refusals_keep_prior_products(self):
         cases = [(key, HEADER + body, ROOT_MAIN, message) for key, (body, message) in REFUSALS.items()]
+        cases.append(('private_record', PRIVATE_RECORD, ROOT_MAIN,
+                      "I cannot name private record 'other.HiddenTable'."))
         cases.append(('private_function', PRIVATE, PRIVATE_MAIN, "Function 'hidden' is private to module 'nvm2c_module'."))
         for key, module, main_source, message in cases:
             for producer_name, producer, flags in PRODUCERS:

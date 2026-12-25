@@ -5252,3 +5252,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T14:25:10Z] I port the non-inlined run_fixture boundary to tests/nanovm/test_vm.c (#1087), reducing Clang ASan/UBSan main stack frame from ~125 MiB to 24 bytes and passing all 274,657 VM assertions under Clang and GCC ASan/UBSan. (task:01a274ef, by:Software Engineer/software_engineer)
 
 - [2026-12-25T14:33:59Z] I verify my early Apple collection artifact and index the exact Linux four-route replay for #1127. (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-25T14:41:18Z] I preserve the bound identity of imported record annotations beside same-named local records (#1145). (task:01a2ad95, by:Software Engineer/software_engineer)
