@@ -39,6 +39,7 @@ on:
       - tests/test_top_level_constants.nano
       - tests/test_source_checker_component.py
       - tests/test_u8_argument_contracts.py
+      - tests/test_byte_alias_contracts.py
       - tests/test_embedded_nano_identifiers.py
       - tests/nanoisa/fixture_identifier_lexer.c
       - scripts/check_embedded_nano_identifiers.py
@@ -454,6 +455,31 @@ jobs:
           fi
           exit "$status"
 
+      - name: Verify the bare byte type alias
+        if: always() && steps.bootstrap.outcome != 'skipped'
+        env:
+          BOOTSTRAP_OUTCOME: ${{ steps.bootstrap.outcome }}
+        run: |
+          set -o pipefail
+          export NANO_NATIVE_TEST_CC="$CC" NANO_SHADOW_TRACE=1
+          evidence=.test_output/collection-qualification
+          status=0
+          if NANO_SHADOW_TIMEOUT_SECONDS=120 make -f Makefile.gnu -j2 CC="$CC" bin/nanoc_match_or_source \
+              2>&1 | tee "$evidence/byte-alias-source-build.log"; then
+            env -u NANO_SHADOW_TIMEOUT_SECONDS make -f Makefile.gnu -j2 CC="$CC" test-byte-alias-contracts \
+              2>&1 | tee "$evidence/byte-alias-components.log" || status=1
+          else
+            status=1
+          fi
+          if [[ "$BOOTSTRAP_OUTCOME" == success ]]; then
+            for stage in 1 2; do
+              NANO_SHADOW_TIMEOUT_SECONDS=120 NANO_BYTE_ALIAS_COMPILER="$PWD/bin/nanoc_stage$stage" \
+                python3 -m unittest -v tests.test_byte_alias_contracts.SourceByteAlias \
+                2>&1 | tee "$evidence/byte-alias-stage$stage.log" || status=1
+            done
+          fi
+          exit "$status"
+
       - name: Retain qualification evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -469,6 +495,14 @@ jobs:
             .test_output/record-variant/**/command-*.stdout
             .test_output/record-variant/**/command-*.stderr
             .test_output/record-variant/**/inputs.sha256
+            .test_output/source-byte-alias-*/**/*.json
+            .test_output/source-byte-alias-*/**/*.jsonl
+            .test_output/source-byte-alias-*/**/*.stdout
+            .test_output/source-byte-alias-*/**/*.stderr
+            .test_output/c-seed-byte-fixture/**/*.json
+            .test_output/c-seed-byte-fixture/**/*.jsonl
+            .test_output/c-seed-byte-fixture/**/*.stdout
+            .test_output/c-seed-byte-fixture/**/*.stderr
             .test_output/collection-source-routes/
             .test_output/collection-original-corpus/
             .test_output/match-or-*/**/*.json

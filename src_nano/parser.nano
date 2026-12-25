@@ -1078,18 +1078,25 @@ fn parse_type_string(p: Parser) -> TypeParseResult {
                     }
 
                     return TypeParseResult { p: cur2, type_name: type_name, ok: false }
-                } else {
-                    return TypeParseResult { p: cur, type_name: type_name, ok: true }
                 }
-            } else {
-                return TypeParseResult { p: cur, type_name: type_name, ok: true }
             }
+            if (== type_name "byte") { set type_name "u8" }
+            return TypeParseResult { p: cur, type_name: type_name, ok: true }
             }
         }
     }
 }
 
 shadow parse_type_string {
+    let aliases: array<string> = ["byte", "array<byte>", "fn(array<byte>,fn(byte)->byte)->array<byte>", "api.byte", "byte<string>"]
+    let canonical: array<string> = ["u8", "array<u8>", "fn(array<u8>,fn(u8)->u8)->array<u8>", "api.byte", "byte<string>"]
+    for index in (range 0 (array_length aliases)) {
+        let tokens: List<LexerToken> = (tokenize_string (at aliases index) "byte-type.nano" (list_CompilerDiagnostic_new))
+        let parsed: TypeParseResult = (parse_type_string (parser_new tokens (list_LexerToken_length tokens) "byte-type.nano"))
+        assert parsed.ok
+        assert (parser_is_at_end parsed.p)
+        assert (== parsed.type_name (at canonical index))
+    }
     let source: string = "int"
     let tokens: List<LexerToken> = (tokenize_string source "test.nano" (list_CompilerDiagnostic_new))
     let token_count: int = (list_LexerToken_length tokens)

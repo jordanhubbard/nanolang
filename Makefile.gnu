@@ -5136,6 +5136,11 @@ test-direct-function-import-visibility: $(BIN_DIR)/nanoc_match_or_source nano_vi
 
 test-units: test-nanoisa-emit-driver
 
+.PHONY: test-byte-alias-contracts
+test-byte-alias-contracts: $(BIN_DIR)/nanoc_match_or_source nano_virt nano_vm nvm2c nanoisa_dump nvm2c-runtime
+	@python3 -m unittest -v tests.test_byte_alias_contracts
+test-units: test-byte-alias-contracts
+
 # #1105: checked U8/INT scalar arithmetic promotion through the source NanoISA emitter.
 test-units: test-u8-scalar-arithmetic-source
 .PHONY: test-u8-scalar-arithmetic-source
