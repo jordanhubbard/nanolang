@@ -280,6 +280,12 @@ records the download, checksum, package metadata and Debian quickstart.
 - [ ] Under [#1065](https://github.com/jordanhubbard/nanolang/issues/1065#issuecomment-8064770841) I qualify the standalone emitter build at my default ten-second C-seed shadow deadline. On Linux x86-64 at `700b888f8` I reach the deadline twice before the standalone Python suites start. My traced retry completes 1,024 shadows with zero assertion failures and stops during `nisa_emit_list_insert`.
 - [ ] Under [#986](https://github.com/jordanhubbard/nanolang/issues/986) I retain two imported global record controls that reach the C checker and fail field projection with an unknown nominal receiver on the `1806910d2` baseline.
 
+## My native matrix record snapshots ([#1831](https://github.com/jordanhubbard/nanolang/issues/1831))
+
+- [x] I select aggregate accounting with my record ownership helpers and keep snapshot allocation, collection and release balanced. My retained-layout regression reproduces both missing definitions before the fix and passes strict C11 after it. My sanitized accounting probe retains a rooted snapshot during collection and returns live bytes to zero at exit.
+- [x] I build and verify fresh Stage 1 on Linux x86-64. My unchanged `tests/test_matrix4.nano` runs both matrix shadows and exits zero in NanoVM and through my direct native driver. The verified module matches my reported SHA-256 `a412640ea028bf9274ab1b19b4c3f11a54ebcca8585de81805aeab1b52abfd60`. The baseline C reproduces both undeclared calls. My repaired C passes strict Clang 21.1.8 and executes with ASan, UBSan and leak detection at `-O0` and `-O2`. My direct native driver also passes with the same warnings and sanitizers at `-O1`.
+- [x] I pass my complete `test-nvm2c` gate on Linux x86-64 with Clang 21.1.8. I pass 2,483 execution assertions, 3,334 shape checks and 492 callable checks. I verify each original report's digest and ordered case list. `nanolang.app.test_matrix4` is case 85 of 237 in all four reports, and its source matches blob `65427fb63440800e5ae355bec285a2c482a68318` at `869f11634` and in my work tree. [#1081 corpus receipt](https://github.com/jordanhubbard/nanolang/issues/1081#issuecomment-8066152261)
+
 ## My byte conversion source routes (#1110)
 
 - [x] I retain the original fixture and record the public and internal conversion boundaries in [my byte conversion contract](SOURCE_BYTE_CONVERSION_CONTRACT.md). I link the original stage failure and retain independent production controls.

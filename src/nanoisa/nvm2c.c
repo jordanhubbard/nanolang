@@ -8809,6 +8809,10 @@ static char *nvm2c_emit_core(const NvmModule *mod, char *err, size_t err_len
     b.err = err;
     b.err_len = err_len;
     b.canonical_records = record_arrays || private_maps;
+    /* My retained layouts can select canonical owners without an allocation opcode. */
+    const bool need_record_snapshots = b.canonical_records ||
+        module_has_opcode(mod, OP_AGG_PACK) || module_has_opcode(mod, OP_CLOSURE_NEW) ||
+        module_has_opcode(mod, OP_ARR_POP) || module_has_opcode(mod, OP_ARR_GET);
     b.map_plan = map_plan;
     if (record_arrays || private_maps) b.has_maps = 1;
     b.record_width = 1;
@@ -8836,10 +8840,10 @@ static char *nvm2c_emit_core(const NvmModule *mod, char *err, size_t err_len
     /* The tagged map runtime also provides shared frame/aggregate root tracing.
      * Owned strings/aggregates need it even without map instructions. */
     if (b.has_owned_strings) b.has_maps = 1;
-    b.has_owned_aggregates = private_maps || (module_has_opcode(mod, OP_AGG_PACK) || module_has_opcode(mod, OP_CLOSURE_NEW) || module_has_opcode(mod, OP_ARR_POP) || module_has_opcode(mod, OP_ARR_GET)) ||
+    b.has_owned_aggregates = need_record_snapshots ||
         module_has_opcode(mod, OP_ARR_NEW) || module_has_opcode(mod, OP_ARR_LITERAL) ||
-        module_has_opcode(mod, OP_ARR_PUSH) || module_has_opcode(mod, OP_ARR_GET) ||
-        module_has_opcode(mod, OP_ARR_SET) || module_has_opcode(mod, OP_ARR_LEN) || module_has_opcode(mod, OP_ARR_SLICE) || module_has_opcode(mod, OP_ARR_REMOVE) || module_has_opcode(mod, OP_ARR_POP) ||
+        module_has_opcode(mod, OP_ARR_PUSH) || module_has_opcode(mod, OP_ARR_SET) ||
+        module_has_opcode(mod, OP_ARR_LEN) || module_has_opcode(mod, OP_ARR_SLICE) || module_has_opcode(mod, OP_ARR_REMOVE) ||
         module_uses_host(mod, "nhost_walk") || module_uses_host(mod, "nhost_bytes_from_string") ||
         module_uses_host(mod, "nhost_file_read_bytes") || module_uses_host(mod, "nhost_array_sort");
     for (uint32_t f = 0; f < mod->function_count; ++f) {
@@ -9325,7 +9329,7 @@ static char *nvm2c_emit_core(const NvmModule *mod, char *err, size_t err_len
                 "        if (op == 2) { if (a < 0) high -= ub; if (b < 0) high -= ua; }\n"
                 "    }\n"
                 "    return (ni64_pair){ni64_from_bits(low), ni64_from_bits(high)};\n}\n");
-        if ((module_has_opcode(mod, OP_AGG_PACK) || module_has_opcode(mod, OP_CLOSURE_NEW) || module_has_opcode(mod, OP_ARR_POP) || module_has_opcode(mod, OP_ARR_GET)) || module_has_opcode(mod, OP_AGG_GET) || module_has_opcode(mod, OP_LOAD_UPVALUE))
+        if (need_record_snapshots || module_has_opcode(mod, OP_AGG_GET) || module_has_opcode(mod, OP_LOAD_UPVALUE))
             nvm2c_puts(&b, "#include <string.h>\n");
         if (module_has_opcode(mod, OP_AGG_GET) || module_has_opcode(mod, OP_LOAD_UPVALUE)) nvm2c_puts(&b,
             "/* I retain binary64 bits in my existing 64-bit aggregate cells. */\n"
@@ -9520,7 +9524,7 @@ static char *nvm2c_emit_core(const NvmModule *mod, char *err, size_t err_len
             "    else printf(\"%g\", value);\n}\n");
         if (need_concat || need_cast || need_substr || need_trim || need_arr_lit || need_arr_get ||
             need_arr_push || need_iarr_new || need_sarr_new || need_agg_get ||
-            need_assert || need_rarr || b.has_maps || (module_has_opcode(mod, OP_AGG_PACK) || module_has_opcode(mod, OP_CLOSURE_NEW) || module_has_opcode(mod, OP_ARR_POP) || module_has_opcode(mod, OP_ARR_GET)) ||
+            need_assert || need_rarr || b.has_maps ||
             module_has_opcode(mod, OP_CAST_INT) || module_has_opcode(mod, OP_CAST_FLOAT)) {
             nvm2c_puts(&b, "#include <stdlib.h>\n#include <string.h>\n");
         } else if (need_string) {
@@ -9723,7 +9727,7 @@ static char *nvm2c_emit_core(const NvmModule *mod, char *err, size_t err_len
         if (b.canonical_records) nvm2c_puts(&b,
 #include "nvm2c_record_identity.inc"
         );
-        else if ((module_has_opcode(mod, OP_AGG_PACK) || module_has_opcode(mod, OP_CLOSURE_NEW) || module_has_opcode(mod, OP_ARR_POP) || module_has_opcode(mod, OP_ARR_GET))) nvm2c_puts(&b,
+        else if (need_record_snapshots) nvm2c_puts(&b,
             "typedef struct nrec_owned { nrec_t value; struct nrec_owned *next; } nrec_owned;\n"
             "static nrec_owned *nrec_owned_head;\n"
             "static inline const nrec_t *nrec_snapshot(nrec_t value) {\n"
@@ -9755,7 +9759,7 @@ static char *nvm2c_emit_core(const NvmModule *mod, char *err, size_t err_len
 #include "nvm2c_map_roots.inc"
             );
             if (b.has_owned_strings) emit_nstr_sweep(&b);
-            if (b.has_owned_aggregates) emit_nagg_sweep(&b, (module_has_opcode(mod, OP_AGG_PACK) || module_has_opcode(mod, OP_CLOSURE_NEW) || module_has_opcode(mod, OP_ARR_POP) || module_has_opcode(mod, OP_ARR_GET)));
+            if (b.has_owned_aggregates) emit_nagg_sweep(&b, need_record_snapshots);
             nvm2c_puts(&b,
                 "static inline size_t nheap_bytes_sum(size_t a, size_t z) {\n"
                 "    if (z > SIZE_MAX - a) NVM2C_ABORT();\n"
@@ -9935,7 +9939,8 @@ static char *nvm2c_emit_core(const NvmModule *mod, char *err, size_t err_len
             nvm2c_puts(&b, "    (void)nsarr_push;\n");
         if (module_has_opcode(mod, OP_ARR_PUSH) && b.has_integer_arrays)
             nvm2c_puts(&b, "    (void)narr_push;\n");
-        if ((module_has_opcode(mod, OP_AGG_PACK) || module_has_opcode(mod, OP_CLOSURE_NEW) || module_has_opcode(mod, OP_ARR_POP) || module_has_opcode(mod, OP_ARR_GET))) nvm2c_puts(&b, "    (void)nrec_snapshot;\n");
+        if (need_record_snapshots) nvm2c_puts(&b, "    (void)nrec_snapshot;\n");
+        if (b.canonical_records) nvm2c_puts(&b, "    (void)nrec_create;\n");
         if (module_has_opcode(mod, OP_ARR_SET)) nvm2c_puts(&b, "    (void)nrec_field_storage_matches;\n");
         if (module_uses_host(mod, "nhost_bytes_from_string")) nvm2c_puts(&b, "    (void)nhost_bytes_from_string;\n");
         if (module_uses_host(mod, "nhost_string_from_bytes")) nvm2c_puts(&b, "    (void)nhost_string_from_bytes;\n");
@@ -9974,7 +9979,7 @@ static char *nvm2c_emit_core(const NvmModule *mod, char *err, size_t err_len
             nvm2c_puts(&b, "    nfx_top = 0;\n");
             nvm2c_printf(&b, "    int result = nfx_halted ? (int)nfx_halt_result : (int)%s();\n    if (nfx_halted) result = (int)nfx_halt_result;\n", ename);
         } else nvm2c_printf(&b, "    int result = (int)%s();\n", ename);
-        if ((module_has_opcode(mod, OP_AGG_PACK) || module_has_opcode(mod, OP_CLOSURE_NEW) || module_has_opcode(mod, OP_ARR_POP) || module_has_opcode(mod, OP_ARR_GET))) nvm2c_puts(&b, "    nrec_release_snapshots();\n");
+        if (need_record_snapshots) nvm2c_puts(&b, "    nrec_release_snapshots();\n");
         if (b.has_maps) nvm2c_puts(&b, "    nmap_release_owned();\n");
         if (b.has_record_array_allocations) nvm2c_puts(&b, "    nrarr_release_owned();\n");
         if (b.has_string_arrays) nvm2c_puts(&b, "    nsarr_release_owned();\n");

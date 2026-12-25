@@ -6013,6 +6013,32 @@ static void test_array_set_aliases_bounds_and_types(void) {
     }
 }
 
+static void test_retained_record_snapshot_accounting(void) {
+    /* My unused record layout binds one array<int> field. The entry emits
+     * no aggregate or array instructions. */
+    const char *assembly =
+        ".types 1 0 0\n.entry main\n"
+        ".layouts \"0100000000000100ffffffff07000000ffffffffffffffff\"\n"
+        ".ownership \"030000000100000001000000010000000000000001000000ffffffff"
+        "040000000000000001000000020001001c0000000100000001000000ffffffff"
+        "01000000000000000000000000000000\"\n"
+        ".function main 0 0 0 int 1\nPUSH_I64 0\nRET\n.end\n";
+    NvmModule *module = assemble_ok(assembly, "retained array-field layout");
+    if (!module) return;
+    char *source = emit_or_fail(module, "I translate a retained array-field layout");
+    if (source) {
+        CHECK(strstr(source, "#define NREC_CANONICAL 1") != NULL,
+              "I use canonical record storage for the retained layout");
+        CHECK(strstr(source, "    nrec_release_snapshots();\n") != NULL,
+              "I release canonical record owners at exit");
+        int status = -1;
+        CHECK(compile_and_run(source, &status) == 0 && status == 0,
+              "I compile and run the canonical helpers with aggregate accounting");
+        free(source);
+    }
+    nvm_module_free(module);
+}
+
 static void test_wrapper_names_are_ordinary_string_data(void) {
     const char *values[] = {"bin/nano_vm", "nvm_blob", "prefix /* nano_vm */ suffix",
                             "prefix // nvm_blob", "\\\"nano_vm", "nvm_blob\\\\"};
@@ -6874,6 +6900,7 @@ int main(int argc, char **argv) {
     test_array_set_aliases_bounds_and_types();
     test_string_edges_run_as_native_c();
     test_wrapper_names_are_ordinary_string_data();
+    test_retained_record_snapshot_accounting();
     printf("\n[nvm2c] structured C11 from NanoISA...\n\n");
     test_1024_locals_compile_and_run();
     test_arity_exceeding_locals_is_refused();
