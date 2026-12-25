@@ -228,6 +228,26 @@ class SourceCharacterContracts(CharacterContracts, unittest.TestCase):
     artifact_directory = "character-source-" + compiler.name
     scope = "I execute Nano-source-created NanoISA and sanitized native products."
 
+    def test_dependency_cannot_claim_character_host(self):
+        cases = (
+            ("direct", 'module "foreign.nano" as foreign\n'
+                       'fn main()->int{assert (is_digit 48) return 0}\n'),
+            ("qualified", 'module "foreign.nano" as foreign\n'
+                          'fn main()->int{unsafe{assert (foreign.vm_is_digit 48)} return 0}\n'),
+            ("transitive", 'module "bridge.nano" as bridge\nfn main()->int{return 0}\n'),
+            ("duplicate", 'extern fn vm_is_digit(code:int)->bool\n'
+                          'module "foreign.nano" as foreign\n'
+                          'fn main()->int{assert (is_digit 48) return 0}\n'),
+        )
+        for label, source in cases:
+            for flags in (("--emit-nvm",), ()):
+                with self.subTest(case=label, flags=flags):
+                    work = self.workspace("dependency-host")
+                    (work / "foreign.nano").write_text("pub extern fn vm_is_digit(code:int)->bool\n")
+                    (work / "bridge.nano").write_text('module "foreign.nano" as foreign\n')
+                    self.refuse_source(work, source, self.compiler, flags,
+                                       r"I require the exact character host ABI for vm_is_digit")
+
     @patch.dict(os.environ, {"NANO_SHADOW_TRACE": "1"})
     def test_default_native_driver_runs_original_fixture(self):
         work = self.workspace("original-native")

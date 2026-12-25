@@ -4280,13 +4280,15 @@ shadow nisa_module_result {
     assert (== (nisa_module_result "___module_unrelated_probe") "")
 }
 
-fn nisa_module_declarations_valid(parser: Parser) -> bool {
+fn nisa_module_declarations_valid(parser: Parser, bound: bool) -> bool {
     let mut i: int = 0
     while (< i (parser_get_function_count parser)) {
         let function: ASTFunction = (parser_get_function parser i)
         let character: string = (nisa_character_host_result function.name)
         if (and (< function.body 0) (!= character "")) {
-            let mut valid: bool = (and (== function.param_count 1) (== function.return_type character))
+            # I merge the root last. A later source makes this declaration a foreign provider.
+            let dependency: bool = (and bound (!= (mb_source (+ (mb_owner function.line) 1)) ""))
+            let mut valid: bool = (and (not dependency) (and (== function.param_count 1) (== function.return_type character)))
             if valid { set valid (== (parser_get_let parser function.param_start).var_type "int") }
             if (not valid) {
                 let _: string = (nisa_fail (+ "I require the exact character host ABI for " function.name))
@@ -4325,7 +4327,7 @@ shadow nisa_module_declarations_valid {
         let _: int = (nisa_reset)
         let tokens: List<LexerToken> = (tokenize_string (at sources i) "metadata.nano" (diag_list_new))
         let parser: Parser = (parse_program tokens (list_LexerToken_length tokens) "metadata.nano")
-        assert (== (nisa_module_declarations_valid parser) (< i 4))
+        assert (== (nisa_module_declarations_valid parser false) (< i 4))
         if (>= i 4) { assert (str_contains nisa_err "module introspection signature") }
         set i (+ i 1)
     }
@@ -4342,9 +4344,21 @@ shadow nisa_module_declarations_valid {
         let _: int = (nisa_reset)
         let tokens: List<LexerToken> = (tokenize_string (at character_declarations index) "character.nano" (diag_list_new))
         let parser: Parser = (parse_program tokens (list_LexerToken_length tokens) "character.nano")
-        assert (== (nisa_module_declarations_valid parser) (< index 4))
+        assert (== (nisa_module_declarations_valid parser false) (< index 4))
         if (>= index 4) { assert (str_contains nisa_err "exact character host ABI") }
     }
+    let _: int = (nisa_reset)
+    let source: string = (+ (at character_declarations 0) "\nfn main()->int{return 0}")
+    let tokens: List<LexerToken> = (tokenize_string source "character.nano" (diag_list_new))
+    let parser: Parser = (parse_program tokens (list_LexerToken_length tokens) "character.nano")
+    (mb_reset [1])
+    (mb_set_sources ["/root.nano"])
+    assert (nisa_module_declarations_valid parser true)
+    (mb_reset [1, 2])
+    (mb_set_sources ["/dependency.nano", "/root.nano"])
+    assert (not (nisa_module_declarations_valid parser true))
+    assert (str_contains nisa_err "exact character host ABI for vm_is_digit")
+    (mb_reset [])
     let _: int = (nisa_reset)
 }
 
@@ -9916,7 +9930,7 @@ fn nisa_emit_shadows_native_inner(parser: Parser, first_shadow: int, bound: bool
     let _: int = (nisa_reset)
     set nisa_native_owner native_owner
     set nisa_native_artifact native_artifact
-    if (not (nisa_module_declarations_valid parser)) { return "" }
+    if (not (nisa_module_declarations_valid parser bound)) { return "" }
     set nisa_program_mode true
     let count: int = parser.shadows_count
     if (or (< first_shadow 0) (> first_shadow count)) {
@@ -10027,7 +10041,7 @@ fn nisa_emit_module_nasm(parser: Parser, program: bool, bound: bool) -> string {
 fn nisa_emit_module_context(parser: Parser, program: bool, bound: bool, context: array<CheckedAdvisoryOutput>, allow_shadow_entry: bool) -> string {
     if (> parser.services_count 0) { return (nisa_fail "I have not resolved File service declarations for this consumer.") }
     let _: int = (nisa_reset)
-    if (not (nisa_module_declarations_valid parser)) { return "" }
+    if (not (nisa_module_declarations_valid parser bound)) { return "" }
     set nisa_program_mode program
     let synthetic_main: bool = (and program (and (< (nisa_fn_index parser "main") 0) allow_shadow_entry))
     let mut selected_owned: bool = (nanoisa_has_borrows parser)
