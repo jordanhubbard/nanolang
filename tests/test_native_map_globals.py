@@ -1,6 +1,7 @@
 """I preserve tagged map globals across calls, mutation and collection."""
 from pathlib import Path
 import os
+import shlex
 import subprocess
 import tempfile
 import unittest
@@ -34,7 +35,7 @@ class NativeMapGlobals(unittest.TestCase):
                 return
             for command in ([ROOT/'bin/nanoisa', 'asm', nasm, '-o', nvm],
                             [ROOT/'bin/nvm2c', nvm, '-o', source],
-                            ['cc', '-std=c11', '-Wall', '-Wextra', '-Werror', '-g',
+                            [*shlex.split(os.environ.get('CC', 'cc')), '-std=c11', '-Wall', '-Wextra', '-Werror', '-g',
                              '-fsanitize=address,undefined', '-fno-sanitize-recover=all', source, '-o', binary]):
                 result = self.command(command)
                 self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
