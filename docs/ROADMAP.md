@@ -196,6 +196,9 @@ records the download, checksum, package metadata and Debian quickstart.
 - [x] I preserve a declared record at mutable binding writes and function-value arguments. My baseline C VM seed published a same-shaped incompatible assignment, and both baseline C seeds refused a valid anonymous function-value argument. Both repaired seeds and my C-built Nano compiler execute the matching values, run both unchanged original fixtures, and refuse the incompatible writes and arguments with prior output intact. My actual native Nano checker runs 19 production controls.
 - [ ] I verify the work branch through both fresh stages on Linux and Apple. I select both original C units, array and NanoVirt alias gates, and the complete translator gate in the integrated workflow. [#1101](https://github.com/jordanhubbard/nanolang/issues/1101) records the qualification pins. [#1081](https://github.com/jordanhubbard/nanolang/issues/1081) tracks the full-route result and budgets.
 - [ ] I carry declared anonymous record context into continuing match value arms under [#1829](https://github.com/jordanhubbard/nanolang/issues/1829). Both C seeds currently refuse brace-only arms inside a typed record binding.
+  - [ ] I reproduce the E001 refusal at `f648e9463160f1c551ec7f7f06af241bf0113854` in both C seeds and check that each keeps its previous output.
+  - [ ] I resolve brace-only values against the declared record in continuing match arms. I check malformed literals, preserve already-named values and distinguish same-spelled records from separate modules.
+  - [ ] I run both C seeds and my self-hosted compiler on integer and union matches. I verify and execute the NanoVM products, run native products and check that refusals preserve prior output.
 
 ## My standalone bang source routes (#1108)
 
