@@ -86,22 +86,24 @@ fn check_byte_conversion_contracts() -> void {
         "fn main()->string{return (string_from_bytes (bytes_from_string \"Hi\"))}",
         "fn main()->string{return (string_from_bytes [])}",
         "fn keep(value:int)->int{return value} fn main()->int{let bytes_from_string:fn(int)->int=keep return (bytes_from_string 7)}",
+        "fn main()->string{let octet:u8=65 return (string_from_bytes (at [[octet]] 0))}",
         "fn main()->int{(bytes_from_string) return 0}",
         "fn main()->int{(bytes_from_string true) return 0}",
         "fn main()->int{(bytes_from_string \"Hi\" \"extra\") return 0}",
         "fn main()->int{(string_from_bytes) return 0}",
         "fn main()->int{(string_from_bytes [1]) return 0}",
         "fn main()->int{(string_from_bytes [true]) return 0}",
-        "fn main()->int{(string_from_bytes [] []) return 0}"
+        "fn main()->int{(string_from_bytes [] []) return 0}",
+        "fn main()->int{let wrong:array<int> = (bytes_from_string \"Hi\") return 0}"
     ]
     for index in (range 0 (array_length sources)) {
         let tokens: List<LexerToken> = (tokenize_string (at sources index) "byte-conversion.nano" (list_CompilerDiagnostic_new))
         let parsed: Parser = (parse_program tokens (list_LexerToken_length tokens) "byte-conversion.nano")
         assert (not (parser_has_error parsed))
         let checked: TypecheckPhaseOutput = (typecheck_phase parsed "byte-conversion.nano")
-        assert (== checked.had_error (>= index 3))
-        assert (== (> checked.environment.error_count 0) (>= index 3))
-        assert (== (> (list_CompilerDiagnostic_length checked.diagnostics) 0) (>= index 3))
+        assert (== checked.had_error (>= index 4))
+        assert (== (> checked.environment.error_count 0) (>= index 4))
+        assert (== (> (list_CompilerDiagnostic_length checked.diagnostics) 0) (>= index 4))
     }
 }
 shadow check_byte_conversion_contracts { (check_byte_conversion_contracts) }

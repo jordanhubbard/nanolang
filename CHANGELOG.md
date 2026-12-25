@@ -5153,3 +5153,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T07:58:18Z] I retain and checksum the advanced collection product executed on each source 869 replay route. (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T08:02:34Z] I widen a byte at a typed direct source call and run my unchanged decoder through both NanoLang-produced routes (#1145). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T08:04:31Z] I restore my complete standalone bang qualification gates and focused deadline. (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-25T08:07:14Z] I preserve exact byte-conversion expressions and legacy integer writes across source and native routes (task:01a274ef, by:Software Engineer/software_engineer)

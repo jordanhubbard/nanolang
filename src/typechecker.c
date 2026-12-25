@@ -1631,6 +1631,14 @@ static TypeInfo *copy_generic_argument_info(ASTNode *expr, Environment *env, uns
         const char *name = expr->as.call.name;
         Function *function = env_get_function_at(env, name, expr->line, expr->column);
         if (!function || (!function->body && !function->is_extern)) {
+            if (expr->as.call.arg_count == 2 &&
+                (!strcmp(name, "at") || !strcmp(name, "array_get"))) {
+                TypeInfo *outer = copy_generic_argument_info(expr->as.call.args[0], env, depth + 1);
+                TypeInfo *inner = outer && outer->base_type == TYPE_ARRAY
+                    ? copy_payload_type_info(outer->element_type) : NULL;
+                free_payload_type_info(outer);
+                if (inner) return inner;
+            }
             if (array_keeps_receiver_elements(name))
                 return copy_generic_argument_info(expr->as.call.args[0], env, depth + 1);
             if (!strcmp(name, "array_concat") && expr->as.call.arg_count == 2) {
@@ -2766,6 +2774,38 @@ static bool effect_value_matches(ASTNode *value, const TypeInfo *expected,
     return effect_argument_matches(value, expected, env);
 }
 
+/* I check storage identity on every path that can reach the decoder. */
+static bool exact_byte_array_operand(ASTNode *value, Environment *env, unsigned depth) {
+    if (!value || depth > 128) return false;
+    if (ast_always_returns(value)) return true;
+    if (value->type == AST_BLOCK) {
+        int count = value->as.block.count;
+        return count > 0 &&
+            exact_byte_array_operand(value->as.block.statements[count - 1], env, depth + 1);
+    }
+    if (value->type == AST_IF)
+        return exact_byte_array_operand(value->as.if_stmt.then_branch, env, depth + 1) &&
+               exact_byte_array_operand(value->as.if_stmt.else_branch, env, depth + 1);
+    if (value->type == AST_COND) {
+        for (int i = 0; i < value->as.cond_expr.clause_count; ++i)
+            if (!exact_byte_array_operand(value->as.cond_expr.values[i], env, depth + 1))
+                return false;
+        return exact_byte_array_operand(value->as.cond_expr.else_value, env, depth + 1);
+    }
+    if (value->type == AST_MATCH) {
+        for (int i = 0; i < value->as.match_expr.arm_count; ++i)
+            if (!exact_byte_array_operand(value->as.match_expr.arm_bodies[i], env, depth + 1))
+                return false;
+        return value->as.match_expr.arm_count > 0;
+    }
+    TypeInfo *array = copy_generic_argument_info(value, env, depth);
+    TypeInfo element = {.base_type = TYPE_U8};
+    TypeInfo expected = {.base_type = TYPE_ARRAY, .element_type = &element};
+    bool matches = reduce_types_exact(array, &expected, env, 0);
+    free_payload_type_info(array);
+    return matches;
+}
+
 static Type check_perform(ASTNode *expr, Environment *env) {
     const char *effect_name = expr->as.effect_op.effect_name;
     const char *op_name = expr->as.effect_op.op_name;
@@ -3465,9 +3505,20 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
                         argument->as.array_literal.element_count == 0)
                         argument->as.array_literal.element_type = TYPE_U8;
                     Type actual = check_expression(argument, env);
-                    if (encode && actual == TYPE_STRING) return TYPE_ARRAY;
+                    if (encode && actual == TYPE_STRING) {
+                        TypeInfo element = {.base_type = TYPE_U8};
+                        TypeInfo result = {.base_type = TYPE_ARRAY, .element_type = &element};
+                        if (value_context && value_context->base_type == TYPE_ARRAY &&
+                            !reduce_types_exact(value_context, &result, env, 0)) {
+                            emit_context_error("E001 TYPE MISMATCH", expr->line, expr->column, 1,
+                                "I require an array<u8> result for bytes_from_string.",
+                                "Use array<u8> for the result.");
+                            return TYPE_UNKNOWN;
+                        }
+                        return TYPE_ARRAY;
+                    }
                     if (!encode && actual == TYPE_ARRAY &&
-                        infer_array_element_type(argument, env) == TYPE_U8) return TYPE_STRING;
+                        exact_byte_array_operand(argument, env, 0)) return TYPE_STRING;
                 }
                 emit_context_error("E001 TYPE MISMATCH", expr->line, expr->column, 1,
                     encode ? "I require one string operand for bytes_from_string." :

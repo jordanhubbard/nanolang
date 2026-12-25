@@ -5601,6 +5601,8 @@ fn check_byte_conversion(parser: Parser, call: ASTCall, name: string, symbols: a
 shadow check_byte_conversion {
     let good: Parser = (resource_test_parser "fn main()->string{return (string_from_bytes [])}")
     assert (not (typecheck_phase good "byte.nano").had_error)
+    let nested: Parser = (resource_test_parser "fn main()->string{let octet:u8=65 return (string_from_bytes (at [[octet]] 0))}")
+    assert (not (typecheck_phase nested "byte.nano").had_error)
     let bad: Parser = (resource_test_parser "fn main()->string{return (string_from_bytes [1])}")
     assert (typecheck_phase bad "byte.nano").had_error
 }
@@ -5867,7 +5869,7 @@ fn check_expr_node(parser: Parser, node_id: int, node_type: int, symbols: array<
                     if (== arr.element_type "") {
                         let arr_t: NSType = (check_expr_node parser first_arg.node_id first_arg.node_type symbols diags file_name)
                         if (== arr_t.kind TypeKind.TYPE_ARRAY) {
-                            if (and (== arr_t.element_type_kind TypeKind.TYPE_UNION) (!= arr_t.element_type_name "")) {
+                            if (and (or (== arr_t.element_type_kind TypeKind.TYPE_ARRAY) (== arr_t.element_type_kind TypeKind.TYPE_UNION)) (!= arr_t.element_type_name "")) {
                                 return (type_from_string_with_parser parser arr_t.element_type_name)
                             }
                             return NSType {
@@ -5878,13 +5880,7 @@ fn check_expr_node(parser: Parser, node_id: int, node_type: int, symbols: array<
                             }
                         } else { (print "") }
                     } else {
-                        let elem_t: NSType = (type_from_string_with_parser parser arr.element_type)
-                        return NSType {
-                            kind: elem_t.kind,
-                            name: elem_t.name,
-                            element_type_kind: TypeKind.TYPE_UNKNOWN,
-                            element_type_name: ""
-                        }
+                        return (type_from_string_with_parser parser arr.element_type)
                     }
                 } else {
                     let arr_t: NSType = (check_expr_node parser first_arg.node_id first_arg.node_type symbols diags file_name)

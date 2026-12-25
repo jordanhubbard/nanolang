@@ -6035,7 +6035,8 @@ static void emit_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t idx,
                 scalar_value_expression(b, boxed, sizeof boxed, vk, val);
                 if (b->failed) goto done;
                 char expr[192];
-                snprintf(expr, sizeof expr, ak == NVM2C_VK_NARR ? "nchild_array_push(a[%d], %s)" : "narr_push(a[%d], nvalue_require_byte(%s))", arr, boxed);
+                snprintf(expr, sizeof expr, ak == NVM2C_VK_NARR ? "nchild_array_push(a[%d], %s)" :
+                    "nvalue_byte_array_push(a[%d], %s)", arr, boxed);
                 stack_push_iarray(b, &st, expr, ak);
                 break;
             }
@@ -7128,12 +7129,14 @@ static void emit_array_sort(Nvm2cBuf *b) {
         "    narr_t source = raw;\n"
         "    if (source->len > INT64_MAX || (source->len && !source->data) ||\n"
         "        (source->owner && (source->owner->data != source->data || source->len > source->owner->cap))) NVM2C_ABORT();\n"
+        "    if (kind == 1 && source->legacy_byte_words) kind = 0;\n"
         "    if (kind == 1 || kind == 3) {\n"
         "        int64_t limit = kind == 1 ? 255 : 1;\n"
         "        for (size_t i = 0; i < source->len; ++i)\n"
         "            if (source->data[i] < 0 || source->data[i] > limit) NVM2C_ABORT();\n"
         "    }\n"
         "    narr_t result = narr_new();\n"
+        "    result->legacy_byte_words = source->legacy_byte_words;\n"
         "    narr_reserve(result, source->len);\n"
         "    if (source->len) memcpy(result->data, source->data, source->len * sizeof *source->data);\n"
         "    result->len = source->len;\n"
@@ -7506,6 +7509,15 @@ static void emit_tagged_array_helpers(Nvm2cBuf *b, int int_push, int string_push
         int_get ? "narr_get((narr_t)a.text, at)" : "((narr_t)a.text)->data[at]",
         string_get ? "nsarr_get((nsarr_t)a.text, at)" : "((nsarr_t)a.text)->data[at]");
     nvm2c_puts(b,
+        "static inline int64_t nvalue_byte_array_word(narr_t array, nmap_value value) {\n"
+        "    if (value.kind != 1 && value.kind != 2) NVM2C_ABORT();\n"
+        "    return array->legacy_byte_words ? value.integer : (uint8_t)value.integer;\n"
+        "}\n");
+    if (int_push) nvm2c_puts(b,
+        "static inline narr_t nvalue_byte_array_push(narr_t array, nmap_value value) {\n"
+        "    return narr_push(array, nvalue_byte_array_word(array, value));\n"
+        "}\n");
+    nvm2c_puts(b,
         "static inline nmap_value nvalue_array_set(nmap_value a, int64_t index, nmap_value value) {\n"
         "    if (a.integer == 6) NVM2C_ABORT();\n"
         "    if (index < 0 || (uint64_t)index >= (uint64_t)nvalue_array_len(a)) NVM2C_ABORT();\n"
@@ -7519,7 +7531,7 @@ static void emit_tagged_array_helpers(Nvm2cBuf *b, int int_push, int string_push
     nvm2c_puts(b, b->has_integer_arrays ? "        nchild_array_set((narr_t)a.text, at, value);\n" : "        NVM2C_ABORT();\n");
     nvm2c_puts(b,
         "    }\n"
-        "    else if (a.integer == 15) ((narr_t)a.text)->data[at] = nvalue_require_byte(value);\n"
+        "    else if (a.integer == 15) ((narr_t)a.text)->data[at] = nvalue_byte_array_word((narr_t)a.text, value);\n"
         "    else if (a.integer == 10) ((narr_t)a.text)->data[at] = nvalue_require_bool(value);\n"
         "    else if (a.integer == 12) ((narr_t)a.text)->data[at] = nvalue_from_float(nvalue_require_float(value)).integer;\n"
         "    else ((nsarr_t)a.text)->data[at] = nvalue_require_string(value);\n"
@@ -7529,7 +7541,7 @@ static void emit_tagged_array_helpers(Nvm2cBuf *b, int int_push, int string_push
     if (int_push) nvm2c_puts(b,
         "    if (a.integer == 3) { narr_push((narr_t)a.text, nvalue_require_int(value)); return a; }\n"
         "    if (a.integer == 16) { nchild_array_push((narr_t)a.text, value); return a; }\n"
-        "    if (a.integer == 15) { narr_push((narr_t)a.text, nvalue_require_byte(value)); return a; }\n"
+        "    if (a.integer == 15) { nvalue_byte_array_push((narr_t)a.text, value); return a; }\n"
         "    if (a.integer == 14) { ncall_array_push((narr_t)a.text, value); return a; }\n"
         "    if (a.integer == 10) { narr_push((narr_t)a.text, nvalue_require_bool(value)); return a; }\n"
         "    if (a.integer == 12) { narr_push((narr_t)a.text, nvalue_from_float(nvalue_require_float(value)).integer); return a; }\n");
@@ -7803,7 +7815,7 @@ static void emit_host_string_from_bytes(Nvm2cBuf *b) {
         "        bytes->len > bytes->owner->cap)) NVM2C_ABORT();\n"
         "    char *text = nstr_allocate(bytes->len);\n"
         "    for (size_t i = 0; i < bytes->len; ++i) {\n"
-        "        if ((uint64_t)bytes->data[i] > UINT8_MAX) NVM2C_ABORT();\n"
+        "        if (!bytes->legacy_byte_words && (uint64_t)bytes->data[i] > UINT8_MAX) NVM2C_ABORT();\n"
         "        ((unsigned char *)text)[i] = (unsigned char)bytes->data[i];\n"
         "    }\n"
         "    return text;\n}\n");

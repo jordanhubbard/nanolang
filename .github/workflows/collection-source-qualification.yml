@@ -25,6 +25,7 @@ on:
       - tests/test_setenv_shadow.nano
       - tests/test_std_modules_simple.nano
       - tests/test_byte_conversion_contracts.py
+      - tests/test_native_byte_arrays.py
       - tests/test_bytes_conversion.nano
       - tests/test_async_source_contracts.py
       - tests/test_legacy_bang_contracts.py
@@ -222,13 +223,21 @@ jobs:
           export NANO_NATIVE_TEST_CC="$CC"
           python3 -m unittest -v tests.test_collection_source_routes             2>&1 | tee .test_output/collection-qualification/focused.log
 
-      - name: Verify byte conversion through both seeds and both fresh stages
+      - name: Verify byte conversion through both seeds and native storage
+        if: always() && steps.bootstrap.outcome != 'skipped'
+        run: |
+          set -o pipefail
+          export NANO_NATIVE_TEST_CC="$CC"
+          make -f Makefile.gnu -j2 CC="$CC" test-byte-conversion-cseed test-native-byte-arrays \
+            2>&1 | tee .test_output/collection-qualification/byte-conversion-seeds.log
+
+      - name: Verify byte conversion through both fresh stages
         if: always() && steps.bootstrap.outcome == 'success'
         run: |
           set -o pipefail
           export NANO_NATIVE_TEST_CC="$CC"
-          make -f Makefile.gnu -j2 CC="$CC" test-byte-conversion-cseed test-byte-conversion-stages \
-            2>&1 | tee .test_output/collection-qualification/byte-conversion.log
+          make -f Makefile.gnu -j2 CC="$CC" test-byte-conversion-stages \
+            2>&1 | tee .test_output/collection-qualification/byte-conversion-stages.log
 
       - name: Verify environment contracts through both fresh stages
         if: always() && steps.bootstrap.outcome == 'success'
@@ -365,6 +374,10 @@ jobs:
             .test_output/source-checker-component/**/*.stdout
             .test_output/source-checker-component/**/*.stderr
             .test_output/array-sort-*/
+            .test_output/byte-conversion-*/**/*.json
+            .test_output/byte-conversion-*/**/*.jsonl
+            .test_output/byte-conversion-*/**/*.stdout
+            .test_output/byte-conversion-*/**/*.stderr
             .test_output/retirement/capture-toolchain.json
             bin/nanoc_bootstrap.json
             obj/bootstrap-nanoisa/run-*/manifest.json
