@@ -11,8 +11,7 @@ import shutil
 import subprocess
 import tarfile
 
-ORIGINAL = "43deef317e7db6e62c70e9159eef81dcbabf694d"
-LATE_REAP = "cbbfdcb70cb192abaf3f043fe07b7c8e7fa99db2"
+ORIGINAL = "cbbfdcb70cb192abaf3f043fe07b7c8e7fa99db2"
 TOOLS = ("nanoc_c", "nano_vm", "nvm2c", "nanoisa", "nano_virt")
 SCHEMA = (
     "src_nano/generated/compiler_schema.nano", "src_nano/generated/compiler_ast.nano",
@@ -160,7 +159,6 @@ def main():
             for name, tests in GATES.items():
                 extra = None
                 if name == "late-reap":
-                    overlay(LATE_REAP, ["tests/test_shadow_reap_deadline.py"])
                     # The original fixture places -O1 after CC. Supply the profile to
                     # the runtime consumer after that argument, without editing the fixture.
                     wrapper = out / "runtime-cc"
@@ -198,7 +196,7 @@ def main():
         run["exit"] == 0 for run in commands.values()
     )
     receipt = {
-        "source": source, "baseline_tests": ORIGINAL, "late_reap_tests": LATE_REAP,
+        "source": source, "baseline_tests": ORIGINAL,
         "profile": mode, "compiler": subprocess.check_output([compiler, "--version"], text=True),
         "host": list(os.uname()), "compiler_flags": flags,
         "sanitizers": {k: environment[k] for k in ("ASAN_OPTIONS", "UBSAN_OPTIONS") if k in environment},
