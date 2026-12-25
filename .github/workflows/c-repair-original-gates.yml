@@ -193,6 +193,32 @@ jobs:
           assert len(q['steps'])==17 and all(r['exit_code']==0 for r in q['steps'])
           assert Path('bin/nanoc_stage1.nvm').read_bytes()==Path('bin/nanoc_stage2.nvm').read_bytes()
           PY
+      - name: Replay my emission scope and affine gates with the fresh compiler generations
+        if: matrix.gate == 'bootstrap'
+        timeout-minutes: 30
+        env:
+          ASAN_OPTIONS: detect_leaks=0
+          NANO_SHADOW_TRACE: '1'
+        run: |
+          set -o pipefail
+          export NANO_NATIVE_TEST_CC="${CC:-cc}" NANOLANG_ROOT="$PWD" NANO_MODULE_PATH="$PWD/modules"
+          export TMPDIR="$RUNNER_TEMP/nano-emission-scopes"
+          mkdir -p "$TMPDIR"
+          cat > "$TMPDIR/nanoc-pure" <<'SH'
+          #!/bin/sh
+          exec "$NANOLANG_ROOT/bin/nano_vm" "$NANOLANG_ROOT/bin/nanoc_seed.nvm" -- "$@"
+          SH
+          chmod +x "$TMPDIR/nanoc-pure"
+          export NANOLANG_SELFHOST_COMPILER="$TMPDIR/nanoc-pure"
+          export NANOLANG_TRANSLATOR_SOURCE_MODULE="$PWD/bin/nanoc_seed.nvm"
+          make -f Makefile.gnu -j2 CC="${CC:-cc}" -o bin/nanoc_c -o bin/nano_virt -o bin/nano_vm -o bin/nvm2c -o bin/nano_aot_runtime.o test-nanovirt-emission-scopes test-nanolang-translator-affine-state test-nanolang-translator-functions test-nanolang-translator-ownership test-nanolang-translator-affine-graph test-affine-state 2>&1 | tee .test_output/c-repair-original-gates/scope-seed-and-affine.log
+          unset NANOLANG_TRANSLATOR_SOURCE_MODULE
+          for stage in nanoc_stage1 nanoc_stage2; do
+            export NANOLANG_SELFHOST_COMPILER="$PWD/bin/$stage"
+            export NANOLANG_TRANSLATOR_SOURCE_COMPILER="$NANOLANG_SELFHOST_COMPILER"
+            python3 -m unittest -v tests.test_nanovirt_emission_scopes 2>&1 | tee ".test_output/c-repair-original-gates/scope-$stage.log"
+          done
+          python3 -m unittest -v tests.test_nanovirt_parameter_scope 2>&1 | tee .test_output/c-repair-original-gates/same-line-parameters.log
       - name: Execute the original native compiler and emitter suites
         id: native_suites
         if: matrix.gate == 'bootstrap'
