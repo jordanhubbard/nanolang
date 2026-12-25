@@ -35,8 +35,10 @@ on:
       - modules/std/collections/**
       - src/parser.c
       - src/nanovm/vm_builtins.c
+      - src/nanovm/vm_ffi.c
       - src/nanoisa/nvm2c.c
       - src/stdlib_runtime.c
+      - src/transpiler.c
       - src/typechecker.c
       - src/transpiler_iterative_v3_twopass.c
       - src/nanovirt/codegen.c

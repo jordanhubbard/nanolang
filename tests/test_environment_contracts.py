@@ -137,7 +137,7 @@ RAW = '''.entry main
 .import "" "nl_os_getenv" string string
 .import "" "getenv" string string
 .import "" "nl_os_unsetenv" int string
-.function main 0 1 0 int 1
+.function main 0 2 0 int 1
 PUSH_STR key
 PUSH_STR first
 CALL_EXTERN 0
@@ -160,6 +160,8 @@ STR_EQ
 ASSERT
 PUSH_STR key
 CALL_EXTERN 3
+DUP
+STORE_LOCAL 1
 PUSH_STR second
 STR_EQ
 ASSERT
@@ -172,8 +174,18 @@ LOAD_LOCAL 0
 PUSH_STR first
 STR_EQ
 ASSERT
+LOAD_LOCAL 1
+PUSH_STR second
+STR_EQ
+ASSERT
 PUSH_STR key
 CALL_EXTERN 1
+STR_LEN
+PUSH_I64 0
+I64_EQ
+ASSERT
+PUSH_STR key
+CALL_EXTERN 3
 STR_LEN
 PUSH_I64 0
 I64_EQ
