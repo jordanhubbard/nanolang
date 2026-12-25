@@ -28,6 +28,12 @@ on:
       - tests/test_bytes_conversion.nano
       - tests/test_async_source_contracts.py
       - tests/test_legacy_bang_contracts.py
+      - tests/test_source_checker_component.py
+      - tests/test_embedded_nano_identifiers.py
+      - tests/nanoisa/fixture_identifier_lexer.c
+      - scripts/check_embedded_nano_identifiers.py
+      - tests/test_selfhost_function_values.py
+      - tests/test_source_owned_float_arrays.py
       - tests/test_array_sort_contracts.py
       - tests/test_stdlib_arrays.nano
       - src/nanoisa/nvm2c.c
@@ -40,6 +46,8 @@ on:
       - tests/test_hashmap_set_advanced.nano
       - modules/std/collections/**
       - src/parser.c
+      - src/lexer.c
+      - Makefile.gnu
       - src/nanovm/vm_builtins.c
       - src/nanovm/vm_ffi.c
       - src/nanoisa/nvm2c.c
@@ -114,8 +122,61 @@ jobs:
             2>&1 | tee .test_output/collection-qualification/bootstrap.log
           shasum -a 256 bin/{nanoc_c,nano_virt,nano_vm,nvm2c,nanoisa,nano_aot_runtime.o,nanoc_seed.nvm,nanoc_stage{1,2},nanoc_stage{1,2}.nvm} \
             tests/test_hashmap_set_advanced.nano tests/test_async.nano tests/unit/test_match_orpatterns.nano \
-            tests/test_stdlib_arrays.nano \
+            tests/test_stdlib_arrays.nano tests/test_symbol_scoping.nano src_nano/compiler/lexer.nano \
             > .test_output/collection-qualification/products.sha256
+
+      - name: Verify standalone bang through both seeds and both fresh stages
+        if: always() && steps.bootstrap.outcome == 'success'
+        timeout-minutes: 45
+        run: |
+          set -o pipefail
+          export NANO_NATIVE_TEST_CC="$CC"
+          export NANO_SHADOW_TIMEOUT_SECONDS=120 NANO_SHADOW_TRACE=1
+          evidence=.test_output/collection-qualification
+          status=0
+          python3 -m unittest -v tests.test_legacy_bang_contracts.CSeedBangContracts \
+            2>&1 | tee "$evidence/bang-seeds.log" || status=1
+          for stage in 1 2; do
+            NANO_BANG_COMPILER="$PWD/bin/nanoc_stage$stage" \
+              python3 -m unittest -v tests.test_legacy_bang_contracts.SourceBangContracts \
+                2>&1 | tee "$evidence/bang-stage$stage.log" || status=1
+          done
+          exit "$status"
+
+      - name: Execute the original C lexer and native source checker controls
+        if: always() && steps.bootstrap.outcome != 'skipped'
+        run: |
+          set -o pipefail
+          evidence=.test_output/collection-qualification
+          status=0
+          make -f Makefile.gnu CC="$CC" test-embedded-nano-identifiers \
+            2>&1 | tee "$evidence/bang-lexer.log" || status=1
+          if make -f Makefile.gnu CC="$CC" bin/nanoc_c \
+              2>&1 | tee "$evidence/bang-checker-build.log"; then
+            python3 -m unittest -v tests.test_source_checker_component \
+              2>&1 | tee "$evidence/bang-checker.log" || status=1
+          else
+            status=1
+          fi
+          exit "$status"
+
+      - name: Execute the complete original translator regression gate
+        if: always() && steps.bootstrap.outcome != 'skipped'
+        timeout-minutes: 45
+        run: |
+          set -o pipefail
+          export NANO_NATIVE_TEST_CC="$CC"
+          make -f Makefile.gnu -j2 -k CC="$CC" test-nvm2c \
+            2>&1 | tee .test_output/collection-qualification/bang-translator.log
+
+      - name: Execute both original array alias routes
+        if: always() && steps.bootstrap.outcome != 'skipped'
+        timeout-minutes: 30
+        run: |
+          set -o pipefail
+          export NANO_NATIVE_TEST_CC="$CC"
+          make -f Makefile.gnu -j2 CC="$CC" test-array-builtin-aliases \
+            2>&1 | tee .test_output/collection-qualification/bang-array-aliases.log
 
       - name: Replay original C-produced imports and result payloads
         if: always() && steps.bootstrap.outcome != 'skipped'
@@ -267,22 +328,6 @@ jobs:
           fi
           exit "$status"
 
-      - name: Verify standalone bang through both seeds and both fresh stages
-        if: always() && steps.bootstrap.outcome == 'success'
-        run: |
-          set -o pipefail
-          export NANO_NATIVE_TEST_CC="$CC"
-          evidence=.test_output/collection-qualification
-          status=0
-          python3 -m unittest -v tests.test_legacy_bang_contracts.CSeedBangContracts \
-            2>&1 | tee "$evidence/bang-seeds.log" || status=1
-          for stage in 1 2; do
-            NANO_BANG_COMPILER="$PWD/bin/nanoc_stage$stage" \
-              python3 -m unittest -v tests.test_legacy_bang_contracts.SourceBangContracts \
-              2>&1 | tee "$evidence/bang-stage$stage.log" || status=1
-          done
-          exit "$status"
-
       - name: Verify direct function import visibility
         if: always() && steps.bootstrap.outcome != 'skipped'
         run: |
@@ -315,6 +360,10 @@ jobs:
             .test_output/bang-*/**/*.jsonl
             .test_output/bang-*/**/*.stdout
             .test_output/bang-*/**/*.stderr
+            .test_output/source-checker-component/**/*.json
+            .test_output/source-checker-component/**/*.jsonl
+            .test_output/source-checker-component/**/*.stdout
+            .test_output/source-checker-component/**/*.stderr
             .test_output/array-sort-*/
             .test_output/retirement/capture-toolchain.json
             bin/nanoc_bootstrap.json

@@ -30,7 +30,7 @@ class OrPatternContracts:
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         return result
 
-    def exercise(self, source, expected='', *, source_path=None, check_direct=False):
+    def exercise(self, source, expected='', *, source_path=None, check_direct=False, expected_opcode=None):
         output = ROOT/'.test_output'/self.artifact_directory
         output.mkdir(parents=True, exist_ok=True)
         work = Path(tempfile.mkdtemp(prefix=self._testMethodName+'-', dir=output))
@@ -39,6 +39,8 @@ class OrPatternContracts:
             path.write_text(source)
         providers = [path, self.compiler, ROOT/'bin/nano_vm', ROOT/'bin/nvm2c',
                      ROOT/'bin/nano_aot_runtime.o']
+        if expected_opcode is not None:
+            providers.append(BIN / 'nanoisa')
         if self.direct_seed and check_direct:
             providers.append(BIN / "nanoc_c")
         before = {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in providers}
@@ -47,6 +49,9 @@ class OrPatternContracts:
         try:
             self.command(work, 'emit', [providers[1], path, '--emit-nvm', '-o', module], build=True)
             self.command(work, 'verify', [providers[2], '--verify-only', module])
+            if expected_opcode is not None:
+                dump = self.command(work, 'dump', [BIN / 'nanoisa', 'dump', module])
+                self.assertRegex(dump.stdout, rf'(?m)^\s+{expected_opcode}(?:\s|$)')
             vm = self.command(work, 'vm', [providers[2], module])
             self.assertEqual(vm.stdout, expected)
             self.command(work, 'translate', [providers[3], module, '-o', generated], build=True)

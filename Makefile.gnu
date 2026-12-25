@@ -608,6 +608,14 @@ test-compiler-phases: $(COMPILER_C) nano_virt nano_vm nvm2c
 	@python3 -m unittest tests.test_compiler_phases
 .PHONY: test-compiler-phases
 
+.PHONY: test-embedded-nano-identifiers
+$(OBJ_DIR)/fixture_identifier_lexer: tests/nanoisa/fixture_identifier_lexer.c src/lexer.c src/utf8.c src/nanolang.h src/generated/compiler_schema.h src/string_literal_decode.h | $(OBJ_DIR)
+	$(CC) $(CFLAGS) -o $@ tests/nanoisa/fixture_identifier_lexer.c src/lexer.c src/utf8.c
+
+test-embedded-nano-identifiers: $(OBJ_DIR)/fixture_identifier_lexer
+	NANO_FIXTURE_LEXER="$(abspath $(OBJ_DIR)/fixture_identifier_lexer)" python3 -m unittest -v tests.test_embedded_nano_identifiers
+	python3 scripts/check_embedded_nano_identifiers.py --lexer "$(OBJ_DIR)/fixture_identifier_lexer"
+
 .PHONY: test-bootstrap-components
 test-bootstrap-components: nano_virt nano_vm nvm2c nvm2c-runtime
 	@python3 -m unittest tests.test_bootstrap_components

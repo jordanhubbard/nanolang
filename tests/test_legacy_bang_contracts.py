@@ -51,7 +51,7 @@ fn main() -> int {
     return 0
 }
 shadow main { assert (== (main) 0) }
-""", check_direct=True)
+""", check_direct=True, expected_opcode="BOOL_NOT")
 
     def test_wrong_operands_and_malformed_calls_preserve_prior_output(self):
         routes = [(self.compiler, ["--emit-nvm"])]
@@ -60,6 +60,7 @@ shadow main { assert (== (main) 0) }
             ("(! 1)", r"(?i)bool"),
             ("!1", r"(?i)bool"),
             ('(! "wrong")', r"(?i)bool"),
+            ("!(+ 1 2)", r"(?i)bool"),
             ("(!)", r"(?i)(parse|expected|unexpected|argument|arity)"),
             ("(! true false)", r"(?i)(parse|expected|unexpected|argument|arity)"),
         )
