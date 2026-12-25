@@ -9,8 +9,8 @@ and Set test. I require that test to pass in current qualification.
 I run the archived fixture bytes and three resource-checker inputs at their
 original paths. I retain the 120-second compile and 60-second execution
 limits, and the 120-second shadow and 5,400-second bootstrap limits.
-Before the full replay I match my compiler source inventory and all five
-bootstrap products to the completed receipt.
+Before the full replay I match my compiler source inventory, bootstrap
+tools and all five bootstrap products to the completed receipt.
 
 | Current route | Required archived outcomes | Required current counterparts |
 | --- | --- | --- |

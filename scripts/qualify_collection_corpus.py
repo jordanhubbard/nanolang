@@ -16,7 +16,7 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from scripts.bootstrap_nanoisa import source_inputs
+from scripts.bootstrap_nanoisa import Bootstrap, source_inputs
 
 
 EBA_ARCHIVE = 'c55499084fb7b7867b1380f30cdf804d8720ba76'
@@ -124,6 +124,11 @@ def verify_bootstrap(bin_dir, deadlines):
 
     if receipt.get('sources') != source_inputs(bin_dir.parent):
         raise ValueError('I require the recorded bootstrap source inputs for this replay.')
+
+    bootstrap = Bootstrap(bin_dir.parent, deadlines['stage_timeout_seconds'],
+                          deadlines['shadow_timeout_seconds'])
+    if receipt.get('tools') != bootstrap.tool_inputs():
+        raise ValueError('I require the recorded bootstrap tools for this replay.')
 
     recorded = receipt['artifacts']
     for name in BOOTSTRAP_PRODUCTS:

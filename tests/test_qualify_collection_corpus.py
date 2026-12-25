@@ -2,6 +2,7 @@
 from hashlib import sha256
 import json
 from pathlib import Path
+import sys
 from tempfile import TemporaryDirectory
 import unittest
 import xml.etree.ElementTree as ET
@@ -33,7 +34,7 @@ class BootstrapProductTests(unittest.TestCase):
         self.deadlines = {'stage_timeout_seconds': 5400, 'shadow_timeout_seconds': 120}
         self.receipt = dict(self.deadlines, phase='stage2', raw_stage1_stage2_equal=True,
                             sources={name: sha256(data).hexdigest() for name, data in sources.items()},
-                            artifacts={}, steps=[
+                            artifacts={}, tools={}, steps=[
                                 {'label': 'stage2-hello-execute', 'exit_code': 0},
                                 {'label': 'seed-final-verify', 'exit_code': 0},
                                 {'label': 'stage1-final-verify', 'exit_code': 0},
@@ -43,6 +44,13 @@ class BootstrapProductTests(unittest.TestCase):
             data = b'raw stage' if name in ('nanoc_stage1.nvm', 'nanoc_stage2.nvm') else name.encode()
             (self.directory / name).write_bytes(data)
             self.receipt['artifacts'][name] = sha256(data).hexdigest()
+        tools = ['nano_virt', 'nano_vm', 'nanoisa', 'nvm2c', 'nano_aot_runtime.o']
+        if sys.platform.startswith('linux'):
+            tools.append('nano_as_capture.so')
+        for name in tools:
+            data = name.encode()
+            (self.directory / name).write_bytes(data)
+            self.receipt['tools'][name] = sha256(data).hexdigest()
 
     def verify(self):
         (self.directory / 'nanoc_bootstrap.json').write_text(json.dumps(self.receipt))
@@ -106,6 +114,17 @@ class BootstrapProductTests(unittest.TestCase):
                 self.receipt['steps'][index] = {'label': label, 'exit_code': 1}
                 with self.assertRaisesRegex(ValueError, 'successful final NanoVM verification'):
                     self.verify()
+
+    def test_rejects_replaced_bootstrap_tools(self):
+        self.verify()
+        for name in self.receipt['tools']:
+            with self.subTest(name=name):
+                path = self.directory / name
+                original = path.read_bytes()
+                path.write_bytes(b'replaced')
+                with self.assertRaisesRegex(ValueError, 'recorded bootstrap tools'):
+                    self.verify()
+                path.write_bytes(original)
 
 
 class ArchivedBoundaryRefusalTests(unittest.TestCase):
