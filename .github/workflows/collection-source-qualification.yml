@@ -56,6 +56,9 @@ on:
       - tests/test_anonymous_struct_literal.nano
       - tests/test_anonymous_struct_function_args.nano
       - tests/test_uppercase_condition_contracts.py
+      - tests/test_array_arithmetic_contracts.py
+      - tests/test_array_operators.nano
+      - tests/test_aggregate_binary64_policy.py
       - tests/test_format_source_contracts.py
       - tests/test_format.nano
       - tests/test_character_builtin_contracts.py
@@ -168,6 +171,34 @@ jobs:
             tests/test_hashmap_set_advanced.nano tests/test_async.nano tests/test_casting.nano tests/unit/test_match_orpatterns.nano \
             tests/test_stdlib_arrays.nano tests/test_stdlib_strings.nano tests/test_symbol_scoping.nano tests/test_top_level_constants.nano src_nano/compiler/lexer.nano \
             > .test_output/collection-qualification/products.sha256
+
+      - name: Verify typed array arithmetic through both seeds and both fresh stages
+        if: always() && steps.bootstrap.outcome != 'skipped'
+        timeout-minutes: 45
+        env:
+          BOOTSTRAP_OUTCOME: ${{ steps.bootstrap.outcome }}
+          NANO_SHADOW_TIMEOUT_SECONDS: '120'
+        run: |
+          set -o pipefail
+          evidence=.test_output/collection-qualification
+          status=0
+          compilers=("$CC")
+          if [[ "$RUNNER_OS" == Linux ]]; then compilers+=("gcc -no-pie"); fi
+          for compiler in "${compilers[@]}"; do
+            export NANO_NATIVE_TEST_CC="$compiler"
+            name="${compiler%% *}"
+            name="${name##*/}"
+            python3 -m unittest -v tests.test_array_arithmetic_contracts.CSeedArrayArithmetic \
+              2>&1 | tee "$evidence/array-arithmetic-seeds-$name.log" || status=1
+            if [[ "$BOOTSTRAP_OUTCOME" == success ]]; then
+              for stage in 1 2; do
+                NANO_ARRAY_ARITHMETIC_COMPILER="$PWD/bin/nanoc_stage$stage" \
+                  python3 -m unittest -v tests.test_array_arithmetic_contracts.NanoSourceArrayArithmetic \
+                  2>&1 | tee "$evidence/array-arithmetic-stage$stage-$name.log" || status=1
+              done
+            fi
+          done
+          exit "$status"
 
       - name: Verify the original advanced case and collection boundary controls
         if: always() && steps.bootstrap.outcome == 'success'
@@ -709,6 +740,10 @@ jobs:
             .test_output/legacy-print-statements/**/*.jsonl
             .test_output/legacy-print-statements/**/*.stdout
             .test_output/legacy-print-statements/**/*.stderr
+            .test_output/array-arithmetic-*/**/*.json
+            .test_output/array-arithmetic-*/**/*.jsonl
+            .test_output/array-arithmetic-*/**/*.stdout
+            .test_output/array-arithmetic-*/**/*.stderr
             .test_output/array-sort-*/
             .test_output/string-stdlib-*/
             .test_output/byte-conversion-*/**/*.json

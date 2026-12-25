@@ -5199,3 +5199,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T10:35:11Z] I record unbound print and println as void in my legacy par-let body accounting and verify the original fixture and bound-call controls. (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T10:40:01Z] I lower source format through checked NanoISA string operations and exercise the unchanged fixture across my source routes. (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T10:47:58Z] I retain FLOAT metadata, lexical identity and one-operand CAST_FLOAT lowering in my self-hosted producer (#1095). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-25T10:50:39Z] I lower matching typed array arithmetic through NanoISA and native C and retain the unchanged fixture (task:01a274ef, by:Software Engineer/software_engineer)

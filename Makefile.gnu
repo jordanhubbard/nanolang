@@ -5133,6 +5133,18 @@ test-format-source-fresh: bootstrap3 nano_vm nvm2c nvm2c-runtime
 	NANO_FORMAT_COMPILER=$(CURDIR)/$(NANOC_STAGE1) python3 -m unittest -v tests.test_format_source_contracts.SourceFormatContracts
 	NANO_FORMAT_COMPILER=$(CURDIR)/$(NANOC_STAGE2) python3 -m unittest -v tests.test_format_source_contracts.SourceFormatContracts
 
+# I run my original array arithmetic fixture and boundaries through each producer.
+.PHONY: test-array-arithmetic-cseed test-array-arithmetic-contracts test-array-arithmetic-fresh
+test-array-arithmetic-cseed: $(COMPILER_C) nano_virt nano_vm nvm2c nvm2c-runtime nanoisa_dump
+	python3 -m unittest -v tests.test_array_arithmetic_contracts.CSeedArrayArithmetic
+
+test-array-arithmetic-contracts: test-array-arithmetic-cseed $(BIN_DIR)/nanoc_match_or_source
+	python3 -m unittest -v tests.test_array_arithmetic_contracts.NanoSourceArrayArithmetic
+
+test-array-arithmetic-fresh: bootstrap3 nano_vm nvm2c nvm2c-runtime nanoisa_dump
+	NANO_ARRAY_ARITHMETIC_COMPILER=$(CURDIR)/$(NANOC_STAGE1) python3 -m unittest -v tests.test_array_arithmetic_contracts.NanoSourceArrayArithmetic
+	NANO_ARRAY_ARITHMETIC_COMPILER=$(CURDIR)/$(NANOC_STAGE2) python3 -m unittest -v tests.test_array_arithmetic_contracts.NanoSourceArrayArithmetic
+
 # I exercise my original sorting fixture through both seeds and my Nano source compiler.
 .PHONY: test-array-sort-cseed test-array-sort-contracts test-array-sort-fresh test-array-sort-checker
 test-array-sort-cseed: $(COMPILER_C) nano_virt nano_vm nvm2c nvm2c-runtime

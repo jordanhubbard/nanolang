@@ -3139,6 +3139,11 @@ static void compile_expr(CG *cg, ASTNode *node) {
                 break;
             }
             bool array_op = left == TYPE_ARRAY || right == TYPE_ARRAY;
+            if (array_op && (op == TOKEN_PERCENT || op == TOKEN_LT || op == TOKEN_LE ||
+                             op == TOKEN_GT || op == TOKEN_GE)) {
+                cg_error(cg, node->line, "I require a supported array operator");
+                break;
+            }
             bool float_op = left == TYPE_FLOAT || right == TYPE_FLOAT;
             bool string_concat = op == TOKEN_PLUS
                 && left == TYPE_STRING && right == TYPE_STRING;
