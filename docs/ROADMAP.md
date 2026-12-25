@@ -206,7 +206,9 @@ records the download, checksum, package metadata and Debian quickstart.
   - [x] On Linux x86-64 I execute integer and guarded union matches through both C seeds and my source compiler running in verified NanoVM. I run verified NanoVM products, direct native products and Clang ASan/UBSan translations at `-O0` and `-O2`. I check early returns and preserve pre-existing output on refusal.
   - [x] I refuse a whole variant payload where a declared record is required in either arm order. Both C seeds preserve the prior output. My direct C seed executes zero-field record values from guarded and switch-based matches.
   - [x] I replay both repairs through my C seeds and my freshly built source compiler running in verified NanoVM. I verify and execute the resulting modules and run their Clang ASan/UBSan translations at `-O0` and `-O2`.
-- [ ] I preserve arrays of zero-field records through my direct C route under [#1833](https://github.com/jordanhubbard/nanolang/issues/1833). An ordinary array literal with two named empty records compiles and then aborts during native array growth.
+- [x] I preserve arrays of zero-field records through my direct C route under [#1833](https://github.com/jordanhubbard/nanolang/issues/1833). At `9db268202`, the original two-element literal aborts during its first native array push.
+  - [x] I give zero-field records a nonzero C storage size and keep their NanoLang field count at zero.
+  - [x] On Linux x86-64 I execute the original literal through direct C, verified NanoVM and native translations with Clang ASan/UBSan at `-O0` and `-O2`. I also append past the initial capacity and read both ends through an alias on direct C and verified NanoVM.
 
 ## My standalone bang source routes (#1108)
 

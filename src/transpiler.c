@@ -2438,6 +2438,10 @@ static void emit_struct_definition_single(Environment *env, StringBuilder *sb, S
     /* For runtime types, use the name without struct keyword if possible, 
      * but we need to define it if it's not already defined. */
     sb_appendf(sb, "struct %s {\n", prefixed_name_dup);
+    /* I give zero-field records an addressable slot in native arrays. */
+    if (sdef->field_count == 0) {
+        sb_append(sb, "    unsigned char _nl_empty;\n");
+    }
     for (int j = 0; j < sdef->field_count; j++) {
         sb_append(sb, "    ");
 

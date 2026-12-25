@@ -85,6 +85,14 @@ fn main() -> int {
 shadow main { assert (== (main) 0) }
 """, check_direct=True, expected_opcode="AGG_GET")
 
+    def test_named_empty_record_array(self):
+        self.exercise("""struct Empty {}
+fn main() -> int {
+    let values: array<Empty> = [Empty {}, Empty {}]
+    return (- (array_length values) 2)
+}
+""", check_direct=True)
+
     def test_same_spelled_module_records_remain_distinct(self):
         output = ROOT / ".test_output" / self.artifact_directory
         output.mkdir(parents=True, exist_ok=True)
