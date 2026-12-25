@@ -810,7 +810,7 @@ static const TypeInfo *array_expr_type_info(ASTNode *expr, Environment *env) {
 }
 
 static Type resolved_array_element(Type element, const char *name, Environment *env) {
-    return element == TYPE_STRUCT && name && env_get_enum(env, name) ? TYPE_ENUM : element;
+    return element == TYPE_STRUCT && name && env_get_annotation_enum(env, name) ? TYPE_ENUM : element;
 }
 
 static Type infer_array_element_type(ASTNode *array_expr, Environment *env) {
@@ -4404,7 +4404,7 @@ static void build_stmt(WorkList *list, ScopeStack *scopes, ASTNode *stmt, int in
                         }
                     }
                     
-                    if (is_enum || (type_name && env_get_enum(env, type_name))) {
+                    if (is_enum || (type_name && env_get_annotation_enum(env, type_name))) {
                         /* Enum type */
                         const char *prefixed = get_prefixed_type_name(type_name);
                         emit_formatted(list, "%s %s = ", prefixed, binding_name);

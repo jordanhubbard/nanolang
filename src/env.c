@@ -1959,6 +1959,14 @@ EnumDef *env_get_enum(Environment *env, const char *name) {
     return NULL;
 }
 
+/* I keep a bound record name from matching an enum by source spelling. */
+EnumDef *env_get_annotation_enum(Environment *env, const char *name) {
+    EnumDef *enumeration = env_get_enum(env, name);
+    if (!enumeration || strcmp(enumeration->name, name) == 0) return enumeration;
+    StructDef *record = env_get_struct(env, name);
+    return record && strcmp(record->name, name) == 0 ? NULL : enumeration;
+}
+
 /* Get enum variant value */
 int env_get_enum_variant(Environment *env, const char *variant_name) {
     if (!env || !variant_name) return -1;

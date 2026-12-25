@@ -634,7 +634,7 @@ static bool types_match(Type t1, Type t2) {
 /* I resolve nominal annotations before selecting array operations. */
 static Type resolved_array_element(Type element, const char *name, Environment *env) {
     if (element == TYPE_STRUCT && name) {
-        if (env_get_enum(env, name)) return TYPE_ENUM;
+        if (env_get_annotation_enum(env, name)) return TYPE_ENUM;
         if (env_get_union(env, name)) return TYPE_UNION;
     }
     return element;
@@ -1877,7 +1877,7 @@ static bool record_identity_matches(Environment *env, Type declared_type,
                                            const char *declared_name, ASTNode *value, unsigned depth) {
     if (declared_type != TYPE_STRUCT || !declared_name || !value || depth > 128) return true;
     if (env_get_opaque_type(env, declared_name) || env_get_union(env, declared_name) ||
-        env_get_enum(env, declared_name)) return true;
+        env_get_annotation_enum(env, declared_name)) return true;
     const StructDef *declared = canonical_record(env, declared_name);
     if (!declared) return true;
     switch (value->type) {
@@ -2531,7 +2531,7 @@ static TypeInfo reduce_type_view(Type type, const char *name, const TypeInfo *in
 static Type reduce_identity_kind(const TypeInfo *info, Environment *env) {
     if (info->generic_name) {
         if ((info->base_type == TYPE_STRUCT || info->base_type == TYPE_INT ||
-             info->base_type == TYPE_ENUM) && env_get_enum(env, info->generic_name))
+             info->base_type == TYPE_ENUM) && env_get_annotation_enum(env, info->generic_name))
             return TYPE_ENUM;
         if (info->base_type == TYPE_STRUCT && env_get_union(env, info->generic_name))
             return TYPE_UNION;
@@ -3238,8 +3238,8 @@ static bool list_argument_owner_matches(Environment *env, const char *expected, 
     StructDef *expected_record = env_get_struct(env, expected);
     StructDef *actual_record = env_get_struct(env, actual);
     if (expected_record && actual_record) return expected_record == actual_record;
-    EnumDef *expected_enum = env_get_enum(env, expected);
-    EnumDef *actual_enum = env_get_enum(env, actual);
+    EnumDef *expected_enum = env_get_annotation_enum(env, expected);
+    EnumDef *actual_enum = env_get_annotation_enum(env, actual);
     if (expected_enum && actual_enum) return expected_enum == actual_enum;
     return !(expected_record || expected_enum) || !(actual_record || actual_enum);
 }
@@ -6510,7 +6510,7 @@ static void resolve_global_nominal_annotation(Environment *env,ASTNode *item) {
         item->as.let.var_type=TYPE_UNION;
         if(item->as.let.type_info)item->as.let.type_info->base_type=TYPE_UNION;
     } else if (item->as.let.var_type == TYPE_STRUCT && item->as.let.type_name &&
-               env_get_enum(env, item->as.let.type_name)) {
+               env_get_annotation_enum(env, item->as.let.type_name)) {
         item->as.let.var_type = TYPE_ENUM;
         if (item->as.let.type_info) item->as.let.type_info->base_type = TYPE_ENUM;
     }
@@ -6825,7 +6825,7 @@ static Type check_statement_impl(TypeChecker *tc, ASTNode *stmt) {
                     stmt->as.let.var_type = TYPE_UNION;
                 }
                 /* Check if this is actually an enum */
-                else if (env_get_enum(tc->env, stmt->as.let.type_name)) {
+                else if (env_get_annotation_enum(tc->env, stmt->as.let.type_name)) {
                     declared_type = TYPE_ENUM;
                     stmt->as.let.var_type = TYPE_ENUM;
                 }
@@ -9571,7 +9571,7 @@ bool type_check(ASTNode *program, Environment *env) {
                     /* Fix type if this is actually an enum (parser can't distinguish at parse time) */
                     if (sdef.field_types[j] == TYPE_STRUCT) {
                         /* Check if this name is an enum */
-                        if (env_get_enum(env, item->as.struct_def.field_type_names[j])) {
+                        if (env_get_annotation_enum(env, item->as.struct_def.field_type_names[j])) {
                             sdef.field_types[j] = TYPE_ENUM;
                         }
                         /* Check if this name is a union */
@@ -9916,7 +9916,7 @@ register_function_pass1:;
                         item->as.function.params[j].type = TYPE_UNION;
                     }
                     /* Check if this is actually an enum */
-                    else if (env_get_enum(env, item->as.function.params[j].struct_type_name)) {
+                    else if (env_get_annotation_enum(env, item->as.function.params[j].struct_type_name)) {
                         /* This is an enum, treat as int */
                         item->as.function.params[j].type = TYPE_INT;
                     }
@@ -9931,7 +9931,7 @@ register_function_pass1:;
                     return_type = TYPE_UNION;
                 }
                 /* Check if this is actually an enum */
-                else if (env_get_enum(env, item->as.function.return_struct_type_name)) {
+                else if (env_get_annotation_enum(env, item->as.function.return_struct_type_name)) {
                     return_type = TYPE_INT;
                 }
             }
@@ -10460,7 +10460,7 @@ bool type_check_module(ASTNode *program, Environment *env) {
                     /* Fix type if this is actually an enum (parser can't distinguish at parse time) */
                     if (sdef.field_types[j] == TYPE_STRUCT) {
                         /* Check if this name is an enum */
-                        if (env_get_enum(env, item->as.struct_def.field_type_names[j])) {
+                        if (env_get_annotation_enum(env, item->as.struct_def.field_type_names[j])) {
                             sdef.field_types[j] = TYPE_ENUM;
                         }
                         /* Check if this name is a union */
@@ -10780,7 +10780,7 @@ register_function_pass2:;
             }
             f.return_type = item->as.function.return_type;
             if (f.return_type==TYPE_STRUCT && item->as.function.return_struct_type_name &&
-                env_get_enum(env,item->as.function.return_struct_type_name)) f.return_type=TYPE_ENUM;
+                env_get_annotation_enum(env,item->as.function.return_struct_type_name)) f.return_type=TYPE_ENUM;
             f.return_element_type = item->as.function.return_element_type;
             f.return_struct_type_name = item->as.function.return_struct_type_name ? 
                 env_own_checker_allocation(env, strdup(item->as.function.return_struct_type_name)) : NULL;
@@ -10958,7 +10958,7 @@ register_function_pass2:;
             /* Set current function return type for return statement checking */
             tc.current_function_return_type = item->as.function.return_type;
             if (tc.current_function_return_type==TYPE_STRUCT && item->as.function.return_struct_type_name &&
-                env_get_enum(env,item->as.function.return_struct_type_name)) tc.current_function_return_type=TYPE_ENUM;
+                env_get_annotation_enum(env,item->as.function.return_struct_type_name)) tc.current_function_return_type=TYPE_ENUM;
             tc.current_function_return_element_type = item->as.function.return_element_type;
             tc.current_function_return_info = item->as.function.return_type_info;
             tc.current_function_return_signature = item->as.function.return_fn_sig;
