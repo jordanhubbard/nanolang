@@ -18,6 +18,8 @@ limits, and the 120-second shadow and 5,400-second bootstrap limits.
 My three exceptions apply to the exact archived bytes on the C-seed routes.
 For each, I require a compiler exit of 1, the case's E037 diagnostic at the
 original source path and no emitted or executed product.
+I require the native output, VM output and execution log paths to have no
+directory entry, including a dangling symlink.
 
 | Archived fixture under `tests/` | Externs in the required refusal |
 | --- | --- |
@@ -45,6 +47,7 @@ I can audit the historical evidence and exercise the extern contract without
 building fresh stages.
 
 ```sh
+python3 -m unittest -v tests.test_qualify_collection_corpus
 git fetch --no-tags --depth=1 --filter=blob:none origin \
   869f11634fea9a618416a3173e92d36e3a59aad2 dbc82d6b814ad6200ab07d2da6778766633ad05d
 python3 scripts/qualify_collection_corpus.py --audit-only

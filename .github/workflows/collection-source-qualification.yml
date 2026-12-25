@@ -6,6 +6,7 @@ on:
     paths:
       - .github/workflows/collection-source-qualification.yml
       - scripts/qualify_collection_corpus.py
+      - tests/test_qualify_collection_corpus.py
       - tests/test_collection_source_routes.py
       - tests/test_cseed_extern_unsafe_context.py
       - tests/nl_functions_audio_examples_default_args.nano
@@ -63,6 +64,9 @@ jobs:
         shell: bash
     steps:
       - uses: actions/checkout@v4
+
+      - name: Check archived refusal output controls
+        run: python3 -m unittest -v tests.test_qualify_collection_corpus
 
       - name: Fetch the original source and archived reports
         run: |

@@ -244,7 +244,7 @@ def verified_extern_refusal(case, directory, compile_status):
     stem = directory / f'nl_{name}.nano'
     if (failure is None or not failure.get('message', '').startswith('compilation failed:')
             or f'nl\t{name}.nano\t1' not in compile_status
-            or any(Path(f'{stem}{suffix}').exists() for suffix in ('.out', '.out.nvm', '.run.log'))):
+            or any(os.path.lexists(f'{stem}{suffix}') for suffix in ('.out', '.out.nvm', '.run.log'))):
         return False
     log = Path(f'{stem}.compile.log').read_text(errors='replace')
     headings = re.findall(r'^-- .+$', log, re.MULTILINE)

@@ -5146,3 +5146,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T07:35:43Z] I retain standalone bang tokens and canonical unary negation in my source compiler (#1108). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T07:35:18Z] I preserve exact array_sort element types and detached native results in my source routes (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T07:34:31Z] I preserve exact environment mutation signatures and copied getter results through source and native routes (#1113). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-25T07:45:47Z] I reject dangling symlinks at archived extern refusal output paths (task:01a2ac09, by:Software Engineer/software_engineer)
