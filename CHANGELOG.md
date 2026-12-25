@@ -1095,3 +1095,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T03:37:52Z] I refuse an unrepresentable native projection index and preserve the prior output on PR #1168 (#1797). (task:01a2ab42, by:Software Engineer/software_engineer)
 - [2026-12-25T03:38:07Z] I record my private Ubuntu Clang 21.1.8 report and retained-assembler qualification (#1159) (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T04:26:16Z] I resolve lexical value calls before builtin dispatch and check both arities before publication (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-25T05:00:44Z] I use the source spelling in imported-call diagnostics and verify it in both output modes. (task:01a274ef, by:Software Engineer/software_engineer)
