@@ -5080,3 +5080,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T04:42:13Z] I reverify the Ubuntu Clang 21.1.8 report and retain selected assembler objects and debug evidence under #1159. (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T04:43:33Z] I isolate inherited sanitizer reports at my original evaluator match assertion and verify the focused HashMap gate on the stacked repair (#1295, #1149). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T04:44:43Z] I verify explicit installed-stage NanoISA on my mixed affine module-identity corpus with paired execution and producer-output refusal checks. (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-25T04:47:54Z] I verify my retained Darwin cache and ARM consumer qualification archives for #1262 (task:01a274ef, by:Software Engineer/software_engineer)
