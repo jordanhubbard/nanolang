@@ -5093,3 +5093,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T05:20:23Z] I replay declared-owner annotations and the pinned decoder, retain the U8 refusal, and fix File nominal test link order (task:01a274ef, by:Software Engineer/software_engineer)
 
 - [2026-12-25T05:26:08Z] I qualify scalar builtin callback and call-frame allocation bounds and add fresh Darwin ARM64 replay (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-25T05:26:32Z] I replay the original opaque collection source corpus and check artifact signatures, handle retirement, and prior-output preservation (task:01a274ef, by:Software Engineer/software_engineer)

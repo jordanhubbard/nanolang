@@ -1,0 +1,95 @@
+name: Opaque collection source qualification
+
+on:
+  push:
+    branches: [vteam/nanolang-work]
+    paths:
+      - .github/workflows/collection-source-qualification.yml
+      - scripts/qualify_collection_corpus.py
+      - tests/test_collection_source_routes.py
+      - tests/test_hashmap_set_advanced.nano
+      - modules/std/collections/**
+      - src_nano/compiler/nanoisa_codegen.nano
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  collections:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, xcode-27]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 360
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch the original source and archived reports
+        run: |
+          git fetch --no-tags --depth=1 --filter=blob:none origin 869f11634fea9a618416a3173e92d36e3a59aad2 dbc82d6b814ad6200ab07d2da6778766633ad05d
+
+      - name: Install Linux providers
+        if: runner.os == 'Linux'
+        run: |
+          ./scripts/ci-apt-install.sh clang build-essential valgrind pkg-config libssl-dev libffi-dev             libsqlite3-dev libsdl2-dev libsdl2-image-dev libsdl2-mixer-dev libsdl2-ttf-dev             libncurses-dev libreadline-dev libevent-dev libuv1-dev libbullet-dev libglfw3-dev             libglew-dev freeglut3-dev libutf8proc-dev gforth
+          echo 'CC=clang' >> "$GITHUB_ENV"
+
+      - name: Install Darwin providers
+        if: runner.os == 'macOS'
+        run: |
+          ./scripts/ci-brew-install.sh llvm pkg-config openssl sqlite sdl2             sdl2_image sdl2_mixer sdl2_ttf utf8proc readline
+          printf 'CC=%s/bin/clang\n' "$(brew --prefix llvm)" >> "$GITHUB_ENV"
+          python3 scripts/ci_select_capture_clang.py
+
+      - name: Build and verify both fresh stages
+        id: bootstrap
+        run: |
+          set -o pipefail
+          mkdir -p .test_output/collection-qualification
+          git rev-parse HEAD > .test_output/collection-qualification/revision.txt
+          git ls-tree -r HEAD > .test_output/collection-qualification/source-tree.txt
+          uname -a > .test_output/collection-qualification/host.txt
+          "$CC" --version > .test_output/collection-qualification/compiler.txt
+          make -f Makefile.gnu -j2 CC="$CC" bootstrap 2>&1 | tee .test_output/collection-qualification/bootstrap.log
+          shasum -a 256 bin/{nanoc_c,nano_virt,nano_vm,nvm2c,nanoisa,nano_aot_runtime.o,nanoc_seed.nvm,nanoc_stage{1,2},nanoc_stage{1,2}.nvm}             tests/test_hashmap_set_advanced.nano > .test_output/collection-qualification/products.sha256
+
+      - name: Verify the original advanced case and collection boundary controls
+        run: |
+          set -o pipefail
+          export NANO_NATIVE_TEST_CC="$CC"
+          python3 -m unittest -v tests.test_collection_source_routes             2>&1 | tee .test_output/collection-qualification/focused.log
+
+      - name: Run the original 237 cases through the four producer routes
+        if: always() && steps.bootstrap.outcome == 'success'
+        timeout-minutes: 180
+        run: python3 scripts/qualify_collection_corpus.py
+
+      - name: Verify unchanged sources and products
+        if: always()
+        run: |
+          git diff --exit-code HEAD
+          if test -f .test_output/collection-qualification/products.sha256; then
+            shasum -c .test_output/collection-qualification/products.sha256
+          fi
+
+      - name: Retain qualification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: collection-source-${{ matrix.os }}-${{ github.sha }}
+          path: |
+            .test_output/collection-qualification/
+            .test_output/collection-source-routes/
+            .test_output/collection-original-corpus/
+            .test_output/retirement/capture-toolchain.json
+            bin/nanoc_bootstrap.json
+            obj/bootstrap-nanoisa/run-*/manifest.json
+            obj/bootstrap-nanoisa/run-*/*.log
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30
