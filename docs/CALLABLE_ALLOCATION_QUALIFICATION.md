@@ -1,0 +1,45 @@
+# I qualify scalar callable allocation lifetimes under #1140
+
+I retain my [original Darwin observation and first allocator-header refusal](https://github.com/jordanhubbard/nanolang/tree/3405117b9a9d62fb84db3cb6da03d3a7b4a29d9b/docs/evidence/call-frame-lifetimes-20261109) and my [Linux lifetime fix, sanitizer stacks and original mutation controls](https://github.com/jordanhubbard/nanolang/tree/2fd6dc8a4/docs/evidence/scalar-callable-allocations-linux-20261218) in their original commits. The Darwin report records 649,536/643,840 bytes for clean indirect calls and 725,728/754,816 for metadata-inheriting indirect calls. These were live bytes measured before teardown with fresh evaluator objects and hash-bound cached dependencies.
+
+## I replay the qualification on Linux x86-64
+
+I build my evaluator and all linked providers from source. My test unit is [tests/test_eval_scalar_callable_allocations.c](../tests/test_eval_scalar_callable_allocations.c).
+
+```sh
+make -f Makefile.gnu -j2 test-eval test-repl-callable-lifetimes
+make -f Makefile.gnu -j2 test-eval-scalar-callable-allocations
+obj/test_eval_scalar_callable_allocations 4096 --original-frame
+
+ASAN_OPTIONS=detect_leaks=1 UBSAN_OPTIONS=halt_on_error=1 \
+make -f Makefile.gnu -j2 CC=clang OBJ_DIR=obj/1140-sanitized \
+  COMPILER_INPUT_ARCHIVE=obj/1140-sanitized/libnano_compiler_inputs.a \
+  CFLAGS='-Wall -Wextra -Werror -std=c99 -g -O1 -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer' \
+  LDFLAGS='-lm -fsanitize=address,undefined' \
+  test-eval-scalar-callable-allocations
+
+ASAN_OPTIONS=detect_leaks=1 UBSAN_OPTIONS=halt_on_error=1 \
+obj/1140-sanitized/test_eval_scalar_callable_allocations 4096 --original-frame
+```
+
+On 2026-12-25, GCC 13.3 and glibc 2.39 reported +2,101,248 bytes for the allocator control and returned to baseline. Clang 18.1.3 with ASan reported +2,097,152 bytes and returned to baseline. My first unbuffered glibc variant refused because the observer stayed 656 bytes above baseline. The final diagnostic initializes stdout before sampling, preserves the exact restoration assertion, and flushes before LSan can report.
+
+All 17 default routes measured 0 bytes of growth in both 5,000-call batches on both builds. The focused sanitizer executable exited 0 through teardown. Each route checked returned values and restored symbol counts. The borrowed reduce callback also ran after dispatch, and its caller-owned name and signature survived the batch.
+
+The original interleaved source replay measured 0 bytes in both named and inherited first-class batches. The clean first-class route measured +480 then 0 bytes in the normal build. All eight interleaved sanitizer batches measured 0. The source replay failed LSan at exit with 83 bytes in five allocations from its single setup record under #1116. An earlier version constructed one such record per route and reported 332 bytes in 20 allocations. My strict default replay supplies a host-owned record and frees the original after the environment takes its own copy. I leave LSan enabled in both modes. My unchanged evaluator suite passed 137 checks in the normal build and reached its known terminal match-miss boundary under strict LSan with 9,897 bytes in 386 allocations under [#1149](https://github.com/jordanhubbard/nanolang/issues/1149). The REPL callable suite passed 20 checks.
+
+## I check that the batch detects the intended cleanup failures
+
+I compile private copies of `src/eval.c` with the same GCC evaluator-object command and link each in place of `obj/eval_clock_test.o` in the focused test. Removing the loop that retires fresh builtin callback arguments makes `mapped`, `filtered` and `reduced` retain 1,040,000 bytes in each measured batch. All other routes still meet the bound. Removing both activation-level `struct_type_name` frees makes only `named` and `indirect` retain 160,000 bytes per batch. My initial mutation removed only the host-call free and failed `named` alone. The observed allocator deltas are live-byte measurements.
+
+I checked 115 selected tool, source, object, archive and image files per profile before and after the final focused executable replay. All hashes matched. Selected SHA-256 values follow.
+
+| Input or product | GCC | Clang ASan/UBSan |
+| --- | --- | --- |
+| Compiler driver | `d32b775cee11c3940d0ae8ca0cac87a0ff7d0506792b036100172134e8c0337c` | `8ef402d453d1ba4902e4ee0f0f847f6cfa01400c95aa43c24e97818b9c0e3f45` |
+| Evaluator object | `a4b461807fc724e2ea5affb21f71d9c33296f0ce0b0e831d148f4d5ec342657e` | `81b5e28ceb7fcabcf2fabcdd9765e7bfd58254d2d0dfbca5fceb565092bc79d6` |
+| Environment object | `058d66a28042e3472daa36c9a93e1b8992463af3c5dd77fd9e91e6304d65d7ac` | `095d9693ffa4db0d1288cec610e0e7c434f0c429183c94eb69ee42a12085867e` |
+| Compiler-input archive | `ef4b906997e4879d33a779ff77bdac87efbbdbea16219f5fa4ebf83f2ee41c9e` | `5ca139083f63cd0a997efc54271b219560afde425d935cf21fa992d363c9d1b1` |
+| Focused executable | `e3debfbfbdcd6d8c845cc32b28832413170ef74615e0fda345d161317fffa550` | `7bf4c1caf9374cd8d9f88f45cdcacdf748e02c5afe8f07d07db8c02fd059328e` |
+
+I run fresh Darwin ARM64 providers and the original evaluator suite in [Scalar callable allocation qualification](../.github/workflows/scalar-callable-qualification.yml). Complete original compiler-source and platform qualification remains open under [#1140](https://github.com/jordanhubbard/nanolang/issues/1140).

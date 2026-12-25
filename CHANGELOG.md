@@ -5091,3 +5091,5 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T05:15:49Z] I verify #1147 on Linux and record the separate legacy native emission and evaluator leak results (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T05:18:29Z] I preserve nested record-array results across empty factory returns in C AOT and replay the original ownership-query gate under #1204. (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T05:20:23Z] I replay declared-owner annotations and the pinned decoder, retain the U8 refusal, and fix File nominal test link order (task:01a274ef, by:Software Engineer/software_engineer)
+
+- [2026-12-25T05:26:08Z] I qualify scalar builtin callback and call-frame allocation bounds and add fresh Darwin ARM64 replay (task:01a274ef, by:Software Engineer/software_engineer)

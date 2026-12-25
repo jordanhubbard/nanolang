@@ -1,11 +1,25 @@
 /* #1140: I measure live allocator bytes across scalar first-class call batches. */
+#if defined(__APPLE__) && !defined(_DARWIN_C_SOURCE)
+#define _DARWIN_C_SOURCE
+#endif
 #define main nano_original_eval_main
 #include "test_eval.c"
 #undef main
-#if defined(__SANITIZE_ADDRESS__)
+#ifndef __has_feature
+#define __has_feature(feature) 0
+#endif
+#if defined(__SANITIZE_ADDRESS__) || __has_feature(address_sanitizer)
 size_t __sanitizer_get_current_allocated_bytes(void);
 #define LIVE_SOURCE "ASan __sanitizer_get_current_allocated_bytes"
 static size_t live_bytes(void) { return __sanitizer_get_current_allocated_bytes(); }
+#elif defined(__APPLE__)
+#include <malloc/malloc.h>
+#define LIVE_SOURCE "Darwin default malloc zone size_in_use"
+static size_t live_bytes(void) {
+    malloc_statistics_t stats;
+    malloc_zone_statistics(malloc_default_zone(), &stats);
+    return stats.size_in_use;
+}
 #else
 #include <malloc.h>
 #define LIVE_SOURCE "glibc mallinfo2 uordblks+hblkhd"
@@ -71,39 +85,222 @@ static const char *CALLABLE_SRC =
     "shadow nested { assert (== (nested 4) 5) }\n"
     "fn main() -> int { return 0 }\n";
 
+static const char *BUILTIN_SRC =
+    "fn increment(x: int) -> int { return (+ x 1) }\n"
+    "shadow increment { assert (== (increment 3) 4) }\n"
+    "fn even(x: int) -> bool { return (== (% x 2) 0) }\n"
+    "shadow even { assert (even 2) assert (not (even 3)) }\n"
+    "fn combine(total: int, x: int) -> int { return (+ total x) }\n"
+    "shadow combine { assert (== (combine 2 3) 5) }\n"
+    "fn mapped(xs: array<int>) -> array<int> { return (map xs increment) }\n"
+    "shadow mapped { assert (== (at (mapped [2, 3]) 1) 4) }\n"
+    "fn filtered(xs: array<int>) -> array<int> { return (filter xs even) }\n"
+    "shadow filtered { assert (== (at (filtered [2, 3]) 0) 2) }\n"
+    "fn reduced(xs: array<int>) -> int { return (reduce xs 0 combine) }\n"
+    "shadow reduced { assert (== (reduced [2, 3]) 5) }\n"
+    "fn borrowed(xs: array<int>, f: fn(int, int) -> int) -> int {\n"
+    "  let total: int = (reduce xs 0 f)\n"
+    "  return (f total 1)\n"
+    "}\n"
+    "shadow borrowed { assert (== (borrowed [2, 3] combine) 6) }\n"
+    "fn reducer() -> fn(int, int) -> int { return combine }\n"
+    "shadow reducer { let f: fn(int, int) -> int = (reducer) assert (== (f 2 3) 5) }\n"
+    "fn main() -> int { return 0 }\n";
+
+/* I replay the original routes with a source or host-owned setup record. */
+#define FRAME_FUNCTIONS \
+    "fn named(shared: int) -> int { return shared }\n" \
+    "shadow named { assert (== (named 7) 7) }\n" \
+    "fn clean(plain: int) -> int { return plain }\n" \
+    "shadow clean { assert (== (clean 7) 7) }\n" \
+    "fn indirect() -> int { let action: fn(int) -> int = named return (action 7) }\n" \
+    "shadow indirect { assert (== (indirect) 7) }\n" \
+    "fn clean_indirect() -> int { let action: fn(int) -> int = clean return (action 7) }\n" \
+    "shadow clean_indirect { assert (== (clean_indirect) 7) }\n" \
+    "fn main() -> int { return 0 }\n"
+
+static const char *ORIGINAL_FRAME_SRC =
+    "struct Item { value: int }\n"
+    "let shared: Item = Item { value: 1 }\n"
+    FRAME_FUNCTIONS;
+
 #define CALLS 5000
 
-static long long batch(RunCtx *ctx, const char *fn, long long *last) {
+static long long batch(RunCtx *ctx, const char *fn) {
     int before_syms = ctx->env->symbol_count;
     size_t before = live_bytes();
+    bool recursive = strcmp(fn, "rec") == 0;
     for (int i = 0; i < CALLS; i++) {
-        Value arg = {.type = VAL_INT, .as.int_val = i};
-        if (strcmp(fn, "rec") == 0) arg.as.int_val = i % 4;
+        Value arg = create_int(recursive ? i % 4 : i);
         Value r = call_function(fn, &arg, 1, ctx->env);
-        if (r.type != VAL_INT || r.as.int_val != (strcmp(fn, "rec") == 0 ? i % 4 : i + 1)) {
+        if (r.type != VAL_INT || r.as.int_val != (recursive ? i % 4 : i + 1)) {
             fprintf(stderr, "FAIL %s(%d) returned type %d value %lld\n", fn, i, r.type, r.as.int_val);
             exit(2);
         }
-        *last = r.as.int_val;
-    }
-    if (ctx->env->symbol_count != before_syms) {
-        fprintf(stderr, "FAIL %s symbol count %d -> %d\n", fn, before_syms, ctx->env->symbol_count);
-        exit(3);
+        ASSERT_EQ(ctx->env->symbol_count, before_syms);
     }
     return (long long)live_bytes() - (long long)before;
 }
 
+static long long builtin_batch(RunCtx *ctx, const char *name, Value callback) {
+    /* I reuse one scalar input. The host owns each returned array. */
+    long long numbers[] = {2, 3};
+    Array input = {.element_type = VAL_INT, .length = 2, .capacity = 2, .data = numbers};
+    Value args[] = {{.type = VAL_ARRAY, .as.array_val = &input}, callback};
+    bool mapped = strcmp(name, "mapped") == 0;
+    bool filtered = strcmp(name, "filtered") == 0;
+    bool borrowed = strcmp(name, "borrowed") == 0;
+    int before_syms = ctx->env->symbol_count;
+    size_t before = live_bytes();
+    for (int i = 0; i < CALLS; i++) {
+        Value result = call_function(name, args, borrowed ? 2 : 1, ctx->env);
+        ASSERT(!result.is_return);
+        if (mapped || filtered) {
+            ASSERT_EQ(result.type, VAL_ARRAY);
+            Array *output = result.as.array_val;
+            ASSERT(output != &input && output->data != numbers);
+            ASSERT_EQ(output->element_type, VAL_INT);
+            ASSERT_EQ(output->length, mapped ? 2 : 1);
+            long long *values = output->data;
+            ASSERT_EQ(values[0], mapped ? 3 : 2);
+            if (mapped) { ASSERT_EQ(values[1], 4); }
+            free(output->data);
+            free(output);
+        } else {
+            ASSERT_EQ(result.type, VAL_INT);
+            ASSERT_EQ(result.as.int_val, borrowed ? 6 : 5);
+        }
+        ASSERT(numbers[0] == 2 && numbers[1] == 3);
+        ASSERT_EQ(ctx->env->symbol_count, before_syms);
+    }
+    return (long long)live_bytes() - (long long)before;
+}
+
+static int check_builtin_routes(long long limit) {
+    static const char *routes[] = {"mapped", "filtered", "reduced", "borrowed"};
+    int failures = 0;
+    for (size_t k = 0; k < sizeof routes / sizeof *routes; k++) {
+        RunCtx ctx;
+        ASSERT(run_ctx_init(&ctx, BUILTIN_SRC));
+        Value callback = call_function("reducer", NULL, 0, ctx.env);
+        ASSERT_EQ(callback.type, VAL_FUNCTION);
+        long long warm = builtin_batch(&ctx, routes[k], callback);
+        long long first = builtin_batch(&ctx, routes[k], callback);
+        long long second = builtin_batch(&ctx, routes[k], callback);
+        printf("%-9s warm %+lld first %+lld second %+lld bytes\n", routes[k], warm, first, second);
+        ASSERT(strcmp(callback.as.function_val.function_name, "combine") == 0);
+        ASSERT_EQ(callback.as.function_val.signature->param_count, 2);
+        free(callback.as.function_val.function_name);
+        free_function_signature(callback.as.function_val.signature);
+        run_ctx_free(&ctx);
+        if (limit >= 0 && (first > limit || second > limit)) failures++;
+    }
+    return failures;
+}
+
+static long long frame_batch(RunCtx *ctx, const char *name, int arity) {
+    Value arg = create_int(7);
+    int before_syms = ctx->env->symbol_count;
+    size_t before = live_bytes();
+    for (int i = 0; i < CALLS; i++) {
+        Value result = call_function(name, &arg, arity, ctx->env);
+        ASSERT_EQ(result.type, VAL_INT);
+        ASSERT_EQ(result.as.int_val, 7);
+        ASSERT_EQ(ctx->env->symbol_count, before_syms);
+    }
+    return (long long)live_bytes() - (long long)before;
+}
+
+static void seed_frame_record(Environment *env) {
+    char *fields[] = {"value"};
+    Value value[] = {create_int(1)};
+    Value record = create_struct("Item", fields, value, 1);
+    env_define_var(env, "shared", TYPE_STRUCT, false, record);
+    nl_record_release(record.as.struct_val);
+    Symbol *shared = env_get_var(env, "shared");
+    shared->struct_type_name = strdup("Item");
+}
+
+static const struct {
+    const char *name;
+    int arity;
+} frame_routes[] = {{"clean", 1}, {"named", 1}, {"clean_indirect", 0}, {"indirect", 0}};
+
+static void check_frame_record(Environment *env) {
+    Symbol *shared = env_get_var(env, "shared");
+    ASSERT_NOT_NULL(shared);
+    ASSERT_EQ(shared->value.type, VAL_STRUCT);
+    ASSERT_NOT_NULL(shared->struct_type_name);
+    ASSERT(strcmp(shared->struct_type_name, "Item") == 0);
+}
+
+static int check_frame_routes(long long limit) {
+    int failures = 0;
+    puts("frame setup: host-owned record");
+    for (size_t k = 0; k < sizeof frame_routes / sizeof *frame_routes; k++) {
+        RunCtx ctx;
+        ASSERT(run_ctx_init(&ctx, FRAME_FUNCTIONS));
+        seed_frame_record(ctx.env);
+        check_frame_record(ctx.env);
+        const char *name = frame_routes[k].name;
+        int arity = frame_routes[k].arity;
+        long long warm = frame_batch(&ctx, name, arity);
+        long long first = frame_batch(&ctx, name, arity);
+        long long second = frame_batch(&ctx, name, arity);
+        printf("%-14s warm %+lld first %+lld second %+lld bytes\n", name, warm, first, second);
+        run_ctx_free(&ctx);
+        if (limit >= 0 && (first > limit || second > limit)) failures++;
+    }
+    return failures;
+}
+
+static int replay_original_frame_routes(long long limit) {
+    RunCtx ctx;
+    ASSERT(run_ctx_init(&ctx, ORIGINAL_FRAME_SRC));
+    check_frame_record(ctx.env);
+    puts("frame setup: original source record");
+    Value arg = create_int(7);
+    for (int i = 0; i < 100; i++) {
+        Value clean = call_function("clean", &arg, 1, ctx.env);
+        Value named = call_function("named", &arg, 1, ctx.env);
+        ASSERT_EQ(clean.type, VAL_INT);
+        ASSERT_EQ(named.type, VAL_INT);
+        ASSERT_EQ(clean.as.int_val, 7);
+        ASSERT_EQ(named.as.int_val, 7);
+    }
+    int failed = 0;
+    for (int batch_number = 1; batch_number <= 2; batch_number++) {
+        for (size_t k = 0; k < sizeof frame_routes / sizeof *frame_routes; k++) {
+            long long delta = frame_batch(&ctx, frame_routes[k].name, frame_routes[k].arity);
+            printf("%-14s batch %d %+lld bytes\n", frame_routes[k].name, batch_number, delta);
+            if (limit >= 0 && delta > limit) failed = 1;
+        }
+    }
+    run_ctx_free(&ctx);
+    fflush(stdout);
+    return failed;
+}
+
 int main(int argc, char **argv) {
     long long limit = argc > 1 ? atoll(argv[1]) : -1;
+    bool original_frame = argc > 2 && strcmp(argv[2], "--original-frame") == 0;
     printf("allocator: %s, %d calls per batch\n", LIVE_SOURCE, CALLS);
     size_t base = live_bytes();
-    void *volatile probe = malloc(2u << 20);
-    memset(probe, 1, 2u << 20); __asm__ volatile("" ::: "memory");
+    const size_t probe_size = 2u << 20;
+    volatile unsigned char *probe = malloc(probe_size);
+    ASSERT_NOT_NULL(probe);
+    probe[0] = 1;
+    probe[probe_size - 1] = 2;
     size_t with = live_bytes();
-    free(probe);
+    free((void *)probe);
     size_t after = live_bytes();
-    printf("probe: +%zu then %+lld\n", with - base, (long long)after - (long long)base);
-    if (with - base < (2u << 20) || after != base) { fprintf(stderr, "FAIL allocator probe\n"); return 4; }
+    printf("probe: %+lld then %+lld\n",
+           (long long)with - (long long)base, (long long)after - (long long)base);
+    if (with < base || with - base < probe_size || after != base) {
+        fprintf(stderr, "FAIL allocator probe\n");
+        return 4;
+    }
+    if (original_frame) return replay_original_frame_routes(limit);
 
     static const char *routes[] = {"direct", "bound", "returned", "passed", "rec",
                                    "escaped", "blockret", "forwarded", "nested"};
@@ -111,10 +308,9 @@ int main(int argc, char **argv) {
     for (size_t k = 0; k < sizeof routes / sizeof *routes; k++) {
         RunCtx ctx;
         if (!run_ctx_init(&ctx, CALLABLE_SRC)) { fprintf(stderr, "FAIL source\n"); return 5; }
-        long long last = 0;
-        long long warm = batch(&ctx, routes[k], &last);
-        long long first = batch(&ctx, routes[k], &last);
-        long long second = batch(&ctx, routes[k], &last);
+        long long warm = batch(&ctx, routes[k]);
+        long long first = batch(&ctx, routes[k]);
+        long long second = batch(&ctx, routes[k]);
         printf("%-9s warm %+lld first %+lld second %+lld bytes\n", routes[k], warm, first, second);
         /* A returned callable is independent of the callee frame and of the
          * named function's own declaration; it keeps identity and signature. */
@@ -150,6 +346,9 @@ int main(int argc, char **argv) {
         if (limit >= 0 && (first > limit || second > limit)) failures++;
         run_ctx_free(&ctx);
     }
+    failures += check_builtin_routes(limit);
+    failures += check_frame_routes(limit);
+    fflush(stdout);
     if (failures) { fprintf(stderr, "FAIL %d routes exceeded %lld bytes\n", failures, limit); return 1; }
     return 0;
 }
