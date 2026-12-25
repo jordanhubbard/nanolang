@@ -1,0 +1,79 @@
+name: REPL #1205 review on native Linux ARM64
+on:
+  push:
+    branches: [work/1205-arm64-review-20261224]
+    paths: [.github/workflows/repl-1205-review-arm64.yml]
+permissions:
+  contents: read
+jobs:
+  repl:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    env:
+      EVIDENCE: ${{ runner.temp }}/repl-evidence
+    steps:
+      - name: Check out the product commit
+        uses: actions/checkout@v4
+        with:
+          ref: 398433175a188dee0fd0219636d0415135d41eb0
+          persist-credentials: false
+      - name: Verify the host and compiler
+        run: |
+          mkdir -p "$EVIDENCE"
+          test '${{ runner.environment }}' = github-hosted
+          test '${{ runner.arch }}' = ARM64
+          test "$(uname -sm)" = 'Linux aarch64'
+          sudo apt-get -o Acquire::Retries=3 update
+          sudo apt-get -o Acquire::Retries=3 install -y gcc-13 binutils make pkg-config libssl-dev libffi-dev libutf8proc-dev python3-yaml
+          {
+            git rev-parse HEAD
+            git rev-parse HEAD:src/repl.c HEAD:src/eval.c HEAD:tests/test_repl_callable_lifetimes.py HEAD:Makefile.gnu
+            uname -a
+            /usr/bin/gcc-13 --version
+            /usr/bin/gcc-13 -dumpmachine
+            /usr/bin/as --version
+            dpkg-query -W gcc-13 binutils
+            sha256sum "$(readlink -f /usr/bin/gcc-13)" "$(readlink -f /usr/bin/as)"
+          } | tee "$EVIDENCE/identity.log"
+          test "$(git rev-parse HEAD)" = 398433175a188dee0fd0219636d0415135d41eb0
+          test "$(/usr/bin/gcc-13 -dumpfullversion)" = 13.3.0
+          grep -E '^GNU assembler.* 2\.42([[:space:]]|$)' "$EVIDENCE/identity.log"
+      - name: Run strict standalone REPL gates
+        run: |
+          make -f Makefile.gnu -j4 CC=/usr/bin/gcc-13 repl test-repl-callable-lifetimes test-repl-nominal-bindings test-repl-admission-rollback test-repl-hotreload test-repl-program-lifetimes 2>&1 | tee "$EVIDENCE/strict.log"
+          readelf -h bin/nanolang-repl | tee "$EVIDENCE/strict-elf.log"
+          sha256sum bin/nanolang-repl > "$EVIDENCE/strict-binary.sha256"
+      - name: Run the separate ASan and UBSan build
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/repl-sanitized" HEAD
+          cd "$RUNNER_TEMP/repl-sanitized"
+          flags='-fsanitize=address,undefined -fno-sanitize-recover=undefined -fno-omit-frame-pointer'
+          ASAN_OPTIONS=detect_leaks=0 make -f Makefile.gnu -j4 CC=/usr/bin/gcc-13 CFLAGS="-Wall -Wextra -Werror -std=c99 -g -O3 -ftree-vectorize -fPIC -Isrc -D_GNU_SOURCE $flags" LDFLAGS="-lm -lcrypto -lffi -no-pie $flags" repl test-repl-callable-lifetimes test-repl-nominal-bindings test-repl-admission-rollback test-repl-hotreload 2>&1 | tee "$EVIDENCE/sanitized.log"
+          readelf -d bin/nanolang-repl | tee "$EVIDENCE/sanitized-elf.log"
+          sha256sum bin/nanolang-repl > "$EVIDENCE/sanitized-binary.sha256"
+      - name: Check callable teardown with leak detection enabled
+        working-directory: ${{ runner.temp }}/repl-sanitized
+        run: |
+          status=0
+          ASAN_OPTIONS=detect_leaks=1 python3 -m unittest -v tests.test_repl_callable_lifetimes tests.test_repl_callable_display > "$EVIDENCE/lsan.log" 2>&1 || status=$?
+          cat "$EVIDENCE/lsan.log"
+          echo "$status" > "$EVIDENCE/lsan.status"
+          if [ "$status" -ne 0 ]; then
+            test "$status" -eq 1
+            test "$(grep -E '^FAIL: |^ERROR: ' "$EVIDENCE/lsan.log")" = 'FAIL: test_modules_reports_imports (tests.test_repl_callable_lifetimes.ReplCallableLifetimes.test_modules_reports_imports)'
+            grep -F 'ERROR: LeakSanitizer: detected memory leaks' "$EVIDENCE/lsan.log"
+            grep -F 'FAILED (failures=1)' "$EVIDENCE/lsan.log"
+          fi
+      - name: Publish the checksummed observation
+        if: always()
+        working-directory: ${{ runner.temp }}/repl-evidence
+        run: find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: repl-1205-review-arm64
+          path: ${{ env.EVIDENCE }}
+          if-no-files-found: error
