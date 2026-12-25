@@ -26,6 +26,8 @@ ROUTES = {
 }
 C_SEED_ROUTES = ('seed-native', 'seed-vm')
 STAGE_ROUTES = ('stage1', 'stage2')
+BOOTSTRAP_PRODUCTS = ('nanoc_seed.nvm', 'nanoc_stage1', 'nanoc_stage2',
+                      'nanoc_stage1.nvm', 'nanoc_stage2.nvm')
 ADVANCED_SOURCE = 'tests/test_hashmap_set_advanced.nano'
 ADVANCED_CASE = ('nanolang.app.test_hashmap_set_advanced', 'test_hashmap_set_advanced')
 # I pin the #1803 and #1821 counterparts and the diagnostics for their archived bytes.
@@ -98,6 +100,25 @@ def git(*args):
 
 def sha256(data):
     return hashlib.sha256(data).hexdigest()
+
+
+def verify_bootstrap(bin_dir, deadlines):
+    receipt = json.loads((bin_dir / 'nanoc_bootstrap.json').read_text())
+    if (receipt.get('phase') != 'stage2' or receipt.get('raw_stage1_stage2_equal') is not True
+            or any(receipt.get(name) != value for name, value in deadlines.items())):
+        raise ValueError('I require a byte-identical fresh bootstrap at the archived deadlines.')
+
+    recorded = receipt['artifacts']
+    for name in BOOTSTRAP_PRODUCTS:
+        path = bin_dir / name
+        if path.is_symlink() or not path.is_file():
+            raise ValueError(f'I require the recorded bootstrap product at {path}.')
+        data = path.read_bytes()
+        if not data or sha256(data) != recorded.get(name):
+            raise ValueError(f'I require the recorded bootstrap digest for {path}.')
+
+    if recorded['nanoc_stage1.nvm'] != recorded['nanoc_stage2.nvm']:
+        raise ValueError('I require the raw Stage 1 and Stage 2 products to match.')
 
 
 def selection(rows):
@@ -273,10 +294,7 @@ def main():
         return 0
 
     if args.route is None and not focused:
-        receipt = json.loads((ROOT / 'bin/nanoc_bootstrap.json').read_text())
-        if (not receipt.get('raw_stage1_stage2_equal')
-                or any(receipt.get(name) != value for name, value in deadlines.items())):
-            raise ValueError('I require a byte-identical fresh bootstrap at the archived deadlines.')
+        verify_bootstrap(ROOT / 'bin', deadlines)
 
     current_dir.mkdir()
     full = None if focused else write_plan(output / 'run_all_tests.sh', preamble, ending, commands)

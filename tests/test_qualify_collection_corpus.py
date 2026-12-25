@@ -1,13 +1,59 @@
 """I check which products qualify as evidence in my archived replay."""
 from hashlib import sha256
+import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 import xml.etree.ElementTree as ET
 
 from scripts.qualify_collection_corpus import (
-    advanced_product, boundary_refusals, PRIVATE_RECORD, verified_boundary_refusal,
+    advanced_product, BOOTSTRAP_PRODUCTS, boundary_refusals, PRIVATE_RECORD,
+    verified_boundary_refusal, verify_bootstrap,
 )
+
+
+class BootstrapProductTests(unittest.TestCase):
+    def setUp(self):
+        directory = TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.directory = Path(directory.name)
+        self.deadlines = {'stage_timeout_seconds': 5400, 'shadow_timeout_seconds': 120}
+        self.receipt = dict(self.deadlines, phase='stage2', raw_stage1_stage2_equal=True,
+                            artifacts={})
+        for name in BOOTSTRAP_PRODUCTS:
+            data = b'raw stage' if name in ('nanoc_stage1.nvm', 'nanoc_stage2.nvm') else name.encode()
+            (self.directory / name).write_bytes(data)
+            self.receipt['artifacts'][name] = sha256(data).hexdigest()
+
+    def verify(self):
+        (self.directory / 'nanoc_bootstrap.json').write_text(json.dumps(self.receipt))
+        verify_bootstrap(self.directory, self.deadlines)
+
+    def test_requires_the_receipt_products(self):
+        self.verify()
+        for name in BOOTSTRAP_PRODUCTS:
+            with self.subTest(name=name):
+                path = self.directory / name
+                original = path.read_bytes()
+                path.write_bytes(b'replaced')
+                with self.assertRaisesRegex(ValueError, 'recorded bootstrap digest'):
+                    self.verify()
+                path.unlink()
+                with self.assertRaisesRegex(ValueError, 'recorded bootstrap product'):
+                    self.verify()
+                path.write_bytes(original)
+
+    def test_rejects_unequal_stages_even_if_the_receipt_claims_equality(self):
+        data = b'different raw stage'
+        (self.directory / 'nanoc_stage2.nvm').write_bytes(data)
+        self.receipt['artifacts']['nanoc_stage2.nvm'] = sha256(data).hexdigest()
+        with self.assertRaisesRegex(ValueError, 'Stage 1 and Stage 2 products to match'):
+            self.verify()
+
+    def test_requires_the_original_deadlines(self):
+        self.receipt['shadow_timeout_seconds'] = 30
+        with self.assertRaisesRegex(ValueError, 'archived deadlines'):
+            self.verify()
 
 
 class ArchivedBoundaryRefusalTests(unittest.TestCase):
