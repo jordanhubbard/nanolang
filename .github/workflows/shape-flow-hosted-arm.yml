@@ -15,7 +15,7 @@ permissions:
   contents: read
 
 env:
-  PRODUCT_REVISION: fc3d08072a861f95bdb98a243565b473401a404f
+  PRODUCT_REVISION: fff92a448a7de02bd78ca37acbf2c8c7efa19e99
   C_REPAIR_OBSERVER_REVISION: ${{ github.sha }}
   CC: /usr/bin/cc
 
