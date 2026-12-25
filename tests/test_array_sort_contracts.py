@@ -327,6 +327,9 @@ fn main() -> int {
     if (!= (at combined 1) 3.5) { return 1 }
     return 0
 }
+shadow main {
+    assert (== (main) 0)
+}
 ''')
 
     def test_concat_accepts_inline_match_operands(self):
@@ -401,6 +404,7 @@ fn main() -> int {
     (array_set right 0 "changed")
     assert (== (at joined 1) "right")
     assert (== (at left 0) "left")
+    assert (== (at right 0) "changed")
     assert (== (array_length left) 1)
     assert (== (array_length right) 1)
     assert (== (array_length repeated) 2)
@@ -428,7 +432,18 @@ fn main() -> int {
     let first: Entry = (at joined_entries 0)
     assert (== first.value 2)
     assert (== (array_length joined_entries) 1)
+
+    let sorted: array<string> = (array_sort ["z", "a"])
+    let mixed = (array_concat ["first"] sorted)
+    (array_set mixed 1 "new")
+    (array_set sorted 1 "changed")
+    assert (== (at sorted 0) "a")
+    assert (== (at mixed 0) "first")
+    assert (== (at mixed 2) "z")
     return 0
+}
+shadow main {
+    assert (== (main) 0)
 }
 ''')
 
@@ -454,6 +469,10 @@ fn main() -> int {
     assert (== (at (array_concat 4) 0) 4)
     assert (== trace 124)
     return 0
+}
+shadow main {
+    set trace 0
+    assert (== (main) 0)
 }
 ''')
 

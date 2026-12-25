@@ -1787,6 +1787,83 @@ static Value builtin_array_pop(Value *args) {
     }
 }
 
+static ValueType concat_array_element(Value array) {
+    if (array.type == VAL_ARRAY) return array.as.array_val->element_type;
+    if (array.type != VAL_DYN_ARRAY) return VAL_VOID;
+    switch (dyn_array_get_elem_type(array.as.dyn_array_val)) {
+        case ELEM_U8:
+        case ELEM_INT: return VAL_INT;
+        case ELEM_FLOAT: return VAL_FLOAT;
+        case ELEM_BOOL: return VAL_BOOL;
+        case ELEM_STRING: return VAL_STRING;
+        case ELEM_ARRAY: return VAL_ARRAY;
+        case ELEM_STRUCT: return VAL_STRUCT;
+        default: return VAL_VOID;
+    }
+}
+
+static Value builtin_array_concat(Value *args, int count) {
+    if (count != 2) {
+        fprintf(stderr, "I require exactly two operands for array_concat.\n");
+        exit(EXIT_FAILURE);
+    }
+    ValueType type = concat_array_element(args[0]);
+    if (type == VAL_VOID || type != concat_array_element(args[1])) {
+        fprintf(stderr, "I require matching arrays for array_concat.\n");
+        exit(EXIT_FAILURE);
+    }
+    long long left = builtin_array_length(&args[0]).as.int_val;
+    long long right = builtin_array_length(&args[1]).as.int_val;
+    if (left < 0 || right < 0 || right > INT_MAX || left > INT_MAX - right) {
+        fprintf(stderr, "I cannot allocate the array_concat result.\n");
+        exit(EXIT_FAILURE);
+    }
+    int length = (int)(left + right);
+    Value result = create_array(type, length, length);
+    void *data = result.as.array_val->data;
+    if (length && !data) {
+        fprintf(stderr, "I cannot allocate the array_concat result.\n");
+        exit(EXIT_FAILURE);
+    }
+
+    /* I give the result its own slots and owned elements. Nested arrays
+     * and union payloads keep the same identity as in array literals. */
+    for (int operand = 0, dest = 0; operand < 2; operand++) {
+        Value source = args[operand];
+        long long source_length = operand == 0 ? left : right;
+        for (long long i = 0; i < source_length; i++, dest++) {
+            if (type == VAL_STRING) {
+                const char *str = source.type == VAL_ARRAY
+                    ? ((char **)source.as.array_val->data)[i]
+                    : dyn_array_get_string(source.as.dyn_array_val, i);
+                char *copy = strdup(str);
+                if (!copy) {
+                    fprintf(stderr, "I cannot copy a string for array_concat.\n");
+                    exit(EXIT_FAILURE);
+                }
+                ((char **)data)[dest] = copy;
+                continue;
+            }
+            if (type == VAL_UNION) {
+                ((Value *)data)[dest] = ((Value *)source.as.array_val->data)[i];
+                continue;
+            }
+            Value read_args[] = {source, create_int(i)};
+            Value element = builtin_at(read_args);
+            switch (type) {
+                case VAL_INT: ((long long *)data)[dest] = element.as.int_val; break;
+                case VAL_FLOAT: ((double *)data)[dest] = element.as.float_val; break;
+                case VAL_BOOL: ((bool *)data)[dest] = element.as.bool_val; break;
+                case VAL_STRUCT: ((StructValue **)data)[dest] = element.as.struct_val; break;
+                case VAL_ARRAY:
+                case VAL_FUNCTION: ((Value *)data)[dest] = element; break;
+                default: break;
+            }
+        }
+    }
+    return result;
+}
+
 static Value builtin_array_remove_at(Value *args) {
     /* array_remove_at(array, index) -> array */
     if (args[0].type == VAL_ARRAY) {
@@ -4340,6 +4417,14 @@ static Value eval_dispatch_call(ASTNode *node, Environment *env, const char *nam
         literal_arg_arrays_release(&literals, env, env->symbol_count, result,
                                    g_eval_opaque_struct_retains != opaque_retains_before ||
                                    g_eval_deferred_spawns != spawns_before);
+        return result;
+    }
+    if (call_name == EVAL_CALL_array_concat && (!named_func || !named_func->is_extern)) {
+        Value result = builtin_array_concat(args, node->as.call.arg_count);
+        LiteralArgArrays literals = {0};
+        for (int i = 0; i < node->as.call.arg_count; i++)
+            literal_arg_arrays_collect(&literals, node->as.call.args[i], args[i]);
+        literal_arg_arrays_release(&literals, env, env->symbol_count, result, false);
         return result;
     }
     /* I copy callable values into array slots. The call still owns a fresh
