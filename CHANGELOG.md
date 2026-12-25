@@ -5134,3 +5134,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T06:56:57Z] I verify the #1234 hosted ARM toolchain refusal, replay mappings and archived private collector inputs. (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T06:59:52Z] I verify my original Darwin cache and exact-candidate User Guide passes for #1171 and record the current admission checks. (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T07:00:48Z] I record my independent #1159 replay archive verification and production report controls at the draft integration revision (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-25T07:01:48Z] I record the stock GNU as 2.46 cold capture and native provenance results after the bounded query change (#1157) (task:01a274ef, by:Software Engineer/software_engineer)
