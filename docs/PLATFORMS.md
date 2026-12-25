@@ -81,8 +81,11 @@ receipt. The artifact `examples-qualification-receipt` holds
 `examples-qualification-v5.2.0.json` with SHA-256
 `7c22e4b537d58f6242dbc0afd6af53b3158b396e31076d8d5d4afbfdbd3f4be2`.
 
-My [earlier receipt](release-gates/examples-qualification-v5.2.0.json) records
-180 examples per platform in run 50247892769 at `5c023d77`.
+My [first examples run](https://github.com/jordanhubbard/nanolang/actions/runs/50247892769)
+records 180 examples per platform at `5c023d77`. I keep its three-platform receipt
+in [Git history](https://github.com/jordanhubbard/nanolang/blob/94db8c5ea1b2fe9b3ee35517c1824b79de28847d/docs/release-gates/examples-qualification-v5.2.0.json).
+I fetch a candidate receipt from the `examples-qualification-receipt` artifact
+of its four-platform run and verify it against the run URL and exact commit.
 
 I completed the full pinned `literate-ai 1.5.2` SDLC cycle (`authority -> build
 -> test -> qualify -> package -> receipt`) on `linux-amd64`, `macos-arm64`, and
