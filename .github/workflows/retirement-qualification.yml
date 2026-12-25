@@ -135,14 +135,19 @@ jobs:
 
       - name: Build and verify fresh compiler generations
         timeout-minutes: 150
+        env:
+          QUALIFICATION_CORPUS: ${{ matrix.corpus }}
         run: |
           set -o pipefail
-          make -f Makefile.gnu CC="${CC:-cc}" bootstrap3 nano_virt nano_vm nvm2c obj/test_module_generation_probe \
-            2>&1 | tee .test_output/retirement/bootstrap.log
-          shasum -a 256 obj/test_module_generation_probe bin/nano_virt bin/nano_vm bin/nvm2c \
-            bin/nanoc_c bin/nanoc_stage1 \
-            bin/nanoc_stage2 bin/nanoc_stage1.nvm bin/nanoc_stage2.nvm \
-            > .test_output/retirement/providers-before.sha256
+          targets=(bootstrap3 nano_virt nano_vm nvm2c obj/test_module_generation_probe)
+          providers=(obj/test_module_generation_probe bin/nano_virt bin/nano_vm bin/nvm2c
+                     bin/nanoc_c bin/nanoc_stage1 bin/nanoc_stage2 bin/nanoc_stage1.nvm bin/nanoc_stage2.nvm)
+          if [[ "$QUALIFICATION_CORPUS" == retirement ]]; then
+            targets+=(obj/test_affine_c_frontend)
+            providers+=(obj/test_affine_c_frontend)
+          fi
+          make -f Makefile.gnu CC="${CC:-cc}" "${targets[@]}" 2>&1 | tee .test_output/retirement/bootstrap.log
+          shasum -a 256 "${providers[@]}" > .test_output/retirement/providers-before.sha256
 
       - name: Retain setup and bootstrap evidence before long tests
         if: always()
@@ -189,6 +194,7 @@ jobs:
         if: matrix.corpus == 'retirement'
         timeout-minutes: 30
         env:
+          AFFINE_PROFILE_EVIDENCE_DIR: ${{ github.workspace }}/.test_output/retirement/affine-boundaries
           NANO_CFLAGS: '-fsanitize=address,undefined -fno-omit-frame-pointer'
           NANO_LDFLAGS: '-fsanitize=address,undefined'
           # I selected Homebrew LLVM on Darwin for this leak check.

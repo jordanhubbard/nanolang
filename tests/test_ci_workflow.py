@@ -101,6 +101,71 @@ class CIWorkflowTests(unittest.TestCase):
         self.assertRegex(step["run"], r"test_sanitized_runner_reports_leaks_despite_inherited_options &&\s+"
                                       r'make -f Makefile\.gnu CC="\$\{CC:-cc\}" test-affine-selfhost')
 
+    def test_retirement_retains_affine_observations_and_checks_their_frontend(self):
+        workflow = yaml.load(
+            (ROOT / ".github/workflows/retirement-qualification.yml").read_text(encoding="utf-8"),
+            Loader=yaml.BaseLoader,
+        )
+        steps = {step["name"]: step for step in workflow["jobs"]["retirement"]["steps"] if "name" in step}
+        bootstrap = steps["Build and verify fresh compiler generations"]
+        affine = steps["Qualify affine identity with sanitized native products"]
+        guard = steps["Verify unchanged source and compiler providers"]
+        upload = steps["Retain qualification evidence"]
+
+        evidence = affine["env"]["AFFINE_PROFILE_EVIDENCE_DIR"].replace("${{ github.workspace }}/", "")
+        self.assertEqual(evidence, ".test_output/retirement/affine-boundaries")
+        self.assertIn(str(pathlib.PurePosixPath(evidence).parent) + "/", upload["with"]["path"].splitlines())
+        self.assertEqual(upload["if"], "always()")
+        self.assertEqual(upload["with"]["include-hidden-files"], "true")
+        self.assertEqual(bootstrap["env"]["QUALIFICATION_CORPUS"], "${{ matrix.corpus }}")
+
+        build_stub = """make() {
+          for target in "$@"; do
+            if [[ "$target" == obj/test_affine_c_frontend ]]; then
+              printf 'built frontend\n' > "$target"
+            fi
+          done
+          return 0
+        }
+        """
+        providers = ("obj/test_module_generation_probe", "bin/nano_virt", "bin/nano_vm", "bin/nvm2c",
+                     "bin/nanoc_c", "bin/nanoc_stage1", "bin/nanoc_stage2",
+                     "bin/nanoc_stage1.nvm", "bin/nanoc_stage2.nvm")
+        for corpus in ("retirement", "compiler-contracts", "contract-effects", "record-maps"):
+            with self.subTest(corpus=corpus), tempfile.TemporaryDirectory() as directory:
+                work = pathlib.Path(directory)
+                evidence_dir = work / ".test_output/retirement"
+                evidence_dir.mkdir(parents=True)
+                subprocess.run(["git", "init", "--quiet"], cwd=work, check=True)
+                subprocess.run(
+                    ["git", "-c", "user.name=CI Test", "-c", "user.email=ci@example.invalid",
+                     "commit", "--quiet", "--allow-empty", "-m", "Fixture"],
+                    cwd=work, check=True,
+                )
+                for name in providers:
+                    path = work / name
+                    path.parent.mkdir(exist_ok=True)
+                    path.write_text(name, encoding="utf-8")
+
+                subprocess.run(["bash", "-eo", "pipefail", "-c", build_stub + bootstrap["run"]],
+                               cwd=work, env=dict(os.environ, QUALIFICATION_CORPUS=corpus),
+                               capture_output=True, text=True, check=True)
+                manifest = (evidence_dir / "providers-before.sha256").read_text(encoding="utf-8")
+                expected = list(providers)
+                frontend = "obj/test_affine_c_frontend"
+                if corpus == "retirement":
+                    expected.append(frontend)
+                self.assertCountEqual([line.split("  ", 1)[1] for line in manifest.splitlines()], expected)
+
+                verify = ["bash", "-eo", "pipefail", "-c", guard["run"]]
+                subprocess.run(verify, cwd=work, capture_output=True, text=True, check=True)
+                if corpus == "retirement":
+                    (work / frontend).write_text("changed frontend", encoding="utf-8")
+                    failed = subprocess.run(verify, cwd=work, capture_output=True, text=True)
+                    self.assertNotEqual(failed.returncode, 0)
+                    self.assertIn(f"{frontend}: FAILED",
+                                  (evidence_dir / "providers-after.log").read_text(encoding="utf-8"))
+
     def test_ci_omits_retired_coverage_jobs(self):
         self.assertNotIn("coverage-bootstrap", self.jobs)
         self.assertNotIn("coverage", self.jobs)
