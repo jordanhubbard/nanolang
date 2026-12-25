@@ -3324,11 +3324,8 @@ fn is_builtin_function(fn_name: string) -> bool {
     if (== fn_name "round") { return true } else { (print "") }
     
     /* String operations */
-    if (== fn_name "str_length") { return true } else { (print "") }
     if (== fn_name "str_concat") { return true } else { (print "") }
     if (== fn_name "str_trim") { return true }
-    if (== fn_name "str_substring") { return true } else { (print "") }
-    if (== fn_name "str_contains") { return true } else { (print "") }
     if (== fn_name "str_equals") { return true } else { (print "") }
     if (== fn_name "char_at") { return true } else { (print "") }
     if (== fn_name "string_from_char") { return true } else { (print "") }
@@ -3554,11 +3551,8 @@ fn check_builtin_function(fn_name: string) -> NSType {
     if (== fn_name "round") { return (type_float) } else { (print "") }
     
     /* String operations */
-    if (== fn_name "str_length") { return (type_int) } else { (print "") }
     if (== fn_name "str_concat") { return (type_string) } else { (print "") }
     if (== fn_name "str_trim") { return (type_string) }
-    if (== fn_name "str_substring") { return (type_string) } else { (print "") }
-    if (== fn_name "str_contains") { return (type_bool) } else { (print "") }
     if (== fn_name "str_equals") { return (type_bool) } else { (print "") }
     if (== fn_name "char_at") { return (type_int) } else { (print "") }
     if (== fn_name "string_from_char") { return (type_string) } else { (print "") }
@@ -5729,11 +5723,16 @@ shadow tc_generic_call {
 
 pub fn string_stdlib_result(name: string) -> string {
     if (== name "str_split") { return "array<string>" }
+    if (== name "str_length") { return "int" }
+    if (== name "str_contains") { return "bool" }
     if (>= (string_stdlib_arity name) 0) { return "string" }
     return ""
 }
 shadow string_stdlib_result {
     assert (== (string_stdlib_result "str_split") "array<string>")
+    assert (== (string_stdlib_result "str_length") "int")
+    assert (== (string_stdlib_result "str_contains") "bool")
+    assert (== (string_stdlib_result "str_substring") "string")
     for name in ["str_trim_left", "str_trim_right", "str_to_lower", "str_to_upper", "str_replace", "str_join"] {
         assert (== (string_stdlib_result name) "string")
     }
@@ -5741,8 +5740,9 @@ shadow string_stdlib_result {
 }
 
 pub fn string_stdlib_arity(name: string) -> int {
-    if (== name "str_replace") { return 3 }
-    if (or (== name "str_split") (== name "str_join")) { return 2 }
+    if (or (== name "str_replace") (== name "str_substring")) { return 3 }
+    if (or (== name "str_contains") (or (== name "str_split") (== name "str_join"))) { return 2 }
+    if (== name "str_length") { return 1 }
     if (or (or (== name "str_trim_left") (== name "str_trim_right"))
            (or (== name "str_to_lower") (== name "str_to_upper"))) { return 1 }
     return -1
@@ -5752,6 +5752,9 @@ shadow string_stdlib_arity {
         assert (== (string_stdlib_arity name) 1)
     }
     assert (== (string_stdlib_arity "str_replace") 3)
+    assert (== (string_stdlib_arity "str_length") 1)
+    assert (== (string_stdlib_arity "str_contains") 2)
+    assert (== (string_stdlib_arity "str_substring") 3)
     assert (== (string_stdlib_arity "str_split") 2)
     assert (== (string_stdlib_arity "str_join") 2)
     assert (== (string_stdlib_arity "unrelated") -1)
@@ -5781,6 +5784,8 @@ shadow check_format_builtin {
 
 fn check_string_stdlib(parser: Parser, call: ASTCall, name: string, symbols: array<Symbol>, diags: List<CompilerDiagnostic>, file_name: string) -> NSType {
     let mut valid: bool = (== call.arg_count (string_stdlib_arity name))
+    let substring: bool = (== name "str_substring")
+    let defers_unknown: bool = (or substring (or (== name "str_length") (== name "str_contains")))
     for index in (range 0 call.arg_count) {
         let argument: ASTStmtRef = (parser_get_call_arg parser (+ call.arg_start index))
         if (and (== name "str_join") (== index 0)) {
@@ -5789,7 +5794,10 @@ fn check_string_stdlib(parser: Parser, call: ASTCall, name: string, symbols: arr
             if (or (!= checked.kind TypeKind.TYPE_ARRAY) (!= (type_to_string checked) "array<string>")) { set valid false }
         } else {
             let actual: NSType = (check_expr_node parser argument.node_id argument.node_type symbols diags file_name)
-            if (!= actual.kind TypeKind.TYPE_STRING) { set valid false }
+            # I leave substring indices to their existing lowering.
+            let requires_string: bool = (or (not substring) (== index 0))
+            let deferred: bool = (and defers_unknown (== actual.kind TypeKind.TYPE_UNKNOWN))
+            if (and requires_string (and (not deferred) (!= actual.kind TypeKind.TYPE_STRING))) { set valid false }
         }
     }
     if (not valid) {
@@ -5800,7 +5808,12 @@ fn check_string_stdlib(parser: Parser, call: ASTCall, name: string, symbols: arr
 shadow check_string_stdlib {
     let good: Parser = (resource_test_parser "fn main()->int{let parts:array<string> = (str_split \"a,b\" \",\") let text:string=(str_join parts \"--\") return 0}")
     assert (not (typecheck_phase good "string-stdlib.nano").had_error)
+    let nested: Parser = (resource_test_parser "fn main()->int{let middle:string=(str_substring \"abc\" 1 1) let found:bool=(str_contains middle \"b\") return (str_length middle)}")
+    assert (not (typecheck_phase nested "string-stdlib.nano").had_error)
     for source in ["fn main()->int{let text:string=(str_trim_left true) return 0}", "fn main()->int{let text:string=(str_replace \"a\" \"b\") return 0}", "fn main()->int{let text:string=(str_join [1] \",\") return 0}",
+        "fn main()->int{return (str_length 1)}",
+        "fn main()->bool{return (str_contains \"x\" false)}",
+        "fn main()->string{return (str_substring 7 0 1)}",
         "fn main()->string{return (str_join (match 0{0=>[] _=>{let other:array<int> = [] other}}) \",\")}",
         "fn main()->string{let other:array<int> = [] return (str_join (if true { [] } else { other }) \",\")}"] {
         let bad: Parser = (resource_test_parser source)

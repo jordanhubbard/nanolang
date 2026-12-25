@@ -5218,3 +5218,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T11:47:08Z] I refuse dependency declarations of character host symbols in my Nano source producer before publishing NanoISA or native output (#1103). (task:01a274ef, by:Software Engineer/software_engineer)
 
 - [2026-12-25T11:55:18Z] I retain declared record identity at mutable writes and typed function-value arguments (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-25T11:58:56Z] I restore known STRING operand refusals for length, containment and substring in my NanoLang checker (#1106). (task:01a274ef, by:Software Engineer/software_engineer)

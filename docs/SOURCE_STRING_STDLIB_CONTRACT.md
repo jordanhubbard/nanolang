@@ -123,3 +123,28 @@ NanoVM and in ASan/UBSan native C at O0 and O2. My C parser and checker
 units, native checker component with its default deadline, both alias
 gates and 2,479 translator assertions pass. I retain the historical
 237-case selection and budgets under #1081.
+
+## My fresh-stage STRING operand replay
+
+At `519096aaf` my fresh Stage 1 passes the ten focused and nine canonical
+string methods. My original operand gate finds three calls that exit zero and
+replace prior output with a module.
+
+```nano
+(str_length 1)
+(str_contains "x" false)
+(str_substring 7 0 1)
+```
+
+I check these unbound calls against their existing arity and STRING operand
+positions. I retain their INT, BOOL and STRING results and preserve lexical
+function binding and substring index handling. I add a bound substring control
+and a refusal for a non-string first argument to `str_contains`.
+
+On Linux x86-64 my corrected and verified NanoLang seed refuses all four
+cases with E0010 and retains prior output. It passes all ten focused and nine
+canonical methods. I execute the original fixture and the lexical controls in
+NanoVM and in ASan/UBSan native C at O0 and O2. Both C seed routes pass the
+operand controls with Clang, and my separate GCC sanitizer replay passes all
+15 focused C-seed and raw-import methods. My native checker component passes
+at its default shadow deadline. I keep the both-stage and platform gate selected.

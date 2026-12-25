@@ -242,6 +242,7 @@ records the download, checksum, package metadata and Debian quickstart.
 - [x] Under [#1082](https://github.com/jordanhubbard/nanolang/issues/1082) I retain three canonical cases that stopped at `undefined function to_string`. My unchanged whole f-string fixture reproduces that refusal with the pre-#1106 compiler seed at `411e5d5d`.
 - [x] I route direct builtin string returns through my inline emitter and reuse my source float formatter for `to_string` and `cast_string`. My verified NanoLang seed passes all eight focused source methods and all nine canonical methods, including the unchanged f-string fixture and raw `CAST_STRING` control.
 - [ ] Under [#1065](https://github.com/jordanhubbard/nanolang/issues/1065) I retain two local ten-second checker-creation deadlines. In a separate 120-second diagnostic I build the same component and execute its production entry assertions.
+- [x] At `519096aaf` my fresh Stage 1 accepts and overwrites prior output for `(str_length 1)`, `(str_contains "x" false)` and `(str_substring 7 0 1)`. My corrected NanoLang seed refuses all three and the wrong first operand of `str_contains`, with prior output intact. My two C seeds pass the original [#1084](https://github.com/jordanhubbard/nanolang/issues/1084) gate. I replay that gate through both fresh stages in the platform qualification.
 - [ ] I qualify the integrated work branch through my fresh stages and platform gates. I retain the complete 237-route selection and budgets under #1081.
 
 ## My binary-string source routes (#1114)
