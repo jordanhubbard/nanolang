@@ -970,7 +970,7 @@ static void compile_nested_function(CG *cg, ASTNode *node, bool source_binding);
 static bool stmt_falls_through(ASTNode *node);
 static void compile_par_guards(CG *cg, ASTNode *body);
 static bool expr_leaves_value(CG *cg, ASTNode *node);
-static void bind_parameter_type(CG *cg, const Parameter *param, int line);
+static void bind_parameter_type(CG *cg, const Parameter *param, int line, int column);
 
 static void compile_array_value(CG *cg, ASTNode *value, const TypeInfo *expected, bool stored) {
     ASTNode *saved_root = cg->array_context_root;
@@ -2739,7 +2739,9 @@ static void compile_expr(CG *cg, ASTNode *node) {
                                  operation->params[j].type, node->line);
                 Parameter parameter = operation->params[j];
                 parameter.name = local->name;
-                bind_parameter_type(cg, &parameter, node->as.handle_expr.handler_bodies[i]->line);
+                /* I install this binding only for the current arm. Its expression
+                 * node can point to an infix operator after its first operand. */
+                bind_parameter_type(cg, &parameter, node->as.handle_expr.handler_bodies[i]->line, 0);
             }
             /* An arm may loop locally; it cannot jump into a suspended
              * caller's lexical loop without unwinding the effect activation. */
@@ -3679,14 +3681,14 @@ static void bound_codegen_symbols(CG *cg, int first, const ASTNode *scope) {
     }
 }
 
-static void bind_parameter_type(CG *cg, const Parameter *param, int line) {
+static void bind_parameter_type(CG *cg, const Parameter *param, int line, int column) {
     env_define_var_with_type_info(cg->env, param->name, param->type,
                                   param->element_type, param->type_info,
                                   false, create_void());
     Symbol *symbol = env_get_var(cg->env, param->name);
     if (symbol) {
         symbol->def_line = line;
-        symbol->def_column = 0;
+        symbol->def_column = column;
         free(symbol->struct_type_name);
         symbol->struct_type_name = param->struct_type_name
             ? strdup(param->struct_type_name) : NULL;
@@ -3824,7 +3826,7 @@ static void compile_nested_function_body(CG *cg, ASTNode *node, bool source_bind
     int first_symbol = cg->env->symbol_count;
     /* Parameters become the first locals of nested function */
     for (int i = 0; i < node->as.function.param_count; i++) {
-        bind_parameter_type(cg, &node->as.function.params[i], node->line);
+        bind_parameter_type(cg, &node->as.function.params[i], node->line, node->column);
         uint16_t slot = local_add(cg, node->as.function.params[i].name, node->line);
         local_name_begin(cg, slot, node->as.function.params[i].name,
                          node->as.function.params[i].type, node->line);
@@ -4770,11 +4772,9 @@ static void compile_function_at(CG *cg, ASTNode *fn_node, int32_t fn_idx) {
          * I64_ADD and would have trapped with "requires two integers" if it
          * were ever called.
          *
-         * Stamped with the file and line of this function, so it is visible
-         * exactly where it should be: within this file, at or after this
-         * point. Two modules may both have a parameter named `a` without
-         * either seeing the other's. */
-        bind_parameter_type(cg, &fn_node->as.function.params[i], fn_node->line);
+         * I start visibility at the function's source column, so an earlier
+         * shadow on the same line still resolves its own call. */
+        bind_parameter_type(cg, &fn_node->as.function.params[i], fn_node->line, fn_node->column);
     }
 
     /* Compile function body */
