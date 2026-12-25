@@ -61,6 +61,8 @@ on:
       - tests/test_anonymous_struct_function_args.nano
       - tests/test_uppercase_condition_contracts.py
       - tests/test_array_arithmetic_contracts.py
+      - tests/test_numeric_builtin_selection.py
+      - tests/test_builtins_phase1.nano
       - tests/test_array_operators.nano
       - tests/test_aggregate_binary64_policy.py
       - tests/test_format_source_contracts.py
@@ -208,6 +210,46 @@ jobs:
             "$products/opaque" 2>&1 | tee -a "$fixture_log"
           done
           python3 -m unittest -v tests.test_selfhost_opaque_imports 2>&1 | tee "$logs/opaque-imports.log"
+
+      - name: Verify mandatory numeric shadows in each bootstrap generation
+        if: always() && steps.bootstrap.outcome == 'success'
+        run: |
+          python3 - <<'PYTHON'
+          import json
+          from pathlib import Path
+          import re
+
+          receipt = json.loads(Path('bin/nanoc_bootstrap.json').read_text())
+          steps = {step['label']: step for step in receipt['steps']}
+          shadows = {'check_numeric_builtin', 'nisa_numeric_call_type', 'nisa_emit_minmax', 'nisa_emit_abs'}
+          for generation in ('seed', 'stage1', 'stage2'):
+              step = steps[generation]
+              log = Path(step['log']).read_text(errors='replace')
+              reached = set(re.findall(
+                  r'^I am testing shadow (?:\$shadow_\d+_|__nano_module_+\d+_)?(\w+)$',
+                  log, re.MULTILINE))
+              missing = shadows - reached
+              if step['exit_code'] != 0 or missing:
+                  raise SystemExit(f'I require successful numeric shadows in {generation}. Missing {sorted(missing)}.')
+              print(f'I ran my four numeric compiler shadows in {generation}.')
+          PYTHON
+
+      - name: Verify typed numeric selection through the NanoISA seed and both fresh stages
+        if: always() && steps.bootstrap.outcome != 'skipped'
+        timeout-minutes: 30
+        env:
+          BOOTSTRAP_OUTCOME: ${{ steps.bootstrap.outcome }}
+          NANO_SHADOW_TIMEOUT_SECONDS: '120'
+        run: |
+          set -o pipefail
+          export NANO_NATIVE_TEST_CC="$CC"
+          evidence=.test_output/collection-qualification
+          providers=nano_virt
+          if [[ "$BOOTSTRAP_OUTCOME" == success ]]; then
+            providers+=,nanoc_seed.nvm,nanoc_stage1,nanoc_stage2
+          fi
+          NANO_NUMERIC_PROVIDERS="$providers" python3 -m unittest -v tests.test_numeric_builtin_selection \
+            2>&1 | tee "$evidence/numeric-selection.log"
 
       - name: Verify typed array arithmetic through both seeds and both fresh stages
         if: always() && steps.bootstrap.outcome != 'skipped'
@@ -357,6 +399,10 @@ jobs:
             .test_output/collection-qualification/
             .test_output/collection-source-routes/
             .test_output/cast-float-*/
+            .test_output/numeric-builtin-selection/**/*.json
+            .test_output/numeric-builtin-selection/**/*.jsonl
+            .test_output/numeric-builtin-selection/**/*.stdout
+            .test_output/numeric-builtin-selection/**/*.stderr
             .test_output/dynamic-array-*/**/*.json
             .test_output/dynamic-array-*/**/*.jsonl
             .test_output/dynamic-array-*/**/*.stdout

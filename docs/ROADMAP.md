@@ -100,6 +100,13 @@ records the download, checksum, package metadata and Debian quickstart.
 - [ ] I run the unchanged fixture with exact output through both source frontends, both fresh stages, NanoVM and sanitized native C AOT. I keep the complete translator and C unit gates, and qualify the integrated Linux and Apple routes under #1081.
   - [x] I run my unchanged fixture on Linux through both source frontends, verified NanoVM, and ASan/UBSan native C at `-O0` and `-O2`. My eight C frontend methods pass with GCC and Clang, and my C-created Nano compiler passes seven methods. My C parser, C typechecker, both alias routes and translator gates pass with 2,479 execution, 3,334 shape and 492 callable checks.
 
+## My typed numeric selection routes (#1091)
+
+- [x] I retain the two original undefined `min` failures on both fresh-stage routes under [#1091](https://github.com/jordanhubbard/nanolang/issues/1091). My work branch already compares typed copies and selects an original operand. I keep both original fixtures intact.
+- [x] I carry over the exact numeric checker contract for unbound `abs`, `min` and `max` and preserve declared and lexical call bindings.
+- [ ] I run my original fixtures and the numeric type, bit, order, binding and prior-output controls through NanoVM and sanitized C AOT. I require the numeric compiler shadows and rerun the complete original four-route corpus under #1081.
+  - [x] My fresh C-produced NanoISA seed reaches all four numeric compiler shadows and passes raw verification. The C NanoISA frontend and the verified Nano seed each pass seven Linux methods, including both complete fixtures, binary64 bits, ordered calls, strict refusals, and ASan/UBSan C AOT.
+
 ## My typed array arithmetic routes (#1094)
 
 - [x] Under [#1094](https://github.com/jordanhubbard/nanolang/issues/1094) I retain the complete `tests/test_array_operators.nano` at Git blob `1600d42e99e7cb31b2e8a29447bd4afe91636ee0`, identical to the fixture in [the original fresh-stage run](https://github.com/jordanhubbard/nanolang/actions/runs/42459016161). Both stages refuse the original STRING-array addition at `78d5181ac151`. In [the GCC and Clang native baseline](https://github.com/jordanhubbard/nanolang/blob/a3e328342/docs/evidence/array-arithmetic-20261108/baseline-8127/README.md) both C NanoISA producer jobs pass verification and NanoVM, then refuse `ARRAY_ADD` in function 0 at offset 74. On `9d923b8b03bb` I reproduce both C-route passes and the native refusal with prior C output preserved. My verified baseline module has SHA-256 `1048c1cba4c288c6e267e866f509320f2782f7583bfefd77e5e02dd41e89351e`.
