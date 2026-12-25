@@ -2,7 +2,7 @@
 """Pre-release `make examples` qualification: run, classify, and record receipts.
 
 I run `make examples` as a pre-release qualification gate, never per pull
-request (task 01a287cb). This helper has three subcommands:
+request (task 01a287cb). This helper has four subcommands:
 
   run        Run `make examples` (or a given command), tee its log, classify any
              failure and write one per-platform leg receipt.

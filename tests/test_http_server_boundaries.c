@@ -175,6 +175,16 @@ static void parser_controls(void) {
         assert(parse_http_request(&parsed, text, length + 4) == (length == 1023 ? 0 : -1));
         clear_request(&parsed);
     }
+    /* I refuse an unterminated request-line fragment once it reaches the bound. */
+    memset(text, 'a', sizeof text);
+    memcpy(text, "GET /", 5);
+    assert(parse_http_request(&parsed, text, 1023) == 1);
+    text[1023] = '\r';
+    assert(parse_http_request(&parsed, text, 1024) == 1);
+    assert(parse_http_request(&parsed, text, 1024 + 1) == -1);
+    text[1023] = 'a';
+    assert(parse_http_request(&parsed, text, 1024) == -1);
+    clear_request(&parsed);
     for (int count = 64; count <= 65; ++count) {
         size_t used = (size_t)snprintf(text, sizeof text, "GET / HTTP/1.1\r\n");
         assert(used < sizeof text);

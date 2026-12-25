@@ -78,6 +78,14 @@ subprocess.run(['node', '-e',
                 'const m = new WebAssembly.Module(require("fs").readFileSync(process.argv[1]));'
                 'if (new WebAssembly.Instance(m).exports.nano_entry() !== 42) process.exit(1);',
                 str(wasm)], check=True)
+clang = ['clang', '-O1', '-g', '-fsanitize=address,undefined,function', '-fno-sanitize-recover=all']
+(root/'provider.c').write_text('int probe(void) { return 7; }\n')
+(root/'caller.c').write_text('int probe(void);\nint main(void) { return probe() == 7 ? 0 : 1; }\n')
+provider = root/'libprobe.so'
+caller = root/'clang-probe'
+subprocess.run([*clang, '-shared', '-fPIC', str(root/'provider.c'), '-o', str(provider)], check=True)
+subprocess.run([*clang, str(root/'caller.c'), str(provider), '-o', str(caller)], check=True)
+subprocess.run([str(caller)], check=True)
 checkpoint.ROOT = root
 receipt = {'tools':['probe'],'hosts':[]}
 identity = checkpoint.environment(receipt)

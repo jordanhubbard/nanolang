@@ -217,6 +217,8 @@
         ".github/workflows/release-platform-matrix.yml",
         ".github/workflows/release-publication.yml",
         ".github/workflows/retirement-qualification.yml",
+        ".github/workflows/source-capture-toolchain-diagnostic.yml",
+        ".github/workflows/userguide_pages.yml",
         "Makefile",
         "package.json"
       ]

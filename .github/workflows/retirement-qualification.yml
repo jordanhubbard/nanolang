@@ -163,6 +163,19 @@ jobs:
           if-no-files-found: ignore
           retention-days: 30
 
+      - name: Retain setup and bootstrap evidence before long tests
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: qualification-bootstrap-${{ matrix.corpus }}-${{ matrix.os }}-attempt-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/nanolang-ci-logs/
+            .test_output/retirement/
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 30
+
       - name: Qualify complete File parser retirement
         if: matrix.corpus == 'retirement'
         # I allow the explicit compiler budgets plus retained schema/shadow controls.

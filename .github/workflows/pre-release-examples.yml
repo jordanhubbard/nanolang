@@ -104,6 +104,10 @@ jobs:
             glfw glew freeglut
           python3 -c 'import yaml' 2>/dev/null \
             || python3 -m pip install --user --break-system-packages pyyaml
+          # Homebrew's SDL2_mixer.pc Requires.private fluidsynth, whose .pc requires
+          # readline; readline is keg-only, so without this nanoc's
+          # `pkg-config --exists SDL2_mixer` fails (run 50245364388, diagnosed in 50247127404).
+          echo "PKG_CONFIG_PATH=$(brew --prefix readline)/lib/pkgconfig${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}" >> "$GITHUB_ENV"
 
       - name: Install example dependencies (Windows)
         id: deps-windows
