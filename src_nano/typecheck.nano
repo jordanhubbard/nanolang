@@ -4711,7 +4711,80 @@ shadow tc_record_value_context {
     assert (typecheck_phase wrong "map-context.nano").had_error
 }
 
+# I bind an anonymous literal only to its declared nominal context.
+fn check_anonymous_record_context(parser: Parser, node_id: int, actual: NSType, expected: NSType, symbols: array<Symbol>, diags: List<CompilerDiagnostic>, file_name: string) -> NSType {
+    let literal: ASTStructLiteral = (parser_get_struct_literal parser node_id)
+    if (!= literal.struct_name "") { return actual }
+    if (and (> literal.field_count 0) (== (at literal.field_names 0) "..")) { return actual }
+    let identity: string = (resource_type_identity parser expected.name literal.line)
+    let mut selected: int = -1
+    let mut r: int = 0
+    while (< r (parser_get_struct_def_count parser)) {
+        if (== (+ "#record:" (int_to_string r)) identity) { set selected r break }
+        set r (+ r 1)
+    }
+    if (< selected 0) { return actual }
+    let definition: ASTStruct = (parser_get_struct_def parser selected)
+    if definition.is_extern { return actual }
+    let mut valid: bool = (== literal.field_count definition.field_count)
+    let mut i: int = 0
+    while (< i literal.field_count) {
+        let name: string = (at literal.field_names i)
+        let mut slot: int = -1
+        let mut j: int = 0
+        while (< j definition.field_count) {
+            if (== name (at definition.field_names j)) { set slot j break }
+            set j (+ j 1)
+        }
+        set j 0
+        while (< j i) {
+            if (== name (at literal.field_names j)) { set valid false }
+            set j (+ j 1)
+        }
+        if (< slot 0) { set valid false } else {
+            let id: int = (at literal.field_value_ids i)
+            let kind: int = (at literal.field_value_types i)
+            let wanted: NSType = (type_from_string_with_parser parser (at definition.field_types slot))
+            let raw: NSType = (check_expr_node parser id kind symbols diags file_name)
+            let hinted: NSType = (apply_value_type_hint parser id kind raw wanted)
+            let checked: NSType = (check_constructor_argument parser id kind hinted wanted symbols diags file_name)
+            if (not (tc_constructor_value_exact parser checked wanted)) { set valid false }
+        }
+        set i (+ i 1)
+    }
+    if (not valid) {
+        (Diagnostics.diag_list_add diags (Diagnostics.diag_typecheck_error "E0010" "I require each declared anonymous record field exactly once with its declared type." (Diagnostics.diag_location file_name literal.line literal.column)))
+        return actual
+    }
+    let resolved: ASTStructLiteral = ASTStructLiteral {
+        node_type: literal.node_type, line: literal.line, column: literal.column,
+        struct_name: expected.name, field_names: literal.field_names,
+        field_value_ids: literal.field_value_ids, field_value_types: literal.field_value_types,
+        field_count: literal.field_count
+    }
+    (list_ASTStructLiteral_set parser.struct_literals node_id resolved)
+    return expected
+}
+shadow check_anonymous_record_context {
+    let good: Parser = (resource_test_parser "struct Point{x:int,y:int} fn make()->Point{return {y:9,x:7}}")
+    assert (not good.has_error)
+    let diags: List<CompilerDiagnostic> = (list_CompilerDiagnostic_new)
+    let expected: NSType = (type_from_string_with_parser good "Point")
+    let checked: NSType = (check_anonymous_record_context good 0 (check_expr_node good 0 ParseNodeType.PNODE_STRUCT_LITERAL [] diags "anonymous.nano") expected [] diags "anonymous.nano")
+    assert (types_equal checked expected)
+    assert (== (parser_get_struct_literal good 0).struct_name "Point")
+    assert (== (list_CompilerDiagnostic_length diags) 0)
+    let bad: Parser = (resource_test_parser "struct Point{x:int,y:int} fn make()->Point{return {x:7,x:9}}")
+    let rejected: NSType = (check_anonymous_record_context bad 0 (check_expr_node bad 0 ParseNodeType.PNODE_STRUCT_LITERAL [] diags "anonymous.nano") expected [] diags "anonymous.nano")
+    assert (not (types_equal rejected expected))
+    assert (== (parser_get_struct_literal bad 0).struct_name "")
+    assert (> (list_CompilerDiagnostic_length diags) 0)
+}
+
 fn check_constructor_argument(parser: Parser, node_id: int, node_type: int, actual: NSType, expected: NSType, symbols: array<Symbol>, diags: List<CompilerDiagnostic>, file_name: string) -> NSType {
+    if (and (== expected.kind TypeKind.TYPE_STRUCT) (== node_type ParseNodeType.PNODE_STRUCT_LITERAL)) {
+        return (check_anonymous_record_context parser node_id actual expected symbols diags file_name)
+    }
     if (and (or (== node_type ParseNodeType.PNODE_IF) (or (== node_type ParseNodeType.PNODE_BLOCK) (== node_type ParseNodeType.PNODE_MATCH)))
             (tc_builtin_map_context parser expected)) {
         return (tc_record_value_context parser node_id node_type expected symbols diags file_name)
@@ -5265,20 +5338,9 @@ fn check_array_mutation_call(parser: Parser, call: ASTCall, symbols: array<Symbo
     let source: ASTStmtRef = (parser_get_call_arg parser call.arg_start)
     let value: ASTStmtRef = (parser_get_call_arg parser (+ call.arg_start (- arity 1)))
     let array_type: NSType = (check_expr_node parser source.node_id source.node_type symbols diags file_name)
-    let mut raw: NSType = (check_expr_node parser value.node_id value.node_type symbols diags file_name)
+    let raw: NSType = (check_expr_node parser value.node_id value.node_type symbols diags file_name)
     let mut element: NSType = (type_from_string_with_parser parser (type_kind_to_string array_type.element_type_kind array_type.element_type_name))
     if (== array_type.element_type_kind TypeKind.TYPE_UNKNOWN) { set element raw }
-    if (and (== value.node_type ParseNodeType.PNODE_STRUCT_LITERAL)
-        (and (== raw.name "") (== element.kind TypeKind.TYPE_STRUCT))) {
-        let literal: ASTStructLiteral = (parser_get_struct_literal parser value.node_id)
-        let contextual: ASTStructLiteral = ASTStructLiteral {
-            node_type: literal.node_type, line: literal.line, column: literal.column,
-            struct_name: element.name, field_count: literal.field_count, field_names: literal.field_names,
-            field_value_ids: literal.field_value_ids, field_value_types: literal.field_value_types
-        }
-        (list_ASTStructLiteral_set parser.struct_literals value.node_id contextual)
-        set raw (check_expr_node parser value.node_id value.node_type symbols diags file_name)
-    }
     let hinted: NSType = (apply_value_type_hint parser value.node_id value.node_type raw element)
     let checked: NSType = (check_constructor_argument parser value.node_id value.node_type hinted element symbols diags file_name)
     let container: NSType = (type_array_of element)
@@ -6673,6 +6735,11 @@ fn check_let_statement_named(parser: Parser, let_node: ASTLet, node_id: int, sym
     if (== let_node.var_type "") {
         if (>= let_node.value 0) {
             let inferred: NSType = (check_expr_node parser let_node.value let_node.value_type symbols diags file_name)
+            if (and (== inferred.kind TypeKind.TYPE_STRUCT) (== inferred.name "")) {
+                let location: CompilerSourceLocation = (Diagnostics.diag_location file_name let_node.line let_node.column)
+                (Diagnostics.diag_list_add diags (Diagnostics.diag_typecheck_error "E0010" "I require a declared type for an anonymous record literal." location))
+                return symbols
+            }
             let inferred_str: string = (cond ((and (== inferred.kind TypeKind.TYPE_UNION) (!= inferred.element_type_name "")) inferred.element_type_name) (else (type_to_string inferred)))
             /* Backfill the type into the AST so the transpiler can use it */
             (parser_set_let_var_type parser node_id inferred_str)
@@ -6723,7 +6790,8 @@ fn check_let_statement_named(parser: Parser, let_node: ASTLet, node_id: int, sym
         let init_context: NSType = (check_array_literal_context parser let_node.value let_node.value_type init_type_raw declared_type symbols diags file_name)
         let init_type_hint: NSType = (apply_value_type_hint parser let_node.value let_node.value_type init_context declared_type)
         let mut init_type: NSType = (apply_return_type_hint init_type_hint declared_type)
-        if (or (== declared_type.kind TypeKind.TYPE_UNION) (or (== declared_type.kind TypeKind.TYPE_FUNCTION) (== declared_type.kind TypeKind.TYPE_TUPLE))) {
+        let record_literal: bool = (and (== declared_type.kind TypeKind.TYPE_STRUCT) (== let_node.value_type ParseNodeType.PNODE_STRUCT_LITERAL))
+        if (or record_literal (or (== declared_type.kind TypeKind.TYPE_UNION) (or (== declared_type.kind TypeKind.TYPE_FUNCTION) (== declared_type.kind TypeKind.TYPE_TUPLE)))) {
             set init_type (check_constructor_argument parser let_node.value let_node.value_type init_type_hint declared_type symbols diags file_name)
         }
         # I accept only literal zero as a declared opaque null, as at call sites.
@@ -6863,7 +6931,8 @@ fn check_return_statement(parser: Parser, ret_node: ASTReturn, expected_type: NS
         let expr_context: NSType = (check_array_literal_context parser ret_node.value ret_node.value_type expr_t_raw expected_type symbols diags file_name)
         let expr_t_hint: NSType = (apply_value_type_hint parser ret_node.value ret_node.value_type expr_context expected_type)
         let mut expr_t: NSType = (apply_return_type_hint expr_t_hint expected_type)
-        if (or (== expected_type.kind TypeKind.TYPE_UNION) (or (== expected_type.kind TypeKind.TYPE_FUNCTION) (== expected_type.kind TypeKind.TYPE_TUPLE))) {
+        let record_literal: bool = (and (== expected_type.kind TypeKind.TYPE_STRUCT) (== ret_node.value_type ParseNodeType.PNODE_STRUCT_LITERAL))
+        if (or record_literal (or (== expected_type.kind TypeKind.TYPE_UNION) (or (== expected_type.kind TypeKind.TYPE_FUNCTION) (== expected_type.kind TypeKind.TYPE_TUPLE)))) {
             set expr_t (check_constructor_argument parser ret_node.value ret_node.value_type expr_t_hint expected_type symbols diags file_name)
         }
         if (and (tc_is_opaque_name parser (type_to_string expected_type)) (== ret_node.value_type ParseNodeType.PNODE_NUMBER)) {

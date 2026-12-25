@@ -1696,9 +1696,10 @@ static ASTNode *parse_primary(Stage1Parser *p) {
             bool looks_like_spread = first_tok && second_tok &&
                 first_tok->token_type == TOKEN_DOT &&
                 second_tok->token_type == TOKEN_DOT;
-            bool looks_like_struct_literal = looks_like_spread || (first_tok && second_tok &&
-                first_tok->token_type == TOKEN_IDENTIFIER &&
-                second_tok->token_type == TOKEN_COLON);
+            bool looks_like_empty_record = first_tok && first_tok->token_type == TOKEN_RBRACE;
+            bool looks_like_struct_literal = looks_like_empty_record || looks_like_spread ||
+                (first_tok && second_tok && first_tok->token_type == TOKEN_IDENTIFIER &&
+                 second_tok->token_type == TOKEN_COLON);
             
             if (looks_like_struct_literal) {
                 /* Parse anonymous struct literal, possibly with spread: {..base, field: val} */
@@ -3184,6 +3185,8 @@ static ASTNode *parse_statement(Stage1Parser *p) {
     ASTNode *node;
 
     Token *following = peek_token(p, 1);
+    if (tok->token_type == TOKEN_LBRACE && following && following->token_type == TOKEN_RBRACE)
+        return parse_block(p);
     bool is_flow = tok->token_type == TOKEN_IDENTIFIER && !strcmp(tok->value, "flow") &&
                    following && following->token_type == TOKEN_LBRACE;
     switch (is_flow ? TOKEN_PAR : tok->token_type) {

@@ -5169,3 +5169,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T09:01:03Z] I exercise both primary-expression lookaheads and verify uppercase field conditions in production main (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T08:56:51Z] I carry exact character builtin signatures and full-width ASCII case conversion through my source compiler, NanoISA and native C (#1103). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T08:59:21Z] I resolve the bare byte type alias to u8 throughout my source annotations while retaining qualified type names and exact array storage (#1102). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-25T09:14:25Z] I retain declared nominal context for anonymous records in bindings, returns and calls and reject malformed fields before publication (#1101). (task:01a274ef, by:Software Engineer/software_engineer)

@@ -2843,7 +2843,8 @@ fn parse_primary(p: Parser) -> Parser {
 
         if (and (== tok.token_type (token_lbrace)) (and (== (parser_peek p 1) (token_dot)) (== (parser_peek p 2) (token_dot)))) { return (parse_record_spread p) }
         if (== tok.token_type (token_lbrace)) {
-            if (and (== (parser_peek p 1) (token_identifier)) (== (parser_peek p 2) (token_colon))) {
+            let first: int = (parser_peek p 1)
+            if (or (== first (token_rbrace)) (and (== first (token_identifier)) (== (parser_peek p 2) (token_colon)))) {
                 return (parse_struct_literal (parser_advance p) "" tok.line tok.column)
             }
             let block: Parser = (parse_block p)
@@ -3444,6 +3445,15 @@ fn parse_primary(p: Parser) -> Parser {
 }
 
 shadow parse_primary {
+    let anonymous_sources: array<string> = ["{}", "{x:7,y:9}", "{child:{x:7}}"]
+    for source in anonymous_sources {
+        let tokens: List<LexerToken> = (tokenize_string source "anonymous.nano" (list_CompilerDiagnostic_new))
+        let parsed: Parser = (parse_primary (parser_new tokens (list_LexerToken_length tokens) "anonymous.nano"))
+        assert (not parsed.has_error)
+        assert (parser_is_at_end parsed)
+        assert (== parsed.last_expr_node_type ParseNodeType.PNODE_STRUCT_LITERAL)
+        assert (== (parser_get_struct_literal parsed parsed.last_expr_node_id).struct_name "")
+    }
     let records: array<string> = ["Point { value: 1 }", "records.Point { value: 1 }", "Records::point { value: 1 }", "Empty {}", "records.Empty {}", "Records::empty {}"]
     let names: array<string> = ["Point", "records.Point", "Records::point", "Empty", "records.Empty", "Records::empty"]
     for index in (range 0 (array_length records)) {
@@ -6536,6 +6546,10 @@ fn parse_statement(p: Parser) -> Parser {
     } else {
         let tok: LexerToken = (parser_current p)
         
+        if (and (== tok.token_type (token_lbrace)) (== (parser_peek p 1) (token_rbrace))) {
+            let block: Parser = (parse_block p)
+            return (parser_with_node block ParseNodeType.PNODE_BLOCK block.last_expr_node_id)
+        }
         /* Dispatch based on token type */
         if (== tok.token_type LexerTokenType.TOKEN_BREAK) {
             return (parser_with_statement (parser_advance p) ParseNodeType.PNODE_BREAK)
@@ -6610,7 +6624,11 @@ fn parse_statement(p: Parser) -> Parser {
 }
 
 shadow parse_statement {
-    assert (== 1 1)
+    let tokens: List<LexerToken> = (tokenize_string "{}" "blocks.nano" (list_CompilerDiagnostic_new))
+    let parsed: Parser = (parse_statement (parser_new tokens (list_LexerToken_length tokens) "blocks.nano"))
+    assert (not parsed.has_error)
+    assert (parser_is_at_end parsed)
+    assert (== parsed.last_expr_node_type ParseNodeType.PNODE_BLOCK)
 }
 
 /* ========== Definition Parsing ========== */

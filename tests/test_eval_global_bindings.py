@@ -128,7 +128,7 @@ shadow main { assert (== initial.value 7) assert (== inherited.value 7) }
             previous = product.read_bytes()
             for declaration, diagnostic in (
                 ('let initial = {..Item { value: 0 }, value: 7}',
-                 'Anonymous struct literal requires type context'),
+                 'I require a declared type for an anonymous record literal.'),
                 ('let initial: Item = {..0, value: 7}',
                  'I require a declared record source for a spread.'),
                 ('let initial: Item = {..Flag { value: true }}',

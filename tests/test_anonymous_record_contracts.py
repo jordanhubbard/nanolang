@@ -1,0 +1,164 @@
+"""I retain declared anonymous record identity through my source routes."""
+
+import hashlib
+import os
+from pathlib import Path
+import tempfile
+import unittest
+
+from tests.test_match_or_source_contracts import BIN, ROOT, OrPatternContracts
+
+
+class AnonymousRecordContracts:
+    command = OrPatternContracts.command
+    exercise = OrPatternContracts.exercise
+
+    def test_original_complete_fixtures(self):
+        fixtures = (
+            ("test_anonymous_struct_literal.nano",
+             "c8410364c61378c5687ef1764857366f538172c2c54fe2f6415a918197c1f81a",
+             "✅ All anonymous struct literal tests passed!\n"),
+            ("test_anonymous_struct_function_args.nano",
+             "60946f35971cc28acdc59b996b6564d98d78c37a10c463ecea22a1314acc4e28",
+             "20\n"),
+        )
+        for name, digest, stdout in fixtures:
+            with self.subTest(fixture=name):
+                source = ROOT / "tests" / name
+                self.assertEqual(hashlib.sha256(source.read_bytes()).hexdigest(), digest)
+                self.exercise(None, stdout, source_path=source, check_direct=True)
+                if not self.direct_seed:
+                    output = ROOT / ".test_output" / self.artifact_directory
+                    work = Path(tempfile.mkdtemp(prefix="original-native-", dir=output))
+                    product = work / "program"
+                    self.command(work, "build", [self.compiler, source, "-o", product], build=True)
+                    self.assertEqual(self.command(work, "run", [product]).stdout, stdout)
+                self.assertEqual(hashlib.sha256(source.read_bytes()).hexdigest(), digest)
+
+    def test_nominal_let_return_and_argument(self):
+        self.exercise("""struct First { value: int }
+struct Second { value: int }
+fn first() -> First { return { value: 7 } }
+shadow first { assert (== (first).value 7) }
+fn take(value: Second) -> int { return value.value }
+shadow take { assert (== (take { value: 11 }) 11) }
+fn main() -> int {
+    let left: First = (first)
+    let right: Second = { value: 9 }
+    assert (== left.value 7)
+    assert (== (take right) 9)
+    assert (== (take { value: 13 }) 13)
+    return 0
+}
+shadow main { assert (== (main) 0) }
+""", check_direct=True, expected_opcode="AGG_PACK")
+
+    def test_nested_reordered_and_empty_records(self):
+        self.exercise("""struct Point { x: int, y: int }
+struct Outer { child: Point, label: string, enabled: bool, weight: float }
+struct Empty {}
+fn make() -> Outer {
+    return { weight: 2.5, enabled: true, label: "héllo", child: { y: 9, x: 7 } }
+}
+shadow make {
+    let value: Outer = (make)
+    assert (== value.child.x 7)
+    assert (== value.weight 2.5)
+}
+fn empty() -> Empty { return {} }
+shadow empty {
+    let values: array<Empty> = [(empty)]
+    assert (== (array_length values) 1)
+}
+fn main() -> int {
+    if false {}
+    let value: Outer = (make)
+    assert (== value.child.y 9)
+    assert (== value.label "héllo")
+    assert value.enabled
+    let nothing: Empty = {}
+    let points: array<Point> = [{ x: 2, y: 3 }, { y: 5, x: 4 }]
+    assert (== (at points 0).x 2)
+    assert (== (at points 1).y 5)
+    return 0
+}
+shadow main { assert (== (main) 0) }
+""", check_direct=True, expected_opcode="AGG_GET")
+
+    def test_same_spelled_module_records_remain_distinct(self):
+        output = ROOT / ".test_output" / self.artifact_directory
+        output.mkdir(parents=True, exist_ok=True)
+        work = Path(tempfile.mkdtemp(prefix="modules-", dir=output))
+        for name in ("left", "right"):
+            (work / f"{name}.nano").write_text("pub struct Entry { value: int }\n")
+        imports = 'module "left.nano" as left\nmodule "right.nano" as right\n'
+        source = work / "valid.nano"
+        source.write_text(imports + """fn main() -> int {
+    let entry: left.Entry = { value: 9 }
+    assert (== entry.value 9)
+    return 0
+}
+shadow main { assert (== (main) 0) }
+""")
+        self.exercise(None, source_path=source, check_direct=True)
+        invalid = work / "wrong-module.nano"
+        invalid.write_text(imports + """fn main() -> int {
+    let entry: left.Entry = right.Entry { value: 9 }
+    return 0
+}
+""")
+        self.assert_refusal(work, "wrong-module", invalid)
+
+    def assert_refusal(self, work, label, source):
+        previous = b"I retain my previous program.\0\n"
+        for route, compiler, options in self.refusal_routes:
+            with self.subTest(case=label, route=route):
+                product = work / f"{label}-{route}.prior"
+                product.write_bytes(previous)
+                result = self.command(work, f"{label}-{route}",
+                                      [compiler, source, *options, "-o", product],
+                                      build=True, accepted=False)
+                self.assertGreater(result.returncode, 0, result.stdout + result.stderr)
+                self.assertEqual(product.read_bytes(), previous)
+                self.assertRegex(result.stdout + result.stderr, r"\b(?:E0001|E0010|E00[134])\b")
+
+    def test_invalid_contexts_refuse_before_replacing_output(self):
+        cases = (
+            ("contextless", "let point = { x: 7, y: 9 }"),
+            ("missing", "let point: Point = { x: 7 }"),
+            ("extra", "let point: Point = { x: 7, y: 9, z: 11 }"),
+            ("duplicate", "let point: Point = { x: 7, x: 9 }"),
+            ("wrong-type", "let point: Point = { x: true, y: 9 }"),
+            ("wrong-record", "let point: Point = Other { x: 7, y: 9 }"),
+            ("wrong-nested-type", "let outer: Outer = { child: { x: true, y: 9 } }"),
+            ("wrong-nested-record", "let outer: Outer = { child: Other { x: 7, y: 9 } }"),
+            ("later-wrong-record", "let points: array<Point> = [Point { x: 7, y: 9 }, Other { x: 7, y: 9 }]"),
+        )
+        declarations = (
+            "struct Point { x: int, y: int }\n"
+            "struct Other { x: int, y: int }\n"
+            "struct Outer { child: Point }\n"
+        )
+        output = ROOT / ".test_output" / self.artifact_directory
+        output.mkdir(parents=True, exist_ok=True)
+        work = Path(tempfile.mkdtemp(prefix="refusal-", dir=output))
+        for label, statement in cases:
+            source = work / f"{label}.nano"
+            source.write_text(declarations + f"fn main() -> int {{ {statement} return 0 }}\n")
+            self.assert_refusal(work, label, source)
+
+
+class CSeedAnonymousRecords(AnonymousRecordContracts, unittest.TestCase):
+    compiler = BIN / "nano_virt"
+    scope = "I exercise both original C seeds."
+    artifact_directory = "anonymous-records-c-seed"
+    direct_seed = True
+    refusal_routes = (("vm", compiler, ("--emit-nvm",)), ("native", BIN / "nanoc_c", ()))
+
+
+class SourceAnonymousRecords(AnonymousRecordContracts, unittest.TestCase):
+    compiler = Path(os.environ.get("NANO_ANONYMOUS_RECORD_COMPILER", BIN / "nanoc_stage2")).resolve()
+    scope = "I exercise my source-built compiler through NanoVM and native execution."
+    artifact_directory = "anonymous-records-" + compiler.name
+    direct_seed = False
+    refusal_routes = (("vm", compiler, ("--emit-nvm",)), ("native", compiler, ()))

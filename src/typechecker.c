@@ -806,13 +806,45 @@ static const char *array_record_name(ASTNode *array, Environment *env) {
     return NULL;
 }
 
+/* I supply a declared context only to an anonymous record expression. */
+static bool retain_anonymous_record_context(Environment *env, const char *name, ASTNode *value) {
+    if (!value || value->type != AST_STRUCT_LITERAL || value->as.struct_literal.struct_name ||
+        value->as.struct_literal.spread_source || !name) return true;
+    StructDef *record = env_get_struct(env, name);
+    if (!record || record->is_extern) return true;
+    char *identity = strdup(name);
+    if (!identity) {
+        emit_context_error("E001 TYPE MISMATCH", value->line, value->column, 1,
+            "I could not retain the declared anonymous record identity.",
+            "Provide enough memory to retain the checked context.");
+        return false;
+    }
+    value->as.struct_literal.struct_name = identity;
+    return true;
+}
+
 /* I compare declarations, including their module identity, at array boundaries. */
 static bool check_record_array_contract(Environment *env, Type type, Type element,
                                          const char *name, ASTNode *value) {
     if (type != TYPE_ARRAY || element != TYPE_STRUCT || !name || !value) return true;
     StructDef *expected = env_get_struct(env, name);
     if (!expected) return true; /* Enum and formal-generic contexts have other rules. */
-    if (value->type == AST_ARRAY_LITERAL && value->as.array_literal.element_count == 0) return true;
+    if (value->type == AST_ARRAY_LITERAL) {
+        for (int i = 0; i < value->as.array_literal.element_count; ++i) {
+            ASTNode *child = value->as.array_literal.elements[i];
+            if (!retain_anonymous_record_context(env, name, child)) return false;
+            const char *child_name = get_struct_type_name(child, env);
+            if (!child_name || env_get_struct(env, child_name) != expected) {
+                emit_context_error("E001 TYPE MISMATCH", child->line, child->column, 1,
+                    "I require every record array element to retain its declared nominal identity.",
+                    "Match the array element declaration, including its module identity.");
+                return false;
+            }
+        }
+        value->as.array_literal.element_type = TYPE_STRUCT;
+        value->as.array_literal.has_element_annotation = true;
+        return true;
+    }
     const char *actual_name = array_record_name(value, env);
     StructDef *actual = actual_name ? env_get_struct(env, actual_name) : NULL;
     if (actual == expected) return true;
@@ -1805,10 +1837,10 @@ static StructDef *canonical_record(Environment *env, const char *name) {
     return env_get_struct(env, name);
 }
 
-/* I keep the declared nominal record identity at a return boundary through
+/* I keep the declared nominal record identity at a value boundary through
  * literals, locals, forwarded calls and if/cond/block value arms. An arm whose
  * record identity I cannot name is left to the existing checks. */
-static bool return_record_identity_matches(Environment *env, Type declared_type,
+static bool record_identity_matches(Environment *env, Type declared_type,
                                            const char *declared_name, ASTNode *value, unsigned depth) {
     if (declared_type != TYPE_STRUCT || !declared_name || !value || depth > 128) return true;
     if (env_get_opaque_type(env, declared_name) || env_get_union(env, declared_name) ||
@@ -1818,19 +1850,19 @@ static bool return_record_identity_matches(Environment *env, Type declared_type,
     switch (value->type) {
         case AST_IF:
             if (!value->as.if_stmt.else_branch) return true;
-            return return_record_identity_matches(env, declared_type, declared_name, value->as.if_stmt.then_branch, depth + 1) &&
-                   return_record_identity_matches(env, declared_type, declared_name, value->as.if_stmt.else_branch, depth + 1);
+            return record_identity_matches(env, declared_type, declared_name, value->as.if_stmt.then_branch, depth + 1) &&
+                   record_identity_matches(env, declared_type, declared_name, value->as.if_stmt.else_branch, depth + 1);
         case AST_COND:
             for (int i = 0; i < value->as.cond_expr.clause_count; ++i)
-                if (!return_record_identity_matches(env, declared_type, declared_name, value->as.cond_expr.values[i], depth + 1))
+                if (!record_identity_matches(env, declared_type, declared_name, value->as.cond_expr.values[i], depth + 1))
                     return false;
-            return return_record_identity_matches(env, declared_type, declared_name, value->as.cond_expr.else_value, depth + 1);
+            return record_identity_matches(env, declared_type, declared_name, value->as.cond_expr.else_value, depth + 1);
         case AST_BLOCK:
             if (value->as.block.count <= 0) return true;
-            return return_record_identity_matches(env, declared_type, declared_name,
+            return record_identity_matches(env, declared_type, declared_name,
                 value->as.block.statements[value->as.block.count - 1], depth + 1);
         case AST_RETURN:
-            return return_record_identity_matches(env, declared_type, declared_name, value->as.return_stmt.value, depth + 1);
+            return record_identity_matches(env, declared_type, declared_name, value->as.return_stmt.value, depth + 1);
         case AST_STRUCT_LITERAL:
         case AST_IDENTIFIER:
         case AST_CALL:
@@ -5338,14 +5370,16 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
             bool byte_fields = false;
             for (int i = 0; i < sdef->field_count; ++i)
                 if (sdef->field_types[i] == TYPE_U8) byte_fields = true;
-            if (byte_fields) {
-                for (int i = 0; i < expr->as.struct_literal.field_count; ++i)
-                    for (int j = 0; j < i; ++j)
-                        if (!strcmp(expr->as.struct_literal.field_names[i], expr->as.struct_literal.field_names[j])) {
-                            emit_context_error("E004 UNKNOWN FIELD", expr->line, expr->column, 1,
-                                "I require distinct byte record fields.", "Supply each field at most once.");
-                            return TYPE_UNKNOWN;
-                        }
+            for (int i = 0; i < expr->as.struct_literal.field_count; ++i) {
+                for (int j = 0; j < i; ++j) {
+                    if (!strcmp(expr->as.struct_literal.field_names[i], expr->as.struct_literal.field_names[j])) {
+                        emit_context_error("E004 UNKNOWN FIELD", expr->line, expr->column, 1,
+                            byte_fields ? "I require distinct byte record fields." :
+                                          "I require distinct record fields.",
+                            "Supply each field at most once.");
+                        return TYPE_UNKNOWN;
+                    }
+                }
             }
             /* Check each field */
             for (int i = 0; i < expr->as.struct_literal.field_count; i++) {
@@ -5376,8 +5410,20 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
 
                 /* I apply the complete field annotation before checking its constructor. */
                 ASTNode *field_value = expr->as.struct_literal.field_values[i];
+                if (sdef->field_types[field_index] == TYPE_STRUCT && sdef->field_type_names &&
+                    !retain_anonymous_record_context(env, sdef->field_type_names[field_index], field_value)) {
+                    return TYPE_UNKNOWN;
+                }
                 Type field_type = check_expression_with_context(field_value, env,
                     sdef->field_type_info ? sdef->field_type_info[field_index] : NULL, 0);
+                if (field_value->type == AST_STRUCT_LITERAL && !field_value->as.struct_literal.spread_source &&
+                    !record_identity_matches(env, sdef->field_types[field_index],
+                        sdef->field_type_names ? sdef->field_type_names[field_index] : NULL, field_value, 0)) {
+                    emit_context_error("E001 TYPE MISMATCH", field_value->line, field_value->column, 1,
+                        "I require the declared nominal record type for this field.",
+                        "Supply a record with the field's declared identity.");
+                    return TYPE_UNKNOWN;
+                }
                 if (sdef->field_types[field_index] == TYPE_TUPLE && sdef->field_type_info &&
                     !check_tuple_contract(env, sdef->field_type_info[field_index], field_value))
                     return TYPE_UNKNOWN;
@@ -6615,6 +6661,14 @@ static Type check_statement_impl(TypeChecker *tc, ASTNode *stmt) {
             /* Now check the expression - the specialized functions are registered */
             Type value_type = check_expression_with_context(stmt->as.let.value, tc->env,
                 stmt->as.let.type_info, 0);
+            if (stmt->as.let.value->type == AST_STRUCT_LITERAL && !stmt->as.let.value->as.struct_literal.spread_source &&
+                !record_identity_matches(tc->env, declared_type, stmt->as.let.type_name,
+                    stmt->as.let.value, 0)) {
+                emit_context_error("E001 TYPE MISMATCH", stmt->line, stmt->column, 1,
+                    "I require the declared nominal record type for this binding.",
+                    "Supply a record with the binding's declared identity.");
+                tc->has_error = true;
+            }
             /* A projected concrete union retains its complete annotation; I
              * do not accept a different instantiation merely because both are unions. */
             if (stmt->as.let.value->type == AST_FIELD_ACCESS && stmt->as.let.type_info) {
@@ -7180,7 +7234,7 @@ static Type check_statement_impl(TypeChecker *tc, ASTNode *stmt) {
                 if (!check_record_array_contract(tc->env, tc->current_function_return_type,
                         tc->current_function_return_element_type, tc->current_function_return_struct_name,
                         stmt->as.return_stmt.value)) tc->has_error = true;
-                if (!return_record_identity_matches(tc->env, tc->current_function_return_type,
+                if (!record_identity_matches(tc->env, tc->current_function_return_type,
                         tc->current_function_return_struct_name, stmt->as.return_stmt.value, 0)) {
                     emit_context_error("E001 TYPE MISMATCH", stmt->line, stmt->column, 1,
                         "I require the declared nominal record type at this return.",

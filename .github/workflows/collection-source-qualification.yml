@@ -33,6 +33,9 @@ on:
       - tests/test_stdlib_strings.nano
       - tests/test_builtin_string_operands.py
       - tests/test_canonical_string_builtins.py
+      - tests/test_anonymous_record_contracts.py
+      - tests/test_anonymous_struct_literal.nano
+      - tests/test_anonymous_struct_function_args.nano
       - tests/test_uppercase_condition_contracts.py
       - tests/test_character_builtin_contracts.py
       - tests/unit/test_stdlib_comprehensive.nano
@@ -480,6 +483,27 @@ jobs:
           fi
           exit "$status"
 
+      - name: Verify declared anonymous records through both seeds and both fresh stages
+        if: always() && steps.bootstrap.outcome != 'skipped'
+        env:
+          BOOTSTRAP_OUTCOME: ${{ steps.bootstrap.outcome }}
+        run: |
+          set -o pipefail
+          export NANO_NATIVE_TEST_CC="$CC" NANO_SHADOW_TRACE=1
+          evidence=.test_output/collection-qualification
+          status=0
+          env -u NANO_SHADOW_TIMEOUT_SECONDS make -f Makefile.gnu -j2 -k CC="$CC" \
+            test-anonymous-record-contracts \
+            2>&1 | tee "$evidence/anonymous-record-components.log" || status=1
+          if [[ "$BOOTSTRAP_OUTCOME" == success ]]; then
+            for stage in 1 2; do
+              NANO_SHADOW_TIMEOUT_SECONDS=120 NANO_ANONYMOUS_RECORD_COMPILER="$PWD/bin/nanoc_stage$stage" \
+                python3 -m unittest -v tests.test_anonymous_record_contracts.SourceAnonymousRecords \
+                2>&1 | tee "$evidence/anonymous-record-stage$stage.log" || status=1
+            done
+          fi
+          exit "$status"
+
       - name: Retain qualification evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -487,6 +511,7 @@ jobs:
           name: collection-source-${{ matrix.os }}-${{ github.sha }}
           path: |
             .test_output/collection-qualification/
+            .test_output/anonymous-records-*/
             .test_output/u8-arguments-*/**/*.json
             .test_output/u8-arguments-*/**/*.jsonl
             .test_output/u8-arguments-*/**/*.stdout
