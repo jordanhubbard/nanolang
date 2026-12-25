@@ -996,6 +996,25 @@ static bool vm_ffi_call_checked(const NvmModule *module, uint32_t import_idx,
         return ok;
     }
 
+    /* I call my character constructors through their declared C signature.
+     * The resolved address distinguishes them from same-named providers. */
+    if (imp->kind == NVM_IMPORT_FFI &&
+        (func_ptr == (void *)vm_string_from_char || func_ptr == (void *)string_from_char)) {
+        if (arg_count != 1 || args[0].tag != TAG_INT ||
+            (param_types && param_types[0] != TAG_INT) || imp->return_type != TAG_STRING) {
+            snprintf(error_msg, error_msg_size, "I require an integer code and a string result for character construction");
+            return false;
+        }
+        char *text = ((char *(*)(int64_t))func_ptr)(args[0].as.i64);
+        bool copied;
+        *result = marshal_result((int64_t)(intptr_t)text, TAG_STRING, heap, &copied);
+        free(text);
+        if (!copied) {
+            snprintf(error_msg, error_msg_size, "I could not retain my constructed character string");
+        }
+        return copied;
+    }
+
     /* I use typed ABI dispatch for C bool results and signatures that need
      * floating-point registers or array marshaling. */
     bool typed_abi = imp->return_type == TAG_BOOL ||
