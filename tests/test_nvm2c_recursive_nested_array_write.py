@@ -1,4 +1,4 @@
-"""I translate nested-array writes whose receiver facts arrive through calls (#1262)."""
+"""I resolve late array and scalar storage facts across calls and joins (#1262)."""
 import os
 from pathlib import Path
 import shlex
@@ -49,6 +49,26 @@ shadow put { (put [[1, 2]] 0 [3, 4]) }
 fn main() -> int { return 7 }
 shadow main { assert (== (main) 7) }
 '''
+BOXED_INTEGER_JOIN = '''fn select(values: HashMap<string,int>, direct: bool) -> int {
+    return (cond
+        (direct 7)
+        (else (map_get values "key")))
+}
+shadow select {
+    let values: HashMap<string,int> = (map_new)
+    (map_put values "key" 9)
+    assert (== (select values false) 9)
+    assert (== (select values true) 7)
+}
+fn main() -> int {
+    let values: HashMap<string,int> = (map_new)
+    (map_put values "key" 9)
+    if (== (select values false) 9) {
+        return (select values true)
+    }
+    return 1
+}
+'''
 
 
 class RecursiveNestedArrayWrite(unittest.TestCase):
@@ -96,6 +116,9 @@ class RecursiveNestedArrayWrite(unittest.TestCase):
     def test_nonrecursive_nested_factory_translates_and_matches_vm(self):
         module = self.compile_module(NESTED_FACTORY, 'nested-factory', status=0, stdout=b'7\n')
         self.translate_and_run(module, status=0, stdout=b'7\n')
+
+    def test_boxed_integer_join_translates_and_matches_vm(self):
+        self.translate_and_run(self.module('boxed-integer', BOXED_INTEGER_JOIN), status=7)
 
     def test_callerless_write_keeps_final_refusal(self):
         module = self.module('uncalled', UNCALLED)

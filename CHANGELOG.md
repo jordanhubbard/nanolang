@@ -5031,3 +5031,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T01:51:18Z] I record the raw emitter preparation deadline that blocks my local full-suite gate (task:01a287c8, by:Software Engineer/software_engineer)
 - [2026-12-25T01:58:00Z] I qualify the five unchanged interpreter HashMap controls on the team head and record the remaining full evaluator leak stacks (#1295, #1149). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T02:08:18Z] I add checksummed service completion-clock qualification on Linux and Darwin (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-25T02:11:11Z] I preserve provisional scalar storage through copies and boxed integer joins so my work-branch C translator accepts all five retained affine consumers (#1262). (task:01a274ef, by:Software Engineer/software_engineer)

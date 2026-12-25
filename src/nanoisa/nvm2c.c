@@ -1188,9 +1188,11 @@ static int sim_push_slot(Nvm2cBuf *b, uint32_t idx, Nvm2cSimSlot *stk, int *sp,
         return 0;
     }
     if (!slot.shape) slot.shape = shape_variable(b, b->shape_current);
+    /* I keep scalar hints from projections, local reads and copies
+     * separate from the producer's exact storage. */
     if (b->shape_opcode == OP_AGG_GET ||
-        (b->shape_opcode == OP_LOAD_LOCAL &&
-         (slot.kind == NVM2C_VK_STR || slot.kind == NVM2C_VK_INT || slot.kind == NVM2C_VK_BOOL || slot.kind == NVM2C_VK_FLOAT))) {
+        ((b->shape_opcode == OP_LOAD_LOCAL || b->shape_opcode == OP_DUP) &&
+         variant_scalar_kind(slot.kind))) {
         if (!shape_field_kind(b, slot.shape, slot.kind)) return 0;
     } else if (!shape_kind(b, slot.shape, slot.kind)) return 0;
     /* I keep unresolved inference at bottom. It is not evidence of an
@@ -1407,17 +1409,21 @@ static int sim_join(Nvm2cBuf *b, uint32_t idx, size_t target, Nvm2cSimJoin *join
             join->slots[i].kind = NVM2C_VK_VALUE;
             b->has_maps = 1;
         }
-        int optional_join =
-            ((join->slots[i].kind == NVM2C_VK_STR || join->slots[i].kind == NVM2C_VK_VALUE) &&
-             (stack[i].kind == NVM2C_VK_STR || stack[i].kind == NVM2C_VK_VALUE)) ||
-            ((join->slots[i].kind == NVM2C_VK_BOOL || join->slots[i].kind == NVM2C_VK_VALUE) &&
-             (stack[i].kind == NVM2C_VK_BOOL || stack[i].kind == NVM2C_VK_VALUE));
+        uint8_t previous_kind = join->slots[i].kind;
+        uint8_t incoming_kind = stack[i].kind;
+        uint8_t payload_kind = previous_kind == NVM2C_VK_VALUE ? incoming_kind : previous_kind;
+        int optional_join = (previous_kind == incoming_kind ||
+                             previous_kind == NVM2C_VK_VALUE || incoming_kind == NVM2C_VK_VALUE) &&
+            (payload_kind == NVM2C_VK_VALUE || payload_kind == NVM2C_VK_STR ||
+             payload_kind == NVM2C_VK_BOOL || payload_kind == NVM2C_VK_INT);
         if (!scalar_join && optional_join && join->slots[i].kind != stack[i].kind) {
             if (target <= b->classify_offset) {
                 nvm2c_fail(b, "I cannot yet widen tagged scalar storage on a backward stack edge in function %u", idx);
                 return 0;
             }
             join->slots[i].kind = NVM2C_VK_VALUE;
+            /* I choose the wrapper at the join before the solver visits its consumers. */
+            if (!shape_type(b, join->slots[i].shape, NVM_SHAPE_OPTIONAL)) return 0;
             b->has_maps = 1;
         }
         int record_join = join->slots[i].kind == NVM2C_VK_REC && stack[i].kind == NVM2C_VK_REC;
