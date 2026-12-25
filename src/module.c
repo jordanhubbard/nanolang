@@ -2036,6 +2036,11 @@ static bool prepare_native_module_object(NativeModuleObjects *objects, int slot,
 
 void free_native_module_objects(NativeModuleObjects *objects) {
     free(objects->link_args);
+    for (int i = 0; i < objects->foreign_module_count; i++) {
+        module_metadata_free(objects->foreign_modules[i].metadata);
+        free(objects->foreign_modules[i].object_file);
+    }
+    free(objects->foreign_modules);
     if (objects->directory[0] != '\0') {
         char path[64];
         for (int i = 0; i < objects->slots; i++) {
@@ -2086,6 +2091,13 @@ bool compile_modules(ModuleList *modules, Environment *env, NativeModuleObjects 
         module_builder_free(builder);
         return false;
     }
+    objects->foreign_modules = calloc((size_t)modules->count, sizeof(*objects->foreign_modules));
+    if (!objects->foreign_modules) {
+        free(build_infos);
+        module_builder_free(builder);
+        return false;
+    }
+    objects->foreign_module_count = modules->count;
     int build_info_count = 0;
     
     int nanolang_compiled = 0;
@@ -2172,7 +2184,18 @@ bool compile_modules(ModuleList *modules, Environment *env, NativeModuleObjects 
                 }
             }
             
-            module_metadata_free(meta);
+            /* I keep the manifest and exact object generation for forked shadows. */
+            NativeForeignModule *foreign = &objects->foreign_modules[i];
+            foreign->metadata = meta;
+            if (info->object_file) {
+                foreign->object_file = strdup(info->object_file);
+                if (!foreign->object_file) {
+                    for (int j = 0; j < build_info_count; j++) module_build_info_free(build_infos[j]);
+                    free(build_infos);
+                    module_builder_free(builder);
+                    return false;
+                }
+            }
         } else {
             /* No module.json - check if it's FFI-only (just extern declarations) */
             if (is_ffi_only_module(module_path)) {

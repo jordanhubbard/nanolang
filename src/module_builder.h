@@ -21,7 +21,7 @@ typedef struct {
     bool worker_thread;
 } ModuleCallbackAdapter;
 
-typedef struct {
+typedef struct ModuleBuildMetadata {
     char *name;
     char *version;
     char *description;

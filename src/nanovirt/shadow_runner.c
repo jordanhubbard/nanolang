@@ -32,7 +32,7 @@ void free_ffi_bindings(FfiBinding *bindings, int count) {
     if (!bindings) return;
     for (int i = 0; i < count; i++) {
         free(bindings[i].artifact);
-        module_metadata_free(bindings[i].metadata);
+        if (!bindings[i].borrowed_metadata) module_metadata_free(bindings[i].metadata);
     }
     free(bindings);
 }
@@ -180,7 +180,18 @@ bool bind_ffi_imports(NvmModule *module, ModuleList *modules,
     return nvm_callback_contracts_valid(module);
 }
 
-bool build_ffi_modules(ModuleList *modules, FfiBinding *bindings) {
+/* I derive the library from the exact object generation held by the caller. */
+static char *ffi_generation_library(const char *object_file, const char *name) {
+    const char *end = object_file ? strrchr(object_file, '/') : NULL;
+    char library[1024];
+    if (!end || (size_t)(end - object_file) >= sizeof(library)) return NULL;
+    int length = snprintf(library, sizeof(library), "%.*s/lib%s.%s",
+                          (int)(end - object_file), object_file, name, NL_FFI_LIBRARY_EXTENSION);
+    return length > 0 && (size_t)length < sizeof(library) ? realpath(library, NULL) : NULL;
+}
+
+static bool prepare_ffi_bindings(ModuleList *modules, FfiBinding *bindings,
+                                 const NativeForeignModule *native_modules) {
     for (int i = 0; i < modules->count; i++) {
         char *dir = strdup(modules->module_paths[i]);
         if (!dir) return false;
@@ -196,7 +207,9 @@ bool build_ffi_modules(ModuleList *modules, FfiBinding *bindings) {
             free(dir);
             return false;
         }
-        ModuleBuildMetadata *meta = module_load_metadata(dir);
+        ModuleBuildMetadata *meta = native_modules ? native_modules[i].metadata : module_load_metadata(dir);
+        bindings[i].metadata = meta;
+        bindings[i].borrowed_metadata = native_modules != NULL;
         free(dir);
         if (!meta) {
             if (access(manifest, F_OK) == 0 || errno != ENOENT) {
@@ -207,41 +220,27 @@ bool build_ffi_modules(ModuleList *modules, FfiBinding *bindings) {
         }
         if (!meta->name || !meta->name[0]) {
             fprintf(stderr, "I require a name in imported module metadata: %s\n", manifest);
-            module_metadata_free(meta);
             return false;
         }
         bool ok = !meta->callback_adapters_count || meta->c_sources_count > 0;
         if (meta->c_sources_count > 0) {
-            ModuleBuildInfo *info = module_build(NULL, meta);
-            ok = info != NULL;
-            if (ok) {
-                /* I derive the library from the returned object generation,
-                 * never from a second read of the mutable current pointer. */
-                char *generation = info->object_file ? strdup(info->object_file) : NULL;
-                char *end = generation ? strrchr(generation, '/') : NULL;
-                ok = end != NULL;
-                if (ok) {
-                    *end = '\0';
-                    char library[1024];
-                    int n = snprintf(library, sizeof(library), "%s/lib%s.%s", generation,
-                                     meta->name, NL_FFI_LIBRARY_EXTENSION);
-                    ok = n > 0 && (size_t)n < sizeof(library);
-                    if (ok) {
-                        bindings[i].artifact = realpath(library, NULL);
-                        ok = bindings[i].artifact != NULL;
-                    }
-                }
-                free(generation);
-            }
+            ModuleBuildInfo *info = native_modules ? NULL : module_build(NULL, meta);
+            const char *object_file = native_modules ? native_modules[i].object_file :
+                                      info ? info->object_file : NULL;
+            bindings[i].artifact = ffi_generation_library(object_file, meta->name);
+            ok = bindings[i].artifact != NULL;
             module_build_info_free(info);
         }
-        bindings[i].metadata = meta;
         if (!ok) {
             fprintf(stderr, "I could not build foreign support for %s\n", modules->module_paths[i]);
             return false;
         }
     }
     return true;
+}
+
+bool build_ffi_modules(ModuleList *modules, FfiBinding *bindings) {
+    return prepare_ffi_bindings(modules, bindings, NULL);
 }
 
 /* I execute only verified shadow bytecode. My caller owns supervision. */
@@ -370,9 +369,15 @@ bool check_shadows(ASTNode *program, Environment *env, ModuleList *modules,
 /* I select the callback-aware VM only for module graphs declaring retained
  * foreign policies. I never retry a failed shadow in a different backend. */
 int check_callback_shadows(ASTNode *program, Environment *env, ModuleList *modules,
-                           const char *input, bool include_imports) {
+                           const char *input, bool include_imports,
+                           const NativeForeignModule *native_modules) {
     bool needed = false;
-    for (int i = 0; modules && i < modules->count; i++) {
+    for (int i = 0; modules && i < modules->count && !needed; i++) {
+        if (native_modules) {
+            const ModuleBuildMetadata *meta = native_modules[i].metadata;
+            needed = meta && meta->callback_adapters_count;
+            continue;
+        }
         char *dir = strdup(modules->module_paths[i]);
         if (!dir) return -1;
         char *slash = strrchr(dir, '/');
@@ -394,7 +399,7 @@ int check_callback_shadows(ASTNode *program, Environment *env, ModuleList *modul
 #else
     const bool already_supervised = false;
 #endif
-    bool passed = build_ffi_modules(modules, bindings) &&
+    bool passed = prepare_ffi_bindings(modules, bindings, native_modules) &&
         run_shadows(program, env, modules, input, bindings, include_imports, already_supervised);
     free_ffi_bindings(bindings, modules->count);
     return passed ? 1 : -1;

@@ -1,6 +1,7 @@
 """I execute dependency shadows through the retained foreign callback bridge."""
 from pathlib import Path
 import json
+import os
 import subprocess
 import tempfile
 import unittest
@@ -38,14 +39,21 @@ fn callback_check() -> int { unsafe { return (invoke increment 41) } }
                               'shadow main { assert (== (main) 0) }\n')
             output = work / "program"
             report = work / "shadows.json"
+            env = dict(os.environ, NANO_TRACE_BUILD="1", NANO_SHADOW_PHASE_TRACE="1")
             result = subprocess.run([str(ROOT / "bin/nanoc_c"), str(source),
                                      "-o", str(output), "--llm-shadow-json", str(report)], cwd=ROOT,
-                                    capture_output=True, text=True, timeout=30)
+                                    env=env, capture_output=True, text=True, timeout=30)
             self.assertTrue(report.exists(), result.stdout + result.stderr)
             status = json.loads(report.read_text())
             self.assertEqual(status["success"], succeeds)
             self.assertTrue(status["completed"])
             self.assertEqual(status["backend"], "nano_vm")
+            if os.name == "posix":
+                before, start, remaining = result.stderr.partition('"phase":"dispatch-start"')
+                during, end, _ = remaining.partition('"phase":"dispatch-returned"')
+                self.assertTrue(start and end, result.stderr)
+                self.assertIn("I checked build evidence:", before)
+                self.assertNotIn("I checked build evidence:", during)
             if succeeds:
                 self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
                 run = subprocess.run([str(output)], capture_output=True, timeout=10)

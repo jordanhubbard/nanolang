@@ -438,7 +438,7 @@ static int determinize_macho_uuid_and_signature(const char *path) {
 
 static bool check_interpreted_shadows(ASTNode *program, Environment *env,
                                       ModuleList *modules, const char *input,
-                                      CompilerOptions *opts) {
+                                      CompilerOptions *opts, const NativeModuleObjects *objects) {
     bool observe = nl_shadow_observation_enabled();
     if (opts->llm_shadow_json_path) {
         FILE *report = fopen(opts->llm_shadow_json_path, "w");
@@ -486,7 +486,7 @@ static bool check_interpreted_shadows(ASTNode *program, Environment *env,
         if (dup2(STDERR_FILENO, STDOUT_FILENO) < 0) _exit(1);
         nl_shadow_observe_phase(observe, "dispatch-start", shadow_seconds);
         int callback_status = check_callback_shadows(program, env, modules, input,
-                                                     opts->test_imports);
+                                                     opts->test_imports, objects->foreign_modules);
         bool passed = callback_status != 0 ? callback_status > 0 :
             run_shadow_tests_scope(program, env, modules, input,
                                    opts->test_imports, opts->verbose);
@@ -1267,7 +1267,7 @@ static int compile_file(const char *input_file, const char *output_file, Compile
     } else {
         unsetenv("NANO_LLM_SHADOW_JSON");
     }
-    if (!check_interpreted_shadows(program, env, modules, input_file, opts)) {
+    if (!check_interpreted_shadows(program, env, modules, input_file, opts, &module_objects)) {
         human_diag(NL_DIAG_SHADOW_FAILED);
         diags_push_id(diags, CompilerPhase_PHASE_RUNTIME, DiagnosticSeverity_DIAG_ERROR, NL_DIAG_SHADOW_FAILED);
         free_ast(program);

@@ -5135,3 +5135,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T06:59:52Z] I verify my original Darwin cache and exact-candidate User Guide passes for #1171 and record the current admission checks. (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T07:00:48Z] I record my independent #1159 replay archive verification and production report controls at the draft integration revision (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T07:01:48Z] I record the stock GNU as 2.46 cold capture and native provenance results after the bounded query change (#1157) (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-25T07:04:38Z] I reuse my native module generations for forked callback shadows and pass my original strict example deadline with cold and warm caches (#1810). (task:01a2abf1, by:Software Engineer/software_engineer)

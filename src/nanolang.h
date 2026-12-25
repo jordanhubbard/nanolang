@@ -1222,9 +1222,16 @@ bool compile_module_to_object(const char *module_path,
                               char **extra_compile_flags,
                               size_t extra_compile_flags_count);
 typedef struct {
+    struct ModuleBuildMetadata *metadata;
+    char *object_file;
+} NativeForeignModule;
+
+typedef struct {
     char *link_args;
     char directory[sizeof("obj/nano_modules/.link-XXXXXX")];
     int slots;
+    NativeForeignModule *foreign_modules;
+    int foreign_module_count;
 } NativeModuleObjects;
 /* I take an empty object set. My caller frees it after linking or on refusal. */
 bool compile_modules(ModuleList *modules, Environment *env, NativeModuleObjects *objects,
