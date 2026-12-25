@@ -5260,3 +5260,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T14:57:09Z] I complete the Linux 237-case 4-route #1081 corpus replay and fresh-stage scalar math re-verification at c878f2642 and record checksummed receipts (#1092). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T14:58:32Z] I retain the checksummed products from my unchanged format fixture in platform qualification (#1097). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T14:58:45Z] I preserve imported record annotations beside same-named local enums in both C producers (task:01a2ad95, by:Software Engineer/software_engineer)
+- [2026-12-25T15:06:37Z] I archive the computed-call fixtures and replay logs and record the pending hosted receipts for #1086 (task:01a274ef, by:Software Engineer/software_engineer)
