@@ -5258,3 +5258,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T14:51:01Z] I retain my fresh opaque parser and C unit receipts before the full platform corpus replay (#1098). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T14:50:06Z] I refuse unary array negation during NanoISA source lowering and preserve prior modules (#1828). (task:01a2ad21, by:Software Engineer/software_engineer)
 - [2026-12-25T14:57:09Z] I complete the Linux 237-case 4-route #1081 corpus replay and fresh-stage scalar math re-verification at c878f2642 and record checksummed receipts (#1092). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-25T14:58:32Z] I retain the checksummed products from my unchanged format fixture in platform qualification (#1097). (task:01a274ef, by:Software Engineer/software_engineer)

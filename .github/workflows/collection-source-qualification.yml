@@ -250,6 +250,51 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
+      - name: Verify original runtime format through both seeds and both fresh stages
+        id: format_contract
+        if: always() && steps.bootstrap.outcome != 'skipped'
+        timeout-minutes: 45
+        env:
+          NANO_SHADOW_TIMEOUT_SECONDS: '120'
+        run: |
+          set -o pipefail
+          export NANO_NATIVE_TEST_CC="$CC"
+          evidence=.test_output/collection-qualification
+          status=0
+          python3 -m unittest -v tests.test_format_source_contracts.CSeedFormatContracts \
+            2>&1 | tee "$evidence/format-seeds.log" || status=1
+          if [ '${{ steps.bootstrap.outcome }}' = success ]; then
+            for stage in 1 2; do
+              NANO_FORMAT_COMPILER="$PWD/bin/nanoc_stage$stage" \
+                python3 -m unittest -v tests.test_format_source_contracts.SourceFormatContracts \
+                2>&1 | tee "$evidence/format-stage$stage.log" || status=1
+            done
+          fi
+          exit "$status"
+
+      - name: Retain original runtime format qualification evidence
+        if: always() && steps.format_contract.outcome != 'skipped'
+        uses: actions/upload-artifact@v4
+        with:
+          name: format-source-${{ matrix.os }}-${{ github.sha }}
+          path: |
+            .test_output/collection-qualification/format-*.log
+            .test_output/collection-qualification/revision.txt
+            .test_output/collection-qualification/host.txt
+            .test_output/collection-qualification/compiler.txt
+            .test_output/collection-qualification/products.sha256
+            .test_output/format-source-*/**/*.json
+            .test_output/format-source-*/**/*.jsonl
+            .test_output/format-source-*/**/*.stdout
+            .test_output/format-source-*/**/*.stderr
+            .test_output/format-source-*/test_original_complete_format_fixture-*/
+            .test_output/format-source-*/original-native-*/
+            tests/test_format.nano
+            bin/nanoc_bootstrap.json
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30
+
       - name: Verify the original advanced case and collection boundary controls
         if: always() && steps.bootstrap.outcome == 'success'
         run: |
@@ -535,27 +580,6 @@ jobs:
               python3 -m unittest -v tests.test_uppercase_condition_contracts.SourceUppercaseConditions \
                 2>&1 | tee "$evidence/uppercase-stage$stage.log" || status=1
           done
-          exit "$status"
-
-      - name: Verify original runtime format through both seeds and both fresh stages
-        if: always() && steps.bootstrap.outcome != 'skipped'
-        timeout-minutes: 45
-        env:
-          NANO_SHADOW_TIMEOUT_SECONDS: '120'
-        run: |
-          set -o pipefail
-          export NANO_NATIVE_TEST_CC="$CC"
-          evidence=.test_output/collection-qualification
-          status=0
-          python3 -m unittest -v tests.test_format_source_contracts.CSeedFormatContracts \
-            2>&1 | tee "$evidence/format-seeds.log" || status=1
-          if [ '${{ steps.bootstrap.outcome }}' = success ]; then
-            for stage in 1 2; do
-              NANO_FORMAT_COMPILER="$PWD/bin/nanoc_stage$stage" \
-                python3 -m unittest -v tests.test_format_source_contracts.SourceFormatContracts \
-                2>&1 | tee "$evidence/format-stage$stage.log" || status=1
-            done
-          fi
           exit "$status"
 
       - name: Verify the original C parser and typechecker gates
@@ -953,10 +977,6 @@ jobs:
             .test_output/bang-*/**/*.jsonl
             .test_output/bang-*/**/*.stdout
             .test_output/bang-*/**/*.stderr
-            .test_output/format-source-*/**/*.json
-            .test_output/format-source-*/**/*.jsonl
-            .test_output/format-source-*/**/*.stdout
-            .test_output/format-source-*/**/*.stderr
             .test_output/uppercase-*/
             .test_output/character-*/**/*.json
             .test_output/character-*/**/*.jsonl
