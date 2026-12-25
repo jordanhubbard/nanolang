@@ -44,6 +44,17 @@ def inventory(root, names):
     return {name: digest(root / name) for name in names}
 
 
+def skip_non_products(directory, names):
+    ignored = []
+    for name in names:
+        path = Path(directory) / name
+        if name == "core" or name.startswith("core.") or path.is_symlink():
+            ignored.append(name)
+        elif not (path.is_file() or path.is_dir()):
+            ignored.append(name)
+    return ignored
+
+
 def host_tools():
     compiler = Path("/usr/bin/gcc-13")
     commands = [compiler, Path("/usr/bin/cc"), Path("/usr/bin/make"), Path("/usr/bin/ar"),
@@ -176,7 +187,7 @@ def main():
             path.parent.mkdir(exist_ok=True)
             shutil.copy2(tree / name, path)
         shutil.copytree(tree / ".test_output", out / "observations", dirs_exist_ok=True,
-                        ignore=shutil.ignore_patterns("core", "core.*"))
+                        ignore=skip_non_products)
 
     source_after = inventory(tree, tracked)
     images_after = inventory(tree, names) if built else {}
