@@ -5061,3 +5061,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T03:44:41Z] I publish distinct native module objects when a source basename would exceed the output component limit (#1795). (task:01a2ab42, by:Software Engineer/software_engineer)
 
 - [2026-12-25T03:49:33Z] I reproduce both same-line NanoVirt parameter regressions on the previous emitter and verify the fix on PR #1798 (#1183). (task:01a2ab42, by:Software Engineer/software_engineer)
+- [2026-12-25T03:51:22Z] I verify constructor-owned maps on Linux and record the strict evaluator and Darwin qualification failures for #1295. (task:01a274ef, by:Software Engineer/software_engineer)
