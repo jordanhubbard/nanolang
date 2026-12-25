@@ -42,6 +42,10 @@ fn main() -> int {
     assert (== (nested false false) 5)
     assert (== (continuing true) 4)
     assert (== (continuing false) 9)
+    assert (== (match 0 {
+        0 => { shared }
+        _ => { (cond (true Item { value: 7 }) (else shared)) }
+    }).value 9)
     return 0
 }
 

@@ -1775,8 +1775,9 @@ static Type check_expression_with_context(ASTNode *expr, Environment *env,
     /* Check recursion depth to prevent stack overflow */
     g_check_expr_depth++;
     if (g_check_expr_depth > MAX_CHECK_EXPR_DEPTH) {
-        fprintf(stderr, "Error: Type checker recursion depth exceeded. "
-                        "File too large - consider splitting into modules\n");
+        emit_context_error("E035 TYPE CHECK ERROR", expr->line, expr->column, 1,
+                           "I reached my expression-checking depth limit.",
+                           "Simplify the nested expression.");
         g_check_expr_depth--;
         return TYPE_UNKNOWN;
     }
@@ -2895,8 +2896,8 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
             char **parts = expr->as.qualified_name.name_parts;
             
             if (part_count < 2) {
-                fprintf(stderr, "Error at line %d, column %d: Invalid qualified name (need at least 2 parts)\n",
-                        expr->line, expr->column);
+                emit_context_error("E008 SYNTAX ERROR", expr->line, expr->column, 1,
+                                   "I require a module and a symbol in a qualified name.", NULL);
                 return TYPE_UNKNOWN;
             }
             
@@ -2969,8 +2970,9 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
             }
             
             /* Nested modules not yet supported */
-            fprintf(stderr, "Error at line %d, column %d: Nested module paths not yet implemented\n",
-                    expr->line, expr->column);
+            emit_context_error("E009 IMPORT ACCESS", expr->line, expr->column, 1,
+                               "I do not support nested module paths.",
+                               "Import the module under an alias and qualify the symbol with it.");
             return TYPE_UNKNOWN;
         }
 
@@ -3051,7 +3053,8 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
 
                     if (op == TOKEN_PERCENT) {
                         if (left_elem == TYPE_INT && right_elem == TYPE_INT) return TYPE_ARRAY;
-                        fprintf(stderr, "Error at line %d, column %d: %% only supported on array<int> or array<u8>\n", expr->line, expr->column);
+                        emit_context_error("E001 TYPE MISMATCH", expr->line, expr->column, 1,
+                                           "I support array remainder only for int or u8 elements.", NULL);
                         return TYPE_UNKNOWN;
                     }
 
@@ -3400,8 +3403,10 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
                 ASTNode *res_expr = expr->as.call.args[0];
                 Type res_type = check_expression(res_expr, env);
                 if (res_type != TYPE_UNION) {
-                    fprintf(stderr, "Error at line %d, column %d: %s requires a Result<T, E> union value\n",
-                            expr->line, expr->column, expr->as.call.name);
+                    char message[256];
+                    snprintf(message, sizeof(message), "I require a Result<T, E> union value for %s.",
+                             expr->as.call.name);
+                    emit_context_error("E001 TYPE MISMATCH", expr->line, expr->column, 1, message, NULL);
                     return TYPE_UNKNOWN;
                 }
 
@@ -3436,8 +3441,9 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
 
             if (strcmp(expr->as.call.name, "result_map") == 0 || strcmp(expr->as.call.name, "result_and_then") == 0) {
                 if (expr->as.call.arg_count != 2) {
-                    fprintf(stderr, "Error at line %d, column %d: %s requires 2 arguments\n",
-                            expr->line, expr->column, expr->as.call.name);
+                    char message[256];
+                    snprintf(message, sizeof(message), "I require two arguments for %s.", expr->as.call.name);
+                    emit_context_error("E003 ARITY MISMATCH", expr->line, expr->column, 1, message, NULL);
                     return TYPE_UNKNOWN;
                 }
                 check_expression(expr->as.call.args[0], env);
@@ -4196,13 +4202,9 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
                         }
                     } else {
                         /* Handle anonymous struct literals: infer struct name from parameter type */
-                        if (arg->type == AST_STRUCT_LITERAL && arg->as.struct_literal.struct_name == NULL) {
-                            if (func->params[i].type == TYPE_STRUCT && func->params[i].struct_type_name) {
-                                arg->as.struct_literal.struct_name = strdup(func->params[i].struct_type_name);
-                            } else {
-                                fprintf(stderr, "Error at line %d, column %d: Cannot infer struct type for anonymous literal in function argument\n",
-                                        arg->line, arg->column);
-                            }
+                        if (arg->type == AST_STRUCT_LITERAL && !arg->as.struct_literal.struct_name &&
+                            func->params[i].type == TYPE_STRUCT && func->params[i].struct_type_name) {
+                            arg->as.struct_literal.struct_name = strdup(func->params[i].struct_type_name);
                         }
                         
                         /* Regular argument type checking */
@@ -4740,8 +4742,9 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
         case AST_STRUCT_LITERAL: {
             /* Check if struct name was inferred (should happen in let/return/call context) */
             if (expr->as.struct_literal.struct_name == NULL) {
-                fprintf(stderr, "Error at line %d, column %d: Anonymous struct literal requires type context\n",
-                        expr->line, expr->column);
+                emit_context_error("E001 TYPE MISMATCH", expr->line, expr->column, 1,
+                                   "I require a declared type for an anonymous record literal.",
+                                   "Name the record type or supply a record annotation.");
                 return TYPE_UNKNOWN;
             }
             
@@ -5064,8 +5067,11 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
                         }
                     }
                     
-                    safe_fprintf(stderr, "Error at line %d, column %d: Enum '%s' has no variant '%s'\n",
-                            expr->line, expr->column, safe_format_string(enum_name), safe_format_string(variant_name));
+                    char message[256];
+                    snprintf(message, sizeof(message), "I found that enum '%s' has no variant '%s'.",
+                             enum_name, variant_name);
+                    emit_context_error("E005 UNKNOWN VARIANT", expr->line, expr->column, 1, message,
+                                       "Use a variant declared by this enum.");
                     return TYPE_UNKNOWN;
                 }
             }
@@ -5083,8 +5089,7 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
             }
             
             /* Get the specific struct type name */
-            const char *struct_name = receiver->type == AST_IF
-                ? joined_record_name(receiver, env) : get_struct_type_name(receiver, env);
+            const char *struct_name = joined_record_name(receiver, env);
             if (!struct_name) {
                 emit_context_error("E001 TYPE MISMATCH", expr->line, expr->column, 1,
                                    "I cannot determine a common nominal record type for field access.",
@@ -5515,8 +5520,8 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
                 if (return_type == TYPE_UNKNOWN) {
                     return_type = arm_type;
                 } else if (arm_type != return_type) {
-                    fprintf(stderr, "Error at line %d, column %d: Match arms must all return the same type\n",
-                            expr->line, expr->column);
+                    emit_context_error("E001 TYPE MISMATCH", expr->line, expr->column, 1,
+                                       "I require the same value type in every continuing match arm.", NULL);
                     if (active_statement_checker) active_statement_checker->has_error = true;
                 }
             }
@@ -5621,8 +5626,8 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
              * Returns the type of the first field of the Ok variant. */
             Type inner_type = check_expression(expr->as.try_op.operand, env);
             if (inner_type != TYPE_UNION) {
-                fprintf(stderr, "Error at line %d, column %d: '?' operator requires a union type (got %d)\n",
-                        expr->line, expr->column, inner_type);
+                emit_context_error("E001 TYPE MISMATCH", expr->line, expr->column, 1,
+                                   "I require a union value for the '?' operator.", NULL);
                 return TYPE_UNKNOWN;
             }
 
@@ -5640,16 +5645,17 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
             }
 
             if (!union_name) {
-                fprintf(stderr, "Error at line %d, column %d: '?' operator: cannot determine union type name\n",
-                        expr->line, expr->column);
+                emit_context_error("E001 TYPE MISMATCH", expr->line, expr->column, 1,
+                                   "I cannot determine the operand's union type for '?'.", NULL);
                 return TYPE_UNKNOWN;
             }
 
             /* Look up union def to find Ok variant and its first field */
             UnionDef *udef = env_get_union(env, union_name);
             if (!udef) {
-                fprintf(stderr, "Error at line %d, column %d: '?' operator: union '%s' not found\n",
-                        expr->line, expr->column, union_name);
+                char message[256];
+                snprintf(message, sizeof(message), "I cannot find union '%s' for the '?' operator.", union_name);
+                emit_context_error("E025 UNDEFINED SYMBOL", expr->line, expr->column, 1, message, NULL);
                 return TYPE_UNKNOWN;
             }
 
@@ -5662,8 +5668,8 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
                 }
             }
             if (ok_idx < 0 || udef->variant_field_counts[ok_idx] == 0) {
-                fprintf(stderr, "Error at line %d, column %d: '?' operator: union '%s' has no Ok variant with fields\n",
-                        expr->line, expr->column, union_name);
+                emit_context_error("E005 UNKNOWN VARIANT", expr->line, expr->column, 1,
+                                   "I require an Ok variant with fields for the '?' operator.", NULL);
                 return TYPE_UNKNOWN;
             }
 
@@ -5848,7 +5854,8 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
         }
 
         default:
-            fprintf(stderr, "Error at line %d, column %d: Invalid expression type\n", expr->line, expr->column);
+            emit_context_error("E035 TYPE CHECK ERROR", expr->line, expr->column, 1,
+                               "I cannot check this node as an expression.", NULL);
             return TYPE_UNKNOWN;
     }
 }
