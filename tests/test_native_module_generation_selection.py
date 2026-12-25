@@ -11,6 +11,37 @@ COMPILER = Path(os.environ.get("NANO_NATIVE_MODULE_COMPILER", ROOT / "bin/nanoc_
 
 
 class NativeModuleGenerationSelection(unittest.TestCase):
+    def test_long_c_backed_module_basenames(self):
+        with tempfile.TemporaryDirectory(prefix="nano-long-c-backed-") as tmp:
+            work = Path(tmp)
+            module = work / "foreign"
+            module.mkdir()
+            (module / "module.json").write_text(json.dumps({
+                "name": "long_basename_fixture", "c_sources": ["fixture.c"]}))
+            (module / "fixture.c").write_text("int fixture_value(void) { return 0; }\n")
+
+            imports = []
+            for alias, value in (("first", 17), ("second", 29)):
+                name = "p" * 249 + alias[0] + ".nano"
+                (module / name).write_text(
+                    f"pub fn answer() -> int {{ return {value} }}\n"
+                    f"shadow answer {{ assert (== (answer) {value}) }}\n")
+                imports.append(f'module "foreign/{name}" as {alias}\n')
+
+            source, product = work / "main.nano", work / "program"
+            for reverse in (False, True):
+                with self.subTest(reverse=reverse):
+                    order = reversed(imports) if reverse else imports
+                    source.write_text("".join(order) +
+                        "fn main() -> int { assert (== (first.answer) 17) "
+                        "assert (== (second.answer) 29) return 0 }\n"
+                        "shadow main { assert (== (main) 0) }\n")
+                    result = subprocess.run([COMPILER, source, "-o", product],
+                                            cwd=work, capture_output=True, text=True, timeout=120)
+                    self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                    subprocess.run([product], check=True, timeout=10)
+                    self.assertEqual(len(list((work / "obj/nano_modules").rglob("*.o"))), 2)
+
     def test_transitive_dependency_header_paths_reach_module_compilation(self):
         with tempfile.TemporaryDirectory(prefix="nano-dep-headers-") as tmp:
             work = Path(tmp)

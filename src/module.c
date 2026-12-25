@@ -16,6 +16,7 @@
 #include <errno.h>
 #include <libgen.h>
 #include <stdio.h>
+#include <openssl/sha.h>
 
 /* mkdtemp declaration (if not available via headers) */
 #ifndef _DARWIN_C_SOURCE
@@ -2014,6 +2015,60 @@ static char* get_module_dir(const char *module_path) {
     return dir;
 }
 
+static bool native_module_object_path(const char *module_path, const char *foreign_name,
+                                      char *destination, size_t size) {
+    static const char directory[] = "obj/nano_modules";
+    static const char long_directory[] = "obj/nano_modules/.long";
+    if ((mkdir("obj", 0777) != 0 && errno != EEXIST) ||
+        (mkdir(directory, 0777) != 0 && errno != EEXIST)) {
+        fprintf(stderr, "I cannot prepare the native module object directory\n");
+        return false;
+    }
+
+    long name_max = 255;
+#ifdef _PC_NAME_MAX
+    long limit = pathconf(directory, _PC_NAME_MAX);
+    if (limit > 0) name_max = limit;
+#endif
+    const char *slash = strrchr(module_path, '/');
+    const char *base = slash ? slash + 1 : module_path;
+    const char *dot = strrchr(base, '.');
+    size_t base_length = dot && strcmp(dot, ".nano") == 0 ? (size_t)(dot - base) : strlen(base);
+    int length = snprintf(destination, size, "%s/%s%s%.*s.o", directory,
+                          foreign_name ? foreign_name : "", foreign_name ? "_nano_" : "",
+                          (int)base_length, base);
+    if (length >= 0 && (size_t)length < size && length - (long)sizeof(directory) <= name_max)
+        return true;
+
+    /* I key the entire source path and keep bounded names apart from ordinary objects. */
+    char *canonical = realpath(module_path, NULL);
+    unsigned char digest[SHA256_DIGEST_LENGTH];
+    bool hashed = canonical && SHA256((const unsigned char *)canonical, strlen(canonical), digest);
+    free(canonical);
+    if (!hashed) {
+        fprintf(stderr, "I cannot identify the native module object source\n");
+        return false;
+    }
+
+    static const char hex[] = "0123456789abcdef";
+    char key[SHA256_DIGEST_LENGTH * 2 + 1];
+    for (size_t i = 0; i < sizeof(digest); i++) {
+        key[i * 2] = hex[digest[i] >> 4];
+        key[i * 2 + 1] = hex[digest[i] & 15];
+    }
+    key[sizeof(key) - 1] = '\0';
+    if (mkdir(long_directory, 0777) != 0 && errno != EEXIST) {
+        fprintf(stderr, "I cannot prepare the native module object directory\n");
+        return false;
+    }
+    length = snprintf(destination, size, "%s/%s.o", long_directory, key);
+    if (length < 0 || (size_t)length >= size || length - (long)sizeof(long_directory) > name_max) {
+        fprintf(stderr, "I cannot represent the native module object path\n");
+        return false;
+    }
+    return true;
+}
+
 /* Compile all modules in the list to object files using the module builder */
 bool compile_modules(ModuleList *modules, Environment *env, char **module_objs_buffer, char *compile_flags_buffer, size_t compile_flags_buffer_size, bool verbose) {
     if (!modules || !module_objs_buffer) {
@@ -2121,25 +2176,9 @@ bool compile_modules(ModuleList *modules, Environment *env, char **module_objs_b
                  * earlier ones and we end up linking only the last compiled Nano object, causing
                  * undefined references on strict linkers (Linux CI).
                  */
-#pragma GCC diagnostic push
-#pragma GCC diagnostic ignored "-Wunused-result"
-                system("mkdir -p obj/nano_modules 2>/dev/null");
-#pragma GCC diagnostic pop
-
-                const char *last_slash = strrchr(module_path, '/');
-                const char *base_name = last_slash ? last_slash + 1 : module_path;
-
-                char base_without_ext[256];
-                snprintf(base_without_ext, sizeof(base_without_ext), "%s", base_name);
-                char *dot = strrchr(base_without_ext, '.');
-                if (dot && strcmp(dot, ".nano") == 0) {
-                    *dot = '\0';
-                }
-
                 char nano_obj[512];
-                snprintf(nano_obj, sizeof(nano_obj), "obj/nano_modules/%s_nano_%s.o", meta->name, base_without_ext);
-                
-                if (!compile_module_object(module_path, nano_obj, env, verbose, info->compile_flags, info->compile_flags_count, build_infos, (size_t)build_info_count)) {
+                if (!native_module_object_path(module_path, meta->name, nano_obj, sizeof nano_obj) ||
+                    !compile_module_object(module_path, nano_obj, env, verbose, info->compile_flags, info->compile_flags_count, build_infos, (size_t)build_info_count)) {
                     fprintf(stderr, "Error: Failed to compile nanolang parts of module '%s'\n", meta->name);
                     module_metadata_free(meta);
                     free(module_dir);
@@ -2179,36 +2218,9 @@ bool compile_modules(ModuleList *modules, Environment *env, char **module_objs_b
                 printf("[Modules] Compiling nanolang module '%s'\n", module_path);
             }
             
-            /* Generate object file name from module path */
             char obj_file[512];
-            const char *last_slash = strrchr(module_path, '/');
-            const char *base_name = last_slash ? last_slash + 1 : module_path;
-            
-            /* Remove .nano extension */
-            char base_without_ext[256];
-            snprintf(base_without_ext, sizeof(base_without_ext), "%s", base_name);
-            char *dot = strrchr(base_without_ext, '.');
-            if (dot && strcmp(dot, ".nano") == 0) {
-                *dot = '\0';
-            }
-            
-            /*
-             * IMPORTANT:
-             * Keep NanoLang-compiled module objects separate from C-compiled objects.
-             * The C reference compiler builds src/lexer.c -> obj/lexer.o, etc.
-             * If we also emit modules to obj/<name>.o (e.g. lexer.nano -> obj/lexer.o),
-             * we can clobber C objects and break linking.
-             */
-            snprintf(obj_file, sizeof(obj_file), "obj/nano_modules/%s.o", base_without_ext);
-
-            /* Ensure obj directory exists */
-#pragma GCC diagnostic push
-#pragma GCC diagnostic ignored "-Wunused-result"
-            system("mkdir -p obj/nano_modules 2>/dev/null");
-#pragma GCC diagnostic pop
-
-            /* Compile module to object file */
-            if (!compile_module_object(module_path, obj_file, env, verbose, NULL, 0, build_infos, (size_t)build_info_count)) {
+            if (!native_module_object_path(module_path, NULL, obj_file, sizeof obj_file) ||
+                !compile_module_object(module_path, obj_file, env, verbose, NULL, 0, build_infos, (size_t)build_info_count)) {
                 fprintf(stderr, "Error: Failed to compile module '%s'\n", module_path);
                 free(module_dir);
                 module_builder_free(builder);
