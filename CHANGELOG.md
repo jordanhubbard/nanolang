@@ -5059,3 +5059,5 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T03:40:25Z] I carry my native projection count guard to PR #1168 and renew my candidate gates (#1797). (task:01a2ab42, by:Software Engineer/software_engineer)
 - [2026-12-25T03:46:31Z] I reproduce my Linux effect metadata and handler binding sanitizer results on PR #1799 (#1149). (task:01a2ab42, by:Software Engineer/software_engineer)
 - [2026-12-25T03:44:41Z] I publish distinct native module objects when a source basename would exceed the output component limit (#1795). (task:01a2ab42, by:Software Engineer/software_engineer)
+
+- [2026-12-25T03:49:33Z] I reproduce both same-line NanoVirt parameter regressions on the previous emitter and verify the fix on PR #1798 (#1183). (task:01a2ab42, by:Software Engineer/software_engineer)
