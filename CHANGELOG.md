@@ -4649,3 +4649,5 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-24T21:13:36Z] I restore my qualified Apple ld 27106.1 response grammar on the blocking sanitizer candidate (#980, #1053). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-24T22:18:34Z] I share the five verified source-borrow fixture producers within one blocking sanitizer shard (#1790, #1053). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-24T22:23:08Z] I keep verified seed host-library generations during guarded bootstrap on PR #1752. (task:01a2aa03, by:Software Engineer/software_engineer)
+
+- [2026-12-25T03:31:28Z] I release owned effect metadata and temporary handler bindings in the sanitizer integration candidate (#1149). (task:01a274ef, by:Software Engineer/software_engineer)

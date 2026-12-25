@@ -1006,6 +1006,8 @@ char *transpile_to_c(ASTNode *program, Environment *env, const char *input_file)
 Environment *create_environment(void);
 /* I invalidate cached names before replacing/appending symbols outside env_define_var. */
 void env_symbol_index_invalidate(Environment *env);
+/* I retire temporary checker and emitter bindings back to a saved count. */
+void env_discard_checker_symbols(Environment *env, int saved_count);
 
 /* The file whose code is currently being processed.
  *
@@ -1093,6 +1095,7 @@ void env_register_generic_func_instance(Environment *env, const char *orig_name,
 
 /* Effect system */
 void env_define_effect(Environment *env, EffectDef effect_def);
+void env_free_effect_def(EffectDef *effect);
 EffectDef *env_get_effect(Environment *env, const char *name);
 EffectDef *env_get_effect_owned(Environment *env, const char *name, const char *owner);
 bool env_import_effect(Environment *env, const char *alias, const EffectDef *target);

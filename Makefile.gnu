@@ -1496,6 +1496,20 @@ test-effects: stage1
 	@./tests/test_effects
 	@rm -f tests/test_effects
 
+# #1149: free_environment releases owned effect metadata and rejected
+# duplicate definitions. LeakSanitizer (link-time, Linux) or leaks(1) (Darwin)
+# makes any retained effect allocation fail the target.
+.PHONY: test-env-effect-metadata
+test-env-effect-metadata: $(COMMON_OBJECTS) $(RUNTIME_OBJECTS)
+	@echo "Running environment effect metadata release test (#1149)..."
+ifeq ($(UNAME_S),Darwin)
+	$(CC) $(CFLAGS) -UNDEBUG -o $(OBJ_DIR)/test_env_effect_metadata tests/test_env_effect_metadata.c $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(LDFLAGS)
+	MallocStackLogging=1 leaks --atExit -- $(OBJ_DIR)/test_env_effect_metadata
+else
+	$(CC) $(CFLAGS) -UNDEBUG -fsanitize=leak -o $(OBJ_DIR)/test_env_effect_metadata tests/test_env_effect_metadata.c $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(LDFLAGS) -fsanitize=leak
+	LSAN_OPTIONS=exitcode=23 $(OBJ_DIR)/test_env_effect_metadata
+endif
+
 .PHONY: test-effect-execution
 test-effect-execution: stage1 nano_virt nano_vm
 	python3 tests/test_effect_execution.py
