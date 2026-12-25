@@ -5253,3 +5253,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 
 - [2026-12-25T14:33:59Z] I verify my early Apple collection artifact and index the exact Linux four-route replay for #1127. (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T14:41:18Z] I preserve the bound identity of imported record annotations beside same-named local records (#1145). (task:01a2ad95, by:Software Engineer/software_engineer)
+- [2026-12-25T14:42:10Z] I record passing casting controls in both fresh Linux stages and all four original-route outcomes at c3382fc88 while retaining the integrated platform gate (#1095). (task:01a274ef, by:Software Engineer/software_engineer)
