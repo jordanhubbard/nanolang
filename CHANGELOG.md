@@ -5088,3 +5088,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T05:03:43Z] I verify the original public ARRAY and MAP gates at the frozen Linux ARM64 pin with the ASSERT admission repair (#1166) (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T05:04:44Z] I bind my ARM qualification observer to the mergeable #1262 candidate. (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T05:12:34Z] I record the failed 128-method hosted GNU as 2.46 qualification and independently verify cold compiler_support publication in the isolated candidate (#1157). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-25T05:15:49Z] I verify #1147 on Linux and record the separate legacy native emission and evaluator leak results (task:01a274ef, by:Software Engineer/software_engineer)
