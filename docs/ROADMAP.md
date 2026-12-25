@@ -65,6 +65,12 @@ records the download, checksum, package metadata and Debian quickstart.
 - [ ] Under #1695 I migrate the site links that #1693 resolves against the pre-cleanup Git tree before I remove the tree from public history. I verify the replacement evidence destinations and run `make docs-site-check` in a fresh shallow checkout after the rewrite rehearsal.
 - [ ] Under #1695 I publish the authorized rewrite, verify the remote refs and fixture bytes in a fresh clone, and record the full clone sizes before and after cutover.
 
+## My reserved function definitions (#1100)
+
+- [ ] I retain the exact 142 effective names from my C table and carry the shared specification and drift-checked outputs from [draft #1111](https://github.com/jordanhubbard/nanolang/pull/1111) to the work branch.
+- [ ] I reject matching non-extern source definitions before output publication and preserve extern declarations, ordinary definitions, qualified identities and bound function values. I keep my original print checks and native FFI capability boundary.
+- [ ] I run my production checker component, original C units and full translator and source controls, then qualify both fresh stages and my complete original Linux and Apple corpus under [#1081](https://github.com/jordanhubbard/nanolang/issues/1081). I retain both reserved-print verifier underflows from [run 42464088772](https://github.com/jordanhubbard/nanolang/actions/runs/42464088772) at `85a64b36d` in [the original checkpoint](https://github.com/jordanhubbard/nanolang/blob/7a709ee6b/docs/evidence/junit-route-checkpoints-20261107/85/README.md).
+
 ## My exact character builtin source routes (#1103)
 
 - [x] I retain the complete `tests/unit/test_stdlib_comprehensive.nano` at Git blob `f1f2311920114281d0ed3f4c1ee1fe9142c2fb41`. Both C seed routes pass and both fresh stages refuse `test_is_digit` at line 190 with `undefined function is_digit` at `967291401fc23f896350ed0a1ff2089bf7de1d7e`. I verify the actual [archived failure index and route logs](https://github.com/jordanhubbard/nanolang/tree/69d2c4107/docs/evidence/junit-route-checkpoints-20261107/967) from [run 42468190057](https://github.com/jordanhubbard/nanolang/actions/runs/42468190057).
