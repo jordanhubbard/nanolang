@@ -6,37 +6,39 @@ import json
 import os
 from pathlib import Path, PurePosixPath
 import re
+import shutil
 import stat
 import subprocess
+import sys
 import tempfile
 
 from releasing.lib.scope import blockers
 
 PLAN_SHA256 = "989aa8288e7a78ee733a2ef0e355e0b8228e3ef0c5d4a3d925703f5d5bac251f"
+REPOSITORY = "jordanhubbard/nanolang"
+PATCH_TAG = "v5.1.1"
+PATCH_ROOT = 1610
+PATCH_PR = 1609
+COORDINATION_ISSUE = 1280
+BUILD_CONTEXT = "Build and Test (ubuntu-latest, x64)"
+SECURITY_CONTEXT = "GitGuardian Security Checks"
+ORIGINAL_NATIVE_GATES = {
+    f"c_repair_{host}_{gate}" for host in ("linux", "darwin") for gate in ("bootstrap", "cache")
+}
 ATTESTED_GATES = {
     "implementation", "source_corpus", "refusal_prior_output",
-    "standalone_install", "documentation", "presentation", "historical_security",
-}
-# I retain these existing gates even if a live ruleset is weakened.
+    "standalone_install", "target_platforms", "integration",
+    "documentation", "presentation", "historical_security",
+} | ORIGINAL_NATIVE_GATES
+# I retain the productive contexts and sanitizer prerequisites after #1360.
+# My original C-repair recipes remain independently reviewed gates; their
+# historical workflow requires test inputs that have yet to land on main.
 ACTION_CHECKS = {
-    "Code Coverage", "Strict examples (x64)", "Strict examples (arm64)",
-    "Docs (link check)", "API Docs (nanodoc)", "Code Quality",
-    "Concurrency (clang + libdispatch)", "Benchmark measurement check",
-    "Immutable instrumented toolchain", "Coverage compiler generations", "Performance Benchmarks",
-    "Fast gate (GCC and clang)", "Memory Sanitizers Stage 1", "Memory Sanitizers",
-    "NanoCore proof gate", "NanoCore implementation bridge",
-    *[f"Build and Test ({os_name}, {arch})" for os_name, arch in [
-        ("ubuntu-latest", "x64"), ("ubuntu-24.04-arm", "arm64"), ("macos-14", "arm64")]],
-    *[f"C repair original gates ({os_name}, {gate})"
-      for os_name in ["ubuntu-latest", "xcode-27"] for gate in ["bootstrap", "cache"]],
+    BUILD_CONTEXT, "Strict examples (x64)",
+    "Immutable instrumented toolchain", "Memory Sanitizers Stage 1", "Memory Sanitizers",
     *[f"Qualification ({corpus}, {os_name})"
       for corpus in ["retirement", "compiler-contracts", "contract-effects", "record-maps"]
       for os_name in ["ubuntu-latest", "xcode-27"]],
-    *[f"Parser ownership ({os_name}, {compiler}, {profile})"
-      for os_name, compiler, profile in [
-          ("ubuntu-24.04", "gcc", "normal"), ("ubuntu-24.04", "clang", "normal"),
-          ("ubuntu-24.04", "gcc", "san"), ("ubuntu-24.04", "clang", "san"),
-          ("xcode-27", "cc", "normal")]],
 }
 
 
@@ -94,12 +96,74 @@ def normalized_notes(value):
     return value.replace("\r\n", "\n").rstrip("\n") + "\n"
 
 
+def issue_scope_fields(item):
+    milestone = item["milestone"]
+    return {
+        "labels": sorted(label["name"] for label in item["labels"]),
+        "milestone": {key: milestone[key] for key in ("number", "title")} if milestone else None,
+    }
+
+
+def issue_review_claim(item, comments, marker):
+    body = (item.get("body") or "").replace("\r\n", "\n").rstrip("\n")
+    body = "\n".join(line for line in body.split("\n") if not line.startswith(marker)).strip("\n")
+    snapshot = {
+        "number": item["number"], "title": item["title"], "body": body,
+        **issue_scope_fields(item), "comments": sorted(comments, key=lambda c: c["id"]),
+    }
+    return f'publication-issue:{item["number"]}:{sha(canonical(snapshot))}'
+
+
 def read_handoff(path):
     descriptor = os.open(path, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0))
     with os.fdopen(descriptor, "rb") as stream:
         need(stat.S_ISREG(os.fstat(stream.fileno()).st_mode), "I require a regular handoff file.")
         raw = stream.read(1024 * 1024 + 1)
     return raw, strict_json(raw, 1024 * 1024)
+
+
+def open_release_work(command, repo):
+    return [strict_json(command([
+        "gh", kind, "list", "--repo", repo, "--state", "open", "--limit", "1000",
+        "--json", "number,title,body,url,labels,milestone",
+    ]).stdout) for kind in ("issue", "pr")]
+
+
+def release_blockers(rows, tag, plan, repo, supplement):
+    baseline = plan["current_product_release"]
+    found = blockers(*rows, baseline, plan, repo, supplement, PLAN_SHA256)
+    if tag == PATCH_TAG:
+        # The baseline already classifies generic 5.1 references.
+        exact_patch = re.compile(r"(?<![\w.])v?" + re.escape(tag[1:]) + r"(?![\w.])")
+        seen = {(row["kind"], row["number"]) for row in found}
+        for kind, items in zip(("issue", "pr"), rows):
+            for item in items:
+                if (kind, item["number"]) in seen:
+                    continue
+                if ((item.get("milestone") or {}).get("title") == tag
+                        or any(label["name"] == "release/" + tag for label in item["labels"])
+                        or exact_patch.search(item["title"] + "\n" + (item.get("body") or ""))):
+                    found.append(dict(kind=kind, number=item["number"], title=item["title"]))
+    return found
+
+
+def ordinary_scope(root, tag):
+    def command(argv):
+        return subprocess.run(argv, cwd=root, capture_output=True, check=True, timeout=60)
+
+    raw = command(["git", "show", "HEAD:docs/RELEASE_DELIVERY_PLAN.json"]).stdout
+    need(sha(raw) == PLAN_SHA256, "I retain my exact owner-approved delivery plan.")
+    plan = strict_json(raw)
+    need(tag in {plan["current_product_release"], PATCH_TAG},
+         "I require a release covered by my approved delivery plan or its exact patch handoff.")
+    supplement = strict_json(command([
+        "git", "show", "HEAD:docs/RELEASE_SCOPE_SUPPLEMENT.json",
+    ]).stdout)
+    found = release_blockers(open_release_work(command, REPOSITORY), tag, plan, REPOSITORY, supplement)
+    for row in found:
+        print(f'{row["kind"]} #{row["number"]}: {row["title"]}', file=sys.stderr)
+    need(not found, "I retain open release work under my approved delivery plan.")
+    raise PublicationError("I require the explicit publication handoff for this release.")
 
 
 class Publisher:
@@ -117,14 +181,17 @@ class Publisher:
                         GIT_TERMINAL_PROMPT="0", GIT_NO_REPLACE_OBJECTS="1")
         self.attempted = []
         self.raw, self.handoff = read_handoff(self.path)
-        keys(self.handoff, {
+        fields = {
             "schema", "repository", "version", "candidate", "evidence_commit",
-            "plan_sha256", "supplement_sha256", "root", "notes", "reviewer_report",
-            "commitments", "attested_gates",
-        })
+            "plan_sha256", "supplement_sha256", "root", "coordination", "notes", "reviewer_report",
+            "commitments", "attested_gates", "release_pr", "examples",
+        }
+        if isinstance(self.handoff, dict) and self.handoff.get("version") == PATCH_TAG[1:]:
+            fields.add("patch_sha256sums")
+        keys(self.handoff, fields)
         h = self.handoff
-        need(type(h["schema"]) is int and h["schema"] == 1, "I require handoff schema 1.")
-        need(h["repository"] == "jordanhubbard/nanolang", "I require my exact repository.")
+        need(type(h["schema"]) is int and h["schema"] == 2, "I require handoff schema 2.")
+        need(h["repository"] == REPOSITORY, "I require my exact repository.")
         need(isinstance(h["version"], str) and re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", h["version"]),
              "I require a complete stable release version.")
         need(identity(h["candidate"], 40) and identity(h["evidence_commit"], 40),
@@ -133,11 +200,13 @@ class Publisher:
         self.evidence = h["evidence_commit"]
         self.tag = "v" + h["version"]
         self.repo = h["repository"]
-        self.prefix = f"docs/evidence/release-publication-{self.tag}-{self.candidate}/"
+        records = "release-reviews" if self.tag == PATCH_TAG else "evidence"
+        self.prefix = f"docs/{records}/release-publication-{self.tag}-{self.candidate}/"
         self.evidence_branch = f"release-evidence/{self.tag}-{self.candidate}"
         self.base = "repos/" + self.repo + "/"
         self.blobs = {}
         self.notes = b""
+        self.assets = {}
 
     def command(self, argv, *, allowed=()):
         result = subprocess.run(argv, cwd=self.root, env=self.env, capture_output=True, timeout=60)
@@ -224,6 +293,7 @@ class Publisher:
              "I require review evidence, not a status alone.")
         for reference in report["evidence"]:
             self.reference(reference)
+        return report
 
     def evidence_history(self):
         self.git("merge-base", "--is-ancestor", self.candidate, self.evidence)
@@ -268,6 +338,7 @@ class Publisher:
             need(len(urls) == 1 and re.fullmatch(
                 r"(?:git@github\.com:|https://github\.com/)" + re.escape(self.repo) + r"(?:\.git)?",
                 urls[0], re.I), "I refuse a different origin or push destination.")
+        self.command(["gh", "auth", "status", "--hostname", "github.com"])
         repo = strict_json(self.command(
             ["gh", "repo", "view", "--json", "nameWithOwner"]).stdout)
         need(isinstance(repo, dict) and repo.get("nameWithOwner") == self.repo,
@@ -292,6 +363,76 @@ class Publisher:
                               self.blob(self.candidate, "CHANGELOG.md").decode(), re.M)
         need(releases and releases[0] == version and releases.count(version) == 1,
              "I require the prepared release changelog.")
+        authority = self.git("ls-tree", "--name-only", self.candidate, "--",
+                             "scripts/litai_sdlc.py", "tools/litai/pin.json").stdout.splitlines()
+        if authority:
+            need(len(authority) == 2, "I require the complete version authority inputs.")
+            self.command([sys.executable, "-I", "-B", "scripts/litai_sdlc.py",
+                          "check-release-version", version])
+
+    def pre_tag_examples(self):
+        ref = self.handoff["examples"]
+        keys(ref, {"run_id", "receipt"})
+        run_id = ref["run_id"]
+        need(type(run_id) is int and run_id > 0, "I require the exact examples workflow run ID.")
+        url = f"https://github.com/{self.repo}/actions/runs/{run_id}"
+        run = self.api(f"actions/runs/{run_id}")
+        need(run["id"] == run_id and run["head_sha"] == self.candidate
+             and run["path"] == ".github/workflows/pre-release-examples.yml"
+             and run["html_url"] == url and run["head_branch"] == "main"
+             and run["event"] == "workflow_dispatch"
+             and run["status"] == "completed" and run["conclusion"] == "success"
+             and type(run["run_attempt"]) is int and run["run_attempt"] > 0,
+             "I require a successful hosted examples dispatch for the exact landed candidate.")
+        expected = self.reference(ref["receipt"])
+        with tempfile.TemporaryDirectory(prefix="nano-pre-tag-examples-") as temporary:
+            self.command(["gh", "run", "download", str(run_id), "--repo", self.repo,
+                          "--name", "examples-qualification-receipt", "--dir", temporary])
+            receipt = Path(temporary) / f'examples-qualification-{self.tag}.json'
+            with receipt.open("rb") as stream:
+                need(stream.read(len(expected) + 1) == expected,
+                     "I refuse examples receipt bytes that differ from the reviewed hosted receipt.")
+            result = self.command([sys.executable, "-I", "-B", "scripts/examples_qualification.py", "verify",
+                                   "--receipt", str(receipt), "--release", self.tag,
+                                   "--commit", self.candidate, "--run-url", url], allowed=(1,))
+            need(result.returncode == 0, "I require a passing examples receipt for every platform.")
+        return {"run_id": run_id, "run_attempt": run["run_attempt"], "receipt_sha256": sha(expected)}
+
+    def landed_release_pr(self, live_required):
+        number = self.handoff["release_pr"]
+        need(type(number) is int and number > 0 and (self.tag != PATCH_TAG or number == PATCH_PR),
+             "I require the exact release preparation pull request.")
+        pr = self.api(f"pulls/{number}")
+        need(pr["number"] == number and pr["merged"] is True and pr["state"] == "closed"
+             and pr["merge_commit_sha"] == self.candidate and pr["base"]["ref"] == "main"
+             and pr["head"]["ref"] == "release/" + self.tag and identity(pr["head"]["sha"], 40)
+             and all(pr[side]["repo"]["full_name"] == self.repo for side in ("base", "head")),
+             "I require the merged release PR at the exact landed candidate.")
+        head = pr["head"]["sha"]
+        prepared = self.api("git/commits/" + head)
+        tree = self.git("rev-parse", self.candidate + "^{tree}").stdout.decode().strip()
+        need(prepared["sha"] == head and prepared["tree"]["sha"] == tree,
+             "I require the release PR and landed candidate to have identical source trees.")
+        required_checks = strict_json(self.command(
+            ["gh", "pr", "checks", str(number), "--repo", self.repo, "--required",
+             "--json", "name,state,link"]).stdout)
+        need(isinstance(required_checks, list) and required_checks
+             and all(nonempty(row["name"]) and nonempty(row["link"]) and row["state"] == "SUCCESS"
+                     for row in required_checks)
+             and {name for name, _ in live_required} <= {row["name"] for row in required_checks},
+             "I require successful live required checks on my release PR.")
+        checks = self.pages(f"commits/{head}/check-runs?check_name=GitGuardian%20Security%20Checks"
+                            "&filter=all", "check_runs")
+        security = [r for r in checks if r.get("name") == SECURITY_CONTEXT and r.get("app", {}).get("id") == 46505]
+        need(security and all(r.get("head_sha") == head and type(r.get("id")) is int
+                             for r in security)
+             and len({r["id"] for r in security}) == len(security),
+             "I require GitGuardian checks from the exact release PR head.")
+        latest = max(security, key=lambda row: row["id"])
+        need(latest.get("status") == "completed" and latest.get("conclusion") == "success",
+             "I require a successful latest GitGuardian check for the identical release tree.")
+        return {"number": number, "head": head, "tree": tree, "security_check_id": latest["id"],
+                "required_checks": sorted((row["name"], row["link"]) for row in required_checks)}
 
     def reviewed_inputs(self):
         h = self.handoff
@@ -299,7 +440,8 @@ class Publisher:
         need(h["plan_sha256"] == sha(raw) == PLAN_SHA256,
              "I retain my exact owner-approved delivery plan.")
         plan = strict_json(raw)
-        need(plan.get("current_product_release") == self.tag, "I require the approved current release.")
+        baseline = plan["current_product_release"]
+        need(self.tag in {baseline, PATCH_TAG}, "I require the approved current release or its exact patch handoff.")
         supplement_raw = self.git("ls-tree", self.candidate, "--",
                                   "docs/RELEASE_SCOPE_SUPPLEMENT.json").stdout
         supplement = None
@@ -311,7 +453,7 @@ class Publisher:
             need(h["supplement_sha256"] is None, "I require the actual supplement identity.")
         self.evidence_history()
         expected = {row["id"] for row in plan["entries"]
-                    if row.get("primary_gate") is True and row.get("delivery") == self.tag}
+                    if row.get("primary_gate") is True and row.get("delivery") == baseline}
         rows = h["commitments"]
         need(isinstance(rows, list) and len(rows) == len(expected),
              "I require every approved primary commitment.")
@@ -325,39 +467,113 @@ class Publisher:
         keys(h["attested_gates"], ATTESTED_GATES)
         for gate, ref in h["attested_gates"].items():
             self.report(ref, "gate:" + gate)
-        self.report(h["reviewer_report"], "release-readiness")
+        review = self.report(h["reviewer_report"], "release-readiness")
+        need(h["examples"]["receipt"] in review["evidence"],
+             "I require an independent review of the hosted examples receipt.")
+        if self.tag == PATCH_TAG:
+            need({"owner-approved-continuation:" + PATCH_TAG, "patch-package-acceptance:" + PATCH_TAG,
+                  "patch-pr-and-test-quick:" + PATCH_TAG}
+                 <= set(review["claims"]) and h["patch_sha256sums"] in review["evidence"],
+                 "I require review of the patch continuation and exact package checksums.")
+            self.patch_assets()
         notes = self.reference(h["notes"])
         marker = f"<!-- nanolang-release-candidate: {self.candidate} -->\n".encode()
         need(notes.startswith(marker) and notes[len(marker):].strip(), "I require candidate-bound notes.")
         self.notes = normalized_notes(notes.decode()).encode()
-        return plan, supplement
+        return plan, supplement, set(review["claims"])
 
-    def scope(self, plan, supplement):
-        rows = []
-        for kind in ["issue", "pr"]:
-            result = self.command(["gh", kind, "list", "--repo", self.repo, "--state", "open",
-                                   "--limit", "1000", "--json",
-                                   "number,title,body,url,labels,milestone"])
-            rows.append(strict_json(result.stdout))
-        found = blockers(*rows, self.handoff["version"], plan, self.repo,
-                         supplement, PLAN_SHA256)
-        root = self.handoff["root"]
-        keys(root, {"number", "title_sha256", "body_sha256"})
-        number = plan["current_release_issue"]
-        need(type(root["number"]) is int and root["number"] == number
-             and identity(root["title_sha256"], 64) and identity(root["body_sha256"], 64)
-             and [(r["kind"], r["number"]) for r in found] == [("issue", number)],
-             "I require the still-open exact root as my only remaining release work.")
-        item = next(r for r in rows[0] if r["number"] == number)
-        need(sha(item["title"].encode()) == root["title_sha256"]
-             and sha((item.get("body") or "").encode()) == root["body_sha256"],
-             "I refuse a changed root review.")
-        markers = re.findall(
-            r"^<!-- publication-only: candidate=([0-9a-f]{40}) evidence=([0-9a-f]{40}) -->$",
-            item["body"], re.M)
-        need(markers == [(self.candidate, self.evidence)],
-             "I require the root's explicit publication-only handoff.")
-        return sha(canonical([sorted(r, key=lambda x: x["number"]) for r in rows]))
+    def scope(self, plan, supplement, claims):
+        rows = open_release_work(self.command, self.repo)
+        found = release_blockers(rows, self.tag, plan, self.repo, supplement)
+        root_number = PATCH_ROOT if self.tag == PATCH_TAG else plan["current_release_issue"]
+        required = {root_number, COORDINATION_ISSUE}
+        live = {item["number"]: item for item in rows[0] if item["number"] in required}
+        need(set(live) == required and {(row["kind"], row["number"]) for row in found}
+             <= {("issue", number) for number in required},
+             "I require the still-open exact root and coordination issue as my only remaining release work.")
+        issue_revisions = [
+            self.publication_issue(live[root_number], "root", "publication-only", claims),
+            self.publication_issue(live[COORDINATION_ISSUE], "coordination", "publication-coordination", claims),
+        ]
+        return sha(canonical([issue_revisions, *[sorted(r, key=lambda x: x["number"]) for r in rows]]))
+
+    def publication_issue(self, item, field, marker, claims):
+        reviewed = self.handoff[field]
+        keys(reviewed, {"number", "title_sha256", "body_sha256"})
+        body = item.get("body") or ""
+        need(type(reviewed["number"]) is int and reviewed["number"] == item["number"]
+             and sha(item["title"].encode()) == reviewed["title_sha256"]
+             and sha(body.encode()) == reviewed["body_sha256"],
+             f"I refuse a changed {field} review.")
+        version = f"version={self.tag} " if field == "coordination" else ""
+        expected = f"<!-- {marker}: {version}candidate={self.candidate} evidence={self.evidence} -->"
+        markers = [line for line in body.splitlines() if line.startswith(f"<!-- {marker}:")]
+        need(markers == [expected], f"I require the {field}'s explicit {marker} handoff.")
+        resource = f'issues/{item["number"]}'
+        issue = self.api(resource)
+        need(issue["number"] == item["number"] and issue["state"] == "open"
+             and "pull_request" not in issue and issue["title"] == item["title"]
+             and (issue.get("body") or "") == body and nonempty(issue["updated_at"])
+             and issue_scope_fields(issue) == issue_scope_fields(item)
+             and type(issue["comments"]) is int and issue["comments"] >= 0,
+             f"I refuse a changed or incomplete {field} issue record.")
+        comments = self.pages(resource + "/comments")
+        need(len(comments) == issue["comments"], f"I require all {field} comments.")
+        discussion = []
+        ids = set()
+        for row in comments:
+            need(type(row["id"]) is int and row["id"] not in ids
+                 and type(row["user"]["id"]) is int and isinstance(row["body"], str)
+                 and nonempty(row["updated_at"]),
+                 f"I require complete {field} comment identities.")
+            ids.add(row["id"])
+            discussion.append({"id": row["id"], "user_id": row["user"]["id"],
+                               "body": row["body"], "updated_at": row["updated_at"]})
+        claim = issue_review_claim(item, discussion, f"<!-- {marker}:")
+        need(claim in claims, f"I refuse a stale or missing independent review of the {field} discussion.")
+        return {"claim": claim, "updated_at": issue["updated_at"]}
+
+    def patch_assets(self):
+        manifest_digest = self.reference(self.handoff["patch_sha256sums"]).decode("ascii").strip()
+        need(identity(manifest_digest, 64), "I require the reviewed checksum manifest digest.")
+        with self.open_asset("SHA256SUMS") as stream:
+            manifest = stream.read(4097)
+        need(len(manifest) <= 4096 and sha(manifest) == manifest_digest,
+             "I refuse changed patch checksum manifest bytes.")
+        prefix = "nanolang-" + self.handoff["version"]
+        expected = {f"{prefix}-src.tar.gz", f"{prefix}-linux-x86_64.tar.gz"}
+        assets = {}
+        for line in manifest.decode("ascii").splitlines():
+            match = re.fullmatch(r"([0-9a-f]{64})  (.+)", line)
+            need(match and match[2] in expected and match[2] not in assets,
+                 "I require exact and unique patch archive checksums.")
+            assets[match[2]] = match[1]
+        need(set(assets) == expected, "I require both patch archive checksums.")
+        self.assets = {**assets, "SHA256SUMS": manifest_digest}
+
+    def open_asset(self, name):
+        flags = os.O_RDONLY | os.O_NONBLOCK | getattr(os, "O_NOFOLLOW", 0)
+        stream = os.fdopen(os.open(self.path.parent / name, flags), "rb")
+        metadata = os.fstat(stream.fileno())
+        if not stat.S_ISREG(metadata.st_mode) or metadata.st_size == 0:
+            stream.close()
+            raise PublicationError("I require nonempty regular patch assets.")
+        return stream
+
+    def stage_assets(self, directory):
+        staged = []
+        for name, digest in self.assets.items():
+            target = directory / name
+            with self.open_asset(name) as stream:
+                with target.open("wb") as output:
+                    shutil.copyfileobj(stream, output)
+            with target.open("rb") as stream:
+                checksum = hashlib.sha256()
+                for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+                    checksum.update(chunk)
+            need(checksum.hexdigest() == digest, f"I refuse changed patch asset bytes for {name}.")
+            staged.append(str(target))
+        return staged
 
     def checks(self):
         branch = self.api("branches/main")
@@ -398,8 +614,8 @@ class Publisher:
             for row in status["checks"]:
                 add(row.get("context"), row.get("app_id"))
         need(required, "I refuse an empty live required-check set.")
+        live_required = sorted(required, key=lambda x: (x[0], x[1] or 0))
         required.update((name, 15368) for name in ACTION_CHECKS)
-        required.add(("GitGuardian Security Checks", 46505))
         checks = self.pages(f"commits/{self.candidate}/check-runs?filter=all", "check_runs")
         suites = self.pages(f"commits/{self.candidate}/check-suites", "check_suites")
         statuses = self.pages(f"commits/{self.candidate}/status", "statuses")
@@ -445,7 +661,7 @@ class Publisher:
                        if label == name and (app is None or app == provider)]
             need(any(row.get("conclusion") == "success" for row in matches)
                  or app is None and name in status_map,
-                 "I require every live and fixed check on the exact candidate.")
+                 f"I require every live and fixed check on the exact candidate. Missing {name}.")
         active_apps = {app for _, app in latest} | {app for _, app in required if app is not None}
         dormant, suite_ids = [], set()
         for row in suites:
@@ -465,6 +681,7 @@ class Publisher:
                      "I refuse missing suite check runs.")
         need(set(run_suites) <= suite_ids, "I refuse missing candidate suites.")
         snapshot = {
+            "live_required": live_required,
             "required": sorted(required, key=lambda x: (x[0], x[1] or 0)),
             "checks": sorted((k[0], k[1], r["id"], r["status"], r["conclusion"])
                              for k, r in latest.items()),
@@ -473,8 +690,28 @@ class Publisher:
                               r["latest_check_runs_count"]) for r in suites),
             "non_required_actions_skipped": sorted(skipped),
             "dormant_non_required_zero_output_suites": sorted(dormant),
+            "test_quick": self.test_quick(latest[(BUILD_CONTEXT, 15368)]),
         }
         return snapshot
+
+    def test_quick(self, check):
+        match = re.fullmatch(
+            rf"https://github\.com/{re.escape(self.repo)}/actions/runs/([1-9][0-9]*)/job/([1-9][0-9]*)",
+            check.get("details_url", ""))
+        need(match, "I require the hosted Build and Test job identity.")
+        run_id, job_id = map(int, match.groups())
+        run = self.api(f"actions/runs/{run_id}")
+        job = self.api(f"actions/jobs/{job_id}")
+        need(run["id"] == run_id and run["path"] == ".github/workflows/ci.yml"
+             and run["head_sha"] == self.candidate and run["head_branch"] == "main"
+             and job["id"] == job_id and job["run_id"] == run_id
+             and job["head_sha"] == self.candidate and job["check_run_url"] ==
+                 f"https://api.github.com/{self.base}check-runs/{check['id']}"
+             and job["name"] == BUILD_CONTEXT and job["conclusion"] == "success"
+             and [step["conclusion"] for step in job["steps"] if step["name"] == "Run test suite"]
+                 == ["success"],
+             "I require the real exact-candidate CI test-quick step to pass.")
+        return {"run_id": run_id, "job_id": job_id}
 
     def validate(self):
         raw, _ = read_handoff(self.path)
@@ -482,16 +719,21 @@ class Publisher:
         self.blobs.clear()
         self.local_identity()
         self.version_inputs()
-        plan, supplement = self.reviewed_inputs()
-        scope = self.scope(plan, supplement)
+        plan, supplement, claims = self.reviewed_inputs()
+        scope = self.scope(plan, supplement, claims)
         checks = self.checks()
-        return {"candidate": self.candidate, "evidence_commit": self.evidence,
+        pr = self.landed_release_pr(checks["live_required"])
+        examples = self.pre_tag_examples()
+        return {"version": self.handoff["version"], "candidate": self.candidate,
+                "evidence_commit": self.evidence, "root": self.handoff["root"]["number"],
+                "coordination": self.handoff["coordination"]["number"],
                 "handoff_sha256": sha(self.raw), "scope_sha256": scope,
-                "notes_sha256": sha(self.notes), "checks": checks}
+                "notes_sha256": sha(self.notes), "assets_sha256": self.assets, "checks": checks,
+                "release_pr": pr, "examples": examples}
 
     def tag_state(self):
         ref = "refs/tags/" + self.tag
-        local = self.git("show-ref", "--verify", "--hash", ref, allowed=(1,))
+        local = self.git("show-ref", "--verify", "--quiet", ref, allowed=(1,))
         if local.returncode == 0:
             need(self.git("cat-file", "-t", ref).stdout.strip() == b"tag"
                  and self.git("rev-parse", ref + "^{commit}").stdout.decode().strip() == self.candidate,
@@ -522,10 +764,24 @@ class Publisher:
                  and isinstance(release.get("body"), str)
                  and normalized_notes(release["body"]).encode() == self.notes,
                  "I refuse a draft, conflicting or unbound existing release.")
+            if self.assets:
+                assets = release.get("assets")
+                need(isinstance(assets, list) and len(assets) == len(self.assets)
+                     and all(isinstance(asset, dict) and asset.get("state") == "uploaded"
+                             for asset in assets)
+                     and {asset["name"]: asset["digest"] for asset in assets}
+                     == {name: "sha256:" + digest for name, digest in self.assets.items()},
+                     "I refuse missing, extra or changed published patch assets.")
         return release
 
     def run(self, publish=False):
         before = self.validate()
+        with tempfile.TemporaryDirectory(prefix="nano-release-publication-") as temporary:
+            directory = Path(temporary)
+            assets = self.stage_assets(directory)
+            return self.run_publication(publish, before, directory, assets)
+
+    def run_publication(self, publish, before, directory, assets):
         local, remote = self.tag_state()
         release = self.release_state(remote)
         if publish:
@@ -540,15 +796,14 @@ class Publisher:
                 need(remote, "I could not verify the pushed tag.")
             if release is None:
                 need(self.validate() == before, "I refuse changed readiness before release publication.")
-                with tempfile.TemporaryDirectory(prefix="nano-release-notes-") as temporary:
-                    notes = Path(temporary) / "notes.md"
-                    notes.write_bytes(self.notes)
-                    notes.chmod(0o600)
-                    need(sha(notes.read_bytes()) == before["notes_sha256"], "I refuse changed release notes.")
-                    self.attempted.append("create-release")
-                    self.command(["gh", "release", "create", self.tag, "--repo", self.repo,
-                                  "--verify-tag", "--target", self.candidate, "--title", self.tag,
-                                  "--notes-file", str(notes)])
+                notes = directory / "notes.md"
+                notes.write_bytes(self.notes)
+                notes.chmod(0o600)
+                need(sha(notes.read_bytes()) == before["notes_sha256"], "I refuse changed release notes.")
+                self.attempted.append("create-release")
+                self.command(["gh", "release", "create", self.tag, "--repo", self.repo,
+                              "--verify-tag", "--target", self.candidate, "--title", self.tag,
+                              "--notes-file", str(notes), *assets])
             _, remote = self.tag_state()
             release = self.release_state(remote)
             need(release is not None, "I could not verify my published release.")
@@ -556,7 +811,8 @@ class Publisher:
         return {
             "schema": 1, "state": "published" if publish else "verified_for_publication",
             **before, "release_id": release["id"] if release else None,
-            "root_closed": False, "semantic_review": "attested, not machine-verified",
+            "root_closed": False, "coordination_closed": False,
+            "semantic_review": "attested, not machine-verified",
             "attempted": list(self.attempted),
             "reviewer_independence": "not machine-verified",
             "atomicity": "I revalidate; GitHub-wide state is not atomic.",

@@ -5,24 +5,28 @@ on:
     paths:
       - '.github/workflows/release-publication.yml'
       - '.github/merge-gates.json'
+      - 'scripts/examples_qualification.py'
       - 'scripts/release.sh'
       - 'skills/releasing/**'
       - 'tests/__init__.py'
       - 'tests/test_release_publication.py'
       - 'docs/RELEASE_DELIVERY_PLAN.json'
       - 'docs/RELEASE_SCOPE_SUPPLEMENT.json'
+      - 'docs/release-gates/*ruleset.json'
       - 'Makefile.gnu'
   push:
     branches: [main, develop]
     paths:
       - '.github/workflows/release-publication.yml'
       - '.github/merge-gates.json'
+      - 'scripts/examples_qualification.py'
       - 'scripts/release.sh'
       - 'skills/releasing/**'
       - 'tests/__init__.py'
       - 'tests/test_release_publication.py'
       - 'docs/RELEASE_DELIVERY_PLAN.json'
       - 'docs/RELEASE_SCOPE_SUPPLEMENT.json'
+      - 'docs/release-gates/*ruleset.json'
       - 'Makefile.gnu'
   workflow_dispatch:
 
@@ -70,10 +74,11 @@ jobs:
           if os.name != 'posix' or not all(shutil.which(x) for x in ['git', 'bash']):
               raise SystemExit('I require the POSIX tools for every shell control.')
           paths = ['.github/workflows/release-publication.yml', '.github/merge-gates.json',
-                   'scripts/release.sh', 'skills/releasing/lib/publication.py',
+                   'scripts/release.sh', 'scripts/examples_qualification.py', 'skills/releasing/lib/publication.py',
                    'skills/releasing/publish_handoff.py', 'skills/releasing/lib/scope.py',
                    'tests/test_release_publication.py', 'docs/RELEASE_DELIVERY_PLAN.json',
-                   'docs/RELEASE_SCOPE_SUPPLEMENT.json', 'Makefile.gnu']
+                   'docs/RELEASE_SCOPE_SUPPLEMENT.json', 'docs/release-gates/proposed-ruleset.json',
+                   'docs/release-gates/retirement-only-ruleset.json', 'Makefile.gnu']
           def hashes():
               return {p: hashlib.sha256(Path(p).read_bytes()).hexdigest() for p in paths}
           before = hashes()

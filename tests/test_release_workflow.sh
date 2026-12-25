@@ -25,6 +25,7 @@ require_line 'local release_branch="release/v$version"'
 require_line 'git push --set-upstream origin "$release_branch"'
 require_line 'pr_url=$(gh pr create \'
 require_line 'required_contexts=$(release_required_contexts main)'
+require_line '|| error "I could not read the required checks for main."'
 require_line 'wait_for_release_pr_checks "$pr_url" "$required_contexts"'
 require_line 'names=$(gh pr view "$pr_url" --json statusCheckRollup'
 require_line 'test_target=$(release_test_target)'
@@ -83,7 +84,23 @@ if [[ "$1 $2" == "pr view" && "$4 $5 $6" == "--json statusCheckRollup --jq" ]]; 
 fi
 if [[ "$1" == api ]]; then
     case "$2" in
-        */rules/branches/*) printf '%s' "${FAKE_GH_RULES:-}" | tr ',' '\n'; exit 0 ;;
+        --paginate)
+            [[ "$3" == 'repos/{owner}/{repo}/rules/branches/main' ]] || exit 2
+            if [[ "${FAKE_GH_RULES_FAILURE:-}" == rules ]]; then
+                echo '{"message":"API unavailable"}'
+                exit 1
+            fi
+            printf '%s' "${FAKE_GH_RULES:-}" | tr ',' '\n'
+            exit 0 ;;
+        'repos/{owner}/{repo}/branches/main')
+            [[ "${FAKE_GH_RULES_FAILURE:-}" != branch ]] || exit 1
+            printf '%s\n' "${FAKE_GH_CLASSIC_ENABLED-false}"
+            exit 0 ;;
+        'repos/{owner}/{repo}/branches/main/protection')
+            [[ "${FAKE_GH_RULES_FAILURE:-}" != classic ]] || exit 1
+            classic=${FAKE_GH_CLASSIC:-'{}'}
+            printf '%s\n' "$classic" | jq -r "$4"
+            exit $? ;;
         *) echo '{"message":"Branch not protected","status":"404"}'; exit 1 ;;
     esac
 fi
@@ -108,6 +125,23 @@ run_wait() {
 }
 
 fail() { printf 'release PR check wait: %s\n' "$1" >&2; cat "$work/out" >&2 2>/dev/null || true; exit 1; }
+
+# Verify the outer deadline through the Make targets without starting a release.
+for bump in patch minor major; do
+    target=release
+    if [[ "$bump" != patch ]]; then
+        target="release-$bump"
+    fi
+    env -u RELEASE_TIMEOUT -u RELEASE_TIMEOUT_CMD make -n -f Makefile.gnu "$target" > "$work/out" 2>&1
+    grep -F 'alarm 86400;' "$work/out" | grep -Fq "./scripts/release.sh $bump" \
+        || fail "I require the 24-hour deadline on $target"
+    env -u RELEASE_TIMEOUT_CMD make -n -f Makefile.gnu "$target" RELEASE_TIMEOUT=7200 > "$work/out" 2>&1
+    grep -F 'alarm 7200;' "$work/out" | grep -Fq "./scripts/release.sh $bump" \
+        || fail "I require $target to honor RELEASE_TIMEOUT"
+done
+env -u RELEASE_TIMEOUT -u RELEASE_TIMEOUT_CMD make -n -f Makefile.gnu test-release-publication > "$work/out" 2>&1
+grep -F 'alarm 2400;' "$work/out" | grep -Fq 'python3 -m unittest tests.test_release_publication' \
+    || fail "I require the publication controls to retain their 40-minute deadline"
 
 # Checks that register late (the PR #1377 failure) are waited for.
 run_wait $'none\nnone\nnone\nA' "" || fail "did not wait for late checks"
@@ -159,12 +193,26 @@ if run_verdict '[{"name":"Memory Sanitizers","workflowName":"Other","conclusion"
     fail "accepted a sanitizer verdict from a different workflow"
 fi
 
-# Required contexts come only from successful API calls, never an error body.
-contexts=$(PATH="$work/bin:$PATH" FAKE_GH_RULES='Build,Strict' \
-    bash -c 'source scripts/release.sh; release_required_contexts main')
-[[ "$contexts" == $'Build\nStrict' ]] || fail "unexpected required contexts: $contexts"
-contexts=$(PATH="$work/bin:$PATH" bash -c 'source scripts/release.sh; release_required_contexts main')
-[[ -z "$contexts" ]] || fail "treated an API error body as a context: $contexts"
+run_policy_read() {
+    PATH="$work/bin:$PATH" bash -c 'source scripts/release.sh; release_required_contexts main'
+}
+contexts=$(FAKE_GH_RULES='Build,Memory Sanitizers' FAKE_GH_CLASSIC_ENABLED=true \
+    FAKE_GH_CLASSIC='{"required_status_checks":{"contexts":["Build","Strict"],"checks":[{"context":"App check","app_id":15368}]}}' \
+    run_policy_read)
+[[ "$contexts" == $'App check\nBuild\nMemory Sanitizers\nStrict' ]] || fail "unexpected required contexts: $contexts"
+contexts=$(run_policy_read)
+[[ -z "$contexts" ]] || fail "expected a confirmed empty policy: $contexts"
+contexts=$(FAKE_GH_CLASSIC_ENABLED=true run_policy_read)
+[[ -z "$contexts" ]] || fail "expected no contexts from classic protection without required checks"
+for failed_endpoint in rules branch classic; do
+    if contexts=$(FAKE_GH_RULES_FAILURE="$failed_endpoint" FAKE_GH_CLASSIC_ENABLED=true run_policy_read); then
+        fail "accepted a failed $failed_endpoint policy read"
+    fi
+    [[ -z "$contexts" ]] || fail "emitted contexts from an incomplete policy: $contexts"
+done
+if FAKE_GH_CLASSIC_ENABLED='' run_policy_read; then
+    fail "accepted a missing classic protection flag"
+fi
 
 # The release test gate defaults to the CI-qualified quick suite (#1380).
 [[ $(env -u RELEASE_TEST_TARGET bash -c 'source scripts/release.sh; release_test_target') == test-quick ]] \
