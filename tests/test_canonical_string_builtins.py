@@ -84,6 +84,8 @@ fn next() -> int { set calls (+ calls 1) return 7 }
 shadow next { set calls 0 assert (== (next) 7) assert (== calls 1) }
 fn integer(value: int) -> string { return (to_string value) }
 shadow integer { assert (str_equals (integer 7) "7") }
+fn byte_text(value: u8) -> string { return (cast_string value) }
+shadow byte_text { assert (str_equals (byte_text 255) "255") }
 fn text(value: string) -> string { return (cast_string value) }
 shadow text { assert (str_equals (text "kept") "kept") }
 fn flag(value: bool) -> string { return (bool_to_string value) }
@@ -96,6 +98,7 @@ fn once() -> string { return (to_string (next)) }
 shadow once { set calls 0 assert (str_equals (once) "7") assert (== calls 1) }
 fn main() -> int {
  assert (str_equals (integer 7) "7")
+ assert (str_equals (byte_text 255) "255")
  assert (str_equals (text "kept") "kept")
  assert (str_equals (flag true) "true")
  assert (str_equals (flag false) "false")
@@ -111,7 +114,7 @@ shadow main { assert (== (main) 0) }
             self.both(source, directory)
 
     def test_declared_cast_names_keep_their_function_results(self):
-        cases = [('bool_to_string', 'bool', 'true')]
+        cases = [('bool_to_string', 'bool', 'true'), ('float_to_string', 'float', '2.0')]
         for name, kind, argument in cases:
             with self.subTest(name=name), tempfile.TemporaryDirectory(prefix='canonical-cast-override-') as tmp:
                 directory = Path(tmp)
@@ -164,18 +167,25 @@ fn render(value: float) -> string { return (to_string value) }
 shadow render { assert (str_equals (render 2.0) "2.0") }
 fn cast(value: float) -> string { return (cast_string value) }
 shadow cast { assert (str_equals (cast 2.0) "2.0") }
+fn explicit(value: float) -> string { return (float_to_string value) }
+shadow explicit { assert (str_equals (explicit 2.0) "2.0") }
 fn interpolation(value: float) -> string { return f"{value}" }
 shadow interpolation { assert (str_equals (interpolation 2.0) "2.0") }
 fn once() -> string { return (to_string (operand)) }
 shadow once { set calls 0 assert (str_equals (once) "2.0") assert (== calls 1) }
+fn cast_once() -> string { return (cast_string (operand)) }
+shadow cast_once { set calls 0 assert (str_equals (cast_once) "2.0") assert (== calls 1) }
 fn main() -> int {
 '''
             for bits, expected, _ in self.float_text_cases():
                 signed = bits if bits < 1 << 63 else bits - (1 << 64)
-                for name in ('render', 'cast', 'interpolation'):
+                for name in ('render', 'cast', 'explicit', 'interpolation'):
                     program += f' assert (str_equals ({name} (float_from_bits {signed})) "{expected}")\n'
             program += ''' set calls 0
  assert (str_equals (once) "2.0")
+ assert (== calls 1)
+ set calls 0
+ assert (str_equals (cast_once) "2.0")
  assert (== calls 1)
  return 0
 }
