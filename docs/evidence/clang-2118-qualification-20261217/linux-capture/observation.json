@@ -1,0 +1,30 @@
+{
+  "commit": "74644c29fb62b54fc3b1b519cfa91144cec0caaa",
+  "compiler": "/usr/bin/x86_64-linux-gnu-gcc-15",
+  "assembler": "/usr/bin/x86_64-linux-gnu-as",
+  "assembler_version": "GNU assembler (GNU Binutils for Ubuntu) 2.46\nCopyright (C) 2026 Free Software Foundation, Inc.\nThis program is free software; you may redistribute it under the terms of\nthe GNU General Public License version 3 or later.\nThis program has absolutely no warranty.\nThis assembler was configured for a target of `x86_64-linux-gnu'.\n",
+  "supported_version_decision": 1,
+  "metadata_sha256": "42357fcfb5ae026eb03690f56d228462865fe5e4e3d6bb53f737ac65b99eaa23",
+  "tool_sha256": {
+    "/usr/bin/x86_64-linux-gnu-gcc-15": "b5f1b773a7c733738352000c92a077dc5852a1a2fc6d836b1e411be1e9ec5f88",
+    "/usr/bin/x86_64-linux-gnu-as": "cb72133e568e798f7110b2b8b7322c8ede627cb046de08df19c53d127ef5cbd8",
+    "obj/test_module_generation_probe": "62b1254ab76c31155f96233bfca0b98f6e90d02c9030732bd86b75eb2eab9e6b",
+    "bin/nano_as_capture.so": "0ed3624a466d1b634aa74864694641007a881ed209f68680fa932b817350820e"
+  },
+  "limits": [
+    "I observe one actual cold capture with unchanged production admission. A retained refusal does not qualify source creation, snippets or release."
+  ],
+  "command": [
+    "/home/jkh/.vteam/wt1159/obj/test_module_generation_probe",
+    "build-info",
+    "/home/jkh/.vteam/wt1159/modules/compiler_support"
+  ],
+  "environment": {
+    "NANO_BUILD_CACHE": "/home/jkh/.vteam/wt1159/.test_output/source-capture-diagnostic/linux-capture/cache",
+    "NANO_AS_CAPTURE_HELPER": "/home/jkh/.vteam/wt1159/bin/nano_as_capture.so",
+    "NANO_TRACE_BUILD": "1",
+    "NANO_VERBOSE_BUILD": "1"
+  },
+  "returncode": 1,
+  "wall_seconds": 0.17037378999521025
+}

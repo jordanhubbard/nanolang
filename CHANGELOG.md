@@ -1091,3 +1091,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-20T21:31:39Z] I preserve affine consumer storage through checked typed record projections and retain exact array and callable admission (#1742). (task:01a294ed, by:Software Engineer/software_engineer)
 
 - [2026-12-21T01:24:39Z] Issue #1187: I preserve the original exact-ABI refusal for unknown empty-namespace regex declarations in canonical C AOT (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-17T17:13:18Z] Issue #1159: retain private Ubuntu Clang 21.1.8 report qualification evidence (8/8 original methods, actual report decode/execution, GAS 2.46 debug-name reproducer); production admission unchanged (task:01a274ef, by:Software Engineer/software_engineer)

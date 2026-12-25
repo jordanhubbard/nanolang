@@ -1,0 +1,48 @@
+{
+  "compiler": "/bin/cc",
+  "version": "cc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+  "flags": [
+    "-g"
+  ],
+  "source": "/tmp/nano-nop-assembler-debug-udf2j_9g/foreign/payload.S",
+  "debug_source": "/tmp/nano-nop-assembler-debug-udf2j_9g/foreign/payload.S",
+  "native": {
+    "sections": [
+      ".debug_line",
+      ".debug_line_str",
+      ".debug_info",
+      ".debug_abbrev",
+      ".debug_aranges",
+      ".debug_str"
+    ],
+    "source_named": false,
+    "escaped_source_named": false,
+    "decoded_debug_sha256": "0a33c99bff63d6239f96a7aa85bd013ef78e15e78559981bae5890e803219c9f",
+    "private_snapshot_named": false,
+    "compile_units": 1
+  },
+  "physical_native": {
+    "sections": [
+      ".debug_line",
+      ".debug_line_str",
+      ".debug_info",
+      ".debug_abbrev",
+      ".debug_aranges",
+      ".debug_str"
+    ],
+    "source_named": false,
+    "escaped_source_named": false,
+    "decoded_debug_sha256": "6b299bd65aa60275a9c2685da3e2f89bcc8dc1848c52c6108834fdb7b2fb191b",
+    "private_snapshot_named": false,
+    "compile_units": 1
+  },
+  "native_sha256": "b1fd61b686cdd2879e0b582fb7afdfad4f0fc929d55b1700c70b4fb40d592c44",
+  "physical_sha256": "fadd6ca5e243ac7598823b9d0e7b2b71f298c4062a1f910f311a63c1ff0a5935",
+  "integrated": false,
+  "suffix": "S",
+  "shared": false,
+  "macro_read": true,
+  "nested_read": true,
+  "explicit_locations": false,
+  "source_stem": "payload"
+}
