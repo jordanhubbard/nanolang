@@ -5984,7 +5984,11 @@ fn check_expr_node(parser: Parser, node_id: int, node_type: int, symbols: array<
                         let param_t: NSType = (at sym.param_types j)
                         let arg_raw2: NSType = (check_expr_node parser arg_ref2.node_id arg_ref2.node_type symbols diags file_name)
                         let arg_hint2: NSType = (apply_value_type_hint parser arg_ref2.node_id arg_ref2.node_type arg_raw2 param_t)
-                        let arg_t2: NSType = (check_constructor_argument parser arg_ref2.node_id arg_ref2.node_type arg_hint2 param_t symbols diags file_name)
+                        let mut arg_t2: NSType = (check_constructor_argument parser arg_ref2.node_id arg_ref2.node_type arg_hint2 param_t symbols diags file_name)
+                        # I match the emitter's CAST_INT at a typed direct source call.
+                        if (and sym.defined (and (== param_t.kind TypeKind.TYPE_INT) (== (type_to_string arg_t2) "u8"))) {
+                            set arg_t2 param_t
+                        }
                         let opaque_param: bool = (tc_is_opaque_name parser param_t.name)
                         let mut opaque_null: bool = false
                         if (and opaque_param (== arg_ref2.node_type ParseNodeType.PNODE_NUMBER)) {
@@ -6274,6 +6278,10 @@ fn check_expr_node(parser: Parser, node_id: int, node_type: int, symbols: array<
 }
 
 shadow check_expr_node {
+    let byte_argument: Parser = (resource_test_parser "fn take(value:int)->int{return value} fn main()->int{let values:array<u8> = [255] return (take (at values 0))}")
+    assert (not (typecheck_phase byte_argument "argument.nano").had_error)
+    let array_argument: Parser = (resource_test_parser "fn take(values:array<int>)->int{return (array_length values)} fn main()->int{let values:array<u8> = [255] return (take values)}")
+    assert (typecheck_phase array_argument "argument.nano").had_error
     let record_arrays: Parser = (resource_test_parser "struct Entry { value: int } fn f() -> int { let values: array<Entry> = (array_new 2 Entry { value: 1 }) (array_set (array_slice values 0 1) 0 Entry { value: 7 }) return 0 }")
     assert (not (typecheck_phase record_arrays "record-arrays.nano").had_error)
     let wrong_fill: Parser = (resource_test_parser "struct First { value: int } struct Second { value: int } fn f() -> int { let values: array<First> = (array_new 2 Second { value: 1 }) return 0 }")
@@ -8277,7 +8285,16 @@ fn typecheck_advisory_core(parser: Parser, file_name: string, initial_symbols: a
             (print "")
         }
 
-        let func_sym: Symbol = (symbol_new func.name return_type false true func.param_count param_types return_type)
+        let func_sym: Symbol = Symbol {
+            name: func.name,
+            sym_type: return_type,
+            is_mutable: false,
+            is_function: true,
+            param_count: func.param_count,
+            defined: (>= func.body 0),
+            param_types: param_types,
+            return_type: return_type
+        }
         set symbols (env_add_symbol symbols func_sym)
         set i (+ i 1)
     }
@@ -8359,6 +8376,14 @@ fn typecheck_advisory_core(parser: Parser, file_name: string, initial_symbols: a
     let phase: TypecheckPhaseOutput = (typecheck_output env.diagnostics error_count had_error)
     if (and collect_advisory (not had_error)) { return (checked_advisory_success parser phase symbols borrow_context) }
     return (checked_advisory_empty phase)
+}
+
+shadow typecheck_advisory_core {
+    let parser: Parser = (resource_test_parser "extern fn take(value:int)->int fn main()->int{let value:u8=255 unsafe {return (take value)} return 0}")
+    assert (not parser.has_error)
+    let checked: CheckedAdvisoryOutput = (typecheck_advisory_core parser "argument.nano" [] 0 false)
+    assert checked.phase.had_error
+    assert (== (Diagnostics.diag_list_get checked.phase.diagnostics 0).code "E0010")
 }
 
 shadow typecheck_phase_with_symbols { assert true }

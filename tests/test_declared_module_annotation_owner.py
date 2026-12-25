@@ -21,7 +21,7 @@ module through it on `nano_vm` and `nvm2c`, and require its refusals.
 `NANOLANG_ORIGINAL_DECODER_ROOT` points to the translator checkout at
 `d75f8c423e48e0d1a33e7b06060445695198ab6a`. I replay its original decoder
 through both C producers. When the NanoLang producer is configured as well,
-I check its #1104 refusal separately.
+I verify its decoder module and execute it in NanoVM and through nvm2c.
 """
 import os
 from pathlib import Path
@@ -83,6 +83,15 @@ fn main() -> int {
     let view: decoder.ModuleView = (decoder.decode_core [])
     let payload = (decoder.table view 0)
     (println (+ view.status payload.status))
+    return 0
+}
+shadow main { assert (== (main) 0) }
+'''
+BYTE_CALL_MAIN = '''fn take(value: int) -> int { return (+ value 1) }
+shadow take { assert (== (take 255) 256) }
+fn main() -> int {
+    let bytes: array<u8> = [255]
+    (println (take (at bytes 0)))
     return 0
 }
 shadow main { assert (== (main) 0) }
@@ -163,25 +172,29 @@ class DeclaredModuleAnnotationOwner(unittest.TestCase):
 
     @unittest.skipUnless(os.environ.get('NANOLANG_ORIGINAL_DECODER_ROOT'), 'no pinned decoder named')
     @unittest.skipUnless(os.environ.get('NANOLANG_SOURCE_COMPILER'), 'no NanoLang producer named')
-    def test_original_decoder_retains_source_diagnostic(self):
+    def test_original_decoder_nanolang_producer_routes(self):
         original = Path(os.environ['NANOLANG_ORIGINAL_DECODER_ROOT']).resolve()
         producer = os.environ['NANOLANG_SOURCE_COMPILER']
         with tempfile.TemporaryDirectory(prefix='declared-owner-decoder-', dir=original) as name:
             work = Path(name)
             main = work / 'driver.nano'
             main.write_text(DECODER_MAIN)
-            # #1104 tracks the typed U8 boundary for this unchanged decoder.
-            output = work / 'source-product.nvm'
-            output.write_bytes(PRIOR)
-            result = run_captured([producer, main, '-o', output], timeout=900, cwd=ROOT)
-            diagnostics = result.stdout + result.stderr
-            self.assertNotEqual(result.returncode, 0, msg=diagnostics)
-            for file, line in [('container.nano', 83), ('module.nano', 154), ('module.nano', 159)]:
-                self.assertRegex(diagnostics, rb'\[E0010\][^\n]*expected int, got u8[^\n]*' +
-                                 f'{file}:{line}:'.encode())
-            self.assertNotIn(b'nominal', diagnostics.lower(), msg=diagnostics)
-            self.assertEqual(output.read_bytes(), PRIOR)
-            print(diagnostics.decode(errors='replace'), end='', flush=True)
+            self.check_nanolang_producer_routes(producer, main, work, b'1\n')
+
+    def check_nanolang_producer_routes(self, producer, main, work, expected):
+        module = work / 'source-product.nvm'
+        self.run_checked([producer, main, '-o', module], timeout=900)
+        self.assertEqual(self.run_checked([ROOT / 'bin/nano_vm', module], timeout=60).stdout, expected)
+        self.assertEqual(self.native_nvm(module, work), expected)
+
+    @unittest.skipUnless(os.environ.get('NANOLANG_SOURCE_COMPILER'), 'no NanoLang producer named')
+    def test_nanolang_producer_converts_byte_element_at_direct_call(self):
+        producer = os.environ['NANOLANG_SOURCE_COMPILER']
+        with tempfile.TemporaryDirectory(prefix='declared-owner-byte-call-') as name:
+            work = Path(name)
+            main = work / 'main.nano'
+            main.write_text(BYTE_CALL_MAIN)
+            self.check_nanolang_producer_routes(producer, main, work, b'256\n')
 
     def test_nominal_and_visibility_refusals_keep_prior_products(self):
         cases = [(key, HEADER + body, ROOT_MAIN, message) for key, (body, message) in REFUSALS.items()]
@@ -208,10 +221,7 @@ class DeclaredModuleAnnotationOwner(unittest.TestCase):
         producer = os.environ['NANOLANG_SOURCE_COMPILER']
         with tempfile.TemporaryDirectory(prefix='declared-owner-nanolang-') as name:
             work = Path(name)
-            module = work / 'main.nvm'
-            self.run_checked([producer, write(work, MODULE, MAIN), '-o', module], timeout=900)
-            self.assertEqual(self.run_checked([ROOT / 'bin/nano_vm', module], timeout=60).stdout, EXPECTED)
-            self.assertEqual(self.native_nvm(module, work), EXPECTED)
+            self.check_nanolang_producer_routes(producer, write(work, MODULE, MAIN), work, EXPECTED)
         for key, (body, _message) in REFUSALS.items():
             with self.subTest(case=key), tempfile.TemporaryDirectory(prefix='declared-owner-nanolang-') as name:
                 work = Path(name)

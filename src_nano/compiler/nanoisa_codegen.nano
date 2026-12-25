@@ -5546,7 +5546,11 @@ fn nisa_emit_call_args(parser: Parser, call: ASTCall) -> string {
 }
 
 shadow nisa_emit_call_args {
-    assert true
+    let text: string = (nanoisa_emit_nasm "fn take(value:int)->int{return value} fn main()->int{let value:u8=255 return (take value)}")
+    assert nisa_ok
+    assert (str_contains text "CAST_INT\n")
+    assert (str_contains text "CALL take")
+    let _: int = (nisa_reset)
 }
 
 fn nisa_emit_array_literal(parser: Parser, node_id: int) -> string {

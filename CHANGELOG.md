@@ -5151,3 +5151,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T07:52:02Z] I preserve selected record payloads and checked byte storage in my native environment and binary fixtures (#1815). (task:01a2ac29, by:Software Engineer/software_engineer)
 - [2026-12-25T07:56:36Z] I check the exact array_sort receiver and result element identity before either C seed route publishes output (#1814). (task:01a2ac29, by:Software Engineer/software_engineer)
 - [2026-12-25T07:58:18Z] I retain and checksum the advanced collection product executed on each source 869 replay route. (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-25T08:02:34Z] I widen a byte at a typed direct source call and run my unchanged decoder through both NanoLang-produced routes (#1145). (task:01a274ef, by:Software Engineer/software_engineer)
