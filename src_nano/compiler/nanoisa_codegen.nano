@@ -8650,6 +8650,9 @@ shadow nisa_emit_stmt {
     let stmt: ASTStmtRef = (list_ASTStmtRef_get block.statements 0)
     let text: string = (nisa_emit_stmt p stmt)
     assert (str_contains text "RET")
+    let output: string = (nanoisa_emit_nasm "fn main()->int{print 7 println 8 return 0}")
+    assert nisa_ok
+    assert (str_contains output "PUSH_I64 7\n  PRINT\n  PUSH_I64 8\n  PRINTLN")
     let joined: string = (nanoisa_emit_nasm (+ "f" "n main() -> string { return (str_concat \"a\" \"b\") }"))
     assert (str_contains joined "STR_CONCAT\n  RET")
     assert nisa_ok

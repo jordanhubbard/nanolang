@@ -6123,7 +6123,7 @@ fn check_expr_node(parser: Parser, node_id: int, node_type: int, symbols: array<
             return (check_array_search_builtin parser call_node fn_name symbols diags file_name)
         }
         let mut builtin_type: NSType = (check_builtin_function fn_name)
-        if (and (>= string_arity 0) (>= idx 0)) { set builtin_type (type_unknown_named fn_name) }
+        if (and (or (>= string_arity 0) (== fn_name "str_trim")) (>= idx 0)) { set builtin_type (type_unknown_named fn_name) }
         if (!= character_result "") { set builtin_type (type_unknown_named fn_name) }
         if (and array_search (>= idx 0)) { set builtin_type (type_unknown_named fn_name) }
         if (and (>= idx 0) (str_starts_with fn_name "bstr_")) {
@@ -6235,7 +6235,9 @@ fn check_expr_node(parser: Parser, node_id: int, node_type: int, symbols: array<
         let short_name: string = (module_qualified_suffix qualified_name)
         /* Allow builtin/mapped helpers for module-qualified calls (e.g., Diagnostics.*) */
         let mut builtin_type: NSType = (check_builtin_function short_name)
-        if (>= (string_stdlib_arity short_name) 0) { set builtin_type (type_unknown_named qualified_name) }
+        if (or (>= (string_stdlib_arity short_name) 0) (and (== short_name "str_trim") (>= qualified_index 0))) {
+            set builtin_type (type_unknown_named qualified_name)
+        }
         if (and (>= qualified_index 0) (str_starts_with short_name "bstr_")) {
             set builtin_type (type_unknown_named qualified_name)
         }

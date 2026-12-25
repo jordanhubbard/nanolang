@@ -28,7 +28,7 @@ fn check_bstring_type_contracts() -> void {
         "fn main()->int{let a:bstring=(bstr_new \"Hi\") let octet:u8=65 let bytes:array<u8> = [octet] let b:bstring=(bstr_new_binary bytes) let both:bstring=(bstr_concat a b) let part:bstring=(bstr_substring both 0 1) let text:string=(bstr_to_cstr part) let bytes_len:int=(bstr_length part) let valid:bool=(bstr_validate_utf8 part) (bstr_free part) return 0}",
         "fn hold(value:bstring)->bstring{return value} fn main()->int{let value:bstring=(hold (bstr_new \"Hi\")) let values:array<bstring> = [value] let kept:bstring=(at values 0) return 0}",
         "fn length(value:string)->int{return (str_length value)} fn main()->int{let bstr_new:fn(string)->int=length let result:int=(bstr_new \"Hi\") return result}",
-        "fn bstr_concat(a:int,b:int)->int{return (+ a b)} fn main()->int{return (bstr_concat 20 22)}"
+        "fn combine(a:int,b:int)->int{return (+ a b)} fn main()->int{let bstr_concat:fn(int,int)->int=combine return (bstr_concat 20 22)}"
     ]
     let rejected: array<string> = [
         "fn main()->int{let value:bstring=\"Hi\" return 0}",
@@ -324,9 +324,10 @@ fn check_reserved_definition_contracts() -> void {
         "fn print(value:int)->int{return value} fn main()->int{return 0}",
         "fn println(value:int)->int{return value} fn main()->int{return 0}",
         "fn format(value:int)->bool{return true} fn main()->int{return 0}",
-        "fn min(value:int)->int{return value} fn main()->int{return 0}"
+        "fn min(value:int)->int{return value} fn main()->int{return 0}",
+        "fn bstr_concat(a:int,b:int)->int{return (+ a b)} fn main()->int{return (bstr_concat 20 22)}"
     ]
-    let reserved_names: array<string> = ["print", "println", "format", "min"]
+    let reserved_names: array<string> = ["print", "println", "format", "min", "bstr_concat"]
     let first_reserved: int = (- (array_length sources) (array_length reserved_names))
     for index in (range 0 (array_length sources)) {
         let tokens: List<LexerToken> = (tokenize_string (at sources index) "component-reserved.nano" (list_CompilerDiagnostic_new))
