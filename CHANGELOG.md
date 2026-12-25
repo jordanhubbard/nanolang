@@ -5223,3 +5223,5 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T12:24:32Z] I record my exact-revision Linux qualification evidence for legacy par-let (#1099). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T12:30:10Z] I retain the source-checker deadline refusal and unchanged retry seen during bare opaque qualification (#1098, #1298). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T12:26:06Z] I emit aggregate accounting and cleanup with my canonical record snapshot helpers (#1831). (task:01a2ad21, by:Software Engineer/software_engineer)
+
+- [2026-12-25T12:33:38Z] I record the complete Linux Stage 1 and Stage 2 typed-call and corpus replays and track the native matrix refusal (#1104, #1831). (task:01a274ef, by:Software Engineer/software_engineer)
