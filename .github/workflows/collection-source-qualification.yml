@@ -43,6 +43,8 @@ on:
       - tests/test_stdlib_strings.nano
       - tests/test_builtin_string_operands.py
       - tests/test_legacy_print_statements.py
+      - tests/test_legacy_par_let_contracts.py
+      - tests/test_par_let.nano
       - scripts/gen_reserved_builtins.py
       - spec/reserved_builtin_names.json
       - src/generated/reserved_builtin_names.h
@@ -192,6 +194,27 @@ jobs:
           set -o pipefail
           NANO_NATIVE_TEST_CC="$CC" python3 -m unittest -v tests.test_legacy_print_statements \
             2>&1 | tee .test_output/collection-qualification/legacy-print.log
+
+      - name: Verify legacy par-let through both seeds and both fresh stages
+        if: always() && steps.bootstrap.outcome != 'skipped'
+        env:
+          BOOTSTRAP_OUTCOME: ${{ steps.bootstrap.outcome }}
+          NANO_SHADOW_TIMEOUT_SECONDS: '120'
+        run: |
+          set -o pipefail
+          export NANO_NATIVE_TEST_CC="$CC"
+          evidence=.test_output/collection-qualification
+          status=0
+          python3 -m unittest -v tests.test_legacy_par_let_contracts.CSeedLegacyParLetContracts \
+            2>&1 | tee "$evidence/legacy-par-let-seeds.log" || status=1
+          if [[ "$BOOTSTRAP_OUTCOME" == success ]]; then
+            for stage in 1 2; do
+              NANO_PAR_LET_COMPILER="$PWD/bin/nanoc_stage$stage" \
+                python3 -m unittest -v tests.test_legacy_par_let_contracts.SourceLegacyParLetContracts \
+                2>&1 | tee "$evidence/legacy-par-let-stage$stage.log" || status=1
+            done
+          fi
+          exit "$status"
 
       - name: Apply the source 869 acceptance contract through the four producer routes
         if: always() && steps.bootstrap.outcome == 'success'
@@ -592,6 +615,10 @@ jobs:
           path: |
             .test_output/collection-qualification/
             .test_output/anonymous-records-*/
+            .test_output/legacy-par-let-*/**/*.json
+            .test_output/legacy-par-let-*/**/*.jsonl
+            .test_output/legacy-par-let-*/**/*.stdout
+            .test_output/legacy-par-let-*/**/*.stderr
             .test_output/u8-arguments-*/**/*.json
             .test_output/u8-arguments-*/**/*.jsonl
             .test_output/u8-arguments-*/**/*.stdout

@@ -75,6 +75,15 @@ records the download, checksum, package metadata and Debian quickstart.
   - [x] I pass 34 focused Linux print and string methods on the applicable C-seed, NanoVM and native routes. My C parser and checker pass, and my translator reports 2,479 execution, 3,334 shape and 492 callable checks with zero failures.
   - [ ] I qualify both fresh stages and the complete original corpus on the integrated Linux and Apple routes. I track the unchanged ten-second checker component shadow deadline under [#1298](https://github.com/jordanhubbard/nanolang/issues/1298).
 
+## My legacy par-let result accounting (#1099)
+
+- [x] I retain the complete `tests/test_par_let.nano` at Git blob `359b6c15574401045a051cab7e4f92a3b764cb69`. I recheck all four archived JUnit hashes and 237 ordered case identities from [run 42459016161](https://github.com/jordanhubbard/nanolang/actions/runs/42459016161) at `78d5181ac15116d3928c96a3409f5b574154cc4d`. Both C seeds pass the fixture. Both fresh stages report `stack underflow at offset 48 (POP needs 1, has 0)` while verifying its shadow module. [Archived reports](https://github.com/jordanhubbard/nanolang/tree/7a709ee6b/docs/evidence/junit-route-checkpoints-20261107/78d)
+- [x] I carry the [#1099](https://github.com/jordanhubbard/nanolang/issues/1099) draft repair to my work branch. My `nisa_expr_type` and `nisa_emit_stmt` shadows pass on Linux with a 120-second compiler-shadow budget. They check void print metadata, bound callable results and the exact discard after a value body.
+- [x] I keep the original fixture and exact output through both C routes and my VM-hosted NanoLang compiler on Linux. My four focused methods check initialization order, later binding use, the bound callable result and sibling independence with prior-output preservation. I verify the produced modules and execute them in NanoVM and ASan/UBSan C at `-O0` and `-O2`.
+- [ ] I qualify both fresh stages on Linux and Apple with my original C units, full translator gate and complete 237-case corpus under [#1081](https://github.com/jordanhubbard/nanolang/issues/1081).
+  - [x] I pass my Linux C parser, checker and alias gates. My translator passes 2,479 execution, 3,334 shape and 492 callable checks.
+  - [ ] I track the native C seed's ten-second compiler-shadow deadline under [#1298](https://github.com/jordanhubbard/nanolang/issues/1298). I retain the local default-deadline refusal and keep my 120-second diagnostic run separate.
+
 ## My exact character builtin source routes (#1103)
 
 - [x] I retain the complete `tests/unit/test_stdlib_comprehensive.nano` at Git blob `f1f2311920114281d0ed3f4c1ee1fe9142c2fb41`. Both C seed routes pass and both fresh stages refuse `test_is_digit` at line 190 with `undefined function is_digit` at `967291401fc23f896350ed0a1ff2089bf7de1d7e`. I verify the actual [archived failure index and route logs](https://github.com/jordanhubbard/nanolang/tree/69d2c4107/docs/evidence/junit-route-checkpoints-20261107/967) from [run 42468190057](https://github.com/jordanhubbard/nanolang/actions/runs/42468190057).

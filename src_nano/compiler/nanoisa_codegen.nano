@@ -5096,6 +5096,7 @@ fn nisa_expr_type(parser: Parser, node_id: int, node_type: int) -> string {
             return (at parts (- (array_length parts) 1))
         }
         let target_name: string = (nisa_call_name parser call)
+        if (and (nisa_is_print_builtin target_name) (< (nisa_call_index parser call) 0)) { return "void" }
         if (and (>= (string_stdlib_arity target_name) 0) (< (nisa_call_index parser call) 0)) { return (string_stdlib_result target_name) }
         if (and (!= (nisa_string_binary_opcode target_name) "") (< (nisa_call_index parser call) 0)) {
             if (== target_name "str_concat") { return "string" }
@@ -5223,6 +5224,15 @@ fn nisa_expr_type(parser: Parser, node_id: int, node_type: int) -> string {
 }
 
 shadow nisa_expr_type {
+    let print_reset: int = (nisa_reset)
+    let print_tokens: List<LexerToken> = (tokenize_string "fn main()->int{(print 1) (println 2) return 0}" "print-result.nano" (diag_list_new))
+    let print_parser: Parser = (parse_program print_tokens (list_LexerToken_length print_tokens) "print-result.nano")
+    assert (== (nisa_expr_type print_parser 0 ParseNodeType.PNODE_CALL) "void")
+    assert (== (nisa_expr_type print_parser 1 ParseNodeType.PNODE_CALL) "void")
+    set nisa_names ["print", "println"]
+    set nisa_types ["fn(int)->int", "fn(int)->string"]
+    assert (== (nisa_expr_type print_parser 0 ParseNodeType.PNODE_CALL) "int")
+    assert (== (nisa_expr_type print_parser 1 ParseNodeType.PNODE_CALL) "string")
     let byte_literal_reset: int = (nisa_reset)
     let byte_literal_tokens: List<LexerToken> = (tokenize_string "fn values(value:u8)->array<u8>{return [value]}" "byte-literal.nano" (diag_list_new))
     let byte_literal_parser: Parser = (parse_program byte_literal_tokens (list_LexerToken_length byte_literal_tokens) "byte-literal.nano")
@@ -8664,6 +8674,13 @@ fn nisa_emit_stmt(parser: Parser, stmt: ASTStmtRef) -> string {
 }
 
 shadow nisa_emit_stmt {
+    let legacy_output: string = (nanoisa_emit_nasm "fn main()->int{par-let x=3 in (print x) par-let y=12 in (println y) par-let z=2 in (+ y z) return (+ x y)}")
+    assert nisa_ok
+    assert (str_contains legacy_output "PRINT\n")
+    assert (str_contains legacy_output "PRINTLN\n")
+    assert (not (str_contains legacy_output "PRINT\n  POP"))
+    assert (not (str_contains legacy_output "PRINTLN\n  POP"))
+    assert (str_contains legacy_output "I64_ADD\n  POP\n  LOAD_LOCAL")
     let _: int = (nisa_reset)
     let diags: List<CompilerDiagnostic> = (diag_list_new)
     let src: string = (+ "f" "n main() -> int { return 1 } shadow main { assert (== (main) 1) }")

@@ -5113,6 +5113,10 @@ test-character-builtin-fresh: bootstrap3 nano_vm nvm2c nvm2c-runtime $(BIN_DIR)/
 	NANO_CHARACTER_COMPILER=$(CURDIR)/$(NANOC_STAGE1) python3 -m unittest -v tests.test_character_builtin_contracts.SourceCharacterContracts
 	NANO_CHARACTER_COMPILER=$(CURDIR)/$(NANOC_STAGE2) python3 -m unittest -v tests.test_character_builtin_contracts.SourceCharacterContracts
 
+.PHONY: test-legacy-par-let-contracts
+test-legacy-par-let-contracts: $(BIN_DIR)/nanoc_match_or_source nano_virt nano_vm nvm2c nvm2c-runtime nanoisa_dump
+	NANO_NATIVE_TEST_CC="$(CC)" python3 -m unittest -v tests.test_legacy_par_let_contracts
+
 # I exercise my original sorting fixture through both seeds and my Nano source compiler.
 .PHONY: test-array-sort-cseed test-array-sort-contracts test-array-sort-fresh test-array-sort-checker
 test-array-sort-cseed: $(COMPILER_C) nano_virt nano_vm nvm2c nvm2c-runtime
