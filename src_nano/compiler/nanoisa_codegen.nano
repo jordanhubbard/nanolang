@@ -2316,7 +2316,9 @@ shadow nisa_match_arm_type {
 
 fn nisa_emit_match_arm(parser: Parser, id: int, kind: int, expected: string) -> string {
     if (!= kind ParseNodeType.PNODE_BLOCK) {
-        if (and (== expected "array<string>") (and (!= kind ParseNodeType.PNODE_ARRAY_LITERAL) (!= kind ParseNodeType.PNODE_MATCH))) {
+        if (and (== expected "array<string>")
+                (not (or (== kind ParseNodeType.PNODE_ARRAY_LITERAL)
+                    (or (== kind ParseNodeType.PNODE_MATCH) (== kind ParseNodeType.PNODE_IF))))) {
             if (!= (nisa_expr_type parser id kind) expected) { return (nisa_fail "I require an exact string-array match value") }
         }
         return (nisa_emit_expected_expr parser id kind expected)
@@ -2349,6 +2351,9 @@ shadow nisa_emit_match_arm {
     assert (str_contains out "LOAD_LOCAL 0")
     assert (not (str_contains out "POP"))
     assert (== (nisa_reset) 0)
+    let nested: string = (nanoisa_emit_nasm "fn main()->string{return (str_join (match 0 {0 => { if true { [] } else { [\"x\"] } } _ => []}) \",\")}")
+    assert (str_contains nested "ARR_LITERAL 5 0")
+    assert (str_contains nested "ARR_LITERAL 5 1")
 }
 
 fn nisa_match_result_type(parser: Parser, node_id: int) -> string {
@@ -4516,9 +4521,9 @@ fn nisa_emit_host_call(parser: Parser, call: ASTCall, symbol: string) -> string 
             if (and contextual_array (or (== symbol "vm_string_from_bytes") (== symbol "vm_str_join"))) {
                 set contextual_array (== (parser_get_array_literal parser argument.node_id).element_count 0)
             }
-            let join_match: bool = (and (== symbol "vm_str_join")
-                (and (== expected "array<string>") (== argument.node_type ParseNodeType.PNODE_MATCH)))
-            if (and (not (or contextual_array join_match)) (!= (nisa_expr_type parser argument.node_id argument.node_type) expected)) {
+            let join_choice: bool = (and (== symbol "vm_str_join") (and (== expected "array<string>")
+                (or (== argument.node_type ParseNodeType.PNODE_MATCH) (== argument.node_type ParseNodeType.PNODE_IF))))
+            if (and (not (or contextual_array join_choice)) (!= (nisa_expr_type parser argument.node_id argument.node_type) expected)) {
                 return (nisa_fail "host call parameter type mismatch")
             }
         }
@@ -4586,6 +4591,10 @@ shadow nisa_emit_host_call {
     assert (str_contains matched "ARR_LITERAL 5 1")
     assert (str_contains matched "CALL_EXTERN 0")
     assert (== (nanoisa_emit_nasm "fn main()->string{let wrong:array<int> = [] return (str_join (match 0{0=>[] _=>wrong}) \",\")}") "")
+    let conditional: string = (nanoisa_emit_nasm "fn main()->string{return (str_join (cond (true []) (else [\"x\"])) \",\")}")
+    assert (str_contains conditional "ARR_LITERAL 5 0")
+    assert (str_contains conditional "CALL_EXTERN 0")
+    assert (== (nanoisa_emit_nasm "fn main()->string{let wrong:array<int> = [] return (str_join (if true { [] } else { wrong }) \",\")}") "")
     let _3: int = (nisa_reset)
     let rejected: string = (nanoisa_emit_nasm "fn main() -> string { return (str_join [1] \",\") }")
     assert (== rejected "")
@@ -5385,8 +5394,9 @@ shadow nisa_array_value_matches {
 }
 
 fn nisa_emit_expected_expr(parser: Parser, node_id: int, node_type: int, expected: string) -> string {
-    if (and (== node_type ParseNodeType.PNODE_MATCH) (== expected "array<string>")) {
-        return (nisa_emit_match_body parser node_id expected)
+    if (== expected "array<string>") {
+        if (== node_type ParseNodeType.PNODE_MATCH) { return (nisa_emit_match_body parser node_id expected) }
+        if (== node_type ParseNodeType.PNODE_IF) { return (nisa_emit_value_if parser (parser_get_if parser node_id) expected) }
     }
     if (!= (nisa_map_value_type expected) "") {
         if (== node_type ParseNodeType.PNODE_MATCH) {
@@ -7688,24 +7698,7 @@ fn nisa_emit_expr(parser: Parser, node_id: int, node_type: int) -> string {
                                         }
                                     } else {
                                         if (== node_type ParseNodeType.PNODE_IF) {
-                                            let inode: ASTIf = (parser_get_if parser node_id)
-                                            if (< inode.else_body 0) {
-                                                return (nisa_fail "if expression needs else")
-                                            } else {
-                                                let l_else: string = (nisa_fresh)
-                                                let l_end: string = (nisa_fresh)
-                                                let cnd_text: string = (nisa_emit_expr parser inode.condition inode.condition_type)
-                                                let expected: string = (nisa_expr_type parser node_id node_type)
-                                                let then_text: string = (nisa_emit_value_if_arm parser inode.then_body expected)
-                                                let else_text: string = (nisa_emit_value_if_arm parser inode.else_body expected)
-                                                let mut out: string = (+ cnd_text (nisa_line_imm "JMP_FALSE" l_else))
-                                                set out (+ out then_text)
-                                                set out (+ out (nisa_line_imm "JMP" l_end))
-                                                set out (+ out (nisa_label_line l_else))
-                                                set out (+ out else_text)
-                                                set out (+ out (nisa_label_line l_end))
-                                                return out
-                                            }
+                                            return (nisa_emit_value_if parser (parser_get_if parser node_id) (nisa_expr_type parser node_id node_type))
                                         } else {
                                             if (== node_type ParseNodeType.PNODE_BLOCK) {
                                                 return (nisa_emit_value_if_arm parser node_id (nisa_expr_type parser node_id node_type))
@@ -7722,6 +7715,27 @@ fn nisa_emit_expr(parser: Parser, node_id: int, node_type: int) -> string {
             }
         }
     }
+}
+
+fn nisa_emit_value_if(parser: Parser, choice: ASTIf, expected: string) -> string {
+    if (< choice.else_body 0) { return (nisa_fail "if expression needs else") }
+    let alternate: string = (nisa_fresh)
+    let end: string = (nisa_fresh)
+    let condition: string = (nisa_emit_expr parser choice.condition choice.condition_type)
+    let left: string = (nisa_emit_value_if_arm parser choice.then_body expected)
+    let right: string = (nisa_emit_value_if_arm parser choice.else_body expected)
+    let mut out: string = (+ condition (nisa_line_imm "JMP_FALSE" alternate))
+    set out (+ out left)
+    set out (+ out (nisa_line_imm "JMP" end))
+    set out (+ out (nisa_label_line alternate))
+    set out (+ out right)
+    return (+ out (nisa_label_line end))
+}
+shadow nisa_emit_value_if {
+    let text: string = (nanoisa_emit_nasm "fn main()->string{return (str_join (if true { [] } else { [\"x\"] }) \",\")}")
+    assert (str_contains text "JMP_FALSE")
+    assert (str_contains text "ARR_LITERAL 5 0")
+    assert (str_contains text "ARR_LITERAL 5 1")
 }
 
 fn nisa_emit_value_if_arm(parser: Parser, block: int, expected: string) -> string {

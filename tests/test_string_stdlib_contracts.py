@@ -286,6 +286,23 @@ fn main() -> int {
 }
 ''', check_direct=True)
 
+    def test_join_conditional_infers_string_storage_for_empty_literals(self):
+        self.exercise('''fn main() -> int {
+    let left: string = (str_join (if true { [] } else { ["skipped"] }) ",")
+    let right: string = (str_join (if false { ["skipped"] } else { [] }) ",")
+    let nested: string = (str_join (cond (false ["skipped"]) (else (if true { [] } else { [] }))) ",")
+    let populated: string = (str_join (if false { [] } else {
+        let words: array<string> = (str_split "café,茶" ",")
+        words
+    }) "--")
+    assert (== left "")
+    assert (== right "")
+    assert (== nested "")
+    assert (== populated "café--茶")
+    return 0
+}
+''', check_direct=True)
+
     def test_wrong_operands_and_arities_preserve_prior_output(self):
         cases = []
         for name in ('str_trim_left', 'str_trim_right', 'str_to_lower', 'str_to_upper',
@@ -304,6 +321,8 @@ fn main() -> int {
             'let values:array<int> = [] let text:string=(str_join values ",")',
             '(str_join (match 0 { 0 => ["yes"] _ => [1] }) ",")',
             '(str_join (match 0 { 0 => [] _ => { let values:array<int> = [] values } }) ",")',
+            'let values:array<int> = [] (str_join (if true { [] } else { values }) ",")',
+            '(str_join (cond (true []) (else [1])) ",")',
             'let values:array<int> = (str_split "a,b" ",")',
         ])
         output = ROOT / '.test_output' / self.artifact_directory

@@ -101,3 +101,25 @@ checker component passes with its default shadow deadline. My original parser
 and checker units, array alias routes, and full translator gate pass, including
 2,479 execution assertions, 492 callable checks and 3,334 shape checks. The
 fresh-stage and platform checkbox remains open.
+
+## My conditional receiver replay
+
+At `aade07117` my C seed routes accept empty array literals in both `if`
+and `cond` operands to `str_join`. My verified NanoLang seed refuses both
+at `host call parameter type mismatch`. The same seed lowers both forms
+when the arms independently have string-array storage.
+
+I pass the join receiver's `array<string>` context to each continuing arm
+in its own scope. My `cond` parser stores a nested `if`, so both forms use
+the same lowering and keep the selected arm's string storage. My native
+boundary still uses `vm_str_join` with its existing array and string
+signature. I retain source refusals for an unselected integer literal or
+bound `array<int>` and verify that prior output survives both refusals.
+
+On Linux my verified NanoLang seed passes ten focused and nine canonical
+methods. My C-seed and raw native gates pass 22 methods with Clang and 15
+with GCC. I execute the original fixture and the conditional receivers in
+NanoVM and in ASan/UBSan native C at O0 and O2. My C parser and checker
+units, native checker component with its default deadline, both alias
+gates and 2,479 translator assertions pass. I retain the historical
+237-case selection and budgets under #1081.
