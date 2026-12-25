@@ -1068,6 +1068,7 @@ void env_add_module_exported_function(Environment *env, const char *module_name,
 void env_add_module_exported_struct(Environment *env, const char *module_name, const char *struct_name);
 void env_define_enum(Environment *env, EnumDef enum_def);
 EnumDef *env_get_enum(Environment *env, const char *name);
+EnumDef *env_get_annotation_enum(Environment *env, const char *name);
 bool env_import_enum(Environment *env, const char *alias, const EnumDef *target);
 void env_register_list_instantiation(Environment *env, const char *element_type);
 void env_register_hashmap_instantiation(Environment *env, const char *key_type, const char *value_type);

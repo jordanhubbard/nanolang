@@ -4614,3 +4614,5 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 
 - [2026-12-25T13:33:32Z] I bind nominal annotations in the declared module namespace and restore the borrowed owner after binding (#1145). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T14:41:05Z] I preserve the bound identity of imported record annotations beside same-named local records (#1145). (task:01a2ad95, by:Software Engineer/software_engineer)
+
+- [2026-12-25T14:57:19Z] I preserve imported record annotations beside same-named local enums in both C producers (task:01a2ad95, by:Software Engineer/software_engineer)

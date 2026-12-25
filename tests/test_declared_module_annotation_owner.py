@@ -41,15 +41,13 @@ shadow make_table { assert (== (make_table 2).width 100) }
 # The file name infers owner `module`; the declaration says `nvm2c_module`.
 HEADER = ('module nvm2c_module\nmodule "payload.nano" as payload\n'
           'module "other.nano" as other\n')
-MODULE = HEADER + '''struct PayloadTable { local_count: int }
-pub fn decode(count: int) -> payload.PayloadTable {
-    let local: PayloadTable = PayloadTable { local_count: count }
-    return (payload.make_table local.local_count)
-}
-shadow decode { assert (== (decode 3).count 3) }
+FORWARDING = '''shadow decode { assert (== (decode 3).count 3) }
 pub fn forward(table: payload.PayloadTable) -> payload.PayloadTable { return table }
 shadow forward { assert (== (forward (decode 2)).count 2) }
-pub fn width(table: payload.PayloadTable) -> int { return table.width }
+pub fn width(table: payload.PayloadTable) -> int {
+    let imported: payload.PayloadTable = table
+    return imported.width
+}
 shadow width { assert (== (width (payload.make_table 1)) 4) }
 pub fn tables(count: int) -> array<payload.PayloadTable> {
     let mut out: array<payload.PayloadTable> = []
@@ -61,6 +59,26 @@ shadow tables { assert (== (array_length (tables 1)) 2) }
 pub fn foreign(count: int) -> other.PayloadTable { return (other.make_table count) }
 shadow foreign { assert (== (foreign 1).width 100) }
 '''
+MODULE = HEADER + '''struct PayloadTable { local_count: int }
+pub fn decode(count: int) -> payload.PayloadTable {
+    let local: PayloadTable = PayloadTable { local_count: count }
+    return (payload.make_table local.local_count)
+}
+''' + FORWARDING
+ENUM_MODULE = HEADER + '''enum PayloadTable { Pending, Ready }
+fn ready_count(state: PayloadTable) -> int {
+    if (== state PayloadTable.Ready) { return 1 }
+    return 0
+}
+shadow ready_count {
+    assert (== (ready_count PayloadTable.Pending) 0)
+    assert (== (ready_count PayloadTable.Ready) 1)
+}
+pub fn decode(count: int) -> payload.PayloadTable {
+    let ready: int = (ready_count PayloadTable.Ready)
+    return (payload.make_table (- (+ count ready) 1))
+}
+''' + FORWARDING
 MAIN = '''module "module.nano" as m
 module "payload.nano" as payload
 module "other.nano" as other
@@ -142,6 +160,11 @@ class DeclaredModuleAnnotationOwner(unittest.TestCase):
         with tempfile.TemporaryDirectory(prefix='declared-owner-') as name:
             work = Path(name)
             self.check_c_producer_routes(write(work, MODULE, MAIN), work, EXPECTED)
+
+    def test_local_enum_keeps_qualified_record_annotations(self):
+        with tempfile.TemporaryDirectory(prefix='declared-owner-enum-') as name:
+            work = Path(name)
+            self.check_c_producer_routes(write(work, ENUM_MODULE, MAIN), work, EXPECTED)
 
     @unittest.skipUnless(os.environ.get('NANOLANG_ORIGINAL_DECODER_ROOT'), 'no pinned decoder named')
     def test_original_decoder_c_producer_routes(self):
