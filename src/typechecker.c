@@ -4571,6 +4571,50 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
                 return TYPE_UNKNOWN;
             }
 
+            /* I check builtin operands after resolving lexical and declared calls. */
+            if (!func->body && !func->is_extern &&
+                (!strcmp(func->name, "array_reverse") ||
+                 !strcmp(func->name, "array_contains") ||
+                 !strcmp(func->name, "array_index_of"))) {
+                ASTNode *receiver = expr->as.call.args[0];
+                bool valid = check_expression(receiver, env) == TYPE_ARRAY;
+                if (valid && expr->as.call.arg_count == 2) {
+                    ASTNode *needle = expr->as.call.args[1];
+                    Type actual = check_expression(needle, env);
+                    Type element = infer_array_element_type(receiver, env);
+                    valid = actual != TYPE_UNKNOWN && (element == TYPE_UNKNOWN || actual == element);
+                    if (valid && element != TYPE_UNKNOWN) {
+                        TypeInfo *array = copy_generic_argument_info(receiver, env, 0);
+                        TypeInfo *value = copy_generic_argument_info(needle, env, 0);
+                        if (array && array->element_type && value)
+                            valid = type_infos_equal(array->element_type, value);
+                        free_payload_type_info(array);
+                        free_payload_type_info(value);
+                    }
+                }
+                if (!valid) {
+                    emit_context_error("E001 TYPE MISMATCH", expr->line, expr->column, 1,
+                        "I require an array and its exact needle element type for this builtin.",
+                        "Use matching array and element operands.");
+                    return TYPE_UNKNOWN;
+                }
+                if (expr->as.call.arg_count == 1 && value_context &&
+                    value_context->base_type == TYPE_ARRAY && value_context->element_type) {
+                    TypeInfo *array = copy_generic_argument_info(receiver, env, 0);
+                    bool mismatch = array && array->element_type &&
+                        array->element_type->base_type != TYPE_UNKNOWN &&
+                        !type_infos_equal(value_context->element_type, array->element_type);
+                    free_payload_type_info(array);
+                    if (mismatch) {
+                        emit_context_error("E001 TYPE MISMATCH", expr->line, expr->column, 1,
+                            "I require the array_reverse result to match the receiver element type.",
+                            "Use the receiver's exact element type.");
+                        return TYPE_UNKNOWN;
+                    }
+                }
+                return func->return_type;
+            }
+
             /* ── Generic function handling ─────────────────────────────────────── */
             /* If the function has type-variable parameters (T, E, etc.), collect
              * the concrete types from the call site, register a monomorphized

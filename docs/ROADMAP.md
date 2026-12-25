@@ -167,6 +167,13 @@ records the download, checksum, package metadata and Debian quickstart.
 - [x] I restore my original C lexer fixtures, direct native source checker, complete translator and array alias gates, and the 45-minute focused qualification deadline. My parser, checker, emitter and match component gates pass at `411e5d5d8ce3b3fcffb68a480280cb83093d1357`. I keep my original four-route corpus selection and deadlines. [Component results](https://github.com/jordanhubbard/nanolang/issues/1108#issuecomment-8062363152)
 - [x] I repair the positive callable fixture that declares a function named `byte`, which my C lexer reserves as a type alias. I retain the intentional reserved `not` negative under #1184. My restored lexer scan checks 3,629 fragments with zero unexpected reserved names.
 - [x] I qualify the bounded standalone-bang controls through fresh Stage 1 and Stage 2 at `411e5d5d8ce3b3fcffb68a480280cb83093d1357` on Ubuntu 24.04 with Clang 18. Both stages pass all four focused methods with the unchanged whole scoping fixture, verified NanoVM execution, direct and sanitized native execution, and prior-output preservation. My raw stage modules are byte-identical. I retain the historical Ubuntu 26.04 capture refusal under #1157 and track the full corpus and hosted platform matrix under #1081. [Fresh stage results](https://github.com/jordanhubbard/nanolang/issues/1108#issuecomment-8062525540)
+## My typed array reverse and search routes (#1093)
+
+- [x] I retain [my original four-route failure](https://github.com/jordanhubbard/nanolang/blob/69d2c4107/docs/evidence/junit-route-checkpoints-20261107/78d/README.md) and keep the entire original fixture at Git blob `08aeccc6bafb95a323b44ed35f169aebd09ca805`.
+- [x] Under [#1093](https://github.com/jordanhubbard/nanolang/issues/1093) I restore the C seed operand checks after lexical and declared call resolution. Both C seeds refuse the malformed operand and reverse result controls with prior output intact. My C NanoISA producer passes all six focused methods on Linux, including the complete original and sanitized native execution.
+- [ ] I run my unchanged fixture, binary64 and byte storage, declaration and lexical identity, and prior-output controls through my C and both fresh NanoISA producers. I verify and run their modules in NanoVM and sanitized native C.
+- [ ] Under #1081 I rerun my complete original four-route corpus and verify both hosted platforms.
+
 ## My scalar array sort source routes (#1109)
 
 - [x] I retain the two original failures and the unchanged whole fixture in my [array sort contract](SOURCE_ARRAY_SORT_CONTRACT.md).

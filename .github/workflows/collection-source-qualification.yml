@@ -75,6 +75,8 @@ on:
       - tests/test_selfhost_function_values.py
       - tests/test_source_owned_float_arrays.py
       - tests/test_array_sort_contracts.py
+      - tests/test_array_search_reverse_contracts.py
+      - tests/test_array_search_reverse.nano
       - tests/test_stdlib_arrays.nano
       - src/nanoisa/nvm2c.c
       - src/nanoisa/nvm2c_callables.c
@@ -169,7 +171,8 @@ jobs:
             2>&1 | tee .test_output/collection-qualification/bootstrap.log
           shasum -a 256 bin/{nanoc_c,nano_virt,nano_vm,nvm2c,nanoisa,nano_aot_runtime.o,nanoc_seed.nvm,nanoc_stage{1,2},nanoc_stage{1,2}.nvm} \
             tests/test_hashmap_set_advanced.nano tests/test_async.nano tests/test_casting.nano tests/unit/test_match_orpatterns.nano \
-            tests/test_stdlib_arrays.nano tests/test_stdlib_strings.nano tests/test_symbol_scoping.nano tests/test_top_level_constants.nano src_nano/compiler/lexer.nano \
+            tests/test_stdlib_arrays.nano tests/test_stdlib_strings.nano tests/test_symbol_scoping.nano tests/test_top_level_constants.nano \
+            tests/test_array_search_reverse.nano src_nano/compiler/lexer.nano \
             > .test_output/collection-qualification/products.sha256
 
       - name: Verify typed array arithmetic through both seeds and both fresh stages
@@ -263,6 +266,27 @@ jobs:
             2>&1 | tee .test_output/collection-qualification/cast-float-seeds.log
           make -f Makefile.gnu CC="$CC" test-cast-float-fresh \
             2>&1 | tee .test_output/collection-qualification/cast-float-fresh.log
+
+      - name: Verify typed array reverse and search through the C and fresh source producers
+        if: always() && steps.bootstrap.outcome != 'skipped'
+        timeout-minutes: 45
+        env:
+          BOOTSTRAP_OUTCOME: ${{ steps.bootstrap.outcome }}
+        run: |
+          set -o pipefail
+          export NANO_NATIVE_TEST_CC="$CC"
+          evidence=.test_output/collection-qualification
+          status=0
+          python3 -m unittest -v tests.test_array_search_reverse_contracts.CSeedArraySearchReverseContracts \
+            2>&1 | tee "$evidence/array-search-reverse-cseed.log" || status=1
+          if [[ "$BOOTSTRAP_OUTCOME" == success ]]; then
+            for stage in 1 2; do
+              NANO_ARRAY_SEARCH_COMPILER="$PWD/bin/nanoc_stage$stage" \
+                python3 -m unittest -v tests.test_array_search_reverse_contracts.SourceArraySearchReverseContracts \
+                2>&1 | tee "$evidence/array-search-reverse-stage$stage.log" || status=1
+            done
+          fi
+          exit "$status"
 
       - name: Apply the source 869 acceptance contract through the four producer routes
         if: always() && steps.bootstrap.outcome == 'success'
@@ -685,6 +709,11 @@ jobs:
           path: |
             .test_output/collection-qualification/
             .test_output/anonymous-records-*/
+            .test_output/array-search-reverse-*/**/*.nano
+            .test_output/array-search-reverse-*/**/*.json
+            .test_output/array-search-reverse-*/**/*.jsonl
+            .test_output/array-search-reverse-*/**/*.stdout
+            .test_output/array-search-reverse-*/**/*.stderr
             .test_output/legacy-par-let-*/**/*.json
             .test_output/legacy-par-let-*/**/*.jsonl
             .test_output/legacy-par-let-*/**/*.stdout
