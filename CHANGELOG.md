@@ -5249,3 +5249,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T14:09:29Z] I verify my existing string contracts through both fresh Ubuntu 24.04 stages and record the pending hosted gate (#1106). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T14:12:20Z] I record the checksummed four-route corpus replay and verified fresh Linux typed-call results for #1104. (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T14:25:21Z] I replay computed C call sequencing with fresh GCC and Clang providers and check that the callee precedes the first operand (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-25T14:25:10Z] I port the non-inlined run_fixture boundary to tests/nanovm/test_vm.c (#1087), reducing Clang ASan/UBSan main stack frame from ~125 MiB to 24 bytes and passing all 274,657 VM assertions under Clang and GCC ASan/UBSan. (task:01a274ef, by:Software Engineer/software_engineer)
