@@ -20,7 +20,8 @@ module through it on `nano_vm` and `nvm2c`, and require its refusals.
 
 `NANOLANG_ORIGINAL_DECODER_ROOT` points to the translator checkout at
 `d75f8c423e48e0d1a33e7b06060445695198ab6a`. I replay its original decoder
-through both C producers and check the current NanoLang producer's #1104 refusal.
+through both C producers. When the NanoLang producer is configured as well,
+I check its #1104 refusal separately.
 """
 import os
 from pathlib import Path
@@ -152,15 +153,23 @@ class DeclaredModuleAnnotationOwner(unittest.TestCase):
             self.check_c_producer_routes(write(work, MODULE, MAIN), work, EXPECTED)
 
     @unittest.skipUnless(os.environ.get('NANOLANG_ORIGINAL_DECODER_ROOT'), 'no pinned decoder named')
-    def test_original_decoder_routes_and_retained_source_diagnostic(self):
+    def test_original_decoder_c_producer_routes(self):
         original = Path(os.environ['NANOLANG_ORIGINAL_DECODER_ROOT']).resolve()
-        producer = os.environ['NANOLANG_SOURCE_COMPILER']
         with tempfile.TemporaryDirectory(prefix='declared-owner-decoder-', dir=original) as name:
             work = Path(name)
             main = work / 'driver.nano'
             main.write_text(DECODER_MAIN)
             self.check_c_producer_routes(main, work, b'1\n')
 
+    @unittest.skipUnless(os.environ.get('NANOLANG_ORIGINAL_DECODER_ROOT'), 'no pinned decoder named')
+    @unittest.skipUnless(os.environ.get('NANOLANG_SOURCE_COMPILER'), 'no NanoLang producer named')
+    def test_original_decoder_retains_source_diagnostic(self):
+        original = Path(os.environ['NANOLANG_ORIGINAL_DECODER_ROOT']).resolve()
+        producer = os.environ['NANOLANG_SOURCE_COMPILER']
+        with tempfile.TemporaryDirectory(prefix='declared-owner-decoder-', dir=original) as name:
+            work = Path(name)
+            main = work / 'driver.nano'
+            main.write_text(DECODER_MAIN)
             # #1104 tracks the typed U8 boundary for this unchanged decoder.
             output = work / 'source-product.nvm'
             output.write_bytes(PRIOR)

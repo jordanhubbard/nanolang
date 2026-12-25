@@ -5,6 +5,7 @@ on:
     branches: [vteam/nanolang-work]
     paths:
       - .github/workflows/declared-module-owner.yml
+      - src/nominal_types.c
       - tests/test_declared_module_annotation_owner.py
       - tests/test_nominal_owner_context.c
   workflow_dispatch:
