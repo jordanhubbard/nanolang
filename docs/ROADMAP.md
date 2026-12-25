@@ -84,6 +84,13 @@ records the download, checksum, package metadata and Debian quickstart.
   - [x] I pass my Linux C parser, checker and alias gates. My translator passes 2,479 execution, 3,334 shape and 492 callable checks.
   - [ ] I track the native C seed's ten-second compiler-shadow deadline under [#1298](https://github.com/jordanhubbard/nanolang/issues/1298). I retain the local default-deadline refusal and keep my 120-second diagnostic run separate.
 
+## My runtime-template format source routes (#1097)
+
+- [x] Under [#1097](https://github.com/jordanhubbard/nanolang/issues/1097) I retain `tests/test_format.nano` at Git blob `c654441dd22edc5553f0dd3265706d218d27bf0c`. Both stages report `I cannot lower this checked program: string concat needs two strings` in [the original 78d audit](https://github.com/jordanhubbard/nanolang/actions/runs/42459016161). Both C frontend jobs run the entire unchanged fixture in NanoVM before refusing the raw `vm_format` array import in [my native baseline](https://github.com/jordanhubbard/nanolang/blob/45b40552b5f24683a8bfc862edff0365a48bb0c5/docs/evidence/format-source-20261108/baseline-a44/README.md).
+- [x] I carry my checked format lowering into both producers. I check the string template, keep bound function identity and directly returned STRING metadata, and verify ordered raw conversions and literal-marker behavior without widening the foreign-array ABI.
+- [ ] I run the unchanged fixture with exact output through both source frontends, both fresh stages, NanoVM and sanitized native C AOT. I keep the complete translator and C unit gates, and qualify the integrated Linux and Apple routes under #1081.
+  - [x] I run my unchanged fixture on Linux through both source frontends, verified NanoVM, and ASan/UBSan native C at `-O0` and `-O2`. My eight C frontend methods pass with GCC and Clang, and my C-created Nano compiler passes seven methods. My C parser, C typechecker, both alias routes and translator gates pass with 2,479 execution, 3,334 shape and 492 callable checks.
+
 ## My exact character builtin source routes (#1103)
 
 - [x] I retain the complete `tests/unit/test_stdlib_comprehensive.nano` at Git blob `f1f2311920114281d0ed3f4c1ee1fe9142c2fb41`. Both C seed routes pass and both fresh stages refuse `test_is_digit` at line 190 with `undefined function is_digit` at `967291401fc23f896350ed0a1ff2089bf7de1d7e`. I verify the actual [archived failure index and route logs](https://github.com/jordanhubbard/nanolang/tree/69d2c4107/docs/evidence/junit-route-checkpoints-20261107/967) from [run 42468190057](https://github.com/jordanhubbard/nanolang/actions/runs/42468190057).

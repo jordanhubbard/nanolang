@@ -179,6 +179,7 @@ void test_tc_reserved_definition_policy(void) {
 }
 
 void test_tc_format_template(void) {
+    ASSERT(!tc_passes("fn format(value:string)->string{return value} fn main()->int{return 0}"));
     ASSERT(tc_passes("fn main() -> int { let s = (format \"%s %d\" \"ok\" 42) return 0 }"));
     ASSERT(tc_passes("fn main() -> int { let template = \"plain\" let s = (format template) return 0 }"));
     ASSERT(!tc_passes("fn main() -> int { let s = (format 42) return 0 }"));

@@ -5197,3 +5197,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T10:34:43Z] I accept bare opaque in self-hosted signatures and check the original parameter metadata in parser shadows. (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T10:35:10Z] I preserve declared nominal records through tuple projections and match results and reject incompatible values before publication (#1101). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T10:35:11Z] I record unbound print and println as void in my legacy par-let body accounting and verify the original fixture and bound-call controls. (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-25T10:40:01Z] I lower source format through checked NanoISA string operations and exercise the unchanged fixture across my source routes. (task:01a274ef, by:Software Engineer/software_engineer)

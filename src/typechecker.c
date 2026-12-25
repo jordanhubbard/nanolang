@@ -3851,12 +3851,12 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
                 }
             }
 
-            /* Special handling for format builtin - variadic string interpolation */
+            /* I check the variadic builtin after bound function values resolve. */
             if (strcmp(expr->as.call.name, "format") == 0) {
                 if (expr->as.call.arg_count < 1) {
                     emit_context_error("E003 ARITY MISMATCH", expr->line, expr->column, 1,
-                        "format requires at least 1 argument (the template string).",
-                        "Usage: format(\"Hello %s\", name)");
+                        "I require a string template argument for format.",
+                        "Use (format \"Hello %s\" name).");
                     return TYPE_UNKNOWN;
                 }
                 Type template_type = check_expression(expr->as.call.args[0], env);

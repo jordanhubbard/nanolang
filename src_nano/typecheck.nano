@@ -3282,6 +3282,7 @@ shadow check_list_function_call {
  * Returns true if the function is a built-in (e.g., array_push, at, str_concat)
  */
 fn is_builtin_function(fn_name: string) -> bool {
+    if (== fn_name "format") { return true }
     if (>= (string_stdlib_arity fn_name) 0) { return true }
     /* Core */
     if (== fn_name "range") { return true } else { (print "") }
@@ -3417,6 +3418,7 @@ fn is_builtin_function(fn_name: string) -> bool {
 }
 
 shadow is_builtin_function {
+    assert (is_builtin_function "format")
     assert (is_builtin_function "str_split")
     assert (is_builtin_function "str_join")
     assert (is_builtin_function "str_trim")
@@ -5698,6 +5700,28 @@ shadow string_stdlib_arity {
     assert (== (string_stdlib_arity "unrelated") -1)
 }
 
+fn check_format_builtin(parser: Parser, call: ASTCall, symbols: array<Symbol>, diags: List<CompilerDiagnostic>, file_name: string) -> NSType {
+    # I check every operand in check_expr_node before resolving the callee.
+    let mut valid: bool = (> call.arg_count 0)
+    if valid {
+        let template: ASTStmtRef = (parser_get_call_arg parser call.arg_start)
+        let actual: NSType = (check_expr_node parser template.node_id template.node_type symbols diags file_name)
+        set valid (== actual.kind TypeKind.TYPE_STRING)
+    }
+    if (not valid) {
+        (Diagnostics.diag_list_add diags (Diagnostics.diag_typecheck_error "E0010" "I require a string template argument for format." (Diagnostics.diag_location file_name call.line call.column)))
+    }
+    return (type_string)
+}
+shadow check_format_builtin {
+    let sources: array<string> = ["fn main()->string{return (format \"%s %d\" true 7)}", "fn main()->int{(format) return 0}", "fn main()->int{(format 7) return 0}", "fn truth(value:int)->bool{return true} fn main()->bool{let format:fn(int)->bool=truth return (format 7)}"]
+    for index in (range 0 (array_length sources)) {
+        let tokens: List<LexerToken> = (tokenize_string (at sources index) "format.nano" (list_CompilerDiagnostic_new))
+        let parser: Parser = (parse_program tokens (list_LexerToken_length tokens) "format.nano")
+        assert (== (typecheck_phase parser "format.nano").had_error (and (> index 0) (< index 3)))
+    }
+}
+
 fn check_string_stdlib(parser: Parser, call: ASTCall, name: string, symbols: array<Symbol>, diags: List<CompilerDiagnostic>, file_name: string) -> NSType {
     let mut valid: bool = (== call.arg_count (string_stdlib_arity name))
     for index in (range 0 call.arg_count) {
@@ -6099,6 +6123,9 @@ fn check_expr_node(parser: Parser, node_id: int, node_type: int, symbols: array<
         let string_arity: int = (string_stdlib_arity fn_name)
         if (and (>= string_arity 0) (< idx 0)) {
             return (check_string_stdlib parser call_node fn_name symbols diags file_name)
+        }
+        if (and (== fn_name "format") (< idx 0)) {
+            return (check_format_builtin parser call_node symbols diags file_name)
         }
         let character_result: string = (character_builtin_result fn_name)
         if (and (!= character_result "") (< idx 0)) {
