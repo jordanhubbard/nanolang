@@ -1154,6 +1154,8 @@ Value create_struct(const char *struct_name, char **field_names, Value *field_va
 Value nl_record_copy(const StructValue *record);
 /* I release the record and its cloned string and record fields. */
 void nl_record_release(StructValue *record);
+/* I release an owned record binding, adopting any subtree rooted in a typed list. */
+void env_release_record_binding(Environment *env, StructValue *record);
 /* #1298: I give a copy shell the interned names of src. */
 void nl_record_share_names(StructValue *dst, const StructValue *src);
 /* #1298: I convert a record and its nested records to owned names in place,

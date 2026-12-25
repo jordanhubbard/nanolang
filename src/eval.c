@@ -397,6 +397,47 @@ static void eval_pop_binding_metadata(Environment *env, int first) {
     env->symbol_count = first;
 }
 
+static bool record_contains_ptr(const StructValue *owner, const StructValue *target) {
+    if (!owner || !target) return false;
+    if (owner == target) return true;
+    for (int i = 0; i < owner->field_count; i++) {
+        if (owner->field_values[i].type == VAL_STRUCT &&
+            record_contains_ptr(owner->field_values[i].as.struct_val, target)) {
+            return true;
+        }
+    }
+    return false;
+}
+
+/* I detach any returned record or tuple element still pointing into a loop
+ * record copy before releasing that copy at the end of the iteration. */
+static Value detach_loop_record_result(Value result, const StructValue *owner) {
+    if (!owner) return result;
+    if (result.type == VAL_STRUCT && record_contains_ptr(owner, result.as.struct_val)) {
+        Value copy = nl_record_copy(result.as.struct_val);
+        copy.is_return = result.is_return;
+        copy.return_target = result.return_target;
+        copy.is_break = result.is_break;
+        copy.is_continue = result.is_continue;
+        return copy;
+    }
+    if (result.type == VAL_TUPLE && result.as.tuple_val) {
+        TupleValue *tuple = result.as.tuple_val;
+        for (int i = 0; i < tuple->element_count; i++) {
+            tuple->elements[i] = detach_loop_record_result(tuple->elements[i], owner);
+        }
+    }
+    return result;
+}
+
+static void release_loop_record_binding(Environment *env, int loop_var_index, Value *result) {
+    Value bound = env->symbols[loop_var_index].value;
+    if (bound.type != VAL_STRUCT || !bound.as.struct_val) return;
+    env->symbols[loop_var_index].value = create_void();
+    if (result) *result = detach_loop_record_result(*result, bound.as.struct_val);
+    env_release_record_binding(env, bound.as.struct_val);
+}
+
 /* I restore lexical bindings on every exit, retaining a yielded local string. */
 static Value eval_scoped_block(ASTNode **statements, int count, Environment *env) {
     int first = env->symbol_count;
@@ -1428,6 +1469,9 @@ static Value builtin_array_set(Value *args) {
                     args[2].as.struct_val->field_names,
                     args[2].as.struct_val->field_values,
                     args[2].as.struct_val->field_count);
+                if (((StructValue**)arr->data)[index]) {
+                    nl_record_release(((StructValue**)arr->data)[index]);
+                }
                 ((StructValue**)arr->data)[index] = copy.as.struct_val;
             }
             break;
@@ -6670,8 +6714,8 @@ static Value eval_statement_with_callable_owner(ASTNode *stmt, Environment *env,
                             case VAL_FUNCTION: elem = copy_array_callable(((Value*)arr->data)[idx]); break;
                             case VAL_UNION: elem = ((Value *)arr->data)[idx]; break;
                             case VAL_STRUCT: {
-                                Value args[] = {iter_val, create_int(idx)};
-                                elem = builtin_at(args);
+                                StructValue *sv = ((StructValue**)arr->data)[idx];
+                                elem = sv ? nl_record_copy(sv) : create_void();
                                 break;
                             }
                             default: break;
@@ -6696,6 +6740,7 @@ static Value eval_statement_with_callable_owner(ASTNode *stmt, Environment *env,
                             discard_array_callable(elem);
                             env->symbols[loop_var_index].value = create_void();
                         }
+                        release_loop_record_binding(env, loop_var_index, &result);
                         if (result.is_return) { eval_pop_binding_metadata(env, loop_var_index); return result; }
                         if (result.is_break) { result = create_void(); break; }
                         if (result.is_continue) { result = create_void(); continue; }
@@ -6714,8 +6759,9 @@ static Value eval_statement_with_callable_owner(ASTNode *stmt, Environment *env,
                             case ELEM_BOOL:   elem = create_bool(dyn_array_get_bool(arr, idx)); break;
                             case ELEM_STRING: elem = create_string(dyn_array_get_string(arr, idx)); break;
                             case ELEM_STRUCT: {
-                                Value args[] = {iter_val, create_int(idx)};
-                                elem = builtin_at(args);
+                                void *raw = dyn_array_get_struct(arr, idx);
+                                StructValue *sv = raw ? *(StructValue**)raw : NULL;
+                                elem = sv ? nl_record_copy(sv) : create_void();
                                 break;
                             }
                             default: break;
@@ -6725,6 +6771,7 @@ static Value eval_statement_with_callable_owner(ASTNode *stmt, Environment *env,
                         if (elem.type == VAL_STRUCT)
                             env->symbols[loop_var_index].type = TYPE_STRUCT;
                         result = eval_statement(stmt->as.for_stmt.body, env);
+                        release_loop_record_binding(env, loop_var_index, &result);
                         if (result.is_return) { eval_pop_binding_metadata(env, loop_var_index); return result; }
                         if (result.is_break) { result = create_void(); break; }
                         if (result.is_continue) { result = create_void(); continue; }

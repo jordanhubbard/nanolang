@@ -362,6 +362,138 @@ static int check_record_temporaries(long long limit) {
     return failed;
 }
 
+static int check_record_for_in(long long limit) {
+    RunCtx ctx;
+    ASSERT(run_ctx_init(&ctx,
+        "struct Point { x: int }\n"
+        "struct Item { value: int, label: string }\n"
+        "struct Box { item: Item }\n"
+        "let points: array<Point> = [Point { x: 42 }, Point { x: 7 }]\n"
+        "let boxes: array<Box> = [\n"
+        "  Box { item: Item { value: 10, label: \"alpha\" } },\n"
+        "  Box { item: Item { value: 32, label: \"beta\" } }\n"
+        "]\n"
+        "fn sum_points(xs: array<Point>) -> int {\n"
+        "  let mut total: int = 0\n"
+        "  for p in xs { set total (+ total p.x) }\n"
+        "  return total\n"
+        "}\n"
+        "shadow sum_points { assert (== (sum_points points) 49) }\n"
+        "fn sum_boxes(xs: array<Box>) -> int {\n"
+        "  let mut total: int = 0\n"
+        "  for b in xs {\n"
+        "    if (== b.item.value 0) { continue }\n"
+        "    set total (+ total b.item.value)\n"
+        "    if (> total 100) { break }\n"
+        "  }\n"
+        "  return total\n"
+        "}\n"
+        "shadow sum_boxes { assert (== (sum_boxes boxes) 42) }\n"
+        "fn find_box(xs: array<Box>) -> Box {\n"
+        "  for b in xs {\n"
+        "    if (== b.item.value 32) { return b }\n"
+        "  }\n"
+        "  return Box { item: Item { value: 0, label: \"\" } }\n"
+        "}\n"
+        "shadow find_box { assert (== (find_box boxes).item.value 32) }\n"
+        "fn find_item(xs: array<Box>) -> Item {\n"
+        "  for b in xs {\n"
+        "    if (== b.item.value 32) { return b.item }\n"
+        "  }\n"
+        "  return Item { value: 0, label: \"\" }\n"
+        "}\n"
+        "shadow find_item { assert (== (find_item boxes).value 32) }\n"
+        "let orig_box: Box = Box { item: Item { value: 10, label: \"alpha\" } }\n"
+        "let alt_box: Box = Box { item: Item { value: 99, label: \"mut\" } }\n"
+        "fn mutate_slot(xs: array<Box>) -> int {\n"
+        "  let mut total: int = 0\n"
+        "  for b in xs {\n"
+        "    (array_set xs 0 alt_box)\n"
+        "    set total (+ total b.item.value)\n"
+        "  }\n"
+        "  (array_set xs 0 orig_box)\n"
+        "  return total\n"
+        "}\n"
+        "shadow mutate_slot { assert (== (mutate_slot boxes) 42) }\n"
+        "fn main() -> int { return 0 }\n"));
+
+    Value points_val = env_get_var(ctx.env, "points")->value;
+    Value boxes_val = env_get_var(ctx.env, "boxes")->value;
+
+    /* Build a dynamic array of Box records to exercise ELEM_STRUCT iteration too. */
+    DynArray *dyn_boxes = dyn_array_new(ELEM_STRUCT);
+    ASSERT_NOT_NULL(dyn_boxes);
+    Array *static_boxes = boxes_val.as.array_val;
+    for (int i = 0; i < static_boxes->length; i++) {
+        StructValue *sv = ((StructValue **)static_boxes->data)[i];
+        Value copy = nl_record_copy(sv);
+        StructValue *copy_ptr = copy.as.struct_val;
+        dyn_array_push_struct(dyn_boxes, &copy_ptr, sizeof(StructValue *));
+    }
+    Value dyn_boxes_val;
+    memset(&dyn_boxes_val, 0, sizeof dyn_boxes_val);
+    dyn_boxes_val.type = VAL_DYN_ARRAY;
+    dyn_boxes_val.as.dyn_array_val = dyn_boxes;
+
+    enum { RET_INT, RET_BOX, RET_ITEM };
+    const struct {
+        const char *label;
+        const char *fn;
+        Value arg;
+        int ret_kind;
+        long long expected;
+    } routes[] = {
+        {"for_points",      "sum_points",      points_val,    RET_INT,  49},
+        {"for_boxes",       "sum_boxes",       boxes_val,     RET_INT,  42},
+        {"for_find_box",    "find_box",        boxes_val,     RET_BOX,  32},
+        {"for_find_item",   "find_item",       boxes_val,     RET_ITEM, 32},
+        {"for_mut_slot",    "mutate_slot",     boxes_val,     RET_INT,  42},
+        {"dyn_for_boxes",   "sum_boxes",       dyn_boxes_val, RET_INT,  42},
+        {"dyn_find_box",    "find_box",        dyn_boxes_val, RET_BOX,  32},
+        {"dyn_find_item",   "find_item",       dyn_boxes_val, RET_ITEM, 32},
+    };
+
+    int failed = 0;
+    for (int batch_number = 1; batch_number <= 2; batch_number++) {
+        for (size_t r = 0; r < sizeof routes / sizeof *routes; r++) {
+            int symbols = ctx.env->symbol_count;
+            size_t before = live_bytes();
+            for (int i = 0; i < CALLS; i++) {
+                Value arg = routes[r].arg;
+                Value result = call_function(routes[r].fn, &arg, 1, ctx.env);
+                ASSERT_EQ(ctx.env->symbol_count, symbols);
+                if (routes[r].ret_kind == RET_INT) {
+                    ASSERT_EQ(result.type, VAL_INT);
+                    ASSERT_EQ(result.as.int_val, routes[r].expected);
+                } else if (routes[r].ret_kind == RET_BOX) {
+                    ASSERT_EQ(result.type, VAL_STRUCT);
+                    Value item = eval_test_record_field(result, "item");
+                    ASSERT_EQ(eval_test_record_field(item, "value").as.int_val, routes[r].expected);
+                    ASSERT(strcmp(eval_test_record_field(item, "label").as.string_val, "beta") == 0);
+                    nl_record_release(result.as.struct_val);
+                } else {
+                    ASSERT_EQ(result.type, VAL_STRUCT);
+                    ASSERT_EQ(eval_test_record_field(result, "value").as.int_val, routes[r].expected);
+                    ASSERT(strcmp(eval_test_record_field(result, "label").as.string_val, "beta") == 0);
+                    nl_record_release(result.as.struct_val);
+                }
+            }
+            long long delta = (long long)live_bytes() - (long long)before;
+            printf("%-15s batch %d %+lld bytes\n", routes[r].label, batch_number, delta);
+            if (limit >= 0 && delta > limit) failed = 1;
+        }
+    }
+
+    for (int64_t i = 0; i < dyn_array_length(dyn_boxes); i++) {
+        void *raw = dyn_array_get_struct(dyn_boxes, i);
+        if (raw) nl_record_release(*(StructValue **)raw);
+    }
+    gc_release(dyn_boxes);
+    run_ctx_free(&ctx);
+    fflush(stdout);
+    return failed;
+}
+
 int main(int argc, char **argv) {
     long long limit = argc > 1 ? atoll(argv[1]) : -1;
     bool original_frame = argc > 2 && strcmp(argv[2], "--original-frame") == 0;
@@ -384,6 +516,8 @@ int main(int argc, char **argv) {
     if (original_frame) return replay_original_frame_routes(limit);
     if (argc > 2 && strcmp(argv[2], "--record-temporaries") == 0)
         return check_record_temporaries(limit);
+    if (argc > 2 && strcmp(argv[2], "--record-for-in") == 0)
+        return check_record_for_in(limit);
 
     static const char *routes[] = {"direct", "bound", "returned", "passed", "rec",
                                    "escaped", "blockret", "forwarded", "nested"};

@@ -1529,6 +1529,7 @@ test-eval-scalar-callable-allocations: $(OBJ_DIR)/test_eval_scalar_callable_allo
 	@$(OBJ_DIR)/test_eval_scalar_callable_allocations $(SCALAR_CALLABLE_LIVE_LIMIT)
 	@$(OBJ_DIR)/test_eval_scalar_callable_allocations $(SCALAR_CALLABLE_LIVE_LIMIT) --original-frame
 	@$(OBJ_DIR)/test_eval_scalar_callable_allocations $(SCALAR_CALLABLE_LIVE_LIMIT) --record-temporaries
+	@$(OBJ_DIR)/test_eval_scalar_callable_allocations $(SCALAR_CALLABLE_LIVE_LIMIT) --record-for-in
 
 test-units: test-eval-scalar-callable-allocations
 
@@ -5226,10 +5227,11 @@ test-cseed-union-array: $(COMPILER_C)
 
 .PHONY: test-cseed-record-for
 test-units: test-cseed-record-for
-test-cseed-record-for: $(COMPILER_C)
+test-cseed-record-for: $(COMPILER_C) $(OBJ_DIR)/test_eval_scalar_callable_allocations
 	@work=$$(mktemp -d) && trap 'rm -rf "$$work"' EXIT && \
 		$(COMPILER_C) tests/fixtures/record_for.nano -o "$$work/record_for" && \
 		"$$work/record_for"
+	@$(OBJ_DIR)/test_eval_scalar_callable_allocations $(SCALAR_CALLABLE_LIVE_LIMIT) --record-for-in
 
 .PHONY: test-selected-variant-patterns
 test-selected-variant-patterns: bootstrap

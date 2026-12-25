@@ -473,6 +473,29 @@ static void env_release_binding_value(Environment *env, Value v) {
     env_free_value(v);
 }
 
+/* I release an owned record binding, adopting any subtree rooted in a typed list. */
+void env_release_record_binding(Environment *env, StructValue *record) {
+    if (!record) return;
+    if (env && env->list_roots) {
+        EnvListRootEntry *entry = env_list_root_find(env->list_roots, record);
+        if (entry) {
+            if (!entry->adopted) {
+                entry->adopted = true;
+                env->list_roots->adopted++;
+            }
+            return;
+        }
+        for (int i = 0; i < record->field_count; i++) {
+            if (record->field_values[i].type == VAL_STRUCT &&
+                record->field_values[i].as.struct_val) {
+                env_release_record_binding(env, record->field_values[i].as.struct_val);
+                record->field_values[i] = create_void();
+            }
+        }
+    }
+    nl_record_release(record);
+}
+
 /* After every binding is gone, I free adopted headers once and drop the
  * table. Caller-owned rooted headers stay with their caller. */
 static void env_list_roots_free(Environment *env) {
