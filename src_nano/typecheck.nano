@@ -3464,6 +3464,23 @@ shadow bstring_builtin_result {
     assert (== (check_builtin_function "bstr_missing").kind TypeKind.TYPE_UNKNOWN)
 }
 
+# I share the exact result type of my character calls with my NanoISA producer.
+pub fn character_builtin_result(name: string) -> string {
+    if (or (or (== name "is_digit") (== name "is_alpha")) (or (== name "is_alnum") (== name "is_whitespace"))) { return "bool" }
+    if (or (== name "is_upper") (== name "is_lower")) { return "bool" }
+    if (or (== name "digit_value") (or (== name "char_to_lower") (== name "char_to_upper"))) { return "int" }
+    return ""
+}
+shadow character_builtin_result {
+    for name in ["is_digit", "is_alpha", "is_alnum", "is_whitespace", "is_upper", "is_lower"] {
+        assert (== (character_builtin_result name) "bool")
+    }
+    for name in ["digit_value", "char_to_lower", "char_to_upper"] {
+        assert (== (character_builtin_result name) "int")
+    }
+    assert (== (character_builtin_result "is_digit_extra") "")
+}
+
 fn check_builtin_function(fn_name: string) -> NSType {
     if (str_starts_with fn_name "bstr_") {
         let result: string = (bstring_builtin_result fn_name)
@@ -3600,15 +3617,8 @@ fn check_builtin_function(fn_name: string) -> NSType {
     if (== fn_name "mktemp_dir") { return (type_string) } else { (print "") }
     
     /* Character classification */
-    if (== fn_name "is_digit") { return (type_bool) } else { (print "") }
-    if (== fn_name "is_alpha") { return (type_bool) } else { (print "") }
-    if (== fn_name "is_alnum") { return (type_bool) } else { (print "") }
-    if (== fn_name "is_whitespace") { return (type_bool) } else { (print "") }
-    if (== fn_name "is_upper") { return (type_bool) } else { (print "") }
-    if (== fn_name "is_lower") { return (type_bool) } else { (print "") }
-    if (== fn_name "digit_value") { return (type_int) } else { (print "") }
-    if (== fn_name "char_to_lower") { return (type_int) } else { (print "") }
-    if (== fn_name "char_to_upper") { return (type_int) } else { (print "") }
+    let character: string = (character_builtin_result fn_name)
+    if (!= character "") { return (type_from_string character) }
     
     /* Bytes operations */
     if (== fn_name "bytes_from_string") { return (type_u8_array) } else { (print "") }
@@ -5999,6 +6009,19 @@ fn check_expr_node(parser: Parser, node_id: int, node_type: int, symbols: array<
         if (and (>= string_arity 0) (< idx 0)) {
             return (check_string_stdlib parser call_node fn_name symbols diags file_name)
         }
+        let character_result: string = (character_builtin_result fn_name)
+        if (and (!= character_result "") (< idx 0)) {
+            let mut valid: bool = (== call_node.arg_count 1)
+            if valid {
+                let argument: ASTStmtRef = (parser_get_call_arg parser call_node.arg_start)
+                let operand: NSType = (check_expr_node parser argument.node_id argument.node_type symbols diags file_name)
+                set valid (== operand.kind TypeKind.TYPE_INT)
+            }
+            if (not valid) {
+                (Diagnostics.diag_list_add diags (Diagnostics.diag_typecheck_error "E0010" "I require one INT character operand." (Diagnostics.diag_location file_name call_node.line call_node.column)))
+            }
+            return (type_from_string character_result)
+        }
         let byte_conversion: bool = (or (== fn_name "bytes_from_string") (== fn_name "string_from_bytes"))
         if (and byte_conversion (< idx 0)) {
             return (check_byte_conversion parser call_node fn_name symbols diags file_name)
@@ -6012,6 +6035,7 @@ fn check_expr_node(parser: Parser, node_id: int, node_type: int, symbols: array<
         }
         let mut builtin_type: NSType = (check_builtin_function fn_name)
         if (and (>= string_arity 0) (>= idx 0)) { set builtin_type (type_unknown_named fn_name) }
+        if (!= character_result "") { set builtin_type (type_unknown_named fn_name) }
         if (and array_search (>= idx 0)) { set builtin_type (type_unknown_named fn_name) }
         if (and (>= idx 0) (str_starts_with fn_name "bstr_")) {
             set builtin_type (type_unknown_named fn_name)
@@ -6358,6 +6382,14 @@ fn check_expr_node(parser: Parser, node_id: int, node_type: int, symbols: array<
 }
 
 shadow check_expr_node {
+    let character: Parser = (resource_test_parser "fn same(value:string)->string{return value} fn main()->int{assert (is_digit 48) assert (== (char_to_upper 97) 65) let is_digit:fn(string)->string=same assert (== (is_digit \"ok\") \"ok\") return 0}")
+    assert (not character.has_error)
+    assert (not (typecheck_phase character "character.nano").had_error)
+    for source in ["fn main()->int{assert (is_digit true) return 0}", "fn main()->int{return (digit_value)}", "fn main()->int{return (char_to_upper 65 66)}"] {
+        let malformed: Parser = (resource_test_parser source)
+        assert (not malformed.has_error)
+        assert (typecheck_phase malformed "character.nano").had_error
+    }
     let byte_argument: Parser = (resource_test_parser "fn take(value:int)->int{return value} fn main()->int{let values:array<u8> = [255] return (take (at values 0))}")
     assert (not (typecheck_phase byte_argument "argument.nano").had_error)
     let array_argument: Parser = (resource_test_parser "fn take(values:array<int>)->int{return (array_length values)} fn main()->int{let values:array<u8> = [255] return (take values)}")
@@ -8351,6 +8383,11 @@ fn typecheck_advisory_core(parser: Parser, file_name: string, initial_symbols: a
     let mut i: int = 0
     while (< i func_count) {
         let func: ASTFunction = (parser_get_function parser i)
+        if (and (>= func.body 0) (!= (character_builtin_result func.name) "")) {
+            let message: string = (+ "I cannot redefine built-in function '" (+ func.name "'."))
+            (Diagnostics.diag_list_add env.diagnostics (Diagnostics.diag_typecheck_error "E0011" message (Diagnostics.diag_location file_name func.line func.column)))
+            set error_count (+ error_count 1)
+        }
         let return_type: NSType = (type_from_string_with_parser parser func.return_type)
         let mut param_types: array<NSType> = []
         if (and (> func.param_count 0) (>= func.param_start 0)) {
@@ -8459,6 +8496,13 @@ fn typecheck_advisory_core(parser: Parser, file_name: string, initial_symbols: a
 }
 
 shadow typecheck_advisory_core {
+    let reserved: Parser = (resource_test_parser "fn is_digit(code:int)->bool{return true} fn main()->int{return 0}")
+    let refused: CheckedAdvisoryOutput = (typecheck_advisory_core reserved "character.nano" [] 0 false)
+    assert refused.phase.had_error
+    assert (== (Diagnostics.diag_list_get refused.phase.diagnostics 0).code "E0011")
+    let declared: Parser = (resource_test_parser "extern fn is_digit(code:string)->string fn main()->int{return 0}")
+    let accepted: CheckedAdvisoryOutput = (typecheck_advisory_core declared "character.nano" [] 0 false)
+    assert (not accepted.phase.had_error)
     let parser: Parser = (resource_test_parser "extern fn take(value:int)->int fn main()->int{let value:u8=255 unsafe {return (take value)} return 0}")
     assert (not parser.has_error)
     let checked: CheckedAdvisoryOutput = (typecheck_advisory_core parser "argument.nano" [] 0 false)

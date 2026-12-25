@@ -3683,6 +3683,25 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
             }
             check_direct_call_context(expr, func, env);
 
+            /* I require a scalar INT after lexical and foreign names resolve. */
+            if (func && !func->body && !func->is_extern) {
+                static const char *const character_names[] = {
+                    "is_digit", "is_alpha", "is_alnum", "is_whitespace", "is_upper",
+                    "is_lower", "digit_value", "char_to_lower", "char_to_upper"
+                };
+                for (size_t i = 0; i < sizeof(character_names) / sizeof(character_names[0]); ++i) {
+                    if (strcmp(expr->as.call.name, character_names[i]) != 0) continue;
+                    if (expr->as.call.arg_count != 1 ||
+                        check_expression(expr->as.call.args[0], env) != TYPE_INT) {
+                        emit_context_error("E001 TYPE MISMATCH", expr->line, expr->column, 1,
+                            "I require one INT character operand.",
+                            "Pass one integer character code.");
+                        return TYPE_UNKNOWN;
+                    }
+                    return func->return_type;
+                }
+            }
+
             if ((!func || (!func->body && !func->is_extern)) &&
                 !strcmp(expr->as.call.name, "array_sort"))
                 return check_array_sort_call(expr, env, value_context);

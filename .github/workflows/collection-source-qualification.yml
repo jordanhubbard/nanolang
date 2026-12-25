@@ -34,6 +34,8 @@ on:
       - tests/test_builtin_string_operands.py
       - tests/test_canonical_string_builtins.py
       - tests/test_uppercase_condition_contracts.py
+      - tests/test_character_builtin_contracts.py
+      - tests/unit/test_stdlib_comprehensive.nano
       - tests/test_top_level_constants.nano
       - tests/test_source_checker_component.py
       - tests/test_u8_argument_contracts.py
@@ -383,6 +385,27 @@ jobs:
             test-bootstrap-components test-cseed-match-totality test-match-coverage-metadata test-nanovirt \
             2>&1 | tee .test_output/collection-qualification/match-or-components.log
 
+      - name: Qualify exact character contracts through both producers and both fresh stages
+        if: always() && steps.bootstrap.outcome != 'skipped'
+        env:
+          BOOTSTRAP_OUTCOME: ${{ steps.bootstrap.outcome }}
+        run: |
+          set -o pipefail
+          export NANO_NATIVE_TEST_CC="$CC"
+          evidence=.test_output/collection-qualification
+          status=0
+          env -u NANO_SHADOW_TIMEOUT_SECONDS NANO_SHADOW_TRACE=1 \
+            make -f Makefile.gnu -j2 CC="$CC" test-character-builtin-contracts \
+            2>&1 | tee "$evidence/character-producers.log" || status=1
+          if [[ "$BOOTSTRAP_OUTCOME" == success ]]; then
+            for stage in 1 2; do
+              NANO_SHADOW_TIMEOUT_SECONDS=120 NANO_CHARACTER_COMPILER="$PWD/bin/nanoc_stage$stage" \
+                python3 -m unittest -v tests.test_character_builtin_contracts.SourceCharacterContracts \
+                2>&1 | tee "$evidence/character-stage$stage.log" || status=1
+            done
+          fi
+          exit "$status"
+
       - name: Qualify scalar async through both producers and both fresh stages
         if: always() && steps.bootstrap.outcome != 'skipped'
         env:
@@ -461,6 +484,10 @@ jobs:
             .test_output/bang-*/**/*.stdout
             .test_output/bang-*/**/*.stderr
             .test_output/uppercase-*/
+            .test_output/character-*/**/*.json
+            .test_output/character-*/**/*.jsonl
+            .test_output/character-*/**/*.stdout
+            .test_output/character-*/**/*.stderr
             .test_output/source-checker-component/**/*.json
             .test_output/source-checker-component/**/*.jsonl
             .test_output/source-checker-component/**/*.stdout

@@ -502,6 +502,11 @@ static const Nvm2cHost host_adapters[] = {
     {"vm_str_last_index_of", "nhost_str_last_index_of", 2, TAG_STRING, TAG_INT},
     {"vm_str_join", "nhost_str_join", 2, TAG_ARRAY, TAG_STRING},
     {"atan", "atan", 1, TAG_FLOAT, TAG_FLOAT},
+    {"sqrt", "sqrt", 1, TAG_FLOAT, TAG_FLOAT},
+    {"pow", "pow", 2, TAG_FLOAT, TAG_FLOAT},
+    {"floor", "floor", 1, TAG_FLOAT, TAG_FLOAT},
+    {"ceil", "ceil", 1, TAG_FLOAT, TAG_FLOAT},
+    {"round", "round", 1, TAG_FLOAT, TAG_FLOAT},
     {"vm_getcwd", "nhost_getcwd", 0, TAG_VOID, TAG_STRING},
     {"vm_getenv", "nhost_getenv", 1, TAG_STRING, TAG_STRING},
     {"vm_str_trim_left", "nhost_trim_left", 1, TAG_STRING, TAG_STRING},
@@ -549,6 +554,8 @@ static const Nvm2cHost host_adapters[] = {
     {"vm_is_lower", "nhost_is_lower", 1, TAG_INT, TAG_BOOL},
     {"vm_is_whitespace", "nhost_is_whitespace", 1, TAG_INT, TAG_BOOL},
     {"vm_digit_value", "nhost_digit_value", 1, TAG_INT, TAG_INT},
+    {"vm_char_to_lower", "nhost_char_to_lower", 1, TAG_INT, TAG_INT},
+    {"vm_char_to_upper", "nhost_char_to_upper", 1, TAG_INT, TAG_INT},
     {"vm_string_from_char", "nhost_from_char", 1, TAG_INT, TAG_STRING},
     {"string_from_char", "nhost_from_char", 1, TAG_INT, TAG_STRING},
     {"vm_mktemp_dir", "nhost_mktemp_dir", 1, TAG_STRING, TAG_STRING},
@@ -1230,7 +1237,8 @@ static int sim_push_slot(Nvm2cBuf *b, uint32_t idx, Nvm2cSimSlot *stk, int *sp,
     /* I keep scalar hints from projections, local reads and copies
      * separate from the producer's exact storage. */
     if (b->shape_opcode == OP_AGG_GET ||
-        ((b->shape_opcode == OP_LOAD_LOCAL || b->shape_opcode == OP_DUP) &&
+        ((b->shape_opcode == OP_LOAD_LOCAL || b->shape_opcode == OP_DUP ||
+          b->shape_opcode == OP_PICK) &&
          variant_scalar_kind(slot.kind))) {
         if (!shape_field_kind(b, slot.shape, slot.kind)) return 0;
     } else if (!shape_kind(b, slot.shape, slot.kind)) return 0;
@@ -1941,12 +1949,18 @@ static int classify_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t id
         case OP_PUSH_STR:
             if (!sim_push(b, idx, stk, &sp, NVM2C_VK_STR, -1)) return 0;
             break;
-        case OP_DUP: {
-            if (sp <= 0) {
+        case OP_DUP:
+        case OP_PICK: {
+            int depth = ins.opcode == OP_PICK ? ins.operands[0].u16 : 0;
+            if (depth >= sp) {
+                if (ins.opcode == OP_PICK) {
+                    nvm2c_fail(b, "I cannot copy stack depth %d in function %u", depth, idx);
+                    return 0;
+                }
                 nvm2c_fail(b, "function %u: DUP on empty stack", idx);
                 return 0;
             }
-            if (!sim_push_slot(b, idx, stk, &sp, stk[sp - 1])) return 0;
+            if (!sim_push_slot(b, idx, stk, &sp, stk[sp - 1 - depth])) return 0;
             break;
         }
         case OP_POP: {
@@ -4851,14 +4865,21 @@ static void emit_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t idx,
             }
             break;
         }
-        case OP_DUP: {
-            if (st.sp <= 0) {
+        case OP_DUP:
+        case OP_PICK: {
+            int depth = ins.opcode == OP_PICK ? ins.operands[0].u16 : 0;
+            if (depth >= st.sp) {
+                if (ins.opcode == OP_PICK) {
+                    nvm2c_fail(b, "I cannot copy stack depth %d in function %u", depth, idx);
+                    goto done;
+                }
                 nvm2c_fail(b, "function %u: DUP on empty stack", idx);
                 goto done;
             }
             {
-                int src = st.slots[st.sp - 1];
-                uint8_t k = st.kinds[st.sp - 1];
+                int position = st.sp - 1 - depth;
+                int src = st.slots[position];
+                uint8_t k = st.kinds[position];
                 char rhs[32];
                 if (k == NVM2C_VK_STR) {
                     snprintf(rhs, sizeof rhs, "s[%d]", src);
@@ -6797,10 +6818,13 @@ static void emit_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t idx,
                 snprintf(expression, sizeof expression, "nhost_setenv(s[%d], s[%d], t[%d])",
                          name, value, overwrite);
             } else if (host->argc == 2) {
-                int right = stack_pop_expect(b, &st, NVM2C_VK_STR, "CALL_EXTERN");
-                int left = stack_pop_expect(b, &st, NVM2C_VK_STR, "CALL_EXTERN");
+                uint8_t kind = host->parameter == TAG_FLOAT ? NVM2C_VK_FLOAT : NVM2C_VK_STR;
+                int right = stack_pop_expect(b, &st, kind, "CALL_EXTERN");
+                int left = stack_pop_expect(b, &st, kind, "CALL_EXTERN");
                 if (b->failed) goto done;
-                snprintf(expression, sizeof expression, "%s(s[%d], s[%d])", host->c_name, left, right);
+                char carrier = kind == NVM2C_VK_FLOAT ? 'f' : 's';
+                snprintf(expression, sizeof expression, "%s(%c[%d], %c[%d])",
+                         host->c_name, carrier, left, carrier, right);
                 if (host->result == TAG_ARRAY && !byte_array_result_adapter(host))
                     snprintf(expression, sizeof expression, "nhost_walk_%u(s[%d], s[%d])",
                              ins.operands[0].u32, left, right);
@@ -9225,7 +9249,10 @@ static char *nvm2c_emit_core(const NvmModule *mod, char *err, size_t err_len
                 "static inline int64_t nhost_is_digit(int64_t code) { int c = (int)code; return c >= '0' && c <= '9'; }\n");
             if (module_uses_host(mod, "nhost_is_alpha")) nvm2c_puts(&b,
                 "static inline int64_t nhost_is_alpha(int64_t code) { int c = (int)code; return (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z'); }\n");
-            if (module_uses_host(mod, "atan")) nvm2c_puts(&b, "#include <math.h>\n");
+            if (module_uses_host(mod, "atan") || module_uses_host(mod, "sqrt") ||
+                module_uses_host(mod, "pow") || module_uses_host(mod, "floor") ||
+                module_uses_host(mod, "ceil") || module_uses_host(mod, "round"))
+                nvm2c_puts(&b, "#include <math.h>\n");
             if (module_uses_host(mod, "nhost_str_index_of")) nvm2c_puts(&b,
                 "static inline int64_t nhost_str_index_of(const char *text, const char *needle) {\n"
                 "    if (!text || !needle) return -1;\n"
@@ -9256,6 +9283,11 @@ static char *nvm2c_emit_core(const NvmModule *mod, char *err, size_t err_len
                 "static inline int64_t nhost_is_whitespace(int64_t code) { return code == ' ' || code == 9 || code == 10 || code == 13; }\n");
             if (module_uses_host(mod, "nhost_digit_value")) nvm2c_puts(&b,
                 "static inline int64_t nhost_digit_value(int64_t code) { return code >= '0' && code <= '9' ? code - '0' : -1; }\n");
+            /* I preserve the complete INT value outside the ASCII case range. */
+            if (module_uses_host(mod, "nhost_char_to_lower")) nvm2c_puts(&b,
+                "static inline int64_t nhost_char_to_lower(int64_t code) { return code >= 'A' && code <= 'Z' ? code + 32 : code; }\n");
+            if (module_uses_host(mod, "nhost_char_to_upper")) nvm2c_puts(&b,
+                "static inline int64_t nhost_char_to_upper(int64_t code) { return code >= 'a' && code <= 'z' ? code - 32 : code; }\n");
             if (module_uses_host(mod, "nhost_from_char")) nvm2c_puts(&b,
                 "static char *nstr_allocate(size_t n);\n"
                 "static inline const char *nhost_from_char(int64_t code) {\n"
