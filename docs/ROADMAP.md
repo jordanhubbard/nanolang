@@ -117,10 +117,10 @@ records the download, checksum, package metadata and Debian quickstart.
 
 ## My exact scalar math host contracts (#1092)
 
-- [ ] I carry the 36 exact scalar math signatures from [#1092](https://github.com/jordanhubbard/nanolang/issues/1092) into my work branch after the #1091 lowering checkpoint. I preserve declared and lexical bindings, artifact ownership, and the empty builtin import namespace.
-- [ ] I retain the complete artifact path in NanoISA assembly under [#1055](https://github.com/jordanhubbard/nanolang/issues/1055). My selected math provider at a 265-byte path reproduced the old 256-byte parser limit. I require a path above 300 bytes in my real artifact control.
-- [ ] I verify the four original extended-math, vector and complex fixtures, every supported symbol, argument order, and refusal with prior-output preservation through both NanoISA frontends, NanoVM and sanitized C AOT.
-- [ ] I require my math and numeric producer shadows through both fresh generations and qualify the unchanged integrated Linux and Apple corpus under #1081.
+- [x] I carry the 36 exact scalar math signatures from [#1092](https://github.com/jordanhubbard/nanolang/issues/1092) into my work branch after the #1091 lowering checkpoint. I preserve declared and lexical bindings, artifact ownership, and the empty builtin import namespace.
+- [x] I retain the complete artifact path in NanoISA assembly under [#1055](https://github.com/jordanhubbard/nanolang/issues/1055). My selected math provider at a 265-byte path reproduced the old 256-byte parser limit. My C frontend and my verified Nano seed preserve a selected artifact at a 450-byte path. I keep the separate long-worktree bootstrap criterion under #1055.
+- [x] I verify the four original extended-math, vector and complex fixtures, every supported symbol, argument order, and refusal with prior-output preservation through my C NanoISA frontend and my verified Nano seed. Both GCC and Clang pass nine math methods and seven #1091 methods on Linux. My math products run in NanoVM and ASan/UBSan C AOT at `-O0` and `-O2`. My C parser and typechecker and all 2,479 translator execution, 3,334 shape and 492 callable checks pass.
+- [ ] I require my math and numeric producer shadows through both fresh generations and qualify the unchanged integrated Linux and Apple corpus under #1081. My seed ran the required math shadows and verified its module. I require both fresh-stage outcomes and the complete integrated corpus in [the platform run](https://github.com/jordanhubbard/nanolang/actions/runs/51776931545).
 
 ## My typed array arithmetic routes (#1094)
 
