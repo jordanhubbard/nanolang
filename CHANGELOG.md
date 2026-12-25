@@ -5045,3 +5045,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T02:58:02Z] I preserve checked native record projections when executable code has no constructors, and retain the original #1282 projection-width controls (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T02:33:20Z] I qualify Stage 1 and Stage 2 before running my standalone C service-input tests (#1794). (task:01a2ab09, by:Software Engineer/software_engineer)
 - [2026-12-25T03:03:18Z] I export complete instrumented checkpoints with a lossless v3 fallback under my existing 32 MiB bound (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-25T03:12:01Z] I verify the paired #1184 bootstrap receipts and refuse the exact lexical-call report with the pure seed and both fresh Linux stages (task:01a274ef, by:Software Engineer/software_engineer)
