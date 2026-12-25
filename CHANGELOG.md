@@ -5281,3 +5281,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T16:13:01Z] I preserve imported extern record annotations and C ABI names beside opaque declarations in either load order (#1835) (task:01a2adcd, by:Software Engineer/software_engineer)
 - [2026-12-25T16:15:39Z] I restore self-hosted enum arithmetic inference and reconcile all 64 historical JUnit cases with their replay contracts (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T16:11:59Z] I retain dependency evidence for long Darwin shared links and exercise exact cache-generation reuse (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-25T18:49:49Z] I retain the operand element type when my C seed lowers an inline unary array negation in `at` (#1838). (task:01a2adfa, by:Software Engineer/software_engineer)
