@@ -44,7 +44,8 @@ class OrPatternContracts:
                      ROOT/'bin/nano_aot_runtime.o']
         if expected_opcodes:
             providers.append(BIN / 'nanoisa')
-        if self.direct_seed and check_direct:
+        run_direct = check_direct and self.direct_seed
+        if run_direct:
             providers.append(BIN / "nanoc_c")
         before = {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in providers}
         module, generated = work/'program.nvm', work/'program.c'
@@ -73,7 +74,7 @@ class OrPatternContracts:
                 after = hashlib.sha256(product.read_bytes()).hexdigest()
                 self.assertEqual(pin, after)
                 products.append({'path': str(product), 'before': pin, 'after': after})
-            if self.direct_seed and check_direct:
+            if run_direct:
                 product = work / "direct-native"
                 self.command(work, "build-direct", [BIN / "nanoc_c", path, "-o", product], build=True)
                 pin = hashlib.sha256(product.read_bytes()).hexdigest()
