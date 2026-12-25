@@ -503,6 +503,10 @@ static const Nvm2cHost host_adapters[] = {
     {"vm_getcwd", "nhost_getcwd", 0, TAG_VOID, TAG_STRING},
     {"vm_getenv", "nhost_getenv", 1, TAG_STRING, TAG_STRING},
     {"nl_os_getenv", "nhost_getenv", 1, TAG_STRING, TAG_STRING},
+    {"getenv", "nhost_getenv", 1, TAG_STRING, TAG_STRING},
+    {"vm_setenv", "nhost_setenv_replace", 2, TAG_STRING, TAG_INT},
+    {"nl_os_setenv", "nhost_setenv", 3, TAG_STRING, TAG_INT},
+    {"nl_os_unsetenv", "nhost_unsetenv", 1, TAG_STRING, TAG_INT},
     {"vm_tmp_dir", "nhost_tmp_dir", 0, TAG_VOID, TAG_STRING},
     {"get_argc", "nhost_argc", 0, TAG_VOID, TAG_INT},
     {"get_argv", "nhost_argv", 1, TAG_INT, TAG_STRING},
@@ -745,6 +749,7 @@ static bool regex_integer_array(const Nvm2cHost *host) {
 
 static uint8_t host_parameter(const Nvm2cHost *host, uint8_t index) {
     if (string_join_adapter(host) && index == 1) return TAG_STRING;
+    if (index == 2 && !strcmp(host->c_name, "nhost_setenv")) return TAG_INT;
     const NanoRegexHostContract *regex = regex_adapter_contract(host);
     if (regex) return index < regex->argc ? regex->parameters[index] : TAG_VOID;
     if (typed_artifact_adapter(host)) {
@@ -6689,6 +6694,13 @@ static void emit_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t idx,
                 else if (host->argc) snprintf(expression, sizeof expression, "nhost_artifact_%u(s[%d])",
                                              ins.operands[0].u32, args[0]);
                 else snprintf(expression, sizeof expression, "nhost_artifact_%u()", ins.operands[0].u32);
+            } else if (!strcmp(host->c_name, "nhost_setenv")) {
+                int overwrite = stack_pop_expect(b, &st, NVM2C_VK_INT, "environment overwrite");
+                int value = stack_pop_expect(b, &st, NVM2C_VK_STR, "environment value");
+                int name = stack_pop_expect(b, &st, NVM2C_VK_STR, "environment name");
+                if (b->failed) goto done;
+                snprintf(expression, sizeof expression, "nhost_setenv(s[%d], s[%d], t[%d])",
+                         name, value, overwrite);
             } else if (host->argc == 2) {
                 int right = stack_pop_expect(b, &st, NVM2C_VK_STR, "CALL_EXTERN");
                 int left = stack_pop_expect(b, &st, NVM2C_VK_STR, "CALL_EXTERN");
@@ -8920,7 +8932,9 @@ static char *nvm2c_emit_core(const NvmModule *mod, char *err, size_t err_len
         }
 
         if (module_uses_host(mod, "nhost_destinations") || module_uses_host(mod, "nhost_capture") ||
-            module_uses_host(mod, "nhost_mktemp_dir") || module_uses_host(mod, "nhost_mktemp")) nvm2c_puts(&b,
+            module_uses_host(mod, "nhost_mktemp_dir") || module_uses_host(mod, "nhost_mktemp") ||
+            module_uses_host(mod, "nhost_setenv") || module_uses_host(mod, "nhost_setenv_replace") ||
+            module_uses_host(mod, "nhost_unsetenv")) nvm2c_puts(&b,
             "#ifndef _POSIX_C_SOURCE\n#define _POSIX_C_SOURCE 200809L\n#endif\n");
         if (module_uses_host(mod, "nhost_mktemp_dir")) nvm2c_puts(&b,
             "#ifdef __APPLE__\n#ifndef _DARWIN_C_SOURCE\n#define _DARWIN_C_SOURCE\n#endif\n#endif\n");
@@ -9111,6 +9125,15 @@ static char *nvm2c_emit_core(const NvmModule *mod, char *err, size_t err_len
             if (env_used) nvm2c_puts(&b,
                 "static inline const char *nhost_getenv(const char *name) {\n"
                 "    return nhost_copy(getenv(name ? name : \"\"));\n}\n");
+            if (module_uses_host(mod, "nhost_setenv")) nvm2c_puts(&b,
+                "static inline int64_t nhost_setenv(const char *name, const char *value, int64_t overwrite) {\n"
+                "    return (int64_t)setenv(name, value, (int)overwrite);\n}\n");
+            if (module_uses_host(mod, "nhost_setenv_replace")) nvm2c_puts(&b,
+                "static inline int64_t nhost_setenv_replace(const char *name, const char *value) {\n"
+                "    return setenv(name, value, 1) == 0 ? 0 : -1;\n}\n");
+            if (module_uses_host(mod, "nhost_unsetenv")) nvm2c_puts(&b,
+                "static inline int64_t nhost_unsetenv(const char *name) {\n"
+                "    return (int64_t)unsetenv(name);\n}\n");
             if (tmp_used) nvm2c_puts(&b,
                 "static inline const char *nhost_tmp_dir(void) {\n"
                 "    const char *value = getenv(\"TMPDIR\");\n"

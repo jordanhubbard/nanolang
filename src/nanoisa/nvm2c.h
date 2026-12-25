@@ -31,7 +31,8 @@
  * float arrays/record fields remain outside this scalar contract.
  * Anything else is refused with an error.
  * I lower exact builtin CALL_EXTERN signatures for get_argc, get_argv,
- * vm_getcwd, vm_tmp_dir, vm_getenv and nl_os_getenv to native host helpers.
+ * vm_getcwd, vm_tmp_dir, the environment getters, vm_setenv, nl_os_setenv
+ * and nl_os_unsetenv to native host helpers.
  * I require the empty builtin namespace and FFI import kind; foreign modules,
  * co-process/artifact imports and other signatures remain refused. Arguments
  * include argv[0]; invalid argument indices and missing environment values

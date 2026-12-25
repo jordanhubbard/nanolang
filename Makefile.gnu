@@ -5063,6 +5063,10 @@ test-array-sort-checker: $(COMPILER_C)
 		$(SRC_NANO_DIR)/typecheck_driver.nano --keep-c -o .test_output/array-sort-checker/checker
 	$(TIMEOUT_CMD) .test_output/array-sort-checker/checker
 
+.PHONY: test-environment-contracts
+test-environment-contracts: $(BIN_DIR)/nanoc_match_or_source nano_virt nano_vm nvm2c nvm2c-runtime $(BIN_DIR)/nanoisa
+	@python3 -m unittest -v tests.test_environment_contracts
+
 .PHONY: test-async-cseed-contracts test-async-source-contracts
 test-async-cseed-contracts: nano_virt nano_vm nvm2c nvm2c-runtime
 	@python3 -m unittest -v tests.test_async_source_contracts.CSeedAsyncContracts
