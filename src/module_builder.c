@@ -3046,13 +3046,13 @@ static bool module_assembler_argument(const char **cursor, char *argument, char 
 /* NULL output validates eligibility. Otherwise I select phases while keeping
  * every forwarded operand paired and every decoded argument literal. */
 static bool module_phase_flags(const char *fragment, char *output, size_t capacity,
-                               bool linker_captured, unsigned phases) {
+                               bool linker_operands, unsigned phases) {
     if (!fragment) return false;
     const char *cursor = fragment;
     char word[4096], argument[4096], combined[4096], third[4096], fourth[4096];
     int status;
     while ((status = module_flag_word(&cursor, word, sizeof(word))) > 0) {
-        if (linker_captured && !strcmp(word, "-Xlinker")) {
+        if (linker_operands && !strcmp(word, "-Xlinker")) {
             if (module_flag_word(&cursor, argument, sizeof(argument)) != 1 || argument[0] == '@') return false;
             if (output && (phases & MODULE_FLAG_LINKER) &&
                 (!module_append_path_flag(output, capacity, "", word) ||
@@ -3088,8 +3088,8 @@ static bool module_phase_flags(const char *fragment, char *output, size_t capaci
     return status == 0;
 }
 
-static bool module_retained_flags(const char *fragment, char *output, size_t capacity, bool linker_captured) {
-    return module_phase_flags(fragment, output, capacity, linker_captured, MODULE_FLAG_C);
+static bool module_retained_flags(const char *fragment, char *output, size_t capacity, bool linker_operands) {
+    return module_phase_flags(fragment, output, capacity, linker_operands, MODULE_FLAG_C);
 }
 
 /* I remove admitted assembler arguments from link-only jobs, including the
@@ -3961,7 +3961,7 @@ static bool module_append_include_arguments(const ModuleBuildMetadata *meta, con
 }
 
 static bool module_append_source_fragment(const ModuleBuildMetadata *meta, const ModulePkgFlags *flags,
-                                          const char *fragment, bool retained, unsigned phases,
+                                          const char *fragment, bool retained, unsigned phases, bool linker_operands,
                                           char *output, size_t capacity) {
     if (phases != (MODULE_FLAG_BOTH | MODULE_FLAG_ASSEMBLER)) {
         size_t length = strlen(fragment);
@@ -3969,7 +3969,7 @@ static bool module_append_source_fragment(const ModuleBuildMetadata *meta, const
         size_t size = length * 4 + 16;
         char *selected = calloc(size, 1);
         if (!selected) return false;
-        bool admitted = module_phase_flags(fragment, selected, size, flags->linker_grammar, phases);
+        bool admitted = module_phase_flags(fragment, selected, size, linker_operands, phases);
         bool ok = admitted && module_append_compiler_fragment(meta, flags, selected, false, output, capacity);
         free(selected);
         if (admitted || (phases & MODULE_FLAG_ASSEMBLER)) return ok;
@@ -3985,8 +3985,9 @@ static bool module_append_source_fragment(const ModuleBuildMetadata *meta, const
     while ((literal_status = module_flag_word(&literal_cursor, literal_word, sizeof(literal_word))) > 0) {}
     if (literal_status < 0)
         return module_append_compiler_fragment(meta, flags, fragment, false, output, capacity);
-    /* Compile-only fallback jobs still must not receive literal linker operands.
-     * Capturing linker provenance controls caching, not the driver's phase. */
+    /* I leave linker operands to the link job and assembler operands to the
+     * compile or assembly job, even when I cannot retain the source inputs. */
+    bool preprocess = phases == MODULE_FLAG_BOTH;
     size_t length = strlen(fragment);
     if (length > (SIZE_MAX - 16) / 4) return false;
     size_t size = length * 4 + 16;
@@ -3997,9 +3998,9 @@ static bool module_append_source_fragment(const ModuleBuildMetadata *meta, const
     int status;
     bool ok = true;
     while ((status = module_flag_word(&cursor, word, sizeof(word))) > 0 && ok) {
-        if (!strcmp(word, "-Xlinker")) {
+        if (!strcmp(word, "-Xlinker") || (preprocess && !strcmp(word, "-Xassembler"))) {
             ok = module_flag_word(&cursor, word, sizeof(word)) == 1;
-        } else {
+        } else if (!preprocess || !module_wa_options(word, false)) {
             bool operand = module_flag_takes_operand(word);
             ok = module_append_path_flag(filtered, size, "", word);
             if (ok && operand)
@@ -4047,6 +4048,17 @@ static bool module_external_assembler(const ModuleBuildMetadata *meta, const Mod
     return module_assembler_option(meta, flags, false);
 }
 
+static bool module_source_linker_operands(const ModuleBuildMetadata *meta, const ModulePkgFlags *flags) {
+#ifdef __linux__
+    /* I retain assembler search inputs even when the live link owns its
+     * response file. Linux checks the live link's output before cache reuse. */
+    if (!flags->linker_grammar && module_assembler_option(meta, flags, true)) return true;
+#else
+    (void)meta;
+#endif
+    return flags->linker_grammar != 0;
+}
+
 static bool module_compile_prefix(ModuleBuildMetadata *meta, char *prefix, size_t capacity,
                                   ModuleCPhase phase, const ModulePkgFlags *snapshot) {
     prefix[0] = 0;
@@ -4058,6 +4070,7 @@ static bool module_compile_prefix(ModuleBuildMetadata *meta, char *prefix, size_
         (phase == MODULE_C_ASSEMBLE_UNIT ? MODULE_FLAG_DEBUG : 0) : retained ?
         MODULE_FLAG_C | (integrated_retained ? MODULE_FLAG_ASSEMBLER : 0) :
         phase == MODULE_C_PREPROCESS ? MODULE_FLAG_BOTH : (MODULE_FLAG_BOTH | MODULE_FLAG_ASSEMBLER);
+    bool linker_operands = module_source_linker_operands(meta, snapshot);
     /* Clang drops -Wa include paths from its -S and -E driver jobs. I preserve the
      * real integrated -c job's frontend search order, changing only its output
      * action to assembly or preprocessing. External assembly keeps its separate
@@ -4086,7 +4099,7 @@ static bool module_compile_prefix(ModuleBuildMetadata *meta, char *prefix, size_
 #endif
         const char *flags = snapshot->cflags[i];
         if (flags && flags[0]) {
-            ok &= module_append_source_fragment(meta, snapshot, flags, retained, phases, prefix, capacity);
+            ok &= module_append_source_fragment(meta, snapshot, flags, retained, phases, linker_operands, prefix, capacity);
         } else if (!flags) ok = false;
     }
     if (!retained && !assembler) ok &= module_append_include_arguments(meta, snapshot, prefix, capacity);
@@ -4095,7 +4108,7 @@ static bool module_compile_prefix(ModuleBuildMetadata *meta, char *prefix, size_
         char **flags = group ? module_platform_cflags(meta, &count) : meta->cflags;
         for (size_t i = 0; i < count; i++) {
             if (!flags[i][0]) continue;
-            ok &= module_append_source_fragment(meta, snapshot, flags[i], retained, phases, prefix, capacity);
+            ok &= module_append_source_fragment(meta, snapshot, flags[i], retained, phases, linker_operands, prefix, capacity);
         }
     }
     return ok;
@@ -4161,17 +4174,18 @@ static unsigned module_source_kind(const char *source) {
 
 static ModuleSnapshotMode module_snapshot_mode(const ModuleBuildMetadata *meta, const ModulePkgFlags *captured) {
     if (!captured || captured->count != meta->pkg_config_count) return MODULE_SNAPSHOT_NONE;
+    bool linker_operands = module_source_linker_operands(meta, captured);
     for (size_t i = 0; i < captured->count; i++) {
 #ifdef __APPLE__
         if (module_pkg_is_native_framework(meta, meta->pkg_config[i])) continue;
 #endif
-        if (!module_retained_flags(captured->cflags[i], NULL, 0, captured->linker_grammar)) return MODULE_SNAPSHOT_NONE;
+        if (!module_retained_flags(captured->cflags[i], NULL, 0, linker_operands)) return MODULE_SNAPSHOT_NONE;
     }
     for (size_t group = 0; group < 2; group++) {
         size_t count = meta->cflags_count;
         char **flags = group ? module_platform_cflags(meta, &count) : meta->cflags;
         for (size_t i = 0; i < count; i++)
-            if (!module_retained_flags(flags[i], NULL, 0, captured->linker_grammar)) return MODULE_SNAPSHOT_NONE;
+            if (!module_retained_flags(flags[i], NULL, 0, linker_operands)) return MODULE_SNAPSHOT_NONE;
     }
     bool assembler_sources = false;
     for (size_t group = 0; group < 2; group++) {
@@ -4571,6 +4585,7 @@ static bool module_unit_assembly_prefix(ModuleBuildMetadata *meta, const ModuleP
                                          char *prefix, size_t capacity, const char *descriptor) {
     if (!module_compile_prefix(meta, prefix, capacity, MODULE_C_ASSEMBLE_UNIT, flags)) return false;
     bool debug = false;
+    bool linker_operands = module_source_linker_operands(meta, flags);
     for (size_t group = 0; group < 3; group++) {
         size_t count = group ? meta->cflags_count : flags->count;
         char **fragments = group ? meta->cflags : flags->cflags;
@@ -4580,7 +4595,7 @@ static bool module_unit_assembly_prefix(ModuleBuildMetadata *meta, const ModuleP
             if (!group && module_pkg_is_native_framework(meta, meta->pkg_config[i])) continue;
 #endif
             char selected[4096] = {0}, word[4096];
-            if (!module_phase_flags(fragments[i], selected, sizeof(selected), flags->linker_grammar,
+            if (!module_phase_flags(fragments[i], selected, sizeof(selected), linker_operands,
                                     MODULE_FLAG_DEBUG)) return false;
             const char *cursor = selected;
             while (module_flag_word(&cursor, word, sizeof(word)) > 0) debug = strcmp(word, "-g0") != 0;

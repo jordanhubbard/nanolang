@@ -5109,3 +5109,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T06:11:24Z] I guard foreign calls in my pre-release examples and check both Pi calculator paths in my focused examples gate (#1803). (task:01a2abb4, by:Software Engineer/software_engineer)
 - [2026-12-25T06:14:35Z] I resolve conditional record fields by nominal declaration and reject invalid projections before native publication (#1804). (task:01a2abbe, by:Software Engineer/software_engineer)
 - [2026-12-25T06:17:21Z] I verify my exact-main HashMap teardown and record the Darwin record-map capture-tool refusal (#1295) (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-25T06:18:46Z] I keep split assembler flags out of source preprocessing and retain assembler search inputs when Linux links an uncaptured response (#1808). (task:01a2abd3, by:Software Engineer/software_engineer)

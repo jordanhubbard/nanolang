@@ -1304,6 +1304,12 @@ os.execv({compiler!r}, [{compiler!r}] + sys.argv[1:])
         if not self.gnu_read_replay: self.skipTest("I need supported GNU assembler read replay")
         self.assembler_search_order_phases_and_recovery(("wa-paired", "xassembler-split"), alternate=True)
 
+    def test_split_assembler_search_with_uncaptured_linker_response(self):
+        if not self.read_replay: self.skipTest("I need GCC and supported GNU assembler read replay")
+        self.assembler_search_order_phases_and_recovery(
+            ("xassembler-split",), cases=(("xassembler-split", "common", False, False),),
+            decline_link_grammar=True)
+
     def test_standalone_raw_assembler_search_recovery(self):
         self.assembler_search_order_phases_and_recovery(
             ("wa-paired", "wa-joined", "xassembler-split"), suffix=".s")
@@ -1327,7 +1333,8 @@ os.execv({compiler!r}, [{compiler!r}] + sys.argv[1:])
             cases=(("xassembler-split", "package", True, False),), recovery_delay=21)
 
     def assembler_search_order_phases_and_recovery(self, styles, alternate=False,
-                                                  suffix=None, shared_unit=False, cases=None, recovery_delay=0):
+                                                  suffix=None, shared_unit=False, cases=None, recovery_delay=0,
+                                                  decline_link_grammar=False):
         modes = (False, True) if self.clang else (False,)
         if alternate: modes = (True,) if self.clang else (False,)
         if cases is None: cases = ((style, placement, external, shared)
@@ -1399,6 +1406,8 @@ os.execv({compiler!r}, [{compiler!r}] + sys.argv[1:])
                 delayed = directory / "delayed-query"
                 wrapper.write_text(f'#!{sys.executable}\nimport json,os,pathlib,sys,time\n'
                     f'with open({str(calls)!r}, "a") as log: log.write(json.dumps(sys.argv[1:]) + "\\n")\n'
+                    f'if {decline_link_grammar!r} and any(a in sys.argv for a in ("-Wl,--version", "-Wl,-version_details")):\n'
+                    '    raise SystemExit(1)\n'
                     f'marker=pathlib.Path({str(delayed)!r})\n'
                     'if os.getenv("NANO_TEST_SLOW_RECOVERY") and any(a in sys.argv for a in ("-###", "-print-prog-name=as")) and not marker.exists():\n'
                     f'    marker.touch()\n    time.sleep({recovery_delay!r})\n'
@@ -1418,6 +1427,9 @@ os.execv({compiler!r}, [{compiler!r}] + sys.argv[1:])
                 first = build(baseline)
                 self.assertEqual(build(baseline), first, self.support.last_build_diagnostics)
                 commands = [json.loads(line) for line in calls.read_text().splitlines()]
+                if decline_link_grammar:
+                    self.assertTrue(any("-Wl,--version" in argv for argv in commands))
+                    self.assertTrue(any("-Wl,@" + str(response) in argv and "-shared" in argv for argv in commands))
                 for argv in commands:
                     if "-c" in argv and "-###" not in argv:
                         self.assertNotIn("-Xlinker", argv)
