@@ -5,43 +5,79 @@ from tempfile import TemporaryDirectory
 import unittest
 import xml.etree.ElementTree as ET
 
-from scripts.qualify_collection_corpus import advanced_product, verified_extern_refusal
+from scripts.qualify_collection_corpus import (
+    advanced_product, boundary_refusals, PRIVATE_RECORD, verified_boundary_refusal,
+)
 
 
-class ArchivedExternRefusalTests(unittest.TestCase):
+class ArchivedBoundaryRefusalTests(unittest.TestCase):
     def setUp(self):
-        name = 'nl_functions_nanoamp_default_args'
         directory = TemporaryDirectory()
         self.addCleanup(directory.cleanup)
         self.directory = Path(directory.name)
-        self.stem = self.directory / f'nl_{name}.nano'
-        self.case = ET.Element('testcase', name=name)
-        ET.SubElement(self.case, 'failure', message='compilation failed: type check')
-        self.compile_status = [f'nl\t{name}.nano\t1']
-        Path(f'{self.stem}.compile.log').write_text(
-            (f'-- E037 UNSAFE EXTERN CALL --- tests/{name}.nano\n'
-             "I require an unsafe block or unsafe module for the call to extern function "
-             "'nl_fs_list_files_ci'.\n") * 4
-        )
+
+    def refusal(self, category, name, log, *, status='1', message='compilation failed: type check'):
+        stem = self.directory / f'{category}_{name}.nano'
+        case = ET.Element('testcase', name=name, classname=f'nanolang.{category}.{name}')
+        ET.SubElement(case, 'failure', message=message)
+        Path(f'{stem}.compile.log').write_text(log)
+        return stem, case, [f'{category}\t{name}.nano\t{status}']
+
+    def verify_refusal(self, case, compile_status):
+        return verified_boundary_refusal(case, self.directory, compile_status)
 
     def test_accepts_clean_refusal(self):
-        self.assertTrue(verified_extern_refusal(self.case, self.directory, self.compile_status))
+        for category, name, log in self.diagnostics():
+            with self.subTest(name=name):
+                _, case, compile_status = self.refusal(category, name, log)
+                self.assertTrue(self.verify_refusal(case, compile_status))
+
+    def diagnostics(self):
+        name = 'test_std_modules_env_process_fs_binary'
+        heading = f'-- E037 UNSAFE EXTERN CALL --- tests/{name}.nano\n'
+        log = ''.join(heading + "I require an unsafe block or unsafe module for the call to "
+                      f"extern function '{callee}'.\n" for callee in ('file_write', 'path_join') * 2)
+        return (
+            ('app', name, log),
+            ('app', PRIVATE_RECORD, "E009 PRIVATE ACCESS: I cannot name private record 'Vec.Vector2D'.\n"),
+        )
+
+    def test_rejects_other_diagnostics_and_failures(self):
+        for category, name, log in self.diagnostics():
+            wrong_target = log.replace('Vec.Vector2D', 'Vec.Other').replace('path_join', 'file_write')
+            wrong_code = log.replace('E009', 'E001').replace('E037', 'E001')
+            extra_error = log + 'E009 PRIVATE ACCESS: I cannot name a different record.\n'
+            for invalid in ('', wrong_target, wrong_code, extra_error):
+                with self.subTest(name=name, log=invalid):
+                    _, case, compile_status = self.refusal(category, name, invalid)
+                    self.assertFalse(self.verify_refusal(case, compile_status))
+            for status, message in (('142', 'compilation failed: timeout'), ('1', 'runtime failure: assertion')):
+                with self.subTest(name=name, status=status, message=message):
+                    _, case, compile_status = self.refusal(category, name, log, status=status, message=message)
+                    self.assertFalse(self.verify_refusal(case, compile_status))
+        category, name, log = self.diagnostics()[0]
+        _, case, compile_status = self.refusal(category, name, log.replace('tests/', 'other/'))
+        self.assertFalse(self.verify_refusal(case, compile_status))
 
     def test_rejects_artifacts_at_output_paths(self):
-        for suffix in ('.out', '.out.nvm', '.run.log'):
-            path = Path(f'{self.stem}{suffix}')
-            for kind in ('regular file', 'dangling symlink'):
-                with self.subTest(suffix=suffix, kind=kind):
-                    if kind == 'regular file':
-                        path.touch()
-                    else:
-                        path.symlink_to(self.directory / 'missing-target')
-                    try:
-                        self.assertFalse(
-                            verified_extern_refusal(self.case, self.directory, self.compile_status)
-                        )
-                    finally:
-                        path.unlink()
+        for category, name, log in self.diagnostics():
+            stem, case, compile_status = self.refusal(category, name, log)
+            for suffix in ('.out', '.out.nvm', '.run.log'):
+                path = Path(f'{stem}{suffix}')
+                with self.subTest(name=name, suffix=suffix):
+                    path.touch()
+                    self.assertFalse(self.verify_refusal(case, compile_status))
+                    path.unlink()
+                    path.symlink_to(self.directory / 'missing-target')
+                    self.assertFalse(self.verify_refusal(case, compile_status))
+                    path.unlink()
+
+    def test_applies_only_record_refusal_to_fresh_stages(self):
+        for route in ('stage1', 'stage2'):
+            self.assertEqual(boundary_refusals(route), {PRIVATE_RECORD})
+        for route in ('seed-native', 'seed-vm'):
+            self.assertEqual(len(boundary_refusals(route)), 11)
+            self.assertIn(PRIVATE_RECORD, boundary_refusals(route))
 
 
 class AdvancedProductTests(unittest.TestCase):

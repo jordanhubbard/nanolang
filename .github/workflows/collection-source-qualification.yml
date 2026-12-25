@@ -9,9 +9,18 @@ on:
       - tests/test_qualify_collection_corpus.py
       - tests/test_collection_source_routes.py
       - tests/test_cseed_extern_unsafe_context.py
+      - tests/test_private_imported_records.py
       - tests/nl_functions_audio_examples_default_args.nano
       - tests/nl_functions_module_metadata.nano
       - tests/nl_functions_nanoamp_default_args.nano
+      - tests/test_module_introspection.nano
+      - tests/test_module_introspection_import.nano
+      - tests/test_module_struct_qualification.nano
+      - tests/test_repl_history.nano
+      - tests/test_simple_math_introspection.nano
+      - tests/test_std_math_extended.nano
+      - tests/test_std_math_extended_full.nano
+      - tests/fixtures/qualified_record_provider.nano
       - tests/test_match_or_source_contracts.py
       - tests/test_bootstrap_components.py
       - tests/test_environment_contracts.py
@@ -329,6 +338,15 @@ jobs:
           set -o pipefail
           make -f Makefile.gnu -j2 CC="$CC" test-cseed-extern-unsafe-context \
             2>&1 | tee .test_output/collection-qualification/extern-context.log
+
+      - name: Verify private record visibility and prior output
+        if: always() && steps.bootstrap.outcome == 'success'
+        env:
+          NANOLANG_VISIBILITY_TEST_SEED: ${{ github.workspace }}/bin/nanoc_seed.nvm
+        run: |
+          set -o pipefail
+          python3 -m unittest -v tests.test_private_imported_records \
+            2>&1 | tee .test_output/collection-qualification/private-record.log
 
       - name: Apply the source 869 acceptance contract through the four producer routes
         if: always() && steps.bootstrap.outcome == 'success'
