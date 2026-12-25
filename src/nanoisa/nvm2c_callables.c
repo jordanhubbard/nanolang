@@ -227,6 +227,26 @@ static int collect_function(Analysis *a, uint32_t function) {
             for (int i = 0; i < pop; ++i)
                 if (!flow(a, stack[base + (size_t)i], field(a, output[0], 0))) goto done;
             break;
+        case OP_CALL_EXTERN: {
+            const NvmImportEntry *import = &a->module->imports[target];
+            const char *library = nvm_get_string(a->module, import->module_name_idx);
+            const char *symbol = nvm_get_string(a->module, import->function_name_idx);
+            if (import->kind == NVM_IMPORT_FFI && library && symbol && a->module->string_lengths &&
+                a->module->string_lengths[import->module_name_idx] == 0 &&
+                a->module->string_lengths[import->function_name_idx] == sizeof "vm_array_sort" - 1 &&
+                !strcmp(symbol, "vm_array_sort") &&
+                pop == 1 && push == 1 && import->return_type == TAG_ARRAY &&
+                a->module->import_param_types && a->module->import_param_types[target] &&
+                a->module->import_param_types[target][0] == TAG_ARRAY) {
+                if (!nvm_shape_unify(&a->out->shapes, output[0], nvm_shape_new(&a->out->shapes, NVM_SHAPE_ARRAY)) ||
+                    !flow(a, field(a, stack[base], 0), field(a, output[0], 0)) ||
+                    !nvm_shape_tags_add(&a->out->shapes, output[0], 1u << TAG_ARRAY)) goto done;
+            } else {
+                for (int i = 0; i < push; ++i)
+                    if (!nvm_shape_tags_add(&a->out->shapes, output[i], NVM_CALLABLE_TAG_UNKNOWN)) goto done;
+            }
+            break;
+        }
         case OP_ARR_REMOVE: output[0] = stack[base]; break;
         case OP_ARR_SLICE:
             if (!nvm_shape_unify(&a->out->shapes, output[0], nvm_shape_new(&a->out->shapes, NVM_SHAPE_ARRAY)) ||

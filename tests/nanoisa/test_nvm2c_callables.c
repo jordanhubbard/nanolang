@@ -326,7 +326,35 @@ static void source_fixture(const char *path) {
     nvm_callable_destroy(&a); nvm_module_free(m);
 }
 
+static void sorted_elements_keep_string_provenance(void) {
+    NvmModule *m = assemble(
+        ".string text \"hi\"\n.import \"\" \"vm_array_sort\" array array\n"
+        ".function main 0 0 0 void 0\nPUSH_STR text\nARR_LITERAL 5 1\nCALL_EXTERN 0\n"
+        "PUSH_I64 0\nARR_GET\nAGG_PACK 0 0 0 1\nAGG_GET 0\nPOP\nRET\n.end\n", 1);
+    if (!m) return;
+    NvmCallableAnalysis a;
+    if (analyze(m, &a)) {
+        unsigned projections = 0;
+        for (uint32_t pc = 0; pc < m->functions[0].code_length;) {
+            DecodedInstruction in;
+            uint32_t size = isa_decode(m->code + m->functions[0].code_offset + pc,
+                m->functions[0].code_length - pc, &in);
+            CHECK(size != 0);
+            if (!size) break;
+            if (in.opcode == OP_AGG_GET) {
+                CHECK(nvm_callable_projection_tags(&a, 0, pc) == (1u << TAG_STRING));
+                CHECK(nvm_callable_at(&a, 0, pc) == 0);
+                ++projections;
+            }
+            pc += size;
+        }
+        CHECK(projections == 1);
+    }
+    nvm_callable_destroy(&a); nvm_module_free(m);
+}
+
 int main(int argc, char **argv) {
+    sorted_elements_keep_string_provenance();
     direct_results_and_joins(); indirect_arguments_and_results();
     globals_loops_and_separate_producers(); aggregate_and_array_aliases();
     unresolved_and_refused(); stack_loop_and_zero_target(); map_aliases();

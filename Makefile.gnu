@@ -5047,6 +5047,21 @@ test-byte-conversion-stages: bootstrap3 nano_virt nano_vm nvm2c nvm2c-runtime
 	NANO_BYTE_COMPILER=$(CURDIR)/$(NANOC_STAGE2) python3 -m unittest -v tests.test_byte_conversion_contracts.SourceByteConversion
 
 test-units: test-byte-conversion-cseed
+# I exercise my original sorting fixture through both seeds and my Nano source compiler.
+.PHONY: test-array-sort-contracts test-array-sort-fresh test-array-sort-checker
+test-array-sort-contracts: $(BIN_DIR)/nanoc_match_or_source nano_virt nano_vm nvm2c nvm2c-runtime $(BIN_DIR)/nanoisa
+	@python3 -m unittest -v tests.test_array_sort_contracts.CSeedSortContracts \
+		tests.test_array_sort_contracts.NanoSourceSortContracts tests.test_array_sort_contracts.RawSortContracts
+
+test-array-sort-fresh: bootstrap3 nano_virt nano_vm nvm2c nvm2c-runtime
+	@python3 -m unittest -v tests.test_array_sort_contracts.Stage1SortContracts \
+		tests.test_array_sort_contracts.Stage2SortContracts
+
+test-array-sort-checker: $(COMPILER_C)
+	@mkdir -p .test_output/array-sort-checker
+	NANO_SHADOW_TRACE=1 $(BOOTSTRAP_ENV) $(TIMEOUT_CMD) $(COMPILER_C) \
+		$(SRC_NANO_DIR)/typecheck_driver.nano --keep-c -o .test_output/array-sort-checker/checker
+	$(TIMEOUT_CMD) .test_output/array-sort-checker/checker
 
 .PHONY: test-async-cseed-contracts test-async-source-contracts
 test-async-cseed-contracts: nano_virt nano_vm nvm2c nvm2c-runtime

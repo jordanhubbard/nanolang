@@ -75,9 +75,12 @@ records the download, checksum, package metadata and Debian quickstart.
 ## My scalar array sort source routes (#1109)
 
 - [x] I retain the two original failures and the unchanged whole fixture in my [array sort contract](SOURCE_ARRAY_SORT_CONTRACT.md).
+- [ ] Under #1093 I port the existing typed reverse and first-match search lowering needed by the unchanged array fixture. I keep its wider qualification under #1093.
 - [ ] I carry exact scalar and nominal element identity from the source checker through native storage analysis. I admit the closed `vm_array_sort` builtin and keep its generated programs free of a foreign host descriptor.
 - [ ] I run the original fixture, checker entry assertions, independent source/VM/sanitized-native controls, and the original C/alias/translator gates.
 - [ ] I qualify sorting through both fresh stages on Linux and Apple. I keep the original-route selections and budgets under #1081.
+- [ ] Under #1814 I require my C seed checker to refuse scalar, nested, record and callable sort operands and mistyped result bindings before publication. My seed VM producer currently accepts these source forms.
+- [ ] I replay the checker creation deadline under #1065. My first Linux attempt reaches the sort-entry shadow after completing the sort checker dependency shadows, then hits the unchanged ten-second supervisor.
 
 ## My binary-string source routes (#1114)
 

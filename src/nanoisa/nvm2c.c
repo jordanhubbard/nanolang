@@ -132,6 +132,11 @@ static int boxable_record_array(uint8_t kind) {
     return word_array_storage(kind) || kind == NVM2C_VK_SARR || kind == NVM2C_VK_RARR;
 }
 
+static int sortable_array_storage(uint8_t kind) {
+    return kind == NVM2C_VK_ARR || kind == NVM2C_VK_U8ARR ||
+           kind == NVM2C_VK_FARR || kind == NVM2C_VK_BARR || kind == NVM2C_VK_SARR;
+}
+
 static int record_array_unboxes(uint8_t destination, uint8_t source) {
     return source == NVM2C_VK_VALUE &&
         (word_array_storage(destination) || destination == NVM2C_VK_SARR);
@@ -489,6 +494,7 @@ typedef struct {
 
 /* I recognize my builtin namespace, not arbitrary libraries exporting a name. */
 static const Nvm2cHost host_adapters[] = {
+    {"vm_array_sort", "nhost_array_sort", 1, TAG_ARRAY, TAG_ARRAY},
     {"strlen", "nhost_strlen", 1, TAG_STRING, TAG_INT},
     {"vm_str_index_of", "nhost_str_index_of", 2, TAG_STRING, TAG_INT},
     {"vm_str_last_index_of", "nhost_str_last_index_of", 2, TAG_STRING, TAG_INT},
@@ -550,6 +556,10 @@ static bool byte_array_result_adapter(const Nvm2cHost *host) {
 
 static bool string_from_bytes_adapter(const Nvm2cHost *host) {
     return host && !strcmp(host->c_name, "nhost_string_from_bytes");
+}
+
+static bool array_sort_adapter(const Nvm2cHost *host) {
+    return host && !strcmp(host->c_name, "nhost_array_sort");
 }
 
 static bool string_join_adapter(const Nvm2cHost *host) {
@@ -3179,6 +3189,29 @@ static int classify_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t id
                 return 0;
             }
             if (context_artifact_adapter(host)) b->has_maps = 1;
+            if (array_sort_adapter(host)) {
+                Nvm2cSimSlot array;
+                if (!sim_pop(b, idx, stk, &sp, &array)) return 0;
+                NvmShapeId original = checked_array_payload(b, &array);
+                if (!shape_type(b, original, NVM_SHAPE_ARRAY)) return 0;
+                uint8_t kind = resolved_shape_kind(b, original);
+                /* I defer unresolved parameter shapes until the whole-program
+                 * conversion solver runs. Emission still requires an exact
+                 * supported input/result family; unknown is not an integer default. */
+                if (kind != NVM2C_VK_UNK && !sortable_array_storage(kind)) {
+                    nvm2c_fail(b, "I require proven flat scalar array_sort storage (function %u, input %u, shape %u)",
+                        idx, array.kind, kind); return 0;
+                }
+                if (kind != NVM2C_VK_UNK) mark_origin(local_kind, nloc, array.origin, kind);
+                array.kind = kind;
+                array.origin = -1;
+                array.scalar_tags = 0;
+                array.shape = shape_variable(b, b->shape_current);
+                if (!shape_type(b, array.shape, NVM_SHAPE_ARRAY) ||
+                    !shape_equal(b, shape_child(b, array.shape, 0), shape_child(b, original, 0)) ||
+                    !sim_push_slot(b, idx, stk, &sp, array)) return 0;
+                break;
+            }
             for (uint8_t p = 0; p < host->argc; ++p) {
                 Nvm2cSimSlot arg;
                 if (!sim_pop(b, idx, stk, &sp, &arg)) return 0;
@@ -6586,7 +6619,20 @@ static void emit_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t idx,
                 goto done;
             }
             char expression[256];
-            if (string_from_bytes_adapter(host)) {
+            uint8_t sort_kind = NVM2C_VK_UNK;
+            if (array_sort_adapter(host)) {
+                sort_kind = resolved_shape_kind(b, b->shape_outputs[idx][start]);
+                if (!sortable_array_storage(sort_kind)) {
+                    nvm2c_fail(b, "I require proven flat scalar array_sort result storage"); goto done;
+                }
+                int receiver = stack_pop_expect(b, &st, sort_kind, "scalar array_sort receiver");
+                if (b->failed) goto done;
+                unsigned selector = sort_kind == NVM2C_VK_SARR ? 4 : sort_kind == NVM2C_VK_BARR ? 3 :
+                    sort_kind == NVM2C_VK_FARR ? 2 : sort_kind == NVM2C_VK_U8ARR ? 1 : 0;
+                snprintf(expression, sizeof expression, "(%s)nhost_array_sort(%u, %s[%d])",
+                    sort_kind == NVM2C_VK_SARR ? "nsarr_t" : "narr_t", selector,
+                    stack_array_name(sort_kind), receiver);
+            } else if (string_from_bytes_adapter(host)) {
                 int bytes = stack_pop_expect(b, &st, NVM2C_VK_U8ARR, "vm_string_from_bytes");
                 if (b->failed) goto done;
                 snprintf(expression, sizeof expression, "%s(a[%d])", host->c_name, bytes);
@@ -6668,6 +6714,10 @@ static void emit_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t idx,
             else if (host->result == TAG_OPAQUE) stack_push_value(b, &st, expression);
             else if (regex_integer_array(host)) stack_push_iarray(b, &st, expression, NVM2C_VK_ARR);
             else if (byte_array_result_adapter(host)) stack_push_iarray(b, &st, expression, NVM2C_VK_U8ARR);
+            else if (sort_kind != NVM2C_VK_UNK) {
+                if (sort_kind == NVM2C_VK_SARR) stack_push_sarr(b, &st, expression);
+                else stack_push_iarray(b, &st, expression, sort_kind);
+            }
             else if (host->result == TAG_ARRAY) stack_push_sarr(b, &st, expression);
             else if (host->result == TAG_STRING) stack_push_str(b, &st, expression);
             else if (host->result == TAG_BOOL) stack_push_bool(b, &st, expression);
@@ -6984,6 +7034,63 @@ static void emit_nstr_trim(Nvm2cBuf *b) {
         "    char *result = nstr_allocate(end - start);\n"
         "    memcpy(result, src + start, end - start);\n"
         "    return result;\n}\n\n");
+}
+
+static void emit_array_sort(Nvm2cBuf *b) {
+    nvm2c_puts(b,
+        "#include <stdbool.h>\n"
+        "#include <math.h>\n"
+        "#ifdef __cplusplus\n"
+        "extern \"C\" {\n"
+        "#endif\n"
+        "extern bool nl_utf8_validate(const char *, size_t, size_t *);\n"
+        "#ifdef __cplusplus\n"
+        "}\n"
+        "#endif\n"
+        "static int nsort_int_compare(const void *left, const void *right) {\n"
+        "    int64_t a, z; memcpy(&a, left, sizeof a); memcpy(&z, right, sizeof z);\n"
+        "    return (a > z) - (a < z);\n"
+        "}\n"
+        "static int nsort_float_compare(const void *left, const void *right) {\n"
+        "    double a, z; memcpy(&a, left, sizeof a); memcpy(&z, right, sizeof z);\n"
+        "    if (isnan(a) || isnan(z)) return isnan(a) ? (isnan(z) ? 0 : 1) : -1;\n"
+        "    return (a > z) - (a < z);\n"
+        "}\n"
+        "static int nsort_string_compare(const void *left, const void *right) {\n"
+        "    return strcmp(*(const char *const *)left, *(const char *const *)right);\n"
+        "}\n"
+        "static void *nhost_array_sort(unsigned kind, void *raw) {\n"
+        "    if (!raw || kind > 4) NVM2C_ABORT();\n"
+        "    if (kind == 4) {\n"
+        "        nsarr_t source = raw;\n"
+        "        if (source->len > INT64_MAX || (source->len && !source->data) ||\n"
+        "            (source->owner && (source->owner->data != source->data || source->len > source->owner->cap))) NVM2C_ABORT();\n"
+        "        for (size_t i = 0; i < source->len; ++i)\n"
+        "            if (!source->data[i] || !nl_utf8_validate(source->data[i], strlen(source->data[i]), NULL)) NVM2C_ABORT();\n"
+        "        nsarr_t result = nsarr_new();\n"
+        "        nsarr_reserve(result, source->len);\n"
+        "        if (source->len) memcpy(result->data, source->data, source->len * sizeof *source->data);\n"
+        "        result->len = source->len;\n"
+        "        if (result->len > 1) qsort(result->data, result->len, sizeof *result->data, nsort_string_compare);\n"
+        "        return result;\n"
+        "    }\n"
+        "    narr_t source = raw;\n"
+        "    if (source->len > INT64_MAX || (source->len && !source->data) ||\n"
+        "        (source->owner && (source->owner->data != source->data || source->len > source->owner->cap))) NVM2C_ABORT();\n"
+        "    if (kind == 1 || kind == 3) {\n"
+        "        int64_t limit = kind == 1 ? 255 : 1;\n"
+        "        for (size_t i = 0; i < source->len; ++i)\n"
+        "            if (source->data[i] < 0 || source->data[i] > limit) NVM2C_ABORT();\n"
+        "    }\n"
+        "    narr_t result = narr_new();\n"
+        "    narr_reserve(result, source->len);\n"
+        "    if (source->len) memcpy(result->data, source->data, source->len * sizeof *source->data);\n"
+        "    result->len = source->len;\n"
+        "    if (result->len > 1) qsort(result->data, result->len, sizeof *result->data,\n"
+        "        kind == 2 ? nsort_float_compare : nsort_int_compare);\n"
+        "    return result;\n"
+        "}\n"
+    );
 }
 
 static void emit_nstr_substr(Nvm2cBuf *b) {
@@ -7940,7 +8047,7 @@ static void emit_walk_adapters(Nvm2cBuf *b, const NvmModule *mod) {
     bool emitted = false, collection_emitted = false;
     for (uint32_t i = 0; i < mod->import_count; ++i) {
         const Nvm2cHost *host = import_host(mod, i);
-        if (!host || host->result != TAG_ARRAY || byte_array_result_adapter(host) || regex_adapter_contract(host)) continue;
+        if (!host || host->result != TAG_ARRAY || byte_array_result_adapter(host) || regex_adapter_contract(host) || array_sort_adapter(host)) continue;
         if (!emitted) {
             emitted = true;
             nvm2c_puts(b, "#include <dlfcn.h>\n");
@@ -8381,7 +8488,7 @@ static char *nvm2c_emit_core(const NvmModule *mod, char *err, size_t err_len
         module_has_opcode(mod, OP_ARR_PUSH) || module_has_opcode(mod, OP_ARR_GET) ||
         module_has_opcode(mod, OP_ARR_SET) || module_has_opcode(mod, OP_ARR_LEN) || module_has_opcode(mod, OP_ARR_SLICE) || module_has_opcode(mod, OP_ARR_REMOVE) || module_has_opcode(mod, OP_ARR_POP) ||
         module_uses_host(mod, "nhost_walk") || module_uses_host(mod, "nhost_bytes_from_string") ||
-        module_uses_host(mod, "nhost_file_read_bytes");
+        module_uses_host(mod, "nhost_file_read_bytes") || module_uses_host(mod, "nhost_array_sort");
     for (uint32_t f = 0; f < mod->function_count; ++f) {
         if (mod->functions[f].result_tag == TAG_ARRAY) b.has_owned_aggregates = 1;
         if (mod->function_param_types && mod->function_param_types[f])
@@ -8757,14 +8864,15 @@ static char *nvm2c_emit_core(const NvmModule *mod, char *err, size_t err_len
         int need_arr_slice = module_has_opcode(mod, OP_ARR_SLICE);
         int need_arr_get = module_has_opcode(mod, OP_ARR_GET);
         int need_arr_push = module_has_opcode(mod, OP_ARR_PUSH);
-        int need_iarr_new = module_has_array_constructor(&b, mod, kinds, NVM2C_VK_ARR) ||
+        int need_sort = module_uses_host(mod, "nhost_array_sort");
+        int need_iarr_new = need_sort || module_has_array_constructor(&b, mod, kinds, NVM2C_VK_ARR) ||
             module_has_array_constructor(&b, mod, kinds, NVM2C_VK_BARR) ||
             module_has_array_constructor(&b, mod, kinds, NVM2C_VK_FARR) ||
             module_has_array_constructor(&b, mod, kinds, NVM2C_VK_FNARR) ||
             module_has_array_constructor(&b, mod, kinds, NVM2C_VK_U8ARR) ||
             module_has_array_constructor(&b, mod, kinds, NVM2C_VK_NARR) ||
             module_has_arr_op_tag(mod, OP_ARR_LITERAL, TAG_ARRAY);
-        int need_sarr_new = module_has_array_constructor(&b, mod, kinds, NVM2C_VK_SARR);
+        int need_sarr_new = need_sort || module_has_array_constructor(&b, mod, kinds, NVM2C_VK_SARR);
         int need_iarr_lit = module_has_arr_op_tag(mod, OP_ARR_LITERAL, TAG_INT) ||
             module_has_arr_op_tag(mod, OP_ARR_LITERAL, TAG_U8) ||
             module_has_arr_op_tag(mod, OP_ARR_LITERAL, TAG_BOOL) ||
@@ -9199,6 +9307,7 @@ static char *nvm2c_emit_core(const NvmModule *mod, char *err, size_t err_len
         if (module_uses_host(mod, "nhost_string_from_bytes")) emit_host_string_from_bytes(&b);
         if (module_uses_host(mod, "nhost_str_join")) emit_host_str_join(&b);
         emit_regex_adapters(&b, mod);
+        if (need_sort) emit_array_sort(&b);
         emit_walk_adapters(&b, mod);
         emit_scalar_artifact_adapters(&b, mod);
         emit_typed_artifact_adapters(&b, mod);
@@ -9418,6 +9527,7 @@ static char *nvm2c_emit_core(const NvmModule *mod, char *err, size_t err_len
             "    (void)nvalue_require_int_array; (void)nvalue_array_len; (void)nvalue_array_get; (void)nvalue_array_set; (void)nvalue_array_push;\n"
             "    (void)nmap_has; (void)nmap_len; (void)nmap_delete; (void)nmap_collect;\n"
             "    (void)nroot_reset; (void)nmap_collect_if_needed;\n");
+        if (module_uses_host(mod, "nhost_array_sort")) nvm2c_puts(&b, "    (void)nhost_array_sort;\n");
         if (need_byte_integer) nvm2c_puts(&b, "    (void)nvalue_require_byte_integer;\n");
         if (b.has_owned_aggregates) nvm2c_puts(&b,
             "    (void)nagg_add; (void)nagg_drop;\n");
@@ -9446,7 +9556,7 @@ static char *nvm2c_emit_core(const NvmModule *mod, char *err, size_t err_len
         if ((module_has_arr_op_tag(mod, OP_ARR_LITERAL, TAG_STRUCT) || module_has_arr_op_tag(mod, OP_ARR_LITERAL, TAG_UNION) || module_has_arr_op_tag(mod, OP_ARR_LITERAL, TAG_TUPLE))) nvm2c_puts(&b, "    (void)nrarr_push;\n");
         for (uint32_t i = 0; i < mod->import_count; ++i) {
             const Nvm2cHost *host = import_host(mod, i);
-            if (host && host->result == TAG_ARRAY && !byte_array_result_adapter(host) && !regex_adapter_contract(host))
+            if (host && host->result == TAG_ARRAY && !byte_array_result_adapter(host) && !regex_adapter_contract(host) && !array_sort_adapter(host))
                 nvm2c_printf(&b, "    (void)nhost_walk_%u;\n", i);
             if (regex_adapter_contract(host))
                 nvm2c_printf(&b, "    (void)%s;\n", host->c_name); /* repeats are harmless */

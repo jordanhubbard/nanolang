@@ -1,5 +1,5 @@
 from "src_nano/compiler/checked_borrow_facts.nano" import borrow_fact_lookup, field_read_fact_lookup, field_write_fact_lookup
-from "src_nano/typecheck.nano" import frontend_advisory_effects, typecheck_for_immediate_emission
+from "src_nano/typecheck.nano" import frontend_advisory_effects, typecheck_for_immediate_emission, array_sort_type_supported
 from "src_nano/compiler/effect_declarations.nano" import effect_decl_index, effect_operation_index, effect_handler_owner
 import "src_nano/compiler/generic_types.nano"
 from "src_nano/compiler/function_signature.nano" import function_type_parts
@@ -1394,12 +1394,16 @@ shadow nisa_tuple_elements {
 
 fn nisa_is_arr_builtin(name: string) -> bool {
     if (== name "array_slice") { return true }
+    if (or (== name "array_reverse") (or (== name "array_contains") (== name "array_index_of"))) { return true }
     return (or (== name "array_new") (or (== name "array_set") (or (== name "array_length")
                (or (== name "array_get")
                    (or (== name "array_push") (== name "at"))))))
 }
 
 shadow nisa_is_arr_builtin {
+    assert (nisa_is_arr_builtin "array_reverse")
+    assert (nisa_is_arr_builtin "array_contains")
+    assert (nisa_is_arr_builtin "array_index_of")
     assert (nisa_is_arr_builtin "array_slice")
     assert (nisa_is_arr_builtin "array_new")
     assert (nisa_is_arr_builtin "array_length")
@@ -3378,6 +3382,7 @@ shadow nisa_regex_result {
 
 # I name a bounded host ABI. Other externs need an explicit future contract.
 fn nisa_host_result(name: string) -> string {
+    if (== name "vm_array_sort") { return "array" }
     if (!= (nisa_regex_result name) "") { return (nisa_regex_result name) }
     if (== name "vm_bytes_from_string") { return "array<u8>" }
     if (or (== name "vm_string_from_bytes") (== name "vm_str_join")) { return "string" }
@@ -3408,6 +3413,7 @@ fn nisa_host_result(name: string) -> string {
 shadow nisa_host_result {
     assert (== (nisa_host_result "vm_bytes_from_string") "array<u8>")
     assert (== (nisa_host_result "vm_string_from_bytes") "string")
+    assert (== (nisa_host_result "vm_array_sort") "array")
     assert (== (nisa_host_result "vm_str_join") "string")
     assert (== (nisa_host_result "vm_file_read_bytes") "array<u8>")
     assert (== (nisa_host_result "vm_str_index_of") "int")
@@ -3466,6 +3472,7 @@ shadow nisa_host_parameter_at {
 
 fn nisa_host_parameter(name: string) -> string {
     if (== name "vm_string_from_bytes") { return "array<u8>" }
+    if (== name "vm_array_sort") { return "array" }
     if (== name "atan") { return "float" }
     if (<= (nisa_host_arity name) 0) { return "" }
     if (or (== name "vm_is_alnum") (or (== name "get_argv") (== name "vm_string_from_char"))) { return "int" }
@@ -3474,6 +3481,7 @@ fn nisa_host_parameter(name: string) -> string {
 shadow nisa_host_parameter {
     assert (== (nisa_host_parameter "vm_bytes_from_string") "string")
     assert (== (nisa_host_parameter "vm_string_from_bytes") "array<u8>")
+    assert (== (nisa_host_parameter "vm_array_sort") "array")
     assert (== (nisa_host_parameter "vm_file_read_bytes") "string")
     assert (== (nisa_host_parameter "strlen") "string")
     assert (== (nisa_host_parameter "atan") "float")
@@ -3487,6 +3495,7 @@ shadow nisa_host_parameter {
 fn nisa_builtin_host_symbol(name: string) -> string {
     if (== name "bytes_from_string") { return "vm_bytes_from_string" }
     if (== name "string_from_bytes") { return "vm_string_from_bytes" }
+    if (== name "array_sort") { return "vm_array_sort" }
     if (== name "str_join") { return "vm_str_join" }
     let names: array<string> = ["is_alnum", "string_from_char", "getenv", "getcwd", "chdir", "file_read", "file_read_bytes", "file_write", "file_exists", "dir_exists", "dir_create", "tmp_dir", "mktemp", "mktemp_dir", "setenv", "str_index_of", "str_last_index_of"]
     let mut i: int = 0
@@ -3499,6 +3508,7 @@ fn nisa_builtin_host_symbol(name: string) -> string {
 shadow nisa_builtin_host_symbol {
     assert (== (nisa_builtin_host_symbol "bytes_from_string") "vm_bytes_from_string")
     assert (== (nisa_builtin_host_symbol "string_from_bytes") "vm_string_from_bytes")
+    assert (== (nisa_builtin_host_symbol "array_sort") "vm_array_sort")
     assert (== (nisa_builtin_host_symbol "str_join") "vm_str_join")
     assert (== (nisa_builtin_host_symbol "file_read_bytes") "vm_file_read_bytes")
     assert (== (nisa_builtin_host_symbol "str_index_of") "vm_str_index_of")
@@ -3511,11 +3521,13 @@ shadow nisa_builtin_host_symbol {
 }
 
 fn nisa_call_host_symbol(parser: Parser, name: string) -> string {
+    if (== name "vm_array_sort") { return "" }
     let index: int = (nisa_fn_index parser name)
     if (>= index 0) {
         let function: ASTFunction = (parser_get_function parser index)
         if (>= function.body 0) { return "" }
         if (or (== name "bytes_from_string") (== name "string_from_bytes")) { return "" }
+        if (== name "array_sort") { return "" }
     }
     let builtin: string = (nisa_builtin_host_symbol name)
     if (!= builtin "") { return builtin }
@@ -4348,12 +4360,17 @@ fn nisa_emit_host_call(parser: Parser, call: ASTCall, symbol: string) -> string 
     while (< i call.arg_count) {
         let argument: ASTStmtRef = (parser_get_call_arg parser (+ call.arg_start i))
         let expected: string = (nisa_host_parameter_at symbol i)
-        let mut contextual_array: bool = (and (str_starts_with expected "array<") (== argument.node_type ParseNodeType.PNODE_ARRAY_LITERAL))
-        if (and contextual_array (== symbol "vm_string_from_bytes")) {
-            set contextual_array (== (parser_get_array_literal parser argument.node_id).element_count 0)
-        }
-        if (and (not contextual_array) (!= (nisa_expr_type parser argument.node_id argument.node_type) expected)) {
-            return (nisa_fail "host call parameter type mismatch")
+        if (== symbol "vm_array_sort") {
+            let actual: string = (nisa_expr_type parser argument.node_id argument.node_type)
+            if (not (array_sort_type_supported parser actual)) { return (nisa_fail "I require one flat scalar array operand for array_sort.") }
+        } else {
+            let mut contextual_array: bool = (and (str_starts_with expected "array<") (== argument.node_type ParseNodeType.PNODE_ARRAY_LITERAL))
+            if (and contextual_array (== symbol "vm_string_from_bytes")) {
+                set contextual_array (== (parser_get_array_literal parser argument.node_id).element_count 0)
+            }
+            if (and (not contextual_array) (!= (nisa_expr_type parser argument.node_id argument.node_type) expected)) {
+                return (nisa_fail "host call parameter type mismatch")
+            }
         }
         set i (+ i 1)
     }
@@ -4381,6 +4398,11 @@ fn nisa_emit_host_call(parser: Parser, call: ASTCall, symbol: string) -> string 
     return (+ arguments (nisa_line_imm "CALL_EXTERN" (int_to_string index)))
 }
 shadow nisa_emit_host_call {
+    let sorted: string = (nanoisa_emit_nasm "fn main()->int{let values:array<float> = (array_sort [2.5,1.5]) return 0}")
+    assert nisa_ok
+    assert (str_contains sorted ".import \"\" \"vm_array_sort\" array array")
+    assert (== (nanoisa_emit_nasm "fn main()->int{(array_sort true) return 0}") "")
+    let sort_reset: int = (nisa_reset)
     let bytes: string = (nanoisa_emit_nasm "fn main()->int{let bytes:array<u8> = (bytes_from_string \"Hi\") return (array_length bytes)}")
     assert nisa_ok
     assert (str_contains bytes ".import \"\" \"vm_bytes_from_string\" array string")
@@ -4831,6 +4853,7 @@ fn nisa_expr_type(parser: Parser, node_id: int, node_type: int) -> string {
         }
         if (and (str_starts_with element "array<") (nisa_type_ok parser element)) { return (+ "array<" (+ element ">")) }
         if (== element "float") { return "array<float>" }
+        if (== element "u8") { return "array<u8>" }
         if (nisa_function_type_ok parser element) { return (+ "array<" (+ element ">")) }
         if (or (== element "bool") (or (== element "int") (or (== element "string") (or (>= (nisa_enum_index parser element) 0) (nisa_is_pin_record parser element))))) { return (+ "array<" (+ element ">")) }
         return ""
@@ -4895,6 +4918,20 @@ fn nisa_expr_type(parser: Parser, node_id: int, node_type: int) -> string {
             return "bool"
         }
         if (< (nisa_call_index parser call) 0) {
+            if (== target_name "array_sort") {
+                if (!= call.arg_count 1) { return "" }
+                let receiver: ASTStmtRef = (parser_get_call_arg parser call.arg_start)
+                let result: string = (nisa_expr_type parser receiver.node_id receiver.node_type)
+                if (array_sort_type_supported parser result) { return result }
+                return ""
+            }
+            if (or (== target_name "array_reverse") (or (== target_name "array_contains") (== target_name "array_index_of"))) {
+                let container: string = (nisa_array_search_container parser call target_name)
+                if (== container "") { return "" }
+                if (== target_name "array_reverse") { return container }
+                if (== target_name "array_contains") { return "bool" }
+                return "int"
+            }
             if (nisa_functional_name target_name) { return (nisa_functional_result parser call target_name) }
             if (and (== target_name "abs") (== call.arg_count 1)) {
                 let operand: ASTStmtRef = (parser_get_call_arg parser call.arg_start)
@@ -5001,6 +5038,11 @@ fn nisa_expr_type(parser: Parser, node_id: int, node_type: int) -> string {
 }
 
 shadow nisa_expr_type {
+    let byte_literal_reset: int = (nisa_reset)
+    let byte_literal_tokens: List<LexerToken> = (tokenize_string "fn values(value:u8)->array<u8>{return [value]}" "byte-literal.nano" (diag_list_new))
+    let byte_literal_parser: Parser = (parse_program byte_literal_tokens (list_LexerToken_length byte_literal_tokens) "byte-literal.nano")
+    set nisa_names ["value"] set nisa_types ["u8"]
+    assert (== (nisa_expr_type byte_literal_parser 0 ParseNodeType.PNODE_ARRAY_LITERAL) "array<u8>")
     let scalar_reset: int = (nisa_reset)
     let scalar_tokens: List<LexerToken> = (tokenize_string "fn add(left:u8,right:u8)->int{return (+ left right)}" "byte-arithmetic.nano" (diag_list_new))
     let scalar_parser: Parser = (parse_program scalar_tokens (list_LexerToken_length scalar_tokens) "byte-arithmetic.nano")
@@ -5907,6 +5949,128 @@ shadow nisa_emit_range {
 }
 
 # I clamp each bound before adding, preserving signed extremes without overflow.
+fn nisa_array_search_container(parser: Parser, call: ASTCall, name: string) -> string {
+    let mut count: int = 2
+    if (== name "array_reverse") { set count 1 }
+    if (!= call.arg_count count) { return "" }
+    let source: ASTStmtRef = (parser_get_call_arg parser call.arg_start)
+    let container: string = (nisa_expr_type parser source.node_id source.node_type)
+    if (not (and (str_starts_with container "array<") (nisa_type_ok parser container))) { return "" }
+    if (== count 2) {
+        let needle: ASTStmtRef = (parser_get_call_arg parser (+ call.arg_start 1))
+        if (not (nisa_value_type_matches parser (nisa_expr_type parser needle.node_id needle.node_type) (nisa_element_type parser container))) { return "" }
+    }
+    return container
+}
+shadow nisa_array_search_container {
+    let reset: int = (nisa_reset)
+    let tokens: List<LexerToken> = (tokenize_string "fn main()->array<string>{return (array_reverse [\"a\",\"b\"])}" "reverse.nano" (diag_list_new))
+    let parser: Parser = (parse_program tokens (list_LexerToken_length tokens) "reverse.nano")
+    let function: ASTFunction = (parser_get_function parser 0)
+    let block: ASTBlock = (parser_get_block parser function.body)
+    let returned: ASTReturn = (parser_get_return parser (list_ASTStmtRef_get block.statements 0).node_id)
+    assert (== (nisa_array_search_container parser (parser_get_call parser returned.value) "array_reverse") "array<string>")
+    assert (== (nisa_array_search_container parser (parser_get_call parser returned.value) "array_index_of") "")
+}
+
+fn nisa_emit_array_search(parser: Parser, call: ASTCall, name: string) -> string {
+    let container: string = (nisa_array_search_container parser call name)
+    if (== container "") { return (nisa_fail "I require the declared array operation arity and exact operand types") }
+    let reverse: bool = (== name "array_reverse")
+    let source: ASTStmtRef = (parser_get_call_arg parser call.arg_start)
+    let mut text: string = (nisa_emit_expr parser source.node_id source.node_type)
+    let stored: string = (nisa_temp_local container)
+    set text (+ text (nisa_line_imm "STORE_LOCAL" stored))
+    let mut needle: string = ""
+    if (not reverse) {
+        let value: ASTStmtRef = (parser_get_call_arg parser (+ call.arg_start 1))
+        set text (+ text (nisa_emit_expected_expr parser value.node_id value.node_type (nisa_element_type parser container)))
+        set needle (nisa_temp_local (nisa_element_type parser container))
+        set text (+ text (nisa_line_imm "STORE_LOCAL" needle))
+    }
+    let length: string = (nisa_temp_local "int")
+    let index: string = (nisa_temp_local "int")
+    let mut result: string = ""
+    set text (+ text (nisa_line_imm "LOAD_LOCAL" stored))
+    set text (+ text (nisa_line "ARR_LEN"))
+    set text (+ text (nisa_line_imm "STORE_LOCAL" length))
+    if reverse {
+        set result (nisa_temp_local container)
+        set text (+ text (nisa_line_imm "LOAD_LOCAL" length))
+        set text (+ text (nisa_line_imm "STORE_LOCAL" index))
+        set text (+ text (nisa_line_imm "LOAD_LOCAL" stored))
+        set text (+ text (nisa_line_imm "PUSH_I64" "0"))
+        set text (+ text (nisa_line_imm "PUSH_I64" "0"))
+        set text (+ text (nisa_line "ARR_SLICE"))
+    } else {
+        set result (nisa_temp_local "int")
+        set text (+ text (nisa_line_imm "PUSH_I64" "0"))
+        set text (+ text (nisa_line_imm "STORE_LOCAL" index))
+        set text (+ text (nisa_line_imm "PUSH_I64" "-1"))
+    }
+    set text (+ text (nisa_line_imm "STORE_LOCAL" result))
+    let top: string = (nisa_fresh)
+    let end: string = (nisa_fresh)
+    let next: string = (nisa_fresh)
+    set text (+ text (nisa_label_line top))
+    set text (+ text (nisa_line_imm "LOAD_LOCAL" index))
+    if reverse {
+        set text (+ text (nisa_line_imm "PUSH_I64" "0"))
+        set text (+ text (nisa_line "I64_GT_S"))
+    } else {
+        set text (+ text (nisa_line_imm "LOAD_LOCAL" length))
+        set text (+ text (nisa_line "I64_LT_S"))
+    }
+    set text (+ text (nisa_line_imm "JMP_FALSE" end))
+    if reverse {
+        set text (+ text (nisa_line_imm "LOAD_LOCAL" index))
+        set text (+ text (nisa_line_imm "PUSH_I64" "1"))
+        set text (+ text (nisa_line "I64_SUB"))
+        set text (+ text (nisa_line_imm "STORE_LOCAL" index))
+        set text (+ text (nisa_line_imm "LOAD_LOCAL" result))
+    }
+    set text (+ text (nisa_line_imm "LOAD_LOCAL" stored))
+    set text (+ text (nisa_line_imm "LOAD_LOCAL" index))
+    set text (+ text (nisa_line "ARR_GET"))
+    if reverse {
+        set text (+ text (nisa_line "ARR_PUSH"))
+        set text (+ text (nisa_line_imm "STORE_LOCAL" result))
+    } else {
+        set text (+ text (nisa_line_imm "LOAD_LOCAL" needle))
+        set text (+ text (nisa_line "EQ"))
+        set text (+ text (nisa_line_imm "JMP_FALSE" next))
+        set text (+ text (nisa_line_imm "LOAD_LOCAL" index))
+        set text (+ text (nisa_line_imm "STORE_LOCAL" result))
+        set text (+ text (nisa_line_imm "JMP" end))
+        set text (+ text (nisa_label_line next))
+        set text (+ text (nisa_increment_local index))
+    }
+    set text (+ text (nisa_line_imm "JMP" top))
+    set text (+ text (nisa_label_line end))
+    set text (+ text (nisa_line_imm "LOAD_LOCAL" result))
+    if (== name "array_contains") {
+        set text (+ text (nisa_line_imm "PUSH_I64" "0"))
+        set text (+ text (nisa_line "I64_GE_S"))
+    }
+    return text
+}
+shadow nisa_emit_array_search {
+    let reversed: string = (nanoisa_emit_nasm "fn main()->int{let words:array<string> = (array_reverse [\"a\",\"b\"]) return (array_length words)}")
+    assert nisa_ok
+    assert (str_contains reversed "ARR_SLICE")
+    assert (str_contains reversed "ARR_PUSH")
+    let found: string = (nanoisa_emit_nasm "fn main()->int{return (array_index_of [1,2,1] 1)}")
+    assert nisa_ok
+    assert (str_contains found "EQ")
+    assert (str_contains found "PUSH_I64 -1")
+    let contains: string = (nanoisa_emit_nasm "fn main()->bool{return (array_contains [true,false] false)}")
+    assert nisa_ok
+    assert (str_contains contains "I64_GE_S")
+    assert (== (nanoisa_emit_nasm "fn main()->int{return (array_index_of [1] true)}") "")
+    assert (== (nanoisa_emit_nasm "fn main()->int{return (array_reverse 7)}") "")
+    let reset: int = (nisa_reset)
+}
+
 fn nisa_emit_array_slice(parser: Parser, call: ASTCall) -> string {
     if (!= call.arg_count 3) { return (nisa_fail "I require an array, start and length for array_slice") }
     let source: ASTStmtRef = (parser_get_call_arg parser call.arg_start)
@@ -6730,6 +6894,7 @@ fn nisa_emit_call(parser: Parser, call: ASTCall) -> string {
     if (< declared_index 0) {
         if (nisa_is_list_free function_name) { return (nisa_emit_list_free parser call function_name) }
         if (== function_name "array_slice") { return (nisa_emit_array_slice parser call) }
+        if (or (== function_name "array_reverse") (or (== function_name "array_contains") (== function_name "array_index_of"))) { return (nisa_emit_array_search parser call function_name) }
         if (nisa_is_list_insert function_name) { return (nisa_emit_list_insert parser call function_name) }
         if (> (nisa_list_removal function_name) 0) { return (nisa_emit_list_removal parser call function_name) }
         if (== function_name "abs") { return (nisa_emit_abs parser call) }

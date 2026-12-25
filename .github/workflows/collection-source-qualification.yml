@@ -17,6 +17,11 @@ on:
       - tests/test_bytes_conversion.nano
       - tests/test_async_source_contracts.py
       - tests/test_legacy_bang_contracts.py
+      - tests/test_array_sort_contracts.py
+      - tests/test_stdlib_arrays.nano
+      - src/nanoisa/nvm2c.c
+      - src/nanoisa/nvm2c_callables.c
+      - src_nano/typecheck_driver.nano
       - tests/test_direct_function_import_visibility.py
       - tests/test_async.nano
       - tests/test_symbol_scoping.nano
@@ -93,7 +98,29 @@ jobs:
             2>&1 | tee .test_output/collection-qualification/bootstrap.log
           shasum -a 256 bin/{nanoc_c,nano_virt,nano_vm,nvm2c,nanoisa,nano_aot_runtime.o,nanoc_seed.nvm,nanoc_stage{1,2},nanoc_stage{1,2}.nvm} \
             tests/test_hashmap_set_advanced.nano tests/test_async.nano tests/unit/test_match_orpatterns.nano \
+            tests/test_stdlib_arrays.nano \
             > .test_output/collection-qualification/products.sha256
+
+      - name: Qualify exact sorting through both seeds and the source compiler
+        if: always() && steps.bootstrap.outcome != 'skipped'
+        env:
+          CMD_TIMEOUT: '1800'
+        run: |
+          set -o pipefail
+          export NANO_NATIVE_TEST_CC="$CC"
+          make -f Makefile.gnu -k -j2 CC="$CC" test-array-sort-contracts test-array-sort-checker \
+            2>&1 | tee .test_output/collection-qualification/array-sort-components.log
+
+      - name: Qualify exact sorting through both fresh stages
+        if: always() && steps.bootstrap.outcome == 'success'
+        env:
+          CMD_TIMEOUT: '1800'
+          BOOTSTRAP_NANOISA_TIMEOUT: '5400'
+        run: |
+          set -o pipefail
+          export NANO_NATIVE_TEST_CC="$CC"
+          make -f Makefile.gnu CC="$CC" test-array-sort-fresh \
+            2>&1 | tee .test_output/collection-qualification/array-sort-fresh.log
 
       - name: Verify the original advanced case and collection boundary controls
         run: |
@@ -238,6 +265,7 @@ jobs:
             .test_output/bang-*/**/*.jsonl
             .test_output/bang-*/**/*.stdout
             .test_output/bang-*/**/*.stderr
+            .test_output/array-sort-*/
             .test_output/retirement/capture-toolchain.json
             bin/nanoc_bootstrap.json
             obj/bootstrap-nanoisa/run-*/manifest.json
