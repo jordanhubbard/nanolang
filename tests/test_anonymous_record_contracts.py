@@ -147,6 +147,31 @@ shadow main { assert (== (main) 0) }
             source.write_text(declarations + f"fn main() -> int {{ {statement} return 0 }}\n")
             self.assert_refusal(work, label, source)
 
+    def test_incompatible_named_record_values_preserve_output(self):
+        declarations = """struct Point { x: int }
+struct Other { x: int }
+struct Outer { child: Point }
+let global_other: Other = Other { x: 7 }
+fn make_other() -> Other { return Other { x: 7 } }
+shadow make_other { assert (== (make_other).x 7) }
+"""
+        cases = (
+            ("binding-reference", "", "let other: Other = (make_other) let bad: Point = other"),
+            ("binding-result", "", "let bad: Point = (make_other)"),
+            ("field-reference", "", "let other: Other = (make_other) let bad: Outer = { child: other }"),
+            ("field-result", "", "let bad: Outer = { child: (make_other) }"),
+            ("global-literal", "let bad: Point = Other { x: 7 }", ""),
+            ("global-reference", "let bad: Point = global_other", ""),
+            ("global-result", "let bad: Point = (make_other)", ""),
+        )
+        output = ROOT / ".test_output" / self.artifact_directory
+        output.mkdir(parents=True, exist_ok=True)
+        work = Path(tempfile.mkdtemp(prefix="named-refusal-", dir=output))
+        for label, global_binding, local_binding in cases:
+            source = work / f"{label}.nano"
+            source.write_text(declarations + f"{global_binding}\nfn main() -> int {{ {local_binding} return 0 }}\n")
+            self.assert_refusal(work, label, source)
+
 
 class CSeedAnonymousRecords(AnonymousRecordContracts, unittest.TestCase):
     compiler = BIN / "nano_virt"

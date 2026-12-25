@@ -305,13 +305,13 @@ jobs:
           make -f Makefile.gnu -j2 -k CC="$CC" test-nvm2c \
             2>&1 | tee .test_output/collection-qualification/bang-translator.log
 
-      - name: Execute both original array alias routes
+      - name: Execute the original array and NanoVirt alias gates
         if: always() && steps.bootstrap.outcome != 'skipped'
         timeout-minutes: 30
         run: |
           set -o pipefail
           export NANO_NATIVE_TEST_CC="$CC"
-          make -f Makefile.gnu -j2 CC="$CC" test-array-builtin-aliases \
+          make -f Makefile.gnu -j2 -k CC="$CC" test-array-builtin-aliases test-nanovirt-source-aliases \
             2>&1 | tee .test_output/collection-qualification/bang-array-aliases.log
 
       - name: Replay original C-produced imports and result payloads

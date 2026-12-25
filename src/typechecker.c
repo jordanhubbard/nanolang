@@ -1878,6 +1878,17 @@ static bool record_identity_matches(Environment *env, Type declared_type,
     return !actual || actual == declared;
 }
 
+static void check_record_binding_identity(TypeChecker *tc, ASTNode *binding, Type actual_type) {
+    ASTNode *value = binding->as.let.value;
+    if (actual_type != TYPE_STRUCT ||
+        (value->type == AST_STRUCT_LITERAL && value->as.struct_literal.spread_source)) return;
+    if (record_identity_matches(tc->env, binding->as.let.var_type, binding->as.let.type_name, value, 0)) return;
+    emit_context_error("E001 TYPE MISMATCH", binding->line, binding->column, 1,
+        "I require the declared nominal record type for this binding.",
+        "Supply a record with the binding's declared identity.");
+    tc->has_error = true;
+}
+
 /* I compare tuple contents at each declared value boundary. */
 static bool check_tuple_contract(Environment *env, const TypeInfo *expected, ASTNode *value) {
     TypeInfo *declared = copy_payload_type_info(expected);
@@ -5418,7 +5429,8 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
                 }
                 Type field_type = check_expression_with_context(field_value, env,
                     sdef->field_type_info ? sdef->field_type_info[field_index] : NULL, 0);
-                if (field_value->type == AST_STRUCT_LITERAL && !field_value->as.struct_literal.spread_source &&
+                if (field_type == TYPE_STRUCT &&
+                    !(field_value->type == AST_STRUCT_LITERAL && field_value->as.struct_literal.spread_source) &&
                     !record_identity_matches(env, sdef->field_types[field_index],
                         sdef->field_type_names ? sdef->field_type_names[field_index] : NULL, field_value, 0)) {
                     emit_context_error("E001 TYPE MISMATCH", field_value->line, field_value->column, 1,
@@ -6663,14 +6675,7 @@ static Type check_statement_impl(TypeChecker *tc, ASTNode *stmt) {
             /* Now check the expression - the specialized functions are registered */
             Type value_type = check_expression_with_context(stmt->as.let.value, tc->env,
                 stmt->as.let.type_info, 0);
-            if (stmt->as.let.value->type == AST_STRUCT_LITERAL && !stmt->as.let.value->as.struct_literal.spread_source &&
-                !record_identity_matches(tc->env, declared_type, stmt->as.let.type_name,
-                    stmt->as.let.value, 0)) {
-                emit_context_error("E001 TYPE MISMATCH", stmt->line, stmt->column, 1,
-                    "I require the declared nominal record type for this binding.",
-                    "Supply a record with the binding's declared identity.");
-                tc->has_error = true;
-            }
+            check_record_binding_identity(tc, stmt, value_type);
             /* A projected concrete union retains its complete annotation; I
              * do not accept a different instantiation merely because both are unions. */
             if (stmt->as.let.value->type == AST_FIELD_ACCESS && stmt->as.let.type_info) {
@@ -9329,6 +9334,7 @@ static Type check_global_initializer(TypeChecker *tc, ASTNode *item) {
     active_statement_checker = tc;
     Type result = check_expression_with_context(value, tc->env, item->as.let.type_info, 0);
     active_statement_checker = previous;
+    check_record_binding_identity(tc, item, result);
     if (result == TYPE_STRUCT && destination && value->as.struct_literal.spread_source &&
         !check_global_spread_fields(tc->env, destination, value)) return TYPE_UNKNOWN;
     return result;
