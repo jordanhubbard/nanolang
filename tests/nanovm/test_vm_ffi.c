@@ -1336,6 +1336,29 @@ TEST(builtin_file_read_owns_text) {
     vm_ffi_shutdown();
 }
 
+TEST(builtin_array_abi_exports) {
+    const char *builtins[] = {
+        "vm_file_read_bytes",
+        "vm_dir_list",
+        "vm_format",
+        "vm_str_join",
+        "vm_array_sort",
+        "vm_bytes_from_string",
+        "vm_string_from_bytes",
+        "vm_process_run",
+    };
+    vm_ffi_init();
+    for (size_t i = 0; i < sizeof(builtins) / sizeof(builtins[0]); i++) {
+        void *fn = ffi_loader_resolve(builtins[i]);
+        ASSERT(fn != NULL);
+        char error[256] = {0};
+        ASSERT(ffi_loader_check_array_abi(NULL, builtins[i], fn,
+                                          NANO_DYN_ARRAY_ABI_VERSION,
+                                          error, sizeof error));
+    }
+    vm_ffi_shutdown();
+}
+
 int main(void) {
     if (getenv("NANO_TEST_PATH_ALIASES_ONLY")) {
         RUN(builtin_path_normalize_aliases);
@@ -1353,6 +1376,7 @@ int main(void) {
     RUN(scoped_service_dispatch);
     RUN(builtin_path_normalize_aliases);
     RUN(builtin_file_read_owns_text);
+    RUN(builtin_array_abi_exports);
     RUN(retained_native_strings);
     printf("\n[vm_ffi] FFI bridge unit tests...\n\n");
     RUN(init_shutdown_set_env);

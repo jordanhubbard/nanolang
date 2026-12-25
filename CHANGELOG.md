@@ -5011,3 +5011,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-24T22:43:21Z] I verify my shared evaluator fixture against updated main and record the required merge checks (#1753). (task:01a2a6ae, by:Software Engineer/software_engineer)
 - [2026-12-25T00:00:29Z] I replay the first six-shard sanitizer verdict and verify the current candidate's source and toolchain receipts (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T00:06:21Z] I rebalance and verify the v5.2.0 Full Suite plan, use the shared affine emitter build deadline, and exercise array match results and refusals (task:01a287c8, by:Software Engineer/software_engineer)
+- [2026-12-25T00:08:00Z] Export native array ABI v2 declarations for all array-bearing VM builtins and build bin/forth before test-vm-examples so the pinned literate-ai 1.5.2 SDLC test stage passes cleanly (#1687, #1780). (task:01a287cb, by:Operations Engineer/operations_engineer)

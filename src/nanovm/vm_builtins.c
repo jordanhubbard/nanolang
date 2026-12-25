@@ -66,6 +66,8 @@ char *vm_file_read(const char *path) {
     return nl_read_file_text(path);
 }
 
+NANO_EXPORT_ARRAY_ABI(vm_file_read_bytes);
+
 DynArray *vm_file_read_bytes(const char *path) {
     return nl_read_file_bytes(path);
 }
@@ -87,6 +89,8 @@ int64_t vm_dir_exists(const char *path) {
 int64_t vm_dir_create(const char *path) {
     return mkdir(path, 0755) == 0 ? 0 : -1;
 }
+
+NANO_EXPORT_ARRAY_ABI(vm_dir_list);
 
 DynArray *vm_dir_list(const char *path) {
     DynArray *arr = dyn_array_new(ELEM_STRING);
@@ -260,6 +264,8 @@ char *vm_str_trim_right(const char *str) {
     return result;
 }
 
+NANO_EXPORT_ARRAY_ABI(vm_format);
+
 char *vm_format(const char *template, DynArray *arguments) {
     if (!template || !arguments || arguments->elem_type != ELEM_STRING ||
         arguments->elem_size != sizeof(char *) || arguments->length < 0 ||
@@ -338,9 +344,13 @@ char *vm_str_join(DynArray *parts, const char *separator) {
     return result;
 }
 
+NANO_EXPORT_ARRAY_ABI(vm_array_sort);
+
 DynArray *vm_array_sort(DynArray *array) {
     return dyn_array_sorted(array);
 }
+
+NANO_EXPORT_ARRAY_ABI(vm_bytes_from_string);
 
 DynArray *vm_bytes_from_string(const char *str) {
     DynArray *arr = dyn_array_new(ELEM_INT);
@@ -351,6 +361,8 @@ DynArray *vm_bytes_from_string(const char *str) {
     }
     return arr;
 }
+
+NANO_EXPORT_ARRAY_ABI(vm_string_from_bytes);
 
 char *vm_string_from_bytes(DynArray *arr) {
     if (!arr) return strdup("");
@@ -367,6 +379,8 @@ char *vm_string_from_bytes(DynArray *arr) {
 }
 
 /* ── Process ──────────────────────────────────────────────────────── */
+
+NANO_EXPORT_ARRAY_ABI(vm_process_run);
 
 DynArray *vm_process_run(const char *cmd) {
     return nl_process_run_capture(cmd);

@@ -88,6 +88,14 @@ class VmExampleReporting(unittest.TestCase):
             self.assertIn("legacy.nano: exit 3: legacy rejection", result.stdout)
             self.assertNotIn("passed.nano:", result.stdout)
 
+    def test_vm_examples_builds_forth_before_coverage(self):
+        makefile = (ROOT / "Makefile.gnu").read_text()
+        target_line = next(
+            line for line in makefile.splitlines()
+            if line.startswith("test-vm-examples:") and "nano_virt" in line
+        )
+        self.assertIn("nano_forth", target_line.split(":", 1)[1].split())
+
 
 if __name__ == "__main__":
     unittest.main()
