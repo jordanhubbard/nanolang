@@ -4610,3 +4610,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-24T13:18:55Z] I verify each release timeout override and preserve the publication test deadline when integrating #1755 with main. (task:01a2a79b, by:Software Engineer/software_engineer)
 - [2026-12-24T09:42:33Z] I share one instrumented evaluator fixture between the full evaluator and focused HashMap tests (#1753). (task:01a2a6ae, by:Software Engineer/software_engineer)
 - [2026-12-25T01:50:12Z] I escape GNU alignment keywords in my C seed and keep private local names distinct from foreign function symbols. (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-25T02:17:28Z] I preserve GNU complex operator spellings as legal NanoLang locals and parameters in C-seed native emission (#1254). (task:01a274ef, by:Software Engineer/software_engineer)

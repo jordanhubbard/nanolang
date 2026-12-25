@@ -1,0 +1,24 @@
+fn total(real: int, __real: int, __real__: int) -> int {
+    let mut imag: int = __real
+    let __complex: int = 2
+    let __complex__: int = 3
+    if (> real 0) {
+        let __imag: int = (+ real __complex)
+        let __imag__: int = (+ __real__ __complex__)
+        let real: int = (+ __imag __imag__)
+        set imag (+ imag real)
+    }
+    return (+ real imag)
+}
+
+shadow total {
+    assert (== (total 10 12 5) 42)
+    assert (== (total -1 12 5) 11)
+}
+
+fn main() -> int {
+    (println (int_to_string (total 10 12 5)))
+    return 0
+}
+
+shadow main { assert (== (total 10 12 5) 42) }

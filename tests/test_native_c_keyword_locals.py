@@ -21,7 +21,9 @@ EXPECTED = {
     'effect_handler.nano': '1004\n1002\n',
     'private_prefix.nano': '48\n307\n',
     'gnu_alignof.nano': '42\n',
+    'gnu_complex.nano': '42\n',
 }
+GNU_COMPLEX_KEYWORDS = ('__real', '__real__', '__imag', '__imag__', '__complex', '__complex__')
 HEADER_PROBE = r'''
 #include "native_local_names.h"
 #include <stdio.h>
@@ -30,13 +32,15 @@ HEADER_PROBE = r'''
 int main(void) {
     static const char *keywords[] = {"signed", "unsigned", "int", "default", "static",
         "register", "volatile", "restrict", "sizeof", "goto", "_Bool", "typeof",
-        "__alignof", "__alignof__", "__auto_type", "NULL", "true", "bool"};
+        "__alignof", "__alignof__", "__auto_type", "__real", "__real__", "__imag",
+        "__imag__", "__complex", "__complex__", "NULL", "true", "bool"};
     for (size_t i = 0; i < sizeof keywords / sizeof keywords[0]; ++i) {
         const char *mapped = nl_native_c_keyword_name(keywords[i]);
         CHECK(strncmp(mapped, "__nl_kw_", 8) == 0 && strcmp(mapped + 8, keywords[i]) == 0);
         CHECK(nl_native_c_keyword_name(keywords[i]) == mapped);
     }
-    static const char *ordinary[] = {"x", "_", "signed_values", "Signed", "int_", "__nl_kw_signed", ""};
+    static const char *ordinary[] = {"x", "_", "signed_values", "Signed", "int_",
+        "__nl_kw_signed", "real", "imag", ""};
     for (size_t i = 0; i < sizeof ordinary / sizeof ordinary[0]; ++i)
         CHECK(nl_native_c_keyword_name(ordinary[i]) == ordinary[i]);
     CHECK(nl_native_c_keyword_name(NULL) == NULL);
@@ -89,6 +93,10 @@ class NativeCKeywordLocals(unittest.TestCase):
                 self.assertIn('__nl_kw_', text)
                 self.assertNotRegex(
                     text, r'\b(?:int64_t|DynArray\*)\s+(?:signed|unsigned|__alignof(?:__)?)\b')
+                if name == 'gnu_complex.nano':
+                    for keyword in GNU_COMPLEX_KEYWORDS:
+                        self.assertRegex(text, rf'\bint64_t __nl_kw_{keyword}\b')
+                        self.assertNotRegex(text, rf'\bint64_t {keyword}\b')
 
     def test_keyword_parameter_keeps_foreign_callees_visible(self):
         header = self.work / 'foreign.h'
