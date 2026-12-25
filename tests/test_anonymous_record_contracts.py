@@ -333,6 +333,58 @@ fn main() -> int {
 """)
         self.assert_refusal(work, "wrong-module", source, diagnostic=r"\b(?:E0001|E0010|E001)\b")
 
+    def test_empty_match_record_values(self):
+        self.exercise("""struct Empty {}
+fn select_empty(selector: int) -> Empty {
+    let ordered: Empty = (match selector {
+        0 if true => { ({}) }
+        _ => Empty {}
+    })
+    let selected: Empty = (match selector {
+        0 => ordered
+        _ => { ({}) }
+    })
+    return selected
+}
+shadow select_empty {
+    let first: Empty = (select_empty 0)
+    let second: Empty = (select_empty 1)
+    assert (== (consume_empty first) 1)
+    assert (== (consume_empty second) 1)
+}
+fn consume_empty(value: Empty) -> int { return 1 }
+shadow consume_empty { assert (== (consume_empty Empty {}) 1) }
+fn main() -> int {
+    let first: int = (consume_empty (select_empty 0))
+    let second: int = (consume_empty (select_empty 1))
+    return (- (+ first second) 2)
+}
+""", check_direct=True, expected_opcode="AGG_PACK")
+
+    def test_match_refuses_payload_as_named_record_in_either_order(self):
+        output = ROOT / ".test_output" / self.artifact_directory
+        output.mkdir(parents=True, exist_ok=True)
+        work = Path(tempfile.mkdtemp(prefix="match-payload-refusal-", dir=output))
+        payload_arm = "Number(payload) => payload"
+        record_arm = "Stop(_) => { { x: 9 } }"
+        for label, first, second in (
+            ("payload-first", payload_arm, record_arm),
+            ("record-first", record_arm, payload_arm),
+        ):
+            source = work / f"{label}.nano"
+            source.write_text(f"""struct Point {{ x: int }}
+union Choice {{ Number {{ x: int }}, Stop {{}} }}
+fn main() -> int {{
+    let choice: Choice = Choice.Number {{ x: 7 }}
+    let point: Point = (match choice {{
+        {first}
+        {second}
+    }})
+    return (- point.x 7)
+}}
+""")
+            self.assert_refusal(work, label, source, diagnostic=r"\b(?:E0001|E0010|E001)\b")
+
     def test_incompatible_tuple_and_match_records_preserve_output(self):
         declarations = """struct Point { x: int }
 struct Other { x: int }

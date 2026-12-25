@@ -320,6 +320,8 @@ after the match. I do not use `return value` to yield an arm-local value.
 When a `let` declares a record type for a match, I use that declaration to
 check brace-only record literals in its continuing value arms. A named value
 keeps its own record identity and must match the declaration.
+Use `({})` to yield an anonymous empty record. For example, write
+`0 => ({})` as an expression arm or `0 => { ({}) }` as a block arm.
 My backend acceptance work, including control-flow and ownership boundaries,
 is tracked in `docs/ROADMAP.md`.
 

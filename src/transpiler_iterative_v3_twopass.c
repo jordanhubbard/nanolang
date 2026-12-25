@@ -3535,11 +3535,15 @@ static void build_expr(WorkList *list, ASTNode *expr, Environment *env) {
             const char *out_type = type_to_c(result_type);
             if (result_type == TYPE_VOID || result_type == TYPE_UNKNOWN) out_type = "int64_t";
             char out_type_buf[256];
+            const char *out_init = "{0}";
             if (result_type == TYPE_STRUCT || result_type == TYPE_UNION || result_type == TYPE_ENUM) {
                 const char *name = get_struct_type_name(expr, env);
                 if (name) {
                     snprintf(out_type_buf, sizeof(out_type_buf), "%s", effect_c_type(result_type, name, env));
                     out_type = out_type_buf;
+                    const StructDef *record = result_type == TYPE_STRUCT ? env_get_struct(env, name) : NULL;
+                    if (record && !record->is_extern && record->field_count == 0)
+                        out_init = "{}";
                 }
             }
 
@@ -3557,8 +3561,7 @@ static void build_expr(WorkList *list, ASTNode *expr, Environment *env) {
                     build_expr(list, expr->as.match_expr.expr, env);
                     emit_literal(list, "; ");
                 }
-                emit_literal(list, out_type);
-                emit_literal(list, " _out = {0}; int _matched = 0; ");
+                emit_formatted(list, "%s _out = %s; int _matched = 0; ", out_type, out_init);
 
                 for (int i = 0; i < expr->as.match_expr.arm_count; i++) {
                     const char *variant_name = expr->as.match_expr.pattern_variants[i];
@@ -3636,16 +3639,14 @@ static void build_expr(WorkList *list, ASTNode *expr, Environment *env) {
                     emit_literal(list, "int64_t _m = ");
                     build_expr(list, expr->as.match_expr.expr, env);
                     emit_literal(list, "; ");
-                    emit_literal(list, out_type);
-                    emit_literal(list, " _out = {0}; switch (_m) { ");
                 } else {
                     emit_literal(list, prefixed_union);
                     emit_literal(list, " _m = ");
                     build_expr(list, expr->as.match_expr.expr, env);
                     emit_literal(list, "; ");
-                    emit_literal(list, out_type);
-                    emit_literal(list, " _out = {0}; switch (_m.tag) { ");
                 }
+                emit_formatted(list, "%s _out = %s; switch (%s) { ", out_type, out_init,
+                               is_int_match_expr ? "_m" : "_m.tag");
 
                 /* Generate each match arm */
                 for (int i = 0; i < expr->as.match_expr.arm_count; i++) {

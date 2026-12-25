@@ -6038,7 +6038,10 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
             /* Check each arm and infer return type from first arm */
             Type return_type = TYPE_UNKNOWN;
             TypeInfo *joined_array = NULL;
-            RecordJoin joined_record = {0};
+            /* I compare every payload against the declared record in either arm order. */
+            const StructDef *record = value_context && value_context->base_type == TYPE_STRUCT
+                ? canonical_record(env, value_context->generic_name) : NULL;
+            RecordJoin joined_record = {.name = record ? record->name : NULL};
             bool collect_array = match_array_info != NULL;
             for (int i = 0; i < expr->as.match_expr.arm_count; i++) {
                 int arm_first_symbol = env->symbol_count;
