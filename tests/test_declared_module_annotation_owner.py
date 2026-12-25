@@ -110,7 +110,7 @@ REFUSALS = {
     'distinct_container': ('pub fn tables() -> array<payload.PayloadTable> { '
                            'let out: array<payload.PayloadTable> = [other.PayloadTable { count: 1, width: 4 }] '
                            'return out }\nshadow tables { assert (== (array_length (tables)) 1) }\n',
-                           'I require the declared nominal record type for this array.'),
+                           'I require every record array element to retain its declared nominal identity.'),
 }
 PRIVATE = HEADER + 'fn hidden() -> int { return 1 }\nshadow hidden { assert (== (hidden) 1) }\n'
 PRIVATE_MAIN = 'module "module.nano" as m\nfn main() -> int { (println (m.hidden)) return 0 }\nshadow main { assert (== (main) 0) }\n'
