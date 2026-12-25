@@ -108,7 +108,8 @@ records the download, checksum, package metadata and Debian quickstart.
 - [x] I retain my original fresh-stage and C-fronted baselines and unchanged fixture in my [string stdlib contract](SOURCE_STRING_STDLIB_CONTRACT.md).
 - [x] I port my checked builtin signatures, exact STRING and ARRAY<STRING> facts, four NanoISA opcodes and three exact native builtin adapters. I retain lexical resolution, argument order and prior-output refusals.
 - [x] I retain the exact split element shape when it feeds sort, and my C seed refuses a split result annotated as a non-string array without replacing prior output. My first work-branch port exposed both failures.
-- [ ] I replay my original whole fixture and the production byte, UTF-8, empty, ownership, malformed import and split-to-sort controls. I keep my original C units, aliases and full translator gates.
+- [x] At `500746e45` I execute my unchanged whole fixture and production byte, UTF-8, empty, ownership, malformed import and split-to-sort controls. My C seed and freshly built NanoLang compiler seed produce modules that execute in NanoVM and in sanitized native C. My original C units, both alias routes and 2,479 translator assertions pass on Linux.
+- [ ] Under [#1082](https://github.com/jordanhubbard/nanolang/issues/1082) I route direct source returns of conversion builtins through my inline emitter. My #1106 replay passes all seven focused source cases and six of nine canonical cases. The other three stop at `undefined function to_string`. My unchanged whole f-string fixture reproduces that refusal with the pre-#1106 compiler seed at `411e5d5d`.
 - [ ] I qualify the integrated work branch through my fresh stages and platform gates. I retain the complete 237-route selection and budgets under #1081.
 
 ## My binary-string source routes (#1114)

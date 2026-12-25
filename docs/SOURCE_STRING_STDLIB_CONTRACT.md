@@ -33,3 +33,17 @@ My translator refuses its module at `vm_str_trim_left` and refuses the
 split-to-sort module at opcode `STR_SPLIT (0x4D)`. My two seed routes execute
 that production sort program successfully. I retain the local logs and provider
 hashes under `/tmp/nanolang-1106`.
+
+I qualify the component changes at `500746e45` on Ubuntu 24.04. My C seed,
+compiled NanoLang checker, NanoVM and ASan/UBSan native exercises pass the
+20 selected Clang checks. My 12 C-seed and raw controls also pass with
+GCC-generated native code. The verified NanoLang compiler seed passes all
+seven focused source cases, including my whole fixture and split-to-sort.
+My C parser and typechecker suites, both alias routes, 2,479 translator
+assertions, 492 callable constraints and 3,334 shape constraints pass.
+
+My canonical source suite retains three `undefined function to_string`
+failures under [#1082](https://github.com/jordanhubbard/nanolang/issues/1082).
+The original whole f-string fixture reports the same failure on the
+pre-#1106 seed at `411e5d5d`. I retain all nine canonical methods in my
+[platform qualification run](https://github.com/jordanhubbard/nanolang/actions/runs/51758082763).
