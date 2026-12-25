@@ -5077,3 +5077,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T04:37:33Z] I independently verify GNU as 2.46 cold capture and reproduce both GCC native-debug gate failures (#1157). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T04:40:05Z] I verify all 17 lexical call and scope tests on the Linux pure seed and fresh Stage 1 for #1184. (task:01a2ab7b, by:Software Engineer/software_engineer)
 - [2026-12-25T04:41:39Z] I independently verify the native projection refusal and prior executable preservation at the exact PR #1168 candidate (#1797). (task:01a2ab42, by:Software Engineer/software_engineer)
+- [2026-12-25T04:42:13Z] I reverify the Ubuntu Clang 21.1.8 report and retain selected assembler objects and debug evidence under #1159. (task:01a274ef, by:Software Engineer/software_engineer)
