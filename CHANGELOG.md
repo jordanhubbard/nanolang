@@ -5281,3 +5281,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T16:13:01Z] I preserve imported extern record annotations and C ABI names beside opaque declarations in either load order (#1835) (task:01a2adcd, by:Software Engineer/software_engineer)
 - [2026-12-25T16:15:39Z] I restore self-hosted enum arithmetic inference and reconcile all 64 historical JUnit cases with their replay contracts (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T16:11:59Z] I retain dependency evidence for long Darwin shared links and exercise exact cache-generation reuse (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-25T18:53:46Z] I retain my pinned declared-owner qualification and refresh the canonical backport evidence (#1145). (task:01a274ef, by:Software Engineer/software_engineer)
