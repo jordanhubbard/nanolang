@@ -8,6 +8,12 @@
 - [x] I require inferred variant storage and exclusive record tags for checked record projection, keep boxed snapshots in the tagged payload slot, and require exclusive function provenance and literal targets for variant indirect calls. All ten inputs translate. Seven typed-record methods, five projection-width methods, 505 callable assertions, 3,890 shape assertions, and the 24-case #1204 matrix on both producers pass.
 - [x] I pass all 20 original methods on Linux x86-64 with the retained Stage 2 from [artifact 16279762966](https://github.com/jordanhubbard/nanolang/actions/runs/48285182220/artifacts/16279762966) and my local NanoVM. All six routes agree on 1,001 prior frames, 308 private-body cases, 845 public cases, and 3,317 cache cases. My source, assertions, timeouts, and before/after guards match.
 
+## My native projection count limit (#1797)
+
+- [x] I carry the #1204 guard and prior-output regression into [PR #1168](https://github.com/jordanhubbard/nanolang/pull/1168). At `fff92a448a` I emit 65,536 slots for `AGG_GET 65535` although my native count is 16 bits. With the guard my public C AOT entry refuses the index and preserves the prior output byte for byte.
+- [x] I pass my five original projection-width controls and the new refusal with ASan/UBSan, plus record variant, record-field transport, and the C producer's nested-array result matrix. My original source and constructor-free field-7 module emit identical C before and after the guard.
+- [ ] I renew my hosted C repair and original 237-case C-seed native AOT gates at the updated candidate.
+
 ## My current release-gate simplification
 
 - [x] Under #1360 I preserve the actual formal-bridge setup failure after proof-workflow retirement: its guard snapshot still reads the deleted .github/workflows/proofs.yml and raises FileNotFoundError before reaching the producer. I remove only that retired workflow dependency and retain every production/proof source, oracle, assumption and extraction guard, case, assertion and budget. The retained original probe fails on that exact missing path; my corrected real prepare boundary pins every surviving guard and reaches an explicit producer sentinel. I execute no producer or formal/native suite and claim no product acceptance from this control.

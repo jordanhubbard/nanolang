@@ -123,6 +123,21 @@ int main(int argc, char **argv) {
         self.compile(probe,self.work/'high-probe')
         self.checked([self.work/'high-probe'])
 
+    def test_unrepresentable_field_preserves_prior_output(self):
+        source, module, output = [self.work/('too-wide'+suffix) for suffix in ['.nasm','.nvm','.c']]
+        source.write_text('.entry main\n.types 1 0 0\n'
+            '.function project 1 1 0 int 1\nLOAD_LOCAL 0\nAGG_GET 65535\n'
+            'PUSH_I64 1\nI64_ADD\nRET\n.end\n'
+            '.function main 0 0 0 int 1\nPUSH_I64 0\nRET\n.end\n')
+        self.checked([ROOT/'bin/nanoisa', 'asm', source, '-o', module])
+        self.checked([ROOT/'bin/nano_vm', '--verify-only', module])
+        prior = b'prior output\0\xff\n'
+        output.write_bytes(prior)
+        result = self.checked([ROOT/'bin/nvm2c', module, '-o', output], expected=None)
+        self.assertGreater(result.returncode, 0)
+        self.assertIn('AGG_GET field is out of range', result.stderr)
+        self.assertEqual(output.read_bytes(), prior)
+
     def test_unadmitted_mutation_preserves_prior_output(self):
         source, module, output = [self.work/('mutation'+suffix) for suffix in ['.nasm','.nvm','.c']]
         source.write_text('.entry main\n.function main 0 0 0 int 1\n'
