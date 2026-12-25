@@ -1509,8 +1509,18 @@ static bool array_keeps_receiver_elements(const char *name) {
            !strcmp(name, "array_remove_at");
 }
 
+static TypeInfo *copy_generic_argument_info(ASTNode *expr, Environment *env, unsigned depth);
+
 static Type infer_array_element_type(ASTNode *array_expr, Environment *env) {
     if (!array_expr) return TYPE_UNKNOWN;
+    if (array_expr->type == AST_IF || array_expr->type == AST_COND || array_expr->type == AST_BLOCK) {
+        TypeInfo *info = copy_generic_argument_info(array_expr, env, 0);
+        Type element = info && info->base_type == TYPE_ARRAY && info->element_type
+            ? resolved_array_element(info->element_type->base_type, info->element_type->generic_name, env)
+            : TYPE_UNKNOWN;
+        free_payload_type_info(info);
+        return element;
+    }
     if (array_expr->type == AST_CALL && !array_expr->as.call.func_expr &&
         array_expr->as.call.name && !strcmp(array_expr->as.call.name, "array_new") &&
         array_expr->as.call.arg_count == 2)
@@ -1614,17 +1624,50 @@ static Type infer_array_element_type(ASTNode *array_expr, Environment *env) {
 static FunctionSignature *copy_callable_signature(ASTNode *value, Environment *env);
 static bool reduce_types_exact(const TypeInfo *a, const TypeInfo *b, Environment *env, unsigned depth);
 
+/* I require one complete array identity across the arms that yield a value. */
+static TypeInfo *copy_conditional_array_info(ASTNode *expr, Environment *env, unsigned depth) {
+    ASTNode *then_branch;
+    ASTNode **arms;
+    int count;
+    ASTNode *last;
+    if (expr->type == AST_IF) {
+        then_branch = expr->as.if_stmt.then_branch;
+        arms = &then_branch;
+        count = 1;
+        last = expr->as.if_stmt.else_branch;
+    } else {
+        arms = expr->as.cond_expr.values;
+        count = expr->as.cond_expr.clause_count;
+        last = expr->as.cond_expr.else_value;
+    }
+    TypeInfo *joined = NULL;
+    for (int i = 0; i <= count; ++i) {
+        ASTNode *arm = i == count ? last : arms[i];
+        if (ast_always_returns(arm)) continue;
+        TypeInfo *info = copy_generic_argument_info(arm, env, depth + 1);
+        if (!info || info->base_type != TYPE_ARRAY ||
+            (joined && !reduce_types_exact(joined, info, env, 0))) {
+            free_payload_type_info(info);
+            free_payload_type_info(joined);
+            return NULL;
+        }
+        if (joined) free_payload_type_info(info);
+        else joined = info;
+    }
+    return joined;
+}
+
 /* I own complete generic argument annotations, including nested array identity. */
 static TypeInfo *copy_generic_argument_info(ASTNode *expr, Environment *env, unsigned depth) {
     if (!expr || depth > 128) return NULL;
     Type type = check_expression(expr, env);
-    TypeInfo *known = try_get_expr_type_info(expr, env);
-    if (known && known->base_type == type) return copy_payload_type_info(known);
-    if (known && type == TYPE_UNION && (known->base_type == TYPE_STRUCT || known->base_type == TYPE_GENERIC)) {
-        TypeInfo *copy = copy_payload_type_info(known);
-        if (generic_normalize_nominals(env, copy, 0) && copy->base_type == TYPE_UNION) return copy;
-        free_payload_type_info(copy);
-    }
+    if (type == TYPE_ARRAY && (expr->type == AST_IF || expr->type == AST_COND))
+        return copy_conditional_array_info(expr, env, depth);
+    if (type == TYPE_ARRAY && expr->type == AST_BLOCK && expr->as.block.count > 0)
+        return copy_generic_argument_info(expr->as.block.statements[expr->as.block.count - 1],
+                                          env, depth + 1);
+
+    ASTNode *initializer = NULL;
     if (type == TYPE_ARRAY && expr->type == AST_CALL && !expr->as.call.func_expr &&
         expr->as.call.name && expr->as.call.arg_count > 0 &&
         !env_get_var_visible_at(env, expr->as.call.name, expr->line, expr->column)) {
@@ -1639,6 +1682,13 @@ static TypeInfo *copy_generic_argument_info(ASTNode *expr, Environment *env, uns
                 free_payload_type_info(outer);
                 if (inner) return inner;
             }
+            if (!strcmp(name, "array_push") && expr->as.call.arg_count == 2) {
+                ASTNode *receiver = expr->as.call.args[0];
+                if (receiver->type != AST_ARRAY_LITERAL || receiver->as.array_literal.element_count ||
+                    receiver->as.array_literal.has_element_annotation)
+                    return copy_generic_argument_info(receiver, env, depth + 1);
+                initializer = expr->as.call.args[1];
+            }
             if (array_keeps_receiver_elements(name))
                 return copy_generic_argument_info(expr->as.call.args[0], env, depth + 1);
             if (!strcmp(name, "array_concat") && expr->as.call.arg_count == 2) {
@@ -1650,7 +1700,16 @@ static TypeInfo *copy_generic_argument_info(ASTNode *expr, Environment *env, uns
                 free_payload_type_info(left);
                 return NULL;
             }
+            if (!strcmp(name, "array_new") && expr->as.call.arg_count == 2)
+                initializer = expr->as.call.args[1];
         }
+    }
+    TypeInfo *known = initializer ? NULL : try_get_expr_type_info(expr, env);
+    if (known && known->base_type == type) return copy_payload_type_info(known);
+    if (known && type == TYPE_UNION && (known->base_type == TYPE_STRUCT || known->base_type == TYPE_GENERIC)) {
+        TypeInfo *copy = copy_payload_type_info(known);
+        if (generic_normalize_nominals(env, copy, 0) && copy->base_type == TYPE_UNION) return copy;
+        free_payload_type_info(copy);
     }
     TypeInfo *info = calloc(1, sizeof *info);
     if (!info) return NULL;
@@ -1667,9 +1726,8 @@ static TypeInfo *copy_generic_argument_info(ASTNode *expr, Environment *env, uns
             if (info->element_type && expr->as.array_literal.has_element_annotation &&
                 expr->as.array_literal.element_type == TYPE_U8 && info->element_type->base_type == TYPE_INT)
                 info->element_type->base_type = TYPE_U8;
-        } else if (expr->type == AST_CALL && !expr->as.call.func_expr && expr->as.call.name &&
-                   expr->as.call.arg_count == 2 && !strcmp(expr->as.call.name, "array_new")) {
-            info->element_type = copy_generic_argument_info(expr->as.call.args[1], env, depth + 1);
+        } else if (initializer) {
+            info->element_type = copy_generic_argument_info(initializer, env, depth + 1);
         } else {
             Type element = infer_array_element_type(expr, env);
             if (element != TYPE_UNKNOWN && element != TYPE_ARRAY) {

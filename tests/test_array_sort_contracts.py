@@ -202,12 +202,14 @@ class CSeedSortContracts(SourceSortContracts, SortRefusals, unittest.TestCase):
     artifact_directory = 'array-sort-seed'
     direct_seed = True
 
-    def refuse(self, label, source):
+    def refuse(self, label, source, *, diagnostic=None):
         for direct in (False, True):
             route = 'native' if direct else 'vm'
             with self.subTest(route=route):
                 result = super().refuse(f'{label}-{route}', source, direct=direct)
-                if label != 'malformed':
+                if diagnostic:
+                    self.assertIn(diagnostic, result.stderr)
+                elif label != 'malformed':
                     self.assertRegex(result.stderr, r'I require (?:exactly one operand for array_sort|'
                                      r'one flat scalar array operand for array_sort|'
                                      r'the array_sort result to match the declared array element type)')
@@ -241,6 +243,37 @@ fn main() -> int {{
 }
 ''')
 
+    def test_conditional_receivers_require_exact_element_identity(self):
+        self.refuse('if-float-as-int', '''fn main() -> int {
+    let wrong: array<int> = (array_sort (if true { [3.5] } else { [1.5] }))
+    return 0
+}
+''', diagnostic='I require the array_sort result to match the declared array element type.')
+        self.refuse('cond-mixed-storage', '''fn main() -> int {
+    (array_sort (cond (true [1.5]) (else [2])))
+    return 0
+}
+''', diagnostic='I require one flat scalar array operand for array_sort.')
+        self.refuse('if-mixed-enums', '''enum Rank { Low = 1 }
+enum Other { Low = 1 }
+fn main() -> int {
+    (array_sort (if true { [Rank.Low] } else { [Other.Low] }))
+    return 0
+}
+''', diagnostic='I require one flat scalar array operand for array_sort.')
+
+    def test_pushed_enum_result_preserves_prior_output(self):
+        for element in ('int', 'Other'):
+            with self.subTest(element=element):
+                self.refuse(f'push-enum-as-{element}', f'''enum Rank {{ Low = 1, High = 9 }}
+enum Other {{ Low = 1, High = 9 }}
+fn main() -> int {{
+    let ranks: array<Rank> = [Rank.High]
+    let wrong: array<{element}> = (array_sort (array_push ranks Rank.Low))
+    return 0
+}}
+''', diagnostic='I require the array_sort result to match the declared array element type.')
+
     def test_inferred_enum_result_and_lexical_callable(self):
         self.exercise('''enum Rank{Low=1,High=9}
 fn keep(value: int) -> int { return (+ value 100) }
@@ -265,12 +298,22 @@ fn main() -> int {
 }
 ''', check_direct=True)
 
-    def test_composed_receivers_keep_their_storage_kind(self):
+    def exercise_seeds(self, source_text):
         output = ROOT / '.test_output' / self.artifact_directory
         output.mkdir(parents=True, exist_ok=True)
-        work = Path(tempfile.mkdtemp(prefix='composed-', dir=output))
+        work = Path(tempfile.mkdtemp(prefix=self._testMethodName + '-', dir=output))
         source, module, native = work / 'main.nano', work / 'main.nvm', work / 'main'
-        source.write_text('''fn main() -> int {
+        source.write_text(source_text)
+        with self.subTest(route='vm'):
+            self.command(work, 'emit', [self.compiler, source, '--emit-nvm', '-o', module], build=True)
+            self.command(work, 'verify', [BIN / 'nano_vm', '--verify-only', module])
+            self.command(work, 'vm', [BIN / 'nano_vm', module])
+        with self.subTest(route='native'):
+            self.command(work, 'build-direct', [BIN / 'nanoc_c', source, '-o', native], build=True)
+            self.command(work, 'run-direct', [native])
+
+    def test_composed_receivers_keep_their_storage_kind(self):
+        self.exercise_seeds('''fn main() -> int {
     let floats: array<float> = (array_sort (array_reverse [1.5, 3.5, 2.5]))
     let words: array<string> = (array_sort (array_slice (str_split "b,a" ",") 0 2))
     let high: u8 = 2
@@ -282,10 +325,31 @@ fn main() -> int {
     return 0
 }
 ''')
-        self.command(work, 'emit', [self.compiler, source, '--emit-nvm', '-o', module], build=True)
-        self.command(work, 'vm', [BIN / 'nano_vm', module])
-        self.command(work, 'build-direct', [BIN / 'nanoc_c', source, '-o', native], build=True)
-        self.command(work, 'run-direct', [native])
+
+    def test_conditional_float_receivers_keep_their_storage_kind(self):
+        self.exercise_seeds('''fn main() -> int {
+    let floats: array<float> = (array_sort (if true { [3.5, 1.5] } else { [2.5] }))
+    let choice = (cond (false [2.5]) (else [3.5, 1.5]))
+    let more: array<float> = (array_sort choice)
+    if (!= (at floats 0) 1.5) { return 1 }
+    if (!= (at more 1) 3.5) { return 2 }
+    return 0
+}
+''')
+
+    def test_pushed_enum_receivers_keep_their_nominal_type(self):
+        self.exercise_seeds('''enum Rank { Low = 1, High = 9 }
+fn main() -> int {
+    let ranks: array<Rank> = [Rank.High]
+    let sorted: array<Rank> = (array_sort (array_push ranks Rank.Low))
+    let pushed = (array_push [] Rank.High)
+    let single: array<Rank> = (array_sort pushed)
+    if (!= (at sorted 0) Rank.Low) { return 1 }
+    if (!= (at sorted 1) Rank.High) { return 2 }
+    if (!= (at single 0) Rank.High) { return 3 }
+    return 0
+}
+''')
 
 
 class NanoSourceSortContracts(SourceSortContracts, SortRefusals, unittest.TestCase):
