@@ -5008,7 +5008,7 @@ test-units: test-u8-scalar-arithmetic-source
 test-u8-scalar-arithmetic-source: nanoisa_emit nano_virt nano_vm nvm2c nanoisa_dump
 	@python3 -m unittest -v tests.test_u8_scalar_arithmetic_source
 .PHONY: test-nanoisa-emit-driver
-test-nanoisa-emit-driver: nanoisa_emit nano_vm nvm2c nanoisa_dump
+test-nanoisa-emit-driver: nanoisa_emit nano_virt nano_vm nvm2c nanoisa_dump
 	@python3 -m unittest tests.test_nanoisa_emit_driver
 
 .PHONY: test-nanoisa-shadow-isolation

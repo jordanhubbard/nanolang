@@ -808,6 +808,7 @@ static bool check_record_array_contract(Environment *env, Type type, Type elemen
 }
 
 static void check_concrete_union_arrays(Environment *, const TypeInfo *, ASTNode *, unsigned);
+static Type check_expression_with_context(ASTNode *, Environment *, const TypeInfo *, unsigned);
 
 /* I retain fixed union field contracts without resolving formal parameters here. */
 static void check_union_field_contract(Environment *env, UnionDef *def,
@@ -881,6 +882,13 @@ static void register_native_union_context(Environment *env, const TypeInfo *info
 /* I resolve payload annotations and retain owned constructor context. */
 static bool indirect_argument_matches(ASTNode *, Environment *, const TypeInfo *, Type, int);
 
+/* I pass the context through the value paths of control-flow expressions. */
+static bool context_follows_value_paths(const ASTNode *value) {
+    return value->type == AST_IF || value->type == AST_COND ||
+           value->type == AST_MATCH || value->type == AST_BLOCK ||
+           value->type == AST_RETURN;
+}
+
 static void check_concrete_union_arrays(Environment *env, const TypeInfo *expected,
                                         ASTNode *value, unsigned depth) {
     if (!expected || !value) return;
@@ -901,41 +909,20 @@ static void check_concrete_union_arrays(Environment *env, const TypeInfo *expect
                 "Match every stored tuple element type.");
         return;
     }
-    register_native_union_context(env, expected, 0);
     if (depth > 128) {
         emit_context_error("E001 TYPE MISMATCH", value->line, value->column, 1,
             "I cannot resolve this deeply nested payload context.", "Reduce the nesting depth.");
         return;
     }
+    if (context_follows_value_paths(value)) {
+        check_expression_with_context(value, env, expected, depth);
+        return;
+    }
+    register_native_union_context(env, expected, 0);
     if (expected->base_type == TYPE_ARRAY && expected->element_type &&
         value->type == AST_CALL && value->as.call.name &&
         !strcmp(value->as.call.name, "array_new") && value->as.call.arg_count == 2) {
         check_concrete_union_arrays(env, expected->element_type, value->as.call.args[1], depth + 1);
-    }
-    if (value->type == AST_IF) {
-        check_concrete_union_arrays(env, expected, value->as.if_stmt.then_branch, depth + 1);
-        check_concrete_union_arrays(env, expected, value->as.if_stmt.else_branch, depth + 1);
-        return;
-    }
-    if (value->type == AST_COND) {
-        for (int i = 0; i < value->as.cond_expr.clause_count; ++i)
-            check_concrete_union_arrays(env, expected, value->as.cond_expr.values[i], depth + 1);
-        check_concrete_union_arrays(env, expected, value->as.cond_expr.else_value, depth + 1);
-        return;
-    }
-    if (value->type == AST_MATCH) {
-        for (int i = 0; i < value->as.match_expr.arm_count; ++i)
-            check_concrete_union_arrays(env, expected, value->as.match_expr.arm_bodies[i], depth + 1);
-        return;
-    }
-    if (value->type == AST_BLOCK) {
-        if (value->as.block.count)
-            check_concrete_union_arrays(env, expected, value->as.block.statements[value->as.block.count - 1], depth + 1);
-        return;
-    }
-    if (value->type == AST_RETURN) {
-        check_concrete_union_arrays(env, expected, value->as.return_stmt.value, depth + 1);
-        return;
     }
     if (expected->base_type == TYPE_HASHMAP && value->type == AST_CALL &&
         !value->as.call.func_expr && value->as.call.name &&
@@ -1718,7 +1705,8 @@ static bool check_tuple_contract(Environment *env, const TypeInfo *expected, AST
 }
 
 /* Internal implementation - do not call directly */
-static Type check_expression_impl(ASTNode *expr, Environment *env);
+static Type check_expression_impl(ASTNode *expr, Environment *env,
+                                  const TypeInfo *value_context, unsigned context_depth);
 
 /* I retain emission metadata without extending a local's source visibility. */
 static void bound_scope_symbols(Environment *env, int first, ASTNode *scope) {
@@ -1760,6 +1748,11 @@ static void bind_qualified_function_value(ASTNode *expr, Environment *env) {
 
 /* I check expressions with bounded recursive traversal. */
 Type check_expression(ASTNode *expr, Environment *env) {
+    return check_expression_with_context(expr, env, NULL, 0);
+}
+
+static Type check_expression_with_context(ASTNode *expr, Environment *env,
+                                          const TypeInfo *expected, unsigned depth) {
     if (!expr) return TYPE_UNKNOWN;
 
     /* Check recursion depth to prevent stack overflow */
@@ -1771,9 +1764,17 @@ Type check_expression(ASTNode *expr, Environment *env) {
         return TYPE_UNKNOWN;
     }
 
+    const TypeInfo *value_context = NULL;
+    if (expected && context_follows_value_paths(expr) && expected->base_type != TYPE_FUNCTION &&
+        depth <= 128) {
+        register_native_union_context(env, expected, 0);
+        value_context = expected;
+    } else if (expected) {
+        check_concrete_union_arrays(env, expected, expr, depth);
+    }
     bind_qualified_function_value(expr, env);
     int first_symbol = env ? env->symbol_count : 0;
-    Type result = check_expression_impl(expr, env);
+    Type result = check_expression_impl(expr, env, value_context, depth);
     bound_scope_symbols(env, first_symbol, expr);
     g_check_expr_depth--;
     return result;
@@ -2778,7 +2779,8 @@ static bool list_argument_owner_matches(Environment *env, const char *expected, 
     return !(expected_record || expected_enum) || !(actual_record || actual_enum);
 }
 
-static Type check_expression_impl(ASTNode *expr, Environment *env) {
+static Type check_expression_impl(ASTNode *expr, Environment *env,
+                                  const TypeInfo *value_context, unsigned context_depth) {
     switch (expr->type) {
         case AST_NUMBER:
             return TYPE_INT;
@@ -4159,8 +4161,8 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
                         }
                         
                         /* Regular argument type checking */
-                        check_concrete_union_arrays(env, func->params[i].type_info, arg, 0);
-                        Type arg_type = check_expression(arg, env);
+                        Type arg_type = check_expression_with_context(arg, env,
+                            func->params[i].type_info, 0);
                         if (func->params[i].type == TYPE_TUPLE &&
                             !check_tuple_contract(env,func->params[i].type_info,arg)) return TYPE_UNKNOWN;
                         if (arg->type == AST_ARRAY_LITERAL &&
@@ -4617,7 +4619,7 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
         }
 
         case AST_IF: {
-            if (!active_statement_checker && expr->as.if_stmt.result_type_checked)
+            if (!value_context && !active_statement_checker && expr->as.if_stmt.result_type_checked)
                 return expr->as.if_stmt.result_type;
             Type cond_type = check_expression(expr->as.if_stmt.condition, env);
             if (cond_type != TYPE_BOOL) {
@@ -4633,8 +4635,10 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
 
             ASTNode *then_branch = expr->as.if_stmt.then_branch;
             ASTNode *else_branch = expr->as.if_stmt.else_branch;
-            Type then_type = check_expression(then_branch, env);
-            Type else_type = check_expression(else_branch, env);
+            Type then_type = check_expression_with_context(then_branch, env, value_context,
+                                                          context_depth + 1);
+            Type else_type = check_expression_with_context(else_branch, env, value_context,
+                                                          context_depth + 1);
             bool then_returns = ast_always_returns(then_branch);
             bool else_returns = ast_always_returns(else_branch);
             Type result = then_returns ? else_type : then_type;
@@ -4682,7 +4686,8 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
             Type result_type = TYPE_UNKNOWN;
             for (int i = 0; i < expr->as.cond_expr.clause_count; i++) {
                 ASTNode *arm = expr->as.cond_expr.values[i];
-                Type arm_type = check_expression(arm, env);
+                Type arm_type = check_expression_with_context(arm, env, value_context,
+                                                              context_depth + 1);
                 if (ast_always_returns(arm) || arm_type == TYPE_UNKNOWN) continue;
                 if (result_type == TYPE_UNKNOWN) {
                     result_type = arm_type;
@@ -4693,7 +4698,8 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
                 }
             }
 
-            Type else_type = check_expression(expr->as.cond_expr.else_value, env);
+            Type else_type = check_expression_with_context(expr->as.cond_expr.else_value,
+                                                          env, value_context, context_depth + 1);
             if (ast_always_returns(expr->as.cond_expr.else_value)) return result_type;
             if (else_type != result_type && result_type != TYPE_UNKNOWN && else_type != TYPE_UNKNOWN) {
                 emit_context_error("E001 TYPE MISMATCH", expr->line, expr->column, 1,
@@ -4924,12 +4930,9 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
                 }
 
                 /* I apply the complete field annotation before checking its constructor. */
-                if (sdef->field_type_info)
-                    check_concrete_union_arrays(env, sdef->field_type_info[field_index],
-                        expr->as.struct_literal.field_values[i], 0);
-                /* Check field type */
-                Type field_type = check_expression(expr->as.struct_literal.field_values[i], env);
                 ASTNode *field_value = expr->as.struct_literal.field_values[i];
+                Type field_type = check_expression_with_context(field_value, env,
+                    sdef->field_type_info ? sdef->field_type_info[field_index] : NULL, 0);
                 if (sdef->field_types[field_index] == TYPE_TUPLE && sdef->field_type_info &&
                     !check_tuple_contract(env, sdef->field_type_info[field_index], field_value))
                     return TYPE_UNKNOWN;
@@ -5335,7 +5338,7 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
 
         case AST_MATCH: {
             /* Code generation may ask again without a function-checking context. */
-            if (!active_statement_checker && expr->as.match_expr.result_type_checked)
+            if (!value_context && !active_statement_checker && expr->as.match_expr.result_type_checked)
                 return expr->as.match_expr.result_type;
             expr->as.match_expr.checked_scrutinee_type = TYPE_UNKNOWN;
             expr->as.match_expr.scrutinee_type_checked = false;
@@ -5470,14 +5473,16 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
                 if (expr->as.match_expr.guard_exprs)
                     check_match_guard(expr->as.match_expr.guard_exprs[i], env);
 
-                /* Type check arm body (which is now an expression) */
-                Type arm_type = check_expression(expr->as.match_expr.arm_bodies[i], env);
+                /* I apply the declared result context while this payload is in scope. */
+                ASTNode *arm = expr->as.match_expr.arm_bodies[i];
+                Type arm_type = check_expression_with_context(arm, env, value_context,
+                                                              context_depth + 1);
                 
                 /* I retain emission metadata within its lexical arm only. */
-                bound_scope_symbols(env, arm_first_symbol, expr->as.match_expr.arm_bodies[i]);
+                bound_scope_symbols(env, arm_first_symbol, arm);
                 
                 /* A definite function exit contributes no match value. */
-                if (ast_always_returns(expr->as.match_expr.arm_bodies[i])) continue;
+                if (ast_always_returns(arm)) continue;
                 if (return_type == TYPE_UNKNOWN) {
                     return_type = arm_type;
                 } else if (arm_type != return_type) {
@@ -5510,7 +5515,8 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
             for (int i = 0; i < expr->as.block.count; i++) {
                 ASTNode *stmt = expr->as.block.statements[i];
                 if (i == expr->as.block.count - 1 && ast_is_value_block_tail(stmt)) {
-                    block_type = check_expression(stmt, env);
+                    block_type = check_expression_with_context(stmt, env, value_context,
+                                                                context_depth + 1);
                 } else {
                     check_statement(&temp_tc, stmt);
                 }
@@ -5526,7 +5532,8 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
         case AST_RETURN: {
             /* Return statements can appear in blocks that are used as expressions */
             if (expr->as.return_stmt.value) {
-                return check_expression(expr->as.return_stmt.value, env);
+                return check_expression_with_context(expr->as.return_stmt.value, env,
+                                                     value_context, context_depth + 1);
             }
             return TYPE_VOID;
         }
@@ -5782,7 +5789,7 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
 
         case AST_AWAIT:
             /* await expr: transparent in typechecker — returns the type of the inner expression */
-            return check_expression_impl(expr->as.await_expr.expr, env);
+            return check_expression_impl(expr->as.await_expr.expr, env, NULL, 0);
 
         case AST_EFFECT_DECL:
             return TYPE_VOID;
@@ -6135,8 +6142,8 @@ static Type check_statement_impl(TypeChecker *tc, ASTNode *stmt) {
             }
             
             /* Now check the expression - the specialized functions are registered */
-            check_concrete_union_arrays(tc->env, stmt->as.let.type_info, stmt->as.let.value, 0);
-            Type value_type = check_expression(stmt->as.let.value, tc->env);
+            Type value_type = check_expression_with_context(stmt->as.let.value, tc->env,
+                stmt->as.let.type_info, 0);
             /* A projected concrete union retains its complete annotation; I
              * do not accept a different instantiation merely because both are unions. */
             if (stmt->as.let.value->type == AST_FIELD_ACCESS && stmt->as.let.type_info) {
@@ -6470,8 +6477,8 @@ static Type check_statement_impl(TypeChecker *tc, ASTNode *stmt) {
                 tc->has_error = true;
             }
 
-            check_concrete_union_arrays(tc->env, sym->type_info, stmt->as.set.value, 0);
-            Type value_type = check_expression(stmt->as.set.value, tc->env);
+            Type value_type = check_expression_with_context(stmt->as.set.value, tc->env,
+                sym->type_info, 0);
             if (sym->type == TYPE_TUPLE && !check_tuple_contract(tc->env,sym->type_info,stmt->as.set.value))
                 tc->has_error = true;
             if(sym->is_global && sym->type==TYPE_UNION &&
@@ -6658,8 +6665,8 @@ static Type check_statement_impl(TypeChecker *tc, ASTNode *stmt) {
                     }
                 }
                 
-                check_concrete_union_arrays(tc->env, tc->current_function_return_info, stmt->as.return_stmt.value, 0);
-                Type return_type = check_expression(stmt->as.return_stmt.value, tc->env);
+                Type return_type = check_expression_with_context(stmt->as.return_stmt.value, tc->env,
+                    tc->current_function_return_info, 0);
                 if (tc->current_function_return_type == TYPE_FUNCTION &&
                     tc->current_function_return_signature) {
                     FunctionSignature *signature = copy_contextual_callable_signature(
@@ -9381,8 +9388,8 @@ register_function_pass1:;
             prepare_map_initializer(&tc, item);
             /* I expose global callback context before specializing its initializer. */
             if (!retain_let_function_type(&tc, item, item->as.let.var_type)) continue;
-            check_concrete_union_arrays(env, item->as.let.type_info, item->as.let.value, 0);
-            Type value_type = check_expression(item->as.let.value, env);
+            Type value_type = check_expression_with_context(item->as.let.value, env,
+                item->as.let.type_info, 0);
             if(item->as.let.var_type==TYPE_UNION &&
                !check_global_union_value(env,item->as.let.type_name,item->as.let.type_info,item->as.let.value))
                 tc.has_error=true;
@@ -10167,8 +10174,8 @@ register_function_pass2:;
             prepare_map_initializer(&tc, item);
             /* I expose global callback context before specializing its initializer. */
             if (!retain_let_function_type(&tc, item, item->as.let.var_type)) continue;
-            check_concrete_union_arrays(env, item->as.let.type_info, item->as.let.value, 0);
-            Type value_type = check_expression(item->as.let.value, env);
+            Type value_type = check_expression_with_context(item->as.let.value, env,
+                item->as.let.type_info, 0);
             if(item->as.let.var_type==TYPE_UNION &&
                !check_global_union_value(env,item->as.let.type_name,item->as.let.type_info,item->as.let.value))
                 tc.has_error=true;

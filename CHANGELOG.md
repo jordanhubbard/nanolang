@@ -5016,3 +5016,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T00:58:08Z] I retire my three-platform examples receipt from the release gates and use hosted receipts bound to the exact candidate (#1750). (task:01a287cb, by:QA Engineer/qa_engineer)
 - [2026-12-25T01:04:06Z] I record the integrated native platform matrix, local verification, and fresh hosted qualification for #1684 and draft #1686. (task:01a28850, by:Software Engineer/software_engineer)
 - [2026-12-25T01:06:23Z] I record the pending #1686 matrix receipts and the hub access blocker for #1684. (task:01a28850, by:Software Engineer/software_engineer)
+- [2026-12-25T01:13:35Z] I check array literals within their match-arm payload scope (#1792). (task:01a2aa86, by:Software Engineer/software_engineer)
