@@ -10,6 +10,7 @@ on:
       - src/nanoisa/nvm2c*.c
       - src/nanoisa/nvm2c_map*.inc
       - tests/test_map_constructor_contexts.py
+      - tests/nanoisa/test_nvm2c.c
   workflow_dispatch:
 
 permissions:

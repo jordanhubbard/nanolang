@@ -537,7 +537,7 @@ records the download, checksum, package metadata and Debian quickstart.
 
 ## My exact builtin HashMap value joins (#1186)
 
-- [x] I port my exact builtin map joins from `4e6adb1a6` and restore checked constructor lowering and scalar-map C AOT on `vteam/nanolang-work`. My original fixture retains Git blob `693fc7185c40d4023ff8d803b3c439807b56bee4`. I reproduce E0010 at 6:58 with the old reducers in a scratch copy of my checker, and the corrected checker accepts the same bytes. My full-shadow replay exposed a stale map-field refusal on this branch. I carry the upstream positive controls for all four scalar pairs, boolean-pair refusals, and the original string-key-only ordinary profile.
+- [x] I port my exact builtin map joins from `4e6adb1a6` and restore checked constructor lowering and scalar-map C AOT on `vteam/nanolang-work`. My original fixture retains Git blob `693fc7185c40d4023ff8d803b3c439807b56bee4`. I reproduce E0010 at 6:58 with the old reducers in a scratch copy of my checker, and the corrected checker accepts the same bytes. My full-shadow replay exposed a stale map-field refusal on this branch. I carry the upstream positive controls for all four scalar pairs, boolean-pair refusals, and the original string-key-only ordinary profile. My AOT controls require snapshot operands and continue to refuse wrong key and value tags.
 - [ ] I run my seven-method constructor matrix, refusal controls and full compiler shadows from the port.
 - [ ] I qualify the exact port source on Linux and Darwin.
 

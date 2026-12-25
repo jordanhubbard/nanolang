@@ -3397,9 +3397,14 @@ static void test_unsupported_classifier_instructions(void) {
         char error[256] = {0};
         char *c = nvm2c_emit(m, error, sizeof error);
         const InstructionInfo *info = isa_get_info(opcodes[i]);
-        CHECK(c == NULL && strstr(error, "cannot classify unsupported opcode") &&
-              strstr(error, info->name) && strstr(error, "function 0 at offset 0"),
-              "I reject unsupported stack effects at their own instruction");
+        if (opcodes[i] == OP_HM_KEYS || opcodes[i] == OP_HM_VALUES) {
+            CHECK(c == NULL && strstr(error, "function 0: operand stack underflow"),
+                  "I require a receiver for a supported map snapshot");
+        } else {
+            CHECK(c == NULL && strstr(error, "cannot classify unsupported opcode") &&
+                  strstr(error, info->name) && strstr(error, "function 0 at offset 0"),
+                  "I reject unsupported stack effects at their own instruction");
+        }
         free(c);
         nvm_module_free(m);
     }
@@ -4182,16 +4187,22 @@ static void test_emitted_map_flow(void) {
         }
         nvm_module_free(m);
     }
-    const char *invalid[] = {"HM_NEW 4 1\nPOP\n", "HM_NEW 5 3\nPOP\n",
-        "HM_NEW 5 1\nPUSH_STR key\nPUSH_STR key\nHM_SET\nPOP\n",
-        "HM_NEW 5 1\nPUSH_I64 1\nHM_HAS\nPOP\n"};
+    const struct {
+        const char *source;
+        const char *error;
+    } invalid[] = {
+        {"HM_NEW 4 1\nPOP\n", "exact integer/string map key/value pairs"},
+        {"HM_NEW 5 3\nPOP\n", "exact integer/string map key/value pairs"},
+        {"HM_NEW 5 1\nPUSH_STR key\nPUSH_STR key\nHM_SET\nPOP\n", "conflicting hashmap value representations"},
+        {"HM_NEW 5 1\nPUSH_I64 1\nHM_HAS\nPOP\n", "cannot convert aggregate storage int to string"}
+    };
     for (size_t i = 0; i < sizeof invalid / sizeof invalid[0]; ++i) {
         char source[512], error[256] = {0};
-        snprintf(source, sizeof source, ".string key \"key\"\n.entry main\n.function main 0 0 0 int 1\n%sPUSH_I64 0\nRET\n.end\n", invalid[i]);
+        snprintf(source, sizeof source, ".string key \"key\"\n.entry main\n.function main 0 0 0 int 1\n%sPUSH_I64 0\nRET\n.end\n", invalid[i].source);
         NvmModule *m = assemble_ok(source, "invalid map types");
         if (!m) continue;
         char *c = nvm2c_emit(m, error, sizeof error);
-        CHECK(c == NULL && strstr(error, "map"), "I reject unsupported or conflicting map types");
+        CHECK(c == NULL && strstr(error, invalid[i].error), "I reject unsupported or conflicting map types");
         free(c); nvm_module_free(m);
     }
 }
