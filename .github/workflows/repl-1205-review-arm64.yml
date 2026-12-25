@@ -18,7 +18,7 @@ jobs:
       - name: Check out the product commit
         uses: actions/checkout@v4
         with:
-          ref: 398433175a188dee0fd0219636d0415135d41eb0
+          ref: 46d2f81f3943b8fa9fe83ce2e3c04ed49ec3890e
           persist-credentials: false
       - name: Verify the host and compiler
         run: |
@@ -38,7 +38,7 @@ jobs:
             dpkg-query -W gcc-13 binutils
             sha256sum "$(readlink -f /usr/bin/gcc-13)" "$(readlink -f /usr/bin/as)"
           } | tee "$EVIDENCE/identity.log"
-          test "$(git rev-parse HEAD)" = 398433175a188dee0fd0219636d0415135d41eb0
+          test "$(git rev-parse HEAD)" = 46d2f81f3943b8fa9fe83ce2e3c04ed49ec3890e
           test "$(/usr/bin/gcc-13 -dumpfullversion)" = 13.3.0
           grep -E '^GNU assembler.* 2\.42([[:space:]]|$)' "$EVIDENCE/identity.log"
       - name: Run strict standalone REPL gates
