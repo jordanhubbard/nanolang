@@ -25,6 +25,8 @@ ROUTES = {
     'stage2': ('nanoc_stage2', 'c'),
 }
 C_SEED_ROUTES = ('seed-native', 'seed-vm')
+ADVANCED_SOURCE = 'tests/test_hashmap_set_advanced.nano'
+ADVANCED_CASE = ('nanolang.app.test_hashmap_set_advanced', 'test_hashmap_set_advanced')
 # I pin the reviewed #1803 counterparts and the diagnostics for their archived bytes.
 EXTERN_CONTEXT = {
     'nl_functions_audio_examples_default_args': (
@@ -140,6 +142,14 @@ def prepare(output, extern_only=False):
     runner = runner.replace(compile_exit, compile_exit +
                             '    printf "%s\\t%s\\t%s\\n" "$category" "$test_name" "$_compile_exit"'
                             ' >> "$NANO_COLLECTION_ROUTE_OUTPUT/compile-status.tsv"\n')
+    cleanup = '            rm -f "$log_file" "$out_file" "${out_file}.nvm"\n'
+    if runner.count(cleanup) != 1:
+        raise ValueError('I require the archived successful compile cleanup.')
+    runner = runner.replace(cleanup,
+                            '            rm -f "$log_file"\n'
+                            f'            if [ "$test_file" != {shlex.quote(ADVANCED_SOURCE)} ]; then\n'
+                            '                rm -f "$out_file" "${out_file}.nvm"\n'
+                            '            fi\n')
     start = runner.index('# CATEGORY 1: Core Language Tests')
     end = runner.rindex('\n# ============================================================================\n# Summary')
     replay = output / 'run_all_tests.sh'
@@ -256,6 +266,14 @@ def verified_extern_refusal(case, directory, compile_status):
     return headings == [heading] * sum(expected.values()) and Counter(callees) == expected
 
 
+def advanced_product(directory, backend, source):
+    suffix = '.out.nvm' if backend == 'vm' else '.out'
+    path = directory / f'app_{Path(ADVANCED_SOURCE).name}{suffix}'
+    if path.is_symlink() or not path.is_file() or not path.stat().st_size:
+        return None
+    return dict(path=path.name, sha256=sha256(path.read_bytes()), source_sha256=sha256(source))
+
+
 def run_routes(output, original, runner, inputs, routes, *, archived=False):
     results = []
     for route in routes:
@@ -281,6 +299,9 @@ def run_routes(output, original, runner, inputs, routes, *, archived=False):
             cases = list(ET.fromstring(xml).iter('testcase'))
             identities, row['passed'] = selection(cases)
             row['exact_selection'] = identities == original
+            requires_advanced = ADVANCED_CASE in original
+            if requires_advanced:
+                row['advanced_product'] = advanced_product(directory, backend, inputs[ADVANCED_SOURCE])
             expected_refusals = set(EXTERN_CONTEXT) if archived and route in C_SEED_ROUTES else set()
             if expected_refusals:
                 status_file = directory / 'compile-status.tsv'
@@ -292,6 +313,7 @@ def run_routes(output, original, runner, inputs, routes, *, archived=False):
                 ]
             row['matches_contract'] = (
                 row['exact_selection']
+                and (not requires_advanced or row['advanced_product'] is not None)
                 and row['status'] == int(bool(expected_refusals))
                 and set(row['verified_extern_refusals']) == expected_refusals
                 and row['passed'] == len(original) - len(expected_refusals)

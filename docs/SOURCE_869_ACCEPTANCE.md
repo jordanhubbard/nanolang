@@ -33,6 +33,9 @@ contexts and preserve the original calls and assertions. I pin each
 counterpart's bytes and retain its separate run report and input digest.
 I keep the archived JUnit failures, runner exit codes, compiler logs and
 report digests. I report contract matches alongside those outcomes.
+I retain the native executable or NanoISA module that each route runs for
+`tests/test_hashmap_set_advanced.nano`. Each route's `summary.json` entry
+names the retained product and records its SHA-256 and the fixture SHA-256.
 
 I treat unexpected compilation failures, execution failures, timeouts, skips,
 missing cases and acceptance of an archived refusal case as qualification

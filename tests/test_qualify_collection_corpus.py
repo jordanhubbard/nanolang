@@ -1,10 +1,11 @@
-"""I require an archived extern refusal to leave no product or execution log."""
+"""I check which products qualify as evidence in my archived replay."""
+from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 import xml.etree.ElementTree as ET
 
-from scripts.qualify_collection_corpus import verified_extern_refusal
+from scripts.qualify_collection_corpus import advanced_product, verified_extern_refusal
 
 
 class ArchivedExternRefusalTests(unittest.TestCase):
@@ -41,6 +42,31 @@ class ArchivedExternRefusalTests(unittest.TestCase):
                         )
                     finally:
                         path.unlink()
+
+
+class AdvancedProductTests(unittest.TestCase):
+    def test_requires_a_nonempty_regular_product_for_the_selected_backend(self):
+        source = b'original fixture'
+        product = b'executed product'
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            target = root / 'other-product'
+            target.write_bytes(product)
+            for backend, suffix in (('c', '.out'), ('vm', '.out.nvm')):
+                with self.subTest(backend=backend):
+                    path = root / f'app_test_hashmap_set_advanced.nano{suffix}'
+                    self.assertIsNone(advanced_product(root, backend, source))
+                    path.symlink_to(target)
+                    self.assertIsNone(advanced_product(root, backend, source))
+                    path.unlink()
+                    path.touch()
+                    self.assertIsNone(advanced_product(root, backend, source))
+                    path.write_bytes(product)
+                    self.assertEqual(advanced_product(root, backend, source), {
+                        'path': path.name,
+                        'sha256': sha256(product).hexdigest(),
+                        'source_sha256': sha256(source).hexdigest(),
+                    })
 
 
 if __name__ == '__main__':
