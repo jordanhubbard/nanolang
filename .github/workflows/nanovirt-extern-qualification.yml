@@ -6,6 +6,12 @@ on:
     paths:
       - '.github/workflows/nanovirt-extern-qualification.yml'
       - 'scripts/qualification/*shadow_1251.py'
+      - 'src/c_backend*'
+      - 'src/eval.c'
+      - 'src/main.c'
+      - 'src/nanovirt/codegen.c'
+      - 'src/runtime/shadow_observation.h'
+      - 'src/runtime/shadow_timeout.h'
   workflow_dispatch:
 
 permissions:

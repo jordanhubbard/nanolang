@@ -1442,6 +1442,19 @@ static bool process_imports_owned(ASTNode *program, Environment *env, ModuleList
                     alias_func.name = strdup(alias);
                     const char *orig_name = func->alias_of ? func->alias_of : func->name;
                     alias_func.alias_of = orig_name ? strdup(orig_name) : NULL;
+                    if (!alias_func.name || (orig_name && !alias_func.alias_of)) {
+                        fprintf(stderr, "I could not retain the imported function alias.\n");
+                        free(alias_func.name);
+                        free(alias_func.alias_of);
+                        free(module_name_for_alias);
+                        free(module_path);
+                        for (int k = 0; k < unpacked_count; k++) free(unpacked_dirs[k]);
+                        free(unpacked_dirs);
+                        return false;
+                    }
+                    /* I own these two copies for the lifetime of the environment. */
+                    env_own_checker_allocation(env, alias_func.name);
+                    env_own_checker_allocation(env, alias_func.alias_of);
                     env_define_function(env, alias_func);
                 }
                 

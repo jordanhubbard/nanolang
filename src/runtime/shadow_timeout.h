@@ -3,6 +3,7 @@
 
 #include <errno.h>
 #include <signal.h>
+#include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <sys/types.h>
@@ -39,9 +40,14 @@ enum {
  * my polling sleep) is late, and a clock failure is never treated as on time.
  * I kill and reap only a child I have not already reaped. On WAIT_FAILED errno
  * holds the waitpid error. */
-static inline int nl_shadow_supervise_child(pid_t child, int seconds, int *status) {
+static inline int nl_shadow_supervise_child_with_start(pid_t child, int seconds, int *status,
+        struct timespec *observed_start, bool *observed_start_ok) {
     struct timespec start, now, pause = {0, 10000000};
     int clock_ok = clock_gettime(CLOCK_MONOTONIC, &start) == 0;
+    if (observed_start_ok) {
+        *observed_start_ok = clock_ok;
+        if (clock_ok) *observed_start = start;
+    }
     for (;;) {
         pid_t waited = waitpid(child, status, WNOHANG);
         if (waited < 0 && errno != EINTR) return NL_SHADOW_CHILD_WAIT_FAILED;
@@ -58,6 +64,10 @@ static inline int nl_shadow_supervise_child(pid_t child, int seconds, int *statu
         }
         nanosleep(&pause, NULL);
     }
+}
+
+static inline int nl_shadow_supervise_child(pid_t child, int seconds, int *status) {
+    return nl_shadow_supervise_child_with_start(child, seconds, status, NULL, NULL);
 }
 
 #endif

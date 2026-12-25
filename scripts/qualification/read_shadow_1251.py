@@ -9,7 +9,7 @@ import re
 import tarfile
 
 COUNTS = {"completion": 13, "imports": 10, "vm": 6, "bytecode": 42,
-          "late-reap": 3, "ownership": 2}
+          "late-reap": 3, "ownership": 2, "source-c-imports": 20}
 PRODUCERS = {"bin/nano_virt", "bin/nano_vm", "bin/nanoisa", "bin/nvm2c", "bin/nanoc_c"}
 PRIOR = b"I retain the prior output after late completion.\n"
 

@@ -27,6 +27,7 @@ GATES = {
     "bytecode": ("test_bytecode_shadows.BytecodeShadows",),
     "late-reap": ("test_shadow_reap_deadline",),
     "ownership": ("test_nanovirt_extern_name_ownership",),
+    "source-c-imports": ("test_source_c_imports",),
 }
 
 
@@ -129,9 +130,9 @@ def main():
     def overlay(pin, paths):
         for path in paths:
             destination = tree / path
+            blob = git("show", f"{pin}:{path}")
             if path not in overlays:
                 overlays[path] = destination.read_bytes() if destination.exists() else None
-            blob = git("show", f"{pin}:{path}")
             destination.write_bytes(blob)
             saved = out / "original-inputs" / pin / path
             saved.parent.mkdir(parents=True, exist_ok=True)
@@ -153,7 +154,7 @@ def main():
         (tree / ".test_output").mkdir(exist_ok=True)
         try:
             modules = {entry.split(".")[0] for gate, entries in GATES.items()
-                       if gate != "ownership" for entry in entries}
+                       if gate not in {"ownership", "source-c-imports"} for entry in entries}
             overlay(ORIGINAL, [f"tests/{name}.py" for name in sorted(modules)] +
                     ["scripts/compare_cseed_source_creation.py", "tests/native_process.py"])
             for name, tests in GATES.items():

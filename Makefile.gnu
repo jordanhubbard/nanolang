@@ -3340,6 +3340,12 @@ test-language-claims:
 test-cseed-import-shadows: $(COMPILER_C)
 	@python3 -m unittest tests.test_cseed_import_shadows
 
+.PHONY: test-source-c-imports
+test-source-c-imports: $(COMPILER_C)
+	@NANO_SOURCE_C_COMPILER="$(abspath $(COMPILER_C))" python3 -m unittest tests.test_source_c_imports
+
+test-units: test-source-c-imports
+
 .PHONY: test-bytecode-shadows
 .PHONY: test-assembler-snapshot-trial
 test-assembler-snapshot-trial:
