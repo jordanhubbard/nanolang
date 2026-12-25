@@ -5063,3 +5063,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T03:49:33Z] I reproduce both same-line NanoVirt parameter regressions on the previous emitter and verify the fix on PR #1798 (#1183). (task:01a2ab42, by:Software Engineer/software_engineer)
 - [2026-12-25T03:51:22Z] I verify constructor-owned maps on Linux and record the strict evaluator and Darwin qualification failures for #1295. (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T03:55:24Z] I retain affine ownership-boundary observations and guard their C frontend harness in retirement qualification (#1278). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-25T03:56:41Z] I qualify the full historical translator conversion fixture and negative suite under ASan/UBSan (#1796). (task:01a2ab42, by:Software Engineer/software_engineer)
