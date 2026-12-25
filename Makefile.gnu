@@ -6665,7 +6665,7 @@ $(COMPILER_INPUT_ARCHIVE): $(COMPILER_INPUT_OBJECTS)
 	$(AR) rcs $@ $(COMPILER_INPUT_OBJECTS)
 
 .PHONY: test-c-service-inputs
-test-c-service-inputs: bin/nanoc_c nano_virt $(OBJ_DIR)/test_service_origins
+test-c-service-inputs: bin/nanoc_c nano_virt $(OBJ_DIR)/test_service_origins bootstrap3
 	python3 -m unittest -v tests.test_service_origins.ServiceOrigins.test_c_loader_canonical_origin_lifetime tests.test_c_service_inputs
 
 test-units: test-c-service-inputs
