@@ -69,6 +69,7 @@ records the download, checksum, package metadata and Debian quickstart.
 
 - [ ] I retain the exact 142 effective names from my C table and carry the shared specification and drift-checked outputs from [draft #1111](https://github.com/jordanhubbard/nanolang/pull/1111) to the work branch.
 - [ ] I reject matching non-extern source definitions before output publication and preserve extern declarations, ordinary definitions, qualified identities and bound function values. I keep my original print checks and native FFI capability boundary.
+- [ ] I carry the [historical bare-print parser and ordered lexical-call repair](https://github.com/jordanhubbard/nanolang/blob/7a709ee6b/docs/evidence/legacy-print-statements-20261107/README.md) into my work branch. My unchanged print suite reproduces the C-native lexical-call failure at C emission. My Nano parser also lacks the independent bare-print statement path required by those same controls.
 - [ ] I run my production checker component, original C units and full translator and source controls, then qualify both fresh stages and my complete original Linux and Apple corpus under [#1081](https://github.com/jordanhubbard/nanolang/issues/1081). I retain both reserved-print verifier underflows from [run 42464088772](https://github.com/jordanhubbard/nanolang/actions/runs/42464088772) at `85a64b36d` in [the original checkpoint](https://github.com/jordanhubbard/nanolang/blob/7a709ee6b/docs/evidence/junit-route-checkpoints-20261107/85/README.md).
 
 ## My exact character builtin source routes (#1103)
