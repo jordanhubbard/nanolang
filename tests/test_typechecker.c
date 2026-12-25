@@ -165,7 +165,7 @@ void test_tc_character_contracts(void) {
 
 void test_tc_reserved_definition_policy(void) {
     const char *reserved[] = {"print", "println", "format", "min"};
-    const char *ordinary[] = {"str_trim", "exp", "map", "reduce", "array_pop", "array_reverse"};
+    const char *ordinary[] = {"str_trim", "exp", "map", "reduce", "array_pop", "array_reverse", "path_join"};
     char source[256];
     for (size_t i = 0; i < sizeof(reserved) / sizeof(reserved[0]); ++i) {
         snprintf(source, sizeof(source), "fn %s(value:int)->int{return value} fn main()->int{return 0}", reserved[i]);

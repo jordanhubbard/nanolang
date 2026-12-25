@@ -85,7 +85,6 @@ static const char *const builtin_function_names[] = {
     "chdir",
     "path_isfile",
     "path_isdir",
-    "path_join",
     "path_basename",
     "path_dirname",
     "system",

@@ -85,7 +85,6 @@ pub fn reserved_builtin_name(name: string) -> bool {
     if (== name "chdir") { return true }
     if (== name "path_isfile") { return true }
     if (== name "path_isdir") { return true }
-    if (== name "path_join") { return true }
     if (== name "path_basename") { return true }
     if (== name "path_dirname") { return true }
     if (== name "system") { return true }

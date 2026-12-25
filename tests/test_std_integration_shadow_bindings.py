@@ -93,13 +93,16 @@ class StdIntegrationShadowBindings(unittest.TestCase):
         return run(self.work, phase, [VM, self.producer, "--", source, "--emit-nvm", "-o", product],
                    env=self.env, timeout=120)
 
-    def refuse(self, source, diagnostic):
+    def prior_output(self):
         prior = self.work / "prior.nano"
         prior.write_text("fn main() -> int { return 17 }\nshadow main { assert (== (main) 17) }\n")
         control = self.emit(prior, self.product, "emit-prior")
         self.assertEqual(control.returncode, 0, control.stdout + control.stderr)
-        previous = self.product.read_bytes()
         self.checked("verify-prior", [VM, "--verify-only", self.product])
+        return self.product.read_bytes()
+
+    def refuse(self, source, diagnostic):
+        previous = self.prior_output()
         result = self.emit(source, self.product, "refused-source")
         self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
         self.assertRegex(result.stdout + result.stderr, diagnostic)
@@ -138,6 +141,37 @@ shadow main { unsafe { assert (== (path_join "a" "b") 0) } }
         result = self.checked("run-vm", [VM, self.product])
         self.assertEqual(result.stdout, "")
         return emitted
+
+    def test_local_path_join_alongside_filesystem_artifact(self):
+        source = self.work / "source.nano"
+        source.write_text('''module "modules/std/fs.nano" as fs
+fn path_join(a: string, b: string) -> string { return (+ a b) }
+shadow path_join { assert (== (path_join "a" "b") "ab") }
+fn main() -> int {
+    assert (== (path_join "a" "b") "ab")
+    assert (== (fs.join "a" "b") "a/b")
+    return 0
+}
+shadow main { assert (== (main) 0) }
+''')
+        previous = self.prior_output()
+        emitted = self.execute(source)
+        self.assertNotEqual(self.product.read_bytes(), previous)
+        for target in (r"\w+_join", "path_join", "main"):
+            self.assertRegex(emitted.stderr, rf"(?m)^I am testing shadow {target}$")
+        assembly = self.checked("inspect-bindings", [DUMP, "dump", self.product]).stdout
+        functions = re.findall(r"(?m)^\.function (\S+)", assembly)
+        self.assertIn("path_join", functions)
+        self.assertRegex(assembly, rf"(?m)^  CALL {functions.index('path_join')}$")
+        imports = re.findall(r'(?m)^\.import .+$', assembly)
+        path_imports = [(index, shlex.split(line)[2:])
+                        for index, line in enumerate(imports) if '"path_join"' in line]
+        self.assertEqual(len(path_imports), 1, imports)
+        index, signature = path_imports[0]
+        self.assertEqual(signature, ["path_join", "string", "string", "string"])
+        self.assertRegex(assembly, rf"(?m)^\.import_kind {index} artifact$")
+        self.assertRegex(assembly, rf"(?m)^  CALL_EXTERN {index}$")
+        self.record_products(self.product)
 
     def test_qualified_calls_keep_their_declarations(self):
         source = self.work / "qualified.nano"

@@ -7363,12 +7363,11 @@ fn nisa_emit_call(parser: Parser, call: ASTCall) -> string {
                                         }
                                     }
                                 } else {
-                                    if (< (nisa_fn_index parser function_name) 0) {
+                                    if (< declared_index 0) {
                                         return (nisa_fail (+ "undefined function " function_name))
-                                    } else {
-                                        (nisa_require_function (nisa_fn_index parser function_name))
-                                        return (+ (nisa_emit_call_args parser call) (nisa_line_imm "CALL" function_name))
                                     }
+                                    (nisa_require_function declared_index)
+                                    return (+ (nisa_emit_call_args parser call) (nisa_line_imm "CALL" function_name))
                                 }
                             }
                             }
@@ -8543,13 +8542,12 @@ fn nisa_emit_stmt(parser: Parser, stmt: ASTStmtRef) -> string {
                 if (or (nisa_is_inline_call function_name) (!= (nisa_call_host_symbol parser function_name) "")) {
                     return (+ (nisa_emit_call parser call) (nisa_line "RET"))
                 } else {
-                    if (< (nisa_fn_index parser function_name) 0) {
+                    if (< call_index 0) {
                         return (nisa_fail (+ "undefined function " function_name))
-                    } else {
-                        (nisa_require_function (nisa_fn_index parser function_name))
-                        if (> nisa_effect_depth 0) { return (+ (nisa_emit_call parser call) (nisa_line "RET")) }
-                        return (+ (nisa_emit_call_args parser call) (nisa_line_imm "TAIL_CALL" function_name))
                     }
+                    (nisa_require_function call_index)
+                    if (> nisa_effect_depth 0) { return (+ (nisa_emit_call parser call) (nisa_line "RET")) }
+                    return (+ (nisa_emit_call_args parser call) (nisa_line_imm "TAIL_CALL" function_name))
                 }
             }
         } else {
@@ -8660,6 +8658,16 @@ shadow nisa_emit_stmt {
     assert nisa_ok
     assert (str_contains narrowed "CALL integer\n  CAST_U8\n  RET")
     assert (not (str_contains narrowed "TAIL_CALL integer"))
+    let same_name: string = "extern fn path_join(a:string,b:string)->string\nfn path_join(a:string,b:string)->string{return (+ a b)}\nfn main()->string{return (path_join \"a\" \"b\")}"
+    let same_tokens: List<LexerToken> = (tokenize_string same_name "tail-owner.nano" (diag_list_new))
+    let same_parser: Parser = (parse_program same_tokens (list_LexerToken_length same_tokens) "tail-owner.nano")
+    (mb_reset [1, 2])
+    (mb_add 1 "path_join" "path_join")
+    let tail: string = (nanoisa_emit_bound_program_nasm same_parser)
+    (mb_reset [])
+    assert (str_contains tail "TAIL_CALL path_join")
+    assert (str_contains tail ".function path_join 2 ")
+    assert (not (str_contains tail ".import "))
     let inferred: string = (nanoisa_emit_nasm (+ "f" "n main() -> int { let value = 7 let copy = (+ value 1) return copy }"))
     assert nisa_ok
     assert (str_contains inferred ".function main 0 2 0 int 1")
