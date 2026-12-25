@@ -5270,3 +5270,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T15:28:15Z] I preserve indexed function declaration order and qualify cached STRING contracts through my C seeds (#1084, #1837). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T15:31:40Z] I verify declaration order and seeded extern precedence when my function index cannot allocate (#1837). (task:01a2adcd, by:Software Engineer/software_engineer)
 - [2026-12-25T15:35:16Z] I preserve imported record annotations beside same-named unions and opaque types (#1835). (task:01a2adcd, by:Software Engineer/software_engineer)
+- [2026-12-25T15:40:29Z] I record my hosted Linux declared-owner replay and pin the pending paired qualification (task:01a274ef, by:Software Engineer/software_engineer)
