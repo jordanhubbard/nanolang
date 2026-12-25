@@ -71,6 +71,26 @@ records the download, checksum, package metadata and Debian quickstart.
 - [ ] Under #1065 I retain a separate trace-enabled `nanoisa_emit.nano` build at the original ten-second deadline. It stops during `nb_unpack` after 723 shadow completions and zero assertion failures, including the grouped parser and checker shadows. I keep this observation with my [deadline evidence](https://github.com/jordanhubbard/nanolang/issues/1065#issuecomment-8057286599) alongside the completed local source-driver build.
 - [ ] I require complete component gates and paired Linux/Apple fresh Stage 1/2 qualification with the original selections and deadlines. I track source-creation deadlines in #1065 and grouped owned-payload admission in [#1802](https://github.com/jordanhubbard/nanolang/issues/1802). I keep broader reconstruction and source integration under #999 and #1081.
 
+## My ownership boundary for grouped union match arms (#1802)
+
+My resource-flow checker requires exactly one unguarded arm naming each
+variant and a binding for each selected owned payload. I refuse or-patterns
+on any union that carries an owned payload. Under
+[#1123](https://github.com/jordanhubbard/nanolang/issues/1123) I check exact
+variant membership and evaluate the group's single guard once when an
+alternative matches. I keep the grouped owned-payload refusal and prior-output
+checks in that gate.
+
+- [ ] Under [#1802](https://github.com/jordanhubbard/nanolang/issues/1802)
+  I require explicit ownership states for each alternative at arm entry and
+  on false-guard edges, and a verified disposition for each owned payload on
+  every reachable branch.
+- [ ] I require matching NanoISA verifier and native cleanup evidence for
+  those paths before I extend admission. I keep structured reconstruction
+  and source integration linked to
+  [#999](https://github.com/jordanhubbard/nanolang/issues/999) and
+  [#1081](https://github.com/jordanhubbard/nanolang/issues/1081).
+
 ## My compiler import budget on main
 
 - [ ] Under #1105 (parent #1081) my source NanoISA result query keeps the checker's scalar promotion: U8/INT/enum arithmetic operands produce INT (`nisa_expr_type`), and the existing directed operand conversion emits `CAST_INT` before the integer opcode; a declared U8 destination narrows modulo 256 with `CAST_U8`. The unfixed emitter refuses the unchanged `tests/test_u8_basic.nano` body at `let c: u8 = (+ b 1)` with `I require the declared byte value type` (retained by `NANOISA_EMIT_BASELINE`). I keep U8 distinct from INT in `nisa_value_type_matches`, ARRAY<U8> identity, unary and comparison policy, BOOL/STRING/float/array refusal and strict literal range refusal; the string-operand refusal now reads `I require two string operands for this string operation.` `make test-u8-scalar-arithmetic-source` runs the self-hosted emitter and nano_virt through NanoVM and sanitized nvm2c native for all five operators, both operand orders and once-only evaluation; new `nisa_expr_type`/`nisa_emit_expr` shadows fail when only the query fix is reverted. Open: the whole fixture still stops at the bare `byte` alias (#1102) and dynamic `array_pop` (#1096); fresh stage1/stage2 and integrated platform gates need a qualified assembler host (#1157).
