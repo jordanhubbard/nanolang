@@ -3,13 +3,12 @@
 `let signed: array<int> = ...` is a valid NanoLang binding. My C-seed native
 emitter used to print raw `signed` as a C identifier, so the C compiler
 refused the program. I now give such locals and parameters a private
-`__nl_kw_` spelling while source names, diagnostics and globals stay as they
-were. Each fixture must build natively, run, and print exactly what the
-independent NanoVirt/VM route prints.
+`__nl_kw_` spelling. I compare pure native fixtures against NanoVirt/VM and
+exercise a pair of foreign calls with colliding C spellings in a native fixture.
 """
 import os
 from pathlib import Path
-import re
+import shlex
 import subprocess
 import tempfile
 import unittest
@@ -21,6 +20,7 @@ EXPECTED = {
     'bindings.nano': '105\n5\n60\n6\n42\nhey0!0!0!\n',
     'effect_handler.nano': '1004\n1002\n',
     'private_prefix.nano': '48\n307\n',
+    'gnu_alignof.nano': '42\n',
 }
 HEADER_PROBE = r'''
 #include "native_local_names.h"
@@ -30,7 +30,7 @@ HEADER_PROBE = r'''
 int main(void) {
     static const char *keywords[] = {"signed", "unsigned", "int", "default", "static",
         "register", "volatile", "restrict", "sizeof", "goto", "_Bool", "typeof",
-        "__auto_type", "NULL", "true", "bool"};
+        "__alignof", "__alignof__", "__auto_type", "NULL", "true", "bool"};
     for (size_t i = 0; i < sizeof keywords / sizeof keywords[0]; ++i) {
         const char *mapped = nl_native_c_keyword_name(keywords[i]);
         CHECK(strncmp(mapped, "__nl_kw_", 8) == 0 && strcmp(mapped + 8, keywords[i]) == 0);
@@ -54,9 +54,9 @@ class NativeCKeywordLocals(unittest.TestCase):
         self.addCleanup(temporary.cleanup)
         self.work = Path(temporary.name)
 
-    def run_checked(self, args, timeout=300):
+    def run_checked(self, args, timeout=300, env=None):
         result = subprocess.run([str(a) for a in args], cwd=ROOT, capture_output=True,
-                                text=True, timeout=timeout)
+                                text=True, timeout=timeout, env=env)
         self.assertEqual(result.returncode, 0,
                          f'{args}\nstdout:\n{result.stdout}\nstderr:\n{result.stderr}')
         return result
@@ -87,7 +87,29 @@ class NativeCKeywordLocals(unittest.TestCase):
                 self.assertEqual(vm.stdout, native.stdout)
                 text = generated.read_text()
                 self.assertIn('__nl_kw_', text)
-                self.assertIsNone(re.search(r'\b(?:int64_t|DynArray\*)\s+(?:signed|unsigned)\b', text))
+                self.assertNotRegex(
+                    text, r'\b(?:int64_t|DynArray\*)\s+(?:signed|unsigned|__alignof(?:__)?)\b')
+
+    def test_keyword_parameter_keeps_foreign_callees_visible(self):
+        header = self.work / 'foreign.h'
+        header.write_text('''#include <stdint.h>
+static inline int64_t __nl_kw_signed(int64_t value) { return value + 4; }
+static inline int64_t __nl_kw___nl_kw_signed(int64_t value) { return value * 2; }
+''')
+        env = os.environ.copy()
+        env['NANO_CFLAGS'] = (env.get('NANO_CFLAGS', '') +
+                              ' -D_GNU_SOURCE -include ' + shlex.quote(str(header)))
+        fixture = FIXTURES / 'foreign_prefix.nano'
+        binary = self.work / 'foreign_prefix'
+        self.run_checked([ROOT / 'bin/nanoc_c', fixture, '-o', binary, '--keep-c'], env=env)
+        self.assertEqual(self.run_checked([binary], timeout=10).stdout, '42\n')
+        generated = binary.with_suffix('.c').read_text()
+        self.assertIn('nl_total(int64_t __nl_kw___nl_kw___nl_kw_signed', generated)
+        for foreign in ('__nl_kw_signed', '__nl_kw___nl_kw_signed'):
+            self.assertIn(f'extern int64_t {foreign}(', generated)
+        module = binary.with_suffix('.nvm')
+        self.run_checked([ROOT / 'bin/nano_virt', fixture, '-o', module])
+        self.run_checked([ROOT / 'bin/nano_vm', '--verify-only', module])
 
 
 if __name__ == '__main__':

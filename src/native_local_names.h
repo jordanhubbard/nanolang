@@ -26,7 +26,7 @@
     X(_Noreturn) X(_Static_assert) X(_Thread_local) \
     X(alignas) X(alignof) X(bool) X(constexpr) X(false) X(nullptr) \
     X(static_assert) X(thread_local) X(true) X(typeof) X(typeof_unqual) \
-    X(asm) X(__asm) X(__asm__) X(__attribute) X(__attribute__) \
+    X(asm) X(__alignof) X(__alignof__) X(__asm) X(__asm__) X(__attribute) X(__attribute__) \
     X(__auto_type) X(__builtin_offsetof) X(__builtin_va_arg) X(__complex__) \
     X(__const) X(__const__) X(__extension__) X(__imag__) X(__inline) \
     X(__inline__) X(__label__) X(__real__) X(__restrict) X(__restrict__) \
