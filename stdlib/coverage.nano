@@ -177,7 +177,7 @@ let mut g_timing_points: array<TimingPoint> = []
 # Start timing a labeled section — returns current time in milliseconds
 pub fn timing_start(label: string) -> int {
     let _label: string = label
-    return (nl_get_time_ms)
+    unsafe { return (nl_get_time_ms) }
 }
 
 shadow timing_start {
@@ -187,7 +187,8 @@ shadow timing_start {
 
 # End timing a labeled section
 pub fn timing_end(label: string, start_time: int) -> void {
-    let end_time: int = (nl_get_time_ms)
+    let mut end_time: int = 0
+    unsafe { set end_time (nl_get_time_ms) }
     let elapsed: int = (- end_time start_time)
     
     # Find or create timing point (rebuild array to avoid array_set on dynamic arrays)

@@ -14,12 +14,11 @@ from "modules/std/math/extended.nano" import asin, acos, atan, exp, log, log10
 from "modules/std/math/extended.nano" import fabs, fmod, pi, e, deg_to_rad, rad_to_deg, clamp, lerp
 
 fn near(actual: float, expected: float, eps: float) -> bool {
-    let delta: float = (fabs (- actual expected))
-    return (< delta eps)
+    unsafe { return (< (fabs (- actual expected)) eps) }
 }
 
 fn log_round_trip() -> float {
-    return (log (exp 1.0))
+    unsafe { return (log (exp 1.0)) }
 }
 
 shadow log_round_trip {
@@ -28,7 +27,7 @@ shadow log_round_trip {
 }
 
 fn log10_thousand() -> float {
-    return (log10 1000.0)
+    unsafe { return (log10 1000.0) }
 }
 
 shadow log10_thousand {
@@ -37,7 +36,7 @@ shadow log10_thousand {
 }
 
 fn arcsine_one() -> float {
-    return (asin 1.0)
+    unsafe { return (asin 1.0) }
 }
 
 shadow arcsine_one {
@@ -47,7 +46,7 @@ shadow arcsine_one {
 }
 
 fn arccos_zero() -> float {
-    return (acos 0.0)
+    unsafe { return (acos 0.0) }
 }
 
 shadow arccos_zero {
@@ -56,7 +55,7 @@ shadow arccos_zero {
 }
 
 fn arctan_one() -> float {
-    return (atan 1.0)
+    unsafe { return (atan 1.0) }
 }
 
 shadow arctan_one {
@@ -101,7 +100,7 @@ shadow clamp_lerp_demo {
 }
 
 fn fmod_remainder() -> float {
-    return (fmod 7.5 2.0)
+    unsafe { return (fmod 7.5 2.0) }
 }
 
 shadow fmod_remainder {

@@ -80,12 +80,14 @@ extern fn nl_peg2_ffi_last_error_pos() -> int
 
 # @pure
 fn peg2_read_node() -> Peg2Node {
-    let rule:    string = (nl_peg2_ffi_tree_rule)
-    let cap:     string = (nl_peg2_ffi_tree_capture)
-    let start:   int    = (nl_peg2_ffi_tree_start)
-    let end:     int    = (nl_peg2_ffi_tree_end)
-    let nchild:  int    = (nl_peg2_ffi_tree_child_count)
-    return Peg2Node { rule_name: rule, capture_name: cap, start: start, end: end, child_count: nchild }
+    unsafe {
+        let rule: string = (nl_peg2_ffi_tree_rule)
+        let cap: string = (nl_peg2_ffi_tree_capture)
+        let start: int = (nl_peg2_ffi_tree_start)
+        let end: int = (nl_peg2_ffi_tree_end)
+        let nchild: int = (nl_peg2_ffi_tree_child_count)
+        return Peg2Node { rule_name: rule, capture_name: cap, start: start, end: end, child_count: nchild }
+    }
 }
 
 /* ---- Public API ---- */
@@ -99,7 +101,7 @@ fn peg2_read_node() -> Peg2Node {
  * The first rule defined is the start/entry rule.
  */
 pub fn peg2_compile(grammar_src: string) -> Peg2Grammar {
-    return (nl_peg2_ffi_compile grammar_src)
+    unsafe { return (nl_peg2_ffi_compile grammar_src) }
 }
 
 shadow peg2_compile {
@@ -113,7 +115,7 @@ shadow peg2_compile {
  * Free a compiled grammar. Call when done to release C resources.
  */
 pub fn peg2_free(g: Peg2Grammar) -> void {
-    return (nl_peg2_ffi_free g)
+    unsafe { return (nl_peg2_ffi_free g) }
 }
 
 shadow peg2_free {
@@ -127,16 +129,19 @@ shadow peg2_free {
  * Returns a Peg2Result with ok=true and a parse tree on success.
  */
 pub fn peg2_parse(g: Peg2Grammar, input: string) -> Peg2Result {
-    let ok_int: int = (nl_peg2_ffi_parse g input)
+    let mut ok_int: int = 0
+    unsafe { set ok_int (nl_peg2_ffi_parse g input) }
     let ok: bool = (== ok_int 1)
     if (== ok true) {
         let tree: Peg2Node = (peg2_read_node)
         return Peg2Result { ok: true, tree: tree, error: "", error_pos: 0 }
     } else {
-        let msg: string = (nl_peg2_ffi_last_error)
-        let pos: int    = (nl_peg2_ffi_last_error_pos)
-        let empty: Peg2Node = Peg2Node { rule_name: "", capture_name: "", start: 0, end: 0, child_count: 0 }
-        return Peg2Result { ok: false, tree: empty, error: msg, error_pos: pos }
+        unsafe {
+            let msg: string = (nl_peg2_ffi_last_error)
+            let pos: int = (nl_peg2_ffi_last_error_pos)
+            let empty: Peg2Node = Peg2Node { rule_name: "", capture_name: "", start: 0, end: 0, child_count: 0 }
+            return Peg2Result { ok: false, tree: empty, error: msg, error_pos: pos }
+        }
     }
 }
 
@@ -156,16 +161,19 @@ shadow peg2_parse {
  * Returns Peg2Result with the matched span.
  */
 pub fn peg2_find(g: Peg2Grammar, input: string) -> Peg2Result {
-    let ok_int: int = (nl_peg2_ffi_find g input)
+    let mut ok_int: int = 0
+    unsafe { set ok_int (nl_peg2_ffi_find g input) }
     let ok: bool = (== ok_int 1)
     if (== ok true) {
         let tree: Peg2Node = (peg2_read_node)
         return Peg2Result { ok: true, tree: tree, error: "", error_pos: 0 }
     } else {
-        let msg: string = (nl_peg2_ffi_last_error)
-        let pos: int    = (nl_peg2_ffi_last_error_pos)
-        let empty: Peg2Node = Peg2Node { rule_name: "", capture_name: "", start: 0, end: 0, child_count: 0 }
-        return Peg2Result { ok: false, tree: empty, error: msg, error_pos: pos }
+        unsafe {
+            let msg: string = (nl_peg2_ffi_last_error)
+            let pos: int = (nl_peg2_ffi_last_error_pos)
+            let empty: Peg2Node = Peg2Node { rule_name: "", capture_name: "", start: 0, end: 0, child_count: 0 }
+            return Peg2Result { ok: false, tree: empty, error: msg, error_pos: pos }
+        }
     }
 }
 
@@ -183,8 +191,7 @@ shadow peg2_find {
  * More efficient than peg2_parse when you only need a yes/no answer.
  */
 pub fn peg2_matches(g: Peg2Grammar, input: string) -> bool {
-    let r: int = (nl_peg2_ffi_matches g input)
-    return (== r 1)
+    unsafe { return (== (nl_peg2_ffi_matches g input) 1) }
 }
 
 shadow peg2_matches {

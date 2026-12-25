@@ -602,7 +602,8 @@ shadow list_imports {
 /* ── History path helper ──────────────────────────────────────────────── */
 
 fn get_history_path() -> string {
-    let home: string = (nl_os_getenv "HOME")
+    let mut home: string = ""
+    unsafe { set home (nl_os_getenv "HOME") }
     if (> (str_length home) 0) {
         return (str_concat home "/.nano_history")
     }
@@ -632,7 +633,8 @@ fn save_session(preamble_sb: StringBuilder, path: string) -> int {
     (sb_append out_sb "\nfn main() -> int { return 0 }\n")
     (sb_append out_sb "shadow main { assert (== (main) 0) }\n")
 
-    let result: int = (file_write path (sb_to_string out_sb))
+    let mut result: int = 0
+    unsafe { set result (file_write path (sb_to_string out_sb)) }
     if (== result 0) {
         (println f"Session saved to {path}")
     } else {
@@ -654,7 +656,8 @@ shadow save_session {
 /* ── :load — read and eval a .nano source file into the session ──────── */
 
 fn load_session(preamble_sb: StringBuilder, path: string) -> int {
-    let content: string = (file_read path)
+    let mut content: string = ""
+    unsafe { set content (file_read path) }
     if (== (str_length content) 0) {
         (println f"Error: could not read {path} (empty or not found)")
         return 1
@@ -677,7 +680,8 @@ shadow load_session {
     let path: string = (mktemp "nano_repl_load_")
     assert (!= path "")
     let source: string = "let y: int = 99\nfn main() -> int { return 0 }\nshadow main { assert (== (main) 0) }\n"
-    let ok: int = (file_write path source)
+    let mut ok: int = 0
+    unsafe { set ok (file_write path source) }
     assert (== ok 0)
     let sb: StringBuilder = (sb_new)
     let r: int = (load_session sb path)

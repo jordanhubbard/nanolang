@@ -13,17 +13,11 @@ from "modules/std/fs.nano" import read
 extern fn rand() -> int
 extern fn srand(seed: int) -> void
 
-# String and character operations
-extern fn strlen(s: string) -> int
-extern fn strcmp(s1: string, s2: string) -> int
-extern fn strchr(s: string, c: int) -> string
-
 # Helper: Get a random number in range [min, max]
 # @pure
 fn random_range(min: int, max: int) -> int {
     let diff: int = (- max min)
-    let r: int = (% (rand) (+ diff 1))
-    return (+ min r)
+    unsafe { return (+ min (% (rand) (+ diff 1))) }
 }
 
 shadow random_range {
@@ -43,7 +37,7 @@ shadow random_range {
 fn get_word_at_index(content: string, index: int) -> string {
     let mut current_word_start: int = 0
     let mut current_index: int = 0
-    let content_len: int = (strlen content)
+    let content_len: int = (str_length content)
     let mut pos: int = 0
     
     # Scan through content to find the Nth word
@@ -90,7 +84,7 @@ shadow get_word_at_index {
 # @pure
 fn count_words(content: string) -> int {
     let mut count: int = 0
-    let len: int = (strlen content)
+    let len: int = (str_length content)
     let mut pos: int = 0
     
     while (< pos len) {
@@ -152,9 +146,9 @@ shadow generate_sentence {
     let test_content: string = "apple\nbanana\ncherry\ndate\negg\nfig\n"
     unsafe { (srand 42) }
     let sentence: string = (generate_sentence test_content 5)
-    assert (> (strlen sentence) 0)
+    assert (> (str_length sentence) 0)
     # Sentence should end with period
-    let last_char: int = (char_at sentence (- (strlen sentence) 1))
+    let last_char: int = (char_at sentence (- (str_length sentence) 1))
     assert (== last_char 46)  # 46 is '.'
 }
 
@@ -168,25 +162,25 @@ shadow builtin_word_list {
 
 fn load_dictionary() -> string {
     let override: string = (getenv "NANO_DICT_PATH")
-    if (> (strlen override) 0) {
+    if (> (str_length override) 0) {
         let from_override: string = (read override)
-        if (> (strlen from_override) 0) {
+        if (> (str_length from_override) 0) {
             return from_override
         }
     }
 
     let from_repo: string = (read "examples/language/data/words.txt")
-    if (> (strlen from_repo) 0) {
+    if (> (str_length from_repo) 0) {
         return from_repo
     }
 
     let from_examples: string = (read "language/data/words.txt")
-    if (> (strlen from_examples) 0) {
+    if (> (str_length from_examples) 0) {
         return from_examples
     }
 
     let from_system: string = (read "/usr/share/dict/words")
-    if (> (strlen from_system) 0) {
+    if (> (str_length from_system) 0) {
         return from_system
     }
 
@@ -210,7 +204,7 @@ fn main() -> int {
     unsafe { (srand seed) }
     
     let content: string = (load_dictionary)
-    let content_len: int = (strlen content)
+    let content_len: int = (str_length content)
     
     if (== content_len 0) {
         (println "SKIP: no dictionary words available")

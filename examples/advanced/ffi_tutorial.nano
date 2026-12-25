@@ -80,7 +80,8 @@ fn demonstrate_type_mapping() -> int {
     
     # string → char*
     let s: string = "Hello"
-    let len: int = (strlen s)
+    let mut len: int = 0
+    unsafe { set len (strlen s) }
     (println len)  # 5
     
     return 0

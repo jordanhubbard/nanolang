@@ -325,9 +325,11 @@ shadow cmd_test {
 fn find_out_flag(argc: int) -> string {
     let mut i: int = 0
     while (< i argc) {
-        if (== (get_argv i) "--out") {
+        let mut arg: string = ""
+        unsafe { set arg (get_argv i) }
+        if (== arg "--out") {
             if (< (+ i 1) argc) {
-                return (get_argv (+ i 1))
+                unsafe { return (get_argv (+ i 1)) }
             } else {
                 return ""
             }
@@ -342,13 +344,15 @@ shadow find_out_flag {
 }
 
 fn main() -> int {
-    let argc: int = (get_argc)
+    let mut argc: int = 0
+    unsafe { set argc (get_argc) }
     if (< argc 2) {
         (println "Usage: opl <parse|validate|compile|test> ...")
         return 1
     } else {}
 
-    let cmd: string = (get_argv 1)
+    let mut cmd: string = ""
+    unsafe { set cmd (get_argv 1) }
     if (== cmd "test") {
         return (cmd_test)
     } else {}
@@ -358,7 +362,8 @@ fn main() -> int {
         return 1
     } else {}
 
-    let in_path: string = (get_argv 2)
+    let mut in_path: string = ""
+    unsafe { set in_path (get_argv 2) }
     let out_path: string = (find_out_flag argc)
     if (== out_path "") {
         (println "Missing --out <path>")
