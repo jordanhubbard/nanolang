@@ -129,6 +129,46 @@ class ReplCallableLifetimes(unittest.TestCase):
         self.assertNotIn("E027", err)
         self.assertNotIn("missing a shadow test", err)
 
+    def test_reload_resolves_live_callable_in_patched_and_new_functions(self):
+        patch = """\
+fn twice(x: int) -> int { return (action (* x 2)) }
+shadow twice { assert (== (twice 2) 5) }
+fn extra(x: int) -> int { return (action (+ x 10)) }
+shadow extra { assert (== (extra 2) 13) }
+"""
+        alternate = """\
+fn alternate(x: int) -> int { return (+ x 100) }
+shadow alternate { assert (== (alternate 2) 102) }
+"""
+        binding = "let mut action: fn(int) -> int = base"
+        for repeated in (False, True):
+            with self.subTest(repeated_declaration=repeated):
+                source = binding + "\n" + patch if repeated else patch
+                out, err = self.check([
+                    ":load @lib.nano", ":load @alternate.nano", binding,
+                    "set action alternate", ":reload @patch.nano",
+                    "(twice 2)", "(extra 2)", "set action base",
+                    "(twice 2)", "(extra 2)", ":env",
+                ], {"lib.nano": LIB, "alternate.nano": alternate, "patch.nano": source},
+                    ["104", "112", "5", "13"])
+                self.assertEqual(err, "")
+                self.assertIn("1 function(s) hot-patched, 1 new", out)
+                self.assertEqual(listing(out, "Bound variables:"), ["seed", "action"])
+
+    def test_reload_checks_against_the_live_callable_signature(self):
+        patch = """\
+let action: fn(string) -> int = str_length
+fn twice(x: int) -> int { return (+ x (action "bad")) }
+shadow twice { assert (== (twice 1) 4) }
+"""
+        out, err = self.check([
+            ":load @lib.nano", "let action: fn(int) -> int = base",
+            ":reload @patch.nano", "(twice 2)", "(action 7)",
+        ], {"lib.nano": LIB, "patch.nano": patch}, ["4", "8"])
+        self.assertIn("E001", err)
+        self.assertIn("failed type checking — nothing reloaded", err)
+        self.assertNotIn("hot-patched", out)
+
     def test_reload_leaves_no_checker_placeholders(self):
         out, _ = self.check([":load @lib.nano", ":reload @patch.nano", ":env"],
                             {"lib.nano": LIB, "patch.nano": LIB_PATCH}, [])
@@ -165,6 +205,21 @@ shadow pick { assert (== ((pick) 2) 3) }
                     "(pick)", "action", "(action 7)", "((pick) 7)"],
                    {"factory.nano": factory},
                    ["<function base>", "<function base>", "<function base>", "8", "8"])
+
+    def test_cond_display_releases_only_owned_branches(self):
+        factory = LIB + """\
+fn pick() -> fn(int) -> int { return base }
+shadow pick { assert (== ((pick) 2) 3) }
+let action: fn(int) -> int = base
+(cond (true (pick)) (else action))
+"""
+        self.check([
+            ":load @factory.nano",
+            "(cond (false action) (else base))",
+            "(cond (true (cond (false base) (else action))) (else (pick)))",
+            "(action 7)",
+        ], {"factory.nano": factory},
+            ["<function base>", "<function base>", "<function base>", "8"])
 
     def test_reload_rejects_a_changed_signature(self):
         out, err = self.check([":load @lib.nano", ":reload @retype.nano",

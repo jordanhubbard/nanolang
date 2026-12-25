@@ -5820,11 +5820,13 @@ static Value eval_expression_with_ownership(ASTNode *expr, Environment *env,
                 Value cond = eval_expression(expr->as.cond_expr.conditions[i], env);
                 if (cond.is_return) return cond;
                 if (is_truthy(cond)) {
-                    return eval_expression(expr->as.cond_expr.values[i], env);
+                    return eval_expression_with_ownership(expr->as.cond_expr.values[i], env,
+                                                          NULL, owned_callable);
                 }
             }
             /* If no condition matched, return the else value */
-            return eval_expression(expr->as.cond_expr.else_value, env);
+            return eval_expression_with_ownership(expr->as.cond_expr.else_value, env,
+                                                  NULL, owned_callable);
         }
 
         case AST_STRUCT_LITERAL: {

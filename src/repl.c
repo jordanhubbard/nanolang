@@ -715,12 +715,38 @@ static void cmd_reload(const char *path, Environment *env, ReplPrograms *program
         return;
     }
 
-    /* I check the replacement functions in a fresh environment, then patch
-     * only function bindings into the live one. Variable state is preserved.
-     * Live functions the file does not redefine stay callable from it: I lend
-     * their signatures to the scratch environment, whose teardown never frees
-     * function entries (#1205). */
+    int n_items = program->as.program.count;
+    ASTNode **new_items = calloc((size_t)n_items, sizeof *new_items);
+    ReplPatch *patches = calloc((size_t)n_items, sizeof *patches);
+    if (!new_items || !patches) {
+        free(new_items); free(patches);
+        free_ast(program); free(src);
+        typecheck_set_current_file("<repl>");
+        fprintf(stderr, "error: out of memory\n"); return;
+    }
+
+    /* I resolve session bindings by their live declaration identity. Reload
+     * preserves their values, so a file's top-level lets cannot supply new
+     * bindings to the checker. */
     Environment *tmp = create_environment();
+    for (int s = 0; s < env->symbol_count; s++) {
+        const Symbol *live = &env->symbols[s];
+        if (!live->name || !live->is_global || !live->global_declaration) continue;
+        env_define_var_with_type_info(tmp, live->name, live->type, live->element_type,
+                                     live->type_info, live->is_mut, create_void());
+        Symbol *binding = &tmp->symbols[tmp->symbol_count - 1];
+        binding->is_global = true;
+        binding->global_declaration = live->global_declaration;
+        binding->is_resource = live->is_resource;
+        binding->resource_state = live->resource_state;
+        if (live->struct_type_name) {
+            free(binding->struct_type_name);
+            binding->struct_type_name = strdup(live->struct_type_name);
+        }
+    }
+
+    /* I lend the scratch checker signatures for functions outside the patch.
+     * Its teardown never frees borrowed function entries. */
     for (int f = 0; f < env->function_count; f++) {
         Function *live = &env->functions[f];
         if (!live->name || !live->body || live->is_extern || live->module_name) continue;
@@ -728,10 +754,17 @@ static void cmd_reload(const char *path, Environment *env, ReplPrograms *program
         if (env_get_function(tmp, live->name)) continue;
         env_define_function(tmp, *live);
     }
-    typecheck_set_current_file(path);
-    bool ok = type_check_module(program, tmp);
+    ASTNode wrapper = *program;
+    wrapper.as.program.items = new_items;
+    wrapper.as.program.count = 0;
+    for (int i = 0; i < n_items; i++) {
+        ASTNode *item = program->as.program.items[i];
+        if (item->type != AST_LET) new_items[wrapper.as.program.count++] = item;
+    }
+    bool ok = type_check_module(&wrapper, tmp);
     typecheck_set_current_file("<repl>");
     if (!ok) {
+        free(new_items); free(patches);
         free_environment(tmp);
         free_ast(program); free(src);
         fprintf(stderr, "error: '%s' failed type checking — nothing reloaded\n", path);
@@ -741,14 +774,6 @@ static void cmd_reload(const char *path, Environment *env, ReplPrograms *program
     /* Function records in tmp own checker allocations (names, type info) that
      * die with tmp, so I only borrow AST-owned fields from the tracked program.
      * I decide every patch before touching the live environment. */
-    int n_items = program->as.program.count;
-    ASTNode **new_items = calloc((size_t)n_items, sizeof *new_items);
-    ReplPatch *patches = calloc((size_t)n_items, sizeof *patches);
-    if (!new_items || !patches) {
-        free(new_items); free(patches);
-        free_environment(tmp); free_ast(program); free(src);
-        fprintf(stderr, "error: out of memory\n"); return;
-    }
     int new_count = 0, patch_count = 0, unchanged_count = 0;
     for (int i = 0; i < n_items; i++) {
         ASTNode *item = program->as.program.items[i];
@@ -806,8 +831,6 @@ static void cmd_reload(const char *path, Environment *env, ReplPrograms *program
     if (new_count > 0) {
         ReplCheckpoint checkpoint;
         repl_checkpoint_take(env, &checkpoint);
-        ASTNode wrapper = *program;
-        wrapper.as.program.items = new_items;
         wrapper.as.program.count = new_count;
         typecheck_set_current_file(path);
         int symbols_before = env->symbol_count;

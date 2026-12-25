@@ -5041,3 +5041,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T02:41:56Z] I isolate my original HashMap leak with constructor custody enabled and bypassed, and record the remaining exact-main qualification failure (#1295). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T02:24:33Z] I refresh Full Suite shard timings and honor the workflow native compiler for service lowering (task:01a287c8, by:Software Engineer/software_engineer)
 - [2026-12-25T02:45:10Z] I run installed Stage 1 and Stage 2 owned-record pattern modules through NanoVM and sanitized C AOT while preserving refusal checks. (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-25T02:53:27Z] I preserve live callable bindings during REPL reload and release owned callable results selected by `cond` after display (task:01a274ef, by:Software Engineer/software_engineer)
