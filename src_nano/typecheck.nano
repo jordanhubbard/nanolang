@@ -6059,6 +6059,16 @@ fn check_expr_node(parser: Parser, node_id: int, node_type: int, symbols: array<
     } else { (print "") }
     if (== node_type ParseNodeType.PNODE_BINARY_OP) {
         let binop: ASTBinaryOp = (parser_get_binary_op parser node_id)
+        if binop.is_unary {
+            let operand: NSType = (check_expr_node parser binop.right binop.right_type symbols diags file_name)
+            if (== operand.kind TypeKind.TYPE_FLOAT) { return (type_float) }
+            if (!= (array_arithmetic_element operand) TypeKind.TYPE_UNKNOWN) { return operand }
+            if (or (== operand.kind TypeKind.TYPE_INT) (== operand.kind TypeKind.TYPE_ENUM)) { return (type_int) }
+            # I keep my integer fallback when operand inference has no type yet.
+            if (== operand.kind TypeKind.TYPE_UNKNOWN) { return (type_int) }
+            (Diagnostics.diag_list_add diags (Diagnostics.diag_typecheck_error "E0011" "I require a numeric scalar, an enum, or a flat int or float array for unary negation." (Diagnostics.diag_location file_name binop.line binop.column)))
+            return (type_unknown_named "unary negation")
+        }
         let left_t: NSType = (check_expr_node parser binop.left binop.left_type symbols diags file_name)
         let right_t: NSType = (check_expr_node parser binop.right binop.right_type symbols diags file_name)
         let op_str: string = (op_token_to_string binop.op)
@@ -6687,6 +6697,22 @@ fn check_expr_node(parser: Parser, node_id: int, node_type: int, symbols: array<
 }
 
 shadow check_expr_node {
+    for source in ["fn f(values:array<float>)->array<float>{return (- values)}", "fn f()->array<float>{return (- [1.5])}", "fn f(values:array<int>)->array<int>{return -values}"] {
+        let parsed: Parser = (resource_test_parser source)
+        assert (not parsed.has_error)
+        assert (not (typecheck_phase parsed "negation.nano").had_error)
+    }
+    let enum_negation: Parser = (resource_test_parser "enum Rank{Low=3} fn f(value:Rank)->int{let result:int = (- value) return result}")
+    assert (not enum_negation.has_error)
+    assert (not (typecheck_phase enum_negation "negation.nano").had_error)
+    let invalid_negation: Parser = (resource_test_parser "fn main()->int{let result = (- [true]) return 0}")
+    assert (not invalid_negation.has_error)
+    let negation_check: TypecheckPhaseOutput = (typecheck_phase invalid_negation "negation.nano")
+    assert negation_check.had_error
+    let negation_diag: CompilerDiagnostic = (list_CompilerDiagnostic_get negation_check.diagnostics 0)
+    assert (== negation_diag.code "E0011")
+    assert (== negation_diag.message "I require a numeric scalar, an enum, or a flat int or float array for unary negation.")
+
     let math: Parser = (resource_test_parser "fn power()->float{return (pow (sqrt 4.0) 3.0)}")
     assert (not math.has_error)
     assert (not (typecheck_phase math "math.nano").had_error)

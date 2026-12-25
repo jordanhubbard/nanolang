@@ -167,7 +167,9 @@ records the download, checksum, package metadata and Debian quickstart.
 - [x] Under [#1828](https://github.com/jordanhubbard/nanolang/issues/1828) I refuse unary array negation before publishing NanoISA. My original NanoVirt output for `(- [1])` passes verification and traps on `I64_NEG requires an integer` during execution.
   - [x] I diagnose unary array negation during ordinary NanoISA lowering and document the publication boundary.
   - [x] In `test-array-arithmetic-contracts` I check unshadowed, shadowed, and shadow-only refusal in both producers. I preserve a verified prior module byte for byte and execute its scalar integer and float negation controls.
-- [ ] Under [#1836](https://github.com/jordanhubbard/nanolang/issues/1836) I distinguish unary negation from binary subtraction in my Nano source checker. I currently refuse `(- [1.5])` with the binary array-arithmetic diagnostic before lowering.
+- [x] Under [#1836](https://github.com/jordanhubbard/nanolang/issues/1836) I check unary negation using the operand's own type and keep the exact matching rules for binary subtraction.
+  - [x] In `test-array-arithmetic-contracts` I diagnose unary array negation during NanoISA lowering for integer and float bindings and literals, and preserve the verified prior module when I refuse publication.
+- [ ] Under [#1838](https://github.com/jordanhubbard/nanolang/issues/1838) I select the float accessor in my C seed for `at` on an inline `array<float>` negation. My native executable currently aborts in `dyn_array_get_int`. The same negation through a typed intermediate binding passes.
 
 ## My exact character builtin source routes (#1103)
 

@@ -141,7 +141,7 @@ shadow main{let old:int=trace assert (== (main) 0) set trace old}
     def test_known_mismatched_source_operands_preserve_output(self):
         for expression in ['(+ [1] 1.0)', '(+ [1.0] 1)',
                            '(+ [1] [1.0])', '(+ ["a"] 1)',
-                           '(- ["a"] "b")']:
+                           '(- ["a"] "b")', '(- 0 [1.5])']:
             with self.subTest(expression=expression):
                 self.refuse_source(expression, ("matching",))
 
@@ -165,6 +165,7 @@ shadow main{let old:int=trace assert (== (main) 0) set trace old}
     let real: float = 1.5
     assert (== (- integer) -3)
     assert (== (- real) -1.5)
+    assert (== (at (- 0.0 [1.5]) 0) -1.5)
     return 0
 }
 shadow main { assert (== (main) 0) }
@@ -175,32 +176,35 @@ shadow main { assert (== (main) 0) }
         self.command(work, "run-prior", [BIN / "nano_vm", product])
         previous = product.read_bytes()
 
-        array_main = """fn main() -> int {
-    let result = (- [1])
+        for element_type, value in (("int", "1"), ("float", "1.5")):
+            array_main = f"""fn main() -> int {{
+    let result = (- [{value}])
     return (array_length result)
-}
+}}
 """
-        cases = {
-            "unshadowed": array_main,
-            "shadowed": array_main + "shadow main { assert (== (main) 1) }\n",
-            "shadow-only": """fn main() -> int { return 0 }
-shadow main {
-    let values: array<int> = [1]
+            cases = {
+                "unshadowed": array_main,
+                "shadowed": array_main + "shadow main { assert (== (main) 1) }\n",
+                "shadow-only": f"""fn main() -> int {{ return 0 }}
+shadow main {{
+    let values: array<{element_type}> = [{value}]
     let result = (- values)
     assert (== (array_length result) 1)
-}
+}}
 """,
-        }
-        for label, program in cases.items():
-            with self.subTest(case=label):
-                source.write_text(program)
-                product.write_bytes(previous)
-                refusal = self.command(work, label, emit, build=True, accepted=False)
-                diagnostic = refusal.stdout + refusal.stderr
-                self.assertGreater(refusal.returncode, 0, diagnostic)
-                self.assertIn("I do not lower unary array negation to NanoISA", diagnostic)
-                self.assertNotIn("I64_NEG requires an integer", diagnostic)
-                self.assertEqual(product.read_bytes(), previous)
+            }
+            for label, program in cases.items():
+                with self.subTest(element_type=element_type, case=label):
+                    source.write_text(program)
+                    product.write_bytes(previous)
+                    refusal = self.command(work, f"{element_type}-{label}", emit,
+                                           build=True, accepted=False)
+                    diagnostic = refusal.stdout + refusal.stderr
+                    self.assertGreater(refusal.returncode, 0, diagnostic)
+                    self.assertEqual(product.read_bytes(), previous)
+                    self.assertIn("I do not lower unary array negation to NanoISA", diagnostic)
+                    self.assertNotIn("I require matching flat numeric array", diagnostic)
+                    self.assertNotIn("NEG requires", diagnostic)
 
     def refuse_source(self, expression, diagnostics, *, setup=""):
         work = self.workspace("source-refusal")
