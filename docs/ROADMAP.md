@@ -151,6 +151,12 @@ records the download, checksum, package metadata and Debian quickstart.
 - [ ] I run my original fixtures and the numeric type, bit, order, binding and prior-output controls through NanoVM and sanitized C AOT. I require the numeric compiler shadows and rerun the complete original four-route corpus under #1081.
   - [x] My fresh C-produced NanoISA seed reaches all four numeric compiler shadows and passes raw verification. The C NanoISA frontend and the verified Nano seed each pass seven Linux methods, including both complete fixtures, binary64 bits, ordered calls, strict refusals, and ASan/UBSan C AOT.
 
+## My long-path Stage 1 host closure (#1077)
+
+- [x] At `89a8f2eac6ca` my 316-character checkout expands the Darwin `file_product` shared link past my 8 KiB dependency-recording buffer. The ordinary link succeeds without a cache record, so my next compiler generation republishes the library. I retain the failed bootstrap and the cold/warm boundary control in [#1077](https://github.com/jordanhubbard/nanolang/issues/1077).
+- [x] I size the dependency-recording command from my admitted link recipe and quoted record path. My 40-source cold and warm cache control checks for dependency evidence and exact generation and byte reuse. A private source edit creates a new generation and leaves the previous library intact. I retain the [Darwin before-and-after control](https://github.com/jordanhubbard/nanolang/tree/fbdfc32e8/docs/evidence/long-link-capture-20261107).
+- [x] I pass a complete [Darwin Stage 1 bootstrap](https://github.com/jordanhubbard/nanolang/tree/d9d553576/docs/evidence/long-path-bootstrap-20261107) at 316 bytes at `fbdfc32e846a`. I pass a fresh detached Linux replay at 316 bytes at `b4565235f706`, with isolated outputs and cache. All six library generation paths and SHA-256 digests match between my seed and Stage 1 modules. Native translation, linking and hello execution pass. My cache, assembler, bootstrap guard and strict compiler gates pass. I retain the run identities and checks in [#1077](https://github.com/jordanhubbard/nanolang/issues/1077).
+
 ## My exact scalar math host contracts (#1092)
 
 - [x] I carry the 36 exact scalar math signatures from [#1092](https://github.com/jordanhubbard/nanolang/issues/1092) into my work branch after the #1091 lowering checkpoint. I preserve declared and lexical bindings, artifact ownership, and the empty builtin import namespace.
