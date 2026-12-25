@@ -16,6 +16,7 @@ static ASTNode *parse(const char *source) {
     assert(tokens);
     ASTNode *program = parse_program(tokens, count);
     assert(program && program->type == AST_PROGRAM);
+    free_tokens(tokens, count);
     return program;
 }
 
@@ -24,7 +25,7 @@ static Environment *inferred_environment(void) {
     assert(env);
     /* The import loader restores this inferred filename owner before
      * type_check_module calls the binder. */
-    env->current_module = strdup("module");
+    env->current_module = env_own_checker_allocation(env, strdup("module"));
     assert(env->current_module);
     return env;
 }

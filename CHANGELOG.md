@@ -5090,3 +5090,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T05:12:34Z] I record the failed 128-method hosted GNU as 2.46 qualification and independently verify cold compiler_support publication in the isolated candidate (#1157). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T05:15:49Z] I verify #1147 on Linux and record the separate legacy native emission and evaluator leak results (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T05:18:29Z] I preserve nested record-array results across empty factory returns in C AOT and replay the original ownership-query gate under #1204. (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-25T05:20:23Z] I replay declared-owner annotations and the pinned decoder, retain the U8 refusal, and fix File nominal test link order (task:01a274ef, by:Software Engineer/software_engineer)

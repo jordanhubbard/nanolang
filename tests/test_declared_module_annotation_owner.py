@@ -17,6 +17,10 @@ for `<source> -o <output>` (for example a script running
 `bin/nano_vm seed.nvm -- "$@" --emit-nvm`, where `seed.nvm` comes from
 `bin/nano_virt src_nano/nanoc_v06.nano --emit-nvm`), I also run the valid
 module through it on `nano_vm` and `nvm2c`, and require its refusals.
+
+`NANOLANG_ORIGINAL_DECODER_ROOT` points to the translator checkout at
+`d75f8c423e48e0d1a33e7b06060445695198ab6a`. I replay its original decoder
+through both C producers and check the current NanoLang producer's #1104 refusal.
 """
 import os
 from pathlib import Path
@@ -73,6 +77,15 @@ fn main() -> int {
 shadow main { assert (== (main) 0) }
 '''
 EXPECTED = b'122\n'  # 5 + 4 + 6 + 7 + 100
+DECODER_MAIN = '''module "src_nano/nvm2c/module.nano" as decoder
+fn main() -> int {
+    let view: decoder.ModuleView = (decoder.decode_core [])
+    let payload = (decoder.table view 0)
+    (println (+ view.status payload.status))
+    return 0
+}
+shadow main { assert (== (main) 0) }
+'''
 # Each refusal is runtime-correct, so only a nominal or visibility rule rejects it.
 REFUSALS = {
     'distinct_return': ('pub fn decode(count: int) -> payload.PayloadTable { '
@@ -105,8 +118,8 @@ def write(directory, module, main):
 
 
 class DeclaredModuleAnnotationOwner(unittest.TestCase):
-    def run_checked(self, command, **options):
-        result = run_captured(command, cwd=ROOT, **options)
+    def run_checked(self, command, *, cwd=ROOT, **options):
+        result = run_captured(command, cwd=cwd, **options)
         self.assertEqual(result.returncode, 0, msg=(command, result.stdout, result.stderr))
         return result
 
@@ -122,18 +135,44 @@ class DeclaredModuleAnnotationOwner(unittest.TestCase):
                           '-lm', *flags, '-o', binary], timeout=300)
         return self.run_checked([binary], timeout=60).stdout
 
+    def check_c_producer_routes(self, main, work, expected):
+        native = work / 'main-c'
+        result = self.run_checked([ROOT / 'bin/nanoc_c', main, '-o', native], cwd=work,
+                                  build=True, timeout=600)
+        self.assertNotIn(b'nl_payload.', result.stderr)
+        self.assertEqual(self.run_checked([native], timeout=60).stdout, expected)
+        module = work / 'main.nvm'
+        self.run_checked([ROOT / 'bin/nano_virt', main, '--emit-nvm', '-o', module], timeout=600)
+        self.assertEqual(self.run_checked([ROOT / 'bin/nano_vm', module], timeout=60).stdout, expected)
+        self.assertEqual(self.native_nvm(module, work), expected)
+
     def test_declared_owner_publishes_imported_annotations_on_every_route(self):
         with tempfile.TemporaryDirectory(prefix='declared-owner-') as name:
             work = Path(name)
-            main = write(work, MODULE, MAIN)
-            native = work / 'main-c'
-            result = self.run_checked([ROOT / 'bin/nanoc_c', main, '-o', native], build=True, timeout=600)
-            self.assertNotIn(b'nl_payload.', result.stderr)
-            self.assertEqual(self.run_checked([native], timeout=60).stdout, EXPECTED)
-            module = work / 'main.nvm'
-            self.run_checked([ROOT / 'bin/nano_virt', main, '--emit-nvm', '-o', module], timeout=600)
-            self.assertEqual(self.run_checked([ROOT / 'bin/nano_vm', module], timeout=60).stdout, EXPECTED)
-            self.assertEqual(self.native_nvm(module, work), EXPECTED)
+            self.check_c_producer_routes(write(work, MODULE, MAIN), work, EXPECTED)
+
+    @unittest.skipUnless(os.environ.get('NANOLANG_ORIGINAL_DECODER_ROOT'), 'no pinned decoder named')
+    def test_original_decoder_routes_and_retained_source_diagnostic(self):
+        original = Path(os.environ['NANOLANG_ORIGINAL_DECODER_ROOT']).resolve()
+        producer = os.environ['NANOLANG_SOURCE_COMPILER']
+        with tempfile.TemporaryDirectory(prefix='declared-owner-decoder-', dir=original) as name:
+            work = Path(name)
+            main = work / 'driver.nano'
+            main.write_text(DECODER_MAIN)
+            self.check_c_producer_routes(main, work, b'1\n')
+
+            # #1104 tracks the typed U8 boundary for this unchanged decoder.
+            output = work / 'source-product.nvm'
+            output.write_bytes(PRIOR)
+            result = run_captured([producer, main, '-o', output], timeout=900, cwd=ROOT)
+            diagnostics = result.stdout + result.stderr
+            self.assertNotEqual(result.returncode, 0, msg=diagnostics)
+            for file, line in [('container.nano', 83), ('module.nano', 154), ('module.nano', 159)]:
+                self.assertRegex(diagnostics, rb'\[E0010\][^\n]*expected int, got u8[^\n]*' +
+                                 f'{file}:{line}:'.encode())
+            self.assertNotIn(b'nominal', diagnostics.lower(), msg=diagnostics)
+            self.assertEqual(output.read_bytes(), PRIOR)
+            print(diagnostics.decode(errors='replace'), end='', flush=True)
 
     def test_nominal_and_visibility_refusals_keep_prior_products(self):
         cases = [(key, HEADER + body, ROOT_MAIN, message) for key, (body, message) in REFUSALS.items()]
