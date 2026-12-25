@@ -5194,3 +5194,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T10:30:54Z] I recheck my archived uppercase-condition failure and pass the Linux component and source-provider gates at `9af791d7` (#1107). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T10:30:58Z] I preserve exact string-array storage in conditional str_join receivers (#1106). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T10:29:44Z] I refuse direct and transitive C seed declarations that claim my exact character host imports before replacing prior output (#1103). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-25T10:34:43Z] I accept bare opaque in self-hosted signatures and check the original parameter metadata in parser shadows. (task:01a274ef, by:Software Engineer/software_engineer)

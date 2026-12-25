@@ -779,7 +779,7 @@ struct TypeParseResult {
 }
 
 fn is_type_start_token_type(token_type: int) -> bool {
-    if (== token_type LexerTokenType.TOKEN_LBRACE) { return true }
+    if (or (== token_type LexerTokenType.TOKEN_LBRACE) (== token_type (token_opaque))) { return true }
     return (or
         (== token_type (token_identifier))
         (or
@@ -814,6 +814,7 @@ fn is_type_start_token_type(token_type: int) -> bool {
 }
 
 shadow is_type_start_token_type {
+    assert (is_type_start_token_type (token_opaque))
     assert (is_type_start_token_type (token_identifier))
     assert (not (is_type_start_token_type (token_plus)))
 }
@@ -1088,6 +1089,14 @@ fn parse_type_string(p: Parser) -> TypeParseResult {
 }
 
 shadow parse_type_string {
+    for spelling in ["opaque", "array<opaque>", "fn(opaque)->opaque"] {
+        let tokens: List<LexerToken> = (tokenize_string spelling "opaque-type.nano" (list_CompilerDiagnostic_new))
+        let parsed: TypeParseResult = (parse_type_string (parser_new tokens (list_LexerToken_length tokens) "opaque-type.nano"))
+        assert parsed.ok
+        assert (== parsed.type_name spelling)
+        assert (parser_is_at_end parsed.p)
+    }
+
     let aliases: array<string> = ["byte", "array<byte>", "fn(array<byte>,fn(byte)->byte)->array<byte>", "api.byte", "byte<string>"]
     let canonical: array<string> = ["u8", "array<u8>", "fn(array<u8>,fn(u8)->u8)->array<u8>", "api.byte", "byte<string>"]
     for index in (range 0 (array_length aliases)) {
@@ -7888,6 +7897,24 @@ fn parse_extern_function_definition(p: Parser) -> Parser {
 }
 
 shadow parse_extern_function_definition {
+    let opaque_source: string = "\nextern fn nl_test_opaque_param(ptr: opaque) -> int"
+    let opaque_tokens: List<LexerToken> = (tokenize_string opaque_source "opaque-signature.nano" (list_CompilerDiagnostic_new))
+    let opaque_parser: Parser = (parse_program opaque_tokens (list_LexerToken_length opaque_tokens) "opaque-signature.nano")
+    assert (not (parser_has_error opaque_parser))
+    assert (parser_is_at_end opaque_parser)
+    let declaration: ASTFunction = (parser_get_function opaque_parser 0)
+    assert (== declaration.param_count 1)
+    let parameter: ASTLet = (parser_get_let opaque_parser declaration.param_start)
+    assert (== parameter.name "ptr")
+    assert (== parameter.var_type "opaque")
+    assert (== parameter.line 2)
+    assert (== parameter.column 32)
+
+    let malformed_tokens: List<LexerToken> = (tokenize_string "extern fn dormant(ptr: +) -> int" "opaque-signature.nano" (list_CompilerDiagnostic_new))
+    let malformed: Parser = (parse_program malformed_tokens (list_LexerToken_length malformed_tokens) "opaque-signature.nano")
+    assert (parser_has_error malformed)
+    assert (== (parser_current malformed).token_type (token_plus))
+
     let source: string = "extern fn foo() -> int"
     let tokens: List<LexerToken> = (tokenize_string source "test.nano" (list_CompilerDiagnostic_new))
     let token_count: int = (list_LexerToken_length tokens)
@@ -8736,7 +8763,14 @@ fn parse_opaque_type(p: Parser) -> Parser {
 }
 
 shadow parse_opaque_type {
-    assert (== 1 1)
+    for source in ["opaque Handle", "opaque type Handle"] {
+        let tokens: List<LexerToken> = (tokenize_string source "opaque-declaration.nano" (list_CompilerDiagnostic_new))
+        let parsed: Parser = (parse_program tokens (list_LexerToken_length tokens) "opaque-declaration.nano")
+        assert (not (parser_has_error parsed))
+        assert (== parsed.opaque_types_count 1)
+        let declaration: ASTOpaqueType = (list_ASTOpaqueType_get parsed.opaque_types 0)
+        assert (== declaration.type_name "Handle")
+    }
 }
 
 /* Parse shadow test: shadow target_name { body } */
