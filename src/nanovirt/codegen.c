@@ -170,6 +170,7 @@ struct CG {
     Local locals[MAX_LOCALS];
     uint16_t local_count;
     uint16_t local_binding_count;
+    uint16_t format_slots_plus_one; /* Zero until this function reserves its scan slots. */
     uint16_t param_count;
     uint32_t current_fn_idx;
     Type current_return_element_type;
@@ -1045,6 +1046,7 @@ static bool compile_module_introspection(CG *cg, const char *name) {
 /* ── Expression compilation ─────────────────────────────────────── */
 
 static void compile_expr(CG *cg, ASTNode *node);
+static void compile_stored_expr(CG *cg, ASTNode *node);
 static void compile_stmt(CG *cg, ASTNode *node);
 static void compile_nested_function(CG *cg, ASTNode *node, bool source_binding);
 static bool stmt_falls_through(ASTNode *node);
@@ -1283,25 +1285,31 @@ static void compile_source_format(CG *cg, ASTNode *node) {
         compile_expr(cg, args[0]);
         return;
     }
-    uint16_t fmt = local_add(cg, "", node->line);
-    uint16_t parts = local_add(cg, "", node->line);
-    uint16_t result = local_add(cg, "", node->line);
-    uint16_t offset = local_add(cg, "", node->line);
-    uint16_t start = local_add(cg, "", node->line);
-    uint16_t used = local_add(cg, "", node->line);
-    uint16_t code = local_add(cg, "", node->line);
-    if (cg->had_error) return;
     compile_expr(cg, args[0]);
-    emit_op(cg, OP_STORE_LOCAL, (int)fmt);
     emit_op(cg, OP_ARR_NEW, (int)TAG_STRING);
-    emit_op(cg, OP_STORE_LOCAL, (int)parts);
     for (int i = 1; i < argc; ++i) {
-        emit_op(cg, OP_LOAD_LOCAL, (int)parts);
-        compile_expr(cg, args[i]);
+        compile_stored_expr(cg, args[i]);
         emit_op(cg, OP_CAST_STRING);
         emit_op(cg, OP_ARR_PUSH);
-        emit_op(cg, OP_STORE_LOCAL, (int)parts);
     }
+    if (cg->had_error) return;
+
+    /* I finish nested operands on the stack before reusing this function's scan slots. */
+    enum { TEMPLATE, PARTS, RESULT, OFFSET, START, USED, MARKER, SCAN_SLOTS };
+    if (cg->format_slots_plus_one == 0) {
+        if (cg->local_count > MAX_LOCALS - SCAN_SLOTS) {
+            cg_error(cg, node->line, "too many local variables");
+            return;
+        }
+        cg->format_slots_plus_one = cg->local_count + 1;
+        cg->local_count += SCAN_SLOTS;
+    }
+    uint16_t base = cg->format_slots_plus_one - 1;
+    uint16_t fmt = base + TEMPLATE, parts = base + PARTS, result = base + RESULT;
+    uint16_t offset = base + OFFSET, start = base + START, used = base + USED;
+    uint16_t code = base + MARKER;
+    emit_op(cg, OP_STORE_LOCAL, (int)parts);
+    emit_op(cg, OP_STORE_LOCAL, (int)fmt);
     emit_op(cg, OP_PUSH_STR, nvm_add_string(cg->module, "", 0));
     emit_op(cg, OP_STORE_LOCAL, (int)result);
     emit_op(cg, OP_PUSH_I64, (int64_t)0);
@@ -3971,6 +3979,7 @@ static void compile_nested_function_body(CG *cg, ASTNode *node, bool source_bind
     uint32_t saved_code_cap = cg->code_cap;
     memcpy(st->locals, cg->locals, sizeof(cg->locals));
     uint16_t saved_local_count = cg->local_count;
+    uint16_t saved_format_slots = cg->format_slots_plus_one;
     uint16_t saved_local_binding_count = cg->local_binding_count;
     bool saved_names_enabled = cg->names_enabled;
     cg->names_enabled = true;
@@ -3999,6 +4008,7 @@ static void compile_nested_function_body(CG *cg, ASTNode *node, bool source_bind
     cg->code_size = 0;
     cg->code_cap = CODE_INITIAL;
     cg->local_count = 0;
+    cg->format_slots_plus_one = 0;
     cg->local_binding_count = 0;
     cg->param_count = (uint16_t)node->as.function.param_count;
     cg->loop_depth = 0;
@@ -4071,6 +4081,7 @@ static void compile_nested_function_body(CG *cg, ASTNode *node, bool source_bind
     cg->code_cap = saved_code_cap;
     memcpy(cg->locals, st->locals, sizeof(cg->locals));
     cg->local_count = saved_local_count;
+    cg->format_slots_plus_one = saved_format_slots;
     cg->local_binding_count = saved_local_binding_count;
     cg->names_enabled = saved_names_enabled;
     cg->param_count = saved_param_count;
@@ -4929,6 +4940,7 @@ static void compile_function_at(CG *cg, ASTNode *fn_node, int32_t fn_idx) {
     /* Reset per-function state */
     cg->code_size = 0;
     cg->local_count = 0;
+    cg->format_slots_plus_one = 0;
     cg->local_binding_count = 0;
     cg->param_count = (uint16_t)fn_node->as.function.param_count;
     cg->loop_depth = 0;
@@ -5569,6 +5581,7 @@ static CodegenResult codegen_compile_emit(ASTNode *program, Environment *env,
         uint32_t index = function->fn_idx;
         cg.code_size = 0;
         cg.local_count = 0;
+        cg.format_slots_plus_one = 0;
         cg.local_binding_count = 0;
         cg.names_enabled = false;
         cg.current_fn_idx = index;
@@ -5602,6 +5615,7 @@ static CodegenResult codegen_compile_emit(ASTNode *program, Environment *env,
 
         cg.code_size = 0;
         cg.local_count = 0;
+        cg.format_slots_plus_one = 0;
         cg.local_binding_count = 0;
         cg.loop_depth = 0;
 
@@ -5750,6 +5764,7 @@ static CodegenResult codegen_compile_emit(ASTNode *program, Environment *env,
             uint32_t index = nvm_add_function(cg.module, &entry);
             cg.code_size = 0;
             cg.local_count = 0;
+            cg.format_slots_plus_one = 0;
             cg.loop_depth = 0;
             cg.upvalue_count = 0;
             cg.current_fn_idx = index;
@@ -5808,6 +5823,7 @@ static CodegenResult codegen_compile_emit(ASTNode *program, Environment *env,
 
         cg.code_size = 0;
         cg.local_count = 0;
+        cg.format_slots_plus_one = 0;
         cg.local_binding_count = 0;
         cg.loop_depth = 0;
         emit_op(&cg, OP_PUSH_I64, (int64_t)0);

@@ -239,6 +239,7 @@ shadow nisa_generic_call_text {
 }
 
 let mut nisa_names: array<string> = []
+let mut nisa_format_base: int = -1
 let mut nisa_types: array<string> = []
 let mut nisa_named_slots: array<int> = []
 let mut nisa_str_vals: array<string> = []
@@ -795,6 +796,7 @@ fn nisa_reset() -> int {
     set nisa_ordinary_init ""
     set nisa_ordinary_parameters ""
     set nisa_names []
+    set nisa_format_base -1
     set nisa_types []
     set nisa_named_slots []
     set nisa_str_vals []
@@ -933,6 +935,7 @@ fn nisa_emit_lambda(parser: Parser, index: int) -> string {
     if (< child 0) {
         let saved_frame: int = nisa_capture_frame
         let saved_names: array<string> = nisa_names
+        let saved_format_base: int = nisa_format_base
         let saved_types: array<string> = nisa_types
         let saved_slots: array<int> = nisa_named_slots
         let saved_params: int = nisa_param_count
@@ -960,6 +963,7 @@ fn nisa_emit_lambda(parser: Parser, index: int) -> string {
         set nisa_capture_frame saved_frame
         set nisa_capture_parent -1
         set nisa_names saved_names
+        set nisa_format_base saved_format_base
         set nisa_types saved_types
         set nisa_named_slots saved_slots
         set nisa_param_count saved_params
@@ -3248,6 +3252,7 @@ fn nisa_emit_globals(parser: Parser) -> string {
         return (nisa_fail "I reserve __init__ for global initialization")
     }
     set nisa_names []
+    set nisa_format_base -1
     set nisa_types []
     set nisa_named_slots []
     let mut body: string = ""
@@ -3261,6 +3266,7 @@ fn nisa_emit_globals(parser: Parser) -> string {
     let locals: int = (array_length nisa_names)
     set nisa_ordinary_init (nisa_ordinary_contract parser "void" 0 nisa_types)
     set nisa_names []
+    set nisa_format_base -1
     set nisa_types []
     set nisa_named_slots []
     if (not nisa_ok) { return "" }
@@ -7306,30 +7312,35 @@ fn nisa_emit_format(parser: Parser, call: ASTCall) -> string {
         return (nisa_fail "I require a string template argument for format")
     }
     if (== call.arg_count 1) { return (nisa_emit_expr parser source.node_id source.node_type) }
-    let template: string = (nisa_temp_local "string")
-    let parts: string = (nisa_temp_local "array<string>")
-    let result: string = (nisa_temp_local "string")
-    let index: string = (nisa_temp_local "int")
-    let start: string = (nisa_temp_local "int")
-    let used: string = (nisa_temp_local "int")
-    let code: string = (nisa_temp_local "int")
-    let top: string = (nisa_fresh)
-    let literal: string = (nisa_fresh)
-    let done: string = (nisa_fresh)
     let mut text: string = (nisa_emit_expr parser source.node_id source.node_type)
-    set text (+ text (nisa_line_imm "STORE_LOCAL" template))
     set text (+ text (nisa_line_imm "ARR_NEW" "5"))
-    set text (+ text (nisa_line_imm "STORE_LOCAL" parts))
     let mut argument_index: int = 1
     while (< argument_index call.arg_count) {
         let argument: ASTStmtRef = (parser_get_call_arg parser (+ call.arg_start argument_index))
-        set text (+ text (nisa_line_imm "LOAD_LOCAL" parts))
-        set text (+ text (nisa_emit_expr parser argument.node_id argument.node_type))
+        set text (+ text (nisa_emit_stored_expr parser argument.node_id argument.node_type))
         set text (+ text (nisa_line "CAST_STRING"))
         set text (+ text (nisa_line "ARR_PUSH"))
-        set text (+ text (nisa_line_imm "STORE_LOCAL" parts))
         set argument_index (+ argument_index 1)
     }
+    # I finish nested operands on the stack before reusing my scan slots.
+    if (< nisa_format_base 0) {
+        set nisa_format_base (array_length nisa_names)
+        for value_type in ["string", "array<string>", "string", "int", "int", "int", "int"] {
+            let _: string = (nisa_temp_local value_type)
+        }
+    }
+    let template: string = (int_to_string nisa_format_base)
+    let parts: string = (int_to_string (+ nisa_format_base 1))
+    let result: string = (int_to_string (+ nisa_format_base 2))
+    let index: string = (int_to_string (+ nisa_format_base 3))
+    let start: string = (int_to_string (+ nisa_format_base 4))
+    let used: string = (int_to_string (+ nisa_format_base 5))
+    let code: string = (int_to_string (+ nisa_format_base 6))
+    let top: string = (nisa_fresh)
+    let literal: string = (nisa_fresh)
+    let done: string = (nisa_fresh)
+    set text (+ text (nisa_line_imm "STORE_LOCAL" parts))
+    set text (+ text (nisa_line_imm "STORE_LOCAL" template))
     set text (+ text (nisa_line_imm "PUSH_STR" (nisa_intern "")))
     set text (+ text (nisa_line_imm "STORE_LOCAL" result))
     for slot in [index,start,used] {
@@ -7414,6 +7425,9 @@ shadow nisa_emit_format {
     assert (str_contains text "CAST_STRING")
     assert (str_contains text "STR_SUBSTR")
     assert (not (str_contains text "CALL_EXTERN"))
+    let nested: string = (nanoisa_emit_nasm "fn main()->int{assert (== (format \"%s\" (format \"%d\" 7)) \"7\") assert (== (format \"%d\" 8) \"8\") return 0}")
+    assert nisa_ok
+    assert (str_contains nested ".function main 0 7 0 int 1")
     assert (== (nanoisa_emit_nasm "fn main()->int{(format) return 0}") "")
     assert (== (nanoisa_emit_nasm "fn main()->int{(format 7) return 0}") "")
     let reset: int = (nisa_reset)
@@ -9179,6 +9193,7 @@ fn nisa_emit_function_effects(parser: Parser, func: ASTFunction, advisory: int) 
     set nisa_has_par false
     set nisa_effect_depth 0
     set nisa_names []
+    set nisa_format_base -1
     set nisa_types []
     set nisa_named_slots []
     let result_tag: string = (nisa_result_tag parser func.return_type)
@@ -10264,8 +10279,8 @@ shadow nisa_effect_value_type {
     assert (== (nisa_effect_value_type p (parser_get_function p 0).body ParseNodeType.PNODE_BLOCK) "void")
 }
 
-# I leave exactly one value for handle/resume, including a void sentinel.
-fn nisa_effect_value(parser: Parser, id: int, kind: int) -> string {
+# I leave exactly one value on the stack, including a void sentinel.
+fn nisa_emit_stored_expr(parser: Parser, id: int, kind: int) -> string {
     if (!= kind ParseNodeType.PNODE_BLOCK) {
         let mut out: string = (nisa_emit_expr parser id kind)
         if (or (== kind ParseNodeType.PNODE_CALL) (== kind ParseNodeType.PNODE_MODULE_QUALIFIED_CALL)) {
@@ -10282,7 +10297,7 @@ fn nisa_effect_value(parser: Parser, id: int, kind: int) -> string {
     while (and nisa_ok (< index count)) {
         let stmt: ASTStmtRef = (list_ASTStmtRef_get block.statements index)
         set value (and (== index (- count 1)) (parser_is_value_expression stmt.node_type))
-        if value { set out (+ out (nisa_effect_value parser stmt.node_id stmt.node_type)) }
+        if value { set out (+ out (nisa_emit_stored_expr parser stmt.node_id stmt.node_type)) }
         else { set out (+ out (nisa_emit_stmt parser stmt)) }
         if (nisa_stmt_terminates parser stmt) { break }
         set index (+ index 1)
@@ -10290,11 +10305,11 @@ fn nisa_effect_value(parser: Parser, id: int, kind: int) -> string {
     if (not value) { set out (+ out (nisa_line "PUSH_VOID")) }
     return (+ out (nisa_effect_scope_end first))
 }
-shadow nisa_effect_value {
+shadow nisa_emit_stored_expr {
     let reset: int = (nisa_reset)
     let tokens: List<LexerToken> = (tokenize_string "fn main()->int{let x:int=7 x}" "effect.nano" (diag_list_new))
     let p: Parser = (parse_program tokens (list_LexerToken_length tokens) "effect.nano")
-    let text: string = (nisa_effect_value p (parser_get_function p 0).body ParseNodeType.PNODE_BLOCK)
+    let text: string = (nisa_emit_stored_expr p (parser_get_function p 0).body ParseNodeType.PNODE_BLOCK)
     assert (str_contains text "LOAD_LOCAL 0")
     assert (str_contains text ".local_end 0")
     assert (== (nisa_reset) 0)
@@ -10353,7 +10368,7 @@ fn nisa_effect_handle(parser: Parser, node: ASTEffectHandle) -> string {
         set arm (+ arm 1)
     }
     set nisa_effect_depth (+ nisa_effect_depth 1)
-    set out (+ out (nisa_effect_value parser node.body_id node.body_type))
+    set out (+ out (nisa_emit_stored_expr parser node.body_id node.body_type))
     set out (+ out (nisa_line_imm "HANDLER_POP" (int_to_string count)))
     let end: string = (nisa_fresh)
     set out (+ out (nisa_line_imm "JMP" end))
@@ -10375,7 +10390,7 @@ fn nisa_effect_handle(parser: Parser, node: ASTEffectHandle) -> string {
         let saved_end: string = nisa_loop_end
         let saved_index: string = nisa_loop_index
         set nisa_loop_top "" set nisa_loop_end "" set nisa_loop_index ""
-        set out (+ out (nisa_effect_value parser (at node.arm_ids arm) (at node.arm_types arm)))
+        set out (+ out (nisa_emit_stored_expr parser (at node.arm_ids arm) (at node.arm_types arm)))
         set nisa_loop_top saved_top set nisa_loop_end saved_end set nisa_loop_index saved_index
         set out (+ out (nisa_line "EFFECT_RESUME"))
         # Reserved sibling slots are unnamed; only this arm's names are active.

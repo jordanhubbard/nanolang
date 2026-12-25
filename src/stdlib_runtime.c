@@ -656,10 +656,16 @@ void generate_string_operations(StringBuilder *sb) {
     sb_append(sb, "    return buffer;\n");
     sb_append(sb, "}\n\n");
 
-    sb_append(sb, "static char* float_to_string(double x) {\n");
+    sb_append(sb, "static char* nl_raw_float_to_string(double x) {\n");
     sb_append(sb, "    char* buffer = gc_alloc_string(63);\n");
     sb_append(sb, "    if (!buffer) return \"\";\n");
     sb_append(sb, "    nano_rt_f64_format(buffer, 64, x);\n");
+    sb_append(sb, "    return buffer;\n");
+    sb_append(sb, "}\n\n");
+
+    sb_append(sb, "static char* float_to_string(double x) {\n");
+    sb_append(sb, "    char* buffer = nl_raw_float_to_string(x);\n");
+    sb_append(sb, "    if (!*buffer) return buffer;\n");
     sb_append(sb, "    /* Ensure at least one decimal place for whole-number floats\n");
     sb_append(sb, "     * so 0.0 -> \"0.0\" rather than \"0\" */\n");
     sb_append(sb, "    if (!strchr(buffer, '.') && !strchr(buffer, 'e')\n");

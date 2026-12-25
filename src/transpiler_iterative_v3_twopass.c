@@ -1123,10 +1123,7 @@ static int try_eval_bool_const(ASTNode *expr) {
 /* Forward declarations */
 static void build_expr(WorkList *list, ASTNode *expr, Environment *env);
 
-/* I bind arguments in source order before entering an ordinary C call. */
-static unsigned build_ordered_call_args_with_callee(WorkList *list, ASTNode **args,
-                                        int arg_count, Environment *env,
-                                        const char *callee_value, ASTNode *callee_expr) {
+static unsigned ordered_call_id(int arg_count, Environment *env) {
     static _Thread_local unsigned next_call_id;
     unsigned call_id;
     bool available;
@@ -1141,6 +1138,14 @@ static unsigned build_ordered_call_args_with_callee(WorkList *list, ASTNode **ar
             if (env && env_get_var(env, name)) available = false;
         }
     } while (!available);
+    return call_id;
+}
+
+/* I bind arguments in source order before entering an ordinary C call. */
+static unsigned build_ordered_call_args_with_callee(WorkList *list, ASTNode **args,
+                                        int arg_count, Environment *env,
+                                        const char *callee_value, ASTNode *callee_expr) {
+    unsigned call_id = ordered_call_id(arg_count, env);
     if (callee_expr) {
         emit_formatted(list, "__auto_type __nl_callee_%u = ", call_id);
         build_expr(list, callee_expr, env);
@@ -2130,38 +2135,43 @@ static void build_expr(WorkList *list, ASTNode *expr, Environment *env) {
                 }
             }
 
-            /* format(template, arg1, arg2, ...) -> string interpolation */
-            else if (strcmp(func_name, "format") == 0 && expr->as.call.arg_count >= 1) {
-                int n_args = expr->as.call.arg_count - 1;
-                emit_literal(list, "nl_format(");
+            /* I evaluate each format operand before substituting any markers. */
+            else if (!bound_callable && strcmp(func_name, "format") == 0 && expr->as.call.arg_count >= 1) {
+                int count = expr->as.call.arg_count;
+                unsigned id = ordered_call_id(count, env);
+                emit_formatted(list, "({ const char *__nl_arg_%u_0 = ", id);
                 build_expr(list, expr->as.call.args[0], env);
-                emit_formatted(list, ", %d", n_args);
-                for (int i = 1; i < expr->as.call.arg_count; i++) {
-                    emit_literal(list, ", ");
-                    ASTNode *farg = expr->as.call.args[i];
-                    Type farg_type = check_expression(farg, env);
-                    if (farg_type == TYPE_STRING) {
-                        build_expr(list, farg, env);
-                    } else if (farg_type == TYPE_INT || farg_type == TYPE_U8) {
-                        emit_literal(list, "int_to_string(");
-                        build_expr(list, farg, env);
-                        emit_literal(list, ")");
-                    } else if (farg_type == TYPE_FLOAT) {
-                        emit_literal(list, "float_to_string(");
-                        build_expr(list, farg, env);
-                        emit_literal(list, ")");
-                    } else if (farg_type == TYPE_BOOL) {
-                        emit_literal(list, "nl_to_string_bool(");
-                        build_expr(list, farg, env);
-                        emit_literal(list, ")");
+                emit_literal(list, "; ");
+                for (int i = 1; i < count; i++) {
+                    ASTNode *arg = expr->as.call.args[i];
+                    Type type = check_expression(arg, env);
+                    const char *converter = NULL;
+                    if (type == TYPE_INT || type == TYPE_U8 || type == TYPE_ENUM) {
+                        converter = "int_to_string";
+                    } else if (type == TYPE_FLOAT) {
+                        converter = "nl_raw_float_to_string";
+                    } else if (type == TYPE_BOOL) {
+                        converter = "nl_to_string_bool";
+                    }
+                    emit_formatted(list, "const char *__nl_arg_%u_%d = ", id, i);
+                    if (converter) {
+                        emit_formatted(list, "%s(", converter);
+                        build_expr(list, arg, env);
+                        emit_literal(list, "); ");
+                    } else if (type == TYPE_STRING) {
+                        build_expr(list, arg, env);
+                        emit_literal(list, "; ");
                     } else {
-                        /* Fallback: cast to string */
-                        emit_literal(list, "nl_to_string_int((int64_t)(");
-                        build_expr(list, farg, env);
-                        emit_literal(list, "))");
+                        emit_literal(list, "((void)(");
+                        build_expr(list, arg, env);
+                        emit_literal(list, "), \"\"); ");
                     }
                 }
-                emit_literal(list, ")");
+                emit_formatted(list, "nl_format(__nl_arg_%u_0, %d", id, count - 1);
+                for (int i = 1; i < count; i++) {
+                    emit_formatted(list, ", __nl_arg_%u_%d", id, i);
+                }
+                emit_literal(list, "); })");
             }
 
             /* Result<T,E> helpers (intrinsics; generic-function stopgap) */

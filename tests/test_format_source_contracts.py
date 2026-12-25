@@ -46,12 +46,13 @@ fn main()->int{
  return 0
 }
 shadow main{let old:int=trace assert (== (main) 0) set trace old}
-''', expected_opcode='STR_CHAR_AT')
+''', expected_opcode='STR_CHAR_AT', check_direct=True)
 
     def test_raw_conversion_policy_and_runtime_literal_spans(self):
         self.exercise('''fn main()->int{
  let markers:string="%g/%f/%s/%d"
  assert (== (format markers 2.0 -0.0 true -9223372036854775808) "2/-0/true/-9223372036854775808")
+ assert (== (float_to_string 2.0) "2.0")
  assert (== (format "%g" (float_from_bits -2251799813685182)) "-nan")
  assert (== (format "%s/%d" "é🙂") "é🙂/%d")
  assert (== (format "%%s %q %" "value") "%value %q %")
@@ -59,7 +60,8 @@ shadow main{let old:int=trace assert (== (main) 0) set trace old}
  assert (== (format "" "unused") "")
  assert (== (format "%s" "") "")
  assert (== (format "%s/%f/%") "%s/%f/%")
- assert (== (format "%s" (format "[%d]" 7)) "[7]")
+ assert (== (format (format "[%s]" "%s") (format "[%d]" 7)) "[[7]]")
+ assert (== (format "[%s]" [1,2]) "[]")
  let mut literal:string="é"
  while (< (str_length literal) 8192){set literal (str_concat literal literal)}
  assert (== (format literal 7) literal)
@@ -68,7 +70,7 @@ shadow main{let old:int=trace assert (== (main) 0) set trace old}
  return 0
 }
 shadow main{assert (== (main) 0)}
-''')
+''', check_direct=True)
 
     def test_lexical_binding_keeps_its_signature(self):
         self.exercise('''fn truth(value:int)->bool{return (== value 7)}
@@ -79,14 +81,40 @@ fn main()->int{
  return 0
 }
 shadow main{assert (== (main) 0)}
-''')
+''', check_direct=True)
 
     def test_declared_result_preserves_string_metadata(self):
         self.exercise('''fn render(value:int)->string{return (format "%d" value)}
 shadow render{assert (== (render 7) "7")}
 fn main()->int{assert (== (render 7) "7") return 0}
 shadow main{assert (== (main) 0)}
-''')
+''', check_direct=True)
+
+    def test_void_operands_keep_effects_and_contribute_empty_text(self):
+        self.exercise('''let mut count:int=0
+fn touch()->void{set count (+ count 1)}
+shadow touch{let saved:int=count (touch) assert (== count (+ saved 1)) set count saved}
+fn main()->int{
+ set count 0
+ let extra:fn()->void=touch
+ assert (== (format "[%s]" (touch) (extra)) "[]")
+ assert (== count 2)
+ return 0
+}
+shadow main{let saved:int=count assert (== (main) 0) set count saved}
+''', check_direct=True)
+
+    def test_many_format_sites_share_scan_locals(self):
+        work = self.workspace("many-formats")
+        path, module = work / "main.nano", work / "main.nvm"
+        sites = '    assert (== (format "[%d]" 7) "[7]")\n' * 147
+        path.write_text("fn check_formats() -> int {\n" + sites + "    return 0\n}\n"
+                        "shadow check_formats { assert (== (check_formats) 0) }\n"
+                        "fn main() -> int { return (check_formats) }\n")
+        self.command(work, "emit", [self.compiler, path, "--emit-nvm", "-o", module], build=True)
+        self.command(work, "verify", [BIN / "nano_vm", "--verify-only", module])
+        self.command(work, "vm", [BIN / "nano_vm", module])
+        self.command(work, "translate", [BIN / "nvm2c", module, "-o", work / "main.c"], build=True)
 
     def refuse_source(self, label, source, compiler, flags, diagnostic):
         work = self.workspace(label)
@@ -103,9 +131,12 @@ shadow main{assert (== (main) 0)}
     def test_template_arity_and_type_preserve_prior_output(self):
         for expression in ["(format)", "(format 7)", '(format true "value")']:
             with self.subTest(expression=expression):
-                self.refuse_source("template", "fn main()->int{" + expression + " return 0}",
-                                   self.compiler, ("--emit-nvm",),
+                source = "fn main()->int{" + expression + " return 0}"
+                self.refuse_source("template", source, self.compiler, ("--emit-nvm",),
                                    "I require a string template")
+                if self.direct_seed:
+                    self.refuse_source("template-direct", source, BIN / "nanoc_c", (),
+                                       "I require a string template")
 
 
 class CSeedFormatContracts(FormatSourceContracts, unittest.TestCase):
