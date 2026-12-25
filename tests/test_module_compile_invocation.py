@@ -220,6 +220,46 @@ class ModuleCompileInvocation(unittest.TestCase):
     def test_link_failure_preserves_previous_executable(self):
         self.check_compile("link_partial")
 
+    def test_gcc_profile_reuse_through_staged_native_links(self):
+        gcc = shutil.which("gcc")
+        if not gcc or "__clang__" in subprocess.check_output(
+            [gcc, "-dM", "-E", "-x", "c", "-"], input="", text=True, timeout=10
+        ):
+            self.skipTest("I require GCC for feedback profile generation and reuse.")
+
+        for keep_c, profile_dir in ((False, ""), (True, "=profile")):
+            with self.subTest(keep_c=keep_c), tempfile.TemporaryDirectory(
+                prefix="nanolang-gcc-profile-"
+            ) as directory:
+                path = Path(directory)
+                (path / "main.nano").write_text(
+                    'fn main() -> int { (println 42) return 0 }\n')
+                (path / "output dir").mkdir()
+                output = Path("output dir/program")
+                args = [self.compiler(), "main.nano", "-o", str(output)]
+                if keep_c:
+                    args.append("--keep-c")
+                env = dict(os.environ, NANO_CC=gcc, TMPDIR=str(path))
+                for mode in ("generate", "use"):
+                    env["NANO_CFLAGS"] = (
+                        f"-O2 -fprofile-{mode}{profile_dir} "
+                        "-Werror=missing-profile -Werror=coverage-mismatch")
+                    result = subprocess.run(args, cwd=path, env=env, capture_output=True,
+                                            text=True, timeout=90)
+                    self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                    self.assertEqual(subprocess.check_output([path / output], cwd=path,
+                                                             text=True, timeout=10), "42\n")
+                    self.assertFalse(list((path / output.parent).glob(".nano-output-*")))
+                    self.assertFalse(list(path.glob(".nano-profile-*")))
+                    if mode == "generate":
+                        profile_path = path / ("profile" if profile_dir else output.parent)
+                        profiles = list(profile_path.glob("*.gcda"))
+                        self.assertTrue(any(p.name.endswith("program-program.gcda") for p in profiles),
+                                        profiles)
+                        self.assertTrue(any(p.name.endswith("program-gc.gcda") for p in profiles),
+                                        profiles)
+                        self.assertFalse(any(".nano-output-" in p.name for p in profiles), profiles)
+
     def test_same_basename_in_transitive_imports(self):
         with tempfile.TemporaryDirectory(prefix="nanolang-module-closure-") as directory:
             path = Path(directory)

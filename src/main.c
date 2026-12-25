@@ -6,6 +6,7 @@
 #include "colors.h"
 #include "version.h"
 #include "module_builder.h"
+#include "module_symbol.h"
 #include "shell_path.h"
 #include "interpreter_ffi.h"
 #include "reflection.h"
@@ -1357,21 +1358,46 @@ static int compile_file(const char *input_file, const char *output_file, Compile
         }
     }
 
-    /* Write C code to temporary file in /tmp (or keep in output dir if --keep-c) */
-    char temp_c_file[512];
+    /* NANO_CFLAGS is passed to the native compiler driver. */
+    const char *nano_cflags = getenv("NANO_CFLAGS");
+    if (!nano_cflags) nano_cflags = "";
+    bool feedback_profile = strstr(nano_cflags, "-fprofile-generate") ||
+                            strstr(nano_cflags, "-fprofile-use");
+
+    const char *output_slash = strrchr(output_file, '/');
+#ifdef _WIN32
+    const char *backslash = strrchr(output_file, '\\');
+    if (backslash && (!output_slash || backslash > output_slash)) output_slash = backslash;
+#endif
+    const char *output_name = output_slash ? output_slash + 1 : output_file;
+
+    char temp_c_file[PATH_MAX], profile_source_dir[PATH_MAX], logical_c_file[PATH_MAX];
+    bool have_profile_source_dir = false;
+    int c_path_length;
     if (opts->keep_c) {
-        /* Keep in output directory if --keep-c is set */
-        snprintf(temp_c_file, sizeof(temp_c_file), "%s.c", output_file);
+        c_path_length = snprintf(temp_c_file, sizeof(temp_c_file), "%s.c", output_file);
+    } else if (feedback_profile) {
+        /* GCC uses the C basename for profile paths and source locations for
+         * profile checksums. I give it stable names inside a private directory. */
+        int logical_length = snprintf(logical_c_file, sizeof(logical_c_file), "%s.c", output_file);
+        int directory_length = snprintf(profile_source_dir, sizeof(profile_source_dir),
+                                        "%s/.nano-profile-XXXXXX", get_tmp_dir());
+        have_profile_source_dir = logical_length >= 0 && (size_t)logical_length < sizeof(logical_c_file) &&
+            directory_length >= 0 && (size_t)directory_length < sizeof(profile_source_dir) &&
+            mkdtemp(profile_source_dir);
+        c_path_length = have_profile_source_dir
+            ? snprintf(temp_c_file, sizeof(temp_c_file), "%s/%s.c", profile_source_dir, output_name) : -1;
     } else {
-        /* Use TMPDIR (or /tmp) for temporary files */
-        snprintf(temp_c_file, sizeof(temp_c_file), "%s/nanoc_%d_%s.c",
-                 get_tmp_dir(), (int)getpid(), strrchr(output_file, '/') ? strrchr(output_file, '/') + 1 : output_file);
+        c_path_length = snprintf(temp_c_file, sizeof(temp_c_file), "%s/nanoc_%d_%s.c",
+                                 get_tmp_dir(), (int)getpid(), output_name);
     }
 
-    FILE *c_file = fopen(temp_c_file, "w");
+    FILE *c_file = c_path_length >= 0 && (size_t)c_path_length < sizeof(temp_c_file)
+        ? fopen(temp_c_file, "w") : NULL;
     if (!c_file) {
+        if (have_profile_source_dir) rmdir(profile_source_dir);
         fprintf(stderr, "%s: %s\n", nl_catalog_text(NL_DIAG_C_TEMP),
-                nl_utf8_cstr_or_marker(temp_c_file));
+                nl_utf8_cstr_or_marker(c_path_length >= 0 ? temp_c_file : output_file));
         diags_push_id(diags, CompilerPhase_PHASE_BACKEND, DiagnosticSeverity_DIAG_ERROR, NL_DIAG_C_TEMP);
         free(c_code);
         free_ast(program);
@@ -1386,6 +1412,7 @@ static int compile_file(const char *input_file, const char *output_file, Compile
         return 1;
     }
 
+    if (have_profile_source_dir) fprintf(c_file, "#line 1 %s\n", module_c_literal(logical_c_file));
     fprintf(c_file, "%s", c_code);
     fclose(c_file);
     if (opts->verbose) printf("✓ Generated C code: %s\n", temp_c_file);
@@ -1824,19 +1851,8 @@ static int compile_file(const char *input_file, const char *output_file, Compile
         }
     }
 
-    /* Extra C flags from environment — set NANO_CFLAGS to inject flags into every compilation.
-     * Example: NANO_CFLAGS="-pg" make launcher  — instruments the launcher and every example it builds. */
-    const char *nano_cflags = getenv("NANO_CFLAGS");
-    if (!nano_cflags) nano_cflags = "";
-
     /* I link beside the destination and publish only after the driver succeeds. */
-    const char *output_slash = strrchr(output_file, '/');
-#ifdef _WIN32
-    const char *backslash = strrchr(output_file, '\\');
-    if (backslash && (!output_slash || backslash > output_slash)) output_slash = backslash;
-#endif
-    size_t parent_length = output_slash ? (size_t)(output_slash - output_file) + 1 : 0;
-    const char *output_name = output_file + parent_length;
+    size_t parent_length = (size_t)(output_name - output_file);
     struct stat destination;
     /* I leave special destinations such as /dev/null to the compiler driver. */
     bool stage_output = stat(output_file, &destination) != 0 || S_ISREG(destination.st_mode);
@@ -1854,19 +1870,19 @@ static int compile_file(const char *input_file, const char *output_file, Compile
     char *quoted_output = !stage_output ? module_quote_path(output_file) :
         output_length >= 0 && (size_t)output_length < sizeof(link_output)
         ? module_quote_path(link_output) : NULL;
-    /* Coverage data still belongs beside the requested executable. */
-    char coverage_prefix[PATH_MAX], coverage_output_flags[PATH_MAX * 2 + 16] = "";
-    if (stage_output && (opts->coverage || strstr(nano_cflags, "--coverage") ||
+    /* I derive the compiler's profile prefix from the requested executable. */
+    char profile_prefix[PATH_MAX], profile_output_flags[PATH_MAX * 4 + 16] = "";
+    if (stage_output && (feedback_profile || opts->coverage || strstr(nano_cflags, "--coverage") ||
                          strstr(nano_cflags, "-ftest-coverage") || strstr(nano_cflags, "-fprofile-arcs"))) {
-        int length = snprintf(coverage_prefix, sizeof(coverage_prefix), "%s-", output_file);
-        include_paths_valid = length >= 0 && (size_t)length < sizeof(coverage_prefix) &&
-            module_append_path_flag(coverage_output_flags, sizeof(coverage_output_flags),
-                                    "-dumpdir ", coverage_prefix) && include_paths_valid;
+        int length = snprintf(profile_prefix, sizeof(profile_prefix), "%s-", output_file);
+        include_paths_valid = length >= 0 && (size_t)length < sizeof(profile_prefix) &&
+            module_append_path_flag(profile_output_flags, sizeof(profile_output_flags),
+                                    "-dumpdir ", profile_prefix) && include_paths_valid;
     }
     char *quoted_temp_source = module_quote_path(temp_c_file);
     int cmd_len = quoted_output && quoted_temp_source ? snprintf(compile_cmd, sizeof(compile_cmd),
             "%s -std=c99 -Wall -Wextra -Werror -Wno-error=unused-function -Wno-error=unused-parameter -Wno-error=unused-variable -Wno-error=unused-but-set-variable -Wno-error=logical-not-parentheses -Wno-error=duplicate-decl-specifier %s %s %s %s %s %s -o %s %s %s %s %s %s",
-            cc, profile_flags, coverage_flags, nano_cflags, coverage_output_flags, include_flags_with_tmp, export_dynamic_flag, quoted_output, quoted_temp_source, module_objects.link_args ? module_objects.link_args : "", runtime_files, lib_path_flags, lib_flags) : -1;
+            cc, profile_flags, coverage_flags, profile_output_flags, nano_cflags, include_flags_with_tmp, export_dynamic_flag, quoted_output, quoted_temp_source, module_objects.link_args ? module_objects.link_args : "", runtime_files, lib_path_flags, lib_flags) : -1;
     free(quoted_output);
     free(quoted_temp_source);
     
@@ -1886,6 +1902,7 @@ static int compile_file(const char *input_file, const char *output_file, Compile
         free(source);
         if (!opts->keep_c) {
             remove(temp_c_file);
+            if (have_profile_source_dir) rmdir(profile_source_dir);
         }
         llm_emit_diags_json(opts->llm_diags_json_path, input_file, output_file, 1, diags);
         llm_emit_diags_toon(opts->llm_diags_toon_path, input_file, output_file, 1, diags);
@@ -1924,6 +1941,10 @@ static int compile_file(const char *input_file, const char *output_file, Compile
         if (result != 0) remove(link_output);
         rmdir(link_directory);
     }
+    if (!opts->keep_c) {
+        remove(temp_c_file);
+        if (have_profile_source_dir) rmdir(profile_source_dir);
+    }
 
     if (result == 0) {
         if (opts->verbose) printf("✓ Compilation successful: %s\n", published_output);
@@ -1938,19 +1959,10 @@ static int compile_file(const char *input_file, const char *output_file, Compile
         free_module_list(modules);
         clear_module_cache();
         free(source);
-        /* Remove temporary C file unless --keep-c */
-        if (!opts->keep_c) {
-            remove(temp_c_file);
-        }
         llm_emit_diags_json(opts->llm_diags_json_path, input_file, output_file, 1, diags);
         llm_emit_diags_toon(opts->llm_diags_toon_path, input_file, output_file, 1, diags);
         nl_list_CompilerDiagnostic_free(diags);
         return 1;  /* Return error if C compilation failed */
-    }
-
-    /* Remove temporary C file unless --keep-c (cleanup on both success and failure) */
-    if (!opts->keep_c) {
-        remove(temp_c_file);
     }
 
     llm_emit_diags_json(opts->llm_diags_json_path, input_file, output_file, 0, diags);
