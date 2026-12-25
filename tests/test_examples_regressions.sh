@@ -26,8 +26,8 @@ compile_example() {
     local log="$work_dir/$name.log"
 
     echo "Compiling $source..."
-    if (cd "$directory" && perl -e "alarm $TIMEOUT_SECONDS; exec @ARGV" \
-            "$COMPILER" "$source" -o "$work_dir/$name") >"$log" 2>&1; then
+    if (cd "$directory" && python3 "$REPO_ROOT/tests/run_example_compiler.py" \
+            "$TIMEOUT_SECONDS" "$COMPILER" "$source" -o "$work_dir/$name") >"$log" 2>&1; then
         echo "  ✓ $source"
         return
     else
@@ -41,6 +41,9 @@ compile_example() {
         while IFS= read -r line; do
             echo "    $line"
         done < "$log"
+    fi
+    if [ "$status" -eq 125 ]; then
+        exit 1
     fi
     failures=$((failures + 1))
 }
