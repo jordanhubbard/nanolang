@@ -5239,3 +5239,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T13:26:03Z] I preserve arrays of zero-field records in my direct C products and verify the original literal on NanoVM (#1833). (task:01a2ad5b, by:Software Engineer/software_engineer)
 
 - [2026-12-25T13:34:06Z] I verify all five Linux routes for declared-owner annotations and link my focused main backport (#1145). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-25T13:37:35Z] I complete fresh Linux Stage 1 and Stage 2 typed array arithmetic qualification across Clang and GCC AOT and record the receipt (#1094). (task:01a274ef, by:Software Engineer/software_engineer)
