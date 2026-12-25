@@ -1039,7 +1039,7 @@ test-units: test-gc-allocation-failure
 test-collection-array-exports:
 	python3 -m unittest tests.test_collection_array_exports
 
-test-units: test-native-call-argument-order test-collection-array-exports
+test-units: test-eval-call-arguments test-native-call-argument-order test-collection-array-exports
 .PHONY: test-builder-handles
 test-builder-handles:
 	python3 -m unittest tests.test_builder_handles
@@ -5047,6 +5047,11 @@ deb-smoke: deb
 .PHONY: test-callee-snapshots
 test-callee-snapshots: $(INTERPRETER) nano_virt
 	@python3 -m unittest tests.test_callee_snapshots
+.PHONY: test-eval-call-arguments
+test-eval-call-arguments: $(COMPILER_C) $(INTERPRETER) nano_virt nano_vm
+	@NANO_NATIVE_TEST_CC="$(or $(NANO_NATIVE_TEST_CC),$(CC) $(if $(filter Linux,$(UNAME_S)),-no-pie))" \
+		python3 -m unittest -v tests.test_eval_call_arguments
+
 .PHONY: test-native-call-argument-order
 test-native-call-argument-order: $(COMPILER_C) $(INTERPRETER) nano_virt nano_vm
 	@python3 -m unittest tests.test_native_call_argument_order
