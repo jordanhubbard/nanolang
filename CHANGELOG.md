@@ -5276,3 +5276,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T15:49:38Z] I retain my paired opaque parser and C unit evidence before the original corpus replay (#1098). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T15:52:37Z] I restore runtime format qualification and checksummed evidence upload before the full corpus replay (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T15:55:23Z] I preserve record annotations beside same-named unions and opaque types in either load order (#1835) (task:01a2adcd, by:Software Engineer/software_engineer)
+- [2026-12-25T16:05:04Z] I verify the #1084 seed refusal and symbol index at c9324fd47 and pin my fresh-stage and release platform runs (task:01a274ef, by:Software Engineer/software_engineer)
