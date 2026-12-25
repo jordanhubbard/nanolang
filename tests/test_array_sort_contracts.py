@@ -329,6 +329,33 @@ fn main() -> int {
 }
 ''')
 
+    def test_concat_accepts_inline_match_operands(self):
+        # I check the result length and sum here. VM order has its own issue (#1819).
+        self.exercise_seeds('''union Input {
+    Values { items: array<float> },
+    Other { fallback: array<float> },
+    Missing {}
+}
+
+fn main() -> int {
+    let input: Input = Input.Values { items: [1.5] }
+    let joined: array<float> = (array_concat
+        (match input {
+            Values(payload) => payload.items
+            Other(payload) => payload.fallback
+            Missing() => { return 1 }
+        })
+        (match 1 {
+            1 => [3.5, 2.5]
+            _ => [9.5]
+        }))
+    if (!= (array_length joined) 3) { return 2 }
+    let total: float = (+ (at joined 0) (+ (at joined 1) (at joined 2)))
+    if (!= total 7.5) { return 3 }
+    return 0
+}
+''')
+
     def test_direct_concat_keeps_typed_storage_and_both_inputs(self):
         self.exercise_direct_concat('''struct Entry { value: int }
 
@@ -402,6 +429,7 @@ fn main() -> int {
             'operands': '(array_concat [1.5] [2])',
             'nonarray': '(array_concat 1 [2.5])',
             'result': '(array_concat [1] [2])',
+            'match-arms': '(array_concat [1.5] (match 1 { 1 => [2.5] _ => [3] }))',
         }.items():
             with self.subTest(label=label):
                 source = f'''fn main() -> int {{

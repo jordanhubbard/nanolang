@@ -824,6 +824,8 @@ static bool check_record_array_contract(Environment *env, Type type, Type elemen
 
 static void check_concrete_union_arrays(Environment *, const TypeInfo *, ASTNode *, unsigned);
 static Type check_expression_with_context(ASTNode *, Environment *, const TypeInfo *, unsigned);
+static Type check_expression_with_match_array(ASTNode *, Environment *, const TypeInfo *,
+                                              unsigned, TypeInfo **);
 
 /* I retain fixed union field contracts without resolving formal parameters here. */
 static void check_union_field_contract(Environment *env, UnionDef *def,
@@ -1661,7 +1663,14 @@ static TypeInfo *copy_conditional_array_info(ASTNode *expr, Environment *env, un
 /* I own complete generic argument annotations, including nested array identity. */
 static TypeInfo *copy_generic_argument_info(ASTNode *expr, Environment *env, unsigned depth) {
     if (!expr || depth > 128) return NULL;
-    Type type = check_expression(expr, env);
+    TypeInfo *match_array = NULL;
+    Type type;
+    if (expr->type == AST_MATCH) {
+        type = check_expression_with_match_array(expr, env, NULL, depth, &match_array);
+        if (type == TYPE_ARRAY) return match_array;
+    } else {
+        type = check_expression(expr, env);
+    }
     if (type == TYPE_ARRAY && (expr->type == AST_IF || expr->type == AST_COND))
         return copy_conditional_array_info(expr, env, depth);
     if (type == TYPE_ARRAY && expr->type == AST_BLOCK && expr->as.block.count > 0)
@@ -1819,7 +1828,8 @@ static bool check_tuple_contract(Environment *env, const TypeInfo *expected, AST
 
 /* Internal implementation - do not call directly */
 static Type check_expression_impl(ASTNode *expr, Environment *env,
-                                  const TypeInfo *value_context, unsigned context_depth);
+                                  const TypeInfo *value_context, unsigned context_depth,
+                                  TypeInfo **match_array_info);
 
 /* I retain emission metadata without extending a local's source visibility. */
 static void bound_scope_symbols(Environment *env, int first, ASTNode *scope) {
@@ -1866,6 +1876,12 @@ Type check_expression(ASTNode *expr, Environment *env) {
 
 static Type check_expression_with_context(ASTNode *expr, Environment *env,
                                           const TypeInfo *expected, unsigned depth) {
+    return check_expression_with_match_array(expr, env, expected, depth, NULL);
+}
+
+static Type check_expression_with_match_array(ASTNode *expr, Environment *env,
+                                              const TypeInfo *expected, unsigned depth,
+                                              TypeInfo **match_array_info) {
     if (!expr) return TYPE_UNKNOWN;
 
     /* Check recursion depth to prevent stack overflow */
@@ -1890,7 +1906,7 @@ static Type check_expression_with_context(ASTNode *expr, Environment *env,
     if (expr->type == AST_CALL) value_context = expected;
     bind_qualified_function_value(expr, env);
     int first_symbol = env ? env->symbol_count : 0;
-    Type result = check_expression_impl(expr, env, value_context, depth);
+    Type result = check_expression_impl(expr, env, value_context, depth, match_array_info);
     bound_scope_symbols(env, first_symbol, expr);
     g_check_expr_depth--;
     return result;
@@ -3085,7 +3101,8 @@ static void check_direct_call_context(const ASTNode *call, Function *func, Envir
 }
 
 static Type check_expression_impl(ASTNode *expr, Environment *env,
-                                  const TypeInfo *value_context, unsigned context_depth) {
+                                  const TypeInfo *value_context, unsigned context_depth,
+                                  TypeInfo **match_array_info) {
     switch (expr->type) {
         case AST_NUMBER:
             return TYPE_INT;
@@ -5637,7 +5654,8 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
 
         case AST_MATCH: {
             /* Code generation may ask again without a function-checking context. */
-            if (!value_context && !active_statement_checker && expr->as.match_expr.result_type_checked)
+            if (!match_array_info && !value_context && !active_statement_checker &&
+                expr->as.match_expr.result_type_checked)
                 return expr->as.match_expr.result_type;
             expr->as.match_expr.checked_scrutinee_type = TYPE_UNKNOWN;
             expr->as.match_expr.scrutinee_type_checked = false;
@@ -5731,6 +5749,8 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
             
             /* Check each arm and infer return type from first arm */
             Type return_type = TYPE_UNKNOWN;
+            TypeInfo *joined_array = NULL;
+            bool collect_array = match_array_info != NULL;
             for (int i = 0; i < expr->as.match_expr.arm_count; i++) {
                 int arm_first_symbol = env->symbol_count;
                 /* Save symbol count for scope */
@@ -5774,14 +5794,29 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
 
                 /* I apply the declared result context while this payload is in scope. */
                 ASTNode *arm = expr->as.match_expr.arm_bodies[i];
-                Type arm_type = check_expression_with_context(arm, env, value_context,
-                                                              context_depth + 1);
+                bool exits = ast_always_returns(arm);
+                TypeInfo *arm_info = collect_array && !exits
+                    ? copy_generic_argument_info(arm, env, context_depth + 1) : NULL;
+                Type arm_type = arm_info ? arm_info->base_type
+                    : check_expression_with_context(arm, env, value_context, context_depth + 1);
+
+                /* I join full types before checking another arm with the same binding name. */
+                if (collect_array && !exits) {
+                    if (!arm_info || arm_type != TYPE_ARRAY ||
+                        (joined_array && !reduce_types_exact(joined_array, arm_info, env, 0))) {
+                        collect_array = false;
+                    } else if (!joined_array) {
+                        joined_array = arm_info;
+                        arm_info = NULL;
+                    }
+                }
+                free_payload_type_info(arm_info);
                 
                 /* I retain emission metadata within its lexical arm only. */
                 bound_scope_symbols(env, arm_first_symbol, arm);
                 
                 /* A definite function exit contributes no match value. */
-                if (ast_always_returns(arm)) continue;
+                if (exits) continue;
                 if (return_type == TYPE_UNKNOWN) {
                     return_type = arm_type;
                 } else if (arm_type != return_type) {
@@ -5793,6 +5828,8 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
 
             check_match_totality(expr, env, union_base_name, match_domain);
 
+            if (collect_array) *match_array_info = joined_array;
+            else free_payload_type_info(joined_array);
             expr->as.match_expr.result_type = return_type;
             expr->as.match_expr.result_type_checked = true;
             return return_type;
@@ -6089,7 +6126,7 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
 
         case AST_AWAIT:
             /* await expr: transparent in typechecker — returns the type of the inner expression */
-            return check_expression_impl(expr->as.await_expr.expr, env, NULL, 0);
+            return check_expression_impl(expr->as.await_expr.expr, env, NULL, 0, NULL);
 
         case AST_EFFECT_DECL:
             return TYPE_VOID;
