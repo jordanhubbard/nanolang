@@ -293,6 +293,14 @@ static ModuleLinkResponseGrammar generation_link_grammar(const char *name) {
 }
 
 int main(int argc, char **argv) {
+#ifdef __linux__
+    if (argc == 3 && !strcmp(argv[1], "gnu-tool-query")) {
+        char report[256] = {0};
+        bool ok = module_tool_output(argv[2], report, sizeof(report));
+        fputs(report, stdout);
+        return ok ? 0 : 1;
+    }
+#endif
     if (argc == 2 && !strcmp(argv[1], "capture-budget")) {
         int64_t before = module_link_query_clock(), deadline;
         if (!module_capture_deadline(&deadline)) return 1;

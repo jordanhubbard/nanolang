@@ -5104,3 +5104,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T05:54:53Z] I isolate C-seed module objects through native linking and preserve earlier executables when linking fails (#1801). (task:01a2abb4, by:Software Engineer/software_engineer)
 - [2026-12-25T06:04:53Z] I use explicit global record annotations for spread initializers and refuse incompatible inherited fields before publication (#1805). (task:01a2abbe, by:Software Engineer/software_engineer)
 - [2026-12-25T06:06:59Z] I retain the Clang 21.1.8 replay archives and record the integration query gate under #1807 (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-25T06:10:18Z] I supervise GNU assembler discovery and verify retained-input recovery on the selected route (#1807) (task:01a2abc6, by:Software Engineer/software_engineer)
