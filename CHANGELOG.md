@@ -5051,3 +5051,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 
 - [2026-12-25T03:22:03Z] I verify my retained #1171 capture evidence and the hosted User Guide pass on the PR head source tree (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T03:24:03Z] I verify the #1166 timeout archive and record the ARM64 replay of the ASSERT admission repair (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-25T03:27:10Z] I recorded the private GNU as 2.46 cold capture and native-debug provenance results for #1157 (task:01a274ef, by:Software Engineer/software_engineer)
