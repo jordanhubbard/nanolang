@@ -271,20 +271,24 @@ shadow parse_options {
 }
 
 fn parse_args() -> CompileOptions {
-    let count: int = (get_argc)
-    let mut args: array<string> = []
-    let mut i: int = 1
-    while (< i count) {
-        set args (array_push args (get_argv i))
-        set i (+ i 1)
+    unsafe {
+        let count: int = (get_argc)
+        let mut args: array<string> = []
+        let mut i: int = 1
+        while (< i count) {
+            set args (array_push args (get_argv i))
+            set i (+ i 1)
+        }
+        return (parse_options args)
     }
-    return (parse_options args)
 }
 
 shadow parse_args {
-    let count: int = (get_argc)
-    let opts: CompileOptions = (parse_args)
-    if (<= count 1) { assert (== opts.input_file "") }
+    unsafe {
+        let count: int = (get_argc)
+        let opts: CompileOptions = (parse_args)
+        if (<= count 1) { assert (== opts.input_file "") }
+    }
 }
 
 /* =============================================================================
@@ -545,6 +549,14 @@ shadow parse_env_int {
     assert (== (parse_env_int "___NANOLANG_TEST_ENV_INT___" 123) 123)
 }
 
+fn compiler_file_exists(path: string) -> bool {
+    unsafe { return (file_exists path) }
+}
+
+shadow compiler_file_exists {
+    assert (not (compiler_file_exists ""))
+}
+
 fn find_repo_root(start_dir: string) -> string {
     let mut dir: string = start_dir
     let mut i: int = 0
@@ -557,7 +569,7 @@ fn find_repo_root(start_dir: string) -> string {
         } else { (print "") }
         let marker1: string = (nl_path_join dir ".beads/issues.jsonl")
         let marker2: string = (nl_path_join dir "src_nano/nanoc_v06.nano")
-        if (or (file_exists marker1) (file_exists marker2)) {
+        if (or (compiler_file_exists marker1) (compiler_file_exists marker2)) {
             return dir
         } else {
             let parent: string = (nl_path_dirname dir)
@@ -575,10 +587,13 @@ fn find_repo_root(start_dir: string) -> string {
 fn compiler_tool_root() -> string {
     let configured: string = (getenv "NANOLANG_ROOT")
     if (!= configured "") { return configured }
-    let mut executable: string = (canonical (get_argv 0))
-    if (== executable "") {
-        let located: string = (nlc_str_trim (nl_exec_capture (+ "command -v -- " (native_shell_quote (get_argv 0)))))
-        if (!= located "") { set executable (canonical located) }
+    let mut executable: string = ""
+    unsafe {
+        set executable (canonical (get_argv 0))
+        if (== executable "") {
+            let located: string = (nlc_str_trim (nl_exec_capture (+ "command -v -- " (native_shell_quote (get_argv 0)))))
+            if (!= located "") { set executable (canonical located) }
+        }
     }
     if (!= executable "") {
         let installed: string = (find_repo_root (nl_path_dirname executable))
@@ -586,6 +601,11 @@ fn compiler_tool_root() -> string {
     }
     return (find_repo_root (getcwd))
 }
+
+shadow find_repo_root {
+    assert (== (find_repo_root "") "")
+}
+
 shadow compiler_tool_root {
     let root: string = (compiler_tool_root)
     if (== (getenv "NANOLANG_ROOT") "") {
@@ -819,29 +839,29 @@ fn resolve_import_path(current_file: string, import_path: string, repo_root: str
             let module_path_env: string = (getenv "NANO_MODULE_PATH")
             if (not (== module_path_env "")) {
                 let candidate: string = (nl_path_join module_path_env import_path)
-                if (file_exists candidate) {
+                if (compiler_file_exists candidate) {
                     return candidate
                 } else { (print "") }
             } else { (print "") }
             let modules_candidate: string = (nl_path_join "modules" import_path)
-            if (file_exists modules_candidate) {
+            if (compiler_file_exists modules_candidate) {
                 return modules_candidate
             } else { (print "") }
             if (!= repo_root "") {
                 let repo_candidate: string = (nl_path_join repo_root (nl_path_join "modules" import_path))
-                if (file_exists repo_candidate) {
+                if (compiler_file_exists repo_candidate) {
                     return repo_candidate
                 } else { (print "") }
             } else { (print "") }
             /* I match my C frontend for std modules that live in the top-level std/ directory
              * (datetime, http, regex) and not under modules/std. I try these only after every
              * modules/ candidate, so no import that resolves today changes its answer. */
-            if (file_exists import_path) {
+            if (compiler_file_exists import_path) {
                 return import_path
             } else { (print "") }
             if (!= repo_root "") {
                 let top_candidate: string = (nl_path_join repo_root import_path)
-                if (file_exists top_candidate) {
+                if (compiler_file_exists top_candidate) {
                     return top_candidate
                 } else { (print "") }
             } else { (print "") }
@@ -855,7 +875,7 @@ fn resolve_import_path(current_file: string, import_path: string, repo_root: str
                 } else {
                     /* I resolve bare paths beside their importer before repository fallback. */
                     let relative: string = (nl_path_join (nl_path_dirname current_file) import_path)
-                    if (file_exists relative) { return relative }
+                    if (compiler_file_exists relative) { return relative }
                     if (!= repo_root "") {
                         return (nl_path_join repo_root import_path)
                     } else {
@@ -917,7 +937,8 @@ fn collect_files_dfs(path: string, repo_root: string, visited: array<string>, vi
             (println path)
             return CollectResult { visited: visited2, visited_set: visited_set2, order: order, ok: false, lines_scanned: lines_scanned }
         } else { (print "") }
-        let src: string = (file_read norm_path)
+        let mut src: string = ""
+        unsafe { set src (file_read norm_path) }
         let lines: array<string> = (split_lines src)
 
         let mut order2: array<string> = order
@@ -964,7 +985,7 @@ fn collect_files_dfs(path: string, repo_root: string, visited: array<string>, vi
                     (println norm_path)
                     set ok2 false
                 } else {
-                    if (file_exists dep) {
+                    if (compiler_file_exists dep) {
                         let res: CollectResult = (collect_files_dfs dep repo_root visited2 visited_set2 order2 ok2 max_files max_lines max_lines_per_file lines_scanned2 trace)
                         set visited2 res.visited
                         set visited_set2 res.visited_set
@@ -1546,7 +1567,8 @@ fn merge_with_imports(input_file: string) -> MergeResult {
     while (< i (array_length files)) {
         set file_starts (array_push file_starts (+ merged_lines 1))
         if (== i (- (array_length files) 1)) { set root_line (+ merged_lines 1) }
-        let src: string = (file_read (at files i))
+        let mut src: string = ""
+        unsafe { set src (file_read (at files i)) }
         if (< i (- (array_length files) 1)) {
             if (not (mi_capture src (at files i))) {
                 return MergeResult { source: "", files: [], file_starts: [], source_files: [], source_lines: [], repo_root: repo_root, root_line: 0 }
@@ -1738,7 +1760,24 @@ fn llm_write_diags_json(path: string, input_file: string, output_file: string, e
         set i (+ i 1)
     }
     set s (+ s "]}")
-    return (file_write path s)
+    unsafe { return (file_write path s) }
+}
+
+shadow llm_write_diags_json {
+    let directory: string = (mktemp_dir "nano_diagnostics_")
+    assert (!= directory "")
+    if (!= directory "") {
+        let path: string = (+ directory "/diagnostics.json")
+        let diags: List<CompilerDiagnostic> = (list_CompilerDiagnostic_new)
+        assert (== (llm_write_diags_json path "input.nano" "output.nvm" 1 diags) 0)
+        unsafe {
+            let contents: string = (file_read path)
+            assert (str_contains contents "\"success\":false")
+            assert (str_contains contents "\"exit_code\":1")
+            assert (== (file_delete path) 0)
+            assert (== (file_delete directory) 0)
+        }
+    }
 }
 
 fn native_shell_quote(path: string) -> string {
@@ -2222,7 +2261,8 @@ fn compile_program_inputs(input_file: string, output_file: string, verbose: bool
                     let mut vm: string = (getenv "NANO_VM")
                     if (== vm "") { set vm (nl_path_join repo_root "bin/nano_vm") }
                     let command: string = (+ (native_shell_quote vm) (+ " --check-shadows " (native_shell_quote shadow_file)))
-                    let checked: int = (nl_exec_shell command)
+                    let mut checked: int = 0
+                    unsafe { set checked (nl_exec_shell command) }
                     (bytecode_shadow_cleanup directory)
                     if (!= (native_shadow_cleanup helper_directory) 0) { return 1 }
                     if (!= checked 0) {
@@ -2356,7 +2396,7 @@ fn main() -> int {
         (print "")
     }
     
-    if (not (file_exists opts.input_file)) {
+    if (not (compiler_file_exists opts.input_file)) {
         (print "Error: Input file not found: ")
         (println opts.input_file)
         return 1

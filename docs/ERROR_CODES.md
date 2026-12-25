@@ -21,6 +21,7 @@ message text may evolve.
 | **E010** | MISSING RETURN | A non-void function has a control-flow path that does not return a value. |
 | **E035** | NON-EXHAUSTIVE MATCH | A match does not prove unconditional coverage of its checked integer or union domain. |
 | **E036** | UNREACHABLE MATCH ARM | An arm follows an unconditional wildcard and can never be selected. |
+| **E037** | UNSAFE EXTERN CALL | I require an unsafe context at the direct call to an extern function, including when its result is used as a value. |
 
 ## Example diagnostic
 

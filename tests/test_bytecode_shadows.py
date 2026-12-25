@@ -169,7 +169,7 @@ shadow main {assert true}
                 result, output = self.compile(source, directory, "--test-imports")
                 self.assertEqual(result.returncode == 0, explicit, result.stderr)
                 if not explicit:
-                    self.assertIn(b"requires unsafe", result.stderr)
+                    self.assertIn(b"E037 UNSAFE EXTERN CALL", result.stderr)
                     self.assertFalse(output.exists())
 
     def compile(self, source, directory, *options, env=None, cwd=ROOT):

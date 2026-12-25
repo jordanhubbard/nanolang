@@ -124,8 +124,10 @@ shadow complex_from_polar {
 
 # I do not claim a closed summary for my foreign exp dependency.
 pub fn complex_exp(z: Complex) -> Complex {
-    let er: float = (exp z.re)
-    return Complex { re: (* er (cos z.im)), im: (* er (sin z.im)) }
+    unsafe {
+        let er: float = (exp z.re)
+        return Complex { re: (* er (cos z.im)), im: (* er (sin z.im)) }
+    }
 }
 
 shadow complex_exp {

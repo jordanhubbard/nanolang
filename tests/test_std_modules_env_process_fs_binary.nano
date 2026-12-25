@@ -48,21 +48,23 @@ shadow std_env_args {
 }
 
 fn std_fs_walkdir_glob_normalize() -> int {
-    let root = (mktemp_dir "nanolang_fs_")
-    let f1 = (path_join root "a.txt")
-    let f2 = (path_join root "b.md")
-    assert (== (file_write f1 "hi") 0)
-    assert (== (file_write f2 "hi") 0)
+    unsafe {
+        let root = (mktemp_dir "nanolang_fs_")
+        let f1 = (path_join root "a.txt")
+        let f2 = (path_join root "b.md")
+        assert (== (file_write f1 "hi") 0)
+        assert (== (file_write f2 "hi") 0)
 
-    let files: array<string> = (walkdir root)
-    assert (array_contains_string files f1)
-    assert (array_contains_string files f2)
+        let files: array<string> = (walkdir root)
+        assert (array_contains_string files f1)
+        assert (array_contains_string files f2)
 
-    let hits: array<string> = (glob root "*.txt")
-    assert (> (array_length hits) 0)
+        let hits: array<string> = (glob root "*.txt")
+        assert (> (array_length hits) 0)
 
-    assert (== (normalize "./a/../b") "b")
-    return 0
+        assert (== (normalize "./a/../b") "b")
+        return 0
+    }
 }
 
 shadow std_fs_walkdir_glob_normalize {

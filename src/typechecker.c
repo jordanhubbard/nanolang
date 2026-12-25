@@ -43,6 +43,8 @@ typedef struct {
     bool has_error;
     bool warnings_enabled;
     bool in_unsafe_block;   /* Track if we're inside an unsafe block */
+    bool checking_call_context;
+    bool module_declares_unsafe;
     int loop_depth;         /* Track if we're inside a loop (for break/continue validation) */
 } TypeChecker;
 
@@ -2779,6 +2781,38 @@ static bool list_argument_owner_matches(Environment *env, const char *expected, 
     return !(expected_record || expected_enum) || !(actual_record || actual_enum);
 }
 
+/* I check authority during typechecking. Emitters also query expression
+ * types, after the enclosing statement's lexical context has been left. */
+static void check_direct_call_context(const ASTNode *call, Function *func, Environment *env) {
+    if (!active_statement_checker || !active_statement_checker->checking_call_context || !func) return;
+
+    const char *name = call->as.call.name;
+    if (env->warn_unsafe_calls && func->module_name) {
+        const ModuleInfo *module = env_get_module(env, func->module_name);
+        if (module && module->is_unsafe) {
+            fprintf(stderr, "Warning at line %d, column %d: Calling function '%s' from unsafe module '%s'\n",
+                    call->line, call->column, name, func->module_name);
+            fprintf(stderr, "  Note: Functions from unsafe modules may have safety implications\n");
+        }
+    }
+    if (!func->is_extern || func->is_generated_list_operation) return;
+
+    if (env->warn_ffi) {
+        fprintf(stderr, "Warning at line %d, column %d: FFI call to extern function '%s'\n",
+                call->line, call->column, name);
+        fprintf(stderr, "  Note: Extern functions perform arbitrary operations\n");
+    }
+    if (active_statement_checker->in_unsafe_block ||
+        active_statement_checker->module_declares_unsafe || env->current_module_is_unsafe) return;
+
+    char message[512];
+    snprintf(message, sizeof(message),
+             "I require an unsafe block or unsafe module for the call to extern function '%s'.", name);
+    emit_context_error("E037 UNSAFE EXTERN CALL", call->line, call->column,
+                       (int)safe_strlen(name), message,
+                       "Wrap the call in an unsafe block or declare the enclosing module unsafe.");
+}
+
 static Type check_expression_impl(ASTNode *expr, Environment *env,
                                   const TypeInfo *value_context, unsigned context_depth) {
     switch (expr->type) {
@@ -3285,8 +3319,12 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
                 }
             }
 
-            /* Regular function call */
-            
+            Function *func = env_get_function_at(env, expr->as.call.name, expr->line, expr->column);
+            if (func && !is_function_accessible(func, env, expr->line, expr->column)) {
+                return TYPE_UNKNOWN;
+            }
+            check_direct_call_context(expr, func, env);
+
             if (strcmp(env_array_operation(env, expr), "map") == 0)
                 return check_unary_array_call(expr, env, false);
             if (strcmp(env_array_operation(env, expr), "filter") == 0)
@@ -3392,14 +3430,6 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
                 return TYPE_UNION;
             }
             
-            /* Check if function exists */
-            Function *func = env_get_function_at(env, expr->as.call.name, expr->line, expr->column);
-            
-            /* Check visibility */
-            if (func && !is_function_accessible(func, env, expr->line, expr->column)) {
-                return TYPE_UNKNOWN;
-            }
-
             if (strcmp(expr->as.call.name, "array_push") == 0 &&
                 env_array_push_is_builtin(env, expr->line, expr->column) &&
                 expr->as.call.arg_count == 2) {
@@ -4504,24 +4534,6 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
                     free(qualified_name);
                     return TYPE_UNKNOWN;
                 }
-            }
-
-            /* Phase 3: Warn on calls to functions from unsafe modules if --warn-unsafe-calls is set */
-            if (func && env->warn_unsafe_calls && func->module_name) {
-                /* Check if the function's module is unsafe */
-                ModuleInfo *mod = env_get_module(env, func->module_name);
-                if (mod && mod->is_unsafe) {
-                    fprintf(stderr, "Warning at line %d, column %d: Calling function '%s.%s' from unsafe module '%s'\n",
-                            expr->line, expr->column, module_alias, function_name, func->module_name);
-                    fprintf(stderr, "  Note: Functions from unsafe modules may have safety implications\n");
-                }
-            }
-
-            /* Phase 3: Warn on FFI calls if --warn-ffi is set */
-            if (func && func->is_extern && env->warn_ffi) {
-                fprintf(stderr, "Warning at line %d, column %d: FFI call to extern function '%s.%s'\n",
-                        expr->line, expr->column, module_alias, function_name);
-                fprintf(stderr, "  Note: Extern functions perform arbitrary operations\n");
             }
 
             /* I share the ordinary call checker, including complete callback
@@ -7090,46 +7102,7 @@ static Type check_statement_impl(TypeChecker *tc, ASTNode *stmt) {
             tc->has_error = true;
             return TYPE_VOID;
             
-        case AST_CALL: {
-            /* Check if this is a call to an extern function outside unsafe context */
-            if (stmt->as.call.name) {
-                Function *func = env_get_function(tc->env, stmt->as.call.name);
-                if (func) {
-                    /* Phase 3: Warn on calls to functions from unsafe modules if --warn-unsafe-calls is set */
-                    if (tc->env->warn_unsafe_calls && func->module_name) {
-                        /* Check if the function's module is unsafe */
-                        ModuleInfo *mod = env_get_module(tc->env, func->module_name);
-                        if (mod && mod->is_unsafe) {
-                            fprintf(stderr, "Warning at line %d, column %d: Calling function '%s' from unsafe module '%s'\n",
-                                    stmt->line, stmt->column, stmt->as.call.name, func->module_name);
-                            fprintf(stderr, "  Note: Functions from unsafe modules may have safety implications\n");
-                        }
-                    }
-                    
-                    if (func->is_extern) {
-                        /* Phase 3: Warn on FFI calls if --warn-ffi is set */
-                        if (tc->env->warn_ffi) {
-                            fprintf(stderr, "Warning at line %d, column %d: FFI call to extern function '%s'\n",
-                                    stmt->line, stmt->column, stmt->as.call.name);
-                            fprintf(stderr, "  Note: Extern functions perform arbitrary operations\n");
-                        }
-                        
-                        /* Check if unsafe context is required */
-                        if (!tc->in_unsafe_block && !tc->env->current_module_is_unsafe) {
-                            fprintf(stderr, "Error at line %d, column %d: Call to extern function '%s' requires unsafe block or unsafe module\n",
-                                    stmt->line, stmt->column, stmt->as.call.name);
-                            fprintf(stderr, "  Note: Extern functions can perform arbitrary operations.\n");
-                            fprintf(stderr, "  Hint: Either wrap the call in 'unsafe { ... }' or declare the module as 'unsafe module name { ... }'\n");
-                            tc->has_error = true;
-                        }
-                    }
-                }
-            }
-            /* Type check the call expression */
-            check_expression(stmt, tc->env);
-            return TYPE_VOID;
-        }
-
+        case AST_CALL:
         case AST_MODULE_QUALIFIED_CALL:
             check_expression(stmt, tc->env);
             return TYPE_VOID;
@@ -8540,6 +8513,16 @@ int typecheck_error_count(void) {
     return g_typecheck_error_count;
 }
 
+/* I read authority from this source. Import metadata also marks an unsafe
+ * import's target, but that does not grant its source or shadows authority. */
+static bool module_declares_unsafe(const ASTNode *program) {
+    for (int i = 0; i < program->as.program.count; i++) {
+        const ASTNode *item = program->as.program.items[i];
+        if (item->type == AST_MODULE_DECL && item->as.module_decl.is_unsafe) return true;
+    }
+    return false;
+}
+
 /* I check only the root's shadows here, after its declarations and functions.
  * I retain inferred metadata just as the ordinary function checker does;
  * the bytecode emitter still needs it when choosing operand/array kinds. */
@@ -8550,11 +8533,14 @@ bool type_check_root_shadows(ASTNode *program, Environment *env) {
     }
     if (!program || program->type != AST_PROGRAM || !env) return false;
     bool ok = true;
+    bool declared_unsafe = module_declares_unsafe(program);
     for (int i = 0; i < program->as.program.count; i++) {
         ASTNode *item = program->as.program.items[i];
         if (item->type != AST_SHADOW) continue;
         TypeChecker tc = {0};
         tc.env = env;
+        tc.checking_call_context = true;
+        tc.module_declares_unsafe = declared_unsafe;
         tc.current_function_return_type = TYPE_VOID;
         check_statement(&tc, item->as.shadow.body);
         if (tc.has_error) ok = false;
@@ -8758,6 +8744,15 @@ static bool check_declared_module_metadata(ASTNode *program, Environment *env) {
     return true;
 }
 
+static Type check_global_initializer(TypeChecker *tc, ASTNode *item) {
+    TypeChecker *previous = active_statement_checker;
+    active_statement_checker = tc;
+    Type result = check_expression_with_context(item->as.let.value, tc->env,
+                                                item->as.let.type_info, 0);
+    active_statement_checker = previous;
+    return result;
+}
+
 bool type_check(ASTNode *program, Environment *env) {
     if (ast_has_service_declaration(program)) {
         fprintf(stderr, "I have not resolved File service declarations for this consumer.\n");
@@ -8772,6 +8767,8 @@ bool type_check(ASTNode *program, Environment *env) {
 
     TypeChecker tc = {0};
     tc.env = env;
+    tc.checking_call_context = true;
+    tc.module_declares_unsafe = module_declares_unsafe(program);
     tc.has_error = false;
     tc.warnings_enabled = true;  /* Enable unused variable warnings */
     tc.in_unsafe_block = false;  /* Start outside unsafe blocks */
@@ -9388,8 +9385,7 @@ register_function_pass1:;
             prepare_map_initializer(&tc, item);
             /* I expose global callback context before specializing its initializer. */
             if (!retain_let_function_type(&tc, item, item->as.let.var_type)) continue;
-            Type value_type = check_expression_with_context(item->as.let.value, env,
-                item->as.let.type_info, 0);
+            Type value_type = check_global_initializer(&tc, item);
             if(item->as.let.var_type==TYPE_UNION &&
                !check_global_union_value(env,item->as.let.type_name,item->as.let.type_info,item->as.let.value))
                 tc.has_error=true;
@@ -9711,6 +9707,8 @@ bool type_check_module(ASTNode *program, Environment *env) {
 
     TypeChecker tc = {0};
     tc.env = env;
+    tc.checking_call_context = true;
+    tc.module_declares_unsafe = module_declares_unsafe(program);
     tc.has_error = false;
     tc.warnings_enabled = true;
     tc.in_unsafe_block = false;  /* Start outside unsafe blocks */
@@ -10174,8 +10172,7 @@ register_function_pass2:;
             prepare_map_initializer(&tc, item);
             /* I expose global callback context before specializing its initializer. */
             if (!retain_let_function_type(&tc, item, item->as.let.var_type)) continue;
-            Type value_type = check_expression_with_context(item->as.let.value, env,
-                item->as.let.type_info, 0);
+            Type value_type = check_global_initializer(&tc, item);
             if(item->as.let.var_type==TYPE_UNION &&
                !check_global_union_value(env,item->as.let.type_name,item->as.let.type_info,item->as.let.value))
                 tc.has_error=true;

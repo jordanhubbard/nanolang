@@ -10,11 +10,13 @@ from "modules/std/collections/stringbuilder.nano" import StringBuilder, sb_new, 
 /* ── Helpers (duplicated from full_repl.nano for standalone testing) ── */
 
 fn get_history_path() -> string {
-    let home: string = (nl_os_getenv "HOME")
-    if (> (str_length home) 0) {
-        return (str_concat home "/.nano_history")
+    unsafe {
+        let home: string = (nl_os_getenv "HOME")
+        if (> (str_length home) 0) {
+            return (str_concat home "/.nano_history")
+        }
+        return ".nano_history"
     }
-    return ".nano_history"
 }
 
 shadow get_history_path {
@@ -24,12 +26,14 @@ shadow get_history_path {
 }
 
 fn save_session(preamble_sb: StringBuilder, path: string) -> int {
-    let content: string = (sb_to_string preamble_sb)
-    if (== (str_length content) 0) {
-        return 0
+    unsafe {
+        let content: string = (sb_to_string preamble_sb)
+        if (== (str_length content) 0) {
+            return 0
+        }
+        let result: int = (file_write path content)
+        return result
     }
-    let result: int = (file_write path content)
-    return result
 }
 
 shadow save_session {
@@ -38,24 +42,27 @@ shadow save_session {
     let r: int = (save_session sb "/tmp/nano_test_session.nano")
     assert (== r 0)
     /* Verify file was written */
-    let content: string = (file_read "/tmp/nano_test_session.nano")
-    assert (str_contains content "answer")
-    assert (str_contains content "42")
+    unsafe {
+        let content: string = (file_read "/tmp/nano_test_session.nano")
+        assert (str_contains content "answer")
+        assert (str_contains content "42")
+    }
 }
 
 fn load_session_content(preamble_sb: StringBuilder, path: string) -> int {
-    let content: string = (file_read path)
-    if (== (str_length content) 0) {
-        return 1
+    unsafe {
+        let content: string = (file_read path)
+        if (== (str_length content) 0) {
+            return 1
+        }
+        (sb_append preamble_sb content)
+        return 0
     }
-    (sb_append preamble_sb content)
-    return 0
 }
 
 shadow load_session_content {
     /* Write a temp file, then load it */
-    let ok: int = (file_write "/tmp/nano_load_test.nano" "let loaded: int = 99\n")
-    assert (== ok 0)
+    unsafe { assert (== (file_write "/tmp/nano_load_test.nano" "let loaded: int = 99\n") 0) }
     let sb: StringBuilder = (sb_new)
     let r: int = (load_session_content sb "/tmp/nano_load_test.nano")
     assert (== r 0)

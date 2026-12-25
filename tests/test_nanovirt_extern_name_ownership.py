@@ -23,11 +23,13 @@ FIXTURE = '''from "modules/std/env.nano" import argc
 extern fn nl_os_getenv(_name: string) -> string
 
 fn probe() -> int {
-    let direct: string = (nl_os_getenv "NANO_EXTERN_OWNERSHIP_PROBE")
-    if (== direct "owned") {
-        return (argc)
-    } else {
-        return -1
+    unsafe {
+        let direct: string = (nl_os_getenv "NANO_EXTERN_OWNERSHIP_PROBE")
+        if (== direct "owned") {
+            return (argc)
+        } else {
+            return -1
+        }
     }
 }
 

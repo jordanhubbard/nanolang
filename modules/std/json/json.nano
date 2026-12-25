@@ -40,7 +40,7 @@ extern fn nl_json_object_set(_obj: Json, _key: string, _val: Json) -> int
 extern fn nl_json_array_push(_arr: Json, _val: Json) -> int
 
 pub fn parse(text: string) -> Json {
-    return (nl_json_parse text)
+    unsafe { return (nl_json_parse text) }
 }
 
 shadow parse {
@@ -62,7 +62,7 @@ shadow free {
 }
 
 pub fn stringify(json: Json) -> string {
-    return (nl_json_stringify json)
+    unsafe { return (nl_json_stringify json) }
 }
 
 shadow stringify {
@@ -72,7 +72,7 @@ shadow stringify {
     (free j)
 }
 
-pub fn is_null(json: Json) -> bool { return (!= (nl_json_is_null json) 0) }
+pub fn is_null(json: Json) -> bool { unsafe { return (!= (nl_json_is_null json) 0) } }
 
 shadow is_null {
     let j: Json = (new_null)
@@ -80,7 +80,7 @@ shadow is_null {
     (free j)
 }
 
-pub fn is_bool(json: Json) -> bool { return (!= (nl_json_is_bool json) 0) }
+pub fn is_bool(json: Json) -> bool { unsafe { return (!= (nl_json_is_bool json) 0) } }
 
 shadow is_bool {
     let j: Json = (new_bool true)
@@ -88,7 +88,7 @@ shadow is_bool {
     (free j)
 }
 
-pub fn is_number(json: Json) -> bool { return (!= (nl_json_is_number json) 0) }
+pub fn is_number(json: Json) -> bool { unsafe { return (!= (nl_json_is_number json) 0) } }
 
 shadow is_number {
     let j: Json = (new_int 5)
@@ -96,7 +96,7 @@ shadow is_number {
     (free j)
 }
 
-pub fn is_string(json: Json) -> bool { return (!= (nl_json_is_string json) 0) }
+pub fn is_string(json: Json) -> bool { unsafe { return (!= (nl_json_is_string json) 0) } }
 
 shadow is_string {
     let j: Json = (new_string "hello")
@@ -104,7 +104,7 @@ shadow is_string {
     (free j)
 }
 
-pub fn is_array(json: Json) -> bool { return (!= (nl_json_is_array json) 0) }
+pub fn is_array(json: Json) -> bool { unsafe { return (!= (nl_json_is_array json) 0) } }
 
 shadow is_array {
     let j: Json = (new_array)
@@ -112,7 +112,7 @@ shadow is_array {
     (free j)
 }
 
-pub fn is_object(json: Json) -> bool { return (!= (nl_json_is_object json) 0) }
+pub fn is_object(json: Json) -> bool { unsafe { return (!= (nl_json_is_object json) 0) } }
 
 shadow is_object {
     let j: Json = (new_object)
@@ -120,7 +120,7 @@ shadow is_object {
     (free j)
 }
 
-pub fn as_int(json: Json) -> int { return (nl_json_as_int json) }
+pub fn as_int(json: Json) -> int { unsafe { return (nl_json_as_int json) } }
 
 shadow as_int {
     let j: Json = (new_int 42)
@@ -128,7 +128,7 @@ shadow as_int {
     (free j)
 }
 
-pub fn as_float(json: Json) -> float { return (nl_json_as_float json) }
+pub fn as_float(json: Json) -> float { unsafe { return (nl_json_as_float json) } }
 
 shadow as_float {
     let j: Json = (parse "3.14")
@@ -137,7 +137,7 @@ shadow as_float {
     (free j)
 }
 
-pub fn as_bool(json: Json) -> bool { return (!= (nl_json_as_bool json) 0) }
+pub fn as_bool(json: Json) -> bool { unsafe { return (!= (nl_json_as_bool json) 0) } }
 
 shadow as_bool {
     let j: Json = (new_bool true)
@@ -145,7 +145,7 @@ shadow as_bool {
     (free j)
 }
 
-pub fn as_string(json: Json) -> string { return (nl_json_as_string json) }
+pub fn as_string(json: Json) -> string { unsafe { return (nl_json_as_string json) } }
 
 shadow as_string {
     let j: Json = (new_string "test")
@@ -235,7 +235,7 @@ shadow decode_string_array {
     (free j)
 }
 
-pub fn object_has(obj: Json, key: string) -> bool { return (!= (nl_json_object_has obj key) 0) }
+pub fn object_has(obj: Json, key: string) -> bool { unsafe { return (!= (nl_json_object_has obj key) 0) } }
 
 shadow object_has {
     let j: Json = (parse "{\"x\": 1}")
@@ -244,7 +244,7 @@ shadow object_has {
     (free j)
 }
 
-pub fn get(obj: Json, key: string) -> Json { return (nl_json_get obj key) }
+pub fn get(obj: Json, key: string) -> Json { unsafe { return (nl_json_get obj key) } }
 
 shadow get {
     let j: Json = (parse "{\"y\": 2}")
@@ -254,7 +254,7 @@ shadow get {
     (free v)
 }
 
-pub fn keys(obj: Json) -> array<string> { return (nl_json_object_keys obj) }
+pub fn keys(obj: Json) -> array<string> { unsafe { return (nl_json_object_keys obj) } }
 
 shadow keys {
     let j: Json = (parse "{\"a\": 1, \"b\": 2}")
@@ -263,7 +263,7 @@ shadow keys {
     (free j)
 }
 
-pub fn array_size(arr: Json) -> int { return (nl_json_array_size arr) }
+pub fn array_size(arr: Json) -> int { unsafe { return (nl_json_array_size arr) } }
 
 shadow array_size {
     let a: Json = (new_array)
@@ -275,7 +275,7 @@ shadow array_size {
     (free inserted_1)
 }
 
-pub fn get_index(arr: Json, idx: int) -> Json { return (nl_json_get_index arr idx) }
+pub fn get_index(arr: Json, idx: int) -> Json { unsafe { return (nl_json_get_index arr idx) } }
 
 shadow get_index {
     let a: Json = (new_array)
@@ -288,7 +288,7 @@ shadow get_index {
     (free inserted_2)
 }
 
-pub fn new_object() -> Json { return (nl_json_new_object) }
+pub fn new_object() -> Json { unsafe { return (nl_json_new_object) } }
 
 shadow new_object {
     let o: Json = (new_object)
@@ -296,7 +296,7 @@ shadow new_object {
     (free o)
 }
 
-pub fn new_array() -> Json { return (nl_json_new_array) }
+pub fn new_array() -> Json { unsafe { return (nl_json_new_array) } }
 
 shadow new_array {
     let a: Json = (new_array)
@@ -304,7 +304,7 @@ shadow new_array {
     (free a)
 }
 
-pub fn new_string(s: string) -> Json { return (nl_json_new_string s) }
+pub fn new_string(s: string) -> Json { unsafe { return (nl_json_new_string s) } }
 
 shadow new_string {
     let j: Json = (new_string "val")
@@ -312,7 +312,7 @@ shadow new_string {
     (free j)
 }
 
-pub fn new_int(v: int) -> Json { return (nl_json_new_int v) }
+pub fn new_int(v: int) -> Json { unsafe { return (nl_json_new_int v) } }
 
 shadow new_int {
     let j: Json = (new_int 77)
@@ -324,7 +324,7 @@ pub fn new_bool(v: bool) -> Json {
         (v 1)
         (else 0)
     )
-    return (nl_json_new_bool iv)
+    unsafe { return (nl_json_new_bool iv) }
 }
 
 shadow new_bool {
@@ -333,7 +333,7 @@ shadow new_bool {
     (free j)
 }
 
-pub fn new_null() -> Json { return (nl_json_new_null) }
+pub fn new_null() -> Json { unsafe { return (nl_json_new_null) } }
 
 shadow new_null {
     let j: Json = (new_null)
@@ -342,7 +342,7 @@ shadow new_null {
 }
 
 pub fn object_set(obj: Json, key: string, val: Json) -> bool {
-    return (!= (nl_json_object_set obj key val) 0)
+    unsafe { return (!= (nl_json_object_set obj key val) 0) }
 }
 
 shadow object_set {
@@ -354,7 +354,7 @@ shadow object_set {
 }
 
 pub fn json_array_push(arr: Json, val: Json) -> bool {
-    return (!= (nl_json_array_push arr val) 0)
+    unsafe { return (!= (nl_json_array_push arr val) 0) }
 }
 
 shadow json_array_push {

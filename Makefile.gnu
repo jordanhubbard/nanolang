@@ -3710,6 +3710,12 @@ test-nanovirt-extern-name-ownership: nano_virt nano_vm
 	python3 -m unittest -v tests.test_nanovirt_extern_name_ownership
 test-units: test-nanovirt-extern-name-ownership
 
+# I require unsafe context at extern calls on both C-seed routes (#1803).
+.PHONY: test-cseed-extern-unsafe-context
+test-cseed-extern-unsafe-context: $(COMPILER_C) nano_virt nano_vm
+	python3 -m unittest -v tests.test_cseed_extern_unsafe_context
+test-units: test-cseed-extern-unsafe-context
+
 test-parser-parenthesized: $(COMPILER_C)
 	$(COMPILER_C) tests/parser_parenthesized.nano -o $(BIN_DIR)/parser_parenthesized_test
 	$(BIN_DIR)/parser_parenthesized_test

@@ -2118,6 +2118,7 @@ void env_register_list_instantiation(Environment *env, const char *element_type)
     Parameter *params;
 
     func.is_extern = true;
+    func.is_generated_list_operation = true;
     func.is_pub = false;
     func.module_name = NULL;
     

@@ -681,6 +681,7 @@ typedef struct {
     ASTNode *shadow_test;
     ASTNode *lexical_scope; /* Borrowed enclosing block for named local functions. */
     bool is_extern;  /* Mark external C functions */
+    bool is_generated_list_operation; /* Internal List<T> operation with a C entry point. */
     bool is_gpu;     /* @gpu annotation: function targets GPU / PTX */
     bool is_async;   /* Mark async functions (declared with `async fn`) */
     bool is_pure;    /* pure fn: no mutation, no I/O, only pure callees */

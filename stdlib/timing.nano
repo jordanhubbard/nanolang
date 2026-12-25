@@ -11,7 +11,7 @@ extern fn nl_timing_get_nanoseconds() -> int
 pub fn get_microseconds() -> int
 ensures (>= result 0)
 {
-    return (nl_timing_get_microseconds)
+    unsafe { return (nl_timing_get_microseconds) }
 }
 
 shadow get_microseconds {
@@ -23,7 +23,7 @@ shadow get_microseconds {
 pub fn get_nanoseconds() -> int
 ensures (>= result 0)
 {
-    return (nl_timing_get_nanoseconds)
+    unsafe { return (nl_timing_get_nanoseconds) }
 }
 
 shadow get_nanoseconds {
