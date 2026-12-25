@@ -255,6 +255,8 @@ static void test_vm_bytes_roundtrip(void) {
     const char *test_name = "vm_bytes_from_string/vm_string_from_bytes: round-trip";
     DynArray *bytes = vm_bytes_from_string("hello");
     ASSERT(bytes != NULL, "vm_bytes_from_string should succeed");
+    ASSERT(bytes->elem_type == ELEM_INT && bytes->elem_size == sizeof(int64_t),
+           "I retain the original VM array element tag");
     char *back = vm_string_from_bytes(bytes);
     ASSERT(back != NULL, "vm_string_from_bytes should succeed");
     ASSERT(strcmp(back, "hello") == 0, "round-trip should preserve content");

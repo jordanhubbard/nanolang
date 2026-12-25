@@ -462,13 +462,12 @@ void generate_math_utility_builtins(StringBuilder *sb) {
 
     /* Bytes (array<u8>) helpers */
     sb_append(sb, "static DynArray* nl_bytes_from_string(const char* s) {\n");
-    sb_append(sb, "    DynArray* out = dyn_array_new(ELEM_U8);\n");
+    sb_append(sb, "    size_t len = s ? strlen(s) : 0;\n");
+    sb_append(sb, "    if (len > INT64_MAX) return NULL;\n");
+    sb_append(sb, "    DynArray* out = dyn_array_new_with_capacity(ELEM_U8, (int64_t)len);\n");
     sb_append(sb, "    if (!out) return NULL;\n");
-    sb_append(sb, "    if (!s) return out;\n");
-    sb_append(sb, "    size_t len = strnlen(s, 64*1024*1024);\n");
-    sb_append(sb, "    for (size_t i = 0; i < len; i++) {\n");
-    sb_append(sb, "        dyn_array_push_u8(out, (uint8_t)(unsigned char)s[i]);\n");
-    sb_append(sb, "    }\n");
+    sb_append(sb, "    if (len) memcpy(out->data, s, len);\n");
+    sb_append(sb, "    out->length = (int64_t)len;\n");
     sb_append(sb, "    return out;\n");
     sb_append(sb, "}\n\n");
 
@@ -476,7 +475,7 @@ void generate_math_utility_builtins(StringBuilder *sb) {
     sb_append(sb, "    if (!bytes) return \"\";\n");
     sb_append(sb, "    if (dyn_array_get_elem_type(bytes) != ELEM_U8) return \"\";\n");
     sb_append(sb, "    int64_t len = dyn_array_length(bytes);\n");
-    sb_append(sb, "    if (len < 0) return \"\";\n");
+    sb_append(sb, "    if (len < 0 || (uint64_t)len >= SIZE_MAX) return \"\";\n");
     sb_append(sb, "    char* out = gc_alloc_string((size_t)len);\n");
     sb_append(sb, "    if (!out) return \"\";\n");
     sb_append(sb, "    for (int64_t i = 0; i < len; i++) {\n");

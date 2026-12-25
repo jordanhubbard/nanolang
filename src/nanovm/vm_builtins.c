@@ -353,26 +353,32 @@ DynArray *vm_array_sort(DynArray *array) {
 NANO_EXPORT_ARRAY_ABI(vm_bytes_from_string);
 
 DynArray *vm_bytes_from_string(const char *str) {
-    DynArray *arr = dyn_array_new(ELEM_INT);
-    if (!str) return arr;
-    size_t len = strlen(str);
-    for (size_t i = 0; i < len; i++) {
-        dyn_array_push_int(arr, (int64_t)(unsigned char)str[i]);
-    }
+    size_t len = str ? strlen(str) : 0;
+    if (len > INT64_MAX) return NULL;
+    /* I retain the historical integer element tag for existing VM bytecode. */
+    DynArray *arr = dyn_array_new_with_capacity(ELEM_INT, (int64_t)len);
+    if (!arr) return NULL;
+    for (size_t i = 0; i < len; ++i)
+        dyn_array_push_int(arr, (unsigned char)str[i]);
     return arr;
 }
 
 NANO_EXPORT_ARRAY_ABI(vm_string_from_bytes);
 
 char *vm_string_from_bytes(DynArray *arr) {
-    if (!arr) return strdup("");
+    if (!arr || arr->length < 0 || arr->length > arr->capacity ||
+        (arr->length && !arr->data) || (uint64_t)arr->length >= SIZE_MAX ||
+        (arr->elem_type != ELEM_U8 && arr->elem_type != ELEM_INT))
+        return strdup("");
     size_t len = (size_t)arr->length;
     char *buf = malloc(len + 1);
     if (!buf) return strdup("");
-    for (size_t i = 0; i < len; i++) {
-        buf[i] = arr->elem_type == ELEM_U8
-            ? (char)dyn_array_get_u8(arr, (int64_t)i)
-            : (char)dyn_array_get_int(arr, (int64_t)i);
+    if (arr->elem_type == ELEM_U8) {
+        if (len) memcpy(buf, arr->data, len);
+    } else {
+        /* I keep the historical VM word-array input at this legacy C ABI. */
+        for (size_t i = 0; i < len; i++)
+            buf[i] = (char)(unsigned char)dyn_array_get_int(arr, (int64_t)i);
     }
     buf[len] = '\0';
     return buf;

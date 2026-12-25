@@ -13,6 +13,8 @@ on:
       - tests/nl_functions_nanoamp_default_args.nano
       - tests/test_match_or_source_contracts.py
       - tests/test_bootstrap_components.py
+      - tests/test_byte_conversion_contracts.py
+      - tests/test_bytes_conversion.nano
       - tests/test_async_source_contracts.py
       - tests/test_direct_function_import_visibility.py
       - tests/test_async.nano
@@ -20,6 +22,9 @@ on:
       - tests/test_hashmap_set_advanced.nano
       - modules/std/collections/**
       - src/parser.c
+      - src/nanovm/vm_builtins.c
+      - src/nanoisa/nvm2c.c
+      - src/stdlib_runtime.c
       - src/typechecker.c
       - src/transpiler_iterative_v3_twopass.c
       - src/nanovirt/codegen.c
@@ -93,6 +98,14 @@ jobs:
           set -o pipefail
           export NANO_NATIVE_TEST_CC="$CC"
           python3 -m unittest -v tests.test_collection_source_routes             2>&1 | tee .test_output/collection-qualification/focused.log
+
+      - name: Verify byte conversion through both seeds and both fresh stages
+        if: always() && steps.bootstrap.outcome == 'success'
+        run: |
+          set -o pipefail
+          export NANO_NATIVE_TEST_CC="$CC"
+          make -f Makefile.gnu -j2 CC="$CC" test-byte-conversion-cseed test-byte-conversion-stages \
+            2>&1 | tee .test_output/collection-qualification/byte-conversion.log
 
       - name: Verify unsafe extern context and refusal controls
         if: always() && steps.bootstrap.outcome != 'skipped'

@@ -5578,6 +5578,34 @@ shadow check_if_value {
     assert (typecheck_phase invalid "array-if.nano").had_error
 }
 
+fn check_byte_conversion(parser: Parser, call: ASTCall, name: string, symbols: array<Symbol>, diags: List<CompilerDiagnostic>, file_name: string) -> NSType {
+    let encode: bool = (== name "bytes_from_string")
+    let mut expected: string = "array<u8>"
+    if encode { set expected "string" }
+    let mut valid: bool = (== call.arg_count 1)
+    if valid {
+        let argument: ASTStmtRef = (parser_get_call_arg parser call.arg_start)
+        if (and (not encode) (== argument.node_type ParseNodeType.PNODE_ARRAY_LITERAL)) {
+            if (== (parser_get_array_literal parser argument.node_id).element_count 0) {
+                (parser_set_array_literal_element_type parser argument.node_id "u8")
+            }
+        }
+        let actual: NSType = (check_expr_node parser argument.node_id argument.node_type symbols diags file_name)
+        set valid (== (type_to_string actual) expected)
+    }
+    if (not valid) {
+        let message: string = (+ "I require one " (+ expected (+ " operand for " (+ name "."))))
+        (Diagnostics.diag_list_add diags (Diagnostics.diag_typecheck_error "E0010" message (Diagnostics.diag_location file_name call.line call.column)))
+    }
+    return (check_builtin_function name)
+}
+shadow check_byte_conversion {
+    let good: Parser = (resource_test_parser "fn main()->string{return (string_from_bytes [])}")
+    assert (not (typecheck_phase good "byte.nano").had_error)
+    let bad: Parser = (resource_test_parser "fn main()->string{return (string_from_bytes [1])}")
+    assert (typecheck_phase bad "byte.nano").had_error
+}
+
 fn check_expr_node(parser: Parser, node_id: int, node_type: int, symbols: array<Symbol>, diags: List<CompilerDiagnostic>, file_name: string) -> NSType {
     if (== node_type ParseNodeType.PNODE_EFFECT_OP) { return (tc_effect_perform parser (at parser.performs node_id) symbols diags file_name) }
     if (== node_type ParseNodeType.PNODE_HANDLE_EXPR) { return (tc_effect_handle parser (at parser.handlers node_id) symbols diags file_name) }
@@ -5819,10 +5847,15 @@ fn check_expr_node(parser: Parser, node_id: int, node_type: int, symbols: array<
             }
             return (check_builtin_function fn_name)
         }
+        let byte_conversion: bool = (or (== fn_name "bytes_from_string") (== fn_name "string_from_bytes"))
+        if (and byte_conversion (< idx 0)) {
+            return (check_byte_conversion parser call_node fn_name symbols diags file_name)
+        }
         let mut builtin_type: NSType = (check_builtin_function fn_name)
         if (and (>= idx 0) (str_starts_with fn_name "bstr_")) {
             set builtin_type (type_unknown_named fn_name)
         }
+        if byte_conversion { set builtin_type (type_unknown_named fn_name) }
         if (and (== fn_name "string_to_float") (>= idx 0)) {
             set builtin_type (type_unknown_named fn_name)
         }

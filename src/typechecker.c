@@ -1536,7 +1536,12 @@ static Type infer_array_element_type(ASTNode *array_expr, Environment *env) {
 
     if (array_expr->type == AST_CALL && array_expr->as.call.name &&
         !array_expr->as.call.func_expr) {
-        Function *producer = env_get_function(env, array_expr->as.call.name);
+        const char *name = array_expr->as.call.name;
+        Function *producer = env_get_function_at(env, name, array_expr->line, array_expr->column);
+        if (!env_get_var_visible_at(env, name, array_expr->line, array_expr->column) &&
+            (!producer || (!producer->body && !producer->is_extern)) &&
+            (!strcmp(name, "bytes_from_string") || !strcmp(name, "file_read_bytes")))
+            return TYPE_U8;
         if (producer && producer->return_type == TYPE_ARRAY)
             return resolved_array_element(producer->return_element_type, producer->return_struct_type_name, env);
     }
@@ -3368,6 +3373,27 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
             }
             check_direct_call_context(expr, func, env);
 
+            if ((!func || (!func->body && !func->is_extern)) &&
+                (!strcmp(expr->as.call.name, "bytes_from_string") ||
+                 !strcmp(expr->as.call.name, "string_from_bytes"))) {
+                bool encode = !strcmp(expr->as.call.name, "bytes_from_string");
+                if (expr->as.call.arg_count == 1) {
+                    ASTNode *argument = expr->as.call.args[0];
+                    if (!encode && argument->type == AST_ARRAY_LITERAL &&
+                        argument->as.array_literal.element_count == 0)
+                        argument->as.array_literal.element_type = TYPE_U8;
+                    Type actual = check_expression(argument, env);
+                    if (encode && actual == TYPE_STRING) return TYPE_ARRAY;
+                    if (!encode && actual == TYPE_ARRAY &&
+                        infer_array_element_type(argument, env) == TYPE_U8) return TYPE_STRING;
+                }
+                emit_context_error("E001 TYPE MISMATCH", expr->line, expr->column, 1,
+                    encode ? "I require one string operand for bytes_from_string." :
+                             "I require one array<u8> operand for string_from_bytes.",
+                    "Pass one value of the builtin's declared operand type.");
+                return TYPE_UNKNOWN;
+            }
+
             if (strcmp(env_array_operation(env, expr), "map") == 0)
                 return check_unary_array_call(expr, env, false);
             if (strcmp(env_array_operation(env, expr), "filter") == 0)
@@ -3644,21 +3670,6 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
                         check_expression(expr->as.call.args[0], env);
                     }
                     return TYPE_ARRAY;
-                }
-
-                /* Special handling for bytes_from_string/string_from_bytes */
-                if (strcmp(expr->as.call.name, "bytes_from_string") == 0) {
-                    if (expr->as.call.arg_count >= 1) {
-                        check_expression(expr->as.call.args[0], env);
-                    }
-                    return TYPE_ARRAY;
-                }
-
-                if (strcmp(expr->as.call.name, "string_from_bytes") == 0) {
-                    if (expr->as.call.arg_count >= 1) {
-                        check_expression(expr->as.call.args[0], env);
-                    }
-                    return TYPE_STRING;
                 }
 
                 /* Special handling for array_slice */
@@ -4472,20 +4483,6 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
                     check_expression(expr->as.call.args[0], env);
                 }
                 return TYPE_ARRAY;  /* Returns array<u8> of bytes */
-            }
-
-            if (strcmp(expr->as.call.name, "bytes_from_string") == 0) {
-                if (expr->as.call.arg_count >= 1) {
-                    check_expression(expr->as.call.args[0], env);
-                }
-                return TYPE_ARRAY;
-            }
-
-            if (strcmp(expr->as.call.name, "string_from_bytes") == 0) {
-                if (expr->as.call.arg_count >= 1) {
-                    check_expression(expr->as.call.args[0], env);
-                }
-                return TYPE_STRING;
             }
 
             if (strcmp(expr->as.call.name, "array_slice") == 0) {
