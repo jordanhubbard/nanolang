@@ -664,7 +664,7 @@ test-frontend-contract: $(NANOISA_OBJECTS) $(NANOISA_UTF8)
 	@rm -f tests/nanoisa/test_frontend_contract
 
 .PHONY: test-nanoisa-module
-test-nanoisa-module: build
+test-nanoisa-module: $(COMPILER_C) modules-index
 	@mkdir -p build/module_self_tests
 	@$(TIMEOUT_CMD) ./bin/nanoc_c modules/nanoisa/mvp.nano \
 		-o build/module_self_tests/nanoisa
@@ -1048,10 +1048,23 @@ VMD_OBJECTS = $(patsubst $(NANOVM_DIR)/%.c,$(OBJ_DIR)/nanovm/%.o,$(VMD_SOURCES))
 
 nano_vm: $(BIN_DIR)/nano_vm
 
-$(BIN_DIR)/nano_vm: $(NANOVM_OBJECTS) $(NANOISA_OBJECTS) $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(OBJ_DIR)/nanovm/vmd_protocol.o $(OBJ_DIR)/nanovm/vmd_client.o $(OBJ_DIR)/nanovm/main.o $(FILE_CLI_OBJECT) $(FILE_PUBLIC_LIBRARY) lib/libnano_socket_runtime.a lib/libnano_services_runtime.a lib/libnano_websocket_runtime.a | bin
-	$(CC) $(CFLAGS) -o $@ $(NANOVM_OBJECTS) $(NANOISA_OBJECTS) $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) \
-		$(OBJ_DIR)/nanovm/vmd_protocol.o $(OBJ_DIR)/nanovm/vmd_client.o \
-		$(OBJ_DIR)/nanovm/main.o $(FILE_CLI_OBJECT) $(FILE_PUBLIC_LIBRARY) lib/libnano_socket_runtime.a lib/libnano_services_runtime.a lib/libnano_websocket_runtime.a $(LDFLAGS) $(EXPORT_DYNAMIC_LDFLAGS)
+NANO_VM_LINK_INPUTS = $(NANOISA_OBJECTS) $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) \
+	$(OBJ_DIR)/nanovm/vmd_protocol.o $(OBJ_DIR)/nanovm/vmd_client.o \
+	$(OBJ_DIR)/nanovm/main.o $(FILE_CLI_OBJECT) $(FILE_PUBLIC_LIBRARY) \
+	lib/libnano_socket_runtime.a lib/libnano_services_runtime.a lib/libnano_websocket_runtime.a
+
+$(BIN_DIR)/nano_vm: $(NANOVM_OBJECTS) $(NANO_VM_LINK_INPUTS) | bin
+	$(CC) $(CFLAGS) -o $@ $(NANOVM_OBJECTS) $(NANO_VM_LINK_INPUTS) $(LDFLAGS) $(EXPORT_DYNAMIC_LDFLAGS)
+
+# I build dispatch variants in the fixture's temporary directory.
+NANO_VM_FP_FLAGS = -ffp-contract=off -fno-fast-math
+ifneq ($(NANO_DISPATCH_TEST_DIR),)
+NANO_DISPATCH_FLAGS = $(NANO_DISPATCH_TEST_CFLAGS) $(NANO_DISPATCH_DEFINE) $(LIBFFI_CFLAGS) $(if $(OPENSSL_PREFIX),-I$(OPENSSL_PREFIX)/include)
+$(NANO_DISPATCH_TEST_DIR)/vm_switch: NANO_DISPATCH_DEFINE = -DNANO_NO_COMPUTED_GOTO
+$(NANO_DISPATCH_TEST_DIR)/vm_goto $(NANO_DISPATCH_TEST_DIR)/vm_switch: $(NANOVM_DIR)/vm.c $(filter-out $(OBJ_DIR)/nanovm/vm.o,$(NANOVM_OBJECTS)) $(NANO_VM_LINK_INPUTS)
+	$(CC) $(NANO_DISPATCH_FLAGS) $(DEPFLAGS) $(NANO_VM_FP_FLAGS) -c $< -o $@.o
+	$(CC) $(NANO_DISPATCH_FLAGS) -o $@ $(subst $(OBJ_DIR)/nanovm/vm.o,$@.o,$(NANOVM_OBJECTS)) $(NANO_VM_LINK_INPUTS) $(LDFLAGS) $(EXPORT_DYNAMIC_LDFLAGS)
+endif
 
 nano_vmd: $(NANOVM_OBJECTS) $(NANOISA_OBJECTS) $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(VMD_OBJECTS) $(OBJ_DIR)/nanovm/vmd_main.o | bin
 	$(CC) $(CFLAGS) -o bin/$@ $(NANOVM_OBJECTS) $(NANOISA_OBJECTS) $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) \
@@ -2389,7 +2402,10 @@ test-forth-ide-smoke: $(BIN_DIR)/forth
 	@bash tests/test_forth_ide_smoke.sh
 
 .PHONY: test-units
-test-units: test-inline-union-match test-callee-snapshots test-nanoisa test-nanoisa-module test-nanoisa-dump test-nanovm test-nanovirt test-optimizer test-diagnostics test-module-metadata test-type-infer test-opt-passes test-eval test-bench test-nano-eval test-nano-emacs-worker test-coroutine-scheduler test-runtime-lists test-ffi test-effects test-typechecker test-env-scoping test-parser test-transpiler test-nl-string test-refcount-gc test-pgo-pass test-docgen test-fmt test-channel test-proptest-unit test-vm-builtins test-verifier test-value test-intern test-forth-session test-scheme test-ml test-actor test-dataflow test-object test-shell test-logic test-frontend-matrix test-dyn-array test-gc-struct test-cop-protocol test-cop-fuzz test-vm-ffi test-wrapper-gen test-nanocore test-ringbuf test-fuzz-malformed test-nvm-format-v2 test-nvm-v2-cursor test-nvm-v2-constants test-nvm-v2-signatures test-nvm-v2-layouts test-nvm-v2-functions test-nvm-v2-imports test-nvm-v2-module test-nvm-v2-convert test-nvm-v2-endtoend test-nvm2c test-nanoisa-src-nano test-frontend-contract test-disasm-roundtrip test-verify-all-programs test-asm-examples test-dispatch-equivalence test-bcp47 test-utf8 test-catalog test-nsi test-nsi-gen test-nsi-runtime test-nsi-manifest test-nsi-cap test-nsi-shm test-nsi-fabric test-nsi-policy test-nsi-journal test-nsi-obs test-log-utf8 test-unicode-ffi
+test-units: test-inline-union-match test-callee-snapshots test-nanoisa test-nanoisa-module test-nanoisa-dump test-nanovm test-nanovirt test-optimizer test-diagnostics test-module-metadata test-type-infer test-opt-passes test-eval test-bench test-nano-eval test-nano-emacs-worker test-coroutine-scheduler test-runtime-lists test-ffi test-effects test-typechecker test-env-scoping test-parser test-transpiler test-nl-string test-refcount-gc test-pgo-pass test-docgen test-fmt test-channel test-proptest-unit test-vm-builtins test-verifier test-value test-intern test-forth-session test-scheme test-ml test-actor test-dataflow test-object test-shell test-logic test-frontend-matrix test-dyn-array test-gc-struct test-cop-protocol test-cop-fuzz test-vm-ffi test-wrapper-gen test-nanocore test-ringbuf test-fuzz-malformed test-nvm-format-v2 test-nvm-v2-cursor test-nvm-v2-constants test-nvm-v2-signatures test-nvm-v2-layouts test-nvm-v2-functions test-nvm-v2-imports test-nvm-v2-module test-nvm-v2-convert test-nvm-v2-endtoend test-nvm2c test-nanoisa-src-nano test-frontend-contract test-disasm-roundtrip test-verify-all-programs test-asm-examples test-dispatch-equivalence test-bcp47 test-utf8 test-catalog test-nsi test-nsi-gen test-nsi-runtime test-nsi-manifest test-nsi-cap test-nsi-shm test-nsi-fabric test-nsi-policy test-nsi-journal test-nsi-obs test-log-utf8 test-unicode-ffi test-units-c-transpiler
+
+.PHONY: test-units-c-transpiler
+test-units-c-transpiler: $(COMMON_OBJECTS) $(RUNTIME_OBJECTS)
 	@echo "Running C unit tests..."
 	@# Detect which instrumentation is present in object files
 	@if nm obj/lexer.o 2>/dev/null | grep -q "__asan"; then \
@@ -5392,13 +5408,13 @@ test-underscore-payload: bootstrap bin/nano nano_virt nano_vm
 test-units: test-underscore-payload
 .PHONY: test-source-borrow-emission
 test-units: test-source-borrow-emission
-test-source-borrow-emission: bootstrap nanoisa_emit nano_virt nano_vm nvm2c nanoisa_dump test-local-binding-metadata
+test-source-borrow-emission: bootstrap nanoisa_emit nano_virt nano_vm nvm2c nanoisa_dump $(OBJ_DIR)/test_local_bindings
 	$(CC) $(CFLAGS) -o obj/borrow_shadow_names tests/nanovirt/borrow_shadow_names.c $(NANOVIRT_OBJECTS) $(NANOVM_OBJECTS) $(NANOISA_OBJECTS) $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(LDFLAGS)
 	@python3 -m unittest -v tests.test_source_borrow_emission
 
 .PHONY: test-inline-owned-construction
 test-units: test-inline-owned-construction
-test-inline-owned-construction: bootstrap nanoisa_emit nano_virt nano_vm nvm2c nanoisa_dump test-local-binding-metadata
+test-inline-owned-construction: bootstrap nanoisa_emit nano_virt nano_vm nvm2c nanoisa_dump $(OBJ_DIR)/test_local_bindings
 	$(CC) $(CFLAGS) -o obj/borrow_shadow_names tests/nanovirt/borrow_shadow_names.c $(NANOVIRT_OBJECTS) $(NANOVM_OBJECTS) $(NANOISA_OBJECTS) $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(LDFLAGS)
 	python3 -m unittest -v tests.test_inline_owned_construction
 
@@ -5410,9 +5426,11 @@ test-owned-assertions: $(NANOVM_OBJECTS) $(NANOISA_OBJECTS) $(COMMON_OBJECTS) $(
 
 .PHONY: test-local-binding-metadata
 test-units: test-local-binding-metadata
-test-local-binding-metadata: $(NANOISA_OBJECTS) $(NANOISA_UTF8)
-	$(CC) $(CFLAGS) -I$(NANOISA_DIR) -o $(OBJ_DIR)/test_local_bindings tests/nanoisa/test_local_bindings.c $(NANOISA_OBJECTS) $(NANOISA_UTF8) $(LDFLAGS)
+test-local-binding-metadata: $(OBJ_DIR)/test_local_bindings
 	@$(OBJ_DIR)/test_local_bindings
+
+$(OBJ_DIR)/test_local_bindings: tests/nanoisa/test_local_bindings.c $(NANOISA_OBJECTS) $(NANOISA_UTF8)
+	$(CC) $(CFLAGS) -I$(NANOISA_DIR) -o $@ $^ $(LDFLAGS)
 
 .PHONY: test-local-binding-producers
 test-units: test-local-binding-producers
@@ -5679,7 +5697,7 @@ test-owned-value-graphs: $(NANOVM_OBJECTS) $(NANOISA_OBJECTS) $(COMMON_OBJECTS) 
 
 # I rebuild scalar dispatch when its reviewed arithmetic policy changes.
 $(OBJ_DIR)/nanovm/vm.o: src/binary64_arithmetic.h
-$(OBJ_DIR)/nanovm/vm.o: CFLAGS += -ffp-contract=off -fno-fast-math
+$(OBJ_DIR)/nanovm/vm.o: CFLAGS += $(NANO_VM_FP_FLAGS)
 
 .PHONY: test-owned-result-descriptors
 test-units: test-owned-result-descriptors
@@ -6712,7 +6730,7 @@ $(OBJ_DIR)/nanoisa/services_runtime.o: $(wildcard src/nanoisa/service_*runtime*.
 $(OBJ_DIR)/nanovm/file_indirect_public_vm.o $(OBJ_DIR)/nanovm/socket_indirect_public_vm.o $(OBJ_DIR)/nanoisa/file_indirect_public_native.o $(OBJ_DIR)/nanoisa/socket_indirect_public_native.o: src/nanoisa/service_dispatch_catalog.inc
 .PHONY: test-services-dispatch
 test-services-dispatch: $(NANOISA_OBJECTS) $(NANOISA_UTF8) $(NANOVM_OBJECTS) $(COMMON_OBJECTS) $(RUNTIME_OBJECTS)
-	NANO_SOCKET_DISPATCH_CC="$(CC)" SOCKET_DISPATCH_OBJECTS="$(NANOISA_OBJECTS) $(NANOISA_UTF8)" SOCKET_DISPATCH_LDFLAGS="$(LDFLAGS)" SERVICES_VM_OBJECTS="$(NANOVM_OBJECTS) $(COMMON_OBJECTS) $(RUNTIME_OBJECTS)" python3 -m unittest -f -v tests.test_services_dispatch
+	NANO_SOCKET_DISPATCH_CC="$(CC)" SOCKET_DISPATCH_OBJECTS="$(filter-out $(COMPILER_INPUT_ARCHIVE),$(NANOISA_OBJECTS)) $(NANOISA_UTF8)" SOCKET_DISPATCH_LDFLAGS="$(LDFLAGS)" SERVICES_VM_OBJECTS="$(NANOVM_OBJECTS) $(filter-out $(COMPILER_INPUT_ARCHIVE),$(COMMON_OBJECTS)) $(RUNTIME_OBJECTS) $(COMPILER_INPUT_ARCHIVE)" python3 -m unittest -f -v tests.test_services_dispatch
 
 test-units: test-services-dispatch
 
@@ -6746,7 +6764,7 @@ SERVICES_PUBLIC_TEST_PREFIX ?= $(CURDIR)/obj/services-public-test-install
 .PHONY: test-services-public
 test-services-public: $(NANOISA_OBJECTS) $(NANOISA_UTF8) $(NANOVM_OBJECTS) $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) services-public-runtime
 	$(MAKE) -f Makefile.gnu CC="$(CC)" PREFIX="$(SERVICES_PUBLIC_TEST_PREFIX)" install-services-public-runtime
-	NANO_SOCKET_DISPATCH_CC="$(CC)" SOCKET_DISPATCH_OBJECTS="$(NANOISA_OBJECTS) $(NANOISA_UTF8)" SOCKET_DISPATCH_LDFLAGS="$(LDFLAGS)" SERVICES_VM_OBJECTS="$(NANOVM_OBJECTS) $(COMMON_OBJECTS) $(RUNTIME_OBJECTS)" SERVICES_PUBLIC_TEST_PREFIX="$(SERVICES_PUBLIC_TEST_PREFIX)" python3 -m unittest -f -v tests.test_services_public
+	NANO_SOCKET_DISPATCH_CC="$(CC)" SOCKET_DISPATCH_OBJECTS="$(filter-out $(COMPILER_INPUT_ARCHIVE),$(NANOISA_OBJECTS)) $(NANOISA_UTF8)" SOCKET_DISPATCH_LDFLAGS="$(LDFLAGS)" SERVICES_VM_OBJECTS="$(NANOVM_OBJECTS) $(filter-out $(COMPILER_INPUT_ARCHIVE),$(COMMON_OBJECTS)) $(RUNTIME_OBJECTS) $(COMPILER_INPUT_ARCHIVE)" SERVICES_PUBLIC_TEST_PREFIX="$(SERVICES_PUBLIC_TEST_PREFIX)" python3 -m unittest -f -v tests.test_services_public
 
 test-units: test-services-public
 
@@ -7056,9 +7074,22 @@ test-one-ir-compiler test-units: test-native-process
 $(BIN_DIR)/libnanoisa_query.so: $(NANOISA_OBJECTS) $(NANOISA_UTF8) | $(BIN_DIR)
 	$(CC) $(CFLAGS) -fPIC $(if $(filter Darwin,$(UNAME_S)),-dynamiclib,-shared) -o $@ $(NANOISA_OBJECTS) $(NANOISA_UTF8) $(LDFLAGS)
 
+.PHONY: nanoisa-query-library
+nanoisa-query-library:
+	$(MAKE) OBJ_DIR="$(OBJ_DIR)/query-pic" COMPILER_INPUT_ARCHIVE="$(OBJ_DIR)/query-pic/libnano_compiler_inputs.a" \
+		CFLAGS="$(CFLAGS) -fPIC" "$(BIN_DIR)/libnanoisa_query.so"
+
+ifeq ($(UNAME_S),Linux)
+ifneq ($(findstring address,$(filter -fsanitize=%,$(CFLAGS) $(LDFLAGS))),)
+# I load the GCC sanitizer runtime before Python opens the instrumented provider.
+FLAT_ARRAY_QUERY_ENV = NANO_QUERY_PREVIOUS_LD_PRELOAD="$${LD_PRELOAD-}" \
+	LD_PRELOAD="$$($(CC) -print-file-name=libasan.so)$${LD_PRELOAD:+:$$LD_PRELOAD}"
+endif
+endif
+
 .PHONY: test-flat-array-source-publication
 test-flat-array-source-publication: $(BIN_DIR)/nanoc_c nano_virt nano_vm nanoisa_dump nvm2c
-	CC="$(CC)" python3 -m unittest -v tests.test_flat_array_source_publication
+	CC="$(CC)" $(FLAT_ARRAY_QUERY_ENV) python3 -m tests.test_flat_array_source_publication -v
 test-units: test-flat-array-source-publication
 
 .PHONY: test-publication-allocation

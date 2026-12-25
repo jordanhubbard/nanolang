@@ -7,6 +7,8 @@ import subprocess
 import tempfile
 import unittest
 
+from tests.native_process import native_link_flags
+
 ROOT = Path(__file__).resolve().parents[1]
 COMPILER = Path(os.environ.get("NANOLANG_SELFHOST_COMPILER", ROOT / "bin/nanoc_stage2")).resolve()
 
@@ -49,7 +51,7 @@ class CanonicalNvmOutput(unittest.TestCase):
             c_file, executable = directory / "out.c", directory / "native"
             self.run_command([ROOT / "bin/nvm2c", output, "-o", c_file])
             self.run_command(["cc", "-std=c11", "-Wall", "-Wextra", "-Werror", c_file,
-                              ROOT / "bin/nano_aot_runtime.o", "-lm",
+                              ROOT / "bin/nano_aot_runtime.o", *native_link_flags(), "-lm",
                               *(["-Wl,--export-dynamic", "-ldl"] if sys.platform.startswith("linux") else []),
                               "-o", executable])
             self.run_command([executable])
@@ -73,7 +75,7 @@ class CanonicalNvmOutput(unittest.TestCase):
             native_c, binary = directory / "publisher.c", directory / "publisher"
             self.run_command([ROOT / "bin/nvm2c", output, "-o", native_c])
             self.run_command(["cc", "-std=c11", "-Wall", "-Wextra", "-Werror", native_c,
-                              ROOT / "bin/nano_aot_runtime.o", "-lm",
+                              ROOT / "bin/nano_aot_runtime.o", *native_link_flags(), "-lm",
                               *(["-Wl,--export-dynamic", "-ldl"] if sys.platform.startswith("linux") else []),
                               "-o", binary])
             self.run_command([binary])
@@ -227,7 +229,7 @@ shadow main { assert (== (main) 0) }
                 self.assertNotIn(token, emitted,
                                  f"canonical AOT C names the VM process {token}")
             self.run_command(["cc", "-std=c11", "-Wall", "-Wextra", "-Werror", c_file,
-                              ROOT / "bin/nano_aot_runtime.o", "-lm",
+                              ROOT / "bin/nano_aot_runtime.o", *native_link_flags(), "-lm",
                               *(["-Wl,--export-dynamic", "-ldl"] if sys.platform.startswith("linux") else []),
                               "-o", executable])
             self.run_command([executable], expected=42)

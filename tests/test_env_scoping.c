@@ -174,7 +174,7 @@ static void test_import_alias_owners(void) {
     choice.name = strdup("Choice");
     /* The environment owns a struct's module name, as the checker's strdup does. */
     record.module_name = strdup("LeftValue");
-    enumeration.module_name = "LeftValue";
+    enumeration.module_name = strdup("LeftValue");
     choice.module_name = strdup("LeftValue");
     env_define_struct(env, record);
     env_define_enum(env, enumeration);
@@ -221,8 +221,8 @@ static void test_enum_import_identity(void) {
     right.name = strdup("owned_right_Shade");
     left.original_name = strdup("Shade");
     right.original_name = strdup("Shade");
-    left.module_name = "Left";
-    right.module_name = "Right";
+    left.module_name = strdup("Left");
+    right.module_name = strdup("Right");
     env_define_enum(env, left);
     env_define_enum(env, right);
     env->current_module = "Wrapper";

@@ -6,7 +6,9 @@
  * nl_os_* functions but are actual callable symbols.
  */
 
+#ifndef _POSIX_C_SOURCE
 #define _POSIX_C_SOURCE 200809L  /* For strdup(), mkdtemp() */
+#endif
 
 #include <stdio.h>
 #include <stdlib.h>

@@ -7,11 +7,13 @@ from pathlib import Path
 import subprocess
 import sys
 
-DEVELOPER = Path('/Applications/Xcode_27.2.app/Contents/Developer')
-SDK = Path('/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk')
-SDK_VERSION = '27.0'  # Exact -target-sdk-version in the retained successful reports.
+# Hosted replay 42382072384 and the capture receipt for linker diagnosis 42455526515.
+DEVELOPER = Path('/Applications/Xcode_27.2.0.app/Contents/Developer')
+SDK = DEVELOPER/'Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk'
+SDK_VERSION = '27.2'
+SDK_SETTINGS_SHA256 = '82165b15ee21419d4cffaba8895797391b908ac9499ba70f561f3e1bd16758d6'
 PINS = {
-    'clang': 'c596e98dbf1218d8a989f66ba638ac8ed57fac3e3719ccdf1b8605544a5ba4e2',
+    'clang': '04988adaddb282c8c074a1a55f8221452f18f64df3ca0006135f62031710377b',
     'as': '06770364632b454317238e79d670c094e27301c7322c3a488323bd42e4d0bcbc',
 }
 
@@ -36,14 +38,17 @@ def select_sdk(qualified_sdk, environment):
                                   env=environment, text=True, timeout=30).strip()
     if sdk != str(qualified_sdk):
         raise ValueError('I require the exact qualified macOS SDK path: '+repr(sdk))
-    # Xcode's SDK catalog need not contain the separately installed CLT SDK.
-    # Read the version from the exact selected SDK, not that other catalog.
+    # I read the version and digest from the same settings bytes.
     settings = qualified_sdk/'SDKSettings.json'
-    data = json.loads(settings.read_text())
+    settings_bytes = settings.read_bytes()
+    data = json.loads(settings_bytes)
     if data.get('Version') != SDK_VERSION:
         raise ValueError('I require the qualified macOS SDK version.')
+    settings_sha256 = hashlib.sha256(settings_bytes).hexdigest()
+    if settings_sha256 != SDK_SETTINGS_SHA256:
+        raise ValueError('I require the qualified macOS SDK settings identity; observed '+settings_sha256+'.')
     return {'path': sdk, 'resolved': str(qualified_sdk.resolve()),
-            'version': data['Version'], 'settings_sha256': digest(settings)}
+            'version': data['Version'], 'settings_sha256': settings_sha256}
 
 
 def select(output, developer=DEVELOPER, pins=PINS, qualified_sdk=SDK):
@@ -63,7 +68,7 @@ def select(output, developer=DEVELOPER, pins=PINS, qualified_sdk=SDK):
     compiler = Path(identities['clang']['path'])
     version = subprocess.check_output([compiler, '--version'], env=environment,
                                      text=True, timeout=30)
-    if version.splitlines()[0] != 'Apple clang version 21.0.0 (clang-2100.3.34.1)':
+    if version.splitlines()[0] != 'Apple clang version 21.0.0 (clang-2100.4.1.1)':
         raise ValueError('I require the qualified capture compiler report.')
     selected = output/'selected-tools'
     selected.mkdir()

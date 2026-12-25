@@ -1094,6 +1094,7 @@ static const char *inferred_list_constructor_element(ASTNode *expr, Environment 
     return sdef ? sdef->name : edef ? edef->name : NULL;
 }
 
+/* I borrow names from the AST or the environment. */
 const char *get_struct_type_name(ASTNode *expr, Environment *env) {
     if (expr && expr->type == AST_IDENTIFIER) {
         Symbol *symbol = env_get_var_visible_at(env, expr->as.identifier, expr->line, expr->column);
@@ -1263,7 +1264,7 @@ const char *get_struct_type_name(ASTNode *expr, Environment *env) {
                                                     if ((concrete->base_type == TYPE_STRUCT || concrete->base_type == TYPE_UNION) &&
                                                         concrete->generic_name) {
                                                         free(union_name);
-                                                        return strdup(concrete->generic_name);
+                                                        return concrete->generic_name;
                                                     }
                                                 }
                                             }
@@ -1276,7 +1277,7 @@ const char *get_struct_type_name(ASTNode *expr, Environment *env) {
                             /* Non-generic union (or unresolved generic): return declared struct/union name when available */
                             if ((field_type == TYPE_STRUCT || field_type == TYPE_UNION || field_type == TYPE_ENUM) && field_type_name) {
                                 free(union_name);
-                                return strdup(field_type_name);
+                                return field_type_name;
                             }
                         }
                     }
@@ -1299,7 +1300,7 @@ const char *get_struct_type_name(ASTNode *expr, Environment *env) {
                     if ((sdef->field_types[i] == TYPE_STRUCT || sdef->field_types[i] == TYPE_UNION || sdef->field_types[i] == TYPE_ENUM) &&
                         sdef->field_type_names && sdef->field_type_names[i]) {
                         /* Return the struct type name for this field */
-                        return strdup(sdef->field_type_names[i]);
+                        return sdef->field_type_names[i];
                     }
                     /* Field is not a struct, or type name not available */
                     return NULL;
@@ -3745,11 +3746,13 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
                                     free(type_name);
                                     return TYPE_LIST_GENERIC;  /* Returns List<Type> */
                                 } else if (strcmp(operation, "get") == 0) {
-                                    /* Set struct type name on the call node for field access */
-                                    if (!edef && sdef) {
-                                        expr->as.call.return_struct_type_name = strdup(type_name);
+                                    char **result_name = &expr->as.call.return_struct_type_name;
+                                    if (!edef && sdef && (!*result_name || strcmp(*result_name, type_name))) {
+                                        free(*result_name);
+                                        *result_name = type_name;
+                                    } else {
+                                        free(type_name);
                                     }
-                                    free(type_name);
                                     return edef ? TYPE_ENUM : TYPE_STRUCT;  /* Returns element type */
                                 } else if (strcmp(operation, "length") == 0 || strcmp(operation, "capacity") == 0) {
                                     free(type_name);
@@ -5166,6 +5169,7 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
                         /* Format: "UnionName.VariantName" */
                         char *type_name = malloc(strlen(union_base_name) + strlen(variant_name_i) + 2);
                         sprintf(type_name, "%s.%s", union_base_name, variant_name_i);
+                        free(binding_sym->struct_type_name);
                         binding_sym->struct_type_name = type_name;
 
                         /* Ensure bindings participate in visibility disambiguation */
@@ -5347,6 +5351,11 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
         }
 
         case AST_HANDLE_EXPR: {
+            /* Lowering can ask for the value type without the lexical return context. */
+            if (!active_statement_checker && expr->as.handle_expr.result_type_checked)
+                return expr->as.handle_expr.result_type;
+            expr->as.handle_expr.result_type_checked = false;
+
             /* handle { body } with { op args -> handler_body ... }
              *
              * Typecheck the body first to determine what effects it may perform.
@@ -5475,6 +5484,8 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
             int saved_body_count = env->symbol_count;
             Type body_type = check_expression(expr->as.handle_expr.body, env);
             env->symbol_count = saved_body_count;
+            expr->as.handle_expr.result_type = body_type;
+            expr->as.handle_expr.result_type_checked = body_type != TYPE_UNKNOWN;
             return body_type;
         }
 
@@ -6281,7 +6292,8 @@ static Type check_statement_impl(TypeChecker *tc, ASTNode *stmt) {
             TypeInfo *iter_info = iter_type == TYPE_ARRAY
                 ? try_get_expr_type_info(range_expr, tc->env) : NULL;
             if (!iter_info && iter_type == TYPE_ARRAY)
-                iter_info = copy_generic_argument_info(range_expr, tc->env, 0);
+                iter_info = env_own_checker_type_info(tc->env,
+                    copy_generic_argument_info(range_expr, tc->env, 0));
             TypeInfo *element_info = iter_info && iter_info->base_type == TYPE_ARRAY
                 ? iter_info->element_type : NULL;
             Value val = create_void();
@@ -6733,6 +6745,7 @@ static Type check_statement_impl(TypeChecker *tc, ASTNode *stmt) {
                         Symbol *binding_sym = &tc->env->symbols[tc->env->symbol_count - 1];
                         char *type_name = malloc(strlen(union_base_name) + strlen(variant_name_s) + 2);
                         sprintf(type_name, "%s.%s", union_base_name, variant_name_s);
+                        free(binding_sym->struct_type_name);
                         binding_sym->struct_type_name = type_name;
 
                         /* Ensure bindings participate in visibility disambiguation */
@@ -8534,11 +8547,8 @@ bool type_check(ASTNode *program, Environment *env) {
         
         /* Handle module declaration */
         if (item->type == AST_MODULE_DECL) {
-            /* Set current module context */
-            if (env->current_module) {
-                free(env->current_module);
-            }
-            env->current_module = strdup(item->as.module_decl.name);
+            /* I retain the declaration name for callers that save the current context. */
+            env->current_module = env_own_checker_allocation(env, strdup(item->as.module_decl.name));
             continue;
         }
         
@@ -9419,11 +9429,8 @@ bool type_check_module(ASTNode *program, Environment *env) {
         
         /* Handle module declaration */
         if (item->type == AST_MODULE_DECL) {
-            /* Set current module context */
-            if (env->current_module) {
-                free(env->current_module);
-            }
-            env->current_module = strdup(item->as.module_decl.name);
+            /* I retain the declaration name for callers that save the current context. */
+            env->current_module = env_own_checker_allocation(env, strdup(item->as.module_decl.name));
             continue;
         }
         
@@ -9693,8 +9700,7 @@ sdef.is_pub = item->as.struct_def.is_pub;            /* Propagate public visibil
                 }
             }
             
-            /* Duplicate variant values */
-            edef.variant_values = malloc(sizeof(int) * edef.variant_count);
+            /* Copy the variant values into the existing buffer. */
             if (item->as.enum_def.variant_values) {
                 for (int j = 0; j < edef.variant_count; j++) {
                     edef.variant_values[j] = item->as.enum_def.variant_values[j];
@@ -10037,6 +10043,7 @@ register_function_pass2:;
                 Type element_type = item->as.function.params[j].element_type;
                 TypeInfo *param_type_info = item->as.function.params[j].type_info;
                 Value val;
+                StructValue record_placeholder = {0};
 
                 /* Register HashMap<K,V> instantiation for parameters */
                 if (param_type == TYPE_HASHMAP && param_type_info) {
@@ -10075,7 +10082,9 @@ register_function_pass2:;
                     env_own_checker_allocation(env, val.as.array_val);
                     env_own_checker_allocation(env, val.as.array_val->data);
                 } else if (param_type == TYPE_STRUCT) {
-                    val = create_struct(item->as.function.params[j].struct_type_name, NULL, NULL, 0);
+                    /* The environment copies this placeholder when it binds the parameter. */
+                    record_placeholder.struct_name = item->as.function.params[j].struct_type_name;
+                    val = (Value){.type = VAL_STRUCT, .as.struct_val = &record_placeholder};
                 } else if (param_type == TYPE_UNION) {
                     /* For union parameters, create empty union value */
                     val = create_void();  /* Placeholder */
@@ -10100,6 +10109,7 @@ register_function_pass2:;
                 } else {
                     env_define_var(env, item->as.function.params[j].name, param_type, false, val);
                 }
+
                 
                 /* If parameter is a struct or union, store the type name */
                 Symbol *param_sym = env_get_var(env, item->as.function.params[j].name);

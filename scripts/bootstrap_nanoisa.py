@@ -21,6 +21,20 @@ HOST_MODULES = ('compiler_support', 'nanoisa', 'std', 'file_source_inputs',
                 'file_source_catalog', 'file_product')
 
 
+def pinned_host_libraries(root, hosts):
+    """I bind each declared compiler module directory to its verified seed library."""
+    libraries = {}
+    for library in hosts:
+        path = Path(library)
+        name = path.name.removeprefix('lib').split('.')[0]
+        directory = str((root / 'modules' / name).resolve())
+        if (name not in HOST_MODULES or not path.is_absolute() or
+                not path.parent.name.startswith('.nano-gen-') or directory in libraries):
+            raise RuntimeError(f'I cannot pin this host artifact: {library}.')
+        libraries[directory] = library
+    return libraries
+
+
 def digest(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
@@ -141,7 +155,10 @@ class Bootstrap:
     def generation(self, label, compiler):
         self.check_inputs()
         output = self.work / f'{label}.nvm'
-        env = {**self.guarded_environment(), 'NANOLANG_BOOTSTRAP_NO_CC': '1'}
+        pins = pinned_host_libraries(self.root, self.manifest['hosts'])
+        env = {**self.guarded_environment(),
+               'NANOLANG_BOOTSTRAP_NO_CC': '1',
+               'NANOLANG_BOOTSTRAP_PINNED_HOSTS': json.dumps(pins)}
         self.run(label, [self.root / 'bin/nano_vm', compiler, '--',
                         'src_nano/nanoc_v06.nano', '--emit-nvm', '-o', output], env)
         self.run(label + '-verify', [self.root / 'bin/nano_vm', '--verify-only', output])
@@ -205,11 +222,9 @@ class Bootstrap:
         self.run('seed-verify', [self.root / 'bin/nano_vm', '--verify-only', seed])
         self.manifest['hosts'] = self.imports(seed)
         retained = {}
-        for library in self.manifest['hosts']:
+        for library in pinned_host_libraries(self.root, self.manifest['hosts']).values():
             path = Path(library)
             name = path.name.removeprefix('lib').split('.')[0]
-            if not path.parent.name.startswith('.nano-gen-') or name not in metadata:
-                raise RuntimeError(f'I cannot pin this host artifact: {library}.')
             inputs = retained_input_names(name, metadata[name])
             retained[str(path.parent.parent)] = inputs
             retained[str(path.parent)] = [value for value in inputs if value.endswith(".o")]

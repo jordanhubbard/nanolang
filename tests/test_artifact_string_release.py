@@ -8,8 +8,13 @@ import sys
 import tempfile
 import unittest
 
+from tests.native_process import native_link_flags
+
 ROOT = Path(__file__).resolve().parents[1]
 CC = shlex.split(os.environ.get("NANO_NATIVE_TEST_CC", os.environ.get("CC", "cc")))
+# I build the runtime sources as part of the shared provider, with the active
+# instrumentation and position independence on every translation unit.
+PATH_PROVIDER_RUNTIME = tuple(ROOT/'src/runtime'/name for name in ('gc.c', 'dyn_array.c', 'gc_struct.c'))
 
 
 class ArtifactStringRelease(unittest.TestCase):
@@ -29,7 +34,9 @@ class ArtifactStringRelease(unittest.TestCase):
     def library(self, name, source, extra=()):
         c, library = self.work/(name+'.c'), self.work/(name+('.dylib' if sys.platform == 'darwin' else '.so'))
         c.write_text(source)
-        self.command([*CC, '-std=c11', '-D_GNU_SOURCE', '-shared', '-fPIC', c, *extra, '-o', library])
+        cflags = shlex.split(os.environ.get('CFLAGS', ''))
+        self.command([*CC, *cflags, '-std=c11', '-D_GNU_SOURCE', '-shared', '-fPIC',
+                      c, *extra, *native_link_flags(), '-o', library])
         return library
 
     def provider(self, name):
@@ -127,7 +134,7 @@ int64_t file_delete(const char *key) {
     def test_real_fs_text_empty_missing_and_embedded_nul(self):
         # I compile the actual filesystem implementation and its runtime closure.
         lib = self.library('real_fs', '#include "'+str(ROOT/'modules/std/fs.c')+'"\n',
-                           [ROOT/'obj/runtime/gc.o', ROOT/'obj/runtime/dyn_array.o', ROOT/'obj/runtime/gc_struct.o'])
+                           PATH_PROVIDER_RUNTIME)
         (self.work/'text').write_text('retained text')
         (self.work/'empty').write_bytes(b'')
         (self.work/'nul').write_bytes(b'a\0b')
@@ -154,7 +161,7 @@ int64_t file_delete(const char *key) {
 
     def test_real_path_providers_repeated_results_preserve_aliases(self):
         lib = self.library('real_paths', '#include "'+str(ROOT/'modules/std/fs.c')+'"\n',
-                           [ROOT/'obj/runtime/gc.o', ROOT/'obj/runtime/dyn_array.o', ROOT/'obj/runtime/gc_struct.o'])
+                           PATH_PROVIDER_RUNTIME)
         cases = self.path_cases()
         imports = self.imports([(lib, name, 'string' + ' string'*len(args))
                                 for name, args, _, _, _ in cases])
@@ -192,7 +199,7 @@ int64_t file_delete(const char *key) {
                   '#include "'+str(ROOT/'modules/std/fs.c')+'"\n'
                   '#undef malloc\n#undef strdup\n#undef realpath\n')
         lib = self.library('paths_oom', source,
-                           [ROOT/'obj/runtime/gc.o', ROOT/'obj/runtime/dyn_array.o', ROOT/'obj/runtime/gc_struct.o'])
+                           PATH_PROVIDER_RUNTIME)
         for name, args, _, _, _ in self.path_cases():
             with self.subTest(provider=name):
                 strings, call = '', ''
@@ -287,7 +294,7 @@ const char *path_basename(const char *input) {
         source = ('#include <stdlib.h>\nstatic void *fixture_malloc(size_t size) { (void)size; return NULL; }\n'
                   '#define malloc fixture_malloc\n#include "'+str(ROOT/'modules/std/fs.c')+'"\n#undef malloc\n')
         lib = self.library('fs_oom', source,
-                           [ROOT/'obj/runtime/gc.o', ROOT/'obj/runtime/dyn_array.o', ROOT/'obj/runtime/gc_struct.o'])
+                           PATH_PROVIDER_RUNTIME)
         path = self.work/'ordinary-text'
         path.write_text('ordinary text')
         text = self.imports([(lib,'file_read','string string')])+f'.string input {json.dumps(str(path))}\n'

@@ -572,6 +572,8 @@ struct ASTNode {
             char ***handler_param_names;/* Parameter names for each handler */
             int *handler_param_counts;  /* Parameter count for each handler */
             ASTNode **handler_bodies;   /* Handler body expressions */
+            Type result_type;           /* Checked value of the handled body */
+            bool result_type_checked;
         } handle_expr;
 
         /* ── Row-poly / effect extension union fields ─────────────────────── */
@@ -1021,6 +1023,7 @@ bool env_release_map(Environment *env, void *map);
 /* Transfer one newly allocated checker-only block; NULL is a no-op.
  * Borrowed AST/signature blocks and runtime values must never enter this registry. */
 void *env_own_checker_allocation(Environment *env, void *allocation);
+TypeInfo *env_own_checker_type_info(Environment *env, TypeInfo *info);
 bool env_import_global(Environment *env, const char *owner_file, const char *name, ASTNode *declaration);
 const GlobalImport *env_lookup_global_import(Environment *env, const char *name);
 const GlobalImport *env_lookup_global_import_at(Environment *env, const char *owner_file, const char *name);

@@ -202,13 +202,14 @@ static Function *function_named(Environment *env, const char *name,
 }
 
 /* I retain checker allocations independently of mutable symbol/function slots.
- * Every registered block is unique and shallowly freed; borrowed subgraphs are
- * never traversed. This deliberately does not change runtime value ownership. */
+ * Untyped blocks are shallowly freed. Only explicitly copied TypeInfo roots
+ * use recursive retirement. Ordinary borrowed AST annotations stay borrowed. */
 struct EnvCheckerAllocation {
     void *allocation;
+    void (*release)(void *);
     struct EnvCheckerAllocation *next;
 };
-void *env_own_checker_allocation(Environment *env, void *allocation) {
+static void *own_checker_payload(Environment *env, void *allocation, void (*release)(void *)) {
     if (!allocation) return NULL;
     struct EnvCheckerAllocation *entry = malloc(sizeof *entry);
     if (!entry) {
@@ -216,9 +217,22 @@ void *env_own_checker_allocation(Environment *env, void *allocation) {
         exit(1);
     }
     entry->allocation = allocation;
+    entry->release = release;
     entry->next = env->checker_allocations;
     env->checker_allocations = entry;
     return allocation;
+}
+
+void *env_own_checker_allocation(Environment *env, void *allocation) {
+    return own_checker_payload(env, allocation, free);
+}
+
+static void release_checker_type_info(void *allocation) {
+    free_payload_type_info(allocation);
+}
+
+TypeInfo *env_own_checker_type_info(Environment *env, TypeInfo *info) {
+    return own_checker_payload(env, info, release_checker_type_info);
 }
 
 /* Create environment */
@@ -485,6 +499,18 @@ void env_reclaim_static_arrays(Environment *env) {
 }
 
 /* Free environment */
+/* Every EnumDef producer (typechecker, eval) hands me heap copies of all of
+ * its strings, including module_name (#1638). */
+static void env_release_enum_def(EnumDef *enum_def) {
+    free(enum_def->name);
+    free(enum_def->original_name);
+    free(enum_def->module_name);
+    for (int j = 0; enum_def->variant_names && j < enum_def->variant_count; j++)
+        free(enum_def->variant_names[j]);
+    free(enum_def->variant_names);
+    free(enum_def->variant_values);
+}
+
 void free_environment(Environment *env) {
     checked_borrow_end(env);
     nl_service_ownership_free(env->service_ownership);
@@ -545,15 +571,7 @@ void free_environment(Environment *env) {
         env->enum_imports = item->next;
         free(item->name); free(item->owner_module); free(item->target_name); free(item);
     }
-    for (int i = 0; i < env->enum_count; i++) {
-        free(env->enums[i].name);
-        free(env->enums[i].original_name);
-        for (int j = 0; j < env->enums[i].variant_count; j++) {
-            free(env->enums[i].variant_names[j]);
-        }
-        free(env->enums[i].variant_names);
-        free(env->enums[i].variant_values);
-    }
+    for (int i = 0; i < env->enum_count; i++) env_release_enum_def(&env->enums[i]);
     free(env->enums);
     
     /* Free unions */
@@ -685,7 +703,7 @@ void free_environment(Environment *env) {
     while (env->checker_allocations) {
         struct EnvCheckerAllocation *entry = env->checker_allocations;
         env->checker_allocations = entry->next;
-        free(entry->allocation);
+        entry->release(entry->allocation);
         free(entry);
     }
     /* Maps are opaque handles to the teardown above. I retire them last,
@@ -1446,12 +1464,14 @@ StructDef *env_get_struct(Environment *env, const char *name) {
 /* Define enum */
 void env_define_enum(Environment *env, EnumDef enum_def) {
     if (!env || !enum_def.name) {
+        env_release_enum_def(&enum_def);
         return;  /* Invalid enum definition */
     }
     
     /* Check if enum already exists - prevent duplicates */
     if (env_get_enum(env, enum_def.name) != NULL) {
-        /* Enum already defined - skip duplicate registration */
+        /* I own the rejected duplicate's copies and release them (#1638). */
+        env_release_enum_def(&enum_def);
         return;
     }
     
@@ -1757,7 +1777,7 @@ void env_register_list_instantiation(Environment *env, const char *element_type)
     
     /* List_T_new() -> List<T>* */
     snprintf(func_name, sizeof(func_name), "%s_new", specialized);
-    func.name = strdup(func_name);
+    func.name = env_own_checker_allocation(env, strdup(func_name));
     func.param_count = 0;
     func.params = NULL;
     func.return_type = TYPE_LIST_GENERIC;
@@ -1770,16 +1790,16 @@ void env_register_list_instantiation(Environment *env, const char *element_type)
     
     /* List_T_push(list: List<T>*, value: T) -> void */
     snprintf(func_name, sizeof(func_name), "%s_push", specialized);
-    func.name = strdup(func_name);
+    func.name = env_own_checker_allocation(env, strdup(func_name));
     func.param_count = 2;
-    params = calloc(2, sizeof(Parameter));
-    params[0].name = strdup("list");
+    params = env_own_checker_allocation(env, calloc(2, sizeof(Parameter)));
+    params[0].name = env_own_checker_allocation(env, strdup("list"));
     params[0].type = TYPE_LIST_GENERIC;
     params[0].struct_type_name = NULL;
     params[0].element_type = TYPE_UNKNOWN;
-    params[1].name = strdup("value");
+    params[1].name = env_own_checker_allocation(env, strdup("value"));
     params[1].type = TYPE_STRUCT;
-    params[1].struct_type_name = strdup(element_type);
+    params[1].struct_type_name = env_own_checker_allocation(env, strdup(element_type));
     params[1].element_type = TYPE_UNKNOWN;
     func.params = params;
     func.return_type = TYPE_VOID;
@@ -1791,20 +1811,20 @@ void env_register_list_instantiation(Environment *env, const char *element_type)
     
     /* List_T_get(list: List<T>*, index: int) -> T */
     snprintf(func_name, sizeof(func_name), "%s_get", specialized);
-    func.name = strdup(func_name);
+    func.name = env_own_checker_allocation(env, strdup(func_name));
     func.param_count = 2;
-    params = calloc(2, sizeof(Parameter));
-    params[0].name = strdup("list");
+    params = env_own_checker_allocation(env, calloc(2, sizeof(Parameter)));
+    params[0].name = env_own_checker_allocation(env, strdup("list"));
     params[0].type = TYPE_LIST_GENERIC;
     params[0].struct_type_name = NULL;
     params[0].element_type = TYPE_UNKNOWN;
-    params[1].name = strdup("index");
+    params[1].name = env_own_checker_allocation(env, strdup("index"));
     params[1].type = TYPE_INT;
     params[1].struct_type_name = NULL;
     params[1].element_type = TYPE_UNKNOWN;
     func.params = params;
     func.return_type = TYPE_STRUCT;
-    func.return_struct_type_name = strdup(element_type);
+    func.return_struct_type_name = env_own_checker_allocation(env, strdup(element_type));
     func.body = NULL;
     func.shadow_test = NULL;
     func.is_extern = true;
@@ -1812,10 +1832,10 @@ void env_register_list_instantiation(Environment *env, const char *element_type)
     
     /* List_T_length(list: List<T>*) -> int */
     snprintf(func_name, sizeof(func_name), "%s_length", specialized);
-    func.name = strdup(func_name);
+    func.name = env_own_checker_allocation(env, strdup(func_name));
     func.param_count = 1;
-    params = calloc(1, sizeof(Parameter));
-    params[0].name = strdup("list");
+    params = env_own_checker_allocation(env, calloc(1, sizeof(Parameter)));
+    params[0].name = env_own_checker_allocation(env, strdup("list"));
     params[0].type = TYPE_LIST_GENERIC;
     params[0].struct_type_name = NULL;
     params[0].element_type = TYPE_UNKNOWN;

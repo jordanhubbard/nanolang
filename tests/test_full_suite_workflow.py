@@ -3,9 +3,13 @@ import os
 import pathlib
 import subprocess
 import sys
+import tempfile
 import unittest
+from unittest.mock import patch
 
 import yaml
+
+from tests import source_borrow_producers as borrow
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -111,6 +115,104 @@ class TestImplSplitTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr[-2000:])
         for marker in ("./tests/run_all_tests.sh", "test-negative", "tests/test_proptest.sh"):
             self.assertIn(marker, result.stdout)
+
+
+class BorrowProducerTests(unittest.TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.root = pathlib.Path(temporary.name)
+        self.shard_dir = self.root / "shard"
+        self.shard_dir.mkdir()
+        self.work = self.root / "work"
+        self.work.mkdir()
+        self.fixture = self.root / "shadow.nano.txt"
+        self.fixture.write_text("shadow")
+        for name in ("Makefile.gnu", "scripts/bootstrap_nanoisa.py", "tests/bootstrap_native_guard.py"):
+            path = self.root / name
+            path.parent.mkdir(exist_ok=True)
+            path.write_text("")
+        self.builds = []
+        self.enterContext(patch.dict(os.environ, {borrow.PRODUCER_DIR: str(self.shard_dir)}, clear=True))
+
+    def build(self, directory):
+        self.builds.append(directory)
+        for name in borrow.PRODUCTS:
+            (directory / name).write_text(name)
+
+    def get(self, build=None):
+        return borrow.producers(self.root, self.work, self.fixture, build or self.build)
+
+    def test_reuse_checks_sources_tools_native_libraries_and_settings(self):
+        source = self.root / "src_nano" / "import.nano"
+        compiler = self.root / "bin" / "nanoc_stage2"
+        native = self.root / "modules" / "nanoisa" / ".build" / "libnanoisa.so"
+        for path in (source, compiler, native):
+            path.parent.mkdir(parents=True)
+            path.write_text("original")
+        for path in (source, compiler, native, self.fixture):
+            first = self.get()
+            self.assertEqual(self.get(), first)
+            path.write_text("changed")
+            self.assertNotEqual(self.get(), first)
+        before_settings_change = self.get()
+        with patch.dict(os.environ, {"NANO_CFLAGS": "-O2"}):
+            after_settings_change = self.get()
+            self.assertNotEqual(after_settings_change, before_settings_change)
+            (after_settings_change / borrow.PRODUCTS[0]).unlink()
+            self.assertNotEqual(self.get(), after_settings_change)
+        self.assertEqual(len(self.builds), 7)
+
+    def test_incomplete_build_leaves_no_reusable_result(self):
+        original = self.get()
+        self.fixture.write_text("changed")
+
+        def fail(directory):
+            (directory / borrow.PRODUCTS[0]).write_text("partial")
+            raise RuntimeError("producer failed")
+
+        with self.assertRaisesRegex(RuntimeError, "producer failed"):
+            self.get(fail)
+        self.assertFalse((self.shard_dir / "ready.json").exists())
+        self.assertEqual(list(self.shard_dir.iterdir()), [original])
+        self.fixture.write_text("shadow")
+        self.assertNotEqual(self.get(), original)
+        self.assertEqual(len(self.builds), 2)
+
+    def test_native_reselection_checks_content_and_retains_original_inputs(self):
+        store = self.root / "modules" / "nanoisa" / ".build"
+        current = store / "current"
+
+        def select(generation, content):
+            directory = store / f".nano-gen-{generation}"
+            directory.mkdir(parents=True)
+            (directory / "libnanoisa.so").write_text(content)
+            current.unlink(missing_ok=True)
+            current.symlink_to(directory.name, target_is_directory=True)
+
+        select("first", "binary")
+        first = self.get()
+        select("equivalent", "binary")
+        self.assertEqual(self.get(), first)
+        select("different", "another binary")
+        self.assertNotEqual(self.get(), first)
+        self.assertEqual(len(self.builds), 2)
+
+    def test_input_change_during_setup_prevents_publication(self):
+        def change_fixture(directory):
+            self.build(directory)
+            self.fixture.write_text("changed during setup")
+
+        self.get(change_fixture)
+        self.assertFalse((self.shard_dir / "ready.json").exists())
+        self.get()
+        self.assertEqual(len(self.builds), 2)
+
+    def test_standalone_build_uses_only_its_own_work_directory(self):
+        self.get()
+        del os.environ[borrow.PRODUCER_DIR]
+        self.assertEqual(self.get(), self.work)
+        self.assertEqual(len(self.builds), 2)
 
 
 if __name__ == "__main__":

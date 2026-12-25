@@ -13,7 +13,8 @@ COMPILER = Path(os.environ.get("NANOLANG_SELFHOST_COMPILER", ROOT / "bin/nanoc_c
 
 class NativeModuleLinking(unittest.TestCase):
     def compile_fixture(self, duplicate_runtime, external_root=False):
-        with tempfile.TemporaryDirectory(prefix="native_link_", dir=ROOT / "modules") as tmp:
+        # I keep the repository-relative manifest fixture outside my bootstrap inputs.
+        with tempfile.TemporaryDirectory(prefix="native_link_", dir=ROOT / "tests") as tmp:
             module = Path(tmp)
             source = module / "api.nano"
             source.write_text('module LinkFixture\nextern fn fixture_value() -> int\n'

@@ -5,6 +5,8 @@ import shlex
 import subprocess
 import tempfile
 import unittest
+
+from tests.native_process import native_link_flags
 ROOT = Path(__file__).resolve().parents[1]
 class MixedFloatProof(unittest.TestCase):
     def command(self, args):
@@ -27,7 +29,7 @@ class MixedFloatProof(unittest.TestCase):
             executable = work / 'query'
             self.command([*common, 'tests/nanoisa/test_mixed_float_proof.c', *objects,
                           *shlex.split(os.environ['MIXED_PROOF_LINK_OBJECTS']),
-                          '-lm', '-lcrypto', '-o', executable])
+                          *native_link_flags(), '-lm', '-lcrypto', '-o', executable])
             result = self.command([executable])
             self.assertIn('mixed FLOAT proof checks passed; no pending module execution', result.stdout)
             print(result.stdout, end='')

@@ -5,12 +5,18 @@ import re
 import struct
 import os
 import subprocess
+import sys
 import tempfile
+import time
 import unittest
 from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURES = ROOT / 'tests/nanoisa/fixtures'
+if not __package__:
+    sys.path.insert(0, str(ROOT))
+
+from tests.source_borrow_producers import COMPILERS, EMITTERS, SHADOW_TOOLS, producers  # noqa: E402
 
 
 # I also strip the advisory borrow-place, field-read and field-write facts: only the checked
@@ -411,18 +417,31 @@ class SourceBorrowEmission(unittest.TestCase):
     def setUpClass(cls):
         cls.temporary = tempfile.TemporaryDirectory(prefix='nano-source-borrows-')
         cls.work = Path(cls.temporary.name)
-        cls.emitters = [ROOT / 'bin/nanoisa_emit']
-        cls.shadow_tools = []
-        shadow_source = cls.work / 'shadow_driver.nano'
-        shadow_source.write_text((FIXTURES / 'shadow_module_driver.nano.txt').read_text())
-        for compiler in ('nanoc_c', 'nanoc_stage1', 'nanoc_stage2'):
+        try:
+            built = producers(ROOT, cls.work, FIXTURES / 'shadow_module_driver.nano.txt',
+                              cls.build_producers)
+        except BaseException:
+            cls.temporary.cleanup()
+            raise
+        cls.emitters = [ROOT / 'bin/nanoisa_emit', *(built / name for name in EMITTERS)]
+        cls.shadow_tools = [built / name for name in SHADOW_TOOLS]
+
+    @classmethod
+    def build_producers(cls, work):
+        shadow_source = work / 'shadow_driver.nano'
+        shadow_source.write_bytes((FIXTURES / 'shadow_module_driver.nano.txt').read_bytes())
+        for compiler in COMPILERS:
             if compiler != 'nanoc_c':
-                emitter = cls.work / (compiler + '-emit')
-                cls.command(ROOT / 'bin' / compiler, ROOT / 'src_nano/nanoisa_emit.nano', '-o', emitter, timeout=int(os.environ.get('CMD_TIMEOUT', '900')))
-                cls.emitters.append(emitter)
-            shadow_tool = cls.work / (compiler + '-shadows')
-            cls.command(ROOT / 'bin' / compiler, shadow_source, '-o', shadow_tool, timeout=int(os.environ.get('CMD_TIMEOUT', '900')))
-            cls.shadow_tools.append(shadow_tool)
+                cls.build_producer(compiler, ROOT / 'src_nano/nanoisa_emit.nano', work / f'{compiler}-emit')
+            cls.build_producer(compiler, shadow_source, work / f'{compiler}-shadows')
+
+    @classmethod
+    def build_producer(cls, compiler, source, output):
+        timeout = int(os.environ.get('CMD_TIMEOUT', '900'))
+        print(f'I start {output.name} with {compiler} and a {timeout}s deadline.', flush=True)
+        started = time.monotonic()
+        cls.command(ROOT / 'bin' / compiler, source, '-o', output, timeout=timeout)
+        print(f'I built {output.name} in {time.monotonic() - started:.1f}s.', flush=True)
 
     @classmethod
     def tearDownClass(cls):
