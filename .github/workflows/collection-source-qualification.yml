@@ -16,8 +16,10 @@ on:
       - tests/test_byte_conversion_contracts.py
       - tests/test_bytes_conversion.nano
       - tests/test_async_source_contracts.py
+      - tests/test_legacy_bang_contracts.py
       - tests/test_direct_function_import_visibility.py
       - tests/test_async.nano
+      - tests/test_symbol_scoping.nano
       - tests/unit/test_match_orpatterns.nano
       - tests/test_hashmap_set_advanced.nano
       - modules/std/collections/**
@@ -192,6 +194,22 @@ jobs:
           fi
           exit "$status"
 
+      - name: Verify standalone bang through both seeds and both fresh stages
+        if: always() && steps.bootstrap.outcome == 'success'
+        run: |
+          set -o pipefail
+          export NANO_NATIVE_TEST_CC="$CC"
+          evidence=.test_output/collection-qualification
+          status=0
+          python3 -m unittest -v tests.test_legacy_bang_contracts.CSeedBangContracts \
+            2>&1 | tee "$evidence/bang-seeds.log" || status=1
+          for stage in 1 2; do
+            NANO_BANG_COMPILER="$PWD/bin/nanoc_stage$stage" \
+              python3 -m unittest -v tests.test_legacy_bang_contracts.SourceBangContracts \
+              2>&1 | tee "$evidence/bang-stage$stage.log" || status=1
+          done
+          exit "$status"
+
       - name: Verify direct function import visibility
         if: always() && steps.bootstrap.outcome != 'skipped'
         run: |
@@ -216,6 +234,10 @@ jobs:
             .test_output/async-*/**/*.jsonl
             .test_output/async-*/**/*.stdout
             .test_output/async-*/**/*.stderr
+            .test_output/bang-*/**/*.json
+            .test_output/bang-*/**/*.jsonl
+            .test_output/bang-*/**/*.stdout
+            .test_output/bang-*/**/*.stderr
             .test_output/retirement/capture-toolchain.json
             bin/nanoc_bootstrap.json
             obj/bootstrap-nanoisa/run-*/manifest.json

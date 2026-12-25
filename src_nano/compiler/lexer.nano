@@ -742,6 +742,11 @@ pub fn tokenize_string(source: string, file_name: string, diags: List<CompilerDi
                     }
                 } else {
                     set column (- (+ i 1) line_start)
+                    if (and (== c 33) (or (>= (+ i 1) len) (!= (char_at source (+ i 1)) 61))) {
+                        (push_tok tokens LexerTokenType.TOKEN_NOT "!" line column)
+                        set i (+ i 1)
+                        continue
+                    }
                     if (and (== c 124) (or (>= (+ i 1) len) (!= (char_at source (+ i 1)) 62))) {
                         (push_tok tokens LexerTokenType.TOKEN_BAR "" line column)
                         set i (+ i 1)
@@ -962,6 +967,33 @@ shadow tokenize_file {
 }
 
 shadow tokenize_string {
+    let bang_diags: List<CompilerDiagnostic> = (diag_list_new)
+    let bangs: List<LexerToken> = (tokenize_string "not\n  !!==!" "bang.nano" bang_diags)
+    assert (not (diag_list_has_errors bang_diags))
+    assert (== (list_LexerToken_length bangs) 6)
+    let keyword_not: LexerToken = (list_LexerToken_get bangs 0)
+    assert (== keyword_not.token_type LexerTokenType.TOKEN_NOT)
+    assert (== keyword_not.value "not")
+    let first_bang: LexerToken = (list_LexerToken_get bangs 1)
+    assert (== first_bang.token_type LexerTokenType.TOKEN_NOT)
+    assert (== first_bang.value "!")
+    assert (== first_bang.line 2)
+    assert (== first_bang.column 3)
+    let inequality: LexerToken = (list_LexerToken_get bangs 2)
+    assert (== inequality.token_type LexerTokenType.TOKEN_NE)
+    assert (== inequality.value "")
+    assert (== inequality.line 2)
+    assert (== inequality.column 4)
+    let assignment: LexerToken = (list_LexerToken_get bangs 3)
+    assert (== assignment.token_type LexerTokenType.TOKEN_ASSIGN)
+    assert (== assignment.column 6)
+    let final_bang: LexerToken = (list_LexerToken_get bangs 4)
+    assert (== final_bang.token_type LexerTokenType.TOKEN_NOT)
+    assert (== final_bang.value "!")
+    assert (== final_bang.line 2)
+    assert (== final_bang.column 7)
+    assert (== (list_LexerToken_get bangs 5).token_type LexerTokenType.TOKEN_EOF)
+
     let async_diags: List<CompilerDiagnostic> = (diag_list_new)
     let async_tokens: List<LexerToken> = (tokenize_string "async\n await async_value awaitable" "async.nano" async_diags)
     assert (not (diag_list_has_errors async_diags))

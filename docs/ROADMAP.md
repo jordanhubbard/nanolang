@@ -65,6 +65,14 @@ records the download, checksum, package metadata and Debian quickstart.
 - [ ] Under #1695 I migrate the site links that #1693 resolves against the pre-cleanup Git tree before I remove the tree from public history. I verify the replacement evidence destinations and run `make docs-site-check` in a fresh shallow checkout after the rewrite rehearsal.
 - [ ] Under #1695 I publish the authorized rewrite, verify the remote refs and fixture bytes in a fresh clone, and record the full clone sizes before and after cutover.
 
+## My standalone bang source routes (#1108)
+
+- [x] I retain the original `tests/test_symbol_scoping.nano` at Git blob `05c3ca8b74bf03204e2c9c85e31d24edae0a6839`. In my [original four-route audit](https://github.com/jordanhubbard/nanolang/actions/runs/42475960040) at `c003d0d9776cbef3368ee685fe2260b24a7cd8e5`, both seeds pass the whole fixture and both fresh stages report `Failed to tokenize input file` at the lexer boundary. I retain `if (!(blend_matches_expectation))` and the [original diagnostics and route records](https://github.com/jordanhubbard/nanolang/tree/7d020ab46/docs/evidence/fresh-source-contracts-20261108/c003-full).
+- [x] I retain the original [GCC and Clang component run](https://github.com/jordanhubbard/nanolang/actions/runs/42489536520) at `f16e0233be86c93600420b4cbbec8b760f2fe46c`. My [four-route replay](https://github.com/jordanhubbard/nanolang/tree/7d020ab46/docs/evidence/fresh-source-contracts-20261108/f16-full) at that pin retains the 237 ordered identities on each route and passes the whole scoping fixture on all four. Both seeds pass 237 and both fresh stages pass 206.
+- [x] I port my standalone `TOKEN_NOT` with value `!` from [draft #1111](https://github.com/jordanhubbard/nanolang/pull/1111) under #1081. My lexer shadows check adjacent operators and a terminal bang. My parser shadows check the canonical `not` identity for four unary spellings. I retain my separate effect-row parser and checker rules.
+- [x] I verify logical negation, wrong-typed operands, prior-output preservation and the unchanged whole fixture through my native C seed and my VM seed, including sanitized native execution of the VM seed products.
+- [ ] I require the current-tree fresh Stage 1 and Stage 2 results for the same controls, with both native and VM execution. I retain my original selection, deadlines and complete component gates. The Ubuntu 26.04 host refuses compiler input capture under [#1157](https://github.com/jordanhubbard/nanolang/issues/1157). I use the qualified Ubuntu 24.04 GCC/binutils pair for a local replay.
+
 ## My binary-string source routes (#1114)
 
 - [x] I retain the original `tests/test_bstring.nano` at blob `e214bf429c66ab3750e12787b522f05848b07159`. In [the original four-route audit](https://github.com/jordanhubbard/nanolang/actions/runs/42492701660) at `9c6312a3d`, both seeds pass the fixture, and both fresh stages refuse STRING results at explicit BSTRING bindings.
