@@ -5079,3 +5079,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T04:41:39Z] I independently verify the native projection refusal and prior executable preservation at the exact PR #1168 candidate (#1797). (task:01a2ab42, by:Software Engineer/software_engineer)
 - [2026-12-25T04:42:13Z] I reverify the Ubuntu Clang 21.1.8 report and retain selected assembler objects and debug evidence under #1159. (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T04:43:33Z] I isolate inherited sanitizer reports at my original evaluator match assertion and verify the focused HashMap gate on the stacked repair (#1295, #1149). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-25T04:44:43Z] I verify explicit installed-stage NanoISA on my mixed affine module-identity corpus with paired execution and producer-output refusal checks. (task:01a274ef, by:Software Engineer/software_engineer)
