@@ -5262,3 +5262,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T14:58:45Z] I preserve imported record annotations beside same-named local enums in both C producers (task:01a2ad95, by:Software Engineer/software_engineer)
 - [2026-12-25T15:06:37Z] I archive the computed-call fixtures and replay logs and record the pending hosted receipts for #1086 (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T15:09:30Z] I run my checked C shadow argument carrier regressions from my unit gate (#1085). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-25T15:10:55Z] I reproduce the historical STRING operand acceptance, verify refusal and prior-output preservation with fresh C providers, and retain the remaining platform and index gates (#1084, #1837). (task:01a274ef, by:Software Engineer/software_engineer)
