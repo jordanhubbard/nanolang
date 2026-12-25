@@ -5077,6 +5077,14 @@ test-byte-conversion-stages: bootstrap3 nano_virt nano_vm nvm2c nvm2c-runtime
 	NANO_BYTE_COMPILER=$(CURDIR)/$(NANOC_STAGE2) python3 -m unittest -v tests.test_byte_conversion_contracts.SourceByteConversion
 
 test-units: test-byte-conversion-cseed
+.PHONY: test-uppercase-condition-contracts test-uppercase-condition-fresh
+test-uppercase-condition-contracts: $(BIN_DIR)/nanoc_match_or_source nano_virt nano_vm nvm2c nvm2c-runtime
+	python3 -m unittest -v tests.test_uppercase_condition_contracts tests.test_source_checker_component
+
+test-uppercase-condition-fresh: bootstrap3 nano_vm nvm2c nvm2c-runtime
+	NANO_UPPERCASE_COMPILER=$(CURDIR)/$(NANOC_STAGE1) python3 -m unittest -v tests.test_uppercase_condition_contracts.SourceUppercaseConditions
+	NANO_UPPERCASE_COMPILER=$(CURDIR)/$(NANOC_STAGE2) python3 -m unittest -v tests.test_uppercase_condition_contracts.SourceUppercaseConditions
+
 # I exercise my original sorting fixture through both seeds and my Nano source compiler.
 .PHONY: test-array-sort-cseed test-array-sort-contracts test-array-sort-fresh test-array-sort-checker
 test-array-sort-cseed: $(COMPILER_C) nano_virt nano_vm nvm2c nvm2c-runtime

@@ -108,6 +108,23 @@ fn check_byte_conversion_contracts() -> void {
 }
 shadow check_byte_conversion_contracts { (check_byte_conversion_contracts) }
 
+fn check_uppercase_parser_contracts() -> void {
+    let bodies: array<string> = ["return 1", "let value:int=1 return value", "if true {return 1}", "while false {}", "for index in (range 0 1) {}"]
+    for body in bodies {
+        let source: string = (+ "fn choose(FLAG:bool)->int{if FLAG {" (+ body "} return 0} fn main()->int{return 0}"))
+        let tokens: List<LexerToken> = (tokenize_string source "native-condition.nano" (list_CompilerDiagnostic_new))
+        let parsed: Parser = (parse_program tokens (list_LexerToken_length tokens) "native-condition.nano")
+        assert (not parsed.has_error)
+        let condition: ASTIf = (parser_get_if parsed (- (parser_get_if_count parsed) 1))
+        assert (== condition.condition_type ParseNodeType.PNODE_IDENTIFIER)
+        assert (== (parser_get_identifier parsed condition.condition).name "FLAG")
+        let checked: TypecheckPhaseOutput = (typecheck_phase parsed "native-condition.nano")
+        assert (not checked.had_error) assert (== checked.environment.error_count 0)
+        assert (== (list_CompilerDiagnostic_length checked.diagnostics) 0)
+    }
+}
+shadow check_uppercase_parser_contracts { (check_uppercase_parser_contracts) }
+
 fn check_legacy_bang_contracts() -> void {
     let diags: List<CompilerDiagnostic> = (list_CompilerDiagnostic_new)
     let tokens: List<LexerToken> = (tokenize_string "!\n!= !true not false" "native-bang.nano" diags)
@@ -161,6 +178,7 @@ fn main() -> int {
     (check_bstring_type_contracts)
     (check_byte_conversion_contracts)
     (check_array_sort_contracts)
+    (check_uppercase_parser_contracts)
     (check_legacy_bang_contracts)
     (println "I passed my checker entry assertions.")
     return 0

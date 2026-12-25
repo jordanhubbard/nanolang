@@ -29,6 +29,8 @@ on:
       - tests/test_bytes_conversion.nano
       - tests/test_async_source_contracts.py
       - tests/test_legacy_bang_contracts.py
+      - tests/test_uppercase_condition_contracts.py
+      - tests/test_top_level_constants.nano
       - tests/test_source_checker_component.py
       - tests/test_embedded_nano_identifiers.py
       - tests/nanoisa/fixture_identifier_lexer.c
@@ -123,7 +125,7 @@ jobs:
             2>&1 | tee .test_output/collection-qualification/bootstrap.log
           shasum -a 256 bin/{nanoc_c,nano_virt,nano_vm,nvm2c,nanoisa,nano_aot_runtime.o,nanoc_seed.nvm,nanoc_stage{1,2},nanoc_stage{1,2}.nvm} \
             tests/test_hashmap_set_advanced.nano tests/test_async.nano tests/unit/test_match_orpatterns.nano \
-            tests/test_stdlib_arrays.nano tests/test_symbol_scoping.nano src_nano/compiler/lexer.nano \
+            tests/test_stdlib_arrays.nano tests/test_symbol_scoping.nano tests/test_top_level_constants.nano src_nano/compiler/lexer.nano \
             > .test_output/collection-qualification/products.sha256
 
       - name: Verify standalone bang through both seeds and both fresh stages
@@ -141,6 +143,24 @@ jobs:
             NANO_BANG_COMPILER="$PWD/bin/nanoc_stage$stage" \
               python3 -m unittest -v tests.test_legacy_bang_contracts.SourceBangContracts \
                 2>&1 | tee "$evidence/bang-stage$stage.log" || status=1
+          done
+          exit "$status"
+
+      - name: Verify uppercase conditions through both seeds and both fresh stages
+        if: always() && steps.bootstrap.outcome == 'success'
+        timeout-minutes: 45
+        run: |
+          set -o pipefail
+          export NANO_NATIVE_TEST_CC="$CC"
+          export NANO_SHADOW_TIMEOUT_SECONDS=120 NANO_SHADOW_TRACE=1
+          evidence=.test_output/collection-qualification
+          status=0
+          python3 -m unittest -v tests.test_uppercase_condition_contracts.CSeedUppercaseConditions \
+            2>&1 | tee "$evidence/uppercase-seeds.log" || status=1
+          for stage in 1 2; do
+            NANO_UPPERCASE_COMPILER="$PWD/bin/nanoc_stage$stage" \
+              python3 -m unittest -v tests.test_uppercase_condition_contracts.SourceUppercaseConditions \
+                2>&1 | tee "$evidence/uppercase-stage$stage.log" || status=1
           done
           exit "$status"
 
@@ -295,6 +315,8 @@ jobs:
               2>&1 | tee "$evidence/match-or-source-build.log"; then
             python3 -m unittest -v tests.test_match_or_source_contracts.SourceOrPatternContracts \
               2>&1 | tee "$evidence/match-or-source.log" || status=1
+            python3 -m unittest -v tests.test_uppercase_condition_contracts.SourceUppercaseConditions \
+              2>&1 | tee "$evidence/uppercase-source.log" || status=1
           else
             status=1
           fi
@@ -369,6 +391,7 @@ jobs:
             .test_output/bang-*/**/*.jsonl
             .test_output/bang-*/**/*.stdout
             .test_output/bang-*/**/*.stderr
+            .test_output/uppercase-*/
             .test_output/source-checker-component/**/*.json
             .test_output/source-checker-component/**/*.jsonl
             .test_output/source-checker-component/**/*.stdout

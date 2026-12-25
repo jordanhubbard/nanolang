@@ -5162,3 +5162,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T08:33:03Z] Reject overflowing GC allocation and string-length sizes before allocation or registration, retain ASan/UBSan baseline evidence, and add boundary controls (#1118). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T08:33:37Z] Release owned callable arguments in computed and module-qualified calls and adopt call-returned callables in the C interpreter (#1140). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T08:39:24Z] Restore typed inline match operands for array_concat in my C and VM seeds (#1817). (task:01a2ac3b, by:Software Engineer/software_engineer)
+- [2026-12-25T08:40:38Z] I preserve uppercase conditions before my five existing statement-block heads and exercise the unchanged constants fixture across compiler routes (#1107). (task:01a274ef, by:Software Engineer/software_engineer)
