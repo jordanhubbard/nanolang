@@ -8,6 +8,8 @@ on:
       - scripts/qualify_collection_corpus.py
       - tests/test_qualify_collection_corpus.py
       - tests/test_collection_source_routes.py
+      - tests/test_cast_float_contracts.py
+      - tests/test_casting.nano
       - tests/test_cseed_extern_unsafe_context.py
       - tests/test_private_imported_records.py
       - tests/nl_functions_audio_examples_default_args.nano
@@ -163,7 +165,7 @@ jobs:
           make -f Makefile.gnu -j2 CC="$CC" bootstrap3 nano_virt nano_vm nvm2c nvm2c-runtime \
             2>&1 | tee .test_output/collection-qualification/bootstrap.log
           shasum -a 256 bin/{nanoc_c,nano_virt,nano_vm,nvm2c,nanoisa,nano_aot_runtime.o,nanoc_seed.nvm,nanoc_stage{1,2},nanoc_stage{1,2}.nvm} \
-            tests/test_hashmap_set_advanced.nano tests/test_async.nano tests/unit/test_match_orpatterns.nano \
+            tests/test_hashmap_set_advanced.nano tests/test_async.nano tests/test_casting.nano tests/unit/test_match_orpatterns.nano \
             tests/test_stdlib_arrays.nano tests/test_stdlib_strings.nano tests/test_symbol_scoping.nano tests/test_top_level_constants.nano src_nano/compiler/lexer.nano \
             > .test_output/collection-qualification/products.sha256
 
@@ -218,6 +220,19 @@ jobs:
           fi
           exit "$status"
 
+      - name: Verify original casting and conversion controls through both seeds and fresh stages
+        if: always() && steps.bootstrap.outcome == 'success'
+        env:
+          CMD_TIMEOUT: '1800'
+          BOOTSTRAP_NANOISA_TIMEOUT: '5400'
+          NANO_SHADOW_TIMEOUT_SECONDS: '120'
+        run: |
+          set -o pipefail
+          NANO_NATIVE_TEST_CC="$CC" python3 -m unittest -v tests.test_cast_float_contracts.CSeedCastFloatContracts \
+            2>&1 | tee .test_output/collection-qualification/cast-float-seeds.log
+          make -f Makefile.gnu CC="$CC" test-cast-float-fresh \
+            2>&1 | tee .test_output/collection-qualification/cast-float-fresh.log
+
       - name: Apply the source 869 acceptance contract through the four producer routes
         if: always() && steps.bootstrap.outcome == 'success'
         timeout-minutes: 180
@@ -231,6 +246,7 @@ jobs:
           path: |
             .test_output/collection-qualification/
             .test_output/collection-source-routes/
+            .test_output/cast-float-*/
             .test_output/collection-original-corpus/
             bin/nanoc_bootstrap.json
             bin/nanoc_seed.nvm

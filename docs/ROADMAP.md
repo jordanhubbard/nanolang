@@ -84,6 +84,13 @@ records the download, checksum, package metadata and Debian quickstart.
   - [x] I pass my Linux C parser, checker and alias gates. My translator passes 2,479 execution, 3,334 shape and 492 callable checks.
   - [ ] I track the native C seed's ten-second compiler-shadow deadline under [#1298](https://github.com/jordanhubbard/nanolang/issues/1298). I retain the local default-deadline refusal and keep my 120-second diagnostic run separate.
 
+## My source float conversion (#1095)
+
+- [x] I retain the unchanged `tests/test_casting.nano` at Git blob `6d5b564ec368ebe95fa584fada7543a761a71f58`. Both C routes pass and both fresh stages refuse the declared float return at `78d5181ac15116d3928c96a3409f5b574154cc4d` in [the original audit](https://github.com/jordanhubbard/nanolang/actions/runs/42459016161). I retain the later [C frontend conversion qualification](https://github.com/jordanhubbard/nanolang/issues/1095#issuecomment-6720096572).
+- [x] I retain FLOAT metadata, check one ANY operand and lower its value once to CAST_FLOAT. I preserve lexical callees and use my existing consumer conversions and fallback.
+- [ ] I verify the unchanged output and binary64, fallback and refusal controls through both C routes, both fresh stages, NanoVM and sanitized C AOT. I keep complete original-corpus and integrated Linux and Apple qualification under [#1081](https://github.com/jordanhubbard/nanolang/issues/1081).
+  - [x] I pass ten Linux methods through my C routes and my C-created Nano compiler. My VM and ASan/UBSan C AOT runs match the original output at `-O0` and `-O2`. My direct C seed retains its original `42` spelling for the float, and my NanoISA routes retain `42.0`.
+
 ## My runtime-template format source routes (#1097)
 
 - [x] Under [#1097](https://github.com/jordanhubbard/nanolang/issues/1097) I retain `tests/test_format.nano` at Git blob `c654441dd22edc5553f0dd3265706d218d27bf0c`. Both stages report `I cannot lower this checked program: string concat needs two strings` in [the original 78d audit](https://github.com/jordanhubbard/nanolang/actions/runs/42459016161). Both C frontend jobs run the entire unchanged fixture in NanoVM before refusing the raw `vm_format` array import in [my native baseline](https://github.com/jordanhubbard/nanolang/blob/45b40552b5f24683a8bfc862edff0365a48bb0c5/docs/evidence/format-source-20261108/baseline-a44/README.md).

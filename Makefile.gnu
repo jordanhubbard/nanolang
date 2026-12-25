@@ -5117,6 +5117,14 @@ test-character-builtin-fresh: bootstrap3 nano_vm nvm2c nvm2c-runtime $(BIN_DIR)/
 test-legacy-par-let-contracts: $(BIN_DIR)/nanoc_match_or_source nano_virt nano_vm nvm2c nvm2c-runtime nanoisa_dump
 	NANO_NATIVE_TEST_CC="$(CC)" python3 -m unittest -v tests.test_legacy_par_let_contracts
 
+.PHONY: test-cast-float-contracts test-cast-float-fresh
+test-cast-float-contracts: $(BIN_DIR)/nanoc_match_or_source nano_virt nano_vm nvm2c nvm2c-runtime $(BIN_DIR)/nanoisa
+	NANO_NATIVE_TEST_CC="$(CC)" python3 -m unittest -v tests.test_cast_float_contracts
+
+test-cast-float-fresh: bootstrap3 nano_virt nano_vm nvm2c nvm2c-runtime $(BIN_DIR)/nanoisa
+	NANO_NATIVE_TEST_CC="$(CC)" NANO_CAST_FLOAT_COMPILER=$(CURDIR)/$(NANOC_STAGE1) python3 -m unittest -v tests.test_cast_float_contracts.SourceCastFloatContracts
+	NANO_NATIVE_TEST_CC="$(CC)" NANO_CAST_FLOAT_COMPILER=$(CURDIR)/$(NANOC_STAGE2) python3 -m unittest -v tests.test_cast_float_contracts.SourceCastFloatContracts
+
 .PHONY: test-format-source-contracts test-format-source-fresh
 test-format-source-contracts: $(BIN_DIR)/nanoc_match_or_source nano_virt nano_vm nvm2c nvm2c-runtime $(BIN_DIR)/nanoisa
 	python3 -m unittest -v tests.test_format_source_contracts

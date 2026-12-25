@@ -6151,6 +6151,9 @@ fn check_expr_node(parser: Parser, node_id: int, node_type: int, symbols: array<
         if (and array_search (< idx 0)) {
             return (check_array_search_builtin parser call_node fn_name symbols diags file_name)
         }
+        if (and (and (== fn_name "cast_float") (< idx 0)) (!= call_node.arg_count 1)) {
+            (Diagnostics.diag_list_add diags (Diagnostics.diag_typecheck_error "E0010" "I require one value argument for cast_float." (Diagnostics.diag_location file_name call_node.line call_node.column)))
+        }
         let mut builtin_type: NSType = (check_builtin_function fn_name)
         if (and (or (>= string_arity 0) (== fn_name "str_trim")) (>= idx 0)) { set builtin_type (type_unknown_named fn_name) }
         if (!= character_result "") { set builtin_type (type_unknown_named fn_name) }
@@ -6159,7 +6162,7 @@ fn check_expr_node(parser: Parser, node_id: int, node_type: int, symbols: array<
             set builtin_type (type_unknown_named fn_name)
         }
         if byte_conversion { set builtin_type (type_unknown_named fn_name) }
-        if (and (== fn_name "string_to_float") (>= idx 0)) {
+        if (and (or (== fn_name "string_to_float") (== fn_name "cast_float")) (>= idx 0)) {
             set builtin_type (type_unknown_named fn_name)
         }
         # I keep bound mutation names on the ordinary symbol-checking path.
@@ -6507,6 +6510,20 @@ fn check_expr_node(parser: Parser, node_id: int, node_type: int, symbols: array<
 }
 
 shadow check_expr_node {
+    let cast: Parser = (resource_test_parser "fn convert(values:array<int>)->float{return (cast_float values)}")
+    assert (not cast.has_error)
+    assert (not (typecheck_phase cast "cast.nano").had_error)
+    let cast_diags: List<CompilerDiagnostic> = (list_CompilerDiagnostic_new)
+    let cast_symbols: array<Symbol> = [(symbol_new "values" (type_array TypeKind.TYPE_INT "") false false 0 (empty_param_types) (type_void))]
+    assert (== (check_expr_node cast 0 ParseNodeType.PNODE_CALL cast_symbols cast_diags "cast.nano").kind TypeKind.TYPE_FLOAT)
+    let bound_cast: Parser = (resource_test_parser "fn word(value:int)->string{return \"kept\"} fn convert()->string{let cast_float:fn(int)->string=word return (cast_float 7)}")
+    assert (not bound_cast.has_error)
+    assert (not (typecheck_phase bound_cast "cast.nano").had_error)
+    for source in ["fn convert()->float{return (cast_float)}", "fn convert()->float{return (cast_float 1 2)}"] {
+        let malformed: Parser = (resource_test_parser source)
+        assert (not malformed.has_error)
+        assert (typecheck_phase malformed "cast.nano").had_error
+    }
     let character: Parser = (resource_test_parser "fn same(value:string)->string{return value} fn main()->int{assert (is_digit 48) assert (== (char_to_upper 97) 65) let is_digit:fn(string)->string=same assert (== (is_digit \"ok\") \"ok\") return 0}")
     assert (not character.has_error)
     assert (not (typecheck_phase character "character.nano").had_error)
