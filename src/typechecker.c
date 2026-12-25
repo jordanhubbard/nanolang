@@ -897,11 +897,12 @@ static void register_native_union_context(Environment *env, const TypeInfo *info
 /* I resolve payload annotations and retain owned constructor context. */
 static bool indirect_argument_matches(ASTNode *, Environment *, const TypeInfo *, Type, int);
 
-/* I pass the context through the value paths of control-flow expressions. */
-static bool context_follows_value_paths(const ASTNode *value) {
+/* I pass the context to expressions that check their own result paths. */
+static bool expression_checks_result_context(ASTNode *value, Environment *env) {
     return value->type == AST_IF || value->type == AST_COND ||
            value->type == AST_MATCH || value->type == AST_BLOCK ||
-           value->type == AST_RETURN;
+           value->type == AST_RETURN ||
+           !strcmp(env_array_operation(env, value), "array_concat");
 }
 
 static void check_concrete_union_arrays(Environment *env, const TypeInfo *expected,
@@ -929,7 +930,7 @@ static void check_concrete_union_arrays(Environment *env, const TypeInfo *expect
             "I cannot resolve this deeply nested payload context.", "Reduce the nesting depth.");
         return;
     }
-    if (context_follows_value_paths(value)) {
+    if (expression_checks_result_context(value, env)) {
         check_expression_with_context(value, env, expected, depth);
         return;
     }
@@ -1543,7 +1544,7 @@ static Type infer_array_element_type(ASTNode *array_expr, Environment *env) {
         const char *name = array_expr->as.call.name;
         if (!strcmp(env_array_operation(env, array_expr), "filter") && array_expr->as.call.arg_count == 2)
             return infer_array_element_type(array_expr->as.call.args[0], env);
-        if ((array_keeps_receiver_elements(name) || !strcmp(name, "array_concat")) &&
+        if (array_keeps_receiver_elements(name) &&
             !env_get_var_visible_at(env, name, array_expr->line, array_expr->column)) {
             Function *function = env_get_function_at(env, name, array_expr->line, array_expr->column);
             if (!function || (!function->body && !function->is_extern))
@@ -1691,15 +1692,6 @@ static TypeInfo *copy_generic_argument_info(ASTNode *expr, Environment *env, uns
             }
             if (array_keeps_receiver_elements(name))
                 return copy_generic_argument_info(expr->as.call.args[0], env, depth + 1);
-            if (!strcmp(name, "array_concat") && expr->as.call.arg_count == 2) {
-                TypeInfo *left = copy_generic_argument_info(expr->as.call.args[0], env, depth + 1);
-                TypeInfo *right = copy_generic_argument_info(expr->as.call.args[1], env, depth + 1);
-                bool matches = reduce_types_exact(left, right, env, 0);
-                free_payload_type_info(right);
-                if (matches) return left;
-                free_payload_type_info(left);
-                return NULL;
-            }
             if (!strcmp(name, "array_new") && expr->as.call.arg_count == 2)
                 initializer = expr->as.call.args[1];
         }
@@ -1887,7 +1879,7 @@ static Type check_expression_with_context(ASTNode *expr, Environment *env,
     }
 
     const TypeInfo *value_context = NULL;
-    if (expected && context_follows_value_paths(expr) && expected->base_type != TYPE_FUNCTION &&
+    if (expected && expression_checks_result_context(expr, env) && expected->base_type != TYPE_FUNCTION &&
         depth <= 128) {
         register_native_union_context(env, expected, 0);
         value_context = expected;
@@ -2512,6 +2504,63 @@ static Type check_array_sort_call(ASTNode *call, Environment *env, const TypeInf
     } else {
         free_function_signature(call->as.call.checked_signature);
         call->as.call.checked_signature = signature;
+    }
+    return TYPE_ARRAY;
+}
+
+/* I reuse the nonempty operand or result annotation to type an empty literal. */
+static Type check_array_concat_call(ASTNode *call, Environment *env, const TypeInfo *expected) {
+    if (call->as.call.arg_count != 2) {
+        emit_context_error("E003 ARITY MISMATCH", call->line, call->column, 1,
+            "I require exactly two operands for array_concat.", "Pass two arrays.");
+        return TYPE_UNKNOWN;
+    }
+
+    bool empty[2];
+    TypeInfo *operand[2] = {NULL, NULL};
+    for (int i = 0; i < 2; i++) {
+        ASTNode *arg = call->as.call.args[i];
+        empty[i] = arg->type == AST_ARRAY_LITERAL && !arg->as.array_literal.element_count;
+        if (!empty[i]) operand[i] = copy_generic_argument_info(arg, env, 0);
+    }
+    TypeInfo integer = {.base_type = TYPE_INT};
+    TypeInfo default_array = {.base_type = TYPE_ARRAY, .element_type = &integer};
+    FunctionSignature *previous = call->as.call.checked_signature;
+    const TypeInfo *array = empty[0] ? operand[1] : operand[0];
+    if (empty[0] && empty[1]) {
+        if (expected && expected->base_type == TYPE_ARRAY)
+            array = expected;
+        else
+            array = previous ? previous->return_type_info : &default_array;
+    }
+
+    bool valid = array && array->base_type == TYPE_ARRAY && reduce_types_exact(array, array, env, 0) &&
+        (empty[1] || reduce_types_exact(array, operand[1], env, 0)) &&
+        (!expected || expected->base_type != TYPE_ARRAY || reduce_types_exact(array, expected, env, 0));
+    if (valid) {
+        for (int i = 0; i < 2; i++) {
+            if (!empty[i]) continue;
+            ASTNode *arg = call->as.call.args[i];
+            arg->as.array_literal.element_type = array->element_type->base_type;
+            arg->as.array_literal.has_element_annotation = true;
+        }
+        Type params[] = {TYPE_ARRAY, TYPE_ARRAY};
+        FunctionSignature *signature = create_function_signature(params, 2, TYPE_ARRAY);
+        signature->return_type_info = copy_payload_type_info(array);
+        if (previous && function_signatures_equal(previous, signature)) {
+            free_function_signature(signature);
+        } else {
+            free_function_signature(previous);
+            call->as.call.checked_signature = signature;
+        }
+    }
+    free_payload_type_info(operand[0]);
+    free_payload_type_info(operand[1]);
+    if (!valid) {
+        emit_context_error("E001 TYPE MISMATCH", call->line, call->column, 1,
+            "I require matching array element types for array_concat.",
+            "Use the same element type for both operands and the result.");
+        return TYPE_UNKNOWN;
     }
     return TYPE_ARRAY;
 }
@@ -3552,6 +3601,9 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
             if ((!func || (!func->body && !func->is_extern)) &&
                 !strcmp(expr->as.call.name, "array_sort"))
                 return check_array_sort_call(expr, env, value_context);
+
+            if (!strcmp(env_array_operation(env, expr), "array_concat"))
+                return check_array_concat_call(expr, env, value_context);
 
             if ((!func || (!func->body && !func->is_extern)) &&
                 (!strcmp(expr->as.call.name, "bytes_from_string") ||

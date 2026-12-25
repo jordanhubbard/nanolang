@@ -2778,6 +2778,8 @@ static void build_expr(WorkList *list, ASTNode *expr, Environment *env) {
                     static _Thread_local char buf[512];
                     snprintf(buf, sizeof(buf), "nl_%s", func_name);
                     mapped_name = buf;
+                } else if (strcmp(array_operation, "array_concat") == 0) {
+                    mapped_name = "dyn_array_concat";
                 } else {
                     mapped_name = map_function_name(mapped_name, env);
                 }

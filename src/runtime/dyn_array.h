@@ -112,6 +112,10 @@ void dyn_array_reserve(DynArray* arr, int64_t new_capacity);
 
 /* Clone array (deep copy) */
 DynArray* dyn_array_clone(DynArray* arr);
+
+/* I copy both arrays' element slots in order into a new array. */
+DynArray* dyn_array_concat(const DynArray* left, const DynArray* right);
+
 /* I sort a new scalar array. NaNs sort last; equal elements are not stable.
  * NULL reports invalid metadata, unsupported elements or allocation failure. */
 DynArray* dyn_array_sorted(DynArray* arr);

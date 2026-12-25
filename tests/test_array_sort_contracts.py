@@ -312,6 +312,106 @@ fn main() -> int {
             self.command(work, 'build-direct', [BIN / 'nanoc_c', source, '-o', native], build=True)
             self.command(work, 'run-direct', [native])
 
+    def exercise_direct_concat(self, source_text):
+        output = ROOT / '.test_output' / self.artifact_directory
+        output.mkdir(parents=True, exist_ok=True)
+        work = Path(tempfile.mkdtemp(prefix=self._testMethodName + '-', dir=output))
+        source, native = work / 'main.nano', work / 'main'
+        source.write_text(source_text)
+        self.command(work, 'build-direct', [BIN / 'nanoc_c', source, '-o', native], build=True)
+        self.command(work, 'run-direct', [native])
+
+    def test_direct_concat_issue_1817(self):
+        self.exercise_direct_concat('''fn main() -> int {
+    let combined: array<float> = (array_concat [1.5] [3.5, 2.5])
+    if (!= (at combined 1) 3.5) { return 1 }
+    return 0
+}
+''')
+
+    def test_direct_concat_keeps_typed_storage_and_both_inputs(self):
+        self.exercise_direct_concat('''struct Entry { value: int }
+
+fn main() -> int {
+    let left: array<string> = ["left"]
+    let right: array<string> = ["right"]
+    let joined = (array_concat left right)
+    let repeated = (array_concat left left)
+    (array_set joined 0 "new")
+    (array_set right 0 "changed")
+    assert (== (at joined 1) "right")
+    assert (== (at left 0) "left")
+    assert (== (array_length left) 1)
+    assert (== (array_length right) 1)
+    assert (== (array_length repeated) 2)
+    assert (== (at repeated 1) "left")
+
+    let empty: array<float> = []
+    let grows = (array_concat empty empty)
+    (array_push grows 2.5)
+    assert (== (array_length empty) 0)
+    assert (== (at (array_concat empty grows) 0) 2.5)
+    assert (== (at (array_concat grows empty) 0) 2.5)
+    assert (== (at (array_concat [] grows) 0) 2.5)
+    assert (== (at (array_concat grows []) 0) 2.5)
+    let literal_empty: array<float> = (array_concat [] [])
+    (array_push literal_empty 3.5)
+    assert (== (at literal_empty 0) 3.5)
+
+    let rows: array<array<float>> = (array_concat [[1.5]] [[2.5, 3.5]])
+    assert (== (at (at rows 1) 1) 3.5)
+
+    let entries: array<Entry> = (array_concat [] [])
+    let right_entries: array<Entry> = [Entry { value: 2 }]
+    let joined_entries: array<Entry> = (array_concat entries right_entries)
+    (array_push entries Entry { value: 1 })
+    let first: Entry = (at joined_entries 0)
+    assert (== first.value 2)
+    assert (== (array_length joined_entries) 1)
+    return 0
+}
+''')
+
+    def test_direct_concat_evaluates_operands_once_in_order(self):
+        self.exercise_direct_concat('''let mut trace: int = 0
+
+fn record_operand(value: int) -> array<int> {
+    set trace (+ (* trace 10) value)
+    return [value]
+}
+shadow record_operand {
+    set trace 0
+    assert (== (at (record_operand 3) 0) 3)
+    assert (== trace 3)
+}
+
+fn main() -> int {
+    let joined = (array_concat (record_operand 1) (record_operand 2))
+    assert (== trace 12)
+    assert (== (at joined 0) 1)
+    assert (== (at joined 1) 2)
+    let array_concat: fn(int) -> array<int> = record_operand
+    assert (== (at (array_concat 4) 0) 4)
+    assert (== trace 124)
+    return 0
+}
+''')
+
+    def test_concat_refuses_mismatched_types_before_publication(self):
+        for label, expression in {
+            'operands': '(array_concat [1.5] [2])',
+            'nonarray': '(array_concat 1 [2.5])',
+            'result': '(array_concat [1] [2])',
+        }.items():
+            with self.subTest(label=label):
+                source = f'''fn main() -> int {{
+    let result: array<float> = {expression}
+    return 0
+}}
+'''
+                result = OrPatternContracts.refuse(self, f'concat-{label}', source, direct=True)
+                self.assertIn('I require matching array element types for array_concat.', result.stderr)
+
     def test_composed_receivers_keep_their_storage_kind(self):
         self.exercise_seeds('''fn main() -> int {
     let floats: array<float> = (array_sort (array_reverse [1.5, 3.5, 2.5]))
