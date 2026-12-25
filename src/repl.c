@@ -739,10 +739,8 @@ static void cmd_reload(const char *path, Environment *env, ReplPrograms *program
         binding->global_declaration = live->global_declaration;
         binding->is_resource = live->is_resource;
         binding->resource_state = live->resource_state;
-        if (live->struct_type_name) {
-            free(binding->struct_type_name);
-            binding->struct_type_name = strdup(live->struct_type_name);
-        }
+        free(binding->struct_type_name);
+        binding->struct_type_name = live->struct_type_name ? strdup(live->struct_type_name) : NULL;
     }
 
     /* I lend the scratch checker signatures for functions outside the patch.
