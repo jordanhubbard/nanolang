@@ -1,0 +1,151 @@
+name: Service completion-clock qualification
+
+on:
+  push:
+    branches: [vteam/nanolang-work]
+    paths:
+      - '.github/workflows/service-clock-qualification.yml'
+      - 'scripts/qualification/read_service_1250.sh'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  services:
+    name: Service qualification (${{ matrix.runner }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, xcode-27]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Prepare the source receipt
+        run: |
+          receipt="$RUNNER_TEMP/service-1250"
+          mkdir -p "$receipt/results" "$receipt/products"
+          echo "SERVICE_RECEIPT=$receipt" >> "$GITHUB_ENV"
+          git rev-parse HEAD > "$receipt/source-commit"
+          git archive --format=tar --output="$receipt/source.tar" HEAD
+
+      - name: Install Linux prerequisites
+        if: runner.os == 'Linux'
+        timeout-minutes: 25
+        run: |
+          ./scripts/ci-apt-install.sh build-essential gcc-13 clang llvm pkg-config \
+            libssl-dev libffi-dev libsqlite3-dev libutf8proc-dev python3-yaml
+          echo "CC=gcc-13" >> "$GITHUB_ENV"
+
+      - name: Install Darwin prerequisites
+        if: runner.os == 'macOS'
+        timeout-minutes: 25
+        run: |
+          ./scripts/ci-brew-install.sh make llvm pkg-config openssl libffi sqlite utf8proc
+          llvm_prefix="$(brew --prefix llvm)"
+          echo "$llvm_prefix/bin" >> "$GITHUB_PATH"
+          echo "$(brew --prefix make)/libexec/gnubin" >> "$GITHUB_PATH"
+          echo "CC=$llvm_prefix/bin/clang" >> "$GITHUB_ENV"
+
+      - name: Record the host and compile the focused fault controls
+        run: |
+          {
+            uname -a
+            if [ "$RUNNER_OS" = Linux ]; then
+              test "$(uname -m)" = x86_64
+              cat /etc/os-release
+              as --version
+              shasum -a 256 "$(command -v as)"
+            else
+              test "$(uname -m)" = arm64
+              sw_vers
+              xcodebuild -version
+            fi
+            "$CC" --version
+            shasum -a 256 "$(command -v "$CC")"
+            python3 --version
+          } > "$SERVICE_RECEIPT/host"
+          status=0
+          env -u NANO_SHADOW_TIMEOUT_SECONDS make -f Makefile.gnu -k \
+            test-service-shadows test-native-compile-clock test-file-product-bridge \
+            2>&1 | tee "$SERVICE_RECEIPT/faults.log" || status=$?
+          echo "$status" > "$SERVICE_RECEIPT/results/faults"
+          exit "$status"
+
+      - name: Qualify both compiler generations
+        if: (success() || failure()) && env.CC != ''
+        timeout-minutes: 150
+        env:
+          BOOTSTRAP_NANOISA_TIMEOUT: '5400'
+          NANO_SHADOW_TIMEOUT_SECONDS: '120'
+        run: |
+          status=0
+          make -f Makefile.gnu -j2 bootstrap3 2>&1 | tee "$SERVICE_RECEIPT/bootstrap.log" || status=$?
+          echo "$status" > "$SERVICE_RECEIPT/results/bootstrap"
+          exit "$status"
+
+      - name: Run the original service cohorts
+        if: (success() || failure()) && env.CC != ''
+        timeout-minutes: 140
+        run: |
+          test -f "$SERVICE_RECEIPT/results/bootstrap"
+          test "$(cat "$SERVICE_RECEIPT/results/bootstrap")" = 0
+          export NANO_SERVICE_DRIVER_RETAIN=1 NANO_NATIVE_TEST_CC="$CC"
+          unset NANO_SHADOW_TIMEOUT_SECONDS
+          make -f Makefile.gnu -j2 bin/nano-resolver
+          status=0
+          TMPDIR="$SERVICE_RECEIPT/fixtures"
+          mkdir -p "$TMPDIR"
+          export TMPDIR
+          make -f Makefile.gnu -j2 -k --output-sync=target \
+            test-service-module test-file-source-inputs test-file-source-snapshots \
+            test-service-origins test-service-inputs test-c-service-inputs test-service-namespace \
+            test-service-bodies test-service-ownership test-service-lowering test-service-wire \
+            test-service-lowering-nano test-service-drivers test-nano-service-driver \
+            test-socket-service-source test-socket-service-drivers test-mixed-service-drivers \
+            test-service-strings test-websocket-service-source test-websocket-source-lowering \
+            test-service-link-flags test-websocket-service-network test-mixed-websocket-source \
+            test-publication-allocation \
+            test-service-drivers-sanitize test-service-lowering-sanitize test-c-service-inputs-sanitize \
+            test-service-namespace-sanitize test-service-bodies-sanitize test-service-ownership-sanitize \
+            2>&1 | tee "$SERVICE_RECEIPT/cohorts.log" || status=$?
+          echo "$status" > "$SERVICE_RECEIPT/results/cohorts"
+          exit "$status"
+
+      - name: Package the source, products, and logs
+        if: always()
+        run: |
+          test -s "$SERVICE_RECEIPT/source.tar"
+          git diff --exit-code HEAD -- .
+          for product in bin/{nanoc_c,nano_virt,nano_vm,nanoisa,nvm2c,nano-resolver,nano_as_capture.so,nano_aot_runtime.o,nanoc_seed.nvm,nanoc_stage1*,nanoc_stage2*,nanoc_bootstrap.json} \
+                         lib/libnano_{file,socket,services,websocket}_runtime.a \
+                         obj/{test_service_shadows,test_native_compile_clock,test_file_product_bridge}; do
+            if [ -f "$product" ]; then
+              mkdir -p "$SERVICE_RECEIPT/products/$(dirname "$product")"
+              cp -p "$product" "$SERVICE_RECEIPT/products/$product"
+            fi
+          done
+          cp scripts/qualification/read_service_1250.sh "$SERVICE_RECEIPT/read.sh"
+          cd "$SERVICE_RECEIPT"
+          find . -type f ! -path ./SHA256SUMS -exec shasum -a 256 {} + > SHA256SUMS
+          bash read.sh "$GITHUB_SHA"
+          tar -czf "$RUNNER_TEMP/service-1250.tar.gz" .
+          cd "$RUNNER_TEMP"
+          shasum -a 256 service-1250.tar.gz > service-1250.tar.gz.sha256
+
+      - name: Publish the checksummed receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: service-1250-${{ matrix.runner }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/service-1250.tar.gz
+            ${{ runner.temp }}/service-1250.tar.gz.sha256
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0
