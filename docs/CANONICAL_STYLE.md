@@ -408,10 +408,14 @@ I reject duplicate non-extern definitions within one file and unbound qualified
 calls before native or C-source publication, preserving prior output. My JSON
 codes are `M0001` and `M0002`; merged offsets are not original-file provenance.
 
+I bind only public ordinary functions from a declared dependency into an
+importer. Functions in the defining file can still call private helpers.
+I preserve legacy function binding for dependencies without a module declaration.
+
 This binding state belongs to one sequential compiler invocation; it is not
-reentrant. Private visibility, conflicting aliases within one importer,
-selective type aliases, colliding nominal module identities and foreign-name
-isolation remain open. I retain introspection facts by physical source path, including same-basename
+reentrant. Conflicting aliases within one importer, selective type aliases,
+colliding nominal module identities and foreign-name isolation remain open.
+I retain introspection facts by physical source path, including same-basename
 modules. I reject an ambiguous name-based introspection request when it is used. Qualification is not
 yet a universal isolation guarantee across my backends.
 

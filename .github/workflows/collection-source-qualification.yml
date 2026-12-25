@@ -9,12 +9,14 @@ on:
       - tests/test_collection_source_routes.py
       - tests/test_match_or_source_contracts.py
       - tests/test_async_source_contracts.py
+      - tests/test_direct_function_import_visibility.py
       - tests/test_async.nano
       - tests/unit/test_match_orpatterns.nano
       - tests/test_hashmap_set_advanced.nano
       - modules/std/collections/**
       - src_nano/compiler/nanoisa_codegen.nano
       - src_nano/compiler/lexer.nano
+      - src_nano/compiler/module_introspection.nano
       - src_nano/nanoc_v06.nano
       - src_nano/parser.nano
       - src_nano/typecheck.nano
@@ -118,6 +120,13 @@ jobs:
             done
           fi
           exit "$status"
+
+      - name: Verify direct function import visibility
+        if: always() && steps.bootstrap.outcome != 'skipped'
+        run: |
+          set -o pipefail
+          make -f Makefile.gnu -j2 test-direct-function-import-visibility \
+            2>&1 | tee .test_output/collection-qualification/direct-function-visibility.log
 
       - name: Run the original 237 cases through the four producer routes
         if: always() && steps.bootstrap.outcome == 'success'

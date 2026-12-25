@@ -5031,6 +5031,10 @@ test-async-cseed-contracts: nano_virt nano_vm nvm2c nvm2c-runtime
 test-async-source-contracts: test-async-cseed-contracts $(BIN_DIR)/nanoc_match_or_source
 	@python3 -m unittest -v tests.test_async_source_contracts.SourceAsyncContracts
 
+.PHONY: test-direct-function-import-visibility
+test-direct-function-import-visibility: $(BIN_DIR)/nanoc_match_or_source nano_virt nano_vm nvm2c nvm2c-runtime
+	@python3 -m unittest -v tests.test_direct_function_import_visibility
+
 test-units: test-nanoisa-emit-driver
 
 # #1105: checked U8/INT scalar arithmetic promotion through the source NanoISA emitter.

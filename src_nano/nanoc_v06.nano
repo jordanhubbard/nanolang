@@ -1379,6 +1379,7 @@ fn bind_merged_functions(parser: Parser, merge: MergeResult) -> bool {
             }
             set global (+ global 1)
         }
+        let declared: bool = (mi_declared_module path)
         let mut f: int = 0
         while (< f count) {
             if (== (at owners f) target_owner) {
@@ -1389,6 +1390,11 @@ fn bind_merged_functions(parser: Parser, merge: MergeResult) -> bool {
                     continue
                 }
                 let original: string = (at originals f)
+                # I use the declaring file's public inventory for ordinary bodies.
+                if (and declared (and (>= function.body 0) (not (mi_public_function path original)))) {
+                    set f (+ f 1)
+                    continue
+                }
                 let target: string = function.name
                 if (and imp.is_selective (not imp.is_wildcard)) {
                     let mut s: int = 0

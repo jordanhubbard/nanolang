@@ -5099,3 +5099,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T05:43:11Z] I release consumed interpreter record temporaries and verify their allocation and teardown boundaries (#1116). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T05:39:55Z] I retain synchronous scalar async and await through my source routes and add paired qualification for the original fixture (#1117). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T05:47:39Z] I record my grouped owned-union refusal and the evidence I require before extending admission (#1802). (task:01a2abb4, by:Software Engineer/software_engineer)
+- [2026-12-25T05:56:25Z] I retain ordinary function visibility in direct source imports from declared modules (#1806). (task:01a2abbe, by:Software Engineer/software_engineer)
