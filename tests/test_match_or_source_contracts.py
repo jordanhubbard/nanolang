@@ -17,6 +17,8 @@ ORIGINAL_SHA256 = "82b85e11f7cb88d32431db859adb16b01e26778db319fe8cb6675102ab870
 
 
 class OrPatternContracts:
+    direct_seed = False
+
     def command(self, work, label, argv, *, build=False, accepted=True):
         result = run_captured(argv, cwd=ROOT, text=True, timeout=60, build=build)
         (work / (label + ".stdout")).write_text(result.stdout)
@@ -28,7 +30,7 @@ class OrPatternContracts:
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         return result
 
-    def exercise(self, source, expected='', *, source_path=None):
+    def exercise(self, source, expected='', *, source_path=None, check_direct=False):
         output = ROOT/'.test_output'/self.artifact_directory
         output.mkdir(parents=True, exist_ok=True)
         work = Path(tempfile.mkdtemp(prefix=self._testMethodName+'-', dir=output))
@@ -37,6 +39,8 @@ class OrPatternContracts:
             path.write_text(source)
         providers = [path, self.compiler, ROOT/'bin/nano_vm', ROOT/'bin/nvm2c',
                      ROOT/'bin/nano_aot_runtime.o']
+        if self.direct_seed and check_direct:
+            providers.append(BIN / "nanoc_c")
         before = {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in providers}
         module, generated = work/'program.nvm', work/'program.c'
         products = []
@@ -60,6 +64,15 @@ class OrPatternContracts:
                 after = hashlib.sha256(product.read_bytes()).hexdigest()
                 self.assertEqual(pin, after)
                 products.append({'path': str(product), 'before': pin, 'after': after})
+            if self.direct_seed and check_direct:
+                product = work / "direct-native"
+                self.command(work, "build-direct", [BIN / "nanoc_c", path, "-o", product], build=True)
+                pin = hashlib.sha256(product.read_bytes()).hexdigest()
+                result = self.command(work, "run-direct", [product])
+                self.assertEqual(result.stdout, expected)
+                after = hashlib.sha256(product.read_bytes()).hexdigest()
+                self.assertEqual(pin, after)
+                products.append({'path': str(product), 'before': pin, 'after': after})
         finally:
             after = {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in providers}
             (work/'inputs.json').write_text(json.dumps({'scope':
@@ -71,7 +84,7 @@ class OrPatternContracts:
 
     def test_unchanged_complete_original_fixture(self):
         self.assertEqual(hashlib.sha256(ORIGINAL_FIXTURE.read_bytes()).hexdigest(), ORIGINAL_SHA256)
-        self.exercise(None, source_path=ORIGINAL_FIXTURE)
+        self.exercise(None, source_path=ORIGINAL_FIXTURE, check_direct=True)
 
     def test_group_guard_once_order_and_duplicate_alternatives(self):
         self.exercise('''union Choice{First{value:int} Second{} Third{}}
@@ -109,7 +122,7 @@ fn main()->int{
  return 0
 }
 shadow main{assert (== (main) 0)}
-''')
+''', check_direct=True)
 
     def test_underscore_member_is_exact_variant_and_expression_results(self):
         self.exercise('''union Choice<T>{First{} _{} Other{}}
@@ -128,7 +141,7 @@ fn main()->int{
 shadow main{assert (== (main) 0)}
 ''')
 
-    def refuse(self, label, text):
+    def refuse(self, label, text, *, direct=False):
         output = ROOT/'.test_output'/self.artifact_directory
         output.mkdir(parents=True, exist_ok=True)
         work = Path(tempfile.mkdtemp(prefix=label+'-', dir=output))
@@ -136,15 +149,17 @@ shadow main{assert (== (main) 0)}
         path.write_text(text+'\n')
         previous = b'I retain my prior grouped match program.\n'
         module.write_bytes(previous)
-        before = {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in [path, self.compiler]}
+        compiler = BIN / "nanoc_c" if direct else self.compiler
+        options = [] if direct else ["--emit-nvm"]
+        before = {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in [path, compiler]}
         try:
-            result = self.command(work, 'refuse', [self.compiler, path, '--emit-nvm', '-o', module],
+            result = self.command(work, 'refuse', [compiler, path, *options, '-o', module],
                                   build=True, accepted=False)
             self.assertNotEqual(result.returncode, 0)
             self.assertRegex(result.stdout+result.stderr, r'(?i)(parse|type|expected|error|match|coverage|guard|unknown)')
             self.assertEqual(module.read_bytes(), previous)
         finally:
-            after = {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in [path, self.compiler]}
+            after = {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in [path, compiler]}
             (work/'inputs.json').write_text(json.dumps({'scope': self.scope, 'before': before,
                 'after': after, 'prior_output_preserved': module.is_file() and module.read_bytes() == previous},
                 indent=2)+'\n')
@@ -193,28 +208,66 @@ shadow main { assert (== (main) 0) }
                 self.refuse(label, 'union Choice{First{} Second{}} fn main()->int{return match Choice.First{} {'+arms+'}}\nshadow main{assert true}')
 
 
-class CSeedOrPatternContracts(OrPatternContracts, unittest.TestCase):
-    compiler = ROOT/'bin/nano_virt'
-    artifact_directory = 'match-or-cseed-contracts'
-    scope = 'I execute actual C-created grouped union match modules and sanitized native products.'
-
-
-class SourceOrPatternContracts(OrPatternContracts, unittest.TestCase):
-    artifact_directory = 'match-or-source-contracts'
-    scope = 'I execute actual source-created grouped union match modules and sanitized native products.'
-
-    compiler = Path(os.environ.get("NANO_MATCH_OR_COMPILER", BIN / "nanoc_match_or_source")).resolve()
-
     def test_existing_exact_source_domain_refusals(self):
+        long_prefix = ' | '.join(['First'] * 90)
         for label, arms in {
             'unknown-variant': 'First | Missing => 1 _ => 2',
             'underscore-not-wildcard': 'First | _ => 1 _ => 2',
+            'foreign-union': 'First | Foreign => 1 _ => 2',
+            'long-foreign-tail': f'{long_prefix} | Foreign => 1 _ => 2',
         }.items():
             with self.subTest(case=label):
-                self.refuse(label, 'union Choice{First{} Second{}} fn main()->int{return match Choice.First{} {'+arms+'}}\nshadow main{assert true}')
+                source = ('union Choice{First{} Second{}} union Other{Foreign{}}\n'
+                          'fn main()->int{return match Choice.First{} {' + arms + '}}\n'
+                          'shadow main{assert true}')
+                result = self.refuse(label, source)
+                self.assertRegex(result.stdout + result.stderr, r"exact match domain|scrutinee's union")
+                if self.direct_seed:
+                    result = self.refuse(label + '-direct', source, direct=True)
+                    self.assertIn("scrutinee's union", result.stdout + result.stderr)
+
+    def test_long_unguarded_groups_keep_order_and_tail(self):
+        alternatives = ' | '.join(['First'] * 90 + ['Second'])
+        self.exercise('''union Choice { First {}, Second {}, Third {} }
+fn value(choice: Choice) -> int {
+    return match choice {
+        ''' + alternatives + ''' => 10
+        First | Third => 20
+    }
+}
+shadow value {
+    assert (== (value Choice.First{}) 10)
+    assert (== (value Choice.Second{}) 10)
+    assert (== (value Choice.Third{}) 20)
+}
+fn statement(choice: Choice) -> int {
+    let mut selected: int = 0
+    match choice {
+        ''' + alternatives + ''' => { set selected 30 }
+        Second | Third => { set selected 40 }
+    }
+    return selected
+}
+shadow statement {
+    assert (== (statement Choice.First{}) 30)
+    assert (== (statement Choice.Second{}) 30)
+    assert (== (statement Choice.Third{}) 40)
+}
+fn main() -> int {
+    assert (== (value Choice.First{}) 10)
+    assert (== (value Choice.Second{}) 10)
+    assert (== (value Choice.Third{}) 20)
+    assert (== (statement Choice.First{}) 30)
+    assert (== (statement Choice.Second{}) 30)
+    assert (== (statement Choice.Third{}) 40)
+    return 0
+}
+shadow main { assert (== (main) 0) }
+''', check_direct=True)
+
 
     def test_grouped_syntax_does_not_admit_discarded_resource_payloads(self):
-        result = self.refuse('resource-payload', '''resource struct Token{fd:int}
+        source = '''resource struct Token{fd:int}
 union Owned{First{token:Token} Second{}}
 fn inspect(value:Owned)->int{return match value{First | Second => 1}}
 shadow inspect{assert true}
@@ -223,5 +276,24 @@ fn main()->int{
  return (inspect owned)
 }
 shadow main{assert true}
-''')
-        self.assertIn('[E0036] I cannot verify ownership:', result.stdout+result.stderr)
+'''
+        result = self.refuse('resource-payload', source)
+        if self.direct_seed:
+            self.assertIn('I require an exhaustive unguarded owned match', result.stdout + result.stderr)
+            result = self.refuse('resource-payload-direct', source, direct=True)
+            self.assertIn('I require an exhaustive unguarded owned match', result.stdout + result.stderr)
+        else:
+            self.assertIn('[E0036] I cannot verify ownership:', result.stdout + result.stderr)
+
+
+class CSeedOrPatternContracts(OrPatternContracts, unittest.TestCase):
+    compiler = ROOT/'bin/nano_virt'
+    direct_seed = True
+    artifact_directory = 'match-or-cseed-contracts'
+    scope = 'I execute C-created modules, sanitized native products, and direct C-seed controls.'
+
+
+class SourceOrPatternContracts(OrPatternContracts, unittest.TestCase):
+    artifact_directory = 'match-or-source-contracts'
+    scope = 'I execute actual source-created grouped union match modules and sanitized native products.'
+    compiler = Path(os.environ.get("NANO_MATCH_OR_COMPILER", BIN / "nanoc_match_or_source")).resolve()

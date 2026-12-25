@@ -4666,9 +4666,15 @@ static ASTNode *parse_match_expr(Stage1Parser *p) {
                 break;
             }
         } else if (match(p, TOKEN_BAR)) {
-            /* Or-pattern: A | B | C => { body }  — no binding, encode as "OR:A:B:C" */
-            char or_buf[512];
-            snprintf(or_buf, sizeof(or_buf), "OR:%s", pattern_variants[count]);
+            /* I keep every alternative in one OR:A:B:C pattern. */
+            size_t group_len = 3 + strlen(pattern_variants[count]);
+            char *group = malloc(group_len + 1);
+            if (!group) {
+                free(pattern_variants[count]);
+                parser_error(p, line, column, "I could not allocate a grouped match pattern.\n");
+                break;
+            }
+            snprintf(group, group_len + 1, "OR:%s", pattern_variants[count]);
             free(pattern_variants[count]);
             while (match(p, TOKEN_BAR)) {
                 advance(p);  /* consume | */
@@ -4676,15 +4682,27 @@ static ASTNode *parse_match_expr(Stage1Parser *p) {
                     parser_error(p, current_token(p)->line, current_token(p)->column,
                         "Error at line %d, column %d: Expected variant name after '|' in or-pattern\n",
                         current_token(p)->line, current_token(p)->column);
+                    free(group);
+                    group = NULL;
                     break;
                 }
-                size_t remaining = sizeof(or_buf) - strlen(or_buf) - 1;
-                strncat(or_buf, ":", remaining);
-                remaining = sizeof(or_buf) - strlen(or_buf) - 1;
-                strncat(or_buf, current_token(p)->value, remaining);
+                const char *alternative = current_token(p)->value;
+                size_t length = strlen(alternative);
+                char *extended = realloc(group, group_len + 1 + length + 1);
+                if (!extended) {
+                    free(group);
+                    group = NULL;
+                    parser_error(p, line, column, "I could not extend a grouped match pattern.\n");
+                    break;
+                }
+                group = extended;
+                group[group_len++] = ':';
+                memcpy(group + group_len, alternative, length + 1);
+                group_len += length;
                 advance(p);
             }
-            pattern_variants[count] = strdup(or_buf);
+            if (!group) break;
+            pattern_variants[count] = group;
             pattern_bindings[count] = strdup("_");
 
             /* Optional guard: if <expr> */

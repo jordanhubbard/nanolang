@@ -3529,38 +3529,46 @@ static void compile_expr(CG *cg, ASTNode *node) {
                 jf_instr = cg->code_size;
                 jf_off = emit_op(cg, OP_JMP_FALSE, (int32_t)0);
             } else if (strncmp(variant, "OR:", 3) == 0) {
-                /* Or-pattern: split alternatives, emit chain of checks */
-                char or_buf[512]; strncpy(or_buf, variant + 3, sizeof(or_buf)-1); or_buf[sizeof(or_buf)-1]='\0';
-                char *alts[64]; int n_alts = 0;
-                char *tok = strtok(or_buf, ":"); while (tok && n_alts < 64) { alts[n_alts++] = tok; tok = strtok(NULL, ":"); }
+                /* I jump from every matching tag to the same guard and body. */
+                char *alternatives = strdup(variant + 3);
+                size_t count = 1;
+                for (const char *part = variant + 3; *part; ++part)
+                    if (*part == ':') ++count;
+                uint32_t *jumps = calloc(count, sizeof(*jumps));
+                if (!alternatives || !jumps) {
+                    free(alternatives);
+                    free(jumps);
+                    cg_error(cg, node->line, "I could not allocate grouped match jumps");
+                    break;
+                }
 
-                /* For each alt except last: DUP UNION_TAG PUSH vi EQ JMP_TRUE body, then continue to next alt */
-                uint32_t body_patch_offs[64];
-                uint32_t body_patch_instrs[64];
-                int n_body_patches = 0;
-                for (int ai = 0; ai < n_alts - 1; ai++) {
-                    int16_t vi_alt = ud ? union_variant_index(ud, alts[ai]) : (int16_t)ai;
-                    emit_op(cg, OP_DUP); emit_op(cg, OP_AGG_TAG);
-                    emit_op(cg, OP_PUSH_I64, (int64_t)vi_alt); emit_op(cg, OP_EQ);
-                    uint32_t jt_instr = cg->code_size;
-                    uint32_t jt_off = emit_op(cg, OP_JMP_TRUE, (int32_t)0);
-                    if (n_body_patches < 64) {
-                        body_patch_offs[n_body_patches] = jt_off + 1;
-                        body_patch_instrs[n_body_patches] = jt_instr;
-                        n_body_patches++;
+                char *rest = NULL;
+                char *name = strtok_r(alternatives, ":", &rest);
+                size_t emitted = 0;
+                while (name) {
+                    int16_t index = ud ? union_variant_index(ud, name) : -1;
+                    if (index < 0) {
+                        cg_error(cg, node->line, "I cannot resolve grouped match variant '%s'", name);
+                        break;
                     }
+                    emit_op(cg, OP_DUP);
+                    emit_op(cg, OP_AGG_TAG);
+                    emit_op(cg, OP_PUSH_I64, (int64_t)index);
+                    emit_op(cg, OP_EQ);
+                    jumps[emitted++] = emit_op(cg, OP_JMP_TRUE, (int32_t)0);
+                    name = strtok_r(NULL, ":", &rest);
                 }
-                /* Last alt: DUP UNION_TAG PUSH vi EQ JMP_FALSE to next */
-                int16_t vi_last = ud ? union_variant_index(ud, alts[n_alts-1]) : (int16_t)(n_alts-1);
-                emit_op(cg, OP_DUP); emit_op(cg, OP_AGG_TAG);
-                emit_op(cg, OP_PUSH_I64, (int64_t)vi_last); emit_op(cg, OP_EQ);
-                jf_instr = cg->code_size;
-                jf_off = emit_op(cg, OP_JMP_FALSE, (int32_t)0);
+                free(alternatives);
+                if (emitted != count) {
+                    free(jumps);
+                    break;
+                }
 
-                /* Patch all JMP_TRUE targets to here (body start, after JMP_FALSE) */
-                for (int bp = 0; bp < n_body_patches; bp++) {
-                    patch_jump(cg, body_patch_offs[bp], body_patch_instrs[bp], cg->code_size);
-                }
+                jf_instr = cg->code_size;
+                jf_off = emit_op(cg, OP_JMP, (int32_t)0);
+                for (size_t j = 0; j < emitted; ++j)
+                    patch_jump(cg, jumps[j] + 1, jumps[j], cg->code_size);
+                free(jumps);
             } else {
                 /* DUP the union value for tag check */
                 emit_op(cg, OP_DUP);

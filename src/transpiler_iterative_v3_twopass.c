@@ -634,6 +634,29 @@ static void emit_formatted(WorkList *list, const char *fmt, ...) {
     worklist_append(list, item);
 }
 
+/* I keep guarded and grouped arms in source order. Repeated tags can
+ * share one body or occur again in a later arm. */
+static bool match_requires_ordered_dispatch(const ASTNode *match) {
+    for (int arm = 0; arm < match->as.match_expr.arm_count; ++arm) {
+        if ((match->as.match_expr.guard_exprs && match->as.match_expr.guard_exprs[arm]) ||
+            strncmp(match->as.match_expr.pattern_variants[arm], "OR:", 3) == 0)
+            return true;
+    }
+    return false;
+}
+
+static void emit_match_group_test(WorkList *list, const char *union_c_name,
+                                  const char *pattern) {
+    const char *part = pattern + 3;
+    for (;;) {
+        size_t length = strcspn(part, ":");
+        emit_formatted(list, "_m.tag == nl_%s_TAG_%.*s", union_c_name, (int)length, part);
+        if (!part[length]) break;
+        emit_literal(list, " || ");
+        part += length + 1;
+    }
+}
+
 static bool foreign_function_has_array(const Function *fn) {
     if (!fn || !fn->is_extern) return false;
     if (fn->return_type == TYPE_ARRAY) return true;
@@ -3471,17 +3494,6 @@ static void build_expr(WorkList *list, ASTNode *expr, Environment *env) {
              * wildcard-only int match has no INT: arm from which to infer it. */
             bool is_int_match_expr = match_uses_checked_int_domain(expr);
 
-            /* Detect if any arm has a guard — if so, use if-else chain instead of switch */
-            int has_any_guard_expr = 0;
-            if (expr->as.match_expr.guard_exprs) {
-                for (int i = 0; i < expr->as.match_expr.arm_count; i++) {
-                    if (expr->as.match_expr.guard_exprs[i]) {
-                        has_any_guard_expr = 1;
-                        break;
-                    }
-                }
-            }
-
             char concrete_union[256];
             const char *union_c_name = is_int_match_expr
                 ? "" : checked_match_union_name(expr, env, concrete_union, sizeof concrete_union);
@@ -3505,7 +3517,7 @@ static void build_expr(WorkList *list, ASTNode *expr, Environment *env) {
 
             const char *prefixed_union = get_prefixed_type_name(union_c_name);
 
-            if (has_any_guard_expr) {
+            if (match_requires_ordered_dispatch(expr)) {
                 emit_literal(list, "({ ");
                 if (is_int_match_expr) {
                     emit_literal(list, "int64_t _m = ");
@@ -3534,16 +3546,8 @@ static void build_expr(WorkList *list, ASTNode *expr, Environment *env) {
                         emit_literal(list, variant_name + 4);
                         emit_literal(list, ") { ");
                     } else if (strncmp(variant_name, "OR:", 3) == 0) {
-                        /* Or-pattern expr (guard mode): emit _m.tag == A || _m.tag == B */
-                        char or_copy_g[512]; strncpy(or_copy_g, variant_name + 3, sizeof(or_copy_g)-1); or_copy_g[sizeof(or_copy_g)-1]='\0';
-                        char *alts_g[64]; int n_alts_g = 0;
-                        char *tok_og = strtok(or_copy_g, ":"); while (tok_og && n_alts_g < 64) { alts_g[n_alts_g++] = tok_og; tok_og = strtok(NULL, ":"); }
                         emit_literal(list, "if (!_matched && (");
-                        for (int oi = 0; oi < n_alts_g; oi++) {
-                            if (oi > 0) emit_literal(list, " || ");
-                            emit_literal(list, "_m.tag == nl_"); emit_literal(list, union_c_name);
-                            emit_literal(list, "_TAG_"); emit_literal(list, alts_g[oi]);
-                        }
+                        emit_match_group_test(list, union_c_name, variant_name);
                         emit_literal(list, ")) { ");
                     } else {
                         emit_literal(list, "if (!_matched && _m.tag == nl_");
@@ -3637,19 +3641,6 @@ static void build_expr(WorkList *list, ASTNode *expr, Environment *env) {
 
                         build_value_arm(list, arm_body, env, "_out");
 
-                        emit_literal(list, "break; } ");
-                    } else if (strncmp(variant_name, "OR:", 3) == 0) {
-                        /* Or-pattern expr (no guard): emit fall-through cases */
-                        char or_copy[512]; strncpy(or_copy, variant_name + 3, sizeof(or_copy)-1); or_copy[sizeof(or_copy)-1]='\0';
-                        char *alts_expr[64]; int n_alts_expr = 0;
-                        char *tok_oe = strtok(or_copy, ":"); while (tok_oe && n_alts_expr < 64) { alts_expr[n_alts_expr++] = tok_oe; tok_oe = strtok(NULL, ":"); }
-                        for (int oi = 0; oi < n_alts_expr - 1; oi++) {
-                            emit_literal(list, "case nl_"); emit_literal(list, union_c_name);
-                            emit_literal(list, "_TAG_"); emit_literal(list, alts_expr[oi]); emit_literal(list, ": ");
-                        }
-                        emit_literal(list, "case nl_"); emit_literal(list, union_c_name);
-                        emit_literal(list, "_TAG_"); emit_literal(list, alts_expr[n_alts_expr-1]); emit_literal(list, ": { ");
-                        build_value_arm(list, arm_body, env, "_out");
                         emit_literal(list, "break; } ");
                     } else {
                         /* case nl_UnionName_TAG_Variant: { */
@@ -3928,17 +3919,6 @@ static void build_stmt(WorkList *list, ScopeStack *scopes, ASTNode *stmt, int in
              * This preserves wildcard-only integer matches. */
             bool is_int_match_stmt = match_uses_checked_int_domain(stmt);
 
-            /* Detect if any arm has a guard — if so, use if-else chain instead of switch */
-            int has_any_guard_stmt = 0;
-            if (stmt->as.match_expr.guard_exprs) {
-                for (int _gi = 0; _gi < stmt->as.match_expr.arm_count; _gi++) {
-                    if (stmt->as.match_expr.guard_exprs[_gi]) {
-                        has_any_guard_stmt = 1;
-                        break;
-                    }
-                }
-            }
-
             char concrete_union[256];
             const char *union_c_name = is_int_match_stmt
                 ? "" : checked_match_union_name(stmt, env, concrete_union, sizeof concrete_union);
@@ -3964,7 +3944,7 @@ static void build_stmt(WorkList *list, ScopeStack *scopes, ASTNode *stmt, int in
                 emit_literal(list, ";\n");
             }
 
-            if (has_any_guard_stmt) {
+            if (match_requires_ordered_dispatch(stmt)) {
                 /* I let guard failure advance to the next arm. A completed arm
                  * jumps past the exhaustiveness backstop. */
                 static _Thread_local unsigned match_serial;
@@ -3985,16 +3965,8 @@ static void build_stmt(WorkList *list, ScopeStack *scopes, ASTNode *stmt, int in
                         emit_literal(list, variant_name + 4);
                         emit_literal(list, ") {\n");
                     } else if (strncmp(variant_name, "OR:", 3) == 0) {
-                        /* Or-pattern stmt (guard mode): emit _m.tag == A || _m.tag == B */
-                        char or_copy_sg[512]; strncpy(or_copy_sg, variant_name + 3, sizeof(or_copy_sg)-1); or_copy_sg[sizeof(or_copy_sg)-1]='\0';
-                        char *alts_sg[64]; int n_alts_sg = 0;
-                        char *tok_osg = strtok(or_copy_sg, ":"); while (tok_osg && n_alts_sg < 64) { alts_sg[n_alts_sg++] = tok_osg; tok_osg = strtok(NULL, ":"); }
                         emit_literal(list, "if (");
-                        for (int oi = 0; oi < n_alts_sg; oi++) {
-                            if (oi > 0) emit_literal(list, " || ");
-                            emit_literal(list, "_m.tag == nl_"); emit_literal(list, union_c_name);
-                            emit_literal(list, "_TAG_"); emit_literal(list, alts_sg[oi]);
-                        }
+                        emit_match_group_test(list, union_c_name, variant_name);
                         emit_literal(list, ") {\n");
                     } else {
                         emit_literal(list, "if (_m.tag == nl_");
@@ -4103,21 +4075,6 @@ static void build_stmt(WorkList *list, ScopeStack *scopes, ASTNode *stmt, int in
                         emit_literal(list, "break;\n");
                         emit_indent_item(list, indent + 2);
                         emit_literal(list, "}\n");
-                    } else if (strncmp(variant_name, "OR:", 3) == 0) {
-                        /* Or-pattern stmt (no guard): fall-through cases */
-                        char or_copy_s[512]; strncpy(or_copy_s, variant_name + 3, sizeof(or_copy_s)-1); or_copy_s[sizeof(or_copy_s)-1]='\0';
-                        char *alts_s[64]; int n_alts_s = 0;
-                        char *tok_os = strtok(or_copy_s, ":"); while (tok_os && n_alts_s < 64) { alts_s[n_alts_s++] = tok_os; tok_os = strtok(NULL, ":"); }
-                        for (int oi = 0; oi < n_alts_s - 1; oi++) {
-                            emit_literal(list, "case nl_"); emit_literal(list, union_c_name);
-                            emit_literal(list, "_TAG_"); emit_literal(list, alts_s[oi]); emit_literal(list, ":\n");
-                            emit_indent_item(list, indent + 2);
-                        }
-                        emit_literal(list, "case nl_"); emit_literal(list, union_c_name);
-                        emit_literal(list, "_TAG_"); emit_literal(list, alts_s[n_alts_s-1]); emit_literal(list, ": {\n");
-                        build_scoped_statements(list, scopes, arm_body, indent + 3, env, fn_registry);
-                        emit_indent_item(list, indent + 3); emit_literal(list, "break;\n");
-                        emit_indent_item(list, indent + 2); emit_literal(list, "}\n");
                     } else {
                         emit_literal(list, "case nl_");
                         emit_literal(list, union_c_name);

@@ -1822,6 +1822,24 @@ typedef enum {
     MATCH_DOMAIN_UNION
 } MatchDomain;
 
+static bool match_group_in_union(const char *pattern, const UnionDef *definition) {
+    const char *part = pattern + 3;
+    for (;;) {
+        size_t length = strcspn(part, ":");
+        bool found = false;
+        for (int i = 0; i < definition->variant_count; ++i) {
+            const char *name = definition->variant_names[i];
+            if (strlen(name) == length && strncmp(name, part, length) == 0) {
+                found = true;
+                break;
+            }
+        }
+        if (!found) return false;
+        if (!part[length]) return true;
+        part += length + 1;
+    }
+}
+
 /* Wildcards inherit the checked scrutinee domain; other arms declare a family. */
 static void match_arm_families(ASTNode *matched, bool *has_int_patterns,
                                bool *has_variant_patterns) {
@@ -1859,19 +1877,26 @@ static MatchDomain check_match_domain(ASTNode *matched, Environment *env,
     } else if (match_type == TYPE_UNION) {
         UnionDef *definition = union_base_name ? env_get_union(env, union_base_name) : NULL;
         if (definition) {
-            bool empty_valid = true;
             for (int arm = 0; arm < matched->as.match_expr.arm_count; ++arm) {
+                const char *pattern = matched->as.match_expr.pattern_variants[arm];
+                if (strncmp(pattern, "OR:", 3) == 0 && !match_group_in_union(pattern, definition)) {
+                    message = "I require every grouped alternative to name a variant of the scrutinee's union.";
+                    hint = "Use the exact names declared by this union.";
+                    break;
+                }
                 const char *binding = matched->as.match_expr.pattern_bindings[arm];
                 if (!binding || *binding) continue;
                 bool zero = false;
                 for (int variant = 0; variant < definition->variant_count; ++variant)
-                    if (!strcmp(matched->as.match_expr.pattern_variants[arm], definition->variant_names[variant]))
+                    if (!strcmp(pattern, definition->variant_names[variant]))
                         zero = definition->variant_field_counts[variant] == 0;
-                if (!zero) { empty_valid = false; break; }
+                if (!zero) {
+                    message = "I require an exact zero-field variant for an empty match binding.";
+                    hint = "Bind this payload by name, or explicitly discard it with underscore where permitted.";
+                    break;
+                }
             }
-            if (empty_valid) return MATCH_DOMAIN_UNION;
-            message = "I require an exact zero-field variant for an empty match binding.";
-            hint = "Bind this payload by name, or explicitly discard it with underscore where permitted.";
+            if (!message) return MATCH_DOMAIN_UNION;
         } else {
             message = "I require an exact known union identity before I check match coverage.";
             hint = "Give the scrutinee a declared union type that I can resolve here.";

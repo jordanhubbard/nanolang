@@ -72,14 +72,14 @@ class BootstrapComponents(unittest.TestCase):
                                     capture_output=True, text=True, timeout=30)
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
-    def test_real_emitter_driver_executes_in_vm_and_sanitized_native(self):
-        with tempfile.TemporaryDirectory(prefix='nano-emitter-component-') as tmp:
+    def assert_real_component(self, driver, message):
+        with tempfile.TemporaryDirectory(prefix=f'nano-{driver}-component-') as tmp:
             root = Path(tmp)
             module, source, obj, binary = [root / name for name in
-                                           ('emitter.nvm', 'emitter.c', 'emitter.o', 'emitter')]
+                                           ('component.nvm', 'component.c', 'component.o', 'component')]
             compiler = native_test_cc()
             commands = [
-                [ROOT / 'bin/nano_virt', ROOT / 'src_nano/nanoisa_driver.nano', '--emit-nvm', '-o', module],
+                [ROOT / 'bin/nano_virt', ROOT / 'src_nano' / f'{driver}_driver.nano', '--emit-nvm', '-o', module],
                 [ROOT / 'bin/nvm2c', module, '-o', source],
                 [*compiler, '-std=c11', '-O0', '-g', '-Wall', '-Wextra', '-Werror',
                  '-fsanitize=address,undefined', '-fno-sanitize-recover=all',
@@ -101,7 +101,16 @@ class BootstrapComponents(unittest.TestCase):
                                         text=True, timeout=180,
                                         env=leak_check_env() if command[0] == binary else None)
                 self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-                self.assertEqual(result.stdout, 'I passed my NanoISA emitter entry assertions.\n')
+                self.assertEqual(result.stdout, message + '\n')
+
+    def test_real_parser_driver_executes_in_vm_and_sanitized_native(self):
+        self.assert_real_component('parser', 'I passed my parser entry assertions.')
+
+    def test_real_checker_driver_executes_in_vm_and_sanitized_native(self):
+        self.assert_real_component('typecheck', 'I passed my checker entry assertions.')
+
+    def test_real_emitter_driver_executes_in_vm_and_sanitized_native(self):
+        self.assert_real_component('nanoisa', 'I passed my NanoISA emitter entry assertions.')
 
     def test_default_components_build_and_execute_nanoisa(self):
         result, calls, stamps = self.run_recipe()
