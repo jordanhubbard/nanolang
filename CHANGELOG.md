@@ -5028,3 +5028,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T01:47:22Z] I add checksummed Linux component qualification and offline readback for #1251. (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T01:48:43Z] I require my retirement affine gate to detect a deliberate native leak before running the complete corpus (#1278). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T01:50:12Z] I escape GNU alignment keywords in my C seed and keep private local names distinct from foreign function symbols. (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-25T01:51:18Z] I record the raw emitter preparation deadline that blocks my local full-suite gate (task:01a287c8, by:Software Engineer/software_engineer)
