@@ -83,6 +83,24 @@ class CIWorkflowTests(unittest.TestCase):
                                    capture_output=True, text=True)
                     self.assertEqual(output.read_text(encoding="utf-8"), f"code={expected}\n")
 
+    def test_affine_qualification_requires_leak_detection(self):
+        workflow = yaml.load(
+            (ROOT / ".github/workflows/retirement-qualification.yml").read_text(encoding="utf-8"),
+            Loader=yaml.BaseLoader,
+        )
+        step = next(step for step in workflow["jobs"]["retirement"]["steps"]
+                    if step.get("name") == "Qualify affine identity with sanitized native products")
+        self.assertEqual(step["if"], "matrix.corpus == 'retirement'")
+        self.assertEqual(step["timeout-minutes"], "30")
+        self.assertEqual(step["env"]["NANO_FORCE_DETECT_LEAKS"], "1")
+        for name in ("ASAN_OPTIONS", "LSAN_OPTIONS"):
+            options = dict(option.split("=", 1) for option in step["env"][name].split(":"))
+            self.assertEqual(options["detect_leaks"], "1")
+            self.assertEqual(options["leak_check_at_exit"], "1")
+        self.assertIn('export NANO_NATIVE_TEST_CC="${CC:-cc} -fsanitize=address,undefined ', step["run"])
+        self.assertRegex(step["run"], r"test_sanitized_runner_reports_leaks_despite_inherited_options &&\s+"
+                                      r'make -f Makefile\.gnu CC="\$\{CC:-cc\}" test-affine-selfhost')
+
     def test_ci_omits_retired_coverage_jobs(self):
         self.assertNotIn("coverage-bootstrap", self.jobs)
         self.assertNotIn("coverage", self.jobs)

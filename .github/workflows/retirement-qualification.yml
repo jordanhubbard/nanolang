@@ -191,11 +191,18 @@ jobs:
         env:
           NANO_CFLAGS: '-fsanitize=address,undefined -fno-omit-frame-pointer'
           NANO_LDFLAGS: '-fsanitize=address,undefined'
+          # I selected Homebrew LLVM on Darwin for this leak check.
+          NANO_FORCE_DETECT_LEAKS: '1'
+          ASAN_OPTIONS: 'detect_leaks=1:leak_check_at_exit=1:halt_on_error=1'
+          LSAN_OPTIONS: 'detect_leaks=1:leak_check_at_exit=1:exitcode=23'
+          UBSAN_OPTIONS: 'halt_on_error=1'
         run: |
           set -o pipefail
-          NANO_NATIVE_TEST_CC="${CC:-cc} -fsanitize=address,undefined -fno-omit-frame-pointer" \
-            make -f Makefile.gnu CC="${CC:-cc}" test-affine-selfhost \
-            2>&1 | tee .test_output/retirement/affine-identity.log
+          export NANO_NATIVE_TEST_CC="${CC:-cc} -fsanitize=address,undefined -fno-omit-frame-pointer"
+          {
+            python3 -m unittest -v tests.test_native_callables.NativeCallables.test_sanitized_runner_reports_leaks_despite_inherited_options &&
+              make -f Makefile.gnu CC="${CC:-cc}" test-affine-selfhost
+          } 2>&1 | tee .test_output/retirement/affine-identity.log
 
       - name: Qualify complete source snapshots
         if: matrix.corpus == 'retirement'
