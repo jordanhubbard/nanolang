@@ -300,6 +300,8 @@ struct ASTNode {
             TokenType op;
             ASTNode **args;
             int arg_count;
+            bool has_exact_array_arithmetic_kind;
+            Type exact_array_arithmetic_kind;
         } prefix_op;
         struct {
             int borrow_mode;     /* Syntactic address expression: 0 ordinary, 1 shared, 2 exclusive. */

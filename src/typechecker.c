@@ -1577,6 +1577,8 @@ static TypeInfo *copy_generic_argument_info(ASTNode *expr, Environment *env, uns
 
 static Type infer_array_element_type(ASTNode *array_expr, Environment *env) {
     if (!array_expr) return TYPE_UNKNOWN;
+    if (array_expr->type == AST_PREFIX_OP && array_expr->as.prefix_op.has_exact_array_arithmetic_kind)
+        return array_expr->as.prefix_op.exact_array_arithmetic_kind;
     if (array_expr->type == AST_IF || array_expr->type == AST_COND || array_expr->type == AST_BLOCK) {
         TypeInfo *info = copy_generic_argument_info(array_expr, env, 0);
         Type element = info && info->base_type == TYPE_ARRAY && info->element_type
@@ -1683,6 +1685,14 @@ static Type infer_array_element_type(ASTNode *array_expr, Environment *env) {
     }
 
     return TYPE_UNKNOWN;
+}
+
+static Type default_empty_array_element(ASTNode *expr, Type element) {
+    /* I emit an unannotated empty literal with INT element storage. */
+    if (element == TYPE_UNKNOWN && expr->type == AST_ARRAY_LITERAL &&
+        expr->as.array_literal.element_count == 0)
+        return TYPE_INT;
+    return element;
 }
 
 static FunctionSignature *copy_callable_signature(ASTNode *value, Environment *env);
@@ -3394,6 +3404,7 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
         case AST_PREFIX_OP: {
             TokenType op = expr->as.prefix_op.op;
             int arg_count = expr->as.prefix_op.arg_count;
+            expr->as.prefix_op.has_exact_array_arithmetic_kind = false;
 
             /* Arithmetic operators */
             if (op == TOKEN_PLUS || op == TOKEN_MINUS || op == TOKEN_STAR ||
@@ -3443,6 +3454,16 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
 
                     Type left_elem = left_is_array ? infer_array_element_type(left_expr, env) : left;
                     Type right_elem = right_is_array ? infer_array_element_type(right_expr, env) : right;
+
+                    /* I record the exact kinds before the legacy C promotions. */
+                    Type exact_left = default_empty_array_element(left_expr, left_elem);
+                    Type exact_right = default_empty_array_element(right_expr, right_elem);
+                    if (op != TOKEN_PERCENT && exact_left == exact_right &&
+                        (exact_left == TYPE_INT || exact_left == TYPE_FLOAT ||
+                         (op == TOKEN_PLUS && exact_left == TYPE_STRING))) {
+                        expr->as.prefix_op.has_exact_array_arithmetic_kind = true;
+                        expr->as.prefix_op.exact_array_arithmetic_kind = exact_left;
+                    }
 
                     /* If both element types are unknown, allow and defer to runtime */
                     if (left_is_array && right_is_array && left_elem == TYPE_UNKNOWN && right_elem == TYPE_UNKNOWN) {
@@ -6628,7 +6649,8 @@ static Type check_statement_impl(TypeChecker *tc, ASTNode *stmt) {
                 declared_type = inferred;
                 /* Preserve array representation for fields, aliases and calls too. */
                 if (inferred == TYPE_ARRAY && stmt->as.let.element_type == TYPE_UNKNOWN) {
-                    stmt->as.let.element_type = infer_array_element_type(stmt->as.let.value, tc->env);
+                    stmt->as.let.element_type = default_empty_array_element(stmt->as.let.value,
+                        infer_array_element_type(stmt->as.let.value, tc->env));
                 }
                 /* Infer struct/union type_name from expression where possible */
                 if ((inferred == TYPE_STRUCT || inferred == TYPE_UNION) && !stmt->as.let.type_name) {

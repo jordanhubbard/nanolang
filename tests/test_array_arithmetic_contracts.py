@@ -37,6 +37,19 @@ class ArrayArithmeticContracts:
     def test_original_order_alias_growth_and_empty_neighbors(self):
         self.exercise(policy.ORDER, expected_opcodes=('ARRAY_SUB', 'ARRAY_DIV'))
 
+    def test_inferred_results_keep_their_exact_element_kind(self):
+        self.exercise('''fn main() -> int {
+    let ints = (+ (+ [1] 2) [4])
+    let floats = (/ (/ [8.0] 2.0) 2.0)
+    let words = (+ (+ "a" ["b"]) "c")
+    assert (== (at ints 0) 7)
+    assert (== (float_to_bits (at floats 0)) 4611686018427387904)
+    assert (== (at words 0) "abc")
+    return 0
+}
+shadow main { assert (== (main) 0) }
+''', expected_opcodes=('ARRAY_ADD', 'ARRAY_DIV'))
+
     def test_integer_wrap_total_division_and_shorter_lengths(self):
         self.exercise('''fn main()->int{
  let high:array<int> = [9223372036854775807]
@@ -132,10 +145,23 @@ shadow main{let old:int=trace assert (== (main) 0) set trace old}
             with self.subTest(expression=expression):
                 self.refuse_source(expression, ("matching",))
 
-    def refuse_source(self, expression, diagnostics):
+    def test_byte_array_arithmetic_preserves_prior_module(self):
+        cases = (
+            ("let bytes: array<u8> = []", "(+ bytes bytes)"),
+            ("let bytes: array<byte> = [7]", "(- bytes 1)"),
+            ("let bytes: array<u8> = [7]", "(* 2 bytes)"),
+            ("let byte_value: u8 = 7", "(/ [14] byte_value)"),
+            ("let byte_value: u8 = 7", "(+ byte_value [14])"),
+        )
+        for setup, expression in cases:
+            with self.subTest(setup=setup, expression=expression):
+                self.refuse_source(expression, ("matching",), setup=setup)
+
+    def refuse_source(self, expression, diagnostics, *, setup=""):
         work = self.workspace("source-refusal")
         source, product = work / "main.nano", work / "prior.nvm"
-        source.write_text(f"fn main()->int{{{self.refusal_binding}{expression} return 0}}\n")
+        source.write_text(f"fn main()->int{{\n{setup}\n{self.refusal_binding}{expression}\nreturn 0\n}}\n"
+                          "shadow main { assert (== (main) 0) }\n")
         previous = b"I retain my prior array arithmetic module.\n"
         product.write_bytes(previous)
         refusal = self.command(work, "refuse",
@@ -153,6 +179,16 @@ class CSeedArrayArithmetic(ArrayArithmeticContracts, unittest.TestCase):
     direct_seed = True
     refusal_binding = "let result="
 
+    def test_unannotated_empty_literals_keep_nano_virt_int_storage(self):
+        self.exercise('''fn main() -> int {
+    let empty = []
+    let result = (+ [] empty)
+    assert (== (array_length result) 0)
+    assert (== (at (array_push result 7) 0) 7)
+    return 0
+}
+shadow main { assert (== (main) 0) }
+''', expected_opcodes=('ARRAY_ADD',))
 
     def test_unsupported_array_operators_preserve_prior_module(self):
         for expression in ('(% [1] 1)', '(< [1] [2])'):

@@ -5206,3 +5206,5 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T11:05:32Z] I preserve typed min, max and abs calls and require both unchanged fixtures and numeric boundary controls through my fresh source routes (#1091). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T11:06:50Z] I run the resource checker’s CLI contracts and isolate comprehensive test products (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T11:10:55Z] I require my casting compiler shadows and retain independent Stage 1 and Stage 2 casting results in platform CI (#1095). (task:01a274ef, by:Software Engineer/software_engineer)
+
+- [2026-12-25T11:16:35Z] I preserve prior NanoISA output for unsupported byte-array arithmetic and retain exact INT, FLOAT, and STRING array result kinds. (task:01a274ef, by:Software Engineer/software_engineer)

@@ -3144,6 +3144,14 @@ static void compile_expr(CG *cg, ASTNode *node) {
                 cg_error(cg, node->line, "I require a supported array operator");
                 break;
             }
+            if (array_op && (op == TOKEN_PLUS || op == TOKEN_MINUS ||
+                             op == TOKEN_STAR || op == TOKEN_SLASH)) {
+                check_expression(node, cg->env);
+                if (!node->as.prefix_op.has_exact_array_arithmetic_kind) {
+                    cg_error(cg, node->line, "I require matching flat int or float arrays, or matching operands for string array addition");
+                    break;
+                }
+            }
             bool float_op = left == TYPE_FLOAT || right == TYPE_FLOAT;
             bool string_concat = op == TOKEN_PLUS
                 && left == TYPE_STRING && right == TYPE_STRING;
