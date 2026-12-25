@@ -5073,3 +5073,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T04:25:48Z] I preserve exact builtin HashMap pairs at contextual value joins and exercise them through NanoVM and sanitized C AOT (#1186). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T04:26:16Z] I resolve lexical value calls before builtin dispatch and check both arities before publication (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T04:29:52Z] I verify eight hosted qualification archives for #1171 and record the remaining Darwin cache and current PR gates. (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-25T04:37:33Z] I queue exact-product User Guide and x64 quality checks for the #1171 admission candidate. (task:01a274ef, by:Software Engineer/software_engineer)
