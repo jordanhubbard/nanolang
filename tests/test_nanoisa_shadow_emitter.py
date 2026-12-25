@@ -122,7 +122,7 @@ shadow main { assert (== (main) 0) }
 
     def test_reachable_unsupported_shadow_refused(self):
         source = '''extern fn unsupported() -> array<array<float>>
-fn unused() -> array<array<float>> { return (unsupported) }
+fn unused() -> array<array<float>> { unsafe { return (unsupported) } }
 shadow unused { let values: array<array<float>> = (unused) }
 '''
         refusal = self.emit(source, expected=1)
@@ -131,7 +131,7 @@ shadow unused { let values: array<array<float>> = (unused) }
 
     def test_transitive_refusal_retains_its_selected_shadow_origin(self):
         source = '''extern fn unsupported() -> array<array<float>>
-fn leaf() -> array<array<float>> { return (unsupported) }
+fn leaf() -> array<array<float>> { unsafe { return (unsupported) } }
 fn unused() -> array<array<float>> { return (leaf) }
 fn good() -> int { return 7 }
 shadow good { assert (== (good) 7) }

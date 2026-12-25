@@ -1,0 +1,23 @@
+struct MapField { values: HashMap<int,int> }
+
+fn fresh() -> HashMap<int,int> { return (map_new) }
+shadow fresh {
+    let values: HashMap<int,int> = (fresh)
+    assert (not (map_has values 7))
+}
+
+fn identity(value: MapField) -> MapField { return value }
+shadow identity {
+    let values: HashMap<int,int> = (fresh)
+    let field: MapField = (identity MapField { values: values })
+    assert (not (map_has field.values 7))
+}
+
+fn main() -> int {
+    let values: HashMap<int,int> = (fresh)
+    (map_put values 7 42)
+    let field: MapField = (identity MapField { values: values })
+    assert (== (map_get field.values 7) 42)
+    return 0
+}
+shadow main { assert (== (main) 0) }

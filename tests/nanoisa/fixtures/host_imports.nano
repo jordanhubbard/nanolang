@@ -5,13 +5,13 @@ extern fn file_exists(path: string) -> bool
 
 fn env_text() -> string { return (getenv "NANO_EMITTER_HOST_TEST") }
 shadow env_text { assert (== (env_text) (getenv "NANO_EMITTER_HOST_TEST")) }
-fn declared_text() -> string { return (nl_os_getenv "NANO_EMITTER_HOST_TEST") }
+fn declared_text() -> string { unsafe { return (nl_os_getenv "NANO_EMITTER_HOST_TEST") } }
 shadow declared_text { assert (== (declared_text) (getenv "NANO_EMITTER_HOST_TEST")) }
-fn argument(index: int) -> string { return (get_argv index) }
-shadow argument { assert (== (argument 0) (get_argv 0)) }
-fn argc_value() -> int { return (get_argc) }
+fn argument(index: int) -> string { unsafe { return (get_argv index) } }
+shadow argument { unsafe { assert (== (argument 0) (get_argv 0)) } }
+fn argc_value() -> int { unsafe { return (get_argc) } }
 shadow argc_value { assert (>= (argc_value) 1) }
-fn present() -> bool { return (file_exists "tests/nanoisa/fixtures/host_imports.nano") }
+fn present() -> bool { unsafe { return (file_exists "tests/nanoisa/fixtures/host_imports.nano") } }
 shadow present { assert (present) }
 fn main() -> int {
     assert (== (env_text) (declared_text))

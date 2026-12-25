@@ -5213,3 +5213,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T11:25:47Z] I keep LLVM symbolization local in my native array-adapter controls and retain the 60-second deadline and function-type diagnostic (#1827). (task:01a2ace8, by:Software Engineer/software_engineer)
 - [2026-12-25T11:29:58Z] I keep local path_join distinct from the std/fs extern in both C-seed routes (task:01a2ace8, by:Software Engineer/software_engineer)
 - [2026-12-25T11:32:56Z] I retain the exact source 869 replay and bootstrap products before supplemental CI gates and verify the Linux C-seed VM corpus contract (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-25T11:27:40Z] I restore my standalone NanoISA source-emitter gate and verify extern safety and refusal output preservation (#1826). (task:01a2ace8, by:Software Engineer/software_engineer)

@@ -60,9 +60,9 @@ class ArtifactImports(unittest.TestCase):
             right = self.module(directory, "right", "right-result")
             source = directory / "merged.nano"
             source.write_text(left.read_text() + right.read_text() +
-                              'fn main() -> int { assert (== (left.base "a") "left-result") '
+                              'fn main() -> int { unsafe { assert (== (left.base "a") "left-result") '
                               'assert (== (right.base "b") "right-result") '
-                              'assert (== (selected "c") "right-result") return 0 }\n')
+                              'assert (== (selected "c") "right-result") } return 0 }\n')
             assembly = self.command(self.driver, source, left, right, "raw").stdout
             self.assertEqual(assembly, self.command(self.driver, source, left, right, "program").stdout)
             self.assertEqual(assembly.count('"path_basename" string string'), 2)
@@ -142,9 +142,9 @@ class ArtifactImports(unittest.TestCase):
             merged.write_text(
                 'extern fn nl_nanoisa_assemble_text_save(source: string, path: string) -> int\n'
                 'extern fn nl_nanoisa_last_error() -> string\n'
-                'fn main() -> int { let status: int = (publish ' + json.dumps(valid) + ' ' + json.dumps(str(target)) + ') '
+                'fn main() -> int { unsafe { let status: int = (publish ' + json.dumps(valid) + ' ' + json.dumps(str(target)) + ') '
                 'assert (== status 0) assert (!= (publish "invalid assembly" ' + json.dumps(str(target)) + ') 0) '
-                'assert (> (str_length (diagnostic)) 0) return 0 }\n')
+                'assert (> (str_length (diagnostic)) 0) } return 0 }\n')
             assembly = self.command(self.driver, merged, provider, provider, "program").stdout
             text, module = directory / "out.nasm", directory / "out.nvm"
             text.write_text(assembly)
@@ -177,7 +177,7 @@ class ArtifactImports(unittest.TestCase):
             merged = directory / "merged.nano"
             qsource, qtarget = json.dumps(str(source)), json.dumps(str(target))
             missing = json.dumps(str(directory / "missing.nvm"))
-            merged.write_text(declarations + 'fn main() -> int { '
+            merged.write_text(declarations + 'fn main() -> int { unsafe { '
                 'assert (== (nl_nanoisa_assemble_save ' + qsource + ' ' + qtarget + ') 0) '
                 'let printed: string = (nl_nanoisa_load_print ' + qtarget + ') '
                 'let pretty: string = (nl_nanoisa_load_pretty ' + qtarget + ') '
@@ -186,7 +186,7 @@ class ArtifactImports(unittest.TestCase):
                 'assert (> (str_length (nl_nanoisa_last_error)) 0) '
                 'assert (== printed (nl_nanoisa_load_print ' + qtarget + ')) '
                 'assert (== pretty (nl_nanoisa_load_pretty ' + qtarget + ')) '
-                'return 0 }\n')
+                '} return 0 }\n')
             assembly = self.command(self.driver, merged, provider, provider, "program").stdout
             for name, signature in (("assemble_save", "int string string"),
                                     ("load_print", "string string"), ("load_pretty", "string string")):
@@ -220,7 +220,7 @@ class ArtifactImports(unittest.TestCase):
                 ('nl_nanoisa_load_pretty(p: string) -> array<string>', '(nl_nanoisa_load_pretty "x")'),
             ):
                 with self.subTest(signature=signature):
-                    source.write_text('extern fn ' + signature + '\nfn main() -> int { ' + call + ' return 0 }\n')
+                    source.write_text('extern fn ' + signature + '\nfn main() -> int { unsafe { ' + call + ' } return 0 }\n')
                     result = self.command(self.driver, source, provider, provider, "program", expected=1)
                     self.assertEqual(result.stdout, "")
 
@@ -241,7 +241,7 @@ class ArtifactImports(unittest.TestCase):
                 with self.subTest(declaration=declaration, call=call):
                     # My diagnostic declaration belongs to the second source owner.
                     prefix = '\n' + declaration if 'last_error' in declaration else declaration + '\n'
-                    merged.write_text(prefix + '\nfn main() -> int { ' + call + ' return 0 }\n')
+                    merged.write_text(prefix + '\nfn main() -> int { unsafe { ' + call + ' } return 0 }\n')
                     self.assertEqual(self.command(self.driver, merged, provider, provider, "program", expected=1).stdout, "")
 
     def test_filesystem_array_and_scalar_artifacts_execute_in_both_backends(self):
@@ -319,16 +319,16 @@ class ArtifactImports(unittest.TestCase):
             for declaration in declarations:
                 with self.subTest(declaration=declaration):
                     source.write_text(declaration + '\n' + right.read_text() +
-                                      'fn main() -> int { (left.base "x") return 0 }\n')
+                                      'fn main() -> int { unsafe { (left.base "x") } return 0 }\n')
                     result = self.command(self.driver, source, left, right, "program", expected=1)
                     self.assertEqual(result.stdout, "")
             for call in ('(left.base 12)', '(left.base)', '(left.base "x" "y")', '(path_basename "unbound")'):
                 with self.subTest(call=call):
                     source.write_text(left.read_text() + right.read_text() +
-                                      'fn main() -> int { ' + call + ' return 0 }\n')
+                                      'fn main() -> int { unsafe { ' + call + ' } return 0 }\n')
                     self.assertEqual(self.command(self.driver, source, left, right, "program", expected=1).stdout, "")
             source.write_text(left.read_text() + right.read_text() +
-                              'fn main() -> int { (left.base "x") return 0 }\n')
+                              'fn main() -> int { unsafe { (left.base "x") } return 0 }\n')
             self.assertEqual(self.command(self.driver, source, directory / "missing.nano", right,
                                           "program", expected=1).stdout, "")
 
