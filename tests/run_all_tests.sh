@@ -35,8 +35,6 @@ cd "$PROJECT_ROOT"
 BACKEND="${NANOLANG_BACKEND:-c}"
 C_COMPILER="${NANOLANG_COMPILER:-./bin/nanoc}"
 
-mkdir -p .test_output
-rm -f .test_output/*.compile.log
 
 # Colors
 GREEN='\033[0;32m'
@@ -93,6 +91,14 @@ if [ -n "$OUTPUT_FORMAT" ] && [ -z "$OUTPUT_FILE" ]; then
     esac
 fi
 
+# I give each suite its own output directory, including concurrent runs.
+OUTPUT_ROOT="${NANOLANG_TEST_OUTPUT_ROOT:-.test_output}"
+if ! mkdir -p -- "$OUTPUT_ROOT" || ! WORK_DIR=$(mktemp -d "$OUTPUT_ROOT/run-XXXXXXXX"); then
+    echo "I could not create a fresh suite output directory." >&2
+    exit 1
+fi
+echo "Runner output: $WORK_DIR"
+
 # Arrays to accumulate structured test results (parallel arrays)
 RESULT_NAMES=()
 RESULT_STATUS=()   # "pass" | "fail" | "skip"
@@ -100,8 +106,16 @@ RESULT_TIMES=()    # elapsed seconds (float)
 RESULT_MESSAGES=() # failure message if any
 RESULT_CLASSES=()  # category: nl / app / unit
 
-# Wall-clock start for timing
-SUITE_START=$(date +%s%N 2>/dev/null || date +%s)
+clock_ms() {
+    perl -MTime::HiRes=clock_gettime,CLOCK_MONOTONIC -e 'printf "%.0f", clock_gettime(CLOCK_MONOTONIC) * 1000'
+}
+
+elapsed_since() {
+    local duration=$(( $(clock_ms) - $1 ))
+    printf '%d.%03d' "$((duration / 1000))" "$((duration % 1000))"
+}
+
+SUITE_START=$(clock_ms)
 
 # Helper: record a test result
 record_result() {
@@ -156,18 +170,29 @@ is_expected_failure() {
     return 1
 }
 
-# Run a single test
-run_test() {
-    local test_file="$1"
-    local test_name=$(basename "$test_file")
-    local category="$2"
+record_failure() {
+    local test_name="$1" category="$2" start="$3" reason="$4" log="${5:-}"
+    local detail=""
+    if [ -f "$log" ]; then
+        detail=$(head -5 "$log" | tr '\n' ' ')
+        tail -n 80 "$log" >&2
+    fi
+    echo -e "${RED}❌${NC} $test_name ${RED}($reason)${NC}"
+    TOTAL_FAIL=$((TOTAL_FAIL + 1))
+    case "$category" in
+        nl) NL_FAIL=$((NL_FAIL + 1)) ;;
+        app) APP_FAIL=$((APP_FAIL + 1)) ;;
+        unit) UNIT_FAIL=$((UNIT_FAIL + 1)) ;;
+    esac
+    record_result "$test_name" "fail" "$(elapsed_since "$start")" "$reason: $detail" "$category"
+    return 1
+}
 
-    # Per-test timeouts (seconds). These prevent a single compiler hang from stalling the suite.
-    # Override via env if needed (e.g. CI).
-    local COMPILE_TIMEOUT="${NANOLANG_TEST_COMPILE_TIMEOUT:-120}"
-    local RUN_TIMEOUT="${NANOLANG_TEST_RUN_TIMEOUT:-60}"
-    
-    # Check for expected failures
+run_test() {
+    local test_file="$1" category="$2" test_name="${3:-${1##*/}}"
+    local compile_timeout="${NANOLANG_TEST_COMPILE_TIMEOUT:-120}"
+    local run_timeout="${NANOLANG_TEST_RUN_TIMEOUT:-60}"
+
     if is_expected_failure "$test_name"; then
         echo -e "${BLUE}⊘${NC} $test_name ${YELLOW}(expected failure)${NC}"
         TOTAL_SKIP=$((TOTAL_SKIP + 1))
@@ -175,126 +200,77 @@ run_test() {
         return 0
     fi
 
-    local _t0
-    _t0=$(date +%s%N 2>/dev/null || date +%s)
-    
-    local log_file=".test_output/${category}_${test_name}.compile.log"
-    local out_file=".test_output/${category}_${test_name}.out"
-    local run_log=".test_output/${category}_${test_name}.run.log"
-    
-    # Compile the test (backend-dependent)
+    local start
+    start=$(clock_ms)
+    local stem="$WORK_DIR/${category}_${test_name}"
+    local log_file="$stem.compile.log" run_log="$stem.run.log" artifact="$stem.out"
+    local -a compile_cmd run_cmd contract_flags=()
     case "$BACKEND" in
         c|native)
-            perl -e "alarm $COMPILE_TIMEOUT; exec @ARGV" "$C_COMPILER" "$test_file" -o "$out_file" >"$log_file" 2>&1
+            compile_cmd=("$C_COMPILER" "$test_file" -o "$artifact")
+            run_cmd=("$artifact")
             ;;
-        vm|nanovm)
-            perl -e "alarm $COMPILE_TIMEOUT; exec @ARGV" ./bin/nano_virt "$test_file" --emit-nvm -o "${out_file}.nvm" >"$log_file" 2>&1
-            ;;
-        daemon)
-            perl -e "alarm $COMPILE_TIMEOUT; exec @ARGV" ./bin/nano_virt "$test_file" --emit-nvm -o "${out_file}.nvm" >"$log_file" 2>&1
+        vm|nanovm|daemon)
+            artifact+=.nvm
+            compile_cmd=(./bin/nano_virt "$test_file" --emit-nvm -o "$artifact")
+            run_cmd=(./bin/nano_vm)
+            [ "$BACKEND" != daemon ] || run_cmd+=(--daemon)
+            run_cmd+=("$artifact")
             ;;
         *)
-            echo -e "${RED}❌${NC} $test_name ${RED}(unknown backend: $BACKEND)${NC}"
-            TOTAL_FAIL=$((TOTAL_FAIL + 1))
+            record_failure "$test_name" "$category" "$start" "unknown backend $BACKEND"
             return 1
             ;;
     esac
 
-    local _compile_exit=$?
-    if [ $_compile_exit -ne 0 ]; then
-        local _elapsed_val
-        _elapsed_val=$(_elapsed)
-        local _compile_err
-        _compile_err=$(cat "$log_file" 2>/dev/null | head -5 | tr '\n' ' ' | sed 's/[<>&"]/./g')
-        echo -e "${RED}❌${NC} $test_name ${RED}(compilation failed)${NC}"
-        tail -n 80 "$log_file" >&2
-        TOTAL_FAIL=$((TOTAL_FAIL + 1))
-        case "$category" in
-            "nl") NL_FAIL=$((NL_FAIL + 1)) ;;
-            "app") APP_FAIL=$((APP_FAIL + 1)) ;;
-            "unit") UNIT_FAIL=$((UNIT_FAIL + 1)) ;;
-        esac
-        record_result "$test_name" "fail" "$_elapsed_val" "compilation failed: $_compile_err" "$category"
+    # I require new publication even when two inputs share a report name.
+    if ! rm -f -- "$artifact" "$run_log"; then
+        record_failure "$test_name" "$category" "$start" "could not isolate runner output"
+        return 1
+    fi
+    python3 scripts/test_run_contract.py --log "$log_file" --timeout "$compile_timeout" -- "${compile_cmd[@]}"
+    local compile_exit=$?
+    printf '%s\t%s\t%s\n' "$category" "$test_name" "$compile_exit" >> "$WORK_DIR/compile-status.tsv"
+    if [ "$compile_exit" -ne 0 ]; then
+        record_failure "$test_name" "$category" "$start" "compilation failed" "$log_file"
+        return 1
+    fi
+    if [ ! -s "$artifact" ] || [ ! -f "$artifact" ] || [ -L "$artifact" ]; then
+        record_failure "$test_name" "$category" "$start" "output not created" "$log_file"
         return 1
     fi
 
-    # Determine the artifact to check and run command
-    local run_artifact
-    local -a run_cmd
-    case "$BACKEND" in
-        c|native)
-            run_artifact="$out_file"
-            run_cmd=("$out_file")
-            ;;
-        vm|nanovm)
-            run_artifact="${out_file}.nvm"
-            run_cmd=(./bin/nano_vm "${out_file}.nvm")
-            ;;
-        daemon)
-            run_artifact="${out_file}.nvm"
-            run_cmd=(./bin/nano_vm --daemon "${out_file}.nvm")
-            ;;
+    local metadata="${test_file%.nano}.cases.json"
+    if [ "$test_name" = test_resource_effect_checker.nano ]; then
+        contract_flags+=(--require-contract)
+    fi
+    if [ "${#contract_flags[@]}" -gt 0 ] || [ -e "$metadata" ] || [ -L "$metadata" ]; then
+        case "$BACKEND" in vm|nanovm|daemon) run_cmd+=(--) ;; esac
+        contract_flags+=(--source "$test_file")
+    fi
+    if ! python3 scripts/test_run_contract.py --log "$run_log" --timeout "$run_timeout" \
+        "${contract_flags[@]}" -- "${run_cmd[@]}"; then
+        record_failure "$test_name" "$category" "$start" "runtime failure" "$run_log"
+        return 1
+    fi
+
+    echo -e "${GREEN}✅${NC} $test_name"
+    rm -f -- "$log_file"
+    if [ "$test_name" != "${NANOLANG_TEST_RETAIN_PRODUCT:-}" ]; then
+        rm -f -- "$artifact"
+    fi
+    if [ ! -e "$metadata" ]; then
+        rm -f -- "$run_log"
+    fi
+    TOTAL_PASS=$((TOTAL_PASS + 1))
+    case "$category" in
+        nl) NL_PASS=$((NL_PASS + 1)) ;;
+        app) APP_PASS=$((APP_PASS + 1)) ;;
+        unit) UNIT_PASS=$((UNIT_PASS + 1)) ;;
     esac
-
-    # Helper: compute elapsed time in seconds (float, 2 decimal places)
-    _elapsed() {
-        local t1
-        t1=$(date +%s%N 2>/dev/null || date +%s)
-        # If nanoseconds available, divide; otherwise just integer seconds
-        if echo "$t1" | grep -q '[0-9]\{10,\}'; then
-            echo "scale=2; ($t1 - $_t0) / 1000000000" | bc 2>/dev/null || echo "0"
-        else
-            echo "$((t1 - _t0))"
-        fi
-    }
-
-    # Run the compiled artifact
-    if [ -f "$run_artifact" ]; then
-        perl -e "alarm $RUN_TIMEOUT; exec {\$ARGV[0]} @ARGV" "${run_cmd[@]}" >"$run_log" 2>&1
-        local _run_exit=$?
-        local _elapsed_val
-        _elapsed_val=$(_elapsed)
-        if [ $_run_exit -eq 0 ]; then
-            echo -e "${GREEN}✅${NC} $test_name"
-            rm -f "$log_file" "$out_file" "${out_file}.nvm" "$run_log"
-            TOTAL_PASS=$((TOTAL_PASS + 1))
-            case "$category" in
-                "nl") NL_PASS=$((NL_PASS + 1)) ;;
-                "app") APP_PASS=$((APP_PASS + 1)) ;;
-                "unit") UNIT_PASS=$((UNIT_PASS + 1)) ;;
-            esac
-            record_result "$test_name" "pass" "$_elapsed_val" "" "$category"
-            return 0
-        else
-            local _fail_msg
-            _fail_msg=$(cat "$run_log" 2>/dev/null | head -5 | tr '\n' ' ' | sed 's/[<>&"]/./g')
-            echo -e "${RED}❌${NC} $test_name ${RED}(runtime failure)${NC}"
-            tail -n 80 "$run_log" >&2
-            TOTAL_FAIL=$((TOTAL_FAIL + 1))
-            case "$category" in
-                "nl") NL_FAIL=$((NL_FAIL + 1)) ;;
-                "app") APP_FAIL=$((APP_FAIL + 1)) ;;
-                "unit") UNIT_FAIL=$((UNIT_FAIL + 1)) ;;
-            esac
-            record_result "$test_name" "fail" "$_elapsed_val" "runtime failure: $_fail_msg" "$category"
-            return 1
-        fi
-    else
-        local _elapsed_val
-        _elapsed_val=$(_elapsed)
-        local _compile_msg
-        _compile_msg=$(cat "$log_file" 2>/dev/null | head -5 | tr '\n' ' ' | sed 's/[<>&"]/./g')
-        echo -e "${RED}❌${NC} $test_name ${RED}(output not created)${NC}"
-        TOTAL_FAIL=$((TOTAL_FAIL + 1))
-        case "$category" in
-            "nl") NL_FAIL=$((NL_FAIL + 1)) ;;
-            "app") APP_FAIL=$((APP_FAIL + 1)) ;;
-            "unit") UNIT_FAIL=$((UNIT_FAIL + 1)) ;;
-        esac
-        record_result "$test_name" "fail" "$_elapsed_val" "compile failure: $_compile_msg" "$category"
-        return 1
-    fi
+    record_result "$test_name" "pass" "$(elapsed_since "$start")" "" "$category"
 }
+
 
 echo ""
 echo -e "${BOLD}========================================"
@@ -378,6 +354,15 @@ if [ "$RUN_APP" = true ]; then
     done
     echo ""
     
+    # I report my checker under its original identity on my argv-capable routes.
+    case "$BACKEND" in
+        c|native|vm|nanovm)
+            if [ -f tests/resource_effect_checker.nano ] && [ ! -f tests/test_resource_effect_checker.nano ]; then
+                run_test tests/resource_effect_checker.nano app test_resource_effect_checker.nano
+            fi
+            ;;
+    esac
+
     echo -e "${CYAN}Application Tests: ${GREEN}$APP_PASS passed${NC}, ${RED}$APP_FAIL failed${NC}"
     echo ""
 fi
@@ -439,13 +424,7 @@ echo ""
 emit_junit() {
     local outfile="$1"
     local suite_time
-    local _t1
-    _t1=$(date +%s%N 2>/dev/null || date +%s)
-    if echo "$_t1" | grep -q '[0-9]\{10,\}'; then
-        suite_time=$(echo "scale=2; ($_t1 - $SUITE_START) / 1000000000" | bc 2>/dev/null || echo "0")
-    else
-        suite_time=$(($(date +%s) - SUITE_START))
-    fi
+    suite_time=$(elapsed_since "$SUITE_START")
 
     local total=${#RESULT_NAMES[@]}
     local failures=$TOTAL_FAIL
@@ -471,7 +450,7 @@ emit_junit() {
             case "$status" in
                 fail)
                     local msg_escaped
-                    msg_escaped=$(echo "$message" | sed 's/&/\&amp;/g; s/</\&lt;/g; s/>/\&gt;/g; s/"/\&quot;/g')
+                    msg_escaped=$(printf '%s' "$message" | LC_ALL=C tr -d '\000-\010\013\014\016-\037' | sed 's/&/\&amp;/g; s/</\&lt;/g; s/>/\&gt;/g; s/"/\&quot;/g')
                     echo "      <failure message=\"$msg_escaped\" type=\"TestFailure\">$msg_escaped</failure>"
                     ;;
                 skip)
@@ -482,7 +461,7 @@ emit_junit() {
         done
         echo "  </testsuite>"
         echo "</testsuites>"
-    } > "$outfile"
+    } > "$outfile" || return 1
     echo -e "${CYAN}📋 JUnit XML written to: $outfile${NC}"
 }
 
@@ -510,15 +489,15 @@ emit_tap() {
                 skip) echo "ok $n - $testname # SKIP expected failure" ;;
             esac
         done
-    } > "$outfile"
+    } > "$outfile" || return 1
     echo -e "${CYAN}📋 TAP output written to: $outfile${NC}"
 }
 
 # Emit structured output if requested
 if [ -n "$OUTPUT_FORMAT" ]; then
     case "$OUTPUT_FORMAT" in
-        junit) emit_junit "$OUTPUT_FILE" ;;
-        tap)   emit_tap   "$OUTPUT_FILE" ;;
+        junit) emit_junit "$OUTPUT_FILE" || exit 1 ;;
+        tap)   emit_tap   "$OUTPUT_FILE" || exit 1 ;;
     esac
 fi
 

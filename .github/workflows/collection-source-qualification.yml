@@ -6,6 +6,13 @@ on:
     paths:
       - .github/workflows/collection-source-qualification.yml
       - scripts/qualify_collection_corpus.py
+      - scripts/test_run_contract.py
+      - tests/run_all_tests.sh
+      - tests/test_test_run_contract.py
+      - tests/test_test_compiler_selection.py
+      - tests/resource_effect_checker.nano
+      - tests/resource_effect_checker.cases.json
+      - tests/fixtures/resource-checker/**
       - tests/test_qualify_collection_corpus.py
       - tests/test_collection_source_routes.py
       - tests/test_opaque_basic.nano
@@ -136,12 +143,12 @@ jobs:
       - name: Verify my shared reserved-definition tables
         run: python3 scripts/gen_reserved_builtins.py --check
 
-      - name: Check archived refusal output controls
-        run: python3 -m unittest -v tests.test_qualify_collection_corpus
+      - name: Check comprehensive runner and archived refusal controls
+        run: python3 -m unittest -v tests.test_test_run_contract tests.test_qualify_collection_corpus tests.test_test_compiler_selection
 
       - name: Fetch the original source and archived reports
         run: |
-          git fetch --no-tags --depth=1 --filter=blob:none origin 869f11634fea9a618416a3173e92d36e3a59aad2 dbc82d6b814ad6200ab07d2da6778766633ad05d
+          git fetch --no-tags --depth=1 --filter=blob:none origin 869f11634fea9a618416a3173e92d36e3a59aad2 dbc82d6b814ad6200ab07d2da6778766633ad05d c55499084fb7b7867b1380f30cdf804d8720ba76
           python3 scripts/qualify_collection_corpus.py --audit-only
 
       - name: Install Linux providers
@@ -389,6 +396,11 @@ jobs:
         if: always() && steps.bootstrap.outcome == 'success'
         timeout-minutes: 180
         run: python3 scripts/qualify_collection_corpus.py
+
+      - name: Execute the original resource checker CLI through four fresh routes
+        if: always() && steps.bootstrap.outcome == 'success'
+        timeout-minutes: 65
+        run: python3 scripts/qualify_collection_corpus.py --resource-cli-only
 
       - name: Retain source 869 replay and bootstrap products
         if: always() && steps.bootstrap.outcome == 'success'

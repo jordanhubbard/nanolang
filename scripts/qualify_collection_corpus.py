@@ -15,6 +15,8 @@ import sys
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
+EBA_ARCHIVE = 'c55499084fb7b7867b1380f30cdf804d8720ba76'
+EBA_REPORTS = 'docs/evidence/junit-route-checkpoints-20261107/eba/test_output/junit-route-audit/routes'
 ARCHIVE = 'dbc82d6b814ad6200ab07d2da6778766633ad05d'
 SOURCE = '869f11634fea9a618416a3173e92d36e3a59aad2'
 EVIDENCE = 'docs/evidence/fresh-source-contracts-20261109/869-routes'
@@ -89,6 +91,8 @@ COUNTERPART_DIGESTS = {
     f'tests/{PRIVATE_RECORD}.nano': '97683ff9f08387207b095ffda9a8e99c8541b110c2c02aef6e1e53ec1038955f',
     PUBLIC_RECORD_PROVIDER: '7d22d264623568d9344afca1cf3654246fcd5e1cd1ae85eb2b44535b6e82cd9d',
 }
+RESOURCE_NAME = 'test_resource_effect_checker'
+RESOURCE_CASE = (f'nanolang.app.{RESOURCE_NAME}', RESOURCE_NAME)
 RESOURCE_INPUTS = (
     'tests/test_resource_effect_checker.cases.json',
     'tests/fixtures/resource-checker/valid.nano', 'tests/fixtures/resource-checker/unconsumed.nano',
@@ -133,6 +137,20 @@ def selection(rows):
                                    for tag in ('failure', 'error', 'skipped')) for row in rows)
 
 
+def valid_report_counts(root, rows):
+    expected = {
+        'tests': str(len(rows)),
+        'failures': str(sum(row.find('failure') is not None for row in rows)),
+        'skipped': str(sum(row.find('skipped') is not None for row in rows)),
+    }
+    suites = root.findall('testsuite')
+    return (len(suites) == 1 and not root.findall('testcase')
+            and suites[0].findall('testcase') == rows
+            and all(node.get(key) == value for node in (root, suites[0])
+                    for key, value in expected.items())
+            and not any(row.find('error') is not None for row in rows))
+
+
 def prepare(output):
     audit = json.loads(git('show', f'{ARCHIVE}:{EVIDENCE}/selection-and-async-audit.json'))
     pin = audit['source_pin']
@@ -163,6 +181,20 @@ def prepare(output):
             if refusal is None or 'unsupported local type HashMap' not in ET.tostring(refusal, encoding='unicode'):
                 raise ValueError('I require the original advanced collection refusal.')
         original = identities
+
+    for route, expected_passes in zip(ROUTES, (236, 234, 174, 174)):
+        xml = git('show', f'{EBA_ARCHIVE}:{EBA_REPORTS}/{route}/results.xml')
+        (output / f'eba-{route}.xml').write_bytes(xml)
+        root = ET.fromstring(xml)
+        rows = list(root.iter('testcase'))
+        identities, passed = selection(rows)
+        if (identities != original or passed != expected_passes
+                or not valid_report_counts(root, rows) or root.get('skipped') != '0'):
+            raise ValueError('I require the original eba identities and report totals.')
+        if route == 'seed-native':
+            failure = root.find(f".//testcase[@name='{RESOURCE_NAME}']/failure")
+            if failure is None or failure.get('message') != 'runtime failure: ':
+                raise ValueError('I require the original seed-native CLI failure.')
     paths = git('ls-tree', '-r', '--name-only', pin, '--', 'tests').decode().splitlines()
     commands = {}
     inputs = {}
@@ -193,29 +225,11 @@ def prepare(output):
     inputs.update({name: git('show', f'{pin}:{name}') for name in RESOURCE_INPUTS})
     (output / 'original-inputs.sha256').write_text(
         ''.join(f'{sha256(data)}  {name}\n' for name, data in inputs.items()))
-    runner = git('show', f'{pin}:tests/run_all_tests.sh').decode()
-    contract = output / 'test_run_contract.py'
-    contract.write_bytes(git('show', f'{pin}:scripts/test_run_contract.py'))
-    runner = runner.replace('python3 scripts/test_run_contract.py ',
-                            'python3 ' + shlex.quote(str(contract)) + ' ', 1)
-    runner = runner.replace('PROJECT_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"',
-                            'PROJECT_ROOT=' + shlex.quote(str(ROOT)), 1)
-    runner = runner.replace('mkdir -p .test_output', 'mkdir -p "$NANO_COLLECTION_ROUTE_OUTPUT"')
-    runner = runner.replace('".test_output/', '"$NANO_COLLECTION_ROUTE_OUTPUT/')
-    compile_exit = '    local _compile_exit=$?\n'
-    if runner.count(compile_exit) != 1:
-        raise ValueError('I require the archived compiler exit checkpoint.')
-    runner = runner.replace(compile_exit, compile_exit +
-                            '    printf "%s\\t%s\\t%s\\n" "$category" "$test_name" "$_compile_exit"'
-                            ' >> "$NANO_COLLECTION_ROUTE_OUTPUT/compile-status.tsv"\n')
-    cleanup = '            rm -f "$log_file" "$out_file" "${out_file}.nvm"\n'
-    if runner.count(cleanup) != 1:
-        raise ValueError('I require the archived successful compile cleanup.')
-    runner = runner.replace(cleanup,
-                            '            rm -f "$log_file"\n'
-                            f'            if [ "$test_file" != {shlex.quote(ADVANCED_SOURCE)} ]; then\n'
-                            '                rm -f "$out_file" "${out_file}.nvm"\n'
-                            '            fi\n')
+    runner = (ROOT / 'tests/run_all_tests.sh').read_text()
+    root_assignment = 'PROJECT_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"'
+    if runner.count(root_assignment) != 1:
+        raise ValueError('I require the runner project root assignment.')
+    runner = runner.replace(root_assignment, 'PROJECT_ROOT=' + shlex.quote(str(ROOT)), 1)
     start = runner.index('# CATEGORY 1: Core Language Tests')
     end = runner.rindex('\n# ============================================================================\n# Summary')
     return runner[:start], runner[end:], commands, inputs, deadlines
@@ -269,13 +283,15 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--audit-only', action='store_true',
                       help='I verify historical inputs and reports without executing a compile.')
+    mode.add_argument('--resource-cli-only', action='store_true',
+                      help='I measure the original checker in isolation with its 1800-second build budget.')
     mode.add_argument('--boundary-only', action='store_true',
                       help='I check the archived boundary refusals and their current counterparts.')
     mode.add_argument('--extern-context-only', action='store_true',
                       help='I check the original three #1813 refusals and their counterparts.')
     args = parser.parse_args()
     if args.route and (args.audit_only or args.extern_context_only):
-        parser.error('I can combine --route only with the full or --boundary-only replay.')
+        parser.error('I can combine --route with the full, boundary, or resource CLI replay.')
 
     output = ROOT / '.test_output/collection-original-corpus'
     focused = args.boundary_only or args.extern_context_only
@@ -284,6 +300,8 @@ def main():
         routes = (args.route,)
     if args.audit_only:
         output /= 'audit'
+    elif args.resource_cli_only:
+        output /= f'resource-cli-{args.route}' if args.route else 'resource-cli'
     elif args.extern_context_only:
         output /= 'extern-context'
     elif args.boundary_only:
@@ -296,11 +314,20 @@ def main():
     output.mkdir(parents=True, exist_ok=True)
     preamble, ending, commands, inputs, deadlines = prepare(output)
     if args.audit_only:
-        print(f'I verified four historical reports, {len(commands)} case identities and {len(inputs)} inputs.')
+        print(f'I verified both sets of four historical reports, {len(commands)} case identities and {len(inputs)} inputs.')
         return 0
 
     if args.route is None and not focused:
         verify_bootstrap(ROOT / 'bin', deadlines)
+
+    if args.resource_cli_only:
+        plan = write_plan(output / 'run_resource_cli.sh', preamble, ending, commands, {RESOURCE_NAME})
+        resource_inputs = {name: inputs[name] for name in (*RESOURCE_INPUTS, f'tests/{RESOURCE_NAME}.nano')}
+        with ExitStack() as restore:
+            install_originals(resource_inputs, restore)
+            results = run_routes(output, dict.fromkeys(routes, plan), resource_inputs,
+                                 archived=True, compile_timeout=1800)
+        return int(not all(row['matches_contract'] for row in results))
 
     current_dir.mkdir()
     full = None if focused else write_plan(output / 'run_all_tests.sh', preamble, ending, commands)
@@ -373,50 +400,95 @@ def advanced_product(directory, backend, source):
     return dict(path=path.name, sha256=sha256(path.read_bytes()), source_sha256=sha256(source))
 
 
-def run_routes(output, plans, inputs, *, archived=False):
+def verified_resource_cli(log):
+    if not log.is_file():
+        return False
+    expected = (
+        ('invalid_arity', 2, ''),
+        ('accepted_source', 0, ''),
+        ('ownership_refusal', 1, 'I cannot verify ownership: resource remains live at scope exit: owned'),
+        ('extra_argument', 2, ''),
+    )
+    with log.open(encoding='utf-8', errors='replace') as stream:
+        for name, status, diagnostic in expected:
+            try:
+                command = json.loads(stream.readline())
+                output = (stream.readline(), stream.readline()) if diagnostic else ('', stream.readline())
+                outcome = json.loads(stream.readline())
+            except ValueError:
+                return False
+            if (not isinstance(command, dict) or command.get('case') != name
+                    or not command.get('argv') or output != (diagnostic + '\n' if diagnostic else '', '\n')
+                    or outcome != dict(case=name, returncode=status, expected=status,
+                                       timed_out=False, accepted=True)):
+                return False
+        return stream.read(1) == ''
+
+
+def run_routes(output, plans, inputs, *, archived=False, compile_timeout=120):
     results = []
     for route, (original, runner) in plans.items():
         compiler, backend = ROUTES[route]
         directory = output / route
         directory.mkdir()
         report = directory / 'results.xml'
+        providers = [ROOT / 'bin' / compiler]
+        if backend == 'vm':
+            providers.append(ROOT / 'bin/nano_vm')
+        provider_digests = {path.name: sha256(path.read_bytes()) for path in providers}
         env = dict(os.environ, NANOLANG_COMPILER=str(ROOT / 'bin' / compiler),
-                   NANOLANG_BACKEND=backend, NANOLANG_TEST_COMPILE_TIMEOUT='120',
+                   NANOLANG_BACKEND=backend, NANOLANG_TEST_COMPILE_TIMEOUT=str(compile_timeout),
                    NANOLANG_TEST_RUN_TIMEOUT='60', NANO_SHADOW_TIMEOUT_SECONDS='120',
                    NANO_SHADOW_TRACE='1',
                    NANOLANG_NATIVE_PHASE_TRACE='1',
-                   NANO_COLLECTION_ROUTE_OUTPUT=str(directory))
+                   NANOLANG_TEST_OUTPUT_ROOT=str(directory),
+                   NANOLANG_TEST_RETAIN_PRODUCT=Path(ADVANCED_SOURCE).name)
         verify_inputs(inputs)
         with (directory / 'runner.log').open('w') as log:
             process = subprocess.run(['bash', runner, '--format=junit', f'--output={report}'],
                                      cwd=ROOT, env=env, stdout=log, stderr=subprocess.STDOUT)
-        row = dict(route=route, status=process.returncode, passed=0, exact_selection=False,
+        outputs = list(directory.glob('run-*'))
+        if len(outputs) != 1 or not outputs[0].is_dir():
+            raise ValueError('I require one fresh suite output per route.')
+        work, = outputs
+        if provider_digests != {path.name: sha256(path.read_bytes()) for path in providers}:
+            raise ValueError(f'I require unchanged providers for {route}.')
+        row = dict(route=route, status=process.returncode, provider_sha256=provider_digests,
+                   compile_timeout_seconds=compile_timeout, run_timeout_seconds=60, passed=0, exact_selection=False,
                    verified_extern_refusals=[], verified_private_record_refusals=[], matches_contract=False)
         if report.exists():
             xml = report.read_bytes()
             row['report_sha256'] = sha256(xml)
-            cases = list(ET.fromstring(xml).iter('testcase'))
+            root = ET.fromstring(xml)
+            cases = list(root.iter('testcase'))
             identities, row['passed'] = selection(cases)
             row['exact_selection'] = identities == original
+            row['valid_report_counts'] = valid_report_counts(root, cases)
+            requires_resource = RESOURCE_CASE in original
+            if requires_resource:
+                cli_log = work / f'app_{RESOURCE_NAME}.nano.run.log'
+                row['resource_cli'] = verified_resource_cli(cli_log)
             requires_advanced = ADVANCED_CASE in original
             if requires_advanced:
-                row['advanced_product'] = advanced_product(directory, backend, inputs[ADVANCED_SOURCE])
+                row['advanced_product'] = advanced_product(work, backend, inputs[ADVANCED_SOURCE])
             expected_refusals = set()
             if archived:
                 expected_refusals = boundary_refusals(route) & {name for _, name in original}
             verified = []
             if expected_refusals:
-                status_file = directory / 'compile-status.tsv'
+                status_file = work / 'compile-status.tsv'
                 compile_status = status_file.read_text().splitlines() if status_file.exists() else []
                 verified = [
                     case.attrib['name'] for case in cases
                     if case.attrib['name'] in expected_refusals
-                    and verified_boundary_refusal(case, directory, compile_status)
+                    and verified_boundary_refusal(case, work, compile_status)
                 ]
             row['verified_extern_refusals'] = [name for name in verified if name in EXTERN_CONTEXT]
             row['verified_private_record_refusals'] = [name for name in verified if name == PRIVATE_RECORD]
             row['matches_contract'] = (
                 row['exact_selection']
+                and row['valid_report_counts']
+                and (not requires_resource or row['resource_cli'])
                 and (not requires_advanced or row['advanced_product'] is not None)
                 and row['status'] == int(bool(expected_refusals))
                 and set(verified) == expected_refusals

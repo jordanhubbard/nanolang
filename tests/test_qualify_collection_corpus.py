@@ -8,7 +8,7 @@ import xml.etree.ElementTree as ET
 
 from scripts.qualify_collection_corpus import (
     advanced_product, BOOTSTRAP_PRODUCTS, boundary_refusals, PRIVATE_RECORD,
-    verified_boundary_refusal, verify_bootstrap,
+    valid_report_counts, verified_boundary_refusal, verified_resource_cli, verify_bootstrap,
 )
 
 
@@ -168,6 +168,47 @@ class AdvancedProductTests(unittest.TestCase):
                         'sha256': sha256(product).hexdigest(),
                         'source_sha256': sha256(source).hexdigest(),
                     })
+
+
+class ReportIntegrityTests(unittest.TestCase):
+    def test_rejects_wrong_counts_even_with_all_case_nodes(self):
+        root = ET.fromstring(
+            '<testsuites tests="2" failures="1" skipped="0">'
+            '<testsuite tests="2" failures="1" skipped="0">'
+            '<testcase/><testcase><failure/></testcase>'
+            '</testsuite></testsuites>'
+        )
+        cases = list(root.iter('testcase'))
+        self.assertTrue(valid_report_counts(root, cases))
+        for node, key in ((root, 'tests'), (root[0], 'failures'), (root, 'skipped')):
+            count = node.get(key)
+            node.set(key, '99')
+            self.assertFalse(valid_report_counts(root, cases))
+            node.set(key, count)
+
+    def test_requires_all_cli_statuses_and_the_case_local_exact_diagnostic(self):
+        outcomes = [
+            ('invalid_arity', 2, ''),
+            ('accepted_source', 0, ''),
+            ('ownership_refusal', 1, 'I cannot verify ownership: resource remains live at scope exit: owned\n'),
+            ('extra_argument', 2, ''),
+        ]
+
+        def content(rows):
+            return ''.join(json.dumps(dict(case=name, argv=['checker'])) + '\n' + diagnostic + '\n'
+                           + json.dumps(dict(case=name, returncode=status, expected=status,
+                                             timed_out=False, accepted=True)) + '\n'
+                           for name, status, diagnostic in rows)
+
+        with TemporaryDirectory() as directory:
+            log = Path(directory) / 'checker.log'
+            self.assertFalse(verified_resource_cli(log))
+            log.write_text(content(outcomes))
+            self.assertTrue(verified_resource_cli(log))
+            for invalid in (outcomes[:-1], [*outcomes[:2], ('ownership_refusal', 1, 'ownership\n'), outcomes[3]],
+                            [*outcomes[:2], ('ownership_refusal', 0, outcomes[2][2]), outcomes[3]]):
+                log.write_text(content(invalid))
+                self.assertFalse(verified_resource_cli(log))
 
 
 if __name__ == '__main__':
