@@ -73,6 +73,8 @@ records the download, checksum, package metadata and Debian quickstart.
 - [x] At `f16e0233be86c93600420b4cbbec8b760f2fe46c` I retain the [GCC and Clang component pass](https://github.com/jordanhubbard/nanolang/actions/runs/42489536520) and [six sanitized uppercase-condition programs from the fresh routes](https://github.com/jordanhubbard/nanolang/blob/7d020ab46/docs/evidence/fresh-source-contracts-20261108/f16-full/README.md). I recheck the fixture against the four archived XML hashes from [run 42520155048](https://github.com/jordanhubbard/nanolang/actions/runs/42520155048) at `83b7043f417647d79c0cf0eee20b67a6c23880a5`. It passes on all four routes in the unchanged 237-case selection. Both fresh stages have 23 other failures.
 - [ ] Under [#1065](https://github.com/jordanhubbard/nanolang/issues/1065) I qualify the current C-seed-created source compiler under my default ten-second shadow deadline. My first Linux attempt completes 1,071 shadows with zero failures, including the three uppercase parser shadows, and expires in `nisa_emit_module_nasm`.
 - [ ] I retain my complete parser, typechecker, translator and component checks and qualify both fresh stages with my original route selection and deadlines.
+  - [ ] I keep my existing lookahead in both primary-expression paths and exercise each path directly. I check that the brace stays available to the enclosing statement and that field, empty and malformed literal controls still reach record parsing.
+  - [ ] I replay my production controls through my actual source providers. I independently check the archived #1081 failure and retain terminal component and fresh-stage reports for the integrated revision.
 
 ## My standalone bang source routes (#1108)
 
