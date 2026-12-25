@@ -2602,23 +2602,28 @@ ModuleMetadata *extract_module_metadata(Environment *env, const char *module_nam
     /* Extract constants from symbols (global let statements with constant values) */
     meta->constant_count = 0;
     meta->constants = NULL;
-    
-    /* Count global constants (immutable symbols with constant values at file scope) */
+
+    /* Count global constants (immutable symbols that carry a concrete int/float value;
+     * typechecker placeholders use VAL_VOID and have no constant value to emit). */
     int const_count = 0;
     for (int i = 0; i < env->symbol_count; i++) {
         Symbol *sym = &env->symbols[i];
-        /* Only extract immutable int/float constants */
-        if (!sym->is_mut && (sym->type == TYPE_INT || sym->type == TYPE_FLOAT)) {
+        /* Only extract immutable int/float constants with initialized values */
+        if (!sym->is_mut &&
+            ((sym->type == TYPE_INT && sym->value.type == VAL_INT) ||
+             (sym->type == TYPE_FLOAT && sym->value.type == VAL_FLOAT))) {
             const_count++;
         }
     }
-    
+
     if (const_count > 0) {
         meta->constants = malloc(sizeof(ConstantDef) * const_count);
         int const_idx = 0;
         for (int i = 0; i < env->symbol_count; i++) {
             Symbol *sym = &env->symbols[i];
-            if (!sym->is_mut && (sym->type == TYPE_INT || sym->type == TYPE_FLOAT)) {
+            if (!sym->is_mut &&
+                ((sym->type == TYPE_INT && sym->value.type == VAL_INT) ||
+                 (sym->type == TYPE_FLOAT && sym->value.type == VAL_FLOAT))) {
                 /* Deduplicate by name: the environment can hold several
                  * immutable symbols that share a name (e.g. block-scoped
                  * bindings that leaked into the flat symbol table). Emitting

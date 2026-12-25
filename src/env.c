@@ -1430,11 +1430,8 @@ Value create_string(const char *val) {
 }
 
 Value create_void(void) {
-    Value v;
+    Value v = {0};
     v.type = VAL_VOID;
-    v.is_return = false;
-    v.is_break = false;
-    v.is_continue = false;
     return v;
 }
 
