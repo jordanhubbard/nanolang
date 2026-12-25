@@ -14,6 +14,8 @@ keep nominal and visibility refusals before publication.
 
 Under #1835 I exercise both sibling import orders and root-owned records
 beside same-named union and opaque declarations on those same routes.
+I also use a C header to check an imported extern record beside an opaque
+declaration in both import orders.
 
 When `NANOLANG_SOURCE_COMPILER` names a NanoLang producer that writes NanoISA
 for `<source> -o <output>` (for example a script running
@@ -26,6 +28,7 @@ module through it on `nano_vm` and `nvm2c`, and require its refusals.
 through both C producers. When the NanoLang producer is configured as well,
 I verify its decoder module and execute it in NanoVM and through nvm2c.
 """
+import json
 import os
 from pathlib import Path
 import shlex
@@ -249,21 +252,41 @@ class DeclaredModuleAnnotationOwner(unittest.TestCase):
         record_import = 'module "payload.nano" as payload\n'
         collision_import = 'module "collision.nano" as collision\n'
         orders = {
-            'record first': record_import + collision_import,
-            'collision first': collision_import + record_import,
-            'root record': collision_import + PAYLOAD_DECLARATIONS,
+            'record first': (record_import + collision_import, 'payload.'),
+            'collision first': (collision_import + record_import, 'payload.'),
+            'root record': (collision_import + PAYLOAD_DECLARATIONS, ''),
         }
         for kind, collision in COLLIDING_MODULES.items():
-            for order, header in orders.items():
+            for order, (header, qualifier) in orders.items():
                 with self.subTest(kind=kind, order=order), \
                         tempfile.TemporaryDirectory(prefix='record-collision-') as name:
                     work = Path(name)
                     (work / 'payload.nano').write_text(PAYLOAD)
                     (work / 'collision.nano').write_text(collision)
-                    qualifier = '' if order == 'root record' else 'payload.'
-                    record = qualifier + 'PayloadTable'
-                    main = work / 'main.nano'
-                    main.write_text(header + f'''
+                    self.check_record_collision(work, header, qualifier)
+
+    def test_extern_record_keeps_c_abi_beside_opaque_in_both_orders(self):
+        imports = ['module "foreign/payload.nano" as payload\n', 'module "collision.nano" as collision\n']
+        for order in (imports, imports[::-1]):
+            with self.subTest(first=order[0].strip()), \
+                    tempfile.TemporaryDirectory(prefix='extern-record-collision-') as name:
+                work = Path(name)
+                foreign = work / 'foreign'
+                foreign.mkdir()
+                (foreign / 'payload.nano').write_text(PAYLOAD.replace('pub struct', 'pub extern struct', 1))
+                (foreign / 'payload.h').write_text(
+                    '#pragma once\n#include <stdint.h>\n'
+                    'typedef struct { int64_t count, width; } nl_PayloadTable;\n')
+                (foreign / 'module.json').write_text(json.dumps({
+                    'name': 'payload', 'headers': ['payload.h'], 'include_dirs': ['.'],
+                }))
+                (work / 'collision.nano').write_text(COLLIDING_MODULES['opaque'])
+                self.check_record_collision(work, ''.join(order), 'payload.')
+
+    def check_record_collision(self, work, header, qualifier):
+        record = qualifier + 'PayloadTable'
+        main = work / 'main.nano'
+        main.write_text(header + f'''
 fn decode(count: int) -> {record} {{ return ({qualifier}make_table count) }}
 shadow decode {{ assert (== (decode 3).count 3) }}
 fn width(table: {record}) -> int {{ return table.width }}
@@ -277,7 +300,7 @@ fn main() -> int {{
 }}
 shadow main {{ assert (== (main) 0) }}
 ''')
-                    self.check_c_producer_routes(main, work, b'17\n')
+        self.check_c_producer_routes(main, work, b'17\n')
 
     @unittest.skipUnless(os.environ.get('NANOLANG_ORIGINAL_DECODER_ROOT'), 'no pinned decoder named')
     def test_original_decoder_c_producer_routes(self):

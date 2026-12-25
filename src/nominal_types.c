@@ -368,7 +368,7 @@ static bool bind_nominal_records_owned(ASTNode *program, Environment *env) {
             bool same_owner = existing && ((!owner && !existing->module_name) ||
                 (owner && existing->module_name && strcmp(owner, existing->module_name) == 0));
             if (same_owner) continue;
-            if (item->as.struct_def.is_extern || (existing && existing->is_extern)) {
+            if (existing && (item->as.struct_def.is_extern || existing->is_extern)) {
                 fprintf(stderr, "I cannot bind colliding foreign record declarations without an ABI identity: %s\n", item->as.struct_def.name);
                 return false;
             }

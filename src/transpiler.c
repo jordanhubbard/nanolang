@@ -282,6 +282,7 @@ static const char *get_prefixed_type_name(const char *name) {
      * Extern declarations retain their C ABI spelling. My generated record
      * namespace cannot overlap the ordinary nl_ source-name prefix. */
     StructDef *record = native_type_environment ? env_get_struct(native_type_environment, name) : NULL;
+    if (record && record->is_extern && record->original_name) name = record->original_name;
     bool user_runtime_record = record && !record->is_extern && conflicts_with_runtime(name);
 
     /* Special mappings for runtime types */
