@@ -110,6 +110,42 @@ class EvalGlobalBindings(unittest.TestCase):
                 seen.append(route)
             self.assertEqual(len(seen), 3)
 
+    def test_annotated_record_spread_publishes(self):
+        with tempfile.TemporaryDirectory(prefix='nano-1805-') as name:
+            directory = Path(name)
+            source = directory/'spread.nano'
+            product = directory/'seed-native'
+            source.write_text('''struct Item { value: int }
+struct Pair { value: int, extra: int }
+let initial: Item = {..Item { value: 0 }, value: 7}
+let inherited: Item = {..Pair { value: 7, extra: 9 }}
+fn main() -> int { assert (== inherited.value 7) (println initial.value) return 0 }
+shadow main { assert (== initial.value 7) assert (== inherited.value 7) }
+''')
+            self.checked([BIN/'nanoc_c', source, '-o', product])
+            self.assertEqual(self.checked([product]), '7\n')
+
+            previous = product.read_bytes()
+            for declaration, diagnostic in (
+                ('let initial = {..Item { value: 0 }, value: 7}',
+                 'Anonymous struct literal requires type context'),
+                ('let initial: Item = {..0, value: 7}',
+                 'I require a declared record source for a spread.'),
+                ('let initial: Item = {..Flag { value: true }}',
+                 "I require the spread source to supply field 'value' with its declared type."),
+                ('let initial: Item = {..Other { extra: 7 }}',
+                 "I require the spread source to supply field 'value' with its declared type."),
+            ):
+                with self.subTest(declaration=declaration):
+                    source.write_text('struct Item { value: int }\n'
+                                      'struct Flag { value: bool }\n'
+                                      'struct Other { extra: int }\n' + declaration +
+                                      '\nfn main() -> int { return 0 }\n')
+                    result = run([BIN/'nanoc_c', source, '-o', product])
+                    self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+                    self.assertIn(diagnostic, result.stderr)
+                    self.assertEqual(product.read_bytes(), previous)
+
     def test_runtime_collisions(self):
         with tempfile.TemporaryDirectory(prefix='nano-1147-runtime-') as name:
             directory = Path(name)

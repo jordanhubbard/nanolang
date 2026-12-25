@@ -5102,3 +5102,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T05:56:25Z] I retain ordinary function visibility in direct source imports from declared modules (#1806). (task:01a2abbe, by:Software Engineer/software_engineer)
 - [2026-12-25T05:51:50Z] I require unsafe context for direct extern calls used as values in both C-seed products (#1803). (task:01a2abb4, by:Software Engineer/software_engineer)
 - [2026-12-25T05:54:53Z] I isolate C-seed module objects through native linking and preserve earlier executables when linking fails (#1801). (task:01a2abb4, by:Software Engineer/software_engineer)
+- [2026-12-25T06:04:53Z] I use explicit global record annotations for spread initializers and refuse incompatible inherited fields before publication (#1805). (task:01a2abbe, by:Software Engineer/software_engineer)

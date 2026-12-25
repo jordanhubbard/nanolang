@@ -8744,12 +8744,67 @@ static bool check_declared_module_metadata(ASTNode *program, Environment *env) {
     return true;
 }
 
+static bool check_global_spread_fields(Environment *env, const StructDef *dest,
+                                       const ASTNode *literal) {
+    ASTNode *source = literal->as.struct_literal.spread_source;
+    const char *source_name = get_struct_type_name(source, env);
+    const StructDef *base = source_name ? env_get_struct(env, source_name) : NULL;
+    if (!base) return false;
+    if (base == dest) return true;
+
+    for (int i = 0; i < dest->field_count; ++i) {
+        const char *field = dest->field_names[i];
+        bool overridden = false;
+        for (int j = 0; j < literal->as.struct_literal.field_count; ++j) {
+            if (!strcmp(field, literal->as.struct_literal.field_names[j])) {
+                overridden = true;
+                break;
+            }
+        }
+        if (overridden) continue;
+
+        int j = 0;
+        while (j < base->field_count && strcmp(field, base->field_names[j])) ++j;
+        if (j < base->field_count) {
+            TypeInfo expected = reduce_type_view(dest->field_types[i],
+                dest->field_type_names ? dest->field_type_names[i] : NULL,
+                dest->field_type_info ? dest->field_type_info[i] : NULL);
+            TypeInfo actual = reduce_type_view(base->field_types[j],
+                base->field_type_names ? base->field_type_names[j] : NULL,
+                base->field_type_info ? base->field_type_info[j] : NULL);
+            if (type_infos_equal(&expected, &actual) ||
+                reduce_types_exact(&expected, &actual, env, 0)) continue;
+        }
+        char message[256];
+        snprintf(message, sizeof(message),
+                 "I require the spread source to supply field '%s' with its declared type.", field);
+        emit_context_error("E001 TYPE MISMATCH", source->line, source->column, 1,
+            message, "Supply a matching source field or override it in this literal.");
+        return false;
+    }
+    return true;
+}
+
 static Type check_global_initializer(TypeChecker *tc, ASTNode *item) {
+    ASTNode *value = item->as.let.value;
+    const char *name = item->as.let.type_name;
+    bool record_literal = value && value->type == AST_STRUCT_LITERAL;
+    const StructDef *destination = record_literal && item->as.let.var_type == TYPE_STRUCT && name
+        ? env_get_struct(tc->env, name) : NULL;
+    if (record_literal && !value->as.struct_literal.struct_name) {
+        if (destination) {
+            value->as.struct_literal.struct_name = strdup(name);
+        } else {
+            /* I fail the global check even when both types are unknown. */
+            tc->has_error = true;
+        }
+    }
     TypeChecker *previous = active_statement_checker;
     active_statement_checker = tc;
-    Type result = check_expression_with_context(item->as.let.value, tc->env,
-                                                item->as.let.type_info, 0);
+    Type result = check_expression_with_context(value, tc->env, item->as.let.type_info, 0);
     active_statement_checker = previous;
+    if (result == TYPE_STRUCT && destination && value->as.struct_literal.spread_source &&
+        !check_global_spread_fields(tc->env, destination, value)) return TYPE_UNKNOWN;
     return result;
 }
 
