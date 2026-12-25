@@ -42,4 +42,16 @@ I checked 115 selected tool, source, object, archive and image files per profile
 | Compiler-input archive | `ef4b906997e4879d33a779ff77bdac87efbbdbea16219f5fa4ebf83f2ee41c9e` | `5ca139083f63cd0a997efc54271b219560afde425d935cf21fa992d363c9d1b1` |
 | Focused executable | `e3debfbfbdcd6d8c845cc32b28832413170ef74615e0fda345d161317fffa550` | `7bf4c1caf9374cd8d9f88f45cdcacdf748e02c5afe8f07d07db8c02fd059328e` |
 
+## I retain the C-seed emitter deadline refusal
+
+I built `bin/nanoc_c` with `make -f Makefile.gnu -j2 bin/nanoc_c`, then ran:
+
+```sh
+env -u NANO_SHADOW_TIMEOUT_SECONDS -u NANO_SHADOW_TRACE -u NANO_LLM_SHADOW_JSON \
+  timeout 300 bin/nanoc_c tests/selfhost_shadow_emitter.nano \
+  -o .test_output/1140/shadow_emitter
+```
+
+The Linux setup exited 1 with `I stopped shadow execution after 10 seconds.` My before and after SHA-256 values matched for the [source](../tests/selfhost_shadow_emitter.nano) (`0540dbbddf2c22f444be65cd50140932e3b71ffbc0b212bb8eb0fc9aa3435f62`) and the C seed (`bd198c9a67e9e13e9ac2f41619aedc974ba669c4071e3c7256a7c6d8b1656f10`). The worker also ran `check-fast` during this observation. I preserve the deadline refusal under [#1298](https://github.com/jordanhubbard/nanolang/issues/1298).
+
 I run fresh Darwin ARM64 providers and the original evaluator suite in [Scalar callable allocation qualification](../.github/workflows/scalar-callable-qualification.yml). Complete original compiler-source and platform qualification remains open under [#1140](https://github.com/jordanhubbard/nanolang/issues/1140).
