@@ -28,6 +28,7 @@ C_SEED_ROUTES = ('seed-native', 'seed-vm')
 STAGE_ROUTES = ('stage1', 'stage2')
 BOOTSTRAP_PRODUCTS = ('nanoc_seed.nvm', 'nanoc_stage1', 'nanoc_stage2',
                       'nanoc_stage1.nvm', 'nanoc_stage2.nvm')
+FINAL_BOOTSTRAP_VERIFICATIONS = ('seed-final-verify', 'stage1-final-verify', 'stage2-final-verify')
 ADVANCED_SOURCE = 'tests/test_hashmap_set_advanced.nano'
 ADVANCED_CASE = ('nanolang.app.test_hashmap_set_advanced', 'test_hashmap_set_advanced')
 # I pin the #1803 and #1821 counterparts and the diagnostics for their archived bytes.
@@ -107,6 +108,11 @@ def verify_bootstrap(bin_dir, deadlines):
     if (receipt.get('phase') != 'stage2' or receipt.get('raw_stage1_stage2_equal') is not True
             or any(receipt.get(name) != value for name, value in deadlines.items())):
         raise ValueError('I require a byte-identical fresh bootstrap at the archived deadlines.')
+
+    final_checks = receipt.get('steps', [])[-len(FINAL_BOOTSTRAP_VERIFICATIONS):]
+    if [(step.get('label'), step.get('exit_code')) for step in final_checks] != [
+            (label, 0) for label in FINAL_BOOTSTRAP_VERIFICATIONS]:
+        raise ValueError('I require successful final NanoVM verification of the seed and both stages.')
 
     recorded = receipt['artifacts']
     for name in BOOTSTRAP_PRODUCTS:

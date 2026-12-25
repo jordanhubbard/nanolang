@@ -19,7 +19,12 @@ class BootstrapProductTests(unittest.TestCase):
         self.directory = Path(directory.name)
         self.deadlines = {'stage_timeout_seconds': 5400, 'shadow_timeout_seconds': 120}
         self.receipt = dict(self.deadlines, phase='stage2', raw_stage1_stage2_equal=True,
-                            artifacts={})
+                            artifacts={}, steps=[
+                                {'label': 'stage2-hello-execute', 'exit_code': 0},
+                                {'label': 'seed-final-verify', 'exit_code': 0},
+                                {'label': 'stage1-final-verify', 'exit_code': 0},
+                                {'label': 'stage2-final-verify', 'exit_code': 0},
+                            ])
         for name in BOOTSTRAP_PRODUCTS:
             data = b'raw stage' if name in ('nanoc_stage1.nvm', 'nanoc_stage2.nvm') else name.encode()
             (self.directory / name).write_bytes(data)
@@ -54,6 +59,20 @@ class BootstrapProductTests(unittest.TestCase):
         self.receipt['shadow_timeout_seconds'] = 30
         with self.assertRaisesRegex(ValueError, 'archived deadlines'):
             self.verify()
+
+    def test_requires_all_final_verifications(self):
+        completed = self.receipt['steps']
+        for index in range(1, len(completed)):
+            label = completed[index]['label']
+            with self.subTest(label=label, outcome='missing'):
+                self.receipt['steps'] = completed[:index] + completed[index + 1:]
+                with self.assertRaisesRegex(ValueError, 'successful final NanoVM verification'):
+                    self.verify()
+            with self.subTest(label=label, outcome='failed'):
+                self.receipt['steps'] = completed.copy()
+                self.receipt['steps'][index] = {'label': label, 'exit_code': 1}
+                with self.assertRaisesRegex(ValueError, 'successful final NanoVM verification'):
+                    self.verify()
 
 
 class ArchivedBoundaryRefusalTests(unittest.TestCase):
