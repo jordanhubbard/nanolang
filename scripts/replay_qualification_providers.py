@@ -61,15 +61,17 @@ class Archive:
             require(kind == "blob", f"I expected a Git blob for {path!r}")
             objects[path.decode()] = oid
         require(set(paths) == objects.keys(), f"I lack Git paths: {set(paths) - objects.keys()}")
-        ids = sorted(set(objects.values()))
-        check = git("cat-file", "--batch-check", input=("\n".join(ids) + "\n").encode())
-        missing = [line.split()[0] for line in check.splitlines() if line.endswith(b" missing")]
+        # I enumerate local objects so Git 2.43 never looks up a promised blob
+        # before I can submit the entire missing set in one fetch.
+        local = git("cat-file", "--batch-all-objects", "--unordered",
+                    "--batch-check=%(objectname)").decode().splitlines()
+        missing = sorted(set(objects.values()).difference(local))
         if missing:
             require(self.fetch_missing, f"I lack {len(missing)} Git blobs; use --fetch-missing")
             git("-c", "fetch.negotiationAlgorithm=noop", "-c", "remote.origin.promisor=true",
                 "fetch", "origin",
                 "--no-tags", "--no-write-fetch-head", "--no-recurse-submodules",
-                "--filter=blob:none", "--stdin", input=b"\n".join(missing) + b"\n")
+                "--filter=blob:none", "--stdin", input=("\n".join(missing) + "\n").encode())
         self.objects.update(objects)
 
     def read(self, path):

@@ -29,8 +29,25 @@ jobs:
           (cd "$recovery_root/journal" && sha256sum --check SHA256SUMS)
           echo "journal=$recovery_root/journal" >> "$GITHUB_OUTPUT"
       - name: Publish the verified replay
+        id: artifact
         uses: actions/upload-artifact@v4
         with:
           name: provider-recovery-replay
           path: ${{ steps.replay.outputs.journal }}
           if-no-files-found: error
+      - name: Index the published evidence
+        shell: bash
+        env:
+          ARTIFACT_URL: ${{ steps.artifact.outputs.artifact-url }}
+          ARTIFACT_DIGEST: ${{ steps.artifact.outputs.artifact-digest }}
+          JOURNAL: ${{ steps.replay.outputs.journal }}
+        run: |
+          test -n "$ARTIFACT_URL"
+          test -n "$ARTIFACT_DIGEST"
+          {
+            printf '[Download my verified replay journal](%s)\n\n' "$ARTIFACT_URL"
+            printf 'Artifact SHA-256 `%s`\n\n' "$ARTIFACT_DIGEST"
+            printf '```text\n'
+            cat "$JOURNAL/SHA256SUMS"
+            printf '```\n'
+          } >> "$GITHUB_STEP_SUMMARY"
