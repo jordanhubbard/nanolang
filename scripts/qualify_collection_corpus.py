@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """I replay the four original source 869 routes in their recorded case order."""
 import argparse
+from collections import Counter
 from contextlib import ExitStack
 import gzip
 import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import shlex
 import subprocess
 import sys
@@ -22,6 +24,25 @@ ROUTES = {
     'stage1': ('nanoc_stage1', 'c'),
     'stage2': ('nanoc_stage2', 'c'),
 }
+C_SEED_ROUTES = ('seed-native', 'seed-vm')
+# I pin the reviewed #1803 counterparts and the diagnostics for their archived bytes.
+EXTERN_CONTEXT = {
+    'nl_functions_audio_examples_default_args': (
+        'b4aba0b16268f20cf72cf845700ff0f592e5f4035bce78614b944d145761c7ea',
+        {'nl_fs_list_files_ci': 4, 'nl_fs_is_directory': 1, 'nl_fs_file_exists': 1},
+    ),
+    'nl_functions_module_metadata': (
+        '85e28d60862843f1969ecc11d8996e4f39e643ae2f33017829e3991da00c44b8',
+        {f'___module_{name}_metadata_probe': count for name, count in (
+            ('name', 1), ('path', 1), ('function_name', 4), ('struct_name', 3),
+            ('function_count', 1), ('struct_count', 1), ('is_unsafe', 1), ('has_ffi', 1),
+        )},
+    ),
+    'nl_functions_nanoamp_default_args': (
+        'ae44fbcfde1b19d75f2e9eb734239e8bb19cfa9520c5af4cf99e1e91bb2cc688',
+        {'nl_fs_list_files_ci': 4},
+    ),
+}
 RESOURCE_INPUTS = (
     'tests/test_resource_effect_checker.cases.json',
     'tests/fixtures/resource-checker/valid.nano', 'tests/fixtures/resource-checker/unconsumed.nano',
@@ -36,14 +57,13 @@ def sha256(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def selection(xml):
-    rows = list(ET.fromstring(xml).iter('testcase'))
+def selection(rows):
     identities = [(row.attrib['classname'], row.attrib['name']) for row in rows]
     return identities, sum(not any(row.find(tag) is not None
                                    for tag in ('failure', 'error', 'skipped')) for row in rows)
 
 
-def prepare(output):
+def prepare(output, extern_only=False):
     audit = json.loads(git('show', f'{ARCHIVE}:{EVIDENCE}/selection-and-async-audit.json'))
     pin = audit['source_pin']
     if pin != SOURCE or [row['route'] for row in audit['routes']] != list(ROUTES):
@@ -64,7 +84,7 @@ def prepare(output):
         if sha256(xml) != row['new_xml_sha256']:
             raise ValueError('I require the original XML bytes.')
         (output / f'original-{row["route"]}.xml').write_bytes(xml)
-        identities, passed = selection(xml)
+        identities, passed = selection(list(ET.fromstring(xml).iter('testcase')))
         if (len(identities) != 237 or passed != expected_passes
                 or (original is not None and identities != original)):
             raise ValueError('I require the original identities and pass counts in each route.')
@@ -75,6 +95,8 @@ def prepare(output):
         original = identities
     paths = git('ls-tree', '-r', '--name-only', pin, '--', 'tests').decode().splitlines()
     commands = []
+    extern_commands = []
+    extern_selection = []
     inputs = {}
     for classname, name in original:
         category = classname.split('.')[1]
@@ -85,7 +107,15 @@ def prepare(output):
             raise ValueError(f'I require one original source for {classname} {name}.')
         source, = matches
         inputs[source] = git('show', f'{pin}:{source}')
-        commands.append(shlex.join(['run_test', str(source), category]))
+        command = shlex.join(['run_test', source, category])
+        commands.append(command)
+        if name in EXTERN_CONTEXT:
+            if category != 'nl' or source != f'tests/{name}.nano':
+                raise ValueError(f'I require the original extern fixture identity for {name}.')
+            extern_commands.append(command)
+            extern_selection.append((classname, name))
+    if len(extern_selection) != len(EXTERN_CONTEXT):
+        raise ValueError('I require all three original extern fixtures.')
     sidecars = {str(Path(source).with_suffix('.cases.json')) for source in inputs}
     if sidecars.intersection(paths) != {RESOURCE_INPUTS[0]}:
         raise ValueError('I require the archived execution contracts.')
@@ -96,9 +126,6 @@ def prepare(output):
     (output / 'original-inputs.sha256').write_text(
         ''.join(f'{sha256(data)}  {name}\n' for name, data in inputs.items()))
     runner = git('show', f'{pin}:tests/run_all_tests.sh').decode()
-    start = runner.index('# CATEGORY 1: Core Language Tests')
-    end = runner.rindex('\n# ============================================================================\n# Summary')
-    runner = runner[:start] + '\n'.join(commands) + '\n' + runner[end:]
     contract = output / 'test_run_contract.py'
     contract.write_bytes(git('show', f'{pin}:scripts/test_run_contract.py'))
     runner = runner.replace('python3 scripts/test_run_contract.py ',
@@ -107,9 +134,21 @@ def prepare(output):
                             'PROJECT_ROOT=' + shlex.quote(str(ROOT)), 1)
     runner = runner.replace('mkdir -p .test_output', 'mkdir -p "$NANO_COLLECTION_ROUTE_OUTPUT"')
     runner = runner.replace('".test_output/', '"$NANO_COLLECTION_ROUTE_OUTPUT/')
+    compile_exit = '    local _compile_exit=$?\n'
+    if runner.count(compile_exit) != 1:
+        raise ValueError('I require the archived compiler exit checkpoint.')
+    runner = runner.replace(compile_exit, compile_exit +
+                            '    printf "%s\\t%s\\t%s\\n" "$category" "$test_name" "$_compile_exit"'
+                            ' >> "$NANO_COLLECTION_ROUTE_OUTPUT/compile-status.tsv"\n')
+    start = runner.index('# CATEGORY 1: Core Language Tests')
+    end = runner.rindex('\n# ============================================================================\n# Summary')
     replay = output / 'run_all_tests.sh'
-    replay.write_text(runner)
-    return original, replay, inputs, deadlines
+    selected_commands = extern_commands if extern_only else commands
+    replay.write_text(runner[:start] + '\n'.join(selected_commands) + '\n' + runner[end:])
+    counterparts = output / 'run_extern_counterparts.sh'
+    counterparts.write_text(runner[:start] + '\n'.join(extern_commands) + '\n' + runner[end:])
+    return (extern_selection if extern_only else original, replay, inputs, deadlines,
+            extern_selection, counterparts)
 
 
 def install_originals(inputs, restore):
@@ -137,7 +176,7 @@ def install_originals(inputs, restore):
     return list(changed)
 
 
-def verify_originals(inputs):
+def verify_inputs(inputs):
     for name, expected in inputs.items():
         if (ROOT / name).read_bytes() != expected:
             raise ValueError(f'I found changed fixture bytes at {name}.')
@@ -150,22 +189,29 @@ def main():
                       help='I run one selected route for diagnosis. By default I run all four.')
     mode.add_argument('--audit-only', action='store_true',
                       help='I verify historical inputs and reports without executing a compile.')
+    mode.add_argument('--extern-context-only', action='store_true',
+                      help='I check the three archived extern refusals and their current counterparts.')
     args = parser.parse_args()
     output = ROOT / '.test_output/collection-original-corpus'
+    routes = tuple(ROUTES)
     if args.audit_only:
         output /= 'audit'
+    elif args.extern_context_only:
+        output /= 'extern-context'
+        routes = C_SEED_ROUTES
     elif args.route:
         output /= f'diagnostic-{args.route}'
-    routes = [args.route] if args.route else ROUTES
-    if not args.audit_only and any((output / route).exists() for route in routes):
+        routes = (args.route,)
+    if not args.audit_only and any((output / name).exists() for name in (*routes, 'current-extern')):
         raise ValueError('I require a fresh output directory for each route.')
     output.mkdir(parents=True, exist_ok=True)
-    original, runner, inputs, deadlines = prepare(output)
+    original, runner, inputs, deadlines, extern_selection, counterparts = prepare(
+        output, args.extern_context_only)
     if args.audit_only:
         print(f'I verified four historical reports, {len(original)} case identities and {len(inputs)} inputs.')
         return 0
 
-    if args.route is None:
+    if args.route is None and not args.extern_context_only:
         receipt = json.loads((ROOT / 'bin/nanoc_bootstrap.json').read_text())
         if (not receipt.get('raw_stage1_stage2_equal')
                 or any(receipt.get(name) != value for name, value in deadlines.items())):
@@ -174,12 +220,43 @@ def main():
     with ExitStack() as restore:
         restored = install_originals(inputs, restore)
         (output / 'restored-fixtures.json').write_text(json.dumps(restored, indent=2) + '\n')
-        results = run_routes(output, original, runner, inputs, routes)
-    return int(not all(row['status'] == 0 and row['exact_selection'] and row['passed'] == 237
-                       for row in results))
+        results = run_routes(output, original, runner, inputs, routes, archived=True)
+    seed_routes = [route for route in routes if route in C_SEED_ROUTES]
+    if seed_routes:
+        current_dir = output / 'current-extern'
+        current_dir.mkdir()
+        current = {}
+        for name, (digest, _) in EXTERN_CONTEXT.items():
+            path = f'tests/{name}.nano'
+            contents = (ROOT / path).read_bytes()
+            if sha256(contents) != digest:
+                raise ValueError(f'I require the reviewed #1803 counterpart at {path}.')
+            current[path] = contents
+        (current_dir / 'inputs.sha256').write_text(
+            ''.join(f'{sha256(data)}  {path}\n' for path, data in current.items()))
+        results += run_routes(current_dir, extern_selection, counterparts, current, seed_routes)
+    return int(not all(row['matches_contract'] for row in results))
 
 
-def run_routes(output, original, runner, inputs, routes):
+def verified_extern_refusal(case, directory, compile_status):
+    name = case.attrib['name']
+    failure = case.find('failure')
+    stem = directory / f'nl_{name}.nano'
+    if (failure is None or not failure.get('message', '').startswith('compilation failed:')
+            or f'nl\t{name}.nano\t1' not in compile_status
+            or any(Path(f'{stem}{suffix}').exists() for suffix in ('.out', '.out.nvm', '.run.log'))):
+        return False
+    log = Path(f'{stem}.compile.log').read_text(errors='replace')
+    headings = re.findall(r'^-- .+$', log, re.MULTILINE)
+    callees = re.findall(
+        r"^I require an unsafe block or unsafe module for the call to extern function '(\w+)'\.$",
+        log, re.MULTILINE)
+    expected = EXTERN_CONTEXT[name][1]
+    heading = f'-- E037 UNSAFE EXTERN CALL --- tests/{name}.nano'
+    return headings == [heading] * sum(expected.values()) and Counter(callees) == expected
+
+
+def run_routes(output, original, runner, inputs, routes, *, archived=False):
     results = []
     for route in routes:
         compiler, backend = ROUTES[route]
@@ -192,17 +269,34 @@ def run_routes(output, original, runner, inputs, routes):
                    NANO_SHADOW_TRACE='1',
                    NANOLANG_NATIVE_PHASE_TRACE='1',
                    NANO_COLLECTION_ROUTE_OUTPUT=str(directory))
-        verify_originals(inputs)
+        verify_inputs(inputs)
         with (directory / 'runner.log').open('w') as log:
             process = subprocess.run(['bash', runner, '--format=junit', f'--output={report}'],
                                      cwd=ROOT, env=env, stdout=log, stderr=subprocess.STDOUT)
-        row = dict(route=route, status=process.returncode, passed=0, exact_selection=False)
+        row = dict(route=route, status=process.returncode, passed=0, exact_selection=False,
+                   verified_extern_refusals=[], matches_contract=False)
         if report.exists():
             xml = report.read_bytes()
             row['report_sha256'] = sha256(xml)
-            identities, row['passed'] = selection(xml)
+            cases = list(ET.fromstring(xml).iter('testcase'))
+            identities, row['passed'] = selection(cases)
             row['exact_selection'] = identities == original
-        verify_originals(inputs)
+            expected_refusals = set(EXTERN_CONTEXT) if archived and route in C_SEED_ROUTES else set()
+            if expected_refusals:
+                status_file = directory / 'compile-status.tsv'
+                compile_status = status_file.read_text().splitlines() if status_file.exists() else []
+                row['verified_extern_refusals'] = [
+                    case.attrib['name'] for case in cases
+                    if case.attrib['name'] in expected_refusals
+                    and verified_extern_refusal(case, directory, compile_status)
+                ]
+            row['matches_contract'] = (
+                row['exact_selection']
+                and row['status'] == int(bool(expected_refusals))
+                and set(row['verified_extern_refusals']) == expected_refusals
+                and row['passed'] == len(original) - len(expected_refusals)
+            )
+        verify_inputs(inputs)
         results.append(row)
         (output / 'summary.json').write_text(json.dumps(results, indent=2) + '\n')
         print(json.dumps(row), flush=True)

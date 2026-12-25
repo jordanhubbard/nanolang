@@ -7,6 +7,10 @@ on:
       - .github/workflows/collection-source-qualification.yml
       - scripts/qualify_collection_corpus.py
       - tests/test_collection_source_routes.py
+      - tests/test_cseed_extern_unsafe_context.py
+      - tests/nl_functions_audio_examples_default_args.nano
+      - tests/nl_functions_module_metadata.nano
+      - tests/nl_functions_nanoamp_default_args.nano
       - tests/test_match_or_source_contracts.py
       - tests/test_bootstrap_components.py
       - tests/test_async_source_contracts.py
@@ -90,7 +94,14 @@ jobs:
           export NANO_NATIVE_TEST_CC="$CC"
           python3 -m unittest -v tests.test_collection_source_routes             2>&1 | tee .test_output/collection-qualification/focused.log
 
-      - name: Run the original 237 cases through the four producer routes
+      - name: Verify unsafe extern context and refusal controls
+        if: always() && steps.bootstrap.outcome != 'skipped'
+        run: |
+          set -o pipefail
+          make -f Makefile.gnu -j2 CC="$CC" test-cseed-extern-unsafe-context \
+            2>&1 | tee .test_output/collection-qualification/extern-context.log
+
+      - name: Apply the source 869 acceptance contract through the four producer routes
         if: always() && steps.bootstrap.outcome == 'success'
         timeout-minutes: 180
         run: python3 scripts/qualify_collection_corpus.py
