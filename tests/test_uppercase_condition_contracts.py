@@ -56,13 +56,17 @@ fn main()->int{
 shadow main{assert (== (main) 0)}
 ''', check_direct=True)
 
-    def test_named_record_fields_and_empty_literal(self):
-        self.exercise("""struct Point { value: int }
+    def test_named_qualified_and_empty_record_literals(self):
+        self.exercise("""module "tests/fixtures/qualified_record_provider.nano" as vectors
+struct Point { value: int }
 struct Empty {}
 fn main() -> int {
     let point: Point = Point { value: 7 }
+    let vector: vectors.Vector2D = vectors.Vector2D { x: 3.0, y: 4.0 }
     let empty: Empty = Empty {}
     assert (== point.value 7)
+    assert (== vector.x 3.0)
+    assert (== vector.y 4.0)
     return 0
 }
 """, check_direct=True)
