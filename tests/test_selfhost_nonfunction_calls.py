@@ -134,6 +134,41 @@ class VMNonfunctionCalls(unittest.TestCase):
             run = self.run_product(output)
             self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
 
+    def test_imported_call_diagnostics_use_source_spelling(self):
+        cases = (
+            ('from "values.nano" import flag as chosen', 'chosen',
+             'I cannot call `chosen`: its nearest binding is a bool value'),
+            ('module "values.nano" as lib', 'lib.flag true',
+             'I cannot call `lib.flag`: its nearest binding is a bool value'),
+            ('from "values.nano" import callback as chosen', 'chosen',
+             'The function value `chosen` expects 1 argument(s)'),
+            ('module "values.nano" as lib', 'lib.callback',
+             'The function value `lib.callback` expects 1 argument(s)'),
+            ('from "values.nano" import answer as chosen', 'chosen',
+             'The function `chosen` expects 1 argument(s)'),
+            ('from "values.nano" import answer as chosen', 'chosen true',
+             "Argument 1 to 'chosen': expected int, got bool"),
+        )
+        with tempfile.TemporaryDirectory(prefix='nano-imported-call-') as tmp:
+            directory = Path(tmp)
+            (directory / 'values.nano').write_text(
+                'pub let flag: bool = true\n'
+                'pub let callback: fn(int)->int = fn(n:int)->int{return (+ n 1)}\n'
+                'pub fn answer(n:int)->int{return (+ n 1)}\n'
+                'shadow answer {assert (== (answer 41) 42)}\n'
+            )
+            for imports, call, expected in cases:
+                with self.subTest(imports=imports, call=call):
+                    text = (f'{imports}\nfn probe()->int{{ ({call}) return 0 }}\n'
+                            'shadow probe{assert true}\n' + TAIL)
+                    result, output = self.build(directory, text)
+                    diagnostic = (result.stdout + result.stderr).decode(errors='replace')
+                    self.assertEqual(output.read_bytes(), PRIOR)
+                    self.assertGreater(result.returncode, 0, diagnostic)
+                    self.assertIn('E0010', diagnostic)
+                    self.assertIn(expected, diagnostic)
+                    self.assertNotIn('__nano_module_', diagnostic)
+
     def test_callables_precedence_captures_imports_and_grouping_execute(self):
         with tempfile.TemporaryDirectory(prefix='nano-callable-') as tmp:
             directory = Path(tmp)
