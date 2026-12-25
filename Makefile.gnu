@@ -1019,6 +1019,21 @@ test-gc-shutdown-release: | $(OBJ_DIR)
 
 test-units: test-gc-shutdown-release
 
+# #1121: gc_alloc must refuse with NULL when pointer-registry allocation fails,
+# freeing unpublished storage and preserving existing owners, list and stats.
+.PHONY: test-gc-allocation-failure
+test-gc-allocation-failure: | $(OBJ_DIR)
+	@echo "Running GC allocation failure tests (#1121)..."
+	$(CC) $(CFLAGS) -UNDEBUG tests/test_gc_allocation_failure.c src/runtime/dyn_array.c src/runtime/gc_struct.c \
+		-o $(OBJ_DIR)/test_gc_allocation_failure $(LDFLAGS)
+	$(OBJ_DIR)/test_gc_allocation_failure
+	$(CC) $(CFLAGS) -UNDEBUG -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer \
+		tests/test_gc_allocation_failure.c src/runtime/dyn_array.c src/runtime/gc_struct.c \
+		-o $(OBJ_DIR)/test_gc_allocation_failure_sanitized $(LDFLAGS)
+	ASAN_OPTIONS=detect_leaks=$(if $(filter Darwin,$(UNAME_S)),0,1) $(OBJ_DIR)/test_gc_allocation_failure_sanitized
+
+test-units: test-gc-allocation-failure
+
 .PHONY: test-vm-ffi
 .PHONY: test-collection-array-exports
 test-collection-array-exports:
