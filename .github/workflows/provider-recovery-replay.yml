@@ -66,3 +66,36 @@ jobs:
             printf '[Download my verified toolchain mapping](%s)\n\n' "$TOOLCHAIN_URL"
             printf 'Artifact SHA-256 `%s`\n' "$TOOLCHAIN_DIGEST"
           } >> "$GITHUB_STEP_SUMMARY"
+  native-toolchain-admission:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/replay_qualification_providers.py
+          sparse-checkout-cone-mode: false
+      - name: Check my original native toolchain pins
+        id: admission
+        shell: bash
+        run: |
+          test '${{ runner.environment }}' = github-hosted
+          test '${{ runner.arch }}' = ARM64
+          test "$(uname -m)" = aarch64
+          if python3 -I scripts/replay_qualification_providers.py --fetch-missing --admit-native-toolchain |
+              tee "$RUNNER_TEMP/provider-admission.log"; then
+            status=0
+          else
+            status=$?
+          fi
+          recovery_root=$(head -n1 "$RUNNER_TEMP/provider-admission.log")
+          admission="$recovery_root/toolchain/admission"
+          (cd "$admission" && sha256sum --check SHA256SUMS)
+          echo "admission=$admission" >> "$GITHUB_OUTPUT"
+          exit "$status"
+      - name: Publish my native host admission result
+        if: ${{ always() && steps.admission.outputs.admission != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: provider-native-toolchain-admission
+          path: ${{ steps.admission.outputs.admission }}
+          if-no-files-found: error

@@ -6,7 +6,9 @@ import hashlib
 import json
 import os
 from pathlib import Path, PurePosixPath
+import platform
 import posixpath
+import shutil
 import stat
 import subprocess
 import tempfile
@@ -21,6 +23,8 @@ TOOL_RESULT = "journal/repaired/result.json"
 JOURNAL = "journal/provider-recovery-20261123/"
 LINK_STDERR = "journal/carrier-walk-index-20261123/normal-walk-link.stderr"
 IDENTITY_FIELDS = ("artifact", "bytes", "sha256", "compressed_sha256")
+NATIVE_PATH = "/usr/bin:/bin:/home/jkh/.cargo/bin"
+NATIVE_COMMANDS = ("cc", "as", "ld", "ar", "make", "strace")
 
 
 def sha256(data):
@@ -176,6 +180,87 @@ def restore_toolchain(root, archive):
         "inputs": mapping,
     }))
     publish_checksums(report)
+    return mapping
+
+
+def admit_native_toolchain(root, mapping):
+    """I check the host tools in place before any qualification build."""
+    report = root / "toolchain" / "admission"
+    env = dict(os.environ, PATH=NATIVE_PATH)
+    system, machine = platform.system(), platform.machine()
+    native = system == "Linux" and machine == "aarch64"
+    failures = []
+    active = {}
+    program_paths = {}
+    loader_paths = {}
+    if not native:
+        failures.append(f"I require native Linux AArch64. This host reports {system} {machine}.")
+    for logical, row in mapping.items():
+        path = Path(logical)
+        actual = {"expected_sha256": row["sha256"], "expected_bytes": row["bytes"]}
+        try:
+            payload = path.read_bytes()
+            actual.update(resolved=str(path.resolve()), sha256=sha256(payload), bytes=len(payload))
+            if (actual["sha256"], actual["bytes"]) != (row["sha256"], row["bytes"]):
+                failures.append(f"I refuse a mismatching host tool or library: {logical}")
+        except OSError as exc:
+            actual["error"] = str(exc)
+            failures.append(f"I cannot read my host tool or library: {logical}")
+        active[logical] = actual
+
+    def select(label, name, expected):
+        selected = shutil.which(name, path=NATIVE_PATH)
+        program_paths[label] = {"selected": selected, "expected": expected}
+        if selected is None or Path(selected).resolve() != Path(expected).resolve():
+            failures.append(f"I refuse the selected {label}: {selected}")
+
+    def inspect(label, args):
+        try:
+            result = subprocess.run(args, cwd=root / "outputs", env=env, capture_output=True,
+                                    text=True, timeout=10)
+        except (OSError, subprocess.TimeoutExpired) as exc:
+            failures.append(f"I cannot inspect {label}: {exc}")
+            return ""
+        publish(report / (label + ".stdout"), result.stdout.encode())
+        publish(report / (label + ".stderr"), result.stderr.encode())
+        if result.returncode:
+            failures.append(f"My {label} inspection exits {result.returncode}.")
+        return result.stdout
+
+    for name in NATIVE_COMMANDS:
+        select("PATH-" + name, name, "/usr/bin/" + name)
+
+    if not failures:
+        drivers = ["/usr/bin/" + name for name in NATIVE_COMMANDS if name != "strace"]
+        for name in ("as", "ld", "cc1", "collect2"):
+            expected, = (path for path in mapping if Path(path).name == name)
+            program = inspect("gcc-" + name, ["/usr/bin/cc", "-print-prog-name=" + name]).strip()
+            select("gcc-" + name, program, expected)
+            if name in ("cc1", "collect2"):
+                drivers.append(expected)
+        libraries = set(mapping) - set(drivers) - {"/usr/bin/strace"}
+        loaded = set()
+        for driver in drivers:
+            output = inspect("ldd-" + Path(driver).name, ["/usr/bin/ldd", driver])
+            paths = {word for word in output.split() if word.startswith("/")}
+            if "not found" in output or not paths:
+                failures.append(f"I could not resolve the recorded loader closure for {driver}.")
+            loader_paths[driver] = sorted(paths)
+            loaded.update(paths)
+        if loaded != libraries:
+            failures.append(f"My loader closure differs. Missing {sorted(libraries - loaded)}. "
+                            f"Unexpected {sorted(loaded - libraries)}.")
+
+    publish(report / "admission.json", json_bytes({
+        "tool_receipt": TOOL_RECEIPT,
+        "toolchain_mapping_sha256": sha256((root / "toolchain/journal/mapping.json").read_bytes()),
+        "system": system, "machine": machine, "path": NATIVE_PATH, "result": "refused" if failures else "pass",
+        "failures": failures, "active": active, "selected_programs": program_paths,
+        "loader_paths": loader_paths,
+    }))
+    publish_checksums(report)
+    if failures:
+        raise SystemExit(f"I refuse native qualification on this host. See {report / 'admission.json'}.")
 
 
 def controls(root, mapping, lexer):
@@ -310,8 +395,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--fetch-missing", action="store_true",
                         help="I fetch missing pinned Git blobs from origin in batches.")
-    parser.add_argument("--restore-toolchain", action="store_true",
-                        help="I also retain the archived AArch64 tools and libraries as input files.")
+    toolchain = parser.add_mutually_exclusive_group()
+    toolchain.add_argument("--restore-toolchain", action="store_true",
+                           help="I also retain the archived AArch64 tools and libraries as input files.")
+    toolchain.add_argument("--admit-native-toolchain", action="store_true",
+                           help="I restore only the toolchain and check the original pins on a native host.")
     args = parser.parse_args()
     root = Path(tempfile.mkdtemp(prefix="nanolang-1234-", dir="/var/tmp"))
     print(root, flush=True)
@@ -323,6 +411,11 @@ def main():
     require(filesystem["fstype"] == "ext4" and filesystem["source"].startswith("/dev/"),
             f"I require host-local ext4 for {root}: {filesystem}")
     (root / "outputs").mkdir()
+    if args.admit_native_toolchain:
+        mapping = restore_toolchain(root, Archive(args.fetch_missing, TOOL_RECEIPT))
+        admit_native_toolchain(root, mapping)
+        print(f"I admit the active host tools. My receipt is in {root / 'toolchain' / 'admission'}.")
+        return
     replay(root, filesystem, Archive(args.fetch_missing))
     print(f"I verified my published provider replay. My receipts are in {root / 'journal'}.")
     if args.restore_toolchain:
