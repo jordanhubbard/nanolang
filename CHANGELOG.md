@@ -5243,3 +5243,5 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T13:37:47Z] I bind my source 869 replay to the recorded bootstrap tools and retain their bytes with my qualification reports. (task:01a274ef, by:Software Engineer/software_engineer)
 
 - [2026-12-25T13:47:07Z] I verify runtime format through both fresh Linux stages and record the integrated translator and archived-route results (#1097). (task:01a274ef, by:Software Engineer/software_engineer)
+
+- [2026-12-25T14:01:42Z] I verify bare opaque signatures through both fresh Linux stages and retain all four original corpus results (#1098). (task:01a274ef, by:Software Engineer/software_engineer)
