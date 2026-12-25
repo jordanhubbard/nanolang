@@ -4288,6 +4288,10 @@ static void test_native_map_runtime(void) {
         "    if (argc > 1) {\n"
         "        if (argv[1][0] == 't') { nmap_t m = nmap_new(1); nmap_set(m, \"key\", (nmap_value){5, 0, \"wrong\"}); }\n"
         "        else if (argv[1][0] == 'k') { (void)nmap_new(3); }\n"
+        "        else if (argv[1][0] == 'a') nmap_set_key(nmap_new(1), (nmap_value){0}, (nmap_value){1, 7, NULL});\n"
+        "        else if (argv[1][0] == 'w') nmap_has_key(nmap_new(1), (nmap_value){1, 7, NULL});\n"
+        "        else if (argv[1][0] == 'n') nmap_get_key(nmap_new(1), (nmap_value){5, 0, NULL});\n"
+        "        else if (argv[1][0] == 'r') nmap_delete_key(NULL, (nmap_value){0});\n"
         "        else { nmap_s m = {0}; m.capacity = SIZE_MAX; nmap_grow(&m); }\n"
         "        return 0;\n"
         "    }\n"
@@ -4328,7 +4332,7 @@ static void test_native_map_runtime(void) {
     int status = -1;
     CHECK(compile_and_run(source, &status) == 0 && status == 0,
           "I grow and destroy native maps without losing values, collisions or retained lookups");
-    const char *invalid[] = {"type", "kind", "overflow"};
+    const char *invalid[] = {"type", "kind", "overflow", "absent write", "wrong key", "null key", "receiver"};
     for (size_t i = 0; i < sizeof invalid / sizeof invalid[0]; ++i) {
         status = 0;
         CHECK(compile_and_run_with_args(source, &status, invalid[i]) == 0 && status != 0,

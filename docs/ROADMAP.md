@@ -41,6 +41,14 @@ records the download, checksum, package metadata and Debian quickstart.
   workflow's 5,400-second stage and 120-second shadow limits. Each receipt
   reports nine successful provider checks. The PR has merge conflicts, and
   this evidence applies to that tested tree and workflow.
+## My builtin map constructor, snapshots and clear ([#1083](https://github.com/jordanhubbard/nanolang/issues/1083))
+
+- [x] At `4f32eb431f8b`, I verify construction from concrete contexts for all four integer/string pairs, with declaration identity and prior-output refusal guards intact. I recheck both archived ZIP digests, all 34 bootstrap log hashes, and each leg's 420 matrix command records, including the 50 expected refusals. [Linux and Darwin receipts](https://github.com/jordanhubbard/nanolang/actions/runs/51728780831)
+- [x] At the same revision I verify both fresh compiler stages preserve exact map types, detached snapshots, and once-only clear receivers. Each leg passes 26 methods and retains 120 successful commands for the original four-pair fixture, including VM verification, VM execution, and ASan/UBSan C AOT execution.
+- [x] I integrate the raw `VOID` key correction from [draft PR #1304](https://github.com/jordanhubbard/nanolang/pull/1304) and reproduce the old native abort for each scalar pair. My post-fix VM and ASan/UBSan tests check misses from `HM_GET`, `HM_HAS`, and `HM_DELETE`, plus retained alias identity and contents. My native runtime tests still refuse malformed keys, invalid receivers and absent writes. I retain source bounds policy under #1303.
+- [x] I reproduce the prior global map test's failure at C AOT shape analysis. I require that exact refusal with prior C output intact and require the original `HM_SET` refusal in NanoVM. I retain the dynamic receiver tests and the native runtime's wrong-value guard.
+- [ ] I requalify the original matrix and raw optional lookup controls on Linux and Darwin at the integrated revision. I retain exact provider binaries, module bytes, source hashes and reports. I retain source authority under #1001, corpus classification under #1081 and native lifecycle admission in the release gate.
+
 ## My hosted CI evidence (#1048)
 
 - [x] Under #1048 I classify the [PR #1644 instrumented toolchain timeout](https://github.com/jordanhubbard/nanolang/actions/runs/50006129060/job/154144294753) as infrastructure. Its image build spent the 1,500-second budget fetching from the Ubuntu snapshot and stopped before the sanitizer tests.
