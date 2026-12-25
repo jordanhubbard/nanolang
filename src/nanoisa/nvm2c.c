@@ -129,7 +129,7 @@ static int word_array_storage(uint8_t kind) {
 
 /* Exact array storage that a boxed record field read can box again. */
 static int boxable_record_array(uint8_t kind) {
-    return word_array_storage(kind) || kind == NVM2C_VK_SARR;
+    return word_array_storage(kind) || kind == NVM2C_VK_SARR || kind == NVM2C_VK_RARR;
 }
 
 static int record_array_unboxes(uint8_t destination, uint8_t source) {
@@ -277,6 +277,7 @@ typedef struct {
     int has_owned_aggregates;
     bool canonical_records;
     int boxed_record_arrays;
+    int boxed_record_rarr;
     const NvmRecordMapExecutionPlan *map_plan;
     size_t global_count;
     size_t local_width;
@@ -979,6 +980,8 @@ static int merge_record_results(Nvm2cBuf *b, Nvm2cFacts *facts, uint8_t *dest, c
              * then accepts and boxes the exact array tags with their storage
              * kind as the payload's element kind (#1204). */
             b->boxed_record_arrays = 1;
+            if (dest[i] == NVM2C_VK_RARR || fields[i] == NVM2C_VK_RARR)
+                b->boxed_record_rarr = 1;
             if (dest[i] != NVM2C_VK_VALUE) { dest[i] = NVM2C_VK_VALUE; facts->changed = 1; }
         } else if (!merge_parameter(b, facts, &dest[i], fields[i])) return 0;
     }
@@ -6245,10 +6248,16 @@ static void emit_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t idx,
                 nvm2c_puts(b, "    }\n");
                 break;
             }
+            /* I rebox exact record arrays only for a proved array-of-records payload. */
+            int boxed_rarr = resolved == NVM2C_VK_VALUE && b->boxed_record_rarr &&
+                resolved_shape_kind(b, nvm_shape_lookup(&b->shapes, b->shape_outputs[idx][start], 0)) == NVM2C_VK_RARR;
+            if (!shape_ok(b)) goto done;
             if (field_kind == NVM2C_VK_VALUE && b->boxed_record_arrays)
                 nvm2c_printf(b, "    if (projected->k[field] != %u && projected->k[field] != %u && projected->k[field] != %u && projected->k[field] != %u && "
                                 "projected->k[field] != 3 && projected->k[field] != 5 && projected->k[field] != 10 && projected->k[field] != 12 && "
-                                "projected->k[field] != 14 && projected->k[field] != 15 && projected->k[field] != 16) NVM2C_ABORT();\n", NVM2C_VK_VALUE, NVM2C_VK_STR, NVM2C_VK_INT, NVM2C_VK_BOOL);
+                                "projected->k[field] != 14 && projected->k[field] != 15 && projected->k[field] != 16%s) NVM2C_ABORT();\n",
+                             NVM2C_VK_VALUE, NVM2C_VK_STR, NVM2C_VK_INT, NVM2C_VK_BOOL,
+                             boxed_rarr ? " && projected->k[field] != 6" : "");
             else if (field_kind == NVM2C_VK_VALUE)
                 nvm2c_printf(b, "    if (projected->k[field] != %u && projected->k[field] != %u && projected->k[field] != %u && projected->k[field] != %u) NVM2C_ABORT();\n", NVM2C_VK_VALUE, NVM2C_VK_STR, NVM2C_VK_INT, NVM2C_VK_BOOL);
             else if (field_kind == NVM2C_VK_STR ||
@@ -6276,10 +6285,13 @@ static void emit_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t idx,
                 } else if (field_kind == NVM2C_VK_VALUE && b->boxed_record_arrays) {
                     /* Exact array storage is boxed as an array value whose
                      * integer carries the storage kind, as in nested reads. */
-                    stack_push_value(b, &st,
+                    char boxed[512];
+                    snprintf(boxed, sizeof boxed,
                              "(projected->k[field] == 8 || projected->k[field] == 0 || projected->k[field] == 1 || projected->k[field] == 9 ? "
                              "(nmap_value){projected->k[field] == 1 ? 5 : projected->k[field] == 0 ? 1 : projected->k[field] == 9 ? 4 : projected->vk[field], projected->f[field], (char *)projected->s[field]} : "
-                             "(nmap_value){7, projected->k[field], projected->k[field] == 5 ? (char *)projected->sa[field] : (char *)projected->a[field]})");
+                             "(nmap_value){7, projected->k[field], %sprojected->k[field] == 5 ? (char *)projected->sa[field] : (char *)projected->a[field]})",
+                             boxed_rarr ? "projected->k[field] == 6 ? (char *)projected->ra[field] : " : "");
+                    stack_push_value(b, &st, boxed);
                 } else if (field_kind == NVM2C_VK_VALUE) {
                     snprintf(expr, sizeof expr,
                              "(nmap_value){projected->k[field] == %u ? 5 : projected->k[field] == %u ? 1 : projected->k[field] == %u ? 4 : projected->vk[field], projected->f[field], (char *)projected->s[field]}", NVM2C_VK_STR, NVM2C_VK_INT, NVM2C_VK_BOOL);
