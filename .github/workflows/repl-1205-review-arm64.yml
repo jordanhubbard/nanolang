@@ -13,7 +13,7 @@ jobs:
       run:
         shell: bash
     env:
-      EVIDENCE: ${{ runner.temp }}/repl-evidence
+      EVIDENCE: ${{ github.workspace }}/.test_output/repl-evidence
     steps:
       - name: Check out the product commit
         uses: actions/checkout@v4
@@ -69,7 +69,7 @@ jobs:
           fi
       - name: Publish the checksummed observation
         if: always()
-        working-directory: ${{ runner.temp }}/repl-evidence
+        working-directory: ${{ github.workspace }}/.test_output/repl-evidence
         run: find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
       - uses: actions/upload-artifact@v4
         if: always()
