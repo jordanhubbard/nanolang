@@ -340,7 +340,7 @@ shadow main {{ assert (== (main) 0) }}
     def test_nominal_and_visibility_refusals_keep_prior_products(self):
         cases = [(key, HEADER + body, ROOT_MAIN, message) for key, (body, message) in REFUSALS.items()]
         cases.append(('private_record', PRIVATE_RECORD, ROOT_MAIN,
-                      "I cannot name private record 'other.HiddenTable'."))
+                      "E009 PRIVATE ACCESS: I cannot name private record 'other.HiddenTable'."))
         cases.append(('private_function', PRIVATE, PRIVATE_MAIN, "Function 'hidden' is private to module 'nvm2c_module'."))
         for key, module, main_source, message in cases:
             for producer_name, producer, flags in PRODUCERS:
