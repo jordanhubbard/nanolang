@@ -5237,3 +5237,5 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 
 - [2026-12-25T13:22:29Z] I retain fresh Linux Stage 1 and Stage 2 qualification for declared anonymous record contexts (#1101). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T13:26:03Z] I preserve arrays of zero-field records in my direct C products and verify the original literal on NanoVM (#1833). (task:01a2ad5b, by:Software Engineer/software_engineer)
+
+- [2026-12-25T13:34:06Z] I verify all five Linux routes for declared-owner annotations and link my focused main backport (#1145). (task:01a274ef, by:Software Engineer/software_engineer)
