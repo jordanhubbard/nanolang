@@ -5083,3 +5083,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T04:47:54Z] I verify my retained Darwin cache and ARM consumer qualification archives for #1262 (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T04:47:55Z] I verify all 17 lexical call and scope tests on both fresh Linux stages and check the bootstrap fixed point for #1184. (task:01a2ab7b, by:Software Engineer/software_engineer)
 - [2026-12-25T04:53:07Z] I publish an AArch64 host admission check for the original qualification tool and library digests (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-25T05:00:15Z] I verify the hosted Linux fresh-stage receipt and original scope and affine replays for #1183 (task:01a274ef, by:Software Engineer/software_engineer)
