@@ -23,7 +23,7 @@ receipt=qualified/'bin/nanoc_bootstrap.json';accepted=qualification/'line-regres
 bootstrap=json.loads(receipt.read_text());gates={name:json.loads((qualification/name/'result.json').read_text()) for name in ('bootstrap','native-suites','line-regression')}
 for name,row in gates.items():
  assert row['qualification'] and not row['whole_release'] and row['exit']==0 and not row['command_timeout'] and row['guards_match'] and row['before']==row['after']
- assert row['source_head']=='985d9054ba7c192a520f1d06565fb4477bfaa686'
+ assert row['source_head']=='fc3d08072a861f95bdb98a243565b473401a404f'
 text=(qualification/'native-suites/stderr').read_text();assert 'Ran 36 tests' in text and 'Ran 12 tests' in text and 'skipped=' not in text
 assert str(qualified/'bin/nanoc_stage2')==os.environ['NANOLANG_TRANSLATOR_SOURCE_COMPILER']
 assert bootstrap['raw_stage1_stage2_equal'] and len(bootstrap['steps'])==17 and all(v['exit_code']==0 for v in bootstrap['steps'])
@@ -37,7 +37,7 @@ baseline=gates['line-regression']['after']
 prerequisite={'actual_gate_results':gates,'sources_after':{str(qualified/name):h for name,h in baseline['sources'].items()},'tools_after':baseline['tools_and_witness'],'bootstrap_receipt_sha256':sha(receipt)}
 for name,h in prerequisite['sources_after'].items():assert sha(name)==h
 for name,h in prerequisite['tools_after'].items():assert sha(name)==h
-assert subprocess.check_output(['git','rev-parse','HEAD'],cwd=tree,text=True).strip()=='985d9054ba7c192a520f1d06565fb4477bfaa686'
+assert subprocess.check_output(['git','rev-parse','HEAD'],cwd=tree,text=True).strip()=='fc3d08072a861f95bdb98a243565b473401a404f'
 (root/'qualified-bootstrap-receipt.json').write_bytes(receipt.read_bytes())
 (root/'qualified-native-result.json').write_bytes(accepted.read_bytes())
 tools=[str(Path(__file__).resolve()),str(Path(__file__).with_name('ci_original_qualification_policy.py').resolve()),'/usr/bin/make','/usr/bin/cc','/usr/bin/as','/usr/bin/ld','/usr/bin/python3',os.environ['NANOLANG_TRANSLATOR_SOURCE_COMPILER']]
