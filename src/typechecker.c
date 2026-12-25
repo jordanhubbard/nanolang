@@ -2913,6 +2913,8 @@ static bool indirect_argument_matches(ASTNode *argument, Environment *env,
                                       const TypeInfo *expected, Type fallback,
                                       int depth) {
     if (depth > 128) return false;
+    if (expected && expected->base_type == TYPE_STRUCT &&
+        !retain_anonymous_record_context(env, expected->generic_name, argument)) return false;
     Type actual = check_expression(argument, env);
     if (!types_match(actual, expected ? expected->base_type : fallback)) return false;
     if (!expected) return true;
@@ -7112,6 +7114,13 @@ static Type check_statement_impl(TypeChecker *tc, ASTNode *stmt) {
                 tc->has_error=true;
             if (!check_record_array_contract(tc->env, sym->type, sym->element_type,
                     sym->struct_type_name, stmt->as.set.value)) tc->has_error = true;
+            if (value_type == TYPE_STRUCT && !record_identity_matches(tc->env,
+                    sym->type, sym->struct_type_name, stmt->as.set.value, 0)) {
+                emit_context_error("E001 TYPE MISMATCH", stmt->line, stmt->column, 1,
+                    "I require the assigned record to retain the binding's declared identity.",
+                    "Assign a value of the declared record type.");
+                tc->has_error = true;
+            }
             if (sym->type == TYPE_FUNCTION && sym->type_info && sym->type_info->fn_sig) {
                 FunctionSignature *signature = copy_contextual_callable_signature(
                     stmt->as.set.value, tc->env, sym->type_info->fn_sig);

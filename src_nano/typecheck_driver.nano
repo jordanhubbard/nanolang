@@ -294,6 +294,7 @@ fn check_anonymous_record_contracts() -> void {
         "struct Outer{child:Point} fn make()->Outer{return {child:{x:7,y:9}}} fn main()->int{return 0}",
         "struct Empty{} fn make()->Empty{return {}} fn main()->int{return 0}",
         "struct Outer{child:Point} fn main()->int{let pair:(Point,int)=(Point{x:7,y:9},0) let projected:Outer={child:pair.0} let selected:Outer={child:(match 0{0=>{Point{x:9,y:7}} _=>{Point{x:11,y:7}}})} return (+ projected.child.x selected.child.x)}",
+        "fn take(value:Point)->int{return value.x} fn main()->int{let mut point:Point={x:7,y:9} set point Point{x:9,y:7} let call:fn(Point)->int=take return (+ (call point) (call {x:13,y:11}))}",
         "fn make()->Point{return {x:7}} fn main()->int{return 0}",
         "fn make()->Point{return {x:7,y:9,z:11}} fn main()->int{return 0}",
         "fn make()->Point{return {x:7,x:9}} fn main()->int{return 0}",
@@ -303,14 +304,17 @@ fn check_anonymous_record_contracts() -> void {
         "struct Other{x:int,y:int} struct Outer{child:Point} fn make()->Outer{return {child:Other{x:7,y:9}}} fn main()->int{return 0}",
         "struct Other{x:int,y:int} struct Outer{child:Point} fn main()->int{let pair:(Other,int)=(Other{x:7,y:9},0) let bad:Outer={child:pair.0} return bad.child.x}",
         "struct Other{x:int,y:int} struct Outer{child:Point} fn main()->int{let bad:Outer={child:(match 0{0=>{Other{x:7,y:9}} _=>{Other{x:9,y:7}}})} return bad.child.x}",
-        "struct Other{x:int,y:int} struct Outer{child:Point} fn main()->int{let bad:Outer={child:(match 0{0=>{Point{x:7,y:9}} _=>{Other{x:9,y:7}}})} return bad.child.x}"
+        "struct Other{x:int,y:int} struct Outer{child:Point} fn main()->int{let bad:Outer={child:(match 0{0=>{Point{x:7,y:9}} _=>{Other{x:9,y:7}}})} return bad.child.x}",
+        "struct Other{x:int,y:int} fn main()->int{let mut point:Point={x:7,y:9} set point Other{x:7,y:9} return point.x}",
+        "struct Other{x:int,y:int} fn take(value:Point)->int{return value.x} fn main()->int{let call:fn(Point)->int=take return (call Other{x:7,y:9})}",
+        "fn take(value:Point)->int{return value.x} fn main()->int{let call:fn(Point)->int=take return (call {x:true,y:9})}"
     ]
     for index in (range 0 (array_length bodies)) {
         let tokens: List<LexerToken> = (tokenize_string (+ prefix (at bodies index)) "component-anonymous.nano" (list_CompilerDiagnostic_new))
         let parsed: Parser = (parse_program tokens (list_LexerToken_length tokens) "component-anonymous.nano")
         assert (not (parser_has_error parsed))
         let checked: TypecheckPhaseOutput = (typecheck_phase parsed "component-anonymous.nano")
-        let rejects: bool = (>= index 5)
+        let rejects: bool = (>= index 6)
         assert (== checked.had_error rejects)
         assert (== (> checked.environment.error_count 0) rejects)
         assert (== (> (list_CompilerDiagnostic_length checked.diagnostics) 0) rejects)

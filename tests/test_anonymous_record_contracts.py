@@ -172,6 +172,43 @@ shadow make_other { assert (== (make_other).x 7) }
             source.write_text(declarations + f"{global_binding}\nfn main() -> int {{ {local_binding} return 0 }}\n")
             self.assert_refusal(work, label, source)
 
+    def test_function_value_argument_and_mutable_record(self):
+        self.exercise("""struct Point { x: int }
+fn take(value: Point) -> int { return value.x }
+shadow take { assert (== (take { x: 11 }) 11) }
+fn main() -> int {
+    let mut point: Point = { x: 7 }
+    set point Point { x: 9 }
+    let call: fn(Point) -> int = take
+    assert (== (call point) 9)
+    assert (== (call { x: 13 }) 13)
+    return 0
+}
+shadow main { assert (== (main) 0) }
+""", check_direct=True)
+
+    def test_incompatible_assignment_and_arguments_preserve_output(self):
+        declarations = """struct Point { x: int }
+struct Other { x: int }
+fn take(value: Point) -> int { return value.x }
+shadow take { assert (== (take { x: 11 }) 11) }
+fn make_other() -> Other { return Other { x: 7 } }
+shadow make_other { assert (== (make_other).x 7) }
+"""
+        cases = (
+            ("mutable-binding", "let mut point: Point = { x: 7 } set point (make_other) return (- point.x 7)"),
+            ("direct-argument", "return (- (take (make_other)) 7)"),
+            ("function-value-argument", "let call: fn(Point) -> int = take return (- (call (make_other)) 7)"),
+            ("malformed-function-value-argument", "let call: fn(Point) -> int = take return (call { x: true })"),
+        )
+        output = ROOT / ".test_output" / self.artifact_directory
+        output.mkdir(parents=True, exist_ok=True)
+        work = Path(tempfile.mkdtemp(prefix="argument-assignment-refusal-", dir=output))
+        for label, body in cases:
+            source = work / f"{label}.nano"
+            source.write_text(declarations + f"fn main() -> int {{ {body} }}\n")
+            self.assert_refusal(work, label, source)
+
     def test_tuple_and_match_record_values(self):
         self.exercise("""struct Point { x: int }
 struct Outer { child: Point }
