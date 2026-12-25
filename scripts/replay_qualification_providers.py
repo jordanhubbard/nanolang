@@ -13,8 +13,11 @@ import tempfile
 
 
 RECEIPT = "bd0164d7eb2b0b315af455ca99297540d53a85ea"
+TOOL_RECEIPT = "92b24e553ba74a728e825c4350a8aa1f4f8ff3ba"
 EVIDENCE = "docs/evidence"
 CARRIER = f"{EVIDENCE}/carrier-source-cost-linux-20261123/manifest.json"
+TOOL_MANIFEST = f"{EVIDENCE}/fresh-providers-linux-20261124/manifest.json"
+TOOL_RESULT = "journal/repaired/result.json"
 JOURNAL = "journal/provider-recovery-20261123/"
 LINK_STDERR = "journal/carrier-walk-index-20261123/normal-walk-link.stderr"
 IDENTITY_FIELDS = ("artifact", "bytes", "sha256", "compressed_sha256")
@@ -39,21 +42,22 @@ def git(*args, **kwargs):
 
 
 class Archive:
-    def __init__(self, fetch_missing):
+    def __init__(self, fetch_missing, revision=RECEIPT):
         self.fetch_missing = fetch_missing
+        self.revision = revision
         self.objects = {}
         try:
-            git("cat-file", "-e", f"{RECEIPT}^{{commit}}", stderr=subprocess.DEVNULL)
+            git("cat-file", "-e", f"{revision}^{{commit}}", stderr=subprocess.DEVNULL)
         except subprocess.CalledProcessError:
-            require(fetch_missing, f"I lack my pinned receipt {RECEIPT}; use --fetch-missing")
+            require(fetch_missing, f"I lack my pinned receipt {revision}; use --fetch-missing")
             git("-c", "remote.origin.promisor=true", "fetch", "--no-tags", "--depth=1",
-                "--filter=blob:none", "origin", RECEIPT)
+                "--filter=blob:none", "origin", revision)
 
     def prepare(self, paths):
         paths = sorted(set(paths) - self.objects.keys())
         if not paths:
             return
-        listing = git("ls-tree", "-rz", RECEIPT, "--", *paths)
+        listing = git("ls-tree", "-rz", self.revision, "--", *paths)
         objects = {}
         for entry in listing.rstrip(b"\0").split(b"\0") if listing else ():
             header, path = entry.split(b"\t", 1)
@@ -130,6 +134,48 @@ def map_input(root, mapping, operand):
     require(len(data) == row["bytes"] and sha256(data) == row["sha256"],
             f"I refuse a retained digest mismatch for {path}")
     return str(path)
+
+
+def publish_checksums(report):
+    checksums = "".join(f"{sha256(path.read_bytes())}  {path.relative_to(report)}\n"
+                        for path in sorted(report.rglob("*"))
+                        if path.is_file() and path != report / "SHA256SUMS")
+    publish(report / "SHA256SUMS", checksums.encode())
+
+
+def restore_toolchain(root, archive):
+    archive.prepare([TOOL_MANIFEST])
+    records = archive.manifest(TOOL_MANIFEST)
+    result = records[TOOL_RESULT]
+    archive.prepare([member_path(TOOL_MANIFEST, result)])
+    receipt = json.loads(archive.raw(TOOL_MANIFEST, result))
+    pins = receipt["tools"]
+    require(len(pins) == 22 and pins == receipt["tools_after"],
+            "I require all 22 original tool digests before and after the build.")
+
+    rows = {path: records["provider/" + path] for path in pins}
+    archive.prepare(member_path(TOOL_MANIFEST, row) for row in rows.values())
+    mapping = {}
+    for logical, row in sorted(rows.items()):
+        path = PurePosixPath(logical)
+        require(logical.startswith("/") and not logical.startswith("//") and
+                str(path) == logical and ".." not in path.parts and path.name,
+                f"I refuse an invalid tool path: {logical}")
+        require(row["sha256"] == pins[logical], f"I refuse a mismatching tool pin: {logical}")
+        relative = "toolchain/inputs/" + logical[1:]
+        publish(root / relative, archive.raw(TOOL_MANIFEST, row))
+        mapping[logical] = {"source_path": row["path"], "retained_relative": relative,
+                            **{key: row[key] for key in IDENTITY_FIELDS}}
+    for logical in mapping:
+        map_input(root, mapping, logical)
+
+    report = root / "toolchain" / "journal"
+    publish(report / "mapping.json", json_bytes({
+        "receipt": archive.revision, "manifest": TOOL_MANIFEST,
+        "original_result": {key: result[key] for key in ("path", *IDENTITY_FIELDS)},
+        "inputs": mapping,
+    }))
+    publish_checksums(report)
 
 
 def controls(root, mapping, lexer):
@@ -257,15 +303,15 @@ def replay(root, filesystem, archive):
                "compressed_identities_verified": len(verified), "unique_raw_digests": len(sizes),
                "unique_raw_bytes": sum(sizes.values()), "unrecovered": len(unrecovered)}
     publish(report / "summary.json", json_bytes(summary))
-    checksums = "".join(f"{sha256(path.read_bytes())}  {path.relative_to(report)}\n"
-                        for path in sorted(report.rglob("*")) if path.is_file())
-    publish(report / "SHA256SUMS", checksums.encode())
+    publish_checksums(report)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--fetch-missing", action="store_true",
                         help="I fetch missing pinned Git blobs from origin in batches.")
+    parser.add_argument("--restore-toolchain", action="store_true",
+                        help="I also retain the archived AArch64 tools and libraries as input files.")
     args = parser.parse_args()
     root = Path(tempfile.mkdtemp(prefix="nanolang-1234-", dir="/var/tmp"))
     print(root, flush=True)
@@ -279,6 +325,9 @@ def main():
     (root / "outputs").mkdir()
     replay(root, filesystem, Archive(args.fetch_missing))
     print(f"I verified my published provider replay. My receipts are in {root / 'journal'}.")
+    if args.restore_toolchain:
+        restore_toolchain(root, Archive(args.fetch_missing, TOOL_RECEIPT))
+        print(f"I verified 22 archived tool paths. My mapping is in {root / 'toolchain' / 'journal'}.")
 
 
 if __name__ == "__main__":

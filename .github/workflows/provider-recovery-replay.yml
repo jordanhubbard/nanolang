@@ -24,10 +24,12 @@ jobs:
         id: replay
         shell: bash
         run: |
-          python3 -I scripts/replay_qualification_providers.py --fetch-missing | tee "$RUNNER_TEMP/provider-replay.log"
+          python3 -I scripts/replay_qualification_providers.py --fetch-missing --restore-toolchain | tee "$RUNNER_TEMP/provider-replay.log"
           recovery_root=$(head -n1 "$RUNNER_TEMP/provider-replay.log")
           (cd "$recovery_root/journal" && sha256sum --check SHA256SUMS)
+          (cd "$recovery_root/toolchain/journal" && sha256sum --check SHA256SUMS)
           echo "journal=$recovery_root/journal" >> "$GITHUB_OUTPUT"
+          echo "toolchain=$recovery_root/toolchain/journal" >> "$GITHUB_OUTPUT"
       - name: Publish the verified replay
         id: artifact
         uses: actions/upload-artifact@v4
@@ -35,19 +37,32 @@ jobs:
           name: provider-recovery-replay
           path: ${{ steps.replay.outputs.journal }}
           if-no-files-found: error
+      - name: Publish the verified toolchain mapping
+        id: toolchain
+        uses: actions/upload-artifact@v4
+        with:
+          name: provider-recovery-toolchain
+          path: ${{ steps.replay.outputs.toolchain }}
+          if-no-files-found: error
       - name: Index the published evidence
         shell: bash
         env:
           ARTIFACT_URL: ${{ steps.artifact.outputs.artifact-url }}
           ARTIFACT_DIGEST: ${{ steps.artifact.outputs.artifact-digest }}
+          TOOLCHAIN_URL: ${{ steps.toolchain.outputs.artifact-url }}
+          TOOLCHAIN_DIGEST: ${{ steps.toolchain.outputs.artifact-digest }}
           JOURNAL: ${{ steps.replay.outputs.journal }}
         run: |
           test -n "$ARTIFACT_URL"
           test -n "$ARTIFACT_DIGEST"
+          test -n "$TOOLCHAIN_URL"
+          test -n "$TOOLCHAIN_DIGEST"
           {
             printf '[Download my verified replay journal](%s)\n\n' "$ARTIFACT_URL"
             printf 'Artifact SHA-256 `%s`\n\n' "$ARTIFACT_DIGEST"
             printf '```text\n'
             cat "$JOURNAL/SHA256SUMS"
-            printf '```\n'
+            printf '```\n\n'
+            printf '[Download my verified toolchain mapping](%s)\n\n' "$TOOLCHAIN_URL"
+            printf 'Artifact SHA-256 `%s`\n' "$TOOLCHAIN_DIGEST"
           } >> "$GITHUB_STEP_SUMMARY"
