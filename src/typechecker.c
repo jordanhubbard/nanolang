@@ -824,8 +824,13 @@ static bool check_record_array_contract(Environment *env, Type type, Type elemen
 
 static void check_concrete_union_arrays(Environment *, const TypeInfo *, ASTNode *, unsigned);
 static Type check_expression_with_context(ASTNode *, Environment *, const TypeInfo *, unsigned);
+typedef struct {
+    TypeInfo *type;
+    bool infer_empty;
+} MatchArrayInfo;
+
 static Type check_expression_with_match_array(ASTNode *, Environment *, const TypeInfo *,
-                                              unsigned, TypeInfo **);
+                                              unsigned, MatchArrayInfo *);
 
 /* I retain fixed union field contracts without resolving formal parameters here. */
 static void check_union_field_contract(Environment *env, UnionDef *def,
@@ -1627,8 +1632,28 @@ static Type infer_array_element_type(ASTNode *array_expr, Environment *env) {
 static FunctionSignature *copy_callable_signature(ASTNode *value, Environment *env);
 static bool reduce_types_exact(const TypeInfo *a, const TypeInfo *b, Environment *env, unsigned depth);
 
+static TypeInfo *copy_argument_info(ASTNode *, Environment *, unsigned, bool);
+
+/* I take ownership of the arm type. A contextual empty literal has no element type yet. */
+static bool join_array_value_info(TypeInfo **joined, TypeInfo *arm, Environment *env,
+                                  bool infer_empty) {
+    if (!arm || arm->base_type != TYPE_ARRAY) {
+        free_payload_type_info(arm);
+        return false;
+    }
+    if (!*joined || (infer_empty && !(*joined)->element_type)) {
+        free_payload_type_info(*joined);
+        *joined = arm;
+        return true;
+    }
+    bool valid = (infer_empty && !arm->element_type) || reduce_types_exact(*joined, arm, env, 0);
+    free_payload_type_info(arm);
+    return valid;
+}
+
 /* I require one complete array identity across the arms that yield a value. */
-static TypeInfo *copy_conditional_array_info(ASTNode *expr, Environment *env, unsigned depth) {
+static TypeInfo *copy_conditional_array_info(ASTNode *expr, Environment *env, unsigned depth,
+                                            bool infer_empty) {
     ASTNode *then_branch;
     ASTNode **arms;
     int count;
@@ -1647,35 +1672,50 @@ static TypeInfo *copy_conditional_array_info(ASTNode *expr, Environment *env, un
     for (int i = 0; i <= count; ++i) {
         ASTNode *arm = i == count ? last : arms[i];
         if (ast_always_returns(arm)) continue;
-        TypeInfo *info = copy_generic_argument_info(arm, env, depth + 1);
-        if (!info || info->base_type != TYPE_ARRAY ||
-            (joined && !reduce_types_exact(joined, info, env, 0))) {
-            free_payload_type_info(info);
+        TypeInfo *info = copy_argument_info(arm, env, depth + 1, infer_empty);
+        if (!join_array_value_info(&joined, info, env, infer_empty)) {
             free_payload_type_info(joined);
             return NULL;
         }
-        if (joined) free_payload_type_info(info);
-        else joined = info;
     }
     return joined;
 }
 
 /* I own complete generic argument annotations, including nested array identity. */
 static TypeInfo *copy_generic_argument_info(ASTNode *expr, Environment *env, unsigned depth) {
+    return copy_argument_info(expr, env, depth, false);
+}
+
+static TypeInfo *copy_argument_info(ASTNode *expr, Environment *env, unsigned depth, bool infer_empty) {
     if (!expr || depth > 128) return NULL;
-    TypeInfo *match_array = NULL;
+    if (infer_empty && expr->type == AST_ARRAY_LITERAL && !expr->as.array_literal.element_count) {
+        TypeInfo *array = calloc(1, sizeof *array);
+        if (array) array->base_type = TYPE_ARRAY;
+        return array;
+    }
+    if (infer_empty && expr->type != AST_MATCH && expr->type != AST_IF &&
+        expr->type != AST_COND && expr->type != AST_BLOCK) {
+        TypeInfo *info = copy_generic_argument_info(expr, env, depth);
+        if (info && info->base_type == TYPE_ARRAY && !info->element_type) {
+            free_payload_type_info(info);
+            return NULL;
+        }
+        return info;
+    }
     Type type;
     if (expr->type == AST_MATCH) {
+        MatchArrayInfo match_array = {.infer_empty = infer_empty};
         type = check_expression_with_match_array(expr, env, NULL, depth, &match_array);
-        if (type == TYPE_ARRAY) return match_array;
+        if (type == TYPE_ARRAY) return match_array.type;
+        free_payload_type_info(match_array.type);
     } else {
         type = check_expression(expr, env);
     }
     if (type == TYPE_ARRAY && (expr->type == AST_IF || expr->type == AST_COND))
-        return copy_conditional_array_info(expr, env, depth);
+        return copy_conditional_array_info(expr, env, depth, infer_empty);
     if (type == TYPE_ARRAY && expr->type == AST_BLOCK && expr->as.block.count > 0)
-        return copy_generic_argument_info(expr->as.block.statements[expr->as.block.count - 1],
-                                          env, depth + 1);
+        return copy_argument_info(expr->as.block.statements[expr->as.block.count - 1],
+                                  env, depth + 1, infer_empty);
 
     ASTNode *initializer = NULL;
     if (type == TYPE_ARRAY && expr->type == AST_CALL && !expr->as.call.func_expr &&
@@ -1829,7 +1869,7 @@ static bool check_tuple_contract(Environment *env, const TypeInfo *expected, AST
 /* Internal implementation - do not call directly */
 static Type check_expression_impl(ASTNode *expr, Environment *env,
                                   const TypeInfo *value_context, unsigned context_depth,
-                                  TypeInfo **match_array_info);
+                                  MatchArrayInfo *match_array_info);
 
 /* I retain emission metadata without extending a local's source visibility. */
 static void bound_scope_symbols(Environment *env, int first, ASTNode *scope) {
@@ -1881,7 +1921,7 @@ static Type check_expression_with_context(ASTNode *expr, Environment *env,
 
 static Type check_expression_with_match_array(ASTNode *expr, Environment *env,
                                               const TypeInfo *expected, unsigned depth,
-                                              TypeInfo **match_array_info) {
+                                              MatchArrayInfo *match_array_info) {
     if (!expr) return TYPE_UNKNOWN;
 
     /* Check recursion depth to prevent stack overflow */
@@ -2524,7 +2564,40 @@ static Type check_array_sort_call(ASTNode *call, Environment *env, const TypeInf
     return TYPE_ARRAY;
 }
 
-/* I reuse the nonempty operand or result annotation to type an empty literal. */
+/* I give empty value paths the chosen runtime element storage. */
+static void annotate_concat_empty_literals(ASTNode *expr, Type element_type) {
+    if (!expr || ast_always_returns(expr)) return;
+    switch (expr->type) {
+        case AST_ARRAY_LITERAL:
+            if (!expr->as.array_literal.element_count) {
+                expr->as.array_literal.element_type = element_type;
+                expr->as.array_literal.has_element_annotation = true;
+            }
+            break;
+        case AST_BLOCK:
+            if (expr->as.block.count > 0)
+                annotate_concat_empty_literals(expr->as.block.statements[expr->as.block.count - 1],
+                                               element_type);
+            break;
+        case AST_IF:
+            annotate_concat_empty_literals(expr->as.if_stmt.then_branch, element_type);
+            annotate_concat_empty_literals(expr->as.if_stmt.else_branch, element_type);
+            break;
+        case AST_COND:
+            for (int i = 0; i < expr->as.cond_expr.clause_count; i++)
+                annotate_concat_empty_literals(expr->as.cond_expr.values[i], element_type);
+            annotate_concat_empty_literals(expr->as.cond_expr.else_value, element_type);
+            break;
+        case AST_MATCH:
+            for (int i = 0; i < expr->as.match_expr.arm_count; i++)
+                annotate_concat_empty_literals(expr->as.match_expr.arm_bodies[i], element_type);
+            break;
+        default:
+            break;
+    }
+}
+
+/* I reuse a typed value path or result annotation to type an empty literal. */
 static Type check_array_concat_call(ASTNode *call, Environment *env, const TypeInfo *expected) {
     if (call->as.call.arg_count != 2) {
         emit_context_error("E003 ARITY MISMATCH", call->line, call->column, 1,
@@ -2533,11 +2606,10 @@ static Type check_array_concat_call(ASTNode *call, Environment *env, const TypeI
     }
 
     bool empty[2];
-    TypeInfo *operand[2] = {NULL, NULL};
+    TypeInfo *operand[2];
     for (int i = 0; i < 2; i++) {
-        ASTNode *arg = call->as.call.args[i];
-        empty[i] = arg->type == AST_ARRAY_LITERAL && !arg->as.array_literal.element_count;
-        if (!empty[i]) operand[i] = copy_generic_argument_info(arg, env, 0);
+        operand[i] = copy_argument_info(call->as.call.args[i], env, 0, true);
+        empty[i] = operand[i] && operand[i]->base_type == TYPE_ARRAY && !operand[i]->element_type;
     }
     TypeInfo integer = {.base_type = TYPE_INT};
     TypeInfo default_array = {.base_type = TYPE_ARRAY, .element_type = &integer};
@@ -2554,12 +2626,8 @@ static Type check_array_concat_call(ASTNode *call, Environment *env, const TypeI
         (empty[1] || reduce_types_exact(array, operand[1], env, 0)) &&
         (!expected || expected->base_type != TYPE_ARRAY || reduce_types_exact(array, expected, env, 0));
     if (valid) {
-        for (int i = 0; i < 2; i++) {
-            if (!empty[i]) continue;
-            ASTNode *arg = call->as.call.args[i];
-            arg->as.array_literal.element_type = array->element_type->base_type;
-            arg->as.array_literal.has_element_annotation = true;
-        }
+        for (int i = 0; i < 2; i++)
+            annotate_concat_empty_literals(call->as.call.args[i], array->element_type->base_type);
         Type params[] = {TYPE_ARRAY, TYPE_ARRAY};
         FunctionSignature *signature = create_function_signature(params, 2, TYPE_ARRAY);
         signature->return_type_info = copy_payload_type_info(array);
@@ -3102,7 +3170,7 @@ static void check_direct_call_context(const ASTNode *call, Function *func, Envir
 
 static Type check_expression_impl(ASTNode *expr, Environment *env,
                                   const TypeInfo *value_context, unsigned context_depth,
-                                  TypeInfo **match_array_info) {
+                                  MatchArrayInfo *match_array_info) {
     switch (expr->type) {
         case AST_NUMBER:
             return TYPE_INT;
@@ -5842,21 +5910,15 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
                 ASTNode *arm = expr->as.match_expr.arm_bodies[i];
                 bool exits = ast_always_returns(arm);
                 TypeInfo *arm_info = collect_array && !exits
-                    ? copy_generic_argument_info(arm, env, context_depth + 1) : NULL;
+                    ? copy_argument_info(arm, env, context_depth + 1, match_array_info->infer_empty)
+                    : NULL;
                 Type arm_type = arm_info ? arm_info->base_type
                     : check_expression_with_context(arm, env, value_context, context_depth + 1);
 
                 /* I join full types before checking another arm with the same binding name. */
-                if (collect_array && !exits) {
-                    if (!arm_info || arm_type != TYPE_ARRAY ||
-                        (joined_array && !reduce_types_exact(joined_array, arm_info, env, 0))) {
-                        collect_array = false;
-                    } else if (!joined_array) {
-                        joined_array = arm_info;
-                        arm_info = NULL;
-                    }
-                }
-                free_payload_type_info(arm_info);
+                if (collect_array && !exits)
+                    collect_array = join_array_value_info(&joined_array, arm_info, env,
+                                                         match_array_info->infer_empty);
                 
                 /* I retain emission metadata within its lexical arm only. */
                 bound_scope_symbols(env, arm_first_symbol, arm);
@@ -5874,7 +5936,7 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
 
             check_match_totality(expr, env, union_base_name, match_domain);
 
-            if (collect_array) *match_array_info = joined_array;
+            if (collect_array) match_array_info->type = joined_array;
             else free_payload_type_info(joined_array);
             expr->as.match_expr.result_type = return_type;
             expr->as.match_expr.result_type_checked = true;

@@ -356,6 +356,39 @@ fn main() -> int {
 }
 ''')
 
+    def test_concat_infers_empty_match_arms(self):
+        self.exercise_seeds('''fn main() -> int {
+    let empty_selected = (array_concat [1.5] (match 0 {
+        0 => { [] }
+        _ => [2.5]
+    }))
+    if (!= (array_length empty_selected) 1) { return 1 }
+    if (!= (at empty_selected 0) 1.5) { return 2 }
+
+    let populated_selected = (array_concat (match 1 {
+        0 => []
+        _ => [2.5]
+    }) [1.5])
+    if (!= (array_length populated_selected) 2) { return 3 }
+    if (!= (+ (at populated_selected 0) (at populated_selected 1)) 4.0) { return 4 }
+
+    let inferred_from_operand = (array_concat (match 0 { 0 => [] _ => [] }) [3.5])
+    if (!= (at inferred_from_operand 0) 3.5) { return 5 }
+
+    let inferred_from_result: array<float> = (array_concat [] (match 0 { 0 => [] _ => [] }))
+    (array_push inferred_from_result 4.5)
+    if (!= (at inferred_from_result 0) 4.5) { return 6 }
+
+    let nested = (array_concat (match 0 {
+        0 => (if true { (cond (false [9.5]) (else [])) } else { [8.5] })
+        _ => [7.5]
+    }) [6.5])
+    if (!= (array_length nested) 1) { return 7 }
+    if (!= (at nested 0) 6.5) { return 8 }
+    return 0
+}
+''')
+
     def test_direct_concat_keeps_typed_storage_and_both_inputs(self):
         self.exercise_direct_concat('''struct Entry { value: int }
 
@@ -430,15 +463,20 @@ fn main() -> int {
             'nonarray': '(array_concat 1 [2.5])',
             'result': '(array_concat [1] [2])',
             'match-arms': '(array_concat [1.5] (match 1 { 1 => [2.5] _ => [3] }))',
+            'match-arms-with-empty': '(array_concat [1.5] (match 1 { 0 => [] 1 => [2.5] _ => [3] }))',
+            'typed-empty-arm': '(array_concat [1.5] (match 1 { 1 => empty_ints _ => [] }))',
         }.items():
             with self.subTest(label=label):
                 source = f'''fn main() -> int {{
+    let empty_ints: array<int> = []
     let result: array<float> = {expression}
     return 0
 }}
 '''
-                result = OrPatternContracts.refuse(self, f'concat-{label}', source, direct=True)
-                self.assertIn('I require matching array element types for array_concat.', result.stderr)
+                for direct in (True, False):
+                    with self.subTest(route='c' if direct else 'vm'):
+                        result = OrPatternContracts.refuse(self, f'concat-{label}', source, direct=direct)
+                        self.assertIn('I require matching array element types for array_concat.', result.stderr)
 
     def test_composed_receivers_keep_their_storage_kind(self):
         self.exercise_seeds('''fn main() -> int {
