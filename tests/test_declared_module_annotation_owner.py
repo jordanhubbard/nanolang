@@ -12,6 +12,9 @@ same-named distinct imported record, through the C native seed and through
 NanoISA (`nano_virt --emit-nvm`) on `nano_vm` and on `nvm2c` native code. I
 keep nominal and visibility refusals before publication.
 
+Under #1835 I exercise both sibling import orders and root-owned records
+beside same-named union and opaque declarations on those same routes.
+
 When `NANOLANG_SOURCE_COMPILER` names a NanoLang producer that writes NanoISA
 for `<source> -o <output>` (for example a script running
 `bin/nano_vm seed.nvm -- "$@" --emit-nvm`, where `seed.nvm` comes from
@@ -33,11 +36,11 @@ import unittest
 from tests.native_process import run_captured
 
 ROOT = Path(__file__).resolve().parents[1]
-PAYLOAD = '''module payload
-pub struct PayloadTable { count: int, width: int }
+PAYLOAD_DECLARATIONS = '''pub struct PayloadTable { count: int, width: int }
 pub fn make_table(count: int) -> PayloadTable { return PayloadTable { count: count, width: 4 } }
 shadow make_table { assert (== (make_table 2).count 2) }
 '''
+PAYLOAD = 'module payload\n' + PAYLOAD_DECLARATIONS
 # A distinct owner declares the same record name and shape.
 OTHER = '''module other_payload
 pub struct PayloadTable { count: int, width: int }
@@ -86,7 +89,7 @@ pub fn decode(count: int) -> payload.PayloadTable {
     return (payload.make_table (- (+ count ready) 1))
 }
 ''' + FORWARDING
-UNION_MODULE = HEADER + '''union PayloadTable { Pending {} Ready {} }
+UNION_DECLARATION = '''union PayloadTable { Pending {} Ready {} }
 fn ready_count(state: PayloadTable) -> int {
     match state {
         Pending(_) => { return 0 }
@@ -97,22 +100,38 @@ shadow ready_count {
     assert (== (ready_count PayloadTable.Pending {}) 0)
     assert (== (ready_count PayloadTable.Ready {}) 1)
 }
+'''
+UNION_MODULE = HEADER + UNION_DECLARATION + '''
 pub fn decode(count: int) -> payload.PayloadTable {
     let ready: PayloadTable = PayloadTable.Ready {}
     assert (== (ready_count ready) 1)
     return (payload.make_table count)
 }
 ''' + FORWARDING
-OPAQUE_MODULE = HEADER + '''opaque type PayloadTable
+OPAQUE_DECLARATION = '''opaque type PayloadTable
 fn empty_handle() -> PayloadTable { return 0 }
 shadow empty_handle { assert (== (empty_handle) 0) }
 fn is_empty(ptr: PayloadTable) -> bool { return (== ptr 0) }
 shadow is_empty { assert (is_empty (empty_handle)) }
+'''
+OPAQUE_MODULE = HEADER + OPAQUE_DECLARATION + '''
 pub fn decode(count: int) -> payload.PayloadTable {
     assert (is_empty (empty_handle))
     return (payload.make_table count)
 }
 ''' + FORWARDING
+COLLIDING_MODULES = {
+    'union': UNION_DECLARATION + '''pub fn check() -> bool {
+    return (== (ready_count PayloadTable.Ready {}) 1)
+}
+shadow check { assert (check) }
+''',
+    'opaque': OPAQUE_DECLARATION + '''pub fn check() -> bool {
+    return (is_empty (empty_handle))
+}
+shadow check { assert (check) }
+''',
+}
 MAIN = '''module "module.nano" as m
 module "payload.nano" as payload
 module "other.nano" as other
@@ -225,6 +244,40 @@ class DeclaredModuleAnnotationOwner(unittest.TestCase):
             with self.subTest(kind=kind), tempfile.TemporaryDirectory(prefix='declared-owner-') as name:
                 work = Path(name)
                 self.check_c_producer_routes(write(work, source, MAIN), work, EXPECTED)
+
+    def test_record_collisions_across_module_load_orders(self):
+        record_import = 'module "payload.nano" as payload\n'
+        collision_import = 'module "collision.nano" as collision\n'
+        orders = {
+            'record first': record_import + collision_import,
+            'collision first': collision_import + record_import,
+            'root record': collision_import + PAYLOAD_DECLARATIONS,
+        }
+        for kind, collision in COLLIDING_MODULES.items():
+            for order, header in orders.items():
+                with self.subTest(kind=kind, order=order), \
+                        tempfile.TemporaryDirectory(prefix='record-collision-') as name:
+                    work = Path(name)
+                    (work / 'payload.nano').write_text(PAYLOAD)
+                    (work / 'collision.nano').write_text(collision)
+                    qualifier = '' if order == 'root record' else 'payload.'
+                    record = qualifier + 'PayloadTable'
+                    main = work / 'main.nano'
+                    main.write_text(header + f'''
+fn decode(count: int) -> {record} {{ return ({qualifier}make_table count) }}
+shadow decode {{ assert (== (decode 3).count 3) }}
+fn width(table: {record}) -> int {{ return table.width }}
+shadow width {{ assert (== (width (decode 1)) 4) }}
+fn main() -> int {{
+    assert (collision.check)
+    let tables: array<{record}> = [(decode 6), (decode 7)]
+    let last: {record} = (at tables 1)
+    (println (+ (+ (at tables 0).count last.count) (width last)))
+    return 0
+}}
+shadow main {{ assert (== (main) 0) }}
+''')
+                    self.check_c_producer_routes(main, work, b'17\n')
 
     @unittest.skipUnless(os.environ.get('NANOLANG_ORIGINAL_DECODER_ROOT'), 'no pinned decoder named')
     def test_original_decoder_c_producer_routes(self):
