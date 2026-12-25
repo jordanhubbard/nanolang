@@ -130,6 +130,18 @@ class TestImplSplitTests(unittest.TestCase):
         deps, _ = ci_test_shard.parse_rules(ci_test_shard.database("Makefile.gnu", "test"))
         self.assertIn("bin/nanoc_c", deps["build/userguide/userguide_snippets_check"])
 
+    def test_service_lowerer_uses_the_workflow_native_compiler(self):
+        target = "test-service-lowering-nano"
+        with patch.dict(os.environ, {"NANO_NATIVE_TEST_CC": "clang"}):
+            selected = make_dry_run(target, "CC=cc")
+        with patch.dict(os.environ, {"NANO_NATIVE_TEST_CC": ""}):
+            default = make_dry_run(target, "CC=cc")
+        for result, compiler in ((selected, "clang"), (default, "cc")):
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn(
+                f'NANO_NATIVE_TEST_CC="{compiler}" python3 -m unittest -v '
+                'tests.test_service_lowering_nano', result.stdout)
+
     def test_source_borrow_and_inline_owned_share_a_shard_with_independent_recipes(self):
         deps, _ = ci_test_shard.parse_rules(ci_test_shard.database("Makefile.gnu", "test-units"))
         source = "test-source-borrow-emission"

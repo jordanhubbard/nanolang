@@ -5036,3 +5036,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T02:18:41Z] I add a checksummed Linux replay of my published qualification providers for #1234. (task:01a274ef, by:Software Engineer/software_engineer)
 
 - [2026-12-25T02:23:59Z] I preserve late service refusals, build my fault controls from a clean tree, and require complete service qualification receipts. (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-25T02:24:33Z] I refresh Full Suite shard timings and honor the workflow native compiler for service lowering (task:01a287c8, by:Software Engineer/software_engineer)

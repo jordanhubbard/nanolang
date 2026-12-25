@@ -6715,7 +6715,7 @@ test-units: test-service-lowering
 test-service-wire: $(BIN_DIR)/nano_virt $(BIN_DIR)/nano_vm $(BIN_DIR)/nvm2c $(FILE_PUBLIC_LIBRARY)
 	NANO_NATIVE_TEST_CC="$(CC)" python3 -m unittest -v tests.test_service_wire
 test-service-lowering-nano: $(OBJ_DIR)/test_service_lowering $(BIN_DIR)/nano_virt $(BIN_DIR)/nano_vm $(BIN_DIR)/nvm2c $(FILE_PUBLIC_LIBRARY)
-	NANO_NATIVE_TEST_CC="$(CC)" python3 -m unittest -v tests.test_service_lowering_nano
+	NANO_NATIVE_TEST_CC="$(or $(NANO_NATIVE_TEST_CC),$(CC))" python3 -m unittest -v tests.test_service_lowering_nano
 
 test-units: test-service-wire test-service-lowering-nano test-service-shadows
 
