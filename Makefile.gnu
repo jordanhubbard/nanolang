@@ -3351,6 +3351,12 @@ test-language-claims:
 test-cseed-import-shadows: $(COMPILER_C)
 	@python3 -m unittest tests.test_cseed_import_shadows
 
+.PHONY: test-cseed-conditional-projection
+test-cseed-conditional-projection: $(COMPILER_C)
+	@python3 -m unittest -v tests.test_cseed_conditional_projection
+
+test-quick test-units: test-cseed-conditional-projection
+
 .PHONY: test-source-c-imports
 test-source-c-imports: $(COMPILER_C)
 	@NANO_SOURCE_C_COMPILER="$(abspath $(COMPILER_C))" python3 -m unittest tests.test_source_c_imports

@@ -5107,3 +5107,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T06:10:18Z] I supervise GNU assembler discovery and verify retained-input recovery on the selected route (#1807) (task:01a2abc6, by:Software Engineer/software_engineer)
 - [2026-12-25T06:12:43Z] I retain GCC feedback profiles across private C-seed native links (#1801) (task:01a2abb4, by:Software Engineer/software_engineer)
 - [2026-12-25T06:11:24Z] I guard foreign calls in my pre-release examples and check both Pi calculator paths in my focused examples gate (#1803). (task:01a2abb4, by:Software Engineer/software_engineer)
+- [2026-12-25T06:14:35Z] I resolve conditional record fields by nominal declaration and reject invalid projections before native publication (#1804). (task:01a2abbe, by:Software Engineer/software_engineer)

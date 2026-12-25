@@ -336,6 +336,7 @@ static void check_unused_variables(TypeChecker *tc, int start_index) {
 }
 
 const char *get_struct_type_name(ASTNode *expr, Environment *env);
+static StructDef *canonical_record(Environment *env, const char *name);
 static FunctionSignature *function_result_signature(ASTNode *call, Environment *env);
 
 static TypeInfo *try_get_expr_type_info(ASTNode *expr, Environment *env) {
@@ -660,6 +661,7 @@ static Type infer_array_element_type(ASTNode *array_expr, Environment *env);
 typedef struct {
     const char *name;
     bool non_record_element;
+    bool unnamed_arm;
     bool conflict;
 } RecordJoin;
 
@@ -671,9 +673,12 @@ static void join_record_arms(ASTNode *expr, Environment *env, bool array_element
         case AST_BLOCK:
             if (expr->as.block.count > 0) {
                 ASTNode *tail = expr->as.block.statements[expr->as.block.count - 1];
-                if (ast_is_value_block_tail(tail))
+                if (ast_is_value_block_tail(tail)) {
                     join_record_arms(tail, env, array_elements, inside_choice, join);
+                    return;
+                }
             }
+            if (!array_elements) join->unnamed_arm = true;
             return;
         case AST_IF:
             join_record_arms(expr->as.if_stmt.then_branch, env, array_elements, true, join);
@@ -694,7 +699,9 @@ static void join_record_arms(ASTNode *expr, Environment *env, bool array_element
 
     const char *name = array_elements ? array_record_name(expr, env) : get_struct_type_name(expr, env);
     if (!name) {
-        if (array_elements && inside_choice) {
+        if (!array_elements) {
+            join->unnamed_arm = true;
+        } else if (inside_choice) {
             Type element = infer_array_element_type(expr, env);
             if (element != TYPE_UNKNOWN && element != TYPE_STRUCT) {
                 join->non_record_element = true;
@@ -711,9 +718,15 @@ static void join_record_arms(ASTNode *expr, Environment *env, bool array_element
         join->name = name;
         return;
     }
-    StructDef *left = env_get_struct(env, join->name);
-    StructDef *right = env_get_struct(env, name);
+    StructDef *left = canonical_record(env, join->name);
+    StructDef *right = canonical_record(env, name);
     join->conflict = left && right ? left != right : strcmp(join->name, name) != 0;
+}
+
+static const char *joined_record_name(ASTNode *expr, Environment *env) {
+    RecordJoin join = {0};
+    join_record_arms(expr, env, false, false, &join);
+    return join.conflict || join.unnamed_arm ? NULL : join.name;
 }
 
 static const char *array_record_name(ASTNode *array, Environment *env) {
@@ -1179,6 +1192,8 @@ const char *get_struct_type_name(ASTNode *expr, Environment *env) {
             const char *name = ast_always_returns(then_branch) ? NULL : get_struct_type_name(then_branch, env);
             return name ? name : ast_always_returns(else_branch) ? NULL : get_struct_type_name(else_branch, env);
         }
+        case AST_COND:
+            return joined_record_name(expr, env);
         case AST_MATCH:
             for (int i = 0; i < expr->as.match_expr.arm_count; i++) {
                 const char *name = get_struct_type_name(expr->as.match_expr.arm_bodies[i], env);
@@ -5068,10 +5083,12 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
             }
             
             /* Get the specific struct type name */
-            const char *struct_name = get_struct_type_name(expr->as.field_access.object, env);
+            const char *struct_name = receiver->type == AST_IF
+                ? joined_record_name(receiver, env) : get_struct_type_name(receiver, env);
             if (!struct_name) {
-                fprintf(stderr, "Error at line %d, column %d: Cannot determine struct type for field access\n",
-                        expr->line, expr->column);
+                emit_context_error("E001 TYPE MISMATCH", expr->line, expr->column, 1,
+                                   "I cannot determine a common nominal record type for field access.",
+                                   "Use the same declared record type on every continuing receiver path.");
                 return TYPE_UNKNOWN;
             }
             

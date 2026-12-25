@@ -1,0 +1,48 @@
+struct Item { value: int }
+struct Box { item: Item }
+let shared: Item = Item { value: 9 }
+
+fn selected(flag: bool) -> int {
+    return (cond (flag Item { value: 7 }) (else shared)).value
+}
+
+shadow selected {
+    assert (== (selected true) 7)
+    assert (== (selected false) 9)
+}
+
+fn nested(first: bool, second: bool) -> int {
+    return (cond
+        (first Box { item: shared })
+        (second (if first { Box { item: shared } } else { Box { item: Item { value: 8 } } }))
+        (else Box { item: Item { value: 5 } })
+    ).item.value
+}
+
+shadow nested {
+    assert (== (nested true false) 9)
+    assert (== (nested false true) 8)
+    assert (== (nested false false) 5)
+}
+
+fn continuing(flag: bool) -> int {
+    return (cond (flag { return 4 }) (else shared)).value
+}
+
+shadow continuing {
+    assert (== (continuing true) 4)
+    assert (== (continuing false) 9)
+}
+
+fn main() -> int {
+    assert (== (selected true) 7)
+    assert (== (selected false) 9)
+    assert (== (nested true false) 9)
+    assert (== (nested false true) 8)
+    assert (== (nested false false) 5)
+    assert (== (continuing true) 4)
+    assert (== (continuing false) 9)
+    return 0
+}
+
+shadow main { assert (== (main) 0) }
