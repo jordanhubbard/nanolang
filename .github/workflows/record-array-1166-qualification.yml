@@ -1,0 +1,51 @@
+name: Issue 1166 native ARM64 public profiles
+on:
+  push:
+    branches: [qualify/1166-arm64-a19]
+permissions:
+  contents: read
+jobs:
+  public-profiles:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the native build dependencies
+        run: |
+          ./scripts/ci-apt-install.sh build-essential gcc-13 pkg-config libssl-dev libffi-dev libsqlite3-dev libutf8proc-dev
+      - name: Run the original ARRAY and MAP targets with the admission repair
+        run: |
+          set -euo pipefail
+          pin=c908523c3dd88b5776058f61fcc1a38f3fc32e92
+          receipt="$RUNNER_TEMP/issue-1166"
+          mkdir -p "$receipt"
+          cp .github/1166-admission.patch "$receipt/admission.patch"
+          git fetch --no-tags --depth=1 origin "$pin"
+          git worktree add --detach "$RUNNER_TEMP/1166-source" "$pin"
+          cd "$RUNNER_TEMP/1166-source"
+          export TMPDIR="$receipt" NANO_BUILD_CACHE="$RUNNER_TEMP/1166-cache" LSAN_OPTIONS=
+          unset NANO_CC NANO_NVM2C NANOLANG_ROOT
+          {
+            uname -a
+            /usr/bin/cc --version
+            /usr/bin/gcc-13 --version
+            git rev-parse HEAD
+            git diff --exit-code
+          } | tee "$receipt/source-and-host.log"
+          test "$(uname -m)" = aarch64
+          if [[ "$(/usr/bin/cc -dumpversion)" == 13 ]]; then
+            native_cc=/usr/bin/cc
+          else
+            native_cc=/usr/bin/gcc-13
+          fi
+          git apply --check "$receipt/admission.patch"
+          git apply "$receipt/admission.patch"
+          test "$(git diff --name-only)" = src/nanovm/vm.c
+          git diff --check
+          { time make "CC=$native_cc" test-record-array-public test-record-map-public; } 2>&1 | tee "$receipt/make.log"
+          git diff HEAD --binary > "$receipt/tested.diff"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: issue-1166-arm64-gcc13
+          path: ${{ runner.temp }}/issue-1166/
