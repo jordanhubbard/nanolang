@@ -157,6 +157,51 @@ shadow main{let old:int=trace assert (== (main) 0) set trace old}
             with self.subTest(setup=setup, expression=expression):
                 self.refuse_source(expression, ("matching",), setup=setup)
 
+    def test_unary_array_negation_refuses_before_publication(self):
+        work = self.workspace("unary-array-refusal")
+        source, product = work / "main.nano", work / "prior.nvm"
+        source.write_text('''fn main() -> int {
+    let integer: int = 3
+    let real: float = 1.5
+    assert (== (- integer) -3)
+    assert (== (- real) -1.5)
+    return 0
+}
+shadow main { assert (== (main) 0) }
+''')
+        emit = [self.compiler, source, "--emit-nvm", "-o", product]
+        self.command(work, "emit-prior", emit, build=True)
+        self.command(work, "verify-prior", [BIN / "nano_vm", "--verify-only", product])
+        self.command(work, "run-prior", [BIN / "nano_vm", product])
+        previous = product.read_bytes()
+
+        array_main = """fn main() -> int {
+    let result = (- [1])
+    return (array_length result)
+}
+"""
+        cases = {
+            "unshadowed": array_main,
+            "shadowed": array_main + "shadow main { assert (== (main) 1) }\n",
+            "shadow-only": """fn main() -> int { return 0 }
+shadow main {
+    let values: array<int> = [1]
+    let result = (- values)
+    assert (== (array_length result) 1)
+}
+""",
+        }
+        for label, program in cases.items():
+            with self.subTest(case=label):
+                source.write_text(program)
+                product.write_bytes(previous)
+                refusal = self.command(work, label, emit, build=True, accepted=False)
+                diagnostic = refusal.stdout + refusal.stderr
+                self.assertGreater(refusal.returncode, 0, diagnostic)
+                self.assertIn("I do not lower unary array negation to NanoISA", diagnostic)
+                self.assertNotIn("I64_NEG requires an integer", diagnostic)
+                self.assertEqual(product.read_bytes(), previous)
+
     def refuse_source(self, expression, diagnostics, *, setup=""):
         work = self.workspace("source-refusal")
         source, product = work / "main.nano", work / "prior.nvm"

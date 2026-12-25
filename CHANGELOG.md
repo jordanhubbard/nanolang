@@ -5256,3 +5256,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T14:42:10Z] I record passing casting controls in both fresh Linux stages and all four original-route outcomes at c3382fc88 while retaining the integrated platform gate (#1095). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T14:43:52Z] I verify integrated Ubuntu grouped-match qualification and retain the earlier Apple parser baseline for #1123. (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T14:51:01Z] I retain my fresh opaque parser and C unit receipts before the full platform corpus replay (#1098). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-25T14:50:06Z] I refuse unary array negation during NanoISA source lowering and preserve prior modules (#1828). (task:01a2ad21, by:Software Engineer/software_engineer)

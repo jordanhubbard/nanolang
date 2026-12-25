@@ -3120,6 +3120,10 @@ static void compile_expr(CG *cg, ASTNode *node) {
         if (argc == 1) {
             /* Unary operators */
             Type arg_type = check_expression(args[0], cg->env);
+            if (op == TOKEN_MINUS && arg_type == TYPE_ARRAY) {
+                cg_error(cg, node->line, "I do not lower unary array negation to NanoISA");
+                break;
+            }
             compile_expr(cg, args[0]);
             switch (op) {
                 case TOKEN_MINUS:

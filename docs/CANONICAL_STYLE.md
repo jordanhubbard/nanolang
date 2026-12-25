@@ -49,6 +49,10 @@ let negative = -value
 let disabled = not enabled
 ```
 
+I lower scalar integer and float negation to NanoISA. I refuse unary array
+negation before publishing NanoISA, including when it occurs in a shadow.
+My C seed supports element-wise negation for integer and float arrays.
+
 All infix binary operators, including equality and boolean operators, have
 equal precedence and associate left to right:
 
