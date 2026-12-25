@@ -218,7 +218,7 @@ jobs:
           done
           python3 -m unittest -v tests.test_selfhost_opaque_imports 2>&1 | tee "$logs/opaque-imports.log"
 
-      - name: Verify mandatory numeric shadows in each bootstrap generation
+      - name: Verify mandatory numeric and casting shadows in each bootstrap generation
         if: always() && steps.bootstrap.outcome == 'success'
         run: |
           python3 - <<'PYTHON'
@@ -228,7 +228,10 @@ jobs:
 
           receipt = json.loads(Path('bin/nanoc_bootstrap.json').read_text())
           steps = {step['label']: step for step in receipt['steps']}
-          shadows = {'check_numeric_builtin', 'nisa_numeric_call_type', 'nisa_emit_minmax', 'nisa_emit_abs'}
+          shadows = {
+              'check_numeric_builtin', 'nisa_numeric_call_type', 'nisa_emit_minmax', 'nisa_emit_abs',
+              'check_expr_node', 'nisa_is_inline_call', 'nisa_expr_type', 'nisa_emit_call',
+          }
           for generation in ('seed', 'stage1', 'stage2'):
               step = steps[generation]
               log = Path(step['log']).read_text(errors='replace')
@@ -237,8 +240,8 @@ jobs:
                   log, re.MULTILINE))
               missing = shadows - reached
               if step['exit_code'] != 0 or missing:
-                  raise SystemExit(f'I require successful numeric shadows in {generation}. Missing {sorted(missing)}.')
-              print(f'I ran my four numeric compiler shadows in {generation}.')
+                  raise SystemExit(f'I require successful numeric and casting shadows in {generation}. Missing {sorted(missing)}.')
+              print(f'I ran my required numeric and casting compiler shadows in {generation}.')
           PYTHON
 
       - name: Verify typed numeric selection through the NanoISA seed and both fresh stages
@@ -341,14 +344,20 @@ jobs:
         if: always() && steps.bootstrap.outcome == 'success'
         env:
           CMD_TIMEOUT: '1800'
-          BOOTSTRAP_NANOISA_TIMEOUT: '5400'
           NANO_SHADOW_TIMEOUT_SECONDS: '120'
         run: |
           set -o pipefail
-          NANO_NATIVE_TEST_CC="$CC" python3 -m unittest -v tests.test_cast_float_contracts.CSeedCastFloatContracts \
-            2>&1 | tee .test_output/collection-qualification/cast-float-seeds.log
-          make -f Makefile.gnu CC="$CC" test-cast-float-fresh \
-            2>&1 | tee .test_output/collection-qualification/cast-float-fresh.log
+          export NANO_NATIVE_TEST_CC="$CC"
+          evidence=.test_output/collection-qualification
+          status=0
+          python3 -m unittest -v tests.test_cast_float_contracts.CSeedCastFloatContracts \
+            2>&1 | tee "$evidence/cast-float-seeds.log" || status=1
+          for stage in 1 2; do
+            NANO_CAST_FLOAT_COMPILER="$PWD/bin/nanoc_stage$stage" \
+              python3 -m unittest -v tests.test_cast_float_contracts.SourceCastFloatContracts \
+              2>&1 | tee "$evidence/cast-float-stage$stage.log" || status=1
+          done
+          exit "$status"
 
       - name: Verify typed array reverse and search through the C and fresh source producers
         if: always() && steps.bootstrap.outcome != 'skipped'
