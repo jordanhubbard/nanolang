@@ -2707,6 +2707,50 @@ static void compile_union_fields(CG *cg, CgUnionDef *definition, int variant,
 
 #include "generic_codegen.inc"
 
+static void compile_call_arguments(CG *cg, ASTNode *call, ASTNode **args,
+                                   int argc, int32_t target) {
+    int arity = target >= 0 ? cg->module->functions[target].arity : 0;
+    const uint8_t *tags = target >= 0 ? cg->module->function_param_types[target] : NULL;
+    const FunctionSignature *signature = NULL;
+    const Parameter *params = NULL;
+    /* I use checked scalar formals before a forward callee has emitted its tags. */
+    if (!tags && arity > 0) {
+        if (call->type == AST_MODULE_QUALIFIED_CALL) {
+            signature = call->as.module_qualified_call.checked_signature;
+        } else if (call->as.call.name) {
+            Function *source = env_get_function(cg->env, call->as.call.name);
+            if (source && !source->is_extern && source->param_count == arity &&
+                fn_find_body(cg, source->body) == target)
+                params = source->params;
+        }
+    }
+    for (int i = 0; i < argc; i++) {
+        if (cg_contextual_function(cg, args[i], cg_argument_signature(cg, call, i)))
+            continue;
+        uint8_t tag = TAG_COUNT;
+        if (i < arity) {
+            if (tags) {
+                tag = tags[i];
+            } else {
+                Type expected = params ? params[i].type : TYPE_UNKNOWN;
+                if (signature && signature->param_types && i < signature->param_count)
+                    expected = signature->param_types[i];
+                if (expected == TYPE_INT) tag = TAG_INT;
+                else if (expected == TYPE_U8) tag = TAG_U8;
+            }
+        }
+        compile_expected_tag(cg, args[i], tag);
+    }
+}
+
+static int32_t qualified_source_target(CG *cg, const char *qualified, const char *short_name) {
+    if (global_find(cg, qualified) >= 0) return -1;
+    Function *declaration = env_get_function(cg->env, qualified);
+    if (declaration && declaration->is_extern) return -1;
+    int32_t target = fn_find(cg, qualified);
+    return target >= 0 ? target : fn_find(cg, short_name);
+}
+
 static void compile_expr(CG *cg, ASTNode *node) {
     if (!node || cg->had_error) return;
 
@@ -3045,14 +3089,7 @@ static void compile_expr(CG *cg, ASTNode *node) {
         int32_t declared_target = cg_generic_call(cg, node);
         if(cg->had_error)break;
         if(declared_target<0)declared_target = name ? fn_find(cg, name) : -1;
-        uint8_t *declared_tags = declared_target >= 0
-            ? cg->module->function_param_types[declared_target] : NULL;
-        for (int i = 0; i < argc; i++) {
-            if (cg_contextual_function(cg, node->as.call.args[i], cg_argument_signature(cg, node, i))) continue;
-            compile_expected_tag(cg, node->as.call.args[i],
-                declared_tags && i < cg->module->functions[declared_target].arity
-                    ? declared_tags[i] : TAG_COUNT);
-        }
+        compile_call_arguments(cg, node, node->as.call.args, argc, declared_target);
 
         /* Handle module introspection inline (no FFI needed) */
         if (name && fn_find(cg, name) < 0 && compile_module_introspection(cg, name)) {
@@ -3114,6 +3151,8 @@ static void compile_expr(CG *cg, ASTNode *node) {
             call.as.call.name = qualified;
             call.as.call.args = node->as.module_qualified_call.args;
             call.as.call.arg_count = argc;
+            call.as.call.checked_signature = copy_function_signature(
+                node->as.module_qualified_call.checked_signature);
             compile_expr(cg, &call);
             free(call.as.call.return_struct_type_name);
             free(call.as.call.concrete_func_name);
@@ -3121,38 +3160,21 @@ static void compile_expr(CG *cg, ASTNode *node) {
             free(qualified);
             break;
         }
+        int32_t fn_idx = qualified_source_target(cg, qualified, func_name);
         free(qualified);
-
-        /* Emit arguments left-to-right */
-        for (int i = 0; i < argc; i++) {
-            compile_expr(cg, node->as.module_qualified_call.args[i]);
-        }
-
-        /* Try qualified name "Module.function" in bytecode functions first */
-        char qname[512];
-        snprintf(qname, sizeof(qname), "%s.%s", mod_alias, func_name);
-        int32_t fn_idx = fn_find(cg, qname);
+        ASTNode **args = node->as.module_qualified_call.args;
         if (fn_idx >= 0) {
+            compile_call_arguments(cg, node, args, argc, fn_idx);
             emit_op(cg, OP_CALL, (uint32_t)fn_idx);
         } else {
-            /* Try unqualified name in bytecode functions */
-            fn_idx = fn_find(cg, func_name);
-            if (fn_idx >= 0) {
-                emit_op(cg, OP_CALL, (uint32_t)fn_idx);
+            int32_t ext_idx = extern_find_qualified(cg, mod_alias, func_name);
+            if (ext_idx < 0) ext_idx = extern_find(cg, func_name);
+            if (ext_idx >= 0) {
+                for (int i = 0; i < argc; i++) compile_expr(cg, args[i]);
+                emit_op(cg, OP_CALL_EXTERN, (uint32_t)ext_idx);
             } else {
-                /* Try as extern (qualified then unqualified) */
-                int32_t ext_idx = extern_find_qualified(cg, mod_alias, func_name);
-                if (ext_idx >= 0) {
-                    emit_op(cg, OP_CALL_EXTERN, (uint32_t)ext_idx);
-                } else {
-                    ext_idx = extern_find(cg, func_name);
-                    if (ext_idx >= 0) {
-                        emit_op(cg, OP_CALL_EXTERN, (uint32_t)ext_idx);
-                    } else {
-                        cg_error(cg, node->line, "undefined module function '%s.%s'",
-                                 mod_alias, func_name);
-                    }
-                }
+                cg_error(cg, node->line, "undefined module function '%s.%s'",
+                         mod_alias, func_name);
             }
         }
         break;
@@ -4018,7 +4040,7 @@ static int32_t direct_call_target(CG *cg, ASTNode *node) {
     if (!node) return -1;
     if (node->type == AST_CALL) {
         const char *name = node->as.call.name;
-        if (!name || local_find(cg, name) >= 0 || upvalue_resolve(cg, name) >= 0)
+        if (!name || callback_value_binding(cg, name))
             return -1;
         int32_t generic = cg_generic_call(cg, node);
         return generic >= 0 ? generic : fn_find(cg, name);
@@ -4028,9 +4050,7 @@ static int32_t direct_call_target(CG *cg, ASTNode *node) {
         snprintf(qualified, sizeof(qualified), "%s.%s",
                  node->as.module_qualified_call.module_alias,
                  node->as.module_qualified_call.function_name);
-        int32_t target = fn_find(cg, qualified);
-        return target >= 0 ? target
-            : fn_find(cg, node->as.module_qualified_call.function_name);
+        return qualified_source_target(cg, qualified, node->as.module_qualified_call.function_name);
     }
     return -1;
 }
@@ -4049,11 +4069,7 @@ static bool compile_tail_call(CG *cg, ASTNode *node) {
     int argc = node->type == AST_CALL ? node->as.call.arg_count
         : node->as.module_qualified_call.arg_count;
     if ((uint16_t)argc != callee->arity) return false;
-    uint8_t *tags = cg->module->function_param_types[target];
-    for (int i = 0; i < argc; i++) {
-        if (!cg_contextual_function(cg, args[i], cg_argument_signature(cg, node, i)))
-            compile_expected_tag(cg, args[i], tags ? tags[i] : TAG_COUNT);
-    }
+    compile_call_arguments(cg, node, args, argc, target);
     emit_op(cg, OP_TAIL_CALL, (uint32_t)target);
     return true;
 }

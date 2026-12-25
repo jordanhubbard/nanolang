@@ -6259,11 +6259,16 @@ fn check_expr_node(parser: Parser, node_id: int, node_type: int, symbols: array<
                 while (< j mqc_node.arg_count) {
                     if (< j (array_length sym.param_types)) {
                         let expected: NSType = (at sym.param_types j)
-                        if (or (or (== expected.kind TypeKind.TYPE_FUNCTION) (== expected.kind TypeKind.TYPE_UNION)) (and (== expected.kind TypeKind.TYPE_STRUCT) (not (tc_is_opaque_name parser expected.name)))) {
+                        # I require the exact qualified binding before applying a scalar or array contract.
+                        let typed_argument: bool = (and (>= qualified_index 0) (or (== expected.kind TypeKind.TYPE_INT) (or (== expected.kind TypeKind.TYPE_ARRAY) (== (type_to_string expected) "u8"))))
+                        let nominal_argument: bool = (or (or (== expected.kind TypeKind.TYPE_FUNCTION) (== expected.kind TypeKind.TYPE_UNION)) (and (== expected.kind TypeKind.TYPE_STRUCT) (not (tc_is_opaque_name parser expected.name))))
+                        if (or typed_argument nominal_argument) {
                             let argument: ASTStmtRef = (parser_get_call_arg parser (+ mqc_node.arg_start j))
                             let raw: NSType = (check_expr_node parser argument.node_id argument.node_type symbols diags file_name)
-                            let actual: NSType = (check_constructor_argument parser argument.node_id argument.node_type raw expected symbols diags file_name)
-                            if (not (types_equal actual expected)) {
+                            let hinted: NSType = (apply_value_type_hint parser argument.node_id argument.node_type raw expected)
+                            let actual: NSType = (check_constructor_argument parser argument.node_id argument.node_type hinted expected symbols diags file_name)
+                            let widens: bool = (and typed_argument (and sym.defined (tc_widens_source_argument actual expected)))
+                            if (not (or widens (types_equal actual expected))) {
                                 let message: string = (+ "I require the declared qualified argument type: expected " (+ (type_to_string expected) (+ ", got " (type_to_string actual))))
                                 (Diagnostics.diag_list_add diags (Diagnostics.diag_typecheck_error "E0010" message (Diagnostics.diag_location file_name mqc_node.line mqc_node.column)))
                             }
@@ -6500,6 +6505,19 @@ shadow check_expr_node {
     let _: NSType = (check_expr_node nominal_parser nominal_return.value nominal_return.value_type [nominal_function, nominal_bad] bad_nominal_diags "qualified.nano")
     assert (== (list_CompilerDiagnostic_length good_nominal_diags) 0)
     assert (> (list_CompilerDiagnostic_length bad_nominal_diags) 0)
+
+    let qualified_int: Symbol = (symbol_new "lib.accept" (type_int) false true 1 [(type_int)] (type_int))
+    let qualified_array: Symbol = (symbol_new "lib.accept" (type_int) false true 1 [(type_from_string "array<int>")] (type_int))
+    let byte_value: Symbol = (symbol_new "value" (type_from_string "u8") false false 0 (empty_param_types) (type_void))
+    let bool_value: Symbol = (symbol_new "value" (type_bool) false false 0 (empty_param_types) (type_void))
+    let byte_array: Symbol = (symbol_new "value" (type_u8_array) false false 0 (empty_param_types) (type_void))
+    let qualified_argument_diags: List<CompilerDiagnostic> = (list_CompilerDiagnostic_new)
+    let _: NSType = (check_expr_node nominal_parser nominal_return.value nominal_return.value_type [qualified_int, byte_value] qualified_argument_diags "qualified.nano")
+    assert (== (list_CompilerDiagnostic_length qualified_argument_diags) 0)
+    let _: NSType = (check_expr_node nominal_parser nominal_return.value nominal_return.value_type [qualified_int, bool_value] qualified_argument_diags "qualified.nano")
+    assert (== (list_CompilerDiagnostic_length qualified_argument_diags) 1)
+    let _: NSType = (check_expr_node nominal_parser nominal_return.value nominal_return.value_type [qualified_array, byte_array] qualified_argument_diags "qualified.nano")
+    assert (== (list_CompilerDiagnostic_length qualified_argument_diags) 2)
 
     (mb_reset [1])
     (mb_add 0 "chosen" "owned_flag")

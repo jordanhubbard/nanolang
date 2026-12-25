@@ -52,6 +52,7 @@ on:
       - tests/test_top_level_constants.nano
       - tests/test_source_checker_component.py
       - tests/test_u8_argument_contracts.py
+      - tests/fixtures/u8_argument_provider.nano
       - tests/test_byte_alias_contracts.py
       - tests/test_u8_scalar_arithmetic_source.py
       - tests/test_embedded_nano_identifiers.py

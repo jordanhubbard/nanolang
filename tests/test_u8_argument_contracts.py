@@ -38,6 +38,8 @@ shadow choose {
 }
 """
 
+QUALIFIED_IMPORT = 'module "tests/fixtures/u8_argument_provider.nano" as bytes\n'
+
 
 class U8ArgumentContracts:
     direct_seed = False
@@ -61,6 +63,56 @@ class U8ArgumentContracts:
     return 0
 }}
 shadow main {{ assert (== (main) 0) set trace 0 }}
+""", expected_opcode="CAST_INT")
+
+    def test_qualified_cast_int_and_once_only_operand_order(self):
+        self.exercise(QUALIFIED_IMPORT + """let mut trace: int = 0
+fn note(value: u8, digit: int) -> u8 {
+    set trace (+ (* trace 10) digit)
+    return value
+}
+shadow note {
+    (note 255 7)
+    assert (== trace 7)
+    set trace 0
+}
+fn take(left: int, right: int) -> int { return (+ left right) }
+shadow take { assert (== (take 255 7) 262) }
+fn main() -> int {
+    set trace 0
+    let result: int = (bytes.take (note 255 2) (note 7 3))
+    assert (== result 248)
+    assert (== trace 23)
+    return 0
+}
+shadow main { assert (== (main) 0) set trace 0 }
+""", expected_opcode="CAST_INT")
+
+    def test_forward_cast_int(self):
+        self.exercise("""fn call_later(value: u8) -> int {
+    let result: int = (later value)
+    return result
+}
+shadow call_later { assert (== (call_later 255) 256) }
+fn later(value: int) -> int { return (+ value 1) }
+shadow later { assert (== (later 255) 256) }
+fn main() -> int {
+    assert (== (call_later 255) 256)
+    return 0
+}
+shadow main { assert (== (main) 0) }
+""", expected_opcode="CAST_INT")
+
+    def test_qualified_callable_cast_int(self):
+        self.exercise(QUALIFIED_IMPORT + """fn call_apply(value: u8) -> int {
+    return (bytes.apply value 7)
+}
+shadow call_apply { assert (== (call_apply 255) 248) }
+fn main() -> int {
+    assert (== (call_apply 255) 248)
+    return 0
+}
+shadow main { assert (== (main) 0) }
 """, expected_opcode="CAST_INT")
 
     def test_typed_byte_element_caller(self):
@@ -96,7 +148,7 @@ shadow main { assert (== (main) 0) }
 """, expected_opcode="CAST_INT")
 
     def test_cast_u8_at_existing_byte_destinations(self):
-        self.exercise("""fn keep(value: u8) -> u8 { return value }
+        self.exercise(QUALIFIED_IMPORT + """fn keep(value: u8) -> u8 { return value }
 shadow keep { assert (== (keep 255) 255) }
 fn choose() -> fn(u8) -> u8 { return keep }
 shadow choose { assert (== ((choose) 255) 255) }
@@ -105,15 +157,18 @@ fn main() -> int {
     assert (== (keep (+ 255 2)) 1)
     assert (== (call (- 0 1)) 255)
     assert (== ((choose) (+ 255 2)) 1)
+    assert (== (bytes.keep (+ 255 2)) 1)
     return 0
 }
 shadow main { assert (== (main) 0) }
 """, expected_opcode="CAST_U8")
 
-    def check_refusal(self, declarations, body, label, diagnostic):
+    def check_refusal(self, declarations, body, label, diagnostic, *, foreign_module=None):
         output = ROOT / ".test_output" / self.artifact_directory
         output.mkdir(parents=True, exist_ok=True)
         work = Path(tempfile.mkdtemp(prefix=label + "-", dir=output))
+        if foreign_module is not None:
+            (work / "foreign.nano").write_text(foreign_module)
         source, product = work / "refused.nano", work / "program.nvm"
         source.write_text(declarations + "\nfn main() -> int { " + body + " }\n")
         previous = b"I retain my prior program.\n"
@@ -140,9 +195,19 @@ shadow main { assert (== (main) 0) }
                 self.check_refusal("fn take(values: array<int>) -> int { return (array_length values) }",
                                    f"{binding}let bytes: array<u8> = [7] return ({call} bytes)",
                                    "wrong-storage", mismatch)
+        for argument in ("true", '"wrong"', "[7]"):
+            with self.subTest(argument=argument, qualified=True):
+                self.check_refusal(QUALIFIED_IMPORT, f"return (bytes.take {argument} 7)",
+                                   "qualified-wrong-scalar", mismatch)
+        self.check_refusal(QUALIFIED_IMPORT,
+                           "let values: array<u8> = [7] return (bytes.count values)",
+                           "qualified-wrong-storage", mismatch)
         self.check_refusal("fn keep(value: u8) -> u8 { return value }",
                            "let call: fn(u8) -> u8 = keep let byte_value: u8 = (call 256) return 0",
                            "byte-literal-overflow", r"E0010|I require a byte literal from 0 through 255")
+        self.check_refusal(QUALIFIED_IMPORT, "let byte_value: u8 = (bytes.keep 256) return 0",
+                           "qualified-byte-literal-overflow",
+                           r"E0010?|I require a byte literal from 0 through 255")
 
 
 class CSeedU8Arguments(U8ArgumentContracts, unittest.TestCase):
@@ -160,3 +225,7 @@ class SourceU8Arguments(U8ArgumentContracts, unittest.TestCase):
         self.check_refusal("extern fn take(value: int) -> int",
                            "let byte_value: u8 = 255 unsafe { return (take byte_value) } return 0",
                            "foreign-argument", r"E0010")
+        self.check_refusal('module "foreign.nano" as host',
+                           "let byte_value: u8 = 255 unsafe { return (host.take byte_value) } return 0",
+                           "qualified-foreign-argument", r"E0010",
+                           foreign_module="module foreign_provider\npub extern fn take(value: int) -> int\n")
