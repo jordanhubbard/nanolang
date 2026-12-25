@@ -8097,6 +8097,7 @@ static void register_builtin_functions(Environment *env) {
     /* Important: zero-init so visibility/module_name pointers don't contain garbage. */
     func.is_pub = true;      /* Builtins are always accessible */
     func.module_name = NULL; /* Builtins are global */
+    func.is_seeded_builtin = true;
     
     /* range(start: int, end: int) -> void (special - only for for-loops) */
     func.name = "range";

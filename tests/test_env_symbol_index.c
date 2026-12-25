@@ -178,6 +178,16 @@ static void check_function_index(void) {
     Function *builtin = env_get_function(env, "abs"); assert(builtin);
     env_define_function(env, (Function){.name="abs", .body=&body});
     assert(env_get_function(env, "abs") == builtin);
+    env->current_module = NULL;
+    env_define_function(env, (Function){.name="str_trim", .is_seeded_builtin=true});
+    Function *trim = env_get_function(env, "str_trim");
+    assert(trim && trim->param_count == 1 && trim->params);
+    assert(trim->params[0].type == TYPE_STRING);
+    assert(env_get_function(env, "str_trim") == trim);
+    assert(builtin->param_count == 1 && !builtin->params);
+    env_define_function(env, (Function){.name="str_trim", .is_extern=true});
+    int extern_slot = env->function_count - 1;
+    assert(env_get_function(env, "str_trim") == &env->functions[extern_slot]);
     env->current_module = "alpha";
     env_define_function(env, (Function){.name="array_push", .module_name="alpha", .body=&body});
     assert(env_get_function(env, "array_push") == &env->functions[env->function_count-1]);
