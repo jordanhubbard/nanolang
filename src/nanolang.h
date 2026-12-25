@@ -1221,8 +1221,15 @@ bool compile_module_to_object(const char *module_path,
                               bool verbose,
                               char **extra_compile_flags,
                               size_t extra_compile_flags_count);
-/* I return an owned module object fragment; callers free it on success or failure. */
-bool compile_modules(ModuleList *modules, Environment *env, char **module_objs_buffer, char *compile_flags_buffer, size_t compile_flags_buffer_size, bool verbose);
+typedef struct {
+    char *link_args;
+    char directory[sizeof("obj/nano_modules/.link-XXXXXX")];
+    int slots;
+} NativeModuleObjects;
+/* I take an empty object set. My caller frees it after linking or on refusal. */
+bool compile_modules(ModuleList *modules, Environment *env, NativeModuleObjects *objects,
+                     char *compile_flags_buffer, size_t compile_flags_buffer_size, bool verbose);
+void free_native_module_objects(NativeModuleObjects *objects);
 
 /* Module metadata for serialization */
 typedef struct {

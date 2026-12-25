@@ -786,7 +786,7 @@ static int compile_file(const char *input_file, const char *output_file, Compile
     }
 
     /* Compile modules early so extern C functions are available for shadow tests (via FFI). */
-    char *module_objs = NULL;
+    NativeModuleObjects module_objects = {0};
     char module_compile_flags[2048] = "";
 
     /* Enable structured JSON diagnostics when the caller requested them via
@@ -1209,7 +1209,7 @@ static int compile_file(const char *input_file, const char *output_file, Compile
     bool skip_module_compile = false;
 #endif
     if (modules->count > 0 && !skip_module_compile) {
-        if (!compile_modules(modules, env, &module_objs,
+        if (!compile_modules(modules, env, &module_objects,
                              module_compile_flags, sizeof(module_compile_flags),
                              opts->verbose)) {
             fprintf(stderr, "Error: Failed to compile modules\n");
@@ -1223,7 +1223,7 @@ static int compile_file(const char *input_file, const char *output_file, Compile
             llm_emit_diags_json(opts->llm_diags_json_path, input_file, output_file, 1, diags);
             llm_emit_diags_toon(opts->llm_diags_toon_path, input_file, output_file, 1, diags);
             nl_list_CompilerDiagnostic_free(diags);
-            free(module_objs);
+            free_native_module_objects(&module_objects);
             return 1;
         }
     }
@@ -1280,7 +1280,7 @@ static int compile_file(const char *input_file, const char *output_file, Compile
         llm_emit_diags_toon(opts->llm_diags_toon_path, input_file, output_file, 1, diags);
         nl_list_CompilerDiagnostic_free(diags);
         unsetenv("NANO_LLM_SHADOW_JSON");
-        free(module_objs);
+        free_native_module_objects(&module_objects);
         return 1;
     }
     if (opts->verbose) printf("✓ Shadow tests passed\n");
@@ -1321,7 +1321,7 @@ static int compile_file(const char *input_file, const char *output_file, Compile
         llm_emit_diags_json(opts->llm_diags_json_path, input_file, output_file, 1, diags);
         llm_emit_diags_toon(opts->llm_diags_toon_path, input_file, output_file, 1, diags);
         nl_list_CompilerDiagnostic_free(diags);
-        free(module_objs);
+        free_native_module_objects(&module_objects);
         return 1;
     }
     
@@ -1382,7 +1382,7 @@ static int compile_file(const char *input_file, const char *output_file, Compile
         free(source);
         llm_emit_diags_json(opts->llm_diags_json_path, input_file, output_file, 1, diags);
         nl_list_CompilerDiagnostic_free(diags);
-        free(module_objs);
+        free_native_module_objects(&module_objects);
         return 1;
     }
 
@@ -1829,16 +1829,50 @@ static int compile_file(const char *input_file, const char *output_file, Compile
     const char *nano_cflags = getenv("NANO_CFLAGS");
     if (!nano_cflags) nano_cflags = "";
 
-    char *quoted_output = module_quote_path(output_file);
+    /* I link beside the destination and publish only after the driver succeeds. */
+    const char *output_slash = strrchr(output_file, '/');
+#ifdef _WIN32
+    const char *backslash = strrchr(output_file, '\\');
+    if (backslash && (!output_slash || backslash > output_slash)) output_slash = backslash;
+#endif
+    size_t parent_length = output_slash ? (size_t)(output_slash - output_file) + 1 : 0;
+    const char *output_name = output_file + parent_length;
+    struct stat destination;
+    /* I leave special destinations such as /dev/null to the compiler driver. */
+    bool stage_output = stat(output_file, &destination) != 0 || S_ISREG(destination.st_mode);
+    char link_directory[PATH_MAX], link_output[PATH_MAX];
+    int directory_length = parent_length < sizeof(link_directory)
+        ? snprintf(link_directory, sizeof(link_directory), "%.*s.nano-output-XXXXXX",
+                   (int)parent_length, output_file) : -1;
+    bool have_link_directory = stage_output && *output_name && directory_length >= 0 &&
+        (size_t)directory_length < sizeof(link_directory) && mkdtemp(link_directory);
+    if (stage_output && !have_link_directory) {
+        fprintf(stderr, "I cannot prepare a private native output beside '%s'.\n", output_file);
+    }
+    int output_length = have_link_directory
+        ? snprintf(link_output, sizeof(link_output), "%s/%s", link_directory, output_name) : -1;
+    char *quoted_output = !stage_output ? module_quote_path(output_file) :
+        output_length >= 0 && (size_t)output_length < sizeof(link_output)
+        ? module_quote_path(link_output) : NULL;
+    /* Coverage data still belongs beside the requested executable. */
+    char coverage_prefix[PATH_MAX], coverage_output_flags[PATH_MAX * 2 + 16] = "";
+    if (stage_output && (opts->coverage || strstr(nano_cflags, "--coverage") ||
+                         strstr(nano_cflags, "-ftest-coverage") || strstr(nano_cflags, "-fprofile-arcs"))) {
+        int length = snprintf(coverage_prefix, sizeof(coverage_prefix), "%s-", output_file);
+        include_paths_valid = length >= 0 && (size_t)length < sizeof(coverage_prefix) &&
+            module_append_path_flag(coverage_output_flags, sizeof(coverage_output_flags),
+                                    "-dumpdir ", coverage_prefix) && include_paths_valid;
+    }
     char *quoted_temp_source = module_quote_path(temp_c_file);
     int cmd_len = quoted_output && quoted_temp_source ? snprintf(compile_cmd, sizeof(compile_cmd),
-            "%s -std=c99 -Wall -Wextra -Werror -Wno-error=unused-function -Wno-error=unused-parameter -Wno-error=unused-variable -Wno-error=unused-but-set-variable -Wno-error=logical-not-parentheses -Wno-error=duplicate-decl-specifier %s %s %s %s %s -o %s %s %s %s %s %s",
-            cc, profile_flags, coverage_flags, nano_cflags, include_flags_with_tmp, export_dynamic_flag, quoted_output, quoted_temp_source, module_objs ? module_objs : "", runtime_files, lib_path_flags, lib_flags) : -1;
+            "%s -std=c99 -Wall -Wextra -Werror -Wno-error=unused-function -Wno-error=unused-parameter -Wno-error=unused-variable -Wno-error=unused-but-set-variable -Wno-error=logical-not-parentheses -Wno-error=duplicate-decl-specifier %s %s %s %s %s %s -o %s %s %s %s %s %s",
+            cc, profile_flags, coverage_flags, nano_cflags, coverage_output_flags, include_flags_with_tmp, export_dynamic_flag, quoted_output, quoted_temp_source, module_objects.link_args ? module_objects.link_args : "", runtime_files, lib_path_flags, lib_flags) : -1;
     free(quoted_output);
     free(quoted_temp_source);
-    free(module_objs);
     
     if (!include_paths_valid || cmd_len < 0 || cmd_len >= (int)sizeof(compile_cmd)) {
+        free_native_module_objects(&module_objects);
+        if (have_link_directory) rmdir(link_directory);
         human_diag(NL_DIAG_CC_CMD);
         fprintf(stderr, "I could not represent all compiler arguments (%d command bytes, limit %zu).\n", cmd_len, sizeof(compile_cmd));
         fprintf(stderr, "Try reducing the number of modules or shortening paths.\n");
@@ -1861,14 +1895,38 @@ static int compile_file(const char *input_file, const char *output_file, Compile
 
     if (opts->verbose) printf("Compiling C code: %s\n", compile_cmd);
     int result = system(compile_cmd);
+    free_native_module_objects(&module_objects);
 
+    const char *published_output = output_file;
+#ifdef _WIN32
+    /* MinGW can supply the .exe suffix itself. Preserve that spelling. */
+    char suffixed_output[PATH_MAX];
+    struct stat staged;
+    if (stage_output && stat(link_output, &staged) != 0 &&
+        (size_t)output_length + sizeof(".exe") <= sizeof(link_output)) {
+        memcpy(link_output + output_length, ".exe", sizeof(".exe"));
+        int length = snprintf(suffixed_output, sizeof(suffixed_output), "%s.exe", output_file);
+        if (length >= 0 && (size_t)length < sizeof(suffixed_output)) published_output = suffixed_output;
+    }
+#endif
     if (result == 0) {
         if (deterministic_outputs_enabled()) {
 #ifdef __APPLE__
-            (void)determinize_macho_uuid_and_signature(output_file);
+            (void)determinize_macho_uuid_and_signature(stage_output ? link_output : output_file);
 #endif
         }
-        if (opts->verbose) printf("✓ Compilation successful: %s\n", output_file);
+        if (stage_output && rename(link_output, published_output) != 0) {
+            fprintf(stderr, "I cannot publish native output '%s': %s\n", published_output, strerror(errno));
+            result = -1;
+        }
+    }
+    if (have_link_directory) {
+        if (result != 0) remove(link_output);
+        rmdir(link_directory);
+    }
+
+    if (result == 0) {
+        if (opts->verbose) printf("✓ Compilation successful: %s\n", published_output);
     } else {
         human_diag(NL_DIAG_CC_FAILED);
         diags_push_id(diags, CompilerPhase_PHASE_BACKEND, DiagnosticSeverity_DIAG_ERROR, NL_DIAG_CC_FAILED);

@@ -40,7 +40,7 @@ class NativeModuleGenerationSelection(unittest.TestCase):
                                             cwd=work, capture_output=True, text=True, timeout=120)
                     self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
                     subprocess.run([product], check=True, timeout=10)
-                    self.assertEqual(len(list((work / "obj/nano_modules").rglob("*.o"))), 2)
+                    self.assertFalse(list((work / "obj/nano_modules").rglob("*.o")))
 
     def test_transitive_dependency_header_paths_reach_module_compilation(self):
         with tempfile.TemporaryDirectory(prefix="nano-dep-headers-") as tmp:

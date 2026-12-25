@@ -16,7 +16,6 @@
 #include <errno.h>
 #include <libgen.h>
 #include <stdio.h>
-#include <openssl/sha.h>
 
 /* mkdtemp declaration (if not available via headers) */
 #ifndef _DARWIN_C_SOURCE
@@ -1548,15 +1547,14 @@ static bool compile_module_object(const char *module_path,
         return false;
     }
     
-    /* Extract module metadata before transpiling */
-    const char *last_slash = strrchr(module_path, '/');
-    const char *base_name = last_slash ? last_slash + 1 : module_path;
-    char module_name[256];
-    snprintf(module_name, sizeof(module_name), "%s", base_name);
-    char *dot = strrchr(module_name, '.');
-    if (dot) *dot = '\0';
-    
-    /* Extract module metadata from the isolated module environment. */
+    /* I use the same identity for metadata exports and generated functions. */
+    char *module_name = module_program_name(module_ast, module_path);
+    if (!module_name) {
+        clear_module_cache();
+        module_cache = saved_cache;
+        free_environment(module_env);
+        return false;
+    }
     ModuleMetadata *meta = extract_module_metadata(module_env, module_name);
     
     /*
@@ -1575,16 +1573,12 @@ static bool compile_module_object(const char *module_path,
 
     char *saved_module_context = module_env->current_module;
     module_env->current_module = module_name;
-    for (int i = 0; i < module_ast->as.program.count; i++) {
-        ASTNode *item = module_ast->as.program.items[i];
-        if (item->type == AST_MODULE_DECL && item->as.module_decl.name)
-            module_env->current_module = item->as.module_decl.name;
-    }
     const char *saved_source_file = env_current_file(module_env);
     env_set_current_file(module_env, module_path);
     char *c_code = transpile_to_c(module_ast, module_env, module_path);
     env_set_current_file(module_env, saved_source_file);
     module_env->current_module = saved_module_context;
+    free(module_name);
 
     if (saved_main) {
         saved_main->is_extern = saved_main_is_extern;
@@ -2015,68 +2009,51 @@ static char* get_module_dir(const char *module_path) {
     return dir;
 }
 
-static bool native_module_object_path(const char *module_path, const char *foreign_name,
-                                      char *destination, size_t size) {
-    static const char directory[] = "obj/nano_modules";
-    static const char long_directory[] = "obj/nano_modules/.long";
-    if ((mkdir("obj", 0777) != 0 && errno != EEXIST) ||
-        (mkdir(directory, 0777) != 0 && errno != EEXIST)) {
-        fprintf(stderr, "I cannot prepare the native module object directory\n");
-        return false;
-    }
+/* I assign each source a slot in the deduplicated import list.
+ * Short names keep my link command independent of source path lengths. */
+static void native_module_object_path(const NativeModuleObjects *objects, int slot,
+                                      char *path, size_t size) {
+    snprintf(path, size, "%s/%d.o", objects->directory, slot);
+}
 
-    long name_max = 255;
-#ifdef _PC_NAME_MAX
-    long limit = pathconf(directory, _PC_NAME_MAX);
-    if (limit > 0) name_max = limit;
-#endif
-    const char *slash = strrchr(module_path, '/');
-    const char *base = slash ? slash + 1 : module_path;
-    const char *dot = strrchr(base, '.');
-    size_t base_length = dot && strcmp(dot, ".nano") == 0 ? (size_t)(dot - base) : strlen(base);
-    int length = snprintf(destination, size, "%s/%s%s%.*s.o", directory,
-                          foreign_name ? foreign_name : "", foreign_name ? "_nano_" : "",
-                          (int)base_length, base);
-    if (length >= 0 && (size_t)length < size && length - (long)sizeof(directory) <= name_max)
-        return true;
-
-    /* I key the entire source path and keep bounded names apart from ordinary objects. */
-    char *canonical = realpath(module_path, NULL);
-    unsigned char digest[SHA256_DIGEST_LENGTH];
-    bool hashed = canonical && SHA256((const unsigned char *)canonical, strlen(canonical), digest);
-    free(canonical);
-    if (!hashed) {
-        fprintf(stderr, "I cannot identify the native module object source\n");
-        return false;
+static bool prepare_native_module_object(NativeModuleObjects *objects, int slot,
+                                         char *path, size_t size) {
+    if (objects->directory[0] == '\0') {
+        char directory[] = "obj/nano_modules/.link-XXXXXX";
+        if ((mkdir("obj", 0777) != 0 && errno != EEXIST) ||
+            (mkdir("obj/nano_modules", 0777) != 0 && errno != EEXIST) ||
+            !mkdtemp(directory)) {
+            fprintf(stderr, "I cannot prepare the private native module directory: %s\n",
+                    strerror(errno));
+            return false;
+        }
+        memcpy(objects->directory, directory, sizeof(directory));
     }
-
-    static const char hex[] = "0123456789abcdef";
-    char key[SHA256_DIGEST_LENGTH * 2 + 1];
-    for (size_t i = 0; i < sizeof(digest); i++) {
-        key[i * 2] = hex[digest[i] >> 4];
-        key[i * 2 + 1] = hex[digest[i] & 15];
-    }
-    key[sizeof(key) - 1] = '\0';
-    if (mkdir(long_directory, 0777) != 0 && errno != EEXIST) {
-        fprintf(stderr, "I cannot prepare the native module object directory\n");
-        return false;
-    }
-    length = snprintf(destination, size, "%s/%s.o", long_directory, key);
-    if (length < 0 || (size_t)length >= size || length - (long)sizeof(long_directory) > name_max) {
-        fprintf(stderr, "I cannot represent the native module object path\n");
-        return false;
-    }
+    native_module_object_path(objects, slot, path, size);
+    objects->slots = slot + 1;
     return true;
 }
 
+void free_native_module_objects(NativeModuleObjects *objects) {
+    free(objects->link_args);
+    if (objects->directory[0] != '\0') {
+        char path[64];
+        for (int i = 0; i < objects->slots; i++) {
+            native_module_object_path(objects, i, path, sizeof(path));
+            remove(path);
+        }
+        /* Generated C retained for diagnostics or verbose builds can remain. */
+        rmdir(objects->directory);
+    }
+}
+
 /* Compile all modules in the list to object files using the module builder */
-bool compile_modules(ModuleList *modules, Environment *env, char **module_objs_buffer, char *compile_flags_buffer, size_t compile_flags_buffer_size, bool verbose) {
-    if (!modules || !module_objs_buffer) {
+bool compile_modules(ModuleList *modules, Environment *env, NativeModuleObjects *objects,
+                     char *compile_flags_buffer, size_t compile_flags_buffer_size, bool verbose) {
+    if (!modules || !objects) {
         return false;
     }
-    
-    /* Initialize buffers */
-    *module_objs_buffer = NULL;
+    char **module_objs_buffer = &objects->link_args;
     if (compile_flags_buffer && compile_flags_buffer_size > 0) {
         compile_flags_buffer[0] = '\0';
     }
@@ -2105,6 +2082,10 @@ bool compile_modules(ModuleList *modules, Environment *env, char **module_objs_b
     
     /* Track all build info for cleanup */
     ModuleBuildInfo **build_infos = calloc(modules->count, sizeof(ModuleBuildInfo*));
+    if (!build_infos) {
+        module_builder_free(builder);
+        return false;
+    }
     int build_info_count = 0;
     
     int nanolang_compiled = 0;
@@ -2166,18 +2147,8 @@ bool compile_modules(ModuleList *modules, Environment *env, char **module_objs_b
                     printf("[Modules] Also compiling nanolang parts of C module '%s'\n", meta->name);
                 }
 
-                /*
-                 * IMPORTANT:
-                 * A single C-backed module directory (e.g. modules/std/) can contain multiple
-                 * NanoLang source files that may be imported independently (env.nano, fs.nano,
-                 * binary.nano, etc).
-                 *
-                 * If we always emit to obj/nano_modules/<module>_nano.o, later imports overwrite
-                 * earlier ones and we end up linking only the last compiled Nano object, causing
-                 * undefined references on strict linkers (Linux CI).
-                 */
-                char nano_obj[512];
-                if (!native_module_object_path(module_path, meta->name, nano_obj, sizeof nano_obj) ||
+                char nano_obj[64];
+                if (!prepare_native_module_object(objects, i, nano_obj, sizeof nano_obj) ||
                     !compile_module_object(module_path, nano_obj, env, verbose, info->compile_flags, info->compile_flags_count, build_infos, (size_t)build_info_count)) {
                     fprintf(stderr, "Error: Failed to compile nanolang parts of module '%s'\n", meta->name);
                     module_metadata_free(meta);
@@ -2218,8 +2189,8 @@ bool compile_modules(ModuleList *modules, Environment *env, char **module_objs_b
                 printf("[Modules] Compiling nanolang module '%s'\n", module_path);
             }
             
-            char obj_file[512];
-            if (!native_module_object_path(module_path, NULL, obj_file, sizeof obj_file) ||
+            char obj_file[64];
+            if (!prepare_native_module_object(objects, i, obj_file, sizeof obj_file) ||
                 !compile_module_object(module_path, obj_file, env, verbose, NULL, 0, build_infos, (size_t)build_info_count)) {
                 fprintf(stderr, "Error: Failed to compile module '%s'\n", module_path);
                 free(module_dir);
