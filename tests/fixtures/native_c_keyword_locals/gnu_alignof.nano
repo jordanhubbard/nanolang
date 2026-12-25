@@ -1,0 +1,21 @@
+fn total(__alignof__: int) -> int {
+    let mut __alignof: int = 2
+    if (> __alignof__ 0) {
+        let incremented: int = (+ __alignof__ 10)
+        let __alignof__: int = incremented
+        set __alignof (+ __alignof __alignof__)
+    }
+    return (+ __alignof __alignof__)
+}
+
+shadow total {
+    assert (== (total 15) 42)
+    assert (== (total -1) 1)
+}
+
+fn main() -> int {
+    (println (int_to_string (total 15)))
+    return 0
+}
+
+shadow main { assert (== (total 15) 42) }
