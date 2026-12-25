@@ -5054,10 +5054,12 @@ test-byte-conversion-stages: bootstrap3 nano_virt nano_vm nvm2c nvm2c-runtime
 
 test-units: test-byte-conversion-cseed
 # I exercise my original sorting fixture through both seeds and my Nano source compiler.
-.PHONY: test-array-sort-contracts test-array-sort-fresh test-array-sort-checker
-test-array-sort-contracts: $(BIN_DIR)/nanoc_match_or_source nano_virt nano_vm nvm2c nvm2c-runtime $(BIN_DIR)/nanoisa
-	@python3 -m unittest -v tests.test_array_sort_contracts.CSeedSortContracts \
-		tests.test_array_sort_contracts.NanoSourceSortContracts tests.test_array_sort_contracts.RawSortContracts
+.PHONY: test-array-sort-cseed test-array-sort-contracts test-array-sort-fresh test-array-sort-checker
+test-array-sort-cseed: $(COMPILER_C) nano_virt nano_vm nvm2c nvm2c-runtime
+	@python3 -m unittest -v tests.test_array_sort_contracts.CSeedSortContracts
+
+test-array-sort-contracts: test-array-sort-cseed $(BIN_DIR)/nanoc_match_or_source $(BIN_DIR)/nanoisa
+	@python3 -m unittest -v tests.test_array_sort_contracts.NanoSourceSortContracts tests.test_array_sort_contracts.RawSortContracts
 
 test-array-sort-fresh: bootstrap3 nano_virt nano_vm nvm2c nvm2c-runtime
 	@python3 -m unittest -v tests.test_array_sort_contracts.Stage1SortContracts \

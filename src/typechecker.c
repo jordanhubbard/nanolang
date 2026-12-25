@@ -1503,6 +1503,12 @@ Type filter_predicate_element_type(ASTNode *callback, Environment *env) {
     return arity == 1 && result == TYPE_BOOL ? argument : TYPE_UNKNOWN;
 }
 
+/* I identify builtins whose result uses the first array's storage kind. */
+static bool array_keeps_receiver_elements(const char *name) {
+    return !strcmp(name, "array_slice") || !strcmp(name, "array_reverse") ||
+           !strcmp(name, "array_remove_at");
+}
+
 static Type infer_array_element_type(ASTNode *array_expr, Environment *env) {
     if (!array_expr) return TYPE_UNKNOWN;
     if (array_expr->type == AST_CALL && !array_expr->as.call.func_expr &&
@@ -1521,14 +1527,18 @@ static Type infer_array_element_type(ASTNode *array_expr, Environment *env) {
         Type argument;
         return map_callback_type(array_expr->as.call.args[1], env, &arity, &argument);
     }
-    /* filter and array_slice preserve their source array's element type. */
+    /* I recover the element kind of operations that preserve the receiver. */
     if (array_expr->type == AST_CALL && !array_expr->as.call.func_expr &&
         array_expr->as.call.name && array_expr->as.call.arg_count >= 1) {
         const char *name = array_expr->as.call.name;
-        bool keeps_source = (!strcmp(env_array_operation(env, array_expr), "filter") && array_expr->as.call.arg_count == 2) ||
-                            (!strcmp(name, "array_slice") && array_expr->as.call.arg_count >= 2);
-        if (keeps_source)
+        if (!strcmp(env_array_operation(env, array_expr), "filter") && array_expr->as.call.arg_count == 2)
             return infer_array_element_type(array_expr->as.call.args[0], env);
+        if ((array_keeps_receiver_elements(name) || !strcmp(name, "array_concat")) &&
+            !env_get_var_visible_at(env, name, array_expr->line, array_expr->column)) {
+            Function *function = env_get_function_at(env, name, array_expr->line, array_expr->column);
+            if (!function || (!function->body && !function->is_extern))
+                return infer_array_element_type(array_expr->as.call.args[0], env);
+        }
     }
     TypeInfo *info = try_get_expr_type_info(array_expr, env);
     if (info && info->base_type == TYPE_ARRAY && info->element_type)
@@ -1539,10 +1549,13 @@ static Type infer_array_element_type(ASTNode *array_expr, Environment *env) {
         const char *name = array_expr->as.call.name;
         Function *producer = env_get_function_at(env, name, array_expr->line, array_expr->column);
         if (!env_get_var_visible_at(env, name, array_expr->line, array_expr->column) &&
-            (!producer || (!producer->body && !producer->is_extern)) &&
-            (!strcmp(name, "bytes_from_string") || !strcmp(name, "file_read_bytes")))
-            return TYPE_U8;
-        if (producer && producer->return_type == TYPE_ARRAY)
+            (!producer || (!producer->body && !producer->is_extern))) {
+            if (!strcmp(name, "bytes_from_string") || !strcmp(name, "file_read_bytes"))
+                return TYPE_U8;
+            if (!strcmp(name, "str_split") || !strcmp(name, "fs_walkdir") || !strcmp(name, "process_run"))
+                return TYPE_STRING;
+        }
+        if (producer && (producer->body || producer->is_extern) && producer->return_type == TYPE_ARRAY)
             return resolved_array_element(producer->return_element_type, producer->return_struct_type_name, env);
     }
     if (array_expr->type == AST_MODULE_QUALIFIED_CALL) {
@@ -1599,6 +1612,7 @@ static Type infer_array_element_type(ASTNode *array_expr, Environment *env) {
 }
 
 static FunctionSignature *copy_callable_signature(ASTNode *value, Environment *env);
+static bool reduce_types_exact(const TypeInfo *a, const TypeInfo *b, Environment *env, unsigned depth);
 
 /* I own complete generic argument annotations, including nested array identity. */
 static TypeInfo *copy_generic_argument_info(ASTNode *expr, Environment *env, unsigned depth) {
@@ -1610,6 +1624,25 @@ static TypeInfo *copy_generic_argument_info(ASTNode *expr, Environment *env, uns
         TypeInfo *copy = copy_payload_type_info(known);
         if (generic_normalize_nominals(env, copy, 0) && copy->base_type == TYPE_UNION) return copy;
         free_payload_type_info(copy);
+    }
+    if (type == TYPE_ARRAY && expr->type == AST_CALL && !expr->as.call.func_expr &&
+        expr->as.call.name && expr->as.call.arg_count > 0 &&
+        !env_get_var_visible_at(env, expr->as.call.name, expr->line, expr->column)) {
+        const char *name = expr->as.call.name;
+        Function *function = env_get_function_at(env, name, expr->line, expr->column);
+        if (!function || (!function->body && !function->is_extern)) {
+            if (array_keeps_receiver_elements(name))
+                return copy_generic_argument_info(expr->as.call.args[0], env, depth + 1);
+            if (!strcmp(name, "array_concat") && expr->as.call.arg_count == 2) {
+                TypeInfo *left = copy_generic_argument_info(expr->as.call.args[0], env, depth + 1);
+                TypeInfo *right = copy_generic_argument_info(expr->as.call.args[1], env, depth + 1);
+                bool matches = reduce_types_exact(left, right, env, 0);
+                free_payload_type_info(right);
+                if (matches) return left;
+                free_payload_type_info(left);
+                return NULL;
+            }
+        }
     }
     TypeInfo *info = calloc(1, sizeof *info);
     if (!info) return NULL;
@@ -1795,6 +1828,8 @@ static Type check_expression_with_context(ASTNode *expr, Environment *env,
     } else if (expected) {
         check_concrete_union_arrays(env, expected, expr, depth);
     }
+    /* I give a resolved builtin call its result annotation for comparison. */
+    if (expr->type == AST_CALL) value_context = expected;
     bind_qualified_function_value(expr, env);
     int first_symbol = env ? env->symbol_count : 0;
     Type result = check_expression_impl(expr, env, value_context, depth);
@@ -2370,6 +2405,49 @@ static bool reduce_types_exact(const TypeInfo *a, const TypeInfo *b,
         default:
             return false;
     }
+}
+
+/* I sort flat scalar storage and keep its complete element identity. */
+static Type check_array_sort_call(ASTNode *call, Environment *env, const TypeInfo *expected) {
+    if (call->as.call.arg_count != 1) {
+        emit_context_error("E003 ARITY MISMATCH", call->line, call->column, 1,
+            "I require exactly one operand for array_sort.", "Pass one flat scalar array.");
+        return TYPE_UNKNOWN;
+    }
+
+    TypeInfo *array = copy_generic_argument_info(call->as.call.args[0], env, 0);
+    TypeInfo *element = array && array->base_type == TYPE_ARRAY ? array->element_type : NULL;
+    Type kind = element ? reduce_identity_kind(element, env) : TYPE_UNKNOWN;
+    bool sortable = kind == TYPE_INT || kind == TYPE_U8 || kind == TYPE_FLOAT ||
+                    kind == TYPE_BOOL || kind == TYPE_STRING || kind == TYPE_ENUM;
+    if (!sortable || !reduce_types_exact(element, element, env, 0)) {
+        free_payload_type_info(array);
+        emit_context_error("E001 TYPE MISMATCH", call->line, call->column, 1,
+            "I require one flat scalar array operand for array_sort.",
+            "Use int, u8, float, bool, string, or a single enum as the element type.");
+        return TYPE_UNKNOWN;
+    }
+
+    if (expected && expected->base_type == TYPE_ARRAY &&
+        !reduce_types_exact(expected, array, env, 0)) {
+        free_payload_type_info(array);
+        emit_context_error("E001 TYPE MISMATCH", call->line, call->column, 1,
+            "I require the array_sort result to match the declared array element type.",
+            "Use the receiver's exact element type.");
+        return TYPE_UNKNOWN;
+    }
+
+    Type parameter = TYPE_ARRAY;
+    FunctionSignature *signature = create_function_signature(&parameter, 1, TYPE_ARRAY);
+    signature->return_type_info = array;
+    if (call->as.call.checked_signature &&
+        function_signatures_equal(call->as.call.checked_signature, signature)) {
+        free_function_signature(signature);
+    } else {
+        free_function_signature(call->as.call.checked_signature);
+        call->as.call.checked_signature = signature;
+    }
+    return TYPE_ARRAY;
 }
 
 static bool reduce_expression_matches(ASTNode *expression, const TypeInfo *expected,
@@ -3372,6 +3450,10 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
                 return TYPE_UNKNOWN;
             }
             check_direct_call_context(expr, func, env);
+
+            if ((!func || (!func->body && !func->is_extern)) &&
+                !strcmp(expr->as.call.name, "array_sort"))
+                return check_array_sort_call(expr, env, value_context);
 
             if ((!func || (!func->body && !func->is_extern)) &&
                 (!strcmp(expr->as.call.name, "bytes_from_string") ||
@@ -6120,7 +6202,8 @@ static Type check_statement_impl(TypeChecker *tc, ASTNode *stmt) {
                     }
                 }
                 if (!stmt->as.let.type_info) {
-                    if (inferred == TYPE_ARRAY && stmt->as.let.element_type == TYPE_UNION)
+                    if (inferred == TYPE_ARRAY &&
+                        (stmt->as.let.element_type == TYPE_UNION || stmt->as.let.element_type == TYPE_ENUM))
                         stmt->as.let.type_info = copy_generic_argument_info(stmt->as.let.value, tc->env, 0);
                     else
                         stmt->as.let.type_info = copy_payload_type_info(

@@ -180,7 +180,7 @@ fn main()->int{
 shadow main{assert (== (main) 0)}
 ''')
 
-class NanoSortRefusals:
+class SortRefusals:
     def test_wrong_operands_and_arities_preserve_prior_output(self):
         for label, source in {
             'missing': 'fn main()->int{(array_sort) return 0}',
@@ -196,31 +196,111 @@ class NanoSortRefusals:
                 self.refuse(label, source)
 
 
-class CSeedSortContracts(SourceSortContracts, unittest.TestCase):
+class CSeedSortContracts(SourceSortContracts, SortRefusals, unittest.TestCase):
     compiler = BIN / 'nano_virt'
     scope = 'C seed'
     artifact_directory = 'array-sort-seed'
     direct_seed = True
 
-    def test_malformed_syntax_and_arities_preserve_prior_output(self):
-        self.refuse('missing', 'fn main()->int{(array_sort) return 0}')
-        self.refuse('extra', 'fn main()->int{(array_sort [1] [2]) return 0}')
-        self.refuse('syntax', 'fn main()->int{(array_sort [1) return 0}')
+    def refuse(self, label, source):
+        for direct in (False, True):
+            route = 'native' if direct else 'vm'
+            with self.subTest(route=route):
+                result = super().refuse(f'{label}-{route}', source, direct=direct)
+                if label != 'malformed':
+                    self.assertRegex(result.stderr, r'I require (?:exactly one operand for array_sort|'
+                                     r'one flat scalar array operand for array_sort|'
+                                     r'the array_sort result to match the declared array element type)')
+
+    def test_enum_result_identity_preserves_prior_output(self):
+        declarations = 'enum Rank{Low=1,High=9} enum Other{Low=1,High=9}'
+        for element in ('int', 'Other'):
+            with self.subTest(element=element):
+                self.refuse(f'enum-as-{element}', declarations + f'''
+fn main() -> int {{
+    let sorted = (array_sort [Rank.High, Rank.Low])
+    let wrong: array<{element}> = (array_sort sorted)
+    return 0
+}}
+''')
+
+    def test_byte_result_preserves_prior_output_for_int_binding(self):
+        self.refuse('byte-as-int', '''fn main() -> int {
+    let value: u8 = 1
+    let wrong: array<int> = (array_sort [value])
+    return 0
+}
+''')
+
+    def test_composed_receivers_reject_unproven_element_types(self):
+        self.refuse('reverse-nested',
+                    'fn main() -> int { (array_sort (array_reverse [[1]])) return 0 }')
+        self.refuse('split-as-int', '''fn main() -> int {
+    let wrong: array<int> = (array_sort (str_split "b,a" ","))
+    return 0
+}
+''')
+
+    def test_inferred_enum_result_and_lexical_callable(self):
+        self.exercise('''enum Rank{Low=1,High=9}
+fn keep(value: int) -> int { return (+ value 100) }
+shadow keep { assert (== (keep 7) 107) }
+fn main() -> int {
+    let original = [Rank.High, Rank.Low]
+    let sorted = (array_sort original)
+    let ranks: array<Rank> = (array_sort sorted)
+    let array_sort: fn(int) -> int = keep
+    if (!= (array_sort 7) 107) { return 1 }
+    if (!= (at ranks 0) Rank.Low) { return 2 }
+    return 0
+}
+''', check_direct=True)
+
+    def test_declared_function_named_array_sort_keeps_its_signature(self):
+        self.exercise('''fn array_sort(value: int) -> int { return (+ value 100) }
+shadow array_sort { assert (== (array_sort 7) 107) }
+fn main() -> int {
+    if (!= (array_sort 7) 107) { return 1 }
+    return 0
+}
+''', check_direct=True)
+
+    def test_composed_receivers_keep_their_storage_kind(self):
+        output = ROOT / '.test_output' / self.artifact_directory
+        output.mkdir(parents=True, exist_ok=True)
+        work = Path(tempfile.mkdtemp(prefix='composed-', dir=output))
+        source, module, native = work / 'main.nano', work / 'main.nvm', work / 'main'
+        source.write_text('''fn main() -> int {
+    let floats: array<float> = (array_sort (array_reverse [1.5, 3.5, 2.5]))
+    let words: array<string> = (array_sort (array_slice (str_split "b,a" ",") 0 2))
+    let high: u8 = 2
+    let low: u8 = 1
+    let bytes: array<u8> = (array_sort [high, low])
+    if (!= (at floats 1) 2.5) { return 1 }
+    if (!= (at words 0) "a") { return 2 }
+    if (!= (at bytes 0) low) { return 3 }
+    return 0
+}
+''')
+        self.command(work, 'emit', [self.compiler, source, '--emit-nvm', '-o', module], build=True)
+        self.command(work, 'vm', [BIN / 'nano_vm', module])
+        self.command(work, 'build-direct', [BIN / 'nanoc_c', source, '-o', native], build=True)
+        self.command(work, 'run-direct', [native])
 
 
-class NanoSourceSortContracts(SourceSortContracts, NanoSortRefusals, unittest.TestCase):
+class NanoSourceSortContracts(SourceSortContracts, SortRefusals, unittest.TestCase):
     compiler = BIN / 'nanoc_match_or_source'
     scope = 'C-seed-created Nano source compiler'
     artifact_directory = 'array-sort-source'
 
 
-class Stage1SortContracts(SourceSortContracts, NanoSortRefusals, unittest.TestCase):
+class Stage1SortContracts(SourceSortContracts, SortRefusals, unittest.TestCase):
     compiler = BIN / 'nanoc_stage1'
     scope = 'fresh Stage 1'
     artifact_directory = 'array-sort-stage1'
 
 
-class Stage2SortContracts(SourceSortContracts, NanoSortRefusals, unittest.TestCase):
+class Stage2SortContracts(SourceSortContracts, SortRefusals, unittest.TestCase):
     compiler = BIN / 'nanoc_stage2'
     scope = 'fresh Stage 2'
     artifact_directory = 'array-sort-stage2'

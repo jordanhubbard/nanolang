@@ -79,7 +79,12 @@ records the download, checksum, package metadata and Debian quickstart.
 - [ ] I carry exact scalar and nominal element identity from the source checker through native storage analysis. I admit the closed `vm_array_sort` builtin and keep its generated programs free of a foreign host descriptor.
 - [ ] I run the original fixture, checker entry assertions, independent source/VM/sanitized-native controls, and the original C/alias/translator gates.
 - [ ] I qualify sorting through both fresh stages on Linux and Apple. I keep the original-route selections and budgets under #1081.
-- [ ] Under #1814 I require my C seed checker to refuse scalar, nested, record and callable sort operands and mistyped result bindings before publication. My seed VM producer currently accepts these source forms.
+- [x] Under [#1814](https://github.com/jordanhubbard/nanolang/issues/1814) I check the builtin's receiver and exact result in my C seed after lexical resolution. I retain the full scalar or nominal enum element identity.
+- [x] Under #1814 I derive the sort receiver type for composed array operations. My legacy builtin function entries default to an integer element field even when their actual arrays store strings or preserve the input element type.
+- [x] Under #1814 I pass 13 C seed sort tests on Linux, including production-main refusals with prior-output preservation through both seed routes, lexical calls, exact scalar and enum cases, and my unchanged whole array fixture.
+- [ ] Under [#1106](https://github.com/jordanhubbard/nanolang/issues/1106) I qualify my native translator for `STR_SPLIT`. My C seed VM executes the composed `(array_sort (str_split "b,a" ","))` control, and my native translator stops at `unsupported opcode STR_SPLIT` on that module.
+- [ ] Under [#1817](https://github.com/jordanhubbard/nanolang/issues/1817) I lower `array_concat` in my direct C seed. At `8a74e6478` the generated C calls it without a declaration.
+- [ ] Under [#1818](https://github.com/jordanhubbard/nanolang/issues/1818) I retain detached string elements in a sorted array through writes in my C seed shadow interpreter. At `8a74e6478` the second read of the sorted tail fails after writes to both arrays.
 - [ ] I replay the checker creation deadline under #1065. My first Linux attempt reaches the sort-entry shadow after completing the sort checker dependency shadows, then hits the unchanged ten-second supervisor.
 
 ## My binary-string source routes (#1114)
