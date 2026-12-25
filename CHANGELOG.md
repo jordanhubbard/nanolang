@@ -1091,3 +1091,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-17T17:13:18Z] Issue #1159: retain private Ubuntu Clang 21.1.8 report qualification evidence (8/8 original methods, actual report decode/execution, GAS 2.46 debug-name reproducer); production admission unchanged (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T03:38:07Z] I record my private Ubuntu Clang 21.1.8 report and retained-assembler qualification (#1159) (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T06:06:59Z] I retain the Clang 21.1.8 replay archives and record the integration query gate under #1807 (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-25T06:10:18Z] I supervise GNU assembler discovery and verify retained-input recovery on the selected route (#1807) (task:01a2abc6, by:Software Engineer/software_engineer)
