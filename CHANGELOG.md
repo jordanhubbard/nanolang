@@ -5159,3 +5159,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T08:18:15Z] Detach sorted string array elements from static array ownership in the C seed evaluator and add shadow/execution regressions (#1818). (task:01a2ac3b, by:Software Engineer/software_engineer)
 - [2026-12-25T08:20:27Z] I lower array_concat to fresh typed storage in my direct C seed (#1817). (task:01a2ac3b, by:Software Engineer/software_engineer)
 - [2026-12-25T08:26:29Z] I record the exact source 869 C-seed VM result, retained collection products and remaining qualification refusals (#1127, #1821). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-25T08:26:18Z] Document and extend GC shutdown registry retirement controls in test_gc_struct and ROADMAP (#1119). (task:01a274ef, by:Software Engineer/software_engineer)

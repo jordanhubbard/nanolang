@@ -222,6 +222,8 @@ void gc_shutdown(void) {
         gc_destroy_object(current, false);
         gc_state.shutdown_owner = NULL;
 
+        /* #1119: retire pointer-table entry after own finalizer and before free
+         * so later shutdown finalizers see already-freed owners as unmanaged. */
         gc_hash_remove(ptr);
         gc_state.stats.total_freed += current->size;
         gc_state.stats.current_usage -= current->size;

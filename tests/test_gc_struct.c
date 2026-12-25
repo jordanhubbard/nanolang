@@ -222,6 +222,140 @@ static void test_field_types(void) {
     PASS(test_name);
 }
 
+/* #1119: Two-owner shutdown control — allocate observer, then target.
+ * Shutdown frees target first; observer's finalizer queries gc_is_managed
+ * on the released target pointer without dereferencing it and must see false. */
+static void *two_owner_target = NULL;
+static int two_owner_target_finalized = 0;
+static int two_owner_observer_finalized = 0;
+static bool two_owner_target_was_managed_in_observer = true;
+static bool two_owner_observer_was_managed_in_self = false;
+
+static void two_owner_target_finalizer(void *object) {
+    (void)object;
+    two_owner_target_finalized++;
+}
+
+static void two_owner_observer_finalizer(void *object) {
+    two_owner_observer_was_managed_in_self = gc_is_managed(object);
+    two_owner_target_was_managed_in_observer = gc_is_managed(two_owner_target);
+    two_owner_observer_finalized++;
+}
+
+static void test_shutdown_two_owner_stale_registry(void) {
+    const char *test_name = "gc_shutdown_two_owner_stale_registry";
+    gc_init();
+
+    two_owner_target = NULL;
+    two_owner_target_finalized = 0;
+    two_owner_observer_finalized = 0;
+    two_owner_target_was_managed_in_observer = true;
+    two_owner_observer_was_managed_in_self = false;
+
+    void *observer = gc_alloc_opaque(16, two_owner_observer_finalizer);
+    void *target = gc_alloc_opaque(16, two_owner_target_finalizer);
+    ASSERT(observer != NULL && target != NULL, "alloc failed");
+    two_owner_target = target;
+
+    ASSERT(gc_is_managed(observer), "observer not managed before shutdown");
+    ASSERT(gc_is_managed(target), "target not managed before shutdown");
+
+    gc_shutdown();
+
+    ASSERT_EQ(two_owner_target_finalized, 1, "target finalizer count wrong");
+    ASSERT_EQ(two_owner_observer_finalized, 1, "observer finalizer count wrong");
+    ASSERT(two_owner_observer_was_managed_in_self, "observer hidden during own finalizer");
+    ASSERT(!two_owner_target_was_managed_in_observer, "already-freed target still reported managed");
+    ASSERT(!gc_is_managed(observer), "observer still managed after shutdown");
+    ASSERT(!gc_is_managed(target), "target still managed after shutdown");
+
+    GCStats after = gc_get_stats();
+    ASSERT_EQ(after.current_usage, (size_t)0, "current_usage non-zero after shutdown");
+    ASSERT_EQ(after.num_objects, (size_t)0, "num_objects non-zero after shutdown");
+    ASSERT_EQ(after.total_freed, after.total_allocated, "total_freed != total_allocated");
+    PASS(test_name);
+}
+
+/* #1119: Three-owner LIFO shutdown registry visibility, header/pointer
+ * identity, refcount preservation, accounting, idempotent shutdown and
+ * reinitialization control. */
+static void *registry_owners[3];
+static int registry_finalizations;
+static int registry_visibility_failed;
+
+static void inspect_shutdown_registry(void *object) {
+    int index = *(unsigned char *)object;
+    if (index != 2 - registry_finalizations) {
+        registry_visibility_failed = 1;
+    }
+    if (!gc_is_managed(object)) {
+        registry_visibility_failed = 2;
+    }
+    for (int i = 0; i < 3; ++i) {
+        bool expected = (i <= index);
+        if (gc_is_managed(registry_owners[i]) != expected) {
+            registry_visibility_failed = 3;
+        }
+    }
+    registry_finalizations++;
+}
+
+static void test_shutdown_registry_visibility(void) {
+    const char *test_name = "gc_shutdown_registry_visibility";
+    gc_init();
+    registry_finalizations = 0;
+    registry_visibility_failed = 0;
+
+    for (int i = 0; i < 3; ++i) {
+        registry_owners[i] = gc_alloc_opaque(1, inspect_shutdown_registry);
+        ASSERT(registry_owners[i] != NULL, "failed to allocate finalizer owner");
+        *(unsigned char *)registry_owners[i] = (unsigned char)i;
+        GCHeader *hdr = gc_get_header(registry_owners[i]);
+        ASSERT(gc_header_to_ptr(hdr) == registry_owners[i], "header/ptr round-trip mismatch");
+        ASSERT_EQ(hdr->ref_count, (uint32_t)1, "initial ref_count wrong");
+    }
+
+    /* Verify reference counts stay intact before shutdown */
+    gc_retain(registry_owners[1]);
+    ASSERT_EQ(gc_get_header(registry_owners[1])->ref_count, (uint32_t)2, "retain ref_count wrong");
+    gc_release(registry_owners[1]);
+    ASSERT_EQ(gc_get_header(registry_owners[1])->ref_count, (uint32_t)1, "release ref_count wrong");
+    ASSERT(gc_is_managed(registry_owners[1]), "owner unmanaged while ref_count == 1");
+
+    gc_shutdown();
+
+    ASSERT_EQ(registry_visibility_failed, 0, "shutdown registry visibility or order violated");
+    ASSERT_EQ(registry_finalizations, 3, "shutdown finalizer count wrong");
+    for (int i = 0; i < 3; ++i) {
+        ASSERT(!gc_is_managed(registry_owners[i]), "owner still managed after shutdown");
+    }
+
+    GCStats after = gc_get_stats();
+    ASSERT_EQ(after.current_usage, (size_t)0, "current_usage non-zero after shutdown");
+    ASSERT_EQ(after.num_objects, (size_t)0, "num_objects non-zero after shutdown");
+    ASSERT_EQ(after.total_freed, after.total_allocated, "total_freed != total_allocated");
+
+    /* Idempotent repeated shutdown */
+    gc_shutdown();
+    ASSERT_EQ(registry_finalizations, 3, "repeated shutdown re-ran finalizers");
+    GCStats repeated = gc_get_stats();
+    ASSERT_EQ(repeated.total_allocated, after.total_allocated, "repeated shutdown altered total_allocated");
+    ASSERT_EQ(repeated.total_freed, after.total_freed, "repeated shutdown altered total_freed");
+
+    /* Reinitialization after shutdown */
+    gc_init();
+    void *fresh = gc_alloc(8, GC_TYPE_OPAQUE);
+    ASSERT(fresh != NULL && gc_is_managed(fresh), "fresh owner unmanaged after reinit");
+    gc_retain(fresh);
+    ASSERT_EQ(gc_get_header(fresh)->ref_count, (uint32_t)2, "fresh retain ref_count wrong");
+    gc_release(fresh);
+    ASSERT(gc_is_managed(fresh), "fresh owner freed early");
+    gc_release(fresh);
+    ASSERT(!gc_is_managed(fresh), "fresh owner still managed after final release");
+    gc_shutdown();
+    PASS(test_name);
+}
+
 /* ── main ────────────────────────────────────────────────────────────────── */
 
 int main(void) {
@@ -237,6 +371,8 @@ int main(void) {
     test_clone_primitive();
     test_gc_object_field_retain_release();
     test_field_types();
+    test_shutdown_two_owner_stale_registry();
+    test_shutdown_registry_visibility();
 
     printf("\n");
     if (g_fail == 0) {
