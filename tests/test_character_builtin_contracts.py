@@ -129,12 +129,78 @@ shadow main{let old:int=trace assert (== (main) 0) set trace old}
         self.refuse_source(self.workspace("reserved"), source, self.compiler, ("--emit-nvm",),
                            r"(?i)(reserved|cannot redefine built-in)")
 
+    def test_conflicting_host_declarations_preserve_prior_output(self):
+        for builtin, signature, arguments in (
+            ("is_digit", "(code:int)->int", "48"),
+            ("digit_value", "(code:bool)->int", "true"),
+            ("char_to_lower", "(code:int)->bool", "48"),
+            ("char_to_upper", "(code:int,other:int)->int", "48 49"),
+        ):
+            host = "vm_" + builtin
+            calls = (f"({builtin} 48)", f"unsafe{{({host} {arguments})}}")
+            for order in (calls, calls[::-1], calls[:1]):
+                with self.subTest(host=host, order=order):
+                    source = (f"extern fn {host}{signature}\n"
+                              f"fn main()->int{{{' '.join(order)} return 0}}\n")
+                    self.refuse_source(self.workspace(host), source, self.compiler, ("--emit-nvm",),
+                                       r"I require the exact character host ABI")
+
+    def test_compatible_host_declarations_share_exact_import(self):
+        for builtin, result, expected in (("is_digit", "bool", "true"),
+                                          ("char_to_lower", "int", "97")):
+            host = "vm_" + builtin
+            code = 48 if result == "bool" else 65
+            calls = (f"assert (== ({builtin} {code}) {expected})",
+                     f"unsafe{{assert (== ({host} {code}) {expected})}}")
+            for order in (calls, calls[::-1]):
+                with self.subTest(host=host, order=order):
+                    work = self.workspace(host)
+                    source, module = work / "main.nano", work / "program.nvm"
+                    source.write_text(f"extern fn {host}(code:int)->{result}\n"
+                                      f"fn main()->int{{{' '.join(order)} return 0}}\n")
+                    self.command(work, "emit", [self.compiler, source, "--emit-nvm", "-o", module],
+                                 build=True)
+                    dump = self.command(work, "dump", [BIN / "nanoisa", "dump", module]).stdout
+                    imports = re.findall(r'(?m)^\.import .* "' + host + r'" .*$', dump)
+                    self.assertEqual(imports, [f'.import "" "{host}" {result} int'])
+                    self.assertEqual(len(re.findall(r"(?m)^\s+CALL_EXTERN 0(?:\s|$)", dump)), 2)
+                    self.command(work, "verify", [BIN / "nano_vm", "--verify-only", module])
+                    self.command(work, "run-vm", [BIN / "nano_vm", module])
+
+    def test_host_operand_is_scalar_int(self):
+        for declaration in ("extern fn vm_is_digit(code:u8)->bool",
+                            "enum Code { Digit } extern fn vm_is_digit(code:Code)->bool"):
+            with self.subTest(declaration=declaration):
+                self.refuse_source(self.workspace("host-operand"),
+                                   declaration + "\nfn main()->int{assert (is_digit 48) return 0}\n",
+                                   self.compiler, ("--emit-nvm",),
+                                   r"I require the exact character host ABI for vm_is_digit")
+
 
 class CSeedCharacterContracts(CharacterContracts, unittest.TestCase):
     compiler = BIN / "nano_virt"
     artifact_directory = "character-cseed"
     scope = "I execute C-created NanoISA and sanitized native products."
     direct_seed = True
+
+    def test_module_import_cannot_replace_character_host(self):
+        work = self.workspace("provider")
+        (work / "foreign.nano").write_text("extern fn vm_is_digit(code:int)->bool\n")
+        source = 'module "foreign.nano" as foreign\nfn main()->int{assert (is_digit 48) return 0}\n'
+        self.refuse_source(work, source, self.compiler, ("--emit-nvm",),
+                           r"I require the exact character host ABI for vm_is_digit")
+
+    def test_foreign_declaration_keeps_its_identity(self):
+        work = self.workspace("foreign")
+        source, module = work / "main.nano", work / "program.nvm"
+        source.write_text('extern fn is_digit(code:string)->bool\n'
+                          'fn main()->int{unsafe{(is_digit "48")} return 0}\n')
+        self.command(work, "emit", [self.compiler, source, "--emit-nvm", "-o", module], build=True)
+        dump = self.command(work, "dump", [BIN / "nanoisa", "dump", module]).stdout
+        self.assertIn('.import "" "is_digit" bool string\n', dump)
+        self.assertNotIn('"vm_is_digit"', dump)
+        self.assertRegex(dump, r"(?m)^\s+CALL_EXTERN 0(?:\s|$)")
+        self.command(work, "verify", [BIN / "nano_vm", "--verify-only", module])
 
 
 class SourceCharacterContracts(CharacterContracts, unittest.TestCase):

@@ -809,6 +809,19 @@ static uint8_t module_introspection_result(const char *name, uint16_t *arity) {
     return TAG_VOID;
 }
 
+static uint8_t character_builtin_result(const char *name) {
+    if (strcmp(name, "digit_value") == 0 ||
+        strcmp(name, "char_to_lower") == 0 ||
+        strcmp(name, "char_to_upper") == 0)
+        return TAG_INT;
+    if (strcmp(name, "is_digit") == 0 || strcmp(name, "is_alpha") == 0 ||
+        strcmp(name, "is_alnum") == 0 || strcmp(name, "is_space") == 0 ||
+        strcmp(name, "is_upper") == 0 || strcmp(name, "is_lower") == 0 ||
+        strcmp(name, "is_whitespace") == 0)
+        return TAG_BOOL;
+    return TAG_VOID;
+}
+
 /* Register an extern function in the codegen extern table and NVM import table */
 static void register_extern(CG *cg, const char *name, const char *module_name,
                            uint16_t param_count, uint8_t return_tag,
@@ -1226,6 +1239,38 @@ static bool compile_builtin_call(CG *cg, ASTNode *node) {
     const char *name = builtin_array_operation(node->as.call.name);
     int argc = node->as.call.arg_count;
     ASTNode **args = node->as.call.args;
+
+    uint8_t character_result = character_builtin_result(name);
+    if (character_result != TAG_VOID) {
+        Function *declaration = env_get_function_at(cg->env, name, node->line, node->column);
+        if (declaration && declaration->is_extern) return false;
+        if (argc != 1) return false;
+
+        char character_symbol[32];
+        snprintf(character_symbol, sizeof(character_symbol), "vm_%s", name);
+        int32_t index = extern_find(cg, character_symbol);
+        if (index < 0) {
+            const uint8_t parameters[] = {TAG_INT};
+            register_extern(cg, character_symbol, "", 1, character_result, parameters);
+            index = extern_find(cg, character_symbol);
+        }
+        if (index < 0) {
+            cg_error(cg, node->line, "I could not register character host import %s", character_symbol);
+            return true;
+        }
+        const NvmImportEntry *import = &cg->module->imports[index];
+        const char *provider = nvm_get_string(cg->module, import->module_name_idx);
+        const uint8_t *parameters = cg->module->import_param_types[index];
+        if (!provider || provider[0] || import->kind != NVM_IMPORT_FFI ||
+            import->param_count != 1 || import->return_type != character_result ||
+            !parameters || parameters[0] != TAG_INT) {
+            cg_error(cg, node->line, "I require the exact character host ABI for %s", character_symbol);
+            return true;
+        }
+        compile_expr(cg, args[0]);
+        emit_op(cg, OP_CALL_EXTERN, (uint32_t)index);
+        return true;
+    }
 
     /* println / print (as function calls, not AST_PRINT) */
     if (strcmp(name, "println") == 0 || strcmp(name, "print") == 0) {
@@ -2200,19 +2245,6 @@ static bool compile_builtin_call(CG *cg, ASTNode *node) {
         return true;
     }
 
-    /* digit_value(c) - convert char to digit 0-9 or -1 */
-    if (strcmp(name, "digit_value") == 0 && argc == 1) {
-        compile_expr(cg, args[0]);
-        int32_t ext_idx = extern_find(cg, "vm_digit_value");
-        if (ext_idx < 0) {
-            uint8_t ptags[1] = {TAG_INT};
-            register_extern(cg, "vm_digit_value", "", 1, TAG_INT, ptags);
-            ext_idx = extern_find(cg, "vm_digit_value");
-        }
-        if (ext_idx >= 0) emit_op(cg, OP_CALL_EXTERN, (uint32_t)ext_idx);
-        return true;
-    }
-
     /* bstr_validate_utf8(str) - check if string is valid UTF-8 */
     if (strcmp(name, "bstr_validate_utf8") == 0 && argc == 1) {
         compile_expr(cg, args[0]);
@@ -2221,24 +2253,6 @@ static bool compile_builtin_call(CG *cg, ASTNode *node) {
             uint8_t ptags[1] = {TAG_STRING};
             register_extern(cg, "vm_bstr_validate_utf8", "", 1, TAG_BOOL, ptags);
             ext_idx = extern_find(cg, "vm_bstr_validate_utf8");
-        }
-        if (ext_idx >= 0) emit_op(cg, OP_CALL_EXTERN, (uint32_t)ext_idx);
-        return true;
-    }
-
-    /* Character classification builtins */
-    if ((strcmp(name, "is_digit") == 0 || strcmp(name, "is_alpha") == 0 ||
-         strcmp(name, "is_alnum") == 0 || strcmp(name, "is_space") == 0 ||
-         strcmp(name, "is_upper") == 0 || strcmp(name, "is_lower") == 0 ||
-         strcmp(name, "is_whitespace") == 0) && argc == 1) {
-        compile_expr(cg, args[0]);
-        char c_name[64];
-        snprintf(c_name, sizeof(c_name), "vm_%s", name);
-        int32_t ext_idx = extern_find(cg, c_name);
-        if (ext_idx < 0) {
-            uint8_t ptags[1] = {TAG_INT};
-            register_extern(cg, c_name, "", 1, TAG_BOOL, ptags);
-            ext_idx = extern_find(cg, c_name);
         }
         if (ext_idx >= 0) emit_op(cg, OP_CALL_EXTERN, (uint32_t)ext_idx);
         return true;
@@ -2463,28 +2477,6 @@ static bool compile_builtin_call(CG *cg, ASTNode *node) {
             uint8_t ptags[2] = {TAG_STRING, TAG_INT};
             register_extern(cg, "vm_bstr_utf8_char_at", "", 2, TAG_INT, ptags);
             ext_idx = extern_find(cg, "vm_bstr_utf8_char_at");
-        }
-        if (ext_idx >= 0) emit_op(cg, OP_CALL_EXTERN, (uint32_t)ext_idx);
-        return true;
-    }
-    if (strcmp(name, "char_to_lower") == 0 && argc == 1) {
-        compile_expr(cg, args[0]);
-        int32_t ext_idx = extern_find(cg, "vm_char_to_lower");
-        if (ext_idx < 0) {
-            uint8_t ptags[1] = {TAG_INT};
-            register_extern(cg, "vm_char_to_lower", "", 1, TAG_INT, ptags);
-            ext_idx = extern_find(cg, "vm_char_to_lower");
-        }
-        if (ext_idx >= 0) emit_op(cg, OP_CALL_EXTERN, (uint32_t)ext_idx);
-        return true;
-    }
-    if (strcmp(name, "char_to_upper") == 0 && argc == 1) {
-        compile_expr(cg, args[0]);
-        int32_t ext_idx = extern_find(cg, "vm_char_to_upper");
-        if (ext_idx < 0) {
-            uint8_t ptags[1] = {TAG_INT};
-            register_extern(cg, "vm_char_to_upper", "", 1, TAG_INT, ptags);
-            ext_idx = extern_find(cg, "vm_char_to_upper");
         }
         if (ext_idx >= 0) emit_op(cg, OP_CALL_EXTERN, (uint32_t)ext_idx);
         return true;
@@ -5033,6 +5025,17 @@ static CodegenResult codegen_compile_emit(ASTNode *program, Environment *env,
         if (item->type == AST_FUNCTION && item->as.function.is_extern) {
             const char *name = item->as.function.name;
             uint16_t pc = (uint16_t)item->as.function.param_count;
+            uint8_t character_result = strncmp(name, "vm_", 3) == 0
+                ? character_builtin_result(name + 3) : TAG_VOID;
+            if (character_result != TAG_VOID) {
+                Type result = character_result == TAG_BOOL ? TYPE_BOOL : TYPE_INT;
+                if (pc != 1 || item->as.function.params[0].type != TYPE_INT ||
+                    item->as.function.params[0].struct_type_name ||
+                    item->as.function.return_type != result) {
+                    cg_error(&cg, item->line, "I require the exact character host ABI for %s", name);
+                    continue;
+                }
+            }
             uint8_t ret_tag = type_to_tag(item->as.function.return_type, item->as.function.return_struct_type_name, cg.env);
 
             /* Build param type tags */

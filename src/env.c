@@ -207,6 +207,8 @@ static Function *function_named(Environment *env, const char *name,
                 (line == scope->scope_end_line && column >= scope->scope_end_column))) continue;
             return function; /* I prefer the nearest visible lexical declaration. */
         }
+        /* I keep a visible extern ahead of an earlier seeded builtin entry. */
+        if (first && first->is_extern && !function->is_extern && !function->body) continue;
         first = function; /* I retain the earliest matching module declaration. */
     }
     return first;

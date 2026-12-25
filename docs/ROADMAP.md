@@ -73,6 +73,7 @@ records the download, checksum, package metadata and Debian quickstart.
 - [x] I carry the nine exact INT character signatures from my source checker into verified NanoISA, preserve lexical callees and reserved definitions, and admit the two missing ASCII case adapters in native C at full INT width.
 - [x] My C-created Nano compiler accepts a definition of `is_digit` on my work branch while my C seeds refuse it. I carry my existing character definition rule into that checker and retain the acceptance of lexical bindings and explicit foreign declarations.
 - [x] I run all 34 original shadows in order, all 256 byte values, full-width boundaries, once-only and lexical controls, and prior-output refusals. I pass 14 Linux character and checker methods, both original C units, both 11-test alias routes and the full translator gate with 2,479 execution, 3,334 shape and 492 callable checks.
+- [x] I refuse conflicting character host declarations in both NanoISA producers before publishing output. I keep a visible C seed extern ahead of the seeded builtin and lower the declared signature. My 22 Linux character and checker methods cover both declaration call orders, unused conflicts, byte and nominal operands, provider identity, and prior-output preservation.
 - [ ] I qualify both fresh stages and integrated platforms separately, keeping the full route and original budget under [#1081](https://github.com/jordanhubbard/nanolang/issues/1081).
 
 ## My uppercase condition source routes (#1107)
