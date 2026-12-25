@@ -3437,8 +3437,8 @@ fn parse_primary(p: Parser) -> Parser {
 }
 
 shadow parse_primary {
-    let records: array<string> = ["Point { value: 1 }", "records.Point { value: 1 }", "Empty {}", "records.Empty {}"]
-    let names: array<string> = ["Point", "records.Point", "Empty", "records.Empty"]
+    let records: array<string> = ["Point { value: 1 }", "records.Point { value: 1 }", "Records::point { value: 1 }", "Empty {}", "records.Empty {}", "Records::empty {}"]
+    let names: array<string> = ["Point", "records.Point", "Records::point", "Empty", "records.Empty", "Records::empty"]
     for index in (range 0 (array_length records)) {
         let tokens: List<LexerToken> = (tokenize_string (at records index) "record.nano" (list_CompilerDiagnostic_new))
         let parsed: Parser = (parse_primary (parser_new tokens (list_LexerToken_length tokens) "record.nano"))
@@ -3447,11 +3447,13 @@ shadow parse_primary {
         assert (== parsed.last_expr_node_type ParseNodeType.PNODE_STRUCT_LITERAL)
         let literal: ASTStructLiteral = (parser_get_struct_literal parsed parsed.last_expr_node_id)
         assert (== literal.struct_name (at names index))
-        if (< index 2) { assert (== literal.field_count 1) }
+        if (< index 3) { assert (== literal.field_count 1) }
         else { assert (== literal.field_count 0) }
     }
-    let missing_field_colon: List<LexerToken> = (tokenize_string "Point { value 1 }" "record.nano" (list_CompilerDiagnostic_new))
-    assert (parser_has_error (parse_primary (parser_new missing_field_colon (list_LexerToken_length missing_field_colon) "record.nano")))
+    for malformed_record in ["Point { value 1 }", "records.Point { value 1 }", "Records::point { value 1 }"] {
+        let tokens: List<LexerToken> = (tokenize_string malformed_record "record.nano" (list_CompilerDiagnostic_new))
+        assert (parser_has_error (parse_primary (parser_new tokens (list_LexerToken_length tokens) "record.nano")))
+    }
     for source in ["(! true)", "!true", "(not true)", "not true"] {
         let tokens: List<LexerToken> = (tokenize_string source "unary-bang.nano" (list_CompilerDiagnostic_new))
         let parsed: Parser = (parse_primary (parser_new tokens (list_LexerToken_length tokens) "unary-bang.nano"))
@@ -6142,15 +6144,18 @@ fn parse_if_statement(p: Parser) -> Parser {
 
 shadow parse_if_statement {
     let bodies: array<string> = ["return 1", "let value:int=1 return value", "if true {return 1}", "while false {}", "for index in (range 0 1) {}"]
-    for body in bodies {
-        let source: string = (+ "if DEBUG_MODE {" (+ body "} else {return 2}"))
-        let tokens: List<LexerToken> = (tokenize_string source "if-head.nano" (list_CompilerDiagnostic_new))
-        let parsed: Parser = (parse_if_statement (parser_new tokens (list_LexerToken_length tokens) "if-head.nano"))
-        assert (not parsed.has_error) assert (parser_is_at_end parsed)
-        let condition: ASTIf = (parser_get_if parsed parsed.last_expr_node_id)
-        assert (== condition.condition_type ParseNodeType.PNODE_IDENTIFIER)
-        assert (== (parser_get_identifier parsed condition.condition).name "DEBUG_MODE")
-        assert (== parsed.struct_literals_count 0)
+    # I use the legacy namespace spelling to reach the second literal path.
+    for name in ["DEBUG_MODE", "Config::enabled"] {
+        for body in bodies {
+            let source: string = (+ "if " (+ name (+ " {" (+ body "} else {return 2}"))))
+            let tokens: List<LexerToken> = (tokenize_string source "if-head.nano" (list_CompilerDiagnostic_new))
+            let parsed: Parser = (parse_if_statement (parser_new tokens (list_LexerToken_length tokens) "if-head.nano"))
+            assert (not parsed.has_error) assert (parser_is_at_end parsed)
+            let condition: ASTIf = (parser_get_if parsed parsed.last_expr_node_id)
+            assert (== condition.condition_type ParseNodeType.PNODE_IDENTIFIER)
+            assert (== (parser_get_identifier parsed condition.condition).name name)
+            assert (== parsed.struct_literals_count 0)
+        }
     }
 }
 

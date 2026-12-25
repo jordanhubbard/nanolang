@@ -37,12 +37,20 @@ fn loop_while(FLAG:bool)->int{let mut value:int=0 if FLAG {while (< value 3) {se
 shadow loop_while{assert (== (loop_while true) 3) assert (== (loop_while false) 0)}
 fn loop_for(FLAG:bool)->int{let mut value:int=0 if FLAG {for index in (range 0 4) {set value (+ value 1)}} return value}
 shadow loop_for{assert (== (loop_for true) 4) assert (== (loop_for false) 0)}
+struct Flags { ENABLED: bool }
+fn qualified(flag: bool) -> int {
+ let flags: Flags = Flags { ENABLED: flag }
+ if flags.ENABLED { return 7 }
+ return 2
+}
+shadow qualified { assert (== (qualified true) 7) assert (== (qualified false) 2) }
 fn main()->int{
  assert (== (choose true) 7) assert (== (choose false) 2)
  assert (== (local true) 8) assert (== (local false) 2)
  assert (== (nested true) 9) assert (== (nested false) 2)
  assert (== (loop_while true) 3) assert (== (loop_while false) 0)
  assert (== (loop_for true) 4) assert (== (loop_for false) 0)
+ assert (== (qualified true) 7) assert (== (qualified false) 2)
  return 0
 }
 shadow main{assert (== (main) 0)}

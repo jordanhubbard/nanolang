@@ -5166,3 +5166,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T08:48:52Z] I carry my existing string stdlib through checked source and native lowering, including exact split-to-sort storage and UTF-8 join validation (#1106). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T08:50:05Z] I retain explicit U8-to-INT casts at typed source calls, including bound and computed callees (#1104) (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T08:58:29Z] I infer empty literal arms in array_concat operands and verify typed native C and VM execution (#1817). (task:01a2ac3b, by:Software Engineer/software_engineer)
+- [2026-12-25T09:01:03Z] I exercise both primary-expression lookaheads and verify uppercase field conditions in production main (task:01a274ef, by:Software Engineer/software_engineer)
