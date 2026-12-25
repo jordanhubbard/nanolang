@@ -1,0 +1,18 @@
+{
+  "source_pin": "74644c29fb62b54fc3b1b519cfa91144cec0caaa",
+  "product_admission_changed": false,
+  "native_debug_only": false,
+  "clang_2118_only": true,
+  "limits": [
+    "I qualify a private checkout delta. Promotion and complete source/snippet/platform acceptance remain separate. Original unittest temporary products retain their original cleanup."
+  ],
+  "selected_clang": {
+    "path": "/usr/lib/llvm-21/bin/clang",
+    "sha256": "412bbe8c60571a1eb06f48fde89635033621caeb01a9b4ee76d46711bae8e932",
+    "version": "Ubuntu clang version 21.1.8 (6ubuntu1)\nTarget: x86_64-pc-linux-gnu\nThread model: posix\nInstalledDir: /usr/lib/llvm-21/bin\n"
+  },
+  "candidate_patch_sha256": "305b1c9945a25b8f22ce06e2071b9d56f4ffa1c67d1ee38b8e6cd9fb8eadd421",
+  "clang_2118_observation_passed": true,
+  "private_candidate_qualification_passed": false,
+  "checkout_sources_restored": true
+}

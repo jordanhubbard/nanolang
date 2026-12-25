@@ -1,0 +1,14 @@
+{
+  "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+  "machine": "x86_64",
+  "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "environment": {
+    "ImageOS": null,
+    "ImageVersion": null,
+    "PATH": "/home/jkh/.vteam/c21bin:/home/jkh/.claude/rm-guard/bb243e2b8357cf560288008c983ad359::/home/linuxbrew/.linuxbrew/bin:/home/linuxbrew/.linuxbrew/sbin:/usr/local/bin:/usr/local/sbin:/usr/local/cuda/bin:/snap/bin:/home/jkh/.local/bin:/sbin:/usr/sbin:/bin:/usr/bin:/home/jkh/Bin:.",
+    "DEVELOPER_DIR": null,
+    "SDKROOT": null,
+    "CC": null
+  },
+  "revision": "74644c29fb62b54fc3b1b519cfa91144cec0caaa"
+}

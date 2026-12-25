@@ -1,0 +1,97 @@
+test_assembler_instruction_and_location_provenance (tests.test_source_snapshots.SourceSnapshots.test_assembler_instruction_and_location_provenance) ... ERROR
+test_equals_path_native_debug_identity (tests.test_source_snapshots.SourceSnapshots.test_equals_path_native_debug_identity) ... ERROR
+test_integrated_instruction_and_location_provenance (tests.test_source_snapshots.SourceSnapshots.test_integrated_instruction_and_location_provenance) ... ERROR
+test_integrated_native_unit_debug_identity (tests.test_source_snapshots.SourceSnapshots.test_integrated_native_unit_debug_identity) ... ERROR
+
+======================================================================
+ERROR: test_assembler_instruction_and_location_provenance (tests.test_source_snapshots.SourceSnapshots.test_assembler_instruction_and_location_provenance)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/jkh/.vteam/wt1159/tests/test_source_snapshots.py", line 1121, in test_assembler_instruction_and_location_provenance
+    self.assembler_instruction_and_location_provenance(shutil.which("cc"), integrated=False)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jkh/.vteam/wt1159/tests/test_source_snapshots.py", line 1132, in assembler_instruction_and_location_provenance
+    for case in measure_debug(compiler, integrated=integrated, macro_read=True, nested_read=True,
+                ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                              instruction_macro=True, explicit_locations=explicit, source_stem=stem,
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                              module_alias=True)["cases"]:
+                              ^^^^^^^^^^^^^^^^^^
+  File "/home/jkh/.vteam/wt1159/tests/characterize_assembler_debug.py", line 157, in measure
+    raise RuntimeError("I need a native object with debug sections and source provenance; "
+                       + "I retain the failed fixture at " + str(failure))
+RuntimeError: I need a native object with debug sections and source provenance; I retain the failed fixture at /home/jkh/.vteam/wt1159/.test_output/source-capture-diagnostic/native-debug-failures/native-hrsmc28n
+
+======================================================================
+ERROR: test_equals_path_native_debug_identity (tests.test_source_snapshots.SourceSnapshots.test_equals_path_native_debug_identity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/jkh/.vteam/wt1159/tests/test_source_snapshots.py", line 1044, in test_equals_path_native_debug_identity
+    for case in measure_debug(compiler, integrated=integrated, debug_options=options,
+                ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                              equals_paths=layout, macro_read=macro, nested_read=macro,
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                              instruction_macro=macro, explicit_locations=explicit,
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                              module_alias=True)["cases"]:
+                              ^^^^^^^^^^^^^^^^^^
+  File "/home/jkh/.vteam/wt1159/tests/characterize_assembler_debug.py", line 157, in measure
+    raise RuntimeError("I need a native object with debug sections and source provenance; "
+                       + "I retain the failed fixture at " + str(failure))
+RuntimeError: I need a native object with debug sections and source provenance; I retain the failed fixture at /home/jkh/.vteam/wt1159/.test_output/source-capture-diagnostic/native-debug-failures/native-vsizoaxo
+
+======================================================================
+ERROR: test_integrated_instruction_and_location_provenance (tests.test_source_snapshots.SourceSnapshots.test_integrated_instruction_and_location_provenance)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/jkh/.vteam/wt1159/tests/test_source_snapshots.py", line 1126, in test_integrated_instruction_and_location_provenance
+    self.assembler_instruction_and_location_provenance(compiler, integrated=True)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jkh/.vteam/wt1159/tests/test_source_snapshots.py", line 1132, in assembler_instruction_and_location_provenance
+    for case in measure_debug(compiler, integrated=integrated, macro_read=True, nested_read=True,
+                ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                              instruction_macro=True, explicit_locations=explicit, source_stem=stem,
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                              module_alias=True)["cases"]:
+                              ^^^^^^^^^^^^^^^^^^
+  File "/home/jkh/.vteam/wt1159/tests/characterize_assembler_debug.py", line 161, in measure
+    run([probe, "build", requested_module], directory, env, build_diagnostics)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jkh/.vteam/wt1159/tests/characterize_assembler_debug.py", line 34, in run
+    raise RuntimeError(f"I could not run {argv!r}: {result.stderr.decode()}")
+RuntimeError: I could not run [PosixPath('/home/jkh/.vteam/wt1159/obj/test_module_generation_probe'), 'build', PosixPath('/tmp/nano-nop-assembler-debug-g61_75n1/import alias')]: I checked build evidence: phase=tool-spawn-ms expected=1 observed=0 accepted=1
+I checked build evidence: phase=tool-first-output-ms expected=1 observed=16 accepted=1
+I checked build evidence: phase=tool-eof-ms expected=1 observed=21 accepted=1
+I checked build evidence: phase=tool-reaped-ms expected=1 observed=46 accepted=1
+I checked build evidence: phase=tool-query-ms expected=30000 observed=46 accepted=1
+I could not retain compiler and assembler inputs for answer_native; I will not compile live sources after capture failure
+I checked build evidence: phase=build-result expected=1 observed=0 accepted=0
+
+
+======================================================================
+ERROR: test_integrated_native_unit_debug_identity (tests.test_source_snapshots.SourceSnapshots.test_integrated_native_unit_debug_identity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/jkh/.vteam/wt1159/tests/test_source_snapshots.py", line 978, in test_integrated_native_unit_debug_identity
+    for case in measure_debug(compiler, macro_read=macro, nested_read=nested,
+                ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                              module_alias=True, integrated=True)["cases"]:
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jkh/.vteam/wt1159/tests/characterize_assembler_debug.py", line 161, in measure
+    run([probe, "build", requested_module], directory, env, build_diagnostics)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jkh/.vteam/wt1159/tests/characterize_assembler_debug.py", line 34, in run
+    raise RuntimeError(f"I could not run {argv!r}: {result.stderr.decode()}")
+RuntimeError: I could not run [PosixPath('/home/jkh/.vteam/wt1159/obj/test_module_generation_probe'), 'build', PosixPath('/tmp/nano-nop-assembler-debug-mbkuoedx/import alias')]: I checked build evidence: phase=tool-spawn-ms expected=1 observed=0 accepted=1
+I checked build evidence: phase=tool-first-output-ms expected=1 observed=16 accepted=1
+I checked build evidence: phase=tool-eof-ms expected=1 observed=19 accepted=1
+I checked build evidence: phase=tool-reaped-ms expected=1 observed=44 accepted=1
+I checked build evidence: phase=tool-query-ms expected=30000 observed=44 accepted=1
+I could not retain compiler and assembler inputs for answer_native; I will not compile live sources after capture failure
+I checked build evidence: phase=build-result expected=1 observed=0 accepted=0
+
+
+----------------------------------------------------------------------
+Ran 4 tests in 3.180s
+
+FAILED (errors=4)

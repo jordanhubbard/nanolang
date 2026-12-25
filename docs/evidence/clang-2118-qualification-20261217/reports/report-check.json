@@ -1,0 +1,154 @@
+{
+  "clang": "/usr/lib/llvm-21/bin/clang",
+  "clang_version": "Ubuntu clang version 21.1.8 (6ubuntu1)\nTarget: x86_64-pc-linux-gnu\nThread model: posix\nInstalledDir: /usr/lib/llvm-21/bin\n",
+  "candidate_probe_sha256": "411b2418b54b91da940e21c81a9563b8d7a8843b179ce03d184a13ca7d1fd097",
+  "production_probe_sha256": "62b1254ab76c31155f96233bfca0b98f6e90d02c9030732bd86b75eb2eab9e6b",
+  "modes": {
+    "integrated": {
+      "flags": [],
+      "quoted_commands": 1,
+      "candidate_returncode": 0,
+      "candidate_stderr": "",
+      "production_returncode": 1,
+      "production_stderr": "",
+      "decoded_argv": [
+        "/usr/lib/llvm-21/bin/clang",
+        "-cc1as",
+        "-triple",
+        "x86_64-pc-linux-gnu",
+        "-filetype",
+        "obj",
+        "-main-file-name",
+        "unit.s",
+        "-target-cpu",
+        "x86-64",
+        "-fdebug-compilation-dir=/tmp/nano clang2118 kaheqdba",
+        "-dwarf-debug-producer",
+        "Ubuntu clang version 21.1.8 (6ubuntu1)",
+        "-dwarf-version=5",
+        "-mrelocation-model",
+        "pic",
+        "-o",
+        "decoded object.o",
+        "unit.s"
+      ],
+      "decoded_matches_shlex": true,
+      "executed_object_identical_to_driver": true,
+      "passed": true
+    },
+    "integrated-fpic": {
+      "flags": [
+        "-fPIC"
+      ],
+      "quoted_commands": 1,
+      "candidate_returncode": 0,
+      "candidate_stderr": "",
+      "production_returncode": 1,
+      "production_stderr": "",
+      "decoded_argv": [
+        "/usr/lib/llvm-21/bin/clang",
+        "-cc1as",
+        "-triple",
+        "x86_64-pc-linux-gnu",
+        "-filetype",
+        "obj",
+        "-main-file-name",
+        "unit.s",
+        "-target-cpu",
+        "x86-64",
+        "-fdebug-compilation-dir=/tmp/nano clang2118 kaheqdba",
+        "-dwarf-debug-producer",
+        "Ubuntu clang version 21.1.8 (6ubuntu1)",
+        "-dwarf-version=5",
+        "-mrelocation-model",
+        "pic",
+        "-o",
+        "decoded object.o",
+        "unit.s"
+      ],
+      "decoded_matches_shlex": true,
+      "executed_object_identical_to_driver": true,
+      "passed": true
+    },
+    "integrated-debug": {
+      "flags": [
+        "-g"
+      ],
+      "quoted_commands": 1,
+      "candidate_returncode": 0,
+      "candidate_stderr": "",
+      "production_returncode": 1,
+      "production_stderr": "",
+      "decoded_argv": [
+        "/usr/lib/llvm-21/bin/clang",
+        "-cc1as",
+        "-triple",
+        "x86_64-pc-linux-gnu",
+        "-filetype",
+        "obj",
+        "-main-file-name",
+        "unit.s",
+        "-target-cpu",
+        "x86-64",
+        "-fdebug-compilation-dir=/tmp/nano clang2118 kaheqdba",
+        "-dwarf-debug-producer",
+        "Ubuntu clang version 21.1.8 (6ubuntu1)",
+        "-debug-info-kind=constructor",
+        "-dwarf-version=5",
+        "-mrelocation-model",
+        "pic",
+        "-object-file-name=/tmp/nano clang2118 kaheqdba/decoded object.o",
+        "-o",
+        "decoded object.o",
+        "unit.s"
+      ],
+      "decoded_matches_shlex": true,
+      "executed_object_identical_to_driver": true,
+      "passed": true
+    },
+    "external": {
+      "flags": [
+        "-fno-integrated-as"
+      ],
+      "quoted_commands": 1,
+      "candidate_returncode": 0,
+      "candidate_stderr": "",
+      "production_returncode": 1,
+      "production_stderr": "",
+      "decoded_argv": [
+        "/bin/as",
+        "--64",
+        "-o",
+        "decoded object.o",
+        "unit.s"
+      ],
+      "decoded_matches_shlex": true,
+      "executed_object_identical_to_driver": true,
+      "passed": true
+    },
+    "external-debug": {
+      "flags": [
+        "-fno-integrated-as",
+        "-g"
+      ],
+      "quoted_commands": 1,
+      "candidate_returncode": 0,
+      "candidate_stderr": "",
+      "production_returncode": 1,
+      "production_stderr": "",
+      "decoded_argv": [
+        "/bin/as",
+        "--64",
+        "-o",
+        "decoded object.o",
+        "unit.s",
+        "-g",
+        "-gdwarf-5"
+      ],
+      "decoded_matches_shlex": true,
+      "executed_object_identical_to_driver": true,
+      "passed": true
+    }
+  },
+  "passed": true
+}
