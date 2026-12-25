@@ -1,5 +1,6 @@
 #include "nanolang.h"
 #include "module_symbol.h"
+#include <math.h>
 #include <string.h>
 #include <stdbool.h>
 #include <stdlib.h>
@@ -589,8 +590,14 @@ char *serialize_module_metadata_to_c(ModuleMetadata *meta) {
                 APPEND(module_ident);
                 APPEND("_");
                 APPEND(cname);
-                snprintf(temp, sizeof(temp), " = %g;\n", u.d);
-                APPEND(temp);
+                if (isnan(u.d)) {
+                    APPEND(" = NAN;\n");
+                } else if (isinf(u.d)) {
+                    APPEND(u.d < 0 ? " = -INFINITY;\n" : " = INFINITY;\n");
+                } else {
+                    snprintf(temp, sizeof(temp), " = %g;\n", u.d);
+                    APPEND(temp);
+                }
             }
         }
         APPEND("\n");

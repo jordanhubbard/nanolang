@@ -40,6 +40,11 @@ static inline const char *nl_native_c_keyword_name(const char *name) {
 #define NL_NATIVE_KEYWORD_CASE(kw) \
     if (strcmp(name, #kw) == 0) return NL_NATIVE_KEYWORD_PREFIX #kw;
     NL_NATIVE_C_KEYWORDS(NL_NATIVE_KEYWORD_CASE)
+#ifdef _WIN32
+    NL_NATIVE_KEYWORD_CASE(stdin)
+    NL_NATIVE_KEYWORD_CASE(stdout)
+    NL_NATIVE_KEYWORD_CASE(stderr)
+#endif
 #undef NL_NATIVE_KEYWORD_CASE
     return name;
 }

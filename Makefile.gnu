@@ -70,6 +70,31 @@ override LDFLAGS += -lcrypto
 endif
 # I use libffi for typed native calls in my interpreter, including doubles.
 UNAME_S := $(shell uname -s)
+# Native Windows (issue #1685): I decide by the *target* triple of $(CC), not by
+# the host, so an MSYS2 CLANGARM64 shell and a Linux llvm-mingw cross build
+# take the same path. On Windows I force-include my POSIX compat layer, link
+# it as a static archive into every binary, and link statically so a release
+# zip runs without MSYS2 DLLs. UNAME_S becomes Windows so no Linux or Darwin
+# branch below applies.
+NL_TARGET_MACHINE := $(shell $(CC) -dumpmachine 2>/dev/null)
+ifneq ($(findstring mingw,$(NL_TARGET_MACHINE))$(findstring windows,$(NL_TARGET_MACHINE)),)
+NL_WINDOWS := 1
+UNAME_S := Windows
+EXE := .exe
+NL_WIN_COMPAT_DIR := src/platform/windows
+NL_WIN_COMPAT_LIB := lib/windows/libnl_posix_compat.a
+NL_WIN_COMPAT_CFLAGS := -I$(NL_WIN_COMPAT_DIR)/include -include $(NL_WIN_COMPAT_DIR)/nl_posix_compat.h
+NL_WIN_SYSTEM_LIBS := -ldl -lsystre -ltre -lintl -liconv -lws2_32 -lbcrypt -lcrypt32 -luser32 -ladvapi32 -lpthread
+override CFLAGS += $(NL_WIN_COMPAT_CFLAGS)
+# Windows gives the main thread 1 MiB of stack; Linux gives 8 MiB. My
+# recursive compiler passes overflowed it (0xC00000FD), so I reserve 16 MiB.
+NL_WIN_STACK_LDFLAGS := -Wl,--stack,16777216
+override LDFLAGS += $(NL_WIN_COMPAT_LIB) $(NL_WIN_SYSTEM_LIBS) $(NL_WIN_STACK_LDFLAGS) -static
+export NL_WINDOWS
+else
+NL_WINDOWS :=
+EXE :=
+endif
 ifeq ($(UNAME_S),Darwin)
 # Homebrew chooses its libffi.pc by the running macOS release. That can name an
 # older SDK than the compiler selected through DEVELOPER_DIR or SDKROOT. I use
@@ -157,10 +182,10 @@ USERGUIDE_CHECK_TOOL_SRC = scripts/userguide_snippets_check.nano
 USERGUIDE_CHECK_TOOL = $(USERGUIDE_DIR)/userguide_snippets_check
 
 # Binaries
-COMPILER = $(BIN_DIR)/nanoc
-COMPILER_C = $(BIN_DIR)/nanoc_c
+COMPILER = $(BIN_DIR)/nanoc$(EXE)
+COMPILER_C = $(BIN_DIR)/nanoc_c$(EXE)
 HYBRID_COMPILER = $(BIN_DIR)/nanoc_stage1_5
-FFI_BINDGEN = $(BIN_DIR)/nanoc-ffi
+FFI_BINDGEN = $(BIN_DIR)/nanoc-ffi$(EXE)
 
 # Sentinel files for 3-stage build (component testing)
 SENTINEL_STAGE1 = .stage1.built
@@ -250,7 +275,19 @@ RUNTIME_SOURCES = $(RUNTIME_DIR)/list_int.c $(RUNTIME_DIR)/list_bool.c $(RUNTIME
 	$(RUNTIME_DIR)/cli.c $(RUNTIME_DIR)/regex.c
 RUNTIME_OBJECTS = $(patsubst $(RUNTIME_DIR)/%.c,$(OBJ_DIR)/runtime/%.o,$(RUNTIME_SOURCES))
 COMPILER_OBJECTS = $(filter-out $(COMPILER_INPUT_ARCHIVE),$(sort $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(OBJ_DIR)/main.o $(NANOVIRT_OBJECTS) $(NANOVM_OBJECTS) $(NANOISA_OBJECTS))) $(COMPILER_INPUT_ARCHIVE)
-INTERPRETER = $(BIN_DIR)/nano
+# I keep FFI arrays and their GC in one Windows image shared by all hosts.
+ifeq ($(NL_WINDOWS),1)
+NL_WIN_FFI_OBJECTS = $(addprefix $(OBJ_DIR)/runtime/,dyn_array.o gc.o gc_struct.o)
+NL_WIN_FFI_DLL = $(BIN_DIR)/nano_ffi_runtime.dll
+NL_WIN_FFI_IMPORT = lib/windows/libnano_ffi_runtime.dll.a
+NL_WIN_FFI_LINK = $(NL_WIN_FFI_IMPORT) -Wl,--export-all-symbols
+
+$(NL_WIN_FFI_DLL) $(NL_WIN_FFI_IMPORT) &: $(NL_WIN_FFI_OBJECTS) $(OBJ_DIR)/utf8.o $(OBJ_DIR)/diag_id.o $(NL_WIN_COMPAT_LIB) | $(BIN_DIR)
+	$(CC) -shared -o $(NL_WIN_FFI_DLL) $(filter-out $(NL_WIN_COMPAT_LIB),$^) \
+		-Wl,--export-all-symbols,--out-implib,$(NL_WIN_FFI_IMPORT) $(LDFLAGS)
+endif
+
+INTERPRETER = $(BIN_DIR)/nano$(EXE)
 INTERPRETER_OBJECTS = $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(OBJ_DIR)/nano_main.o $(OBJ_DIR)/proptest.o
 
 # Self-hosted components
@@ -1046,12 +1083,12 @@ test-units: test-wrapper-packaged-interpreter
 VMD_SOURCES = $(NANOVM_DIR)/vmd_protocol.c $(NANOVM_DIR)/vmd_client.c $(NANOVM_DIR)/vmd_server.c
 VMD_OBJECTS = $(patsubst $(NANOVM_DIR)/%.c,$(OBJ_DIR)/nanovm/%.o,$(VMD_SOURCES))
 
-nano_vm: $(BIN_DIR)/nano_vm
+nano_vm: $(BIN_DIR)/nano_vm$(EXE)
 
-$(BIN_DIR)/nano_vm: $(NANOVM_OBJECTS) $(NANOISA_OBJECTS) $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(OBJ_DIR)/nanovm/vmd_protocol.o $(OBJ_DIR)/nanovm/vmd_client.o $(OBJ_DIR)/nanovm/main.o $(FILE_CLI_OBJECT) $(FILE_PUBLIC_LIBRARY) lib/libnano_socket_runtime.a lib/libnano_services_runtime.a lib/libnano_websocket_runtime.a | bin
-	$(CC) $(CFLAGS) -o $@ $(NANOVM_OBJECTS) $(NANOISA_OBJECTS) $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) \
+$(BIN_DIR)/nano_vm$(EXE): $(NANOVM_OBJECTS) $(NANOISA_OBJECTS) $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(OBJ_DIR)/nanovm/vmd_protocol.o $(OBJ_DIR)/nanovm/vmd_client.o $(OBJ_DIR)/nanovm/main.o $(FILE_CLI_OBJECT) $(FILE_PUBLIC_LIBRARY) lib/libnano_socket_runtime.a lib/libnano_services_runtime.a lib/libnano_websocket_runtime.a $(NL_WIN_FFI_IMPORT) $(NL_WIN_FFI_DLL) | bin
+	$(CC) $(CFLAGS) -o $@ $(NANOVM_OBJECTS) $(NANOISA_OBJECTS) $(COMMON_OBJECTS) $(filter-out $(NL_WIN_FFI_OBJECTS),$(RUNTIME_OBJECTS)) \
 		$(OBJ_DIR)/nanovm/vmd_protocol.o $(OBJ_DIR)/nanovm/vmd_client.o \
-		$(OBJ_DIR)/nanovm/main.o $(FILE_CLI_OBJECT) $(FILE_PUBLIC_LIBRARY) lib/libnano_socket_runtime.a lib/libnano_services_runtime.a lib/libnano_websocket_runtime.a $(LDFLAGS) $(EXPORT_DYNAMIC_LDFLAGS)
+		$(OBJ_DIR)/nanovm/main.o $(FILE_CLI_OBJECT) $(FILE_PUBLIC_LIBRARY) lib/libnano_socket_runtime.a lib/libnano_services_runtime.a lib/libnano_websocket_runtime.a $(NL_WIN_FFI_LINK) $(LDFLAGS) $(EXPORT_DYNAMIC_LDFLAGS)
 
 nano_vmd: $(NANOVM_OBJECTS) $(NANOISA_OBJECTS) $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(VMD_OBJECTS) $(OBJ_DIR)/nanovm/vmd_main.o | bin
 	$(CC) $(CFLAGS) -o bin/$@ $(NANOVM_OBJECTS) $(NANOISA_OBJECTS) $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) \
@@ -1228,11 +1265,11 @@ test-borrow-contract-allocation: $(OBJ_DIR)/nanovirt/codegen_contract_allocation
 
 test-units: test-borrow-contract-allocation
 
-nano_virt: $(BIN_DIR)/nano_virt
+nano_virt: $(BIN_DIR)/nano_virt$(EXE)
 
-$(BIN_DIR)/nano_virt: $(NANOVIRT_OBJECTS) $(NANOVM_OBJECTS) $(NANOISA_OBJECTS) $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(OBJ_DIR)/nanovirt/main.o $(SERVICE_DRIVER_OBJECTS) $(FILE_PUBLIC_LIBRARY) lib/libnano_socket_runtime.a lib/libnano_services_runtime.a lib/libnano_websocket_runtime.a | bin
+$(BIN_DIR)/nano_virt$(EXE): $(NANOVIRT_OBJECTS) $(NANOVM_OBJECTS) $(NANOISA_OBJECTS) $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(OBJ_DIR)/nanovirt/main.o $(SERVICE_DRIVER_OBJECTS) $(FILE_PUBLIC_LIBRARY) lib/libnano_socket_runtime.a lib/libnano_services_runtime.a lib/libnano_websocket_runtime.a $(NL_WIN_FFI_IMPORT) $(NL_WIN_FFI_DLL) | bin
 	$(CC) $(CFLAGS) -o $@ $(NANOVIRT_OBJECTS) $(NANOVM_OBJECTS) $(NANOISA_OBJECTS) \
-		$(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(OBJ_DIR)/nanovirt/main.o $(SERVICE_DRIVER_OBJECTS) $(FILE_PUBLIC_LIBRARY) lib/libnano_socket_runtime.a lib/libnano_services_runtime.a lib/libnano_websocket_runtime.a $(LDFLAGS)
+		$(COMMON_OBJECTS) $(filter-out $(NL_WIN_FFI_OBJECTS),$(RUNTIME_OBJECTS)) $(OBJ_DIR)/nanovirt/main.o $(SERVICE_DRIVER_OBJECTS) $(FILE_PUBLIC_LIBRARY) lib/libnano_socket_runtime.a lib/libnano_services_runtime.a lib/libnano_websocket_runtime.a $(NL_WIN_FFI_LINK) $(LDFLAGS)
 
 $(OBJ_DIR)/nanovirt/main.o: $(NANOVIRT_DIR)/main.c $(NANOVIRT_DIR)/codegen.h | $(OBJ_DIR)/nanovirt
 	$(CC) $(CFLAGS) -c $< -o $@
@@ -3780,26 +3817,31 @@ rebuild: clean build
 # Stage 1: C Reference Compiler/Interpreter
 # ================================================
 
-.PHONY: stage1
+.PHONY: stage1 platform-release-binaries
 
 stage1: $(SENTINEL_STAGE1)
+
+# The binaries every release platform qualifies and packages (#1685):
+# compiler, FFI binding generator, interpreter, NanoISA compiler and VM.
+# scripts/release_platform_gate.py builds this target on each matrix leg.
+platform-release-binaries: $(SENTINEL_STAGE1) $(INTERPRETER) $(BIN_DIR)/nano_virt$(EXE) $(BIN_DIR)/nano_vm$(EXE)
 
 $(SENTINEL_STAGE1): $(COMPILER) $(FFI_BINDGEN)
 	@echo "✓ Stage 1 complete (C reference binaries)"
 	@touch $(SENTINEL_STAGE1)
 
 # Build C reference compiler (nanoc_c) - used by self-hosted version
-$(COMPILER_C): $(COMPILER_OBJECTS) | $(BIN_DIR)
+$(COMPILER_C): $(COMPILER_OBJECTS) $(NL_WIN_FFI_IMPORT) $(NL_WIN_FFI_DLL) | $(BIN_DIR)
 	@echo "Stage 1: Building C reference compiler..."
 	@# If objects were built with sanitizers/coverage, ensure we link with matching flags.
 	@if nm obj/lexer.o 2>/dev/null | grep -q "__asan"; then \
 		echo "  (Sanitizer instrumentation detected in objects - linking with sanitizer flags)"; \
-		$(CC) $(CFLAGS) $(SANITIZE_FLAGS) -o $(COMPILER_C) $(COMPILER_OBJECTS) $(LDFLAGS) $(SANITIZE_FLAGS); \
+		$(CC) $(CFLAGS) $(SANITIZE_FLAGS) -o $(COMPILER_C) $(filter-out $(NL_WIN_FFI_OBJECTS),$(COMPILER_OBJECTS)) $(NL_WIN_FFI_LINK) $(LDFLAGS) $(SANITIZE_FLAGS); \
 	elif ls obj/*.gcno >/dev/null 2>&1; then \
 		echo "  (Coverage instrumentation detected in objects - linking with coverage flags)"; \
-		$(CC) $(CFLAGS) $(COVERAGE_FLAGS) -o $(COMPILER_C) $(COMPILER_OBJECTS) $(LDFLAGS) $(COVERAGE_FLAGS); \
+		$(CC) $(CFLAGS) $(COVERAGE_FLAGS) -o $(COMPILER_C) $(filter-out $(NL_WIN_FFI_OBJECTS),$(COMPILER_OBJECTS)) $(NL_WIN_FFI_LINK) $(LDFLAGS) $(COVERAGE_FLAGS); \
 	else \
-		$(CC) $(CFLAGS) -o $(COMPILER_C) $(COMPILER_OBJECTS) $(LDFLAGS); \
+		$(CC) $(CFLAGS) -o $(COMPILER_C) $(filter-out $(NL_WIN_FFI_OBJECTS),$(COMPILER_OBJECTS)) $(NL_WIN_FFI_LINK) $(LDFLAGS); \
 	fi
 	@echo "✓ C Compiler: $(COMPILER_C)"
 
@@ -3812,6 +3854,9 @@ $(COMPILER): $(COMPILER_C) | $(BIN_DIR)
 	@if [ -f $(SENTINEL_BOOTSTRAP3) ] && [ -f $(NANOC_STAGE2) ]; then \
 		ln -sf nanoc_stage2 $(COMPILER); \
 		echo "✓ Compiler: $(COMPILER) -> nanoc_stage2 (self-hosted)"; \
+	elif [ "$(NL_WINDOWS)" = 1 ]; then \
+		cp -f $(COMPILER_C) $(COMPILER); \
+		echo "✓ Compiler: $(COMPILER) (copy of $(COMPILER_C), C reference)"; \
 	else \
 		ln -sf nanoc_c $(COMPILER); \
 		echo "✓ Compiler: $(COMPILER) -> $(COMPILER_C) (C reference)"; \
@@ -3825,8 +3870,8 @@ endif
 # Interpreter removed - NanoLang is a compiled language
 
 # Interpreter binary: bin/nano runs programs directly via the tree-walking interpreter
-$(INTERPRETER): $(INTERPRETER_OBJECTS) | $(BIN_DIR)
-	$(CC) $(CFLAGS) -o $(INTERPRETER) $(INTERPRETER_OBJECTS) $(LDFLAGS)
+$(INTERPRETER): $(INTERPRETER_OBJECTS) $(NL_WIN_FFI_IMPORT) $(NL_WIN_FFI_DLL) | $(BIN_DIR)
+	$(CC) $(CFLAGS) -o $(INTERPRETER) $(filter-out $(NL_WIN_FFI_OBJECTS),$(INTERPRETER_OBJECTS)) $(NL_WIN_FFI_LINK) $(LDFLAGS)
 	@echo "✓ Interpreter: $(INTERPRETER)"
 
 # REPL binary: bin/nanolang-repl — interactive read-eval-print loop
@@ -4647,6 +4692,19 @@ $(OBJ_DIR)/eval: | $(OBJ_DIR)
 
 $(BIN_DIR):
 	mkdir -p $(BIN_DIR)
+
+ifeq ($(NL_WINDOWS),1)
+# Every link names $(NL_WIN_COMPAT_LIB) through LDFLAGS and every object or
+# binary waits on $(OBJ_DIR) or $(BIN_DIR), so the archive exists before any
+# link without editing each rule.
+$(OBJ_DIR) $(BIN_DIR): | $(NL_WIN_COMPAT_LIB)
+
+$(NL_WIN_COMPAT_LIB): $(NL_WIN_COMPAT_DIR)/nl_posix_compat.c $(NL_WIN_COMPAT_DIR)/nl_posix_compat.h $(wildcard $(NL_WIN_COMPAT_DIR)/include/*.h $(NL_WIN_COMPAT_DIR)/include/*/*.h)
+	@mkdir -p $(dir $@)
+	$(CC) $(filter-out -MMD -MP,$(CFLAGS)) -c $(NL_WIN_COMPAT_DIR)/nl_posix_compat.c -o $(@:.a=.o)
+	rm -f $@
+	$(AR) rcs $@ $(@:.a=.o)
+endif
 
 $(BUILD_DIR):
 	mkdir -p $(BUILD_DIR)
@@ -6988,6 +7046,15 @@ test-release-platform-gate:
 test-quick test-units: test-examples-index
 test-examples-index:
 	python3 -m unittest -v tests.test_examples_index
+.PHONY: test-posix-compat
+# I check the POSIX contract my toolchain relies on (#1685): spawn/wait/kill,
+# sh-backed system/popen, rename over an existing file, memstreams, *at()
+# directory descriptors, sockets and poll. On Windows this exercises
+# src/platform/windows; elsewhere the native libc must agree.
+test-quick test-units: test-posix-compat
+test-posix-compat: $(if $(NL_WINDOWS),$(NL_WIN_COMPAT_LIB)) | $(OBJ_DIR)
+	$(CC) $(CFLAGS) -o $(OBJ_DIR)/test_posix_compat$(EXE) tests/platform/test_posix_compat.c $(LDFLAGS)
+	$(OBJ_DIR)/test_posix_compat$(EXE)
 
 .PHONY: test-one-ir-product-invariants
 # I attach this to test-quick too, because my hosted CI runs test-quick and not test-units; it takes under a second.

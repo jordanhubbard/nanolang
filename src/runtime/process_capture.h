@@ -71,6 +71,9 @@ static inline DynArray* nl_process_run_capture(const char* command) {
         if (err >= 0) close(err);
         return nl_process_capture_error(result, "I could not create capture files");
     }
+#ifdef _WIN32
+    pid_t child = nl_win_spawn_shell(command, out, err);
+#else
     pid_t child = fork();
     if (child == 0) {
         if (dup2(out, STDOUT_FILENO) < 0 || dup2(err, STDERR_FILENO) < 0) _exit(127);
@@ -81,6 +84,7 @@ static inline DynArray* nl_process_run_capture(const char* command) {
         (void)diagnostic_written;
         _exit(127);
     }
+#endif
     if (child < 0) {
         close(out); close(err);
         return nl_process_capture_error(result, "I could not start the command");

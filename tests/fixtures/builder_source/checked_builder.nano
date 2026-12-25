@@ -1,0 +1,31 @@
+module "std/collections/stringbuilder.nano" as Builder
+
+fn checked_builder() -> bool {
+    let builder: Builder.StringBuilder = (Builder.sb_with_capacity 1)
+    let alias: Builder.StringBuilder = (Builder.sb_append builder "alpha")
+    assert (== (Builder.sb_capacity alias) 16)
+    let marked: Builder.StringBuilder = (Builder.sb_append_char alias 33)
+    assert (== (Builder.sb_length builder) 6)
+    let snapshot: string = (Builder.sb_to_string builder)
+    let cleared: Builder.StringBuilder = (Builder.sb_clear marked)
+    assert (== (Builder.sb_to_string alias) "")
+    (Builder.sb_free cleared)
+    (Builder.sb_free builder)
+    assert (== (Builder.sb_length alias) 0)
+    assert (== (Builder.sb_capacity builder) 0)
+    let ignored: Builder.StringBuilder = (Builder.sb_append alias "ignored")
+    assert (== (Builder.sb_to_string ignored) "")
+    let fresh: Builder.StringBuilder = (Builder.sb_new)
+    assert (== (Builder.sb_capacity fresh) 256)
+    (Builder.sb_free fresh)
+    return (== snapshot "alpha!")
+}
+
+shadow checked_builder {
+    assert (checked_builder)
+}
+
+fn main() -> int {
+    assert (checked_builder)
+    return 0
+}

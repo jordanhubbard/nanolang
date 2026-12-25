@@ -8,6 +8,7 @@
 
 /* usleep(), kill(), fork(), pipe(), exec*() need _GNU_SOURCE */
 
+#include "runtime/ffi_path.h"
 #include "../nanoisa/service_bindings_module.h"
 #include "vm_ffi_private.h"
 #include "vm_ffi_arrays.h"
@@ -47,7 +48,7 @@ bool vm_ffi_load_import(const NvmModule *module, uint32_t import_idx) {
     const NvmImportEntry *imp = &module->imports[import_idx];
     const char *name = nvm_get_string(module, imp->module_name_idx);
     if (imp->kind == NVM_IMPORT_ARTIFACT) {
-        if (!name || name[0] != '/' ||
+        if (!nl_ffi_artifact_absolute(name) ||
             strlen(name) != nvm_get_string_len(module, imp->module_name_idx)) return false;
         if (!ffi_loader_is_initialized()) ffi_loader_init(false);
         return ffi_loader_open(name, name);
@@ -290,10 +291,10 @@ static void ffi_fill_slot(FfiArgSlot *slot, const NanoValue *v, uint8_t tag) {
         slot->f = 0.0;
         switch (tag) {
             case TAG_BOOL:
-                slot->i = (long)(v->as.boolean ? 1 : 0);
+                slot->i = v->as.boolean ? 1 : 0;
                 break;
             default: /* TAG_INT, TAG_OPAQUE */
-                slot->i = (long)(intptr_t)v->as.i64;
+                slot->i = v->as.i64;
                 break;
         }
     }

@@ -30,8 +30,9 @@ int main(void) {
     assert(status != -1 && WIFEXITED(status) && WEXITSTATUS(status) == 0);
     assert(access("sentinel", F_OK) != 0);
 
-    char small[4] = {0};
+    char small[4] = "ok";
     assert(!module_append_path_flag(small, sizeof(small), "", "too long"));
+    assert(strcmp(small, "ok") == 0);
     assert(chdir(previous) == 0);
     free(previous);
     assert(rmdir(directory) == 0);

@@ -1,4 +1,5 @@
 #include "runtime/shadow_timeout.h"
+#include "runtime/ffi_path.h"
 #include "nanolang.h"
 #include "module_builder.h"
 #include "nanovirt/codegen.h"
@@ -142,12 +143,8 @@ bool build_ffi_modules(ModuleList *modules, FfiBinding *bindings) {
                 if (ok) {
                     *end = '\0';
                     char library[1024];
-#ifdef __APPLE__
-                    const char *extension = "dylib";
-#else
-                    const char *extension = "so";
-#endif
-                    int n = snprintf(library, sizeof(library), "%s/lib%s.%s", generation, meta->name, extension);
+                    int n = snprintf(library, sizeof(library), "%s/lib%s.%s", generation,
+                                     meta->name, NL_FFI_LIBRARY_EXTENSION);
                     ok = n > 0 && (size_t)n < sizeof(library);
                     if (ok) {
                         bindings[i].artifact = realpath(library, NULL);
@@ -167,8 +164,25 @@ bool build_ffi_modules(ModuleList *modules, FfiBinding *bindings) {
     return true;
 }
 
-bool check_shadows(ASTNode *program, Environment *env, ModuleList *modules,
-                           const char *input, FfiBinding *bindings, bool include_imports) {
+/* I execute only verified shadow bytecode. My caller owns supervision. */
+static bool execute_shadow_module(NvmModule *tests, Environment *env) {
+    vm_ffi_set_env(env);
+    VmState vm;
+    vm_init(&vm, tests);
+    VmResult status = vm_execute(&vm);
+    if (status != VM_OK) {
+        fprintf(stderr, "I failed a shadow: %s\n", vm.error_msg[0] ? vm.error_msg : vm_error_string(status));
+        if (status == VM_ERR_ASSERT_FAILED) vm_stack_trace(&vm, stderr);
+    }
+    if (vm.cop_pid > 0) vm_ffi_cop_stop(&vm);
+    vm_destroy(&vm);
+    vm_ffi_shutdown();
+    return status == VM_OK;
+}
+
+static bool run_shadows(ASTNode *program, Environment *env, ModuleList *modules,
+                        const char *input, FfiBinding *bindings, bool include_imports,
+                        bool already_supervised) {
     int shadow_seconds = nl_shadow_timeout_seconds(10);
     if (shadow_seconds < 0) return false;
     bool present = false;
@@ -192,6 +206,11 @@ bool check_shadows(ASTNode *program, Environment *env, ModuleList *modules,
         nvm_module_free(tests.module);
         return false;
     }
+    if (already_supervised) {
+        bool passed = execute_shadow_module(tests.module, env);
+        nvm_module_free(tests.module);
+        return passed;
+    }
     int completion[2];
     if (pipe(completion) != 0) {
         fprintf(stderr, "I could not create the shadow completion channel\n");
@@ -208,26 +227,22 @@ bool check_shadows(ASTNode *program, Environment *env, ModuleList *modules,
         return false;
     }
     fflush(NULL);
+#ifdef _WIN32
+    /* Windows has no fork: a fresh copy of me reaches this point and runs the
+     * shadows, sharing only the completion channel (#1685). */
+    pid_t child = nl_win_fork_reexec("nano-virt-shadows", &completion[1], 1);
+#else
     pid_t child = fork();
+#endif
     if (child == 0) {
         close(completion[0]);
         /* I bound test execution, not its authority: this is not a sandbox. */
         signal(SIGALRM, SIG_DFL);
         alarm((unsigned)shadow_seconds);
         if (dup2(STDERR_FILENO, STDOUT_FILENO) < 0) _exit(1);
-        vm_ffi_set_env(env);
-        VmState vm;
-        vm_init(&vm, tests.module);
-        VmResult status = vm_execute(&vm);
-        if (status != VM_OK) {
-            fprintf(stderr, "I failed a shadow: %s\n", vm.error_msg[0] ? vm.error_msg : vm_error_string(status));
-            if (status == VM_ERR_ASSERT_FAILED) vm_stack_trace(&vm, stderr);
-        }
-        if (vm.cop_pid > 0) vm_ffi_cop_stop(&vm);
-        vm_destroy(&vm);
-        vm_ffi_shutdown();
+        bool passed = execute_shadow_module(tests.module, env);
         unsigned char done = 1;
-        bool completed = status == VM_OK && write(completion[1], &done, 1) == 1;
+        bool completed = passed && write(completion[1], &done, 1) == 1;
         close(completion[1]);
         fflush(NULL);
         _exit(completed ? 0 : 1);
@@ -278,6 +293,11 @@ bool check_shadows(ASTNode *program, Environment *env, ModuleList *modules,
     return true;
 }
 
+bool check_shadows(ASTNode *program, Environment *env, ModuleList *modules,
+                   const char *input, FfiBinding *bindings, bool include_imports) {
+    return run_shadows(program, env, modules, input, bindings, include_imports, false);
+}
+
 /* I select the callback-aware VM only for module graphs declaring retained
  * foreign policies. I never retry a failed shadow in a different backend. */
 int check_callback_shadows(ASTNode *program, Environment *env, ModuleList *modules,
@@ -298,8 +318,15 @@ int check_callback_shadows(ASTNode *program, Environment *env, ModuleList *modul
     if (!needed) return 0;
     FfiBinding *bindings = calloc((size_t)modules->count, sizeof(*bindings));
     if (!bindings) return -1;
+#ifdef _WIN32
+    /* I am already in nanoc's supervised child. A second re-exec would
+     * re-enter nanoc before reaching NanoVirt's shadow call site. */
+    const bool already_supervised = true;
+#else
+    const bool already_supervised = false;
+#endif
     bool passed = build_ffi_modules(modules, bindings) &&
-        check_shadows(program, env, modules, input, bindings, include_imports);
+        run_shadows(program, env, modules, input, bindings, include_imports, already_supervised);
     free_ffi_bindings(bindings, modules->count);
     return passed ? 1 : -1;
 }

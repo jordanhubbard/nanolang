@@ -8,6 +8,7 @@
 
 #define _POSIX_C_SOURCE 200809L
 
+#include "runtime/ffi_path.h"
 #include "service_bindings_module.h"
 #include "verifier.h"
 #include "portable_read_catalog.h"
@@ -457,7 +458,7 @@ static NvmVerifyResult verify_module_contracts_and_imports(const NvmModule *mod)
             return fail("import[%u] has unknown kind %u", i, imp->kind);
         if (imp->kind == NVM_IMPORT_ARTIFACT) {
             const char *path = nvm_get_string(mod, imp->module_name_idx);
-            if (!path || path[0] != '/' || strlen(path) != nvm_get_string_len(mod, imp->module_name_idx))
+            if (!nl_ffi_artifact_absolute(path) || strlen(path) != nvm_get_string_len(mod, imp->module_name_idx))
                 return fail("import[%u] artifact path must be absolute and contain no NUL", i);
         }
         if (imp->return_type >= TAG_COUNT)

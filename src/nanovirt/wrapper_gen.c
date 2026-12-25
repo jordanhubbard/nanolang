@@ -97,7 +97,7 @@ static char *find_obj_dir(void) {
             }
         }
     }
-#elif defined(__linux__)
+#elif defined(__linux__) || defined(_WIN32)
     {
         ssize_t len = readlink("/proc/self/exe", exe_path, sizeof(exe_path) - 1);
         if (len > 0) {

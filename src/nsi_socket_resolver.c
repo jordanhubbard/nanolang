@@ -17,7 +17,9 @@
 #include <mach-o/dyld.h>
 #endif
 
+#ifndef _WIN32
 extern char **environ;
+#endif
 bool nl_socket_resolver_path(char *out,size_t capacity) {
     char candidate[4096],resolved[4096];
     const char *explicit_path=getenv("NANOLANG_RESOLVER"),*root=getenv("NANOLANG_ROOT");
@@ -33,7 +35,7 @@ bool nl_socket_resolver_path(char *out,size_t capacity) {
 #ifdef __APPLE__
         uint32_t size=sizeof candidate;
         if(_NSGetExecutablePath(candidate,&size))return false;
-#elif defined(__linux__)
+#elif defined(__linux__) || defined(_WIN32)
         ssize_t size=readlink("/proc/self/exe",candidate,sizeof candidate-1);
         if(size<0 || (size_t)size>=sizeof candidate-1)return false;
         candidate[size]=0;
