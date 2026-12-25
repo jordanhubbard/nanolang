@@ -5182,3 +5182,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 
 - [2026-12-25T09:58:10Z] I enforce exact character host imports and preserve explicit foreign callees in NanoISA (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T09:59:46Z] I verify fresh Stage 1 and Stage 2 compilers against my uppercase condition and original constants fixture contracts (#1107). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-25T09:57:34Z] I run my scalar arithmetic gate with bare byte, retain the array_pop refusal, and build the AOT runtime for my array-alias gate (#1102). (task:01a274ef, by:Software Engineer/software_engineer)

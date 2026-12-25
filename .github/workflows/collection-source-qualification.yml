@@ -53,6 +53,7 @@ on:
       - tests/test_source_checker_component.py
       - tests/test_u8_argument_contracts.py
       - tests/test_byte_alias_contracts.py
+      - tests/test_u8_scalar_arithmetic_source.py
       - tests/test_embedded_nano_identifiers.py
       - tests/nanoisa/fixture_identifier_lexer.c
       - scripts/check_embedded_nano_identifiers.py
@@ -528,6 +529,8 @@ jobs:
           export NANO_NATIVE_TEST_CC="$CC" NANO_SHADOW_TRACE=1
           evidence=.test_output/collection-qualification
           status=0
+          NANO_SHADOW_TIMEOUT_SECONDS=120 make -f Makefile.gnu -j2 CC="$CC" test-u8-scalar-arithmetic-source \
+            2>&1 | tee "$evidence/byte-alias-scalar-arithmetic.log" || status=1
           if NANO_SHADOW_TIMEOUT_SECONDS=120 make -f Makefile.gnu -j2 CC="$CC" bin/nanoc_match_or_source \
               2>&1 | tee "$evidence/byte-alias-source-build.log"; then
             env -u NANO_SHADOW_TIMEOUT_SECONDS make -f Makefile.gnu -j2 CC="$CC" test-byte-alias-contracts \
