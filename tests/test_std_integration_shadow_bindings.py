@@ -9,7 +9,7 @@ import sys
 import tempfile
 import unittest
 
-from tests.native_process import native_link_flags, run_captured
+from tests.native_process import native_compile_timeout, native_link_flags, run_captured
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -220,20 +220,149 @@ shadow main { assert (== (main) 0) }
         self.record_products(self.product)
         self.assertRegex(assembly, rf"(?m)^\.import_kind {index} artifact$")
 
+    def translate_sanitized(self, module, generated, native, *, producer=False):
+        timeout = native_compile_timeout() if producer else 120
+        self.checked("translate-native", [TRANSLATOR, module, "-o", generated], timeout=timeout)
+        compiler = shlex.split(os.environ.get("NANO_NATIVE_TEST_CC", os.environ.get("CC", "cc")))
+        flags = ["-O1", "-g"]
+        if producer:
+            # I use sanitizer callbacks to keep the generated compiler within the host build budget.
+            version = self.checked("identify-cc", [*compiler, "--version"]).stdout
+            outline = ("-fsanitize-address-outline-instrumentation" if "clang" in version else
+                       "--param=asan-instrumentation-with-call-threshold=0")
+            flags = ["-O0", "-g0", outline]
+        self.checked("link-sanitized", [*compiler, "-std=c11", *flags, "-Wall", "-Wextra", "-Werror",
+                     "-fsanitize=address,undefined", "-fno-sanitize-recover=all", generated, RUNTIME,
+                     "-lm", *native_link_flags(), *(["-Wl,--export-dynamic", "-ldl"]
+                     if sys.platform.startswith("linux") else []), "-o", native], timeout=timeout)
+
+    def run_sanitized(self, native, *args, vm="/absent"):
+        return self.checked("run-sanitized", [native, *args], env={**os.environ, "NANO_VM": str(vm),
+                            "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1",
+                            "UBSAN_OPTIONS": "halt_on_error=1"})
+
     def test_original_all_imports_vm_and_sanitized_native(self):
         emitted = self.execute(self.original("tests/test_all_imports.nano"))
         for target in ("set_env", "walkdir", "normalize"):
             self.assertRegex(emitted.stderr, rf"(?m)^I am testing shadow \w+_{re.escape(target)}$")
         self.assertIn("I am testing shadow main\n", emitted.stderr)
         generated, native = self.work / "program.c", self.work / "program"
-        self.checked("translate-native", [TRANSLATOR, self.product, "-o", generated])
-        compiler = shlex.split(os.environ.get("NANO_NATIVE_TEST_CC", os.environ.get("CC", "cc")))
-        self.checked("link-sanitized", [*compiler, "-std=c11", "-O1", "-g", "-Wall", "-Wextra", "-Werror",
-                     "-fsanitize=address,undefined", "-fno-sanitize-recover=all", generated, RUNTIME,
-                     "-lm", *native_link_flags(), *(["-Wl,--export-dynamic", "-ldl"]
-                     if sys.platform.startswith("linux") else []), "-o", native], timeout=120)
-        result = self.checked("run-sanitized", [native], env={**os.environ, "NANO_VM": "/absent",
-                              "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1",
-                              "UBSAN_OPTIONS": "halt_on_error=1"})
+        self.translate_sanitized(self.product, generated, native)
+        result = self.run_sanitized(native)
         self.assertEqual(result.stdout + result.stderr, "")
         self.record_products(self.product, generated, native)
+
+    def bound_copy(self, fixture):
+        source = (ROOT / self.original(fixture)).read_text()
+        original_fs_import = 'from "modules/std/fs.nano" import walkdir, glob, normalize\n'
+        source = source.replace(original_fs_import, original_fs_import.rstrip() + ", path_join\n")
+        helpers = ['from "modules/std/result.nano" import Result\n']
+        for suffix, kind, example, default, ok_check, err_check in (
+            ("int", "int", "12", "0", "(unwrap_int ok) 12", "(unwrap_int err) 0"),
+            ("string", "string", '"hello"', '""', '(unwrap_string ok) "hello"', '(unwrap_string err) ""'),
+            ("ints", "array<int>", "[12]", "[]", "(at (unwrap_ints ok) 0) 12",
+             "(array_length (unwrap_ints err)) 0"),
+        ):
+            helpers.append(f"""
+fn is_ok_{suffix}(result: Result<{kind}, string>) -> bool {{
+    return match result {{
+        Ok(item) => true
+        Err(item) => false
+    }}
+}}
+
+shadow is_ok_{suffix} {{
+    let ok: Result<{kind}, string> = Result.Ok {{ value: {example} }}
+    let err: Result<{kind}, string> = Result.Err {{ error: "error" }}
+    assert (is_ok_{suffix} ok)
+    assert (not (is_ok_{suffix} err))
+}}
+
+fn unwrap_{suffix}(result: Result<{kind}, string>) -> {kind} {{
+    return match result {{
+        Ok(item) => item.value
+        Err(item) => {default}
+    }}
+}}
+
+shadow unwrap_{suffix} {{
+    let ok: Result<{kind}, string> = Result.Ok {{ value: {example} }}
+    let err: Result<{kind}, string> = Result.Err {{ error: "error" }}
+    assert (== {ok_check})
+    assert (== {err_check})
+}}
+""")
+        for old, new in {
+            "(result_is_ok ri)": "(is_ok_int ri)",
+            "(result_is_ok rs)": "(is_ok_string rs)",
+            "(result_is_ok ra)": "(is_ok_ints ra)",
+            "(result_is_err rs_trunc)": "(not (is_ok_string rs_trunc))",
+            "(result_unwrap ri)": "(unwrap_int ri)",
+            "(result_unwrap rs)": "(unwrap_string rs)",
+            "(result_unwrap ra)": "(unwrap_ints ra)",
+        }.items():
+            self.assertEqual(source.count(old), 1)
+            source = source.replace(old, new)
+        copy = self.work / Path(fixture).name
+        copy.write_text(source.replace("\nfn array_contains_string", "\n" + "".join(helpers)
+                                       + "\nfn array_contains_string", 1))
+        return copy
+
+    def qualify_bound_shadows(self, fixture):
+        source = self.bound_copy(fixture)
+        shadow = self.work / "shadows.nvm"
+        wrapper = self.work / "capture-vm"
+        wrapper.write_text(f"""#!{sys.executable}
+import os
+import shutil
+import sys
+
+if len(sys.argv) != 3 or sys.argv[1] != "--check-shadows":
+    sys.exit("I require the selected shadow invocation.")
+shutil.copyfile(sys.argv[2], {str(shadow)!r})
+os.execv({str(VM)!r}, [{str(VM)!r}, *sys.argv[1:]])
+""")
+        wrapper.chmod(0o700)
+        emitted = run(self.work, "emit-and-capture", [VM, self.producer, "--", source,
+                      "--emit-nvm", "-o", self.product], env={**self.env, "NANO_VM": str(wrapper)},
+                      timeout=120)
+        self.assertEqual(emitted.returncode, 0, emitted.stdout + emitted.stderr)
+        for target in ("std_env_get_set_unset", "std_fs_walkdir_glob_normalize",
+                       "std_binary_int_and_string", "std_binary_int_array"):
+            self.assertIn(f"I am testing shadow {target}\n", emitted.stderr)
+        self.checked("verify-shadow", [VM, "--verify-only", shadow])
+        self.checked("run-shadow-vm", [VM, "--check-shadows", shadow])
+        before = shadow.read_bytes()
+        generated, native = self.work / "shadows.c", self.work / "shadows"
+        generated.write_bytes(b"int main(void) { return 17; }\n")
+        previous = generated.read_bytes()
+        if os.environ.get("NANO_STD_SHADOW_BASELINE") == "1":
+            result = run(self.work, "refused-native", [TRANSLATOR, shadow, "-o", generated])
+            self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+            self.assertIn("I cannot join proved finite storage with unproved payload provenance",
+                          result.stderr)
+            self.assertEqual(generated.read_bytes(), previous)
+            self.record_products(source, shadow, generated)
+            return
+        self.translate_sanitized(shadow, generated, native)
+        result = self.run_sanitized(native)
+        self.assertEqual(result.stdout + result.stderr, "")
+        self.assertEqual(shadow.read_bytes(), before)
+        self.record_products(source, self.product, shadow, generated, native)
+
+    def test_bound_selfhost_shadows(self):
+        self.qualify_bound_shadows("tests/selfhost/test_std_modules_env_fs_binary.nano")
+
+    def test_bound_fs_shadows(self):
+        self.qualify_bound_shadows("tests/test_std_modules_env_process_fs_binary.nano")
+
+
+    def test_verified_producer_sanitized_native(self):
+        generated, native = self.work / "producer.c", self.work / "producer"
+        self.translate_sanitized(self.producer, generated, native, producer=True)
+        self.run_sanitized(native, "examples/language/nl_hello.nano", "--emit-nvm",
+                           "-o", self.product, vm=VM)
+        self.checked("verify-produced-module", [VM, "--verify-only", self.product])
+        result = self.checked("run-produced-module", [VM, self.product])
+        self.assertEqual(result.stdout, "Hello from NanoLang!\n")
+        self.record_products(self.producer, generated, native, self.product)

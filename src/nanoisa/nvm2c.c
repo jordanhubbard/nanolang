@@ -1344,6 +1344,18 @@ typedef struct {
     int set;
 } Nvm2cSimJoin;
 
+/* I admit exact integer-array storage into an already finite array carrier.
+ * Other array kinds and unproved boxed values keep their original masks. */
+static int finite_array_carrier(uint16_t tags) {
+    return variant_payload_tags(tags) && (tags & (1u << TAG_ARRAY));
+}
+
+static uint16_t join_operand_tags(Nvm2cSimSlot slot, uint16_t peer_tags) {
+    if (slot.kind == NVM2C_VK_ARR && finite_array_carrier(peer_tags))
+        return 1u << TAG_ARRAY;
+    return slot.scalar_tags;
+}
+
 static int sim_join(Nvm2cBuf *b, uint32_t idx, size_t target, Nvm2cSimJoin *join,
                     const Nvm2cSimSlot *stack, int sp, Nvm2cFacts *facts) {
     Nvm2cScalarJoin *plan = b->scalar_joins;
@@ -1362,7 +1374,7 @@ static int sim_join(Nvm2cBuf *b, uint32_t idx, size_t target, Nvm2cSimJoin *join
             memcpy(join->slots, stack, (size_t)sp * sizeof *stack);
             for (int i = 0; i < sp; ++i) {
                 if (plan && plan->tags[i]) {
-                    uint16_t tags = plan->tags[i] | stack[i].scalar_tags;
+                    uint16_t tags = plan->tags[i] | join_operand_tags(stack[i], plan->tags[i]);
                     if (!optional_scalar_tags(tags) && !boxed_carrier_tags(tags)) {
                         if (!facts->final && optional_scalar_tags(plan->tags[i]) &&
                             (tags & NVM2C_SCALAR_UNKNOWN) &&
@@ -1419,7 +1431,8 @@ static int sim_join(Nvm2cBuf *b, uint32_t idx, size_t target, Nvm2cSimJoin *join
         uint8_t array_payload = join->slots[i].array_payload_kind == stack[i].array_payload_kind
             ? stack[i].array_payload_kind : 0;
         join->slots[i].array_payload_kind = array_payload;
-        uint16_t tags = join->slots[i].scalar_tags | stack[i].scalar_tags;
+        uint16_t tags = join_operand_tags(join->slots[i], stack[i].scalar_tags) |
+                        join_operand_tags(stack[i], join->slots[i].scalar_tags);
         if ((boxed_carrier_tags(join->slots[i].scalar_tags) || boxed_carrier_tags(stack[i].scalar_tags)) &&
             !boxed_carrier_tags(tags)) {
             nvm2c_fail(b, "I cannot join proved finite storage with unproved payload provenance");
@@ -4216,6 +4229,12 @@ static int record_join_storage(Nvm2cBuf *b, uint32_t idx, Nvm2cStack *joins, uin
     return 1;
 }
 
+static int box_join_edge(NvmShapeKind destination, uint8_t kind, uint16_t tags) {
+    return destination == NVM_SHAPE_OPTIONAL &&
+        (scalar_kind_tags(kind) != NVM2C_SCALAR_UNKNOWN ||
+         (kind == NVM2C_VK_ARR && finite_array_carrier(tags)));
+}
+
 /* I normalize only the taken edge, preserving a conditional's fallthrough
  * stack. Parallel join assignments then retain their existing cycle safety. */
 static int record_join(Nvm2cBuf *b, uint32_t idx, Nvm2cStack *joins, uint8_t *set,
@@ -4227,11 +4246,12 @@ static int record_join(Nvm2cBuf *b, uint32_t idx, Nvm2cStack *joins, uint8_t *se
         nvm2c_fail(b, "I found inconsistent classified join height in function %u", idx);
         return 0;
     }
+    Nvm2cScalarJoin *plan = b->scalar_joins;
+    while (plan && (plan->function != idx || plan->target != target)) plan = plan->next;
     int needed = 0;
     for (int i = 0; i < stack->sp; ++i) {
         NvmShapeKind destination = nvm_shape_kind(&b->shapes, shape->shapes[i]);
-        if ((scalar_kind_tags(stack->kinds[i]) != NVM2C_SCALAR_UNKNOWN &&
-             destination == NVM_SHAPE_OPTIONAL) ||
+        if (box_join_edge(destination, stack->kinds[i], plan ? plan->tags[i] : 0) ||
             (stack->kinds[i] == NVM2C_VK_VALUE &&
              (destination == NVM_SHAPE_BOOL || destination == NVM_SHAPE_INT))) needed = 1;
     }
@@ -4270,13 +4290,17 @@ static int record_join(Nvm2cBuf *b, uint32_t idx, Nvm2cStack *joins, uint8_t *se
             edge.slots[i] = integer; edge.kinds[i] = NVM2C_VK_INT;
             continue;
         }
-        if (scalar_kind_tags(edge.kinds[i]) == NVM2C_SCALAR_UNKNOWN ||
-            nvm_shape_kind(&b->shapes, shape->shapes[i]) != NVM_SHAPE_OPTIONAL) continue;
+        if (!box_join_edge(nvm_shape_kind(&b->shapes, shape->shapes[i]), edge.kinds[i],
+                           plan ? plan->tags[i] : 0)) continue;
         if ((size_t)edge.next_value >= edge.capacity) {
             nvm2c_fail(b, "I cannot represent another tagged join temporary"); break;
         }
         int value = edge.next_value++;
-        if (edge.kinds[i] == NVM2C_VK_STR)
+        if (edge.kinds[i] == NVM2C_VK_ARR) {
+            char expression[96];
+            scalar_value_expression(b, expression, sizeof expression, edge.kinds[i], edge.slots[i]);
+            nvm2c_printf(b, "    v[%d] = %s;\n", value, expression);
+        } else if (edge.kinds[i] == NVM2C_VK_STR)
             nvm2c_printf(b, "    v[%d] = (nmap_value){5, 0, (char *)s[%d]};\n", value, edge.slots[i]);
         else if (edge.kinds[i] == NVM2C_VK_FLOAT)
             nvm2c_printf(b, "    v[%d] = nvalue_from_float(f[%d]);\n", value, edge.slots[i]);
