@@ -26,3 +26,10 @@ at that pin, at my baseline `7b03370e2`, and on my work branch. I retain my
 with the missing trim/join adapters and unsupported case opcodes. I retain the
 [`8a74e6478` split-to-sort replay](https://github.com/jordanhubbard/nanolang/issues/1106)
 where my VM executes and my translator refuses `STR_SPLIT`.
+
+I rebuild the C, VM and native translator tools at `4993e8296` on Ubuntu 24.04.
+My C seed and NanoVM execute my complete string fixture with identical stdout.
+My translator refuses its module at `vm_str_trim_left` and refuses the
+split-to-sort module at opcode `STR_SPLIT (0x4D)`. My two seed routes execute
+that production sort program successfully. I retain the local logs and provider
+hashes under `/tmp/nanolang-1106`.

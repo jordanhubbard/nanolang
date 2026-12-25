@@ -3663,6 +3663,52 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
             if (strcmp(env_array_operation(env, expr), "reduce") == 0)
                 return check_reduce_call(expr, env);
 
+            /* I keep these existing string builtins exact after lexical binding. */
+            if (strncmp(expr->as.call.name, "str_", 4) == 0) {
+                const char *name = expr->as.call.name;
+                static const char *const unary[] = {
+                    "str_trim_left", "str_trim_right", "str_to_lower", "str_to_upper",
+                };
+                bool split = strcmp(name, "str_split") == 0;
+                bool join = strcmp(name, "str_join") == 0;
+                int arity = split || join ? 2 : strcmp(name, "str_replace") == 0 ? 3 : 0;
+                for (size_t i = 0; i < sizeof unary / sizeof unary[0]; ++i) {
+                    if (strcmp(name, unary[i]) == 0) arity = 1;
+                }
+                if (arity) {
+                    Function *definition = env_get_function_at(env, name, expr->line, expr->column);
+                    if (!definition || (!definition->body && !definition->is_extern)) {
+                        bool valid = expr->as.call.arg_count == arity;
+                        for (int i = 0; i < expr->as.call.arg_count; ++i) {
+                            ASTNode *argument = expr->as.call.args[i];
+                            bool receiver = join && i == 0;
+                            if (receiver && argument->type == AST_ARRAY_LITERAL &&
+                                argument->as.array_literal.element_count == 0)
+                                argument->as.array_literal.element_type = TYPE_STRING;
+                            Type actual = check_expression(argument, env);
+                            bool exact = receiver ? actual == TYPE_ARRAY &&
+                                infer_array_element_type(argument, env) == TYPE_STRING :
+                                actual == TYPE_STRING;
+                            valid = valid && exact;
+                        }
+                        if (!valid) {
+                            emit_context_error("E001 TYPE MISMATCH", expr->line, expr->column, 1,
+                                "I require exact string stdlib arity and STRING operands, with ARRAY<STRING> for the join receiver.",
+                                "Use the declared builtin argument types and count.");
+                            return TYPE_UNKNOWN;
+                        }
+                        if (split && value_context && value_context->base_type == TYPE_ARRAY &&
+                            value_context->element_type && value_context->element_type->base_type != TYPE_STRING) {
+                            emit_context_error("E001 TYPE MISMATCH", expr->line, expr->column, 1,
+                                "I require the str_split result to match ARRAY<STRING>.",
+                                "Use string as the result array element type.");
+                            return TYPE_UNKNOWN;
+                        }
+                        return split ? TYPE_ARRAY : TYPE_STRING;
+                    }
+                }
+            }
+
             /* Special handling for format builtin - variadic string interpolation */
             if (strcmp(expr->as.call.name, "format") == 0) {
                 if (expr->as.call.arg_count < 1) {

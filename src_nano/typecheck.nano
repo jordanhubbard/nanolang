@@ -3279,6 +3279,7 @@ shadow check_list_function_call {
  * Returns true if the function is a built-in (e.g., array_push, at, str_concat)
  */
 fn is_builtin_function(fn_name: string) -> bool {
+    if (>= (string_stdlib_arity fn_name) 0) { return true }
     /* Core */
     if (== fn_name "range") { return true } else { (print "") }
     if (== fn_name "print") { return true } else { (print "") }
@@ -3413,6 +3414,8 @@ fn is_builtin_function(fn_name: string) -> bool {
 }
 
 shadow is_builtin_function {
+    assert (is_builtin_function "str_split")
+    assert (is_builtin_function "str_join")
     assert (is_builtin_function "str_trim")
     assert (is_builtin_function "array_push")
     assert (is_builtin_function "at")
@@ -3467,6 +3470,7 @@ fn check_builtin_function(fn_name: string) -> NSType {
         if (!= result "") { return (type_from_string result) }
         return (type_unknown_named "builtin")
     }
+    if (>= (string_stdlib_arity fn_name) 0) { return (type_from_string (string_stdlib_result fn_name)) }
     /* Core functions */
     if (== fn_name "print") { return (type_void) } else { (print "") }
     if (== fn_name "println") { return (type_void) } else { (print "") }
@@ -3651,6 +3655,8 @@ fn check_builtin_function(fn_name: string) -> NSType {
 
 shadow check_builtin_function {
     assert (== (check_builtin_function "bstr_new").kind TypeKind.TYPE_BSTRING)
+    assert (== (type_to_string (check_builtin_function "str_split")) "array<string>")
+    assert (== (check_builtin_function "str_join").kind TypeKind.TYPE_STRING)
     assert (== (check_builtin_function "str_trim").kind TypeKind.TYPE_STRING)
     assert (== (check_builtin_function "float_from_bits").kind TypeKind.TYPE_FLOAT)
     assert (== (check_builtin_function "float_to_bits").kind TypeKind.TYPE_INT)
@@ -5547,6 +5553,64 @@ shadow tc_generic_call {
     }
 }
 
+pub fn string_stdlib_result(name: string) -> string {
+    if (== name "str_split") { return "array<string>" }
+    if (>= (string_stdlib_arity name) 0) { return "string" }
+    return ""
+}
+shadow string_stdlib_result {
+    assert (== (string_stdlib_result "str_split") "array<string>")
+    for name in ["str_trim_left", "str_trim_right", "str_to_lower", "str_to_upper", "str_replace", "str_join"] {
+        assert (== (string_stdlib_result name) "string")
+    }
+    assert (== (string_stdlib_result "unrelated") "")
+}
+
+pub fn string_stdlib_arity(name: string) -> int {
+    if (== name "str_replace") { return 3 }
+    if (or (== name "str_split") (== name "str_join")) { return 2 }
+    if (or (or (== name "str_trim_left") (== name "str_trim_right"))
+           (or (== name "str_to_lower") (== name "str_to_upper"))) { return 1 }
+    return -1
+}
+shadow string_stdlib_arity {
+    for name in ["str_trim_left", "str_trim_right", "str_to_lower", "str_to_upper"] {
+        assert (== (string_stdlib_arity name) 1)
+    }
+    assert (== (string_stdlib_arity "str_replace") 3)
+    assert (== (string_stdlib_arity "str_split") 2)
+    assert (== (string_stdlib_arity "str_join") 2)
+    assert (== (string_stdlib_arity "unrelated") -1)
+}
+
+fn check_string_stdlib(parser: Parser, call: ASTCall, name: string, symbols: array<Symbol>, diags: List<CompilerDiagnostic>, file_name: string) -> NSType {
+    let mut valid: bool = (== call.arg_count (string_stdlib_arity name))
+    for index in (range 0 call.arg_count) {
+        let argument: ASTStmtRef = (parser_get_call_arg parser (+ call.arg_start index))
+        let actual: NSType = (check_expr_node parser argument.node_id argument.node_type symbols diags file_name)
+        if (and (== name "str_join") (== index 0)) {
+            let expected: NSType = (type_from_string "array<string>")
+            let checked: NSType = (check_constructor_argument parser argument.node_id argument.node_type actual expected symbols diags file_name)
+            if (or (!= checked.kind TypeKind.TYPE_ARRAY) (!= (type_to_string checked) "array<string>")) { set valid false }
+        } else {
+            if (!= actual.kind TypeKind.TYPE_STRING) { set valid false }
+        }
+    }
+    if (not valid) {
+        (Diagnostics.diag_list_add diags (Diagnostics.diag_typecheck_error "E0010" "I require exact string stdlib arity and STRING operands, with ARRAY<STRING> for the join receiver." (Diagnostics.diag_location file_name call.line call.column)))
+    }
+    return (type_from_string (string_stdlib_result name))
+}
+shadow check_string_stdlib {
+    let good: Parser = (resource_test_parser "fn main()->int{let parts:array<string> = (str_split \"a,b\" \",\") let text:string=(str_join parts \"--\") return 0}")
+    assert (not (typecheck_phase good "string-stdlib.nano").had_error)
+    for source in ["fn main()->int{let text:string=(str_trim_left true) return 0}", "fn main()->int{let text:string=(str_replace \"a\" \"b\") return 0}", "fn main()->int{let text:string=(str_join [1] \",\") return 0}"] {
+        let bad: Parser = (resource_test_parser source)
+        assert (not bad.has_error)
+        assert (typecheck_phase bad "string-stdlib.nano").had_error
+    }
+}
+
 fn check_if_value(parser: Parser, branch: ASTIf, symbols: array<Symbol>, diags: List<CompilerDiagnostic>, file_name: string) -> NSType {
     let location: CompilerSourceLocation = (Diagnostics.diag_location file_name branch.line branch.column)
     let condition: NSType = (check_expr_node parser branch.condition branch.condition_type symbols diags file_name)
@@ -5914,6 +5978,10 @@ fn check_expr_node(parser: Parser, node_id: int, node_type: int, symbols: array<
             }
             return (check_builtin_function fn_name)
         }
+        let string_arity: int = (string_stdlib_arity fn_name)
+        if (and (>= string_arity 0) (< idx 0)) {
+            return (check_string_stdlib parser call_node fn_name symbols diags file_name)
+        }
         let byte_conversion: bool = (or (== fn_name "bytes_from_string") (== fn_name "string_from_bytes"))
         if (and byte_conversion (< idx 0)) {
             return (check_byte_conversion parser call_node fn_name symbols diags file_name)
@@ -5926,6 +5994,7 @@ fn check_expr_node(parser: Parser, node_id: int, node_type: int, symbols: array<
             return (check_array_search_builtin parser call_node fn_name symbols diags file_name)
         }
         let mut builtin_type: NSType = (check_builtin_function fn_name)
+        if (and (>= string_arity 0) (>= idx 0)) { set builtin_type (type_unknown_named fn_name) }
         if (and array_search (>= idx 0)) { set builtin_type (type_unknown_named fn_name) }
         if (and (>= idx 0) (str_starts_with fn_name "bstr_")) {
             set builtin_type (type_unknown_named fn_name)
@@ -6039,6 +6108,7 @@ fn check_expr_node(parser: Parser, node_id: int, node_type: int, symbols: array<
         let short_name: string = (module_qualified_suffix qualified_name)
         /* Allow builtin/mapped helpers for module-qualified calls (e.g., Diagnostics.*) */
         let mut builtin_type: NSType = (check_builtin_function short_name)
+        if (>= (string_stdlib_arity short_name) 0) { set builtin_type (type_unknown_named qualified_name) }
         if (and (>= qualified_index 0) (str_starts_with short_name "bstr_")) {
             set builtin_type (type_unknown_named qualified_name)
         }

@@ -1,5 +1,5 @@
 from "src_nano/compiler/checked_borrow_facts.nano" import borrow_fact_lookup, field_read_fact_lookup, field_write_fact_lookup
-from "src_nano/typecheck.nano" import frontend_advisory_effects, typecheck_for_immediate_emission, array_sort_type_supported
+from "src_nano/typecheck.nano" import frontend_advisory_effects, typecheck_for_immediate_emission, array_sort_type_supported, string_stdlib_result, string_stdlib_arity
 from "src_nano/compiler/effect_declarations.nano" import effect_decl_index, effect_operation_index, effect_handler_owner
 import "src_nano/compiler/generic_types.nano"
 from "src_nano/compiler/function_signature.nano" import function_type_parts
@@ -1591,7 +1591,23 @@ shadow nisa_cast_string_name {
     assert (not (nisa_cast_string_name "unknown"))
 }
 
+fn nisa_string_stdlib_opcode(name: string) -> string {
+    if (== name "str_to_lower") { return "STR_TO_LOWER" }
+    if (== name "str_to_upper") { return "STR_TO_UPPER" }
+    if (== name "str_replace") { return "STR_REPLACE" }
+    if (== name "str_split") { return "STR_SPLIT" }
+    return ""
+}
+shadow nisa_string_stdlib_opcode {
+    assert (== (nisa_string_stdlib_opcode "str_to_lower") "STR_TO_LOWER")
+    assert (== (nisa_string_stdlib_opcode "str_to_upper") "STR_TO_UPPER")
+    assert (== (nisa_string_stdlib_opcode "str_replace") "STR_REPLACE")
+    assert (== (nisa_string_stdlib_opcode "str_split") "STR_SPLIT")
+    assert (== (nisa_string_stdlib_opcode "str_join") "")
+}
+
 fn nisa_is_inline_call(name: string) -> bool {
+    if (!= (nisa_string_stdlib_opcode name) "") { return true }
     if (or (== name "float_from_bits") (== name "float_to_bits")) { return true }
     if (== name "str_trim") { return true }
     if (or (== name "abs") (nisa_functional_name name)) { return true }
@@ -1612,6 +1628,8 @@ fn nisa_is_inline_call(name: string) -> bool {
 }
 
 shadow nisa_is_inline_call {
+    assert (nisa_is_inline_call "str_split")
+    assert (nisa_is_inline_call "str_replace")
     assert (nisa_is_inline_call "float_from_bits")
     assert (nisa_is_inline_call "float_to_bits")
     assert (nisa_is_inline_call "str_trim")
@@ -3392,7 +3410,7 @@ fn nisa_host_result(name: string) -> string {
     if (== name "atan") { return "float" }
     # I match the C frontend's host-runtime clock imports (nanovirt/codegen.c runtime_names).
     if (or (== name "nl_get_time_ms") (or (== name "nl_timing_get_microseconds") (== name "nl_timing_get_nanoseconds"))) { return "int" }
-    let strings: array<string> = ["vm_string_from_char", "get_argv", "nl_os_getenv", "file_read", "vm_file_read", "path_normalize", "nl_exec_capture", "vm_getenv", "vm_getcwd", "vm_tmp_dir", "vm_mktemp", "vm_mktemp_dir"]
+    let strings: array<string> = ["vm_str_trim_left", "vm_str_trim_right", "vm_string_from_char", "get_argv", "nl_os_getenv", "file_read", "vm_file_read", "path_normalize", "nl_exec_capture", "vm_getenv", "vm_getcwd", "vm_tmp_dir", "vm_mktemp", "vm_mktemp_dir"]
     let integers: array<string> = ["strlen", "get_argc", "file_write", "vm_file_write", "file_delete", "file_compare_identity", "file_compare_destinations", "nl_exec_shell", "vm_chdir", "vm_dir_create", "vm_setenv", "vm_str_index_of", "vm_str_last_index_of"]
     let booleans: array<string> = ["vm_is_alnum", "file_exists", "vm_file_exists", "vm_dir_exists"]
     let mut i: int = 0
@@ -3413,6 +3431,8 @@ fn nisa_host_result(name: string) -> string {
     return ""
 }
 shadow nisa_host_result {
+    assert (== (nisa_host_result "vm_str_trim_left") "string")
+    assert (== (nisa_host_result "vm_str_trim_right") "string")
     assert (== (nisa_host_result "vm_bytes_from_string") "array<u8>")
     assert (== (nisa_host_result "vm_string_from_bytes") "string")
     assert (== (nisa_host_result "vm_array_sort") "array")
@@ -3518,7 +3538,7 @@ fn nisa_builtin_host_symbol(name: string) -> string {
     if (== name "string_from_bytes") { return "vm_string_from_bytes" }
     if (== name "array_sort") { return "vm_array_sort" }
     if (== name "str_join") { return "vm_str_join" }
-    let names: array<string> = ["is_alnum", "string_from_char", "getenv", "getcwd", "chdir", "file_read", "file_read_bytes", "file_write", "file_exists", "dir_exists", "dir_create", "tmp_dir", "mktemp", "mktemp_dir", "setenv", "str_index_of", "str_last_index_of"]
+    let names: array<string> = ["str_trim_left", "str_trim_right", "is_alnum", "string_from_char", "getenv", "getcwd", "chdir", "file_read", "file_read_bytes", "file_write", "file_exists", "dir_exists", "dir_create", "tmp_dir", "mktemp", "mktemp_dir", "setenv", "str_index_of", "str_last_index_of"]
     let mut i: int = 0
     while (< i (array_length names)) {
         if (== name (at names i)) { return (+ "vm_" name) }
@@ -3527,6 +3547,8 @@ fn nisa_builtin_host_symbol(name: string) -> string {
     return ""
 }
 shadow nisa_builtin_host_symbol {
+    assert (== (nisa_builtin_host_symbol "str_trim_left") "vm_str_trim_left")
+    assert (== (nisa_builtin_host_symbol "str_trim_right") "vm_str_trim_right")
     assert (== (nisa_builtin_host_symbol "bytes_from_string") "vm_bytes_from_string")
     assert (== (nisa_builtin_host_symbol "string_from_bytes") "vm_string_from_bytes")
     assert (== (nisa_builtin_host_symbol "array_sort") "vm_array_sort")
@@ -3548,7 +3570,7 @@ fn nisa_call_host_symbol(parser: Parser, name: string) -> string {
         let function: ASTFunction = (parser_get_function parser index)
         if (>= function.body 0) { return "" }
         if (or (== name "bytes_from_string") (== name "string_from_bytes")) { return "" }
-        if (== name "array_sort") { return "" }
+        if (or (== name "array_sort") (>= (string_stdlib_arity name) 0)) { return "" }
         if (== name "getenv") { return name }
     }
     let builtin: string = (nisa_builtin_host_symbol name)
@@ -4413,7 +4435,7 @@ fn nisa_emit_host_call(parser: Parser, call: ASTCall, symbol: string) -> string 
             if (not (array_sort_type_supported parser actual)) { return (nisa_fail "I require one flat scalar array operand for array_sort.") }
         } else {
             let mut contextual_array: bool = (and (str_starts_with expected "array<") (== argument.node_type ParseNodeType.PNODE_ARRAY_LITERAL))
-            if (and contextual_array (== symbol "vm_string_from_bytes")) {
+            if (and contextual_array (or (== symbol "vm_string_from_bytes") (== symbol "vm_str_join"))) {
                 set contextual_array (== (parser_get_array_literal parser argument.node_id).element_count 0)
             }
             if (and (not contextual_array) (!= (nisa_expr_type parser argument.node_id argument.node_type) expected)) {
@@ -4961,6 +4983,7 @@ fn nisa_expr_type(parser: Parser, node_id: int, node_type: int) -> string {
             return (at parts (- (array_length parts) 1))
         }
         let target_name: string = (nisa_call_name parser call)
+        if (and (>= (string_stdlib_arity target_name) 0) (< (nisa_call_index parser call) 0)) { return (string_stdlib_result target_name) }
         if (and (!= (nisa_string_binary_opcode target_name) "") (< (nisa_call_index parser call) 0)) {
             if (== target_name "str_concat") { return "string" }
             return "bool"
@@ -7009,6 +7032,14 @@ fn nisa_emit_call(parser: Parser, call: ASTCall) -> string {
         }
         return (+ (nisa_emit_call_args parser call) (nisa_line (nisa_string_binary_opcode function_name)))
     }
+    if (and (!= (nisa_string_stdlib_opcode function_name) "") (< declared_index 0)) {
+        if (!= call.arg_count (string_stdlib_arity function_name)) { return (nisa_fail "I require the string stdlib argument count") }
+        for index in (range 0 call.arg_count) {
+            let argument: ASTStmtRef = (parser_get_call_arg parser (+ call.arg_start index))
+            if (!= (nisa_expr_type parser argument.node_id argument.node_type) "string") { return (nisa_fail "I require STRING stdlib operands") }
+        }
+        return (+ (nisa_emit_call_args parser call) (nisa_line (nisa_string_stdlib_opcode function_name)))
+    }
     if (and (== function_name "str_trim") (< declared_index 0)) {
         if (!= call.arg_count 1) { return (nisa_fail "I require one string operand for str_trim") }
         let argument: ASTStmtRef = (parser_get_call_arg parser call.arg_start)
@@ -7196,6 +7227,10 @@ fn nisa_emit_call(parser: Parser, call: ASTCall) -> string {
 }
 
 shadow nisa_emit_call {
+    let strings: string = (nanoisa_emit_nasm "fn main()->int{let parts:array<string> = (str_split (str_to_lower \"A,B\") \",\") let text:string=(str_replace (str_to_upper \"a\") \"A\" \"B\") return (array_length parts)}")
+    assert nisa_ok
+    for opcode in ["STR_SPLIT", "STR_TO_LOWER", "STR_TO_UPPER", "STR_REPLACE"] { assert (str_contains strings opcode) }
+    assert (== (nanoisa_emit_nasm "fn main()->int{let text:string=(str_to_upper true) return 0}") "")
     let _: int = (nisa_reset)
     let diags: List<CompilerDiagnostic> = (diag_list_new)
     let src: string = (+ "f" "n len3() -> int { let xs: array<int> = [1, 2, 3] return (array_length xs) } shadow len3 { assert true }")

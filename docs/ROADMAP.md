@@ -95,7 +95,7 @@ records the download, checksum, package metadata and Debian quickstart.
 - [x] Under #1814 I derive the sort receiver type for composed array operations. My legacy builtin function entries default to an integer element field even when their actual arrays store strings or preserve the input element type.
 - [x] Under #1814 I pass 13 C seed sort tests on Linux, including production-main refusals with prior-output preservation through both seed routes, lexical calls, exact scalar and enum cases, and my unchanged whole array fixture.
 - [x] Under #1814 I join complete array element identities across continuing `if` and `cond` arms and retain nominal enum identity through builtin `array_push`, including an initially empty receiver. My 17 C seed sort tests exercise both routes, preserve prior output on refusal, and check my unchanged whole array fixture.
-- [ ] Under [#1106](https://github.com/jordanhubbard/nanolang/issues/1106) I qualify my native translator for `STR_SPLIT`. My C seed VM executes the composed `(array_sort (str_split "b,a" ","))` control, and my native translator stops at `unsupported opcode STR_SPLIT` on that module.
+- [x] Under [#1106](https://github.com/jordanhubbard/nanolang/issues/1106) I execute `(array_sort (str_split "b,a" ","))` in NanoVM and in sanitized native C at O0 and O2. My retained baseline stops at `unsupported opcode STR_SPLIT`.
 - [x] Under [#1817](https://github.com/jordanhubbard/nanolang/issues/1817) I lower `array_concat` in my direct C seed. I run the original float program on Linux and test left-to-right evaluation, matching element types, empty arrays, and fresh result storage.
 - [x] Under #1817 I recover complete array types from continuing `match` arms in my shared checker. My Linux `test-array-sort-cseed` runs inline `match` operands through both seeds and rejects conflicting array element types across arms while preserving prior output.
 - [ ] Under [#1819](https://github.com/jordanhubbard/nanolang/issues/1819) I preserve operand order and both inputs in my VM seed. At `26e96cd7` I append the left float array to the right input in place.
@@ -106,7 +106,8 @@ records the download, checksum, package metadata and Debian quickstart.
 ## My existing string stdlib source routes (#1106)
 
 - [x] I retain my original fresh-stage and C-fronted baselines and unchanged fixture in my [string stdlib contract](SOURCE_STRING_STDLIB_CONTRACT.md).
-- [ ] I port my checked builtin signatures, exact STRING and ARRAY<STRING> facts, four NanoISA opcodes and three exact native builtin adapters. I retain lexical resolution, argument order and prior-output refusals.
+- [x] I port my checked builtin signatures, exact STRING and ARRAY<STRING> facts, four NanoISA opcodes and three exact native builtin adapters. I retain lexical resolution, argument order and prior-output refusals.
+- [x] I retain the exact split element shape when it feeds sort, and my C seed refuses a split result annotated as a non-string array without replacing prior output. My first work-branch port exposed both failures.
 - [ ] I replay my original whole fixture and the production byte, UTF-8, empty, ownership, malformed import and split-to-sort controls. I keep my original C units, aliases and full translator gates.
 - [ ] I qualify the integrated work branch through my fresh stages and platform gates. I retain the complete 237-route selection and budgets under #1081.
 
