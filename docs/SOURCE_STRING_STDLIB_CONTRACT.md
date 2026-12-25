@@ -77,3 +77,27 @@ in NanoVM and in sanitized native C. Direct builtin conversions reuse the
 source float formatter, including when I lower an f-string. My raw `CAST_STRING`
 still passes its original finite, signed-zero and nonfinite reference cases.
 I retain the fresh Stage 1 and Stage 2 platform gate under #1081.
+
+## My NanoLang match receiver replay
+
+At `2c9e90301` my verified NanoLang seed refuses all three previously
+C-seed-only empty-arm controls with E0010 on the join receiver. My two C
+seed routes accept those same contexts. I keep my original whole fixture
+at `e9e83cc42c846c56c5ef0ec76ea569af0d49bf6b`.
+
+I check continuing match values against `array<string>` with each arm's
+bindings in scope. A literal `[]` takes its string element type from the
+signature. A bound `array<int>` still fails, even if it is empty or comes
+from an unselected arm. I emit each accepted empty literal as
+`ARR_LITERAL 5 0` and keep my existing `vm_str_join` import. My shared gate
+selects empty arms on both sides, an all-empty match, an arm-local string
+array from `str_split`, and refusal with prior output retained.
+
+On Ubuntu 24.04 my verified NanoLang seed passes nine focused and nine
+canonical methods. My 21 Clang C-seed and raw native methods and 14 GCC
+sanitizer methods pass. The whole fixture and accepted production controls
+execute in NanoVM and in ASan/UBSan native C at O0 and O2. My native source
+checker component passes with its default shadow deadline. My original parser
+and checker units, array alias routes, and full translator gate pass, including
+2,479 execution assertions, 492 callable checks and 3,334 shape checks. The
+fresh-stage and platform checkbox remains open.

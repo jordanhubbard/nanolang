@@ -269,6 +269,23 @@ fn main() -> int {
 }
 ''', check_direct=True)
 
+    def test_join_match_infers_string_storage_for_empty_literals(self):
+        self.exercise('''fn main() -> int {
+    let empty_branch: string = (str_join (match 0 { 0 => { [] } _ => ["x"] }) ",")
+    let full_branch: string = (str_join (match 1 { 0 => [] _ => {
+        let words: array<string> = (str_split "x,y" ",")
+        words
+    } }) ",")
+    let trailing_empty: string = (str_join (match 1 { 0 => ["x"] _ => [] }) ",")
+    let all_empty: string = (str_join (match 0 { 0 => [] _ => [] }) ",")
+    assert (== empty_branch "")
+    assert (== full_branch "x,y")
+    assert (== trailing_empty "")
+    assert (== all_empty "")
+    return 0
+}
+''', check_direct=True)
+
     def test_wrong_operands_and_arities_preserve_prior_output(self):
         cases = []
         for name in ('str_trim_left', 'str_trim_right', 'str_to_lower', 'str_to_upper',
@@ -286,6 +303,7 @@ fn main() -> int {
         cases.extend([
             'let values:array<int> = [] let text:string=(str_join values ",")',
             '(str_join (match 0 { 0 => ["yes"] _ => [1] }) ",")',
+            '(str_join (match 0 { 0 => [] _ => { let values:array<int> = [] values } }) ",")',
             'let values:array<int> = (str_split "a,b" ",")',
         ])
         output = ROOT / '.test_output' / self.artifact_directory
@@ -311,18 +329,6 @@ class CSeedStringStdlibContracts(StringStdlibContracts, unittest.TestCase):
     artifact_directory = 'string-stdlib-cseed'
     direct_seed = True
     refusal_providers = ((compiler, ('--emit-nvm',)), (BIN / 'nanoc_c', ()))
-
-    def test_join_match_infers_string_storage_for_empty_literals(self):
-        self.exercise('''fn main() -> int {
-    let empty_branch: string = (str_join (match 0 { 0 => { [] } _ => ["x"] }) ",")
-    let full_branch: string = (str_join (match 1 { 0 => [] _ => ["x", "y"] }) ",")
-    let all_empty: string = (str_join (match 0 { 0 => [] _ => [] }) ",")
-    assert (== empty_branch "")
-    assert (== full_branch "x,y")
-    assert (== all_empty "")
-    return 0
-}
-''', check_direct=True)
 
 
 class SourceStringStdlibContracts(StringStdlibContracts, unittest.TestCase):

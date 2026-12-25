@@ -5178,3 +5178,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T09:20:21Z] I retain both original std integration shadow refusals and verify qualified binding controls (task:01a2ac74, by:Software Engineer/software_engineer)
 - [2026-12-25T09:24:08Z] I concatenate VM arrays in operand order into fresh storage and preserve both inputs, including aliases (#1819). (task:01a2ac74, by:Software Engineer/software_engineer)
 - [2026-12-25T09:40:16Z] I verify standalone bang through both fresh bootstrap stages at 411e5d5d and retain the original scoping fixture (#1108). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-25T09:44:21Z] I carry exact string-array storage into empty str_join match arms in my NanoLang checker and emitter (#1106). (task:01a274ef, by:Software Engineer/software_engineer)

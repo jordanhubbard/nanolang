@@ -2315,7 +2315,12 @@ shadow nisa_match_arm_type {
 }
 
 fn nisa_emit_match_arm(parser: Parser, id: int, kind: int, expected: string) -> string {
-    if (!= kind ParseNodeType.PNODE_BLOCK) { return (nisa_emit_expected_expr parser id kind expected) }
+    if (!= kind ParseNodeType.PNODE_BLOCK) {
+        if (and (== expected "array<string>") (and (!= kind ParseNodeType.PNODE_ARRAY_LITERAL) (!= kind ParseNodeType.PNODE_MATCH))) {
+            if (!= (nisa_expr_type parser id kind) expected) { return (nisa_fail "I require an exact string-array match value") }
+        }
+        return (nisa_emit_expected_expr parser id kind expected)
+    }
     let block: ASTBlock = (parser_get_block parser id)
     let count: int = (list_ASTStmtRef_length block.statements)
     if (== count 0) { return (nisa_fail "I require a final expression in a value arm") }
@@ -4482,7 +4487,9 @@ fn nisa_emit_host_call(parser: Parser, call: ASTCall, symbol: string) -> string 
             if (and contextual_array (or (== symbol "vm_string_from_bytes") (== symbol "vm_str_join"))) {
                 set contextual_array (== (parser_get_array_literal parser argument.node_id).element_count 0)
             }
-            if (and (not contextual_array) (!= (nisa_expr_type parser argument.node_id argument.node_type) expected)) {
+            let join_match: bool = (and (== symbol "vm_str_join")
+                (and (== expected "array<string>") (== argument.node_type ParseNodeType.PNODE_MATCH)))
+            if (and (not (or contextual_array join_match)) (!= (nisa_expr_type parser argument.node_id argument.node_type) expected)) {
                 return (nisa_fail "host call parameter type mismatch")
             }
         }
@@ -4544,6 +4551,12 @@ shadow nisa_emit_host_call {
     assert nisa_ok
     assert (str_contains joined "ARR_LITERAL 5 0\n  PUSH_STR")
     assert (str_contains joined "CALL_EXTERN 0")
+    let matched: string = (nanoisa_emit_nasm "fn main()->string{return (str_join (match 0{0=>{[]} _=>[\"x\"]}) \",\")}")
+    assert nisa_ok
+    assert (str_contains matched "ARR_LITERAL 5 0")
+    assert (str_contains matched "ARR_LITERAL 5 1")
+    assert (str_contains matched "CALL_EXTERN 0")
+    assert (== (nanoisa_emit_nasm "fn main()->string{let wrong:array<int> = [] return (str_join (match 0{0=>[] _=>wrong}) \",\")}") "")
     let _3: int = (nisa_reset)
     let rejected: string = (nanoisa_emit_nasm "fn main() -> string { return (str_join [1] \",\") }")
     assert (== rejected "")
@@ -5343,6 +5356,9 @@ shadow nisa_array_value_matches {
 }
 
 fn nisa_emit_expected_expr(parser: Parser, node_id: int, node_type: int, expected: string) -> string {
+    if (and (== node_type ParseNodeType.PNODE_MATCH) (== expected "array<string>")) {
+        return (nisa_emit_match_body parser node_id expected)
+    }
     if (!= (nisa_map_value_type expected) "") {
         if (== node_type ParseNodeType.PNODE_MATCH) {
             return (nisa_emit_match_body parser node_id expected)
