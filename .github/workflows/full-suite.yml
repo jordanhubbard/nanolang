@@ -178,7 +178,9 @@ jobs:
           cp scripts/full_suite_weights.json "$RUNNER_TEMP/full_suite_weights.json"
           echo "${#reports[@]} of $FULL_SUITE_SHARDS shard reports"
           test "${#reports[@]}" -gt 0 || exit 1
-          python3 scripts/ci_test_shard.py summarize --top 60 \
+          python3 scripts/ci_test_shard.py summarize --top 60 --verify-plan \
+            --goal test-units --count "$FULL_SUITE_SHARDS" \
+            --weights scripts/full_suite_weights.json \
             --weights-out "$RUNNER_TEMP/full_suite_weights.json" "${reports[@]}"
           test "${#reports[@]}" -eq "$FULL_SUITE_SHARDS"
 

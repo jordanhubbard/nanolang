@@ -91,10 +91,17 @@ class FullSuiteWorkflowTests(unittest.TestCase):
                       decide["run"])
         summary = step(job, "Rank the suite and refresh shard weights")
         self.assertIn('test "${#reports[@]}" -eq "$FULL_SUITE_SHARDS"', summary["run"])
+        self.assertIn('--verify-plan', summary["run"])
+        self.assertIn('--goal test-units --count "$FULL_SUITE_SHARDS"', summary["run"])
+        self.assertIn('--weights scripts/full_suite_weights.json', summary["run"])
         self.assertIn("--weights-out", summary["run"])
 
-    def test_weights_file_is_valid(self):
-        ci_test_shard.load_weights(ROOT / "scripts/full_suite_weights.json")
+    def test_shard_weights_fit_the_unit_step_budget(self):
+        weights = ci_test_shard.load_weights(ROOT / "scripts/full_suite_weights.json")
+        deps, _ = ci_test_shard.parse_rules(ci_test_shard.database("Makefile.gnu", "test-units"))
+        _, loads = ci_test_shard.plan(deps, "test-units", int(self.workflow["env"]["FULL_SUITE_SHARDS"]), weights)
+        budget = step(self.jobs["units"], "Run this shard of test-units")["timeout-minutes"]
+        self.assertLess(max(loads), budget * 60)
 
 
 def make_dry_run(*args):

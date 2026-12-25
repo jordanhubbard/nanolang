@@ -1,4 +1,4 @@
-"""I lower exact scalar expression matches with isolated lexical payloads."""
+"""I lower exact expression matches with isolated lexical payloads."""
 from pathlib import Path
 import subprocess
 from tests import test_scalar_union_emission as unions
@@ -111,7 +111,7 @@ shadow main { assert (== (main) 0) }
             'missing_arm': 'let x: int = match value { Some(p) => p.number }',
             'duplicate_arm': 'let x: int = match value { Some(p) => p.number Some(p) => 0 }',
             'unknown_arm': 'let x: int = match value { Some(p) => p.number Other(p) => 0 }',
-            'aggregate_result': 'let x: array<int> = match value { Some(p) => [p.number] None(p) => [0] }',
+            'array_arm_type_mismatch': 'let x: array<int> = match value { Some(p) => [7] None(p) => ["wrong"] }',
             'escaped_binding': 'let x: int = match value { Some(p) => p.number None(p) => 0 } let y: int = p.number',
         }
         path, output = self.work/'refuse-value.nano', self.work/'prior-output'
@@ -131,7 +131,7 @@ shadow main { assert (== (main) 0) }
 
     def test_selected_value_shadows_remain_mandatory(self):
         path, output = self.work/'shadow-value.nano', self.work/'prior-shadow'
-        for shadow in ('assert false', 'let values: array<int> = match Choice.None {} { Some(p) => [p.number] None(p) => [0] } assert (== (array_length values) 1)'):
+        for shadow in ('assert false', 'let values: array<int> = match Choice.None {} { Some(p) => [p.number] None(p) => [0] } assert (== (at values 0) 1)'):
             path.write_text(PREFIX + '''fn value() -> int { return match Choice.Some { number: 7 } { Some(p) => p.number None(p) => 0 } }
 shadow value { ''' + shadow + ''' }
 fn main() -> int { return (- (value) 7) }
@@ -145,3 +145,23 @@ shadow main { assert (== (main) 0) }
                     self.assertRegex(result.stdout+result.stderr, r'(?i)(shadow|assert|match|scalar)')
                     self.assertNotRegex(result.stdout+result.stderr, r'(?i)(parse error|parsing failed|unexpected token)')
                     self.assertEqual(output.read_bytes(), b'prior output')
+
+    def test_array_match_results_in_program_and_shadows(self):
+        self.paired(PREFIX + '''
+fn singleton(number: int) -> array<int> { return [number] }
+shadow singleton { assert (== (at (singleton 3) 0) 3) }
+fn values(value: Choice) -> array<int> {
+    return match value { Some(p) => (singleton p.number) None(p) => [0] }
+}
+shadow values {
+    let result: array<int> = match Choice.None {} { Some(p) => (singleton p.number) None(p) => [0] }
+    assert (== (at result 0) 0)
+    assert (== (at (values Choice.Some { number: 7 }) 0) 7)
+}
+fn main() -> int {
+    assert (== (at (values Choice.None {}) 0) 0)
+    assert (== (at (values Choice.Some { number: 7 }) 0) 7)
+    return 0
+}
+shadow main { assert (== (main) 0) }
+''')
