@@ -5020,3 +5020,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T01:15:08Z] I call my VM character constructors through their C signature and pass the original #1318 and #1731 Linux regression controls (task:01a274ef, by:Software Engineer/software_engineer)
 
 - [2026-12-25T01:22:16Z] I recheck my integrated HashMap teardown and record the strict evaluator and release qualification still due under #1295 and #1149. (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-25T01:31:10Z] I compare NanoVM and generated C execution for every accepted NanoVirt owned-record pattern (#1278). (task:01a274ef, by:Software Engineer/software_engineer)

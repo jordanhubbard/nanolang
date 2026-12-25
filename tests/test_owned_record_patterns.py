@@ -1,5 +1,7 @@
 """I require complete owned patterns and execute their transferred bindings."""
 from pathlib import Path
+import os
+import shlex
 import subprocess
 import tempfile
 import unittest
@@ -12,6 +14,21 @@ shadow close { assert (== (close Handle { fd: 7 }) 7) }
 
 
 class OwnedRecordPatterns(unittest.TestCase):
+    def check_native(self, module, vm_stdout):
+        source = module.with_suffix(".c")
+        binary = module.parent / "native"
+        cc = shlex.split(os.environ.get("NANO_NATIVE_TEST_CC") or os.environ.get("CC") or "cc")
+        commands = (
+            ([ROOT / "bin/nvm2c", module, "-o", source], 120),
+            ([*cc, "-std=c11", "-Wall", "-Wextra", "-Werror",
+              "-fno-sanitize-recover=all", source, "-lm", "-o", binary], 120),
+            ([binary], 10),
+        )
+        for command, timeout in commands:
+            result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True, timeout=timeout)
+            self.assertEqual(result.returncode, 0, f"{command[0]}\n{result.stdout}{result.stderr}")
+        self.assertEqual(result.stdout, vm_stdout)
+
     def check_case(self, source, accepted, stdout=None, diagnostic=None, prefix=PREFIX):
         for compiler in ("nanoc_c", "nanoc_stage1", "nanoc_stage2", "nano_virt"):
             with self.subTest(compiler=compiler), tempfile.TemporaryDirectory(prefix="nano-owned-pattern-") as tmp:
@@ -30,6 +47,8 @@ class OwnedRecordPatterns(unittest.TestCase):
                     self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
                     if stdout is not None:
                         self.assertEqual(result.stdout, stdout)
+                    if compiler == "nano_virt":
+                        self.check_native(output, result.stdout)
                 else:
                     self.assertGreater(result.returncode, 0, result.stdout + result.stderr)
                     if diagnostic is not None:
