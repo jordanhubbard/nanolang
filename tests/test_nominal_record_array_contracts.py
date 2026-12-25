@@ -8,6 +8,8 @@ ROOT=Path(__file__).resolve().parents[1]
 DECL='struct First { a: int } struct Second { a: int } struct Holder { values: array<First> } union Values { Some { values: array<First> } }\n'
 END='\nshadow main { assert (== (main) 0) }\n'
 SELFHOST = os.environ.get('NANO_NOMINAL_ARRAY_SELFHOST')
+ARRAY_TYPE_DIAGNOSTIC = 'declared nominal record type'
+ARRAY_ELEMENT_DIAGNOSTIC = 'I require every record array element to retain its declared nominal identity.'
 
 class NominalRecordArrays(unittest.TestCase):
     def compile(self, compiler, source, output):
@@ -27,25 +29,38 @@ class NominalRecordArrays(unittest.TestCase):
             compilers.append('selfhost')
         return compilers
     def test_wrong_nominal_contexts(self):
-        programs=[
-          'fn main() -> int { let values: array<First> = (array_push [] Second { a: 2 }) return 0 }',
-          'fn main() -> int { let values: array<First> = (array_push (array_push [] First { a: 1 }) Second { a: 2 }) return 0 }',
-          'fn main() -> int { let initial: array<First> = [First { a: 1 }] let values: array<First> = (array_push initial Second { a: 2 }) return 0 }',
-          "fn main() -> int { let value: Values = Values.Some { values: [Second { a: 2 }] } return 0 }",
-          'fn main() -> int { let values: array<First> = (array_new 2 Second { a: 2 }) return 0 }',
-          'fn main() -> int { let wrong: array<Second> = [Second { a: 2 }] let values: array<First> = (array_slice wrong 0 1) return 0 }',
-          'fn main() -> int { let mut values: array<First> = [] set values [Second { a: 2 }] return 0 }',
-          'fn main() -> int { let values: array<First> = [Second { a: 2 }] return 0 }',
-          'let values: array<First> = [Second { a: 2 }] fn main() -> int { return 0 }',
-          'fn main() -> int { let holder: Holder = Holder { values: [Second { a: 2 }] } return 0 }',
-          'fn values() -> array<First> { return [Second { a: 2 }] } shadow values { assert true } fn main() -> int { return 0 }',
-          'fn take(values: array<First>) -> int { return 0 } shadow take { assert true } fn main() -> int { return (take [Second { a: 2 }]) }',
-          'fn main() -> int { let wrong: array<Second> = [Second { a: 2 }] let values: array<First> = wrong return 0 }',
+        programs = [
+            ('fn main() -> int { let values: array<First> = (array_push [] Second { a: 2 }) return 0 }',
+             ARRAY_TYPE_DIAGNOSTIC),
+            ('fn main() -> int { let values: array<First> = (array_push (array_push [] First { a: 1 }) Second { a: 2 }) return 0 }',
+             ARRAY_TYPE_DIAGNOSTIC),
+            ('fn main() -> int { let initial: array<First> = [First { a: 1 }] let values: array<First> = (array_push initial Second { a: 2 }) return 0 }',
+             ARRAY_TYPE_DIAGNOSTIC),
+            ("fn main() -> int { let value: Values = Values.Some { values: [Second { a: 2 }] } return 0 }",
+             ARRAY_ELEMENT_DIAGNOSTIC),
+            ('fn main() -> int { let values: array<First> = (array_new 2 Second { a: 2 }) return 0 }',
+             ARRAY_TYPE_DIAGNOSTIC),
+            ('fn main() -> int { let wrong: array<Second> = [Second { a: 2 }] let values: array<First> = (array_slice wrong 0 1) return 0 }',
+             ARRAY_TYPE_DIAGNOSTIC),
+            ('fn main() -> int { let mut values: array<First> = [] set values [Second { a: 2 }] return 0 }',
+             ARRAY_ELEMENT_DIAGNOSTIC),
+            ('fn main() -> int { let values: array<First> = [Second { a: 2 }] return 0 }',
+             ARRAY_ELEMENT_DIAGNOSTIC),
+            ('let values: array<First> = [Second { a: 2 }] fn main() -> int { return 0 }',
+             ARRAY_ELEMENT_DIAGNOSTIC),
+            ('fn main() -> int { let holder: Holder = Holder { values: [Second { a: 2 }] } return 0 }',
+             ARRAY_ELEMENT_DIAGNOSTIC),
+            ('fn values() -> array<First> { return [Second { a: 2 }] } shadow values { assert true } fn main() -> int { return 0 }',
+             ARRAY_ELEMENT_DIAGNOSTIC),
+            ('fn take(values: array<First>) -> int { return 0 } shadow take { assert true } fn main() -> int { return (take [Second { a: 2 }]) }',
+             ARRAY_ELEMENT_DIAGNOSTIC),
+            ('fn main() -> int { let wrong: array<Second> = [Second { a: 2 }] let values: array<First> = wrong return 0 }',
+             ARRAY_TYPE_DIAGNOSTIC),
         ]
         compilers = self.mutation_compilers()
         with tempfile.TemporaryDirectory() as tmp:
           root=Path(tmp);source=root/'bad.nano';output=root/'prior'
-          for i,program in enumerate(programs):
+          for i, (program, diagnostic) in enumerate(programs):
             source.write_text(DECL+program+END)
             for compiler in compilers:
               with self.subTest(case=i,compiler=compiler):
@@ -54,7 +69,7 @@ class NominalRecordArrays(unittest.TestCase):
                 if compiler == 'selfhost':
                     self.assertIn('NSType checking failed', p.stdout+p.stderr)
                 else:
-                    self.assertIn('declared nominal record type',p.stdout+p.stderr)
+                    self.assertIn(diagnostic, p.stdout + p.stderr)
                 self.assertEqual(output.read_text(),'prior-output')
     def test_matching_and_empty_contexts_execute(self):
         source_text=DECL+'''let initial: array<First> = [First { a: 7 }]
@@ -102,7 +117,7 @@ fn main() -> int {
                 output.write_text('prior-output');p=self.compile(compiler,source,output)
                 if wrong:
                   self.assertNotEqual(p.returncode,0)
-                  self.assertIn('declared nominal record type',p.stdout+p.stderr)
+                  self.assertIn(ARRAY_ELEMENT_DIAGNOSTIC, p.stdout + p.stderr)
                   self.assertEqual(output.read_text(),'prior-output')
                 else:
                   self.assertEqual(p.returncode,0,p.stdout+p.stderr)

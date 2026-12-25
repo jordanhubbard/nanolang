@@ -5226,3 +5226,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 
 - [2026-12-25T12:33:38Z] I record the complete Linux Stage 1 and Stage 2 typed-call and corpus replays and track the native matrix refusal (#1104, #1831). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T12:41:10Z] I record my exact-source Linux decoder replay and track Darwin qualification and canonical landing (#1145). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-25T12:44:26Z] I assert the per-element refusal in my record-array literal regressions (#1832). (task:01a274ef, by:Software Engineer/software_engineer)
