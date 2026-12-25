@@ -5065,3 +5065,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T03:55:24Z] I retain affine ownership-boundary observations and guard their C frontend harness in retirement qualification (#1278). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T03:56:41Z] I qualify the full historical translator conversion fixture and negative suite under ASan/UBSan (#1796). (task:01a2ab42, by:Software Engineer/software_engineer)
 - [2026-12-25T03:59:02Z] I verify all three published NanoVirt extern ownership qualification receipts and run their emitted modules (#1251). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-25T04:01:06Z] I verify my archived ARM qualification and bind the original ARM gates to the projection-guard revision (#1262). (task:01a274ef, by:Software Engineer/software_engineer)
