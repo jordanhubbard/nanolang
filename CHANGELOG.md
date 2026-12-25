@@ -5132,3 +5132,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T06:48:33Z] I record the strict example regression exits from my Ubuntu 24.04 reconciliation replay (#1810). (task:01a2abf2, by:Software Engineer/software_engineer)
 - [2026-12-25T06:52:02Z] I verify the refreshed blocking sanitizer candidate and retain two exact six-shard failure replays (#1053). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T06:56:57Z] I verify the #1234 hosted ARM toolchain refusal, replay mappings and archived private collector inputs. (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-25T06:59:52Z] I verify my original Darwin cache and exact-candidate User Guide passes for #1171 and record the current admission checks. (task:01a274ef, by:Software Engineer/software_engineer)
