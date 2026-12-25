@@ -20,9 +20,11 @@ jobs:
           receipt="$RUNNER_TEMP/issue-1166"
           mkdir -p "$receipt"
           cp .github/1166-admission.patch "$receipt/admission.patch"
-          git fetch --no-tags --depth=1 origin "$pin"
-          git worktree add --detach "$RUNNER_TEMP/1166-source" "$pin"
+          git fetch --no-tags --depth=1 --filter=blob:none origin "$pin"
+          git worktree add --no-checkout --detach "$RUNNER_TEMP/1166-source" "$pin"
           cd "$RUNNER_TEMP/1166-source"
+          git sparse-checkout set --no-cone '/*' '!/docs/evidence/'
+          git reset --hard "$pin"
           export TMPDIR="$receipt" NANO_BUILD_CACHE="$RUNNER_TEMP/1166-cache" LSAN_OPTIONS=
           unset NANO_CC NANO_NVM2C NANOLANG_ROOT
           {
