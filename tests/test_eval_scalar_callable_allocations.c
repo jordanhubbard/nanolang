@@ -83,6 +83,27 @@ static const char *CALLABLE_SRC =
     "  return (g x)\n"
     "}\n"
     "shadow nested { assert (== (nested 4) 5) }\n"
+    "fn pick_apply() -> fn(fn(int) -> int, int) -> int { return apply }\n"
+    "shadow pick_apply { assert (== ((pick_apply) add_one 4) 5) }\n"
+    "fn computed(x: int) -> int { return ((pick_apply) add_one x) }\n"
+    "shadow computed { assert (== (computed 4) 5) }\n"
+    "fn computed_returned(x: int) -> int { return ((pick_apply) (pick) x) }\n"
+    "shadow computed_returned { assert (== (computed_returned 4) 5) }\n"
+    "fn computed_borrowed(x: int) -> int {\n"
+    "  let keep: fn(int) -> int = add_one\n"
+    "  let first: int = ((pick_apply) keep x)\n"
+    "  return (keep (- first 1))\n"
+    "}\n"
+    "shadow computed_borrowed { assert (== (computed_borrowed 4) 5) }\n"
+    "fn passed_returned(x: int) -> int { return (apply (pick) x) }\n"
+    "shadow passed_returned { assert (== (passed_returned 4) 5) }\n"
+    "fn relay() -> fn(int) -> int { return (pick) }\n"
+    "shadow relay { let g: fn(int) -> int = (relay) assert (== (g 2) 3) }\n"
+    "fn returned_call(x: int) -> int {\n"
+    "  let g: fn(int) -> int = (relay)\n"
+    "  return (g x)\n"
+    "}\n"
+    "shadow returned_call { assert (== (returned_call 4) 5) }\n"
     "fn main() -> int { return 0 }\n";
 
 static const char *BUILTIN_SRC =
@@ -520,7 +541,9 @@ int main(int argc, char **argv) {
         return check_record_for_in(limit);
 
     static const char *routes[] = {"direct", "bound", "returned", "passed", "rec",
-                                   "escaped", "blockret", "forwarded", "nested"};
+                                   "escaped", "blockret", "forwarded", "nested",
+                                   "computed", "computed_returned", "computed_borrowed",
+                                   "passed_returned", "returned_call"};
     int failures = 0;
     for (size_t k = 0; k < sizeof routes / sizeof *routes; k++) {
         RunCtx ctx;

@@ -218,19 +218,6 @@ static Symbol *eval_binding(ASTNode *node, Environment *env, const char *name) {
     return env_get_var(env, name);
 }
 
-/* #1140: An identifier naming a function (not a binding) evaluates to a fresh
- * function value that nobody else owns. A binding read borrows its slot. I
- * adopt only the fresh value; every borrowed value is still copied. */
-static bool eval_fresh_function_identifier(ASTNode *expression, Environment *env,
-                                           Value value) {
-    if (value.type != VAL_FUNCTION || !expression ||
-        expression->type != AST_IDENTIFIER) return false;
-    Symbol *source = eval_binding(expression, env, expression->as.identifier);
-    return !(source && source->value.type == VAL_FUNCTION &&
-             source->value.as.function_val.function_name ==
-                 value.as.function_val.function_name);
-}
-
 /* #1140: The name pointer of an owned function value travelling to the active
  * call boundary as a return. The call adopts it instead of copying it. */
 static const char *g_eval_owned_function_return = NULL;
@@ -3631,12 +3618,26 @@ static Value eval_call_impl(ASTNode *node, Environment *env, const char *bound_n
         }
 
         /* Evaluate arguments */
+        int count = node->as.call.arg_count;
         Value inline_args[EVAL_CALL_INLINE_ARGUMENTS];
-        Value *args = eval_call_arguments_acquire(inline_args, node->as.call.arg_count);
-        for (int i = 0; i < node->as.call.arg_count; i++) {
-            args[i] = eval_expression(node->as.call.args[i], env);
+        Value *args = eval_call_arguments_acquire(inline_args, count);
+        bool inline_fresh[EVAL_CALL_INLINE_ARGUMENTS] = {false};
+        bool *fresh_args = count <= EVAL_CALL_INLINE_ARGUMENTS ? inline_fresh
+            : calloc((size_t)count, sizeof *fresh_args);
+        if (!fresh_args) {
+            eval_call_arguments_release(args, inline_args);
+            free(func_name);
+            fprintf(stderr, "I cannot allocate this call's argument storage.\n");
+            exit(EXIT_FAILURE);
+        }
+        for (int i = 0; i < count; i++) {
+            args[i] = eval_expression_with_ownership(node->as.call.args[i], env,
+                                                     NULL, &fresh_args[i]);
             if (args[i].is_return) {
+                for (int j = 0; j < i; ++j)
+                    if (fresh_args[j]) discard_array_callable(args[j]);
                 Value result = args[i];
+                if (fresh_args != inline_fresh) free(fresh_args);
                 eval_call_arguments_release(args, inline_args);
                 free(func_name);
                 return result;
@@ -3644,14 +3645,20 @@ static Value eval_call_impl(ASTNode *node, Environment *env, const char *bound_n
         }
         if (!func) {
             fprintf(stderr, "Error: Function '%s' not found\n", func_name);
+            for (int i = 0; i < count; ++i)
+                if (fresh_args[i]) discard_array_callable(args[i]);
+            if (fresh_args != inline_fresh) free(fresh_args);
             eval_call_arguments_release(args, inline_args);
             free(func_name);
             return create_void();
         }
-        
-        Value result = call_function_at(func_name, args, node->as.call.arg_count, env,
+
+        Value result = call_function_at(func_name, args, count, env,
                                         node->line, node->column);
+        for (int i = 0; i < count; ++i)
+            if (fresh_args[i]) discard_array_callable(args[i]);
         if (owned_callable) *owned_callable = result.type == VAL_FUNCTION;
+        if (fresh_args != inline_fresh) free(fresh_args);
         eval_call_arguments_release(args, inline_args);
         free(func_name);
         return result;
@@ -3802,14 +3809,14 @@ static Value eval_call_impl(ASTNode *node, Environment *env, const char *bound_n
     }
     Value result;
     for (int i = 0; i < count; i++) {
-        args[i] = eval_expression(node->as.call.args[i], env);
+        args[i] = eval_expression_with_ownership(node->as.call.args[i], env,
+                                                 NULL, &fresh_args[i]);
         if (args[i].is_return) {
             for (int j = 0; j < i; ++j)
                 if (fresh_args[j]) discard_array_callable(args[j]);
             result = args[i];
             goto release_arguments;
         }
-        fresh_args[i] = eval_fresh_function_identifier(node->as.call.args[i], env, args[i]);
     }
     result = eval_dispatch_call(node, env, name, call_name, args, fresh_args,
                                 owned_record, owned_callable);
@@ -4326,6 +4333,7 @@ static Value eval_dispatch_call(ASTNode *node, Environment *env, const char *nam
         } else if (array_read) {
             result = builtin_at(args);
             if (owned_record) *owned_record = result.type == VAL_STRUCT;
+            if (owned_callable) *owned_callable = result.type == VAL_FUNCTION;
         } else {
             result = builtin_array_length(args);
         }
@@ -5503,8 +5511,10 @@ static Value eval_dispatch_call(ASTNode *node, Environment *env, const char *nam
         ASTNode *stmt = func->body->as.block.statements[i];
         if (stmt->type == AST_RETURN) {
             if (stmt->as.return_stmt.value) {
-                result = eval_expression(stmt->as.return_stmt.value, env);
-                if (eval_fresh_function_identifier(stmt->as.return_stmt.value, env, result))
+                bool owns_return = false;
+                result = eval_expression_with_ownership(stmt->as.return_stmt.value, env,
+                                                        NULL, &owns_return);
+                if (owns_return && result.type == VAL_FUNCTION)
                     g_eval_owned_function_return = result.as.function_val.function_name;
             }
             break;
@@ -5642,6 +5652,7 @@ static Value eval_expression(ASTNode *expr, Environment *env) {
 /* I report ownership where I create or take ownership of the result. */
 static Value eval_expression_with_ownership(ASTNode *expr, Environment *env,
                                             bool *owned_record, bool *owned_callable) {
+    if (owned_callable) *owned_callable = false;
     if (!expr) return create_void();
 
 
@@ -5754,12 +5765,18 @@ static Value eval_expression_with_ownership(ASTNode *expr, Environment *env,
             }
 
             Value *args = NULL;
+            bool *fresh_args = NULL;
             if (arg_count > 0) {
                 args = malloc(sizeof(Value) * (size_t)arg_count);
+                fresh_args = calloc((size_t)arg_count, sizeof(bool));
                 for (int i = 0; i < arg_count; i++) {
-                    args[i] = eval_expression(expr->as.module_qualified_call.args[i], env);
+                    args[i] = eval_expression_with_ownership(expr->as.module_qualified_call.args[i], env,
+                                                             NULL, &fresh_args[i]);
                     if (args[i].is_return) {
+                        for (int j = 0; j < i; ++j)
+                            if (fresh_args[j]) discard_array_callable(args[j]);
                         Value result = args[i];
+                        free(fresh_args);
                         free(args);
                         free(qualified_name);
                         return result;
@@ -5769,6 +5786,10 @@ static Value eval_expression_with_ownership(ASTNode *expr, Environment *env,
 
             Value result = call_function_at(qualified_name, args, arg_count, env,
                                             expr->line, expr->column);
+            for (int i = 0; i < arg_count; ++i)
+                if (fresh_args && fresh_args[i]) discard_array_callable(args[i]);
+            if (owned_callable) *owned_callable = result.type == VAL_FUNCTION;
+            free(fresh_args);
             free(args);
             free(qualified_name);
             return result;
@@ -6297,13 +6318,15 @@ static Value eval_expression_with_ownership(ASTNode *expr, Environment *env,
         case AST_RETURN: {
             /* Return statements can appear in blocks that are used as expressions */
             Value result;
+            bool owns_return = false;
             if (expr->as.return_stmt.value) {
-                result = eval_expression(expr->as.return_stmt.value, env);
+                result = eval_expression_with_ownership(expr->as.return_stmt.value, env,
+                                                        NULL, &owns_return);
             } else {
                 result = create_void();
             }
             if (result.is_return) return result;
-            if (eval_fresh_function_identifier(expr->as.return_stmt.value, env, result))
+            if (owns_return && result.type == VAL_FUNCTION)
                 g_eval_owned_function_return = result.as.function_val.function_name;
             result.is_return = true;
             result.return_target = g_eval_return_target;
@@ -6357,8 +6380,10 @@ static Value eval_expression_with_ownership(ASTNode *expr, Environment *env,
             }
             
             /* I return an independently owned callable, as array reads do. */
-            if (tv->elements[index].type == VAL_FUNCTION)
+            if (tv->elements[index].type == VAL_FUNCTION) {
+                if (owned_callable) *owned_callable = true;
                 return copy_array_callable(tv->elements[index]);
+            }
             return tv->elements[index];
         }
 
@@ -6834,13 +6859,15 @@ static Value eval_statement_with_callable_owner(ASTNode *stmt, Environment *env,
 
         case AST_RETURN: {
             Value result;
+            bool owns_return = false;
             if (stmt->as.return_stmt.value) {
-                result = eval_expression(stmt->as.return_stmt.value, env);
+                result = eval_expression_with_ownership(stmt->as.return_stmt.value, env,
+                                                        NULL, &owns_return);
             } else {
                 result = create_void();
             }
             if (result.is_return) return result;
-            if (eval_fresh_function_identifier(stmt->as.return_stmt.value, env, result))
+            if (owns_return && result.type == VAL_FUNCTION)
                 g_eval_owned_function_return = result.as.function_val.function_name;
             result.is_return = true;  /* Mark as return value */
             result.return_target = g_eval_return_target;
