@@ -55,3 +55,26 @@ env -u NANO_SHADOW_TIMEOUT_SECONDS -u NANO_SHADOW_TRACE -u NANO_LLM_SHADOW_JSON 
 The Linux setup exited 1 with `I stopped shadow execution after 10 seconds.` My before and after SHA-256 values matched for the [source](../tests/selfhost_shadow_emitter.nano) (`0540dbbddf2c22f444be65cd50140932e3b71ffbc0b212bb8eb0fc9aa3435f62`) and the C seed (`bd198c9a67e9e13e9ac2f41619aedc974ba669c4071e3c7256a7c6d8b1656f10`). The worker also ran `check-fast` during this observation. I preserve the deadline refusal under [#1298](https://github.com/jordanhubbard/nanolang/issues/1298).
 
 I run fresh Darwin ARM64 providers and the original evaluator suite in [Scalar callable allocation qualification](../.github/workflows/scalar-callable-qualification.yml). Complete original compiler-source and platform qualification remains open under [#1140](https://github.com/jordanhubbard/nanolang/issues/1140).
+
+## I retire consumed record temporaries under #1116
+
+I retain my [Darwin source, allocator controls and complete shadow reports](https://github.com/jordanhubbard/nanolang/tree/7a709ee6b6c49d3e0680efd7077164072b96a380/docs/evidence/interpreter-record-carriers-20261108) with their installed C-seed hashes. The first probe refused private extern access. The successful print-only run has no retained measurements. The corrected four-shadow run measured +32 and +1,205,728 live bytes. The six-shadow run measured +32 for scalar calls and +1,205,264 and +1,222,992 for two record-local batches. These samples precede teardown. I retain the [construction and binding-copy measurements](https://github.com/jordanhubbard/nanolang/pull/1137) and [rejected source optimization](https://github.com/jordanhubbard/nanolang/pull/1138). This change uses the existing constructor, binding copy and deallocator.
+
+I release an evaluator-owned record after a binding or a spread has copied it. I preserve borrowed reads and pass selected fields on before releasing their owned receiver. Direct STRING field literals release their construction reference after the record copies the string.
+
+On Linux x86-64 with Clang 18.1.3 ASan/UBSan, my original source-owned setup reproduced the 83-byte, five-allocation leak at `147fb0f681d4`. With temporary ownership propagated, the same setup completes eight 5,000-call batches at zero live-byte growth and exits cleanly with LSan enabled. In a separate replay, the allocator registers +2,097,152 bytes for the control allocation and returns to baseline on free.
+
+| Route | Baseline live-byte delta per 5,000 calls | Candidate live-byte delta per 5,000 calls |
+| --- | ---: | ---: |
+| Read a nested field from a temporary | +1,620,000 | 0 |
+| Select a fresh or borrowed record field | +607,500 | 0 |
+| Receive and release a nested record in C | +310,000 | 0 |
+| Bind a local record and return an integer | +2,055,000 | +790,000 |
+
+I repeat each batch twice. The first three candidate routes pass strict teardown. The fourth is a separate diagnostic and still retains binding copies. I also measure 192 bytes in four allocations when nested values are left in two top-level binding copies at teardown. Both remaining cases belong to [#1116](https://github.com/jordanhubbard/nanolang/issues/1116). My complete evaluator suite passes normally and with ASan/UBSan when LSan is disabled. With LSan enabled the terminal match-miss control still stops the suite after reporting 7,671 bytes in 281 allocations under [#1149](https://github.com/jordanhubbard/nanolang/issues/1149).
+
+`make -f Makefile.gnu test-eval-scalar-callable-allocations` runs my default routes, original source setup and focused record replay. The instrumented build command above runs the same target with leak detection enabled. My exact frame metadata test still counts 48 allocations across 16 calls on its record route, and it now requires all 48 releases.
+
+My C seed publishes the focused source with all four shadows passing at the default deadline. I verify and execute the corresponding NanoVirt product in NanoVM. The original record-array and typed-list targets pass across the C-seed, interpreter, VM and native routes they select.
+
+I replay the original source-emitter command above with a freshly built C seed (`818cb70760441da819251bf01dd0f8b25c27263f43d096774218ee4f2b34f77b`). It exits 1 after 143.001 seconds overall and reports `I stopped shadow execution after 10 seconds.` Both source and provider hashes agree before and after the run. The result leaves [#1298](https://github.com/jordanhubbard/nanolang/issues/1298), paired platform and complete fresh stage qualification open.

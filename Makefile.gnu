@@ -1512,6 +1512,8 @@ $(OBJ_DIR)/test_eval_scalar_callable_allocations: tests/test_eval_scalar_callabl
 
 test-eval-scalar-callable-allocations: $(OBJ_DIR)/test_eval_scalar_callable_allocations
 	@$(OBJ_DIR)/test_eval_scalar_callable_allocations $(SCALAR_CALLABLE_LIVE_LIMIT)
+	@$(OBJ_DIR)/test_eval_scalar_callable_allocations $(SCALAR_CALLABLE_LIVE_LIMIT) --original-frame
+	@$(OBJ_DIR)/test_eval_scalar_callable_allocations $(SCALAR_CALLABLE_LIVE_LIMIT) --record-temporaries
 
 test-units: test-eval-scalar-callable-allocations
 

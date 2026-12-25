@@ -5564,12 +5564,15 @@ static void discard_partial_owned_array(Array *array, int initialized) {
     free(array);
 }
 
-/* I release the direct record literals once their parent has copied them,
+/* I release direct field literals once their parent has copied them,
  * or if evaluating a later field interrupted the construction. */
 static void release_record_literal_fields(ASTNode **fields, Value *values, int count) {
-    for (int i = 0; i < count; i++)
+    for (int i = 0; i < count; i++) {
         if (fields[i]->type == AST_STRUCT_LITERAL && values[i].type == VAL_STRUCT)
             nl_record_release(values[i].as.struct_val);
+        else if (fields[i]->type == AST_STRING && values[i].type == VAL_STRING)
+            gc_release(values[i].as.string_val);
+    }
 }
 
 static Value eval_expression(ASTNode *expr, Environment *env) {
@@ -5821,12 +5824,12 @@ static Value eval_expression_with_ownership(ASTNode *expr, Environment *env,
                 if (cond.is_return) return cond;
                 if (is_truthy(cond)) {
                     return eval_expression_with_ownership(expr->as.cond_expr.values[i], env,
-                                                          NULL, owned_callable);
+                                                          owned_record, owned_callable);
                 }
             }
             /* If no condition matched, return the else value */
             return eval_expression_with_ownership(expr->as.cond_expr.else_value, env,
-                                                  NULL, owned_callable);
+                                                  owned_record, owned_callable);
         }
 
         case AST_STRUCT_LITERAL: {
@@ -5892,7 +5895,9 @@ static Value eval_expression_with_ownership(ASTNode *expr, Environment *env,
              * target type from a 'let x: T = {..base, ...}' declaration. We must
              * handle spread regardless of whether struct_name is set. */
             if (expr->as.struct_literal.spread_source) {
-                Value base_val = eval_expression(expr->as.struct_literal.spread_source, env);
+                bool owns_base = false;
+                Value base_val = eval_expression_with_ownership(
+                    expr->as.struct_literal.spread_source, env, &owns_base, NULL);
                 if (base_val.is_return) return base_val;
                 StructValue *base_sv = base_val.type == VAL_STRUCT ? base_val.as.struct_val : NULL;
                 int base_count = base_sv ? base_sv->field_count : 0;
@@ -5928,6 +5933,7 @@ static Value eval_expression_with_ownership(ASTNode *expr, Environment *env,
                     if (merged_values[merged_count].is_return) {
                         Value result = merged_values[merged_count];
                         release_record_literal_fields(overrides, override_values, oi);
+                        if (owns_base) nl_record_release(base_sv);
                         free(merged_names);
                         free(merged_values);
                         return result;
@@ -5935,6 +5941,7 @@ static Value eval_expression_with_ownership(ASTNode *expr, Environment *env,
                     if (!eval_record_field_context(context, merged_names[merged_count],
                             &merged_values[merged_count])) {
                         release_record_literal_fields(overrides, override_values, oi + 1);
+                        if (owns_base) nl_record_release(base_sv);
                         free(merged_names);
                         free(merged_values);
                         return create_void();
@@ -5949,8 +5956,10 @@ static Value eval_expression_with_ownership(ASTNode *expr, Environment *env,
                 Value result = create_struct(res_name ? res_name : "anonymous",
                                              merged_names, merged_values, merged_count);
                 release_record_literal_fields(overrides, override_values, over_count);
+                if (owns_base) nl_record_release(base_sv);
                 free(merged_names);
                 free(merged_values);
+                if (owned_record) *owned_record = true;
                 return result;
             }
 
@@ -5991,6 +6000,7 @@ static Value eval_expression_with_ownership(ASTNode *expr, Environment *env,
             /* Create struct value */
             Value result = create_struct(struct_name, field_names, field_values, field_count);
             release_record_literal_fields(fields, field_values, field_count);
+            if (owned_record) *owned_record = true;
 
             /* I release the staging arrays after copying the fields. */
             free(field_names);
@@ -6490,7 +6500,9 @@ static Value eval_statement_with_callable_owner(ASTNode *stmt, Environment *env,
                 }
             }
 
-            Value value = eval_expression(stmt->as.let.value, env);
+            bool owns_record = false;
+            Value value = eval_expression_with_ownership(stmt->as.let.value, env,
+                                                         &owns_record, NULL);
             /* If the RHS propagates a return (e.g. via the ? operator), forward it. */
             if (value.is_return || value.is_break || value.is_continue) {
                 return value;
@@ -6519,6 +6531,11 @@ static Value eval_statement_with_callable_owner(ASTNode *stmt, Environment *env,
             trace_var_decl(stmt->as.let.name, stmt->as.let.var_type, value, 
                           stmt->as.let.is_mut, stmt->line, stmt->column, NULL);
 #endif
+            /* I release my temporary after the binding has copied it and
+             * tracing has finished reading it. Borrow bindings keep identity. */
+            if (owns_record && stmt->as.let.var_type != TYPE_BORROW_SHARED &&
+                stmt->as.let.var_type != TYPE_BORROW_MUT)
+                nl_record_release(value.as.struct_val);
             
             return create_void();
         }

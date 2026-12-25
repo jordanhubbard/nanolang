@@ -281,6 +281,87 @@ static int replay_original_frame_routes(long long limit) {
     return failed;
 }
 
+static int check_record_temporaries(long long limit) {
+    RunCtx ctx;
+    ASSERT(run_ctx_init(&ctx,
+        "struct Item { value: int, label: string }\n"
+        "struct Box { item: Item }\n"
+        "let shared: Item = Item { value: 7, label: \"café\" }\n"
+        "let copied: Item = (cond (false Item { value: 0, label: \"\" }) (else shared))\n"
+        "let fresh: Item = (cond (true Item { value: 7, label: \"café\" }) (else shared))\n"
+        "fn projected() -> int { return (Box { item: Item { value: 7, label: \"\" } }).item.value }\n"
+        "shadow projected { assert (== (projected) 7) }\n"
+        "fn selected(flag: bool) -> int {\n"
+        "  return (cond (flag (Item { value: 7, label: \"\" }).value) (else shared.value))\n"
+        "}\n"
+        "shadow selected { assert (== (selected true) 7) assert (== (selected false) 7) }\n"
+        "fn returned_record() -> Box { return Box { item: Item { value: 7, label: \"café\" } } }\n"
+        "shadow returned_record { assert (== (returned_record).item.value 7) }\n"
+        "fn spread_record() -> Item { return {..Item { value: 0, label: \"café\" }, value: 7} }\n"
+        "shadow spread_record { assert (== (spread_record).value 7) }\n"
+        "fn main() -> int { return 0 }\n"));
+    Value shared = env_get_var(ctx.env, "shared")->value;
+    Value copied = env_get_var(ctx.env, "copied")->value;
+    ASSERT(shared.as.struct_val != copied.as.struct_val);
+    Value shared_label = eval_test_record_field(shared, "label");
+    Value copied_label = eval_test_record_field(copied, "label");
+    ASSERT(shared_label.as.string_val != copied_label.as.string_val);
+    ASSERT(strcmp(shared_label.as.string_val, "café") == 0);
+    ASSERT(strcmp(copied_label.as.string_val, "café") == 0);
+    Value fresh = env_get_var(ctx.env, "fresh")->value;
+    ASSERT_EQ(eval_test_record_field(fresh, "value").as.int_val, 7);
+    ASSERT(strcmp(eval_test_record_field(fresh, "label").as.string_val, "café") == 0);
+    Value spread = call_function("spread_record", NULL, 0, ctx.env);
+    ASSERT_EQ(eval_test_record_field(spread, "value").as.int_val, 7);
+    ASSERT(strcmp(eval_test_record_field(spread, "label").as.string_val, "café") == 0);
+    nl_record_release(spread.as.struct_val);
+
+    Value first = call_function("returned_record", NULL, 0, ctx.env);
+    Value second = call_function("returned_record", NULL, 0, ctx.env);
+    ASSERT(first.as.struct_val != second.as.struct_val);
+    ASSERT(eval_test_record_field(first, "item").as.struct_val !=
+           eval_test_record_field(second, "item").as.struct_val);
+    nl_record_release(first.as.struct_val);
+    nl_record_release(second.as.struct_val);
+
+    int failed = 0;
+    const struct { const char *name; int arity; bool returns_record; } routes[] = {
+        {"projected", 0, false}, {"selected", 1, false}, {"returned_record", 0, true}
+    };
+    for (int batch_number = 1; batch_number <= 2; batch_number++) {
+        for (size_t route = 0; route < sizeof routes / sizeof *routes; route++) {
+            int symbols = ctx.env->symbol_count;
+            size_t before = live_bytes();
+            for (int i = 0; i < CALLS; i++) {
+                Value flag = create_bool(i % 2 == 0);
+                Value result = call_function(routes[route].name, &flag, routes[route].arity, ctx.env);
+                ASSERT_EQ(ctx.env->symbol_count, symbols);
+                if (routes[route].returns_record) {
+                    Value item = eval_test_record_field(result, "item");
+                    Value value = eval_test_record_field(item, "value");
+                    Value label = eval_test_record_field(item, "label");
+                    ASSERT_EQ(value.type, VAL_INT);
+                    ASSERT_EQ(value.as.int_val, 7);
+                    ASSERT_EQ(label.type, VAL_STRING);
+                    ASSERT(strcmp(label.as.string_val, "café") == 0);
+                    nl_record_release(result.as.struct_val);
+                } else {
+                    ASSERT_EQ(result.type, VAL_INT);
+                    ASSERT_EQ(result.as.int_val, 7);
+                }
+            }
+            long long delta = (long long)live_bytes() - (long long)before;
+            printf("%-15s batch %d %+lld bytes\n", routes[route].name, batch_number, delta);
+            if (limit >= 0 && delta > limit) failed = 1;
+        }
+    }
+    ASSERT(env_get_var(ctx.env, "shared")->value.as.struct_val == shared.as.struct_val);
+    ASSERT(strcmp(shared_label.as.string_val, "café") == 0);
+    run_ctx_free(&ctx);
+    fflush(stdout);
+    return failed;
+}
+
 int main(int argc, char **argv) {
     long long limit = argc > 1 ? atoll(argv[1]) : -1;
     bool original_frame = argc > 2 && strcmp(argv[2], "--original-frame") == 0;
@@ -301,6 +382,8 @@ int main(int argc, char **argv) {
         return 4;
     }
     if (original_frame) return replay_original_frame_routes(limit);
+    if (argc > 2 && strcmp(argv[2], "--record-temporaries") == 0)
+        return check_record_temporaries(limit);
 
     static const char *routes[] = {"direct", "bound", "returned", "passed", "rec",
                                    "escaped", "blockret", "forwarded", "nested"};

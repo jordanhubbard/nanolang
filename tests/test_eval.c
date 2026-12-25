@@ -3295,24 +3295,24 @@ void test_eval_owned_frame_metadata(void) {
     ASSERT_NOT_NULL(s_metadata_caller);
     ASSERT(strcmp(s_metadata_caller, "FrameMetadataOwner") == 0);
     Value record = caller->value;
-    const struct { const char *name; int arity; int argument; Type kind; int result; int metadata_per_call; int carriers_per_call; int carriers_retained_per_call; } cases[] = {
-        {"metadata_clean", 1, 7, TYPE_INT, 7, 0, 0, 0},
-        {"metadata_named", 1, 7, TYPE_INT, 7, 1, 0, 0},
-        {"metadata_indirect", 0, 0, TYPE_INT, 7, 1, 0, 0},
-        {"metadata_local", 0, 0, TYPE_INT, 7, 1, 0, 0},
-        {"metadata_recursive", 1, 3, TYPE_INT, 7, 4, 0, 0},
-        {"metadata_text", 0, 0, TYPE_STRING, 0, 1, 0, 0},
-        {"metadata_record", 0, 0, TYPE_STRUCT, 0, 1, 2, 1},
-        {"metadata_callable", 0, 0, TYPE_FUNCTION, 0, 1, 0, 0},
-        {"metadata_handler", 0, 0, TYPE_INT, 7, 2, 0, 0},
-        {"metadata_range", 0, 0, TYPE_INT, 3, 1, 0, 0},
-        {"metadata_array", 0, 0, TYPE_INT, 7, 1, 0, 0},
-        {"metadata_early", 0, 0, TYPE_INT, 7, 1, 0, 0},
-        {"metadata_break", 0, 0, TYPE_INT, 1, 1, 0, 0},
-        {"metadata_continue", 0, 0, TYPE_INT, 3, 1, 0, 0},
-        {"metadata_empty", 0, 0, TYPE_INT, 7, 1, 0, 0},
+    const struct { const char *name; int arity; int argument; Type kind; int result; int metadata_per_call; int carriers_per_call; } cases[] = {
+        {"metadata_clean", 1, 7, TYPE_INT, 7, 0, 0},
+        {"metadata_named", 1, 7, TYPE_INT, 7, 1, 0},
+        {"metadata_indirect", 0, 0, TYPE_INT, 7, 1, 0},
+        {"metadata_local", 0, 0, TYPE_INT, 7, 1, 0},
+        {"metadata_recursive", 1, 3, TYPE_INT, 7, 4, 0},
+        {"metadata_text", 0, 0, TYPE_STRING, 0, 1, 0},
+        {"metadata_record", 0, 0, TYPE_STRUCT, 0, 1, 2},
+        {"metadata_callable", 0, 0, TYPE_FUNCTION, 0, 1, 0},
+        {"metadata_handler", 0, 0, TYPE_INT, 7, 2, 0},
+        {"metadata_range", 0, 0, TYPE_INT, 3, 1, 0},
+        {"metadata_array", 0, 0, TYPE_INT, 7, 1, 0},
+        {"metadata_early", 0, 0, TYPE_INT, 7, 1, 0},
+        {"metadata_break", 0, 0, TYPE_INT, 1, 1, 0},
+        {"metadata_continue", 0, 0, TYPE_INT, 3, 1, 0},
+        {"metadata_empty", 0, 0, TYPE_INT, 7, 1, 0},
     };
-    size_t outstanding = 0, carrier_retained = 0;
+    size_t outstanding = 0;
     for (size_t c = 0; c < sizeof cases / sizeof *cases; ++c) {
         s_metadata_allocated = s_metadata_released = 0;
         int mark = ctx.env->symbol_count;
@@ -3349,12 +3349,8 @@ void test_eval_owned_frame_metadata(void) {
                cases[c].name, s_metadata_allocated, s_metadata_released);
         ASSERT_EQ(s_metadata_allocated,
                   (size_t)(16 * (cases[c].metadata_per_call + cases[c].carriers_per_call)));
-        /* Binding metadata must all be released. A retained intermediate record
-         * carrier name is the separate #1116 carrier finding; I count it exactly
-         * and never attribute it to call-frame metadata. */
-        size_t retained = s_metadata_allocated - s_metadata_released;
-        ASSERT_EQ(retained, (size_t)(16 * cases[c].carriers_retained_per_call));
-        carrier_retained += retained;
+        /* I account for both the fresh initializer and the returned carrier name. */
+        ASSERT_EQ(s_metadata_allocated, s_metadata_released);
     }
     /* I also preserve both existing C API borrow kinds without source admission. */
     Function *read = env_get_function(ctx.env, "metadata_record_arg");
@@ -3488,9 +3484,7 @@ void test_eval_owned_frame_metadata(void) {
     list_int_free(integers);
     list_string_free(strings);
     list_bool_free(booleans);
-    printf("\n    I retain %zu unreleased activation metadata allocations"
-           " (%zu separate #1116 record-carrier names).\n", outstanding, carrier_retained);
-    ASSERT_EQ(carrier_retained, 16);
+    printf("\n    I retain %zu unreleased activation metadata allocations.\n", outstanding);
     ASSERT_EQ(outstanding, 0);
     s_metadata_caller = NULL;
     ASSERT(run_shadow_tests(ctx.program, ctx.env, false));

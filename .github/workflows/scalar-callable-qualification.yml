@@ -48,6 +48,8 @@ jobs:
             2>&1 | tee .test_output/1140/scalar.log
           obj/test_eval_scalar_callable_allocations 4096 --original-frame \
             2>&1 | tee .test_output/1140/original-frame.log
+          obj/test_eval_scalar_callable_allocations 4096 --record-temporaries \
+            2>&1 | tee .test_output/1140/record-temporaries.log
           shasum -c .test_output/1140/tools.sha256
           shasum -c .test_output/1140/providers.sha256
           git diff --exit-code HEAD
