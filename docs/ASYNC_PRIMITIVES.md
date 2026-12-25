@@ -8,7 +8,7 @@ synchronous compatibility, not a suspension-capable state machine.
 I use cooperative concurrency. I do not preempt running code.
 
 - `async fn` marks a function for async-aware checking and interpreter dispatch.
-- `await expr` is valid syntax inside an async function.
+- I accept scalar `await` in ordinary and async functions.
 - My CPS pass currently validates and counts async constructs; it does not yet
   rewrite them into continuations.
 - My coroutine scheduler has tested queue and result mechanics, but generated
@@ -31,6 +31,14 @@ trap yet.
 My C backends currently lower `await expr` as `expr`. They do not generate a
 continuation or state machine. Module-level concurrency helpers can use
 libdispatch where available, but that is a separate facility.
+
+My source compiler binds `await` to the following primary expression and
+uses that expression's type. In NanoVM and native programs I evaluate the
+operand once at its position in the surrounding expression. I keep
+`async fn` declarations private and retain a conservative effect marker.
+My C interpreter handles coroutine-valued awaits and async registration
+separately. My source backends apply their existing foreign ABI checks to
+an awaited call.
 
 ## Errors Across Async Boundaries
 

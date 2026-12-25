@@ -5097,3 +5097,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T05:31:18Z] I retain grouped union match arms through my source parser, checker and NanoISA lowering and qualify both producers with the original fixture (#1123). (task:01a274ef, by:Software Engineer/software_engineer)
 
 - [2026-12-25T05:43:11Z] I release consumed interpreter record temporaries and verify their allocation and teardown boundaries (#1116). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-25T05:39:55Z] I retain synchronous scalar async and await through my source routes and add paired qualification for the original fixture (#1117). (task:01a274ef, by:Software Engineer/software_engineer)
