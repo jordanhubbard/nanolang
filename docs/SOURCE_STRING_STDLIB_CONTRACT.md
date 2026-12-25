@@ -19,9 +19,12 @@ I first retain a failing baseline. Implementation, actual VM/sanitized-native qu
 ## My work-branch replay
 
 I retain my original `967291401` fresh-stage failure to resolve `str_trim_left`
-under [#1081](https://github.com/jordanhubbard/nanolang/issues/1081). The complete
-fixture, including its shadows, has Git blob `e9e83cc42c846c56c5ef0ec76ea569af0d49bf6b`
-at that pin, at my baseline `7b03370e2`, and on my work branch. I retain my
+under #1081. The complete fixture, including its shadows, has Git blob
+`e9e83cc42c846c56c5ef0ec76ea569af0d49bf6b` at that pin, at my baseline
+`7b03370e2`, and on my work branch.
+[Four-route archive](https://github.com/jordanhubbard/nanolang/tree/69d2c4107/docs/evidence/junit-route-checkpoints-20261107/967)
+
+I retain my
 [GCC and Clang component baseline](https://github.com/jordanhubbard/nanolang/actions/runs/42484410886)
 with the missing trim/join adapters and unsupported case opcodes. I retain the
 [`8a74e6478` split-to-sort replay](https://github.com/jordanhubbard/nanolang/issues/1106)
@@ -47,3 +50,30 @@ failures under [#1082](https://github.com/jordanhubbard/nanolang/issues/1082).
 The original whole f-string fixture reports the same failure on the
 pre-#1106 seed at `411e5d5d`. I retain all nine canonical methods in my
 [platform qualification run](https://github.com/jordanhubbard/nanolang/actions/runs/51758082763).
+
+## My match receiver regression replay
+
+At `a5203c515` I rebuild both C seed routes and reproduce the exact STRING
+operand diagnostic on a valid `str_join` of a `match` that yields string arrays.
+I reproduce it on matches with empty literal arms too. At the same revision,
+my whole original fixture and all five raw native methods pass on Linux with
+Clang sanitizer builds. I retain these logs in `/tmp/nanolang-1106-attempt18`.
+
+I check each continuing match arm while its bindings are in scope and require
+one exact string-array result. Empty literal arms receive STRING storage from
+the join signature. An arm that yields an array of integers still causes a
+source refusal and preserves prior output. I exercise the matched string array
+before its separator and verify that the skipped arm has no effects.
+
+My Linux replay passes 21 Clang checks, 14 GCC sanitizer checks and all nine
+canonical checks with NanoVirt as producer. My full translator gate passes
+2,479 execution assertions, 492 callable checks and 3,334 shape checks. My
+original C parser and typechecker units, both alias routes and all 24 C seed
+sort methods pass.
+
+My corrected NanoLang seed passes all eight focused source methods and all nine
+canonical methods. The original fixture and the typed `str_join` match test run
+in NanoVM and in sanitized native C. Direct builtin conversions reuse the
+source float formatter, including when I lower an f-string. My raw `CAST_STRING`
+still passes its original finite, signed-zero and nonfinite reference cases.
+I retain the fresh Stage 1 and Stage 2 platform gate under #1081.

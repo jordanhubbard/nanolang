@@ -2597,7 +2597,7 @@ static Type check_array_sort_call(ASTNode *call, Environment *env, const TypeInf
 }
 
 /* I give empty value paths the chosen runtime element storage. */
-static void annotate_concat_empty_literals(ASTNode *expr, Type element_type) {
+static void annotate_empty_array_values(ASTNode *expr, Type element_type) {
     if (!expr || ast_always_returns(expr)) return;
     switch (expr->type) {
         case AST_ARRAY_LITERAL:
@@ -2608,21 +2608,21 @@ static void annotate_concat_empty_literals(ASTNode *expr, Type element_type) {
             break;
         case AST_BLOCK:
             if (expr->as.block.count > 0)
-                annotate_concat_empty_literals(expr->as.block.statements[expr->as.block.count - 1],
-                                               element_type);
+                annotate_empty_array_values(expr->as.block.statements[expr->as.block.count - 1],
+                                            element_type);
             break;
         case AST_IF:
-            annotate_concat_empty_literals(expr->as.if_stmt.then_branch, element_type);
-            annotate_concat_empty_literals(expr->as.if_stmt.else_branch, element_type);
+            annotate_empty_array_values(expr->as.if_stmt.then_branch, element_type);
+            annotate_empty_array_values(expr->as.if_stmt.else_branch, element_type);
             break;
         case AST_COND:
             for (int i = 0; i < expr->as.cond_expr.clause_count; i++)
-                annotate_concat_empty_literals(expr->as.cond_expr.values[i], element_type);
-            annotate_concat_empty_literals(expr->as.cond_expr.else_value, element_type);
+                annotate_empty_array_values(expr->as.cond_expr.values[i], element_type);
+            annotate_empty_array_values(expr->as.cond_expr.else_value, element_type);
             break;
         case AST_MATCH:
             for (int i = 0; i < expr->as.match_expr.arm_count; i++)
-                annotate_concat_empty_literals(expr->as.match_expr.arm_bodies[i], element_type);
+                annotate_empty_array_values(expr->as.match_expr.arm_bodies[i], element_type);
             break;
         default:
             break;
@@ -2659,7 +2659,7 @@ static Type check_array_concat_call(ASTNode *call, Environment *env, const TypeI
         (!expected || expected->base_type != TYPE_ARRAY || reduce_types_exact(array, expected, env, 0));
     if (valid) {
         for (int i = 0; i < 2; i++)
-            annotate_concat_empty_literals(call->as.call.args[i], array->element_type->base_type);
+            annotate_empty_array_values(call->as.call.args[i], array->element_type->base_type);
         Type params[] = {TYPE_ARRAY, TYPE_ARRAY};
         FunctionSignature *signature = create_function_signature(params, 2, TYPE_ARRAY);
         signature->return_type_info = copy_payload_type_info(array);
@@ -3800,14 +3800,16 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
                         bool valid = expr->as.call.arg_count == arity;
                         for (int i = 0; i < expr->as.call.arg_count; ++i) {
                             ASTNode *argument = expr->as.call.args[i];
-                            bool receiver = join && i == 0;
-                            if (receiver && argument->type == AST_ARRAY_LITERAL &&
-                                argument->as.array_literal.element_count == 0)
-                                argument->as.array_literal.element_type = TYPE_STRING;
-                            Type actual = check_expression(argument, env);
-                            bool exact = receiver ? actual == TYPE_ARRAY &&
-                                infer_array_element_type(argument, env) == TYPE_STRING :
-                                actual == TYPE_STRING;
+                            bool exact;
+                            if (join && i == 0) {
+                                TypeInfo *array = copy_argument_info(argument, env, 0, true);
+                                exact = array && array->base_type == TYPE_ARRAY &&
+                                    (!array->element_type || array->element_type->base_type == TYPE_STRING);
+                                if (exact) annotate_empty_array_values(argument, TYPE_STRING);
+                                free_payload_type_info(array);
+                            } else {
+                                exact = check_expression(argument, env) == TYPE_STRING;
+                            }
                             valid = valid && exact;
                         }
                         if (!valid) {

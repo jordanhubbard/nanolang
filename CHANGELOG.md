@@ -5172,3 +5172,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T09:14:25Z] I retain declared nominal context for anonymous records in bindings, returns and calls and reject malformed fields before publication (#1101). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T09:17:22Z] I pin the source 869 unsafe-extern and private-record refusals and their passing counterparts (task:01a2ac74, by:Software Engineer/software_engineer)
 - [2026-12-25T09:19:08Z] I evaluate array_concat in my C seed shadow interpreter with fresh result storage in operand order (#1820). (task:01a2ac74, by:Software Engineer/software_engineer)
+- [2026-12-25T09:12:41Z] I preserve exact str_join match operands and share source float formatting across direct string conversions (#1106, #1082). (task:01a274ef, by:Software Engineer/software_engineer)

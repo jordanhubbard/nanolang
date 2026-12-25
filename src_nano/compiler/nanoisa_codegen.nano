@@ -1578,7 +1578,7 @@ shadow nisa_string_binary_opcode {
     assert (== (nisa_string_binary_opcode "unknown") "")
 }
 
-# I match my C frontend: these names lower to CAST_STRING like int_to_string, and f-strings desugar to to_string.
+# I use these names for generic string conversions. I desugar f-strings to to_string.
 fn nisa_cast_string_name(name: string) -> bool {
     return (or (== name "to_string") (or (== name "cast_string") (== name "bool_to_string")))
 }
@@ -1608,6 +1608,7 @@ shadow nisa_string_stdlib_opcode {
 
 fn nisa_is_inline_call(name: string) -> bool {
     if (!= (nisa_string_stdlib_opcode name) "") { return true }
+    if (nisa_cast_string_name name) { return true }
     if (or (== name "float_from_bits") (== name "float_to_bits")) { return true }
     if (== name "str_trim") { return true }
     if (or (== name "abs") (nisa_functional_name name)) { return true }
@@ -1631,6 +1632,9 @@ fn nisa_is_inline_call(name: string) -> bool {
 shadow nisa_is_inline_call {
     assert (nisa_is_inline_call "str_split")
     assert (nisa_is_inline_call "str_replace")
+    assert (nisa_is_inline_call "to_string")
+    assert (nisa_is_inline_call "cast_string")
+    assert (nisa_is_inline_call "bool_to_string")
     assert (nisa_is_inline_call "float_from_bits")
     assert (nisa_is_inline_call "float_to_bits")
     assert (nisa_is_inline_call "str_trim")
@@ -7159,9 +7163,26 @@ fn nisa_emit_call(parser: Parser, call: ASTCall) -> string {
         }
         return (+ (nisa_emit_call_args parser call) (nisa_line "STR_TRIM"))
     }
-    if (and (nisa_cast_string_name function_name) (< declared_index 0)) {
+    if (and (or (nisa_cast_string_name function_name) (== function_name "float_to_string")) (< declared_index 0)) {
         if (!= call.arg_count 1) { return (nisa_fail (+ "I require one argument for " function_name)) }
-        return (+ (nisa_emit_call_args parser call) (nisa_line "CAST_STRING"))
+        let argument: ASTStmtRef = (parser_get_call_arg parser call.arg_start)
+        let is_float: bool = (== (nisa_expr_type parser argument.node_id argument.node_type) "float")
+        if (and (== function_name "float_to_string") (not is_float)) {
+            return (nisa_fail "I require a float to format")
+        }
+        let mut output: string = (+ (nisa_emit_call_args parser call) (nisa_line "CAST_STRING"))
+        if (or (not is_float) (== function_name "bool_to_string")) { return output }
+        let done: string = (nisa_fresh)
+        let markers: array<string> = [".", "e", "n", "i"]
+        for marker in markers {
+            set output (+ output (nisa_line "DUP"))
+            set output (+ output (nisa_line_imm "PUSH_STR" (nisa_intern marker)))
+            set output (+ output (nisa_line "STR_CONTAINS"))
+            set output (+ output (nisa_line_imm "JMP_TRUE" done))
+        }
+        set output (+ output (nisa_line_imm "PUSH_STR" (nisa_intern ".0")))
+        set output (+ output (nisa_line "STR_CONCAT"))
+        return (+ output (nisa_label_line done))
     }
     if (== function_name "range") { return (nisa_fail "I require range inside a for loop") }
     if (== function_name "array_new") { return (nisa_emit_filled_array parser call) }
@@ -7217,27 +7238,6 @@ fn nisa_emit_call(parser: Parser, call: ASTCall) -> string {
         return (+ (nisa_emit_call_args parser call) (nisa_line "CAST_INT"))
     }
     if (!= (nisa_map_opcode function_name) "") { return (nisa_emit_map_call parser call function_name) }
-    if (== function_name "float_to_string") {
-        if (!= call.arg_count 1) { return (nisa_fail "I require one float to format") }
-        let argument: ASTStmtRef = (parser_get_call_arg parser call.arg_start)
-        if (!= (nisa_expr_type parser argument.node_id argument.node_type) "float") {
-            return (nisa_fail "I require a float to format")
-        }
-        let done: string = (nisa_fresh)
-        let mut output: string = (+ (nisa_emit_expr parser argument.node_id argument.node_type) (nisa_line "CAST_STRING"))
-        let markers: array<string> = [".", "e", "n", "i"]
-        let mut index: int = 0
-        while (< index 4) {
-            set output (+ output (nisa_line "DUP"))
-            set output (+ output (nisa_line_imm "PUSH_STR" (nisa_intern (at markers index))))
-            set output (+ output (nisa_line "STR_CONTAINS"))
-            set output (+ output (nisa_line_imm "JMP_TRUE" done))
-            set index (+ index 1)
-        }
-        set output (+ output (nisa_line_imm "PUSH_STR" (nisa_intern ".0")))
-        set output (+ output (nisa_line "STR_CONCAT"))
-        return (+ output (nisa_label_line done))
-    }
     let host_symbol: string = (nisa_call_host_symbol parser function_name)
     if (!= host_symbol "") { return (nisa_emit_host_call parser call host_symbol) }
     if (and (nisa_is_list_call function_name) (str_ends_with function_name "_new")) {
@@ -7372,6 +7372,13 @@ shadow nisa_emit_call {
     assert (str_contains formatted "STR_CONTAINS")
     assert (str_contains formatted "JMP_TRUE")
     assert nisa_ok
+    let generic_float: string = (nanoisa_emit_nasm "fn main() -> string { return (to_string 2.0) }")
+    assert nisa_ok
+    assert (str_contains generic_float "STR_CONCAT")
+    let generic_integer: string = (nanoisa_emit_nasm "fn main() -> string { return (cast_string 2) }")
+    assert nisa_ok
+    assert (str_contains generic_integer "CAST_STRING")
+    assert (not (str_contains generic_integer "STR_CONCAT"))
     let widened: string = (nanoisa_emit_nasm "fn widen(value: u8) -> int { return (cast_int value) } fn main() -> int { return (widen 255) }")
     assert nisa_ok
     assert (str_contains widened "PUSH_U8 255")

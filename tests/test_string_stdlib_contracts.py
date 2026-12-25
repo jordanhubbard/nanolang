@@ -232,6 +232,43 @@ shadow main{let old_trace:int=trace let old_saved:array<string> = saved assert (
 }
 ''', expected_opcode="STR_SPLIT")
 
+    def test_join_match_operand_keeps_storage_and_evaluation_order(self):
+        self.exercise('''let mut trace: int = 0
+
+fn mark(digit: int) -> int {
+    set trace (+ (* trace 10) digit)
+    return digit
+}
+shadow mark {
+    set trace 0
+    assert (== (mark 4) 4)
+    assert (== trace 4)
+    set trace 0
+}
+
+fn separator() -> string {
+    assert (== (mark 3) 3)
+    return "--"
+}
+shadow separator {
+    set trace 0
+    assert (== (separator) "--")
+    assert (== trace 3)
+    set trace 0
+}
+
+fn main() -> int {
+    set trace 0
+    let result: string = (str_join (match (mark 1) {
+        1 => { assert (== (mark 2) 2) ["café", "", "茶"] }
+        _ => { assert (== (mark 9) 9) ["wrong"] }
+    }) (separator))
+    assert (== result "café----茶")
+    assert (== trace 123)
+    return 0
+}
+''', check_direct=True)
+
     def test_wrong_operands_and_arities_preserve_prior_output(self):
         cases = []
         for name in ('str_trim_left', 'str_trim_right', 'str_to_lower', 'str_to_upper',
@@ -248,6 +285,7 @@ shadow main{let old_trace:int=trace let old_saved:array<string> = saved assert (
             cases.extend('(' + ' '.join([name, *args]) + ')' for args in arguments)
         cases.extend([
             'let values:array<int> = [] let text:string=(str_join values ",")',
+            '(str_join (match 0 { 0 => ["yes"] _ => [1] }) ",")',
             'let values:array<int> = (str_split "a,b" ",")',
         ])
         output = ROOT / '.test_output' / self.artifact_directory
@@ -273,6 +311,18 @@ class CSeedStringStdlibContracts(StringStdlibContracts, unittest.TestCase):
     artifact_directory = 'string-stdlib-cseed'
     direct_seed = True
     refusal_providers = ((compiler, ('--emit-nvm',)), (BIN / 'nanoc_c', ()))
+
+    def test_join_match_infers_string_storage_for_empty_literals(self):
+        self.exercise('''fn main() -> int {
+    let empty_branch: string = (str_join (match 0 { 0 => { [] } _ => ["x"] }) ",")
+    let full_branch: string = (str_join (match 1 { 0 => [] _ => ["x", "y"] }) ",")
+    let all_empty: string = (str_join (match 0 { 0 => [] _ => [] }) ",")
+    assert (== empty_branch "")
+    assert (== full_branch "x,y")
+    assert (== all_empty "")
+    return 0
+}
+''', check_direct=True)
 
 
 class SourceStringStdlibContracts(StringStdlibContracts, unittest.TestCase):
