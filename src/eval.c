@@ -1876,9 +1876,25 @@ static Value builtin_array_sort(Value *args) {
         return create_void();
     }
     DynArray *out = dyn_array_sorted(arr);
+    if (args[0].type == VAL_ARRAY) gc_release(arr);
     if (!out) {
         fprintf(stderr, "I could not sort this array.\n");
         return create_void();
+    }
+    /* I detach sorted string elements from static array ownership so later
+     * mutations or teardown of the source array cannot invalidate this copy. */
+    if (dyn_array_get_elem_type(out) == ELEM_STRING) {
+        int64_t len = dyn_array_length(out);
+        for (int64_t i = 0; i < len; i++) {
+            char *copy = strdup(dyn_array_get_string(out, i));
+            if (!copy) {
+                for (int64_t j = 0; j < i; j++) free(dyn_array_get_string(out, j));
+                gc_release(out);
+                fprintf(stderr, "I could not sort this array.\n");
+                return create_void();
+            }
+            dyn_array_set_string(out, i, copy);
+        }
     }
     return create_dyn_array(out);
 }

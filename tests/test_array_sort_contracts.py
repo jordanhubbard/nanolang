@@ -351,6 +351,51 @@ fn main() -> int {
 }
 ''')
 
+    def test_sorted_string_arrays_stay_detached_in_shadow_and_execution(self):
+        self.exercise_seeds('''fn sorted_copy() -> array<string> {
+    let local_words: array<string> = ["z", "café", "a"]
+    return (array_sort local_words)
+}
+shadow sorted_copy {
+    let detached: array<string> = (sorted_copy)
+    assert (== (at detached 0) "a")
+    assert (== (at detached 1) "café")
+    assert (== (at detached 2) "z")
+}
+fn main() -> int {
+    let words: array<string> = ["z", "café", "a"]
+    let sorted: array<string> = (array_sort words)
+    assert (== (at sorted 2) "z")
+    (array_set words 0 "changed")
+    (array_set sorted 0 "other")
+    assert (== (at sorted 0) "other")
+    assert (== (at sorted 1) "café")
+    assert (== (at sorted 2) "z")
+    assert (== (at words 0) "changed")
+    assert (== (at words 1) "café")
+    assert (== (at words 2) "a")
+    let detached: array<string> = (sorted_copy)
+    assert (== (at detached 0) "a")
+    assert (== (at detached 1) "café")
+    assert (== (at detached 2) "z")
+    return 0
+}
+shadow main {
+    let words: array<string> = ["z", "café", "a"]
+    let sorted: array<string> = (array_sort words)
+    assert (== (at sorted 2) "z")
+    (array_set words 0 "changed")
+    (array_set sorted 0 "other")
+    assert (== (at sorted 0) "other")
+    assert (== (at sorted 1) "café")
+    assert (== (at sorted 2) "z")
+    assert (== (at words 0) "changed")
+    assert (== (at words 1) "café")
+    assert (== (at words 2) "a")
+    assert (== (main) 0)
+}
+''')
+
 
 class NanoSourceSortContracts(SourceSortContracts, SortRefusals, unittest.TestCase):
     compiler = BIN / 'nanoc_match_or_source'
