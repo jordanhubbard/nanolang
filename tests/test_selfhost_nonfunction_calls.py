@@ -7,7 +7,8 @@ in dead functions and dead branches. I keep named, first-class, captured,
 imported and lexically shadowing callables, plus grouped non-identifier
 expressions, executing in both the NanoVM and native products.
 
-NANOLANG_SELFHOST_COMPILER selects the self-hosted compiler under test.
+NANOLANG_SELFHOST_COMPILER selects a native compiler.
+NANOLANG_SELFHOST_SOURCE_MODULE selects a NanoVM compiler module instead.
 """
 import os
 from pathlib import Path
@@ -17,8 +18,10 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-COMPILER = Path(os.environ.get('NANOLANG_SELFHOST_COMPILER', ROOT / 'bin/nanoc_stage2')).resolve()
 VM = ROOT / 'bin/nano_vm'
+SOURCE_MODULE = os.environ.get('NANOLANG_SELFHOST_SOURCE_MODULE')
+COMPILER = ([str(VM), str(Path(SOURCE_MODULE).resolve()), '--'] if SOURCE_MODULE else
+            [str(Path(os.environ.get('NANOLANG_SELFHOST_COMPILER', ROOT / 'bin/nanoc_stage2')).resolve())])
 PRIOR = b'prior module\x00'
 TAIL = 'fn main()->int{return 0}\nshadow main{assert true}\n'
 
@@ -28,6 +31,14 @@ REFUSALS = {
         'shadow compute{assert (compute true)}\n'
         'fn forward(compute:bool)->bool{return (compute true)}\n'
         'shadow forward{assert true}\n' + TAIL),
+    'zero_argument_builtin_name': (
+        'fn probe(array_length:bool)->int{return (array_length)}\nshadow probe{assert true}\n' + TAIL),
+    'nonzero_argument_builtin_name': (
+        'fn probe(array_length:bool)->int{return (array_length [1, 2, 3])}\nshadow probe{assert true}\n' + TAIL),
+    'typed_builtin_name': (
+        'fn probe(at:bool)->int{return (at [7] 0)}\nshadow probe{assert true}\n' + TAIL),
+    'generated_list_helper_name': (
+        'fn probe(list_int_length:bool)->int{return (list_int_length)}\nshadow probe{assert true}\n' + TAIL),
     'zero_argument_bool_local': (
         'fn probe(flag:bool)->bool{return (flag)}\nshadow probe{assert true}\n' + TAIL),
     'int_local_in_dead_function': (
@@ -70,6 +81,22 @@ ACCEPTED = (
 ACCEPTED_OUTPUT = b'2\n3\n42\n3\nnearest\nnamed\n42\n'
 
 
+BUILTIN_CALLABLE = '''fn invert(value: bool) -> bool { return (not value) }
+shadow invert { assert (invert false) }
+fn invoke(array_length: fn(bool) -> bool) -> bool {
+    let captured: fn() -> bool = fn() -> bool { return (array_length false) }
+    return (captured)
+}
+shadow invoke { assert (invoke invert) }
+fn main() -> int {
+    assert (invoke invert)
+    assert (== (array_length [1, 2, 3]) 3)
+    assert (== ((+ 1 2)) 3)
+    return 0
+}
+shadow main { assert (== (main) 0) }
+'''
+
 class VMNonfunctionCalls(unittest.TestCase):
     product_options = ['--emit-nvm']
 
@@ -77,7 +104,7 @@ class VMNonfunctionCalls(unittest.TestCase):
         source, output = directory / 'input.nano', directory / 'program'
         source.write_text(text)
         output.write_bytes(PRIOR)
-        result = subprocess.run([str(COMPILER), str(source), *self.product_options, '-o', str(output)],
+        result = subprocess.run([*COMPILER, str(source), *self.product_options, '-o', str(output)],
                                 cwd=ROOT, capture_output=True, timeout=300)
         return result, output
 
@@ -95,10 +122,17 @@ class VMNonfunctionCalls(unittest.TestCase):
             with self.subTest(case=name), tempfile.TemporaryDirectory(prefix='nano-nonfunction-') as tmp:
                 result, output = self.build(Path(tmp), text)
                 diagnostic = (result.stdout + result.stderr).decode(errors='replace')
-                self.assertNotEqual(result.returncode, 0, diagnostic)
                 self.assertGreater(result.returncode, 0, diagnostic)
+                self.assertIn('E0010', diagnostic)
                 self.assertRegex(diagnostic, r'I cannot call `\w+`: its nearest binding is a \S+ value, not a function')
                 self.assertEqual(output.read_bytes(), PRIOR)
+
+    def test_builtin_name_keeps_callable_and_captured_signatures(self):
+        with tempfile.TemporaryDirectory(prefix='nano-builtin-binding-') as tmp:
+            result, output = self.build(Path(tmp), BUILTIN_CALLABLE)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            run = self.run_product(output)
+            self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
 
     def test_callables_precedence_captures_imports_and_grouping_execute(self):
         with tempfile.TemporaryDirectory(prefix='nano-callable-') as tmp:
