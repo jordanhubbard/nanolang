@@ -179,10 +179,18 @@ class RecordFieldArrayJoin(unittest.TestCase):
                 vm = run_captured([BIN / 'nano_vm', bad], timeout=300)
                 self.assertNotEqual(vm.returncode, 0)
                 c_file = bad.with_suffix('.c')
-                result = run_captured([BIN / 'nvm2c', bad, '-o', c_file], timeout=600)
-                self.assertNotEqual(result.returncode, 0)
-                self.assertIn(refusal, result.stderr.decode())
-                self.assertFalse(c_file.exists())
+                prior = b'prior generated C\0'
+                for existing in (False, True):
+                    with self.subTest(existing_output=existing):
+                        if existing:
+                            c_file.write_bytes(prior)
+                        result = run_captured([BIN / 'nvm2c', bad, '-o', c_file], timeout=600)
+                        self.assertNotEqual(result.returncode, 0)
+                        self.assertIn(refusal, result.stderr.decode())
+                        if existing:
+                            self.assertEqual(c_file.read_bytes(), prior)
+                        else:
+                            self.assertFalse(c_file.exists())
 
 
 if __name__ == '__main__':
