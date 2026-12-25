@@ -61,7 +61,9 @@ NvmFileIndirectExecutionReport nvm_file_execute_indirect_bytes(NvmFileHostGrant 
         }
         raise(SIGKILL);break;
     }
-    case 13: {
+    case 13:
+    case 14:
+    case 15: {
         /* I stop my supervisor, finish late, and let a detached helper resume it. */
         static bool stopped;
         if(!stopped) {
@@ -72,7 +74,14 @@ NvmFileIndirectExecutionReport nvm_file_execute_indirect_bytes(NvmFileHostGrant 
             }
             kill(parent,SIGSTOP);
         }
-        struct timespec pause={0,600000000};nanosleep(&pause,NULL);break;
+        if (*bytes == 13) {
+            struct timespec pause = {0, 600000000};
+            nanosleep(&pause, NULL);
+            break;
+        }
+        if (*bytes == 14) _exit(0);
+        report.runtime.status = NVM_FILE_RUNTIME_ASSERT;
+        break;
     }
     }
     return report;
@@ -218,6 +227,13 @@ int main(void) {
     file=fopen(path,"rb");assert(file);memset(log,0,sizeof log);
     assert(fread(log,1,sizeof log-1,file)>0 && fclose(file)==0);
     assert(occurrences(log,"DONE ")==2);
+    assert(unlink(path)==0);
+    /* A late reap still preserves an absent report and an explicit failure. */
+    code=14;report=nl_service_run_shadows(suite,2,true,path);
+    assert(report.status==NL_SERVICE_SHADOW_SYSTEM && report.completed==0);
+    assert(unlink(path)==0);
+    code=15;report=nl_service_run_shadows(suite,2,true,path);
+    assert(report.status==NL_SERVICE_SHADOW_FAILED && report.completed==0);
     assert(unlink(path)==0);code=0;
     struct timespec settle={1,200000000};nanosleep(&settle,NULL);
     assert(access(descendant_marker,F_OK)!=0);

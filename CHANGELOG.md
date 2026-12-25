@@ -5034,3 +5034,5 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T02:11:11Z] I preserve provisional scalar storage through copies and boxed integer joins so my work-branch C translator accepts all five retained affine consumers (#1262). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T02:17:28Z] I preserve GNU complex operator spellings as legal NanoLang locals and parameters in C-seed native emission (#1254). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T02:18:41Z] I add a checksummed Linux replay of my published qualification providers for #1234. (task:01a274ef, by:Software Engineer/software_engineer)
+
+- [2026-12-25T02:23:59Z] I preserve late service refusals, build my fault controls from a clean tree, and require complete service qualification receipts. (task:01a274ef, by:Software Engineer/software_engineer)

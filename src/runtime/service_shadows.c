@@ -268,8 +268,9 @@ static NlServiceShadowReport run_shadows(const NlServiceShadow *suite, size_t co
         if (elapsed(start, (unsigned)seconds, &clock_failed)) { timeout = true; break; }
         nanosleep(&pause, NULL);
     }
-    /* A delayed polling wakeup can reap a child that finished after my deadline. */
-    if (waited == child && !timeout && elapsed(start, (unsigned)seconds, &clock_failed)) timeout = true;
+    /* I sample completion at reap and apply lateness only to a valid success. */
+    bool reaped_late = waited == child && WIFEXITED(status) && WEXITSTATUS(status) == 0 &&
+        elapsed(start, (unsigned)seconds, &clock_failed);
     /* I remove descendants on successful completion as well as failure. */
     bool kill_failed = kill(-child, SIGKILL) != 0 && errno != ESRCH;
     if (waited != child && waited >= 0) {
@@ -299,6 +300,10 @@ static NlServiceShadowReport run_shadows(const NlServiceShadow *suite, size_t co
     }
     if (received.completed > count ||
         (received.status == NL_SERVICE_SHADOW_OK && received.completed != count)) return report;
+    if (reaped_late && received.status == NL_SERVICE_SHADOW_OK) {
+        report.status = NL_SERVICE_SHADOW_TIMEOUT;
+        return report;
+    }
     return received;
 }
 

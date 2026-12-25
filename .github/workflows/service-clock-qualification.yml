@@ -6,6 +6,8 @@ on:
     paths:
       - '.github/workflows/service-clock-qualification.yml'
       - 'scripts/qualification/read_service_1250.sh'
+      - 'src/runtime/service_shadows.c'
+      - 'src/runtime/native_compile.h'
   workflow_dispatch:
 
 permissions:
@@ -31,6 +33,7 @@ jobs:
           receipt="$RUNNER_TEMP/service-1250"
           mkdir -p "$receipt/results" "$receipt/products"
           echo "SERVICE_RECEIPT=$receipt" >> "$GITHUB_ENV"
+          printf '%s %s\n' "$(uname -s)" "$(uname -m)" > "$receipt/platform"
           git rev-parse HEAD > "$receipt/source-commit"
           git archive --format=tar --output="$receipt/source.tar" HEAD
 
@@ -51,6 +54,11 @@ jobs:
           echo "$llvm_prefix/bin" >> "$GITHUB_PATH"
           echo "$(brew --prefix make)/libexec/gnubin" >> "$GITHUB_PATH"
           echo "CC=$llvm_prefix/bin/clang" >> "$GITHUB_ENV"
+          if ! python3 -c 'import yaml'; then
+            python3 -m venv "$RUNNER_TEMP/service-python"
+            "$RUNNER_TEMP/service-python/bin/python3" -m pip install PyYAML
+            echo "$RUNNER_TEMP/service-python/bin" >> "$GITHUB_PATH"
+          fi
 
       - name: Record the host and compile the focused fault controls
         run: |
@@ -59,8 +67,9 @@ jobs:
             if [ "$RUNNER_OS" = Linux ]; then
               test "$(uname -m)" = x86_64
               cat /etc/os-release
-              as --version
-              shasum -a 256 "$(command -v as)"
+              assembler=$("$CC" -print-prog-name=as)
+              "$assembler" --version
+              shasum -a 256 "$(command -v "$assembler")"
             else
               test "$(uname -m)" = arm64
               sw_vers
@@ -71,7 +80,7 @@ jobs:
             python3 --version
           } > "$SERVICE_RECEIPT/host"
           status=0
-          env -u NANO_SHADOW_TIMEOUT_SECONDS make -f Makefile.gnu -k \
+          env -u NANO_SHADOW_TIMEOUT_SECONDS make -f Makefile.gnu CC="$CC" -k \
             test-service-shadows test-native-compile-clock test-file-product-bridge \
             2>&1 | tee "$SERVICE_RECEIPT/faults.log" || status=$?
           echo "$status" > "$SERVICE_RECEIPT/results/faults"
@@ -85,7 +94,7 @@ jobs:
           NANO_SHADOW_TIMEOUT_SECONDS: '120'
         run: |
           status=0
-          make -f Makefile.gnu -j2 bootstrap3 2>&1 | tee "$SERVICE_RECEIPT/bootstrap.log" || status=$?
+          make -f Makefile.gnu CC="$CC" -j2 bootstrap3 2>&1 | tee "$SERVICE_RECEIPT/bootstrap.log" || status=$?
           echo "$status" > "$SERVICE_RECEIPT/results/bootstrap"
           exit "$status"
 
@@ -97,12 +106,11 @@ jobs:
           test "$(cat "$SERVICE_RECEIPT/results/bootstrap")" = 0
           export NANO_SERVICE_DRIVER_RETAIN=1 NANO_NATIVE_TEST_CC="$CC"
           unset NANO_SHADOW_TIMEOUT_SECONDS
-          make -f Makefile.gnu -j2 bin/nano-resolver
           status=0
           TMPDIR="$SERVICE_RECEIPT/fixtures"
           mkdir -p "$TMPDIR"
           export TMPDIR
-          make -f Makefile.gnu -j2 -k --output-sync=target \
+          make -f Makefile.gnu CC="$CC" -j2 -k --output-sync=target bin/nano-resolver \
             test-service-module test-file-source-inputs test-file-source-snapshots \
             test-service-origins test-service-inputs test-c-service-inputs test-service-namespace \
             test-service-bodies test-service-ownership test-service-lowering test-service-wire \
@@ -121,19 +129,47 @@ jobs:
         if: always()
         run: |
           test -s "$SERVICE_RECEIPT/source.tar"
-          git diff --exit-code HEAD -- .
-          for product in bin/{nanoc_c,nano_virt,nano_vm,nanoisa,nvm2c,nano-resolver,nano_as_capture.so,nano_aot_runtime.o,nanoc_seed.nvm,nanoc_stage1*,nanoc_stage2*,nanoc_bootstrap.json} \
+          status=0
+          git diff --exit-code HEAD -- . > "$SERVICE_RECEIPT/source-diff" || status=$?
+          echo "$status" > "$SERVICE_RECEIPT/results/source"
+          for product in bin/{nanoc_c,nano_virt,nano_vm,nanoisa,nvm2c,nano-resolver,nsi-file-binding,nano_as_capture.so,nano_aot_runtime.o,nanoc_seed.nvm,nanoc_stage1*,nanoc_stage2*,nanoc_bootstrap.json} \
                          lib/libnano_{file,socket,services,websocket}_runtime.a \
-                         obj/{test_service_shadows,test_native_compile_clock,test_file_product_bridge}; do
+                         obj/{test_service_shadows,test_native_compile_clock,test_file_product_bridge,nano_virt_file_sanitize,test_service_lowering_sanitize,test_service_inputs_sanitize,test_service_namespace_sanitize,test_service_bodies_sanitize,test_service_ownership_sanitize}; do
             if [ -f "$product" ]; then
               mkdir -p "$SERVICE_RECEIPT/products/$(dirname "$product")"
               cp -p "$product" "$SERVICE_RECEIPT/products/$product"
             fi
           done
+          # I retain partial bootstrap logs even when no completed receipt exists.
+          mkdir -p "$SERVICE_RECEIPT/bootstrap"
+          for work in obj/bootstrap-nanoisa/run-*; do
+            if [ -d "$work" ]; then
+              destination="$SERVICE_RECEIPT/bootstrap/$(basename "$work")"
+              mkdir -p "$destination"
+              find "$work" -maxdepth 1 -type f \( -name '*.log' -o -name manifest.json \) \
+                -exec cp -p {} "$destination/" \;
+            fi
+          done
+          if [ -f bin/nanoc_bootstrap.json ]; then
+            python3 - <<'PY'
+          import json
+          import os
+          import shutil
+          from pathlib import Path
+
+          manifest = json.loads(Path("bin/nanoc_bootstrap.json").read_text())
+          for item in manifest.get("hosts", {}):
+              library = Path(item)
+              if library.is_file():
+                  destination = (Path(os.environ["SERVICE_RECEIPT"]) / "products" /
+                                 library.relative_to(Path(manifest["root"])))
+                  destination.parent.mkdir(parents=True, exist_ok=True)
+                  shutil.copy2(library, destination)
+          PY
+          fi
           cp scripts/qualification/read_service_1250.sh "$SERVICE_RECEIPT/read.sh"
           cd "$SERVICE_RECEIPT"
           find . -type f ! -path ./SHA256SUMS -exec shasum -a 256 {} + > SHA256SUMS
-          bash read.sh "$GITHUB_SHA"
           tar -czf "$RUNNER_TEMP/service-1250.tar.gz" .
           cd "$RUNNER_TEMP"
           shasum -a 256 service-1250.tar.gz > service-1250.tar.gz.sha256
@@ -149,3 +185,9 @@ jobs:
           if-no-files-found: error
           retention-days: 30
           compression-level: 0
+
+      - name: Require a complete passing receipt
+        if: (success() || failure()) && env.SERVICE_RECEIPT != ''
+        run: |
+          cd "$SERVICE_RECEIPT"
+          bash read.sh "$GITHUB_SHA" --require-pass

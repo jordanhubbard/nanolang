@@ -6720,11 +6720,11 @@ test-service-lowering-nano: $(OBJ_DIR)/test_service_lowering $(BIN_DIR)/nano_vir
 test-units: test-service-wire test-service-lowering-nano test-service-shadows
 
 .PHONY: test-service-shadows
-$(OBJ_DIR)/test_service_shadows: tests/test_service_shadows.c src/runtime/service_shadows.c src/runtime/service_shadows.h src/runtime/service_policy.h
+$(OBJ_DIR)/test_service_shadows: tests/test_service_shadows.c src/runtime/service_shadows.c src/runtime/service_shadows.h src/runtime/service_policy.h src/runtime/shadow_timeout.h | $(OBJ_DIR)
 	$(CC) $(CFLAGS) -o $@ tests/test_service_shadows.c src/runtime/service_shadows.c
 test-service-shadows: $(OBJ_DIR)/test_service_shadows
 	./$(OBJ_DIR)/test_service_shadows
-$(OBJ_DIR)/test_native_compile_clock: tests/test_native_compile_clock.c src/runtime/native_compile.h
+$(OBJ_DIR)/test_native_compile_clock: tests/test_native_compile_clock.c src/runtime/native_compile.h | $(OBJ_DIR)
 	$(CC) $(CFLAGS) -o $@ tests/test_native_compile_clock.c
 test-native-compile-clock: $(OBJ_DIR)/test_native_compile_clock
 	./$(OBJ_DIR)/test_native_compile_clock
@@ -6743,7 +6743,7 @@ test-service-drivers-sanitize: $(OBJ_DIR)/nano_virt_file_sanitize $(COMPILER_C) 
 	NANO_SERVICE_DRIVER_VIRT="$(CURDIR)/$(OBJ_DIR)/nano_virt_file_sanitize" NANO_NATIVE_TEST_CC="$(CC)" python3 -m unittest -v tests.test_service_drivers
 
 .PHONY: test-file-product-bridge
-$(OBJ_DIR)/test_file_product_bridge: tests/test_file_product_bridge.c modules/file_product/file_product.c modules/file_product/file_product.h src/runtime/service_product.h
+$(OBJ_DIR)/test_file_product_bridge: tests/test_file_product_bridge.c modules/file_product/file_product.c modules/file_product/file_product.h src/runtime/service_product.h | $(OBJ_DIR)
 	$(CC) $(CFLAGS) -o $@ tests/test_file_product_bridge.c
 test-file-product-bridge: $(OBJ_DIR)/test_file_product_bridge
 	./$(OBJ_DIR)/test_file_product_bridge
