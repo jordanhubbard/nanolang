@@ -1996,44 +1996,46 @@ static bool compile_builtin_call(CG *cg, ASTNode *node) {
         return true;
     }
 
-    /* Array concat */
     if (strcmp(name, "array_concat") == 0 && argc == 2) {
         compile_expr(cg, args[0]);
+        uint16_t left_slot = local_add(cg, "", node->line);
+        emit_op(cg, OP_STORE_LOCAL, (int)left_slot);
         compile_expr(cg, args[1]);
-        /* Concatenate arrays: iterate second array and push each to first */
-        uint16_t arr1 = local_add(cg, "__concat_a__", 0);
-        emit_op(cg, OP_STORE_LOCAL, (int)arr1);
-        uint16_t arr2 = local_add(cg, "__concat_b__", 0);
-        emit_op(cg, OP_STORE_LOCAL, (int)arr2);
-        /* Copy arr1 into result (in-place for now) */
-        emit_op(cg, OP_LOAD_LOCAL, (int)arr2);
-        emit_op(cg, OP_ARR_LEN);
-        uint16_t len2 = local_add(cg, "__concat_len__", 0);
-        emit_op(cg, OP_STORE_LOCAL, (int)len2);
+        uint16_t right_slot = local_add(cg, "", node->line);
+        emit_op(cg, OP_STORE_LOCAL, (int)right_slot);
+
+        /* I copy the left array with its element type and keep the result
+         * on the stack while appending the right elements. */
+        emit_op(cg, OP_LOAD_LOCAL, (int)left_slot);
         emit_op(cg, OP_PUSH_I64, (int64_t)0);
-        uint16_t idx = local_add(cg, "__concat_i__", 0);
-        emit_op(cg, OP_STORE_LOCAL, (int)idx);
+        emit_op(cg, OP_LOAD_LOCAL, (int)left_slot);
+        emit_op(cg, OP_ARR_LEN);
+        emit_op(cg, OP_ARR_SLICE);
+
+        emit_op(cg, OP_LOAD_LOCAL, (int)right_slot);
+        emit_op(cg, OP_ARR_LEN);
+        uint16_t right_length_slot = local_add(cg, "", node->line);
+        emit_op(cg, OP_STORE_LOCAL, (int)right_length_slot);
+        emit_op(cg, OP_PUSH_I64, (int64_t)0);
+        uint16_t index_slot = local_add(cg, "", node->line);
+        emit_op(cg, OP_STORE_LOCAL, (int)index_slot);
+
         uint32_t loop_top = cg->code_size;
-        emit_op(cg, OP_LOAD_LOCAL, (int)idx);
-        emit_op(cg, OP_LOAD_LOCAL, (int)len2);
-        emit_op(cg, OP_LT);
-        uint32_t jf_instr = cg->code_size;
-        uint32_t jf_off = emit_op(cg, OP_JMP_FALSE, (int32_t)0);
-        emit_op(cg, OP_LOAD_LOCAL, (int)arr1);
-        emit_op(cg, OP_LOAD_LOCAL, (int)arr2);
-        emit_op(cg, OP_LOAD_LOCAL, (int)idx);
+        emit_op(cg, OP_LOAD_LOCAL, (int)index_slot);
+        emit_op(cg, OP_LOAD_LOCAL, (int)right_length_slot);
+        emit_op(cg, OP_I64_LT_S);
+        uint32_t loop_exit = emit_op(cg, OP_JMP_FALSE, (int32_t)0);
+        emit_op(cg, OP_LOAD_LOCAL, (int)right_slot);
+        emit_op(cg, OP_LOAD_LOCAL, (int)index_slot);
         emit_op(cg, OP_ARR_GET);
         emit_op(cg, OP_ARR_PUSH);
-        emit_op(cg, OP_STORE_LOCAL, (int)arr1);
-        emit_op(cg, OP_LOAD_LOCAL, (int)idx);
+        emit_op(cg, OP_LOAD_LOCAL, (int)index_slot);
         emit_op(cg, OP_PUSH_I64, (int64_t)1);
         emit_op(cg, OP_I64_ADD);
-        emit_op(cg, OP_STORE_LOCAL, (int)idx);
-        uint32_t jmp_instr = cg->code_size;
-        emit_op(cg, OP_JMP, (int32_t)0);
-        patch_jump(cg, jmp_instr + 1, jmp_instr, loop_top);
-        patch_jump(cg, jf_off + 1, jf_instr, cg->code_size);
-        emit_op(cg, OP_LOAD_LOCAL, (int)arr1);
+        emit_op(cg, OP_STORE_LOCAL, (int)index_slot);
+        uint32_t loop_back = emit_op(cg, OP_JMP, (int32_t)0);
+        patch_jump(cg, loop_back + 1, loop_back, loop_top);
+        patch_jump(cg, loop_exit + 1, loop_exit, cg->code_size);
         return true;
     }
 

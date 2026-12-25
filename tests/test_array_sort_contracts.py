@@ -312,19 +312,53 @@ fn main() -> int {
             self.command(work, 'build-direct', [BIN / 'nanoc_c', source, '-o', native], build=True)
             self.command(work, 'run-direct', [native])
 
-    def exercise_direct_concat(self, source_text):
-        output = ROOT / '.test_output' / self.artifact_directory
-        output.mkdir(parents=True, exist_ok=True)
-        work = Path(tempfile.mkdtemp(prefix=self._testMethodName + '-', dir=output))
-        source, native = work / 'main.nano', work / 'main'
-        source.write_text(source_text)
-        self.command(work, 'build-direct', [BIN / 'nanoc_c', source, '-o', native], build=True)
-        self.command(work, 'run-direct', [native])
-
-    def test_direct_concat_issue_1817(self):
-        self.exercise_direct_concat('''fn main() -> int {
+    def test_concat_literal_order(self):
+        self.exercise_seeds('''fn main() -> int {
     let combined: array<float> = (array_concat [1.5] [3.5, 2.5])
-    if (!= (at combined 1) 3.5) { return 1 }
+    assert (== (array_length combined) 3)
+    assert (== (at combined 0) 1.5)
+    assert (== (at combined 1) 3.5)
+    assert (== (at combined 2) 2.5)
+    return 0
+}
+shadow main {
+    assert (== (main) 0)
+}
+''')
+
+    def test_concat_preserves_named_and_aliased_inputs(self):
+        self.exercise_seeds('''fn main() -> int {
+    let left: array<float> = [1.5]
+    let right: array<float> = [3.5, 2.5]
+    let joined = (array_concat left right)
+    assert (== (array_length joined) 3)
+    assert (== (at joined 0) 1.5)
+    assert (== (at joined 1) 3.5)
+    assert (== (at joined 2) 2.5)
+    (array_set joined 0 9.5)
+    (array_set joined 1 8.5)
+    assert (== (array_length left) 1)
+    assert (== (at left 0) 1.5)
+    assert (== (array_length right) 2)
+    assert (== (at right 0) 3.5)
+    assert (== (at right 1) 2.5)
+
+    let repeated = (array_concat right right)
+    assert (== (array_length repeated) 4)
+    assert (== (at repeated 0) 3.5)
+    assert (== (at repeated 1) 2.5)
+    assert (== (at repeated 2) 3.5)
+    assert (== (at repeated 3) 2.5)
+    (array_set right 0 7.5)
+    assert (== (array_length right) 2)
+    assert (== (at repeated 0) 3.5)
+    assert (== (at repeated 2) 3.5)
+
+    let empty: array<float> = []
+    let grown = (array_concat empty empty)
+    (array_push grown 4.5)
+    assert (== (at grown 0) 4.5)
+    assert (== (array_length empty) 0)
     return 0
 }
 shadow main {
@@ -333,7 +367,6 @@ shadow main {
 ''')
 
     def test_concat_accepts_inline_match_operands(self):
-        # I check the result length and sum here. VM order has its own issue (#1819).
         self.exercise_seeds('''union Input {
     Values { items: array<float> },
     Other { fallback: array<float> },
@@ -353,9 +386,13 @@ fn main() -> int {
             _ => [9.5]
         }))
     if (!= (array_length joined) 3) { return 2 }
-    let total: float = (+ (at joined 0) (+ (at joined 1) (at joined 2)))
-    if (!= total 7.5) { return 3 }
+    if (!= (at joined 0) 1.5) { return 3 }
+    if (!= (at joined 1) 3.5) { return 4 }
+    if (!= (at joined 2) 2.5) { return 5 }
     return 0
+}
+shadow main {
+    assert (== (main) 0)
 }
 ''')
 
@@ -373,7 +410,7 @@ fn main() -> int {
         _ => [2.5]
     }) [1.5])
     if (!= (array_length populated_selected) 2) { return 3 }
-    if (!= (+ (at populated_selected 0) (at populated_selected 1)) 4.0) { return 4 }
+    if (or (!= (at populated_selected 0) 2.5) (!= (at populated_selected 1) 1.5)) { return 4 }
 
     let inferred_from_operand = (array_concat (match 0 { 0 => [] _ => [] }) [3.5])
     if (!= (at inferred_from_operand 0) 3.5) { return 5 }
@@ -390,10 +427,13 @@ fn main() -> int {
     if (!= (at nested 0) 6.5) { return 8 }
     return 0
 }
+shadow main {
+    assert (== (main) 0)
+}
 ''')
 
-    def test_direct_concat_keeps_typed_storage_and_both_inputs(self):
-        self.exercise_direct_concat('''struct Entry { value: int }
+    def test_concat_keeps_typed_storage_and_both_inputs(self):
+        self.exercise_seeds('''struct Entry { value: int }
 
 fn main() -> int {
     let left: array<string> = ["left"]
@@ -447,8 +487,8 @@ shadow main {
 }
 ''')
 
-    def test_direct_concat_evaluates_operands_once_in_order(self):
-        self.exercise_direct_concat('''let mut trace: int = 0
+    def test_concat_evaluates_operands_once_in_order(self):
+        self.exercise_seeds('''let mut trace: int = 0
 
 fn record_operand(value: int) -> array<int> {
     set trace (+ (* trace 10) value)

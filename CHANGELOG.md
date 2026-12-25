@@ -5176,3 +5176,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 
 - [2026-12-25T09:24:17Z] I verify the seed and stage bytes against my bootstrap receipt and retain them with the source 869 replay before supplemental CI gates. (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T09:20:21Z] I retain both original std integration shadow refusals and verify qualified binding controls (task:01a2ac74, by:Software Engineer/software_engineer)
+- [2026-12-25T09:24:08Z] I concatenate VM arrays in operand order into fresh storage and preserve both inputs, including aliases (#1819). (task:01a2ac74, by:Software Engineer/software_engineer)
