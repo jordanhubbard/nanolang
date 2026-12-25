@@ -43,6 +43,7 @@ on:
       - tests/test_environment_contracts.py
       - tests/test_native_record_variant.py
       - tests/test_std_integration_shadow_bindings.py
+      - tests/fixtures/std_fs_path_join_shadow.nano
       - tests/test_all_imports.nano
       - tests/test_std_modules_env_process_fs_binary.nano
       - tests/selfhost/test_std_modules_env_fs_binary.nano
@@ -330,11 +331,11 @@ jobs:
           export NANO_NATIVE_TEST_CC="$CC"
           python3 -m unittest -v tests.test_collection_source_routes             2>&1 | tee .test_output/collection-qualification/focused.log
 
-      - name: Verify unsafe extern context and refusal controls
+      - name: Verify C-seed extern bindings and refusal controls
         if: always() && steps.bootstrap.outcome != 'skipped'
         run: |
           set -o pipefail
-          make -f Makefile.gnu -j2 CC="$CC" test-cseed-extern-unsafe-context \
+          make -f Makefile.gnu -j2 CC="$CC" test-cseed-extern-unsafe-context test-cseed-path-join-bindings \
             2>&1 | tee .test_output/collection-qualification/extern-context.log
 
       - name: Verify private record visibility and prior output
@@ -814,7 +815,7 @@ jobs:
           status=0
           for producer in seed stage1 stage2; do
             NANO_STD_SHADOW_PRODUCER="$PWD/bin/nanoc_$producer.nvm" \
-              python3 -m unittest -v tests.test_std_integration_shadow_bindings \
+              python3 -m unittest -v tests.test_std_integration_shadow_bindings.StdIntegrationShadowBindings \
               2>&1 | tee ".test_output/collection-qualification/std-shadow-bindings-$producer.log" || status=1
           done
           exit "$status"

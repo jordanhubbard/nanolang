@@ -3849,6 +3849,9 @@ static Value eval_call_impl(ASTNode *node, Environment *env, const char *bound_n
     /* Infer anonymous struct literal names from parameter types before evaluating */
     Function *named_func = env_get_function(env, name);
     if (named_func && named_func->body) call_name = EVAL_CALL_unknown;
+    if (call_name == EVAL_CALL_path_join && named_func && named_func->is_extern &&
+        named_func->module_name && !strcmp(named_func->module_name, "std_fs"))
+        call_name = EVAL_CALL_unknown;
     /* I honor declared Builder callables before legacy unbound intrinsics.
      * Standard wrappers must use their selected checked foreign provider. */
     if (named_func) {

@@ -1404,6 +1404,17 @@ static void generate_c_headers(StringBuilder *sb) {
     sb_append(sb, "DynArray* fs_walkdir(const char* root);\n");
     sb_append(sb, "const char* path_normalize(const char* path);\n");
     sb_append(sb, "const char* path_join(const char* a, const char* b);\n");
+    sb_append(sb, "void path_join__nano_string_release_v1(const char* result);\n");
+    sb_append(sb,
+              "static inline __attribute__((unused)) const char* __nl_std_fs_path_join(const char* a, const char* b) {\n"
+              "    const char* result = path_join(a, b);\n"
+              "    if (!result) return \"\";\n"
+              "    size_t length = strlen(result);\n"
+              "    char* copy = gc_alloc_string(length);\n"
+              "    if (copy) memcpy(copy, result, length + 1);\n"
+              "    path_join__nano_string_release_v1(result);\n"
+              "    return copy ? copy : \"\";\n"
+              "}\n");
     sb_append(sb, "const char* path_basename(const char* path);\n");
     sb_append(sb, "const char* path_dirname(const char* path);\n");
     sb_append(sb, "int64_t  fs_mkdir_p(const char* path);\n");

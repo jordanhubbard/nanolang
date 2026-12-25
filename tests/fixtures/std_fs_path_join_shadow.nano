@@ -1,0 +1,9 @@
+module "modules/std/fs.nano" as fs
+fn path_join(a: string, b: string) -> string { return (+ a b) }
+shadow path_join { assert (== (path_join "a" "b") "ab") }
+fn main() -> int {
+    assert (== (path_join "a" "b") "ab")
+    assert (== (fs.join "a" "b") "a/b")
+    return 0
+}
+shadow main { assert (== (main) 0) }

@@ -5110,9 +5110,13 @@ test-u8-argument-fresh: bootstrap3
 	NANO_U8_ARGUMENT_COMPILER=$(CURDIR)/$(NANOC_STAGE1) python3 -m unittest -v tests.test_u8_argument_contracts.SourceU8Arguments
 	NANO_U8_ARGUMENT_COMPILER=$(CURDIR)/$(NANOC_STAGE2) python3 -m unittest -v tests.test_u8_argument_contracts.SourceU8Arguments
 
-.PHONY: test-std-integration-shadow-bindings
+.PHONY: test-cseed-path-join-bindings test-std-integration-shadow-bindings
+test-cseed-path-join-bindings: $(COMPILER_C) nano_virt nano_vm nanoisa_dump
+	python3 -m unittest -v tests.test_std_integration_shadow_bindings.CSeedPathJoinBindings
+test-units: test-cseed-path-join-bindings
+
 test-std-integration-shadow-bindings: nano_virt nano_vm nanoisa_dump nvm2c nvm2c-runtime
-	python3 -m unittest -v tests.test_std_integration_shadow_bindings
+	python3 -m unittest -v tests.test_std_integration_shadow_bindings.StdIntegrationShadowBindings
 
 .PHONY: test-math-host-contracts test-math-host-fresh
 test-math-host-contracts: nano_virt nano_vm nvm2c nvm2c-runtime $(BIN_DIR)/nanoisa

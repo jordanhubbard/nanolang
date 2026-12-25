@@ -18,6 +18,7 @@ VM = BIN / "nano_vm"
 DUMP = BIN / "nanoisa"
 TRANSLATOR = BIN / "nvm2c"
 RUNTIME = BIN / "nano_aot_runtime.o"
+PATH_JOIN_FIXTURE = ROOT / "tests/fixtures/std_fs_path_join_shadow.nano"
 FILES = {
     "tests/test_std_modules_env_process_fs_binary.nano":
         "5ae66a09a47859adb1ab045ed0b6a4ea06d92ffdbc74b20c362d8be937896997",
@@ -41,6 +42,77 @@ def run(work, phase, argv, *, env=None, timeout=60):
         log.write(json.dumps({"phase": phase, "argv": list(map(str, argv)),
                               "exit": result.returncode}) + "\n")
     return result
+
+
+class CSeedPathJoinBindings(unittest.TestCase):
+    def test_path_join_bindings_and_prior_output(self):
+        fixture = PATH_JOIN_FIXTURE.read_text()
+        env = {**os.environ, "NANO_SHADOW_TRACE": "1"}
+        with tempfile.TemporaryDirectory(prefix="nano-path-join-") as directory:
+            work = Path(directory)
+            for compiler, flags, name in (
+                (BIN / "nanoc_c", [], "program"),
+                (BIN / "nano_virt", ["--emit-nvm"], "program.nvm"),
+            ):
+                with self.subTest(compiler=compiler.name):
+                    output = work / name
+                    command = [compiler, PATH_JOIN_FIXTURE, *flags, "-o", output]
+                    compiled = run_captured(command, cwd=ROOT, text=True, env=env, timeout=120)
+                    self.assertEqual(compiled.returncode, 0, compiled.stdout + compiled.stderr)
+                    if flags:
+                        for shadow in ("join", "path_join", "main"):
+                            self.assertRegex(compiled.stderr, rf"(?m)^I am testing shadow \$shadow_\d+_{shadow}$")
+                        self.check_bytecode(output)
+                    else:
+                        for shadow in ("join", "path_join", "main"):
+                            self.assertIn(f'"event":"shadow-complete","name":"{shadow}"', compiled.stderr)
+                    executable = [VM, output] if flags else [output]
+                    self.checked(executable)
+                    previous = output.read_bytes()
+                    invalid = work / "invalid.nano"
+                    for declaration, diagnostic in (
+                        ('extern fn path_join(a: string, b: string) -> int', "exact path_join FFI signature"),
+                        ('extern fn path_join(a: int, b: string) -> string', "exact path_join FFI signature"),
+                        ('extern fn path_join(a: string) -> string', "exact path_join FFI signature"),
+                        ('extern fn path_join(a: string, b: string) -> string', "cannot be redefined"),
+                    ):
+                        with self.subTest(declaration=declaration):
+                            first, rest = fixture.split("\n", 1)
+                            invalid.write_text(f"{first}\n{declaration}\n{rest}")
+                            refused = run_captured([compiler, invalid, *flags, "-o", output],
+                                                   cwd=ROOT, text=True, timeout=120)
+                            self.assertEqual(refused.returncode, 1, refused.stdout + refused.stderr)
+                            self.assertIn(diagnostic, refused.stderr)
+                            self.assertEqual(output.read_bytes(), previous)
+
+                    # I check the artifact's empty right operand through main
+                    # and its shadow. The legacy runtime helper adds a slash.
+                    probe = work / "artifact.nano"
+                    probe.write_text(fixture.replace("    return 0", '''    assert (== (fs.join "a" "") "a")
+    return 0'''))
+                    self.checked([compiler, probe, *flags, "-o", output])
+                    self.checked(executable)
+
+    def checked(self, command):
+        result = run_captured(command, cwd=ROOT, text=True, timeout=60)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        return result.stdout
+
+    def check_bytecode(self, output):
+        self.checked([VM, "--verify-only", output])
+        assembly = self.checked([DUMP, "dump", output])
+        bodies = dict(re.findall(r"(?ms)^\.function (\S+) [^\n]+\n(.*?)^\.end$", assembly))
+        functions = list(bodies)
+        for target in ("path_join", "join"):
+            self.assertRegex(bodies["main"], rf"(?m)^  CALL {functions.index(target)}$")
+        imports = [shlex.split(line) for line in re.findall(r"(?m)^\.import .+$", assembly)]
+        path_imports = [(index, entry) for index, entry in enumerate(imports) if entry[2] == "path_join"]
+        self.assertEqual(len(path_imports), 1, imports)
+        index, entry = path_imports[0]
+        self.assertIn(Path(entry[1]).name, {"libstd.so", "libstd.dylib", "libstd.dll"})
+        self.assertEqual(entry[3:], ["string", "string", "string"])
+        self.assertRegex(assembly, rf"(?m)^\.import_kind {index} artifact$")
+        self.assertRegex(bodies["join"], rf"(?m)^  CALL_EXTERN {index}$")
 
 
 class StdIntegrationShadowBindings(unittest.TestCase):
@@ -143,19 +215,8 @@ shadow main { unsafe { assert (== (path_join "a" "b") 0) } }
         return emitted
 
     def test_local_path_join_alongside_filesystem_artifact(self):
-        source = self.work / "source.nano"
-        source.write_text('''module "modules/std/fs.nano" as fs
-fn path_join(a: string, b: string) -> string { return (+ a b) }
-shadow path_join { assert (== (path_join "a" "b") "ab") }
-fn main() -> int {
-    assert (== (path_join "a" "b") "ab")
-    assert (== (fs.join "a" "b") "a/b")
-    return 0
-}
-shadow main { assert (== (main) 0) }
-''')
         previous = self.prior_output()
-        emitted = self.execute(source)
+        emitted = self.execute(PATH_JOIN_FIXTURE)
         self.assertNotEqual(self.product.read_bytes(), previous)
         for target in (r"\w+_join", "path_join", "main"):
             self.assertRegex(emitted.stderr, rf"(?m)^I am testing shadow {target}$")

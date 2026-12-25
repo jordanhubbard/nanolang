@@ -738,6 +738,11 @@ static const char *map_function_name(const char *name, Environment *env) {
                                            func->module_name, false);
     }
 
+    /* I copy and release the filesystem artifact's owned result. */
+    if (func && func->is_extern && func->module_name &&
+        !strcmp(func->module_name, "std_fs") && !strcmp(func->name, "path_join"))
+        return "__nl_std_fs_path_join";
+
     /* Check unified builtin registry */
     const char *c_name = builtin_c_name(name);
     if (c_name) {

@@ -465,6 +465,9 @@ static int32_t fn_find(CG *cg, const char *name) {
     if (function && !function->is_extern && function->body)
         return fn_find_body(cg, function->body);
     for (int i = 0; i < cg->fn_count; i++) {
+        /* I keep a bound extern separate from a same-named ordinary body.
+         * My synthetic module introspection functions have no source body. */
+        if (function && function->is_extern && cg->functions[i].body) continue;
         if (strcmp(cg->functions[i].name, name) == 0)
             return (int32_t)cg->functions[i].fn_idx;
     }

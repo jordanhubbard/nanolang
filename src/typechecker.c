@@ -9056,6 +9056,39 @@ static bool functions_match(Function *f1, Function *f2) {
     return true;
 }
 
+/* I keep the filesystem artifact's signature even when a local body has
+ * the same spelling. Ordinary functions can have their own signatures. */
+static bool check_path_join_declaration(const ASTNode *item) {
+    if (!item->as.function.is_extern || strcmp(item->as.function.name, "path_join")) return true;
+    if (item->as.function.param_count == 2 &&
+        item->as.function.return_type == TYPE_STRING &&
+        item->as.function.params[0].type == TYPE_STRING &&
+        item->as.function.params[1].type == TYPE_STRING) return true;
+    fprintf(stderr, "Error at line %d, column %d: I require the exact path_join FFI signature (string, string) -> string\n",
+            item->line, item->column);
+    return false;
+}
+
+/* An ordinary declaration owns its source spelling. I keep foreign
+ * declarations from other sources in the environment for their own callers. */
+static bool function_is_from_other_owner(const Function *existing, const Environment *env,
+                                         const ASTNode *program) {
+    if (!existing || !existing->module_name ||
+        (env->current_module && !strcmp(existing->module_name, env->current_module))) return false;
+    if (!existing->is_extern) return true;
+    if (!existing->source_file || !env->current_file ||
+        !strcmp(existing->source_file, env->current_file)) return false;
+
+    /* A matching local extern can share an existing signature entry.
+     * I still reject a definition of that extern in this source. */
+    for (int i = 0; i < program->as.program.count; i++) {
+        const ASTNode *item = program->as.program.items[i];
+        if (item->type == AST_FUNCTION && item->as.function.is_extern &&
+            !strcmp(item->as.function.name, existing->name)) return false;
+    }
+    return true;
+}
+
 /* I expose the running error count so later passes that recheck expressions
  * (NanoVirt emission) can fail closed on a diagnostic they raise (#1637). */
 int typecheck_error_count(void) {
@@ -9772,6 +9805,10 @@ sdef.is_pub = item->as.struct_def.is_pub;            /* Propagate public visibil
         } else if (item->type == AST_FUNCTION) {
 register_function_pass1:;
             const char *func_name = item->as.function.name;
+            if (!check_path_join_declaration(item)) {
+                tc.has_error = true;
+                continue;
+            }
 
             /* Check if function name collides with built-in (but allow extern functions) */
             if (!item->as.function.is_extern && is_builtin_name(func_name)) {
@@ -9786,8 +9823,7 @@ register_function_pass1:;
             /* Check if function is already defined */
             Function *existing = env_get_function(env, func_name);
             /* I distinguish an imported name from a duplicate in this module. */
-            if (existing && !existing->is_extern && !item->as.function.is_extern && existing->module_name &&
-                (!env->current_module || strcmp(existing->module_name, env->current_module) != 0)) {
+            if (!item->as.function.is_extern && function_is_from_other_owner(existing, env, program)) {
                 existing = NULL;
             }
             if (existing) {
@@ -10638,14 +10674,17 @@ sdef.is_pub = item->as.struct_def.is_pub;            /* Propagate public visibil
         } else if (item->type == AST_FUNCTION) {
 register_function_pass2:;
             const char *func_name = item->as.function.name;
+            if (!check_path_join_declaration(item)) {
+                tc.has_error = true;
+                continue;
+            }
             
             /* Check for duplicate function definitions */
             Function *existing = env_get_function(env, func_name);
             if (existing && !existing->body && !existing->is_extern &&
                 builtin_is_array_operation(func_name)) existing = NULL;
             /* I distinguish an imported name from a duplicate in this module. */
-            if (existing && !existing->is_extern && !item->as.function.is_extern && existing->module_name &&
-                (!env->current_module || strcmp(existing->module_name, env->current_module) != 0)) {
+            if (!item->as.function.is_extern && function_is_from_other_owner(existing, env, program)) {
                 existing = NULL;
             }
             if (existing) {
