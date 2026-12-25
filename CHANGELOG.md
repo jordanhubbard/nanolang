@@ -5208,3 +5208,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T11:10:55Z] I require my casting compiler shadows and retain independent Stage 1 and Stage 2 casting results in platform CI (#1095). (task:01a274ef, by:Software Engineer/software_engineer)
 
 - [2026-12-25T11:16:35Z] I preserve prior NanoISA output for unsupported byte-array arithmetic and retain exact INT, FLOAT, and STRING array result kinds. (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-25T11:19:06Z] I retain exact scalar math host contracts through both NanoISA frontends and C AOT (#1092). (task:01a274ef, by:Software Engineer/software_engineer)

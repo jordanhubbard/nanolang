@@ -1370,7 +1370,7 @@ Function *env_get_function_at(Environment *env, const char *name, int line, int 
 
     /* Check built-in functions via unified registry (only BUILTIN_LANG entries) */
     static Function func_cache[256];
-    static Parameter string_params[256][sizeof builtin_registry[0].param_types / sizeof(Type)];
+    static Parameter fixed_params[256][sizeof builtin_registry[0].param_types / sizeof(Type)];
     static bool initialized[256];
     int i = builtin_lang_registry_index(name);
     if (i >= 0 && (size_t)i < sizeof func_cache / sizeof func_cache[0]) {
@@ -1380,17 +1380,18 @@ Function *env_get_function_at(Environment *env, const char *name, int line, int 
             function->name = (char *)entry->name;
             function->param_count = entry->arity;
             function->return_type = entry->return_type;
-            /* I check declared STRING operands and keep the existing
-             * compatibility of all other builtin operands. */
-            if (entry->arity <= sizeof string_params[i] / sizeof string_params[i][0]) {
+            /* I retain exact STRING and FLOAT metadata where my builtin
+             * registry declares it. */
+            if (entry->arity <= sizeof fixed_params[i] / sizeof fixed_params[i][0]) {
                 for (int p = 0; p < entry->arity; ++p) {
-                    bool string_operand = entry->param_types[p] == TYPE_STRING;
-                    string_params[i][p] = (Parameter){
+                    Type type = entry->param_types[p];
+                    bool fixed_operand = type == TYPE_STRING || type == TYPE_FLOAT;
+                    fixed_params[i][p] = (Parameter){
                         .name = "argument",
-                        .type = string_operand ? TYPE_STRING : TYPE_UNKNOWN,
+                        .type = fixed_operand ? type : TYPE_UNKNOWN,
                         .element_type = TYPE_UNKNOWN,
                     };
-                    if (string_operand) function->params = string_params[i];
+                    if (fixed_operand) function->params = fixed_params[i];
                 }
             }
             initialized[i] = true;

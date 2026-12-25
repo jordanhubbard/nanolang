@@ -502,12 +502,9 @@ static const Nvm2cHost host_adapters[] = {
     {"vm_str_index_of", "nhost_str_index_of", 2, TAG_STRING, TAG_INT},
     {"vm_str_last_index_of", "nhost_str_last_index_of", 2, TAG_STRING, TAG_INT},
     {"vm_str_join", "nhost_str_join", 2, TAG_ARRAY, TAG_STRING},
-    {"atan", "atan", 1, TAG_FLOAT, TAG_FLOAT},
-    {"sqrt", "sqrt", 1, TAG_FLOAT, TAG_FLOAT},
-    {"pow", "pow", 2, TAG_FLOAT, TAG_FLOAT},
-    {"floor", "floor", 1, TAG_FLOAT, TAG_FLOAT},
-    {"ceil", "ceil", 1, TAG_FLOAT, TAG_FLOAT},
-    {"round", "round", 1, TAG_FLOAT, TAG_FLOAT},
+#define NANO_MATH_HOST(symbol, count) {#symbol, #symbol, count, TAG_FLOAT, TAG_FLOAT},
+#include "../math_host_contracts.def"
+#undef NANO_MATH_HOST
     {"vm_getcwd", "nhost_getcwd", 0, TAG_VOID, TAG_STRING},
     {"vm_getenv", "nhost_getenv", 1, TAG_STRING, TAG_STRING},
     {"vm_str_trim_left", "nhost_trim_left", 1, TAG_STRING, TAG_STRING},
@@ -9367,10 +9364,13 @@ static char *nvm2c_emit_core(const NvmModule *mod, char *err, size_t err_len
                 "static inline int64_t nhost_is_digit(int64_t code) { int c = (int)code; return c >= '0' && c <= '9'; }\n");
             if (module_uses_host(mod, "nhost_is_alpha")) nvm2c_puts(&b,
                 "static inline int64_t nhost_is_alpha(int64_t code) { int c = (int)code; return (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z'); }\n");
-            if (module_uses_host(mod, "atan") || module_uses_host(mod, "sqrt") ||
-                module_uses_host(mod, "pow") || module_uses_host(mod, "floor") ||
-                module_uses_host(mod, "ceil") || module_uses_host(mod, "round"))
-                nvm2c_puts(&b, "#include <math.h>\n");
+            for (uint32_t i = 0; i < mod->import_count; ++i) {
+                const Nvm2cHost *host = import_host(mod, i);
+                if (host && host->parameter == TAG_FLOAT && host->result == TAG_FLOAT) {
+                    nvm2c_puts(&b, "#include <math.h>\n");
+                    break;
+                }
+            }
             if (module_uses_host(mod, "nhost_str_index_of")) nvm2c_puts(&b,
                 "static inline int64_t nhost_str_index_of(const char *text, const char *needle) {\n"
                 "    if (!text || !needle) return -1;\n"

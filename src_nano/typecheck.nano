@@ -3281,6 +3281,28 @@ shadow check_list_function_call {
 /* Check if a function name is a built-in function
  * Returns true if the function is a built-in (e.g., array_push, at, str_concat)
  */
+pub fn float_math_builtin_arity(name: string) -> int {
+    if (or (== name "pow") (== name "atan2")) { return 2 }
+    if (== name "sqrt") { return 1 }
+    if (== name "floor") { return 1 }
+    if (== name "ceil") { return 1 }
+    if (== name "round") { return 1 }
+    if (== name "sin") { return 1 }
+    if (== name "cos") { return 1 }
+    if (== name "tan") { return 1 }
+    return -1
+}
+shadow float_math_builtin_arity {
+    for name in ["sqrt", "floor", "ceil", "round", "sin", "cos", "tan"] {
+        assert (== (float_math_builtin_arity name) 1)
+    }
+    assert (== (float_math_builtin_arity "pow") 2)
+    assert (== (float_math_builtin_arity "atan2") 2)
+    assert (== (float_math_builtin_arity "atan") -1)
+    assert (== (float_math_builtin_arity "exp2") -1)
+    assert (== (float_math_builtin_arity "min") -1)
+}
+
 fn is_builtin_function(fn_name: string) -> bool {
     if (or (== fn_name "array_pop") (== fn_name "array_remove_at")) { return true }
     if (== fn_name "format") { return true }
@@ -6267,8 +6289,23 @@ fn check_expr_node(parser: Parser, node_id: int, node_type: int, symbols: array<
         if (and (and (== fn_name "cast_float") (< idx 0)) (!= call_node.arg_count 1)) {
             (Diagnostics.diag_list_add diags (Diagnostics.diag_typecheck_error "E0010" "I require one value argument for cast_float." (Diagnostics.diag_location file_name call_node.line call_node.column)))
         }
+        let math_arity: int = (float_math_builtin_arity fn_name)
+        if (and (>= math_arity 0) (< idx 0)) {
+            let mut valid: bool = (== call_node.arg_count math_arity)
+            if valid {
+                for position in (range 0 math_arity) {
+                    let argument: ASTStmtRef = (parser_get_call_arg parser (+ call_node.arg_start position))
+                    let operand: NSType = (check_expr_node parser argument.node_id argument.node_type symbols diags file_name)
+                    if (!= operand.kind TypeKind.TYPE_FLOAT) { set valid false }
+                }
+            }
+            if (not valid) {
+                (Diagnostics.diag_list_add diags (Diagnostics.diag_typecheck_error "E0010" "I require the exact arity and float operands for this math builtin." (Diagnostics.diag_location file_name call_node.line call_node.column)))
+            }
+            return (type_float)
+        }
         let mut builtin_type: NSType = (check_builtin_function fn_name)
-        if (and (or (>= string_arity 0) (== fn_name "str_trim")) (>= idx 0)) { set builtin_type (type_unknown_named fn_name) }
+        if (and (or (>= math_arity 0) (or (>= string_arity 0) (== fn_name "str_trim"))) (>= idx 0)) { set builtin_type (type_unknown_named fn_name) }
         if (or numeric_builtin (!= character_result "")) { set builtin_type (type_unknown_named fn_name) }
         if (and array_search (>= idx 0)) { set builtin_type (type_unknown_named fn_name) }
         if (and (>= idx 0) (str_starts_with fn_name "bstr_")) {
@@ -6623,6 +6660,14 @@ fn check_expr_node(parser: Parser, node_id: int, node_type: int, symbols: array<
 }
 
 shadow check_expr_node {
+    let math: Parser = (resource_test_parser "fn power()->float{return (pow (sqrt 4.0) 3.0)}")
+    assert (not math.has_error)
+    assert (not (typecheck_phase math "math.nano").had_error)
+    for source in ["fn power()->float{return (pow 4.0)}", "fn root()->float{return (sqrt true)}"] {
+        let malformed: Parser = (resource_test_parser source)
+        assert (not malformed.has_error)
+        assert (typecheck_phase malformed "math.nano").had_error
+    }
     let bound_numeric: Parser = (resource_test_parser "fn keep(value:string)->string{return value} fn select()->string{let min:fn(string)->string=keep let max:fn(string)->string=keep let abs:fn(string)->string=keep return (min (max (abs \"kept\")))}")
     assert (not bound_numeric.has_error)
     assert (not (typecheck_phase bound_numeric "numeric.nano").had_error)

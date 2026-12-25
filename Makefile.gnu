@@ -5114,6 +5114,13 @@ test-u8-argument-fresh: bootstrap3
 test-std-integration-shadow-bindings: nano_virt nano_vm nanoisa_dump nvm2c nvm2c-runtime
 	python3 -m unittest -v tests.test_std_integration_shadow_bindings
 
+.PHONY: test-math-host-contracts test-math-host-fresh
+test-math-host-contracts: nano_virt nano_vm nvm2c nvm2c-runtime $(BIN_DIR)/nanoisa
+	NANO_NATIVE_TEST_CC="$(CC)" python3 -m unittest -v tests.test_math_host_contracts
+
+test-math-host-fresh: bootstrap3 nano_virt nano_vm nvm2c nvm2c-runtime $(BIN_DIR)/nanoisa
+	NANO_NATIVE_TEST_CC="$(CC)" NANO_MATH_PROVIDERS=nano_virt,nanoc_seed.nvm,nanoc_stage1,nanoc_stage2 python3 -m unittest -v tests.test_math_host_contracts
+
 .PHONY: test-character-builtin-contracts test-character-builtin-fresh
 test-character-builtin-contracts: $(BIN_DIR)/nanoc_match_or_source nano_virt nano_vm nvm2c nvm2c-runtime $(BIN_DIR)/nanoisa
 	python3 -m unittest -v tests.test_character_builtin_contracts tests.test_source_checker_component

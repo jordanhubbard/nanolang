@@ -31,6 +31,12 @@ on:
       - tests/test_simple_math_introspection.nano
       - tests/test_std_math_extended.nano
       - tests/test_std_math_extended_full.nano
+      - tests/test_vector2d.nano
+      - tests/test_complex.nano
+      - tests/test_math_host_contracts.py
+      - "src/math_host_contracts.*"
+      - src/nanovirt/shadow_runner.c
+      - src/nanoisa/assembler.c
       - tests/fixtures/qualified_record_provider.nano
       - tests/test_match_or_source_contracts.py
       - tests/test_bootstrap_components.py
@@ -218,7 +224,7 @@ jobs:
           done
           python3 -m unittest -v tests.test_selfhost_opaque_imports 2>&1 | tee "$logs/opaque-imports.log"
 
-      - name: Verify mandatory numeric and casting shadows in each bootstrap generation
+      - name: Verify mandatory numeric, casting and scalar math shadows in each bootstrap generation
         if: always() && steps.bootstrap.outcome == 'success'
         run: |
           python3 - <<'PYTHON'
@@ -231,6 +237,9 @@ jobs:
           shadows = {
               'check_numeric_builtin', 'nisa_numeric_call_type', 'nisa_emit_minmax', 'nisa_emit_abs',
               'check_expr_node', 'nisa_is_inline_call', 'nisa_expr_type', 'nisa_emit_call',
+              'float_math_builtin_arity', 'nisa_math_arity', 'nisa_host_result', 'nisa_host_arity',
+              'nisa_host_parameter', 'nisa_builtin_host_symbol', 'nisa_register_host_provider',
+              'nisa_emit_host_call', 'nisa_emit_stmt',
           }
           for generation in ('seed', 'stage1', 'stage2'):
               step = steps[generation]
@@ -240,8 +249,8 @@ jobs:
                   log, re.MULTILINE))
               missing = shadows - reached
               if step['exit_code'] != 0 or missing:
-                  raise SystemExit(f'I require successful numeric and casting shadows in {generation}. Missing {sorted(missing)}.')
-              print(f'I ran my required numeric and casting compiler shadows in {generation}.')
+                  raise SystemExit(f'I require successful numeric, casting and scalar math shadows in {generation}. Missing {sorted(missing)}.')
+              print(f'I ran my required numeric, casting and scalar math compiler shadows in {generation}.')
           PYTHON
 
       - name: Verify typed numeric selection through the NanoISA seed and both fresh stages
@@ -260,6 +269,31 @@ jobs:
           fi
           NANO_NUMERIC_PROVIDERS="$providers" python3 -m unittest -v tests.test_numeric_builtin_selection \
             2>&1 | tee "$evidence/numeric-selection.log"
+
+      - name: Verify exact scalar math through both frontends and fresh stages
+        if: always() && steps.bootstrap.outcome != 'skipped'
+        timeout-minutes: 45
+        env:
+          BOOTSTRAP_OUTCOME: ${{ steps.bootstrap.outcome }}
+          NANO_SHADOW_TIMEOUT_SECONDS: '120'
+        run: |
+          set -o pipefail
+          evidence=.test_output/collection-qualification
+          status=0
+          providers=nano_virt
+          if [[ "$BOOTSTRAP_OUTCOME" == success ]]; then
+            providers+=,nanoc_seed.nvm,nanoc_stage1,nanoc_stage2
+          fi
+          compilers=("$CC")
+          if [[ "$RUNNER_OS" == Linux ]]; then compilers+=("gcc -no-pie"); fi
+          for compiler in "${compilers[@]}"; do
+            name="${compiler%% *}"
+            name="${name##*/}"
+            NANO_MATH_PROVIDERS="$providers" NANO_NATIVE_TEST_CC="$compiler" \
+              python3 -m unittest -v tests.test_math_host_contracts \
+              2>&1 | tee "$evidence/math-host-$name.log" || status=1
+          done
+          exit "$status"
 
       - name: Verify typed array arithmetic through both seeds and both fresh stages
         if: always() && steps.bootstrap.outcome != 'skipped'
@@ -424,6 +458,12 @@ jobs:
             .test_output/numeric-builtin-selection/**/*.jsonl
             .test_output/numeric-builtin-selection/**/*.stdout
             .test_output/numeric-builtin-selection/**/*.stderr
+            .test_output/math-host-contracts/**/commands.jsonl
+            .test_output/math-host-contracts/**/*.stdout
+            .test_output/math-host-contracts/**/*.stderr
+            .test_output/math-host-contracts/**/*.nvm
+            .test_output/math-host-contracts/**/artifact.sha256
+            .test_output/math-host-contracts/**/provider/
             .test_output/dynamic-array-*/**/*.json
             .test_output/dynamic-array-*/**/*.jsonl
             .test_output/dynamic-array-*/**/*.stdout
