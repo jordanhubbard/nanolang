@@ -2793,7 +2793,7 @@ static void compile_expr(CG *cg, ASTNode *node) {
             compile_value_block(cg, node->as.handle_expr.handler_bodies[i]);
             cg->handler_loop_floor = saved_loop_floor;
             emit_op(cg, OP_EFFECT_RESUME);
-            cg->env->symbol_count = symbol_start;
+            env_discard_checker_symbols(cg->env, symbol_start);
             local_names_end(cg, outer_bindings);
             cg->local_binding_count = outer_bindings;
         }

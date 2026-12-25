@@ -29,6 +29,17 @@ void env_symbol_index_invalidate(Environment *env) {
     env->symbol_index = NULL;
 }
 
+void env_discard_checker_symbols(Environment *env, int saved_count) {
+    if (!env) return;
+    /* I own these binding names. The AST and checker retain their annotations
+     * and any placeholder storage independently of the binding. */
+    while (env->symbol_count > saved_count) {
+        Symbol *symbol = &env->symbols[--env->symbol_count];
+        free(symbol->name);
+        free(symbol->struct_type_name);
+    }
+}
+
 static uint64_t symbol_name_hash(const char *name) {
     uint64_t hash = UINT64_C(14695981039346656037);
     for (const unsigned char *p = (const unsigned char *)name; *p; ++p) {
