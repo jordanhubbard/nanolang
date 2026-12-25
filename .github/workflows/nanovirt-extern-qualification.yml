@@ -29,7 +29,9 @@ jobs:
 
       - name: Fetch the exact original assertions
         run: |
-          git fetch --no-tags --depth=1 origin cbbfdcb70cb192abaf3f043fe07b7c8e7fa99db2
+          git config remote.origin.promisor true
+          git config remote.origin.partialclonefilter blob:none
+          git fetch --no-tags --depth=1 --filter=blob:none origin cbbfdcb70cb192abaf3f043fe07b7c8e7fa99db2
 
       - name: Build and replay
         env:
