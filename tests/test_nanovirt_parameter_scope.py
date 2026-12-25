@@ -48,6 +48,21 @@ ACCEPTED = {
         'shadow forward{assert (forward true)}\n' + COMPUTE +
         'fn main()->int{assert (== (+ (compute) (compute)) 7.0) (println "ok") return 0}\n'
         'shadow main{assert (== (main) 0)}\n', True),
+    'shadows_on_both_sides_of_parameter_on_same_line': (
+        'fn compute()->float{return 3.5}\n'
+        'shadow compute{assert (== (+ (compute) (compute)) 7.0)} '
+        'fn forward(compute:bool)->bool{return compute} '
+        'shadow forward{assert (forward true) assert (== (+ (compute) (compute)) 7.0)}\n'
+        'fn main()->int{(println "ok") return 0}\n'
+        'shadow main{assert (== (main) 0)}\n', True),
+    'nested_parameter_on_same_line': (
+        COMPUTE +
+        'fn outer()->float{let before:float = (+ (compute) (compute)) '
+        'fn inner(compute:bool)->float{if compute {return before} else {return 0.0}} '
+        'return (+ (inner true) (compute))}\n'
+        'shadow outer{assert (== (outer) 10.5)}\n'
+        'fn main()->int{assert (== (outer) 10.5) (println "ok") return 0}\n'
+        'shadow main{assert (== (main) 0)}\n', False),
     'nested_parameter_with_capture': (
         'fn outer(n:int)->int{\n'
         '    fn inner(compute:bool)->int{if compute {return n} else {return 0}}\n'
