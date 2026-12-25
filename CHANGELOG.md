@@ -5159,3 +5159,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T08:18:15Z] Detach sorted string array elements from static array ownership in the C seed evaluator and add shadow/execution regressions (#1818). (task:01a2ac3b, by:Software Engineer/software_engineer)
 - [2026-12-25T08:20:27Z] I lower array_concat to fresh typed storage in my direct C seed (#1817). (task:01a2ac3b, by:Software Engineer/software_engineer)
 - [2026-12-25T08:27:23Z] Refuse managed GC allocation with NULL when pointer-registry entry allocation fails, freeing unpublished storage and adding normal+ASan/UBSan+LSan fault-matrix regression tests (#1121). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-25T08:33:03Z] Reject overflowing GC allocation and string-length sizes before allocation or registration, retain ASan/UBSan baseline evidence, and add boundary controls (#1118). (task:01a274ef, by:Software Engineer/software_engineer)

@@ -247,6 +247,11 @@ void* gc_alloc(size_t size, GCObjectType type) {
     if (gc_state.shutting_down) {
         return NULL;
     }
+    /* #1118: refuse overflowing header + payload size arithmetic before
+     * allocating or registering an owner. */
+    if (size > SIZE_MAX - sizeof(GCHeader)) {
+        return NULL;
+    }
     if (!gc_state.initialized) {
         gc_init();
     }
@@ -404,6 +409,10 @@ void gc_set_threshold(size_t bytes) {
 
 /* Allocate GC-managed string */
 char* gc_alloc_string(size_t length) {
+    /* #1118: refuse length + 1 wrap before calling gc_alloc. */
+    if (length == SIZE_MAX) {
+        return NULL;
+    }
     /* Allocate space for the string content + null terminator */
     char* str = (char*)gc_alloc(length + 1, GC_TYPE_STRING);
     if (str) {

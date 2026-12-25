@@ -57,8 +57,8 @@ void gc_init(void);
  * other owners; a recursive gc_shutdown from a finalizer is a no-op. */
 void gc_shutdown(void);
 
-/* Allocate GC-managed object. Returns NULL on failure and while shutdown
- * finalizers run. */
+/* Allocate GC-managed object. Returns NULL on failure, size overflow, and
+ * while shutdown finalizers run. */
 void* gc_alloc(size_t size, GCObjectType type);
 
 /* Increment reference count */
@@ -112,7 +112,7 @@ void gc_set_cycle_detection_enabled(bool enabled);
 /* Set GC threshold (trigger collection when memory usage exceeds this) */
 void gc_set_threshold(size_t bytes);
 
-/* Allocate GC-managed string */
+/* Allocate GC-managed string. Returns NULL on failure or length overflow. */
 char* gc_alloc_string(size_t length);
 
 /* Allocate GC-managed opaque object with finalizer */
