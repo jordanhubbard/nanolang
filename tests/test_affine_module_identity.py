@@ -1,59 +1,18 @@
 """I keep same-spelled module types distinct through checking and native execution."""
 from pathlib import Path
 import os
-import shlex
-import subprocess
 import tempfile
 import unittest
 
-ROOT = Path(__file__).resolve().parents[1]
-COMPILER_ROOT = Path(os.environ.get("NANOLANG_AFFINE_COMPILER_ROOT", ROOT / "bin"))
+if __package__:
+    from .affine_test_support import check_execution, compile_product, compiler_routes
+else:
+    from affine_test_support import check_execution, compile_product, compiler_routes
+
 OWNERSHIP = r"(?i)(ownership|resource.{0,80}(scope|leak|live|consum)|moved value|after.{0,30}(mov|consum))"
 
 
-def compiler_routes():
-    compilers = os.environ.get(
-        "NANOLANG_AFFINE_COMPILERS", "nanoc_c,nano_virt,nanoc_stage1,nanoc_stage2",
-    ).split(",")
-    for compiler in compilers:
-        if compiler != "nano_virt":
-            yield compiler, "native"
-        if compiler in ("nano_virt", "nanoc_stage1", "nanoc_stage2"):
-            yield compiler, "nvm"
-
-
-def compile_product(compiler, target, source, output, env=None):
-    command = [COMPILER_ROOT / compiler, source, "-o", output]
-    if target == "nvm":
-        command.append("--emit-nvm")
-    return subprocess.run(command, cwd=ROOT, env=env, capture_output=True, text=True, timeout=120)
-
-
 class AffineModuleIdentity(unittest.TestCase):
-    def check_execution(self, target, output, env=None):
-        if target == "native":
-            run = subprocess.run([output], capture_output=True, text=True, timeout=10)
-            self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
-            return
-
-        vm = ROOT / "bin/nano_vm"
-        configuration = os.environ if env is None else env
-        cc = shlex.split(configuration.get("NANO_NATIVE_TEST_CC") or configuration.get("CC") or "cc")
-        generated = output.with_suffix(".c")
-        binary = output.parent / "program"
-
-        def run_checked(command, timeout=120):
-            result = subprocess.run(command, cwd=ROOT, env=env, capture_output=True, text=True, timeout=timeout)
-            self.assertEqual(result.returncode, 0, f"{command[0]}\n{result.stdout}{result.stderr}")
-            return result.stdout
-
-        run_checked([vm, "--verify-only", output])
-        vm_stdout = run_checked([vm, output])
-        run_checked([ROOT / "bin/nvm2c", output, "-o", generated])
-        run_checked([*cc, "-std=c11", "-Wall", "-Wextra", "-Werror", "-fno-sanitize-recover=all",
-                     generated, "-lm", "-o", binary])
-        self.assertEqual(run_checked([binary], timeout=10), vm_stdout)
-
     def check_modules(self, resource_body, accepted, reverse=False, nested=False, long_names=False):
         for compiler, target in compiler_routes():
             with self.subTest(compiler=compiler, target=target, reverse=reverse, nested=nested), tempfile.TemporaryDirectory(prefix="nano-affine-modules-") as directory:
@@ -98,7 +57,7 @@ class AffineModuleIdentity(unittest.TestCase):
                 messages = result.stdout + result.stderr
                 if accepted:
                     self.assertEqual(result.returncode, 0, messages)
-                    self.check_execution(target, output)
+                    check_execution(self, target, output)
                 else:
                     self.assertGreater(result.returncode, 0, messages)
                     self.assertRegex(messages, OWNERSHIP)
@@ -140,7 +99,7 @@ shadow main { assert (== (main) 0) }
                 output = work / ("program.nvm" if target == "nvm" else "program")
                 result = compile_product(compiler, target, work / "main.nano", output)
                 self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-                self.check_execution(target, output)
+                check_execution(self, target, output)
 
     def test_plain_copy_and_owned_move(self):
         for reverse in (False, True):
@@ -184,7 +143,7 @@ shadow main {{ assert (== (main) 0) }}
                         self.assertEqual(output.read_bytes(), b"prior artifact")
                     else:
                         self.assertEqual(result.returncode, 0, messages)
-                        self.check_execution(target, output, env)
+                        check_execution(self, target, output, env)
 
     def test_foreign_record_collision_is_rejected(self):
         for compiler, target in compiler_routes():
