@@ -16,9 +16,23 @@ class BootstrapProductTests(unittest.TestCase):
     def setUp(self):
         directory = TemporaryDirectory()
         self.addCleanup(directory.cleanup)
-        self.directory = Path(directory.name)
+        root = Path(directory.name)
+        self.directory = root / 'bin'
+        self.directory.mkdir()
+        sources = {
+            'Makefile.gnu': b'build inputs',
+            'scripts/bootstrap_nanoisa.py': b'bootstrap',
+            'tests/bootstrap_native_guard.py': b'guard',
+            'src_nano/compiler/sample.nano': b'compiler input',
+        }
+        for name, data in sources.items():
+            path = root / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(data)
+        self.compiler_source = root / 'src_nano/compiler/sample.nano'
         self.deadlines = {'stage_timeout_seconds': 5400, 'shadow_timeout_seconds': 120}
         self.receipt = dict(self.deadlines, phase='stage2', raw_stage1_stage2_equal=True,
+                            sources={name: sha256(data).hexdigest() for name, data in sources.items()},
                             artifacts={}, steps=[
                                 {'label': 'stage2-hello-execute', 'exit_code': 0},
                                 {'label': 'seed-final-verify', 'exit_code': 0},
@@ -59,6 +73,25 @@ class BootstrapProductTests(unittest.TestCase):
         self.receipt['shadow_timeout_seconds'] = 30
         with self.assertRaisesRegex(ValueError, 'archived deadlines'):
             self.verify()
+
+    def test_rejects_stale_receipt_when_compiler_source_inputs_change(self):
+        self.verify()
+        original = self.compiler_source.read_bytes()
+        self.compiler_source.write_bytes(b'edited compiler input')
+        with self.assertRaisesRegex(ValueError, 'recorded bootstrap source inputs'):
+            self.verify()
+
+        self.compiler_source.unlink()
+        with self.assertRaisesRegex(ValueError, 'recorded bootstrap source inputs'):
+            self.verify()
+        self.compiler_source.write_bytes(original)
+
+        added = self.compiler_source.with_name('added.nano')
+        added.write_bytes(b'added compiler input')
+        with self.assertRaisesRegex(ValueError, 'recorded bootstrap source inputs'):
+            self.verify()
+        added.unlink()
+        self.verify()
 
     def test_requires_all_final_verifications(self):
         completed = self.receipt['steps']
