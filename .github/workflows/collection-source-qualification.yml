@@ -195,6 +195,44 @@ jobs:
             tests/test_array_search_reverse.nano tests/test_dynamic_arrays.nano src_nano/compiler/lexer.nano \
             > .test_output/collection-qualification/products.sha256
 
+      - name: Verify the original advanced case and collection boundary controls
+        if: always() && steps.bootstrap.outcome == 'success'
+        run: |
+          set -o pipefail
+          export NANO_NATIVE_TEST_CC="$CC"
+          python3 -m unittest -v tests.test_collection_source_routes \
+            2>&1 | tee .test_output/collection-qualification/focused.log
+
+      - name: Apply the source 869 acceptance contract through the four producer routes
+        if: always() && steps.bootstrap.outcome == 'success'
+        timeout-minutes: 180
+        run: python3 scripts/qualify_collection_corpus.py
+
+      - name: Retain source 869 replay and bootstrap products
+        if: always() && steps.bootstrap.outcome != 'skipped'
+        uses: actions/upload-artifact@v4
+        with:
+          name: source-869-${{ matrix.os }}-${{ github.sha }}
+          path: |
+            .test_output/collection-qualification/
+            .test_output/collection-source-routes/
+            .test_output/collection-original-corpus/
+            bin/nanoc_c
+            bin/nano_virt
+            bin/nano_vm
+            bin/nanoc_bootstrap.json
+            bin/nanoc_seed.nvm
+            bin/nanoc_stage1
+            bin/nanoc_stage1.nvm
+            bin/nanoc_stage2
+            bin/nanoc_stage2.nvm
+            obj/bootstrap-nanoisa/run-*/manifest.json
+            obj/bootstrap-nanoisa/run-*/*.log
+            tests/test_hashmap_set_advanced.nano
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30
+
       - name: Execute my opaque parser shadows and original fixture through both fresh stages
         if: always() && steps.bootstrap.outcome == 'success'
         timeout-minutes: 15
@@ -324,13 +362,6 @@ jobs:
           done
           exit "$status"
 
-      - name: Verify the original advanced case and collection boundary controls
-        if: always() && steps.bootstrap.outcome == 'success'
-        run: |
-          set -o pipefail
-          export NANO_NATIVE_TEST_CC="$CC"
-          python3 -m unittest -v tests.test_collection_source_routes             2>&1 | tee .test_output/collection-qualification/focused.log
-
       - name: Verify C-seed extern bindings and refusal controls
         if: always() && steps.bootstrap.outcome != 'skipped'
         run: |
@@ -436,51 +467,10 @@ jobs:
           fi
           exit "$status"
 
-      - name: Apply the source 869 acceptance contract through the four producer routes
-        if: always() && steps.bootstrap.outcome == 'success'
-        timeout-minutes: 180
-        run: python3 scripts/qualify_collection_corpus.py
-
       - name: Execute the original resource checker CLI through four fresh routes
         if: always() && steps.bootstrap.outcome == 'success'
         timeout-minutes: 65
         run: python3 scripts/qualify_collection_corpus.py --resource-cli-only
-
-      - name: Retain source 869 replay and bootstrap products
-        if: always() && steps.bootstrap.outcome == 'success'
-        uses: actions/upload-artifact@v4
-        with:
-          name: source-869-${{ matrix.os }}-${{ github.sha }}
-          path: |
-            .test_output/collection-qualification/
-            .test_output/collection-source-routes/
-            .test_output/cast-float-*/
-            .test_output/numeric-builtin-selection/**/*.json
-            .test_output/numeric-builtin-selection/**/*.jsonl
-            .test_output/numeric-builtin-selection/**/*.stdout
-            .test_output/numeric-builtin-selection/**/*.stderr
-            .test_output/math-host-contracts/**/commands.jsonl
-            .test_output/math-host-contracts/**/*.stdout
-            .test_output/math-host-contracts/**/*.stderr
-            .test_output/math-host-contracts/**/*.nvm
-            .test_output/math-host-contracts/**/artifact.sha256
-            .test_output/math-host-contracts/**/provider/
-            .test_output/dynamic-array-*/**/*.json
-            .test_output/dynamic-array-*/**/*.jsonl
-            .test_output/dynamic-array-*/**/*.stdout
-            .test_output/dynamic-array-*/**/*.stderr
-            .test_output/collection-original-corpus/
-            bin/nanoc_bootstrap.json
-            bin/nanoc_seed.nvm
-            bin/nanoc_stage1
-            bin/nanoc_stage1.nvm
-            bin/nanoc_stage2
-            bin/nanoc_stage2.nvm
-            obj/bootstrap-nanoisa/run-*/manifest.json
-            obj/bootstrap-nanoisa/run-*/*.log
-          include-hidden-files: true
-          if-no-files-found: error
-          retention-days: 30
 
       - name: Verify standalone bang through both seeds and both fresh stages
         if: always() && steps.bootstrap.outcome == 'success'
@@ -874,6 +864,21 @@ jobs:
         with:
           name: collection-source-${{ matrix.os }}-${{ github.sha }}
           path: |
+            .test_output/cast-float-*/
+            .test_output/numeric-builtin-selection/**/*.json
+            .test_output/numeric-builtin-selection/**/*.jsonl
+            .test_output/numeric-builtin-selection/**/*.stdout
+            .test_output/numeric-builtin-selection/**/*.stderr
+            .test_output/math-host-contracts/**/commands.jsonl
+            .test_output/math-host-contracts/**/*.stdout
+            .test_output/math-host-contracts/**/*.stderr
+            .test_output/math-host-contracts/**/*.nvm
+            .test_output/math-host-contracts/**/artifact.sha256
+            .test_output/math-host-contracts/**/provider/
+            .test_output/dynamic-array-*/**/*.json
+            .test_output/dynamic-array-*/**/*.jsonl
+            .test_output/dynamic-array-*/**/*.stdout
+            .test_output/dynamic-array-*/**/*.stderr
             .test_output/collection-qualification/
             .test_output/anonymous-records-*/
             .test_output/array-search-reverse-*/**/*.nano
