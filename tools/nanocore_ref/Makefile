@@ -28,15 +28,21 @@ EXTRACTED_MODULES = \
 	$(EXTRACTED_DIR)/List.ml \
 	$(EXTRACTED_DIR)/Syntax.ml \
 	$(EXTRACTED_DIR)/Semantics.ml \
-	$(EXTRACTED_DIR)/EvalFn.ml
+	$(EXTRACTED_DIR)/EvalFn.ml \
+	$(EXTRACTED_DIR)/TranslationValidation.ml
 
 TARGET = nanocore-ref
 INSTALL_DIR = ../../bin
 
 all: $(TARGET)
 
-$(TARGET): $(EXTRACTED_MODULES) main.ml
-	$(OCAMLOPT) $(OCAMLFLAGS) -linkpkg $(EXTRACTED_MODULES) main.ml -o $@
+$(TARGET): $(EXTRACTED_MODULES) $(wildcard $(EXTRACTED_MODULES:.ml=.mli)) main.ml
+	@set -e; for source in $(EXTRACTED_MODULES); do \
+		interface="$${source%.ml}.mli"; \
+		if [ -f "$$interface" ]; then $(OCAMLOPT) $(OCAMLFLAGS) -c "$$interface"; fi; \
+		$(OCAMLOPT) $(OCAMLFLAGS) -c "$$source"; \
+	done
+	$(OCAMLOPT) $(OCAMLFLAGS) -linkpkg $(EXTRACTED_MODULES:.ml=.cmx) main.ml -o $@
 
 install: $(TARGET)
 	mkdir -p $(INSTALL_DIR)

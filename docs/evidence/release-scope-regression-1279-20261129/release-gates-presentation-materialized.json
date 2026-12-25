@@ -1,0 +1,98 @@
+[
+  {
+    "path": "docs/presentation/SKILL.md",
+    "bytes": 9560,
+    "sha256": "869a9277d9ffa2cb6cba09544a7d55ce468ce0f3dac1791eba253ef5d78600b8",
+    "blob": "d9b9d599caa4078befc6e35591ca8d0ff0f57485"
+  },
+  {
+    "path": "docs/presentation/assets/nanolang-mascot.png",
+    "bytes": 2408351,
+    "sha256": "4c74f5919778f71902cf7d0d08937a371c2ab0320132bf1b9a335d425d330d5e",
+    "blob": "275b42946c3f3e4a897c5919e1ec7d9f53f39dff"
+  },
+  {
+    "path": "docs/presentation/build_narrative.py",
+    "bytes": 14966,
+    "sha256": "d71f6f1777ebedc877a3c8693396c1a983e4aa05973b043701378c67963389fa",
+    "blob": "72217806c8e421b19639a2012c93389da0d238e5"
+  },
+  {
+    "path": "docs/presentation/current-deliverables.md",
+    "bytes": 1641,
+    "sha256": "2334a850c14385e3ab877e5ff23455f945a861c1f3581277f2460fd5f3099fc4",
+    "blob": "e3e7d70f10b6afa1f4ac9aba448b0de2e8753511"
+  },
+  {
+    "path": "docs/presentation/examples/gcd.nano",
+    "bytes": 194,
+    "sha256": "079d7012a21d88da3f42b6c0b9f3717393c173fc570bc17032296d772a86b16d",
+    "blob": "3c753fbc4b03c79f2748dfff715e9f547e76405a"
+  },
+  {
+    "path": "docs/presentation/nanolang-developer-overview.docx",
+    "bytes": 41650,
+    "sha256": "1a9e4622b686faaf6df32c47f3b92cb3d194249b447967ffde881ffd2bf21ddb",
+    "blob": "f2fc1a46c9643b411c224e6758c4e350469dc9dc"
+  },
+  {
+    "path": "docs/presentation/nanolang-developer-overview.pptx",
+    "bytes": 2462026,
+    "sha256": "7bfe457833dad2a36c36a2a47b4c51f5bd5fb9920424695df04426bae14550e6",
+    "blob": "a221dbad3d7c32d611e7b66843306661b4caa1c1"
+  },
+  {
+    "path": "docs/presentation/narrative-specification.md",
+    "bytes": 2117,
+    "sha256": "1fafca53e64cdab8aaa7a35cd4f5d74b4dcec58cdb076203710aed5bc00632d1",
+    "blob": "6210da826e95586a82e69a1962605a2647a131ed"
+  },
+  {
+    "path": "docs/presentation/prompts/deck-authoring-prompt.md",
+    "bytes": 1401,
+    "sha256": "556cf87ca5e683114b1c4d60dd61a988ea2d8e70b29d52671c49de4f37430d52",
+    "blob": "3d72ac6649a45f841c2437babe8a24e9302f5498"
+  },
+  {
+    "path": "docs/presentation/prompts/image-prompts.md",
+    "bytes": 713,
+    "sha256": "a8accf129c43e06f6df7e5a22221eafffcaabac822e56a2521c28860404e1194",
+    "blob": "8cd9810bdcc9e212e42688b2c3cca2cd074429ee"
+  },
+  {
+    "path": "docs/presentation/publish_google_workspace.py",
+    "bytes": 14371,
+    "sha256": "181517efd3434b932222a58cd9fb6d867b380e327547cdc3af878aa2a801b3e7",
+    "blob": "1bfb7df8ebfda5ce75bfa97723f319674c419b15"
+  },
+  {
+    "path": "docs/presentation/qa-ledger.md",
+    "bytes": 13458,
+    "sha256": "4a710fca461515f1f7a85faf636931909d67c5c43a910160104dc01d97fc3506",
+    "blob": "9484601ddebd6a36a13607980f1e21ffe7e3300f"
+  },
+  {
+    "path": "docs/presentation/regenerate.sh",
+    "bytes": 2069,
+    "sha256": "abc780c4912e7c6f51592c9389af661e6102e3bf4df0a7d20c2b8893ca7738c4",
+    "blob": "7b3dbe3736899895a9bebfa68fdb0b9c1db33c2d"
+  },
+  {
+    "path": "docs/presentation/regenerate_python.sh",
+    "bytes": 2418,
+    "sha256": "e8cdc12cd587b04c705affc73124a58938d61eb9be7b878b9a6a114cb8f78e7e",
+    "blob": "b1ac8d3c2e4053203cc10a2a36173b286ab686a0"
+  },
+  {
+    "path": "docs/presentation/render_slides.py",
+    "bytes": 9455,
+    "sha256": "4aee87f036220dc557c4ccfe9770220ab4032b331b2da6af2699377971882fee",
+    "blob": "2f030a1f49fc5b27e15405e59dd79b787dedf575"
+  },
+  {
+    "path": "docs/presentation/source-notes.md",
+    "bytes": 5956,
+    "sha256": "b59a96cd55cc1ccea194ea6120bb9c0dc179b05126b25a0491e662ce198a6946",
+    "blob": "361e05b86ae0d9ce2fd6b87583e653037d408e94"
+  }
+]

@@ -7,6 +7,28 @@
 
 NANO_EXPORT_ARRAY_ABI(nl_peg_captures);
 
+/* I mark independent capture snapshots without changing C manual cleanup. */
+static void peg_snapshot_marker(void *value) { (void)value; }
+static DynArray *peg_snapshot_mark(DynArray *result) {
+    if (result) gc_get_header(result)->finalizer = peg_snapshot_marker;
+    return result;
+}
+bool nl_peg_captures__nano_array_release_v1(void *pointer) {
+    DynArray *result = pointer;
+    if (!result || !gc_is_managed(result)) return false;
+    GCHeader *header = gc_get_header(result);
+    if (header->type != GC_TYPE_ARRAY || header->ref_count != 1 ||
+        header->finalizer != peg_snapshot_marker ||
+        !dyn_array_has_storage(result, ELEM_STRING, sizeof(char *), 0)) return false;
+    for (int64_t i = 0; i < result->length; ++i) {
+        free(((char **)result->data)[i]);
+        ((char **)result->data)[i] = NULL;
+    }
+    result->length = 0;
+    gc_release(result);
+    return true;
+}
+
 typedef enum {
     N_LITERAL,
     N_DOT,
@@ -655,7 +677,7 @@ int64_t nl_peg_match(void* peg_ptr, const char* input) {
 
 DynArray* nl_peg_captures(void* peg_ptr, const char* input) {
     PEG *peg = (PEG*)peg_ptr;
-    if (!peg || !peg->root || !input) return dyn_array_new(ELEM_STRING);
+    if (!peg || !peg->root || !input) return peg_snapshot_mark(dyn_array_new(ELEM_STRING));
 
     int64_t in_len = (int64_t)strnlen(input, 1024ULL * 1024ULL);
     CaptureState caps;
@@ -666,11 +688,12 @@ DynArray* nl_peg_captures(void* peg_ptr, const char* input) {
     if (caps.failed) { cap_free(&caps); return NULL; }
     if (!(ok && out_pos == in_len)) {
         cap_free(&caps);
-        return dyn_array_new(ELEM_STRING);
+        return peg_snapshot_mark(dyn_array_new(ELEM_STRING));
     }
 
     DynArray *out_arr = dyn_array_new_with_capacity(ELEM_STRING, caps.count);
     if (!out_arr) { cap_free(&caps); return NULL; }
+    peg_snapshot_mark(out_arr);
     for (int64_t i = 0; i < caps.count; i++) {
         int64_t s = caps.spans[i].start;
         int64_t e = caps.spans[i].end;

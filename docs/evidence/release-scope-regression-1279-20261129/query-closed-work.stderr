@@ -1,0 +1,50 @@
+F
+======================================================================
+FAIL: test_delegated_shell_queries_complete_open_issues_and_prs (tests.test_release_gates.ApprovedDeliveryScopeTest.test_delegated_shell_queries_complete_open_issues_and_prs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/worktrees/darwin-publication-qkk55gi3/tests/test_release_gates.py", line 266, in test_delegated_shell_queries_complete_open_issues_and_prs
+    self.assertEqual(json.loads((self.root / "queries.json").read_text()), [
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        ["repo", "view", "--json", "nameWithOwner", "-q", ".nameWithOwner"],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        *[[kind, "list", "--repo", "jordanhubbard/nanolang", "--state", "open", "--limit", "1000",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+           "--json", "number,title,body,url,labels,milestone"] for kind in ("issue", "pr")],
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ])
+    ^^
+AssertionError: Lists differ: [['re[126 chars]e', 'closed', '--limit', '1000', '--json', 'nu[178 chars]ne']] != [['re[126 chars]e', 'open', '--limit', '1000', '--json', 'numb[174 chars]ne']]
+
+First differing element 1:
+['iss[56 chars]e', 'closed', '--limit', '1000', '--json', 'nu[33 chars]one']
+['iss[56 chars]e', 'open', '--limit', '1000', '--json', 'numb[31 chars]one']
+
+  [['repo', 'view', '--json', 'nameWithOwner', '-q', '.nameWithOwner'],
+   ['issue',
+    'list',
+    '--repo',
+    'jordanhubbard/nanolang',
+    '--state',
+-   'closed',
++   'open',
+    '--limit',
+    '1000',
+    '--json',
+    'number,title,body,url,labels,milestone'],
+   ['pr',
+    'list',
+    '--repo',
+    'jordanhubbard/nanolang',
+    '--state',
+-   'closed',
++   'open',
+    '--limit',
+    '1000',
+    '--json',
+    'number,title,body,url,labels,milestone']]
+
+----------------------------------------------------------------------
+Ran 1 test in 0.154s
+
+FAILED (failures=1)

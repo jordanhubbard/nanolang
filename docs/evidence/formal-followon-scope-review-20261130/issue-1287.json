@@ -1,0 +1,8 @@
+{
+  "body": "I must reduce the representation and execution assumptions left by my first Coq/production constant-folding validator#1284/PR1285. check_scalar_equiv_preserves concerns parsed NanoCore expressions; actual C parsing/export and extraction/host execution remain outside that theorem.\n\nAcceptance:\n- Specify a bounded,typed production AST/IR fragment and an explicit relation to NanoCore,including operator identity,operand/evaluation order,binding identity,result types and any output-state observations.\n- Establish a checked representation/translation theorem or independently checked certificate boundary for that fragment; identify every remaining C/serialization/parser assumption. Generating two matching reports from the same C code is not correspondence proof.\n- Connect the resulting fragment to actual emitted NanoISA and VM/native observations,retaining byte decoding,word arithmetic,trap,heap and FFI limitations rather than silently assuming them. Broader heap/service refinements require separate state models.\n- Require real exporter/lowering/decoder mutation controls and named assumption/theorem-contract checks. Keep tests,proved model properties and implementation refinement distinct.\n\nI keep Coq/Rocq as the model authority. This follow-on ledger item does not declare the whole compiler verified or waive any existing release gate.\n",
+  "labels": [],
+  "milestone": null,
+  "number": 1287,
+  "title": "Reduce my trusted AST export and execution correspondence boundary",
+  "url": "https://github.com/jordanhubbard/nanolang/issues/1287"
+}

@@ -1,0 +1,127 @@
+{
+  "captured_at_utc": "2026-11-29T16:01:50.759012+00:00",
+  "owner_instruction": "integrate it and repair the ledger",
+  "prior_integration_hold_superseded": true,
+  "landing": {
+    "merge": {
+      "sha": "81fe10501dab31c3adfd816dccfaf27d118b08e0",
+      "tree": "0afab706bddc6ebc9644b70edd10c6680ee81532",
+      "parents": [
+        "061d72fa4fc8eeba116a430e8dc2b46983ed45fd",
+        "0717673390f25a9774658c2828bc30ba7e1e01a1"
+      ]
+    },
+    "qualified": {
+      "sha": "0717673390f25a9774658c2828bc30ba7e1e01a1",
+      "tree": "0afab706bddc6ebc9644b70edd10c6680ee81532",
+      "parents": [
+        "642e1c60f6ad89fe8827587f900a2d76816a4ea7"
+      ]
+    }
+  },
+  "repair_product": "4e0d06879c4d22534fbc672868a42b3fca9b266e",
+  "added_native_sources_per_platform": 237,
+  "platforms": [
+    "Linux ARM64",
+    "Linux X64",
+    "Darwin ARM64"
+  ],
+  "repair_methods_passed": 59,
+  "repair_methods_skipped": 0,
+  "issues": {
+    "1282": {
+      "number": 1282,
+      "state": "CLOSED",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1282"
+    },
+    "976": {
+      "number": 976,
+      "state": "OPEN",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/976"
+    },
+    "1252": {
+      "number": 1252,
+      "state": "OPEN",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1252"
+    },
+    "1053": {
+      "number": 1053,
+      "state": "OPEN",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1053"
+    },
+    "1109": {
+      "number": 1109,
+      "state": "OPEN",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1109"
+    },
+    "1280": {
+      "number": 1280,
+      "state": "OPEN",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1280"
+    }
+  },
+  "approved_delivery_live_validation": {
+    "bounded_execution_exits": 22,
+    "deferred": 5,
+    "live_checked": true,
+    "obsolete": 1,
+    "optional": 8,
+    "primary_by_delivery": {
+      "Native lifecycle infrastructure": 1,
+      "v5.1.0": 33,
+      "v5.2.0": 20,
+      "v5.3.0": 1
+    },
+    "refusal_controls_passed": 7,
+    "release_ready": false,
+    "required": 55,
+    "reviewed_patches": 153,
+    "tracking_items_verified": 161
+  },
+  "integration_run_snapshot": [
+    {
+      "conclusion": "",
+      "databaseId": 46281408950,
+      "event": "pull_request",
+      "headSha": "81fe10501dab31c3adfd816dccfaf27d118b08e0",
+      "status": "in_progress",
+      "workflowName": "Formal Proofs"
+    },
+    {
+      "conclusion": "",
+      "databaseId": 46281408957,
+      "event": "pull_request",
+      "headSha": "81fe10501dab31c3adfd816dccfaf27d118b08e0",
+      "status": "in_progress",
+      "workflowName": "User Guide (GitHub Pages)"
+    },
+    {
+      "conclusion": "",
+      "databaseId": 46281392111,
+      "event": "push",
+      "headSha": "81fe10501dab31c3adfd816dccfaf27d118b08e0",
+      "status": "in_progress",
+      "workflowName": "Formal Proofs"
+    },
+    {
+      "conclusion": "",
+      "databaseId": 46281392082,
+      "event": "push",
+      "headSha": "81fe10501dab31c3adfd816dccfaf27d118b08e0",
+      "status": "queued",
+      "workflowName": "Original237 C-seed native AOT corpus"
+    },
+    {
+      "conclusion": "",
+      "databaseId": 46281392092,
+      "event": "push",
+      "headSha": "81fe10501dab31c3adfd816dccfaf27d118b08e0",
+      "status": "in_progress",
+      "workflowName": "C repair original qualification"
+    }
+  ],
+  "whole_release": false,
+  "fresh_stage_acceptance": false,
+  "full_sanitizer_acceptance": false,
+  "original_four_route_acceptance": false
+}

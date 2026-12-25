@@ -9,7 +9,7 @@ let negb = function
 
 let rec length = function
 | [] -> 0
-| _::l' -> succ (length l')
+| _::l' -> Stdlib.succ (length l')
 
 (** val app : 'a1 list -> 'a1 list -> 'a1 list **)
 

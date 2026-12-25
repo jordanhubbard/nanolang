@@ -1,0 +1,40 @@
+{
+  "added_release_scope_methods": 16,
+  "application_index": {
+    ".github": "560a9fab861645d1da928bb3b1e9c486c1a504cd",
+    "Makefile.gnu": "a3e1ab45449141103a156fc2dd74dc622a731a90",
+    "formal": "b51a9a71a10bc2b8aaae8b4d012f49db0323f929",
+    "modules": "1400d1e61f76affb17f365cae49c84d104630ca5",
+    "src": "c1652c458a98a31d47939f98196fa92fcd83ead9",
+    "src_nano": "210632624a8d3a83af2ec85fe76e3fde8ef22278",
+    "std": "f2eb11551f7fbe04e5432cdef284036befad217f",
+    "stdlib": "7285a645518f2652ef0ae2e71124bf0716415437"
+  },
+  "assertions_changed": false,
+  "before": {
+    ".github": "560a9fab861645d1da928bb3b1e9c486c1a504cd",
+    "Makefile.gnu": "a3e1ab45449141103a156fc2dd74dc622a731a90",
+    "formal": "b51a9a71a10bc2b8aaae8b4d012f49db0323f929",
+    "modules": "1400d1e61f76affb17f365cae49c84d104630ca5",
+    "src": "c1652c458a98a31d47939f98196fa92fcd83ead9",
+    "src_nano": "210632624a8d3a83af2ec85fe76e3fde8ef22278",
+    "std": "f2eb11551f7fbe04e5432cdef284036befad217f",
+    "stdlib": "7285a645518f2652ef0ae2e71124bf0716415437"
+  },
+  "original_release_gate_ast_preserved": true,
+  "original_release_gate_methods": 9,
+  "product_worktree_diff": [],
+  "release_control_paths": [
+    "scripts/release.sh",
+    "skills/releasing/check_scope.py",
+    "skills/releasing/lib/scope.py",
+    "tests/test_release_gates.py"
+  ],
+  "release_scope_gate_changed": true,
+  "release_shell_non_scope_prefix_sha256": "fbde7a16af485965f043d964e116c053d03da48e34bbf0b9457947d5fe10a840",
+  "release_shell_non_scope_suffix_sha256": "a3d5f3c9011584b12a972f09adc364259d52b2fa3a9991ad080e8f79a145fc2d",
+  "ruleset_changed": false,
+  "source_revision": "c3970b435df6e9bfa4ff8aa252fc4b7c464b1c32",
+  "test_selections_changed": false,
+  "timeouts_changed": false
+}

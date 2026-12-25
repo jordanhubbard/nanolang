@@ -1,0 +1,19 @@
+{
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/worktrees/darwin-publication-qkk55gi3/docs/evidence/checker-current-acceptance-20261130/README.md": "4a5d617e8b6446252e1b52d82b64f4bcded333dc1588549bfdb353117848da0f",
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/worktrees/darwin-publication-qkk55gi3/docs/evidence/checker-current-acceptance-20261130/verify.py": "ed1aa2eeb00f702b8a0551d90b9d1aa8b1c4e3726c786cc7f248a936bb213fb6",
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/checker-1267-current-20261130/current-reader-positive-final.stdout": "93118da1ebbbff90fb3bcfa885cc98279914c3f559d25cd47c7ccb919fe83a13",
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/checker-1267-current-20261130/current-receipt-control-results.json": "d02b0e5bb1e6242d07aa93e1dd3ea0de37d79d3e03f1aa486ac548c66fd19e9e",
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/checker-1267-current-20261130/focused-head-verification.json": "509b29e1b53de3d495bac28652d480e62ac914dd89c0b3aeedf793471a113635",
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/checker-1267-current-20261130/historical-replay-qualified.json": "a7dd447338dfe917cc5f9620cd5d58a4fd70e407cb5235c306bf958effdcd00a",
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/worktrees/darwin-publication-qkk55gi3/tests/test_checker_rejected_declarations.c": "a35a32ed286245fc1829fb6458bb2cd47f8101e2f2c6a6255f5cabc552d79783",
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/worktrees/darwin-publication-qkk55gi3/tests/test_checker_rejected_declarations.py": "71b5e10cc6501e434e2eb7c220e8884993809447385b9814514060bfe5e8eb05",
+  "observer/scripts/ci_checker_original_component.py": "abf9159ee72d54cc94ac3b622d39094dc67929ed1df8b3e02b99bc622c60b408",
+  "observer/.github/workflows/checker-original-component.yml": "dc8535a80a0b241f45d76e35651fa08f35cbb11f7a8ab2f44c274026dc1220fa",
+  "evidence/complete-cohort/result.json": "ca3b1188e3b899c09174074a407b954d3e1bce1175f8dd0a4782618727fa78e3",
+  "evidence/complete-cohort/normal/stderr": "0f87758ac5b91a332d730aef64396bafb78a4f886f6a59d73d12b749aadd7b50",
+  "evidence/complete-cohort/sanitized/stderr": "64124232187eb6fd0e5684faa982137771763cfe766f1833e8b439d07ff8269a",
+  "evidence/hosted-admission.json": "157dd41586e8f5ec99db2a52393943d427caf0f1743f850438f3845db88fa96c",
+  "run.json": "d4a72e31d174719679a43f1408cbe6260e2d527f462d7a724d1734e1dc1265f6",
+  "job.json": "ea723143160f8280b8aecc5b3f662dc3683fbe0e149d6ae59e7aea9dd777dd13",
+  "artifact.json": "e783b86bae4df43aacbad9700f4bd64e828db31fe8e377fa4c92e497e4908958"
+}

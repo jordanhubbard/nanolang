@@ -2,7 +2,9 @@
  * Extracted from eval.c for better organization
  */
 
+#ifndef _POSIX_C_SOURCE
 #define _POSIX_C_SOURCE 200809L
+#endif
 
 #include "eval_io.h"
 #include "../nanolang.h"

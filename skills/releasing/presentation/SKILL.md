@@ -1,37 +1,14 @@
 ---
 name: releasing-presentation
-description: >-
-  Bring the developer deck and narrative current before a NanoLang release is
-  tagged, and publish them afterwards. Use when make release-docs-check reports
-  the presentation stale or disagreeing with its specification.
+description: Author my developer deck and publish it when explicitly authorized.
 ---
 
-# Release gate: deck and narrative
+# My presentation
 
-Owned by [`../SKILL.md`](../SKILL.md). Authoring and regeneration live in
-[`docs/presentation/SKILL.md`](../../../docs/presentation/SKILL.md) -- this
-file is the release gate, and does not repeat what that one says.
-
-```sh
-make release-docs-check          # or: python3 skills/releasing/presentation/check_presentation.py
-```
-
-## What it asks
-
-**Staleness.** Did the sources the deck is built from -- the release document,
-the roadmap, the measurements, the instruction set, the verifier -- change
-while `docs/presentation/` did not? Same check every other artifact gets, from
-`../lib/staleness.py`.
-
-**Agreement with its own specification.** `deck-specification.md` enumerates
-the slide sequence one per line and `build_deck.py` implements it, so the two
-counts must match. They silently did not: `main()` printed `built 12 slides`
-through the entire 14-slide 4.0 edition, and the manifest hardcoded a third
-number beside it. A constant that describes a list is a claim, and claims get
-checked.
-
-The specification is the authority. When the counts disagree, either implement
-the missing slide or amend the sequence -- do not let the two drift.
+I use [my authoring instructions](../../../docs/presentation/SKILL.md) when the
+release changes the deck or narrative. I removed freshness, specification-count
+and separate presentation attestations as release gates under #1360. Rendering
+and inspecting a changed slide remains ordinary authoring work.
 
 ## Rebuilding, before the tag
 

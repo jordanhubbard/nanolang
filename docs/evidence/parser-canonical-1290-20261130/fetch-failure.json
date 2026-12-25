@@ -1,0 +1,9 @@
+{
+  "temporary_path": "/home/jkh/Src/nanolang/.git/objects/pack/tmp_pack_PZenGw",
+  "bytes": 5562695680,
+  "mtime_ns": 1796035145587081431,
+  "observer": "git fetch index-pack failed; no live git processes remain",
+  "free_bytes": 204818632704,
+  "available_bytes": 0,
+  "action": "unlink own incomplete failed repack temporary; preserve all actual pack/index/source/stash/evidence files"
+}

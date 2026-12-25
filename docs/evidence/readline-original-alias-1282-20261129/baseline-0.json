@@ -1,0 +1,10 @@
+{
+  "command": [
+    "bin/nanoc_c",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/readline-aot-1282-20261129/pair.nano",
+    "-o",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/readline-aot-1282-20261129/pair-c"
+  ],
+  "returncode": 0,
+  "seconds": 2.5148831870028516
+}

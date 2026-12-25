@@ -1,0 +1,88 @@
+{
+  "qualified_code_revision": "ae7d618cfb24c09f3cb948c50d17f51fb0fbb173",
+  "run": 46310967243,
+  "job": 141497018697,
+  "artifact_id": 15330455124,
+  "archive_bytes": 8200700,
+  "archive_sha256": "393fa2cc8d1f1294458bacce3509d630d8d25117ea3916975e9eaf4fa27cc52f",
+  "archive_entries": 410,
+  "closed_named_reports": 47,
+  "independently_checked_libraries": 13,
+  "retained_compiled_libraries": 14,
+  "extra_compiled_library": "Extract.vo is compiled after the thirteen-library independent check",
+  "production_pairs_accepted": 23,
+  "corrupted_results_refused": 23,
+  "arithmetic_boundaries_refused": 2,
+  "wrapper_domain_controls": 19,
+  "total_controls_passed": 67,
+  "formal_source_sha256": {
+    "Contracts.v": "3f2104cfd2acfcdad610c072fff71ec088bfacba2e458ef4ee1cf482f84bd38c",
+    "Assumptions.v": "3786e7354434a5c1459f16c9bc09fb01a408bc6e30e8c6f9b4dd63c55bdac104",
+    "Determinism.v": "cd554e2cf4a8249c50aa31b8d41e13ed528d8d444c3abee3d0287f2a7e755c37",
+    "Equivalence.v": "3ca077bf632c6929273022b3d94ec1771276cb17c191cbf7515a0391535d1338",
+    "EvalFn.v": "7b32c3b6a5d0cd9d48628e121a6ff204cb8feae910cb0756458363ad57b20d96",
+    "EvalFnTests.v": "ec11880a4e062f41a034ccb973ea7878c882894a17316c22c33de95307b173d7",
+    "Exhaustiveness.v": "97e152fc78719578e2b7b0c745c5a57ead408c5dae3f54b53b83a82809188028",
+    "Progress.v": "5d599d53239a2841a0062f09a6ff867dac993c678001e6a111a1cde9d34b8444",
+    "Semantics.v": "bac66a172e3dd930fb7e9a18ccddf1fe232f69832a1f5d261e84a33b326acb85",
+    "Extract.v": "d7c8ff9862df134355cbe2df8fd9cdefa463747c883d34432d38dd9d2a871dea",
+    "Soundness.v": "3356be95f333ab65f193b5da0520830e7884b78039c001ac581b0c740d8fe4ea",
+    "Syntax.v": "573a2530611dca52264abf7601a7224a0c5d756987676838763a3005f83d9cbf",
+    "TranslationValidation.v": "94782f7e43354fe961cbebc3566e679d137ac299fd00fb90177c680f281bdb9c",
+    "Typing.v": "c8993c230c0ff70bb756bc92a4a3f495c9dcfbef9f2bb35f08e0e2aa45c0dd09"
+  },
+  "fresh_versioned_ml_sha256": {
+    "Ascii.ml": "75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+    "BinInt.ml": "d85126f6440d132e6107a287a0d965d75287c39334e59faf590aec17d29d6f59",
+    "BinNums.ml": "75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+    "Bool.ml": "b1f6d31edb9686ca83edc231596be7f77bdc663cc111b7a827a6fef8ce288cd9",
+    "Datatypes.ml": "fcd6f531531218ab7e08d909ff1609f38dedf320cab6ca55360eb41a30139b12",
+    "Decimal.ml": "14df815d75c2fbaade8d7cfec423a10992e9f109f0c5aa8834217687503affb0",
+    "EvalFn.ml": "f62c2ae089849af8026a95192365431a963c25132a15903d243f1bfb9f57cf23",
+    "Hexadecimal.ml": "4ed7615c9fce0506f308b32eb642c0bcdec1d45709bea1c2d91c407079e767b9",
+    "List.ml": "b46010016cbe70c962bbb88cc9b4dc103844992172d9a6af981dc02ab6ae33e5",
+    "Nat.ml": "b2091840b21a168cb0cd9f617c9bcde7f4fbfcec4206932bdefe67ace235ff40",
+    "Number.ml": "cf5116b6c868af9fbb695e0970180f59425364cb49681c8945cdfe33d0d75b41",
+    "PosDef.ml": "3dc3d557d7c47e2fd223a406d88979fab0e98bcd60850d11a9e24c5d12ea4af0",
+    "Semantics.ml": "5a657006bf08875b04a0708ae3d47fd0572e74be6916b9e5efc56f91daafbb86",
+    "String.ml": "cc7b4b4d36df250aa4bca3084b14706b16ee69cf461db428c136aafc2a13d9f5",
+    "Syntax.ml": "14b9d7f8368ede311b29c95af2aaae4534159aee08fa5c6d037c58dde2ec4068",
+    "TranslationValidation.ml": "c01bee1122f921dcfc6a025474065e07eaeab51b459baf25957013695cf6411b"
+  },
+  "production_input_sha256": {
+    "src/fold_constants.c": "ae526a55c78308da40a8f7a823a11770a697fd8f872b6eb72cbadb5934418027",
+    "src/nanocore_export.c": "ef20ae08f8caabc8f5544a7da92657c8f0cac645aa266f6cbd3945d6565cacd2",
+    "src/parser.c": "833973005cf788f371622a4cefeb8b9576b76ea6dd402cbfaf5d37344fc8ea7e",
+    "src/lexer.c": "1ce754d298bf62c4475f489ede37c7f09dcef09928efbe6cba1e2ac861919645",
+    "src/typechecker.c": "02c2da5bc94754fe40ce46618e569e7b89ca63314a0435a8bdd2d3701329263c",
+    "src/nanolang.h": "a2d553f630a38d1a6ec9648722ad2a4c2f4f0258599d2734f80138b32504cf6e",
+    "tests/formal_constant_fold_bridge.c": "a9d99e10281aea4d5906057a8f67aecb0a41490dcf7fd01ad4e4ba69ec3fbaeb"
+  },
+  "reported_producer_sha256": "9d1e0d1f6e01f9b8c15da123cd0c1b6bcd017bcbca1fdd15c8cd44adb57118a9",
+  "actual_image_headers": {
+    "producer": {
+      "format": "ELF64",
+      "architecture": "x86_64",
+      "bytes": 16556376
+    },
+    "reference": {
+      "format": "ELF64",
+      "architecture": "x86_64",
+      "bytes": 2937240
+    }
+  },
+  "native_execution_during_offline_inspection": false,
+  "full_compiler_refinement": false,
+  "parts": [
+    {
+      "name": "artifact-000.zip.part",
+      "bytes": 4194304,
+      "sha256": "04272263654598910764b8f226dc88b1360d236a1f40bb79a5e8fc5fc9930d75"
+    },
+    {
+      "name": "artifact-001.zip.part",
+      "bytes": 4006396,
+      "sha256": "7cfccef4e144332dbb5f4dea9d9c8e3fff2dce8a7dffa211f820f5eecbfcd305"
+    }
+  ]
+}

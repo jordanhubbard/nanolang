@@ -1,0 +1,21 @@
+{
+  "current-altered-manifest.stderr": "48d67f55f9c21ed629a092d61b698f3d7c9ad91d67589ea8ac338772422cac74",
+  "current-altered-manifest.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "current-altered-real-part.stderr": "4ca01ffad91cae2695940a3b4cb4980e0f39f6e120e63b89d67494ffe0e69a62",
+  "current-altered-real-part.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "current-reader-positive-final.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "current-reader-positive-final.stdout": "93118da1ebbbff90fb3bcfa885cc98279914c3f559d25cd47c7ccb919fe83a13",
+  "current-receipt-control-results.json": "d02b0e5bb1e6242d07aa93e1dd3ea0de37d79d3e03f1aa486ac548c66fd19e9e",
+  "current-receipt-controls.py": "edc4fd0fe0e9afe0e873efbd76096be15f9080cbfbc8529ba10272acf1416b67",
+  "hosted-admission-controls.json": "e525ad13af4f257799b724028a769bf7ed5d361655fad92dbbf8f769c1674631",
+  "independent-final-review/prompt.txt": "b33ce8151fe63ce0687b48a31232b3d4f39147959f64193faabc49a405d4e958",
+  "independent-final-review/review.json": "da09bee420317a95b688cd15f9df62f5c6076a4e926aa8b5f9a4c4473d1c8519",
+  "independent-final-review/review.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "independent-final-review/source-hashes.json": "ab922e80b1e789618a73868378876b9d4d34a5f4dce43ce41e6ef0f735ab1e63",
+  "independent-source-review/prompt.txt": "218515fefcd95ca1e694c778e33af4da6ec493e9ad816dc2f494cb25735b2832",
+  "independent-source-review/review.json": "ff03c8e6786f68c59cd41b988e415f2314b42b1f831f6f16c3863fadb56da41c",
+  "independent-source-review/review.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "independent-source-review/source-hashes.json": "6ac2e279f9c5a75942caa5c2e8bfa731a343b86cd30e8a9396378b0431ddc5c7",
+  "local-yaml-parser-refusal.json": "8c8465dd8655f084f213439627a8cd8ff2001ba76786b6d6afd5ccf95a33f5d1",
+  "triage.md": "1b20e57ed75fd830ecd32d4a32d256e43b64b43b71d4269225e972fd47bbe06d"
+}

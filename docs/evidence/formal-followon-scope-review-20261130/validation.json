@@ -1,0 +1,15 @@
+{
+  "current_scope_exit": 1,
+  "formal_followons_excluded": [
+    1286,
+    1287
+  ],
+  "current_blockers_retained": [
+    1252,
+    1280,
+    1289
+  ],
+  "live_issue_identities_matched": true,
+  "baseline_sha256": "989aa8288e7a78ee733a2ef0e355e0b8228e3ef0c5d4a3d925703f5d5bac251f",
+  "release_ready": false
+}

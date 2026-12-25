@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/split-1269-current-20261130/checker-current-part-refusal-v1uit0fx/receipt/verify.py", line 34, in <module>
+    data=(ROOT/row['name']).read_bytes();assert sha(data)==row['sha256'] and len(data)==row['bytes'];parts.append(data)
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

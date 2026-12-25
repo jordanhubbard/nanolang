@@ -1,0 +1,13 @@
+I cannot continue: a checked match reached no successful arm.
+
+=================================================================
+==2636356==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 123 byte(s) in 1 object(s) allocated from:
+    #0 0xe87b5d2276d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xbd90592247ec in main /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/canonical-fresh-child-1149-20261130/san-source/tests/test_eval_fresh_child_leak_control.c:6
+    #2 0xe87b5c3a84c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #3 0xe87b5c3a8594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #4 0xbd90592053ec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/canonical-fresh-child-1149-20261130/san-leaking-helper+0x5353ec) (BuildId: a34066c4f5883d4e435d249e11f3c6e8a27739c3)
+
+SUMMARY: AddressSanitizer: 123 byte(s) leaked in 1 allocation(s).

@@ -1,0 +1,583 @@
+{
+  "conclusion": "success",
+  "headSha": "e48781c122273e945a80f3afdb2577ae2f146872",
+  "jobs": [
+    {
+      "completedAt": "2026-11-30T10:40:19Z",
+      "conclusion": "success",
+      "databaseId": 141790160184,
+      "name": "Parser ownership (ubuntu-24.04, gcc, san)",
+      "startedAt": "2026-11-30T10:38:23Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-11-30T10:38:25Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-11-30T10:38:24Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T10:38:31Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "number": 2,
+          "startedAt": "2026-11-30T10:38:25Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T10:38:31Z",
+          "conclusion": "success",
+          "name": "Require my hosted worker and storage headroom",
+          "number": 3,
+          "startedAt": "2026-11-30T10:38:31Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T10:38:41Z",
+          "conclusion": "success",
+          "name": "Install my Linux native prerequisites",
+          "number": 4,
+          "startedAt": "2026-11-30T10:38:31Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T10:38:41Z",
+          "conclusion": "skipped",
+          "name": "Install my Darwin native prerequisites",
+          "number": 5,
+          "startedAt": "2026-11-30T10:38:41Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T10:38:41Z",
+          "conclusion": "skipped",
+          "name": "Select my qualified Apple compiler and SDK",
+          "number": 6,
+          "startedAt": "2026-11-30T10:38:41Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T10:38:46Z",
+          "conclusion": "success",
+          "name": "Admit my source and compiler profile",
+          "number": 7,
+          "startedAt": "2026-11-30T10:38:41Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T10:40:11Z",
+          "conclusion": "success",
+          "name": "Execute my complete original parser target and Stage 1 prerequisites",
+          "number": 8,
+          "startedAt": "2026-11-30T10:38:46Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T10:40:12Z",
+          "conclusion": "success",
+          "name": "Execute my five registered spread ownership regressions",
+          "number": 9,
+          "startedAt": "2026-11-30T10:40:11Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T10:40:13Z",
+          "conclusion": "success",
+          "name": "Verify my executed selection, images and unchanged sources",
+          "number": 10,
+          "startedAt": "2026-11-30T10:40:12Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T10:40:16Z",
+          "conclusion": "success",
+          "name": "Retain my actual parser qualification inputs and images",
+          "number": 11,
+          "startedAt": "2026-11-30T10:40:13Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T10:40:17Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "number": 22,
+          "startedAt": "2026-11-30T10:40:16Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T10:40:17Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 23,
+          "startedAt": "2026-11-30T10:40:17Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/jordanhubbard/nanolang/actions/runs/46401887036/job/141790160184"
+    },
+    {
+      "completedAt": "2026-11-30T10:40:12Z",
+      "conclusion": "success",
+      "databaseId": 141790160236,
+      "name": "Parser ownership (xcode-27, cc, normal)",
+      "startedAt": "2026-11-30T10:38:23Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-11-30T10:38:25Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-11-30T10:38:24Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T10:38:35Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "number": 2,
+          "startedAt": "2026-11-30T10:38:25Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T10:38:36Z",
+          "conclusion": "success",
+          "name": "Require my hosted worker and storage headroom",
+          "number": 3,
+          "startedAt": "2026-11-30T10:38:35Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T10:38:36Z",
+          "conclusion": "skipped",
+          "name": "Install my Linux native prerequisites",
+          "number": 4,
+          "startedAt": "2026-11-30T10:38:36Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T10:38:49Z",
+          "conclusion": "success",
+          "name": "Install my Darwin native prerequisites",
+          "number": 5,
+          "startedAt": "2026-11-30T10:38:36Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T10:38:55Z",
+          "conclusion": "success",
+          "name": "Select my qualified Apple compiler and SDK",
+          "number": 6,
+          "startedAt": "2026-11-30T10:38:49Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T10:39:05Z",
+          "conclusion": "success",
+          "name": "Admit my source and compiler profile",
+          "number": 7,
+          "startedAt": "2026-11-30T10:38:55Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T10:39:57Z",
+          "conclusion": "success",
+          "name": "Execute my complete original parser target and Stage 1 prerequisites",
+          "number": 8,
+          "startedAt": "2026-11-30T10:39:05Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T10:39:59Z",
+          "conclusion": "success",
+          "name": "Execute my five registered spread ownership regressions",
+          "number": 9,
+          "startedAt": "2026-11-30T10:39:57Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T10:40:01Z",
+          "conclusion": "success",
+          "name": "Verify my executed selection, images and unchanged sources",
+          "number": 10,
+          "startedAt": "2026-11-30T10:39:59Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T10:40:04Z",
+          "conclusion": "success",
+          "name": "Retain my actual parser qualification inputs and images",
+          "number": 11,
+          "startedAt": "2026-11-30T10:40:01Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T10:40:06Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "number": 22,
+          "startedAt": "2026-11-30T10:40:04Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T10:40:09Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 23,
+          "startedAt": "2026-11-30T10:40:06Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/jordanhubbard/nanolang/actions/runs/46401887036/job/141790160236"
+    },
+    {
+      "completedAt": "2026-11-30T10:40:03Z",
+      "conclusion": "success",
+      "databaseId": 141790160331,
+      "name": "Parser ownership (ubuntu-24.04, gcc, normal)",
+      "startedAt": "2026-11-30T10:38:23Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-11-30T10:38:25Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-11-30T10:38:23Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T10:38:30Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "number": 2,
+          "startedAt": "2026-11-30T10:38:25Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T10:38:31Z",
+          "conclusion": "success",
+          "name": "Require my hosted worker and storage headroom",
+          "number": 3,
+          "startedAt": "2026-11-30T10:38:30Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T10:38:52Z",
+          "conclusion": "success",
+          "name": "Install my Linux native prerequisites",
+          "number": 4,
+          "startedAt": "2026-11-30T10:38:31Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T10:38:52Z",
+          "conclusion": "skipped",
+          "name": "Install my Darwin native prerequisites",
+          "number": 5,
+          "startedAt": "2026-11-30T10:38:52Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T10:38:52Z",
+          "conclusion": "skipped",
+          "name": "Select my qualified Apple compiler and SDK",
+          "number": 6,
+          "startedAt": "2026-11-30T10:38:52Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T10:38:56Z",
+          "conclusion": "success",
+          "name": "Admit my source and compiler profile",
+          "number": 7,
+          "startedAt": "2026-11-30T10:38:52Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T10:39:59Z",
+          "conclusion": "success",
+          "name": "Execute my complete original parser target and Stage 1 prerequisites",
+          "number": 8,
+          "startedAt": "2026-11-30T10:38:56Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T10:39:59Z",
+          "conclusion": "success",
+          "name": "Execute my five registered spread ownership regressions",
+          "number": 9,
+          "startedAt": "2026-11-30T10:39:59Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T10:40:00Z",
+          "conclusion": "success",
+          "name": "Verify my executed selection, images and unchanged sources",
+          "number": 10,
+          "startedAt": "2026-11-30T10:39:59Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T10:40:02Z",
+          "conclusion": "success",
+          "name": "Retain my actual parser qualification inputs and images",
+          "number": 11,
+          "startedAt": "2026-11-30T10:40:00Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T10:40:02Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "number": 22,
+          "startedAt": "2026-11-30T10:40:02Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T10:40:02Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 23,
+          "startedAt": "2026-11-30T10:40:02Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/jordanhubbard/nanolang/actions/runs/46401887036/job/141790160331"
+    },
+    {
+      "completedAt": "2026-11-30T10:40:28Z",
+      "conclusion": "success",
+      "databaseId": 141790160431,
+      "name": "Parser ownership (ubuntu-24.04, clang, san)",
+      "startedAt": "2026-11-30T10:38:23Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-11-30T10:38:25Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-11-30T10:38:24Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T10:38:32Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "number": 2,
+          "startedAt": "2026-11-30T10:38:25Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T10:38:32Z",
+          "conclusion": "success",
+          "name": "Require my hosted worker and storage headroom",
+          "number": 3,
+          "startedAt": "2026-11-30T10:38:32Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T10:38:50Z",
+          "conclusion": "success",
+          "name": "Install my Linux native prerequisites",
+          "number": 4,
+          "startedAt": "2026-11-30T10:38:32Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T10:38:50Z",
+          "conclusion": "skipped",
+          "name": "Install my Darwin native prerequisites",
+          "number": 5,
+          "startedAt": "2026-11-30T10:38:50Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T10:38:50Z",
+          "conclusion": "skipped",
+          "name": "Select my qualified Apple compiler and SDK",
+          "number": 6,
+          "startedAt": "2026-11-30T10:38:50Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T10:38:54Z",
+          "conclusion": "success",
+          "name": "Admit my source and compiler profile",
+          "number": 7,
+          "startedAt": "2026-11-30T10:38:50Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T10:40:19Z",
+          "conclusion": "success",
+          "name": "Execute my complete original parser target and Stage 1 prerequisites",
+          "number": 8,
+          "startedAt": "2026-11-30T10:38:54Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T10:40:20Z",
+          "conclusion": "success",
+          "name": "Execute my five registered spread ownership regressions",
+          "number": 9,
+          "startedAt": "2026-11-30T10:40:19Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T10:40:21Z",
+          "conclusion": "success",
+          "name": "Verify my executed selection, images and unchanged sources",
+          "number": 10,
+          "startedAt": "2026-11-30T10:40:20Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T10:40:25Z",
+          "conclusion": "success",
+          "name": "Retain my actual parser qualification inputs and images",
+          "number": 11,
+          "startedAt": "2026-11-30T10:40:21Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T10:40:25Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "number": 22,
+          "startedAt": "2026-11-30T10:40:25Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T10:40:25Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 23,
+          "startedAt": "2026-11-30T10:40:25Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/jordanhubbard/nanolang/actions/runs/46401887036/job/141790160431"
+    },
+    {
+      "completedAt": "2026-11-30T10:39:32Z",
+      "conclusion": "success",
+      "databaseId": 141790160496,
+      "name": "Parser ownership (ubuntu-24.04, clang, normal)",
+      "startedAt": "2026-11-30T10:38:23Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-11-30T10:38:24Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-11-30T10:38:24Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T10:38:29Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "number": 2,
+          "startedAt": "2026-11-30T10:38:24Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T10:38:29Z",
+          "conclusion": "success",
+          "name": "Require my hosted worker and storage headroom",
+          "number": 3,
+          "startedAt": "2026-11-30T10:38:29Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T10:38:37Z",
+          "conclusion": "success",
+          "name": "Install my Linux native prerequisites",
+          "number": 4,
+          "startedAt": "2026-11-30T10:38:29Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T10:38:37Z",
+          "conclusion": "skipped",
+          "name": "Install my Darwin native prerequisites",
+          "number": 5,
+          "startedAt": "2026-11-30T10:38:37Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T10:38:37Z",
+          "conclusion": "skipped",
+          "name": "Select my qualified Apple compiler and SDK",
+          "number": 6,
+          "startedAt": "2026-11-30T10:38:37Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T10:38:41Z",
+          "conclusion": "success",
+          "name": "Admit my source and compiler profile",
+          "number": 7,
+          "startedAt": "2026-11-30T10:38:37Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T10:39:27Z",
+          "conclusion": "success",
+          "name": "Execute my complete original parser target and Stage 1 prerequisites",
+          "number": 8,
+          "startedAt": "2026-11-30T10:38:41Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T10:39:27Z",
+          "conclusion": "success",
+          "name": "Execute my five registered spread ownership regressions",
+          "number": 9,
+          "startedAt": "2026-11-30T10:39:27Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T10:39:28Z",
+          "conclusion": "success",
+          "name": "Verify my executed selection, images and unchanged sources",
+          "number": 10,
+          "startedAt": "2026-11-30T10:39:27Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T10:39:30Z",
+          "conclusion": "success",
+          "name": "Retain my actual parser qualification inputs and images",
+          "number": 11,
+          "startedAt": "2026-11-30T10:39:28Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T10:39:30Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "number": 22,
+          "startedAt": "2026-11-30T10:39:30Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T10:39:30Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 23,
+          "startedAt": "2026-11-30T10:39:30Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/jordanhubbard/nanolang/actions/runs/46401887036/job/141790160496"
+    }
+  ],
+  "status": "completed",
+  "url": "https://github.com/jordanhubbard/nanolang/actions/runs/46401887036"
+}

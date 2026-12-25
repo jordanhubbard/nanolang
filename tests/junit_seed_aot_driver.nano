@@ -1,0 +1,29 @@
+# I use my existing native publisher for the additional C-produced corpus route.
+from "src_nano/compiler/native_product.nano" import publish_native_module
+extern fn get_argc() -> int
+extern fn get_argv(index: int) -> string
+
+fn first_configured(value: string, fallback: string) -> string {
+    if (!= value "") { return value }
+    return fallback
+}
+shadow first_configured {
+    assert (== (first_configured "" "cc") "cc")
+    assert (== (first_configured "cc -O1" "ignored") "cc -O1")
+}
+
+fn main() -> int {
+    unsafe {
+        if (!= (get_argc) 4) { return 2 }
+        let compiler: string = (first_configured (getenv "NANO_CC") (first_configured (getenv "CC") "cc"))
+        let cflags: string = (first_configured (getenv "NANO_CFLAGS") "-O1")
+        let ldflags: string = (first_configured (getenv "NANO_LDFLAGS") (getenv "LDFLAGS"))
+        return (publish_native_module (get_argv 1) (get_argv 2) (get_argv 3)
+            compiler cflags ldflags false true false false)
+    }
+}
+shadow main {
+    unsafe {
+        if (!= (get_argc) 4) { assert (== (main) 2) }
+    }
+}

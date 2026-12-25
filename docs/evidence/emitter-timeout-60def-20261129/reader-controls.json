@@ -1,0 +1,8 @@
+{
+  "manifest_sha256": "bc29e6063a06d5bb9b74d5041ea973f8cd46e71227254ab900e2874877c444e9",
+  "positive_exit_code": 0,
+  "positive_stdout": "I verified the failed original60def archive,1385 source hashes/six hosts, exact-image diagnostic terminal,7708 CPU samples, retained factory and four current root-recovery controls. Full qualification remains open.",
+  "changed_qualification_manifest_exit_code": 1,
+  "changed_manifest_refused": true,
+  "product_executed_by_reader": false
+}

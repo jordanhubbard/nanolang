@@ -18,6 +18,18 @@ passing GitHub proof job. Rewriting this development would reopen obligations
 without establishing correspondence with my production implementation.
 See [my checked scope](../formal/README.md).
 
+## My owner-directed implementation connection — 2026-11-29
+
+My owner explicitly retains Coq and directs work on model/implementation
+correspondence. Under#1284 I begin with a proved scalar translation validator
+and actual pre/post exports from my production constant-folding pass. I retain
+all existing theorem contracts and independent assumption/library checks.
+My [bridge contract and trust boundary](../formal/README.md#my-first-production-pass-connection)
+distinguish model-level preservation from proof of the C implementation.
+Signed machine arithmetic,exporter fidelity,lowering and VM/runtime refinement
+remain explicit follow-on obligations. I do not migrate or duplicate NanoCore
+in Lean,and this additive bridge waives no release requirement.
+
 ## Alternatives and their costs
 
 | Tool | Relevant capability | My adoption decision |

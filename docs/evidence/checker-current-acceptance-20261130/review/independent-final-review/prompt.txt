@@ -1,0 +1,1017 @@
+Review this completed scoped NanoLang #1267 acceptance packet independently. Use no tools. Do not execute or edit. Report concrete remaining blockers with file/line and impact; otherwise say no blocking findings for the bounded component. Explicitly distinguish a source/report review from reproducing native execution or personally checking raw ZIP bytes. Do not demand whole-release gates for closing this narrowly repaired issue: root976/PR1168, Puck1252 and full source/SAN/platform/candidate/CI/docs/publication remain open and mandatory. Do flag a missing original component criterion or weakened assertion/profile/deadline.
+
+Your earlier actual review270538ac-7f59-4b82-a95d-e51c4dcfa674 found evidence gaps (not a repair defect). I apply Cseed-before/retained-image binding, complete Git-blob and canonical4773-input checks, normal-versus-SAN images, actual API job identities, original8/2 commands and900/600 observers, provider versions/identities/environment and historical-reader exit status. All executions below are now terminal, the real reader is sealed (no placeholder) and passes all data/Git checks. Initial checkpoint is explicitly a historical pending snapshot; it is not treated as final acceptance. This packet is source/reports, not raw297-member/52MB ZIP data; the verifier's source shows what was independently replayed by the operator.
+
+Original defect/AC: rejected builtin declaration is not registered; later warning dereferenced missing Function. Add func&& only to that warning, retain both original errors/normal positive nonzero exit/no partial output or preserved prior bytes. Renamed legal function still compiles and executes. Invalid regressions and original crash/control retained. Original historical6c/e598 receipt e5dd3aa... reader replays0 (Cseed/GDB crashes; invalidsubcases fail prior, legalpasses;6repaired cases;8normal;2fullclosureleakSAN; causal predicate-reversion reproducesnull). Do not claim current causal mutation rerun.
+
+Current source product5682123; separate observer32b052d7909; genuine hosted LinuxARM64 run46360490066/job141654315145 terminalsuccess. Fresh prerequisites121.092sec, exactoriginal8normal34.071sec, original2SANCunits64.115sec. Everyoriginal4773non-doc tracked input matchescanonicalGitand staysidentical acrossallcommands. ActualCseedbefore/after/retainedimagebound toownprofile, not oldSparky73f49. FreshprivateSANCobjects AND compilerinputarchive, originalflags, ASAN_OPTIONS=detect_leaks=1; allsancompile/linkcommands checked. Providerhashes/versionsbound, providerbinarybytesnotarchived/hermetichostnotclaimed. OrdinaryC/SANimagesretainedandstructurallyARMELFchecked. BothCLI methods ok/plainRan2OK; one has4unchangedinvalidsubcases, noseparateper-subcasestreams. Neighborlexical-scopePython suite also runs in the original8targetcommand, so the reader pairs the first CLI summary rather than requiring only one OK in the whole cohort.
+
+PriorfourfullAPI-bound ba3309 ZIPs (manifest9cdfddad...) independently qualified/sealedearlier, verifier2e02bc... . Newderivative validates theirfullZIP/memberhashes, ownnativeimages usingpinnedparentreader, actualretainedAPIjobidentitiesand source blobs: all4jobs6direct+CLI2methodsuccess/0skipsinthesemethods. These are2jobsperLinuxX64/DarwinARM64, not4platforms. Parentreaderfullarchiveverification and oldcrashreader replay are separate evidence, not rerun native products. Current firstSparkyfocus6+CLI2also retained; original8/2 ran only innewhostedprofile. Nosemantic/binaryequivalence orfullcandidateacceptanceclaimed. Formal1286/1287owner-approvedfuturebacklog, noweakeningproductgates.
+
+Local admission controls refuse non-Actions/allocatorhint/wrongproduct beforebuild. Finalreader positive replay plus changedmanifest/changedrealpart/actualX64Cseed-refused-forARM controls pass. Historical initial parser/download-observer refusals are retained; nativecohort was never retried. Product source/tests unchanged. Proposed next action only close1267 after this review, mark its two stale crash/behavior roadmaprows complete, keep everyothergate open.
+
+FILE /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/worktrees/darwin-publication-qkk55gi3/docs/evidence/checker-current-acceptance-20261130/README.md
+# My rejected-declaration acceptance
+
+I retain scoped #1267 observations at product `5682123ece687f19f17925b432167e678f3f217f`. My [hosted ARM run](https://github.com/jordanhubbard/nanolang/actions/runs/46360490066/job/141654315145) uses separate observer `32b052d79093a7a9670df4909edb3e756bda0436`.
+
+| Original command | Terminal result | Original observer |
+| --- | --- | --- |
+| Fresh C-seed prerequisites | Exit0,121.092s | 600s |
+| All eight normal checker/evaluator/scope targets | Exit0,34.071s | 900s |
+| Both checker units, full independent ASan/UBSan closure | Exit0,64.115s | 600s |
+
+Both current builds emit all six exact rejected-declaration records. Both original CLI methods report `ok` with plain `Ran2/OK`; one contains four invalid subcases, whose streams are not retained separately. The other compiles and executes the legal renamed program. My assertions retain both error messages, ordinary nonzero rejection, absent or preserved prior output, and the original30s compiler/5s native limits and compiler shadow policy. Reserved-name module-mode and missing-warning behavior are not additional assertions.
+
+I verify the complete API-bound52,208,992-byte ZIP and all297 members/252,702,598 raw bytes. I retain the actual C seed, four checker images, private sanitizer objects/input archive, command streams and source/provider reports. My4773 materialized tracked non-document inputs match exact product Git blobs and remain unchanged across prerequisites and both commands. The reader independently rechecks every input against Git and verifies unchanged4e0d compiler subtrees. The executed CLI seed matches its own before/after hash and retained image. Normal images have no sanitizer entrypoints; instrumented images and every sanitizer compile/link use the original flags, private closure and `detect_leaks=1`. I record provider hashes/versions and preserve the operator library search path; tool binaries and a hermetic host are not supplied by this archive.
+
+I preserve my earlier local Linux ARM64 focused pass with1639 unchanged inputs, subsequently verified against canonical Git, and C-seed SHA25673f49fa91c8e267bb2a8e6c1454ec64f13dd1871fe6fa45cd0ee9e332efdd4a9. The hosted profile has its own compiler identity. I imply no binary or semantic equivalence between profiles.
+
+My [four original Linux X64/Darwin ARM64 archives](../current-platform-original-ba3309-20261130/README.md) each retain six records and both CLI method successes with zero skips in those methods. The derivative binds full ZIP/member identities, each own C seed and actual retained API job metadata. The [historical crash/control receipt](../c-repairs-linux-20261126/checker-rejected-declarations-20261127/README.md) independently replays with recorded exit0 and retains the original GDB/C-seed crash, failing invalid cases, legal control, repair and caught predicate reversion. Frozen captures are not signed attestations.
+
+```sh
+python3 docs/evidence/checker-current-acceptance-20261130/verify.py --repo .
+```
+
+My reader executes no native product. It requires the exact local product/observer Git objects. Altered-manifest, altered-real-part and real-X64-image/ARM-profile refusal controls remain separate from product tests. `checkpoint-manifest.json` and its integrity-only reader preserve my earlier pending state; `manifest.json` describes the completed execution observations. Independent Claude review, applied corrections and control reports are retained under `review/` and bound by the containing Git commit.
+
+I keep #1252 with Puck and retain full source/SAN/platform/final-candidate/CI/documentation/publication requirements under #976/PR1168. This component does not release5.1 or complete any broader stage. Formal #1286/#1287 remain the approved future backlog.
+
+
+FILE /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/worktrees/darwin-publication-qkk55gi3/docs/evidence/checker-current-acceptance-20261130/verify.py
+#!/usr/bin/env python3
+"""I verify retained checker observations without executing native products."""
+import argparse,gzip,hashlib,io,json,os,re,shlex,stat,subprocess,zipfile,zlib
+from pathlib import Path,PurePosixPath
+if not __debug__:raise SystemExit('I refuse optimized Python verification.')
+def native_image(raw):
+ assert len(raw)>=64 and raw[:6]==b'\x7fELF\x02\x01'
+ assert int.from_bytes(raw[16:18],'little') in (2,3) and int.from_bytes(raw[18:20],'little')==183
+ assert int.from_bytes(raw[52:54],'little')==64
+ entry=int.from_bytes(raw[24:32],'little');offset=int.from_bytes(raw[32:40],'little')
+ width=int.from_bytes(raw[54:56],'little');count=int.from_bytes(raw[56:58],'little')
+ assert width==56 and count>0 and offset+count*width<=len(raw)
+ executable_entry=False
+ for i in range(count):
+  p=raw[offset+i*width:offset+(i+1)*width]
+  if int.from_bytes(p[:4],'little')!=1:continue
+  flags=int.from_bytes(p[4:8],'little')
+  fileoff,address,filesz,memsz=(int.from_bytes(p[a:a+8],'little') for a in (8,16,32,40))
+  assert fileoff+filesz<=len(raw) and filesz<=memsz
+  if flags&1 and address<=entry<address+filesz:executable_entry=True
+ assert executable_entry
+ section_offset=int.from_bytes(raw[40:48],'little');section_width=int.from_bytes(raw[58:60],'little');sections=int.from_bytes(raw[60:62],'little')
+ if sections:assert section_width==64 and section_offset+sections*section_width<=len(raw)
+parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--repo',type=Path,required=True);args=parser.parse_args()
+ROOT=Path(__file__).resolve().parent
+sha=lambda raw:hashlib.sha256(raw).hexdigest()
+raw=(ROOT/'manifest.json').read_bytes();assert sha(raw)=='8351270980b064b0e7c14c46b7da066b1bd503bab0e707e4b16b750c408414c8'
+m=json.loads(raw);assert m['schema']==2 and m['issue']==1267 and m['run']==46360490066 and m['job']==141654315145 and m['artifact']==15350516017
+assert m['product']=='5682123ece687f19f17925b432167e678f3f217f' and m['observer']=='32b052d79093a7a9670df4909edb3e756bda0436'
+assert all(m[k] is False for k in ('whole_release','whole_platform_matrix','whole_sanitizer'))
+checkpoint=(ROOT/'checkpoint-manifest.json').read_bytes();assert sha(checkpoint)==m['checkpoint_manifest_sha256']=='74a855bd72c145d5c7ee185591930f9846c8b34a577e39ba44fe10e8a29cfe68'
+checkpoint=json.loads(checkpoint);assert not checkpoint['component_acceptance_complete'] and not checkpoint['whole_release']
+files={}
+for table in [checkpoint['files'],m['files']]:
+ for name,row in table.items():
+  path=PurePosixPath(name);assert not path.is_absolute() and '..' not in path.parts
+  key=row['object'];assert re.fullmatch('[a-f0-9]{64}',key)
+  packed=(ROOT/'objects'/(key+'.gz')).read_bytes();assert sha(packed)==key and len(packed)==row['gzip_bytes']
+  data=gzip.decompress(packed);assert sha(data)==row['sha256'] and len(data)==row['bytes'];assert name not in files;files[name]=data
+parts=[]
+for row in m['zip_parts']:
+ path=PurePosixPath(row['name']);assert not path.is_absolute() and '..' not in path.parts
+ raw=(ROOT/row['name']).read_bytes();assert sha(raw)==row['sha256'] and len(raw)==row['bytes'];parts.append(raw)
+raw=b''.join(parts);assert len(raw)==m['zip_bytes'] and sha(raw)==m['zip_sha256']
+with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+ names=archive.namelist();assert len(names)==len(set(names)) and set(names)==set(m['members'])
+ for entry in archive.infolist():
+  name=entry.filename;path=PurePosixPath(name)
+  assert not path.is_absolute() and '..' not in path.parts and '\\' not in name and ':' not in name
+  assert stat.S_IFMT(entry.external_attr>>16) in (0,stat.S_IFREG,stat.S_IFDIR)
+  data=archive.read(entry);assert dict(bytes=len(data),sha256=sha(data),crc32=zlib.crc32(data))==m['members'][name]
+  assert len(data)==entry.file_size and zlib.crc32(data)==entry.CRC
+  key=name.removeprefix('evidence/');assert key not in files;files[key]=data
+files['current-products/nanoc_c']=files['complete-cohort/current-products/nanoc_c']
+load=lambda n:json.loads(files[n])
+text=lambda n:files[n].decode()
+expected=[('legal-name',False,True),('legal-name',True,True),('orphan-shadow',False,False),('orphan-shadow',True,False),('reserved-with-shadow',False,False),('reserved-without-shadow',False,False)]
+methods=['test_legal_renamed_function_executes','test_reserved_declaration_with_and_without_shadow']
+def cases(t):
+ rows=[json.loads(line) for line in t.splitlines() if line.startswith('{"case":') and '"accepted":' in line]
+ assert [(r['case'],r['module'],r['accepted']) for r in rows]==expected
+
+def cli(t):
+ for method in methods:assert t.count(f'{method} (tests.test_checker_rejected_declarations.RejectedDeclarations.{method}) ... ok')==1
+ summary=re.search(r'^Ran (\d+) tests in ([0-9.]+)s\n\n([^\n]+)',t,re.M)
+ assert summary and summary[1]=='2' and summary[3]=='OK'
+q=load('complete-cohort/result.json');assert q['passed'] and not q['whole_release'] and q['product_revision']==m['product']
+base=['make','-f','Makefile.gnu','-j1','CC=/usr/bin/cc']
+normal=load('complete-cohort/normal/result.json');san=load('complete-cohort/sanitized/result.json')
+prereq=load('complete-cohort/prerequisites/result.json')
+assert q['commands']==[prereq,normal,san]
+assert normal['argv']==base+['test-checker-rejected-declarations','test-checker-rejected-declaration-cli','test-checker-owned-contexts','test-eval-builtin-resolution','test-env-string-binding-hint','test-env-symbol-index','test-eval','test-env-scoping']
+flags='-Wall -Wextra -Werror -std=c99 -g -O1 -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer'
+assert san['argv'][:5]==base and san['argv'][7:]==['CFLAGS='+flags,'LDFLAGS=-lm -fsanitize=address,undefined','test-checker-rejected-declarations','test-checker-owned-contexts']
+assert san['argv'][5].startswith('OBJ_DIR=') and san['argv'][5].endswith('/complete-cohort/sanitized-obj')
+assert san['argv'][6].startswith('COMPILER_INPUT_ARCHIVE=') and san['argv'][6].endswith('/complete-cohort/sanitized-inputs.a')
+assert san['environment']['ASAN_OPTIONS']=='detect_leaks=1'
+before=load('complete-cohort/source-before.json');assert len(before)==q['source_guard_count']
+assert prereq['argv']==base+['bin/nanoc_c']
+for phase,record,limit in [('prerequisites',prereq,600),('normal',normal,900),('sanitized',san,600)]:
+ assert record['exit']==0 and record['failure'] is None and record['deadline_seconds']==limit
+ assert record['seconds']<limit and record['guards_match'] and record['compiler_before']==record['compiler_after']
+ assert load(f'complete-cohort/{phase}/source-after.json')==before
+ if phase!='prerequisites':cases(text(f'complete-cohort/{phase}/stdout'))
+cli(text('complete-cohort/normal/stderr'))
+assert load('complete-cohort/products-before.json')==load('complete-cohort/products-after.json')
+assert load('complete-cohort/products-before.json')['bin/nanoc_c']==sha(files['current-products/nanoc_c'])
+assert not files['complete-cohort/product-status-before.txt']
+head_blobs=load('complete-cohort/materialized-head-blobs.json');assert set(head_blobs)==set(before) and all(head_blobs[n]['sha256']==d for n,d in before.items())
+assert not load('complete-cohort/compiler-source-diff.json')['diff_names']
+git_env=dict(os.environ,GIT_NO_LAZY_FETCH='1')
+run=lambda argv:subprocess.check_output(['git','-C',str(args.repo),*argv],env=git_env)
+top=run(['ls-tree','--name-only',m['product']]).decode().splitlines()
+listing=run(['ls-tree','-r','-z',m['product'],'--',*[n for n in top if n!='docs']]);entries={}
+for line in listing.split(b'\0'):
+ if line:
+  header,name=line.split(b'\t',1);mode,kind,oid=header.decode().split();entries[name.decode()]=(kind,oid)
+requests=[]
+for name,row in head_blobs.items():
+ assert entries[name]==('blob',row['git_blob']);requests.append(row['git_blob'])
+result=subprocess.run(['git','-C',str(args.repo),'cat-file','--batch'],input=('\n'.join(requests)+'\n').encode(),capture_output=True,check=True,env=git_env).stdout
+position=0
+for name,row in head_blobs.items():
+ end=result.index(b'\n',position);oid,kind,size=result[position:end].decode().split();size=int(size)
+ data=result[end+1:end+1+size];position=end+size+2
+ assert kind=='blob' and oid==row['git_blob'] and sha(data)==before[name]
+ assert hashlib.sha1(b'blob '+str(size).encode()+b'\0'+data).hexdigest()==oid
+assert position==len(result)
+assert not run(['diff','--name-only','4e0d06879c',m['product'],'--','src','src_nano','std','stdlib','modules'])
+assert load('complete-cohort/providers.json')['uname'][0]=='Linux'
+assert load('complete-cohort/providers.json')['uname'][4]=='aarch64'
+native_image(files['current-products/nanoc_c'])
+for phase in ['normal','sanitized']:
+ for name in ['test_checker_rejected_declarations','test_checker_owned_contexts']:
+  raw=files[f'complete-cohort/{phase}/retained-products/{name}']
+  native_image(raw)
+  if phase=='sanitized':assert b'__asan_init' in raw and b'__ubsan_handle_' in raw
+  else:assert b'__asan_init' not in raw and b'__ubsan_handle_' not in raw
+  assert files[f'complete-cohort/normal/retained-products/{name}']!=files[f'complete-cohort/sanitized/retained-products/{name}']
+parent=files['parent-archives/manifest.json'];assert sha(parent)=='9cdfddadb11c5416691667b91ac0fc90de52498b5069e0295882eeba8bb7535c'
+parent=json.loads(parent);hosted=load('hosted-extracted/result.json');assert hosted['product']==parent['product'] and hosted['run']==parent['run']
+expected_jobs={'darwin-bootstrap':141553543948,'darwin-cache':141553543639,'linux-bootstrap':141553543865,'linux-cache':141553543930}
+assert set(hosted['observations'])==set(expected_jobs)
+for label,row in hosted['observations'].items():
+ raw=files['hosted-extracted/'+label+'.log'];cases(raw.decode());cli(raw.decode().split('python3 -m unittest -v tests.test_checker_rejected_declarations\n',1)[1])
+ job_raw=files['hosted-extracted/'+label+'-job.json'];assert sha(job_raw)==parent['sidecars'][label+'-job.json']['sha256']
+ job=json.loads(job_raw);assert job['id']==row['job']==expected_jobs[label] and job['run_id']==parent['run'] and job['head_sha']==parent['product'] and job['conclusion']=='success'
+ assert row['archive_sha256']==parent['observations'][label]['sha256']
+ assert sha(raw)==row['log_sha256']==parent['observations'][label]['members'][row['log_member']]['sha256']
+ assert row['cseed_image']==parent['observations'][label]['members']['nanolang/nanolang/bin/nanoc_c']
+for name,row in hosted['sources'].items():
+ raw=files['current-source/'+name];assert raw==files['hosted-extracted/source/'+name]
+ assert sha(raw)==row['sha256'] and hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()==row['git_blob']
+ assert before[name]==sha(raw)
+assert sha(files['historical/manifest.json'])=='e5dd3aa01cea0fd98153e7aa086b86baada9972014168bf81b8bf3d639274c1a'
+assert text('preparation/historical-replay.stdout').startswith('I verified the rejected-declaration fix, original crashes') and not files['preparation/historical-replay.stderr']
+
+
+assert load('preparation/historical-replay-qualified.json')['exit']==0
+assert load('preparation/historical-replay-qualified.json')['manifest_sha256']=='e5dd3aa01cea0fd98153e7aa086b86baada9972014168bf81b8bf3d639274c1a'
+assert not files['preparation/historical-replay-qualified.stderr']
+
+run_api=load('api/run.json');job_api=load('api/job.json');artifact_api=load('api/artifact.json')
+assert run_api['id']==m['run'] and run_api['status']=='completed' and run_api['conclusion']=='success' and run_api['head_sha']==m['observer']
+assert job_api['id']==m['job'] and job_api['run_id']==m['run'] and job_api['head_sha']==m['observer'] and job_api['status']=='completed' and job_api['conclusion']=='success'
+assert job_api['labels']==['ubuntu-24.04-arm'] and job_api['runner_group_name']=='GitHub Actions'
+assert all(s['status']=='completed' and s['conclusion']=='success' for s in job_api['steps'])
+required=['Require my genuine hosted Linux ARM allocation','Check out my independent observer','Check out my pinned product and original test inputs','Admit my exact source, observer and storage','Install my existing Linux dependencies','Execute my unchanged original checker selection','Verify my terminal source and observer guards','Retain my original observations, selected tools and actual checker images']
+assert all(sum(s['name']==n for s in job_api['steps'])==1 for n in required)
+assert artifact_api['id']==m['artifact'] and artifact_api['workflow_run']['id']==m['run'] and artifact_api['workflow_run']['head_sha']==m['observer']
+assert artifact_api['size_in_bytes']==m['zip_bytes'] and artifact_api['digest']=='sha256:'+m['zip_sha256']
+admission=load('hosted-admission.json');assert admission['kind']=='github-hosted-linux-arm64' and admission['architecture']=='aarch64' and admission['product_revision']==m['product'] and admission['observer_revision']==m['observer']
+assert admission['run_id']==str(m['run']) and admission['job']=='original-checker-arm' and not admission['local_worker_lease'] and not admission['whole_release']
+assert q['executor']=='github-hosted-linux-arm64' and q['observer_revision']==m['observer'] and not q['local_worker_lease']
+for name,digest in admission['observer_sources'].items():
+ assert sha(files[name])==digest
+ assert run(['show',m['observer']+':'+name.removeprefix('observer/')])==files[name]
+providers=load('complete-cohort/providers.json')['tools'];assert load('complete-cohort/providers-after.json')=={n:v['sha256'] for n,v in providers.items()}
+assert all(r['compiler_before']==providers['cc']['sha256'] for r in q['commands'])
+assert not any(marker in files['complete-cohort/sanitized/stderr'] for marker in [b'ERROR: AddressSanitizer',b'ERROR: LeakSanitizer',b'runtime error:'])
+sanitized_commands=[shlex.split(line) for line in text('complete-cohort/sanitized/stdout').splitlines() if line.startswith('/usr/bin/cc ')]
+assert len(sanitized_commands)>50
+for command in sanitized_commands:assert '-fsanitize=address,undefined' in command and '-fno-sanitize-recover=all' in command and '-O1' in command and '-DNDEBUG' not in command
+links=[c for c in sanitized_commands if '-c' not in c];assert len(links)==2
+for command in links:assert san['argv'][6].split('=',1)[1] in command and 'lib/libnano_compiler_inputs.a' not in command
+ordinary_commands=[shlex.split(line) for line in text('complete-cohort/normal/stdout').splitlines() if line.startswith('/usr/bin/cc ')]
+assert ordinary_commands and all('-DNDEBUG' not in c for c in ordinary_commands)
+assert any('-UNDEBUG' in c and 'tests/test_checker_rejected_declarations.c' in c for c in ordinary_commands)
+for name,row in hosted['sources'].items():assert files['complete-cohort/current-source/'+name]==files['current-source/'+name]
+focused=load('followon/focused-head-verification.json');assert focused['materialized_files_verified_against_git']==focused['selected_guards']==1639 and focused['absence_guards']==0 and focused['all_three_snapshots_equal'] and not focused['expanded_cohort_executed']
+assert focused['ordinary_unit_sha256']==sha(files['current-products/test_checker_rejected_declarations'])
+assert focused['current_cseed_sha256']=='73f49fa91c8e267bb2a8e6c1454ec64f13dd1871fe6fa45cd0ee9e332efdd4a9'
+local_before=load('preparation/source-before.json')
+assert local_before==load('preparation/source-after-build.json')==load('preparation/source-after.json')
+assert len(local_before)==1639 and all(row['kind']=='file' and before[name]==row['sha256'] for name,row in local_before.items())
+local_result=load('preparation/result.json');assert local_result['passed'] and local_result['product_revision']==m['product']
+assert local_result['compiler_before_tests']['sha256']==focused['current_cseed_sha256']
+cases(text('preparation/original-controls.stdout'));cli(text('preparation/original-controls.stderr'))
+admission_controls=load('followon/hosted-admission-controls.json')
+assert {r['label'] for r in admission_controls}=={'not-actions','allocator-hint','wrong-product'} and all(r['exit']!=0 and r['admission_refused_before_build'] for r in admission_controls)
+print(json.dumps(dict(product=m['product'],observer=m['observer'],run=m['run'],job=m['job'],zip_bytes=m['zip_bytes'],members=len(m['members']),source_guards=len(before),original_normal_targets=8,original_sanitizer_units=2,direct_cases_per_current_build=6,current_cli_methods=2,original_hosted_jobs=4,normal_seconds=normal['seconds'],sanitized_seconds=san['seconds'],whole_release=False),indent=2))
+
+
+FILE /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/checker-1267-current-20261130/current-reader-positive-final.stdout
+{
+  "product": "5682123ece687f19f17925b432167e678f3f217f",
+  "observer": "32b052d79093a7a9670df4909edb3e756bda0436",
+  "run": 46360490066,
+  "job": 141654315145,
+  "zip_bytes": 52208992,
+  "members": 297,
+  "source_guards": 4773,
+  "original_normal_targets": 8,
+  "original_sanitizer_units": 2,
+  "direct_cases_per_current_build": 6,
+  "current_cli_methods": 2,
+  "original_hosted_jobs": 4,
+  "normal_seconds": 34.07062709599998,
+  "sanitized_seconds": 64.11503308099998,
+  "whole_release": false
+}
+
+
+FILE /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/checker-1267-current-20261130/current-receipt-control-results.json
+[
+  {
+    "label": "current-altered-manifest",
+    "exit": 1,
+    "caught": true,
+    "native_execution": false
+  },
+  {
+    "label": "current-altered-real-part",
+    "exit": 1,
+    "caught": true,
+    "native_execution": false
+  },
+  {
+    "label": "real-x64-cseed-refused-for-arm64",
+    "caught": true,
+    "source_sha256": "ed1aa2eeb00f702b8a0551d90b9d1aa8b1c4e3726c786cc7f248a936bb213fb6",
+    "image_sha256": "9c638b79e4c6172ee907e3f76ac7e2b29654071d60a5f0370c905854414ba068",
+    "native_execution": false
+  }
+]
+
+
+FILE /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/checker-1267-current-20261130/focused-head-verification.json
+{
+  "product": "5682123ece687f19f17925b432167e678f3f217f",
+  "selected_guards": 1639,
+  "materialized_files_verified_against_git": 1639,
+  "absence_guards": 0,
+  "all_three_snapshots_equal": true,
+  "current_cseed_sha256": "73f49fa91c8e267bb2a8e6c1454ec64f13dd1871fe6fa45cd0ee9e332efdd4a9",
+  "ordinary_unit_sha256": "7742f1f7c00e0927cb10b7ee2b6bf185de610b4178c96f614d925ad11e80b535",
+  "ordinary_unit_no_sanitizer_entrypoints": true,
+  "compiler_source_diff_from_4e0d_empty": true,
+  "expanded_cohort_executed": false,
+  "whole_release": false
+}
+
+
+FILE /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/checker-1267-current-20261130/historical-replay-qualified.json
+{
+  "argv": [
+    "python3",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/checker-1267-current-20261130/historical-receipt/verify.py",
+    "--workspace",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/checker-1267-current-20261130"
+  ],
+  "exit": 0,
+  "seconds": 0.1939606799860485,
+  "manifest_sha256": "e5dd3aa01cea0fd98153e7aa086b86baada9972014168bf81b8bf3d639274c1a"
+}
+
+
+FILE /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/worktrees/darwin-publication-qkk55gi3/tests/test_checker_rejected_declarations.c
+/* I retain diagnostics after a declaration refuses registration. */
+#include "nanolang.h"
+#include "runtime/gc.h"
+#include <assert.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+int g_argc;
+char **g_argv;
+char g_project_root[4096] = ".";
+const char *get_project_root(void) { return g_project_root; }
+
+static void check(const char *name, const char *declarations, bool module, bool accepted) {
+    const char *entry = "fn main() -> int { return 0 }\nshadow main { assert (== (main) 0) }\n";
+    char source[4096];
+    int length = snprintf(source, sizeof source, "%s\n%s", declarations, module ? "" : entry);
+    assert(length > 0 && (size_t)length < sizeof source);
+    int count = 0;
+    Token *tokens = tokenize(source, &count);
+    assert(tokens);
+    ASTNode *program = parse_program(tokens, count);
+    assert(program);
+    clear_module_cache();
+    Environment *env = create_environment();
+    assert(env);
+    env_set_current_file(env, "<rejected-declaration>");
+    typecheck_set_current_file("<rejected-declaration>");
+    bool result = module ? type_check_module(program, env) : type_check(program, env);
+    assert(result == accepted);
+    if (!module && !strncmp(name, "reserved", 8))
+        assert(env_get_function(env, "bstr_utf8_char_at") == NULL);
+    printf("{\"case\":\"%s\",\"module\":%s,\"accepted\":%s}\n",
+           name, module ? "true" : "false", result ? "true" : "false");
+    free_environment(env);
+    free_ast(program);
+    free_tokens(tokens, count);
+    clear_module_cache();
+    gc_shutdown();
+}
+
+int main(void) {
+    setvbuf(stdout, NULL, _IOLBF, 0);
+    const char *legal = "fn bstr_custom(x: int, y: int) -> int { return (+ x y) }\n"
+                        "shadow bstr_custom { assert (== (bstr_custom 1 2) 3) }\n";
+    check("legal-name", legal, false, true);
+    check("legal-name", legal, true, true);
+    check("orphan-shadow", "shadow absent { assert true }\n", false, false);
+    check("orphan-shadow", "shadow absent { assert true }\n", true, false);
+    check("reserved-with-shadow",
+          "fn bstr_utf8_char_at(x: int, y: int) -> int { return (+ x y) }\n"
+          "shadow bstr_utf8_char_at { assert (== (bstr_utf8_char_at 1 2) 3) }\n", false, false);
+    check("reserved-without-shadow",
+          "fn bstr_utf8_char_at(x: int, y: int) -> int { return (+ x y) }\n", false, false);
+    return 0;
+}
+
+
+FILE /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/worktrees/darwin-publication-qkk55gi3/tests/test_checker_rejected_declarations.py
+"""I reject reserved declarations normally and preserve native publication boundaries."""
+import os
+from pathlib import Path
+import subprocess
+import tempfile
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+COMPILER = Path(os.environ.get('NANO_REJECTED_DECLARATION_COMPILER', ROOT/'bin/nanoc_c'))
+
+
+class RejectedDeclarations(unittest.TestCase):
+    def invoke(self, directory, source, output):
+        path = directory/'source.nano'
+        path.write_text(source)
+        return subprocess.run([str(COMPILER), str(path), '-o', str(output)], cwd=ROOT,
+                              env=dict(os.environ, TMPDIR=str(directory)),
+                              capture_output=True, text=True, timeout=30)
+
+    def test_reserved_declaration_with_and_without_shadow(self):
+        for shadow in [False, True]:
+            for prior in [False, True]:
+                with self.subTest(shadow=shadow, prior=prior), tempfile.TemporaryDirectory() as temporary:
+                    directory = Path(temporary)
+                    output = directory/'program'
+                    if prior:
+                        output.write_bytes(b'prior-native-output')
+                    source = 'fn bstr_utf8_char_at(x: int, y: int) -> int { return (+ x y) }\n'
+                    if shadow:
+                        source += 'shadow bstr_utf8_char_at { assert (== (bstr_utf8_char_at 1 2) 3) }\n'
+                    source += 'fn main() -> int { return 0 }\nshadow main { assert (== (main) 0) }\n'
+                    result = self.invoke(directory, source, output)
+                    self.assertGreater(result.returncode, 0, result.stdout+result.stderr)
+                    self.assertIn("Cannot redefine built-in function 'bstr_utf8_char_at'", result.stderr)
+                    if shadow:
+                        self.assertIn("Shadow test for undefined function 'bstr_utf8_char_at'", result.stderr)
+                    if prior:
+                        self.assertEqual(output.read_bytes(), b'prior-native-output')
+                    else:
+                        self.assertFalse(output.exists())
+
+    def test_legal_renamed_function_executes(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            directory = Path(temporary)
+            output = directory/'program'
+            source = ('fn bstr_custom(x: int, y: int) -> int { return (+ x y) }\n'
+                      'shadow bstr_custom { assert (== (bstr_custom 1 2) 3) }\n'
+                      'fn main() -> int { assert (== (bstr_custom 6 8) 14) return 0 }\n'
+                      'shadow main { assert (== (main) 0) }\n')
+            result = self.invoke(directory, source, output)
+            self.assertEqual(result.returncode, 0, result.stdout+result.stderr)
+            executed = subprocess.run([str(output)], capture_output=True, timeout=5)
+            self.assertEqual(executed.returncode, 0, executed.stdout+executed.stderr)
+
+
+if __name__ == '__main__':
+    unittest.main()
+
+
+ARTIFACT FILE observer/scripts/ci_checker_original_component.py
+"""I run my original checker component on a separately allocated hosted ARM worker."""
+from pathlib import Path
+import datetime,hashlib,json,os,signal,subprocess,time,shutil
+PIN='5682123ece687f19f17925b432167e678f3f217f'
+ROOT=Path(os.environ['CHECKER_PRODUCT_ROOT']).resolve()
+BASE=Path(os.environ['CHECKER_EVIDENCE_ROOT']).resolve()
+OUT=BASE/'complete-cohort'
+OUT.mkdir(exist_ok=False)
+sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+def save(p,value):
+    temp=p.with_suffix(p.suffix+'.new');temp.write_text(json.dumps(value,indent=2)+'\n');temp.replace(p)
+def allocation():
+    assert os.environ['GITHUB_ACTIONS']=='true'
+    assert os.environ['RUNNER_ARCH']=='ARM64'
+    assert os.uname().sysname=='Linux' and os.uname().machine=='aarch64'
+allocation()
+for key in ('NANO_SHADOW_TIMEOUT_SECONDS','NANO_REJECTED_DECLARATION_COMPILER','PYTHONOPTIMIZE','CMD_TIMEOUT','TEST_TIMEOUT','ASAN_OPTIONS','UBSAN_OPTIONS','LSAN_OPTIONS','CFLAGS','CPPFLAGS','LDFLAGS','CC','MAKEFLAGS','MAKEFILES','PYTHONPATH','LD_PRELOAD','CPATH','COMPILER_PATH','GCC_EXEC_PREFIX','LIBRARY_PATH'):
+    assert key not in os.environ,key
+assert subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()==PIN
+names=subprocess.check_output(['git','ls-files','-z','--',':!:docs/**'],cwd=ROOT).decode().split('\0')
+paths=sorted({n for n in names if n and (ROOT/n).is_file()})
+def guards():return {n:sha(ROOT/n) for n in paths}
+provider=Path('/usr/bin/cc').resolve()
+products=['bin/nanoc_c','bin/nano_virt','bin/nano_vm','bin/nanoisa','bin/nvm2c','bin/nano_aot_runtime.o']
+provider_before=sha(provider);before=guards();save(OUT/'source-before.json',before)
+top=subprocess.check_output(['git','ls-tree','--name-only',PIN],cwd=ROOT,text=True).splitlines()
+listing=subprocess.check_output(['git','ls-tree','-r','-z',PIN,'--',*[n for n in top if n!='docs']],cwd=ROOT)
+entries={}
+for row in listing.split(b'\0'):
+    if row:
+        header,name=row.split(b'\t',1);mode,kind,oid=header.decode().split()
+        entries[name.decode()]=dict(mode=mode,kind=kind,oid=oid)
+checked={}
+for name,digest in before.items():
+    raw=(ROOT/name).read_bytes();entry=entries[name]
+    assert entry['kind']=='blob' and hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()==entry['oid'],name
+    checked[name]=dict(sha256=digest,git_blob=entry['oid'])
+save(OUT/'materialized-head-blobs.json',checked)
+qualified_trees={'src':'c1ff12e8707673e788da6a5642ca52c5e966f6a0','src_nano':'210632624a8d3a83af2ec85fe76e3fde8ef22278','std':'f2eb11551f7fbe04e5432cdef284036befad217f','stdlib':'7285a645518f2652ef0ae2e71124bf0716415437','modules':'b4a6944f3c818eccc1a2e3695a82e95738ffb979'}
+actual_trees={n:subprocess.check_output(['git','rev-parse',PIN+':'+n],cwd=ROOT,text=True).strip() for n in qualified_trees}
+assert actual_trees==qualified_trees
+save(OUT/'compiler-source-diff.json',dict(base='4e0d06879c',head=PIN,method='I check the exact qualified compiler subtree identities; my independent reader rechecks the canonical4e0d diff.',qualified_trees=qualified_trees,actual_trees=actual_trees,diff_names=''))
+status=subprocess.check_output(['git','status','--porcelain=v1','--untracked-files=all','--','src','src_nano','std','stdlib','modules','schema','spec','tools','scripts','tests','Makefile.gnu'],cwd=ROOT,text=True)
+(OUT/'product-status-before.txt').write_text(status);assert not status,status
+providers={}
+for name in ['cc','make','python3','ld']:
+    path=Path('/usr/bin/cc') if name=='cc' else Path(shutil.which(name))
+    providers[name]=dict(path=str(path),resolved=str(path.resolve()),sha256=sha(path.resolve()),version=subprocess.check_output([str(path),'--version'],stderr=subprocess.STDOUT,text=True))
+save(OUT/'providers.json',dict(uname=list(os.uname()),tools=providers,environment={k:os.environ[k] for k in ['PATH','LD_LIBRARY_PATH'] if k in os.environ},environment_admission='I preserve the operator library search path and refuse the compiler, preload, Python and Make overrides listed in my controller.'))
+state=dict(product_revision=PIN,observer_revision=os.environ['CHECKER_OBSERVER_REVISION'],executor='github-hosted-linux-arm64',local_worker_lease=False,source_guard_count=len(before),started_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),passed=False,whole_release=False,commands=[])
+save(OUT/'state.json',state)
+(OUT/'tmp').mkdir();environment=dict(os.environ,TMPDIR=str(OUT/'tmp'))
+make=['make','-f','Makefile.gnu','-j1','CC=/usr/bin/cc']
+def run(label,argv,limit,env):
+    allocation();d=OUT/label;d.mkdir();state['phase']=label;save(OUT/'state.json',state)
+    started=time.monotonic();failure=None
+    with (d/'stdout').open('wb') as so,(d/'stderr').open('wb') as se:
+        p=subprocess.Popen(argv,cwd=ROOT,env=env,stdout=so,stderr=se,start_new_session=True)
+        state['active_pid']=p.pid;save(OUT/'state.json',state)
+        try:
+            while p.poll() is None:
+                allocation()
+                if time.monotonic()-started>=limit:raise TimeoutError('original observer deadline')
+                try:p.wait(timeout=min(1,max(.01,limit-(time.monotonic()-started))))
+                except subprocess.TimeoutExpired:pass
+        except BaseException as exc:
+            failure=repr(exc)
+            if p.poll() is None:os.killpg(p.pid,signal.SIGKILL);p.wait()
+    after=guards();save(d/'source-after.json',after)
+    record=dict(argv=argv,exit=p.returncode,deadline_seconds=limit,seconds=time.monotonic()-started,failure=failure,guards_match=before==after,compiler_before=provider_before,compiler_after=sha(provider),environment={k:env[k] for k in ('TMPDIR','ASAN_OPTIONS') if k in env})
+    save(d/'result.json',record);state['commands'].append(record);state.pop('active_pid',None);save(OUT/'state.json',state)
+    assert failure is None and p.returncode==0,(label,record)
+    assert before==after and provider_before==sha(provider)
+    saved=d/'retained-products';saved.mkdir()
+    candidates=([ROOT/'obj/test_checker_rejected_declarations',ROOT/'obj/test_checker_owned_contexts'] if label=='normal' else list((OUT/'sanitized-obj').glob('test_checker_*')) if label=='sanitized' else [])
+    for source in candidates:
+        if source.is_file():
+            raw=source.read_bytes()
+            if label=='normal':assert b'__asan_init' not in raw and b'__ubsan_handle_' not in raw
+            else:assert b'__asan_init' in raw and b'__ubsan_handle_' in raw
+            shutil.copy2(source,saved/source.name)
+    return d
+assert not (ROOT/'bin/nanoc_c').exists(), 'I require a fresh C-seed build.'
+run('prerequisites',make+['bin/nanoc_c'],600,environment)
+product_before={n:sha(ROOT/n) for n in products if (ROOT/n).is_file()};save(OUT/'products-before.json',product_before)
+assert 'bin/nanoc_c' in product_before
+(OUT/'current-products').mkdir();shutil.copy2(ROOT/'bin/nanoc_c',OUT/'current-products/nanoc_c')
+source_out=OUT/'current-source'
+for name in ['src/typechecker.c','tests/test_checker_rejected_declarations.c','tests/test_checker_rejected_declarations.py','tests/test_checker_owned_contexts.c','Makefile.gnu']:
+    target=source_out/name;target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(ROOT/name,target)
+normal=run('normal',make+['test-checker-rejected-declarations','test-checker-rejected-declaration-cli','test-checker-owned-contexts','test-eval-builtin-resolution','test-env-string-binding-hint','test-env-symbol-index','test-eval','test-env-scoping'],900,environment)
+flags='-Wall -Wextra -Werror -std=c99 -g -O1 -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer'
+san=run('sanitized',make+['OBJ_DIR='+str(OUT/'sanitized-obj'),'COMPILER_INPUT_ARCHIVE='+str(OUT/'sanitized-inputs.a'),'CFLAGS='+flags,'LDFLAGS=-lm -fsanitize=address,undefined','test-checker-rejected-declarations','test-checker-owned-contexts'],600,dict(environment,ASAN_OPTIONS='detect_leaks=1'))
+product_after={n:sha(ROOT/n) for n in product_before};save(OUT/'products-after.json',product_after);assert product_after==product_before
+import re
+expected=[('legal-name',False,True),('legal-name',True,True),('orphan-shadow',False,False),('orphan-shadow',True,False),('reserved-with-shadow',False,False),('reserved-without-shadow',False,False)]
+for phase in ['normal','sanitized']:
+    output=(OUT/phase/'stdout').read_text()
+    records=[json.loads(line) for line in output.splitlines() if line.startswith('{"case":') and '"accepted":' in line]
+    assert [(r['case'],r['module'],r['accepted']) for r in records]==expected
+cli=(OUT/'normal/stderr').read_text()
+for name in ['test_legal_renamed_function_executes','test_reserved_declaration_with_and_without_shadow']:
+    assert cli.count(f'{name} (tests.test_checker_rejected_declarations.RejectedDeclarations.{name}) ... ok')==1
+summary=re.search(r'^Ran (\d+) tests in ([0-9.]+)s\n\n([^\n]+)',cli,re.M)
+assert summary and summary[1]=='2' and summary[3]=='OK'
+for name,row in providers.items():assert sha(Path(row['resolved']))==row['sha256']
+save(OUT/'providers-after.json',{n:sha(Path(r['resolved'])) for n,r in providers.items()})
+state.update(direct_cases_per_build=6,cli_methods=2,invalid_subcases_in_unchanged_source=4,legal_native_execution=True,passed=True,phase='passed',ended_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),products_match=True)
+save(OUT/'state.json',state);save(OUT/'result.json',state);print(json.dumps(state,indent=2))
+
+
+ARTIFACT FILE observer/.github/workflows/checker-original-component.yml
+name: Original checker component ARM acceptance
+
+on:
+  push:
+    branches: [capture/checker-1267-current-568-20261130]
+    paths:
+      - '.github/workflows/checker-original-component.yml'
+      - 'scripts/ci_checker_original_component.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  PRODUCT_REVISION: 5682123ece687f19f17925b432167e678f3f217f
+  CHECKER_OBSERVER_REVISION: ${{ github.sha }}
+
+jobs:
+  original-checker-arm:
+    name: Original checker eight normal and two sanitizer targets
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Require my genuine hosted Linux ARM allocation
+        run: |
+          test '${{ runner.environment }}' = github-hosted
+          test '${{ runner.arch }}' = ARM64
+          test "$(uname -m)" = aarch64
+          test "$(uname -s)" = Linux
+          echo /usr/bin >> "$GITHUB_PATH"
+      - name: Check out my independent observer
+        uses: actions/checkout@v4
+        with:
+          path: observer
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/ci_checker_original_component.py
+            /.github/workflows/checker-original-component.yml
+      - name: Check out my pinned product and original test inputs
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.PRODUCT_REVISION }}
+          path: product
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/
+      - name: Admit my exact source, observer and storage
+        run: |
+          mkdir evidence
+          test "$(git -C observer rev-parse HEAD)" = "$CHECKER_OBSERVER_REVISION"
+          test "$(git -C product rev-parse HEAD)" = "$PRODUCT_REVISION"
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib,json,os,platform,shutil
+          sources=['observer/scripts/ci_checker_original_component.py',
+                   'observer/.github/workflows/checker-original-component.yml']
+          for tool in ['cc','as','ld','make','python3']:
+              assert Path(shutil.which(tool)).resolve()==Path('/usr/bin',tool).resolve(),tool
+          for name in ['product','evidence',os.environ['RUNNER_TEMP']]:
+              disk=shutil.disk_usage(name)
+              assert disk.free>=20*1024**3 and disk.free/disk.total>=.10,(name,disk)
+          q={'kind':'github-hosted-linux-arm64','run_id':os.environ['GITHUB_RUN_ID'],
+             'job':os.environ['GITHUB_JOB'],'runner_name':os.environ['RUNNER_NAME'],
+             'architecture':platform.machine(),'product_revision':os.environ['PRODUCT_REVISION'],
+             'observer_revision':os.environ['CHECKER_OBSERVER_REVISION'],
+             'observer_sources':{n:hashlib.sha256(Path(n).read_bytes()).hexdigest() for n in sources},
+             'local_worker_lease':False,'whole_release':False}
+          Path('evidence/hosted-admission.json').write_text(json.dumps(q,indent=2)+'\n')
+          PY
+      - name: Install my existing Linux dependencies
+        timeout-minutes: 25
+        working-directory: product
+        run: |
+          ./scripts/ci-apt-install.sh build-essential pkg-config libssl-dev libffi-dev \
+            libsqlite3-dev libsdl2-dev libsdl2-image-dev libsdl2-mixer-dev \
+            libsdl2-ttf-dev libutf8proc-dev python3-yaml
+          python3 -c 'import yaml'
+      - name: Execute my unchanged original checker selection
+        env:
+          CHECKER_PRODUCT_ROOT: ${{ github.workspace }}/product
+          CHECKER_EVIDENCE_ROOT: ${{ github.workspace }}/evidence
+        run: |
+          python3 observer/scripts/ci_checker_original_component.py \
+            > evidence/controller.stdout 2> evidence/controller.stderr
+      - name: Verify my terminal source and observer guards
+        if: always()
+        run: |
+          git -C product diff --exit-code HEAD
+          git -C observer diff --exit-code HEAD
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib,json
+          p=Path('evidence/hosted-admission.json')
+          if p.exists():
+              q=json.loads(p.read_text())
+              assert all(hashlib.sha256(Path(n).read_bytes()).hexdigest()==h for n,h in q['observer_sources'].items())
+          PY
+      - name: Retain my original observations, selected tools and actual checker images
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: checker-original-arm-${{ env.PRODUCT_REVISION }}-${{ github.sha }}
+          path: |
+            evidence/
+            observer/scripts/ci_checker_original_component.py
+            observer/.github/workflows/checker-original-component.yml
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30
+
+
+ARTIFACT FILE evidence/complete-cohort/result.json
+{
+  "product_revision": "5682123ece687f19f17925b432167e678f3f217f",
+  "observer_revision": "32b052d79093a7a9670df4909edb3e756bda0436",
+  "executor": "github-hosted-linux-arm64",
+  "local_worker_lease": false,
+  "source_guard_count": 4773,
+  "started_utc": "2026-11-30T05:35:27.337131+00:00",
+  "passed": true,
+  "whole_release": false,
+  "commands": [
+    {
+      "argv": [
+        "make",
+        "-f",
+        "Makefile.gnu",
+        "-j1",
+        "CC=/usr/bin/cc",
+        "bin/nanoc_c"
+      ],
+      "exit": 0,
+      "deadline_seconds": 600,
+      "seconds": 121.09182203600001,
+      "failure": null,
+      "guards_match": true,
+      "compiler_before": "a20520ee21543f243d40636a9181a142c45ecd989de31ab86b99a8ea5ada870d",
+      "compiler_after": "a20520ee21543f243d40636a9181a142c45ecd989de31ab86b99a8ea5ada870d",
+      "environment": {
+        "TMPDIR": "/home/runner/work/nanolang/nanolang/evidence/complete-cohort/tmp"
+      }
+    },
+    {
+      "argv": [
+        "make",
+        "-f",
+        "Makefile.gnu",
+        "-j1",
+        "CC=/usr/bin/cc",
+        "test-checker-rejected-declarations",
+        "test-checker-rejected-declaration-cli",
+        "test-checker-owned-contexts",
+        "test-eval-builtin-resolution",
+        "test-env-string-binding-hint",
+        "test-env-symbol-index",
+        "test-eval",
+        "test-env-scoping"
+      ],
+      "exit": 0,
+      "deadline_seconds": 900,
+      "seconds": 34.07062709599998,
+      "failure": null,
+      "guards_match": true,
+      "compiler_before": "a20520ee21543f243d40636a9181a142c45ecd989de31ab86b99a8ea5ada870d",
+      "compiler_after": "a20520ee21543f243d40636a9181a142c45ecd989de31ab86b99a8ea5ada870d",
+      "environment": {
+        "TMPDIR": "/home/runner/work/nanolang/nanolang/evidence/complete-cohort/tmp"
+      }
+    },
+    {
+      "argv": [
+        "make",
+        "-f",
+        "Makefile.gnu",
+        "-j1",
+        "CC=/usr/bin/cc",
+        "OBJ_DIR=/home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj",
+        "COMPILER_INPUT_ARCHIVE=/home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-inputs.a",
+        "CFLAGS=-Wall -Wextra -Werror -std=c99 -g -O1 -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer",
+        "LDFLAGS=-lm -fsanitize=address,undefined",
+        "test-checker-rejected-declarations",
+        "test-checker-owned-contexts"
+      ],
+      "exit": 0,
+      "deadline_seconds": 600,
+      "seconds": 64.11503308099998,
+      "failure": null,
+      "guards_match": true,
+      "compiler_before": "a20520ee21543f243d40636a9181a142c45ecd989de31ab86b99a8ea5ada870d",
+      "compiler_after": "a20520ee21543f243d40636a9181a142c45ecd989de31ab86b99a8ea5ada870d",
+      "environment": {
+        "TMPDIR": "/home/runner/work/nanolang/nanolang/evidence/complete-cohort/tmp",
+        "ASAN_OPTIONS": "detect_leaks=1"
+      }
+    }
+  ],
+  "phase": "passed",
+  "direct_cases_per_build": 6,
+  "cli_methods": 2,
+  "invalid_subcases_in_unchanged_source": 4,
+  "legal_native_execution": true,
+  "ended_utc": "2026-11-30T05:39:06.763126+00:00",
+  "products_match": true
+}
+
+
+ARTIFACT FILE evidence/complete-cohort/normal/stderr
+Error at line 1, column 1: Shadow test for undefined function 'absent'
+Error at line 1, column 1: Shadow test for undefined function 'absent'
+Error at line 1, column 1: Cannot redefine built-in function 'bstr_utf8_char_at'
+  Built-in functions cannot be shadowed
+  Choose a different function name
+Error at line 2, column 1: Shadow test for undefined function 'bstr_utf8_char_at'
+Error at line 1, column 1: Cannot redefine built-in function 'bstr_utf8_char_at'
+  Built-in functions cannot be shadowed
+  Choose a different function name
+test_legal_renamed_function_executes (tests.test_checker_rejected_declarations.RejectedDeclarations.test_legal_renamed_function_executes) ... ok
+test_reserved_declaration_with_and_without_shadow (tests.test_checker_rejected_declarations.RejectedDeclarations.test_reserved_declaration_with_and_without_shadow) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.681s
+
+OK
+-- E001 TYPE MISMATCH --------------- rejected-context.nano
+Return type mismatch: got string, expected int.
+
+Hint: Ensure the returned value matches the function's declared return type.
+Warning at line 5, column 26: Unused variable 'data'
+Warning at line 6, column 25: Unused variable 'data'
+Warning at line 3, column 1: Unused variable 'x'
+Error at line 2, column 1: Module file '/__nano_missing_owner_test__/absent.nano' not found
+..........
+----------------------------------------------------------------------
+Ran 10 tests in 15.927s
+
+OK
+
+
+ARTIFACT FILE evidence/complete-cohort/sanitized/stderr
+Error at line 1, column 1: Shadow test for undefined function 'absent'
+Error at line 1, column 1: Shadow test for undefined function 'absent'
+Error at line 1, column 1: Cannot redefine built-in function 'bstr_utf8_char_at'
+  Built-in functions cannot be shadowed
+  Choose a different function name
+Error at line 2, column 1: Shadow test for undefined function 'bstr_utf8_char_at'
+Error at line 1, column 1: Cannot redefine built-in function 'bstr_utf8_char_at'
+  Built-in functions cannot be shadowed
+  Choose a different function name
+-- E001 TYPE MISMATCH --------------- rejected-context.nano
+Return type mismatch: got string, expected int.
+
+Hint: Ensure the returned value matches the function's declared return type.
+Warning at line 5, column 26: Unused variable 'data'
+Warning at line 6, column 25: Unused variable 'data'
+
+
+ARTIFACT FILE evidence/hosted-admission.json
+{
+  "kind": "github-hosted-linux-arm64",
+  "run_id": "46360490066",
+  "job": "original-checker-arm",
+  "runner_name": "GitHub Actions 1000231647",
+  "architecture": "aarch64",
+  "product_revision": "5682123ece687f19f17925b432167e678f3f217f",
+  "observer_revision": "32b052d79093a7a9670df4909edb3e756bda0436",
+  "observer_sources": {
+    "observer/scripts/ci_checker_original_component.py": "abf9159ee72d54cc94ac3b622d39094dc67929ed1df8b3e02b99bc622c60b408",
+    "observer/.github/workflows/checker-original-component.yml": "dc8535a80a0b241f45d76e35651fa08f35cbb11f7a8ab2f44c274026dc1220fa"
+  },
+  "local_worker_lease": false,
+  "whole_release": false
+}
+
+
+SELECTED LOG LINES evidence/complete-cohort/normal/stdout TOTAL CC COMMANDS 12 (full log checked by reader):
+{"case":"legal-name","module":false,"accepted":true}
+{"case":"legal-name","module":true,"accepted":true}
+{"case":"orphan-shadow","module":false,"accepted":false}
+{"case":"orphan-shadow","module":true,"accepted":false}
+{"case":"reserved-with-shadow","module":false,"accepted":false}
+{"case":"reserved-without-shadow","module":false,"accepted":false}
+/usr/bin/cc -Wall -Wextra -Werror -std=c99 -g -O3 -ftree-vectorize -fPIC -Isrc -D_GNU_SOURCE  -UNDEBUG -o obj/test_checker_rejected_declarations tests/test_checker_rejected_declarations.c obj/lexer.o obj/parser.o obj/typechecker.o obj/transpiler.o obj/stdlib_runtime.o obj/env.o obj/builtins_registry.o obj/module.o obj/module_metadata.o obj/cJSON.o obj/toon_output.o obj/module_builder.o obj/resource_tracking.o obj/eval.o obj/eval/eval_hashmap.o obj/eval/eval_math.o obj/eval/eval_string.o obj/eval/eval_io.o obj/interpreter_ffi.o obj/json_diagnostics.o obj/reflection.o obj/nanocore_subset.o obj/nanocore_export.o obj/emit_typed_ast.o obj/type_infer.o obj/effects.o obj/fold_constants.o obj/dce_pass.o obj/par_let_pass.o obj/ptx_backend.o obj/opencl_backend.o obj/tco_pass.o obj/cps_pass.o obj/coroutine.o obj/pgo_pass.o obj/c_backend.o obj/bench.o obj/bench_native.o obj/riscv_backend.o obj/dwarf_info.o obj/docgen_md.o obj/docgen.o obj/fmt.o obj/channel.o obj/bcp47.o obj/locale.o obj/utf8.o obj/diag_id.o obj/catalog.o obj/tracing.o obj/eval/carrier_heap.o obj/eval/carrier_values.o obj/eval/carrier_runtime.o obj/checked_borrow_facts.o obj/resource_flow.o obj/nominal_types.o obj/service_namespace.o obj/service_bodies.o obj/service_ownership.o lib/libnano_compiler_inputs.a obj/runtime/list_int.o obj/runtime/list_bool.o obj/runtime/list_string.o obj/runtime/list_LexerToken.o obj/runtime/list_token.o obj/runtime/list_CompilerDiagnostic.o obj/runtime/list_CompilerSourceLocation.o obj/runtime/list_ASTNumber.o obj/runtime/list_ASTFloat.o obj/runtime/list_ASTString.o obj/runtime/list_ASTBool.o obj/runtime/list_ASTIdentifier.o obj/runtime/list_ASTBinaryOp.o obj/runtime/list_ASTCall.o obj/runtime/list_ASTModuleQualifiedCall.o obj/runtime/list_ASTArrayLiteral.o obj/runtime/list_ASTLet.o obj/runtime/list_ASTSet.o obj/runtime/list_ASTStmtRef.o obj/runtime/list_ASTIf.o obj/runtime/list_ASTWhile.o obj/runtime/list_ASTFor.o obj/runtime/list_ASTReturn.o obj/runtime/list_ASTBlock.o obj/runtime/list_ASTUnsafeBlock.o obj/runtime/list_ASTPrint.o obj/runtime/list_ASTAssert.o obj/runtime/list_ASTFunction.o obj/runtime/list_ASTShadow.o obj/runtime/list_ASTStruct.o obj/runtime/list_ASTStructLiteral.o obj/runtime/list_ASTFieldAccess.o obj/runtime/list_ASTEnum.o obj/runtime/list_ASTUnion.o obj/runtime/list_ASTUnionConstruct.o obj/runtime/list_ASTMatch.o obj/runtime/list_ASTImport.o obj/runtime/list_ASTOpaqueType.o obj/runtime/list_ASTServiceDecl.o obj/runtime/list_ASTTupleLiteral.o obj/runtime/list_ASTTupleIndex.o obj/runtime/token_helpers.o obj/runtime/gc.o obj/runtime/effect_runtime.o obj/runtime/dyn_array.o obj/runtime/gc_struct.o obj/runtime/nl_string.o obj/runtime/ffi_loader.o obj/runtime/module_build_dir.o obj/runtime/cli.o obj/runtime/regex.o -lm -lcrypto -lffi  -rdynamic
+/usr/bin/cc -Wall -Wextra -Werror -std=c99 -g -O3 -ftree-vectorize -fPIC -Isrc -D_GNU_SOURCE  -o tests/test_eval tests/test_eval.c obj/lexer.o obj/parser.o obj/typechecker.o obj/transpiler.o obj/stdlib_runtime.o obj/builtins_registry.o obj/module.o obj/module_metadata.o obj/cJSON.o obj/toon_output.o obj/module_builder.o obj/resource_tracking.o obj/eval/eval_hashmap.o obj/eval/eval_math.o obj/eval/eval_string.o obj/interpreter_ffi.o obj/json_diagnostics.o obj/reflection.o obj/nanocore_subset.o obj/nanocore_export.o obj/emit_typed_ast.o obj/type_infer.o obj/effects.o obj/fold_constants.o obj/dce_pass.o obj/par_let_pass.o obj/ptx_backend.o obj/opencl_backend.o obj/tco_pass.o obj/cps_pass.o obj/coroutine.o obj/pgo_pass.o obj/c_backend.o obj/bench.o obj/bench_native.o obj/riscv_backend.o obj/dwarf_info.o obj/docgen_md.o obj/docgen.o obj/fmt.o obj/channel.o obj/bcp47.o obj/locale.o obj/utf8.o obj/diag_id.o obj/catalog.o obj/tracing.o obj/eval/carrier_heap.o obj/eval/carrier_values.o obj/eval/carrier_runtime.o obj/checked_borrow_facts.o obj/resource_flow.o obj/nominal_types.o obj/service_namespace.o obj/service_bodies.o obj/service_ownership.o lib/libnano_compiler_inputs.a obj/eval_frame_metadata_test.o obj/env_frame_metadata_test.o obj/eval_io_faults.o obj/runtime/list_int.o obj/runtime/list_bool.o obj/runtime/list_string.o obj/runtime/list_LexerToken.o obj/runtime/list_token.o obj/runtime/list_CompilerDiagnostic.o obj/runtime/list_CompilerSourceLocation.o obj/runtime/list_ASTNumber.o obj/runtime/list_ASTFloat.o obj/runtime/list_ASTString.o obj/runtime/list_ASTBool.o obj/runtime/list_ASTIdentifier.o obj/runtime/list_ASTBinaryOp.o obj/runtime/list_ASTCall.o obj/runtime/list_ASTModuleQualifiedCall.o obj/runtime/list_ASTArrayLiteral.o obj/runtime/list_ASTLet.o obj/runtime/list_ASTSet.o obj/runtime/list_ASTStmtRef.o obj/runtime/list_ASTIf.o obj/runtime/list_ASTWhile.o obj/runtime/list_ASTFor.o obj/runtime/list_ASTReturn.o obj/runtime/list_ASTBlock.o obj/runtime/list_ASTUnsafeBlock.o obj/runtime/list_ASTPrint.o obj/runtime/list_ASTAssert.o obj/runtime/list_ASTFunction.o obj/runtime/list_ASTShadow.o obj/runtime/list_ASTStruct.o obj/runtime/list_ASTStructLiteral.o obj/runtime/list_ASTFieldAccess.o obj/runtime/list_ASTEnum.o obj/runtime/list_ASTUnion.o obj/runtime/list_ASTUnionConstruct.o obj/runtime/list_ASTMatch.o obj/runtime/list_ASTImport.o obj/runtime/list_ASTOpaqueType.o obj/runtime/list_ASTServiceDecl.o obj/runtime/list_ASTTupleLiteral.o obj/runtime/list_ASTTupleIndex.o obj/runtime/token_helpers.o obj/runtime/gc.o obj/runtime/effect_runtime.o obj/runtime/dyn_array.o obj/runtime/gc_struct.o obj/runtime/nl_string.o obj/runtime/ffi_loader.o obj/runtime/module_build_dir.o obj/runtime/cli.o obj/runtime/regex.o -lm -lcrypto -lffi  -rdynamic
+/usr/bin/cc -Wall -Wextra -Werror -std=c99 -g -O3 -ftree-vectorize -fPIC -Isrc -D_GNU_SOURCE  -o tests/test_env_scoping tests/test_env_scoping.c obj/lexer.o obj/parser.o obj/typechecker.o obj/transpiler.o obj/stdlib_runtime.o obj/env.o obj/builtins_registry.o obj/module.o obj/module_metadata.o obj/cJSON.o obj/toon_output.o obj/module_builder.o obj/resource_tracking.o obj/eval.o obj/eval/eval_hashmap.o obj/eval/eval_math.o obj/eval/eval_string.o obj/eval/eval_io.o obj/interpreter_ffi.o obj/json_diagnostics.o obj/reflection.o obj/nanocore_subset.o obj/nanocore_export.o obj/emit_typed_ast.o obj/type_infer.o obj/effects.o obj/fold_constants.o obj/dce_pass.o obj/par_let_pass.o obj/ptx_backend.o obj/opencl_backend.o obj/tco_pass.o obj/cps_pass.o obj/coroutine.o obj/pgo_pass.o obj/c_backend.o obj/bench.o obj/bench_native.o obj/riscv_backend.o obj/dwarf_info.o obj/docgen_md.o obj/docgen.o obj/fmt.o obj/channel.o obj/bcp47.o obj/locale.o obj/utf8.o obj/diag_id.o obj/catalog.o obj/tracing.o obj/eval/carrier_heap.o obj/eval/carrier_values.o obj/eval/carrier_runtime.o obj/checked_borrow_facts.o obj/resource_flow.o obj/nominal_types.o obj/service_namespace.o obj/service_bodies.o obj/service_ownership.o lib/libnano_compiler_inputs.a obj/runtime/list_int.o obj/runtime/list_bool.o obj/runtime/list_string.o obj/runtime/list_LexerToken.o obj/runtime/list_token.o obj/runtime/list_CompilerDiagnostic.o obj/runtime/list_CompilerSourceLocation.o obj/runtime/list_ASTNumber.o obj/runtime/list_ASTFloat.o obj/runtime/list_ASTString.o obj/runtime/list_ASTBool.o obj/runtime/list_ASTIdentifier.o obj/runtime/list_ASTBinaryOp.o obj/runtime/list_ASTCall.o obj/runtime/list_ASTModuleQualifiedCall.o obj/runtime/list_ASTArrayLiteral.o obj/runtime/list_ASTLet.o obj/runtime/list_ASTSet.o obj/runtime/list_ASTStmtRef.o obj/runtime/list_ASTIf.o obj/runtime/list_ASTWhile.o obj/runtime/list_ASTFor.o obj/runtime/list_ASTReturn.o obj/runtime/list_ASTBlock.o obj/runtime/list_ASTUnsafeBlock.o obj/runtime/list_ASTPrint.o obj/runtime/list_ASTAssert.o obj/runtime/list_ASTFunction.o obj/runtime/list_ASTShadow.o obj/runtime/list_ASTStruct.o obj/runtime/list_ASTStructLiteral.o obj/runtime/list_ASTFieldAccess.o obj/runtime/list_ASTEnum.o obj/runtime/list_ASTUnion.o obj/runtime/list_ASTUnionConstruct.o obj/runtime/list_ASTMatch.o obj/runtime/list_ASTImport.o obj/runtime/list_ASTOpaqueType.o obj/runtime/list_ASTServiceDecl.o obj/runtime/list_ASTTupleLiteral.o obj/runtime/list_ASTTupleIndex.o obj/runtime/token_helpers.o obj/runtime/gc.o obj/runtime/effect_runtime.o obj/runtime/dyn_array.o obj/runtime/gc_struct.o obj/runtime/nl_string.o obj/runtime/ffi_loader.o obj/runtime/module_build_dir.o obj/runtime/cli.o obj/runtime/regex.o -lm -lcrypto -lffi  -rdynamic
+
+SELECTED LOG LINES evidence/complete-cohort/sanitized/stdout TOTAL CC COMMANDS 130 (full log checked by reader):
+{"case":"legal-name","module":false,"accepted":true}
+{"case":"legal-name","module":true,"accepted":true}
+{"case":"orphan-shadow","module":false,"accepted":false}
+{"case":"orphan-shadow","module":true,"accepted":false}
+{"case":"reserved-with-shadow","module":false,"accepted":false}
+{"case":"reserved-without-shadow","module":false,"accepted":false}
+/usr/bin/cc -Wall -Wextra -Werror -std=c99 -g -O1 -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer  -MMD -MP -c src/lexer.c -o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/lexer.o
+/usr/bin/cc -Wall -Wextra -Werror -std=c99 -g -O1 -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer  -UNDEBUG -o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/test_checker_rejected_declarations tests/test_checker_rejected_declarations.c /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/lexer.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/parser.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/typechecker.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/transpiler.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/stdlib_runtime.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/env.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/builtins_registry.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/module.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/module_metadata.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/cJSON.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/toon_output.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/module_builder.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/resource_tracking.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/eval.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/eval/eval_hashmap.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/eval/eval_math.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/eval/eval_string.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/eval/eval_io.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/interpreter_ffi.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/json_diagnostics.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/reflection.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/nanocore_subset.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/nanocore_export.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/emit_typed_ast.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/type_infer.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/effects.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/fold_constants.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/dce_pass.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/par_let_pass.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/ptx_backend.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/opencl_backend.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/tco_pass.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/cps_pass.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/coroutine.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/pgo_pass.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/c_backend.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/bench.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/bench_native.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/riscv_backend.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/dwarf_info.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/docgen_md.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/docgen.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/fmt.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/channel.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/bcp47.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/locale.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/utf8.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/diag_id.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/catalog.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/tracing.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/eval/carrier_heap.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/eval/carrier_values.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/eval/carrier_runtime.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/checked_borrow_facts.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/resource_flow.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/nominal_types.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/service_namespace.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/service_bodies.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/service_ownership.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-inputs.a /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/list_int.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/list_bool.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/list_string.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/list_LexerToken.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/list_token.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/list_CompilerDiagnostic.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/list_CompilerSourceLocation.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/list_ASTNumber.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/list_ASTFloat.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/list_ASTString.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/list_ASTBool.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/list_ASTIdentifier.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/list_ASTBinaryOp.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/list_ASTCall.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/list_ASTModuleQualifiedCall.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/list_ASTArrayLiteral.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/list_ASTLet.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/list_ASTSet.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/list_ASTStmtRef.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/list_ASTIf.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/list_ASTWhile.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/list_ASTFor.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/list_ASTReturn.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/list_ASTBlock.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/list_ASTUnsafeBlock.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/list_ASTPrint.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/list_ASTAssert.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/list_ASTFunction.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/list_ASTShadow.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/list_ASTStruct.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/list_ASTStructLiteral.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/list_ASTFieldAccess.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/list_ASTEnum.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/list_ASTUnion.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/list_ASTUnionConstruct.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/list_ASTMatch.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/list_ASTImport.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/list_ASTOpaqueType.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/list_ASTServiceDecl.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/list_ASTTupleLiteral.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/list_ASTTupleIndex.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/token_helpers.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/gc.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/effect_runtime.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/dyn_array.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/gc_struct.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/nl_string.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/ffi_loader.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/module_build_dir.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/cli.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/regex.o -lm -fsanitize=address,undefined -lcrypto -lffi  -rdynamic
+/usr/bin/cc -Wall -Wextra -Werror -std=c99 -g -O1 -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer  -o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/test_checker_owned_contexts tests/test_checker_owned_contexts.c /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/lexer.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/parser.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/typechecker.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/transpiler.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/stdlib_runtime.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/env.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/builtins_registry.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/module.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/module_metadata.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/cJSON.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/toon_output.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/module_builder.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/resource_tracking.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/eval.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/eval/eval_hashmap.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/eval/eval_math.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/eval/eval_string.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/eval/eval_io.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/interpreter_ffi.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/json_diagnostics.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/reflection.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/nanocore_subset.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/nanocore_export.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/emit_typed_ast.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/type_infer.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/effects.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/fold_constants.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/dce_pass.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/par_let_pass.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/ptx_backend.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/opencl_backend.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/tco_pass.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/cps_pass.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/coroutine.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/pgo_pass.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/c_backend.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/bench.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/bench_native.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/riscv_backend.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/dwarf_info.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/docgen_md.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/docgen.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/fmt.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/channel.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/bcp47.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/locale.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/utf8.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/diag_id.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/catalog.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/tracing.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/eval/carrier_heap.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/eval/carrier_values.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/eval/carrier_runtime.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/checked_borrow_facts.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/resource_flow.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/nominal_types.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/service_namespace.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/service_bodies.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/service_ownership.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-inputs.a /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/list_int.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/list_bool.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/list_string.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/list_LexerToken.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/list_token.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/list_CompilerDiagnostic.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/list_CompilerSourceLocation.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/list_ASTNumber.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/list_ASTFloat.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/list_ASTString.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/list_ASTBool.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/list_ASTIdentifier.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/list_ASTBinaryOp.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/list_ASTCall.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/list_ASTModuleQualifiedCall.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/list_ASTArrayLiteral.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/list_ASTLet.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/list_ASTSet.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/list_ASTStmtRef.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/list_ASTIf.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/list_ASTWhile.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/list_ASTFor.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/list_ASTReturn.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/list_ASTBlock.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/list_ASTUnsafeBlock.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/list_ASTPrint.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/list_ASTAssert.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/list_ASTFunction.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/list_ASTShadow.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/list_ASTStruct.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/list_ASTStructLiteral.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/list_ASTFieldAccess.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/list_ASTEnum.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/list_ASTUnion.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/list_ASTUnionConstruct.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/list_ASTMatch.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/list_ASTImport.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/list_ASTOpaqueType.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/list_ASTServiceDecl.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/list_ASTTupleLiteral.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/list_ASTTupleIndex.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/token_helpers.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/gc.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/effect_runtime.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/dyn_array.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/gc_struct.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/nl_string.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/ffi_loader.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/module_build_dir.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/cli.o /home/runner/work/nanolang/nanolang/evidence/complete-cohort/sanitized-obj/runtime/regex.o -lm -fsanitize=address,undefined -lcrypto -lffi  -rdynamic
+
+CURRENT WARNING GUARD CONTEXT:
+ler needs these symbols! */
+            /* The old code removed function-local symbols after typechecking:
+             *   env->symbol_count = saved_symbol_count;
+             * This caused array<struct> to fail because transpiler couldn't find
+             * the struct_type_name metadata. Now we keep all symbols so transpiler
+             * can access type information. C's function-local scope prevents collisions.
+             */
+
+            /* Verify function has shadow test (skip for extern functions, main, and functions that use extern functions) */
+            Function *func = env_get_function(env, item->as.function.name);
+            /* I do not warn through a declaration that registration rejected. */
+            if (func && !env->suppress_shadow_warnings && !env->gpu_target &&
+                !func->is_extern && !func->shadow_test &&
+                strcmp(item->as.function.name, "main") != 0 &&
+                strncmp(item->as.function.name, "__lambda_", 9) != 0) {
+                /* Check if function body uses extern functions - if so, shadow test is optional */
+                bool uses_extern = func->body && contains_extern_calls(func->body, env);
+                if (!uses_extern) {
+                    fprintf(stderr, "%sWarning:%s Function '%s' is missing a shadow test\n",
+                            CSTART_WARNING, CEND, item->as.function.name);
+                    /* Don't fail - just warn */
+                    /* tc.has_error = true; */
+                }
+            }
+        }
+    }
+
+    /* Post-pass: Upd
+API run.json
+{
+  "id": 46360490066,
+  "head_sha": "32b052d79093a7a9670df4909edb3e756bda0436",
+  "status": "completed",
+  "conclusion": "success",
+  "head_branch": "capture/checker-1267-current-568-20261130",
+  "event": "push",
+  "path": ".github/workflows/checker-original-component.yml"
+}
+
+API job.json
+{
+  "id": 141654315145,
+  "run_id": 46360490066,
+  "workflow_name": "Original checker component ARM acceptance",
+  "head_branch": "capture/checker-1267-current-568-20261130",
+  "run_url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/runs/46360490066",
+  "run_attempt": 1,
+  "node_id": "CR_kwDOP5bOts8AAAAg-0FQiQ",
+  "head_sha": "32b052d79093a7a9670df4909edb3e756bda0436",
+  "url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/jobs/141654315145",
+  "html_url": "https://github.com/jordanhubbard/nanolang/actions/runs/46360490066/job/141654315145",
+  "status": "completed",
+  "conclusion": "success",
+  "created_at": "2026-11-30T05:34:28Z",
+  "started_at": "2026-11-30T05:34:32Z",
+  "completed_at": "2026-11-30T05:39:15Z",
+  "name": "Original checker eight normal and two sanitizer targets",
+  "steps": [
+    {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 1,
+      "started_at": "2026-11-30T05:34:33Z",
+      "completed_at": "2026-11-30T05:34:33Z"
+    },
+    {
+      "name": "Require my genuine hosted Linux ARM allocation",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 2,
+      "started_at": "2026-11-30T05:34:33Z",
+      "completed_at": "2026-11-30T05:34:33Z"
+    },
+    {
+      "name": "Check out my independent observer",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 3,
+      "started_at": "2026-11-30T05:34:33Z",
+      "completed_at": "2026-11-30T05:34:37Z"
+    },
+    {
+      "name": "Check out my pinned product and original test inputs",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 4,
+      "started_at": "2026-11-30T05:34:37Z",
+      "completed_at": "2026-11-30T05:34:44Z"
+    },
+    {
+      "name": "Admit my exact source, observer and storage",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 5,
+      "started_at": "2026-11-30T05:34:44Z",
+      "completed_at": "2026-11-30T05:34:44Z"
+    },
+    {
+      "name": "Install my existing Linux dependencies",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 6,
+      "started_at": "2026-11-30T05:34:44Z",
+      "completed_at": "2026-11-30T05:35:25Z"
+    },
+    {
+      "name": "Execute my unchanged original checker selection",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 7,
+      "started_at": "2026-11-30T05:35:25Z",
+      "completed_at": "2026-11-30T05:39:06Z"
+    },
+    {
+      "name": "Verify my terminal source and observer guards",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 8,
+      "started_at": "2026-11-30T05:39:06Z",
+      "completed_at": "2026-11-30T05:39:07Z"
+    },
+    {
+      "name": "Retain my original observations, selected tools and actual checker images",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 9,
+      "started_at": "2026-11-30T05:39:07Z",
+      "completed_at": "2026-11-30T05:39:12Z"
+    },
+    {
+      "name": "Post Check out my pinned product and original test inputs",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 17,
+      "started_at": "2026-11-30T05:39:12Z",
+      "completed_at": "2026-11-30T05:39:13Z"
+    },
+    {
+      "name": "Post Check out my independent observer",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 18,
+      "started_at": "2026-11-30T05:39:13Z",
+      "completed_at": "2026-11-30T05:39:13Z"
+    },
+    {
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 19,
+      "started_at": "2026-11-30T05:39:13Z",
+      "completed_at": "2026-11-30T05:39:13Z"
+    }
+  ],
+  "check_run_url": "https://api.github.com/repos/jordanhubbard/nanolang/check-runs/141654315145",
+  "labels": [
+    "ubuntu-24.04-arm"
+  ],
+  "runner_id": 1000231647,
+  "runner_name": "GitHub Actions 1000231647",
+  "runner_group_id": 0,
+  "runner_group_name": "GitHub Actions"
+}
+
+API artifact.json
+{
+  "id": 15350516017,
+  "node_id": "MDg6QXJ0aWZhY3QxNTM1MDUxNjAxNw==",
+  "name": "checker-original-arm-5682123ece687f19f17925b432167e678f3f217f-32b052d79093a7a9670df4909edb3e756bda0436",
+  "size_in_bytes": 52208992,
+  "url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15350516017",
+  "archive_download_url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15350516017/zip",
+  "expired": false,
+  "digest": "sha256:49408dfc900ca5ebf1ec2b11af6b05969d354c808ea0a40d8a64dd63d077c7e7",
+  "created_at": "2026-11-30T05:39:12Z",
+  "updated_at": "2026-11-30T05:39:12Z",
+  "expires_at": "2026-12-30T05:39:08Z",
+  "workflow_run": {
+    "id": 46360490066,
+    "repository_id": 1066847926,
+    "head_repository_id": 1066847926,
+    "head_branch": "capture/checker-1267-current-568-20261130",
+    "head_sha": "32b052d79093a7a9670df4909edb3e756bda0436"
+  }
+}

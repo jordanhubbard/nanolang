@@ -1,0 +1,125 @@
+{
+  "total_count": 6,
+  "artifacts": [
+    {
+      "id": 15377718891,
+      "node_id": "MDg6QXJ0aWZhY3QxNTM3NzcxODg5MQ==",
+      "name": "c-repair-original-xcode-27-cache-e48781c122273e945a80f3afdb2577ae2f146872",
+      "size_in_bytes": 38004863,
+      "url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15377718891",
+      "archive_download_url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15377718891/zip",
+      "expired": false,
+      "digest": "sha256:af6a2af810a288bf3c6080eaedf0e909ecddfd942363b400a3f943a851338051",
+      "created_at": "2026-11-30T12:35:35Z",
+      "updated_at": "2026-11-30T12:35:35Z",
+      "expires_at": "2026-12-30T12:35:30Z",
+      "workflow_run": {
+        "id": 46401852366,
+        "repository_id": 1066847926,
+        "head_repository_id": 1066847926,
+        "head_branch": "feat/5.1-service-module-integration",
+        "head_sha": "e48781c122273e945a80f3afdb2577ae2f146872"
+      }
+    },
+    {
+      "id": 15372316650,
+      "node_id": "MDg6QXJ0aWZhY3QxNTM3MjMxNjY1MA==",
+      "name": "c-repair-original-ubuntu-latest-bootstrap-e48781c122273e945a80f3afdb2577ae2f146872",
+      "size_in_bytes": 127433175,
+      "url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15372316650",
+      "archive_download_url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15372316650/zip",
+      "expired": false,
+      "digest": "sha256:8a00e3922ced1a29767e347ce64bbceaff2426c2cf2b343b8a2b1b8c8414a045",
+      "created_at": "2026-11-30T11:11:47Z",
+      "updated_at": "2026-11-30T11:11:47Z",
+      "expires_at": "2026-12-30T11:11:37Z",
+      "workflow_run": {
+        "id": 46401852366,
+        "repository_id": 1066847926,
+        "head_repository_id": 1066847926,
+        "head_branch": "feat/5.1-service-module-integration",
+        "head_sha": "e48781c122273e945a80f3afdb2577ae2f146872"
+      }
+    },
+    {
+      "id": 15371783183,
+      "node_id": "MDg6QXJ0aWZhY3QxNTM3MTc4MzE4Mw==",
+      "name": "c-repair-original-xcode-27-bootstrap-e48781c122273e945a80f3afdb2577ae2f146872",
+      "size_in_bytes": 68918722,
+      "url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15371783183",
+      "archive_download_url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15371783183/zip",
+      "expired": false,
+      "digest": "sha256:cdb67441bf266f7ea563fae5fcdb2513acebcf38827bdd20c65d111237351963",
+      "created_at": "2026-11-30T11:02:56Z",
+      "updated_at": "2026-11-30T11:02:56Z",
+      "expires_at": "2026-12-30T11:02:49Z",
+      "workflow_run": {
+        "id": 46401852366,
+        "repository_id": 1066847926,
+        "head_repository_id": 1066847926,
+        "head_branch": "feat/5.1-service-module-integration",
+        "head_sha": "e48781c122273e945a80f3afdb2577ae2f146872"
+      }
+    },
+    {
+      "id": 15371638816,
+      "node_id": "MDg6QXJ0aWZhY3QxNTM3MTYzODgxNg==",
+      "name": "c-repair-original-ubuntu-latest-cache-e48781c122273e945a80f3afdb2577ae2f146872",
+      "size_in_bytes": 75103560,
+      "url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15371638816",
+      "archive_download_url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15371638816/zip",
+      "expired": false,
+      "digest": "sha256:60457b16187322884b68a28947b09e9a749bdbc0326bedb4377312fcd7f31520",
+      "created_at": "2026-11-30T11:03:17Z",
+      "updated_at": "2026-11-30T11:03:17Z",
+      "expires_at": "2026-12-30T11:03:11Z",
+      "workflow_run": {
+        "id": 46401852366,
+        "repository_id": 1066847926,
+        "head_repository_id": 1066847926,
+        "head_branch": "feat/5.1-service-module-integration",
+        "head_sha": "e48781c122273e945a80f3afdb2577ae2f146872"
+      }
+    },
+    {
+      "id": 15371536746,
+      "node_id": "MDg6QXJ0aWZhY3QxNTM3MTUzNjc0Ng==",
+      "name": "capture-assembler-original-gates-Linux-X64-a00b74011fe1",
+      "size_in_bytes": 5675202,
+      "url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15371536746",
+      "archive_download_url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15371536746/zip",
+      "expired": false,
+      "digest": "sha256:fcd899866bc0a46e8a89ac2653cfb910e8025cc9407369c77819c6c5c64e98c9",
+      "created_at": "2026-11-30T10:48:51Z",
+      "updated_at": "2026-11-30T10:48:51Z",
+      "expires_at": "2026-12-14T10:48:49Z",
+      "workflow_run": {
+        "id": 46401852366,
+        "repository_id": 1066847926,
+        "head_repository_id": 1066847926,
+        "head_branch": "feat/5.1-service-module-integration",
+        "head_sha": "e48781c122273e945a80f3afdb2577ae2f146872"
+      }
+    },
+    {
+      "id": 15370262253,
+      "node_id": "MDg6QXJ0aWZhY3QxNTM3MDI2MjI1Mw==",
+      "name": "capture-assembler-original-gates-Linux-X64-addd708d378b",
+      "size_in_bytes": 5675203,
+      "url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15370262253",
+      "archive_download_url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15370262253/zip",
+      "expired": false,
+      "digest": "sha256:99f8ff55334332526adbf62656d4b8479f14c3c93fc34810454ef1e4dfd036ab",
+      "created_at": "2026-11-30T10:45:39Z",
+      "updated_at": "2026-11-30T10:45:39Z",
+      "expires_at": "2026-12-14T10:45:37Z",
+      "workflow_run": {
+        "id": 46401852366,
+        "repository_id": 1066847926,
+        "head_repository_id": 1066847926,
+        "head_branch": "feat/5.1-service-module-integration",
+        "head_sha": "e48781c122273e945a80f3afdb2577ae2f146872"
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "argv": [
+    "make",
+    "-f",
+    "Makefile.gnu",
+    "-j2",
+    "CC=/usr/bin/cc",
+    "CFLAGS=-Wall -Wextra -Werror -std=c99 -g -O2 -fPIC -Isrc -D_GNU_SOURCE",
+    "LDFLAGS=-lm -lcrypto",
+    "tests/test_eval_match_miss_child"
+  ],
+  "cwd": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-child-1149-20261130/normal-source",
+  "exit": 0,
+  "seconds": 18.75013258800027,
+  "deadline_seconds": 600,
+  "ASAN_OPTIONS": "detect_leaks=1",
+  "leaked_bytes": 0,
+  "leaked_allocations": 0,
+  "asan_or_ubsan_error": false,
+  "original_full_completion": false,
+  "observer_completion": false
+}

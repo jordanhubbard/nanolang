@@ -1,0 +1,32 @@
+[
+  {
+    "path": "package.json",
+    "bytes": 379,
+    "sha256": "71928987abba45ae715694af10b6dbea93052ba1c1b7272e8b5c0141d20977c4",
+    "blob": "78e67fd60d4fd93c9b1397b15ef8417be4487c91"
+  },
+  {
+    "path": "vscode/package.json",
+    "bytes": 3060,
+    "sha256": "db3f85667d65f30e396f8da7476acb3cd3c0118438cd95d6ad26650458966cc5",
+    "blob": "0e4b6e5704685b7268dc2c8cb2eededf2af60ac3"
+  },
+  {
+    "path": "CHANGELOG.md",
+    "bytes": 62172,
+    "sha256": "2d95277b971e5bcdb49e6d209fafd774efe968deb110a486d6d2da23d547a4c2",
+    "blob": "acf20fb59dec393118db300412bd3969b51aa15d"
+  },
+  {
+    "path": "docs/RELEASE_5.0.md",
+    "bytes": 9285,
+    "sha256": "b2af80855f3ea4a38eea8c492ef50c8b9c16a505b7c66d3b1154c821ae834126",
+    "blob": "41c3cd45a5d4ffe77685a30dae9eb25fb3d4a7cd"
+  },
+  {
+    "path": "docs/presentation/README.md",
+    "bytes": 2360,
+    "sha256": "cace805e4a82c8a5f32f626319d081708672025a21a9d8433ef9204c953b5c80",
+    "blob": "e4b2704e2107ce2726566473bf1708eb4498d273"
+  }
+]

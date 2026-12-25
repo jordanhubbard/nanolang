@@ -1,0 +1,27 @@
+{
+  "final_full_gate": {
+    "errors": 0,
+    "failures": 0,
+    "methods": 25
+  },
+  "initial_full_gate": {
+    "cause": "I had not materialized the unchanged tracked deck specification/builder in the sparse checkout.",
+    "errors": 1,
+    "failures": 1,
+    "methods": 25
+  },
+  "original_methods": 9,
+  "product_executions": 0,
+  "restored_inputs": [
+    {
+      "git_blob": "3610301b74fa076a9838356a1322d40a1a6a05ff",
+      "path": "docs/presentation/deck-specification.md"
+    },
+    {
+      "git_blob": "264a30b8b2d30678fa978ba430072ef853dd59ab",
+      "path": "docs/presentation/build_deck.py"
+    }
+  ],
+  "scope_live_expected_exit": 1,
+  "scope_methods": 16
+}

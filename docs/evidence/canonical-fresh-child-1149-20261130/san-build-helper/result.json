@@ -1,0 +1,22 @@
+{
+  "argv": [
+    "make",
+    "-f",
+    "Makefile.gnu",
+    "-j2",
+    "CC=/usr/bin/cc",
+    "CFLAGS=-Wall -Wextra -Werror -std=c99 -g -O1 -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer",
+    "LDFLAGS=-fsanitize=address,undefined -lm -lcrypto",
+    "tests/test_eval_match_miss_child"
+  ],
+  "cwd": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/canonical-fresh-child-1149-20261130/san-source",
+  "exit": 0,
+  "seconds": 25.274605676997453,
+  "deadline_seconds": 600,
+  "ASAN_OPTIONS": "detect_leaks=1",
+  "leaked_bytes": 0,
+  "leaked_allocations": 0,
+  "asan_or_ubsan_error": false,
+  "original_full_completion": false,
+  "observer_completion": false
+}

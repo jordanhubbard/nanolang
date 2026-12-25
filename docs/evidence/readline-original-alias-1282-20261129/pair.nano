@@ -1,0 +1,9 @@
+module "modules/readline/readline.nano" as rl
+fn main() -> int {
+ let first: string = (rl.rl_raw_getline "")
+ let second: string = (rl.rl_raw_getline "")
+ assert (== first "first")
+ assert (== second "second")
+ return 0
+}
+shadow main { assert (== (main) 0) }

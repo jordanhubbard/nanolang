@@ -1,0 +1,22 @@
+[
+  {
+    "name": "original-inline-check-baseline",
+    "exit_code": 1,
+    "script_sha256": "460e5e7c488329a8cb2835d6bfe69f0e9252cc288f6bc9448c287c029c446e00"
+  },
+  {
+    "name": "lower-query-limit",
+    "exit_code": 1,
+    "caught_by_complete_query_assertion": true
+  },
+  {
+    "name": "omit-pr-query",
+    "exit_code": 1,
+    "caught_by_complete_query_assertion": true
+  },
+  {
+    "name": "query-closed-work",
+    "exit_code": 1,
+    "caught_by_complete_query_assertion": true
+  }
+]

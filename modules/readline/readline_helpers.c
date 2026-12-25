@@ -27,6 +27,8 @@
 static int rl_initialized = 0;
 static int rl_got_eof = 0;
 static char rl_raw_line_buf[4096];
+/* I lend this result until the next core read or cleanup. */
+static char *rl_line_result = NULL;
 
 static void strip_line_endings(char *line) {
     size_t len;
@@ -44,25 +46,19 @@ int64_t rl_hit_eof_wrapper(void) {
 
 /* Core readline function - reads a line with editing and prompt */
 const char* rl_readline_wrapper(const char* prompt) {
-    char* line;
-    char* result;
-
     rl_got_eof = 0;
     if (!rl_initialized) {
         rl_initialize_wrapper();
     }
-
-    line = readline(prompt ? prompt : "");
-    if (!line) {
+    /* I retain one foreign result; my NanoLang wrapper snapshots it. */
+    char *next = readline(prompt ? prompt : "");
+    free(rl_line_result);
+    rl_line_result = next;
+    if (!rl_line_result) {
         rl_got_eof = 1;
         return "";
     }
-
-    /* Return the line - caller should not free this as NanoLang
-     * expects GC-managed or static strings. We'll strdup to be safe. */
-    result = strdup(line);
-    free(line);
-    return result ? result : "";
+    return rl_line_result;
 }
 
 const char* rl_raw_getline_wrapper(const char* prompt) {
@@ -141,6 +137,8 @@ int64_t rl_initialize_wrapper(void) {
 
 /* Cleanup readline resources */
 void rl_cleanup_wrapper(void) {
+    free(rl_line_result);
+    rl_line_result = NULL;
     if (rl_initialized) {
         /* Clear history to free memory */
         rl_clear_history_wrapper();

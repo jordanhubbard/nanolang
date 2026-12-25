@@ -1,0 +1,25 @@
+{
+  "product": "5682123ece687f19f17925b432167e678f3f217f",
+  "observer": "80817646f424d0f530bea20036b1846ac8229add",
+  "run": 46365159487,
+  "job": 141669053260,
+  "zip_bytes": 40702750,
+  "members": 299,
+  "source_guards": 4773,
+  "direct_cases_per_build": 9,
+  "normal_seconds": 0.5123425429999884,
+  "sanitized_seconds": 83.22739720600003,
+  "five_route_platforms": {
+    "linux-bootstrap": {
+      "command_receipts": 32,
+      "algorithm_route_executions": 10,
+      "native_products": 8
+    },
+    "darwin-bootstrap": {
+      "command_receipts": 32,
+      "algorithm_route_executions": 10,
+      "native_products": 8
+    }
+  },
+  "whole_release": false
+}

@@ -1,0 +1,17 @@
+{
+  "product": "5682123ece687f19f17925b432167e678f3f217f",
+  "observer": "32b052d79093a7a9670df4909edb3e756bda0436",
+  "run": 46360490066,
+  "job": 141654315145,
+  "zip_bytes": 52208992,
+  "members": 297,
+  "source_guards": 4773,
+  "original_normal_targets": 8,
+  "original_sanitizer_units": 2,
+  "direct_cases_per_current_build": 6,
+  "current_cli_methods": 2,
+  "original_hosted_jobs": 4,
+  "normal_seconds": 34.07062709599998,
+  "sanitized_seconds": 64.11503308099998,
+  "whole_release": false
+}

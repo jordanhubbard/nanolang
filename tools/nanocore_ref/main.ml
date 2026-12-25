@@ -3,8 +3,9 @@
  * Reads NanoCore expressions in S-expression format from stdin,
  * evaluates them using the Coq-extracted evaluator, and prints results.
  *
- * This is mathematically verified: the eval_fn function was extracted
- * from Coq and proven sound with respect to the relational semantics.
+ * I extract eval_fn and the scalar translation validator from Coq proofs.
+ * This parser/printer, extraction and host runtime remain trusted code;
+ * the evaluator theorem does not prove this whole executable correct.
  *
  * S-expression format:
  *   (EInt 42)
@@ -39,7 +40,7 @@ type token =
   | TRParen
   | TSymbol of string
   | TString of string
-  | TInt of int
+  | TInt of Big_int_Z.big_int
   | TEof
 
 let tokenize (input : string) : token list =
@@ -72,7 +73,8 @@ let tokenize (input : string) : token list =
         incr pos
       end
     done;
-    if !pos < len then incr pos; (* skip closing quote *)
+    if !pos >= len then failwith "I require a closing string quote";
+    incr pos;
     Buffer.contents buf
   in
   let read_symbol_or_int () =
@@ -87,9 +89,8 @@ let tokenize (input : string) : token list =
     done;
     let s = StdString.sub input start (!pos - start) in
     (* Try to parse as integer *)
-    match int_of_string_opt s with
-    | Some n -> TInt n
-    | None -> TSymbol s
+    try TInt (Big_int_Z.big_int_of_string s)
+    with Failure _ | Invalid_argument _ -> TSymbol s
   in
   while !pos < len do
     skip_whitespace ();
@@ -107,7 +108,7 @@ let tokenize (input : string) : token list =
 type sexp =
   | SAtom of string
   | SString of string
-  | SInt of int
+  | SInt of Big_int_Z.big_int
   | SList of sexp list
 
 let parse_sexps (tokens : token list) : sexp list =
@@ -122,13 +123,13 @@ let parse_sexps (tokens : token list) : sexp list =
       while peek () <> TRParen && peek () <> TEof do
         items := parse_one () :: !items
       done;
-      (match peek () with TRParen -> advance () | _ -> ());
+      (match peek () with TRParen -> advance () | _ -> failwith "I require a closing parenthesis");
       SList (StdList.rev !items)
     | TSymbol s -> advance (); SAtom s
     | TString s -> advance (); SString s
     | TInt n -> advance (); SInt n
-    | TRParen -> advance (); SAtom ")" (* shouldn't happen *)
-    | TEof -> SAtom "eof"
+    | TRParen -> failwith "I reject an unmatched closing parenthesis"
+    | TEof -> failwith "I require an expression"
   in
   let results = ref [] in
   while peek () <> TEof do
@@ -137,9 +138,6 @@ let parse_sexps (tokens : token list) : sexp list =
   StdList.rev !results
 
 (* ── Convert S-expressions to NanoCore AST ────────────────────────────── *)
-
-let z_of_int (n : int) : Big_int_Z.big_int =
-  Big_int_Z.big_int_of_int n
 
 let parse_binop = function
   | "OpAdd" -> Syntax.OpAdd | "OpSub" -> Syntax.OpSub
@@ -176,7 +174,7 @@ and parse_ty_field = function
 
 let rec parse_expr (s : sexp) : Syntax.expr =
   match s with
-  | SList [SAtom "EInt"; SInt n] -> Syntax.EInt (z_of_int n)
+  | SList [SAtom "EInt"; SInt n] -> Syntax.EInt n
   | SList [SAtom "EBool"; SAtom "true"] -> Syntax.EBool true
   | SList [SAtom "EBool"; SAtom "false"] -> Syntax.EBool false
   | SList [SAtom "EString"; SString s] -> Syntax.EString (string_to_char_list s)
@@ -259,7 +257,18 @@ let rec print_val (v : Syntax.coq_val) : string =
 
 (* ── Main ─────────────────────────────────────────────────────────────── *)
 
-let () =
+let main () =
+  let validation_fuel =
+    match Array.to_list Sys.argv with
+    | [_] -> None
+    | [_; "--validate-pair"] -> Some 10000
+    | [_; "--validate-pair"; "--fuel"; value] ->
+      let fuel = int_of_string value in
+      if fuel < 0 || fuel > 100000 then
+        failwith "I require fuel between 0 and 100000";
+      Some fuel
+    | _ -> failwith "I accept no arguments, or --validate-pair [--fuel N]"
+  in
   (* Read all of stdin *)
   let buf = Buffer.create 4096 in
   (try while true do Buffer.add_char buf (input_char stdin) done
@@ -267,6 +276,9 @@ let () =
   let input = Buffer.contents buf in
 
   if StdString.length input = 0 then begin
+    (match validation_fuel with
+     | Some _ -> failwith "I require two expressions for validation"
+     | None -> ());
     Printf.eprintf "nanocore-ref: no input\n";
     exit 1
   end;
@@ -274,11 +286,25 @@ let () =
   let tokens = tokenize input in
   let sexps = parse_sexps tokens in
 
-  StdList.iter (fun sexp ->
-    let expr = parse_expr sexp in
-    match EvalFn.eval_program expr with
-    | Some (_env, v) ->
-      Printf.printf "%s\n" (print_val v)
-    | None ->
-      Printf.printf "(Error: evaluation failed -- out of fuel or stuck)\n"
-  ) sexps
+  match validation_fuel with
+  | Some fuel ->
+    (match sexps with
+     | [before; after] ->
+       if TranslationValidation.check_scalar_equiv fuel (parse_expr before) (parse_expr after)
+       then print_endline "ACCEPT"
+       else (print_endline "REJECT"; exit 1)
+     | _ -> failwith "I require exactly two complete expressions for validation")
+  | None ->
+    StdList.iter (fun sexp ->
+      let expr = parse_expr sexp in
+      match EvalFn.eval_program expr with
+      | Some (_env, v) -> Printf.printf "%s\n" (print_val v)
+      | None -> Printf.printf "(Error: evaluation failed -- out of fuel or stuck)\n"
+    ) sexps
+
+let () =
+  try main () with
+  | Failure message | Invalid_argument message ->
+    Printf.eprintf "nanocore-ref: %s\n" message; exit 2
+  | Stack_overflow ->
+    Printf.eprintf "nanocore-ref: I exceeded my host stack bound\n"; exit 2

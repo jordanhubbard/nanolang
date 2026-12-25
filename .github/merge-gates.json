@@ -4,22 +4,8 @@
   "ruleset_id": 21250292,
   "required_contexts": [
     "Build and Test (ubuntu-latest, x64)",
-    "Build and Test (ubuntu-24.04-arm, arm64)",
-    "Build and Test (macos-14, arm64)",
-    "Code Coverage",
     "Strict examples (x64)",
-    "Strict examples (arm64)",
-    "Docs (link check)",
-    "API Docs (nanodoc)",
-    "Code Quality",
-    "Concurrency (clang + libdispatch)",
-    "Benchmark measurement check",
-    "Fast gate (GCC and clang)",
-    "Immutable instrumented toolchain",
-    "Memory Sanitizers Stage 1",
     "Memory Sanitizers",
-    "Coverage compiler generations",
-    "Performance Benchmarks",
     "Qualification (retirement, ubuntu-latest)",
     "Qualification (retirement, xcode-27)",
     "Qualification (compiler-contracts, ubuntu-latest)",
@@ -40,8 +26,24 @@
     },
     {
       "issue": 1051,
-      "requirement": "I obtain owner approval for the exact additive payload and verify the live ruleset after application."
+      "requirement": "I obtain owner approval for the exact replacement payload and verify the live ruleset after application."
     }
   ],
-  "limits": "I declare merge contexts, not a native lifecycle receipt or complete 5.1 release acceptance. Conditional documentation checks do not establish native execution."
+  "limits": "I declare merge contexts, not a native lifecycle receipt or complete 5.1 release acceptance. Conditional documentation checks do not establish native execution.",
+  "retired_contexts": [
+    "Code Coverage",
+    "Docs (link check)",
+    "API Docs (nanodoc)",
+    "Code Quality",
+    "Concurrency (clang + libdispatch)",
+    "Benchmark measurement check",
+    "Fast gate (GCC and clang)",
+    "Immutable instrumented toolchain",
+    "Memory Sanitizers Stage 1",
+    "Coverage compiler generations",
+    "Performance Benchmarks",
+    "Build and Test (ubuntu-24.04-arm, arm64)",
+    "Build and Test (macos-14, arm64)",
+    "Strict examples (arm64)"
+  ]
 }

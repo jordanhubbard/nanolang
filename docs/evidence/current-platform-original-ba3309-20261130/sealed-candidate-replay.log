@@ -1,0 +1,284 @@
+I admit complete archive linux-bootstrap bytes 127416765 members 3292
+I admit complete archive linux-cache bytes 75087432 members 179
+I admit complete archive darwin-bootstrap bytes 68904645 members 1637
+I admit complete archive darwin-cache bytes 37989369 members 164
+linux-bootstrap {"bootstrap_steps": 17, "raw_bytes": 1064180, "raw_sha256": "dcbe7a112f68cdeb195792b5250242953d5b63d8f92846dee157891259891b1e", "native_emitter_summaries": [["36", "33.663"], ["12", "259.895"]], "line_summaries": [["2", "12.824"]], "own_sources": 1, "supplemented_sources": 1386, "source_count": 1387, "hosts": 6, "compiler": ["cc"], "cflags": ["-O1"], "ldflags": ["-lm", "-lcrypto", "-lffi", "-rdynamic"], "module_build_cache": "/home/runner/work/nanolang/nanolang/obj/module_cache", "temporary_storage": {"archives": {"nanolang/nanolang/.test_output/retirement/storage/nano-qualification-bi9ha7_y.tar.gz": {"bytes": 123, "sha256": "2bfc622656e974527cb1fef81223537d4839eb17ae5b2446231189f9635c5d11", "label": "compiler-line-splitting", "entries": 0, "empty": true}, "nanolang/nanolang/.test_output/retirement/storage/nano-qualification-x_2xf2xu.tar.gz": {"bytes": 123, "sha256": "97a7e54f42b6b3d94a6269a15fcb89af1653e51cd158a799fa4d05af06181642", "label": "original-native-suites", "entries": 0, "empty": true}, "nanolang/nanolang/.test_output/retirement/storage/nano-qualification-z_ir15tl.tar.gz": {"bytes": 96613, "sha256": "f970fe4b1dd99ce0229ac4d9ce17f2a3e81e1a595f25a98dee956506b66789cd", "label": "original-bootstrap", "entries": 1, "empty": false}}, "entries": 1}}
+linux-cache {"cache_summaries": [["42", "40.515"], ["57", "34.672"], ["4", "4.022"], ["132", "738.367"], ["20", "45.108"], ["16", "1.463"], ["13", "10.425"], ["3", "1.252"]], "cache_discovered": 284, "cache_executed": 250, "original_skips": 34, "skips_by_suite": [0, 9, 0, 24, 1, 0, 0, 0], "worker_methods": 3, "array_summaries": [["6", "85.409"]], "temporary_storage": {"archives": {"nanolang/nanolang/.test_output/retirement/storage/nano-qualification-vuy36tin.tar.gz": {"bytes": 123, "sha256": "2d5209a01e3f6c37ff34dfe84155e3b42a35eac741303f27fe00513ec8e82641", "label": "original-cache-workers", "entries": 0, "empty": true}}, "entries": 0}}
+darwin-bootstrap {"bootstrap_steps": 17, "raw_bytes": 1064204, "raw_sha256": "e30a59443ba6de0e0808f61b287518b39b61a72db3664260be8a7fa82c707ae7", "native_emitter_summaries": [["36", "42.382"], ["12", "330.481"]], "line_summaries": [["2", "19.499"]], "own_sources": 1, "supplemented_sources": 1386, "source_count": 1387, "hosts": 6, "compiler": ["cc"], "cflags": ["-O1"], "ldflags": ["-lm", "-lcrypto", "-lffi", "-L/opt/homebrew/Cellar/openssl@4/4.1.0/lib"], "module_build_cache": "/Users/runner/work/nanolang/nanolang/obj/module_cache", "temporary_storage": {"archives": {"nanolang/nanolang/.test_output/retirement/storage/nano-qualification-70y1xwp4.tar.gz": {"bytes": 123, "sha256": "34f74d1a011a56793bb6698a4a20896d37b627a48ef26f0d4946722f79ad8181", "label": "compiler-line-splitting", "entries": 0, "empty": true}, "nanolang/nanolang/.test_output/retirement/storage/nano-qualification-f6thsbhd.tar.gz": {"bytes": 123, "sha256": "c6640e05ea2f223ce0aeaa6ae7b82fe3ffa6bead813a517d4a2a690219d4aa6f", "label": "original-native-suites", "entries": 0, "empty": true}, "nanolang/nanolang/.test_output/retirement/storage/nano-qualification-tiiq7el9.tar.gz": {"bytes": 57785, "sha256": "112012524a064f5d638a7f9d24bc9b6ff5a4894eac3f4a90d87e53559d0f5639", "label": "original-bootstrap", "entries": 1, "empty": false}}, "entries": 1}}
+darwin-cache {"cache_summaries": [["42", "67.043"], ["57", "190.824"], ["4", "0.000"], ["132", "5733.232"], ["20", "58.950"], ["16", "3.285"], ["13", "16.707"], ["3", "3.101"]], "cache_discovered": 284, "cache_executed": 258, "original_skips": 26, "skips_by_suite": [0, 0, 4, 22, 0, 0, 0, 0], "worker_methods": 3, "array_summaries": [["6", "162.470"]], "temporary_storage": {"archives": {"nanolang/nanolang/.test_output/retirement/storage/nano-qualification-bkkutpsr.tar.gz": {"bytes": 123, "sha256": "34dcc9d54e5bbd3a2b599fda804b4a1372139666606b633d183f98857791ffde", "label": "original-cache-workers", "entries": 0, "empty": true}}, "entries": 0}}
+{
+  "product": "ba3309aa87a8ae7ba6815e8b4049e7a3553ca25f",
+  "run": 46328777603,
+  "observations": {
+    "linux-bootstrap": {
+      "bootstrap_steps": 17,
+      "raw_bytes": 1064180,
+      "raw_sha256": "dcbe7a112f68cdeb195792b5250242953d5b63d8f92846dee157891259891b1e",
+      "native_emitter_summaries": [
+        [
+          "36",
+          "33.663"
+        ],
+        [
+          "12",
+          "259.895"
+        ]
+      ],
+      "line_summaries": [
+        [
+          "2",
+          "12.824"
+        ]
+      ],
+      "own_sources": 1,
+      "supplemented_sources": 1386,
+      "source_count": 1387,
+      "hosts": 6,
+      "compiler": [
+        "cc"
+      ],
+      "cflags": [
+        "-O1"
+      ],
+      "ldflags": [
+        "-lm",
+        "-lcrypto",
+        "-lffi",
+        "-rdynamic"
+      ],
+      "module_build_cache": "/home/runner/work/nanolang/nanolang/obj/module_cache",
+      "temporary_storage": {
+        "archives": {
+          "nanolang/nanolang/.test_output/retirement/storage/nano-qualification-bi9ha7_y.tar.gz": {
+            "bytes": 123,
+            "sha256": "2bfc622656e974527cb1fef81223537d4839eb17ae5b2446231189f9635c5d11",
+            "label": "compiler-line-splitting",
+            "entries": 0,
+            "empty": true
+          },
+          "nanolang/nanolang/.test_output/retirement/storage/nano-qualification-x_2xf2xu.tar.gz": {
+            "bytes": 123,
+            "sha256": "97a7e54f42b6b3d94a6269a15fcb89af1653e51cd158a799fa4d05af06181642",
+            "label": "original-native-suites",
+            "entries": 0,
+            "empty": true
+          },
+          "nanolang/nanolang/.test_output/retirement/storage/nano-qualification-z_ir15tl.tar.gz": {
+            "bytes": 96613,
+            "sha256": "f970fe4b1dd99ce0229ac4d9ce17f2a3e81e1a595f25a98dee956506b66789cd",
+            "label": "original-bootstrap",
+            "entries": 1,
+            "empty": false
+          }
+        },
+        "entries": 1
+      }
+    },
+    "linux-cache": {
+      "cache_summaries": [
+        [
+          "42",
+          "40.515"
+        ],
+        [
+          "57",
+          "34.672"
+        ],
+        [
+          "4",
+          "4.022"
+        ],
+        [
+          "132",
+          "738.367"
+        ],
+        [
+          "20",
+          "45.108"
+        ],
+        [
+          "16",
+          "1.463"
+        ],
+        [
+          "13",
+          "10.425"
+        ],
+        [
+          "3",
+          "1.252"
+        ]
+      ],
+      "cache_discovered": 284,
+      "cache_executed": 250,
+      "original_skips": 34,
+      "skips_by_suite": [
+        0,
+        9,
+        0,
+        24,
+        1,
+        0,
+        0,
+        0
+      ],
+      "worker_methods": 3,
+      "array_summaries": [
+        [
+          "6",
+          "85.409"
+        ]
+      ],
+      "temporary_storage": {
+        "archives": {
+          "nanolang/nanolang/.test_output/retirement/storage/nano-qualification-vuy36tin.tar.gz": {
+            "bytes": 123,
+            "sha256": "2d5209a01e3f6c37ff34dfe84155e3b42a35eac741303f27fe00513ec8e82641",
+            "label": "original-cache-workers",
+            "entries": 0,
+            "empty": true
+          }
+        },
+        "entries": 0
+      }
+    },
+    "darwin-bootstrap": {
+      "bootstrap_steps": 17,
+      "raw_bytes": 1064204,
+      "raw_sha256": "e30a59443ba6de0e0808f61b287518b39b61a72db3664260be8a7fa82c707ae7",
+      "native_emitter_summaries": [
+        [
+          "36",
+          "42.382"
+        ],
+        [
+          "12",
+          "330.481"
+        ]
+      ],
+      "line_summaries": [
+        [
+          "2",
+          "19.499"
+        ]
+      ],
+      "own_sources": 1,
+      "supplemented_sources": 1386,
+      "source_count": 1387,
+      "hosts": 6,
+      "compiler": [
+        "cc"
+      ],
+      "cflags": [
+        "-O1"
+      ],
+      "ldflags": [
+        "-lm",
+        "-lcrypto",
+        "-lffi",
+        "-L/opt/homebrew/Cellar/openssl@4/4.1.0/lib"
+      ],
+      "module_build_cache": "/Users/runner/work/nanolang/nanolang/obj/module_cache",
+      "temporary_storage": {
+        "archives": {
+          "nanolang/nanolang/.test_output/retirement/storage/nano-qualification-70y1xwp4.tar.gz": {
+            "bytes": 123,
+            "sha256": "34f74d1a011a56793bb6698a4a20896d37b627a48ef26f0d4946722f79ad8181",
+            "label": "compiler-line-splitting",
+            "entries": 0,
+            "empty": true
+          },
+          "nanolang/nanolang/.test_output/retirement/storage/nano-qualification-f6thsbhd.tar.gz": {
+            "bytes": 123,
+            "sha256": "c6640e05ea2f223ce0aeaa6ae7b82fe3ffa6bead813a517d4a2a690219d4aa6f",
+            "label": "original-native-suites",
+            "entries": 0,
+            "empty": true
+          },
+          "nanolang/nanolang/.test_output/retirement/storage/nano-qualification-tiiq7el9.tar.gz": {
+            "bytes": 57785,
+            "sha256": "112012524a064f5d638a7f9d24bc9b6ff5a4894eac3f4a90d87e53559d0f5639",
+            "label": "original-bootstrap",
+            "entries": 1,
+            "empty": false
+          }
+        },
+        "entries": 1
+      }
+    },
+    "darwin-cache": {
+      "cache_summaries": [
+        [
+          "42",
+          "67.043"
+        ],
+        [
+          "57",
+          "190.824"
+        ],
+        [
+          "4",
+          "0.000"
+        ],
+        [
+          "132",
+          "5733.232"
+        ],
+        [
+          "20",
+          "58.950"
+        ],
+        [
+          "16",
+          "3.285"
+        ],
+        [
+          "13",
+          "16.707"
+        ],
+        [
+          "3",
+          "3.101"
+        ]
+      ],
+      "cache_discovered": 284,
+      "cache_executed": 258,
+      "original_skips": 26,
+      "skips_by_suite": [
+        0,
+        0,
+        4,
+        22,
+        0,
+        0,
+        0,
+        0
+      ],
+      "worker_methods": 3,
+      "array_summaries": [
+        [
+          "6",
+          "162.470"
+        ]
+      ],
+      "temporary_storage": {
+        "archives": {
+          "nanolang/nanolang/.test_output/retirement/storage/nano-qualification-bkkutpsr.tar.gz": {
+            "bytes": 123,
+            "sha256": "34dcc9d54e5bbd3a2b599fda804b4a1372139666606b633d183f98857791ffde",
+            "label": "original-cache-workers",
+            "entries": 0,
+            "empty": true
+          }
+        },
+        "entries": 0
+      }
+    }
+  },
+  "darwin_cache_accepted": true,
+  "current_inputs_checked": false,
+  "whole_platform_matrix": false,
+  "whole_release": false,
+  "archived_products_executed": false
+}
+I publish the replayed manifest 9cdfddadb11c5416691667b91ac0fc90de52498b5069e0295882eeba8bb7535c verifier 2e02bcdb96e6e828bb44a51790e5e543351e308b12e122ce7c7b0148a0ba76b6 source supplements 1386

@@ -25,48 +25,82 @@ let rec eval_fn fuel renv e =
        | Some v -> Some (renv,v)
        | None -> None)
     | EBinOp (op, e1, e2) ->
-      (match eval_fn n renv e1 with
-       | Some p ->
-         let renv1,v1 = p in
-         (match eval_fn n renv1 e2 with
-          | Some p0 ->
-            let renv2,v2 = p0 in
-            (match v1 with
-             | VInt n1 ->
-               (match v2 with
-                | VInt n2 ->
-                  if is_arith_op op
-                  then (match eval_arith_binop op n1 n2 with
-                        | Some v -> Some (renv2,v)
-                        | None -> None)
-                  else if is_cmp_op op
-                       then (match eval_cmp_binop op n1 n2 with
-                             | Some v -> Some (renv2,v)
-                             | None -> None)
-                       else None
-                | _ -> None)
-             | VBool b1 ->
-               (match v2 with
-                | VBool b2 ->
-                  (match op with
-                   | OpEq -> Some (renv2,(VBool (Bool.eqb b1 b2)))
-                   | OpNe -> Some (renv2,(VBool (negb (Bool.eqb b1 b2))))
-                   | OpAnd -> Some (renv2,(VBool ((&&) b1 b2)))
-                   | OpOr -> Some (renv2,(VBool ((||) b1 b2)))
-                   | _ -> None)
-                | _ -> None)
-             | VString s1 ->
-               (match v2 with
-                | VString s2 ->
-                  (match op with
-                   | OpEq -> Some (renv2,(VBool (eqb s1 s2)))
-                   | OpNe -> Some (renv2,(VBool (negb (eqb s1 s2))))
-                   | OpStrCat -> Some (renv2,(VString (append s1 s2)))
-                   | _ -> None)
-                | _ -> None)
+      (match op with
+       | OpAnd ->
+         (match eval_fn n renv e1 with
+          | Some p ->
+            let renv1,v = p in
+            (match v with
+             | VBool b ->
+               if b
+               then (match eval_fn n renv1 e2 with
+                     | Some p0 ->
+                       let renv2,v0 = p0 in
+                       (match v0 with
+                        | VBool b0 -> Some (renv2,(VBool b0))
+                        | _ -> None)
+                     | None -> None)
+               else Some (renv1,(VBool false))
              | _ -> None)
           | None -> None)
-       | None -> None)
+       | OpOr ->
+         (match eval_fn n renv e1 with
+          | Some p ->
+            let renv1,v = p in
+            (match v with
+             | VBool b ->
+               if b
+               then Some (renv1,(VBool true))
+               else (match eval_fn n renv1 e2 with
+                     | Some p0 ->
+                       let renv2,v0 = p0 in
+                       (match v0 with
+                        | VBool b0 -> Some (renv2,(VBool b0))
+                        | _ -> None)
+                     | None -> None)
+             | _ -> None)
+          | None -> None)
+       | _ ->
+         (match eval_fn n renv e1 with
+          | Some p ->
+            let renv1,v1 = p in
+            (match eval_fn n renv1 e2 with
+             | Some p0 ->
+               let renv2,v2 = p0 in
+               (match v1 with
+                | VInt n1 ->
+                  (match v2 with
+                   | VInt n2 ->
+                     if is_arith_op op
+                     then (match eval_arith_binop op n1 n2 with
+                           | Some v -> Some (renv2,v)
+                           | None -> None)
+                     else if is_cmp_op op
+                          then (match eval_cmp_binop op n1 n2 with
+                                | Some v -> Some (renv2,v)
+                                | None -> None)
+                          else None
+                   | _ -> None)
+                | VBool b1 ->
+                  (match v2 with
+                   | VBool b2 ->
+                     (match op with
+                      | OpEq -> Some (renv2,(VBool (Bool.eqb b1 b2)))
+                      | OpNe -> Some (renv2,(VBool (negb (Bool.eqb b1 b2))))
+                      | _ -> None)
+                   | _ -> None)
+                | VString s1 ->
+                  (match v2 with
+                   | VString s2 ->
+                     (match op with
+                      | OpEq -> Some (renv2,(VBool (eqb s1 s2)))
+                      | OpNe -> Some (renv2,(VBool (negb (eqb s1 s2))))
+                      | OpStrCat -> Some (renv2,(VString (append s1 s2)))
+                      | _ -> None)
+                   | _ -> None)
+                | _ -> None)
+             | None -> None)
+          | None -> None))
     | EUnOp (op0, e0) ->
       (match eval_fn n renv e0 with
        | Some p ->
@@ -317,8 +351,37 @@ let rec eval_fn fuel renv e =
                let renv2,v0 = p0 in
                (match v0 with
                 | VInt idx ->
-                  Some (renv2,(VString (substring (Z.to_nat idx) (succ 0) s)))
+                  Some (renv2,(VString
+                    (substring (Z.to_nat idx) (Stdlib.succ 0) s)))
                 | _ -> None)
+             | None -> None)
+          | _ -> None)
+       | None -> None)
+    | ETuple es ->
+      let eval_list =
+        let rec eval_list fuel2 renv2 = function
+        | [] -> Some (renv2,[])
+        | e0::rest ->
+          (match eval_fn fuel2 renv2 e0 with
+           | Some p ->
+             let renv3,v0 = p in
+             (match eval_list fuel2 renv3 rest with
+              | Some p0 -> let renv4,vs = p0 in Some (renv4,(v0::vs))
+              | None -> None)
+           | None -> None)
+        in eval_list
+      in
+      (match eval_list n renv es with
+       | Some p -> let renv',vs = p in Some (renv',(VTuple vs))
+       | None -> None)
+    | ETupleIndex (e0, i) ->
+      (match eval_fn n renv e0 with
+       | Some p ->
+         let renv1,v = p in
+         (match v with
+          | VTuple vs ->
+            (match nth_error vs i with
+             | Some v0 -> Some (renv1,v0)
              | None -> None)
           | _ -> None)
        | None -> None))

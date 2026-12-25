@@ -1,0 +1,13 @@
+{
+  "body": "I own the owner-approved5.2 delivery of the broader ownership/runtime, metadata/reconstruction/profile and File/Result/Socket contracts previously collected under release5.1#976. The owner accepts audit#1276\u2019s split; application is tracked in#1277 and docs/RELEASE_DELIVERY_PLAN.json.\n\nI retain20 primary commitments:9575,10618,10623,10643,10648,9538,10400,10407,10409,10419,9547,9549,9551,9558,9559,9560,9561,9566,9572,10669. Existing bounded implementations and receipts remain valid only at their actual source/authority/platform boundary. Current5.1 supported behavior must remain correct; moving this broader completion contract does not waive source/nominal/lifetime/refusal bugs or original tests in the5.1 product.\n\nOrdered exits: M2 normative affine/collection/ordinary authority; M3 complete required metadata/reconstruction/profile composition; M4 current paired real File/Result/Socket generated/public/installed execution and fault/shadow acceptance. Existing#998/#999/#1001/#990 remain child authorities. Current source/retirement correctness under#978/#979/#981/#985/#986/#987 remains5.1 where reachable through the shipped product.\n\nI depend on the qualified existing One IR baseline. I preserve every required case/assertion/deadline, supported-language boundary and negative/publication control. I close this umbrella only after all20 applicable complete contracts and exact candidate/platform acceptance pass. Product publication is a separate reviewed release gate; pure translator#1142 is5.3 and Literate AI#1039 is independent infrastructure.\n",
+  "labels": [],
+  "milestone": {
+    "description": "I complete the approved broader ownership/runtime, metadata/reconstruction/profiles and File/Result/Socket contracts (M2/M3/M4;20 primary commitments). Existing5.1 shipped-path defects remain5.1 blockers; this milestone defers breadth/completion, not correctness. I retain the full per-entry contract and evidence under the approved delivery plan.",
+    "dueOn": null,
+    "number": 4,
+    "title": "v5.2.0"
+  },
+  "number": 1278,
+  "title": "5.2: complete broader ownership, reconstruction and service acceptance",
+  "url": "https://github.com/jordanhubbard/nanolang/issues/1278"
+}

@@ -1,0 +1,138 @@
+{
+  "canonical_pr": 1168,
+  "canonical_head": "061d72fa4fc8eeba116a430e8dc2b46983ed45fd",
+  "qualified_stack": "ddd3b5a4ff35678d1906c07c08fc6bbc39b041de",
+  "source_recovery": "099e8db9af1cd5baddecf3b0e531c4a5c837830f",
+  "reviewed": [
+    {
+      "number": 1271,
+      "base_for_intended_changes": "5e89e6c6244c5aebdb089b021e3ad74924e196cf",
+      "head": "54a43a9af9917428a6b9840c7a44cf789eaf227d",
+      "source_and_test_blobs": [
+        {
+          "path": "src/eval.c",
+          "qualified_stack_blob": "77b6cef063fbc0674e44f4cebb8faf2a740d22cb",
+          "canonical_blob": "77b6cef063fbc0674e44f4cebb8faf2a740d22cb"
+        },
+        {
+          "path": "src/eval/carrier_runtime.c",
+          "qualified_stack_blob": "6fbd218b88b733cc7cd11d6c522101cf31ee740c",
+          "canonical_blob": "6fbd218b88b733cc7cd11d6c522101cf31ee740c"
+        },
+        {
+          "path": "src/eval/carrier_runtime.h",
+          "qualified_stack_blob": "11ee8ab97b672841c8080fe7fd2d37a22c174b55",
+          "canonical_blob": "11ee8ab97b672841c8080fe7fd2d37a22c174b55"
+        },
+        {
+          "path": "src/eval/carrier_values.c",
+          "qualified_stack_blob": "2d381cc086646ae732746a084bb66d45834f2fc3",
+          "canonical_blob": "2d381cc086646ae732746a084bb66d45834f2fc3"
+        },
+        {
+          "path": "src/eval/carrier_values.h",
+          "qualified_stack_blob": "9a7a79f6bc89f1f05d3ae0d268bd74075673187f",
+          "canonical_blob": "9a7a79f6bc89f1f05d3ae0d268bd74075673187f"
+        },
+        {
+          "path": "tests/support/ephemeral_array_cases.inc",
+          "qualified_stack_blob": "f63fc8d22dcd832c3d4ae38be287e3d4f583a1f7",
+          "canonical_blob": "f63fc8d22dcd832c3d4ae38be287e3d4f583a1f7"
+        },
+        {
+          "path": "tests/test_eval_caller_root_handoff.c",
+          "qualified_stack_blob": "fc53d48db3bb9eb96695f1eafc82aebba7540b70",
+          "canonical_blob": "fc53d48db3bb9eb96695f1eafc82aebba7540b70"
+        }
+      ],
+      "other_changed_paths": [
+        ".github/workflows/c-repair-original-gates.yml",
+        "Makefile.gnu"
+      ]
+    },
+    {
+      "number": 1272,
+      "base_for_intended_changes": "54a43a9af9917428a6b9840c7a44cf789eaf227d",
+      "head": "f8e7b78334281485c3b48765c835b8bda218c975",
+      "source_and_test_blobs": [
+        {
+          "path": "src/nanoisa/nvm2c_map_roots.inc",
+          "qualified_stack_blob": "38161a7563a7258e995b3a52f9551a7da63c12c8",
+          "canonical_blob": "38161a7563a7258e995b3a52f9551a7da63c12c8"
+        },
+        {
+          "path": "tests/native_root_insertion_probe.c",
+          "qualified_stack_blob": "120da4b36effef6eb88750d039cd7ee2ad6b4da7",
+          "canonical_blob": "120da4b36effef6eb88750d039cd7ee2ad6b4da7"
+        },
+        {
+          "path": "tests/support/native_root_insertion_previous.inc",
+          "qualified_stack_blob": "79ac8706919040cbecfcb7bb5fb2135d56ee2729",
+          "canonical_blob": "79ac8706919040cbecfcb7bb5fb2135d56ee2729"
+        },
+        {
+          "path": "tests/test_native_root_insertion.py",
+          "qualified_stack_blob": "86e350d2f8bc514fecaf932559c43a13dd35f9a4",
+          "canonical_blob": "86e350d2f8bc514fecaf932559c43a13dd35f9a4"
+        }
+      ],
+      "other_changed_paths": [
+        ".github/workflows/c-repair-original-gates.yml",
+        "Makefile.gnu"
+      ]
+    },
+    {
+      "number": 1274,
+      "base_for_intended_changes": "f8e7b78334281485c3b48765c835b8bda218c975",
+      "head": "ddd3b5a4ff35678d1906c07c08fc6bbc39b041de",
+      "source_and_test_blobs": [
+        {
+          "path": "src/nanoisa/nvm2c_shape.c",
+          "qualified_stack_blob": "e31c071a57458254c0c0925f4df7ff109c9f58e9",
+          "canonical_blob": "e31c071a57458254c0c0925f4df7ff109c9f58e9"
+        },
+        {
+          "path": "tests/shape_flow_probe.c",
+          "qualified_stack_blob": "23f784e618d1d8ca922997d1ed1353ebc1353618",
+          "canonical_blob": "23f784e618d1d8ca922997d1ed1353ebc1353618"
+        },
+        {
+          "path": "tests/support/shape_flow_previous.inc",
+          "qualified_stack_blob": "f13db0a330960b003a8f056f180f7d38a6baacc3",
+          "canonical_blob": "f13db0a330960b003a8f056f180f7d38a6baacc3"
+        },
+        {
+          "path": "tests/test_shape_flow_scaling.py",
+          "qualified_stack_blob": "28896ffc55bdaa052465171b28d5e0fb1fd27b9a",
+          "canonical_blob": "28896ffc55bdaa052465171b28d5e0fb1fd27b9a"
+        }
+      ],
+      "other_changed_paths": [
+        ".github/workflows/c-repair-original-gates.yml",
+        ".github/workflows/shape-flow-scaling.yml",
+        "Makefile.gnu"
+      ]
+    }
+  ],
+  "release_acceptance_claimed": false,
+  "issue_closures": [],
+  "original_make_recipes_preserved": {
+    "test-eval-caller-root-handoff": {
+      "sha256": "adc4f4da7052c698488d91e07d0f7b3c9b967f115ebc4ce847f87175f3303da6",
+      "recipe": "test-eval-caller-root-handoff: $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(OBJ_DIR)/eval_carrier_runtime_allocations.o $(OBJ_DIR)/eval_carrier_values_allocations.o $(OBJ_DIR)/eval_carrier_heap_allocations.o\n\t$(CC) $(CFLAGS) -o $(OBJ_DIR)/test_eval_caller_root_handoff tests/test_eval_caller_root_handoff.c $(filter-out $(OBJ_DIR)/eval/carrier_runtime.o $(OBJ_DIR)/eval/carrier_values.o $(OBJ_DIR)/eval/carrier_heap.o,$(COMMON_OBJECTS)) $(OBJ_DIR)/eval_carrier_runtime_allocations.o $(OBJ_DIR)/eval_carrier_values_allocations.o $(OBJ_DIR)/eval_carrier_heap_allocations.o $(RUNTIME_OBJECTS) $(LDFLAGS)\n\t$(OBJ_DIR)/test_eval_caller_root_handoff"
+    },
+    "test-native-root-insertion": {
+      "sha256": "2041d702dbd0703c851c8f51bdbb09cf795171dada2b34b056c20168ac077eb1",
+      "recipe": "test-native-root-insertion: $(BIN_DIR)/nanoisa nvm2c\n\t@python3 -m unittest -v tests.test_native_root_scaling tests.test_native_root_insertion"
+    },
+    "test-shape-flow-scaling": {
+      "sha256": "972f8a18c895279235505b84b4513ca536064faa639a7551504e39f7a283a8bc",
+      "recipe": "test-shape-flow-scaling:\n\tCC=\"$(CC)\" python3 -m unittest -v tests.test_shape_flow_scaling"
+    }
+  },
+  "canonical_original_c_gate_sha256": "a09176e45effe138892ea2a9b5b4d8cbf66f8368c534b2236100f107c674a7db",
+  "standalone_shape_workflow": "I retain the old dedicated workflow in PR1274 history; the canonical original C qualification explicitly runs the identical shape-flow,root-insertion and caller-root targets. I close no platform or sanitizer acceptance issue.",
+  "all_c_source_difference_from_qualified_stack": [
+    "src/nanovirt/codegen.c"
+  ]
+}

@@ -15,6 +15,9 @@ int64_t nl_peg_match(void* peg, const char* input);
  * match/invalid input, or NULL on capture allocation failure. Native copied
  * string ownership after successful return remains a runtime contract. */
 DynArray* nl_peg_captures(void* peg, const char* input);
+/* I release unique marked capture snapshots after foreign copying. Existing
+ * C callers retain manual string cleanup followed by gc_release. */
+bool nl_peg_captures__nano_array_release_v1(void *result);
 
 /* Free compiled PEG. */
 void nl_peg_free(void* peg);

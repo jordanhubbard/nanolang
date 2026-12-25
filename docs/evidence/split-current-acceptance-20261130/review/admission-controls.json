@@ -1,0 +1,17 @@
+[
+  {
+    "label": "not-actions",
+    "exit": 1,
+    "before_build": true
+  },
+  {
+    "label": "allocator-hint",
+    "exit": 1,
+    "before_build": true
+  },
+  {
+    "label": "wrong-product",
+    "exit": 1,
+    "before_build": true
+  }
+]

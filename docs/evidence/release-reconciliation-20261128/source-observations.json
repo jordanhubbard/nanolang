@@ -1,0 +1,82 @@
+[
+  {
+    "line": 982,
+    "lines": [
+      "$(BIN_DIR)/nvm2c: $(NANOISA_OBJECTS) $(NANOISA_UTF8) $(NVM2C_MAIN_OBJECT) $(FILE_CLI_OBJECT) $(FILE_PUBLIC_LIBRARY) lib/libnano_socket_runtime.a lib/libnano_services_runtime.a lib/libnano_websocket_runtime.a | $(BIN_DIR)",
+      "\t$(CC) $(CFLAGS) -o $(BIN_DIR)/nvm2c $(NVM2C_MAIN_OBJECT) $(NANOISA_OBJECTS) $(NANOISA_UTF8) $(FILE_CLI_OBJECT) $(FILE_PUBLIC_LIBRARY) lib/libnano_socket_runtime.a lib/libnano_services_runtime.a lib/libnano_websocket_runtime.a $(LDFLAGS)",
+      "",
+      "# I optionally retain each complete reconstruction module in verified archives.",
+      "RECONSTRUCTION_UNITTEST ?= python3 -m unittest",
+      "",
+      ".PHONY: nvm2hl test-scalar-reconstruction",
+      "nvm2hl: $(NANOISA_OBJECTS) $(NANOISA_UTF8) | $(BIN_DIR)",
+      "\t$(CC) $(CFLAGS) -I$(NANOISA_DIR) -I$(NANOISA_MODULE_DIR) -o $(BIN_DIR)/nanoisa_hl_facts src/nanoisa/hl_facts_main.c $(NANOISA_OBJECTS) $(NANOISA_UTF8) $(LDFLAGS)",
+      "\tcp scripts/nvm2hl.py $(BIN_DIR)/nvm2hl",
+      "\tchmod +x $(BIN_DIR)/nvm2hl",
+      ""
+    ],
+    "needle": "$(BIN_DIR)/nvm2c: ",
+    "path": "Makefile.gnu",
+    "source_sha256": "9d0d11c9ff4dd6284522dcd37bd356333c169d6da0a6f8b0245125a5c7067f65"
+  },
+  {
+    "line": 90,
+    "lines": [
+      "    if(!cg->struct_count || cg->enum_count || cg->union_count || cg->extern_count || cg->passive ||",
+      "       module->layout_size || module->ownership_size)return;",
+      "    ASTNode *records[MAX_STRUCT_DEFS]={0};unsigned count=cg->struct_count;",
+      "    if(!ordinary_declarations(cg,program,modules,records))return;",
+      "    /* I bound new map staging before allocating, without changing old allocations. */",
+      "    bool has_map=false,bad_fields=false;uint64_t total_fields=0;",
+      "    for(unsigned i=0;i<count;i++) {",
+      "        int fields=records[i]->as.struct_def.field_count;",
+      "        if(fields<0 || fields>UINT16_MAX){bad_fields=true;continue;}",
+      "        total_fields+=(unsigned)fields;",
+      "        for(int j=0;j<fields;j++) {",
+      "            TypeInfo *info=records[i]->as.struct_def.field_type_info?records[i]->as.struct_def.field_type_info[j]:NULL;"
+    ],
+    "needle": "if(!cg->struct_count || cg->enum_count",
+    "path": "src/nanovirt/ordinary_authority.inc",
+    "source_sha256": "2fba256534f3b3f826a789a7d22959249ac6c45c375c522caec98c04dfe5bcff"
+  },
+  {
+    "line": 553,
+    "lines": [
+      "fn nisa_ordinary_publication(parser: Parser, bound: bool) -> string {",
+      "    let count: int = (parser_get_struct_def_count parser)",
+      "    if (or (<= parser.token_count 0) (> (array_length nisa_import_names) 0)) { return \"\" }",
+      "    let mut token_index: int = 0",
+      "    while (< token_index parser.token_count) {",
+      "        if (== (list_LexerToken_get parser.tokens token_index).token_type LexerTokenType.TOKEN_EXTERN) { return \"\" }",
+      "        set token_index (+ token_index 1)",
+      "    }",
+      "    if (> parser.imports_count 0) { if (or (not bound) (not (nisa_bound_ordinary_declarations parser))) { return \"\" } }",
+      "    if (or (not nisa_ordinary_ok) (or (<= count 0) (or (> count 128) (or (> (parser_get_enum_count parser) 0) (> (parser_get_union_count parser) 0))))) { return \"\" }",
+      "    if (not (nisa_ordinary_graph parser)) { return \"\" }",
+      "    # I bound new map staging before hex construction; raw local declarations"
+    ],
+    "needle": "fn nisa_ordinary_publication(",
+    "path": "src_nano/compiler/nanoisa_codegen.nano",
+    "source_sha256": "418e9cd9ad88bf9469c618a60bd01d6a3806199dff86dd41d366c97d2bd7cd4f"
+  },
+  {
+    "line": 138,
+    "lines": [
+      "    # declaration alone requires no affine walk; I still defer that admission.",
+      "    if (> (array_length view.ownership) 0) {",
+      "        let declaration: owned.Declaration = (owned.validate view.ownership model)",
+      "        if (!= declaration.status 0) { return (refused \"I found invalid ownership declarations\") }",
+      "        if (or (> count 0) declaration.requires_verifier) { return (pending) }",
+      "    }",
+      "    let table: payload.PayloadTable = (reader.table view 8)",
+      "    let signatures: payload.PayloadTable = (reader.table view 3)",
+      "    set i 0",
+      "    while (< i (array_length table.starts)) {",
+      "        let index: int = (entry_field view 8 i 8 true)",
+      "        let start: int = (at signatures.starts index)"
+    ],
+    "needle": "# declaration alone requires no affine walk; I still defer that admission.",
+    "path": "src_nano/nvm2c/module_verifier.nano",
+    "source_sha256": "cd9ea3a2a4a121005f19fc8d1926b8c9781546be2de81714c209f5a3e8e05a79"
+  }
+]

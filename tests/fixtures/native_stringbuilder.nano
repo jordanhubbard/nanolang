@@ -1,0 +1,48 @@
+# I retain owned snapshots after builder mutation, retirement and collection.
+module "modules/std/collections/stringbuilder.nano" as sb
+fn snapshot(text: string) -> string {
+    let builder: sb.StringBuilder = (sb.sb_new)
+    let alias: sb.StringBuilder = (sb.sb_append builder text)
+    let saved: string = (sb.sb_to_string alias)
+    let cleared: sb.StringBuilder = (sb.sb_clear builder)
+    let changed: sb.StringBuilder = (sb.sb_append cleared "changed")
+    assert (== (sb.sb_length changed) 7)
+    (sb.sb_free alias)
+    assert (== (sb.sb_length builder) 0)
+    return saved
+}
+shadow snapshot { assert (== (snapshot "kept") "kept") }
+fn churn(limit: int) -> int {
+    let mut i: int = 0
+    while (< i limit) {
+        let text: string = (+ "builder-churn" (int_to_string i))
+        assert (> (str_length text) 12)
+        set i (+ i 1)
+    }
+    return i
+}
+shadow churn { assert (== (churn 3) 3) }
+fn main() -> int {
+    let saved: string = (snapshot (+ "ke" "pt"))
+    assert (== (churn 8000) 8000)
+    assert (== saved "kept")
+    let builder: sb.StringBuilder = (sb.sb_with_capacity 1)
+    assert (== (sb.sb_capacity builder) 16)
+    let mut i: int = 0
+    while (< i 1000) {
+        let alias: sb.StringBuilder = (sb.sb_append_char builder 65)
+        assert (== (sb.sb_length alias) (+ i 1))
+        set i (+ i 1)
+    }
+    let grown: string = (sb.sb_to_string builder)
+    assert (== (str_length grown) 1000)
+    assert (str_starts_with grown "AAA")
+    assert (str_ends_with grown "AAA")
+    let cleared: sb.StringBuilder = (sb.sb_clear builder)
+    assert (== (sb.sb_length cleared) 0)
+    (sb.sb_free cleared)
+    (sb.sb_free builder)
+    assert (== (str_length grown) 1000)
+    return 0
+}
+shadow main { assert (== (main) 0) }

@@ -1,5 +1,9 @@
 # My Literate AI adoption record
 
+## My approved independent infrastructure delivery
+
+My owner places LITAI-001/#1039 in the [Native lifecycle infrastructure milestone](https://github.com/jordanhubbard/nanolang/milestone/6), independently of product 5.1. My [approved delivery plan](../RELEASE_DELIVERY_PLAN.md) preserves all native unit/toolchain/SDK/lifecycle/case-fidelity/custody/current-receipt requirements. Original source and native Make/bootstrap/install/release paths retain product authority; a framework receipt is not a5.1 prerequisite. Actual product bugs discovered by retained execution, including compiler long-path #1055, remain in 5.1. The dated record below is history; I do not claim native lifecycle qualification or transfer source authority by changing a milestone.
+
 I track LITAI-001 in [#1039](https://github.com/jordanhubbard/nanolang/issues/1039).
 My checkpoint starts at `37dfd59df4b30ce331f6111a56258e151301d108`, the pushed #1038 correction
 stacked above #995 at `b7c20ea901a930d211612ec9d6cc4bdda9d8bcdb`. I preserve those reviews and native gates.

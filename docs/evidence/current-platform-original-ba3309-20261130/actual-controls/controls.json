@@ -1,0 +1,25 @@
+{
+  "altered_manifest_refused_before_archive_access": true,
+  "changed_actual_part_refused": true,
+  "actual_installed_stage2_images": {
+    "linux-bootstrap": {
+      "native_format_passed": true,
+      "wrong_platform_refused": true,
+      "bytes": 21197368,
+      "sha256": "d96f584dc721bed5a87713c896ce0ebd4df5c44ea81fdcc0686f956cbf0872be"
+    },
+    "darwin-bootstrap": {
+      "native_format_passed": true,
+      "wrong_platform_refused": true,
+      "bytes": 18802008,
+      "sha256": "ebadbe973fd6cf290a3d44f5104e82ce51cad04cc75ea855fd80d53c9d53abb5"
+    }
+  },
+  "changed_sparse_current_checkout_refused": true,
+  "manifest_sha256": "9cdfddadb11c5416691667b91ac0fc90de52498b5069e0295882eeba8bb7535c",
+  "verifier_sha256": "2e02bcdb96e6e828bb44a51790e5e543351e308b12e122ce7c7b0148a0ba76b6",
+  "actual_refusals": 5,
+  "whole_release": false,
+  "whole_platform_matrix": false,
+  "archived_products_executed": false
+}

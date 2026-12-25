@@ -1,0 +1,1 @@
+{"bounded_execution_exits": 22, "deferred": 5, "live_checked": false, "obsolete": 1, "optional": 8, "primary_by_delivery": {"Native lifecycle infrastructure": 1, "v5.1.0": 33, "v5.2.0": 20, "v5.3.0": 1}, "refusal_controls_passed": 7, "release_ready": false, "required": 55, "reviewed_patches": 153, "tracking_items_verified": 161}

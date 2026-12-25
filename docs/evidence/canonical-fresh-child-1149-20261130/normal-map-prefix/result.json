@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/canonical-fresh-child-1149-20261130/normal-observer",
+    "map-prefix"
+  ],
+  "cwd": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/canonical-fresh-child-1149-20261130/normal-source",
+  "exit": 0,
+  "seconds": 0.004001968016382307,
+  "deadline_seconds": 600,
+  "ASAN_OPTIONS": "detect_leaks=1",
+  "leaked_bytes": 0,
+  "leaked_allocations": 0,
+  "asan_or_ubsan_error": false,
+  "original_full_completion": false,
+  "observer_completion": true
+}

@@ -1,0 +1,7 @@
+{
+  "command": [
+    "bin/nano_vm",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/readline-aot-1282-20261129/pair.nvm"
+  ],
+  "returncode": 0
+}

@@ -1,0 +1,74 @@
+[
+  {
+    "closedAt": "2026-11-29T11:40:46Z",
+    "headRefOid": "54a43a9af9917428a6b9840c7a44cf789eaf227d",
+    "number": 1271,
+    "state": "CLOSED",
+    "url": "https://github.com/jordanhubbard/nanolang/pull/1271",
+    "annotation": {
+      "id": "IC_kwDOP5bOts8AAAABsHK31A",
+      "author": {
+        "login": "jordanhubbard"
+      },
+      "authorAssociation": "OWNER",
+      "body": "Stale for release v5.1.0: closing because my reviewed component is superseded by recovery commit099e8db9af1cd5baddecf3b0e531c4a5c837830f, already present in integration PR #1168 at061d72fa4fc8eeba116a430e8dc2b46983ed45fd. I retain the same component in that integration path rather than merging this older stacked tree over the recovered source.\n\nEvidence: I compare all7 intended source/test files against qualified stackddd3b5a4ff35678d1906c07c08fc6bbc39b041de and the live integration head. Each Git blob is identical:\n\n- src/eval.c: 77b6cef063fbc0674e44f4cebb8faf2a740d22cb\n- src/eval/carrier_runtime.c: 6fbd218b88b733cc7cd11d6c522101cf31ee740c\n- src/eval/carrier_runtime.h: 11ee8ab97b672841c8080fe7fd2d37a22c174b55\n- src/eval/carrier_values.c: 2d381cc086646ae732746a084bb66d45834f2fc3\n- src/eval/carrier_values.h: 9a7a79f6bc89f1f05d3ae0d268bd74075673187f\n- tests/support/ephemeral_array_cases.inc: f63fc8d22dcd832c3d4ae38be287e3d4f583a1f7\n- tests/test_eval_caller_root_handoff.c: fc53d48db3bb9eb96695f1eafc82aebba7540b70\n\nI also compare the complete original Make recipes for test-eval-caller-root-handoff, test-native-root-insertion and test-shape-flow-scaling; all are identical and run in the integration branch original C qualification workflow. The full C source comparison against the qualified stack differs only in the separately preserved newer src/nanovirt/codegen.c projection. The current native corpus repair PR #1283 descends from this integration head.\n\nI preserve this PR branch, its comments and original component/platform evidence. I close no issue or remaining acceptance obligation: #1266, #1253/#1265, Puck-owned #1252, full current C/platform/sanitizer/source and final release acceptance remain tracked. Broader approved5.2/5.3 contracts retain their explicit dispositions. This is consolidation of superseded integration proposals, not a claim that those gates pass.\n\nReopen or reference https://github.com/jordanhubbard/nanolang/pull/1168 if this integration comparison no longer holds.\n",
+      "createdAt": "2026-11-29T11:40:45Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1271#issuecomment-7255275476",
+      "viewerDidAuthor": true
+    },
+    "headRefName": "work/5.1-caller-root-handoff-20261128",
+    "preserved_remote_head": "54a43a9af9917428a6b9840c7a44cf789eaf227d"
+  },
+  {
+    "closedAt": "2026-11-29T11:40:29Z",
+    "headRefOid": "f8e7b78334281485c3b48765c835b8bda218c975",
+    "number": 1272,
+    "state": "CLOSED",
+    "url": "https://github.com/jordanhubbard/nanolang/pull/1272",
+    "annotation": {
+      "id": "IC_kwDOP5bOts8AAAABsHKqPQ",
+      "author": {
+        "login": "jordanhubbard"
+      },
+      "authorAssociation": "OWNER",
+      "body": "Stale for release v5.1.0: closing because my reviewed component is superseded by recovery commit099e8db9af1cd5baddecf3b0e531c4a5c837830f, already present in integration PR #1168 at061d72fa4fc8eeba116a430e8dc2b46983ed45fd. I retain the same component in that integration path rather than merging this older stacked tree over the recovered source.\n\nEvidence: I compare all4 intended source/test files against qualified stackddd3b5a4ff35678d1906c07c08fc6bbc39b041de and the live integration head. Each Git blob is identical:\n\n- src/nanoisa/nvm2c_map_roots.inc: 38161a7563a7258e995b3a52f9551a7da63c12c8\n- tests/native_root_insertion_probe.c: 120da4b36effef6eb88750d039cd7ee2ad6b4da7\n- tests/support/native_root_insertion_previous.inc: 79ac8706919040cbecfcb7bb5fb2135d56ee2729\n- tests/test_native_root_insertion.py: 86e350d2f8bc514fecaf932559c43a13dd35f9a4\n\nI also compare the complete original Make recipes for test-eval-caller-root-handoff, test-native-root-insertion and test-shape-flow-scaling; all are identical and run in the integration branch original C qualification workflow. The full C source comparison against the qualified stack differs only in the separately preserved newer src/nanovirt/codegen.c projection. The current native corpus repair PR #1283 descends from this integration head.\n\nI preserve this PR branch, its comments and original component/platform evidence. I close no issue or remaining acceptance obligation: #1266, #1253/#1265, Puck-owned #1252, full current C/platform/sanitizer/source and final release acceptance remain tracked. Broader approved5.2/5.3 contracts retain their explicit dispositions. This is consolidation of superseded integration proposals, not a claim that those gates pass.\n\nReopen or reference https://github.com/jordanhubbard/nanolang/pull/1168 if this integration comparison no longer holds.\n",
+      "createdAt": "2026-11-29T11:40:28Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1272#issuecomment-7255271997",
+      "viewerDidAuthor": true
+    },
+    "headRefName": "work/5.1-root-insertion-slot-reuse-20261128",
+    "preserved_remote_head": "f8e7b78334281485c3b48765c835b8bda218c975"
+  },
+  {
+    "closedAt": "2026-11-29T11:40:16Z",
+    "headRefOid": "ddd3b5a4ff35678d1906c07c08fc6bbc39b041de",
+    "number": 1274,
+    "state": "CLOSED",
+    "url": "https://github.com/jordanhubbard/nanolang/pull/1274",
+    "annotation": {
+      "id": "IC_kwDOP5bOts8AAAABsHKgrA",
+      "author": {
+        "login": "jordanhubbard"
+      },
+      "authorAssociation": "OWNER",
+      "body": "Stale for release v5.1.0: closing because my reviewed component is superseded by recovery commit099e8db9af1cd5baddecf3b0e531c4a5c837830f, already present in integration PR #1168 at061d72fa4fc8eeba116a430e8dc2b46983ed45fd. I retain the same component in that integration path rather than merging this older stacked tree over the recovered source.\n\nEvidence: I compare all4 intended source/test files against qualified stackddd3b5a4ff35678d1906c07c08fc6bbc39b041de and the live integration head. Each Git blob is identical:\n\n- src/nanoisa/nvm2c_shape.c: e31c071a57458254c0c0925f4df7ff109c9f58e9\n- tests/shape_flow_probe.c: 23f784e618d1d8ca922997d1ed1353ebc1353618\n- tests/support/shape_flow_previous.inc: f13db0a330960b003a8f056f180f7d38a6baacc3\n- tests/test_shape_flow_scaling.py: 28896ffc55bdaa052465171b28d5e0fb1fd27b9a\n\nI also compare the complete original Make recipes for test-eval-caller-root-handoff, test-native-root-insertion and test-shape-flow-scaling; all are identical and run in the integration branch original C qualification workflow. The full C source comparison against the qualified stack differs only in the separately preserved newer src/nanovirt/codegen.c projection. The current native corpus repair PR #1283 descends from this integration head.\n\nI preserve this PR branch, its comments and original component/platform evidence. I close no issue or remaining acceptance obligation: #1266, #1253/#1265, Puck-owned #1252, full current C/platform/sanitizer/source and final release acceptance remain tracked. Broader approved5.2/5.3 contracts retain their explicit dispositions. This is consolidation of superseded integration proposals, not a claim that those gates pass.\n\nReopen or reference https://github.com/jordanhubbard/nanolang/pull/1168 if this integration comparison no longer holds.\n",
+      "createdAt": "2026-11-29T11:40:15Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1274#issuecomment-7255269548",
+      "viewerDidAuthor": true
+    },
+    "headRefName": "work/5.1-shape-flow-pair-index-20261128",
+    "preserved_remote_head": "ddd3b5a4ff35678d1906c07c08fc6bbc39b041de"
+  }
+]

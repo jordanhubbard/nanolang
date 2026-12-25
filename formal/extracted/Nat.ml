@@ -7,7 +7,7 @@ open Number
 let rec add n m =
   (fun fO fS n -> if n = 0 then fO () else fS (n - 1))
     (fun _ -> m)
-    (fun p -> succ (add p m))
+    (fun p -> Stdlib.succ (add p m))
     n
 
 (** val tail_add : int -> int -> int **)
@@ -15,7 +15,7 @@ let rec add n m =
 let rec tail_add n m =
   (fun fO fS n -> if n = 0 then fO () else fS (n - 1))
     (fun _ -> m)
-    (fun n0 -> tail_add n0 (succ m))
+    (fun n0 -> tail_add n0 (Stdlib.succ m))
     n
 
 (** val tail_addmul : int -> int -> int -> int **)
@@ -38,44 +38,59 @@ let rec of_uint_acc d acc =
   | Decimal.Nil -> acc
   | Decimal.D0 d0 ->
     of_uint_acc d0
-      (tail_mul (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ
-        0)))))))))) acc)
+      (tail_mul (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+        (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+        (Stdlib.succ 0)))))))))) acc)
   | Decimal.D1 d0 ->
-    of_uint_acc d0 (succ
-      (tail_mul (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ
-        0)))))))))) acc))
+    of_uint_acc d0 (Stdlib.succ
+      (tail_mul (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+        (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+        (Stdlib.succ 0)))))))))) acc))
   | Decimal.D2 d0 ->
-    of_uint_acc d0 (succ (succ
-      (tail_mul (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ
-        0)))))))))) acc)))
+    of_uint_acc d0 (Stdlib.succ (Stdlib.succ
+      (tail_mul (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+        (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+        (Stdlib.succ 0)))))))))) acc)))
   | Decimal.D3 d0 ->
-    of_uint_acc d0 (succ (succ (succ
-      (tail_mul (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ
-        0)))))))))) acc))))
+    of_uint_acc d0 (Stdlib.succ (Stdlib.succ (Stdlib.succ
+      (tail_mul (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+        (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+        (Stdlib.succ 0)))))))))) acc))))
   | Decimal.D4 d0 ->
-    of_uint_acc d0 (succ (succ (succ (succ
-      (tail_mul (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ
-        0)))))))))) acc)))))
+    of_uint_acc d0 (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+      (tail_mul (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+        (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+        (Stdlib.succ 0)))))))))) acc)))))
   | Decimal.D5 d0 ->
-    of_uint_acc d0 (succ (succ (succ (succ (succ
-      (tail_mul (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ
-        0)))))))))) acc))))))
+    of_uint_acc d0 (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+      (Stdlib.succ
+      (tail_mul (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+        (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+        (Stdlib.succ 0)))))))))) acc))))))
   | Decimal.D6 d0 ->
-    of_uint_acc d0 (succ (succ (succ (succ (succ (succ
-      (tail_mul (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ
-        0)))))))))) acc)))))))
+    of_uint_acc d0 (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+      (Stdlib.succ (Stdlib.succ
+      (tail_mul (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+        (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+        (Stdlib.succ 0)))))))))) acc)))))))
   | Decimal.D7 d0 ->
-    of_uint_acc d0 (succ (succ (succ (succ (succ (succ (succ
-      (tail_mul (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ
-        0)))))))))) acc))))))))
+    of_uint_acc d0 (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+      (Stdlib.succ (Stdlib.succ (Stdlib.succ
+      (tail_mul (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+        (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+        (Stdlib.succ 0)))))))))) acc))))))))
   | Decimal.D8 d0 ->
-    of_uint_acc d0 (succ (succ (succ (succ (succ (succ (succ (succ
-      (tail_mul (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ
-        0)))))))))) acc)))))))))
+    of_uint_acc d0 (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+      (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+      (tail_mul (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+        (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+        (Stdlib.succ 0)))))))))) acc)))))))))
   | Decimal.D9 d0 ->
-    of_uint_acc d0 (succ (succ (succ (succ (succ (succ (succ (succ (succ
-      (tail_mul (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ
-        0)))))))))) acc))))))))))
+    of_uint_acc d0 (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+      (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+      (tail_mul (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+        (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+        (Stdlib.succ 0)))))))))) acc))))))))))
 
 (** val of_uint : Decimal.uint -> int **)
 
@@ -89,74 +104,118 @@ let rec of_hex_uint_acc d acc =
   | Nil -> acc
   | D0 d0 ->
     of_hex_uint_acc d0
-      (tail_mul (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ
-        (succ (succ (succ (succ (succ (succ 0)))))))))))))))) acc)
+      (tail_mul (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+        (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+        (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+        (Stdlib.succ (Stdlib.succ 0)))))))))))))))) acc)
   | D1 d0 ->
-    of_hex_uint_acc d0 (succ
-      (tail_mul (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ
-        (succ (succ (succ (succ (succ (succ 0)))))))))))))))) acc))
+    of_hex_uint_acc d0 (Stdlib.succ
+      (tail_mul (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+        (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+        (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+        (Stdlib.succ (Stdlib.succ 0)))))))))))))))) acc))
   | D2 d0 ->
-    of_hex_uint_acc d0 (succ (succ
-      (tail_mul (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ
-        (succ (succ (succ (succ (succ (succ 0)))))))))))))))) acc)))
+    of_hex_uint_acc d0 (Stdlib.succ (Stdlib.succ
+      (tail_mul (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+        (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+        (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+        (Stdlib.succ (Stdlib.succ 0)))))))))))))))) acc)))
   | D3 d0 ->
-    of_hex_uint_acc d0 (succ (succ (succ
-      (tail_mul (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ
-        (succ (succ (succ (succ (succ (succ 0)))))))))))))))) acc))))
+    of_hex_uint_acc d0 (Stdlib.succ (Stdlib.succ (Stdlib.succ
+      (tail_mul (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+        (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+        (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+        (Stdlib.succ (Stdlib.succ 0)))))))))))))))) acc))))
   | D4 d0 ->
-    of_hex_uint_acc d0 (succ (succ (succ (succ
-      (tail_mul (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ
-        (succ (succ (succ (succ (succ (succ 0)))))))))))))))) acc)))))
+    of_hex_uint_acc d0 (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+      (tail_mul (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+        (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+        (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+        (Stdlib.succ (Stdlib.succ 0)))))))))))))))) acc)))))
   | D5 d0 ->
-    of_hex_uint_acc d0 (succ (succ (succ (succ (succ
-      (tail_mul (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ
-        (succ (succ (succ (succ (succ (succ 0)))))))))))))))) acc))))))
+    of_hex_uint_acc d0 (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+      (Stdlib.succ
+      (tail_mul (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+        (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+        (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+        (Stdlib.succ (Stdlib.succ 0)))))))))))))))) acc))))))
   | D6 d0 ->
-    of_hex_uint_acc d0 (succ (succ (succ (succ (succ (succ
-      (tail_mul (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ
-        (succ (succ (succ (succ (succ (succ 0)))))))))))))))) acc)))))))
+    of_hex_uint_acc d0 (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+      (Stdlib.succ (Stdlib.succ
+      (tail_mul (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+        (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+        (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+        (Stdlib.succ (Stdlib.succ 0)))))))))))))))) acc)))))))
   | D7 d0 ->
-    of_hex_uint_acc d0 (succ (succ (succ (succ (succ (succ (succ
-      (tail_mul (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ
-        (succ (succ (succ (succ (succ (succ 0)))))))))))))))) acc))))))))
+    of_hex_uint_acc d0 (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+      (Stdlib.succ (Stdlib.succ (Stdlib.succ
+      (tail_mul (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+        (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+        (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+        (Stdlib.succ (Stdlib.succ 0)))))))))))))))) acc))))))))
   | D8 d0 ->
-    of_hex_uint_acc d0 (succ (succ (succ (succ (succ (succ (succ (succ
-      (tail_mul (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ
-        (succ (succ (succ (succ (succ (succ 0)))))))))))))))) acc)))))))))
+    of_hex_uint_acc d0 (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+      (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+      (tail_mul (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+        (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+        (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+        (Stdlib.succ (Stdlib.succ 0)))))))))))))))) acc)))))))))
   | D9 d0 ->
-    of_hex_uint_acc d0 (succ (succ (succ (succ (succ (succ (succ (succ (succ
-      (tail_mul (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ
-        (succ (succ (succ (succ (succ (succ 0)))))))))))))))) acc))))))))))
+    of_hex_uint_acc d0 (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+      (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+      (tail_mul (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+        (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+        (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+        (Stdlib.succ (Stdlib.succ 0)))))))))))))))) acc))))))))))
   | Da d0 ->
-    of_hex_uint_acc d0 (succ (succ (succ (succ (succ (succ (succ (succ (succ
-      (succ
-      (tail_mul (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ
-        (succ (succ (succ (succ (succ (succ 0)))))))))))))))) acc)))))))))))
+    of_hex_uint_acc d0 (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+      (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+      (Stdlib.succ
+      (tail_mul (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+        (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+        (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+        (Stdlib.succ (Stdlib.succ 0)))))))))))))))) acc)))))))))))
   | Db d0 ->
-    of_hex_uint_acc d0 (succ (succ (succ (succ (succ (succ (succ (succ (succ
-      (succ (succ
-      (tail_mul (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ
-        (succ (succ (succ (succ (succ (succ 0)))))))))))))))) acc))))))))))))
+    of_hex_uint_acc d0 (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+      (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+      (Stdlib.succ (Stdlib.succ
+      (tail_mul (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+        (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+        (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+        (Stdlib.succ (Stdlib.succ 0)))))))))))))))) acc))))))))))))
   | Dc d0 ->
-    of_hex_uint_acc d0 (succ (succ (succ (succ (succ (succ (succ (succ (succ
-      (succ (succ (succ
-      (tail_mul (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ
-        (succ (succ (succ (succ (succ (succ 0)))))))))))))))) acc)))))))))))))
+    of_hex_uint_acc d0 (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+      (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+      (Stdlib.succ (Stdlib.succ (Stdlib.succ
+      (tail_mul (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+        (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+        (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+        (Stdlib.succ (Stdlib.succ 0)))))))))))))))) acc)))))))))))))
   | Dd d0 ->
-    of_hex_uint_acc d0 (succ (succ (succ (succ (succ (succ (succ (succ (succ
-      (succ (succ (succ (succ
-      (tail_mul (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ
-        (succ (succ (succ (succ (succ (succ 0)))))))))))))))) acc))))))))))))))
+    of_hex_uint_acc d0 (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+      (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+      (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+      (tail_mul (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+        (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+        (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+        (Stdlib.succ (Stdlib.succ 0)))))))))))))))) acc))))))))))))))
   | De d0 ->
-    of_hex_uint_acc d0 (succ (succ (succ (succ (succ (succ (succ (succ (succ
-      (succ (succ (succ (succ (succ
-      (tail_mul (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ
-        (succ (succ (succ (succ (succ (succ 0)))))))))))))))) acc)))))))))))))))
+    of_hex_uint_acc d0 (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+      (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+      (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+      (tail_mul (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+        (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+        (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+        (Stdlib.succ (Stdlib.succ 0)))))))))))))))) acc)))))))))))))))
   | Df d0 ->
-    of_hex_uint_acc d0 (succ (succ (succ (succ (succ (succ (succ (succ (succ
-      (succ (succ (succ (succ (succ (succ
-      (tail_mul (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ
-        (succ (succ (succ (succ (succ (succ 0)))))))))))))))) acc))))))))))))))))
+    of_hex_uint_acc d0 (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+      (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+      (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+      (Stdlib.succ
+      (tail_mul (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+        (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+        (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ (Stdlib.succ
+        (Stdlib.succ (Stdlib.succ 0)))))))))))))))) acc))))))))))))))))
 
 (** val of_hex_uint : Hexadecimal.uint -> int **)
 

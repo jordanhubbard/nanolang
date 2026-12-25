@@ -1,0 +1,38 @@
+{
+  "approved_future_fixture": [
+    {
+      "body": "<!-- approved-delivery-split-20261128 -->\n**Current delivery: v5.3.0**\nI retain historical v5.1.0 acceptance.",
+      "labels": [],
+      "milestone": {
+        "number": 5,
+        "title": "v5.3.0"
+      },
+      "number": 1142,
+      "title": "My original v5.1.0 contract",
+      "url": "https://example.invalid/1142"
+    }
+  ],
+  "current_future_history": {
+    "exit": 0,
+    "stderr": "",
+    "stdout": "\u001b[0;34m\u2139\ufe0f  Checking open GitHub work scoped to v5.1.0...\u001b[0m\n\u001b[0;32m\u2705 No release-scoped GitHub work remains open\u001b[0m\n"
+  },
+  "current_query_failure": {
+    "exit": 1,
+    "stderr": "I could not verify release scope: Command ['gh', 'issue', 'list', '--repo', 'jordanhubbard/nanolang', '--state', 'open', '--limit', '1000', '--json', 'number,title,body,url,labels,milestone'] returned non-zero exit status 7.\n",
+    "stdout": "\u001b[0;34m\u2139\ufe0f  Checking open GitHub work scoped to v5.1.0...\u001b[0m\n\u001b[0;31m\u274c I could not verify release scope. I require complete GitHub data and the approved delivery plan.\u001b[0m\n"
+  },
+  "method": "I execute the actual old/current check_release_github_work functions with identical fake-GitHub data and never invoke publication main.",
+  "old_future_history": {
+    "exit": 1,
+    "stderr": "issue #1142: My original v5.1.0 contract\nhttps://example.invalid/1142\n",
+    "stdout": "\u001b[0;34m\u2139\ufe0f  Checking open GitHub work scoped to v5.1.0...\u001b[0m\n\u001b[0;31m\u274c Release-scoped GitHub issues or pull requests remain open. Triage them with skills/release-readiness/SKILL.md.\u001b[0m\n"
+  },
+  "old_query_failure": {
+    "exit": 0,
+    "stderr": "",
+    "stdout": "\u001b[0;34m\u2139\ufe0f  Checking open GitHub work scoped to v5.1.0...\u001b[0m\n\u001b[0;32m\u2705 No release-scoped GitHub work remains open\u001b[0m\n"
+  },
+  "product_executions": 0,
+  "source_revision": "c3970b435df6e9bfa4ff8aa252fc4b7c464b1c32"
+}

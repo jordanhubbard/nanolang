@@ -2,8 +2,25 @@
   "name": "pybridge",
   "version": "1.0.0",
   "description": "Python helper process bridge for NanoLang",
-  "headers": ["pybridge.h"],
-  "c_sources": ["pybridge.c"],
-  "cflags": ["-Imodules/pybridge", "-Isrc"],
-  "shared_c_sources": ["../../src/cJSON.c"]
+  "headers": [
+    "pybridge.h"
+  ],
+  "c_sources": [
+    "pybridge.c"
+  ],
+  "cflags": [
+    "-Imodules/pybridge",
+    "-Isrc"
+  ],
+  "shared_c_sources": [
+    "../../src/cJSON.c"
+  ],
+  "owned_string_returns": [
+    "nl_pybridge_request",
+    "nl_pybridge_call",
+    "nl_pybridge_get",
+    "nl_pybridge_ping",
+    "nl_pybridge_sysinfo",
+    "nl_pybridge_deps"
+  ]
 }

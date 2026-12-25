@@ -1,0 +1,7 @@
+{
+  "scope": "I preserve my initial refusal-control harness setup error.",
+  "error": "FileNotFoundError: five_routes.py was not copied to the altered-manifest sandbox",
+  "expected_stage": "manifest assertion",
+  "native_execution": false,
+  "product_rerun": false
+}

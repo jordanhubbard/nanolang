@@ -5,6 +5,7 @@ from pathlib import Path
 import shlex
 import shutil
 import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -40,9 +41,11 @@ class NativeProductPipeline(unittest.TestCase):
         producer = os.environ.get("NANO_PIPELINE_PRODUCER", "nano_virt")
         cls.checked([ROOT / "bin" / producer, source, "--emit-nvm", "-o", cls.module])
         cls.checked([ROOT / "bin/nvm2c", cls.module, "-o", generated])
+        host_flags = (["-rdynamic", "-ldl"] if sys.platform.startswith("linux") else
+                      ["-Wl,-E"] if sys.platform.startswith("freebsd") else [])
         cls.checked([cls.cc, "-std=c11", "-O0", "-Wall", "-Wextra", "-Werror",
                      "-fsanitize=address,undefined", "-fno-sanitize-recover=all",
-                     generated, ROOT / "bin/nano_aot_runtime.o", "-lm", "-o", cls.native])
+                     generated, ROOT / "bin/nano_aot_runtime.o", "-lm", *host_flags, "-o", cls.native])
         program = cls.work / "program.nano"
         program.write_text('fn main() -> int { assert (== (+ 19 23) 42) '
                            '(println "native product") return 0 }\n'

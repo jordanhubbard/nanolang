@@ -1,0 +1,105 @@
+{
+  "total_count": 5,
+  "artifacts": [
+    {
+      "id": 15369752583,
+      "node_id": "MDg6QXJ0aWZhY3QxNTM2OTc1MjU4Mw==",
+      "name": "parser-ownership-xcode-27-cc-normal",
+      "size_in_bytes": 3163596,
+      "url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15369752583",
+      "archive_download_url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15369752583/zip",
+      "expired": false,
+      "digest": "sha256:c9c664e5b641cf454d2f1fedf0a50139aae9efc1f2d343a3c616cc85df0199f0",
+      "created_at": "2026-11-30T10:26:49Z",
+      "updated_at": "2026-11-30T10:26:49Z",
+      "expires_at": "2026-12-14T10:26:47Z",
+      "workflow_run": {
+        "id": 46399851051,
+        "repository_id": 1066847926,
+        "head_repository_id": 1066847926,
+        "head_branch": "fix/5.1-parser-ownership-1290",
+        "head_sha": "0c4e087fb38aac92ffb13bfa949291b5d4f08d9a"
+      }
+    },
+    {
+      "id": 15369702726,
+      "node_id": "MDg6QXJ0aWZhY3QxNTM2OTcwMjcyNg==",
+      "name": "parser-ownership-ubuntu-24.04-clang-normal",
+      "size_in_bytes": 9022338,
+      "url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15369702726",
+      "archive_download_url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15369702726/zip",
+      "expired": false,
+      "digest": "sha256:9ec03ed07bb16500e9fa529ee7edfb49d84700a322ca39d93efcd603b2e6366b",
+      "created_at": "2026-11-30T10:26:44Z",
+      "updated_at": "2026-11-30T10:26:44Z",
+      "expires_at": "2026-12-14T10:26:42Z",
+      "workflow_run": {
+        "id": 46399851051,
+        "repository_id": 1066847926,
+        "head_repository_id": 1066847926,
+        "head_branch": "fix/5.1-parser-ownership-1290",
+        "head_sha": "0c4e087fb38aac92ffb13bfa949291b5d4f08d9a"
+      }
+    },
+    {
+      "id": 15368503738,
+      "node_id": "MDg6QXJ0aWZhY3QxNTM2ODUwMzczOA==",
+      "name": "parser-ownership-ubuntu-24.04-clang-san",
+      "size_in_bytes": 18489388,
+      "url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15368503738",
+      "archive_download_url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15368503738/zip",
+      "expired": false,
+      "digest": "sha256:a587e68d0c515d056c4bb5ace7ed7e8e02d009cd08764ecc1d6d5035bc633c06",
+      "created_at": "2026-11-30T10:27:35Z",
+      "updated_at": "2026-11-30T10:27:35Z",
+      "expires_at": "2026-12-14T10:27:33Z",
+      "workflow_run": {
+        "id": 46399851051,
+        "repository_id": 1066847926,
+        "head_repository_id": 1066847926,
+        "head_branch": "fix/5.1-parser-ownership-1290",
+        "head_sha": "0c4e087fb38aac92ffb13bfa949291b5d4f08d9a"
+      }
+    },
+    {
+      "id": 15368453862,
+      "node_id": "MDg6QXJ0aWZhY3QxNTM2ODQ1Mzg2Mg==",
+      "name": "parser-ownership-ubuntu-24.04-gcc-san",
+      "size_in_bytes": 23158377,
+      "url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15368453862",
+      "archive_download_url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15368453862/zip",
+      "expired": false,
+      "digest": "sha256:138bc69b30013b850a086e9814f5fbfc5016e2d91624dc6ffd4c51879df83ff5",
+      "created_at": "2026-11-30T10:27:27Z",
+      "updated_at": "2026-11-30T10:27:27Z",
+      "expires_at": "2026-12-14T10:27:24Z",
+      "workflow_run": {
+        "id": 46399851051,
+        "repository_id": 1066847926,
+        "head_repository_id": 1066847926,
+        "head_branch": "fix/5.1-parser-ownership-1290",
+        "head_sha": "0c4e087fb38aac92ffb13bfa949291b5d4f08d9a"
+      }
+    },
+    {
+      "id": 15367869572,
+      "node_id": "MDg6QXJ0aWZhY3QxNTM2Nzg2OTU3Mg==",
+      "name": "parser-ownership-ubuntu-24.04-gcc-normal",
+      "size_in_bytes": 12499473,
+      "url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15367869572",
+      "archive_download_url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15367869572/zip",
+      "expired": false,
+      "digest": "sha256:2d7bd5eac229f5e61c05323dc4a3352182e32e1bd2c861c8a8fa78e2da3773cc",
+      "created_at": "2026-11-30T10:27:09Z",
+      "updated_at": "2026-11-30T10:27:09Z",
+      "expires_at": "2026-12-14T10:27:07Z",
+      "workflow_run": {
+        "id": 46399851051,
+        "repository_id": 1066847926,
+        "head_repository_id": 1066847926,
+        "head_branch": "fix/5.1-parser-ownership-1290",
+        "head_sha": "0c4e087fb38aac92ffb13bfa949291b5d4f08d9a"
+      }
+    }
+  ]
+}

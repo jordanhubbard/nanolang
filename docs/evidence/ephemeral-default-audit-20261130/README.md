@@ -1,0 +1,19 @@
+# My default legacy-shadow ownership audit
+
+Under #1266/#976 I audit product `676da9cb99424c9f5baed68c4c768419a72615cf` before accepting more component runs. My adjacent source-audit.json binds twelve inspected source/test/Make files to their actual immutable Git bytes. I run no new compiler, shadow or sanitizer in this audit.
+
+My ordinary environment starts with a null carrier session (`src/env.c`, create_environment). My production source contains no call to env_carrier_enable outside its own definition. run_shadow_tests_scope evaluates globals and shadow bodies without enabling custody. The supervised C-seed child in src/main.c invokes that runner and ultimately uses _exit; its successful completion alone does not establish LeakSanitizer cleanup. My eval_expression and call_function wrappers take their legacy fast paths when custody is disabled. Legacy env_reclaim_static_arrays walks remaining owning bindings; it does not supply an owner registry for discarded expression arguments.
+
+My passing test_eval_caller_root_handoff.c deliberately replaces type_check with a wrapper that enables custody and replaces two C-call boundaries with explicit checked caller-root declarations. Its ten cases and84 reclaims establish that declared component boundary. They do not establish repaired ordinary legacy-shadow behavior. I retain all earlier normal14/SAN11 and original platform receipts with their original attribution. I keep #1266 open.
+
+My next repair milestone is a source-pinned ordinary-runner regression and a safe lifetime boundary for evaluator-created temporary arrays in supervised shadows. I must retain scalar/string/nested/empty/repeated/early-return/alias/return/argument-escape controls and genuine leak-enabled cleanup; I must preserve host-supplied storage, original supported/refusal behavior and deadlines. I do not activate whole-runtime custody merely to make the private fixture pass. Current host/FFI/callback/async interactions need explicit accounting before any expanded activation.
+
+This audit changes no product or test, waives no issue acceptance and does not change the approved delivery plan. Puck retains #1252/module_builder.c. Full source/SAN/platform/exact-candidate/CI/docs/publication gates remain required.
+
+My first audit collector refuses an incorrectly transcribed plan hash before writing receipt files. I correct that observer literal to the unchanged actual Git-bound SHA256989aa8288e7a78ee733a2ef0e355e0b8228e3ef0c5d4a3d925703f5d5bac251f; no plan or product bytes change.
+
+## My independent review
+
+Actual installed Claude review `ff74a1aa-4339-4c69-bda5-909103c78178` independently confirms the missing production activation and default regression. I retain its exact prompt/result/stderr as gzip files under review/. Claude executes no product or test and does not inspect the full carrier-values internals. Its result is a source review, not runtime acceptance. The CLI notes ignored untrusted workspace permission entries; this read-only invocation grants no write/build tools.
+
+I accept the default-path blocking finding. I do not accept its suggested guarded activation as an established safe repair: session retirement, preexisting host storage, FFI/async/callback admission and allocation refusal still need a concrete tested boundary. Clearing caller declarations does not close a carrier session. Falling back silently to the original leak on allocation refusal would not meet cleanup acceptance. Process exit reclaims address space but does not demonstrate explicit owner retirement; free_environment alone does not establish retirement of a discarded unregistered argument. I make no measured memory-growth claim. These limits preserve a narrow next regression milestone without claiming a completed fix or adding unrelated release scope.

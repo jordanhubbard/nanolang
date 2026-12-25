@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/platform-original099-20261129-0912/audit-arm.py", line 35, in <module>
+    for name,digest in boot['hosts'].items():assert records['product/'+str(Path(name).relative_to(boot['root']))]['sha256']==digest
+                                                    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'product/obj/module_cache/v2-242fed0f9be60ce61e44e90659bf2d0c18feab1ff65b6364a4884e3f073bc543/.nano-gen-WxwKs9/libnanoisa.so'

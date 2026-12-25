@@ -1,0 +1,158 @@
+name: Parser ownership qualification
+
+on:
+  pull_request:
+    paths:
+      - 'src/parser.c'
+      - 'src/nanolang.h'
+      - 'tests/test_parser.c'
+      - 'tests/test_parser_spread_ownership.c'
+      - 'Makefile.gnu'
+      - '.github/workflows/parser-ownership.yml'
+  push:
+    branches: [main, develop, feat/5.1-service-module-integration]
+    paths:
+      - 'src/parser.c'
+      - 'src/nanolang.h'
+      - 'tests/test_parser.c'
+      - 'tests/test_parser_spread_ownership.c'
+      - 'Makefile.gnu'
+      - '.github/workflows/parser-ownership.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  parser:
+    name: Parser ownership (${{ matrix.os }}, ${{ matrix.compiler }}, ${{ matrix.profile }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-24.04, compiler: gcc, profile: normal}
+          - {os: ubuntu-24.04, compiler: clang, profile: normal}
+          - {os: ubuntu-24.04, compiler: gcc, profile: san}
+          - {os: ubuntu-24.04, compiler: clang, profile: san}
+          - {os: xcode-27, compiler: cc, profile: normal}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          sparse-checkout: |
+            .github
+            modules
+            schema
+            scripts
+            skills
+            spec
+            src
+            src_nano
+            std
+            stdlib
+            tests
+            tools
+      - name: Require my hosted worker and storage headroom
+        run: |
+          test '${{ runner.environment }}' = github-hosted
+          mkdir -p .test_output/parser-ownership
+          python3 - <<'PY'
+          import json, os, shutil, tempfile
+          from pathlib import Path
+          rows=[]
+          for path in ['.',tempfile.gettempdir(),os.environ['RUNNER_TEMP']]:
+              d=shutil.disk_usage(path)
+              rows.append({'path':path,'free':d.free,'total':d.total})
+          Path('.test_output/parser-ownership/worker.json').write_text(json.dumps(rows,indent=2)+'\n')
+          assert all(r['free']>=20*1024**3 and r['free']/r['total']>=.10 for r in rows)
+          PY
+      - name: Install my Linux native prerequisites
+        if: runner.os == 'Linux'
+        timeout-minutes: 20
+        run: ./scripts/ci-apt-install.sh build-essential clang pkg-config libssl-dev libffi-dev python3-yaml
+      - name: Install my Darwin native prerequisites
+        if: runner.os == 'macOS'
+        timeout-minutes: 20
+        run: ./scripts/ci-brew-install.sh pkg-config openssl libffi
+      - name: Select my qualified Apple compiler and SDK
+        if: runner.os == 'macOS'
+        run: python3 scripts/ci_select_capture_clang.py
+      - name: Admit my source and compiler profile
+        env:
+          SELECTED_CC: ${{ matrix.compiler }}
+          SELECTED_PROFILE: ${{ matrix.profile }}
+        run: |
+          if [ '${{ runner.os }}' = Linux ]; then echo "CC=$SELECTED_CC" >> "$GITHUB_ENV"; fi
+          if [ "$SELECTED_PROFILE" = san ]; then
+            echo 'CFLAGS=-Wall -Wextra -Werror -std=c99 -g -O1 -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer' >> "$GITHUB_ENV"
+            echo 'LDFLAGS=-fsanitize=address,undefined -lm -lcrypto' >> "$GITHUB_ENV"
+            echo 'ASAN_OPTIONS=detect_leaks=1' >> "$GITHUB_ENV"
+          fi
+          git rev-parse HEAD > .test_output/parser-ownership/revision.txt
+          git ls-tree -r HEAD -- src tests Makefile.gnu .github/workflows/parser-ownership.yml > .test_output/parser-ownership/source-tree.txt
+          python3 - <<'PY'
+          import hashlib,json,subprocess
+          from pathlib import Path
+          names=subprocess.check_output(['git','ls-files','-z']).decode().split('\0')
+          data={n:hashlib.sha256(Path(n).read_bytes()).hexdigest() for n in names if n and Path(n).is_file()}
+          Path('.test_output/parser-ownership/source-before.json').write_text(json.dumps(data,indent=2)+'\n')
+          PY
+      - name: Execute my complete original parser target and Stage 1 prerequisites
+        timeout-minutes: 10
+        run: |
+          set -o pipefail
+          "${CC:-cc}" --version > .test_output/parser-ownership/compiler.txt
+          args=(CC="${CC:-cc}")
+          if [ -n "${CFLAGS:-}" ]; then args+=(CFLAGS="$CFLAGS"); fi
+          if [ -n "${LDFLAGS:-}" ]; then args+=(LDFLAGS="$LDFLAGS"); fi
+          make -f Makefile.gnu -j2 "${args[@]}" test-parser 2>&1 | tee .test_output/parser-ownership/original-parser.log
+      - name: Execute my five registered spread ownership regressions
+        timeout-minutes: 10
+        run: |
+          set -o pipefail
+          args=(CC="${CC:-cc}")
+          if [ -n "${CFLAGS:-}" ]; then args+=(CFLAGS="$CFLAGS"); fi
+          if [ -n "${LDFLAGS:-}" ]; then args+=(LDFLAGS="$LDFLAGS"); fi
+          make -f Makefile.gnu -j2 "${args[@]}" test-parser-spread-ownership 2>&1 | tee .test_output/parser-ownership/spread.log
+      - name: Verify my executed selection, images and unchanged sources
+        env:
+          SELECTED_PROFILE: ${{ matrix.profile }}
+        run: |
+          python3 - <<'PY'
+          import hashlib,json,os
+          from pathlib import Path
+          p=Path('.test_output/parser-ownership')
+          assert '✓ All parser tests passed!' in (p/'original-parser.log').read_text()
+          rows=[json.loads(x) for x in (p/'spread.log').read_text().splitlines() if x.startswith('{"case":')]
+          assert [r['case'] for r in rows]==['spread-'+c for c in ['identifier','nested','call','repeat','error']]
+          assert [r['iterations'] for r in rows]==[1,1,1,128,1]
+          assert [r['rejected'] for r in rows]==[False,False,False,False,True]
+          images={}
+          for name in ['bin/nanoc_c','bin/nanoc-ffi','obj/test_parser_spread_ownership']:
+              raw=Path(name).read_bytes()
+              images[name]={'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest(),'magic':raw[:4].hex(),'asan':b'__asan_init' in raw,'ubsan':b'__ubsan_handle_' in raw}
+              assert images[name]['asan']==images[name]['ubsan']==(os.environ['SELECTED_PROFILE']=='san')
+          (p/'images.json').write_text(json.dumps(images,indent=2)+'\n')
+          before=json.loads((p/'source-before.json').read_text())
+          after={n:hashlib.sha256(Path(n).read_bytes()).hexdigest() for n in before}
+          (p/'source-after.json').write_text(json.dumps(after,indent=2)+'\n');assert before==after
+          PY
+          git diff --exit-code HEAD
+      - name: Retain my actual parser qualification inputs and images
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: parser-ownership-${{ matrix.os }}-${{ matrix.compiler }}-${{ matrix.profile }}
+          path: |
+            .test_output/parser-ownership
+            obj/test_parser_spread_ownership
+            bin/nanoc_c
+            bin/nanoc-ffi
+          if-no-files-found: error
+          retention-days: 14

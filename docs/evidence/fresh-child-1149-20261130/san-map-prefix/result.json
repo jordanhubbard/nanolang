@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-child-1149-20261130/san-observer",
+    "map-prefix"
+  ],
+  "cwd": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-child-1149-20261130/san-source",
+  "exit": 1,
+  "seconds": 0.1603690200136043,
+  "deadline_seconds": 600,
+  "ASAN_OPTIONS": "detect_leaks=1",
+  "leaked_bytes": 428,
+  "leaked_allocations": 4,
+  "asan_or_ubsan_error": false,
+  "original_full_completion": false,
+  "observer_completion": true
+}

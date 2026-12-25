@@ -22,7 +22,7 @@ let rec append s1 s2 =
 
 let rec length = function
 | [] -> 0
-| _::s' -> succ (length s')
+| _::s' -> Stdlib.succ (length s')
 
 (** val substring : int -> int -> char list -> char list **)
 

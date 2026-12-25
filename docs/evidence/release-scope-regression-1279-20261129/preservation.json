@@ -1,0 +1,14 @@
+{
+  "all_original_python_test_methods_unchanged": true,
+  "original_methods": 25,
+  "added_methods": [
+    "ApprovedDeliveryScopeTest.test_delegated_shell_queries_complete_open_issues_and_prs"
+  ],
+  "removed_obsolete_inline_query_checks": [
+    "require_line 'gh issue list --repo \"$repo\" --state open'",
+    "require_line 'gh pr list --repo \"$repo\" --state open'"
+  ],
+  "remaining_original_workflow_assertions_unchanged": true,
+  "release_script_and_scope_product_unchanged": true,
+  "real_publication_executed": false
+}

@@ -1,0 +1,17 @@
+..............F...
+======================================================================
+FAIL: test_tree_hash_matches_the_actual_pinned_product (__main__.ReaderAdmissionTests.test_tree_hash_matches_the_actual_pinned_product)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/worktrees/darwin-publication-qkk55gi3/docs/evidence/current-platform-original-ba3309-20261130/test_reader.py", line 139, in test_tree_hash_matches_the_actual_pinned_product
+    self.assertEqual(v.git_tree_id(tree), expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '4b825dc642cb6eb9a060e54bf8d69288fbee4904' != '831bb69deba9d8c2ab086de8860321340e2a4f8e'
+- 4b825dc642cb6eb9a060e54bf8d69288fbee4904
++ 831bb69deba9d8c2ab086de8860321340e2a4f8e
+
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.345s
+
+FAILED (failures=1)

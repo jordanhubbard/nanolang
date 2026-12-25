@@ -1,0 +1,126 @@
+{
+  "files": [
+    {
+      "path": "src/eval.c",
+      "sha256": "bbf2b6683155a4fa240b69ef7fccc92a368944021d8f53d5c0ed6925f1dc3dfc",
+      "from_revision": "ddd3b5a4ff35678d1906c07c08fc6bbc39b041de"
+    },
+    {
+      "path": "src/eval/carrier_runtime.c",
+      "sha256": "f9fec9eee6a5b774963574e70df4afdd085e442e95983a9130c5c863f72656e8",
+      "from_revision": "ddd3b5a4ff35678d1906c07c08fc6bbc39b041de"
+    },
+    {
+      "path": "src/eval/carrier_runtime.h",
+      "sha256": "1534ff89302722ac6adfe9c0b239ae5d0d2909c0f09bd16575b46fc06c305f8a",
+      "from_revision": "ddd3b5a4ff35678d1906c07c08fc6bbc39b041de"
+    },
+    {
+      "path": "src/eval/carrier_values.c",
+      "sha256": "d789fa923d9b2e27473954ee7c3d8fb81d8d5bf7784b4cfe98a088a7b74fbcca",
+      "from_revision": "ddd3b5a4ff35678d1906c07c08fc6bbc39b041de"
+    },
+    {
+      "path": "src/eval/carrier_values.h",
+      "sha256": "b80eace8664e5a7747960326370b3d081e15e0c69eb1d4c433592b82eb1280ec",
+      "from_revision": "ddd3b5a4ff35678d1906c07c08fc6bbc39b041de"
+    },
+    {
+      "path": "src/nanoisa/nvm2c_shape.c",
+      "sha256": "c5c632a8f87f72a4662e26edd581a605a0eba7757d0e0b4e1549678fb36926e6",
+      "from_revision": "ddd3b5a4ff35678d1906c07c08fc6bbc39b041de"
+    },
+    {
+      "path": "tests/test_eval_caller_root_handoff.c",
+      "sha256": "72057dd3424159667f45bbae92463ab2a8b1926ccfbdd6b39ae3810c8718d2a1",
+      "from_revision": "ddd3b5a4ff35678d1906c07c08fc6bbc39b041de"
+    },
+    {
+      "path": "tests/support/ephemeral_array_cases.inc",
+      "sha256": "5384240d0c832fb7b3cc5104d5533e22f7eb241cd39cd0545e9f67aa6f09f5bd",
+      "from_revision": "ddd3b5a4ff35678d1906c07c08fc6bbc39b041de"
+    },
+    {
+      "path": "tests/shape_flow_probe.c",
+      "sha256": "1fb46b206bbda147f43d44e082f7faa2701ea7f25445391dbc3aea2f6baf7202",
+      "from_revision": "ddd3b5a4ff35678d1906c07c08fc6bbc39b041de"
+    },
+    {
+      "path": "tests/support/shape_flow_previous.inc",
+      "sha256": "dd7c24db9b6a7144f4b95cb8dfee2aa411d2fc9309144df8637d6566159af87f",
+      "from_revision": "ddd3b5a4ff35678d1906c07c08fc6bbc39b041de"
+    },
+    {
+      "path": "tests/test_shape_flow_scaling.py",
+      "sha256": "2dc3b27d83b3502d146c8dd0fc2e07d2d68da047020830fb09f9d25a21d93f9f",
+      "from_revision": "ddd3b5a4ff35678d1906c07c08fc6bbc39b041de"
+    }
+  ],
+  "remaining_C_difference_from_DDD": [
+    "src/nanovirt/codegen.c"
+  ],
+  "current_projection_preserved": true,
+  "puck_module_builder_preserved": true,
+  "normal_make_exit_code": 0,
+  "qualification": false,
+  "normal_target_count": 14,
+  "sanitizer_target_count": 11,
+  "projection_methods": 3,
+  "projection_exit_code": 0,
+  "sanitizer_run": {
+    "qualification": false,
+    "argv": [
+      "make",
+      "-f",
+      "Makefile.gnu",
+      "-j2",
+      "CFLAGS=-Wall -Wextra -Werror -std=c99 -g -O1 -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer",
+      "LDFLAGS=-fsanitize=address,undefined -lm -lcrypto",
+      "test-eval-caller-root-handoff",
+      "test-eval-carrier-values",
+      "test-eval-carrier-collection-scratch",
+      "test-eval-carrier-active-roots",
+      "test-eval-carrier-field-walk",
+      "test-eval-carrier-field-metadata",
+      "test-eval-carrier-pressure",
+      "test-eval-enum-list-values",
+      "test-carrier-scalar-list-values",
+      "test-carrier-legacy-list-values",
+      "test-eval-builtin-resolution"
+    ],
+    "cwd": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-product-recovery-20261129/san-source",
+    "ASAN_OPTIONS": "detect_leaks=1",
+    "deadline_seconds": 600,
+    "terminal": true,
+    "pid": 2856816,
+    "exit_code": 0,
+    "command_timeout": false,
+    "elapsed_seconds": 45.01180142800149
+  },
+  "logs": {
+    "focused-normal.stdout": {
+      "bytes": 64161,
+      "sha256": "30cc09c84900e00b60e69ac4cdee35245e020fd375d03a95776e6e3f0ce8e292"
+    },
+    "focused-normal.stderr": {
+      "bytes": 1616,
+      "sha256": "78ffb336c1f4acbd52a75362d8644419dc19bb63b20bcc6944e621807b87e54b"
+    },
+    "focused-sanitizers.stdout": {
+      "bytes": 66387,
+      "sha256": "d6918a65123bdc0eebca525b623c004b7693db9004280ef82d69f06c130baa7f"
+    },
+    "focused-sanitizers.stderr": {
+      "bytes": 103,
+      "sha256": "4e39acc5c792b80b12efe8cd573c61ae6d4bbb5b4db6ea112f70c9191024e72b"
+    },
+    "projection.stdout": {
+      "bytes": 12379,
+      "sha256": "c5c481d5c7b2d1927ec80d3f82cb5cc76e6b65142f89ef3427bf72795ec91a3f"
+    },
+    "projection.stderr": {
+      "bytes": 680,
+      "sha256": "802d9b082c003abce3e611d9ac038205c75c1a180195c0de0995e80fec2caa86"
+    }
+  }
+}

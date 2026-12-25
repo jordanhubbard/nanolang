@@ -1,0 +1,302 @@
+[
+  {
+    "name": "parser-ownership-xcode-27-cc-normal",
+    "artifact_id": 15369752583,
+    "zip_bytes": 3163596,
+    "zip_sha256": "c9c664e5b641cf454d2f1fedf0a50139aae9efc1f2d343a3c616cc85df0199f0",
+    "members": 12,
+    "raw_bytes": 24432183,
+    "revision": "0c4e087fb38aac92ffb13bfa949291b5d4f08d9a",
+    "source_inputs": 4035,
+    "cases": [
+      {
+        "case": "spread-identifier",
+        "iterations": 1,
+        "rejected": false
+      },
+      {
+        "case": "spread-nested",
+        "iterations": 1,
+        "rejected": false
+      },
+      {
+        "case": "spread-call",
+        "iterations": 1,
+        "rejected": false
+      },
+      {
+        "case": "spread-repeat",
+        "iterations": 128,
+        "rejected": false
+      },
+      {
+        "case": "spread-error",
+        "iterations": 1,
+        "rejected": true
+      }
+    ],
+    "images": {
+      "bin/nanoc_c": {
+        "bytes": 12854120,
+        "sha256": "833458ada1b84867fd9eb38e2689f63d98668ea054818d6668b6244f5e994d77",
+        "magic": "cffaedfe",
+        "asan": false,
+        "ubsan": false
+      },
+      "bin/nanoc-ffi": {
+        "bytes": 36552,
+        "sha256": "6c98374eab10d8d08e0ab2df374b4525003a947aff567d0722936db1284a4200",
+        "magic": "cffaedfe",
+        "asan": false,
+        "ubsan": false
+      },
+      "obj/test_parser_spread_ownership": {
+        "bytes": 10302736,
+        "sha256": "e14856cb3fcde2cd6241280414042a217bdea5c7e0d7a48778e2a21879a3a166",
+        "magic": "cffaedfe",
+        "asan": false,
+        "ubsan": false
+      }
+    }
+  },
+  {
+    "name": "parser-ownership-ubuntu-24.04-clang-normal",
+    "artifact_id": 15369702726,
+    "zip_bytes": 9022338,
+    "zip_sha256": "9ec03ed07bb16500e9fa529ee7edfb49d84700a322ca39d93efcd603b2e6366b",
+    "members": 12,
+    "raw_bytes": 36728714,
+    "revision": "0c4e087fb38aac92ffb13bfa949291b5d4f08d9a",
+    "source_inputs": 4035,
+    "cases": [
+      {
+        "case": "spread-identifier",
+        "iterations": 1,
+        "rejected": false
+      },
+      {
+        "case": "spread-nested",
+        "iterations": 1,
+        "rejected": false
+      },
+      {
+        "case": "spread-call",
+        "iterations": 1,
+        "rejected": false
+      },
+      {
+        "case": "spread-repeat",
+        "iterations": 128,
+        "rejected": false
+      },
+      {
+        "case": "spread-error",
+        "iterations": 1,
+        "rejected": true
+      }
+    ],
+    "images": {
+      "bin/nanoc_c": {
+        "bytes": 21585984,
+        "sha256": "077190e462663b23769c00f5dcf164013864e6951f5bdb4d27b126f2228b13a3",
+        "magic": "7f454c46",
+        "asan": false,
+        "ubsan": false
+      },
+      "bin/nanoc-ffi": {
+        "bytes": 43256,
+        "sha256": "40d6b323a0a1f0bb94431c4fcae559b2161fdb036c31c0b96cb29898a317e47f",
+        "magic": "7f454c46",
+        "asan": false,
+        "ubsan": false
+      },
+      "obj/test_parser_spread_ownership": {
+        "bytes": 13897896,
+        "sha256": "30696a475d9f98f38e5e2968379b17891e86476756518ecb2c17cbd215440ef7",
+        "magic": "7f454c46",
+        "asan": false,
+        "ubsan": false
+      }
+    }
+  },
+  {
+    "name": "parser-ownership-ubuntu-24.04-clang-san",
+    "artifact_id": 15368503738,
+    "zip_bytes": 18489388,
+    "zip_sha256": "a587e68d0c515d056c4bb5ace7ed7e8e02d009cd08764ecc1d6d5035bc633c06",
+    "members": 12,
+    "raw_bytes": 67096157,
+    "revision": "0c4e087fb38aac92ffb13bfa949291b5d4f08d9a",
+    "source_inputs": 4035,
+    "cases": [
+      {
+        "case": "spread-identifier",
+        "iterations": 1,
+        "rejected": false
+      },
+      {
+        "case": "spread-nested",
+        "iterations": 1,
+        "rejected": false
+      },
+      {
+        "case": "spread-call",
+        "iterations": 1,
+        "rejected": false
+      },
+      {
+        "case": "spread-repeat",
+        "iterations": 128,
+        "rejected": false
+      },
+      {
+        "case": "spread-error",
+        "iterations": 1,
+        "rejected": true
+      }
+    ],
+    "images": {
+      "bin/nanoc_c": {
+        "bytes": 40935128,
+        "sha256": "3e2c104267a891f1b773ee7c53da2cc3c88dd97f851e4486839dc0ac514a3ca7",
+        "magic": "7f454c46",
+        "asan": true,
+        "ubsan": true
+      },
+      "bin/nanoc-ffi": {
+        "bytes": 1723624,
+        "sha256": "95ac36ce886ef34e2e6a48268f7bc55eb233f20fce6f56d040cd57e8cb16bf95",
+        "magic": "7f454c46",
+        "asan": true,
+        "ubsan": true
+      },
+      "obj/test_parser_spread_ownership": {
+        "bytes": 23221656,
+        "sha256": "0f1f6777b34a2fb9c9e7639e5b8c45091d5accda2559a4ed78a7c259012bcdad",
+        "magic": "7f454c46",
+        "asan": true,
+        "ubsan": true
+      }
+    }
+  },
+  {
+    "name": "parser-ownership-ubuntu-24.04-gcc-san",
+    "artifact_id": 15368453862,
+    "zip_bytes": 23158377,
+    "zip_sha256": "138bc69b30013b850a086e9814f5fbfc5016e2d91624dc6ffd4c51879df83ff5",
+    "members": 12,
+    "raw_bytes": 101374024,
+    "revision": "0c4e087fb38aac92ffb13bfa949291b5d4f08d9a",
+    "source_inputs": 4035,
+    "cases": [
+      {
+        "case": "spread-identifier",
+        "iterations": 1,
+        "rejected": false
+      },
+      {
+        "case": "spread-nested",
+        "iterations": 1,
+        "rejected": false
+      },
+      {
+        "case": "spread-call",
+        "iterations": 1,
+        "rejected": false
+      },
+      {
+        "case": "spread-repeat",
+        "iterations": 128,
+        "rejected": false
+      },
+      {
+        "case": "spread-error",
+        "iterations": 1,
+        "rejected": true
+      }
+    ],
+    "images": {
+      "bin/nanoc_c": {
+        "bytes": 67062528,
+        "sha256": "4a517b174143bab48eef6e436d934a7e3813cdd624259c2e0a3837057199965b",
+        "magic": "7f454c46",
+        "asan": true,
+        "ubsan": true
+      },
+      "bin/nanoc-ffi": {
+        "bytes": 191232,
+        "sha256": "a2d81057e5467ae059824661dfbec1fd7035fcc22b27407aa2710bd5941b8b00",
+        "magic": "7f454c46",
+        "asan": true,
+        "ubsan": true
+      },
+      "obj/test_parser_spread_ownership": {
+        "bytes": 32904832,
+        "sha256": "7576b13eddf262086f8bab587da5f4d7301e99f1006606d5ac42c686147897f6",
+        "magic": "7f454c46",
+        "asan": true,
+        "ubsan": true
+      }
+    }
+  },
+  {
+    "name": "parser-ownership-ubuntu-24.04-gcc-normal",
+    "artifact_id": 15367869572,
+    "zip_bytes": 12499473,
+    "zip_sha256": "2d7bd5eac229f5e61c05323dc4a3352182e32e1bd2c861c8a8fa78e2da3773cc",
+    "members": 12,
+    "raw_bytes": 45609070,
+    "revision": "0c4e087fb38aac92ffb13bfa949291b5d4f08d9a",
+    "source_inputs": 4035,
+    "cases": [
+      {
+        "case": "spread-identifier",
+        "iterations": 1,
+        "rejected": false
+      },
+      {
+        "case": "spread-nested",
+        "iterations": 1,
+        "rejected": false
+      },
+      {
+        "case": "spread-call",
+        "iterations": 1,
+        "rejected": false
+      },
+      {
+        "case": "spread-repeat",
+        "iterations": 128,
+        "rejected": false
+      },
+      {
+        "case": "spread-error",
+        "iterations": 1,
+        "rejected": true
+      }
+    ],
+    "images": {
+      "bin/nanoc_c": {
+        "bytes": 27801168,
+        "sha256": "e4abe18c96f66661371c05651c0a7b7932eba09ce94f6324c913ff2ada28b84e",
+        "magic": "7f454c46",
+        "asan": false,
+        "ubsan": false
+      },
+      "bin/nanoc-ffi": {
+        "bytes": 52608,
+        "sha256": "b116c9b3b93a56350cd74c0ebd4747cf732f87fb4bc4dfd89dedc44cc5ebc081",
+        "magic": "7f454c46",
+        "asan": false,
+        "ubsan": false
+      },
+      "obj/test_parser_spread_ownership": {
+        "bytes": 16554032,
+        "sha256": "1cbcaf2e5607a69bd4e9a5e46e2ea7092dfaa2eb42b22d31eb5138170674b943",
+        "magic": "7f454c46",
+        "asan": false,
+        "ubsan": false
+      }
+    }
+  }
+]

@@ -1,0 +1,58 @@
+# I preserve process results, child status and borrowed pipe text snapshots.
+module "modules/std/process.nano" as p
+
+fn churn(limit: int) -> int {
+    let mut i: int = 0
+    while (< i limit) {
+        let value: string = (+ "process-churn" (int_to_string i))
+        assert (> (str_length value) 12)
+        set i (+ i 1)
+    }
+    return i
+}
+shadow churn { assert (== (churn 3) 3) }
+
+fn main() -> int {
+    let captured: p.Output = (p.run "printf out; printf err >&2; exit 7")
+    let empty: p.Output = (p.run "true")
+    assert (== captured.code 7)
+    assert (== captured.stdout "out")
+    assert (== captured.stderr "err")
+    assert (== empty.code 0)
+    assert (== (p.exec "exit 7") 1792)
+    let pid: int = (p.spawn "exit 9")
+    assert (> pid 0)
+    let pause: p.Output = (p.run "sleep 0.1")
+    assert (== pause.code 0)
+    assert (== (p.is_running pid) 0)
+    assert (== (p.is_running pid) 0)
+    assert (== (p.wait pid) 9)
+    assert (== (p.is_running pid) -1)
+    assert (== (p.wait pid) -1)
+    let pipes: array<string> = (p.spawn_with_pipes "printf first; printf second >&2")
+    assert (== (array_length pipes) 3)
+    let child: int = (string_to_int (at pipes 0))
+    let out_fd: int = (string_to_int (at pipes 1))
+    let err_fd: int = (string_to_int (at pipes 2))
+    assert (> child 0)
+    assert (== (p.wait child) 0)
+    let first: string = (p.fd_read_available out_fd)
+    let second: string = (p.fd_read_available err_fd)
+    assert (== (p.fd_close out_fd) 0)
+    assert (== (p.fd_close err_fd) 0)
+    assert (== (p.fd_close out_fd) -1)
+    assert (== first "first")
+    assert (== second "second")
+    let sleeping: int = (p.spawn "exec sleep 30")
+    assert (> sleeping 0)
+    assert (== (p.kill_group sleeping 15) 0)
+    assert (== (p.wait sleeping) -15)
+    assert (== (p.kill_group -1 15) -1)
+    assert (== (p.fd_read_available -1) "")
+    assert (== (p.fd_close -1) -1)
+    assert (== (churn 8000) 8000)
+    assert (== captured.stdout "out")
+    assert (== first "first")
+    return 0
+}
+shadow main { assert (== (main) 0) }

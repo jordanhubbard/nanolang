@@ -28,6 +28,10 @@ def proposed_payload(observed, policy):
             or observed.get('source') != policy['repository'] or observed.get('target') != 'branch'):
         raise ValueError('I require the exact declared repository branch ruleset.')
     required = policy['required_contexts']
+    retired = policy.get('retired_contexts', [])
+    if (not isinstance(retired, list) or any(not isinstance(name, str) or not name.strip() for name in retired)
+            or len(retired) != len(set(retired)) or set(retired) & set(required)):
+        raise ValueError('I require disjoint, unique retired and retained contexts.')
     if (not required or any(not isinstance(name, str) or not name.strip() for name in required)
             or len(required) != len(set(required))):
         raise ValueError('I require a nonempty unique declared context list.')
@@ -36,6 +40,7 @@ def proposed_payload(observed, policy):
     if len(existing) != len(set(existing)):
         raise ValueError('I require unique existing check contexts before review.')
     checks = status_rule(payload)['parameters']['required_status_checks']
+    checks[:] = [row for row in checks if row['context'] not in retired]
     checks.extend({'context': name} for name in required if name not in existing)
     return payload
 
@@ -47,8 +52,9 @@ def audit(observed, policy, checks=None):
               'ruleset_id': policy['ruleset_id'], 'repository': policy['repository'],
               'declared_context_count': len(declared), 'observed_context_count': len(actual),
               'missing_required_contexts': sorted(declared - actual),
-              'additional_observed_contexts': sorted(actual - declared),
-              'ruleset_matches_declared_minimum': declared <= actual,
+              'additional_observed_contexts': sorted(actual - declared - set(policy.get('retired_contexts', []))),
+              'retired_contexts_still_required': sorted(actual & set(policy.get('retired_contexts', []))),
+              'ruleset_matches_declared_minimum': declared <= actual and not actual.intersection(policy.get('retired_contexts', [])),
               'owner_approval_required_for_application': True,
               'blocking_policy_prerequisites': policy['blocking_policy_prerequisites'],
               'native_lifecycle_qualified': False}
