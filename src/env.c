@@ -356,12 +356,7 @@ static void env_free_value(Value v) {
         return;
     }
     if (v.type == VAL_FUNCTION) {
-        if (v.as.function_val.function_name) {
-            free((char*)v.as.function_val.function_name);
-        }
-        if (v.as.function_val.signature) {
-            free_function_signature(v.as.function_val.signature);
-        }
+        free_function_value(v);
         return;
     }
 }
@@ -2735,14 +2730,35 @@ bool function_signatures_equal(FunctionSignature *a, FunctionSignature *b) {
 
 /* Create a function value */
 Value create_function(const char *function_name, FunctionSignature *signature) {
-    Value val;
-    val.type = VAL_FUNCTION;
-    val.is_return = false;
-    val.is_break = false;
-    val.is_continue = false;
+    Value val = {.type = VAL_FUNCTION};
     val.as.function_val.function_name = strdup(function_name);
     val.as.function_val.signature = signature;
     return val;
+}
+
+Value copy_function_value(Value value) {
+    Value copy = create_function(value.as.function_val.function_name,
+        copy_function_signature(value.as.function_val.signature));
+    copy.as.function_val.closure = value.as.function_val.closure;
+    if (copy.as.function_val.closure) copy.as.function_val.closure->owners++;
+    return copy;
+}
+
+void free_function_value(Value value) {
+    free(value.as.function_val.function_name);
+    free_function_signature(value.as.function_val.signature);
+    if (value.as.function_val.closure)
+        release_eval_closure(value.as.function_val.closure);
+}
+
+void release_eval_closure(EvalClosure *closure) {
+    if (--closure->owners) return;
+    for (int i = 0; i < closure->count; i++) {
+        Value capture = closure->values[i];
+        if (capture.type == VAL_STRING) free(capture.as.string_val);
+        if (capture.type == VAL_FUNCTION) free_function_value(capture);
+    }
+    free(closure);
 }
 
 /* Create tuple value */
@@ -2765,9 +2781,7 @@ Value create_tuple(Value *elements, int element_count) {
                 val.as.tuple_val->elements[i].as.string_val = strdup(elements[i].as.string_val);
             } else if (elements[i].type == VAL_FUNCTION) {
                 /* I retain tuple callbacks beyond their source call frame. */
-                val.as.tuple_val->elements[i] = create_function(
-                    elements[i].as.function_val.function_name,
-                    copy_function_signature(elements[i].as.function_val.signature));
+                val.as.tuple_val->elements[i] = copy_function_value(elements[i]);
             }
         }
     } else {
@@ -2786,8 +2800,7 @@ void free_tuple(TupleValue *tuple) {
         if (tuple->elements[i].type == VAL_STRING && tuple->elements[i].as.string_val) {
             free(tuple->elements[i].as.string_val);
         } else if (tuple->elements[i].type == VAL_FUNCTION) {
-            free(tuple->elements[i].as.function_val.function_name);
-            free_function_signature(tuple->elements[i].as.function_val.signature);
+            free_function_value(tuple->elements[i]);
         }
     }
     

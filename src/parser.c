@@ -6268,6 +6268,11 @@ void free_ast(ASTNode *node) {
             break;
         case AST_FUNCTION:
             free(node->as.function.name);
+            for (int i = 0; i < node->as.function.capture_count; i++) {
+                free(node->as.function.captures[i].name);
+                free_payload_type_info(node->as.function.captures[i].type_info);
+            }
+            free(node->as.function.captures);
             for (int i = 0; i < node->as.function.param_count; i++) {
                 free(node->as.function.params[i].name);
                 if (node->as.function.params[i].struct_type_name) {

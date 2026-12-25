@@ -186,6 +186,7 @@ struct Value {
         struct {
             char *function_name;       /* Name of the function */
             struct FunctionSignature *signature;  /* Function signature */
+            struct EvalClosure *closure;
         } function_val;  /* Function values */
         TupleValue *tuple_val;  /* Tuple values */
     } as;
@@ -269,6 +270,20 @@ typedef struct {
     FunctionSignature *fn_sig;   /* For TYPE_FUNCTION: function signature */
     TypeInfo *type_info;     /* For generic types: Result<int, string> */
 } Parameter;
+
+typedef struct {
+    char *name;
+    Type type;
+    TypeInfo *type_info;
+    bool is_mut;
+} LexicalCapture;
+
+static inline bool legacy_capture_supported(const LexicalCapture *capture) {
+    return !capture->is_mut &&
+        (capture->type == TYPE_INT || capture->type == TYPE_U8 ||
+         capture->type == TYPE_BOOL || capture->type == TYPE_FLOAT ||
+         capture->type == TYPE_STRING || capture->type == TYPE_FUNCTION);
+}
 
 /* AST node structure */
 struct ASTNode {
@@ -401,6 +416,8 @@ struct ASTNode {
             bool is_pure;    /* pure fn: no mutation, no I/O, only pure callees */
             char **effect_names;  /* Algebraic effects this fn may perform: ["IO", "Err"] */
             int   effect_count;
+            LexicalCapture *captures; /* Owned checked free bindings of an anonymous function. */
+            int capture_count;
         } function;
         struct {
             char *function_name;
@@ -703,6 +720,14 @@ typedef struct {
     int    effect_count;
 } Function;
 
+typedef struct EvalClosure {
+    size_t owners;
+    int count;
+    const LexicalCapture *captures;
+    Function function;
+    Value values[];
+} EvalClosure;
+
 /* Struct definition entry */
 typedef struct {
     char *name;
@@ -928,6 +953,7 @@ typedef struct {
     const char *profile_flamegraph_path; /* --profile-runtime <path>: write flamegraph .nano.prof (NULL = <input>.nano.prof) */
     bool suppress_shadow_warnings;  /* Suppress missing shadow test warnings (for test harnesses) */
     bool retain_reload_tokens;      /* Keep declaration tokens for REPL imports. */
+    bool needs_legacy_capture_ffi;   /* Native root or dependency contains a captured lambda. */
     bool gpu_target;               /* --target ptx: suppress main() requirement and shadow warnings */
 
     /* Algebraic effects registry (opaque pointer; cast to EffectRegistry* in effects.c) */
@@ -1016,6 +1042,7 @@ bool run_shadow_tests(ASTNode *program, Environment *env, bool verbose);
 /* Interpreter */
 bool run_program(ASTNode *program, Environment *env);
 Value call_function(const char *name, Value *args, int arg_count, Environment *env);
+Value call_function_value(Value callable, Value *args, int arg_count, Environment *env);
 /* REPL support */
 Value repl_eval_node(ASTNode *node, Environment *env);
 /* I identify fresh callable results that the display caller must release. */
@@ -1167,6 +1194,9 @@ void nl_record_own_names(StructValue *record);
 Value create_union(const char *union_name, int variant_index, const char *variant_name, 
                    char **field_names, Value *field_values, int field_count);
 Value create_function(const char *function_name, FunctionSignature *signature);
+Value copy_function_value(Value value);
+void free_function_value(Value value);
+void release_eval_closure(EvalClosure *closure);
 
 /* Function signature helpers */
 FunctionSignature *create_function_signature(Type *param_types, int param_count, Type return_type);

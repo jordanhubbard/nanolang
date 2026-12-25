@@ -1501,6 +1501,24 @@ static void build_expr(WorkList *list, ASTNode *expr, Environment *env) {
             break;
             
         case AST_IDENTIFIER: {
+            const char *getter = legacy_callable_getter(env, expr->checked_global);
+            if (getter) {
+                emit_formatted(list, "%s()", getter);
+                break;
+            }
+            if (expr->lambda_definition && expr->lambda_definition->as.function.capture_count) {
+                ASTNode *function = expr->lambda_definition;
+                emit_formatted(list, "__nl_make_%s(", function->as.function.name);
+                for (int i = 0; i < function->as.function.capture_count; i++) {
+                    if (i) emit_literal(list, ", ");
+                    const char *name = function->as.function.captures[i].name;
+                    if (in_effect_handler)
+                        name = effect_capture_name(name, expr->line, expr->column);
+                    emit_literal(list, native_local_name(list, name));
+                }
+                emit_literal(list, ")");
+                break;
+            }
             if (expr->contextual_func_name) {
                 emit_formatted(list, "nl_%s", expr->contextual_func_name);
                 break;
@@ -1985,6 +2003,18 @@ static void build_expr(WorkList *list, ASTNode *expr, Environment *env) {
         }
         
         case AST_CALL: {
+            if (expr->checked_global && legacy_callable_getter(env, expr->checked_global)) {
+                ASTNode callee = {0};
+                callee.type = AST_IDENTIFIER;
+                callee.checked_global = expr->checked_global;
+                callee.as.identifier = expr->as.call.name;
+                ASTNode call = *expr;
+                call.checked_global = NULL;
+                call.as.call.name = NULL;
+                call.as.call.func_expr = &callee;
+                build_expr(list, &call, env);
+                break;
+            }
             if (expr->as.call.borrow_mode) {
                 emit_literal(list, "(&(");
                 build_expr(list, expr->as.call.args[0], env);
@@ -2910,6 +2940,18 @@ static void build_expr(WorkList *list, ASTNode *expr, Environment *env) {
         }
         
         case AST_MODULE_QUALIFIED_CALL: {
+            if (legacy_callable_getter(env, expr->checked_global)) {
+                ASTNode callee = {0};
+                callee.type = AST_IDENTIFIER;
+                callee.checked_global = expr->checked_global;
+                callee.as.identifier = expr->as.module_qualified_call.function_name;
+                ASTNode call = {.type = AST_CALL, .line = expr->line, .column = expr->column};
+                call.as.call.func_expr = &callee;
+                call.as.call.args = expr->as.module_qualified_call.args;
+                call.as.call.arg_count = expr->as.module_qualified_call.arg_count;
+                build_expr(list, &call, env);
+                break;
+            }
             /* Module-qualified function call: (Module.function args...) */
             const char *module_alias = expr->as.module_qualified_call.module_alias;
             const char *function_name = expr->as.module_qualified_call.function_name;
@@ -3138,6 +3180,11 @@ static void build_expr(WorkList *list, ASTNode *expr, Environment *env) {
         }
         
         case AST_FIELD_ACCESS: {
+            const char *getter = legacy_callable_getter(env, expr->checked_global);
+            if (getter) {
+                emit_formatted(list, "%s()", getter);
+                break;
+            }
             ASTNode *literal = env_qualified_import_literal(env, expr);
             if (literal) {
                 build_expr(list, literal, env);

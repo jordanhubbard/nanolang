@@ -5052,6 +5052,10 @@ test-eval-call-arguments: $(COMPILER_C) $(INTERPRETER) nano_virt nano_vm
 	@NANO_NATIVE_TEST_CC="$(or $(NANO_NATIVE_TEST_CC),$(CC) $(if $(filter Linux,$(UNAME_S)),-no-pie))" \
 		python3 -m unittest -v tests.test_eval_call_arguments
 
+.PHONY: test-legacy-lexical-captures
+test-legacy-lexical-captures: $(COMPILER_C)
+	NANOLANG_TEST_BIN_DIR="$(abspath $(BIN_DIR))" NANO_CC="$(CC)" NANO_PRINT_STATEMENT_COMPILERS=nanoc_c NANO_PRINT_LEGACY_CAPTURE=1 python3 -m unittest -v tests.test_legacy_print_statements
+
 .PHONY: test-native-call-argument-order
 test-native-call-argument-order: $(COMPILER_C) $(INTERPRETER) nano_virt nano_vm
 	@python3 -m unittest tests.test_native_call_argument_order

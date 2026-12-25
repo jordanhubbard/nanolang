@@ -52,6 +52,49 @@ typedef struct {
 static _Thread_local TypeChecker *active_statement_checker;
 static _Thread_local ASTNode *active_lexical_scope;
 
+typedef struct CaptureCheck {
+    struct CaptureCheck *outer;
+    ASTNode *function;
+    int first_local;
+} CaptureCheck;
+
+static _Thread_local CaptureCheck *active_capture_check;
+
+/* I record a free binding in every intervening lambda that must carry it. */
+static void check_lexical_capture(Environment *env, Symbol *binding) {
+    if (!active_capture_check || !binding || binding->is_global ||
+        binding->global_declaration || binding->from_c_header || !binding->def_line)
+        return;
+    int index = (int)(binding - env->symbols);
+    for (CaptureCheck *check = active_capture_check;
+         check && index < check->first_local; check = check->outer) {
+        ASTNode *function = check->function;
+        int count = function->as.function.capture_count;
+        LexicalCapture *captures = function->as.function.captures;
+        int i = 0;
+        while (i < count && strcmp(captures[i].name, binding->name)) i++;
+        env->needs_legacy_capture_ffi = true;
+        if (i < count) continue;
+        captures = realloc(captures, (size_t)(count + 1) * sizeof(*captures));
+        if (!captures) {
+            fprintf(stderr, "I cannot allocate my lexical capture list.\n");
+            exit(EXIT_FAILURE);
+        }
+        captures[count] = (LexicalCapture){
+            .name = strdup(binding->name),
+            .type = binding->type,
+            .type_info = copy_payload_type_info(binding->type_info),
+            .is_mut = binding->is_mut,
+        };
+        if (!captures[count].name) {
+            fprintf(stderr, "I cannot retain my lexical capture name.\n");
+            exit(EXIT_FAILURE);
+        }
+        function->as.function.captures = captures;
+        function->as.function.capture_count++;
+    }
+}
+
 static char *typeinfo_to_monomorphized_generic_name(TypeInfo *info);
 
 char *typeinfo_to_generic_arg_name(TypeInfo *param) {
@@ -3300,7 +3343,10 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
                 if (active_statement_checker) nested = *active_statement_checker;
                 nested.env = env;
                 nested.has_error = false;
+                CaptureCheck captures = {active_capture_check, expr->lambda_definition, first};
+                active_capture_check = &captures;
                 check_statement(&nested, expr->lambda_definition);
+                active_capture_check = captures.outer;
                 bound_scope_symbols(env, first, expr->lambda_definition->as.function.body);
                 check_function_ownership(env, expr->lambda_definition, &nested.has_error);
                 if (nested.has_error) {
@@ -3333,6 +3379,7 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
                 );
                 return TYPE_UNKNOWN;
             }
+            check_lexical_capture(env, sym);
             sym->is_used = true;  /* Mark variable as used */
             
             return (sym->type == TYPE_BORROW_SHARED || sym->type == TYPE_BORROW_MUT) ? TYPE_STRUCT : sym->type;
@@ -3784,6 +3831,7 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
                 expr->checked_global = binding ? binding->global_declaration : NULL;
                 expr->checked_function_name = binding == NULL;
                 if (binding) {
+                    check_lexical_capture(env, binding);
                     binding->is_used = true;
                     if (binding->type != TYPE_FUNCTION) {
                         emit_context_error("E001 TYPE MISMATCH", expr->line, expr->column, 1,
@@ -7073,6 +7121,7 @@ static Type check_statement_impl(TypeChecker *tc, ASTNode *stmt) {
 
         case AST_SET: {
             Symbol *sym = env_get_var_visible_at(tc->env, stmt->as.set.name, stmt->line, stmt->column);
+            check_lexical_capture(tc->env, sym);
             stmt->checked_global = NULL;
             stmt->as.set.qualified_global = false;
             bool qualified_global = false;

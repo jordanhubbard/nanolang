@@ -5265,3 +5265,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T15:10:55Z] I reproduce the historical STRING operand acceptance, verify refusal and prior-output preservation with fresh C providers, and retain the remaining platform and index gates (#1084, #1837). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T15:17:14Z] I preserve native map lookup misses for raw void keys and retain the original four-pair Linux/Darwin qualification evidence (#1083). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T15:21:03Z] I publish the verified computed-call replay archive and record the original roadmap provenance (#1086) (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-25T15:23:02Z] I retain returned lexical captures through legacy C-seed shadows and native publication (task:01a274ef, by:Software Engineer/software_engineer)
