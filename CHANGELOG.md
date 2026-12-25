@@ -5210,3 +5210,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T11:16:35Z] I preserve prior NanoISA output for unsupported byte-array arithmetic and retain exact INT, FLOAT, and STRING array result kinds. (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T11:19:06Z] I retain exact scalar math host contracts through both NanoISA frontends and C AOT (#1092). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T11:23:04Z] I reuse runtime-format scan locals and preserve ordered raw operand conversion in direct C and NanoISA (#1097). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-25T11:25:47Z] I keep LLVM symbolization local in my native array-adapter controls and retain the 60-second deadline and function-type diagnostic (#1827). (task:01a2ace8, by:Software Engineer/software_engineer)
