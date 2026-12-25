@@ -68,6 +68,8 @@ records the download, checksum, package metadata and Debian quickstart.
 - [x] Under #1048 I distinguish the existing #1718 `lexical_string` test failure from resource starvation. My hosted compiler-contracts job passes, and my hosted contract-effects job reaches the string-return assertion. Both record zero OOM kills and CPU throttling.
 
 - [x] I align the main-based CI workflow test with the retired coverage jobs under #1661, keeping the existing sanitizer checks. I run the workflow contract in Build and Test before compiler build.
+- [x] Under [#1841](https://github.com/jordanhubbard/nanolang/issues/1841), I align my C-seed projection test with my earlier match-arm diagnostic for a nested nominal record conflict. On Ubuntu 24.04 x86-64, I reproduce both original failures and pass all seven projection tests, including the checks that I suppress shadows and preserve the native destination state.
+- [ ] I verify the required Ubuntu Build and Test job for [PR #1597](https://github.com/jordanhubbard/nanolang/pull/1597) after integrating my #1841 correction.
 
 ## My repository storage cleanup (#1678)
 

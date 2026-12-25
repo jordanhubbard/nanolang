@@ -5289,3 +5289,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T14:57:19Z] I preserve imported record annotations beside same-named local enums in both C producers (task:01a2ad95, by:Software Engineer/software_engineer)
 
 - [2026-12-25T21:22:49Z] I reconcile my work branch with main and preserve my declared-owner and nominal collision checks (#1840). (task:01a2af14, by:Software Engineer/software_engineer)
+- [2026-12-25T23:04:56Z] I check the nominal match-arm diagnostic before shadow execution or native output publication (#1841). (task:01a2af70, by:Software Engineer/software_engineer)
