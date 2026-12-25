@@ -52,6 +52,13 @@ fn local_combine(a: int, b: int, c: int) -> int {
 
 shadow local_combine { assert (== (local_combine 1 2 3) 123) }
 
+fn choose() -> fn(int, int, int) -> int {
+    set trace (+ (* trace 10) 4)
+    return local_combine
+}
+
+shadow choose { assert (== ((choose) 1 2 3) 123) }
+
 fn main() -> int {
     set trace 0
     assert (== (local_combine (first) (second) (third)) 123)
@@ -68,6 +75,9 @@ fn main() -> int {
     set trace 0
     assert (== (local_combine (helper.combine (first) (second) (third)) (first) (second)) 12312)
     assert (== trace 12312)
+    set trace 0
+    assert (== ((choose) (first) (second) (third)) 123)
+    assert (== trace 4123)
     return 0
 }
 

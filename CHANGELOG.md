@@ -5248,3 +5248,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T14:05:00Z] I record verified Linux Stage 1 and Stage 2 bootstrap, mandatory shadow, and Clang/GCC AOT scalar math qualification evidence for #1092 and link the current platform run. (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T14:09:29Z] I verify my existing string contracts through both fresh Ubuntu 24.04 stages and record the pending hosted gate (#1106). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T14:12:20Z] I record the checksummed four-route corpus replay and verified fresh Linux typed-call results for #1104. (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-25T14:25:21Z] I replay computed C call sequencing with fresh GCC and Clang providers and check that the callee precedes the first operand (task:01a274ef, by:Software Engineer/software_engineer)
