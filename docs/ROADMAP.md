@@ -90,6 +90,8 @@ records the download, checksum, package metadata and Debian quickstart.
 - [x] I retain FLOAT metadata, check one ANY operand and lower its value once to CAST_FLOAT. I preserve lexical callees and use my existing consumer conversions and fallback.
 - [ ] I verify the unchanged output and binary64, fallback and refusal controls through both C routes, both fresh stages, NanoVM and sanitized C AOT. I keep complete original-corpus and integrated Linux and Apple qualification under [#1081](https://github.com/jordanhubbard/nanolang/issues/1081).
   - [x] I pass ten Linux methods through my C routes and my C-created Nano compiler. My VM and ASan/UBSan C AOT runs match the original output at `-O0` and `-O2`. My direct C seed retains its original `42` spelling for the float, and my NanoISA routes retain `42.0`.
+  - [x] I pass my C parser, C typechecker, both array alias gates and my full translator gate on Linux. With `addr2line`, my translator reports 2,479 execution assertions, 3,334 shape checks and 492 callable checks with zero failures.
+- [ ] I investigate the local LLVM 18 symbolizer timeouts in two native array-adapter refusal controls under [#1827](https://github.com/jordanhubbard/nanolang/issues/1827). Both adapter methods pass with `addr2line` under the original sanitizer assertions.
 
 ## My runtime-template format source routes (#1097)
 
