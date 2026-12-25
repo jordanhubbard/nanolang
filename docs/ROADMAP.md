@@ -72,6 +72,12 @@ records the download, checksum, package metadata and Debian quickstart.
 - [x] I port my standalone `TOKEN_NOT` with value `!` from [draft #1111](https://github.com/jordanhubbard/nanolang/pull/1111) under #1081. My lexer shadows check adjacent operators and a terminal bang. My parser shadows check the canonical `not` identity for four unary spellings. I retain my separate effect-row parser and checker rules.
 - [x] I verify logical negation, wrong-typed operands, prior-output preservation and the unchanged whole fixture through my native C seed and my VM seed, including sanitized native execution of the VM seed products.
 - [ ] I require the current-tree fresh Stage 1 and Stage 2 results for the same controls, with both native and VM execution. I retain my original selection, deadlines and complete component gates. The Ubuntu 26.04 host refuses compiler input capture under [#1157](https://github.com/jordanhubbard/nanolang/issues/1157). I use the qualified Ubuntu 24.04 GCC/binutils pair for a local replay.
+## My scalar array sort source routes (#1109)
+
+- [x] I retain the two original failures and the unchanged whole fixture in my [array sort contract](SOURCE_ARRAY_SORT_CONTRACT.md).
+- [ ] I carry exact scalar and nominal element identity from the source checker through native storage analysis. I admit the closed `vm_array_sort` builtin and keep its generated programs free of a foreign host descriptor.
+- [ ] I run the original fixture, checker entry assertions, independent source/VM/sanitized-native controls, and the original C/alias/translator gates.
+- [ ] I qualify sorting through both fresh stages on Linux and Apple. I keep the original-route selections and budgets under #1081.
 
 ## My binary-string source routes (#1114)
 
