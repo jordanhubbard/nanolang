@@ -4649,3 +4649,7 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-24T21:13:36Z] I restore my qualified Apple ld 27106.1 response grammar on the blocking sanitizer candidate (#980, #1053). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-24T22:18:34Z] I share the five verified source-borrow fixture producers within one blocking sanitizer shard (#1790, #1053). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-24T22:23:08Z] I keep verified seed host-library generations during guarded bootstrap on PR #1752. (task:01a2aa03, by:Software Engineer/software_engineer)
+- [2026-12-24T09:42:33Z] I share one instrumented evaluator fixture between the full evaluator and focused HashMap tests (#1753). (task:01a2a6ae, by:Software Engineer/software_engineer)
+- [2026-12-25T01:50:12Z] I escape GNU alignment keywords in my C seed and keep private local names distinct from foreign function symbols. (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-25T02:17:28Z] I preserve GNU complex operator spellings as legal NanoLang locals and parameters in C-seed native emission (#1254). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-25T06:50:35Z] I reconcile the blocking sanitizer candidate with the main evaluator and native keyword changes and retain two exact six-shard failure replays (#1053). (task:01a274ef, by:Software Engineer/software_engineer)
