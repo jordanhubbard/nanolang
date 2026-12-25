@@ -103,6 +103,13 @@ records the download, checksum, package metadata and Debian quickstart.
 - [ ] Under [#1818](https://github.com/jordanhubbard/nanolang/issues/1818) I retain detached string elements in a sorted array through writes in my C seed shadow interpreter. At `8a74e6478` the second read of the sorted tail fails after writes to both arrays.
 - [ ] I replay the checker creation deadline under #1065. My first Linux attempt reaches the sort-entry shadow after completing the sort checker dependency shadows, then hits the unchanged ten-second supervisor.
 
+## My existing string stdlib source routes (#1106)
+
+- [x] I retain my original fresh-stage and C-fronted baselines and unchanged fixture in my [string stdlib contract](SOURCE_STRING_STDLIB_CONTRACT.md).
+- [ ] I port my checked builtin signatures, exact STRING and ARRAY<STRING> facts, four NanoISA opcodes and three exact native builtin adapters. I retain lexical resolution, argument order and prior-output refusals.
+- [ ] I replay my original whole fixture and the production byte, UTF-8, empty, ownership, malformed import and split-to-sort controls. I keep my original C units, aliases and full translator gates.
+- [ ] I qualify the integrated work branch through my fresh stages and platform gates. I retain the complete 237-route selection and budgets under #1081.
+
 ## My binary-string source routes (#1114)
 
 - [x] I retain the original `tests/test_bstring.nano` at blob `e214bf429c66ab3750e12787b522f05848b07159`. In [the original four-route audit](https://github.com/jordanhubbard/nanolang/actions/runs/42492701660) at `9c6312a3d`, both seeds pass the fixture, and both fresh stages refuse STRING results at explicit BSTRING bindings.
