@@ -2036,6 +2036,14 @@ UnionDef *env_get_union(Environment *env, const char *name) {
     return ambiguous ? NULL : fallback;
 }
 
+/* I keep a bound record name from matching a union by source spelling. */
+UnionDef *env_get_annotation_union(Environment *env, const char *name) {
+    UnionDef *definition = env_get_union(env, name);
+    if (!definition || strcmp(definition->name, name) == 0) return definition;
+    StructDef *record = env_get_struct(env, name);
+    return record && strcmp(record->name, name) == 0 ? NULL : definition;
+}
+
 /* Get variant index in union (returns -1 if not found) */
 int env_get_union_variant_index(Environment *env, const char *union_name, const char *variant_name) {
     UnionDef *udef = env_get_union(env, union_name);
@@ -2050,9 +2058,9 @@ int env_get_union_variant_index(Environment *env, const char *union_name, const 
 }
 
 /* Define opaque type */
-void env_define_opaque_type(Environment *env, const char *name) {
+void env_define_opaque_type(Environment *env, const char *name, const char *bound_name) {
     /* Check if opaque type already exists - prevent duplicates */
-    if (env_get_opaque_type(env, name) != NULL) {
+    if (env_get_opaque_type(env, bound_name) != NULL) {
         /* Opaque type already defined - skip duplicate registration */
         return;
     }
@@ -2063,7 +2071,7 @@ void env_define_opaque_type(Environment *env, const char *name) {
     }
     
     OpaqueTypeDef opaque_type;
-    opaque_type.name = strdup(name);
+    opaque_type.name = strdup(bound_name);
     
     /* Generate C type name by adding pointer: "GLFWwindow" -> "GLFWwindow*" */
     size_t len = strlen(name);

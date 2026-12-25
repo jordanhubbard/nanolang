@@ -678,7 +678,7 @@ static bool types_match(Type t1, Type t2) {
 static Type resolved_array_element(Type element, const char *name, Environment *env) {
     if (element == TYPE_STRUCT && name) {
         if (env_get_annotation_enum(env, name)) return TYPE_ENUM;
-        if (env_get_union(env, name)) return TYPE_UNION;
+        if (env_get_annotation_union(env, name)) return TYPE_UNION;
     }
     return element;
 }
@@ -951,7 +951,7 @@ static void register_native_union_context_normalized(Environment *env, const Typ
     register_native_union_context(env, info->element_type, depth + 1);
     for (int i = 0; info->type_params && i < info->type_param_count; ++i)
         register_native_union_context(env, info->type_params[i], depth + 1);
-    UnionDef *def = info->generic_name ? env_get_union(env, info->generic_name) : NULL;
+    UnionDef *def = info->generic_name ? env_get_annotation_union(env, info->generic_name) : NULL;
     if (!def || !def->generic_param_count || def->generic_param_count != info->type_param_count) return;
     char **names = calloc((size_t)info->type_param_count, sizeof(char*));
     if (!names) return;
@@ -1091,7 +1091,7 @@ static void check_concrete_union_arrays(Environment *env, const TypeInfo *expect
             }
         }
         if (element->base_type == TYPE_STRUCT &&
-            (!element->generic_name || !env_get_union(env, element->generic_name)))
+            (!element->generic_name || !env_get_annotation_union(env, element->generic_name)))
             check_record_array_contract(env, TYPE_ARRAY, TYPE_STRUCT, element->generic_name, value);
         else if (value->type == AST_ARRAY_LITERAL) {
             for (int i = 0; i < value->as.array_literal.element_count; ++i)
@@ -1131,7 +1131,7 @@ static void check_concrete_union_arrays(Environment *env, const TypeInfo *expect
         if (value->type != AST_ARRAY_LITERAL && !generic_contains(env, expected, 0)) {
             const TypeInfo *leaf = element;
             while (leaf && leaf->base_type == TYPE_ARRAY) leaf = leaf->element_type;
-            if (leaf && leaf->generic_name && env_get_union(env, leaf->generic_name)) {
+            if (leaf && leaf->generic_name && env_get_annotation_union(env, leaf->generic_name)) {
                 TypeInfo *actual = copy_payload_type_info(try_get_expr_type_info(value, env));
                 TypeInfo *wanted = copy_payload_type_info(expected);
                 if (actual && wanted && generic_normalize_nominals(env, actual, 0) &&
@@ -1146,7 +1146,7 @@ static void check_concrete_union_arrays(Environment *env, const TypeInfo *expect
         return;
     }
     if (!expected->generic_name) return;
-    UnionDef *def = env_get_union(env, expected->generic_name);
+    UnionDef *def = env_get_annotation_union(env, expected->generic_name);
     if (!def) return;
     if (value->type != AST_UNION_CONSTRUCT && value->type != AST_STRUCT_LITERAL &&
         !generic_contains(env, expected, 0)) {
@@ -1479,7 +1479,7 @@ const char *get_struct_type_name(ASTNode *expr, Environment *env) {
             for (int i = 0; i < sdef->field_count; i++) {
                 if (strcmp(sdef->field_names[i], expr->as.field_access.field_name) == 0) {
                     TypeInfo *info = sdef->field_type_info ? sdef->field_type_info[i] : NULL;
-                    if (info && info->generic_name && env_get_union(env, info->generic_name))
+                    if (info && info->generic_name && env_get_annotation_union(env, info->generic_name))
                         return info->generic_name;
                     /* Check if this field is a struct/union type */
                     if ((sdef->field_types[i] == TYPE_STRUCT || sdef->field_types[i] == TYPE_UNION || sdef->field_types[i] == TYPE_ENUM) &&
@@ -1919,7 +1919,7 @@ static StructDef *canonical_record(Environment *env, const char *name) {
 static bool record_identity_matches(Environment *env, Type declared_type,
                                            const char *declared_name, ASTNode *value, unsigned depth) {
     if (declared_type != TYPE_STRUCT || !declared_name || !value || depth > 128) return true;
-    if (env_get_opaque_type(env, declared_name) || env_get_union(env, declared_name) ||
+    if (env_get_opaque_type(env, declared_name) || env_get_annotation_union(env, declared_name) ||
         env_get_annotation_enum(env, declared_name)) return true;
     const StructDef *declared = canonical_record(env, declared_name);
     if (!declared) return true;
@@ -2576,7 +2576,7 @@ static Type reduce_identity_kind(const TypeInfo *info, Environment *env) {
         if ((info->base_type == TYPE_STRUCT || info->base_type == TYPE_INT ||
              info->base_type == TYPE_ENUM) && env_get_annotation_enum(env, info->generic_name))
             return TYPE_ENUM;
-        if (info->base_type == TYPE_STRUCT && env_get_union(env, info->generic_name))
+        if (info->base_type == TYPE_STRUCT && env_get_annotation_union(env, info->generic_name))
             return TYPE_UNION;
     }
     return info->base_type;
@@ -5845,7 +5845,7 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
                         free_payload_type_info(expr->as.field_access.resolved_type_info);
                         TypeInfo *info = copy_payload_type_info(sdef->field_type_info[i]);
                         expr->as.field_access.resolved_type_info = info;
-                        if (info && info->generic_name && env_get_union(env, info->generic_name)) {
+                        if (info && info->generic_name && env_get_annotation_union(env, info->generic_name)) {
                             info->base_type = TYPE_UNION;
                             return TYPE_UNION;
                         }
@@ -6051,7 +6051,7 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
 
             if (match_expr_node->type == AST_FIELD_ACCESS || match_expr_node->type == AST_CALL) {
                 TypeInfo *field_info = try_get_expr_type_info(match_expr_node, env);
-                if (field_info && field_info->generic_name && env_get_union(env, field_info->generic_name)) {
+                if (field_info && field_info->generic_name && env_get_annotation_union(env, field_info->generic_name)) {
                     union_type_info = field_info;
                     union_type_name = field_info->generic_name;
                 }
@@ -6554,7 +6554,7 @@ static bool check_global_union_value(Environment *env,const char *name,
 }
 static void resolve_global_nominal_annotation(Environment *env,ASTNode *item) {
     if(item->as.let.var_type==TYPE_STRUCT && item->as.let.type_name &&
-       env_get_union(env,item->as.let.type_name)) {
+       env_get_annotation_union(env,item->as.let.type_name)) {
         item->as.let.var_type=TYPE_UNION;
         if(item->as.let.type_info)item->as.let.type_info->base_type=TYPE_UNION;
     } else if (item->as.let.var_type == TYPE_STRUCT && item->as.let.type_name &&
@@ -6841,8 +6841,8 @@ static Type check_statement_impl(TypeChecker *tc, ASTNode *stmt) {
                 TypeInfo *actual = try_get_expr_type_info(stmt->as.let.value, tc->env);
                 TypeInfo *expected = stmt->as.let.type_info;
                 if (actual && actual->generic_name && expected->generic_name &&
-                    env_get_union(tc->env, actual->generic_name) &&
-                    env_get_union(tc->env, expected->generic_name)) {
+                    env_get_annotation_union(tc->env, actual->generic_name) &&
+                    env_get_annotation_union(tc->env, expected->generic_name)) {
                     TypeInfo concrete_actual = *actual, concrete_expected = *expected;
                     concrete_actual.base_type = concrete_expected.base_type = TYPE_UNION;
                     if (!type_infos_equal(&concrete_actual, &concrete_expected)) {
@@ -6868,7 +6868,7 @@ static Type check_statement_impl(TypeChecker *tc, ASTNode *stmt) {
                 }
                 
                 /* Check if this is actually a union */
-                if (env_get_union(tc->env, stmt->as.let.type_name)) {
+                if (env_get_annotation_union(tc->env, stmt->as.let.type_name)) {
                     declared_type = TYPE_UNION;
                     stmt->as.let.var_type = TYPE_UNION;
                 }
@@ -7706,7 +7706,7 @@ static Type check_statement_impl(TypeChecker *tc, ASTNode *stmt) {
 
             if (match_expr_node->type == AST_FIELD_ACCESS || match_expr_node->type == AST_CALL) {
                 TypeInfo *field_info = try_get_expr_type_info(match_expr_node, tc->env);
-                if (field_info && field_info->generic_name && env_get_union(tc->env, field_info->generic_name)) {
+                if (field_info && field_info->generic_name && env_get_annotation_union(tc->env, field_info->generic_name)) {
                     union_type_info = field_info;
                     union_type_name = field_info->generic_name;
                 }
@@ -9299,7 +9299,7 @@ static bool effect_type_known(Environment *env, Type type, const char *name,
     if (type == TYPE_STRUCT || type == TYPE_UNION || type == TYPE_ENUM ||
         type == TYPE_GENERIC || type == TYPE_OPAQUE) {
         if (!name) return false;
-        UnionDef *sum = env_get_union(env, name);
+        UnionDef *sum = env_get_annotation_union(env, name);
         int count = info ? info->type_param_count : 0;
         if (sum) return count == sum->generic_param_count;
         return !count && (env_get_struct(env, name) || env_get_enum(env, name) || env_get_opaque_type(env, name));
@@ -9625,7 +9625,7 @@ bool type_check(ASTNode *program, Environment *env) {
                             sdef.field_types[j] = TYPE_ENUM;
                         }
                         /* Check if this name is a union */
-                        else if (env_get_union(env, item->as.struct_def.field_type_names[j])) {
+                        else if (env_get_annotation_union(env, item->as.struct_def.field_type_names[j])) {
                             sdef.field_types[j] = TYPE_UNION;
                         }
                     }
@@ -9751,9 +9751,10 @@ sdef.is_pub = item->as.struct_def.is_pub;            /* Propagate public visibil
         } else if (item->type == AST_OPAQUE_TYPE) {
             /* Register opaque type */
             const char *type_name = item->as.opaque_type.name;
+            const char *bound_name = item->as.opaque_type.bound_name;
             
             /* Check if opaque type already defined */
-            if (env_get_opaque_type(env, type_name)) {
+            if (env_get_opaque_type(env, type_name) || env_get_opaque_type(env, bound_name)) {
                 fprintf(stderr, "Error at line %d, column %d: Opaque type '%s' is already defined\n",
                         item->line, item->column, type_name);
                 tc.has_error = true;
@@ -9761,7 +9762,7 @@ sdef.is_pub = item->as.struct_def.is_pub;            /* Propagate public visibil
             }
             
             /* Register the opaque type in environment */
-            env_define_opaque_type(env, type_name);
+            env_define_opaque_type(env, type_name, bound_name ? bound_name : type_name);
 
         } else if (item->type == AST_EFFECT_DECL) {
             if (!register_effect_declaration(item, env)) tc.has_error = true;
@@ -9962,7 +9963,7 @@ register_function_pass1:;
                 if (item->as.function.params[j].type == TYPE_STRUCT &&
                     item->as.function.params[j].struct_type_name) {
                     /* Check if this is actually a union */
-                    if (env_get_union(env, item->as.function.params[j].struct_type_name)) {
+                    if (env_get_annotation_union(env, item->as.function.params[j].struct_type_name)) {
                         item->as.function.params[j].type = TYPE_UNION;
                     }
                     /* Check if this is actually an enum */
@@ -9977,7 +9978,7 @@ register_function_pass1:;
             Type return_type = item->as.function.return_type;
             if (return_type == TYPE_STRUCT && item->as.function.return_struct_type_name) {
                 /* Check if this is actually a union */
-                if (env_get_union(env, item->as.function.return_struct_type_name)) {
+                if (env_get_annotation_union(env, item->as.function.return_struct_type_name)) {
                     return_type = TYPE_UNION;
                 }
                 /* Check if this is actually an enum */
@@ -10514,7 +10515,7 @@ bool type_check_module(ASTNode *program, Environment *env) {
                             sdef.field_types[j] = TYPE_ENUM;
                         }
                         /* Check if this name is a union */
-                        else if (env_get_union(env, item->as.struct_def.field_type_names[j])) {
+                        else if (env_get_annotation_union(env, item->as.struct_def.field_type_names[j])) {
                             sdef.field_types[j] = TYPE_UNION;
                         }
                     }
@@ -10640,9 +10641,10 @@ sdef.is_pub = item->as.struct_def.is_pub;            /* Propagate public visibil
         } else if (item->type == AST_OPAQUE_TYPE) {
             /* Register opaque type */
             const char *type_name = item->as.opaque_type.name;
+            const char *bound_name = item->as.opaque_type.bound_name;
             
             /* Check if opaque type already defined */
-            if (env_get_opaque_type(env, type_name)) {
+            if (env_get_opaque_type(env, type_name) || env_get_opaque_type(env, bound_name)) {
                 fprintf(stderr, "Error at line %d, column %d: Opaque type '%s' is already defined\n",
                         item->line, item->column, type_name);
                 tc.has_error = true;
@@ -10650,7 +10652,7 @@ sdef.is_pub = item->as.struct_def.is_pub;            /* Propagate public visibil
             }
             
             /* Register the opaque type in environment */
-            env_define_opaque_type(env, type_name);
+            env_define_opaque_type(env, type_name, bound_name ? bound_name : type_name);
             
         } else if (item->type == AST_EFFECT_DECL) {
             if (!register_effect_declaration(item, env)) tc.has_error = true;

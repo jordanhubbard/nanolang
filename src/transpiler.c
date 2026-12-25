@@ -2439,7 +2439,7 @@ static int find_composite_type_item(NLCompositeTypeItem *items, int count, const
 static char *native_record_field_name(Environment *env, StructDef *definition, int field) {
     TypeInfo *info = definition->field_type_info ? definition->field_type_info[field] : NULL;
     if (info && info->generic_name && info->type_param_count > 0 &&
-        env_get_union(env, info->generic_name))
+        env_get_annotation_union(env, info->generic_name))
         return typeinfo_to_generic_arg_name(info);
     return definition->field_type_names && definition->field_type_names[field]
         ? strdup(definition->field_type_names[field]) : NULL;
@@ -2473,7 +2473,7 @@ static void emit_struct_definition_single(Environment *env, StringBuilder *sb, S
         if (info && (info->base_type == TYPE_FUNCTION || info->base_type == TYPE_TUPLE)) {
             emit_signature_type(sb, env, info->base_type, info->generic_name, info);
         } else if (info && info->generic_name && info->type_param_count > 0 &&
-            env_get_union(env, info->generic_name)) {
+            env_get_annotation_union(env, info->generic_name)) {
             char *field_name = native_record_field_name(env, sdef, j);
             if (!field_name) { fprintf(stderr, "I cannot allocate a native record field type\n"); exit(1); }
             sb_append(sb, get_prefixed_type_name(field_name));
@@ -3318,7 +3318,7 @@ static void generate_to_string_helpers(Environment *env, StringBuilder *sb) {
                         sb_append(sb, "    nl_fmt_sb_append_cstr(&sb, \"<opaque>\");\n");
                     } else {
                         StructDef *field_sdef = env_get_struct(env, sdef->field_type_names[j]);
-                        UnionDef *field_udef = env_get_union(env, sdef->field_type_names[j]);
+                        UnionDef *field_udef = env_get_annotation_union(env, sdef->field_type_names[j]);
                         if ((field_sdef && field_sdef->is_extern) || (field_udef && field_udef->is_extern)) {
                             sb_append(sb, "    nl_fmt_sb_append_cstr(&sb, \"<extern>\");\n");
                         } else {
@@ -3398,7 +3398,7 @@ static void generate_to_string_helpers(Environment *env, StringBuilder *sb) {
                                 sb_append(sb, "            nl_fmt_sb_append_cstr(&sb, \"<opaque>\");\n");
                             } else {
                                 StructDef *field_sdef = env_get_struct(env, udef->variant_field_type_names[j][k]);
-                                UnionDef *field_udef = env_get_union(env, udef->variant_field_type_names[j][k]);
+                                UnionDef *field_udef = env_get_annotation_union(env, udef->variant_field_type_names[j][k]);
                                 if ((field_sdef && field_sdef->is_extern) || (field_udef && field_udef->is_extern)) {
                                     sb_append(sb, "            nl_fmt_sb_append_cstr(&sb, \"<extern>\");\n");
                                 } else {

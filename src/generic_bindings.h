@@ -66,7 +66,7 @@ static inline void generic_bindings_free(GenericBindings *bindings) {
 static inline bool generic_normalize_nominals(Environment *env, TypeInfo *info, unsigned depth) {
     if (!info || depth>128) return false;
     if (info->generic_name && (info->base_type==TYPE_STRUCT || info->base_type==TYPE_ENUM || info->base_type==TYPE_INT)) {
-        EnumDef *enumeration=env_get_enum(env,info->generic_name);
+        EnumDef *enumeration=env_get_annotation_enum(env,info->generic_name);
         if (enumeration) {
             char *name=strdup(enumeration->name);
             if (!name) return false;
@@ -74,7 +74,7 @@ static inline bool generic_normalize_nominals(Environment *env, TypeInfo *info, 
         }
     }
     if (info->generic_name && (info->base_type==TYPE_STRUCT || info->base_type==TYPE_UNION || info->base_type==TYPE_GENERIC)) {
-        UnionDef *definition=env_get_union(env,info->generic_name);
+        UnionDef *definition=env_get_annotation_union(env,info->generic_name);
         if (definition) {
             char *name=strdup(definition->name);
             if (!name) return false;

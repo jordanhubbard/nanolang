@@ -60,6 +60,9 @@ static const char *nominal_name(ASTNode *program, Environment *env, const char *
             (!strcmp(item->as.union_def.name, name) ||
              (item->as.union_def.original_name && !strcmp(item->as.union_def.original_name, name))))
             return item->as.union_def.name;
+        if (item->type == AST_OPAQUE_TYPE && item->as.opaque_type.bound_name &&
+            !strcmp(item->as.opaque_type.name, name))
+            return item->as.opaque_type.bound_name;
     }
     /* A qualified spelling keeps its namespace unless its bound name selects
      * the same declaration in this owner, so `library.Function` never
@@ -131,7 +134,7 @@ static Type nominal_kind(ASTNode *program, Environment *env, Type type,
         if (item->type == AST_UNION_DEF && !strcmp(item->as.union_def.name, name)) return TYPE_UNION;
     }
     if (env_get_annotation_enum(env, name)) return TYPE_ENUM;
-    return env_get_union(env, name) ? TYPE_UNION : type;
+    return env_get_annotation_union(env, name) ? TYPE_UNION : type;
 }
 static bool nominal_scoped_signature(ASTNode *, Environment *, FunctionSignature *, char **, int);
 static bool nominal_scoped_info(ASTNode *program, Environment *env, TypeInfo *info, char **formals, int count) {
@@ -426,6 +429,22 @@ static bool bind_nominal_records_owned(ASTNode *program, Environment *env) {
             item->as.union_def.original_name = item->as.union_def.name;
             item->as.union_def.name = bound;
         }
+    }
+    /* I give a colliding opaque declaration its own lookup key. The record
+     * keeps the same bound name in its defining module and every importer. */
+    for (int i = 0; i < program->as.program.count; ++i) {
+        ASTNode *item = program->as.program.items[i];
+        if (item->type != AST_OPAQUE_TYPE || item->as.opaque_type.bound_name) continue;
+        const char *name = item->as.opaque_type.name;
+        if (!env_get_struct(env, name)) continue;
+        const char prefix[] = "__nano_opaque_";
+        size_t name_length = strlen(name);
+        if (name_length > SIZE_MAX - sizeof(prefix)) return false;
+        char *bound_name = malloc(sizeof(prefix) + name_length);
+        if (!bound_name) return false;
+        memcpy(bound_name, prefix, sizeof(prefix) - 1);
+        memcpy(bound_name + sizeof(prefix) - 1, name, name_length + 1);
+        item->as.opaque_type.bound_name = bound_name;
     }
     return nominal_node(program, env, program);
 }

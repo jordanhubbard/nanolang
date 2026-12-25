@@ -86,6 +86,33 @@ pub fn decode(count: int) -> payload.PayloadTable {
     return (payload.make_table (- (+ count ready) 1))
 }
 ''' + FORWARDING
+UNION_MODULE = HEADER + '''union PayloadTable { Pending {} Ready {} }
+fn ready_count(state: PayloadTable) -> int {
+    match state {
+        Pending(_) => { return 0 }
+        Ready(_) => { return 1 }
+    }
+}
+shadow ready_count {
+    assert (== (ready_count PayloadTable.Pending {}) 0)
+    assert (== (ready_count PayloadTable.Ready {}) 1)
+}
+pub fn decode(count: int) -> payload.PayloadTable {
+    let ready: PayloadTable = PayloadTable.Ready {}
+    assert (== (ready_count ready) 1)
+    return (payload.make_table count)
+}
+''' + FORWARDING
+OPAQUE_MODULE = HEADER + '''opaque type PayloadTable
+fn empty_handle() -> PayloadTable { return 0 }
+shadow empty_handle { assert (== (empty_handle) 0) }
+fn is_empty(ptr: PayloadTable) -> bool { return (== ptr 0) }
+shadow is_empty { assert (is_empty (empty_handle)) }
+pub fn decode(count: int) -> payload.PayloadTable {
+    assert (is_empty (empty_handle))
+    return (payload.make_table count)
+}
+''' + FORWARDING
 MAIN = '''module "module.nano" as m
 module "payload.nano" as payload
 module "other.nano" as other
@@ -192,6 +219,12 @@ class DeclaredModuleAnnotationOwner(unittest.TestCase):
         with tempfile.TemporaryDirectory(prefix='declared-owner-enum-') as name:
             work = Path(name)
             self.check_c_producer_routes(write(work, ENUM_MODULE, MAIN), work, EXPECTED)
+
+    def test_local_union_and_opaque_keep_qualified_record_annotations(self):
+        for kind, source in [('union', UNION_MODULE), ('opaque', OPAQUE_MODULE)]:
+            with self.subTest(kind=kind), tempfile.TemporaryDirectory(prefix='declared-owner-') as name:
+                work = Path(name)
+                self.check_c_producer_routes(write(work, source, MAIN), work, EXPECTED)
 
     @unittest.skipUnless(os.environ.get('NANOLANG_ORIGINAL_DECODER_ROOT'), 'no pinned decoder named')
     def test_original_decoder_c_producer_routes(self):

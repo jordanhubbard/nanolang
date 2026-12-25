@@ -29,6 +29,11 @@ class ConcreteUnionArrays(unittest.TestCase):
             source, output = work/'case.nano', work/'result'
             for index, program in enumerate(programs):
                 source.write_text(DECL + program + END)
+                diagnostic = (
+                    'I require the declared nominal record type for this array.'
+                    if index == 0 else
+                    'I require every record array element to retain its declared nominal identity.'
+                )
                 for compiler in ('nanoc_c', 'nano_virt'):
                     with self.subTest(case=index, compiler=compiler):
                         output.write_bytes(b'prior artifact')
@@ -36,7 +41,7 @@ class ConcreteUnionArrays(unittest.TestCase):
                         if compiler == 'nano_virt': command.append('--emit-nvm')
                         result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True, timeout=120)
                         self.assertNotEqual(result.returncode, 0)
-                        self.assertIn('declared nominal record type', result.stdout + result.stderr)
+                        self.assertIn(diagnostic, result.stdout + result.stderr)
                         self.assertEqual(output.read_bytes(), b'prior artifact')
 
     def test_matching_concrete_contexts_execute(self):

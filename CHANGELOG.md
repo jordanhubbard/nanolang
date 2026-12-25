@@ -5269,3 +5269,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T15:25:53Z] I verify the original comprehensive corpus and exact checker CLI outcomes through both seeds and both fresh stages (#1088). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T15:28:15Z] I preserve indexed function declaration order and qualify cached STRING contracts through my C seeds (#1084, #1837). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T15:31:40Z] I verify declaration order and seeded extern precedence when my function index cannot allocate (#1837). (task:01a2adcd, by:Software Engineer/software_engineer)
+- [2026-12-25T15:35:16Z] I preserve imported record annotations beside same-named unions and opaque types (#1835). (task:01a2adcd, by:Software Engineer/software_engineer)

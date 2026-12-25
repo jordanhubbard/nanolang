@@ -690,7 +690,7 @@ static uint8_t type_to_tag(Type t, const char *name, Environment *env) {
     /* I retain the runtime kind of named opaque signatures. The parser uses
      * TYPE_STRUCT for named types, so the enum alone is not a representation. */
     if (t == TYPE_STRUCT && name && env_get_opaque_type(env, name)) return TAG_OPAQUE;
-    if (t == TYPE_STRUCT && name && env_get_union(env, name)) return TAG_UNION;
+    if (t == TYPE_STRUCT && name && env_get_annotation_union(env, name)) return TAG_UNION;
     if (t == TYPE_STRUCT && name && env_get_annotation_enum(env, name)) return TAG_INT;
     switch (t) {
         case TYPE_INT:     return TAG_INT;

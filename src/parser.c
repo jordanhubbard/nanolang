@@ -6344,6 +6344,7 @@ void free_ast(ASTNode *node) {
             break;
         case AST_OPAQUE_TYPE:
             free(node->as.opaque_type.name);
+            free(node->as.opaque_type.bound_name);
             break;
         case AST_TUPLE_LITERAL:
             for (int i = 0; i < node->as.tuple_literal.element_count; i++) {

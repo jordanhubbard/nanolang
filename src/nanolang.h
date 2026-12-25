@@ -537,6 +537,7 @@ struct ASTNode {
         /* Opaque type declaration: opaque type TypeName */
         struct {
             char *name;            /* Type name (e.g., "GLFWwindow", "SDL_Window") */
+            char *bound_name;
         } opaque_type;
         struct {
             char *interface_id;
@@ -1150,7 +1151,8 @@ int env_get_enum_variant(Environment *env, const char *variant_name);
 /* I take ownership of a newly registered union and its allocated metadata. */
 void env_define_union(Environment *env, UnionDef union_def);
 UnionDef *env_get_union(Environment *env, const char *name);
-void env_define_opaque_type(Environment *env, const char *name);
+UnionDef *env_get_annotation_union(Environment *env, const char *name);
+void env_define_opaque_type(Environment *env, const char *name, const char *bound_name);
 OpaqueTypeDef *env_get_opaque_type(Environment *env, const char *name);
 int env_get_union_variant_index(Environment *env, const char *union_name, const char *variant_name);
 

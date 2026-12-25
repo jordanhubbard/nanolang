@@ -116,7 +116,7 @@ static const char *match_union_c_name(ASTNode *match, Environment *env, char *bu
 
 /* I recover the declaration from registered instances, never name punctuation. */
 static UnionDef *native_union_definition(Environment *env, const char *name) {
-    UnionDef *definition = env_get_union(env, name);
+    UnionDef *definition = env_get_annotation_union(env, name);
     if (definition) return definition;
     for (int i = 0; i < env->generic_instance_count; ++i) {
         GenericInstantiation *instance = &env->generic_instances[i];
@@ -261,7 +261,7 @@ static const char *checked_match_union_name(ASTNode *match, Environment *env, ch
             check_expression(value, env);
             if (value->as.call.checked_signature) info = value->as.call.checked_signature->return_type_info;
         }
-        if (info && info->generic_name && env_get_union(env, info->generic_name)) {
+        if (info && info->generic_name && env_get_annotation_union(env, info->generic_name)) {
             info = native_generic_local(env, info);
             if (info->type_param_count && build_monomorphized_name_from_typeinfo_iter(buffer, size, info))
                 return buffer;
