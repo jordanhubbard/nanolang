@@ -7,9 +7,13 @@ on:
       - .github/workflows/collection-source-qualification.yml
       - scripts/qualify_collection_corpus.py
       - tests/test_collection_source_routes.py
+      - tests/test_match_or_source_contracts.py
+      - tests/unit/test_match_orpatterns.nano
       - tests/test_hashmap_set_advanced.nano
       - modules/std/collections/**
       - src_nano/compiler/nanoisa_codegen.nano
+      - src_nano/parser.nano
+      - src_nano/typecheck.nano
   workflow_dispatch:
 
 permissions:
@@ -64,6 +68,25 @@ jobs:
           export NANO_NATIVE_TEST_CC="$CC"
           python3 -m unittest -v tests.test_collection_source_routes             2>&1 | tee .test_output/collection-qualification/focused.log
 
+      - name: Qualify grouped matches through both producers and both fresh stages
+        if: always() && steps.bootstrap.outcome == 'success'
+        run: |
+          set -o pipefail
+          export NANO_NATIVE_TEST_CC="$CC"
+          evidence=.test_output/collection-qualification
+          status=0
+          env -u NANO_SHADOW_TIMEOUT_SECONDS NANO_SHADOW_TRACE=1 \
+            make -f Makefile.gnu -j2 test-match-or-source-contracts \
+            2>&1 | tee "$evidence/match-or-producers.log" || status=1
+          make -f Makefile.gnu -j2 test-bootstrap-components test-match-coverage-metadata \
+            2>&1 | tee "$evidence/match-or-components.log" || status=1
+          for stage in 1 2; do
+            NANO_SHADOW_TIMEOUT_SECONDS=120 NANO_MATCH_OR_COMPILER="$PWD/bin/nanoc_stage$stage" \
+              python3 -m unittest -v tests.test_match_or_source_contracts.SourceOrPatternContracts \
+              2>&1 | tee "$evidence/match-or-stage$stage.log" || status=1
+          done
+          exit "$status"
+
       - name: Run the original 237 cases through the four producer routes
         if: always() && steps.bootstrap.outcome == 'success'
         timeout-minutes: 180
@@ -86,6 +109,10 @@ jobs:
             .test_output/collection-qualification/
             .test_output/collection-source-routes/
             .test_output/collection-original-corpus/
+            .test_output/match-or-*/**/*.json
+            .test_output/match-or-*/**/*.jsonl
+            .test_output/match-or-*/**/*.stdout
+            .test_output/match-or-*/**/*.stderr
             .test_output/retirement/capture-toolchain.json
             bin/nanoc_bootstrap.json
             obj/bootstrap-nanoisa/run-*/manifest.json

@@ -5015,6 +5015,13 @@ test-cseed-match-totality: $(COMPILER_C)
 
 test-units: test-cseed-match-totality
 
+$(BIN_DIR)/nanoc_match_or_source: $(COMPILER_C) $(SELFHOST_SOURCES) | $(BIN_DIR)
+	$(BOOTSTRAP_ENV) $(TIMEOUT_CMD) $(COMPILER_C) $(SRC_NANO_DIR)/nanoc_v06.nano --keep-c -o $@
+
+.PHONY: test-match-or-source-contracts
+test-match-or-source-contracts: $(BIN_DIR)/nanoc_match_or_source nano_virt nano_vm nvm2c nvm2c-runtime
+	@python3 -m unittest -v tests.test_match_or_source_contracts
+
 test-units: test-nanoisa-emit-driver
 
 # #1105: checked U8/INT scalar arithmetic promotion through the source NanoISA emitter.
