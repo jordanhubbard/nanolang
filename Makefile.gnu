@@ -5085,6 +5085,14 @@ test-uppercase-condition-fresh: bootstrap3 nano_vm nvm2c nvm2c-runtime
 	NANO_UPPERCASE_COMPILER=$(CURDIR)/$(NANOC_STAGE1) python3 -m unittest -v tests.test_uppercase_condition_contracts.SourceUppercaseConditions
 	NANO_UPPERCASE_COMPILER=$(CURDIR)/$(NANOC_STAGE2) python3 -m unittest -v tests.test_uppercase_condition_contracts.SourceUppercaseConditions
 
+.PHONY: test-u8-argument-contracts test-u8-argument-fresh
+test-u8-argument-contracts: $(COMPILER_C) nano_virt nano_vm nanoisa_dump nvm2c nvm2c-runtime
+	python3 -m unittest -v tests.test_u8_argument_contracts.CSeedU8Arguments tests.test_source_checker_component
+
+test-u8-argument-fresh: bootstrap3
+	NANO_U8_ARGUMENT_COMPILER=$(CURDIR)/$(NANOC_STAGE1) python3 -m unittest -v tests.test_u8_argument_contracts.SourceU8Arguments
+	NANO_U8_ARGUMENT_COMPILER=$(CURDIR)/$(NANOC_STAGE2) python3 -m unittest -v tests.test_u8_argument_contracts.SourceU8Arguments
+
 # I exercise my original sorting fixture through both seeds and my Nano source compiler.
 .PHONY: test-array-sort-cseed test-array-sort-contracts test-array-sort-fresh test-array-sort-checker
 test-array-sort-cseed: $(COMPILER_C) nano_virt nano_vm nvm2c nvm2c-runtime

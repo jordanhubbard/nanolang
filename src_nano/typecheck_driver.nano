@@ -209,6 +209,43 @@ fn check_string_stdlib_contracts() -> void {
 }
 shadow check_string_stdlib_contracts { (check_string_stdlib_contracts) }
 
+fn check_u8_argument_contracts() -> void {
+    let accepted: array<string> = [
+        "fn take(value:int)->int{return value} fn main()->int{let values:array<u8> = [255] return (take (at values 0))}",
+        "fn take(value:int)->int{return value} fn main()->int{let value:u8=255 let call:fn(int)->int=take return (call value)}",
+        "fn take(value:int)->int{return value} fn choose()->fn(int)->int{return take} fn main()->int{let value:u8=255 return ((choose) value)}",
+        "fn keep(value:u8)->u8{return value} fn main()->int{let call:fn(u8)->u8=keep let value:u8=(call (+ 255 2)) return 0}",
+        "fn keep(value:u8)->u8{return value} fn choose()->fn(u8)->u8{return keep} fn main()->int{let value:u8=((choose) (+ 255 2)) return 0}"
+    ]
+    let refused: array<string> = [
+        "fn take(value:int)->int{return value} fn main()->int{let call:fn(int)->int=take return (call true)}",
+        "fn take(value:int)->int{return value} fn choose()->fn(int)->int{return take} fn main()->int{return ((choose) \"wrong\")}",
+        "fn take(values:array<int>)->int{return (array_length values)} fn main()->int{let values:array<u8> = [7] return (take values)}",
+        "fn take(values:array<int>)->int{return (array_length values)} fn main()->int{let values:array<u8> = [7] let call:fn(array<int>)->int=take return (call values)}",
+        "fn keep(value:u8)->u8{return value} fn main()->int{let call:fn(u8)->u8=keep let value:u8=(call 256) return 0}",
+        "extern fn take(value:int)->int fn main()->int{let value:u8=255 unsafe {return (take value)} return 0}"
+    ]
+    let file_name: string = "component-u8-argument.nano"
+    for source in accepted {
+        let tokens: List<LexerToken> = (tokenize_string source file_name (list_CompilerDiagnostic_new))
+        let parsed: Parser = (parse_program tokens (list_LexerToken_length tokens) file_name)
+        assert (not parsed.has_error)
+        let checked: TypecheckPhaseOutput = (typecheck_phase parsed file_name)
+        assert (not checked.had_error)
+        assert (== checked.environment.error_count 0)
+    }
+    for source in refused {
+        let tokens: List<LexerToken> = (tokenize_string source file_name (list_CompilerDiagnostic_new))
+        let parsed: Parser = (parse_program tokens (list_LexerToken_length tokens) file_name)
+        assert (not parsed.has_error)
+        let checked: TypecheckPhaseOutput = (typecheck_phase parsed file_name)
+        assert checked.had_error
+        assert (> checked.environment.error_count 0)
+        assert (== (list_CompilerDiagnostic_get checked.diagnostics 0).code "E0010")
+    }
+}
+shadow check_u8_argument_contracts { (check_u8_argument_contracts) }
+
 fn main() -> int {
     let sources: array<string> = ["fn main() -> int { return 7 }", "fn main() -> int { return true }"]
     let mut index: int = 0
@@ -236,6 +273,7 @@ fn main() -> int {
     (check_uppercase_parser_contracts)
     (check_legacy_bang_contracts)
     (check_string_stdlib_contracts)
+    (check_u8_argument_contracts)
     (println "I passed my checker entry assertions.")
     return 0
 }

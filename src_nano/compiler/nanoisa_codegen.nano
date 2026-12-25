@@ -6756,7 +6756,7 @@ fn nisa_emit_indirect_call(parser: Parser, call: ASTCall) -> string {
         let argument: ASTStmtRef = (parser_get_call_arg parser (+ call.arg_start i))
         let expected: string = (at parts i)
         let actual: string = (nisa_expr_type parser argument.node_id argument.node_type)
-        let mut contextual: bool = (and (== expected "u8") (== argument.node_type ParseNodeType.PNODE_NUMBER))
+        let mut contextual: bool = (or (and (== expected "u8") (== actual "int")) (and (== expected "int") (== actual "u8")))
         if (str_starts_with (nisa_compact_type expected) "fn(") { set contextual true }
         if (and (== argument.node_type ParseNodeType.PNODE_UNION_CONSTRUCT) (nisa_union_supported parser expected)) { set contextual true }
         if (and (str_starts_with expected "array<") (== argument.node_type ParseNodeType.PNODE_ARRAY_LITERAL)) {
@@ -6777,12 +6777,17 @@ fn nisa_emit_indirect_call(parser: Parser, call: ASTCall) -> string {
     return (+ text (nisa_line_imm "CALL_INDIRECT" (+ (int_to_string call.arg_count) (+ " " results))))
 }
 shadow nisa_emit_indirect_call {
-    let text: string = (nanoisa_emit_nasm "fn identity(n:int)->int{return n} fn choose()->fn(int)->int{return identity} fn main()->int{return ((choose) 42)}")
+    let text: string = (nanoisa_emit_nasm "fn identity(n:int)->int{return n} fn choose()->fn(int)->int{return identity} fn main()->int{let byte_value:u8=255 let call:fn(int)->int=identity let bound:int=(call byte_value) return ((choose) byte_value)}")
     assert nisa_ok
     assert (str_contains text "FUNCREF identity")
     assert (str_contains text "CALL_INDIRECT 1 1")
     assert (str_contains text ".parameters identity int")
+    assert (str_contains text "CAST_INT\n  LOAD_LOCAL")
+    let narrow: string = (nanoisa_emit_nasm "fn keep(n:u8)->u8{return n} fn main()->int{let call:fn(u8)->u8=keep let value:u8=(call (+ 255 2)) return 0}")
+    assert nisa_ok
+    assert (str_contains narrow "CAST_U8\n  LOAD_LOCAL")
     assert (== (nanoisa_emit_nasm "fn f(n:int)->int{return n} fn main()->int{let g:fn(int)->int = f return (g true)}") "")
+    assert (== (nanoisa_emit_nasm "fn f(values:array<int>)->int{return (array_length values)} fn main()->int{let g:fn(array<int>)->int=f let bytes:array<u8> = [7] return (g bytes)}") "")
     let _: int = (nisa_reset)
 }
 

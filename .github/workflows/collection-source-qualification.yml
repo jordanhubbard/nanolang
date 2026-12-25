@@ -36,6 +36,7 @@ on:
       - tests/test_uppercase_condition_contracts.py
       - tests/test_top_level_constants.nano
       - tests/test_source_checker_component.py
+      - tests/test_u8_argument_contracts.py
       - tests/test_embedded_nano_identifiers.py
       - tests/nanoisa/fixture_identifier_lexer.c
       - scripts/check_embedded_nano_identifiers.py
@@ -410,6 +411,26 @@ jobs:
           make -f Makefile.gnu -j2 test-direct-function-import-visibility \
             2>&1 | tee .test_output/collection-qualification/direct-function-visibility.log
 
+      - name: Verify directed scalar call arguments through both seeds and fresh stages
+        if: always() && steps.bootstrap.outcome != 'skipped'
+        env:
+          BOOTSTRAP_OUTCOME: ${{ steps.bootstrap.outcome }}
+        run: |
+          set -o pipefail
+          export NANO_NATIVE_TEST_CC="$CC" NANO_SHADOW_TRACE=1
+          evidence=.test_output/collection-qualification
+          status=0
+          env -u NANO_SHADOW_TIMEOUT_SECONDS make -f Makefile.gnu -j2 test-u8-argument-contracts \
+            2>&1 | tee "$evidence/u8-arguments-components.log" || status=1
+          if [[ "$BOOTSTRAP_OUTCOME" == success ]]; then
+            for stage in 1 2; do
+              NANO_SHADOW_TIMEOUT_SECONDS=120 NANO_U8_ARGUMENT_COMPILER="$PWD/bin/nanoc_stage$stage" \
+                python3 -m unittest -v tests.test_u8_argument_contracts.SourceU8Arguments \
+                2>&1 | tee "$evidence/u8-arguments-stage$stage.log" || status=1
+            done
+          fi
+          exit "$status"
+
       - name: Retain qualification evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -417,6 +438,10 @@ jobs:
           name: collection-source-${{ matrix.os }}-${{ github.sha }}
           path: |
             .test_output/collection-qualification/
+            .test_output/u8-arguments-*/**/*.json
+            .test_output/u8-arguments-*/**/*.jsonl
+            .test_output/u8-arguments-*/**/*.stdout
+            .test_output/u8-arguments-*/**/*.stderr
             .test_output/record-variant/**/command-*.json
             .test_output/record-variant/**/command-*.stdout
             .test_output/record-variant/**/command-*.stderr

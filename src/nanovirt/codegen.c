@@ -3021,9 +3021,18 @@ static void compile_expr(CG *cg, ASTNode *node) {
             else emit_op(cg, OP_LOAD_GLOBAL, (uint32_t)callable_global);
             uint16_t saved_callee = local_add(cg, "", node->line);
             emit_op(cg, OP_STORE_LOCAL, (int)saved_callee);
+            const FunctionSignature *signature = node->as.call.checked_signature;
             for (int i = 0; i < argc; i++) {
-                if (!cg_contextual_function(cg, node->as.call.args[i], cg_argument_signature(cg, node, i)))
-                    compile_expr(cg, node->as.call.args[i]);
+                ASTNode *argument = node->as.call.args[i];
+                if (cg_contextual_function(cg, argument, cg_argument_signature(cg, node, i)))
+                    continue;
+                uint8_t tag = TAG_COUNT;
+                if (signature && signature->param_types && i < signature->param_count) {
+                    Type expected = signature->param_types[i];
+                    if (expected == TYPE_INT) tag = TAG_INT;
+                    else if (expected == TYPE_U8) tag = TAG_U8;
+                }
+                compile_expected_tag(cg, argument, tag);
             }
             emit_op(cg, OP_LOAD_LOCAL, (int)saved_callee);
             emit_op(cg, OP_CALL_INDIRECT, argc,
@@ -3038,7 +3047,7 @@ static void compile_expr(CG *cg, ASTNode *node) {
         }
 
         /* Emit arguments left-to-right with the direct declaration's exact
-         * scalar tags. Indirect calls keep their existing value contract. */
+         * scalar tags. */
         int32_t declared_target = cg_generic_call(cg, node);
         if(cg->had_error)break;
         if(declared_target<0)declared_target = name ? fn_find(cg, name) : -1;
