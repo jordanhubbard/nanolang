@@ -1870,7 +1870,8 @@ static int compile_file(const char *input_file, const char *output_file, Compile
     char *quoted_output = !stage_output ? module_quote_path(output_file) :
         output_length >= 0 && (size_t)output_length < sizeof(link_output)
         ? module_quote_path(link_output) : NULL;
-    /* I derive the compiler's profile prefix from the requested executable. */
+    /* I derive the profile prefix from the requested executable. I pass it
+     * after NANO_CFLAGS because GCC's -save-temps=obj also sets the dump directory. */
     char profile_prefix[PATH_MAX], profile_output_flags[PATH_MAX * 4 + 16] = "";
     if (stage_output && (feedback_profile || opts->coverage || strstr(nano_cflags, "--coverage") ||
                          strstr(nano_cflags, "-ftest-coverage") || strstr(nano_cflags, "-fprofile-arcs"))) {
@@ -1882,7 +1883,7 @@ static int compile_file(const char *input_file, const char *output_file, Compile
     char *quoted_temp_source = module_quote_path(temp_c_file);
     int cmd_len = quoted_output && quoted_temp_source ? snprintf(compile_cmd, sizeof(compile_cmd),
             "%s -std=c99 -Wall -Wextra -Werror -Wno-error=unused-function -Wno-error=unused-parameter -Wno-error=unused-variable -Wno-error=unused-but-set-variable -Wno-error=logical-not-parentheses -Wno-error=duplicate-decl-specifier %s %s %s %s %s %s -o %s %s %s %s %s %s",
-            cc, profile_flags, coverage_flags, profile_output_flags, nano_cflags, include_flags_with_tmp, export_dynamic_flag, quoted_output, quoted_temp_source, module_objects.link_args ? module_objects.link_args : "", runtime_files, lib_path_flags, lib_flags) : -1;
+            cc, profile_flags, coverage_flags, nano_cflags, profile_output_flags, include_flags_with_tmp, export_dynamic_flag, quoted_output, quoted_temp_source, module_objects.link_args ? module_objects.link_args : "", runtime_files, lib_path_flags, lib_flags) : -1;
     free(quoted_output);
     free(quoted_temp_source);
     

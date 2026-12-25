@@ -5112,3 +5112,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T06:18:46Z] I keep split assembler flags out of source preprocessing and retain assembler search inputs when Linux links an uncaptured response (#1808). (task:01a2abd3, by:Software Engineer/software_engineer)
 - [2026-12-25T06:21:19Z] I hash the native AOT runtime object in every release qualification corpus and detect post-bootstrap changes (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T06:23:27Z] I verify the focused GNU assembler query recovery on draft #1144 with Clang 21.1.8 and fixed GNU as 2.46-r1 (#1807) (task:01a2abc6, by:Software Engineer/software_engineer)
+- [2026-12-25T06:26:18Z] I retain reusable GCC profiles and saved intermediates through private native links with -save-temps=obj (#1801). (task:01a2abb4, by:Software Engineer/software_engineer)

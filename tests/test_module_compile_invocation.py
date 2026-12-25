@@ -227,8 +227,11 @@ class ModuleCompileInvocation(unittest.TestCase):
         ):
             self.skipTest("I require GCC for feedback profile generation and reuse.")
 
-        for keep_c, profile_dir in ((False, ""), (True, "=profile")):
-            with self.subTest(keep_c=keep_c), tempfile.TemporaryDirectory(
+        for keep_c, profile_dir, save_temps in (
+            (False, "", ""), (True, "=profile", ""),
+            (False, "", "-save-temps=obj"), (True, "=profile", "-save-temps=obj"),
+        ):
+            with self.subTest(keep_c=keep_c, save_temps=save_temps), tempfile.TemporaryDirectory(
                 prefix="nanolang-gcc-profile-"
             ) as directory:
                 path = Path(directory)
@@ -243,7 +246,7 @@ class ModuleCompileInvocation(unittest.TestCase):
                 for mode in ("generate", "use"):
                     env["NANO_CFLAGS"] = (
                         f"-O2 -fprofile-{mode}{profile_dir} "
-                        "-Werror=missing-profile -Werror=coverage-mismatch")
+                        f"-Werror=missing-profile -Werror=coverage-mismatch {save_temps}")
                     result = subprocess.run(args, cwd=path, env=env, capture_output=True,
                                             text=True, timeout=90)
                     self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
@@ -251,6 +254,9 @@ class ModuleCompileInvocation(unittest.TestCase):
                                                              text=True, timeout=10), "42\n")
                     self.assertFalse(list((path / output.parent).glob(".nano-output-*")))
                     self.assertFalse(list(path.glob(".nano-profile-*")))
+                    if save_temps:
+                        for suffix in (".i", ".s", ".o"):
+                            self.assertTrue((path / output.parent / f"program-program{suffix}").is_file())
                     if mode == "generate":
                         profile_path = path / ("profile" if profile_dir else output.parent)
                         profiles = list(profile_path.glob("*.gcda"))
