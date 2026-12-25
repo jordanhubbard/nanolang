@@ -41,7 +41,11 @@ shadow make_table { assert (== (make_table 2).width 100) }
 # The file name infers owner `module`; the declaration says `nvm2c_module`.
 HEADER = ('module nvm2c_module\nmodule "payload.nano" as payload\n'
           'module "other.nano" as other\n')
-MODULE = HEADER + '''pub fn decode(count: int) -> payload.PayloadTable { return (payload.make_table count) }
+MODULE = HEADER + '''struct PayloadTable { local_count: int }
+pub fn decode(count: int) -> payload.PayloadTable {
+    let local: PayloadTable = PayloadTable { local_count: count }
+    return (payload.make_table local.local_count)
+}
 shadow decode { assert (== (decode 3).count 3) }
 pub fn forward(table: payload.PayloadTable) -> payload.PayloadTable { return table }
 shadow forward { assert (== (forward (decode 2)).count 2) }

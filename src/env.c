@@ -1423,24 +1423,24 @@ StructDef *env_get_struct(Environment *env, const char *name) {
         return NULL;
     }
     
-    /* First pass: prefer structs in the current module */
-    if (env->current_module) {
-        for (int i = 0; i < env->struct_count; i++) {
-            if (env->structs[i].name && (safe_strcmp(env->structs[i].name, name) == 0 || (env->structs[i].original_name && strcmp(env->structs[i].original_name, name) == 0))) {
-                if (env->structs[i].module_name && 
-                    strcmp(env->structs[i].module_name, env->current_module) == 0) {
-                    return &env->structs[i];
-                }
-            }
-        }
-    }
-
+    /* I look up a bound name before considering its use as an original
+     * spelling. The nominal binder resolves lexical names before emitting
+     * bound names, so an importing module cannot capture a bound name. */
+    StructDef *bound = NULL;
+    StructDef *original = NULL;
     for (int i = 0; i < env->struct_count; i++) {
-        if ((safe_strcmp(env->structs[i].name, name) == 0 || (env->structs[i].original_name && strcmp(env->structs[i].original_name, name) == 0))) {
-            return &env->structs[i];
+        StructDef *record = &env->structs[i];
+        bool local = env->current_module && record->module_name &&
+                     strcmp(env->current_module, record->module_name) == 0;
+        if (safe_strcmp(record->name, name) == 0) {
+            if (local || !env->current_module) return record;
+            if (!bound) bound = record;
+        } else if (record->original_name && strcmp(record->original_name, name) == 0 &&
+                   (!original || local)) {
+            original = record;
         }
     }
-    return NULL;
+    return bound ? bound : original;
 }
 
 /* Define enum */
