@@ -1940,6 +1940,22 @@ shadow type_string {
     assert (== t.kind TypeKind.TYPE_STRING)
 }
 
+fn type_bstring() -> NSType {
+    return NSType {
+        kind: TypeKind.TYPE_BSTRING,
+        name: "",
+        element_type_kind: TypeKind.TYPE_UNKNOWN,
+        element_type_name: ""
+    }
+}
+
+shadow type_bstring {
+    assert (== (type_bstring).kind TypeKind.TYPE_BSTRING)
+    assert (not (types_equal (type_bstring) (type_string)))
+    assert (== TypeKind.TYPE_UNKNOWN 17)
+    assert (== TypeKind.TYPE_BSTRING 18)
+}
+
 pub fn type_void() -> NSType {
     return NSType {
         kind: TypeKind.TYPE_VOID,
@@ -2920,6 +2936,7 @@ fn type_from_string(s: string) -> NSType {
     if (== s "float") { return (type_float) }
     if (== s "bool") { return (type_bool) }
     if (== s "string") { return (type_string) }
+    if (== s "bstring") { return (type_bstring) }
     if (== s "void") { return (type_void) }
     if (tc_str_starts_with s "List<") {
         return (type_list_generic (extract_list_element_type s))
@@ -3369,19 +3386,7 @@ fn is_builtin_function(fn_name: string) -> bool {
     if (== fn_name "char_to_lower") { return true } else { (print "") }
     if (== fn_name "char_to_upper") { return true } else { (print "") }
     
-    /* Binary string operations */
-    if (== fn_name "bstr_new") { return true } else { (print "") }
-    if (== fn_name "bstr_new_binary") { return true } else { (print "") }
-    if (== fn_name "bstr_length") { return true } else { (print "") }
-    if (== fn_name "bstr_concat") { return true } else { (print "") }
-    if (== fn_name "bstr_substring") { return true } else { (print "") }
-    if (== fn_name "bstr_equals") { return true } else { (print "") }
-    if (== fn_name "bstr_byte_at") { return true } else { (print "") }
-    if (== fn_name "bstr_validate_utf8") { return true } else { (print "") }
-    if (== fn_name "bstr_utf8_length") { return true } else { (print "") }
-    if (== fn_name "bstr_utf8_char_at") { return true } else { (print "") }
-    if (== fn_name "bstr_to_cstr") { return true } else { (print "") }
-    if (== fn_name "bstr_free") { return true } else { (print "") }
+    if (str_starts_with fn_name "bstr_") { return (!= (bstring_builtin_result fn_name) "") }
     
     /* Bytes operations */
     if (== fn_name "bytes_from_string") { return true } else { (print "") }
@@ -3427,7 +3432,41 @@ shadow type_u8_array {
     assert (== (type_to_string (type_u8_array)) "array<u8>")
 }
 
+fn bstring_builtin_result(name: string) -> string {
+    if (or (or (== name "bstr_new") (== name "bstr_new_binary"))
+           (or (== name "bstr_concat") (== name "bstr_substring"))) { return "bstring" }
+    if (or (or (== name "bstr_length") (== name "bstr_byte_at"))
+           (or (== name "bstr_utf8_length") (== name "bstr_utf8_char_at"))) { return "int" }
+    if (or (== name "bstr_equals") (== name "bstr_validate_utf8")) { return "bool" }
+    if (== name "bstr_to_cstr") { return "string" }
+    if (== name "bstr_free") { return "void" }
+    return ""
+}
+
+shadow bstring_builtin_result {
+    let names: array<string> = ["bstr_new", "bstr_new_binary", "bstr_concat", "bstr_substring",
+        "bstr_length", "bstr_byte_at", "bstr_utf8_length", "bstr_utf8_char_at",
+        "bstr_equals", "bstr_validate_utf8", "bstr_to_cstr", "bstr_free"]
+    let results: array<string> = ["bstring", "bstring", "bstring", "bstring",
+        "int", "int", "int", "int", "bool", "bool", "string", "void"]
+    for index in (range 0 (array_length names)) {
+        let name: string = (at names index)
+        let expected: string = (at results index)
+        assert (is_builtin_function name)
+        assert (== (bstring_builtin_result name) expected)
+        assert (== (type_to_string (check_builtin_function name)) expected)
+    }
+    assert (not (is_builtin_function "bstr_missing"))
+    assert (== (bstring_builtin_result "bstr_missing") "")
+    assert (== (check_builtin_function "bstr_missing").kind TypeKind.TYPE_UNKNOWN)
+}
+
 fn check_builtin_function(fn_name: string) -> NSType {
+    if (str_starts_with fn_name "bstr_") {
+        let result: string = (bstring_builtin_result fn_name)
+        if (!= result "") { return (type_from_string result) }
+        return (type_unknown_named "builtin")
+    }
     /* Core functions */
     if (== fn_name "print") { return (type_void) } else { (print "") }
     if (== fn_name "println") { return (type_void) } else { (print "") }
@@ -3568,20 +3607,6 @@ fn check_builtin_function(fn_name: string) -> NSType {
     if (== fn_name "char_to_lower") { return (type_int) } else { (print "") }
     if (== fn_name "char_to_upper") { return (type_int) } else { (print "") }
     
-    /* Binary string operations */
-    if (== fn_name "bstr_new") { return (type_string) } else { (print "") }
-    if (== fn_name "bstr_new_binary") { return (type_string) } else { (print "") }
-    if (== fn_name "bstr_length") { return (type_int) } else { (print "") }
-    if (== fn_name "bstr_concat") { return (type_string) } else { (print "") }
-    if (== fn_name "bstr_substring") { return (type_string) } else { (print "") }
-    if (== fn_name "bstr_equals") { return (type_bool) } else { (print "") }
-    if (== fn_name "bstr_byte_at") { return (type_int) } else { (print "") }
-    if (== fn_name "bstr_validate_utf8") { return (type_bool) } else { (print "") }
-    if (== fn_name "bstr_utf8_length") { return (type_int) } else { (print "") }
-    if (== fn_name "bstr_utf8_char_at") { return (type_int) } else { (print "") }
-    if (== fn_name "bstr_to_cstr") { return (type_string) } else { (print "") }
-    if (== fn_name "bstr_free") { return (type_void) } else { (print "") }
-    
     /* Bytes operations */
     if (== fn_name "bytes_from_string") { return (type_u8_array) } else { (print "") }
     if (== fn_name "string_from_bytes") { return (type_string) } else { (print "") }
@@ -3626,6 +3651,7 @@ fn check_builtin_function(fn_name: string) -> NSType {
 }
 
 shadow check_builtin_function {
+    assert (== (check_builtin_function "bstr_new").kind TypeKind.TYPE_BSTRING)
     assert (== (check_builtin_function "str_trim").kind TypeKind.TYPE_STRING)
     assert (== (check_builtin_function "float_from_bits").kind TypeKind.TYPE_FLOAT)
     assert (== (check_builtin_function "float_to_bits").kind TypeKind.TYPE_INT)
@@ -3716,6 +3742,7 @@ shadow type_from_string {
 /* NSType to string for error messages */
 fn type_to_string(t: NSType) -> string {
     if (== t.kind TypeKind.TYPE_ENUM) { return t.name }
+    if (== t.kind TypeKind.TYPE_BSTRING) { return "bstring" }
     if (== t.kind TypeKind.TYPE_INT) {
         return "int"
     } else {
@@ -3775,6 +3802,7 @@ fn type_to_string(t: NSType) -> string {
 
 /* Convert type kind to string */
 fn type_kind_to_string(kind: int, name: string) -> string {
+    if (== kind TypeKind.TYPE_BSTRING) { return "bstring" }
     if (or (or (== kind TypeKind.TYPE_ARRAY) (== kind TypeKind.TYPE_ENUM)) (or (== kind TypeKind.TYPE_FUNCTION) (== kind TypeKind.TYPE_TUPLE))) {
         if (!= name "") { return name }
         return "unknown"
@@ -3791,6 +3819,7 @@ fn type_kind_to_string(kind: int, name: string) -> string {
 }
 
 shadow type_kind_to_string {
+    assert (== (type_kind_to_string TypeKind.TYPE_BSTRING "") "bstring")
     assert (== (type_kind_to_string TypeKind.TYPE_ARRAY "array<int>") "array<int>")
     assert (== (type_kind_to_string TypeKind.TYPE_FUNCTION "fn(int)->bool") "fn(int)->bool")
     assert (== (type_kind_to_string TypeKind.TYPE_INT "") "int")
@@ -3799,6 +3828,8 @@ shadow type_kind_to_string {
 }
 
 shadow type_to_string {
+    assert (== (type_to_string (type_from_string "array<bstring>")) "array<bstring>")
+    assert (not (types_equal (type_from_string "array<bstring>") (type_from_string "array<string>")))
     let concrete: NSType = NSType { kind: TypeKind.TYPE_UNION, name: "Box", element_type_kind: TypeKind.TYPE_UNKNOWN, element_type_name: "Box<array<int>>" }
     assert (== (type_to_string concrete) "Box<array<int>>")
     assert (== (type_to_string (type_array_of concrete)) "array<Box<array<int>>>")
@@ -5789,6 +5820,9 @@ fn check_expr_node(parser: Parser, node_id: int, node_type: int, symbols: array<
             return (check_builtin_function fn_name)
         }
         let mut builtin_type: NSType = (check_builtin_function fn_name)
+        if (and (>= idx 0) (str_starts_with fn_name "bstr_")) {
+            set builtin_type (type_unknown_named fn_name)
+        }
         if (and (== fn_name "string_to_float") (>= idx 0)) {
             set builtin_type (type_unknown_named fn_name)
         }
@@ -5893,6 +5927,9 @@ fn check_expr_node(parser: Parser, node_id: int, node_type: int, symbols: array<
         let short_name: string = (module_qualified_suffix qualified_name)
         /* Allow builtin/mapped helpers for module-qualified calls (e.g., Diagnostics.*) */
         let mut builtin_type: NSType = (check_builtin_function short_name)
+        if (and (>= qualified_index 0) (str_starts_with short_name "bstr_")) {
+            set builtin_type (type_unknown_named qualified_name)
+        }
         if (and (== short_name "string_to_float") (>= qualified_index 0)) {
             set builtin_type (type_unknown_named qualified_name)
         }
