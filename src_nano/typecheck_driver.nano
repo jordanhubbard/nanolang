@@ -1,6 +1,7 @@
 import "src_nano/parser.nano"
 from "src_nano/compiler/lexer.nano" import tokenize_string
 import "src_nano/typecheck.nano"
+import "src_nano/compiler/diagnostics.nano" as Diagnostics
 
 fn check_legacy_global_declarations() -> void {
     let names: array<string> = ["module_aliases", "module_alias_targets", "func_aliases", "func_alias_targets"]
@@ -312,6 +313,42 @@ fn check_anonymous_record_contracts() -> void {
 }
 shadow check_anonymous_record_contracts { (check_anonymous_record_contracts) }
 
+fn check_reserved_definition_contracts() -> void {
+    let sources: array<string> = [
+        "fn str_trim(value:int)->int{return value} fn main()->int{return (str_trim 7)}",
+        "fn exp(value:float)->float{return value} fn main()->int{return 0}",
+        "fn map(value:int)->int{return value} fn reduce(value:int)->int{return value} fn main()->int{return (+ (map 7) (reduce 8))}",
+        "extern fn print(value:int)->int fn main()->int{return 0}",
+        "fn count(value:int)->int{return value} fn main()->int{let print:fn(int)->int=count let format:fn(int)->int=count return (+ (print 7) (format 8))}",
+        "fn array_pop(value:int)->int{return value} fn array_reverse(value:int)->int{return value} fn main()->int{return 0}",
+        "fn print(value:int)->int{return value} fn main()->int{return 0}",
+        "fn println(value:int)->int{return value} fn main()->int{return 0}",
+        "fn format(value:int)->bool{return true} fn main()->int{return 0}",
+        "fn min(value:int)->int{return value} fn main()->int{return 0}"
+    ]
+    let reserved_names: array<string> = ["print", "println", "format", "min"]
+    let first_reserved: int = (- (array_length sources) (array_length reserved_names))
+    for index in (range 0 (array_length sources)) {
+        let tokens: List<LexerToken> = (tokenize_string (at sources index) "component-reserved.nano" (list_CompilerDiagnostic_new))
+        let parsed: Parser = (parse_program tokens (list_LexerToken_length tokens) "component-reserved.nano")
+        assert (not (parser_has_error parsed))
+        let checked: TypecheckPhaseOutput = (typecheck_phase parsed "component-reserved.nano")
+        if (>= index first_reserved) {
+            let name: string = (at reserved_names (- index first_reserved))
+            let diagnostic: CompilerDiagnostic = (Diagnostics.diag_list_get checked.diagnostics 0)
+            assert checked.had_error
+            assert (> checked.environment.error_count 0)
+            assert (== diagnostic.code "E0011")
+            assert (== diagnostic.message (+ "I cannot redefine built-in function '" (+ name "'.")))
+        } else {
+            assert (not checked.had_error)
+            assert (== checked.environment.error_count 0)
+            assert (== (list_CompilerDiagnostic_length checked.diagnostics) 0)
+        }
+    }
+}
+shadow check_reserved_definition_contracts { (check_reserved_definition_contracts) }
+
 fn main() -> int {
     let sources: array<string> = ["fn main() -> int { return 7 }", "fn main() -> int { return true }"]
     let mut index: int = 0
@@ -343,6 +380,7 @@ fn main() -> int {
     (check_character_contracts)
     (check_byte_alias_contracts)
     (check_anonymous_record_contracts)
+    (check_reserved_definition_contracts)
     (println "I passed my checker entry assertions.")
     return 0
 }

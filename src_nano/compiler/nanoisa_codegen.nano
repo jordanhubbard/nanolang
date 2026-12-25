@@ -8421,6 +8421,12 @@ shadow nisa_emit_par {
 }
 
 fn nisa_emit_stmt(parser: Parser, stmt: ASTStmtRef) -> string {
+    if (== stmt.node_type ParseNodeType.PNODE_PRINT) {
+        let printed: ASTPrint = (list_ASTPrint_get parser.prints stmt.node_id)
+        let value: string = (nisa_emit_expr parser printed.value printed.value_type)
+        if printed.is_println { return (+ value (nisa_line "PRINTLN")) }
+        return (+ value (nisa_line "PRINT"))
+    }
     if (or (== stmt.node_type ParseNodeType.PNODE_EFFECT_OP) (== stmt.node_type ParseNodeType.PNODE_HANDLE_EXPR)) { return (+ (nisa_emit_expr parser stmt.node_id stmt.node_type) (nisa_line "POP")) }
     if (== stmt.node_type ParseNodeType.PNODE_MATCH) { return (nisa_emit_match parser stmt.node_id) }
     if (== stmt.node_type ParseNodeType.PNODE_BLOCK) {

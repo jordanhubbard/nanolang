@@ -140,6 +140,10 @@ fn nos_scan(parser: Parser, id: int, kind: int, depth: int) -> bool {
         let value: ASTAssert = (parser_get_assert parser id)
         return (nos_scan parser value.condition value.condition_type (+ depth 1))
     }
+    if (== kind ParseNodeType.PNODE_PRINT) {
+        let value: ASTPrint = (list_ASTPrint_get parser.prints id)
+        return (nos_scan parser value.value value.value_type (+ depth 1))
+    }
     if (== kind ParseNodeType.PNODE_IF) {
         let value: ASTIf = (parser_get_if parser id)
         if (not (nos_scan parser value.condition value.condition_type (+ depth 1))) { return false }

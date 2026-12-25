@@ -42,6 +42,11 @@ on:
       - tests/test_string_stdlib_contracts.py
       - tests/test_stdlib_strings.nano
       - tests/test_builtin_string_operands.py
+      - tests/test_legacy_print_statements.py
+      - scripts/gen_reserved_builtins.py
+      - spec/reserved_builtin_names.json
+      - src/generated/reserved_builtin_names.h
+      - src_nano/generated/reserved_builtin_names.nano
       - tests/test_canonical_string_builtins.py
       - tests/test_anonymous_record_contracts.py
       - tests/test_anonymous_struct_literal.nano
@@ -111,6 +116,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Verify my shared reserved-definition tables
+        run: python3 scripts/gen_reserved_builtins.py --check
+
       - name: Check archived refusal output controls
         run: python3 -m unittest -v tests.test_qualify_collection_corpus
 
@@ -177,6 +185,13 @@ jobs:
           set -o pipefail
           python3 -m unittest -v tests.test_private_imported_records \
             2>&1 | tee .test_output/collection-qualification/private-record.log
+
+      - name: Verify the original print statements and reserved-definition refusal
+        if: always() && steps.bootstrap.outcome == 'success'
+        run: |
+          set -o pipefail
+          NANO_NATIVE_TEST_CC="$CC" python3 -m unittest -v tests.test_legacy_print_statements \
+            2>&1 | tee .test_output/collection-qualification/legacy-print.log
 
       - name: Apply the source 869 acceptance contract through the four producer routes
         if: always() && steps.bootstrap.outcome == 'success'
@@ -620,6 +635,10 @@ jobs:
             .test_output/source-checker-component/**/*.jsonl
             .test_output/source-checker-component/**/*.stdout
             .test_output/source-checker-component/**/*.stderr
+            .test_output/legacy-print-statements/**/*.json
+            .test_output/legacy-print-statements/**/*.jsonl
+            .test_output/legacy-print-statements/**/*.stdout
+            .test_output/legacy-print-statements/**/*.stderr
             .test_output/array-sort-*/
             .test_output/string-stdlib-*/
             .test_output/byte-conversion-*/**/*.json

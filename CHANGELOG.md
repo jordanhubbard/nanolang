@@ -5186,3 +5186,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T10:08:30Z] I reject incompatible named records in typed bindings and nested fields before replacing prior output (#1101). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T10:09:57Z] I complete fresh Linux x86-64 Stage 1 and Stage 2 bootstrap3 and pass test-byte-conversion-stages (9/9 Stage 1, 9/9 Stage 2), test-byte-conversion-cseed (8/8), test-native-byte-arrays (7/7), and source checker component on 2c9e90301 (#1110). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T10:08:57Z] I retain directed byte argument casts and exact storage checks at qualified source calls (#1104). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-25T10:08:30Z] I share my 142 reserved definition names across source checkers and retain my original print controls (task:01a274ef, by:Software Engineer/software_engineer)

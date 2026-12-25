@@ -34,6 +34,7 @@ from "src_nano/compiler/type_substitution.nano" import substitute_type_parameter
 import "src_nano/compiler/module_bindings.nano"
 from "src_nano/compiler/nominal_bindings.nano" import nb_private_field_record
 import "src_nano/generated/purity_intrinsics.nano"
+from "src_nano/generated/reserved_builtin_names.nano" import reserved_builtin_name
 import "src_nano/compiler/diagnostics.nano" as Diagnostics
 from "src_nano/compiler/error_messages.nano" import encode_type_mismatch_message, encode_undefined_name_message, encode_wrong_arg_count_message, encode_missing_return_message, encode_immutable_assignment_message
 
@@ -2279,6 +2280,7 @@ fn init_struct_metadata() -> array<FieldMetadata> {
     /* ASTPrint fields */
     set m (array_push m FieldMetadata { struct_name: "ASTPrint", field_name: "value", field_type_kind: TypeKind.TYPE_INT, field_type_is_list: false, field_type_name: "" })
     set m (array_push m FieldMetadata { struct_name: "ASTPrint", field_name: "value_type", field_type_kind: TypeKind.TYPE_INT, field_type_is_list: false, field_type_name: "" })
+    set m (array_push m FieldMetadata { struct_name: "ASTPrint", field_name: "is_println", field_type_kind: TypeKind.TYPE_BOOL, field_type_is_list: false, field_type_name: "" })
     set m (array_push m FieldMetadata { struct_name: "ASTPrint", field_name: "line", field_type_kind: TypeKind.TYPE_INT, field_type_is_list: false, field_type_name: "" })
     set m (array_push m FieldMetadata { struct_name: "ASTPrint", field_name: "column", field_type_kind: TypeKind.TYPE_INT, field_type_is_list: false, field_type_name: "" })
 
@@ -7409,6 +7411,10 @@ fn check_statement_list_with_tail(parser: Parser, statements: List<ASTStmtRef>, 
                 set ok false
             } else { (print "") }
             set returned true
+        } else { if (== stmt.node_type ParseNodeType.PNODE_PRINT) {
+            let printed: ASTPrint = (list_ASTPrint_get parser.prints stmt.node_id)
+            let value: NSType = (check_expr_node parser printed.value printed.value_type local_symbols diags file_name)
+            if (== value.kind TypeKind.TYPE_UNKNOWN) { set ok false }
         } else { if (== stmt.node_type ParseNodeType.PNODE_ASSERT) {
             let a: ASTAssert = (parser_get_assert parser stmt.node_id)
             let cond_raw: NSType = (check_expr_node parser a.condition a.condition_type local_symbols diags file_name)
@@ -7430,7 +7436,7 @@ fn check_statement_list_with_tail(parser: Parser, statements: List<ASTStmtRef>, 
             } else {
                 (print "")
             }
-        } } } } } } } }
+        } } } } } } } } }
 
         set i (+ i 1)
     }
@@ -8497,7 +8503,7 @@ fn typecheck_advisory_core(parser: Parser, file_name: string, initial_symbols: a
     let mut i: int = 0
     while (< i func_count) {
         let func: ASTFunction = (parser_get_function parser i)
-        if (and (>= func.body 0) (!= (character_builtin_result func.name) "")) {
+        if (and (>= func.body 0) (reserved_builtin_name func.name)) {
             let message: string = (+ "I cannot redefine built-in function '" (+ func.name "'."))
             (Diagnostics.diag_list_add env.diagnostics (Diagnostics.diag_typecheck_error "E0011" message (Diagnostics.diag_location file_name func.line func.column)))
             set error_count (+ error_count 1)

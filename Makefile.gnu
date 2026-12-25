@@ -7397,6 +7397,7 @@ test-owned-effect-c-source: nano_virt nano_vm nvm2c
 # recipes and shared private harness profiles. I also run my relink fixture.
 .PHONY: check-fast
 check-fast:
+	python3 scripts/gen_reserved_builtins.py --check
 	python3 scripts/fast_gate.py $(FAST_GATE_ARGS)
 	python3 -m unittest tests.test_bootstrap_tools
 

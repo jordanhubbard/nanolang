@@ -6398,7 +6398,7 @@ fn parser_with_node(p: Parser, kind: int, node_id: int) -> Parser {
         returns_count: p.returns_count,
         blocks_count: p.blocks_count,
         unsafe_blocks_count: p.unsafe_blocks_count,
-        prints_count: p.prints_count,
+        prints_count: (list_ASTPrint_length p.prints),
         asserts_count: p.asserts_count,
         functions_count: p.functions_count,
         shadows_count: p.shadows_count,
@@ -6530,6 +6530,23 @@ shadow parse_named_function {
     assert (== (parser_get_function parsed 0).node_type ParseNodeType.PNODE_LAMBDA)
 }
 
+fn parser_store_print(p: Parser, line: int, column: int, is_println: bool) -> Parser {
+    let node_id: int = p.prints_count
+    (list_ASTPrint_push p.prints ASTPrint {
+        node_type: ParseNodeType.PNODE_PRINT, line: line, column: column,
+        value: p.last_expr_node_id, value_type: p.last_expr_node_type, is_println: is_println
+    })
+    return (parser_with_node p ParseNodeType.PNODE_PRINT node_id)
+}
+shadow parser_store_print {
+    let value: Parser = (parse_expression (parser_new (tokenize_string "7" "print.nano" (Diagnostics.diag_list_new)) 2 "print.nano"))
+    let parsed: Parser = (parser_store_print value 1 1 true)
+    assert (== parsed.last_expr_node_type ParseNodeType.PNODE_PRINT)
+    assert (== parsed.prints_count 1)
+    assert (list_ASTPrint_get parsed.prints 0).is_println
+    assert (== (list_ASTPrint_get parsed.prints 0).value_type ParseNodeType.PNODE_NUMBER)
+}
+
 fn parse_statement(p: Parser) -> Parser {
     if (and (== (parser_current p).token_type LexerTokenType.TOKEN_FN) (== (parser_peek p 1) LexerTokenType.TOKEN_IDENTIFIER)) { return (parse_named_function p) }
     if (and (== (parser_current p).token_type LexerTokenType.TOKEN_IDENTIFIER) (and (== (parser_current p).value "flow") (== (parser_peek p 1) LexerTokenType.TOKEN_LBRACE))) {
@@ -6550,6 +6567,16 @@ fn parse_statement(p: Parser) -> Parser {
             let block: Parser = (parse_block p)
             return (parser_with_node block ParseNodeType.PNODE_BLOCK block.last_expr_node_id)
         }
+        # I keep bare output statements independent of lexical prefix calls.
+        if (and (== tok.token_type LexerTokenType.TOKEN_IDENTIFIER) (or (== tok.value "print") (== tok.value "println"))) {
+            let operand: Parser = (parser_advance p)
+            if (parser_is_at_end operand) { return (parser_with_error operand true) }
+            let value: Parser = (parse_expression operand)
+            if (parser_has_error value) { return value }
+            if (or (<= value.position operand.position) (< value.last_expr_node_id 0)) { return (parser_with_error value true) }
+            return (parser_store_print value tok.line tok.column (== tok.value "println"))
+        }
+
         /* Dispatch based on token type */
         if (== tok.token_type LexerTokenType.TOKEN_BREAK) {
             return (parser_with_statement (parser_advance p) ParseNodeType.PNODE_BREAK)
@@ -6629,6 +6656,15 @@ shadow parse_statement {
     assert (not parsed.has_error)
     assert (parser_is_at_end parsed)
     assert (== parsed.last_expr_node_type ParseNodeType.PNODE_BLOCK)
+    let prints: List<LexerToken> = (tokenize_string "print 7 println 8" "print.nano" (Diagnostics.diag_list_new))
+    let first: Parser = (parse_statement (parser_new prints (list_LexerToken_length prints) "print.nano"))
+    let second: Parser = (parse_statement first)
+    assert (not second.has_error)
+    assert (== second.prints_count 2)
+    assert (not (list_ASTPrint_get second.prints 0).is_println)
+    assert (list_ASTPrint_get second.prints 1).is_println
+    let missing: List<LexerToken> = (tokenize_string "print" "print.nano" (Diagnostics.diag_list_new))
+    assert (parse_statement (parser_new missing (list_LexerToken_length missing) "print.nano")).has_error
 }
 
 /* ========== Definition Parsing ========== */
