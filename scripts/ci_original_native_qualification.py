@@ -10,7 +10,7 @@ assert os.environ.get('GITHUB_ACTIONS')=='true' and os.environ.get('RUNNER_ARCH'
 assert sys.platform=='linux' and platform.machine()=='aarch64'
 assert re.fullmatch('[0-9a-f]{40}',os.environ['C_REPAIR_OBSERVER_REVISION'])
 b=args.observations.resolve();b.mkdir(parents=True,exist_ok=False);w=args.product.resolve();d=b/'original';d.mkdir(mode=0o700,exist_ok=False);temporary=d/'tmp';temporary.mkdir(mode=0o700);witness=temporary/'namespace-witness';witness.write_text('I retain my current original-limit qualification namespace.\n');sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
-head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=w,text=True).strip();assert head=='fff92a448a7de02bd78ca37acbf2c8c7efa19e99'
+head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=w,text=True).strip();assert head=='c88e85d60013caaef559b59db53ee71e50978697'
 assert not subprocess.check_output(['git','status','--porcelain','--untracked-files=no'],cwd=w)
 names=subprocess.check_output(['git','ls-files'],cwd=w,text=True).splitlines();paths=[w/p for p in names if not p.startswith('docs/') and (w/p).is_file()];tools=[Path(n).resolve() for n in ['/usr/bin/cc','/usr/bin/as','/usr/bin/ld','/usr/bin/python3','/usr/bin/make']]+[witness,Path(__file__).resolve(),Path(__file__).with_name('ci_original_qualification_policy.py').resolve()]
 def guards():return {'sources':{str(p.relative_to(w)):sha(p) for p in paths},'tools_and_witness':{str(p):sha(p) if p.exists() else None for p in tools}}
