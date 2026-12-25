@@ -89,6 +89,8 @@ records the download, checksum, package metadata and Debian quickstart.
 - [x] I keep the original fixture and exact output through both C routes and my VM-hosted NanoLang compiler on Linux. My four focused methods check initialization order, later binding use, the bound callable result and sibling independence with prior-output preservation. I verify the produced modules and execute them in NanoVM and ASan/UBSan C at `-O0` and `-O2`.
 - [ ] I qualify both fresh stages on Linux and Apple with my original C units, full translator gate and complete 237-case corpus under [#1081](https://github.com/jordanhubbard/nanolang/issues/1081).
   - [x] I pass my Linux C parser, checker and alias gates. My translator passes 2,479 execution, 3,334 shape and 492 callable checks.
+  - [x] At `cafc8ed0c3b6f4a02432b83dd681405c0f28332d` my Linux C-native and NanoVirt seeds each match the original 237-case contract with 226 passes and 11 verified refusals. All 11 current counterparts and my unchanged `par-let` fixture pass on both routes. [Replay and report hashes](https://github.com/jordanhubbard/nanolang/issues/1099#issuecomment-8065944961)
+  - [ ] I retain the terminal Linux and Apple fresh-stage and corpus receipts from [my exact-revision qualification](https://github.com/jordanhubbard/nanolang/actions/runs/51772019167).
   - [ ] I track the native C seed's ten-second compiler-shadow deadline under [#1298](https://github.com/jordanhubbard/nanolang/issues/1298). I retain the local default-deadline refusal and keep my 120-second diagnostic run separate.
 
 ## My source float conversion (#1095)
