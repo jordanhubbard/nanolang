@@ -1817,7 +1817,7 @@ test-runtime-lists: stage1
 	@rm -f tests/test_runtime_lists
 
 .PHONY: test-typechecker
-test-typechecker: stage1
+test-typechecker: $(COMMON_OBJECTS) $(RUNTIME_OBJECTS)
 	@echo "Running typechecker unit tests..."
 	$(CC) $(CFLAGS) -o tests/test_typechecker tests/test_typechecker.c $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(LDFLAGS)
 	@./tests/test_typechecker
@@ -1861,7 +1861,7 @@ test-transpiler: $(COMPILER_C) $(COMMON_OBJECTS) $(RUNTIME_OBJECTS)
 	@rm -f tests/test_transpiler
 
 .PHONY: test-parser
-test-parser: stage1
+test-parser: $(COMMON_OBJECTS) $(RUNTIME_OBJECTS)
 	@echo "Running parser unit tests..."
 	$(CC) $(CFLAGS) -o tests/test_parser tests/test_parser.c $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(LDFLAGS)
 	@./tests/test_parser

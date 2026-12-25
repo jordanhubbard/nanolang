@@ -193,7 +193,7 @@ jobs:
           "$CC" --version > .test_output/collection-qualification/compiler.txt
           make -f Makefile.gnu -j2 CC="$CC" bootstrap3 nano_virt nano_vm nvm2c nvm2c-runtime \
             2>&1 | tee .test_output/collection-qualification/bootstrap.log
-          shasum -a 256 bin/{nanoc_c,nano_virt,nano_vm,nvm2c,nanoisa,nano_aot_runtime.o,nanoc_seed.nvm,nanoc_stage{1,2},nanoc_stage{1,2}.nvm} \
+          shasum -a 256 bin/{nanoc_c,nano_virt,nano_vm,nvm2c,nanoisa,nano_aot_runtime.o,nanoc_bootstrap.json,nanoc_seed.nvm,nanoc_stage{1,2},nanoc_stage{1,2}.nvm} \
             tests/test_hashmap_set_advanced.nano tests/test_async.nano tests/test_casting.nano tests/unit/test_match_orpatterns.nano \
             tests/test_stdlib_arrays.nano tests/test_stdlib_strings.nano tests/test_symbol_scoping.nano tests/test_top_level_constants.nano \
             tests/test_array_search_reverse.nano tests/test_dynamic_arrays.nano tests/test_opaque_basic.nano \
@@ -313,7 +313,10 @@ jobs:
       - name: Apply the source 869 acceptance contract through the four producer routes
         if: always() && steps.bootstrap.outcome == 'success'
         timeout-minutes: 180
-        run: python3 scripts/qualify_collection_corpus.py
+        run: |
+          set -e
+          shasum -a 256 -c .test_output/collection-qualification/products.sha256
+          python3 scripts/qualify_collection_corpus.py
 
       - name: Retain source 869 replay and bootstrap products
         if: always() && steps.bootstrap.outcome != 'skipped'
