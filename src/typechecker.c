@@ -5477,13 +5477,13 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
                 }
 
                 /* Pop handler-local symbols */
-                env->symbol_count = saved_count;
+                env_discard_checker_symbols(env, saved_count);
             }
 
             /* Type of handle expression = type of the handled body */
             int saved_body_count = env->symbol_count;
             Type body_type = check_expression(expr->as.handle_expr.body, env);
-            env->symbol_count = saved_body_count;
+            env_discard_checker_symbols(env, saved_body_count);
             expr->as.handle_expr.result_type = body_type;
             expr->as.handle_expr.result_type_checked = body_type != TYPE_UNKNOWN;
             return body_type;
@@ -5511,7 +5511,7 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
                 }
                 if (expr->as.effect_handler.handler_bodies[i])
                     check_expression(expr->as.effect_handler.handler_bodies[i], env);
-                if (env) env->symbol_count = saved_sym;
+                env_discard_checker_symbols(env, saved_sym);
             }
             return TYPE_VOID;
         }
@@ -6591,7 +6591,7 @@ static Type check_statement_impl(TypeChecker *tc, ASTNode *stmt) {
                 if (stmt->as.effect_handler.handler_bodies[i])
                     check_statement(tc, stmt->as.effect_handler.handler_bodies[i]);
                 /* Remove the temp param binding */
-                if (tc->env) tc->env->symbol_count = saved_sym;
+                env_discard_checker_symbols(tc->env, saved_sym);
             }
             return TYPE_VOID;
         }
