@@ -5048,3 +5048,5 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T03:12:01Z] I verify the paired #1184 bootstrap receipts and refuse the exact lexical-call report with the pure seed and both fresh Linux stages (task:01a274ef, by:Software Engineer/software_engineer)
 
 - [2026-12-25T03:20:47Z] I keep NanoVirt parameter types from hiding float calls earlier on the same source line (#1183). (task:01a274ef, by:Software Engineer/software_engineer)
+
+- [2026-12-25T03:22:03Z] I verify my retained #1171 capture evidence and the hosted User Guide pass on the PR head source tree (task:01a274ef, by:Software Engineer/software_engineer)
