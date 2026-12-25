@@ -213,7 +213,7 @@ typedef struct {
 
 static _Thread_local NativeLocalNames *native_local_names;
 
-/* I place generated locals beyond any prefix already used by a global. */
+/* I place generated locals beyond prefixes used by globals and foreign functions. */
 static void reserve_native_local_prefix(const char *name) {
     const size_t width = sizeof(NL_NATIVE_KEYWORD_PREFIX) - 1;
     size_t length = 0;
@@ -5149,6 +5149,12 @@ static char *transpile_to_c_impl(ASTNode *program, Environment *env, const char 
         if (symbol->is_global || symbol->from_c_header) {
             reserve_native_local_prefix(symbol->name);
         }
+    }
+    for (int i = 0; i < env->function_count; i++) {
+        const Function *function = &env->functions[i];
+        if (!function->is_extern) continue;
+        reserve_native_local_prefix(function->name);
+        reserve_native_local_prefix(function->alias_of);
     }
     for (int i = 0; i < program->as.program.count; i++) {
         const ASTNode *item = program->as.program.items[i];

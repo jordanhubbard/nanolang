@@ -1,0 +1,21 @@
+extern fn __nl_kw_signed(value: int) -> int
+extern fn __nl_kw___nl_kw_signed(value: int) -> int
+
+fn total(signed: int, call_foreign: bool) -> int {
+    if call_foreign {
+        unsafe {
+            let unsigned: int = (__nl_kw_signed signed)
+            return (__nl_kw___nl_kw_signed unsigned)
+        }
+    }
+    return signed
+}
+
+shadow total { assert (== (total 17 false) 17) }
+
+fn main() -> int {
+    (println (int_to_string (total 17 true)))
+    return 0
+}
+
+shadow main { assert (== (total 21 false) 21) }
