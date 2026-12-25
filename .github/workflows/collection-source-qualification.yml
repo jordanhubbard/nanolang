@@ -42,6 +42,7 @@ jobs:
       - name: Fetch the original source and archived reports
         run: |
           git fetch --no-tags --depth=1 --filter=blob:none origin 869f11634fea9a618416a3173e92d36e3a59aad2 dbc82d6b814ad6200ab07d2da6778766633ad05d
+          python3 scripts/qualify_collection_corpus.py --audit-only
 
       - name: Install Linux providers
         if: runner.os == 'Linux'
@@ -60,6 +61,7 @@ jobs:
         id: bootstrap
         timeout-minutes: 150
         env:
+          # I use the budgets recorded by the original 869 bootstrap.
           CMD_TIMEOUT: '1800'
           BOOTSTRAP_NANOISA_TIMEOUT: '5400'
           NANO_SHADOW_TIMEOUT_SECONDS: '120'
@@ -71,7 +73,8 @@ jobs:
           git ls-tree -r HEAD > .test_output/collection-qualification/source-tree.txt
           uname -a > .test_output/collection-qualification/host.txt
           "$CC" --version > .test_output/collection-qualification/compiler.txt
-          make -f Makefile.gnu -j2 CC="$CC" bootstrap 2>&1 | tee .test_output/collection-qualification/bootstrap.log
+          make -f Makefile.gnu -j2 CC="$CC" bootstrap3 nano_virt nano_vm nvm2c nvm2c-runtime \
+            2>&1 | tee .test_output/collection-qualification/bootstrap.log
           shasum -a 256 bin/{nanoc_c,nano_virt,nano_vm,nvm2c,nanoisa,nano_aot_runtime.o,nanoc_seed.nvm,nanoc_stage{1,2},nanoc_stage{1,2}.nvm} \
             tests/test_hashmap_set_advanced.nano tests/test_async.nano > .test_output/collection-qualification/products.sha256
 
@@ -80,6 +83,21 @@ jobs:
           set -o pipefail
           export NANO_NATIVE_TEST_CC="$CC"
           python3 -m unittest -v tests.test_collection_source_routes             2>&1 | tee .test_output/collection-qualification/focused.log
+
+      - name: Run the original 237 cases through the four producer routes
+        if: always() && steps.bootstrap.outcome == 'success'
+        timeout-minutes: 180
+        run: python3 scripts/qualify_collection_corpus.py
+
+      - name: Verify unchanged sources and products
+        if: always()
+        run: |
+          set -o pipefail
+          git diff --exit-code HEAD
+          if test -f .test_output/collection-qualification/products.sha256; then
+            shasum -c .test_output/collection-qualification/products.sha256 \
+              | tee .test_output/collection-qualification/products-verified.log
+          fi
 
       - name: Qualify grouped matches through both producers and both fresh stages
         if: always() && steps.bootstrap.outcome == 'success'
@@ -127,19 +145,6 @@ jobs:
           set -o pipefail
           make -f Makefile.gnu -j2 test-direct-function-import-visibility \
             2>&1 | tee .test_output/collection-qualification/direct-function-visibility.log
-
-      - name: Run the original 237 cases through the four producer routes
-        if: always() && steps.bootstrap.outcome == 'success'
-        timeout-minutes: 180
-        run: python3 scripts/qualify_collection_corpus.py
-
-      - name: Verify unchanged sources and products
-        if: always()
-        run: |
-          git diff --exit-code HEAD
-          if test -f .test_output/collection-qualification/products.sha256; then
-            shasum -c .test_output/collection-qualification/products.sha256
-          fi
 
       - name: Retain qualification evidence
         if: always()
