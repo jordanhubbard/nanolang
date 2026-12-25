@@ -44,10 +44,12 @@ fn main() -> int {
     let mut label: string = "old"
     set label (+ label "-new")
     (println (int_to_string counter))
-    let mut i: int = 2
-    while (< i (get_argc)) {
-        (println (+ "arg=" (get_argv i)))
-        set i (+ i 1)
+    unsafe {
+        let mut i: int = 2
+        while (< i (get_argc)) {
+            (println (+ "arg=" (get_argv i)))
+            set i (+ i 1)
+        }
     }
     return 0
 }

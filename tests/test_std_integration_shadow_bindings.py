@@ -45,6 +45,25 @@ def run(work, phase, argv, *, env=None, timeout=60):
 
 
 class CSeedPathJoinBindings(unittest.TestCase):
+    def test_interpreter_keeps_path_join_source_owners(self):
+        interpreter = BIN / "nano"
+        with tempfile.TemporaryDirectory(prefix="nano-path-join-interpreter-") as directory:
+            work = Path(directory)
+            # I build the std shared library before loading it in the interpreter.
+            self.checked([BIN / "nanoc_c", PATH_JOIN_FIXTURE, "-o", work / "program"])
+            interpreted = run_captured([interpreter, PATH_JOIN_FIXTURE], cwd=ROOT, text=True,
+                                       env={**os.environ, "NANO_SHADOW_TRACE": "1"}, timeout=60)
+            self.assertEqual(interpreted.returncode, 0, interpreted.stdout + interpreted.stderr)
+            for shadow in ("path_join", "main"):
+                self.assertIn(f'"event":"shadow-complete","name":"{shadow}"', interpreted.stderr)
+
+            invalid = work / "invalid.nano"
+            first, rest = PATH_JOIN_FIXTURE.read_text().split("\n", 1)
+            invalid.write_text(f"{first}\nextern fn path_join(a: string, b: string) -> string\n{rest}")
+            refused = run_captured([interpreter, invalid], cwd=ROOT, text=True, timeout=60)
+            self.assertEqual(refused.returncode, 1, refused.stdout + refused.stderr)
+            self.assertIn("Extern function 'path_join' cannot be redefined", refused.stderr)
+
     def test_path_join_bindings_and_prior_output(self):
         fixture = PATH_JOIN_FIXTURE.read_text()
         env = {**os.environ, "NANO_SHADOW_TRACE": "1"}
