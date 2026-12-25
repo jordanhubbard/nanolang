@@ -1,73 +1,15 @@
-name: User Guide (GitHub Pages)
+name: User Guide qualification (#1171)
 
 on:
-  pull_request:
-    paths:
-      - "userguide/**"
-      - "docs/STDLIB.md"
-      - "docs/WASM_MODULE_AUDIT.md"
-      - "examples/**"
-      - "modules/**"
-      - "src/builtins_registry.c"
-      - "src/main.c"
-      - "scripts/build_userguide.py"
-      - "scripts/userguide_snippets_check.nano"
-      - "Makefile.gnu"
-      - "scripts/ci_userguide_capture_diagnostics.py"
-      - "tests/native_process.py"
-      - "src/module_builder.c"
-      - "src/runtime/assembler_capture.c"
-      - "src/runtime/assembler_capture.h"
-      - ".github/actions/setup-capture-assembler/**"
-      - "scripts/ci_select_capture_assembler.py"
-      - "scripts/ci_capture_assembler_profile.py"
-      - "scripts/ci_build_capture_assembler.py"
-      - "scripts/ci_userguide_capture_diagnostics.py"
-      - "tests/test_capture_assembler_profile.py"
-      - "tests/test_ci_select_capture_assembler.py"
-      - "tests/retained_capture_evidence.py"
-      - ".github/workflows/userguide_pages.yml"
   push:
-    branches: [ main ]
-    paths:
-      - "userguide/**"
-      - "docs/STDLIB.md"
-      - "docs/WASM_MODULE_AUDIT.md"
-      - "examples/**"
-      - "modules/**"
-      - "src/builtins_registry.c"
-      - "src/main.c"
-      - "scripts/build_userguide.py"
-      - "scripts/userguide_snippets_check.nano"
-      - "Makefile.gnu"
-      - "scripts/ci_userguide_capture_diagnostics.py"
-      - "tests/native_process.py"
-      - "src/module_builder.c"
-      - "src/runtime/assembler_capture.c"
-      - "src/runtime/assembler_capture.h"
-      - ".github/actions/setup-capture-assembler/**"
-      - "scripts/ci_select_capture_assembler.py"
-      - "scripts/ci_capture_assembler_profile.py"
-      - "scripts/ci_build_capture_assembler.py"
-      - "scripts/ci_userguide_capture_diagnostics.py"
-      - "tests/test_capture_assembler_profile.py"
-      - "tests/test_ci_select_capture_assembler.py"
-      - "tests/retained_capture_evidence.py"
-      - ".github/workflows/userguide_pages.yml"
-  workflow_dispatch:
+    branches: [qualify/1171-user-guide-c88e85d600]
+
+permissions:
+  contents: read
 
 env:
   # I retain all shadows with the same finite hosted deadline as main CI.
   NANO_SHADOW_TIMEOUT_SECONDS: "60"
-
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: userguide-pages-${{ github.event_name == 'pull_request' && github.event.pull_request.number || 'deploy' }}
-  cancel-in-progress: true
 
 jobs:
   build:
@@ -75,6 +17,15 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          ref: c88e85d60013caaef559b59db53ee71e50978697
+          persist-credentials: false
+
+      - name: I verify my product checkout
+        run: |
+          test "$(git rev-parse HEAD)" = "c88e85d60013caaef559b59db53ee71e50978697"
+          test "$(git rev-parse HEAD^{tree})" = "a28a2117cda96469c5bff7be9294a102637f000a"
+          git log -1 --format='product=%H tree=%T'
 
       - name: Cache module objects
         uses: actions/cache@v4
@@ -85,12 +36,6 @@ jobs:
           key: nano-modules-${{ hashFiles('modules/**/*.nano', 'stdlib/**/*.nano', 'src_nano/**/*.nano', 'modules/**/*.c') }}
           restore-keys: |
             nano-modules-
-
-      - name: Configure Pages
-        if: github.event_name != 'pull_request'
-        uses: actions/configure-pages@v5
-        with:
-          enablement: true
 
       - name: I select my verified native capture assembler
         if: runner.os == 'Linux'
@@ -112,12 +57,6 @@ jobs:
         env:
           USERGUIDE_TIMEOUT: 2400
 
-      - name: Upload Pages artifact
-        if: github.event_name != 'pull_request'
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: build/userguide/html
-
       - name: I retain failed user guide capture evidence
         if: failure()
         uses: actions/upload-artifact@v4
@@ -132,15 +71,3 @@ jobs:
             bin/nanoc_c
             bin/nano_virt
             bin/nano_as_capture.so
-
-  deploy:
-    if: github.event_name != 'pull_request'
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
