@@ -5175,3 +5175,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T09:12:41Z] I preserve exact str_join match operands and share source float formatting across direct string conversions (#1106, #1082). (task:01a274ef, by:Software Engineer/software_engineer)
 
 - [2026-12-25T09:24:17Z] I verify the seed and stage bytes against my bootstrap receipt and retain them with the source 869 replay before supplemental CI gates. (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-25T09:20:21Z] I retain both original std integration shadow refusals and verify qualified binding controls (task:01a2ac74, by:Software Engineer/software_engineer)

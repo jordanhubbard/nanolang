@@ -25,6 +25,7 @@ on:
       - tests/test_bootstrap_components.py
       - tests/test_environment_contracts.py
       - tests/test_native_record_variant.py
+      - tests/test_std_integration_shadow_bindings.py
       - tests/test_all_imports.nano
       - tests/test_std_modules_env_process_fs_binary.nano
       - tests/selfhost/test_std_modules_env_fs_binary.nano
@@ -67,6 +68,10 @@ on:
       - tests/test_symbol_scoping.nano
       - tests/unit/test_match_orpatterns.nano
       - tests/test_hashmap_set_advanced.nano
+      - modules/std/env.nano
+      - modules/std/fs.nano
+      - modules/std/binary.nano
+      - modules/std/result.nano
       - modules/std/collections/**
       - src/parser.c
       - src/lexer.c
@@ -498,6 +503,22 @@ jobs:
           fi
           exit "$status"
 
+      - name: Verify original std integration shadow bindings
+        if: always() && steps.bootstrap.outcome == 'success'
+        env:
+          NANO_SHADOW_TIMEOUT_SECONDS: '120'
+        run: |
+          set -o pipefail
+          export NANO_NATIVE_TEST_CC="$CC"
+          export NANO_BUILD_CACHE="${NANO_BUILD_CACHE:-$PWD/obj/module_cache}"
+          status=0
+          for producer in seed stage1 stage2; do
+            NANO_STD_SHADOW_PRODUCER="$PWD/bin/nanoc_$producer.nvm" \
+              python3 -m unittest -v tests.test_std_integration_shadow_bindings \
+              2>&1 | tee ".test_output/collection-qualification/std-shadow-bindings-$producer.log" || status=1
+          done
+          exit "$status"
+
       - name: Verify the bare byte type alias
         if: always() && steps.bootstrap.outcome != 'skipped'
         env:
@@ -556,6 +577,10 @@ jobs:
             .test_output/u8-arguments-*/**/*.jsonl
             .test_output/u8-arguments-*/**/*.stdout
             .test_output/u8-arguments-*/**/*.stderr
+            .test_output/std-integration-shadow-bindings/**/*.sha256
+            .test_output/std-integration-shadow-bindings/**/*.jsonl
+            .test_output/std-integration-shadow-bindings/**/*.stdout
+            .test_output/std-integration-shadow-bindings/**/*.stderr
             .test_output/record-variant/**/command-*.json
             .test_output/record-variant/**/command-*.stdout
             .test_output/record-variant/**/command-*.stderr

@@ -5101,6 +5101,10 @@ test-u8-argument-fresh: bootstrap3
 	NANO_U8_ARGUMENT_COMPILER=$(CURDIR)/$(NANOC_STAGE1) python3 -m unittest -v tests.test_u8_argument_contracts.SourceU8Arguments
 	NANO_U8_ARGUMENT_COMPILER=$(CURDIR)/$(NANOC_STAGE2) python3 -m unittest -v tests.test_u8_argument_contracts.SourceU8Arguments
 
+.PHONY: test-std-integration-shadow-bindings
+test-std-integration-shadow-bindings: nano_virt nano_vm nanoisa_dump nvm2c nvm2c-runtime
+	python3 -m unittest -v tests.test_std_integration_shadow_bindings
+
 .PHONY: test-character-builtin-contracts test-character-builtin-fresh
 test-character-builtin-contracts: $(BIN_DIR)/nanoc_match_or_source nano_virt nano_vm nvm2c nvm2c-runtime $(BIN_DIR)/nanoisa
 	python3 -m unittest -v tests.test_character_builtin_contracts tests.test_source_checker_component
