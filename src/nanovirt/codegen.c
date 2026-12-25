@@ -822,10 +822,24 @@ static uint8_t character_builtin_result(const char *name) {
     return TAG_VOID;
 }
 
+static uint8_t character_host_result(const char *name) {
+    return strncmp(name, "vm_", 3) == 0 ? character_builtin_result(name + 3) : TAG_VOID;
+}
+
 /* Register an extern function in the codegen extern table and NVM import table */
 static void register_extern(CG *cg, const char *name, const char *module_name,
                            uint16_t param_count, uint8_t return_tag,
                            const uint8_t *param_tags) {
+    uint8_t character_result = character_host_result(name);
+    if (character_result != TAG_VOID) {
+        if (module_name[0] || param_count != 1 || return_tag != character_result ||
+            !param_tags || param_tags[0] != TAG_INT) {
+            cg_error(cg, 0, "I require the exact character host ABI for %s", name);
+            return;
+        }
+        if (extern_find(cg, name) >= 0) return;
+    }
+
     uint16_t intrinsic_arity = 0;
     uint8_t intrinsic_result = module_introspection_result(name, &intrinsic_arity);
     if (intrinsic_result != TAG_VOID) {
@@ -897,6 +911,33 @@ static void register_extern(CG *cg, const char *name, const char *module_name,
     ef->param_count = param_count;
     ef->return_tag = return_tag;
     cg->extern_count++;
+}
+
+static void register_extern_declaration(CG *cg, const ASTNode *item, const char *provider) {
+    const char *name = item->as.function.name;
+    int param_count = item->as.function.param_count;
+    uint8_t character_result = character_host_result(name);
+    if (character_result != TAG_VOID) {
+        Type result = character_result == TAG_BOOL ? TYPE_BOOL : TYPE_INT;
+        /* I check each declaration before deduplication and before mapping nominal types to tags. */
+        if (provider[0] || param_count != 1 || item->as.function.params[0].type != TYPE_INT ||
+            item->as.function.params[0].struct_type_name || item->as.function.return_type != result ||
+            item->as.function.return_struct_type_name) {
+            cg_error(cg, item->line, "I require the exact character host ABI for %s", name);
+            return;
+        }
+    } else if (provider[0] && extern_find(cg, name) >= 0) {
+        return;
+    }
+
+    uint8_t param_tags[NANO_MAX_FFI_ARGS] = {0};
+    for (int p = 0; p < param_count && p < NANO_MAX_FFI_ARGS; p++) {
+        const Parameter *parameter = &item->as.function.params[p];
+        param_tags[p] = type_to_tag(parameter->type, parameter->struct_type_name, cg->env);
+    }
+    uint8_t return_tag = type_to_tag(item->as.function.return_type,
+                                     item->as.function.return_struct_type_name, cg->env);
+    register_extern(cg, name, provider, (uint16_t)param_count, return_tag, param_tags);
 }
 
 /* register_extern is the only writer of the extern table and it owns
@@ -1256,15 +1297,6 @@ static bool compile_builtin_call(CG *cg, ASTNode *node) {
         }
         if (index < 0) {
             cg_error(cg, node->line, "I could not register character host import %s", character_symbol);
-            return true;
-        }
-        const NvmImportEntry *import = &cg->module->imports[index];
-        const char *provider = nvm_get_string(cg->module, import->module_name_idx);
-        const uint8_t *parameters = cg->module->import_param_types[index];
-        if (!provider || provider[0] || import->kind != NVM_IMPORT_FFI ||
-            import->param_count != 1 || import->return_type != character_result ||
-            !parameters || parameters[0] != TAG_INT) {
-            cg_error(cg, node->line, "I require the exact character host ABI for %s", character_symbol);
             return true;
         }
         compile_expr(cg, args[0]);
@@ -5039,28 +5071,7 @@ static CodegenResult codegen_compile_emit(ASTNode *program, Environment *env,
 
         /* Register extern function declarations */
         if (item->type == AST_FUNCTION && item->as.function.is_extern) {
-            const char *name = item->as.function.name;
-            uint16_t pc = (uint16_t)item->as.function.param_count;
-            uint8_t character_result = strncmp(name, "vm_", 3) == 0
-                ? character_builtin_result(name + 3) : TAG_VOID;
-            if (character_result != TAG_VOID) {
-                Type result = character_result == TAG_BOOL ? TYPE_BOOL : TYPE_INT;
-                if (pc != 1 || item->as.function.params[0].type != TYPE_INT ||
-                    item->as.function.params[0].struct_type_name ||
-                    item->as.function.return_type != result) {
-                    cg_error(&cg, item->line, "I require the exact character host ABI for %s", name);
-                    continue;
-                }
-            }
-            uint8_t ret_tag = type_to_tag(item->as.function.return_type, item->as.function.return_struct_type_name, cg.env);
-
-            /* Build param type tags */
-            uint8_t param_tags[16] = {0};
-            for (int p = 0; p < pc && p < 16; p++) {
-                param_tags[p] = type_to_tag(item->as.function.params[p].type, item->as.function.params[p].struct_type_name, cg.env);
-            }
-
-            register_extern(&cg, name, "", pc, ret_tag, param_tags);
+            register_extern_declaration(&cg, item, "");
         }
 
         /* Process import statements - load module ASTs and register their contents */
@@ -5177,17 +5188,7 @@ static CodegenResult codegen_compile_emit(ASTNode *program, Environment *env,
 
                     /* Register module's extern function declarations */
                     if (mitem->type == AST_FUNCTION && mitem->as.function.is_extern) {
-                        const char *ename = mitem->as.function.name;
-                        if (extern_find(&cg, ename) < 0) {
-                            uint16_t pc = (uint16_t)mitem->as.function.param_count;
-                            uint8_t ret_tag = type_to_tag(mitem->as.function.return_type, mitem->as.function.return_struct_type_name, cg.env);
-                            uint8_t param_tags[16] = {0};
-                            for (int p = 0; p < pc && p < 16; p++) {
-                                param_tags[p] = type_to_tag(mitem->as.function.params[p].type, mitem->as.function.params[p].struct_type_name, cg.env);
-                            }
-                            register_extern(&cg, ename, lookup_path ? lookup_path : "",
-                                           pc, ret_tag, param_tags);
-                        }
+                        register_extern_declaration(&cg, mitem, lookup_path);
                     }
 
                     /* Register module struct definitions */
@@ -5337,17 +5338,7 @@ static CodegenResult codegen_compile_emit(ASTNode *program, Environment *env,
                 }
 
                 if (mitem->type == AST_FUNCTION && mitem->as.function.is_extern) {
-                    const char *ename = mitem->as.function.name;
-                    if (extern_find(&cg, ename) < 0) {
-                        uint16_t pc = (uint16_t)mitem->as.function.param_count;
-                        uint8_t ret_tag = type_to_tag(mitem->as.function.return_type, mitem->as.function.return_struct_type_name, cg.env);
-                        uint8_t param_tags[16] = {0};
-                        for (int p = 0; p < pc && p < 16; p++) {
-                            param_tags[p] = type_to_tag(mitem->as.function.params[p].type, mitem->as.function.params[p].struct_type_name, cg.env);
-                        }
-                        register_extern(&cg, ename, modules->module_paths[mi],
-                                       pc, ret_tag, param_tags);
-                    }
+                    register_extern_declaration(&cg, mitem, modules->module_paths[mi]);
                 }
 
                 if (mitem->type == AST_STRUCT_DEF && cg.struct_count < MAX_STRUCT_DEFS) {

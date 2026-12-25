@@ -190,6 +190,26 @@ class CSeedCharacterContracts(CharacterContracts, unittest.TestCase):
         self.refuse_source(work, source, self.compiler, ("--emit-nvm",),
                            r"I require the exact character host ABI for vm_is_digit")
 
+    def test_unused_dependency_character_declarations_preserve_prior_output(self):
+        for transitive in (False, True):
+            for signature in ("(code:int)->bool", "(code:int)->int", "(code:u8)->bool"):
+                for root_declaration in ("", "extern fn vm_is_digit(code:int)->bool\n"):
+                    with self.subTest(transitive=transitive, signature=signature,
+                                      root_declaration=bool(root_declaration)):
+                        work = self.workspace("dependency-host")
+                        (work / "foreign.nano").write_text(f"extern fn vm_is_digit{signature}\n")
+                        imported = "foreign.nano"
+                        if transitive:
+                            imported = "bridge.nano"
+                            (work / imported).write_text('module "foreign.nano" as foreign\n')
+                        source = (root_declaration + f'module "{imported}" as dependency\n'
+                                  'fn main()->int{return 0}\n')
+                        diagnostic = r"I require the exact character host ABI for vm_is_digit"
+                        if root_declaration and signature != "(code:int)->bool":
+                            diagnostic += r"|Extern function 'vm_is_digit' cannot be redefined"
+                        self.refuse_source(work, source, self.compiler, ("--emit-nvm",),
+                                           diagnostic)
+
     def test_foreign_declaration_keeps_its_identity(self):
         work = self.workspace("foreign")
         source, module = work / "main.nano", work / "program.nvm"
