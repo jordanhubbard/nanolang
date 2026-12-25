@@ -101,7 +101,7 @@ class CIWorkflowTests(unittest.TestCase):
         self.assertRegex(step["run"], r"test_sanitized_runner_reports_leaks_despite_inherited_options &&\s+"
                                       r'make -f Makefile\.gnu CC="\$\{CC:-cc\}" test-affine-selfhost')
 
-    def test_retirement_retains_affine_observations_and_checks_their_frontend(self):
+    def test_retirement_retains_affine_observations_and_checks_native_providers(self):
         workflow = yaml.load(
             (ROOT / ".github/workflows/retirement-qualification.yml").read_text(encoding="utf-8"),
             Loader=yaml.BaseLoader,
@@ -121,9 +121,10 @@ class CIWorkflowTests(unittest.TestCase):
 
         build_stub = """make() {
           for target in "$@"; do
-            if [[ "$target" == obj/test_affine_c_frontend ]]; then
-              printf 'built frontend\n' > "$target"
-            fi
+            case "$target" in
+              nvm2c-runtime) printf 'built runtime\n' > bin/nano_aot_runtime.o ;;
+              obj/test_affine_c_frontend) printf 'built frontend\n' > "$target" ;;
+            esac
           done
           return 0
         }
@@ -151,20 +152,27 @@ class CIWorkflowTests(unittest.TestCase):
                                cwd=work, env=dict(os.environ, QUALIFICATION_CORPUS=corpus),
                                capture_output=True, text=True, check=True)
                 manifest = (evidence_dir / "providers-before.sha256").read_text(encoding="utf-8")
-                expected = list(providers)
+                runtime = "bin/nano_aot_runtime.o"
+                expected = [*providers, runtime]
                 frontend = "obj/test_affine_c_frontend"
+                guarded = [runtime]
                 if corpus == "retirement":
                     expected.append(frontend)
+                    guarded.append(frontend)
                 self.assertCountEqual([line.split("  ", 1)[1] for line in manifest.splitlines()], expected)
 
                 verify = ["bash", "-eo", "pipefail", "-c", guard["run"]]
                 subprocess.run(verify, cwd=work, capture_output=True, text=True, check=True)
-                if corpus == "retirement":
-                    (work / frontend).write_text("changed frontend", encoding="utf-8")
-                    failed = subprocess.run(verify, cwd=work, capture_output=True, text=True)
-                    self.assertNotEqual(failed.returncode, 0)
-                    self.assertIn(f"{frontend}: FAILED",
-                                  (evidence_dir / "providers-after.log").read_text(encoding="utf-8"))
+                for name in guarded:
+                    with self.subTest(provider=name):
+                        path = work / name
+                        original = path.read_bytes()
+                        path.write_bytes(b"changed provider")
+                        failed = subprocess.run(verify, cwd=work, capture_output=True, text=True)
+                        self.assertNotEqual(failed.returncode, 0)
+                        self.assertIn(f"{name}: FAILED",
+                                      (evidence_dir / "providers-after.log").read_text(encoding="utf-8"))
+                        path.write_bytes(original)
 
     def test_ci_omits_retired_coverage_jobs(self):
         self.assertNotIn("coverage-bootstrap", self.jobs)

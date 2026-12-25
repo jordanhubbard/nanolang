@@ -5110,3 +5110,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T06:14:35Z] I resolve conditional record fields by nominal declaration and reject invalid projections before native publication (#1804). (task:01a2abbe, by:Software Engineer/software_engineer)
 - [2026-12-25T06:17:21Z] I verify my exact-main HashMap teardown and record the Darwin record-map capture-tool refusal (#1295) (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T06:18:46Z] I keep split assembler flags out of source preprocessing and retain assembler search inputs when Linux links an uncaptured response (#1808). (task:01a2abd3, by:Software Engineer/software_engineer)
+- [2026-12-25T06:21:19Z] I hash the native AOT runtime object in every release qualification corpus and detect post-bootstrap changes (task:01a274ef, by:Software Engineer/software_engineer)

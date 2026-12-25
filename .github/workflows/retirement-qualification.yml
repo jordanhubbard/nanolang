@@ -139,9 +139,10 @@ jobs:
           QUALIFICATION_CORPUS: ${{ matrix.corpus }}
         run: |
           set -o pipefail
-          targets=(bootstrap3 nano_virt nano_vm nvm2c obj/test_module_generation_probe)
+          targets=(bootstrap3 nano_virt nano_vm nvm2c nvm2c-runtime obj/test_module_generation_probe)
           providers=(obj/test_module_generation_probe bin/nano_virt bin/nano_vm bin/nvm2c
-                     bin/nanoc_c bin/nanoc_stage1 bin/nanoc_stage2 bin/nanoc_stage1.nvm bin/nanoc_stage2.nvm)
+                     bin/nano_aot_runtime.o bin/nanoc_c bin/nanoc_stage1 bin/nanoc_stage2
+                     bin/nanoc_stage1.nvm bin/nanoc_stage2.nvm)
           if [[ "$QUALIFICATION_CORPUS" == retirement ]]; then
             targets+=(obj/test_affine_c_frontend)
             providers+=(obj/test_affine_c_frontend)
