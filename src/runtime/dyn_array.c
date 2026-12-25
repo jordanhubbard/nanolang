@@ -24,7 +24,15 @@ static void *darray_aligned_alloc(size_t size) {
     /* Round up to alignment multiple */
     size = (size + DARRAY_ALIGN - 1) & ~(size_t)(DARRAY_ALIGN - 1);
     void *ptr = NULL;
+#ifdef _WIN32
+    /* Windows has no posix_memalign, and _aligned_malloc memory cannot be
+     * released by the free() my callers use. DARRAY_ALIGN is a vectorization
+     * hint, not a correctness requirement, so I take the UCRT's 16-byte
+     * malloc alignment there. */
+    ptr = malloc(size);
+#else
     if (posix_memalign(&ptr, DARRAY_ALIGN, size) != 0) return NULL;
+#endif
     return ptr;
 }
 

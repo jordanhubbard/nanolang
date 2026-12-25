@@ -13,6 +13,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <stdint.h>
+#include <math.h>
 #include <assert.h>
 #include <unistd.h>
 #include <sys/stat.h>
@@ -676,6 +677,68 @@ static void test_malformed_signature_metadata(void) {
     ASSERT_NULL(serialize_module_metadata_to_c(&meta));
 }
 
+static void test_serialize_nonfinite_float_constants(void) {
+    ConstantDef constants[3] = {0};
+    union { double d; int64_t i; } nan_bits = {.d = (double)NAN};
+    union { double d; int64_t i; } pos_inf = {.d = (double)INFINITY};
+    union { double d; int64_t i; } neg_inf = {.d = -(double)INFINITY};
+    constants[0].name = "BAD_NAN";
+    constants[0].type = TYPE_FLOAT;
+    constants[0].value = nan_bits.i;
+    constants[1].name = "POS_INF";
+    constants[1].type = TYPE_FLOAT;
+    constants[1].value = pos_inf.i;
+    constants[2].name = "NEG_INF";
+    constants[2].type = TYPE_FLOAT;
+    constants[2].value = neg_inf.i;
+
+    ModuleMetadata meta = make_empty_meta("nonfinite");
+    meta.constant_count = 3;
+    meta.constants = constants;
+
+    char *out = serialize_module_metadata_to_c(&meta);
+    ASSERT_NOT_NULL(out);
+    ASSERT_CONTAINS(out, "static const double _module_const_nonfinite_BAD_NAN = NAN;\n");
+    ASSERT_CONTAINS(out, "static const double _module_const_nonfinite_POS_INF = INFINITY;\n");
+    ASSERT_CONTAINS(out, "static const double _module_const_nonfinite_NEG_INF = -INFINITY;\n");
+    free(out);
+}
+
+static void test_extract_skips_void_placeholder_constants(void) {
+    Value void_val = create_void();
+    ASSERT(void_val.type == VAL_VOID);
+    ASSERT(void_val.as.int_val == 0);
+
+    Environment *env = create_environment();
+    ASSERT_NOT_NULL(env);
+
+    /* Simulate a typechecker placeholder whose union bytes hold a NaN bit pattern. */
+    Value poisoned_void = create_void();
+    union { double d; int64_t i; } nan_bits = {.d = (double)NAN};
+    poisoned_void.as.int_val = nan_bits.i;
+    env_define_var(env, "placeholder_f", TYPE_FLOAT, false, poisoned_void);
+    env_define_var(env, "placeholder_i", TYPE_INT, false, create_void());
+    env_define_var(env, "REAL_INT", TYPE_INT, false, create_int(7));
+    env_define_var(env, "REAL_FLOAT", TYPE_FLOAT, false, create_float(2.5));
+
+    ModuleMetadata *meta = extract_module_metadata(env, "json");
+    ASSERT_NOT_NULL(meta);
+    ASSERT(meta->constant_count == 2);
+    ASSERT(strcmp(meta->constants[0].name, "REAL_INT") == 0);
+    ASSERT(meta->constants[0].value == 7);
+    ASSERT(strcmp(meta->constants[1].name, "REAL_FLOAT") == 0);
+
+    char *out = serialize_module_metadata_to_c(meta);
+    ASSERT_NOT_NULL(out);
+    ASSERT(strstr(out, "placeholder_f") == NULL);
+    ASSERT(strstr(out, "placeholder_i") == NULL);
+    ASSERT_CONTAINS(out, "static const int64_t _module_const_json_REAL_INT = 7LL;\n");
+    ASSERT_CONTAINS(out, "static const double _module_const_json_REAL_FLOAT = 2.5;\n");
+    free(out);
+    free_module_metadata(meta);
+    free_environment(env);
+}
+
 int main(void) {
     printf("=== Module Metadata Tests ===\n");
     TEST(union_payload_lifetime);
@@ -692,6 +755,8 @@ int main(void) {
     TEST(serialize_memory_annotations);
     TEST(serialize_int_constant);
     TEST(serialize_float_constant);
+    TEST(serialize_nonfinite_float_constants);
+    TEST(extract_skips_void_placeholder_constants);
     TEST(serialize_long_identifiers);
     TEST(serialize_multiple_functions);
     TEST(serialize_param_with_struct_type);

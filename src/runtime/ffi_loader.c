@@ -19,6 +19,7 @@
 #endif
 #define _POSIX_C_SOURCE 200809L  /* For strdup(), pthread_rwlock_t */
 
+#include "ffi_path.h"
 #include "ffi_loader.h"
 #include "runtime/module_build_dir.h"
 #include <dlfcn.h>
@@ -429,10 +430,11 @@ bool ffi_loader_find_library(const char *module_name, const char *module_dir,
 
     /* Extensions to try */
     const char *exts[] = {
+        NL_FFI_LIBRARY_EXTENSION,
 #ifdef __APPLE__
-        "dylib",
+        "so",
 #endif
-        "so", NULL
+        NULL
     };
 
     /* Pattern 1: module_dir (interpreter supplies this from import path) */

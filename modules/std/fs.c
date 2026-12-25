@@ -175,6 +175,25 @@ static char *relative_path_cwd(void) {
 }
 
 static char *relative_path_absolute(const char *path, const char *cwd) {
+#ifdef _WIN32
+    /* I resolve drive and rooted paths lexically, including missing files. */
+    char *anchored = NULL;
+    const char *input = path;
+    if (path[0] != '/' && path[0] != '\\' && !(path[0] && path[1] == ':')) {
+        size_t prefix = strlen(cwd), suffix = strlen(path);
+        if (suffix > SIZE_MAX - prefix - 2) return NULL;
+        anchored = malloc(prefix + suffix + 2);
+        if (!anchored) return NULL;
+        snprintf(anchored, prefix + suffix + 2, "%s/%s", cwd, path);
+        input = anchored;
+    }
+    char *absolute = _fullpath(NULL, input, 0);
+    free(anchored);
+    if (absolute) {
+        for (char *part = absolute; *part; part++) if (*part == '\\') *part = '/';
+    }
+    return absolute;
+#else
     if (path[0] == '/') return nl_normalize_path(path);
     size_t prefix = strlen(cwd), suffix = strlen(path);
     if (suffix > SIZE_MAX - 2 || prefix > SIZE_MAX - suffix - 2) return NULL;
@@ -185,6 +204,7 @@ static char *relative_path_absolute(const char *path, const char *cwd) {
     char *normalized = nl_normalize_path(joined);
     free(joined);
     return normalized;
+#endif
 }
 
 /* I anchor relative inputs to one cwd snapshot before lexical comparison.
@@ -202,6 +222,13 @@ const char* path_relpath(const char* target, const char* base) {
     if (!target_norm || !base_norm) {
         free(target_norm); free(base_norm); return NULL;
     }
+#ifdef _WIN32
+    if (target_norm[1] == ':' && base_norm[1] == ':' &&
+        _strnicmp(target_norm, base_norm, 2) != 0) {
+        free(base_norm);
+        return target_norm;
+    }
+#endif
     size_t target_length = strlen(target_norm), base_length = strlen(base_norm);
     if (target_length > SIZE_MAX - 2 || base_length > (SIZE_MAX - target_length - 2) / 3) {
         free(target_norm); free(base_norm); return NULL;
@@ -287,6 +314,10 @@ bool file_exists(const char* path) {
 
 /* Delete file */
 int64_t file_delete(const char* path) {
+#ifdef _WIN32
+    struct stat state;
+    if (stat(path, &state) == 0 && S_ISDIR(state.st_mode)) return rmdir(path);
+#endif
     return remove(path);
 }
 
@@ -303,7 +334,11 @@ int64_t fs_mkdir_p(const char* path) {
         tmp[len - 1] = '\0';
     }
 
-    for (char* p = tmp + 1; *p; p++) {
+    char *start = tmp + 1;
+#ifdef _WIN32
+    if (len > 2 && tmp[1] == ':' && tmp[2] == '/') start = tmp + 3;
+#endif
+    for (char* p = start; *p; p++) {
         if (*p == '/') {
             *p = '\0';
             if (mkdir(tmp, 0755) != 0 && errno != EEXIST) {

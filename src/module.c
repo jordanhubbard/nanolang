@@ -1783,7 +1783,9 @@ static bool compile_module_object(const char *module_path,
         char *last_slash = mp_copy ? strrchr(mp_copy, '/') : NULL;
         if (last_slash) {
             *last_slash = '\0';
-            int written = mp_copy[0] == '/' ?
+            bool absolute = mp_copy[0] == '/' ||
+                (mp_copy[0] && mp_copy[1] == ':'); /* Windows drive path */
+            int written = absolute ?
                 snprintf(module_dir, sizeof(module_dir), "-I%s", mp_copy) :
                 snprintf(module_dir, sizeof(module_dir), "-I%s/%s", root, mp_copy);
             if (written < 0 || (size_t)written >= sizeof(module_dir)) arguments_valid = false;
@@ -1791,6 +1793,8 @@ static bool compile_module_object(const char *module_path,
         free(mp_copy);
     }
 
+    char platform_flags[8800] = "";
+    arguments_valid = module_append_platform_cflags(platform_flags, sizeof(platform_flags)) && arguments_valid;
     char *quoted_root = module_quote_path(root);
     char *quoted_module = module_dir[0] ? module_quote_path(module_dir) : strdup("");
     char *quoted_object = module_quote_path(temp_obj_file);
@@ -1798,8 +1802,8 @@ static bool compile_module_object(const char *module_path,
     arguments_valid = arguments_valid && quoted_root && quoted_module && quoted_object && quoted_source;
     compile_cmd[0] = '\0';
     int command_length = arguments_valid ? snprintf(compile_cmd, sizeof(compile_cmd),
-            "%s -std=c99 -I%s/src -I%s/modules/std -I%s/modules/std/collections -I%s/modules/std/json -I%s/modules/std/io -I%s/modules/std/math -I%s/modules/std/peg -I%s/modules/std/string -I%s/modules/sdl_helpers %s %s %s -c -o %s %s",
-            cc, quoted_root, quoted_root, quoted_root, quoted_root, quoted_root,
+            "%s -std=c99%s -I%s/src -I%s/modules/std -I%s/modules/std/collections -I%s/modules/std/json -I%s/modules/std/io -I%s/modules/std/math -I%s/modules/std/peg -I%s/modules/std/string -I%s/modules/sdl_helpers %s %s %s -c -o %s %s",
+            cc, platform_flags, quoted_root, quoted_root, quoted_root, quoted_root, quoted_root,
             quoted_root, quoted_root, quoted_root, quoted_root,
             quoted_module, sdl_flags, inherited_flags, quoted_object, quoted_source) : -1;
     free(quoted_root);
@@ -2539,23 +2543,28 @@ ModuleMetadata *extract_module_metadata(Environment *env, const char *module_nam
     /* Extract constants from symbols (global let statements with constant values) */
     meta->constant_count = 0;
     meta->constants = NULL;
-    
-    /* Count global constants (immutable symbols with constant values at file scope) */
+
+    /* Count global constants (immutable symbols that carry a concrete int/float value;
+     * typechecker placeholders use VAL_VOID and have no constant value to emit). */
     int const_count = 0;
     for (int i = 0; i < env->symbol_count; i++) {
         Symbol *sym = &env->symbols[i];
-        /* Only extract immutable int/float constants */
-        if (!sym->is_mut && (sym->type == TYPE_INT || sym->type == TYPE_FLOAT)) {
+        /* Only extract immutable int/float constants with initialized values */
+        if (!sym->is_mut &&
+            ((sym->type == TYPE_INT && sym->value.type == VAL_INT) ||
+             (sym->type == TYPE_FLOAT && sym->value.type == VAL_FLOAT))) {
             const_count++;
         }
     }
-    
+
     if (const_count > 0) {
         meta->constants = malloc(sizeof(ConstantDef) * const_count);
         int const_idx = 0;
         for (int i = 0; i < env->symbol_count; i++) {
             Symbol *sym = &env->symbols[i];
-            if (!sym->is_mut && (sym->type == TYPE_INT || sym->type == TYPE_FLOAT)) {
+            if (!sym->is_mut &&
+                ((sym->type == TYPE_INT && sym->value.type == VAL_INT) ||
+                 (sym->type == TYPE_FLOAT && sym->value.type == VAL_FLOAT))) {
                 /* Deduplicate by name: the environment can hold several
                  * immutable symbols that share a name (e.g. block-scoped
                  * bindings that leaked into the flat symbol table). Emitting
