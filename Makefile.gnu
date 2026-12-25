@@ -5205,8 +5205,8 @@ test-units: test-generic-selected-ownership
 test-generic-selected-ownership: bootstrap
 	python3 -m unittest -v tests.test_generic_selected_ownership
 .PHONY: test-map-constructor-contexts
-test-map-constructor-contexts: $(COMPILER_C) nano_virt nano_vm
-	python3 -m unittest tests.test_map_constructor_contexts
+test-map-constructor-contexts: bootstrap
+	NANOLANG_TRANSLATOR_SOURCE_MODULE=$(abspath $(BIN_DIR)/nanoc_seed.nvm) python3 -m unittest tests.test_map_constructor_contexts
 
 test-units: test-map-constructor-contexts
 

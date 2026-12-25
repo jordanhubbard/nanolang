@@ -5070,3 +5070,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T04:15:48Z] I retain both native checkpoint manifests, recheck the original refusal, and verify the hosted consumer rerun uses the same workflow (#1190). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T04:23:49Z] I complete the #1204 affine global and array qualification and verify every report against the historical digests. (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T04:24:08Z] I verify the public union sentinel refusal across the five original Linux ownership-query routes and both C references (#1203). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-25T04:25:48Z] I preserve exact builtin HashMap pairs at contextual value joins and exercise them through NanoVM and sanitized C AOT (#1186). (task:01a274ef, by:Software Engineer/software_engineer)
