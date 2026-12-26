@@ -1194,6 +1194,12 @@ Before I reconcile the translator base, PR #1168 selects `c88e85d600` with the #
 
 My [retained diagnosis, controls and review](release-gates/oci-index-producer-correction.json) establish gate-machinery source/fixture repairs, not a compiler product finding or sanitizer pass. Docker build itself succeeded in the original run. The original hosted archive was not retained before failure; my replay is explicitly a fixture around an actual tiny native image.
 
+## My hosted sanitizer self-emission measurement ([#1853](https://github.com/jordanhubbard/nanolang/issues/1853))
+
+- [x] I retain the failed observations at [93d9cf471450](https://github.com/jordanhubbard/nanolang/actions/runs/51899215701/job/160458479364) and [81c1c1e113c1](https://github.com/jordanhubbard/nanolang/actions/runs/51939677709/job/160587132602). Both emissions exited 137. My [second receipt](https://github.com/jordanhubbard/nanolang/actions/runs/51939677709/artifacts/17909631723) records one additional OOM kill, 15,936,266,240 bytes of peak cgroup memory, and 16,366,604 KiB of runner RAM.
+- [ ] I rerun the original `81c1c1e113c1` source and ASan/UBSan profile with source and dependency shadows on hosted Ubuntu. I provision and record job-local swap and retain the original 7,200-second per-command cap.
+- [ ] I require a completed emission and a passing `nano_vm --verify-only` result. I retain command timings and status, module checksum, runner capacity, cgroup memory peak and events, and swap usage. I carry the completed observation to #1050 with its runner configuration.
+
 ## My blocking Memory Sanitizers check (#1053)
 
 - [ ] I qualify [PR #1752 at `5e3847c60776`](https://github.com/jordanhubbard/nanolang/commit/5e3847c6077630942861aa48b245ef94f19f28ac) over main `7415c6c16850`. [CI 51742697889](https://github.com/jordanhubbard/nanolang/actions/runs/51742697889) and [release qualification 51742697896](https://github.com/jordanhubbard/nanolang/actions/runs/51742697896) are queued. I verify both parents and the PR tree of merge checkout `bf255ab350aeffa668b70cf0b249b2a832d9a724`. I preserve both changelog histories. I compare the six-shard plan byte for byte with the preceding checkout. All 465 targets occur once, including C transpiler, and none reaches `build` or `.stage2.built`. The maximum projection is 8,479.4 seconds for the original 7,200-second step.

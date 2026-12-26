@@ -1,0 +1,139 @@
+name: Hosted nanoc_v06 sanitizer memory measurement
+
+on:
+  push:
+    branches: ['vteam/nanolang-work-*']
+    paths:
+      - '.github/workflows/nanoc-v06-sanitizer-memory.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  emission:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      # I replay the settings of job 160587132602.
+      NANO_SHADOW_TIMEOUT_SECONDS: '300'
+      BOOTSTRAP_NANOISA_TIMEOUT: '10800'
+      CMD_TIMEOUT: '7200'
+      CFLAGS: '-Wall -Wextra -Werror -std=c99 -O3 -g -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer'
+      LDFLAGS: '-lm -lcrypto -fsanitize=address,undefined'
+      NANO_CFLAGS: '-g -fsanitize=address,undefined -fno-omit-frame-pointer'
+      ASAN_OPTIONS: 'detect_leaks=0'
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # I pin the measured source, scripts and container recipe together.
+          ref: 81c1c1e113c12419eebb7a49ebdc97079bb805ed
+          persist-credentials: false
+
+      - name: Provision job-local swap
+        timeout-minutes: 5
+        shell: bash
+        run: |
+          mkdir -p .test_output/selfhost-timings
+          exec > >(tee .test_output/selfhost-timings/runner-memory.log) 2>&1
+          df -h /mnt "$RUNNER_TEMP"
+          sed -n '/^MemTotal:/p; /^SwapTotal:/p' /proc/meminfo
+          swapon --show --bytes
+          gib=$((1024 * 1024 * 1024))
+          target=32
+          added=0
+          for directory in /mnt "$RUNNER_TEMP"; do
+            available=$(df --output=avail -B1 "$directory" | tail -n 1)
+            size=$((available / gib - 8))
+            if ((size > target - added)); then size=$((target - added)); fi
+            if ((size <= 0)); then continue; fi
+            swapfile=$(sudo mktemp "$directory/nanolang-swap.XXXXXX")
+            if sudo fallocate -l "${size}G" "$swapfile" &&
+               sudo mkswap "$swapfile" && sudo swapon "$swapfile"; then
+              added=$((added + size))
+            else
+              sudo rm -f -- "$swapfile"
+            fi
+          done
+          printf 'I added %s GiB of swap on this runner.\n' "$added"
+          swapon --show --bytes
+          sed -n '/^MemTotal:/p; /^SwapTotal:/p' /proc/meminfo
+          if ((added < 16)); then
+            echo 'I require at least 16 GiB of additional swap for this replay.'
+            exit 1
+          fi
+
+      - name: Load the pinned ASan/UBSan toolchain
+        timeout-minutes: 35
+        shell: bash
+        run: |
+          archive="$RUNNER_TEMP/timings-image.tar"
+          image_outputs="$RUNNER_TEMP/timings-image.env"
+          GITHUB_OUTPUT="$image_outputs" python3 scripts/ci_container.py build "$archive"
+          NANO_CI_IMAGE_ID="$(sed -n 's/^image-id=//p' "$image_outputs")"
+          NANO_CI_ARCHIVE_SHA256="$(sed -n 's/^archive-sha256=//p' "$image_outputs")"
+          NANO_CI_IMAGE_PLATFORM="$(sed -n 's/^platform=//p' "$image_outputs")"
+          export NANO_CI_IMAGE_ID NANO_CI_ARCHIVE_SHA256 NANO_CI_IMAGE_PLATFORM
+          python3 scripts/ci_container.py load "$archive"
+          rm -- "$archive"
+          {
+            printf 'NANO_CI_IMAGE_ID=%s\n' "$NANO_CI_IMAGE_ID"
+            printf 'NANO_CI_ARCHIVE_SHA256=%s\n' "$NANO_CI_ARCHIVE_SHA256"
+            printf 'NANO_CI_IMAGE_PLATFORM=%s\n' "$NANO_CI_IMAGE_PLATFORM"
+          } >> "$GITHUB_ENV"
+
+      - name: Prepare the original compiler tools
+        timeout-minutes: 30
+        shell: bash
+        run: bash scripts/measure_selfhost_compiles.sh prepare
+
+      - name: Measure and verify the original self-emission
+        timeout-minutes: 245
+        shell: bash
+        run: |
+          cat > "$RUNNER_TEMP/nanoc-v06-memory.sh" <<'SCRIPT'
+          out=.test_output/selfhost-timings
+          snapshot() {
+            date -u +%FT%TZ
+            for counter in memory.current memory.peak memory.events memory.swap.current \
+                           memory.swap.peak memory.swap.max memory.swap.events; do
+              if [[ -r "/sys/fs/cgroup/$counter" ]]; then
+                printf '%s\n' "$counter"
+                cat "/sys/fs/cgroup/$counter"
+              fi
+            done
+          }
+          snapshot > "$out/cgroup-memory.log"
+          if [[ $(cat /sys/fs/cgroup/memory.swap.max) == 0 ]]; then
+            echo 'I require the compiler container to have access to swap.'
+            exit 1
+          fi
+          (
+            while sleep 15; do snapshot; done
+          ) >> "$out/cgroup-memory.log" &
+          sampler=$!
+          trap 'kill "$sampler" || true; wait "$sampler" || true; snapshot >> "$out/cgroup-memory.log"' EXIT
+
+          status=0
+          # My original driver runs the seed, self-emission and nano_vm --verify-only.
+          bash scripts/measure_selfhost_compiles.sh one-ir || status=$?
+          printf 'one_ir_status=%s\n' "$status" | tee "$out/result.log"
+          if ((status != 0)); then exit "$status"; fi
+          printf 'verify_only_status=0\n' | tee -a "$out/result.log"
+          sha256sum "$out/compiler.nvm" | tee "$out/compiler.sha256"
+          SCRIPT
+          python3 scripts/ci_container.py shell "$RUNNER_TEMP/nanoc-v06-memory.sh" \
+            2>&1 | tee .test_output/selfhost-timings/one-ir-timings.log
+
+      - name: Retain the measurement evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nanoc-v06-sanitizer-memory-attempt-${{ github.run_attempt }}
+          path: |
+            .test_output/selfhost-timings/*.log
+            .test_output/selfhost-timings/compiler.nvm
+            .test_output/selfhost-timings/compiler.sha256
+          include-hidden-files: true
+          retention-days: 90
