@@ -5294,3 +5294,5 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-26T10:57:51Z] I preserve ordered ordinary scalar formals in self-hosted NanoISA for reconstruction (#1849). (task:01a2b0da, by:Software Engineer/software_engineer)
 - [2026-12-26T14:11:27Z] I restore my freestanding Wasm array-copy link and repair the native managed-core test links on Clang 18 (#1854, #1856, #1857). (task:01a2b2ab, by:Software Engineer/software_engineer)
 - [2026-12-26T19:56:23Z] I restore my single bootstrap receipt, record-map UTF-8 link, and checked-array foreign boundaries (#1860). (task:01a2b38d, by:Software Engineer/software_engineer)
+- [2026-12-26T20:02:37Z] I preserve 23 additional C toolchain keywords and reserved spellings as legal bindings in my C seed (#1254). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-27T00:11:08Z] I escape compiler-specific local and parameter names while preserving established C record member spellings (#1254). (task:01a274ef, by:Software Engineer/software_engineer)
