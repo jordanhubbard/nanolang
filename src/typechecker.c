@@ -4222,51 +4222,62 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
                 }
                 
                 /* Special handling for bstring operations */
-                if (strcmp(expr->as.call.name, "bstr_new") == 0 ||
-                    strcmp(expr->as.call.name, "bstr_new_binary") == 0 ||
-                    strcmp(expr->as.call.name, "bstr_concat") == 0 ||
-                    strcmp(expr->as.call.name, "bstr_substring") == 0) {
-                    /* These return bstring */
-                    for (int i = 0; i < expr->as.call.arg_count; i++) {
-                        check_expression(expr->as.call.args[i], env);
+                if (strncmp(expr->as.call.name, "bstr_", 5) == 0) {
+                    const char *bn = expr->as.call.name;
+                    int expected_argc = -1;
+                    Type expected_args[3] = {TYPE_UNKNOWN, TYPE_UNKNOWN, TYPE_UNKNOWN};
+                    Type result_type = TYPE_UNKNOWN;
+                    bool require_u8_array = false;
+                    if (strcmp(bn, "bstr_new") == 0) {
+                        expected_argc = 1; expected_args[0] = TYPE_STRING; result_type = TYPE_BSTRING;
+                    } else if (strcmp(bn, "bstr_new_binary") == 0) {
+                        expected_argc = 1; expected_args[0] = TYPE_ARRAY; result_type = TYPE_BSTRING;
+                        require_u8_array = true;
+                    } else if (strcmp(bn, "bstr_concat") == 0) {
+                        expected_argc = 2; expected_args[0] = TYPE_BSTRING; expected_args[1] = TYPE_BSTRING; result_type = TYPE_BSTRING;
+                    } else if (strcmp(bn, "bstr_substring") == 0) {
+                        expected_argc = 3; expected_args[0] = TYPE_BSTRING; expected_args[1] = TYPE_INT; expected_args[2] = TYPE_INT; result_type = TYPE_BSTRING;
+                    } else if (strcmp(bn, "bstr_length") == 0 || strcmp(bn, "bstr_utf8_length") == 0) {
+                        expected_argc = 1; expected_args[0] = TYPE_BSTRING; result_type = TYPE_INT;
+                    } else if (strcmp(bn, "bstr_byte_at") == 0 || strcmp(bn, "bstr_utf8_char_at") == 0) {
+                        expected_argc = 2; expected_args[0] = TYPE_BSTRING; expected_args[1] = TYPE_INT; result_type = TYPE_INT;
+                    } else if (strcmp(bn, "bstr_equals") == 0) {
+                        expected_argc = 2; expected_args[0] = TYPE_BSTRING; expected_args[1] = TYPE_BSTRING; result_type = TYPE_BOOL;
+                    } else if (strcmp(bn, "bstr_validate_utf8") == 0) {
+                        expected_argc = 1; expected_args[0] = TYPE_BSTRING; result_type = TYPE_BOOL;
+                    } else if (strcmp(bn, "bstr_to_cstr") == 0) {
+                        expected_argc = 1; expected_args[0] = TYPE_BSTRING; result_type = TYPE_STRING;
+                    } else if (strcmp(bn, "bstr_free") == 0) {
+                        expected_argc = 1; expected_args[0] = TYPE_BSTRING; result_type = TYPE_VOID;
                     }
-                    return TYPE_BSTRING;
-                }
-                
-                if (strcmp(expr->as.call.name, "bstr_length") == 0 ||
-                    strcmp(expr->as.call.name, "bstr_byte_at") == 0 ||
-                    strcmp(expr->as.call.name, "bstr_utf8_length") == 0 ||
-                    strcmp(expr->as.call.name, "bstr_utf8_char_at") == 0) {
-                    /* These return int */
-                    for (int i = 0; i < expr->as.call.arg_count; i++) {
-                        check_expression(expr->as.call.args[i], env);
+                    if (expected_argc >= 0) {
+                        if (expr->as.call.arg_count != expected_argc) {
+                            emit_context_error("E003 ARITY MISMATCH", expr->line, expr->column, 1,
+                                               "I require the exact argument count for this bstring builtin.",
+                                               "Check the bstring builtin signature.");
+                            return TYPE_UNKNOWN;
+                        }
+                        bool valid = true;
+                        for (int i = 0; i < expected_argc; i++) {
+                            ASTNode *arg = expr->as.call.args[i];
+                            Type arg_type = check_expression(arg, env);
+                            if (arg_type != expected_args[i]) {
+                                emit_context_error("E001 TYPE MISMATCH", arg->line, arg->column, 1,
+                                                   "I require the declared operand type for this bstring builtin.",
+                                                   "Pass bstring/string/array<u8>/int matching the builtin signature.");
+                                valid = false;
+                            } else if (require_u8_array && i == 0) {
+                                Type elem = infer_array_element_type(arg, env);
+                                if (elem != TYPE_UNKNOWN && elem != TYPE_U8) {
+                                    emit_context_error("E001 TYPE MISMATCH", arg->line, arg->column, 1,
+                                                       "I require array<u8> for bstr_new_binary.",
+                                                       "Pass an array of u8 bytes.");
+                                    valid = false;
+                                }
+                            }
+                        }
+                        return valid ? result_type : TYPE_UNKNOWN;
                     }
-                    return TYPE_INT;
-                }
-                
-                if (strcmp(expr->as.call.name, "bstr_equals") == 0 ||
-                    strcmp(expr->as.call.name, "bstr_validate_utf8") == 0) {
-                    /* These return bool */
-                    for (int i = 0; i < expr->as.call.arg_count; i++) {
-                        check_expression(expr->as.call.args[i], env);
-                    }
-                    return TYPE_BOOL;
-                }
-                
-                if (strcmp(expr->as.call.name, "bstr_to_cstr") == 0) {
-                    /* bstring -> string conversion */
-                    if (expr->as.call.arg_count >= 1) {
-                        check_expression(expr->as.call.args[0], env);
-                    }
-                    return TYPE_STRING;
-                }
-                
-                if (strcmp(expr->as.call.name, "bstr_free") == 0) {
-                    /* void return */
-                    if (expr->as.call.arg_count >= 1) {
-                        check_expression(expr->as.call.args[0], env);
-                    }
-                    return TYPE_VOID;
                 }
                 
                 /* Special handling for array_get builtin */

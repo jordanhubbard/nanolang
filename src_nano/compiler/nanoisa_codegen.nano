@@ -1299,6 +1299,7 @@ shadow nisa_map_value_type {
 }
 
 fn nisa_local_type_ok(t: string) -> bool {
+    if (== t "bstring") { return true }
     if (== t "array<u8>") { return true }
     if (== t "float") { return true }
     if (== t "u8") { return true }
@@ -3005,7 +3006,7 @@ fn nisa_type_ok_seen(parser: Parser, t: string, signatures: array<string>) -> bo
     if (and (str_starts_with t "array<") (str_ends_with t ">")) {
         let element: string = (str_substring t 6 (- (str_length t) 7))
         if (str_starts_with element "array<") { return (nisa_type_ok_seen parser element signatures) }
-        if (or (== element "float") (== element "u8")) { return true }
+        if (or (== element "float") (or (== element "u8") (== element "bstring"))) { return true }
         if (or (== element "bool") (or (== element "int") (== element "string"))) { return true }
         if (nisa_union_supported_seen parser element signatures) { return true }
         return (or (>= (nisa_enum_index parser element) 0) (or (nisa_function_type_ok_seen parser element signatures) (nisa_record_shape_supported_seen parser element [] signatures)))
@@ -3532,6 +3533,11 @@ fn nisa_host_result(name: string) -> string {
     if (!= (nisa_regex_result name) "") { return (nisa_regex_result name) }
     if (== name "vm_bytes_from_string") { return "array<u8>" }
     if (or (== name "vm_string_from_bytes") (== name "vm_str_join")) { return "string" }
+    if (or (== name "vm_bstr_new") (or (== name "vm_bstr_new_binary") (or (== name "vm_bstr_concat") (== name "vm_bstr_substring")))) { return "bstring" }
+    if (== name "vm_bstr_to_cstr") { return "string" }
+    if (== name "vm_bstr_free") { return "void" }
+    if (or (== name "vm_bstr_length") (or (== name "vm_bstr_byte_at") (or (== name "vm_bstr_utf8_length") (== name "vm_bstr_utf8_char_at")))) { return "int" }
+    if (or (== name "vm_bstr_equals") (== name "vm_bstr_validate_utf8")) { return "bool" }
     if (or (== name "file_read_bytes") (or (== name "vm_file_read_bytes") (== name "nl_os_file_read_bytes"))) { return "array<u8>" }
     # I match the C frontend's host-runtime clock imports (nanovirt/codegen.c runtime_names).
     if (or (== name "nl_get_time_ms") (or (== name "nl_timing_get_microseconds") (== name "nl_timing_get_nanoseconds"))) { return "int" }
@@ -3589,6 +3595,8 @@ fn nisa_host_arity(name: string) -> int {
     if (== name "nl_os_setenv") { return 3 }
     if (== (nisa_host_result name) "") { return -1 }
     if (>= (nisa_regex_arity name) 0) { return (nisa_regex_arity name) }
+    if (== name "vm_bstr_substring") { return 3 }
+    if (or (== name "vm_bstr_byte_at") (or (== name "vm_bstr_concat") (or (== name "vm_bstr_equals") (== name "vm_bstr_utf8_char_at")))) { return 2 }
     if (or (== name "get_argc") (or (== name "vm_getcwd") (== name "vm_tmp_dir"))) { return 0 }
     if (or (== name "nl_get_time_ms") (or (== name "nl_timing_get_microseconds") (== name "nl_timing_get_nanoseconds"))) { return 0 }
     if (or (== name "vm_str_index_of") (== name "vm_str_last_index_of")) { return 2 }
@@ -3625,6 +3633,13 @@ fn nisa_host_parameter_at(name: string, index: int) -> string {
         return ""
     }
     if (>= (nisa_regex_arity name) 0) { return (nisa_regex_parameter name index) }
+    if (== name "vm_bstr_new") { return "string" }
+    if (== name "vm_bstr_new_binary") { return "array<u8>" }
+    if (or (== name "vm_bstr_length") (or (== name "vm_bstr_validate_utf8") (or (== name "vm_bstr_utf8_length") (or (== name "vm_bstr_to_cstr") (or (== name "vm_bstr_free") (or (== name "vm_bstr_concat") (== name "vm_bstr_equals"))))))) { return "bstring" }
+    if (or (== name "vm_bstr_byte_at") (or (== name "vm_bstr_utf8_char_at") (== name "vm_bstr_substring"))) {
+        if (== index 0) { return "bstring" }
+        return "int"
+    }
     if (and (== name "vm_str_join") (== index 0)) { return "array<string>" }
     return (nisa_host_parameter name)
 }
@@ -3671,7 +3686,7 @@ fn nisa_builtin_host_symbol(name: string) -> string {
     if (== name "string_from_bytes") { return "vm_string_from_bytes" }
     if (== name "array_sort") { return "vm_array_sort" }
     if (== name "str_join") { return "vm_str_join" }
-    let names: array<string> = ["str_trim_left", "str_trim_right", "string_from_char", "getenv", "getcwd", "chdir", "file_read", "file_read_bytes", "file_write", "file_exists", "dir_exists", "dir_create", "tmp_dir", "mktemp", "mktemp_dir", "setenv", "str_index_of", "str_last_index_of"]
+    let names: array<string> = ["str_trim_left", "str_trim_right", "string_from_char", "getenv", "getcwd", "chdir", "file_read", "file_read_bytes", "file_write", "file_exists", "dir_exists", "dir_create", "tmp_dir", "mktemp", "mktemp_dir", "setenv", "str_index_of", "str_last_index_of", "bstr_new", "bstr_new_binary", "bstr_length", "bstr_byte_at", "bstr_concat", "bstr_substring", "bstr_equals", "bstr_validate_utf8", "bstr_utf8_length", "bstr_utf8_char_at", "bstr_to_cstr", "bstr_free"]
     let mut i: int = 0
     while (< i (array_length names)) {
         if (== name (at names i)) { return (+ "vm_" name) }
@@ -4725,6 +4740,29 @@ shadow nisa_emit_host_call {
     assert (== rejected "")
     assert (not nisa_ok)
     let _4: int = (nisa_reset)
+    let bstr_nasm: string = (nanoisa_emit_nasm "fn main() -> int { let a: u8 = 65 let z: u8 = 0 let b: u8 = 66 let s: bstring = (bstr_new_binary [a, z, b]) let t: bstring = (bstr_concat s (bstr_new \"!\")) let sub: bstring = (bstr_substring t 0 3) let c: string = (bstr_to_cstr sub) let ok: bool = (bstr_validate_utf8 sub) let eq: bool = (bstr_equals s sub) let n: int = (+ (bstr_length sub) (+ (bstr_byte_at sub 0) (+ (bstr_utf8_length sub) (bstr_utf8_char_at sub 0)))) (bstr_free s) (bstr_free t) (bstr_free sub) if (and ok eq) { return (+ n (str_length c)) } else { return 0 } }")
+    assert nisa_ok
+    assert (str_contains bstr_nasm ".import \"\" \"vm_bstr_new_binary\" bstring array")
+    assert (str_contains bstr_nasm ".import \"\" \"vm_bstr_new\" bstring string")
+    assert (str_contains bstr_nasm ".import \"\" \"vm_bstr_concat\" bstring bstring bstring")
+    assert (str_contains bstr_nasm ".import \"\" \"vm_bstr_substring\" bstring bstring int int")
+    assert (str_contains bstr_nasm ".import \"\" \"vm_bstr_to_cstr\" string bstring")
+    assert (str_contains bstr_nasm ".import \"\" \"vm_bstr_validate_utf8\" bool bstring")
+    assert (str_contains bstr_nasm ".import \"\" \"vm_bstr_equals\" bool bstring bstring")
+    assert (str_contains bstr_nasm ".import \"\" \"vm_bstr_length\" int bstring")
+    assert (str_contains bstr_nasm ".import \"\" \"vm_bstr_byte_at\" int bstring int")
+    assert (str_contains bstr_nasm ".import \"\" \"vm_bstr_utf8_length\" int bstring")
+    assert (str_contains bstr_nasm ".import \"\" \"vm_bstr_utf8_char_at\" int bstring int")
+    assert (str_contains bstr_nasm ".import \"\" \"vm_bstr_free\" void bstring")
+    let _5: int = (nisa_reset)
+    let bad_bstr_arg: string = (nanoisa_emit_nasm "fn main() -> int { return (bstr_length \"not_bstring\") }")
+    assert (== bad_bstr_arg "")
+    assert (not nisa_ok)
+    let _6: int = (nisa_reset)
+    let bad_bstr_bin: string = (nanoisa_emit_nasm "fn main() -> int { let xs: array<int> = [65] let s: bstring = (bstr_new_binary xs) return (bstr_length s) }")
+    assert (== bad_bstr_bin "")
+    assert (not nisa_ok)
+    let _7: int = (nisa_reset)
 }
 
 # I preserve argument storage while adapting qualified calls to one call path.
@@ -5715,6 +5753,7 @@ fn nisa_emit_expected_expr(parser: Parser, node_id: int, node_type: int, expecte
         let mut tag: string = "1"
         let element: string = (nisa_element_type parser expected)
         if (== element "string") { set tag "5" }
+        if (== element "bstring") { set tag "6" }
         if (== element "bool") { set tag "4" }
         if (== element "float") { set tag "3" }
         if (== element "u8") { set tag "2" }
@@ -8440,7 +8479,11 @@ fn nisa_call_has_result(parser: Parser, call: ASTCall) -> bool {
     if (or (== (nisa_map_opcode name) "HM_CLEAR") (or (== (nisa_map_opcode name) "HM_SET") (== (nisa_map_opcode name) "HM_DELETE"))) { return false }
     let index: int = (nisa_call_index parser call)
     if (and (< index 0) (> (nisa_list_removal name) 0)) { return (!= (nisa_list_removal_result parser call name) "void") }
-    if (< index 0) { return (not (or (nisa_is_list_insert name) (nisa_is_list_free name))) }
+    if (< index 0) {
+        let host_symbol: string = (nisa_call_host_symbol parser name)
+        if (and (!= host_symbol "") (== (nisa_host_result host_symbol) "void")) { return false }
+        return (not (or (nisa_is_list_insert name) (nisa_is_list_free name)))
+    }
     let function: ASTFunction = (parser_get_function parser index)
     return (!= function.return_type "void")
 }
@@ -9169,7 +9212,7 @@ fn nisa_result_tag(parser: Parser, t: string) -> string {
     if (>= (nisa_enum_index parser t) 0) { return "int" }
     if (and (str_starts_with t "array<") (nisa_type_ok parser t)) { return "array" }
     if (!= (nisa_map_value_type t) "") { return "hashmap" }
-    if (or (== t "void") (or (== t "int") (or (== t "string") (== t "bool")))) {
+    if (or (== t "void") (or (== t "int") (or (== t "string") (or (== t "bstring") (== t "bool"))))) {
         return t
     } else {
         if (and (str_starts_with t "List<") (str_ends_with t ">")) {
