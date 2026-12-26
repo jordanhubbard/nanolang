@@ -5283,3 +5283,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T16:11:59Z] I retain dependency evidence for long Darwin shared links and exercise exact cache-generation reuse (task:01a274ef, by:Software Engineer/software_engineer)
 
 - [2026-12-25T18:52:05Z] I keep my C parser and typechecker units from replacing the original source 869 bootstrap and verify its receipt and product hashes before replay. (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-26T12:40:28Z] I verify my paired exact-input opaque collection results and retain the open full corpus gate (#1127). (task:01a274ef, by:Software Engineer/software_engineer)
