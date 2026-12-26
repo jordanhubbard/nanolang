@@ -740,7 +740,7 @@ checks in that gate.
 - [x] Under #1842 I let my Forth interpreter and generics demo resolve primitive list operations through their generated signatures. Both examples emit verified bytecode and run their demos. My generics demo produces identical VM and native output.
 - [x] Under #1842 I copy each borrowed join result before I keep it in my NanoAmp playlist. My native harness previously printed the last track twice. On Ubuntu x86-64 I print the same two distinct fixture paths on both my native and VM routes.
 - [ ] Under #1842 I verify the required Ubuntu Build and Test job for PR #1597 after peer review and integration.
-- [ ] Under [#1843](https://github.com/jordanhubbard/nanolang/issues/1843) I give my legacy Forth interpreter a terminal probe that NanoVM can resolve. I reproduced the missing `nl_isatty` symbol with no arguments and redirected stdin on Ubuntu x86-64. I require the redirected demo and interactive PTY paths to work.
+- [x] Under [#1843](https://github.com/jordanhubbard/nanolang/issues/1843) I export `nl_isatty` from NanoVM with the same integer FFI signature as my C seed. On Ubuntu 24.04 x86-64, `make test-forth-interpreter-terminal` verifies my legacy Forth bytecode, completes the no-argument demo with stdin from `/dev/null`, and evaluates a command in the no-argument REPL with PTY stdin.
 
 ## My qualified-call field projection in NanoVirt (#1259)
 
