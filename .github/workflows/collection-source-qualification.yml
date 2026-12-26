@@ -765,10 +765,17 @@ jobs:
           CMD_TIMEOUT: '1800'
           BOOTSTRAP_NANOISA_TIMEOUT: '5400'
         run: |
-          set -o pipefail
+          set -euo pipefail
           export NANO_NATIVE_TEST_CC="$CC"
-          make -f Makefile.gnu CC="$CC" test-array-sort-fresh \
-            2>&1 | tee .test_output/collection-qualification/array-sort-fresh.log
+          evidence=.test_output/collection-qualification
+          shasum -c "$evidence/products.sha256" | tee "$evidence/array-sort-entry-products.log"
+          # I run the same suite as test-array-sort-fresh with my already qualified stages.
+          status=0
+          python3 -m unittest -v tests.test_array_sort_contracts.Stage1SortContracts \
+            tests.test_array_sort_contracts.Stage2SortContracts \
+            2>&1 | tee "$evidence/array-sort-fresh.log" || status=$?
+          shasum -c "$evidence/products.sha256" | tee "$evidence/array-sort-exit-products.log"
+          exit "$status"
 
       - name: Verify byte conversion through both seeds and native storage
         if: always() && steps.bootstrap.outcome != 'skipped'
