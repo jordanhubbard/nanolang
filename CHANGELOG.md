@@ -5292,7 +5292,11 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-26T04:15:56Z] I record my byte-stable Git checkout and integrated Windows ARM64 SDL verification (#1845). (task:01a2b087, by:Software Engineer/software_engineer)
 - [2026-12-25T18:49:49Z] I retain the operand element type when my C seed lowers an inline unary array negation in `at` (#1838). (task:01a2adfa, by:Software Engineer/software_engineer)
 - [2026-12-26T05:39:15Z] I verify and reuse my qualified stage products during the hosted sort replay (#1847). (task:01a2b0c1, by:Software Engineer/software_engineer)
-- [2026-12-26T10:56:06Z] Issue #1846: Bind NANO_FUNCTION_TYPE_CC to CC in the translator gate, prefer Clang CC over PATH wrappers in test_array_adapter_function_types.py, and add a focused Darwin/Linux translator function-type qualification workflow (task:01a2b0c1, by:Software Engineer/software_engineer)
+- [2026-12-26T04:11:09Z] I verify my hosted Linux and Apple opaque parser and C unit receipts and record the remaining corpus failures (#1098). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-26T04:31:00Z] I use my existing CMD_TIMEOUT budget for the six reported fixture compiler setups and test their standalone defaults (#1065). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-26T04:39:19Z] I test fresh Stage 1 bootstraps from long checkouts and verify that NanoISA retains long import names (#1055). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-26T05:42:11Z] I release owned Json values in the original OPL golden and cases paths (#1848). (task:01a2b0c1, by:Software Engineer/software_engineer)
 
+- [2026-12-26T10:56:06Z] Issue #1846: Bind NANO_FUNCTION_TYPE_CC to CC in the translator gate, prefer Clang CC over PATH wrappers in test_array_adapter_function_types.py, and add a focused Darwin/Linux translator function-type qualification workflow (task:01a2b0c1, by:Software Engineer/software_engineer)
 - [2026-12-26T04:10:54Z] I record passing hosted Linux and Apple casting suites and keep complete corpus qualification open (#1095). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-26T11:01:01Z] I restore my qualified bootstrap receipt and product checks before source 869 replay (#1095, #1127). (task:01a274ef, by:Software Engineer/software_engineer)
