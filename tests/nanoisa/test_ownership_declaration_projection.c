@@ -132,7 +132,6 @@ static void malformed(void){
     CHECK(nvm_ownership_declarations_type(nested,1,&child_type)&&child_type.tag==TAG_U8&&child_type.referent==UINT32_MAX);
     CHECK(nvm_ownership_declarations_binding(nested,0,&nested_binding)&&nested_binding.layout==1&&nested_binding.field==0&&nested_binding.element_type==0);
     nvm_ownership_declarations_free(nested);
-    BAD(c.o[c.type]=TAG_STRUCT;patch(c.o,c.type+4,2),NVM_DECL_UNKNOWN);
     BAD(c.o[c.type]=TAG_ARRAY;patch(c.o,c.type+4,0),NVM_DECL_INVALID);
     BAD(c.m.layout_size=16777217,NVM_DECL_LIMIT);BAD(c.m.ownership_size=16777217,NVM_DECL_LIMIT);
     BAD(patch(c.l,0,257),NVM_DECL_LIMIT);BAD(patch(c.o,c.type-4,4097),NVM_DECL_LIMIT);
@@ -146,6 +145,86 @@ static void malformed(void){
     mixed_make(&c,false);n=c.ln;for(size_t i=1;i<n;i++){mixed_make(&c,false);c.m.layout_size=(uint32_t)i;mixed_refuse(&c,NVM_DECL_INVALID);}
     BAD(c.m.ownership_size++,NVM_DECL_INVALID);BAD(c.m.layout_size++,NVM_DECL_INVALID);
 #undef BAD
+}
+static void nominal_array_fields(void) {
+    Mixed c;
+    mixed_make(&c,false);
+    c.l[c.field[1][1]]=TAG_ARRAY;
+    for(unsigned i=2;i<4;i++)
+        for(unsigned f=0;f<2;f++)c.l[c.field[i][f]]=TAG_INT;
+    /* Both referents have the same field types. Only the layout index
+     * distinguishes the element declarations, which follow their parent. */
+    c.o[c.type]=TAG_STRUCT;
+    patch(c.o,c.type+4,2);
+    c.o[c.type+8]=TAG_STRUCT;
+    patch(c.o,c.type+12,3);
+    patch(c.o,c.bindings-4,2);
+    patch(c.o,c.bindings+12,1);
+    c.o[c.bindings+16]=1;
+    patch(c.o,c.ext[1]+4,108-36);
+    c.m.ownership_size-=36;
+
+    NvmOwnershipDeclarationPlan *p=NULL;
+    CHECK(nvm_prepare_ownership_declarations(&c.m,&p).status==NVM_DECL_PREPARED);
+    NvmDeclarationCounts counts;
+    CHECK(nvm_ownership_declarations_counts(p,&counts)&&counts.bindings==2);
+    bool needs=true;
+    CHECK(nvm_ownership_contracts_validate(&c.m,&needs)!=NVM_V2_OK&&!needs);
+
+    patch(c.o,c.type+4,0);
+    mixed_refuse(&c,NVM_DECL_INVALID); /* Union layout is the wrong kind. */
+    patch(c.o,c.type+4,5);
+    mixed_refuse(&c,NVM_DECL_INVALID); /* Layout index is out of range. */
+    patch(c.o,c.type+4,2);
+    c.o[8+2]=0;
+    mixed_refuse(&c,NVM_DECL_INVALID); /* The referent lacks complete authority. */
+    c.o[8+2]=NVM_LAYOUT_COMPLETE;
+    c.o[c.type+16]=TAG_ARRAY;
+    patch(c.o,c.type+20,0);
+    mixed_refuse(&c,NVM_DECL_UNKNOWN); /* Nested nominal arrays remain unresolved. */
+    memset(&c,0,sizeof c);
+    for(uint16_t field=0;field<2;field++) {
+        NvmOrdinaryArrayBinding binding;
+        NvmOrdinaryArrayType element;
+        CHECK(nvm_ownership_declarations_binding(p,field,&binding));
+        CHECK(binding.layout==1&&binding.field==field&&binding.element_type==field);
+        CHECK(nvm_ownership_declarations_type(p,binding.element_type,&element));
+        CHECK(element.tag==TAG_STRUCT&&element.referent==2u+field);
+    }
+    nvm_ownership_declarations_free(p);
+}
+static void scalar_union_field(void) {
+    Mixed c;
+    mixed_make(&c,false);
+    c.l[c.field[1][1]]=TAG_UNION;
+    patch(c.l,c.field[1][1]+4,0);
+    c.o[8]=NVM_LAYOUT_COMPLETE;
+
+    NvmOwnershipDeclarationPlan *p=NULL;
+    CHECK(nvm_prepare_ownership_declarations(&c.m,&p).status==NVM_DECL_PREPARED);
+    bool needs=true;
+    CHECK(nvm_ownership_contracts_validate(&c.m,&needs)!=NVM_V2_OK&&!needs);
+    c.o[8]=0;
+    mixed_refuse(&c,NVM_DECL_INVALID);
+    c.o[8]=NVM_LAYOUT_COMPLETE;
+    patch(c.l,c.field[1][1]+4,2);
+    mixed_refuse(&c,NVM_DECL_INVALID);
+    patch(c.l,c.field[1][1]+4,4);
+    c.o[8+4]=NVM_LAYOUT_COMPLETE;
+    mixed_refuse(&c,NVM_DECL_INVALID); /* The mixed codec keeps union edges prior-only. */
+    c.o[8+4]=0;
+    patch(c.l,c.field[1][1]+4,0);
+    c.o[c.variant[0]+6]=2;
+    mixed_refuse(&c,NVM_DECL_INVALID);
+    memset(&c,0,sizeof c);
+
+    NvmV2LayoutField field;
+    NvmUnionVariantFact variant;
+    CHECK(nvm_ownership_declarations_field(p,1,1,&field));
+    CHECK(field.type_tag==TAG_UNION&&field.nested_idx==0);
+    CHECK(nvm_ownership_declarations_variant(p,0,1,&variant));
+    CHECK(variant.layout==0&&variant.name_idx==21&&variant.field_offset==1&&variant.field_count==1);
+    nvm_ownership_declarations_free(p);
 }
 static void borrowed_suffix(void){
     Mixed c;mixed_make(&c,false);
@@ -235,7 +314,7 @@ static void mixed_maximum(void){
 }
 int main(void){
     setvbuf(stdout,NULL,_IONBF,0);CHECK(ordinary_controls_main()==0);
-    puts("I begin complete mixed declaration controls");positive(false);positive(true);malformed();borrowed_suffix();union_only();union_budget(7);union_budget(8);mixed_maximum();old_profiles();
+    puts("I begin complete mixed declaration controls");positive(false);positive(true);malformed();nominal_array_fields();scalar_union_field();borrowed_suffix();union_only();union_budget(7);union_budget(8);mixed_maximum();old_profiles();
     NvmOwnershipDeclarationPlan *sentinel=(void *)(uintptr_t)1;CHECK(nvm_prepare_ownership_declarations(NULL,&sentinel).status==NVM_DECL_INVALID);CHECK(sentinel==(void *)(uintptr_t)1);
     Mixed c;mixed_make(&c,true);CHECK(nvm_prepare_ownership_declarations(&c.m,NULL).status==NVM_DECL_INVALID);nvm_ownership_declarations_free(NULL);
 #ifdef OAA_INSTRUMENT

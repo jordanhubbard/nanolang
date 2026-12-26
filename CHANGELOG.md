@@ -5294,3 +5294,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-26T05:04:31Z] I link my NanoISA query library to UTF-8 validation and test exact ordinary authority for generic forwarding of same-spelled imported array records (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T18:49:49Z] I retain the operand element type when my C seed lowers an inline unary array negation in `at` (#1838). (task:01a2adfa, by:Software Engineer/software_engineer)
 - [2026-12-26T05:39:15Z] I verify and reuse my qualified stage products during the hosted sort replay (#1847). (task:01a2b0c1, by:Software Engineer/software_engineer)
+- [2026-12-26T11:19:56Z] I retain exact nominal record-array and prior-layout scalar union field declarations, and link my sanitized managed-record LLVM IR without instrumenting it twice (#1001, #1851). (task:01a274ef, by:Software Engineer/software_engineer)

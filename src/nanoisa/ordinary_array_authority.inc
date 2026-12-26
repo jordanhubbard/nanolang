@@ -76,6 +76,7 @@ static NvmOrdinaryArrayResult oaa_prepare_map(
         nvm_ownership_layouts_private_decode(m->layout_data,m->layout_size,&p->layouts);
     if(r!=NVM_V2_OK){status=allocation_failed?NVM_OAA_MEMORY:r==NVM_V2_ERR_TRUNCATED?NVM_OAA_UNKNOWN:NVM_OAA_INVALID;goto fail;}
     uint32_t records=0,enums=0,unions=0;
+    bool union_targets[NVM_OWNERSHIP_LAYOUTS_PRIVATE_MAX_LAYOUTS]={0};
     for(uint32_t i=0;i<p->layouts.count;i++) {
         const NvmV2Layout *row=&p->layouts.items[i];
         if(row->name_idx!=NVM_V2_NO_INDEX && row->name_idx>=m->string_count){status=NVM_OAA_INVALID;goto fail;}
@@ -88,6 +89,11 @@ static NvmOrdinaryArrayResult oaa_prepare_map(
              * that this exact ordinary query must check independently. */
             if(field->type_tag==TAG_STRUCT) {
                 if(ref>=p->layouts.count || p->layouts.items[ref].kind!=NVM_V2_LAYOUT_STRUCT){status=NVM_OAA_INVALID;goto fail;}
+            } else if(field->type_tag==TAG_UNION && projection && !map && row->kind==NVM_V2_LAYOUT_STRUCT) {
+                if(ref>=i || p->layouts.items[ref].kind!=NVM_V2_LAYOUT_UNION){status=NVM_OAA_INVALID;goto fail;}
+                union_targets[ref]=true;
+                projection->ordinary_union_fields=true;
+                continue;
             } else if(field->type_tag==TAG_ENUM && ref!=NVM_V2_NO_INDEX) {
                 if(ref>=p->layouts.count || p->layouts.items[ref].kind!=NVM_V2_LAYOUT_ENUM){status=NVM_OAA_INVALID;goto fail;}
             } else if(ref!=NVM_V2_NO_INDEX){status=NVM_OAA_INVALID;goto fail;}
@@ -104,9 +110,15 @@ static NvmOrdinaryArrayResult oaa_prepare_map(
        m->passive_size || m->passive_data)p->unknown=true;
     uint32_t arrays=0;
     for(uint32_t i=0;i<p->layouts.count;i++) {
-        if(p->flags[i]!=(projection && p->layouts.items[i].kind==NVM_V2_LAYOUT_UNION?0:NVM_LAYOUT_COMPLETE))p->unknown=true;
-        for(uint16_t f=0;f<p->layouts.items[i].field_count;f++)
-            arrays+=p->layouts.items[i].fields[f].type_tag==TAG_ARRAY;
+        const NvmV2Layout *row=&p->layouts.items[i];
+        uint8_t expected=projection && row->kind==NVM_V2_LAYOUT_UNION && !union_targets[i]?
+            0:NVM_LAYOUT_COMPLETE;
+        if(p->flags[i]!=expected)p->unknown=true;
+        for(uint16_t f=0;f<row->field_count;f++) {
+            uint8_t tag=row->fields[f].type_tag;
+            arrays+=tag==TAG_ARRAY;
+            if(union_targets[i] && !scalar(tag) && tag!=TAG_STRING)p->unknown=true;
+        }
     }
     if(arrays && !p->binding_count)p->unknown=true;
     if(projection && m->union_count && !projection->view.data)p->unknown=true;

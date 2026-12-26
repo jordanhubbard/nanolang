@@ -274,6 +274,7 @@ typedef struct {
     uint32_t *starts;
     uint16_t *variants;
     bool ambiguous;
+    bool ordinary_union_fields;
 } OwnershipProjection;
 static NvmV2Result union_facts_read(NvmV2Cursor *cursor,const NvmModule *module,
                                     const NvmV2Layouts *layouts,const uint8_t *flags,
@@ -411,7 +412,9 @@ static NvmV2Result ownership_validate_owned(const NvmModule *module,
     if ((result = nvm_v2_take(&cursor, count, &flags)) != NVM_V2_OK ||
         (result = nvm_v2_align4(&cursor)) != NVM_V2_OK ||
         (result = check_layouts(layouts, flags, &needs, private_plan!=NULL,
-                                version==NVM_OWNERSHIP_EXTENSION_VERSION && !private_plan,map!=NULL)) != NVM_V2_OK ||
+                                version==NVM_OWNERSHIP_EXTENSION_VERSION &&
+                                (!private_plan || (projection && projection->ordinary_union_fields)),
+                                map!=NULL)) != NVM_V2_OK ||
         (result = nvm_v2_u32(&cursor, &count)) != NVM_V2_OK) goto done;
     if (private_plan) for (uint32_t i=0;i<layouts->count;i++) private_plan->flags[i]=flags[i];
     if (count != module->function_count || (count && !module->functions)) {
@@ -480,7 +483,10 @@ static NvmV2Result ownership_validate_owned(const NvmModule *module,
         }
         if (extensions.array_fields.data) {
             if (!private_plan) { result=NVM_V2_ERR_FORMAT_VERSION;goto done; }
-            if ((result=oaa_array_fields(extensions.array_fields,private_plan))!=NVM_V2_OK) goto done;
+            /* I copy flat record referents in the mixed declaration projection.
+             * The legacy array and map readers keep their narrower schemas. */
+            if ((result=oaa_array_fields(extensions.array_fields,private_plan,
+                                         projection && !map))!=NVM_V2_OK) goto done;
         }
     }
     if (map && (!map_view.data || !map_payload(map,map_view,layouts,flags))) {

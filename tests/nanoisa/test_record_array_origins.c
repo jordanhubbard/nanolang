@@ -7,6 +7,7 @@
 #include "../../src/nanoisa/record_array_structure_private.h"
 #include "../../src/nanoisa/isa.h"
 #include "../../src/nanoisa/ownership_contracts.h"
+#include "../../src/nanoisa/record_array_admission.h"
 #include "record_array_alloc.h"
 #ifdef RA_WHITEBOX
 #define malloc ra_test_malloc
@@ -280,6 +281,18 @@ static void aliases_and_copies(void){
     NvmRecordValueOrigins v;CHECK(nvm_record_array_field_value(p,0,&v)&&v.origins==4);uint16_t mask;
     CHECK(nvm_record_array_required_elements(p,0,&mask)&&mask==0);CHECK(nvm_record_array_required_elements(p,2,&mask)&&mask==MASK(TAG_INT));nvm_record_array_origins_free(p);
 }
+static void declaration_without_flow(Input *c,const char *reason) {
+    NvmOwnershipDeclarationPlan *declarations=NULL;
+    CHECK(nvm_prepare_ownership_declarations(&c->m,&declarations).status==NVM_DECL_PREPARED);
+    nvm_ownership_declarations_free(declarations);
+    query(c,NVM_ARRAY_UNRESOLVED);
+    CHECK(nvm_record_array_candidate(&c->m));
+    NvmRecordArrayExecutionPlan *execution=(void *)(uintptr_t)1;
+    NvmArrayEligibilityResult admission=nvm_record_array_admit(&c->m,&execution);
+    CHECK(admission.status==NVM_ARRAY_UNRESOLVED&&strstr(admission.message,reason));
+    CHECK(execution==(void *)(uintptr_t)1);
+    CHECK(!nvm_verify(&c->m).ok);
+}
 static void refusals(void){
     Input c;
     const uint8_t tags[]={TAG_ARRAY,TAG_STRUCT,TAG_VOID,TAG_ENUM};
@@ -292,6 +305,25 @@ static void refusals(void){
     basic(&c,TAG_INT,false);c.m.service_size=1;query(&c,NVM_ARRAY_UNRESOLVED);
     basic(&c,TAG_INT,false);c.fn[0].local_count=257;query(&c,NVM_ARRAY_LIMIT);
     basic(&c,TAG_INT,false);c.m.layout_size--;query(&c,NVM_ARRAY_INVALID);
+    basic(&c,TAG_INT,false);
+    size_t type=c.o-36;
+    c.ownership[type]=TAG_STRUCT;
+    size_t referent=type+4;
+    b32(c.ownership,&referent,1);
+    declaration_without_flow(&c,"exact bounded field element tags");
+    basic(&c,TAG_INT,true);
+    size_t union_field=4+2*(8+12)+8;
+    c.layouts[union_field]=TAG_UNION;
+    referent=union_field+4;
+    b32(c.layouts,&referent,0);
+    c.ownership[8]=NVM_LAYOUT_COMPLETE;
+    size_t array_payload_size=c.o-44;
+    b32(c.ownership,&array_payload_size,28);
+    size_t bindings=c.o-28;
+    b32(c.ownership,&bindings,1);
+    c.o-=12;
+    c.m.ownership_size=(uint32_t)c.o;
+    declaration_without_flow(&c,"validated ordinary records and scalar union declarations");
     NvmRecordArrayOrigins *p=(void *)(uintptr_t)1;CHECK(nvm_analyze_record_array_origins(NULL,&p).status==NVM_ARRAY_INVALID&&p==(void *)(uintptr_t)1);
     CHECK(nvm_analyze_record_array_origins(&c.m,NULL).status==NVM_ARRAY_INVALID);nvm_record_array_origins_free(NULL);
 }
