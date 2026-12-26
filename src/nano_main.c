@@ -179,6 +179,7 @@ static int interpret_file(const char *input_file, bool do_proptest,
 
     /* Phase 4: Type check (also registers all functions/structs/enums/unions) */
     typecheck_set_current_file(input_file);
+    env_set_current_file(env, input_file);
     if (!type_check(program, env)) {
         fprintf(stderr, "nano: type checking failed\n");
         free_ast(program);

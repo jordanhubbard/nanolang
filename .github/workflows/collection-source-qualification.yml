@@ -6,18 +6,101 @@ on:
     paths:
       - .github/workflows/collection-source-qualification.yml
       - scripts/qualify_collection_corpus.py
+      - scripts/test_run_contract.py
+      - tests/run_all_tests.sh
+      - tests/test_test_run_contract.py
+      - tests/test_test_compiler_selection.py
+      - tests/resource_effect_checker.nano
+      - tests/resource_effect_checker.cases.json
+      - tests/fixtures/resource-checker/**
+      - tests/test_qualify_collection_corpus.py
       - tests/test_collection_source_routes.py
+      - tests/test_opaque_basic.nano
+      - tests/test_selfhost_opaque_imports.py
+      - tests/test_cast_float_contracts.py
+      - tests/test_casting.nano
       - tests/test_cseed_extern_unsafe_context.py
+      - tests/test_private_imported_records.py
       - tests/nl_functions_audio_examples_default_args.nano
       - tests/nl_functions_module_metadata.nano
       - tests/nl_functions_nanoamp_default_args.nano
+      - tests/test_module_introspection.nano
+      - tests/test_module_introspection_import.nano
+      - tests/test_module_struct_qualification.nano
+      - tests/test_repl_history.nano
+      - tests/test_simple_math_introspection.nano
+      - tests/test_std_math_extended.nano
+      - tests/test_std_math_extended_full.nano
+      - tests/test_vector2d.nano
+      - tests/test_complex.nano
+      - tests/test_math_host_contracts.py
+      - "src/math_host_contracts.*"
+      - src/nanovirt/shadow_runner.c
+      - src/nanoisa/assembler.c
+      - tests/fixtures/qualified_record_provider.nano
       - tests/test_match_or_source_contracts.py
       - tests/test_bootstrap_components.py
+      - tests/test_environment_contracts.py
+      - tests/test_native_record_variant.py
+      - tests/test_std_integration_shadow_bindings.py
+      - tests/fixtures/std_fs_path_join_shadow.nano
+      - tests/test_all_imports.nano
+      - tests/test_std_modules_env_process_fs_binary.nano
+      - tests/selfhost/test_std_modules_env_fs_binary.nano
+      - src/nanoisa/nvm2c_shape.c
+      - src/nanoisa/nvm2c_shape.h
+      - tests/test_env.nano
+      - tests/test_setenv_shadow.nano
+      - tests/test_std_modules_simple.nano
       - tests/test_byte_conversion_contracts.py
+      - tests/test_native_byte_arrays.py
       - tests/test_bytes_conversion.nano
       - tests/test_async_source_contracts.py
       - tests/test_legacy_bang_contracts.py
+      - tests/test_string_stdlib_contracts.py
+      - tests/test_stdlib_strings.nano
+      - tests/test_builtin_string_operands.py
+      - tests/test_legacy_print_statements.py
+      - tests/test_legacy_par_let_contracts.py
+      - tests/test_par_let.nano
+      - tests/test_dynamic_array_contracts.py
+      - tests/test_dynamic_arrays.nano
+      - scripts/gen_reserved_builtins.py
+      - spec/reserved_builtin_names.json
+      - src/generated/reserved_builtin_names.h
+      - src_nano/generated/reserved_builtin_names.nano
+      - tests/test_canonical_string_builtins.py
+      - tests/test_env_symbol_index.c
+      - src/env.c
+      - src/nanolang.h
+      - src/typechecker.c
+      - tests/test_anonymous_record_contracts.py
+      - tests/test_anonymous_struct_literal.nano
+      - tests/test_anonymous_struct_function_args.nano
+      - tests/test_uppercase_condition_contracts.py
+      - tests/test_array_arithmetic_contracts.py
+      - tests/test_numeric_builtin_selection.py
+      - tests/test_builtins_phase1.nano
+      - tests/test_array_operators.nano
+      - tests/test_aggregate_binary64_policy.py
+      - tests/test_format_source_contracts.py
+      - tests/test_format.nano
+      - tests/test_character_builtin_contracts.py
+      - tests/unit/test_stdlib_comprehensive.nano
+      - tests/test_top_level_constants.nano
+      - tests/test_source_checker_component.py
+      - tests/test_u8_argument_contracts.py
+      - tests/fixtures/u8_argument_provider.nano
+      - tests/test_byte_alias_contracts.py
+      - tests/test_u8_scalar_arithmetic_source.py
+      - tests/test_embedded_nano_identifiers.py
+      - tests/nanoisa/fixture_identifier_lexer.c
+      - scripts/check_embedded_nano_identifiers.py
+      - tests/test_selfhost_function_values.py
+      - tests/test_source_owned_float_arrays.py
       - tests/test_array_sort_contracts.py
+      - tests/test_array_search_reverse_contracts.py
+      - tests/test_array_search_reverse.nano
       - tests/test_stdlib_arrays.nano
       - src/nanoisa/nvm2c.c
       - src/nanoisa/nvm2c_callables.c
@@ -27,11 +110,19 @@ on:
       - tests/test_symbol_scoping.nano
       - tests/unit/test_match_orpatterns.nano
       - tests/test_hashmap_set_advanced.nano
+      - modules/std/env.nano
+      - modules/std/fs.nano
+      - modules/std/binary.nano
+      - modules/std/result.nano
       - modules/std/collections/**
       - src/parser.c
+      - src/lexer.c
+      - Makefile.gnu
       - src/nanovm/vm_builtins.c
+      - src/nanovm/vm_ffi.c
       - src/nanoisa/nvm2c.c
       - src/stdlib_runtime.c
+      - src/transpiler.c
       - src/typechecker.c
       - src/transpiler_iterative_v3_twopass.c
       - src/nanovirt/codegen.c
@@ -60,9 +151,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Verify my shared reserved-definition tables
+        run: python3 scripts/gen_reserved_builtins.py --check
+
+      - name: Check comprehensive runner and archived refusal controls
+        run: python3 -m unittest -v tests.test_test_run_contract tests.test_qualify_collection_corpus tests.test_test_compiler_selection
+
       - name: Fetch the original source and archived reports
         run: |
-          git fetch --no-tags --depth=1 --filter=blob:none origin 869f11634fea9a618416a3173e92d36e3a59aad2 dbc82d6b814ad6200ab07d2da6778766633ad05d
+          git fetch --no-tags --depth=1 --filter=blob:none origin 869f11634fea9a618416a3173e92d36e3a59aad2 dbc82d6b814ad6200ab07d2da6778766633ad05d c55499084fb7b7867b1380f30cdf804d8720ba76
           python3 scripts/qualify_collection_corpus.py --audit-only
 
       - name: Install Linux providers
@@ -96,10 +193,561 @@ jobs:
           "$CC" --version > .test_output/collection-qualification/compiler.txt
           make -f Makefile.gnu -j2 CC="$CC" bootstrap3 nano_virt nano_vm nvm2c nvm2c-runtime \
             2>&1 | tee .test_output/collection-qualification/bootstrap.log
-          shasum -a 256 bin/{nanoc_c,nano_virt,nano_vm,nvm2c,nanoisa,nano_aot_runtime.o,nanoc_seed.nvm,nanoc_stage{1,2},nanoc_stage{1,2}.nvm} \
-            tests/test_hashmap_set_advanced.nano tests/test_async.nano tests/unit/test_match_orpatterns.nano \
-            tests/test_stdlib_arrays.nano \
+          shasum -a 256 bin/{nanoc_c,nano_virt,nano_vm,nvm2c,nanoisa,nano_aot_runtime.o,nanoc_bootstrap.json,nanoc_seed.nvm,nanoc_stage{1,2},nanoc_stage{1,2}.nvm} \
+            tests/test_hashmap_set_advanced.nano tests/test_async.nano tests/test_casting.nano tests/unit/test_match_orpatterns.nano \
+            tests/test_stdlib_arrays.nano tests/test_stdlib_strings.nano tests/test_symbol_scoping.nano tests/test_top_level_constants.nano \
+            tests/test_array_search_reverse.nano tests/test_dynamic_arrays.nano tests/test_opaque_basic.nano \
+            src_nano/compiler/lexer.nano \
             > .test_output/collection-qualification/products.sha256
+
+      # I retain the opaque parser and C unit evidence before the long source 869 replay.
+      - name: Execute my opaque parser shadows and original fixture through both fresh stages
+        if: always() && steps.bootstrap.outcome == 'success'
+        timeout-minutes: 15
+        env:
+          NANO_SHADOW_TIMEOUT_SECONDS: '120'
+          NANO_SHADOW_TRACE: '1'
+        run: |
+          set -euo pipefail
+          logs=.test_output/collection-qualification
+          products=$(mktemp -d)
+          trap 'rm -rf "$products"' EXIT
+          printf '%s  %s\n' 5cd50077d862bb1e380e4a4823e91f99c6c7b2cb70a0018194067e7c8d9f7d9c \
+            tests/test_opaque_basic.nano | shasum -a 256 -c -
+          for stage in stage1 stage2; do
+            parser_log="$logs/opaque-parser-$stage.log"
+            fixture_log="$logs/opaque-fixture-$stage.log"
+            "./bin/nanoc_$stage" src_nano/parser_driver.nano --emit-nvm -o "$products/parser.nvm" \
+              2>&1 | tee "$parser_log"
+            for shadow in is_type_start_token_type parse_type_string parse_extern_function_definition parse_opaque_type; do
+              grep -Ex "I am testing shadow (__nano_module__[0-9]+_)?$shadow" "$parser_log"
+            done
+            ./bin/nano_vm --verify-only "$products/parser.nvm"
+            ./bin/nano_vm "$products/parser.nvm" 2>&1 | tee -a "$parser_log"
+            "./bin/nanoc_$stage" tests/test_opaque_basic.nano -o "$products/opaque" 2>&1 | tee "$fixture_log"
+            grep -Fx 'I am testing shadow test_param' "$fixture_log"
+            grep -Fx 'I am testing shadow main' "$fixture_log"
+            "$products/opaque" 2>&1 | tee -a "$fixture_log"
+          done
+          python3 -m unittest -v tests.test_selfhost_opaque_imports 2>&1 | tee "$logs/opaque-imports.log"
+
+      - name: Run the original C parser, typechecker, and transpiler units
+        if: always() && steps.bootstrap.outcome != 'skipped'
+        run: |
+          set -o pipefail
+          mkdir -p .test_output/collection-qualification
+          make -f Makefile.gnu -j2 -k CC="$CC" test-parser test-typechecker test-transpiler \
+            2>&1 | tee .test_output/collection-qualification/opaque-c-units.log
+
+      - name: Retain opaque parser and original C unit evidence
+        if: always() && steps.bootstrap.outcome != 'skipped'
+        uses: actions/upload-artifact@v4
+        with:
+          name: opaque-signatures-${{ matrix.os }}-${{ github.sha }}
+          path: |
+            .test_output/collection-qualification/opaque-*.log
+            .test_output/collection-qualification/revision.txt
+            .test_output/collection-qualification/host.txt
+            .test_output/collection-qualification/compiler.txt
+            .test_output/collection-qualification/products.sha256
+            bin/nanoc_bootstrap.json
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30
+
+      # I retain format evidence before the long source 869 replay.
+      - name: Verify original runtime format through both seeds and both fresh stages
+        id: format_contract
+        if: always() && steps.bootstrap.outcome != 'skipped'
+        timeout-minutes: 45
+        env:
+          NANO_SHADOW_TIMEOUT_SECONDS: '120'
+        run: |
+          set -o pipefail
+          export NANO_NATIVE_TEST_CC="$CC"
+          evidence=.test_output/collection-qualification
+          status=0
+          python3 -m unittest -v tests.test_format_source_contracts.CSeedFormatContracts \
+            2>&1 | tee "$evidence/format-seeds.log" || status=1
+          if [ '${{ steps.bootstrap.outcome }}' = success ]; then
+            for stage in 1 2; do
+              NANO_FORMAT_COMPILER="$PWD/bin/nanoc_stage$stage" \
+                python3 -m unittest -v tests.test_format_source_contracts.SourceFormatContracts \
+                2>&1 | tee "$evidence/format-stage$stage.log" || status=1
+            done
+          fi
+          exit "$status"
+
+      - name: Retain original runtime format qualification evidence
+        if: always() && steps.format_contract.outcome != 'skipped'
+        uses: actions/upload-artifact@v4
+        with:
+          name: format-source-${{ matrix.os }}-${{ github.sha }}
+          path: |
+            .test_output/collection-qualification/format-*.log
+            .test_output/collection-qualification/revision.txt
+            .test_output/collection-qualification/host.txt
+            .test_output/collection-qualification/compiler.txt
+            .test_output/collection-qualification/products.sha256
+            .test_output/format-source-*/**/*.json
+            .test_output/format-source-*/**/*.jsonl
+            .test_output/format-source-*/**/*.stdout
+            .test_output/format-source-*/**/*.stderr
+            .test_output/format-source-*/test_original_complete_format_fixture-*/
+            .test_output/format-source-*/original-native-*/
+            tests/test_format.nano
+            bin/nanoc_bootstrap.json
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30
+
+      # I retain my source 869 evidence before I run supplemental qualification.
+      - name: Verify the original advanced case and collection boundary controls
+        if: always() && steps.bootstrap.outcome == 'success'
+        run: |
+          set -o pipefail
+          export NANO_NATIVE_TEST_CC="$CC"
+          python3 -m unittest -v tests.test_collection_source_routes \
+            2>&1 | tee .test_output/collection-qualification/focused.log
+
+      - name: Apply the source 869 acceptance contract through the four producer routes
+        if: always() && steps.bootstrap.outcome == 'success'
+        timeout-minutes: 180
+        run: python3 scripts/qualify_collection_corpus.py
+
+      - name: Retain source 869 replay and bootstrap products
+        if: always() && steps.bootstrap.outcome != 'skipped'
+        uses: actions/upload-artifact@v4
+        with:
+          name: source-869-${{ matrix.os }}-${{ github.sha }}
+          path: |
+            .test_output/collection-qualification/
+            .test_output/collection-source-routes/
+            .test_output/collection-original-corpus/
+            bin/nanoc_c
+            bin/nano_virt
+            bin/nano_vm
+            bin/nanoisa
+            bin/nvm2c
+            bin/nano_aot_runtime.o
+            bin/nano_as_capture.so
+            bin/nanoc_bootstrap.json
+            bin/nanoc_seed.nvm
+            bin/nanoc_stage1
+            bin/nanoc_stage1.nvm
+            bin/nanoc_stage2
+            bin/nanoc_stage2.nvm
+            obj/bootstrap-nanoisa/run-*/manifest.json
+            obj/bootstrap-nanoisa/run-*/*.log
+            tests/test_hashmap_set_advanced.nano
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Qualify grouped matches through both producers and both fresh stages
+        if: always() && steps.bootstrap.outcome != 'skipped'
+        env:
+          BOOTSTRAP_OUTCOME: ${{ steps.bootstrap.outcome }}
+        run: |
+          set -o pipefail
+          export NANO_NATIVE_TEST_CC="$CC"
+          evidence=.test_output/collection-qualification
+          if [[ "$BOOTSTRAP_OUTCOME" == success ]]; then
+            shasum -c "$evidence/products.sha256" | tee "$evidence/match-or-entry-products.log" || exit 1
+          fi
+          status=0
+          if make -f Makefile.gnu -j2 CC="$CC" bin/nanoc_c nano_virt nano_vm nvm2c nvm2c-runtime \
+              2>&1 | tee "$evidence/match-or-seed-build.log"; then
+            python3 -m unittest -v tests.test_match_or_source_contracts.CSeedOrPatternContracts \
+              2>&1 | tee "$evidence/match-or-seed.log" || status=1
+          else
+            status=1
+          fi
+          if env -u NANO_SHADOW_TIMEOUT_SECONDS NANO_SHADOW_TRACE=1 \
+              make -f Makefile.gnu -j2 CC="$CC" bin/nanoc_match_or_source \
+              2>&1 | tee "$evidence/match-or-source-build.log"; then
+            python3 -m unittest -v tests.test_match_or_source_contracts.SourceOrPatternContracts \
+              2>&1 | tee "$evidence/match-or-source.log" || status=1
+            python3 -m unittest -v tests.test_uppercase_condition_contracts.SourceUppercaseConditions \
+              2>&1 | tee "$evidence/uppercase-source.log" || status=1
+          else
+            status=1
+          fi
+          if [[ "$BOOTSTRAP_OUTCOME" == success ]]; then
+            shasum -c "$evidence/products.sha256" | tee "$evidence/match-or-stage-products.log" || exit 1
+            for stage in 1 2; do
+              NANO_SHADOW_TIMEOUT_SECONDS=120 NANO_MATCH_OR_COMPILER="$PWD/bin/nanoc_stage$stage" \
+                python3 -m unittest -v tests.test_match_or_source_contracts.SourceOrPatternContracts \
+                2>&1 | tee "$evidence/match-or-stage$stage.log" || status=1
+            done
+          fi
+          exit "$status"
+
+      - name: Run bootstrap and match component gates
+        if: always() && steps.bootstrap.outcome != 'skipped'
+        run: |
+          set -o pipefail
+          export NANO_NATIVE_TEST_CC="$CC"
+          make -f Makefile.gnu -j2 -k CC="$CC" \
+            test-bootstrap-components test-cseed-match-totality test-match-coverage-metadata test-nanovirt \
+            2>&1 | tee .test_output/collection-qualification/match-or-components.log
+
+      - name: Retain grouped match qualification evidence
+        if: always() && steps.bootstrap.outcome != 'skipped'
+        uses: actions/upload-artifact@v4
+        with:
+          name: match-or-source-${{ matrix.os }}-${{ github.sha }}
+          path: |
+            .test_output/collection-qualification/revision.txt
+            .test_output/collection-qualification/products.sha256
+            .test_output/collection-qualification/match-or-*.log
+            .test_output/collection-qualification/uppercase-source.log
+            .test_output/match-or-*/**/*.json
+            .test_output/match-or-*/**/*.jsonl
+            .test_output/match-or-*/**/*.stdout
+            .test_output/match-or-*/**/*.stderr
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Verify mandatory numeric, casting and scalar math shadows in each bootstrap generation
+        if: always() && steps.bootstrap.outcome == 'success'
+        run: |
+          python3 - <<'PYTHON'
+          import json
+          from pathlib import Path
+          import re
+
+          receipt = json.loads(Path('bin/nanoc_bootstrap.json').read_text())
+          steps = {step['label']: step for step in receipt['steps']}
+          shadows = {
+              'check_numeric_builtin', 'nisa_numeric_call_type', 'nisa_emit_minmax', 'nisa_emit_abs',
+              'check_expr_node', 'nisa_is_inline_call', 'nisa_expr_type', 'nisa_emit_call',
+              'float_math_builtin_arity', 'nisa_math_arity', 'nisa_host_result', 'nisa_host_arity',
+              'nisa_host_parameter', 'nisa_builtin_host_symbol', 'nisa_register_host_provider',
+              'nisa_emit_host_call', 'nisa_emit_stmt',
+          }
+          for generation in ('seed', 'stage1', 'stage2'):
+              step = steps[generation]
+              log = Path(step['log']).read_text(errors='replace')
+              reached = set(re.findall(
+                  r'^I am testing shadow (?:\$shadow_\d+_|__nano_module_+\d+_)?(\w+)$',
+                  log, re.MULTILINE))
+              missing = shadows - reached
+              if step['exit_code'] != 0 or missing:
+                  raise SystemExit(f'I require successful numeric, casting and scalar math shadows in {generation}. Missing {sorted(missing)}.')
+              print(f'I ran my required numeric, casting and scalar math compiler shadows in {generation}.')
+          PYTHON
+
+      - name: Verify typed numeric selection through the NanoISA seed and both fresh stages
+        if: always() && steps.bootstrap.outcome != 'skipped'
+        timeout-minutes: 30
+        env:
+          BOOTSTRAP_OUTCOME: ${{ steps.bootstrap.outcome }}
+          NANO_SHADOW_TIMEOUT_SECONDS: '120'
+        run: |
+          set -o pipefail
+          export NANO_NATIVE_TEST_CC="$CC"
+          evidence=.test_output/collection-qualification
+          providers=nano_virt
+          if [[ "$BOOTSTRAP_OUTCOME" == success ]]; then
+            providers+=,nanoc_seed.nvm,nanoc_stage1,nanoc_stage2
+          fi
+          NANO_NUMERIC_PROVIDERS="$providers" python3 -m unittest -v tests.test_numeric_builtin_selection \
+            2>&1 | tee "$evidence/numeric-selection.log"
+
+      - name: Verify exact scalar math through both frontends and fresh stages
+        if: always() && steps.bootstrap.outcome != 'skipped'
+        timeout-minutes: 45
+        env:
+          BOOTSTRAP_OUTCOME: ${{ steps.bootstrap.outcome }}
+          NANO_SHADOW_TIMEOUT_SECONDS: '120'
+        run: |
+          set -o pipefail
+          evidence=.test_output/collection-qualification
+          status=0
+          providers=nano_virt
+          if [[ "$BOOTSTRAP_OUTCOME" == success ]]; then
+            providers+=,nanoc_seed.nvm,nanoc_stage1,nanoc_stage2
+          fi
+          compilers=("$CC")
+          if [[ "$RUNNER_OS" == Linux ]]; then compilers+=("gcc -no-pie"); fi
+          for compiler in "${compilers[@]}"; do
+            name="${compiler%% *}"
+            name="${name##*/}"
+            NANO_MATH_PROVIDERS="$providers" NANO_NATIVE_TEST_CC="$compiler" \
+              python3 -m unittest -v tests.test_math_host_contracts \
+              2>&1 | tee "$evidence/math-host-$name.log" || status=1
+          done
+          exit "$status"
+
+      - name: Verify typed array arithmetic through both seeds and both fresh stages
+        if: always() && steps.bootstrap.outcome != 'skipped'
+        timeout-minutes: 45
+        env:
+          BOOTSTRAP_OUTCOME: ${{ steps.bootstrap.outcome }}
+          NANO_SHADOW_TIMEOUT_SECONDS: '120'
+        run: |
+          set -o pipefail
+          evidence=.test_output/collection-qualification
+          status=0
+          compilers=("$CC")
+          if [[ "$RUNNER_OS" == Linux ]]; then compilers+=("gcc -no-pie"); fi
+          for compiler in "${compilers[@]}"; do
+            export NANO_NATIVE_TEST_CC="$compiler"
+            name="${compiler%% *}"
+            name="${name##*/}"
+            python3 -m unittest -v tests.test_array_arithmetic_contracts.CSeedArrayArithmetic \
+              2>&1 | tee "$evidence/array-arithmetic-seeds-$name.log" || status=1
+            if [[ "$BOOTSTRAP_OUTCOME" == success ]]; then
+              for stage in 1 2; do
+                NANO_ARRAY_ARITHMETIC_COMPILER="$PWD/bin/nanoc_stage$stage" \
+                  python3 -m unittest -v tests.test_array_arithmetic_contracts.NanoSourceArrayArithmetic \
+                  2>&1 | tee "$evidence/array-arithmetic-stage$stage-$name.log" || status=1
+              done
+            fi
+          done
+          exit "$status"
+
+      - name: Verify C-seed extern bindings and refusal controls
+        if: always() && steps.bootstrap.outcome != 'skipped'
+        run: |
+          set -o pipefail
+          make -f Makefile.gnu -j2 CC="$CC" test-cseed-extern-unsafe-context test-cseed-path-join-bindings \
+            2>&1 | tee .test_output/collection-qualification/extern-context.log
+
+      - name: Verify private record visibility and prior output
+        if: always() && steps.bootstrap.outcome == 'success'
+        env:
+          NANOLANG_VISIBILITY_TEST_SEED: ${{ github.workspace }}/bin/nanoc_seed.nvm
+        run: |
+          set -o pipefail
+          python3 -m unittest -v tests.test_private_imported_records \
+            2>&1 | tee .test_output/collection-qualification/private-record.log
+
+      - name: Verify the original print statements and reserved-definition refusal
+        if: always() && steps.bootstrap.outcome == 'success'
+        run: |
+          set -o pipefail
+          NANO_NATIVE_TEST_CC="$CC" python3 -m unittest -v tests.test_legacy_print_statements \
+            2>&1 | tee .test_output/collection-qualification/legacy-print.log
+
+      - name: Verify legacy par-let through both seeds and both fresh stages
+        if: always() && steps.bootstrap.outcome != 'skipped'
+        env:
+          BOOTSTRAP_OUTCOME: ${{ steps.bootstrap.outcome }}
+          NANO_SHADOW_TIMEOUT_SECONDS: '120'
+        run: |
+          set -o pipefail
+          export NANO_NATIVE_TEST_CC="$CC"
+          evidence=.test_output/collection-qualification
+          status=0
+          python3 -m unittest -v tests.test_legacy_par_let_contracts.CSeedLegacyParLetContracts \
+            2>&1 | tee "$evidence/legacy-par-let-seeds.log" || status=1
+          if [[ "$BOOTSTRAP_OUTCOME" == success ]]; then
+            for stage in 1 2; do
+              NANO_PAR_LET_COMPILER="$PWD/bin/nanoc_stage$stage" \
+                python3 -m unittest -v tests.test_legacy_par_let_contracts.SourceLegacyParLetContracts \
+                2>&1 | tee "$evidence/legacy-par-let-stage$stage.log" || status=1
+            done
+          fi
+          exit "$status"
+
+      - name: Verify original casting and conversion controls through both seeds and fresh stages
+        if: always() && steps.bootstrap.outcome == 'success'
+        env:
+          CMD_TIMEOUT: '1800'
+          NANO_SHADOW_TIMEOUT_SECONDS: '120'
+        run: |
+          set -o pipefail
+          export NANO_NATIVE_TEST_CC="$CC"
+          evidence=.test_output/collection-qualification
+          status=0
+          python3 -m unittest -v tests.test_cast_float_contracts.CSeedCastFloatContracts \
+            2>&1 | tee "$evidence/cast-float-seeds.log" || status=1
+          for stage in 1 2; do
+            NANO_CAST_FLOAT_COMPILER="$PWD/bin/nanoc_stage$stage" \
+              python3 -m unittest -v tests.test_cast_float_contracts.SourceCastFloatContracts \
+              2>&1 | tee "$evidence/cast-float-stage$stage.log" || status=1
+          done
+          exit "$status"
+
+      - name: Verify typed array reverse and search through the C and fresh source producers
+        if: always() && steps.bootstrap.outcome != 'skipped'
+        timeout-minutes: 45
+        env:
+          BOOTSTRAP_OUTCOME: ${{ steps.bootstrap.outcome }}
+        run: |
+          set -o pipefail
+          export NANO_NATIVE_TEST_CC="$CC"
+          evidence=.test_output/collection-qualification
+          status=0
+          python3 -m unittest -v tests.test_array_search_reverse_contracts.CSeedArraySearchReverseContracts \
+            2>&1 | tee "$evidence/array-search-reverse-cseed.log" || status=1
+          if [[ "$BOOTSTRAP_OUTCOME" == success ]]; then
+            for stage in 1 2; do
+              NANO_ARRAY_SEARCH_COMPILER="$PWD/bin/nanoc_stage$stage" \
+                python3 -m unittest -v tests.test_array_search_reverse_contracts.SourceArraySearchReverseContracts \
+                2>&1 | tee "$evidence/array-search-reverse-stage$stage.log" || status=1
+            done
+          fi
+          exit "$status"
+
+      - name: Verify typed dynamic-array removal through both C routes and both fresh stages
+        if: always() && steps.bootstrap.outcome != 'skipped'
+        env:
+          BOOTSTRAP_OUTCOME: ${{ steps.bootstrap.outcome }}
+          NANO_SHADOW_TIMEOUT_SECONDS: '120'
+        run: |
+          set -o pipefail
+          export NANO_NATIVE_TEST_CC="$CC"
+          evidence=.test_output/collection-qualification
+          status=0
+          python3 -m unittest -v tests.test_dynamic_array_contracts.CSeedDynamicArrayContracts \
+            2>&1 | tee "$evidence/dynamic-array-seeds.log" || status=1
+          if [[ "$BOOTSTRAP_OUTCOME" == success ]]; then
+            for stage in 1 2; do
+              NANO_DYNAMIC_ARRAY_COMPILER="$PWD/bin/nanoc_stage$stage" \
+                python3 -m unittest -v tests.test_dynamic_array_contracts.SourceDynamicArrayContracts \
+                2>&1 | tee "$evidence/dynamic-array-stage$stage.log" || status=1
+            done
+          fi
+          exit "$status"
+
+      - name: Execute the original resource checker CLI through four fresh routes
+        if: always() && steps.bootstrap.outcome == 'success'
+        timeout-minutes: 65
+        run: python3 scripts/qualify_collection_corpus.py --resource-cli-only
+
+      - name: Verify standalone bang through both seeds and both fresh stages
+        if: always() && steps.bootstrap.outcome == 'success'
+        timeout-minutes: 45
+        run: |
+          set -o pipefail
+          export NANO_NATIVE_TEST_CC="$CC"
+          export NANO_SHADOW_TIMEOUT_SECONDS=120 NANO_SHADOW_TRACE=1
+          evidence=.test_output/collection-qualification
+          status=0
+          python3 -m unittest -v tests.test_legacy_bang_contracts.CSeedBangContracts \
+            2>&1 | tee "$evidence/bang-seeds.log" || status=1
+          for stage in 1 2; do
+            NANO_BANG_COMPILER="$PWD/bin/nanoc_stage$stage" \
+              python3 -m unittest -v tests.test_legacy_bang_contracts.SourceBangContracts \
+                2>&1 | tee "$evidence/bang-stage$stage.log" || status=1
+          done
+          exit "$status"
+
+      - name: Verify uppercase conditions through both seeds and both fresh stages
+        if: always() && steps.bootstrap.outcome == 'success'
+        timeout-minutes: 45
+        run: |
+          set -o pipefail
+          export NANO_NATIVE_TEST_CC="$CC"
+          export NANO_SHADOW_TIMEOUT_SECONDS=120 NANO_SHADOW_TRACE=1
+          evidence=.test_output/collection-qualification
+          status=0
+          python3 -m unittest -v tests.test_uppercase_condition_contracts.CSeedUppercaseConditions \
+            2>&1 | tee "$evidence/uppercase-seeds.log" || status=1
+          for stage in 1 2; do
+            NANO_UPPERCASE_COMPILER="$PWD/bin/nanoc_stage$stage" \
+              python3 -m unittest -v tests.test_uppercase_condition_contracts.SourceUppercaseConditions \
+                2>&1 | tee "$evidence/uppercase-stage$stage.log" || status=1
+          done
+          exit "$status"
+
+      - name: Verify the original C parser, typechecker and symbol index gates
+        if: always() && steps.bootstrap.outcome != 'skipped'
+        run: |
+          set -o pipefail
+          make -f Makefile.gnu -j2 -k CC="$CC" test-parser test-typechecker test-env-symbol-index \
+            2>&1 | tee .test_output/collection-qualification/string-c-units.log
+
+      - name: Verify the complete string fixture and production contracts through the seeds
+        if: always() && steps.bootstrap.outcome != 'skipped'
+        timeout-minutes: 45
+        run: |
+          set -o pipefail
+          export NANO_NATIVE_TEST_CC="$CC"
+          make -f Makefile.gnu -j2 CC="$CC" bin/nanoc_c nano_virt nano_vm nvm2c nvm2c-runtime bin/nanoisa
+          NANO_STRING_OPERAND_COMPILERS=nanoc_c,nano_virt \
+            NANOLANG_SELFHOST_COMPILER="$PWD/bin/nano_virt" python3 -m unittest -v \
+            tests.test_builtin_string_operands \
+            tests.test_string_stdlib_contracts.CSeedStringStdlibContracts \
+            tests.test_string_stdlib_contracts.NativeStringStdlibContracts \
+            tests.test_canonical_string_builtins \
+            2>&1 | tee .test_output/collection-qualification/string-seeds.log
+
+      - name: Verify the complete string fixture and production contracts through both fresh stages
+        if: always() && steps.bootstrap.outcome == 'success'
+        timeout-minutes: 45
+        run: |
+          set -o pipefail
+          export NANO_NATIVE_TEST_CC="$CC"
+          evidence=.test_output/collection-qualification
+          status=0
+          NANO_STRING_OPERAND_COMPILERS=nanoc_stage1,nanoc_stage2 \
+            python3 -m unittest -v tests.test_builtin_string_operands \
+            2>&1 | tee "$evidence/string-operand-routes.log" || status=1
+          for stage in 1 2; do
+            NANO_STRING_COMPILER="$PWD/bin/nanoc_stage$stage" \
+              NANOLANG_SELFHOST_COMPILER="$PWD/bin/nanoc_stage$stage" \
+              python3 -m unittest -v tests.test_string_stdlib_contracts.SourceStringStdlibContracts \
+                tests.test_canonical_string_builtins \
+                2>&1 | tee "$evidence/string-stage$stage.log" || status=1
+          done
+          exit "$status"
+
+      - name: Execute the original C lexer and native source checker controls
+        if: always() && steps.bootstrap.outcome != 'skipped'
+        run: |
+          set -o pipefail
+          evidence=.test_output/collection-qualification
+          status=0
+          make -f Makefile.gnu CC="$CC" test-embedded-nano-identifiers \
+            2>&1 | tee "$evidence/bang-lexer.log" || status=1
+          if make -f Makefile.gnu CC="$CC" bin/nanoc_c \
+              2>&1 | tee "$evidence/bang-checker-build.log"; then
+            python3 -m unittest -v tests.test_source_checker_component \
+              2>&1 | tee "$evidence/bang-checker.log" || status=1
+          else
+            status=1
+          fi
+          exit "$status"
+
+      - name: Execute the complete original translator regression gate
+        if: always() && steps.bootstrap.outcome != 'skipped'
+        timeout-minutes: 45
+        run: |
+          set -o pipefail
+          export NANO_NATIVE_TEST_CC="$CC"
+          make -f Makefile.gnu -j2 -k CC="$CC" test-nvm2c \
+            2>&1 | tee .test_output/collection-qualification/bang-translator.log
+
+      - name: Execute the original array and NanoVirt alias gates
+        if: always() && steps.bootstrap.outcome != 'skipped'
+        timeout-minutes: 30
+        run: |
+          set -o pipefail
+          export NANO_NATIVE_TEST_CC="$CC"
+          make -f Makefile.gnu -j2 -k CC="$CC" test-array-builtin-aliases test-nanovirt-source-aliases \
+            2>&1 | tee .test_output/collection-qualification/bang-array-aliases.log
+
+      - name: Replay original C-produced imports and result payloads
+        if: always() && steps.bootstrap.outcome != 'skipped'
+        run: |
+          set -o pipefail
+          evidence="$PWD/.test_output/collection-qualification"
+          export NANO_RECORD_VARIANT_EVIDENCE="$PWD/.test_output/record-variant"
+          make -f Makefile.gnu -j2 CC="$CC" nano_virt nano_vm nvm2c nvm2c-runtime nanoisa_dump \
+            2>&1 | tee "$evidence/record-variant-build.log"
+          shasum -a 256 bin/{nano_virt,nano_vm,nvm2c,nano_aot_runtime.o} \
+            > "$evidence/record-variant-tools.sha256"
+          make -f Makefile.gnu CC="$CC" test-native-record-variant \
+            2>&1 | tee "$evidence/record-variant.log"
+          python3 -m unittest -v \
+            tests.test_environment_contracts.EnvironmentContracts.test_bad_imports_preserve_prior_translation \
+            tests.test_byte_conversion_contracts.NativeByteConversionRefusals \
+            2>&1 | tee "$evidence/record-variant-abi.log"
 
       - name: Qualify exact sorting through both seeds and the source compiler
         if: always() && steps.bootstrap.outcome != 'skipped'
@@ -122,31 +770,34 @@ jobs:
           make -f Makefile.gnu CC="$CC" test-array-sort-fresh \
             2>&1 | tee .test_output/collection-qualification/array-sort-fresh.log
 
-      - name: Verify the original advanced case and collection boundary controls
-        run: |
-          set -o pipefail
-          export NANO_NATIVE_TEST_CC="$CC"
-          python3 -m unittest -v tests.test_collection_source_routes             2>&1 | tee .test_output/collection-qualification/focused.log
-
-      - name: Verify byte conversion through both seeds and both fresh stages
-        if: always() && steps.bootstrap.outcome == 'success'
-        run: |
-          set -o pipefail
-          export NANO_NATIVE_TEST_CC="$CC"
-          make -f Makefile.gnu -j2 CC="$CC" test-byte-conversion-cseed test-byte-conversion-stages \
-            2>&1 | tee .test_output/collection-qualification/byte-conversion.log
-
-      - name: Verify unsafe extern context and refusal controls
+      - name: Verify byte conversion through both seeds and native storage
         if: always() && steps.bootstrap.outcome != 'skipped'
         run: |
           set -o pipefail
-          make -f Makefile.gnu -j2 CC="$CC" test-cseed-extern-unsafe-context \
-            2>&1 | tee .test_output/collection-qualification/extern-context.log
+          export NANO_NATIVE_TEST_CC="$CC"
+          make -f Makefile.gnu -j2 CC="$CC" test-byte-conversion-cseed test-native-byte-arrays \
+            2>&1 | tee .test_output/collection-qualification/byte-conversion-seeds.log
 
-      - name: Apply the source 869 acceptance contract through the four producer routes
+      - name: Verify byte conversion through both fresh stages
         if: always() && steps.bootstrap.outcome == 'success'
-        timeout-minutes: 180
-        run: python3 scripts/qualify_collection_corpus.py
+        run: |
+          set -o pipefail
+          export NANO_NATIVE_TEST_CC="$CC"
+          make -f Makefile.gnu -j2 CC="$CC" test-byte-conversion-stages \
+            2>&1 | tee .test_output/collection-qualification/byte-conversion-stages.log
+
+      - name: Verify environment contracts through both fresh stages
+        if: always() && steps.bootstrap.outcome == 'success'
+        run: |
+          set -o pipefail
+          export NANO_NATIVE_TEST_CC="$CC"
+          status=0
+          for stage in 1 2; do
+            NANO_ENV_SOURCE_COMPILER="$PWD/bin/nanoc_stage$stage" \
+              python3 -m unittest -v tests.test_environment_contracts \
+              2>&1 | tee ".test_output/collection-qualification/environment-stage$stage.log" || status=1
+          done
+          exit "$status"
 
       - name: Verify unchanged sources and products
         if: always()
@@ -158,7 +809,7 @@ jobs:
               | tee .test_output/collection-qualification/products-verified.log
           fi
 
-      - name: Qualify grouped matches through both producers and both fresh stages
+      - name: Qualify exact character contracts through both producers and both fresh stages
         if: always() && steps.bootstrap.outcome != 'skipped'
         env:
           BOOTSTRAP_OUTCOME: ${{ steps.bootstrap.outcome }}
@@ -167,38 +818,17 @@ jobs:
           export NANO_NATIVE_TEST_CC="$CC"
           evidence=.test_output/collection-qualification
           status=0
-          if make -f Makefile.gnu -j2 CC="$CC" bin/nanoc_c nano_virt nano_vm nvm2c nvm2c-runtime \
-              2>&1 | tee "$evidence/match-or-seed-build.log"; then
-            python3 -m unittest -v tests.test_match_or_source_contracts.CSeedOrPatternContracts \
-              2>&1 | tee "$evidence/match-or-seed.log" || status=1
-          else
-            status=1
-          fi
-          if env -u NANO_SHADOW_TIMEOUT_SECONDS NANO_SHADOW_TRACE=1 \
-              make -f Makefile.gnu -j2 CC="$CC" bin/nanoc_match_or_source \
-              2>&1 | tee "$evidence/match-or-source-build.log"; then
-            python3 -m unittest -v tests.test_match_or_source_contracts.SourceOrPatternContracts \
-              2>&1 | tee "$evidence/match-or-source.log" || status=1
-          else
-            status=1
-          fi
+          env -u NANO_SHADOW_TIMEOUT_SECONDS NANO_SHADOW_TRACE=1 \
+            make -f Makefile.gnu -j2 CC="$CC" test-character-builtin-contracts \
+            2>&1 | tee "$evidence/character-producers.log" || status=1
           if [[ "$BOOTSTRAP_OUTCOME" == success ]]; then
             for stage in 1 2; do
-              NANO_SHADOW_TIMEOUT_SECONDS=120 NANO_MATCH_OR_COMPILER="$PWD/bin/nanoc_stage$stage" \
-                python3 -m unittest -v tests.test_match_or_source_contracts.SourceOrPatternContracts \
-                2>&1 | tee "$evidence/match-or-stage$stage.log" || status=1
+              NANO_SHADOW_TIMEOUT_SECONDS=120 NANO_CHARACTER_COMPILER="$PWD/bin/nanoc_stage$stage" \
+                python3 -m unittest -v tests.test_character_builtin_contracts.SourceCharacterContracts \
+                2>&1 | tee "$evidence/character-stage$stage.log" || status=1
             done
           fi
           exit "$status"
-
-      - name: Run complete parser, checker, emitter, and match component gates
-        if: always() && steps.bootstrap.outcome != 'skipped'
-        run: |
-          set -o pipefail
-          export NANO_NATIVE_TEST_CC="$CC"
-          make -f Makefile.gnu -j2 -k CC="$CC" test-parser test-typechecker test-transpiler \
-            test-bootstrap-components test-cseed-match-totality test-match-coverage-metadata test-nanovirt \
-            2>&1 | tee .test_output/collection-qualification/match-or-components.log
 
       - name: Qualify scalar async through both producers and both fresh stages
         if: always() && steps.bootstrap.outcome != 'skipped'
@@ -221,22 +851,6 @@ jobs:
           fi
           exit "$status"
 
-      - name: Verify standalone bang through both seeds and both fresh stages
-        if: always() && steps.bootstrap.outcome == 'success'
-        run: |
-          set -o pipefail
-          export NANO_NATIVE_TEST_CC="$CC"
-          evidence=.test_output/collection-qualification
-          status=0
-          python3 -m unittest -v tests.test_legacy_bang_contracts.CSeedBangContracts \
-            2>&1 | tee "$evidence/bang-seeds.log" || status=1
-          for stage in 1 2; do
-            NANO_BANG_COMPILER="$PWD/bin/nanoc_stage$stage" \
-              python3 -m unittest -v tests.test_legacy_bang_contracts.SourceBangContracts \
-              2>&1 | tee "$evidence/bang-stage$stage.log" || status=1
-          done
-          exit "$status"
-
       - name: Verify direct function import visibility
         if: always() && steps.bootstrap.outcome != 'skipped'
         run: |
@@ -244,13 +858,142 @@ jobs:
           make -f Makefile.gnu -j2 test-direct-function-import-visibility \
             2>&1 | tee .test_output/collection-qualification/direct-function-visibility.log
 
+      - name: Verify directed scalar call arguments through both seeds and fresh stages
+        if: always() && steps.bootstrap.outcome != 'skipped'
+        env:
+          BOOTSTRAP_OUTCOME: ${{ steps.bootstrap.outcome }}
+        run: |
+          set -o pipefail
+          export NANO_NATIVE_TEST_CC="$CC" NANO_SHADOW_TRACE=1
+          evidence=.test_output/collection-qualification
+          status=0
+          env -u NANO_SHADOW_TIMEOUT_SECONDS make -f Makefile.gnu -j2 test-u8-argument-contracts \
+            2>&1 | tee "$evidence/u8-arguments-components.log" || status=1
+          if [[ "$BOOTSTRAP_OUTCOME" == success ]]; then
+            for stage in 1 2; do
+              NANO_SHADOW_TIMEOUT_SECONDS=120 NANO_U8_ARGUMENT_COMPILER="$PWD/bin/nanoc_stage$stage" \
+                python3 -m unittest -v tests.test_u8_argument_contracts.SourceU8Arguments \
+                2>&1 | tee "$evidence/u8-arguments-stage$stage.log" || status=1
+            done
+          fi
+          exit "$status"
+
+      - name: Verify original std integration shadow bindings
+        if: always() && steps.bootstrap.outcome == 'success'
+        env:
+          NANO_SHADOW_TIMEOUT_SECONDS: '120'
+        run: |
+          set -o pipefail
+          export NANO_NATIVE_TEST_CC="$CC"
+          export NANO_BUILD_CACHE="${NANO_BUILD_CACHE:-$PWD/obj/module_cache}"
+          status=0
+          for producer in seed stage1 stage2; do
+            NANO_STD_SHADOW_PRODUCER="$PWD/bin/nanoc_$producer.nvm" \
+              python3 -m unittest -v tests.test_std_integration_shadow_bindings.StdIntegrationShadowBindings \
+              2>&1 | tee ".test_output/collection-qualification/std-shadow-bindings-$producer.log" || status=1
+          done
+          exit "$status"
+
+      - name: Verify the bare byte type alias
+        if: always() && steps.bootstrap.outcome != 'skipped'
+        env:
+          BOOTSTRAP_OUTCOME: ${{ steps.bootstrap.outcome }}
+        run: |
+          set -o pipefail
+          export NANO_NATIVE_TEST_CC="$CC" NANO_SHADOW_TRACE=1
+          evidence=.test_output/collection-qualification
+          status=0
+          NANO_SHADOW_TIMEOUT_SECONDS=120 make -f Makefile.gnu -j2 CC="$CC" test-u8-scalar-arithmetic-source \
+            2>&1 | tee "$evidence/byte-alias-scalar-arithmetic.log" || status=1
+          if NANO_SHADOW_TIMEOUT_SECONDS=120 make -f Makefile.gnu -j2 CC="$CC" bin/nanoc_match_or_source \
+              2>&1 | tee "$evidence/byte-alias-source-build.log"; then
+            env -u NANO_SHADOW_TIMEOUT_SECONDS make -f Makefile.gnu -j2 CC="$CC" test-byte-alias-contracts \
+              2>&1 | tee "$evidence/byte-alias-components.log" || status=1
+          else
+            status=1
+          fi
+          if [[ "$BOOTSTRAP_OUTCOME" == success ]]; then
+            for stage in 1 2; do
+              NANO_SHADOW_TIMEOUT_SECONDS=120 NANO_BYTE_ALIAS_COMPILER="$PWD/bin/nanoc_stage$stage" \
+                python3 -m unittest -v tests.test_byte_alias_contracts.SourceByteAlias \
+                2>&1 | tee "$evidence/byte-alias-stage$stage.log" || status=1
+            done
+          fi
+          exit "$status"
+
+      - name: Verify declared anonymous records through both seeds and both fresh stages
+        if: always() && steps.bootstrap.outcome != 'skipped'
+        env:
+          BOOTSTRAP_OUTCOME: ${{ steps.bootstrap.outcome }}
+        run: |
+          set -o pipefail
+          export NANO_NATIVE_TEST_CC="$CC" NANO_SHADOW_TRACE=1
+          evidence=.test_output/collection-qualification
+          status=0
+          env -u NANO_SHADOW_TIMEOUT_SECONDS make -f Makefile.gnu -j2 -k CC="$CC" \
+            test-anonymous-record-contracts \
+            2>&1 | tee "$evidence/anonymous-record-components.log" || status=1
+          if [[ "$BOOTSTRAP_OUTCOME" == success ]]; then
+            for stage in 1 2; do
+              NANO_SHADOW_TIMEOUT_SECONDS=120 NANO_ANONYMOUS_RECORD_COMPILER="$PWD/bin/nanoc_stage$stage" \
+                python3 -m unittest -v tests.test_anonymous_record_contracts.SourceAnonymousRecords \
+                2>&1 | tee "$evidence/anonymous-record-stage$stage.log" || status=1
+            done
+          fi
+          exit "$status"
+
       - name: Retain qualification evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: collection-source-${{ matrix.os }}-${{ github.sha }}
           path: |
+            .test_output/cast-float-*/
+            .test_output/numeric-builtin-selection/**/*.json
+            .test_output/numeric-builtin-selection/**/*.jsonl
+            .test_output/numeric-builtin-selection/**/*.stdout
+            .test_output/numeric-builtin-selection/**/*.stderr
+            .test_output/math-host-contracts/**/commands.jsonl
+            .test_output/math-host-contracts/**/*.stdout
+            .test_output/math-host-contracts/**/*.stderr
+            .test_output/math-host-contracts/**/*.nvm
+            .test_output/math-host-contracts/**/artifact.sha256
+            .test_output/math-host-contracts/**/provider/
+            .test_output/dynamic-array-*/**/*.json
+            .test_output/dynamic-array-*/**/*.jsonl
+            .test_output/dynamic-array-*/**/*.stdout
+            .test_output/dynamic-array-*/**/*.stderr
             .test_output/collection-qualification/
+            .test_output/anonymous-records-*/
+            .test_output/array-search-reverse-*/**/*.nano
+            .test_output/array-search-reverse-*/**/*.json
+            .test_output/array-search-reverse-*/**/*.jsonl
+            .test_output/array-search-reverse-*/**/*.stdout
+            .test_output/array-search-reverse-*/**/*.stderr
+            .test_output/legacy-par-let-*/**/*.json
+            .test_output/legacy-par-let-*/**/*.jsonl
+            .test_output/legacy-par-let-*/**/*.stdout
+            .test_output/legacy-par-let-*/**/*.stderr
+            .test_output/u8-arguments-*/**/*.json
+            .test_output/u8-arguments-*/**/*.jsonl
+            .test_output/u8-arguments-*/**/*.stdout
+            .test_output/u8-arguments-*/**/*.stderr
+            .test_output/std-integration-shadow-bindings/**/*.sha256
+            .test_output/std-integration-shadow-bindings/**/*.jsonl
+            .test_output/std-integration-shadow-bindings/**/*.stdout
+            .test_output/std-integration-shadow-bindings/**/*.stderr
+            .test_output/record-variant/**/command-*.json
+            .test_output/record-variant/**/command-*.stdout
+            .test_output/record-variant/**/command-*.stderr
+            .test_output/record-variant/**/inputs.sha256
+            .test_output/source-byte-alias-*/**/*.json
+            .test_output/source-byte-alias-*/**/*.jsonl
+            .test_output/source-byte-alias-*/**/*.stdout
+            .test_output/source-byte-alias-*/**/*.stderr
+            .test_output/c-seed-byte-fixture/**/*.json
+            .test_output/c-seed-byte-fixture/**/*.jsonl
+            .test_output/c-seed-byte-fixture/**/*.stdout
+            .test_output/c-seed-byte-fixture/**/*.stderr
             .test_output/collection-source-routes/
             .test_output/collection-original-corpus/
             .test_output/match-or-*/**/*.json
@@ -265,7 +1008,29 @@ jobs:
             .test_output/bang-*/**/*.jsonl
             .test_output/bang-*/**/*.stdout
             .test_output/bang-*/**/*.stderr
+            .test_output/uppercase-*/
+            .test_output/character-*/**/*.json
+            .test_output/character-*/**/*.jsonl
+            .test_output/character-*/**/*.stdout
+            .test_output/character-*/**/*.stderr
+            .test_output/source-checker-component/**/*.json
+            .test_output/source-checker-component/**/*.jsonl
+            .test_output/source-checker-component/**/*.stdout
+            .test_output/source-checker-component/**/*.stderr
+            .test_output/legacy-print-statements/**/*.json
+            .test_output/legacy-print-statements/**/*.jsonl
+            .test_output/legacy-print-statements/**/*.stdout
+            .test_output/legacy-print-statements/**/*.stderr
+            .test_output/array-arithmetic-*/**/*.json
+            .test_output/array-arithmetic-*/**/*.jsonl
+            .test_output/array-arithmetic-*/**/*.stdout
+            .test_output/array-arithmetic-*/**/*.stderr
             .test_output/array-sort-*/
+            .test_output/string-stdlib-*/
+            .test_output/byte-conversion-*/**/*.json
+            .test_output/byte-conversion-*/**/*.jsonl
+            .test_output/byte-conversion-*/**/*.stdout
+            .test_output/byte-conversion-*/**/*.stderr
             .test_output/retirement/capture-toolchain.json
             bin/nanoc_bootstrap.json
             obj/bootstrap-nanoisa/run-*/manifest.json

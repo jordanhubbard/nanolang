@@ -30,7 +30,10 @@ class OrPatternContracts:
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         return result
 
-    def exercise(self, source, expected='', *, source_path=None, check_direct=False):
+    def exercise(self, source, expected='', *, source_path=None, check_direct=False,
+                 expected_opcode=None, expected_opcodes=(), native_flags=()):
+        if expected_opcode is not None:
+            expected_opcodes = (*expected_opcodes, expected_opcode)
         output = ROOT/'.test_output'/self.artifact_directory
         output.mkdir(parents=True, exist_ok=True)
         work = Path(tempfile.mkdtemp(prefix=self._testMethodName+'-', dir=output))
@@ -39,7 +42,10 @@ class OrPatternContracts:
             path.write_text(source)
         providers = [path, self.compiler, ROOT/'bin/nano_vm', ROOT/'bin/nvm2c',
                      ROOT/'bin/nano_aot_runtime.o']
-        if self.direct_seed and check_direct:
+        if expected_opcodes:
+            providers.append(BIN / 'nanoisa')
+        run_direct = check_direct and self.direct_seed
+        if run_direct:
             providers.append(BIN / "nanoc_c")
         before = {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in providers}
         module, generated = work/'program.nvm', work/'program.c'
@@ -47,6 +53,10 @@ class OrPatternContracts:
         try:
             self.command(work, 'emit', [providers[1], path, '--emit-nvm', '-o', module], build=True)
             self.command(work, 'verify', [providers[2], '--verify-only', module])
+            if expected_opcodes:
+                dump = self.command(work, 'dump', [BIN / 'nanoisa', 'dump', module])
+                for opcode in expected_opcodes:
+                    self.assertRegex(dump.stdout, rf'(?m)^\s+{opcode}(?:\s|$)')
             vm = self.command(work, 'vm', [providers[2], module])
             self.assertEqual(vm.stdout, expected)
             self.command(work, 'translate', [providers[3], module, '-o', generated], build=True)
@@ -54,7 +64,7 @@ class OrPatternContracts:
                 product = work/('native'+optimization)
                 self.command(work, 'build'+optimization, [*shlex.split(os.environ.get('NANO_NATIVE_TEST_CC', 'cc')),
                     '-std=c11', optimization, '-Wall', '-Wextra', '-Werror',
-                    '-fsanitize=address,undefined', '-fno-sanitize-recover=all',
+                    '-fsanitize=address,undefined', '-fno-sanitize-recover=all', *native_flags,
                     generated, providers[4], '-lm', *native_link_flags(),
                     *(['-Wl,--export-dynamic', '-ldl'] if sys.platform.startswith('linux') else []),
                     '-o', product], build=True)
@@ -64,7 +74,7 @@ class OrPatternContracts:
                 after = hashlib.sha256(product.read_bytes()).hexdigest()
                 self.assertEqual(pin, after)
                 products.append({'path': str(product), 'before': pin, 'after': after})
-            if self.direct_seed and check_direct:
+            if run_direct:
                 product = work / "direct-native"
                 self.command(work, "build-direct", [BIN / "nanoc_c", path, "-o", product], build=True)
                 pin = hashlib.sha256(product.read_bytes()).hexdigest()

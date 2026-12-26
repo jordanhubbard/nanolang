@@ -3,3 +3,9 @@
 # checkout (Windows autocrlf) changes those bytes, so I keep them LF everywhere (#1687).
 litai/** text eol=lf
 tools/litai/** text eol=lf
+
+# I hash the managed runtime inputs as read and compare the generated header byte for byte (#1845).
+src/nanoisa/managed_strings.c text eol=lf
+src/nanoisa/managed_strings.h text eol=lf
+src/nanoisa/binary64_parse.h text eol=lf
+src/nanoisa/managed_native_source.h text eol=lf

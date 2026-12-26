@@ -27,12 +27,9 @@ static bool service_annotation(Environment *env, Type *type, const char *name,
     return true;
 }
 
-/* I accept a bare bound name only when the environment selects the same
- * declaration for it. A declared owner prefers its own declarations by source
- * name (see env_get_struct), so a same-named local declaration, still
- * unregistered while I bind, would capture the bare name there. */
-static bool unique_binding(ASTNode *program, Environment *env, const char *bound,
-                           StructDef *record, EnumDef *enumeration, UnionDef *variant) {
+/* I account for local declarations that have yet to be registered. */
+static bool unique_variant_binding(ASTNode *program, Environment *env, const char *bound,
+                                   EnumDef *enumeration, UnionDef *variant) {
     for (int i = 0; env->current_module && i < program->as.program.count; ++i) {
         ASTNode *item = program->as.program.items[i];
         const char *declared = NULL, *original = NULL;
@@ -41,7 +38,6 @@ static bool unique_binding(ASTNode *program, Environment *env, const char *bound
         else if (item->type == AST_UNION_DEF) { declared = item->as.union_def.name; original = item->as.union_def.original_name; }
         if ((declared && !strcmp(declared, bound)) || (original && !strcmp(original, bound))) return false;
     }
-    if (record) return env_get_struct(env, bound) == record;
     if (enumeration) return env_get_enum(env, bound) == enumeration;
     return env_get_union(env, bound) == variant;
 }
@@ -64,6 +60,9 @@ static const char *nominal_name(ASTNode *program, Environment *env, const char *
             (!strcmp(item->as.union_def.name, name) ||
              (item->as.union_def.original_name && !strcmp(item->as.union_def.original_name, name))))
             return item->as.union_def.name;
+        if (item->type == AST_OPAQUE_TYPE && item->as.opaque_type.bound_name &&
+            !strcmp(item->as.opaque_type.name, name))
+            return item->as.opaque_type.bound_name;
     }
     /* A qualified spelling keeps its namespace unless its bound name selects
      * the same declaration in this owner, so `library.Function` never
@@ -74,11 +73,13 @@ static const char *nominal_name(ASTNode *program, Environment *env, const char *
         fprintf(stderr, "E009 PRIVATE ACCESS: I cannot name private record '%s'.\n", name);
         return NULL;
     }
-    if (record) return !qualified || unique_binding(program, env, record->name, record, NULL, NULL) ? record->name : name;
+    if (record) {
+        return !qualified || env_get_struct(env, record->name) == record ? record->name : name;
+    }
     EnumDef *enumeration = env_get_enum(env, name);
-    if (enumeration) return !qualified || unique_binding(program, env, enumeration->name, NULL, enumeration, NULL) ? enumeration->name : name;
+    if (enumeration) return !qualified || unique_variant_binding(program, env, enumeration->name, enumeration, NULL) ? enumeration->name : name;
     UnionDef *variant = env_get_union(env, name);
-    if (variant) return !qualified || unique_binding(program, env, variant->name, NULL, NULL, variant) ? variant->name : name;
+    if (variant) return !qualified || unique_variant_binding(program, env, variant->name, NULL, variant) ? variant->name : name;
     return name;
 }
 
@@ -129,14 +130,12 @@ static Type nominal_kind(ASTNode *program, Environment *env, Type type,
     if (env->service_namespace && nl_service_type(env->service_namespace, env_current_file(env), name, &service)) return service.base_type;
     for (int i = 0; i < program->as.program.count; ++i) {
         ASTNode *item = program->as.program.items[i];
-        if (item->type == AST_ENUM_DEF && (!strcmp(item->as.enum_def.name, name) ||
-            (item->as.enum_def.original_name && !strcmp(item->as.enum_def.original_name, name)))) return TYPE_ENUM;
-        if (item->type == AST_UNION_DEF && (!strcmp(item->as.union_def.name, name) ||
-            (item->as.union_def.original_name && !strcmp(item->as.union_def.original_name, name))))
-            return TYPE_UNION;
+        if (item->type == AST_STRUCT_DEF && !strcmp(item->as.struct_def.name, name)) return TYPE_STRUCT;
+        if (item->type == AST_ENUM_DEF && !strcmp(item->as.enum_def.name, name)) return TYPE_ENUM;
+        if (item->type == AST_UNION_DEF && !strcmp(item->as.union_def.name, name)) return TYPE_UNION;
     }
-    if (env_get_enum(env, name)) return TYPE_ENUM;
-    return env_get_union(env, name) ? TYPE_UNION : type;
+    if (env_get_annotation_enum(env, name)) return TYPE_ENUM;
+    return env_get_annotation_union(env, name) ? TYPE_UNION : type;
 }
 static bool nominal_scoped_signature(ASTNode *, Environment *, FunctionSignature *, char **, int);
 static bool nominal_scoped_info(ASTNode *program, Environment *env, TypeInfo *info, char **formals, int count) {
@@ -144,9 +143,9 @@ static bool nominal_scoped_info(ASTNode *program, Environment *env, TypeInfo *in
     TypeInfo *retained = info;
     if (!service_annotation(env, &info->base_type, info->generic_name ? info->generic_name : info->opaque_type_name,
                             &retained, formals, count)) return false;
+    if (!nominal_scoped_slot(program, env, &info->generic_name, formals, count)) return false;
     info->base_type = nominal_kind(program, env, info->base_type, info->generic_name, formals, count);
-    if (!nominal_scoped_slot(program, env, &info->generic_name, formals, count) ||
-        !nominal_scoped_info(program, env, info->element_type, formals, count) ||
+    if (!nominal_scoped_info(program, env, info->element_type, formals, count) ||
         !nominal_scoped_signature(program, env, info->fn_sig, formals, count)) return false;
     for (int i = 0; i < info->type_param_count; ++i)
         if (info->type_params && !nominal_scoped_info(program, env, info->type_params[i], formals, count)) return false;
@@ -350,8 +349,6 @@ static bool nominal_node(ASTNode *program, Environment *env, ASTNode *node) {
 
 static bool bind_nominal_records_owned(ASTNode *program, Environment *env) {
     const char *owner = env->current_module;
-    for (int i = 0; i < program->as.program.count; ++i)
-        if (program->as.program.items[i]->type == AST_MODULE_DECL) owner = program->as.program.items[i]->as.module_decl.name;
     {
         const char hex[] = "0123456789abcdef";
         size_t length = owner ? strlen(owner) : 0;
@@ -364,11 +361,14 @@ static bool bind_nominal_records_owned(ASTNode *program, Environment *env) {
             bool resembles_formal = source_name[0] >= 'A' && source_name[0] <= 'Z' &&
                 source_name[1] == '\0' && !item->as.struct_def.is_extern;
             StructDef *existing = env_get_struct(env, source_name);
-            if (!existing && !resembles_formal) continue;
+            /* I keep an earlier opaque declaration's lookup key and bind
+             * this record to its own key before walking its annotations. */
+            bool collides_with_opaque = env_get_opaque_type(env, source_name) != NULL;
+            if (!existing && !resembles_formal && !collides_with_opaque) continue;
             bool same_owner = existing && ((!owner && !existing->module_name) ||
                 (owner && existing->module_name && strcmp(owner, existing->module_name) == 0));
             if (same_owner) continue;
-            if (item->as.struct_def.is_extern || (existing && existing->is_extern)) {
+            if (existing && (item->as.struct_def.is_extern || existing->is_extern)) {
                 fprintf(stderr, "I cannot bind colliding foreign record declarations without an ABI identity: %s\n", item->as.struct_def.name);
                 return false;
             }
@@ -433,6 +433,22 @@ static bool bind_nominal_records_owned(ASTNode *program, Environment *env) {
             item->as.union_def.original_name = item->as.union_def.name;
             item->as.union_def.name = bound;
         }
+    }
+    /* I give a later opaque declaration its own lookup key. The record
+     * keeps the same bound name in its defining module and every importer. */
+    for (int i = 0; i < program->as.program.count; ++i) {
+        ASTNode *item = program->as.program.items[i];
+        if (item->type != AST_OPAQUE_TYPE || item->as.opaque_type.bound_name) continue;
+        const char *name = item->as.opaque_type.name;
+        if (!env_get_struct(env, name)) continue;
+        const char prefix[] = "__nano_opaque_";
+        size_t name_length = strlen(name);
+        if (name_length > SIZE_MAX - sizeof(prefix)) return false;
+        char *bound_name = malloc(sizeof(prefix) + name_length);
+        if (!bound_name) return false;
+        memcpy(bound_name, prefix, sizeof(prefix) - 1);
+        memcpy(bound_name + sizeof(prefix) - 1, name, name_length + 1);
+        item->as.opaque_type.bound_name = bound_name;
     }
     return nominal_node(program, env, program);
 }

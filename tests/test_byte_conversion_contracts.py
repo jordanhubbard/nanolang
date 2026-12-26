@@ -115,6 +115,8 @@ shadow main{assert (== (main) 0)}
             '(bytes_from_string)', '(bytes_from_string true)', '(bytes_from_string "a" "b")',
             '(string_from_bytes)', '(string_from_bytes [1])', '(string_from_bytes [true])',
             '(string_from_bytes values [])', '(string_from_bytes [[1]])',
+            '(string_from_bytes (if true { values } else { [1] }))',
+            'let wrong:array<int> = (bytes_from_string "Hi")',
         ):
             with self.subTest(expression=expression), tempfile.TemporaryDirectory() as directory:
                 work = Path(directory)
@@ -128,8 +130,25 @@ shadow main{assert (== (main) 0)}
                     result = self.command(work, "refusal", [compiler, path, *options, "-o", product],
                                           build=True, accepted=False)
                     self.assertNotEqual(result.returncode, 0)
-                    self.assertRegex(result.stderr + result.stdout, r"(?i)(operand|parameter|argument|arity)")
+                    self.assertRegex(result.stderr + result.stdout,
+                                     r"(?i)(operand|parameter|argument|arity|array<u8>)")
                     self.assertEqual(product.read_bytes(), previous)
+
+
+    def test_exact_byte_array_expressions(self):
+        self.exercise('''fn decode(flag:bool)->string{
+ let octet:u8=65
+ let bytes:array<u8> = [octet]
+ return (string_from_bytes (if flag { bytes } else { (bytes_from_string "B") }))
+}
+shadow decode{assert (== (decode true) "A") assert (== (decode false) "B")}
+fn main()->int{
+ assert (== (decode true) "A") assert (== (decode false) "B")
+ let octet:u8=67
+ assert (== (string_from_bytes (at [[octet]] 0)) "C")
+ return 0
+}
+''', check_direct=True)
 
 
 class CSeedByteConversion(ByteConversionContracts, unittest.TestCase):

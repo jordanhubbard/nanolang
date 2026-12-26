@@ -38,7 +38,7 @@ extern fn nl_sqlite3_version() -> string
 extern fn nl_sqlite3_version_number() -> int
 
 pub fn version() -> string {
-    return (nl_sqlite3_version)
+    unsafe { return (nl_sqlite3_version) }
 }
 
 shadow version {
@@ -47,7 +47,7 @@ shadow version {
 }
 
 pub fn version_number() -> int {
-    return (nl_sqlite3_version_number)
+    unsafe { return (nl_sqlite3_version_number) }
 }
 
 shadow version_number {
@@ -64,7 +64,7 @@ extern fn nl_sqlite3_close(_db: int) -> int
 extern fn nl_sqlite3_errmsg(_db: int) -> string
 
 pub fn open(filename: string) -> int {
-    return (nl_sqlite3_open filename)
+    unsafe { return (nl_sqlite3_open filename) }
 }
 
 shadow open {
@@ -74,7 +74,7 @@ shadow open {
 }
 
 pub fn close(db: int) -> int {
-    return (nl_sqlite3_close db)
+    unsafe { return (nl_sqlite3_close db) }
 }
 
 shadow close {
@@ -84,7 +84,7 @@ shadow close {
 }
 
 pub fn errmsg(db: int) -> string {
-    return (nl_sqlite3_errmsg db)
+    unsafe { return (nl_sqlite3_errmsg db) }
 }
 
 shadow errmsg {
@@ -101,7 +101,7 @@ shadow errmsg {
 extern fn nl_sqlite3_exec(_db: int, _sql: string) -> int
 
 pub fn exec(db: int, sql: string) -> int {
-    return (nl_sqlite3_exec db sql)
+    unsafe { return (nl_sqlite3_exec db sql) }
 }
 
 shadow exec {
@@ -121,7 +121,7 @@ extern fn nl_sqlite3_step(_stmt: int) -> int
 extern fn nl_sqlite3_reset(_stmt: int) -> int
 
 pub fn prepare(db: int, sql: string) -> int {
-    return (nl_sqlite3_prepare db sql)
+    unsafe { return (nl_sqlite3_prepare db sql) }
 }
 
 shadow prepare {
@@ -134,7 +134,7 @@ shadow prepare {
 }
 
 pub fn finalize(stmt: int) -> int {
-    return (nl_sqlite3_finalize stmt)
+    unsafe { return (nl_sqlite3_finalize stmt) }
 }
 
 shadow finalize {
@@ -147,7 +147,7 @@ shadow finalize {
 }
 
 pub fn step(stmt: int) -> int {
-    return (nl_sqlite3_step stmt)
+    unsafe { return (nl_sqlite3_step stmt) }
 }
 
 shadow step {
@@ -162,7 +162,7 @@ shadow step {
 }
 
 pub fn reset(stmt: int) -> int {
-    return (nl_sqlite3_reset stmt)
+    unsafe { return (nl_sqlite3_reset stmt) }
 }
 
 shadow reset {
@@ -187,7 +187,7 @@ extern fn nl_sqlite3_bind_text(_stmt: int, _index: int, _value: string) -> int
 extern fn nl_sqlite3_bind_null(_stmt: int, _index: int) -> int
 
 pub fn bind_int(stmt: int, index: int, value: int) -> int {
-    return (nl_sqlite3_bind_int stmt index value)
+    unsafe { return (nl_sqlite3_bind_int stmt index value) }
 }
 
 shadow bind_int {
@@ -202,7 +202,7 @@ shadow bind_int {
 }
 
 pub fn bind_double(stmt: int, index: int, value: float) -> int {
-    return (nl_sqlite3_bind_double stmt index value)
+    unsafe { return (nl_sqlite3_bind_double stmt index value) }
 }
 
 shadow bind_double {
@@ -217,7 +217,7 @@ shadow bind_double {
 }
 
 pub fn bind_text(stmt: int, index: int, value: string) -> int {
-    return (nl_sqlite3_bind_text stmt index value)
+    unsafe { return (nl_sqlite3_bind_text stmt index value) }
 }
 
 shadow bind_text {
@@ -232,7 +232,7 @@ shadow bind_text {
 }
 
 pub fn bind_null(stmt: int, index: int) -> int {
-    return (nl_sqlite3_bind_null stmt index)
+    unsafe { return (nl_sqlite3_bind_null stmt index) }
 }
 
 shadow bind_null {
@@ -258,7 +258,7 @@ extern fn nl_sqlite3_column_text(_stmt: int, _index: int) -> string
 extern fn nl_sqlite3_column_type(_stmt: int, _index: int) -> int
 
 pub fn column_count(stmt: int) -> int {
-    return (nl_sqlite3_column_count stmt)
+    unsafe { return (nl_sqlite3_column_count stmt) }
 }
 
 shadow column_count {
@@ -272,7 +272,7 @@ shadow column_count {
 }
 
 pub fn column_name(stmt: int, index: int) -> string {
-    return (nl_sqlite3_column_name stmt index)
+    unsafe { return (nl_sqlite3_column_name stmt index) }
 }
 
 shadow column_name {
@@ -286,7 +286,7 @@ shadow column_name {
 }
 
 pub fn column_int(stmt: int, index: int) -> int {
-    return (nl_sqlite3_column_int stmt index)
+    unsafe { return (nl_sqlite3_column_int stmt index) }
 }
 
 shadow column_int {
@@ -302,7 +302,7 @@ shadow column_int {
 }
 
 pub fn column_double(stmt: int, index: int) -> float {
-    return (nl_sqlite3_column_double stmt index)
+    unsafe { return (nl_sqlite3_column_double stmt index) }
 }
 
 shadow column_double {
@@ -318,7 +318,7 @@ shadow column_double {
 }
 
 pub fn column_text(stmt: int, index: int) -> string {
-    return (nl_sqlite3_column_text stmt index)
+    unsafe { return (nl_sqlite3_column_text stmt index) }
 }
 
 shadow column_text {
@@ -334,7 +334,7 @@ shadow column_text {
 }
 
 pub fn column_type(stmt: int, index: int) -> int {
-    return (nl_sqlite3_column_type stmt index)
+    unsafe { return (nl_sqlite3_column_type stmt index) }
 }
 
 shadow column_type {
@@ -357,7 +357,7 @@ extern fn nl_sqlite3_last_insert_rowid(_db: int) -> int
 extern fn nl_sqlite3_changes(_db: int) -> int
 
 pub fn last_insert_rowid(db: int) -> int {
-    return (nl_sqlite3_last_insert_rowid db)
+    unsafe { return (nl_sqlite3_last_insert_rowid db) }
 }
 
 shadow last_insert_rowid {
@@ -370,7 +370,7 @@ shadow last_insert_rowid {
 }
 
 pub fn changes(db: int) -> int {
-    return (nl_sqlite3_changes db)
+    unsafe { return (nl_sqlite3_changes db) }
 }
 
 shadow changes {
@@ -393,15 +393,15 @@ extern fn nl_sqlite3_commit(_db: int) -> int
 extern fn nl_sqlite3_rollback(_db: int) -> int
 
 pub fn begin_transaction(db: int) -> int {
-    return (nl_sqlite3_begin_transaction db)
+    unsafe { return (nl_sqlite3_begin_transaction db) }
 }
 
 pub fn commit(db: int) -> int {
-    return (nl_sqlite3_commit db)
+    unsafe { return (nl_sqlite3_commit db) }
 }
 
 pub fn rollback(db: int) -> int {
-    return (nl_sqlite3_rollback db)
+    unsafe { return (nl_sqlite3_rollback db) }
 }
 
 shadow begin_transaction {
@@ -411,6 +411,13 @@ shadow begin_transaction {
     assert (== rc 0)
     (exec db "INSERT INTO t VALUES (1)")
     (commit db)
+    (close db)
+}
+
+shadow commit {
+    let db: int = (open ":memory:")
+    assert (== (begin_transaction db) 0)
+    assert (== (commit db) 0)
     (close db)
 }
 
@@ -430,7 +437,7 @@ shadow rollback {
 
 /* Execute SQL and return true on success */
 pub fn exec_ok(db: int, sql: string) -> bool {
-    return (== (nl_sqlite3_exec db sql) 0)
+    return (== (exec db sql) 0)
 }
 
 shadow exec_ok {

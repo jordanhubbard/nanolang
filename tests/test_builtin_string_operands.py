@@ -82,7 +82,9 @@ shadow main { assert (== (main) 0) }
 shadow increment { assert (== (increment 7) 8) }
 fn main() -> int {
  let str_trim: fn(int)->int = increment
+ let str_substring: fn(int)->int = increment
  assert (== (str_trim 7) 8)
+ assert (== (str_substring 7) 8)
  return 0
 }
 shadow main { assert (== (main) 0) }
@@ -168,7 +170,7 @@ shadow cleaned { assert (str_equals (cleaned " x ") "x") }
         self.refuse(['(str_trim 1)', '(str_trim true)', '(str_length 1)',
                      '(str_concat 1 "x")', '(str_concat "x" false)',
                      '(str_starts_with "x" 1)', '(str_ends_with true "x")',
-                     '(str_contains "x" false)', '(str_equals 1 "x")',
+                     '(str_contains "x" false)', '(str_contains 1 "x")', '(str_equals 1 "x")',
                      '(str_substring 7 0 1)'], diagnostic='string')
 
     def test_wrong_arities_preserve_prior_output(self):

@@ -859,6 +859,23 @@ static bool vm_ffi_call_checked(const NvmModule *module, uint32_t import_idx,
      * existing symbol identity and result ownership contract. */
     const char *namespace = nvm_get_string(module, imp->module_name_idx);
     if (imp->kind == NVM_IMPORT_FFI && namespace && !namespace[0] && func_name &&
+        !strcmp(func_name, "getenv") && nvm_get_string_len(module, imp->module_name_idx) == 0 &&
+        nvm_get_string_len(module, imp->function_name_idx) == sizeof("getenv") - 1) {
+        const uint8_t *types = module->import_param_types
+            ? module->import_param_types[import_idx] : NULL;
+        if (imp->param_count != 1 || imp->return_type != TAG_STRING || !types ||
+            types[0] != TAG_STRING || arg_count != 1 || !args ||
+            args[0].tag != TAG_STRING || !args[0].as.string) {
+            snprintf(error_msg, error_msg_size, "I require getenv to take and return a string");
+            return false;
+        }
+        const char *value = getenv(vmstring_cstr(args[0].as.string));
+        bool ok;
+        *result = marshal_result((int64_t)(intptr_t)(value ? value : ""), TAG_STRING, heap, &ok);
+        if (!ok) snprintf(error_msg, error_msg_size, "I could not copy my environment value");
+        return ok;
+    }
+    if (imp->kind == NVM_IMPORT_FFI && namespace && !namespace[0] && func_name &&
         (!strcmp(func_name, "path_normalize") || !strcmp(func_name, "nl_os_path_normalize"))) {
         const uint8_t *types = module->import_param_types
             ? module->import_param_types[import_idx] : NULL;

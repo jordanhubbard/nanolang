@@ -76,10 +76,8 @@ def whole_fixture_program():
 
 
 def fixture_scalar_program():
-    """I keep the fixture's scalar and array lines, spelling `byte` as u8 (#1102) and
-    stopping before the dynamic array_pop tail (#1096)."""
-    program = whole_fixture_program().replace("let d: byte = 7", "let d: u8 = 7")
-    head, tail = program.split("    let v: u8 = (array_pop arr)", 1)
+    """I keep the arithmetic and storage prefix for the historical emitter control."""
+    head, tail = whole_fixture_program().split("    let v: u8 = (array_pop arr)", 1)
     return head + "    return 0\n}" + tail.split("    return 0\n}", 1)[1]
 
 
@@ -155,24 +153,20 @@ class U8ScalarArithmeticSource(unittest.TestCase):
                     self.assertIn("I require two string operands for this string operation.", result.stdout)
 
     def test_whole_fixture_clears_scalar_arithmetic(self):
-        # I keep tests/test_u8_basic.nano unchanged and run its shadow body verbatim.
-        self.assertIn("let c: u8 = (+ b 1)", FIXTURE.read_text())
-        source = self.work / "whole.nano"
-        source.write_text(whole_fixture_program())
-        result = self.emit(EMITTER, source, self.work / "whole.nvm", expected=None)
-        output = result.stdout + result.stderr
-        self.assertNotIn(ORIGINAL_REFUSAL, output)
-        if result.returncode != 0:
-            # The remaining refusals are tracked separately: bare `byte` (#1102)
-            # and dynamic array_pop (#1096). They must not be #1105 refusals.
-            self.assertIn("unsupported local type byte", output)
-        # I spell only the #1102 alias as u8 and stop before the #1096 array_pop
-        # tail; every remaining fixture line then runs end to end.
-        self.execute("fixture-scalar", fixture_scalar_program(), opcodes=("CAST_INT", "I64_ADD", "CAST_U8"))
+        # I execute the arithmetic, bare byte and array storage assertions on both routes.
+        prefix = fixture_scalar_program()
+        self.assertIn("let c: u8 = (+ b 1)", prefix)
+        self.assertIn("let d: byte = 7", prefix)
+        self.execute("fixture-scalar", prefix, opcodes=("CAST_INT", "I64_ADD", "CAST_U8"))
+
+        self.execute("fixture-complete", whole_fixture_program(),
+                     opcodes=("CAST_INT", "I64_ADD", "CAST_U8", "ARR_POP"))
 
     @unittest.skipUnless(BASELINE, "set NANOISA_EMIT_BASELINE to retain the original refusal")
     def test_baseline_emitter_retains_original_refusal(self):
-        for label, text in (("whole", whole_fixture_program()), ("scalar", fixture_scalar_program())):
+        # I keep a canonical prefix for the historical emitter, which predates #1102.
+        scalar = fixture_scalar_program().replace("let d: byte = 7", "let d: u8 = 7")
+        for label, text in (("whole", whole_fixture_program()), ("scalar", scalar)):
             source = self.work / f"base-{label}.nano"
             source.write_text(text)
             result = self.run_tool(BASELINE, source, "--emit-nvm", "-o", self.work / f"base-{label}.nvm", expected=1)

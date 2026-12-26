@@ -10,6 +10,9 @@ on:
       - src/nanoisa/nvm2c*.c
       - src/nanoisa/nvm2c_map*.inc
       - tests/test_map_constructor_contexts.py
+      - tests/test_map_declared_tags.py
+      - tests/test_native_map_globals.py
+      - tests/test_native_map_key_storage.py
       - tests/nanoisa/test_nvm2c.c
   workflow_dispatch:
 
@@ -73,10 +76,19 @@ jobs:
           set -o pipefail
           export NANO_NATIVE_TEST_CC="${CC:-cc}"
           export NANOLANG_TRANSLATOR_SOURCE_MODULE="$PWD/bin/nanoc_seed.nvm"
-          shasum -a 256 bin/{nanoc_c,nano_virt,nano_vm,nvm2c,nanoisa,nano_aot_runtime.o,nanoc_seed.nvm,nanoc_stage{1,2}} tests/unit/test_map_constructor_contexts.nano > .test_output/map-qualification/products.sha256
+          shasum -a 256 bin/{nanoc_c,nano_virt,nano_vm,nvm2c,nanoisa,nano_aot_runtime.o,nanoc_seed.nvm,nanoc_stage{1,2}{,.nvm}} tests/unit/test_map_constructor_contexts.nano > .test_output/map-qualification/products.sha256
           python3 -m unittest -v tests.test_map_constructor_contexts \
             tests.test_map_constructor_diagnostics tests.test_nominal_record_array_contracts \
             tests.test_nanovirt_source_aliases 2>&1 | tee .test_output/map-qualification/matrix.log
+
+      - name: Verify raw map lookups and declaration guards
+        env:
+          ASAN_OPTIONS: detect_leaks=1
+        run: |
+          set -o pipefail
+          python3 -m unittest -v tests.test_native_map_key_storage \
+            tests.test_map_declared_tags tests.test_native_map_globals \
+            2>&1 | tee .test_output/map-qualification/raw-map-keys.log
 
       - name: Check source and product identity
         if: always()
@@ -96,6 +108,18 @@ jobs:
             .test_output/map-constructor-contexts/
             .test_output/retirement/capture-toolchain.json
             bin/nanoc_bootstrap.json
+            bin/nanoc_c
+            bin/nano_virt
+            bin/nano_vm
+            bin/nvm2c
+            bin/nanoisa
+            bin/nano_aot_runtime.o
+            bin/nanoc_seed.nvm
+            bin/nanoc_stage1
+            bin/nanoc_stage1.nvm
+            bin/nanoc_stage2
+            bin/nanoc_stage2.nvm
+            tests/unit/test_map_constructor_contexts.nano
             obj/bootstrap-nanoisa/run-*/manifest.json
             obj/bootstrap-nanoisa/run-*/*.log
           include-hidden-files: true

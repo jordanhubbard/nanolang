@@ -64,14 +64,16 @@ static struct {
  * ============================================================================ */
 
 /* Add pointer to hash table */
-static void gc_hash_add(void* ptr) {
+static bool gc_hash_add(void* ptr) {
     size_t idx = gc_hash_ptr(ptr);
     GCHashEntry* entry = (GCHashEntry*)malloc(sizeof(GCHashEntry));
     if (entry) {
         entry->ptr = ptr;
         entry->next = gc_state.hash_table[idx];
         gc_state.hash_table[idx] = entry;
+        return true;
     }
+    return false;
 }
 
 /* Remove pointer from hash table */
@@ -222,6 +224,8 @@ void gc_shutdown(void) {
         gc_destroy_object(current, false);
         gc_state.shutdown_owner = NULL;
 
+        /* #1119: retire pointer-table entry after own finalizer and before free
+         * so later shutdown finalizers see already-freed owners as unmanaged. */
         gc_hash_remove(ptr);
         gc_state.stats.total_freed += current->size;
         gc_state.stats.current_usage -= current->size;
@@ -241,6 +245,11 @@ void gc_shutdown(void) {
 void* gc_alloc(size_t size, GCObjectType type) {
     /* I cannot publish a new owner while shutdown finalizers retire my list. */
     if (gc_state.shutting_down) {
+        return NULL;
+    }
+    /* #1118: refuse overflowing header + payload size arithmetic before
+     * allocating or registering an owner. */
+    if (size > SIZE_MAX - sizeof(GCHeader)) {
         return NULL;
     }
     if (!gc_state.initialized) {
@@ -263,7 +272,15 @@ void* gc_alloc(size_t size, GCObjectType type) {
     header->flags = 0;
     header->size = total_size;
     header->finalizer = NULL;   /* No finalizer by default */
-    
+
+    /* Publish only owners whose pointer-registry entry also exists. */
+    void* ptr = gc_header_to_ptr(header);
+    if (!gc_hash_add(ptr)) {
+        free(header);
+        fprintf(stderr, "GC: Out of memory allocating pointer registry entry\n");
+        return NULL;
+    }
+
     /* Add to doubly-linked list - O(1) */
     header->prev = NULL;
     header->next = gc_state.all_objects;
@@ -271,13 +288,7 @@ void* gc_alloc(size_t size, GCObjectType type) {
         gc_state.all_objects->prev = header;
     }
     gc_state.all_objects = header;
-    
-    /* Get pointer to object */
-    void* ptr = gc_header_to_ptr(header);
-    
-    /* Add to hash table for O(1) lookup */
-    gc_hash_add(ptr);
-    
+
     /* Update statistics */
     gc_state.stats.total_allocated += total_size;
     gc_state.stats.current_usage += total_size;
@@ -398,6 +409,10 @@ void gc_set_threshold(size_t bytes) {
 
 /* Allocate GC-managed string */
 char* gc_alloc_string(size_t length) {
+    /* #1118: refuse length + 1 wrap before calling gc_alloc. */
+    if (length == SIZE_MAX) {
+        return NULL;
+    }
     /* Allocate space for the string content + null terminator */
     char* str = (char*)gc_alloc(length + 1, GC_TYPE_STRING);
     if (str) {

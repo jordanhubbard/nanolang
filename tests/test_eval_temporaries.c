@@ -93,12 +93,30 @@ static void check_deferred_array(void) {
     assert(nano_coro_release(id));
 }
 
+static void check_lexical_callables(void) {
+    check_program(
+        "fn make(offset: int) -> fn(int) -> int {\n"
+        "  return fn(n: int) -> int { return (+ offset n) }\n"
+        "}\n"
+        "shadow make { assert (== ((make 40) 2) 42) }\n"
+        "let mut selected: fn(int) -> int = (make 40)\n"
+        "fn swap() -> int { set selected (make 80) return 2 }\n"
+        "shadow swap {\n"
+        "  set selected (make 40)\n"
+        "  let alias: fn(int) -> int = selected\n"
+        "  assert (== (selected (swap)) 42)\n"
+        "  assert (== (selected 2) 82)\n"
+        "  assert (== (alias 1) 41)\n"
+        "}\n" MAIN_SHADOW, true);
+}
+
 int main(void) {
     gc_init();
     check_records(false);
     check_records(true);
     check_deferred_array();
     check_builtin_arguments();
+    check_lexical_callables();
     gc_shutdown();
     return 0;
 }

@@ -78,3 +78,24 @@ I repeat each batch twice. The first three candidate routes pass strict teardown
 My C seed publishes the focused source with all four shadows passing at the default deadline. I verify and execute the corresponding NanoVirt product in NanoVM. The original record-array and typed-list targets pass across the C-seed, interpreter, VM and native routes they select.
 
 I replay the original source-emitter command above with a freshly built C seed (`818cb70760441da819251bf01dd0f8b25c27263f43d096774218ee4f2b34f77b`). It exits 1 after 143.001 seconds overall and reports `I stopped shadow execution after 10 seconds.` Both source and provider hashes agree before and after the run. The result leaves [#1298](https://github.com/jordanhubbard/nanolang/issues/1298), paired platform and complete fresh stage qualification open.
+
+## I release fresh callable arguments in computed and call-returned routes under #1140
+
+In `src/eval.c`, computed calls (`node->as.call.func_expr`), module-qualified calls (`AST_MODULE_QUALIFIED_CALL`), ordinary call arguments, and `AST_RETURN` sites now track owned callable results through `eval_expression_with_ownership` (including `builtin_at` and `AST_TUPLE_INDEX`). Computed and module-qualified calls discard any owned callable argument after `call_function_at` deep-copies parameters (and on early return or missing target), while borrowed bindings remain untouched. Ordinary calls and returns adopt owned call-returned callables in addition to fresh function identifiers.
+
+Before the fix on Linux x86-64 (GCC 13.3, glibc 2.39, 5,000 calls per batch):
+- `computed` (`((pick_apply) add_one x)`): `+1,078,832` / `+1,078,816` bytes
+- `computed_returned` (`((pick_apply) (pick) x)`): `+1,079,600` / `+1,078,896` bytes
+- `computed_borrowed` (reusing a local `keep` binding after `((pick_apply) keep x)`): `+0` / `+0` bytes
+- `passed_returned` (`(apply (pick) x)`): `+1,040,000` / `+1,040,000` bytes
+- `returned_call` (`fn relay() -> fn(int) -> int { return (pick) }`): `+1,040,000` / `+1,040,000` bytes
+
+After the fix, all 22 default routes in `tests/test_eval_scalar_callable_allocations.c` report `+0` / `+0` bytes in both GCC 13.3 and Clang 18.1.3 ASan/UBSan+LSan builds, and the default, `--original-frame`, and `--record-temporaries` sanitizer replays each exit 0 through strict LSan teardown. `test-eval` and `test-repl-callable-lifetimes` (20/20) pass.
+
+Replaying the unchanged C-seed shadow-emitter gate (`tests/selfhost_shadow_emitter.nano`, SHA-256 `0540dbbddf2c22f444be65cd50140932e3b71ffbc0b212bb8eb0fc9aa3435f62`) with freshly built `bin/nanoc_c` (`dcba37d821233329246ee813e98f1e92df922b72f3d9e5d52e2848be1db235f0`) at the default 10-second shadow deadline exits 0 and produces a working native emitter binary. Selected SHA-256 identities:
+- GCC evaluator object (`obj/eval_clock_test.o`): `9d55774f2465f330fcf9502f0689d64b41a4de8740ea8f4c33c4c12ce79d78bf`
+- GCC focused executable (`obj/test_eval_scalar_callable_allocations`): `746a3e6571ad0f5899426847bfe77c0acb273a81f355649510d6b84647856f9a`
+- Clang ASan/UBSan evaluator object (`obj/1140-sanitized/eval_clock_test.o`): `1d089fb8dbdc90ce94ca3d325c83e2659e8b5e3311c13bfa4708562c746e4055`
+- Clang ASan/UBSan focused executable (`obj/1140-sanitized/test_eval_scalar_callable_allocations`): `eca08616c2500da065e0dd3a1d4441f5ec5f569d533f0ddc8a29408323d55329`
+
+Fresh Darwin ARM64 qualification remains queued in `.github/workflows/scalar-callable-qualification.yml`.

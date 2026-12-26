@@ -476,8 +476,7 @@ Value builtin_result_map(Value *args, Environment *env) {
 
     Value call_args[1];
     call_args[0] = uv->field_values[0];
-    const char *fn_name = args[1].as.function_val.function_name;
-    Value mapped = call_function(fn_name, call_args, 1, env);
+    Value mapped = call_function_value(args[1], call_args, 1, env);
     mapped.is_return = false;
     mapped.is_break = false;
     mapped.is_continue = false;
@@ -501,8 +500,7 @@ Value builtin_result_and_then(Value *args, Environment *env) {
 
     Value call_args[1];
     call_args[0] = uv->field_values[0];
-    const char *fn_name = args[1].as.function_val.function_name;
-    Value next = call_function(fn_name, call_args, 1, env);
+    Value next = call_function_value(args[1], call_args, 1, env);
     next.is_return = false;
     next.is_break = false;
     next.is_continue = false;

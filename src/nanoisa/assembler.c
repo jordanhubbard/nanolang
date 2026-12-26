@@ -1239,12 +1239,30 @@ static bool process_line(AsmState *state, const char *line, AsmResult *result) {
          * the pool already holds resolves to the same index it had -- which is
          * what keeps a disassemble/reassemble cycle byte-identical. */
         if (strcmp(directive, "import") == 0) {
-            char module_name[256], symbol_name[256];
-            uint32_t mlen = 0, slen = 0;
+            size_t length = strlen(p);
+            if (length >= UINT32_MAX) {
+                result->error = ASM_ERR_BAD_OPERAND;
+                snprintf(result->message, sizeof(result->message),
+                         "I require import literals within the u32 length limit");
+                return false;
+            }
+            char *name = malloc(length + 1);
+            if (!name) {
+                result->error = ASM_ERR_MEMORY;
+                snprintf(result->message, sizeof(result->message), "I cannot allocate import names");
+                return false;
+            }
+            uint32_t name_length, midx = UINT32_MAX, sidx = UINT32_MAX;
             uint8_t return_tag;
-            if (!parse_quoted_string(&p, module_name, sizeof(module_name), &mlen) ||
-                !parse_quoted_string(&p, symbol_name, sizeof(symbol_name), &slen) ||
-                !parse_result_tag(&p, &return_tag)) {
+            bool valid = parse_quoted_string(&p, name, length + 1, &name_length);
+            if (valid) {
+                midx = nvm_add_string(state->mod, name, name_length);
+                valid = parse_quoted_string(&p, name, length + 1, &name_length) &&
+                    parse_result_tag(&p, &return_tag);
+                if (valid) sidx = nvm_add_string(state->mod, name, name_length);
+            }
+            free(name);
+            if (!valid) {
                 result->error = ASM_ERR_SYNTAX;
                 snprintf(result->message, sizeof(result->message),
                          "Expected: .import \"module\" \"symbol\" return-tag [param-tags...]");
@@ -1270,10 +1288,13 @@ static bool process_line(AsmState *state, const char *line, AsmResult *result) {
                 }
                 param_count++;
             }
-            uint32_t midx = nvm_add_string(state->mod, module_name, mlen);
-            uint32_t sidx = nvm_add_string(state->mod, symbol_name, slen);
-            nvm_add_import(state->mod, midx, sidx, param_count, return_tag,
-                           param_count ? params : NULL);
+            if (midx == UINT32_MAX || sidx == UINT32_MAX ||
+                nvm_add_import(state->mod, midx, sidx, param_count, return_tag,
+                               param_count ? params : NULL) == UINT32_MAX) {
+                result->error = ASM_ERR_MEMORY;
+                snprintf(result->message, sizeof(result->message), "I cannot retain this import");
+                return false;
+            }
             return require_line_end(p, result);
         }
 

@@ -1,3 +1,4 @@
+#include "math_host_contracts.h"
 #include "runtime/shadow_timeout.h"
 #include "runtime/ffi_path.h"
 #include "nanoisa/regex_host_contracts.h"
@@ -73,24 +74,23 @@ static bool regex_source_contract(ASTNode *ast, const NanoRegexHostContract *con
     return true;
 }
 
-/* After artifact selection, I give an exact std/regex runtime declaration the
- * canonical empty builtin namespace that nvm2c and the VM bind by signature.
- * A selected artifact, any explicit module manifest (including library-only),
- * a different signature or array family, or a provider without the opaque
- * Regex type keeps its source namespace and stays refused natively. */
-static bool normalize_regex_runtime_imports(NvmModule *module, ModuleList *modules,
+/* I normalize exact logical runtime declarations after artifact selection.
+ * An explicit module manifest keeps its provider namespace, including when
+ * it supplies only library metadata. */
+static bool normalize_scalar_runtime_imports(NvmModule *module, ModuleList *modules,
                                             FfiBinding *bindings, const char *input) {
     for (uint32_t i = 0; i < module->import_count; i++) {
         NvmImportEntry *imp = &module->imports[i];
         if (imp->kind != NVM_IMPORT_FFI) continue;
         const char *name = nvm_get_string(module, imp->module_name_idx);
-        const NanoRegexHostContract *regex = nano_regex_host_contract(
-            nvm_get_string(module, imp->function_name_idx));
-        if (!name || !name[0] || !regex) continue;
-        bool exact = imp->param_count == regex->argc && imp->return_type == regex->result &&
-            (!regex->argc || (module->import_param_types && module->import_param_types[i]));
+        const char *symbol = nvm_get_string(module, imp->function_name_idx);
+        const NanoRegexHostContract *regex = nano_regex_host_contract(symbol);
+        unsigned argc = regex ? regex->argc : nano_math_host_arity(symbol);
+        if (!name || !name[0] || !argc) continue;
+        bool exact = imp->param_count == argc && imp->return_type == (regex ? regex->result : TAG_FLOAT) &&
+            module->import_param_types && module->import_param_types[i];
         for (uint16_t p = 0; exact && p < imp->param_count; ++p)
-            if (module->import_param_types[i][p] != regex->parameters[p]) exact = false;
+            if (module->import_param_types[i][p] != (regex ? regex->parameters[p] : TAG_FLOAT)) exact = false;
         if (!exact) continue;
         const char *resolved = resolve_module_path(name, input);
         char *canonical = realpath(resolved ? resolved : name, NULL);
@@ -103,7 +103,7 @@ static bool normalize_regex_runtime_imports(NvmModule *module, ModuleList *modul
             free(candidate);
             if (!match) continue;
             runtime = !bindings[j].artifact && !bindings[j].metadata &&
-                regex_source_contract(get_cached_module_ast(modules->module_paths[j]), regex);
+                (!regex || regex_source_contract(get_cached_module_ast(modules->module_paths[j]), regex));
             break;
         }
         free(canonical);
@@ -161,7 +161,7 @@ bool bind_ffi_imports(NvmModule *module, ModuleList *modules,
         }
         free(canonical);
     }
-    if (!normalize_regex_runtime_imports(module, modules, bindings, input)) return false;
+    if (!normalize_scalar_runtime_imports(module, modules, bindings, input)) return false;
     uint32_t contract = 0;
     for (uint32_t i = 0; i < module->import_count; i++) {
         while (contract < module->callback_contract_count &&

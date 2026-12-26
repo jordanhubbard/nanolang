@@ -87,7 +87,8 @@ class ArrayAdapterFunctionTypes(unittest.TestCase):
                                    *SANITIZE, str(c), "-o", str(binary), *LINK],
                                   capture_output=True, text=True, timeout=180)
         self.assertEqual(compiled.returncode, 0, compiled.stdout + compiled.stderr)
-        environment = {**os.environ, "ASAN_OPTIONS": "detect_leaks=0",
+        # I keep local symbolization without waiting on a debuginfod server.
+        environment = {**os.environ, "DEBUGINFOD_URLS": "", "ASAN_OPTIONS": "detect_leaks=0",
                        "UBSAN_OPTIONS": "print_stacktrace=1:halt_on_error=1"}
         return subprocess.run([str(binary)], capture_output=True, text=True, timeout=60, env=environment)
 

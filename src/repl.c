@@ -548,8 +548,7 @@ static bool admit_program(ASTNode *program, Environment *env, const char *origin
         if (node->type == AST_LET) let_index++;
         show_result(result);
         if (owns_callable) {
-            free(result.as.function_val.function_name);
-            free_function_signature(result.as.function_val.signature);
+            free_function_value(result);
         }
     }
     for (int i = 0; i < let_count; i++) free(lets[i].nominal);

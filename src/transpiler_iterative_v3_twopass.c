@@ -116,7 +116,7 @@ static const char *match_union_c_name(ASTNode *match, Environment *env, char *bu
 
 /* I recover the declaration from registered instances, never name punctuation. */
 static UnionDef *native_union_definition(Environment *env, const char *name) {
-    UnionDef *definition = env_get_union(env, name);
+    UnionDef *definition = env_get_annotation_union(env, name);
     if (definition) return definition;
     for (int i = 0; i < env->generic_instance_count; ++i) {
         GenericInstantiation *instance = &env->generic_instances[i];
@@ -261,7 +261,7 @@ static const char *checked_match_union_name(ASTNode *match, Environment *env, ch
             check_expression(value, env);
             if (value->as.call.checked_signature) info = value->as.call.checked_signature->return_type_info;
         }
-        if (info && info->generic_name && env_get_union(env, info->generic_name)) {
+        if (info && info->generic_name && env_get_annotation_union(env, info->generic_name)) {
             info = native_generic_local(env, info);
             if (info->type_param_count && build_monomorphized_name_from_typeinfo_iter(buffer, size, info))
                 return buffer;
@@ -738,6 +738,11 @@ static const char *map_function_name(const char *name, Environment *env) {
                                            func->module_name, false);
     }
 
+    /* I copy and release the filesystem artifact's owned result. */
+    if (func && func->is_extern && func->module_name &&
+        !strcmp(func->module_name, "std_fs") && !strcmp(func->name, "path_join"))
+        return "__nl_std_fs_path_join";
+
     /* Check unified builtin registry */
     const char *c_name = builtin_c_name(name);
     if (c_name) {
@@ -753,6 +758,14 @@ static const char *map_function_name(const char *name, Environment *env) {
     }
     
     return name;
+}
+
+/* I reserve array-pop lowering for the unbound array operation. */
+static bool native_array_pop_is_builtin(ASTNode *call, Environment *env) {
+    const char *name = call->as.call.name;
+    if (env_get_var_visible_at(env, name, call->line, call->column)) return false;
+    Function *function = env_get_function_at(env, name, call->line, call->column);
+    return !function || (!function->body && !function->is_extern && !function->params);
 }
 
 static const TypeInfo *array_expr_type_info(ASTNode *expr, Environment *env) {
@@ -797,7 +810,7 @@ static const TypeInfo *array_expr_type_info(ASTNode *expr, Environment *env) {
 }
 
 static Type resolved_array_element(Type element, const char *name, Environment *env) {
-    return element == TYPE_STRUCT && name && env_get_enum(env, name) ? TYPE_ENUM : element;
+    return element == TYPE_STRUCT && name && env_get_annotation_enum(env, name) ? TYPE_ENUM : element;
 }
 
 static Type infer_array_element_type(ASTNode *array_expr, Environment *env) {
@@ -1115,10 +1128,7 @@ static int try_eval_bool_const(ASTNode *expr) {
 /* Forward declarations */
 static void build_expr(WorkList *list, ASTNode *expr, Environment *env);
 
-/* I bind arguments in source order before entering an ordinary C call. */
-static unsigned build_ordered_call_args_with_callee(WorkList *list, ASTNode **args,
-                                        int arg_count, Environment *env,
-                                        const char *callee_value, ASTNode *callee_expr) {
+static unsigned ordered_call_id(int arg_count, Environment *env) {
     static _Thread_local unsigned next_call_id;
     unsigned call_id;
     bool available;
@@ -1133,6 +1143,14 @@ static unsigned build_ordered_call_args_with_callee(WorkList *list, ASTNode **ar
             if (env && env_get_var(env, name)) available = false;
         }
     } while (!available);
+    return call_id;
+}
+
+/* I bind arguments in source order before entering an ordinary C call. */
+static unsigned build_ordered_call_args_with_callee(WorkList *list, ASTNode **args,
+                                        int arg_count, Environment *env,
+                                        const char *callee_value, ASTNode *callee_expr) {
+    unsigned call_id = ordered_call_id(arg_count, env);
     if (callee_expr) {
         emit_formatted(list, "__auto_type __nl_callee_%u = ", call_id);
         build_expr(list, callee_expr, env);
@@ -1483,6 +1501,24 @@ static void build_expr(WorkList *list, ASTNode *expr, Environment *env) {
             break;
             
         case AST_IDENTIFIER: {
+            const char *getter = legacy_callable_getter(env, expr->checked_global);
+            if (getter) {
+                emit_formatted(list, "%s()", getter);
+                break;
+            }
+            if (expr->lambda_definition && expr->lambda_definition->as.function.capture_count) {
+                ASTNode *function = expr->lambda_definition;
+                emit_formatted(list, "__nl_make_%s(", function->as.function.name);
+                for (int i = 0; i < function->as.function.capture_count; i++) {
+                    if (i) emit_literal(list, ", ");
+                    const char *name = function->as.function.captures[i].name;
+                    if (in_effect_handler)
+                        name = effect_capture_name(name, expr->line, expr->column);
+                    emit_literal(list, native_local_name(list, name));
+                }
+                emit_literal(list, ")");
+                break;
+            }
             if (expr->contextual_func_name) {
                 emit_formatted(list, "nl_%s", expr->contextual_func_name);
                 break;
@@ -1967,6 +2003,18 @@ static void build_expr(WorkList *list, ASTNode *expr, Environment *env) {
         }
         
         case AST_CALL: {
+            if (expr->checked_global && legacy_callable_getter(env, expr->checked_global)) {
+                ASTNode callee = {0};
+                callee.type = AST_IDENTIFIER;
+                callee.checked_global = expr->checked_global;
+                callee.as.identifier = expr->as.call.name;
+                ASTNode call = *expr;
+                call.checked_global = NULL;
+                call.as.call.name = NULL;
+                call.as.call.func_expr = &callee;
+                build_expr(list, &call, env);
+                break;
+            }
             if (expr->as.call.borrow_mode) {
                 emit_literal(list, "(&(");
                 build_expr(list, expr->as.call.args[0], env);
@@ -1996,8 +2044,10 @@ static void build_expr(WorkList *list, ASTNode *expr, Environment *env) {
                 break;
             }
             
-            /* Special handling for println - needs type dispatch */
-            if (strcmp(func_name, "println") == 0 && expr->as.call.arg_count == 1) {
+            Symbol *lexical_callee = env_get_var_visible_at(env, func_name, expr->line, expr->column);
+            bool bound_callable = lexical_callee && lexical_callee->type == TYPE_FUNCTION;
+            /* I keep typed lexical calls on my ordinary ordered call path. */
+            if (!bound_callable && strcmp(func_name, "println") == 0 && expr->as.call.arg_count == 1) {
                 Type arg_type = check_expression(expr->as.call.args[0], env);
                 if (arg_type == TYPE_STRING) {
                     emit_literal(list, "nl_println_string(");
@@ -2036,7 +2086,7 @@ static void build_expr(WorkList *list, ASTNode *expr, Environment *env) {
                 emit_literal(list, ")");
             }
             /* Special handling for print - needs type dispatch */
-            else if (strcmp(func_name, "print") == 0 && expr->as.call.arg_count == 1) {
+            else if (!bound_callable && strcmp(func_name, "print") == 0 && expr->as.call.arg_count == 1) {
                 Type arg_type = check_expression(expr->as.call.args[0], env);
                 if (arg_type == TYPE_STRING) {
                     emit_literal(list, "nl_print_string(");
@@ -2120,38 +2170,43 @@ static void build_expr(WorkList *list, ASTNode *expr, Environment *env) {
                 }
             }
 
-            /* format(template, arg1, arg2, ...) -> string interpolation */
-            else if (strcmp(func_name, "format") == 0 && expr->as.call.arg_count >= 1) {
-                int n_args = expr->as.call.arg_count - 1;
-                emit_literal(list, "nl_format(");
+            /* I evaluate each format operand before substituting any markers. */
+            else if (!bound_callable && strcmp(func_name, "format") == 0 && expr->as.call.arg_count >= 1) {
+                int count = expr->as.call.arg_count;
+                unsigned id = ordered_call_id(count, env);
+                emit_formatted(list, "({ const char *__nl_arg_%u_0 = ", id);
                 build_expr(list, expr->as.call.args[0], env);
-                emit_formatted(list, ", %d", n_args);
-                for (int i = 1; i < expr->as.call.arg_count; i++) {
-                    emit_literal(list, ", ");
-                    ASTNode *farg = expr->as.call.args[i];
-                    Type farg_type = check_expression(farg, env);
-                    if (farg_type == TYPE_STRING) {
-                        build_expr(list, farg, env);
-                    } else if (farg_type == TYPE_INT || farg_type == TYPE_U8) {
-                        emit_literal(list, "int_to_string(");
-                        build_expr(list, farg, env);
-                        emit_literal(list, ")");
-                    } else if (farg_type == TYPE_FLOAT) {
-                        emit_literal(list, "float_to_string(");
-                        build_expr(list, farg, env);
-                        emit_literal(list, ")");
-                    } else if (farg_type == TYPE_BOOL) {
-                        emit_literal(list, "nl_to_string_bool(");
-                        build_expr(list, farg, env);
-                        emit_literal(list, ")");
+                emit_literal(list, "; ");
+                for (int i = 1; i < count; i++) {
+                    ASTNode *arg = expr->as.call.args[i];
+                    Type type = check_expression(arg, env);
+                    const char *converter = NULL;
+                    if (type == TYPE_INT || type == TYPE_U8 || type == TYPE_ENUM) {
+                        converter = "int_to_string";
+                    } else if (type == TYPE_FLOAT) {
+                        converter = "nl_raw_float_to_string";
+                    } else if (type == TYPE_BOOL) {
+                        converter = "nl_to_string_bool";
+                    }
+                    emit_formatted(list, "const char *__nl_arg_%u_%d = ", id, i);
+                    if (converter) {
+                        emit_formatted(list, "%s(", converter);
+                        build_expr(list, arg, env);
+                        emit_literal(list, "); ");
+                    } else if (type == TYPE_STRING) {
+                        build_expr(list, arg, env);
+                        emit_literal(list, "; ");
                     } else {
-                        /* Fallback: cast to string */
-                        emit_literal(list, "nl_to_string_int((int64_t)(");
-                        build_expr(list, farg, env);
-                        emit_literal(list, "))");
+                        emit_literal(list, "((void)(");
+                        build_expr(list, arg, env);
+                        emit_literal(list, "), \"\"); ");
                     }
                 }
-                emit_literal(list, ")");
+                emit_formatted(list, "nl_format(__nl_arg_%u_0, %d", id, count - 1);
+                for (int i = 1; i < count; i++) {
+                    emit_formatted(list, ", __nl_arg_%u_%d", id, i);
+                }
+                emit_literal(list, "); })");
             }
 
             /* Result<T,E> helpers (intrinsics; generic-function stopgap) */
@@ -2702,7 +2757,8 @@ static void build_expr(WorkList *list, ASTNode *expr, Environment *env) {
                                    array_scalar_suffix(elem_type), call_id, call_id);
                 }
             }
-            else if (strcmp(func_name, "array_pop") == 0 && expr->as.call.arg_count == 1) {
+            else if (strcmp(func_name, "array_pop") == 0 && expr->as.call.arg_count == 1 &&
+                     native_array_pop_is_builtin(expr, env)) {
                 /* Detect element type from array argument */
                 Type elem_type = TYPE_INT;  /* Default to int */
                 const char *struct_name = NULL;
@@ -2778,6 +2834,8 @@ static void build_expr(WorkList *list, ASTNode *expr, Environment *env) {
                     static _Thread_local char buf[512];
                     snprintf(buf, sizeof(buf), "nl_%s", func_name);
                     mapped_name = buf;
+                } else if (strcmp(array_operation, "array_concat") == 0) {
+                    mapped_name = "dyn_array_concat";
                 } else {
                     mapped_name = map_function_name(mapped_name, env);
                 }
@@ -2882,6 +2940,18 @@ static void build_expr(WorkList *list, ASTNode *expr, Environment *env) {
         }
         
         case AST_MODULE_QUALIFIED_CALL: {
+            if (legacy_callable_getter(env, expr->checked_global)) {
+                ASTNode callee = {0};
+                callee.type = AST_IDENTIFIER;
+                callee.checked_global = expr->checked_global;
+                callee.as.identifier = expr->as.module_qualified_call.function_name;
+                ASTNode call = {.type = AST_CALL, .line = expr->line, .column = expr->column};
+                call.as.call.func_expr = &callee;
+                call.as.call.args = expr->as.module_qualified_call.args;
+                call.as.call.arg_count = expr->as.module_qualified_call.arg_count;
+                build_expr(list, &call, env);
+                break;
+            }
             /* Module-qualified function call: (Module.function args...) */
             const char *module_alias = expr->as.module_qualified_call.module_alias;
             const char *function_name = expr->as.module_qualified_call.function_name;
@@ -3110,6 +3180,11 @@ static void build_expr(WorkList *list, ASTNode *expr, Environment *env) {
         }
         
         case AST_FIELD_ACCESS: {
+            const char *getter = legacy_callable_getter(env, expr->checked_global);
+            if (getter) {
+                emit_formatted(list, "%s()", getter);
+                break;
+            }
             ASTNode *literal = env_qualified_import_literal(env, expr);
             if (literal) {
                 build_expr(list, literal, env);
@@ -3281,6 +3356,9 @@ static void build_expr(WorkList *list, ASTNode *expr, Environment *env) {
                 override_id = build_ordered_call_args(list, expr->as.struct_literal.field_values, field_count, env, NULL);
             }
             emit_formatted(list, "(%s){", get_prefixed_type_name(struct_name));
+            if (sdef && !sdef->is_extern && sdef->field_count == 0) {
+                emit_literal(list, "0");
+            }
             for (int i = 0; i < field_count; i++) {
                 if (i > 0) emit_literal(list, ", ");
                 emit_formatted(list, ".%s = ", nl_native_c_field_name(expr->as.struct_literal.field_names[i]));
@@ -3529,8 +3607,7 @@ static void build_expr(WorkList *list, ASTNode *expr, Environment *env) {
                     build_expr(list, expr->as.match_expr.expr, env);
                     emit_literal(list, "; ");
                 }
-                emit_literal(list, out_type);
-                emit_literal(list, " _out = {0}; int _matched = 0; ");
+                emit_formatted(list, "%s _out = {0}; int _matched = 0; ", out_type);
 
                 for (int i = 0; i < expr->as.match_expr.arm_count; i++) {
                     const char *variant_name = expr->as.match_expr.pattern_variants[i];
@@ -3608,16 +3685,14 @@ static void build_expr(WorkList *list, ASTNode *expr, Environment *env) {
                     emit_literal(list, "int64_t _m = ");
                     build_expr(list, expr->as.match_expr.expr, env);
                     emit_literal(list, "; ");
-                    emit_literal(list, out_type);
-                    emit_literal(list, " _out = {0}; switch (_m) { ");
                 } else {
                     emit_literal(list, prefixed_union);
                     emit_literal(list, " _m = ");
                     build_expr(list, expr->as.match_expr.expr, env);
                     emit_literal(list, "; ");
-                    emit_literal(list, out_type);
-                    emit_literal(list, " _out = {0}; switch (_m.tag) { ");
                 }
+                emit_formatted(list, "%s _out = {0}; switch (%s) { ", out_type,
+                               is_int_match_expr ? "_m" : "_m.tag");
 
                 /* Generate each match arm */
                 for (int i = 0; i < expr->as.match_expr.arm_count; i++) {
@@ -4376,7 +4451,7 @@ static void build_stmt(WorkList *list, ScopeStack *scopes, ASTNode *stmt, int in
                         }
                     }
                     
-                    if (is_enum || (type_name && env_get_enum(env, type_name))) {
+                    if (is_enum || (type_name && env_get_annotation_enum(env, type_name))) {
                         /* Enum type */
                         const char *prefixed = get_prefixed_type_name(type_name);
                         emit_formatted(list, "%s %s = ", prefixed, binding_name);

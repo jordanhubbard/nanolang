@@ -779,7 +779,7 @@ struct TypeParseResult {
 }
 
 fn is_type_start_token_type(token_type: int) -> bool {
-    if (== token_type LexerTokenType.TOKEN_LBRACE) { return true }
+    if (or (== token_type LexerTokenType.TOKEN_LBRACE) (== token_type (token_opaque))) { return true }
     return (or
         (== token_type (token_identifier))
         (or
@@ -814,6 +814,7 @@ fn is_type_start_token_type(token_type: int) -> bool {
 }
 
 shadow is_type_start_token_type {
+    assert (is_type_start_token_type (token_opaque))
     assert (is_type_start_token_type (token_identifier))
     assert (not (is_type_start_token_type (token_plus)))
 }
@@ -1078,18 +1079,33 @@ fn parse_type_string(p: Parser) -> TypeParseResult {
                     }
 
                     return TypeParseResult { p: cur2, type_name: type_name, ok: false }
-                } else {
-                    return TypeParseResult { p: cur, type_name: type_name, ok: true }
                 }
-            } else {
-                return TypeParseResult { p: cur, type_name: type_name, ok: true }
             }
+            if (== type_name "byte") { set type_name "u8" }
+            return TypeParseResult { p: cur, type_name: type_name, ok: true }
             }
         }
     }
 }
 
 shadow parse_type_string {
+    for spelling in ["opaque", "array<opaque>", "fn(opaque)->opaque"] {
+        let tokens: List<LexerToken> = (tokenize_string spelling "opaque-type.nano" (list_CompilerDiagnostic_new))
+        let parsed: TypeParseResult = (parse_type_string (parser_new tokens (list_LexerToken_length tokens) "opaque-type.nano"))
+        assert parsed.ok
+        assert (== parsed.type_name spelling)
+        assert (parser_is_at_end parsed.p)
+    }
+
+    let aliases: array<string> = ["byte", "array<byte>", "fn(array<byte>,fn(byte)->byte)->array<byte>", "api.byte", "byte<string>"]
+    let canonical: array<string> = ["u8", "array<u8>", "fn(array<u8>,fn(u8)->u8)->array<u8>", "api.byte", "byte<string>"]
+    for index in (range 0 (array_length aliases)) {
+        let tokens: List<LexerToken> = (tokenize_string (at aliases index) "byte-type.nano" (list_CompilerDiagnostic_new))
+        let parsed: TypeParseResult = (parse_type_string (parser_new tokens (list_LexerToken_length tokens) "byte-type.nano"))
+        assert parsed.ok
+        assert (parser_is_at_end parsed.p)
+        assert (== parsed.type_name (at canonical index))
+    }
     let source: string = "int"
     let tokens: List<LexerToken> = (tokenize_string source "test.nano" (list_CompilerDiagnostic_new))
     let token_count: int = (list_LexerToken_length tokens)
@@ -2073,6 +2089,21 @@ shadow literal_type_spelling {
     }
 }
 
+# I match my C parser's existing distinction between fields and statement blocks.
+fn parser_brace_starts_statement(p: Parser) -> bool {
+    if (!= (parser_peek p 0) (token_lbrace)) { return false }
+    let head: int = (parser_peek p 1)
+    return (or (== head (token_if)) (or (== head (token_return)) (or (== head (token_let)) (or (== head (token_while)) (== head (token_for))))))
+}
+shadow parser_brace_starts_statement {
+    let sources: array<string> = ["{if true {return 1}}", "{return 1}", "{let value:int=1}", "{while false {}}", "{for index in (range 0 1) {}}", "{value:1}", "{}", "{set value 1}", "return 1"]
+    for index in (range 0 (array_length sources)) {
+        let tokens: List<LexerToken> = (tokenize_string (at sources index) "block-head.nano" (list_CompilerDiagnostic_new))
+        let parser: Parser = (parser_new tokens (list_LexerToken_length tokens) "block-head.nano")
+        assert (== (parser_brace_starts_statement parser) (< index 5))
+    }
+}
+
 /* I distinguish a declared union variant from a qualified record name. */
 fn parse_named_literal(p: Parser, name: string, line: int, column: int) -> Parser {
     # I retain a qualified Type.Variant path before its import is bound.
@@ -2821,7 +2852,8 @@ fn parse_primary(p: Parser) -> Parser {
 
         if (and (== tok.token_type (token_lbrace)) (and (== (parser_peek p 1) (token_dot)) (== (parser_peek p 2) (token_dot)))) { return (parse_record_spread p) }
         if (== tok.token_type (token_lbrace)) {
-            if (and (== (parser_peek p 1) (token_identifier)) (== (parser_peek p 2) (token_colon))) {
+            let first: int = (parser_peek p 1)
+            if (or (== first (token_rbrace)) (and (== first (token_identifier)) (== (parser_peek p 2) (token_colon)))) {
                 return (parse_struct_literal (parser_advance p) "" tok.line tok.column)
             }
             let block: Parser = (parse_block p)
@@ -3024,7 +3056,7 @@ fn parse_primary(p: Parser) -> Parser {
                         let literal: NameParseResult = (parse_call_name p)
                         if (and literal.ok (literal_type_spelling literal.name)) {
                             if (not (parser_is_at_end literal.p)) {
-                                if (== (parser_current literal.p).token_type (token_lbrace)) {
+                                if (and (== (parser_current literal.p).token_type (token_lbrace)) (not (parser_brace_starts_statement literal.p))) {
                                     return (parse_named_literal (parser_advance literal.p) literal.name tok.line tok.column)
                                 }
                             }
@@ -3038,7 +3070,7 @@ fn parse_primary(p: Parser) -> Parser {
 
                             if (not (parser_is_at_end p_after_name)) {
                                 let tnext: LexerToken = (parser_current p_after_name)
-                                if (== tnext.token_type (token_lbrace)) {
+                                if (and (== tnext.token_type (token_lbrace)) (not (parser_brace_starts_statement p_after_name))) {
                                     /* Struct literal: NSType { field: value, ... } */
                                     /* Only if name looks like a type (starts with uppercase) */
                                     let first_char: int = (char_at name 0)
@@ -3422,6 +3454,32 @@ fn parse_primary(p: Parser) -> Parser {
 }
 
 shadow parse_primary {
+    let anonymous_sources: array<string> = ["{}", "{x:7,y:9}", "{child:{x:7}}"]
+    for source in anonymous_sources {
+        let tokens: List<LexerToken> = (tokenize_string source "anonymous.nano" (list_CompilerDiagnostic_new))
+        let parsed: Parser = (parse_primary (parser_new tokens (list_LexerToken_length tokens) "anonymous.nano"))
+        assert (not parsed.has_error)
+        assert (parser_is_at_end parsed)
+        assert (== parsed.last_expr_node_type ParseNodeType.PNODE_STRUCT_LITERAL)
+        assert (== (parser_get_struct_literal parsed parsed.last_expr_node_id).struct_name "")
+    }
+    let records: array<string> = ["Point { value: 1 }", "records.Point { value: 1 }", "Records::point { value: 1 }", "Empty {}", "records.Empty {}", "Records::empty {}"]
+    let names: array<string> = ["Point", "records.Point", "Records::point", "Empty", "records.Empty", "Records::empty"]
+    for index in (range 0 (array_length records)) {
+        let tokens: List<LexerToken> = (tokenize_string (at records index) "record.nano" (list_CompilerDiagnostic_new))
+        let parsed: Parser = (parse_primary (parser_new tokens (list_LexerToken_length tokens) "record.nano"))
+        assert (not parsed.has_error)
+        assert (parser_is_at_end parsed)
+        assert (== parsed.last_expr_node_type ParseNodeType.PNODE_STRUCT_LITERAL)
+        let literal: ASTStructLiteral = (parser_get_struct_literal parsed parsed.last_expr_node_id)
+        assert (== literal.struct_name (at names index))
+        if (< index 3) { assert (== literal.field_count 1) }
+        else { assert (== literal.field_count 0) }
+    }
+    for malformed_record in ["Point { value 1 }", "records.Point { value 1 }", "Records::point { value 1 }"] {
+        let tokens: List<LexerToken> = (tokenize_string malformed_record "record.nano" (list_CompilerDiagnostic_new))
+        assert (parser_has_error (parse_primary (parser_new tokens (list_LexerToken_length tokens) "record.nano")))
+    }
     for source in ["(! true)", "!true", "(not true)", "not true"] {
         let tokens: List<LexerToken> = (tokenize_string source "unary-bang.nano" (list_CompilerDiagnostic_new))
         let parsed: Parser = (parse_primary (parser_new tokens (list_LexerToken_length tokens) "unary-bang.nano"))
@@ -6111,7 +6169,20 @@ fn parse_if_statement(p: Parser) -> Parser {
 }
 
 shadow parse_if_statement {
-    assert (== 1 1)
+    let bodies: array<string> = ["return 1", "let value:int=1 return value", "if true {return 1}", "while false {}", "for index in (range 0 1) {}"]
+    # I use the legacy namespace spelling to reach the second literal path.
+    for name in ["DEBUG_MODE", "Config::enabled"] {
+        for body in bodies {
+            let source: string = (+ "if " (+ name (+ " {" (+ body "} else {return 2}"))))
+            let tokens: List<LexerToken> = (tokenize_string source "if-head.nano" (list_CompilerDiagnostic_new))
+            let parsed: Parser = (parse_if_statement (parser_new tokens (list_LexerToken_length tokens) "if-head.nano"))
+            assert (not parsed.has_error) assert (parser_is_at_end parsed)
+            let condition: ASTIf = (parser_get_if parsed parsed.last_expr_node_id)
+            assert (== condition.condition_type ParseNodeType.PNODE_IDENTIFIER)
+            assert (== (parser_get_identifier parsed condition.condition).name name)
+            assert (== parsed.struct_literals_count 0)
+        }
+    }
 }
 
 /* Parse while statement: while (expression) { statements } */
@@ -6336,7 +6407,7 @@ fn parser_with_node(p: Parser, kind: int, node_id: int) -> Parser {
         returns_count: p.returns_count,
         blocks_count: p.blocks_count,
         unsafe_blocks_count: p.unsafe_blocks_count,
-        prints_count: p.prints_count,
+        prints_count: (list_ASTPrint_length p.prints),
         asserts_count: p.asserts_count,
         functions_count: p.functions_count,
         shadows_count: p.shadows_count,
@@ -6468,6 +6539,23 @@ shadow parse_named_function {
     assert (== (parser_get_function parsed 0).node_type ParseNodeType.PNODE_LAMBDA)
 }
 
+fn parser_store_print(p: Parser, line: int, column: int, is_println: bool) -> Parser {
+    let node_id: int = p.prints_count
+    (list_ASTPrint_push p.prints ASTPrint {
+        node_type: ParseNodeType.PNODE_PRINT, line: line, column: column,
+        value: p.last_expr_node_id, value_type: p.last_expr_node_type, is_println: is_println
+    })
+    return (parser_with_node p ParseNodeType.PNODE_PRINT node_id)
+}
+shadow parser_store_print {
+    let value: Parser = (parse_expression (parser_new (tokenize_string "7" "print.nano" (Diagnostics.diag_list_new)) 2 "print.nano"))
+    let parsed: Parser = (parser_store_print value 1 1 true)
+    assert (== parsed.last_expr_node_type ParseNodeType.PNODE_PRINT)
+    assert (== parsed.prints_count 1)
+    assert (list_ASTPrint_get parsed.prints 0).is_println
+    assert (== (list_ASTPrint_get parsed.prints 0).value_type ParseNodeType.PNODE_NUMBER)
+}
+
 fn parse_statement(p: Parser) -> Parser {
     if (and (== (parser_current p).token_type LexerTokenType.TOKEN_FN) (== (parser_peek p 1) LexerTokenType.TOKEN_IDENTIFIER)) { return (parse_named_function p) }
     if (and (== (parser_current p).token_type LexerTokenType.TOKEN_IDENTIFIER) (and (== (parser_current p).value "flow") (== (parser_peek p 1) LexerTokenType.TOKEN_LBRACE))) {
@@ -6484,6 +6572,20 @@ fn parse_statement(p: Parser) -> Parser {
     } else {
         let tok: LexerToken = (parser_current p)
         
+        if (and (== tok.token_type (token_lbrace)) (== (parser_peek p 1) (token_rbrace))) {
+            let block: Parser = (parse_block p)
+            return (parser_with_node block ParseNodeType.PNODE_BLOCK block.last_expr_node_id)
+        }
+        # I keep bare output statements independent of lexical prefix calls.
+        if (and (== tok.token_type LexerTokenType.TOKEN_IDENTIFIER) (or (== tok.value "print") (== tok.value "println"))) {
+            let operand: Parser = (parser_advance p)
+            if (parser_is_at_end operand) { return (parser_with_error operand true) }
+            let value: Parser = (parse_expression operand)
+            if (parser_has_error value) { return value }
+            if (or (<= value.position operand.position) (< value.last_expr_node_id 0)) { return (parser_with_error value true) }
+            return (parser_store_print value tok.line tok.column (== tok.value "println"))
+        }
+
         /* Dispatch based on token type */
         if (== tok.token_type LexerTokenType.TOKEN_BREAK) {
             return (parser_with_statement (parser_advance p) ParseNodeType.PNODE_BREAK)
@@ -6558,7 +6660,20 @@ fn parse_statement(p: Parser) -> Parser {
 }
 
 shadow parse_statement {
-    assert (== 1 1)
+    let tokens: List<LexerToken> = (tokenize_string "{}" "blocks.nano" (list_CompilerDiagnostic_new))
+    let parsed: Parser = (parse_statement (parser_new tokens (list_LexerToken_length tokens) "blocks.nano"))
+    assert (not parsed.has_error)
+    assert (parser_is_at_end parsed)
+    assert (== parsed.last_expr_node_type ParseNodeType.PNODE_BLOCK)
+    let prints: List<LexerToken> = (tokenize_string "print 7 println 8" "print.nano" (Diagnostics.diag_list_new))
+    let first: Parser = (parse_statement (parser_new prints (list_LexerToken_length prints) "print.nano"))
+    let second: Parser = (parse_statement first)
+    assert (not second.has_error)
+    assert (== second.prints_count 2)
+    assert (not (list_ASTPrint_get second.prints 0).is_println)
+    assert (list_ASTPrint_get second.prints 1).is_println
+    let missing: List<LexerToken> = (tokenize_string "print" "print.nano" (Diagnostics.diag_list_new))
+    assert (parse_statement (parser_new missing (list_LexerToken_length missing) "print.nano")).has_error
 }
 
 /* ========== Definition Parsing ========== */
@@ -7782,6 +7897,24 @@ fn parse_extern_function_definition(p: Parser) -> Parser {
 }
 
 shadow parse_extern_function_definition {
+    let opaque_source: string = "\nextern fn nl_test_opaque_param(ptr: opaque) -> int"
+    let opaque_tokens: List<LexerToken> = (tokenize_string opaque_source "opaque-signature.nano" (list_CompilerDiagnostic_new))
+    let opaque_parser: Parser = (parse_program opaque_tokens (list_LexerToken_length opaque_tokens) "opaque-signature.nano")
+    assert (not (parser_has_error opaque_parser))
+    assert (parser_is_at_end opaque_parser)
+    let declaration: ASTFunction = (parser_get_function opaque_parser 0)
+    assert (== declaration.param_count 1)
+    let parameter: ASTLet = (parser_get_let opaque_parser declaration.param_start)
+    assert (== parameter.name "ptr")
+    assert (== parameter.var_type "opaque")
+    assert (== parameter.line 2)
+    assert (== parameter.column 32)
+
+    let malformed_tokens: List<LexerToken> = (tokenize_string "extern fn dormant(ptr: +) -> int" "opaque-signature.nano" (list_CompilerDiagnostic_new))
+    let malformed: Parser = (parse_program malformed_tokens (list_LexerToken_length malformed_tokens) "opaque-signature.nano")
+    assert (parser_has_error malformed)
+    assert (== (parser_current malformed).token_type (token_plus))
+
     let source: string = "extern fn foo() -> int"
     let tokens: List<LexerToken> = (tokenize_string source "test.nano" (list_CompilerDiagnostic_new))
     let token_count: int = (list_LexerToken_length tokens)
@@ -8630,7 +8763,14 @@ fn parse_opaque_type(p: Parser) -> Parser {
 }
 
 shadow parse_opaque_type {
-    assert (== 1 1)
+    for source in ["opaque Handle", "opaque type Handle"] {
+        let tokens: List<LexerToken> = (tokenize_string source "opaque-declaration.nano" (list_CompilerDiagnostic_new))
+        let parsed: Parser = (parse_program tokens (list_LexerToken_length tokens) "opaque-declaration.nano")
+        assert (not (parser_has_error parsed))
+        assert (== parsed.opaque_types_count 1)
+        let declaration: ASTOpaqueType = (list_ASTOpaqueType_get parsed.opaque_types 0)
+        assert (== declaration.type_name "Handle")
+    }
 }
 
 /* Parse shadow test: shadow target_name { body } */

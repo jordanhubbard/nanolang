@@ -608,6 +608,14 @@ test-compiler-phases: $(COMPILER_C) nano_virt nano_vm nvm2c
 	@python3 -m unittest tests.test_compiler_phases
 .PHONY: test-compiler-phases
 
+.PHONY: test-embedded-nano-identifiers
+$(OBJ_DIR)/fixture_identifier_lexer: tests/nanoisa/fixture_identifier_lexer.c src/lexer.c src/utf8.c src/nanolang.h src/generated/compiler_schema.h src/string_literal_decode.h | $(OBJ_DIR)
+	$(CC) $(CFLAGS) -o $@ tests/nanoisa/fixture_identifier_lexer.c src/lexer.c src/utf8.c
+
+test-embedded-nano-identifiers: $(OBJ_DIR)/fixture_identifier_lexer
+	NANO_FIXTURE_LEXER="$(abspath $(OBJ_DIR)/fixture_identifier_lexer)" python3 -m unittest -v tests.test_embedded_nano_identifiers
+	python3 scripts/check_embedded_nano_identifiers.py --lexer "$(OBJ_DIR)/fixture_identifier_lexer"
+
 .PHONY: test-bootstrap-components
 test-bootstrap-components: nano_virt nano_vm nvm2c nvm2c-runtime
 	@python3 -m unittest tests.test_bootstrap_components
@@ -661,6 +669,12 @@ test-native-functional-callbacks: nano_virt nvm2c nanoisa_dump nano_vm
 .PHONY: test-native-product-pipeline
 test-native-product-pipeline: nano_virt nano_vm nvm2c nvm2c-runtime
 	@python3 -m unittest -v tests.test_native_product_pipeline
+
+.PHONY: test-native-record-variant
+test-native-record-variant: nano_virt nano_vm nvm2c nvm2c-runtime nanoisa_dump
+	@python3 -m unittest -v tests.test_native_record_variant
+
+test-units: test-native-record-variant
 
 .PHONY: test-native-projection-width
 test-native-projection-width: nano_virt nano_vm $(BIN_DIR)/nanoisa nvm2c nvm2c-runtime
@@ -1005,12 +1019,27 @@ test-gc-shutdown-release: | $(OBJ_DIR)
 
 test-units: test-gc-shutdown-release
 
+# #1121: gc_alloc must refuse with NULL when pointer-registry allocation fails,
+# freeing unpublished storage and preserving existing owners, list and stats.
+.PHONY: test-gc-allocation-failure
+test-gc-allocation-failure: | $(OBJ_DIR)
+	@echo "Running GC allocation failure tests (#1121)..."
+	$(CC) $(CFLAGS) -UNDEBUG tests/test_gc_allocation_failure.c src/runtime/dyn_array.c src/runtime/gc_struct.c \
+		-o $(OBJ_DIR)/test_gc_allocation_failure $(LDFLAGS)
+	$(OBJ_DIR)/test_gc_allocation_failure
+	$(CC) $(CFLAGS) -UNDEBUG -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer \
+		tests/test_gc_allocation_failure.c src/runtime/dyn_array.c src/runtime/gc_struct.c \
+		-o $(OBJ_DIR)/test_gc_allocation_failure_sanitized $(LDFLAGS)
+	ASAN_OPTIONS=detect_leaks=$(if $(filter Darwin,$(UNAME_S)),0,1) $(OBJ_DIR)/test_gc_allocation_failure_sanitized
+
+test-units: test-gc-allocation-failure
+
 .PHONY: test-vm-ffi
 .PHONY: test-collection-array-exports
 test-collection-array-exports:
 	python3 -m unittest tests.test_collection_array_exports
 
-test-units: test-native-call-argument-order test-collection-array-exports
+test-units: test-eval-call-arguments test-native-call-argument-order test-collection-array-exports
 .PHONY: test-builder-handles
 test-builder-handles:
 	python3 -m unittest tests.test_builder_handles
@@ -1515,6 +1544,7 @@ test-eval-scalar-callable-allocations: $(OBJ_DIR)/test_eval_scalar_callable_allo
 	@$(OBJ_DIR)/test_eval_scalar_callable_allocations $(SCALAR_CALLABLE_LIVE_LIMIT)
 	@$(OBJ_DIR)/test_eval_scalar_callable_allocations $(SCALAR_CALLABLE_LIVE_LIMIT) --original-frame
 	@$(OBJ_DIR)/test_eval_scalar_callable_allocations $(SCALAR_CALLABLE_LIVE_LIMIT) --record-temporaries
+	@$(OBJ_DIR)/test_eval_scalar_callable_allocations $(SCALAR_CALLABLE_LIVE_LIMIT) --record-for-in
 
 test-units: test-eval-scalar-callable-allocations
 
@@ -3059,9 +3089,13 @@ test-verify-all-programs: nano_virt nano_vm test-verify-only
 	@bash tests/test_verify_all_programs.sh
 
 .PHONY: test-vm-examples
-test-vm-examples: nano_virt nano_vm nano_forth $(COMPILER) test-dispatch-callbacks test-mixer-callbacks
+test-vm-examples: nano_virt nano_vm nano_forth $(COMPILER) test-dispatch-callbacks test-mixer-callbacks test-forth-interpreter-terminal
 	@python3 tests/test_vm_example_reporting.py
 	@bash tests/test_vm_examples_coverage.sh
+
+.PHONY: test-forth-interpreter-terminal
+test-forth-interpreter-terminal: nano_virt nano_vm
+	python3 -m unittest -v tests.test_forth_interpreter_terminal
 
 # Ring-buffer unit tests (no compiler or VM required)
 .PHONY: test-ringbuf
@@ -3771,7 +3805,7 @@ test-resource-effect-selfhost: $(BIN_DIR)/test_resource_effect_checker
 	NANOLANG_RESOURCE_EFFECT_ROUTES=selfhost-checker NANOLANG_RESOURCE_EFFECT_NANO_CHECKER=$(CURDIR)/$(BIN_DIR)/test_resource_effect_checker python3 -m unittest tests.test_resource_effect_frontend -v
 
 .PHONY: test-array-builtin-aliases
-test-array-builtin-aliases: $(BIN_DIR)/nanoc_c nano_virt nano_vm nvm2c
+test-array-builtin-aliases: $(BIN_DIR)/nanoc_c nano_virt nano_vm nvm2c nvm2c-runtime
 	NANOLANG_EFFECT_TARGETS=vm,native python3 -m unittest tests.test_array_builtin_aliases tests.test_array_declaration_priority -v
 	NANOLANG_ARRAY_ALIAS_COMPILERS=$(CURDIR)/$(BIN_DIR)/nanoc_c NANOLANG_ARRAY_ALIAS_ROUTE=source-native python3 -m unittest tests.test_array_builtin_aliases tests.test_array_declaration_priority -v
 
@@ -5017,6 +5051,15 @@ deb-smoke: deb
 .PHONY: test-callee-snapshots
 test-callee-snapshots: $(INTERPRETER) nano_virt
 	@python3 -m unittest tests.test_callee_snapshots
+.PHONY: test-eval-call-arguments
+test-eval-call-arguments: $(COMPILER_C) $(INTERPRETER) nano_virt nano_vm
+	@NANO_NATIVE_TEST_CC="$(or $(NANO_NATIVE_TEST_CC),$(CC) $(if $(filter Linux,$(UNAME_S)),-no-pie))" \
+		python3 -m unittest -v tests.test_eval_call_arguments
+
+.PHONY: test-legacy-lexical-captures
+test-legacy-lexical-captures: $(COMPILER_C)
+	NANOLANG_TEST_BIN_DIR="$(abspath $(BIN_DIR))" NANO_CC="$(CC)" NANO_PRINT_STATEMENT_COMPILERS=nanoc_c NANO_PRINT_LEGACY_CAPTURE=1 python3 -m unittest -v tests.test_legacy_print_statements
+
 .PHONY: test-native-call-argument-order
 test-native-call-argument-order: $(COMPILER_C) $(INTERPRETER) nano_virt nano_vm
 	@python3 -m unittest tests.test_native_call_argument_order
@@ -5047,11 +5090,101 @@ test-byte-conversion-stages: bootstrap3 nano_virt nano_vm nvm2c nvm2c-runtime
 	NANO_BYTE_COMPILER=$(CURDIR)/$(NANOC_STAGE2) python3 -m unittest -v tests.test_byte_conversion_contracts.SourceByteConversion
 
 test-units: test-byte-conversion-cseed
+
+.PHONY: test-dynamic-array-contracts test-dynamic-array-fresh
+test-dynamic-array-contracts: $(COMPILER_C) nano_virt nano_vm nvm2c nvm2c-runtime $(BIN_DIR)/nanoisa
+	NANO_NATIVE_TEST_CC="$(CC)" python3 -m unittest -v tests.test_dynamic_array_contracts.CSeedDynamicArrayContracts
+
+test-dynamic-array-fresh: bootstrap3 nano_vm nvm2c nvm2c-runtime $(BIN_DIR)/nanoisa
+	NANO_DYNAMIC_ARRAY_COMPILER=$(CURDIR)/$(NANOC_STAGE1) NANO_NATIVE_TEST_CC="$(CC)" python3 -m unittest -v tests.test_dynamic_array_contracts.SourceDynamicArrayContracts
+	NANO_DYNAMIC_ARRAY_COMPILER=$(CURDIR)/$(NANOC_STAGE2) NANO_NATIVE_TEST_CC="$(CC)" python3 -m unittest -v tests.test_dynamic_array_contracts.SourceDynamicArrayContracts
+
+.PHONY: test-anonymous-record-contracts test-anonymous-record-fresh
+test-anonymous-record-contracts: $(COMPILER_C) nano_virt nano_vm nvm2c nvm2c-runtime nanoisa_dump
+	python3 -m unittest -v tests.test_anonymous_record_contracts.CSeedAnonymousRecords tests.test_source_checker_component
+
+test-anonymous-record-fresh: bootstrap3 nano_vm nvm2c nvm2c-runtime nanoisa_dump
+	NANO_ANONYMOUS_RECORD_COMPILER=$(CURDIR)/$(NANOC_STAGE1) python3 -m unittest -v tests.test_anonymous_record_contracts.SourceAnonymousRecords
+	NANO_ANONYMOUS_RECORD_COMPILER=$(CURDIR)/$(NANOC_STAGE2) python3 -m unittest -v tests.test_anonymous_record_contracts.SourceAnonymousRecords
+
+.PHONY: test-uppercase-condition-contracts test-uppercase-condition-fresh
+test-uppercase-condition-contracts: $(BIN_DIR)/nanoc_match_or_source nano_virt nano_vm nvm2c nvm2c-runtime
+	python3 -m unittest -v tests.test_uppercase_condition_contracts tests.test_source_checker_component
+
+test-uppercase-condition-fresh: bootstrap3 nano_vm nvm2c nvm2c-runtime
+	NANO_UPPERCASE_COMPILER=$(CURDIR)/$(NANOC_STAGE1) python3 -m unittest -v tests.test_uppercase_condition_contracts.SourceUppercaseConditions
+	NANO_UPPERCASE_COMPILER=$(CURDIR)/$(NANOC_STAGE2) python3 -m unittest -v tests.test_uppercase_condition_contracts.SourceUppercaseConditions
+
+.PHONY: test-u8-argument-contracts test-u8-argument-fresh
+test-u8-argument-contracts: $(COMPILER_C) nano_virt nano_vm nanoisa_dump nvm2c nvm2c-runtime
+	python3 -m unittest -v tests.test_u8_argument_contracts.CSeedU8Arguments tests.test_source_checker_component
+
+test-u8-argument-fresh: bootstrap3
+	NANO_U8_ARGUMENT_COMPILER=$(CURDIR)/$(NANOC_STAGE1) python3 -m unittest -v tests.test_u8_argument_contracts.SourceU8Arguments
+	NANO_U8_ARGUMENT_COMPILER=$(CURDIR)/$(NANOC_STAGE2) python3 -m unittest -v tests.test_u8_argument_contracts.SourceU8Arguments
+
+.PHONY: test-cseed-path-join-bindings test-std-integration-shadow-bindings
+test-cseed-path-join-bindings: $(COMPILER_C) $(INTERPRETER) nano_virt nano_vm nanoisa_dump
+	python3 -m unittest -v tests.test_std_integration_shadow_bindings.CSeedPathJoinBindings
+test-units: test-cseed-path-join-bindings
+
+test-std-integration-shadow-bindings: nano_virt nano_vm nanoisa_dump nvm2c nvm2c-runtime
+	python3 -m unittest -v tests.test_std_integration_shadow_bindings.StdIntegrationShadowBindings
+
+.PHONY: test-math-host-contracts test-math-host-fresh
+test-math-host-contracts: nano_virt nano_vm nvm2c nvm2c-runtime $(BIN_DIR)/nanoisa
+	NANO_NATIVE_TEST_CC="$(CC)" python3 -m unittest -v tests.test_math_host_contracts
+
+test-math-host-fresh: bootstrap3 nano_virt nano_vm nvm2c nvm2c-runtime $(BIN_DIR)/nanoisa
+	NANO_NATIVE_TEST_CC="$(CC)" NANO_MATH_PROVIDERS=nano_virt,nanoc_seed.nvm,nanoc_stage1,nanoc_stage2 python3 -m unittest -v tests.test_math_host_contracts
+
+.PHONY: test-character-builtin-contracts test-character-builtin-fresh
+test-character-builtin-contracts: $(BIN_DIR)/nanoc_match_or_source nano_virt nano_vm nvm2c nvm2c-runtime $(BIN_DIR)/nanoisa
+	python3 -m unittest -v tests.test_character_builtin_contracts tests.test_source_checker_component
+
+test-character-builtin-fresh: bootstrap3 nano_vm nvm2c nvm2c-runtime $(BIN_DIR)/nanoisa
+	NANO_CHARACTER_COMPILER=$(CURDIR)/$(NANOC_STAGE1) python3 -m unittest -v tests.test_character_builtin_contracts.SourceCharacterContracts
+	NANO_CHARACTER_COMPILER=$(CURDIR)/$(NANOC_STAGE2) python3 -m unittest -v tests.test_character_builtin_contracts.SourceCharacterContracts
+
+.PHONY: test-legacy-par-let-contracts
+test-legacy-par-let-contracts: $(BIN_DIR)/nanoc_match_or_source nano_virt nano_vm nvm2c nvm2c-runtime nanoisa_dump
+	NANO_NATIVE_TEST_CC="$(CC)" python3 -m unittest -v tests.test_legacy_par_let_contracts
+
+.PHONY: test-cast-float-contracts test-cast-float-fresh
+test-cast-float-contracts: $(BIN_DIR)/nanoc_match_or_source nano_virt nano_vm nvm2c nvm2c-runtime $(BIN_DIR)/nanoisa
+	NANO_NATIVE_TEST_CC="$(CC)" python3 -m unittest -v tests.test_cast_float_contracts
+
+test-cast-float-fresh: bootstrap3 nano_virt nano_vm nvm2c nvm2c-runtime $(BIN_DIR)/nanoisa
+	NANO_NATIVE_TEST_CC="$(CC)" NANO_CAST_FLOAT_COMPILER=$(CURDIR)/$(NANOC_STAGE1) python3 -m unittest -v tests.test_cast_float_contracts.SourceCastFloatContracts
+	NANO_NATIVE_TEST_CC="$(CC)" NANO_CAST_FLOAT_COMPILER=$(CURDIR)/$(NANOC_STAGE2) python3 -m unittest -v tests.test_cast_float_contracts.SourceCastFloatContracts
+
+.PHONY: test-format-source-contracts test-format-source-fresh
+test-format-source-contracts: $(BIN_DIR)/nanoc_match_or_source nano_virt nano_vm nvm2c nvm2c-runtime $(BIN_DIR)/nanoisa
+	python3 -m unittest -v tests.test_format_source_contracts
+
+test-format-source-fresh: bootstrap3 nano_vm nvm2c nvm2c-runtime
+	NANO_FORMAT_COMPILER=$(CURDIR)/$(NANOC_STAGE1) python3 -m unittest -v tests.test_format_source_contracts.SourceFormatContracts
+	NANO_FORMAT_COMPILER=$(CURDIR)/$(NANOC_STAGE2) python3 -m unittest -v tests.test_format_source_contracts.SourceFormatContracts
+
+# I run my original array arithmetic fixture and boundaries through each producer.
+.PHONY: test-array-arithmetic-cseed test-array-arithmetic-contracts test-array-arithmetic-fresh
+test-array-arithmetic-cseed: $(COMPILER_C) nano_virt nano_vm nvm2c nvm2c-runtime nanoisa_dump
+	python3 -m unittest -v tests.test_array_arithmetic_contracts.CSeedArrayArithmetic
+
+test-array-arithmetic-contracts: test-array-arithmetic-cseed $(BIN_DIR)/nanoc_match_or_source
+	python3 -m unittest -v tests.test_array_arithmetic_contracts.NanoSourceArrayArithmetic
+
+test-array-arithmetic-fresh: bootstrap3 nano_vm nvm2c nvm2c-runtime nanoisa_dump
+	NANO_ARRAY_ARITHMETIC_COMPILER=$(CURDIR)/$(NANOC_STAGE1) python3 -m unittest -v tests.test_array_arithmetic_contracts.NanoSourceArrayArithmetic
+	NANO_ARRAY_ARITHMETIC_COMPILER=$(CURDIR)/$(NANOC_STAGE2) python3 -m unittest -v tests.test_array_arithmetic_contracts.NanoSourceArrayArithmetic
+
 # I exercise my original sorting fixture through both seeds and my Nano source compiler.
-.PHONY: test-array-sort-contracts test-array-sort-fresh test-array-sort-checker
-test-array-sort-contracts: $(BIN_DIR)/nanoc_match_or_source nano_virt nano_vm nvm2c nvm2c-runtime $(BIN_DIR)/nanoisa
-	@python3 -m unittest -v tests.test_array_sort_contracts.CSeedSortContracts \
-		tests.test_array_sort_contracts.NanoSourceSortContracts tests.test_array_sort_contracts.RawSortContracts
+.PHONY: test-array-sort-cseed test-array-sort-contracts test-array-sort-fresh test-array-sort-checker
+test-array-sort-cseed: $(COMPILER_C) nano_virt nano_vm nvm2c nvm2c-runtime
+	@python3 -m unittest -v tests.test_array_sort_contracts.CSeedSortContracts
+
+test-array-sort-contracts: test-array-sort-cseed $(BIN_DIR)/nanoc_match_or_source $(BIN_DIR)/nanoisa
+	@python3 -m unittest -v tests.test_array_sort_contracts.NanoSourceSortContracts tests.test_array_sort_contracts.RawSortContracts
 
 test-array-sort-fresh: bootstrap3 nano_virt nano_vm nvm2c nvm2c-runtime
 	@python3 -m unittest -v tests.test_array_sort_contracts.Stage1SortContracts \
@@ -5062,6 +5195,10 @@ test-array-sort-checker: $(COMPILER_C)
 	NANO_SHADOW_TRACE=1 $(BOOTSTRAP_ENV) $(TIMEOUT_CMD) $(COMPILER_C) \
 		$(SRC_NANO_DIR)/typecheck_driver.nano --keep-c -o .test_output/array-sort-checker/checker
 	$(TIMEOUT_CMD) .test_output/array-sort-checker/checker
+
+.PHONY: test-environment-contracts
+test-environment-contracts: $(BIN_DIR)/nanoc_match_or_source nano_virt nano_vm nvm2c nvm2c-runtime $(BIN_DIR)/nanoisa
+	@python3 -m unittest -v tests.test_environment_contracts
 
 .PHONY: test-async-cseed-contracts test-async-source-contracts
 test-async-cseed-contracts: nano_virt nano_vm nvm2c nvm2c-runtime
@@ -5075,6 +5212,11 @@ test-direct-function-import-visibility: $(BIN_DIR)/nanoc_match_or_source nano_vi
 	@python3 -m unittest -v tests.test_direct_function_import_visibility
 
 test-units: test-nanoisa-emit-driver
+
+.PHONY: test-byte-alias-contracts
+test-byte-alias-contracts: $(BIN_DIR)/nanoc_match_or_source nano_virt nano_vm nvm2c nanoisa_dump nvm2c-runtime
+	@python3 -m unittest -v tests.test_byte_alias_contracts
+test-units: test-byte-alias-contracts
 
 # #1105: checked U8/INT scalar arithmetic promotion through the source NanoISA emitter.
 test-units: test-u8-scalar-arithmetic-source
@@ -5206,10 +5348,11 @@ test-cseed-union-array: $(COMPILER_C)
 
 .PHONY: test-cseed-record-for
 test-units: test-cseed-record-for
-test-cseed-record-for: $(COMPILER_C)
+test-cseed-record-for: $(COMPILER_C) $(OBJ_DIR)/test_eval_scalar_callable_allocations
 	@work=$$(mktemp -d) && trap 'rm -rf "$$work"' EXIT && \
 		$(COMPILER_C) tests/fixtures/record_for.nano -o "$$work/record_for" && \
 		"$$work/record_for"
+	@$(OBJ_DIR)/test_eval_scalar_callable_allocations $(SCALAR_CALLABLE_LIVE_LIMIT) --record-for-in
 
 .PHONY: test-selected-variant-patterns
 test-selected-variant-patterns: bootstrap
@@ -6562,7 +6705,7 @@ test-selfhost-json-artifacts: bootstrap3 nano_virt nano_vm nanoisa_dump nvm2c nv
 test-units: test-selfhost-json-artifacts
 
 .PHONY: test-native-byte-arrays
-test-native-byte-arrays: nano_vm nanoisa_dump nvm2c
+test-native-byte-arrays: nano_vm nanoisa_dump nvm2c nvm2c-runtime
 	ASAN_OPTIONS=halt_on_error=1 python3 -m unittest -v tests.test_native_byte_arrays
 test-units: test-native-byte-arrays
 
@@ -7319,6 +7462,7 @@ test-owned-effect-c-source: nano_virt nano_vm nvm2c
 # recipes and shared private harness profiles. I also run my relink fixture.
 .PHONY: check-fast
 check-fast:
+	python3 scripts/gen_reserved_builtins.py --check
 	python3 scripts/fast_gate.py $(FAST_GATE_ARGS)
 	python3 -m unittest tests.test_bootstrap_tools
 

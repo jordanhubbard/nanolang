@@ -1696,9 +1696,10 @@ static ASTNode *parse_primary(Stage1Parser *p) {
             bool looks_like_spread = first_tok && second_tok &&
                 first_tok->token_type == TOKEN_DOT &&
                 second_tok->token_type == TOKEN_DOT;
-            bool looks_like_struct_literal = looks_like_spread || (first_tok && second_tok &&
-                first_tok->token_type == TOKEN_IDENTIFIER &&
-                second_tok->token_type == TOKEN_COLON);
+            bool looks_like_empty_record = first_tok && first_tok->token_type == TOKEN_RBRACE;
+            bool looks_like_struct_literal = looks_like_empty_record || looks_like_spread ||
+                (first_tok && second_tok && first_tok->token_type == TOKEN_IDENTIFIER &&
+                 second_tok->token_type == TOKEN_COLON);
             
             if (looks_like_struct_literal) {
                 /* Parse anonymous struct literal, possibly with spread: {..base, field: val} */
@@ -3184,6 +3185,8 @@ static ASTNode *parse_statement(Stage1Parser *p) {
     ASTNode *node;
 
     Token *following = peek_token(p, 1);
+    if (tok->token_type == TOKEN_LBRACE && following && following->token_type == TOKEN_RBRACE)
+        return parse_block(p);
     bool is_flow = tok->token_type == TOKEN_IDENTIFIER && !strcmp(tok->value, "flow") &&
                    following && following->token_type == TOKEN_LBRACE;
     switch (is_flow ? TOKEN_PAR : tok->token_type) {
@@ -6265,6 +6268,11 @@ void free_ast(ASTNode *node) {
             break;
         case AST_FUNCTION:
             free(node->as.function.name);
+            for (int i = 0; i < node->as.function.capture_count; i++) {
+                free(node->as.function.captures[i].name);
+                free_payload_type_info(node->as.function.captures[i].type_info);
+            }
+            free(node->as.function.captures);
             for (int i = 0; i < node->as.function.param_count; i++) {
                 free(node->as.function.params[i].name);
                 if (node->as.function.params[i].struct_type_name) {
@@ -6336,6 +6344,7 @@ void free_ast(ASTNode *node) {
             break;
         case AST_OPAQUE_TYPE:
             free(node->as.opaque_type.name);
+            free(node->as.opaque_type.bound_name);
             break;
         case AST_TUPLE_LITERAL:
             for (int i = 0; i < node->as.tuple_literal.element_count; i++) {

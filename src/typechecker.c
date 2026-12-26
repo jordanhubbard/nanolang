@@ -52,6 +52,49 @@ typedef struct {
 static _Thread_local TypeChecker *active_statement_checker;
 static _Thread_local ASTNode *active_lexical_scope;
 
+typedef struct CaptureCheck {
+    struct CaptureCheck *outer;
+    ASTNode *function;
+    int first_local;
+} CaptureCheck;
+
+static _Thread_local CaptureCheck *active_capture_check;
+
+/* I record a free binding in every intervening lambda that must carry it. */
+static void check_lexical_capture(Environment *env, Symbol *binding) {
+    if (!active_capture_check || !binding || binding->is_global ||
+        binding->global_declaration || binding->from_c_header || !binding->def_line)
+        return;
+    int index = (int)(binding - env->symbols);
+    for (CaptureCheck *check = active_capture_check;
+         check && index < check->first_local; check = check->outer) {
+        ASTNode *function = check->function;
+        int count = function->as.function.capture_count;
+        LexicalCapture *captures = function->as.function.captures;
+        int i = 0;
+        while (i < count && strcmp(captures[i].name, binding->name)) i++;
+        env->needs_legacy_capture_ffi = true;
+        if (i < count) continue;
+        captures = realloc(captures, (size_t)(count + 1) * sizeof(*captures));
+        if (!captures) {
+            fprintf(stderr, "I cannot allocate my lexical capture list.\n");
+            exit(EXIT_FAILURE);
+        }
+        captures[count] = (LexicalCapture){
+            .name = strdup(binding->name),
+            .type = binding->type,
+            .type_info = copy_payload_type_info(binding->type_info),
+            .is_mut = binding->is_mut,
+        };
+        if (!captures[count].name) {
+            fprintf(stderr, "I cannot retain my lexical capture name.\n");
+            exit(EXIT_FAILURE);
+        }
+        function->as.function.captures = captures;
+        function->as.function.capture_count++;
+    }
+}
+
 static char *typeinfo_to_monomorphized_generic_name(TypeInfo *info);
 
 char *typeinfo_to_generic_arg_name(TypeInfo *param) {
@@ -339,6 +382,11 @@ const char *get_struct_type_name(ASTNode *expr, Environment *env);
 static StructDef *canonical_record(Environment *env, const char *name);
 static FunctionSignature *function_result_signature(ASTNode *call, Environment *env);
 
+static bool unbound_array_removal(const Function *function, const char *name) {
+    return (!function || (!function->body && !function->is_extern && !function->params)) &&
+           (!strcmp(name, "array_pop") || !strcmp(name, "array_remove_at"));
+}
+
 static TypeInfo *try_get_expr_type_info(ASTNode *expr, Environment *env) {
     if (!expr) return NULL;
     if (expr->type == AST_EFFECT_OP) {
@@ -429,7 +477,18 @@ static TypeInfo *try_get_expr_type_info(ASTNode *expr, Environment *env) {
             TypeInfo *array = try_get_expr_type_info(expr->as.call.args[0], env);
             if (array && array->base_type == TYPE_ARRAY) return array->element_type;
         }
-        Function *func = env_get_function_at(env, expr->as.call.name, expr->line, expr->column);
+        const char *name = expr->as.call.name;
+        Function *func = env_get_function_at(env, name, expr->line, expr->column);
+        if (!expr->as.call.func_expr && unbound_array_removal(func, name) &&
+            !env_get_var_visible_at(env, name, expr->line, expr->column)) {
+            bool pop = !strcmp(name, "array_pop");
+            if (expr->as.call.arg_count == (pop ? 1 : 2)) {
+                TypeInfo *receiver = try_get_expr_type_info(expr->as.call.args[0], env);
+                if (receiver && receiver->base_type == TYPE_ARRAY)
+                    return pop ? receiver->element_type : receiver;
+            }
+            return NULL;
+        }
         if (func && func->return_type_info) return func->return_type_info;
     }
     return NULL;
@@ -618,8 +677,8 @@ static bool types_match(Type t1, Type t2) {
 /* I resolve nominal annotations before selecting array operations. */
 static Type resolved_array_element(Type element, const char *name, Environment *env) {
     if (element == TYPE_STRUCT && name) {
-        if (env_get_enum(env, name)) return TYPE_ENUM;
-        if (env_get_union(env, name)) return TYPE_UNION;
+        if (env_get_annotation_enum(env, name)) return TYPE_ENUM;
+        if (env_get_annotation_union(env, name)) return TYPE_UNION;
     }
     return element;
 }
@@ -806,13 +865,45 @@ static const char *array_record_name(ASTNode *array, Environment *env) {
     return NULL;
 }
 
+/* I supply a declared context only to an anonymous record expression. */
+static bool retain_anonymous_record_context(Environment *env, const char *name, ASTNode *value) {
+    if (!value || value->type != AST_STRUCT_LITERAL || value->as.struct_literal.struct_name ||
+        value->as.struct_literal.spread_source || !name) return true;
+    StructDef *record = env_get_struct(env, name);
+    if (!record || record->is_extern) return true;
+    char *identity = strdup(name);
+    if (!identity) {
+        emit_context_error("E001 TYPE MISMATCH", value->line, value->column, 1,
+            "I could not retain the declared anonymous record identity.",
+            "Provide enough memory to retain the checked context.");
+        return false;
+    }
+    value->as.struct_literal.struct_name = identity;
+    return true;
+}
+
 /* I compare declarations, including their module identity, at array boundaries. */
 static bool check_record_array_contract(Environment *env, Type type, Type element,
                                          const char *name, ASTNode *value) {
     if (type != TYPE_ARRAY || element != TYPE_STRUCT || !name || !value) return true;
     StructDef *expected = env_get_struct(env, name);
     if (!expected) return true; /* Enum and formal-generic contexts have other rules. */
-    if (value->type == AST_ARRAY_LITERAL && value->as.array_literal.element_count == 0) return true;
+    if (value->type == AST_ARRAY_LITERAL) {
+        for (int i = 0; i < value->as.array_literal.element_count; ++i) {
+            ASTNode *child = value->as.array_literal.elements[i];
+            if (!retain_anonymous_record_context(env, name, child)) return false;
+            const char *child_name = get_struct_type_name(child, env);
+            if (!child_name || env_get_struct(env, child_name) != expected) {
+                emit_context_error("E001 TYPE MISMATCH", child->line, child->column, 1,
+                    "I require every record array element to retain its declared nominal identity.",
+                    "Match the array element declaration, including its module identity.");
+                return false;
+            }
+        }
+        value->as.array_literal.element_type = TYPE_STRUCT;
+        value->as.array_literal.has_element_annotation = true;
+        return true;
+    }
     const char *actual_name = array_record_name(value, env);
     StructDef *actual = actual_name ? env_get_struct(env, actual_name) : NULL;
     if (actual == expected) return true;
@@ -824,6 +915,13 @@ static bool check_record_array_contract(Environment *env, Type type, Type elemen
 
 static void check_concrete_union_arrays(Environment *, const TypeInfo *, ASTNode *, unsigned);
 static Type check_expression_with_context(ASTNode *, Environment *, const TypeInfo *, unsigned);
+typedef struct {
+    TypeInfo *type;
+    bool infer_empty;
+} MatchArrayInfo;
+
+static Type check_expression_with_match_array(ASTNode *, Environment *, const TypeInfo *,
+                                              unsigned, MatchArrayInfo *);
 
 /* I retain fixed union field contracts without resolving formal parameters here. */
 static void check_union_field_contract(Environment *env, UnionDef *def,
@@ -853,7 +951,7 @@ static void register_native_union_context_normalized(Environment *env, const Typ
     register_native_union_context(env, info->element_type, depth + 1);
     for (int i = 0; info->type_params && i < info->type_param_count; ++i)
         register_native_union_context(env, info->type_params[i], depth + 1);
-    UnionDef *def = info->generic_name ? env_get_union(env, info->generic_name) : NULL;
+    UnionDef *def = info->generic_name ? env_get_annotation_union(env, info->generic_name) : NULL;
     if (!def || !def->generic_param_count || def->generic_param_count != info->type_param_count) return;
     char **names = calloc((size_t)info->type_param_count, sizeof(char*));
     if (!names) return;
@@ -897,11 +995,12 @@ static void register_native_union_context(Environment *env, const TypeInfo *info
 /* I resolve payload annotations and retain owned constructor context. */
 static bool indirect_argument_matches(ASTNode *, Environment *, const TypeInfo *, Type, int);
 
-/* I pass the context through the value paths of control-flow expressions. */
-static bool context_follows_value_paths(const ASTNode *value) {
+/* I pass the context to expressions that check their own result paths. */
+static bool expression_checks_result_context(ASTNode *value, Environment *env) {
     return value->type == AST_IF || value->type == AST_COND ||
            value->type == AST_MATCH || value->type == AST_BLOCK ||
-           value->type == AST_RETURN;
+           value->type == AST_RETURN ||
+           !strcmp(env_array_operation(env, value), "array_concat");
 }
 
 static void check_concrete_union_arrays(Environment *env, const TypeInfo *expected,
@@ -929,7 +1028,7 @@ static void check_concrete_union_arrays(Environment *env, const TypeInfo *expect
             "I cannot resolve this deeply nested payload context.", "Reduce the nesting depth.");
         return;
     }
-    if (context_follows_value_paths(value)) {
+    if (expression_checks_result_context(value, env)) {
         check_expression_with_context(value, env, expected, depth);
         return;
     }
@@ -992,7 +1091,7 @@ static void check_concrete_union_arrays(Environment *env, const TypeInfo *expect
             }
         }
         if (element->base_type == TYPE_STRUCT &&
-            (!element->generic_name || !env_get_union(env, element->generic_name)))
+            (!element->generic_name || !env_get_annotation_union(env, element->generic_name)))
             check_record_array_contract(env, TYPE_ARRAY, TYPE_STRUCT, element->generic_name, value);
         else if (value->type == AST_ARRAY_LITERAL) {
             for (int i = 0; i < value->as.array_literal.element_count; ++i)
@@ -1032,7 +1131,7 @@ static void check_concrete_union_arrays(Environment *env, const TypeInfo *expect
         if (value->type != AST_ARRAY_LITERAL && !generic_contains(env, expected, 0)) {
             const TypeInfo *leaf = element;
             while (leaf && leaf->base_type == TYPE_ARRAY) leaf = leaf->element_type;
-            if (leaf && leaf->generic_name && env_get_union(env, leaf->generic_name)) {
+            if (leaf && leaf->generic_name && env_get_annotation_union(env, leaf->generic_name)) {
                 TypeInfo *actual = copy_payload_type_info(try_get_expr_type_info(value, env));
                 TypeInfo *wanted = copy_payload_type_info(expected);
                 if (actual && wanted && generic_normalize_nominals(env, actual, 0) &&
@@ -1047,7 +1146,7 @@ static void check_concrete_union_arrays(Environment *env, const TypeInfo *expect
         return;
     }
     if (!expected->generic_name) return;
-    UnionDef *def = env_get_union(env, expected->generic_name);
+    UnionDef *def = env_get_annotation_union(env, expected->generic_name);
     if (!def) return;
     if (value->type != AST_UNION_CONSTRUCT && value->type != AST_STRUCT_LITERAL &&
         !generic_contains(env, expected, 0)) {
@@ -1238,8 +1337,10 @@ const char *get_struct_type_name(ASTNode *expr, Environment *env) {
         }
         
         case AST_TUPLE_INDEX: {
-            TypeInfo *info = try_get_expr_type_info(expr,env);
-            return info ? info->generic_name : NULL;
+            TypeInfo *tuple = try_get_expr_type_info(expr->as.tuple_index.tuple, env);
+            TypeInfo fallback;
+            const TypeInfo *element = tuple_element_info(tuple, expr->as.tuple_index.index, &fallback);
+            return element ? element->generic_name : NULL;
         }
         case AST_MODULE_QUALIFIED_CALL: {
             TypeInfo *info = try_get_expr_type_info(expr, env);
@@ -1253,6 +1354,12 @@ const char *get_struct_type_name(ASTNode *expr, Environment *env) {
             if (!expr->as.call.func_expr && expr->as.call.name && expr->as.call.arg_count == 2 &&
                 (!strcmp(expr->as.call.name, "at") || !strcmp(expr->as.call.name, "array_get")))
                 return array_record_name(expr->as.call.args[0], env);
+            if (expr->as.call.name && !strcmp(expr->as.call.name, "array_pop")) {
+                TypeInfo *info = try_get_expr_type_info(expr, env);
+                if (info && (info->base_type == TYPE_STRUCT || info->base_type == TYPE_UNION ||
+                             info->base_type == TYPE_ENUM))
+                    return info->generic_name;
+            }
             /* Check if return_struct_type_name was set by type checker (for generic list get) */
             if (expr->as.call.return_struct_type_name) {
                 return expr->as.call.return_struct_type_name;
@@ -1372,7 +1479,7 @@ const char *get_struct_type_name(ASTNode *expr, Environment *env) {
             for (int i = 0; i < sdef->field_count; i++) {
                 if (strcmp(sdef->field_names[i], expr->as.field_access.field_name) == 0) {
                     TypeInfo *info = sdef->field_type_info ? sdef->field_type_info[i] : NULL;
-                    if (info && info->generic_name && env_get_union(env, info->generic_name))
+                    if (info && info->generic_name && env_get_annotation_union(env, info->generic_name))
                         return info->generic_name;
                     /* Check if this field is a struct/union type */
                     if ((sdef->field_types[i] == TYPE_STRUCT || sdef->field_types[i] == TYPE_UNION || sdef->field_types[i] == TYPE_ENUM) &&
@@ -1503,8 +1610,26 @@ Type filter_predicate_element_type(ASTNode *callback, Environment *env) {
     return arity == 1 && result == TYPE_BOOL ? argument : TYPE_UNKNOWN;
 }
 
+/* I identify builtins whose result uses the first array's storage kind. */
+static bool array_keeps_receiver_elements(const char *name) {
+    return !strcmp(name, "array_slice") || !strcmp(name, "array_reverse") ||
+           !strcmp(name, "array_remove_at");
+}
+
+static TypeInfo *copy_generic_argument_info(ASTNode *expr, Environment *env, unsigned depth);
+
 static Type infer_array_element_type(ASTNode *array_expr, Environment *env) {
     if (!array_expr) return TYPE_UNKNOWN;
+    if (array_expr->type == AST_PREFIX_OP && array_expr->as.prefix_op.has_exact_array_arithmetic_kind)
+        return array_expr->as.prefix_op.exact_array_arithmetic_kind;
+    if (array_expr->type == AST_IF || array_expr->type == AST_COND || array_expr->type == AST_BLOCK) {
+        TypeInfo *info = copy_generic_argument_info(array_expr, env, 0);
+        Type element = info && info->base_type == TYPE_ARRAY && info->element_type
+            ? resolved_array_element(info->element_type->base_type, info->element_type->generic_name, env)
+            : TYPE_UNKNOWN;
+        free_payload_type_info(info);
+        return element;
+    }
     if (array_expr->type == AST_CALL && !array_expr->as.call.func_expr &&
         array_expr->as.call.name && !strcmp(array_expr->as.call.name, "array_new") &&
         array_expr->as.call.arg_count == 2)
@@ -1521,14 +1646,18 @@ static Type infer_array_element_type(ASTNode *array_expr, Environment *env) {
         Type argument;
         return map_callback_type(array_expr->as.call.args[1], env, &arity, &argument);
     }
-    /* filter and array_slice preserve their source array's element type. */
+    /* I recover the element kind of operations that preserve the receiver. */
     if (array_expr->type == AST_CALL && !array_expr->as.call.func_expr &&
         array_expr->as.call.name && array_expr->as.call.arg_count >= 1) {
         const char *name = array_expr->as.call.name;
-        bool keeps_source = (!strcmp(env_array_operation(env, array_expr), "filter") && array_expr->as.call.arg_count == 2) ||
-                            (!strcmp(name, "array_slice") && array_expr->as.call.arg_count >= 2);
-        if (keeps_source)
+        if (!strcmp(env_array_operation(env, array_expr), "filter") && array_expr->as.call.arg_count == 2)
             return infer_array_element_type(array_expr->as.call.args[0], env);
+        if (array_keeps_receiver_elements(name) &&
+            !env_get_var_visible_at(env, name, array_expr->line, array_expr->column)) {
+            Function *function = env_get_function_at(env, name, array_expr->line, array_expr->column);
+            if (!function || (!function->body && !function->is_extern))
+                return infer_array_element_type(array_expr->as.call.args[0], env);
+        }
     }
     TypeInfo *info = try_get_expr_type_info(array_expr, env);
     if (info && info->base_type == TYPE_ARRAY && info->element_type)
@@ -1539,10 +1668,13 @@ static Type infer_array_element_type(ASTNode *array_expr, Environment *env) {
         const char *name = array_expr->as.call.name;
         Function *producer = env_get_function_at(env, name, array_expr->line, array_expr->column);
         if (!env_get_var_visible_at(env, name, array_expr->line, array_expr->column) &&
-            (!producer || (!producer->body && !producer->is_extern)) &&
-            (!strcmp(name, "bytes_from_string") || !strcmp(name, "file_read_bytes")))
-            return TYPE_U8;
-        if (producer && producer->return_type == TYPE_ARRAY)
+            (!producer || (!producer->body && !producer->is_extern))) {
+            if (!strcmp(name, "bytes_from_string") || !strcmp(name, "file_read_bytes"))
+                return TYPE_U8;
+            if (!strcmp(name, "str_split") || !strcmp(name, "fs_walkdir") || !strcmp(name, "process_run"))
+                return TYPE_STRING;
+        }
+        if (producer && (producer->body || producer->is_extern) && producer->return_type == TYPE_ARRAY)
             return resolved_array_element(producer->return_element_type, producer->return_struct_type_name, env);
     }
     if (array_expr->type == AST_MODULE_QUALIFIED_CALL) {
@@ -1598,13 +1730,131 @@ static Type infer_array_element_type(ASTNode *array_expr, Environment *env) {
     return TYPE_UNKNOWN;
 }
 
+static Type default_empty_array_element(ASTNode *expr, Type element) {
+    /* I emit an unannotated empty literal with INT element storage. */
+    if (element == TYPE_UNKNOWN && expr->type == AST_ARRAY_LITERAL &&
+        expr->as.array_literal.element_count == 0)
+        return TYPE_INT;
+    return element;
+}
+
 static FunctionSignature *copy_callable_signature(ASTNode *value, Environment *env);
+static bool reduce_types_exact(const TypeInfo *a, const TypeInfo *b, Environment *env, unsigned depth);
+
+static TypeInfo *copy_argument_info(ASTNode *, Environment *, unsigned, bool);
+
+/* I take ownership of the arm type. A contextual empty literal has no element type yet. */
+static bool join_array_value_info(TypeInfo **joined, TypeInfo *arm, Environment *env,
+                                  bool infer_empty) {
+    if (!arm || arm->base_type != TYPE_ARRAY) {
+        free_payload_type_info(arm);
+        return false;
+    }
+    if (!*joined || (infer_empty && !(*joined)->element_type)) {
+        free_payload_type_info(*joined);
+        *joined = arm;
+        return true;
+    }
+    bool valid = (infer_empty && !arm->element_type) || reduce_types_exact(*joined, arm, env, 0);
+    free_payload_type_info(arm);
+    return valid;
+}
+
+/* I require one complete array identity across the arms that yield a value. */
+static TypeInfo *copy_conditional_array_info(ASTNode *expr, Environment *env, unsigned depth,
+                                            bool infer_empty) {
+    ASTNode *then_branch;
+    ASTNode **arms;
+    int count;
+    ASTNode *last;
+    if (expr->type == AST_IF) {
+        then_branch = expr->as.if_stmt.then_branch;
+        arms = &then_branch;
+        count = 1;
+        last = expr->as.if_stmt.else_branch;
+    } else {
+        arms = expr->as.cond_expr.values;
+        count = expr->as.cond_expr.clause_count;
+        last = expr->as.cond_expr.else_value;
+    }
+    TypeInfo *joined = NULL;
+    for (int i = 0; i <= count; ++i) {
+        ASTNode *arm = i == count ? last : arms[i];
+        if (ast_always_returns(arm)) continue;
+        TypeInfo *info = copy_argument_info(arm, env, depth + 1, infer_empty);
+        if (!join_array_value_info(&joined, info, env, infer_empty)) {
+            free_payload_type_info(joined);
+            return NULL;
+        }
+    }
+    return joined;
+}
 
 /* I own complete generic argument annotations, including nested array identity. */
 static TypeInfo *copy_generic_argument_info(ASTNode *expr, Environment *env, unsigned depth) {
+    return copy_argument_info(expr, env, depth, false);
+}
+
+static TypeInfo *copy_argument_info(ASTNode *expr, Environment *env, unsigned depth, bool infer_empty) {
     if (!expr || depth > 128) return NULL;
-    Type type = check_expression(expr, env);
-    TypeInfo *known = try_get_expr_type_info(expr, env);
+    if (infer_empty && expr->type == AST_ARRAY_LITERAL && !expr->as.array_literal.element_count) {
+        TypeInfo *array = calloc(1, sizeof *array);
+        if (array) array->base_type = TYPE_ARRAY;
+        return array;
+    }
+    if (infer_empty && expr->type != AST_MATCH && expr->type != AST_IF &&
+        expr->type != AST_COND && expr->type != AST_BLOCK) {
+        TypeInfo *info = copy_generic_argument_info(expr, env, depth);
+        if (info && info->base_type == TYPE_ARRAY && !info->element_type) {
+            free_payload_type_info(info);
+            return NULL;
+        }
+        return info;
+    }
+    Type type;
+    if (expr->type == AST_MATCH) {
+        MatchArrayInfo match_array = {.infer_empty = infer_empty};
+        type = check_expression_with_match_array(expr, env, NULL, depth, &match_array);
+        if (type == TYPE_ARRAY) return match_array.type;
+        free_payload_type_info(match_array.type);
+    } else {
+        type = check_expression(expr, env);
+    }
+    if (type == TYPE_ARRAY && (expr->type == AST_IF || expr->type == AST_COND))
+        return copy_conditional_array_info(expr, env, depth, infer_empty);
+    if (type == TYPE_ARRAY && expr->type == AST_BLOCK && expr->as.block.count > 0)
+        return copy_argument_info(expr->as.block.statements[expr->as.block.count - 1],
+                                  env, depth + 1, infer_empty);
+
+    ASTNode *initializer = NULL;
+    if (type == TYPE_ARRAY && expr->type == AST_CALL && !expr->as.call.func_expr &&
+        expr->as.call.name && expr->as.call.arg_count > 0 &&
+        !env_get_var_visible_at(env, expr->as.call.name, expr->line, expr->column)) {
+        const char *name = expr->as.call.name;
+        Function *function = env_get_function_at(env, name, expr->line, expr->column);
+        if (!function || (!function->body && !function->is_extern)) {
+            if (expr->as.call.arg_count == 2 &&
+                (!strcmp(name, "at") || !strcmp(name, "array_get"))) {
+                TypeInfo *outer = copy_generic_argument_info(expr->as.call.args[0], env, depth + 1);
+                TypeInfo *inner = outer && outer->base_type == TYPE_ARRAY
+                    ? copy_payload_type_info(outer->element_type) : NULL;
+                free_payload_type_info(outer);
+                if (inner) return inner;
+            }
+            if (!strcmp(name, "array_push") && expr->as.call.arg_count == 2) {
+                ASTNode *receiver = expr->as.call.args[0];
+                if (receiver->type != AST_ARRAY_LITERAL || receiver->as.array_literal.element_count ||
+                    receiver->as.array_literal.has_element_annotation)
+                    return copy_generic_argument_info(receiver, env, depth + 1);
+                initializer = expr->as.call.args[1];
+            }
+            if (array_keeps_receiver_elements(name))
+                return copy_generic_argument_info(expr->as.call.args[0], env, depth + 1);
+            if (!strcmp(name, "array_new") && expr->as.call.arg_count == 2)
+                initializer = expr->as.call.args[1];
+        }
+    }
+    TypeInfo *known = initializer ? NULL : try_get_expr_type_info(expr, env);
     if (known && known->base_type == type) return copy_payload_type_info(known);
     if (known && type == TYPE_UNION && (known->base_type == TYPE_STRUCT || known->base_type == TYPE_GENERIC)) {
         TypeInfo *copy = copy_payload_type_info(known);
@@ -1626,9 +1876,8 @@ static TypeInfo *copy_generic_argument_info(ASTNode *expr, Environment *env, uns
             if (info->element_type && expr->as.array_literal.has_element_annotation &&
                 expr->as.array_literal.element_type == TYPE_U8 && info->element_type->base_type == TYPE_INT)
                 info->element_type->base_type = TYPE_U8;
-        } else if (expr->type == AST_CALL && !expr->as.call.func_expr && expr->as.call.name &&
-                   expr->as.call.arg_count == 2 && !strcmp(expr->as.call.name, "array_new")) {
-            info->element_type = copy_generic_argument_info(expr->as.call.args[1], env, depth + 1);
+        } else if (initializer) {
+            info->element_type = copy_generic_argument_info(initializer, env, depth + 1);
         } else {
             Type element = infer_array_element_type(expr, env);
             if (element != TYPE_UNKNOWN && element != TYPE_ARRAY) {
@@ -1665,37 +1914,45 @@ static StructDef *canonical_record(Environment *env, const char *name) {
     return env_get_struct(env, name);
 }
 
-/* I keep the declared nominal record identity at a return boundary through
- * literals, locals, forwarded calls and if/cond/block value arms. An arm whose
- * record identity I cannot name is left to the existing checks. */
-static bool return_record_identity_matches(Environment *env, Type declared_type,
+/* I keep the declared nominal record identity through projections, calls and
+ * continuing value arms. I leave unnamed values to the existing checks. */
+static bool record_identity_matches(Environment *env, Type declared_type,
                                            const char *declared_name, ASTNode *value, unsigned depth) {
     if (declared_type != TYPE_STRUCT || !declared_name || !value || depth > 128) return true;
-    if (env_get_opaque_type(env, declared_name) || env_get_union(env, declared_name) ||
-        env_get_enum(env, declared_name)) return true;
+    if (env_get_opaque_type(env, declared_name) || env_get_annotation_union(env, declared_name) ||
+        env_get_annotation_enum(env, declared_name)) return true;
     const StructDef *declared = canonical_record(env, declared_name);
     if (!declared) return true;
     switch (value->type) {
         case AST_IF:
             if (!value->as.if_stmt.else_branch) return true;
-            return return_record_identity_matches(env, declared_type, declared_name, value->as.if_stmt.then_branch, depth + 1) &&
-                   return_record_identity_matches(env, declared_type, declared_name, value->as.if_stmt.else_branch, depth + 1);
+            return record_identity_matches(env, declared_type, declared_name, value->as.if_stmt.then_branch, depth + 1) &&
+                   record_identity_matches(env, declared_type, declared_name, value->as.if_stmt.else_branch, depth + 1);
         case AST_COND:
             for (int i = 0; i < value->as.cond_expr.clause_count; ++i)
-                if (!return_record_identity_matches(env, declared_type, declared_name, value->as.cond_expr.values[i], depth + 1))
+                if (!record_identity_matches(env, declared_type, declared_name, value->as.cond_expr.values[i], depth + 1))
                     return false;
-            return return_record_identity_matches(env, declared_type, declared_name, value->as.cond_expr.else_value, depth + 1);
+            return record_identity_matches(env, declared_type, declared_name, value->as.cond_expr.else_value, depth + 1);
+        case AST_MATCH:
+            for (int i = 0; i < value->as.match_expr.arm_count; ++i) {
+                ASTNode *arm = value->as.match_expr.arm_bodies[i];
+                if (!ast_always_returns(arm) &&
+                    !record_identity_matches(env, declared_type, declared_name, arm, depth + 1))
+                    return false;
+            }
+            return true;
         case AST_BLOCK:
             if (value->as.block.count <= 0) return true;
-            return return_record_identity_matches(env, declared_type, declared_name,
+            return record_identity_matches(env, declared_type, declared_name,
                 value->as.block.statements[value->as.block.count - 1], depth + 1);
         case AST_RETURN:
-            return return_record_identity_matches(env, declared_type, declared_name, value->as.return_stmt.value, depth + 1);
+            return record_identity_matches(env, declared_type, declared_name, value->as.return_stmt.value, depth + 1);
         case AST_STRUCT_LITERAL:
         case AST_IDENTIFIER:
         case AST_CALL:
         case AST_MODULE_QUALIFIED_CALL:
         case AST_FIELD_ACCESS:
+        case AST_TUPLE_INDEX:
             break;
         default:
             return true;
@@ -1704,6 +1961,33 @@ static bool return_record_identity_matches(Environment *env, Type declared_type,
     if (!actual_name) return true;
     const StructDef *actual = canonical_record(env, actual_name);
     return !actual || actual == declared;
+}
+
+static void check_record_binding_identity(TypeChecker *tc, ASTNode *binding, Type actual_type) {
+    ASTNode *value = binding->as.let.value;
+    if (actual_type != TYPE_STRUCT ||
+        (value->type == AST_STRUCT_LITERAL && value->as.struct_literal.spread_source)) return;
+    if (record_identity_matches(tc->env, binding->as.let.var_type, binding->as.let.type_name, value, 0)) return;
+    emit_context_error("E001 TYPE MISMATCH", binding->line, binding->column, 1,
+        "I require the declared nominal record type for this binding.",
+        "Supply a record with the binding's declared identity.");
+    tc->has_error = true;
+}
+
+/* I supply the nominal annotation that a plain record let stores outside TypeInfo. */
+static Type check_binding_value(Environment *env, ASTNode *binding) {
+    ASTNode *value = binding->as.let.value;
+    const TypeInfo *expected = binding->as.let.type_info;
+    StructDef *record = NULL;
+    if (value && value->type == AST_MATCH && binding->as.let.var_type == TYPE_STRUCT &&
+        binding->as.let.type_name)
+        record = canonical_record(env, binding->as.let.type_name);
+    TypeInfo nominal = {.base_type = TYPE_STRUCT};
+    if (record && !record->is_extern) {
+        nominal.generic_name = record->name;
+        expected = &nominal;
+    }
+    return check_expression_with_context(value, env, expected, 0);
 }
 
 /* I compare tuple contents at each declared value boundary. */
@@ -1728,7 +2012,8 @@ static bool check_tuple_contract(Environment *env, const TypeInfo *expected, AST
 
 /* Internal implementation - do not call directly */
 static Type check_expression_impl(ASTNode *expr, Environment *env,
-                                  const TypeInfo *value_context, unsigned context_depth);
+                                  const TypeInfo *value_context, unsigned context_depth,
+                                  MatchArrayInfo *match_array_info);
 
 /* I retain emission metadata without extending a local's source visibility. */
 static void bound_scope_symbols(Environment *env, int first, ASTNode *scope) {
@@ -1775,6 +2060,12 @@ Type check_expression(ASTNode *expr, Environment *env) {
 
 static Type check_expression_with_context(ASTNode *expr, Environment *env,
                                           const TypeInfo *expected, unsigned depth) {
+    return check_expression_with_match_array(expr, env, expected, depth, NULL);
+}
+
+static Type check_expression_with_match_array(ASTNode *expr, Environment *env,
+                                              const TypeInfo *expected, unsigned depth,
+                                              MatchArrayInfo *match_array_info) {
     if (!expr) return TYPE_UNKNOWN;
 
     /* Check recursion depth to prevent stack overflow */
@@ -1788,16 +2079,23 @@ static Type check_expression_with_context(ASTNode *expr, Environment *env,
     }
 
     const TypeInfo *value_context = NULL;
-    if (expected && context_follows_value_paths(expr) && expected->base_type != TYPE_FUNCTION &&
+    if (expected && expected->base_type == TYPE_STRUCT && depth <= 128 &&
+        !retain_anonymous_record_context(env, expected->generic_name, expr)) {
+        g_check_expr_depth--;
+        return TYPE_UNKNOWN;
+    }
+    if (expected && expression_checks_result_context(expr, env) && expected->base_type != TYPE_FUNCTION &&
         depth <= 128) {
         register_native_union_context(env, expected, 0);
         value_context = expected;
     } else if (expected) {
         check_concrete_union_arrays(env, expected, expr, depth);
     }
+    /* I give a resolved builtin call its result annotation for comparison. */
+    if (expr->type == AST_CALL) value_context = expected;
     bind_qualified_function_value(expr, env);
     int first_symbol = env ? env->symbol_count : 0;
-    Type result = check_expression_impl(expr, env, value_context, depth);
+    Type result = check_expression_impl(expr, env, value_context, depth, match_array_info);
     bound_scope_symbols(env, first_symbol, expr);
     g_check_expr_depth--;
     return result;
@@ -2276,9 +2574,9 @@ static TypeInfo reduce_type_view(Type type, const char *name, const TypeInfo *in
 static Type reduce_identity_kind(const TypeInfo *info, Environment *env) {
     if (info->generic_name) {
         if ((info->base_type == TYPE_STRUCT || info->base_type == TYPE_INT ||
-             info->base_type == TYPE_ENUM) && env_get_enum(env, info->generic_name))
+             info->base_type == TYPE_ENUM) && env_get_annotation_enum(env, info->generic_name))
             return TYPE_ENUM;
-        if (info->base_type == TYPE_STRUCT && env_get_union(env, info->generic_name))
+        if (info->base_type == TYPE_STRUCT && env_get_annotation_union(env, info->generic_name))
             return TYPE_UNION;
     }
     return info->base_type;
@@ -2370,6 +2668,134 @@ static bool reduce_types_exact(const TypeInfo *a, const TypeInfo *b,
         default:
             return false;
     }
+}
+
+/* I sort flat scalar storage and keep its complete element identity. */
+static Type check_array_sort_call(ASTNode *call, Environment *env, const TypeInfo *expected) {
+    if (call->as.call.arg_count != 1) {
+        emit_context_error("E003 ARITY MISMATCH", call->line, call->column, 1,
+            "I require exactly one operand for array_sort.", "Pass one flat scalar array.");
+        return TYPE_UNKNOWN;
+    }
+
+    TypeInfo *array = copy_generic_argument_info(call->as.call.args[0], env, 0);
+    TypeInfo *element = array && array->base_type == TYPE_ARRAY ? array->element_type : NULL;
+    Type kind = element ? reduce_identity_kind(element, env) : TYPE_UNKNOWN;
+    bool sortable = kind == TYPE_INT || kind == TYPE_U8 || kind == TYPE_FLOAT ||
+                    kind == TYPE_BOOL || kind == TYPE_STRING || kind == TYPE_ENUM;
+    if (!sortable || !reduce_types_exact(element, element, env, 0)) {
+        free_payload_type_info(array);
+        emit_context_error("E001 TYPE MISMATCH", call->line, call->column, 1,
+            "I require one flat scalar array operand for array_sort.",
+            "Use int, u8, float, bool, string, or a single enum as the element type.");
+        return TYPE_UNKNOWN;
+    }
+
+    if (expected && expected->base_type == TYPE_ARRAY &&
+        !reduce_types_exact(expected, array, env, 0)) {
+        free_payload_type_info(array);
+        emit_context_error("E001 TYPE MISMATCH", call->line, call->column, 1,
+            "I require the array_sort result to match the declared array element type.",
+            "Use the receiver's exact element type.");
+        return TYPE_UNKNOWN;
+    }
+
+    Type parameter = TYPE_ARRAY;
+    FunctionSignature *signature = create_function_signature(&parameter, 1, TYPE_ARRAY);
+    signature->return_type_info = array;
+    if (call->as.call.checked_signature &&
+        function_signatures_equal(call->as.call.checked_signature, signature)) {
+        free_function_signature(signature);
+    } else {
+        free_function_signature(call->as.call.checked_signature);
+        call->as.call.checked_signature = signature;
+    }
+    return TYPE_ARRAY;
+}
+
+/* I give empty value paths the chosen runtime element storage. */
+static void annotate_empty_array_values(ASTNode *expr, Type element_type) {
+    if (!expr || ast_always_returns(expr)) return;
+    switch (expr->type) {
+        case AST_ARRAY_LITERAL:
+            if (!expr->as.array_literal.element_count) {
+                expr->as.array_literal.element_type = element_type;
+                expr->as.array_literal.has_element_annotation = true;
+            }
+            break;
+        case AST_BLOCK:
+            if (expr->as.block.count > 0)
+                annotate_empty_array_values(expr->as.block.statements[expr->as.block.count - 1],
+                                            element_type);
+            break;
+        case AST_IF:
+            annotate_empty_array_values(expr->as.if_stmt.then_branch, element_type);
+            annotate_empty_array_values(expr->as.if_stmt.else_branch, element_type);
+            break;
+        case AST_COND:
+            for (int i = 0; i < expr->as.cond_expr.clause_count; i++)
+                annotate_empty_array_values(expr->as.cond_expr.values[i], element_type);
+            annotate_empty_array_values(expr->as.cond_expr.else_value, element_type);
+            break;
+        case AST_MATCH:
+            for (int i = 0; i < expr->as.match_expr.arm_count; i++)
+                annotate_empty_array_values(expr->as.match_expr.arm_bodies[i], element_type);
+            break;
+        default:
+            break;
+    }
+}
+
+/* I reuse a typed value path or result annotation to type an empty literal. */
+static Type check_array_concat_call(ASTNode *call, Environment *env, const TypeInfo *expected) {
+    if (call->as.call.arg_count != 2) {
+        emit_context_error("E003 ARITY MISMATCH", call->line, call->column, 1,
+            "I require exactly two operands for array_concat.", "Pass two arrays.");
+        return TYPE_UNKNOWN;
+    }
+
+    bool empty[2];
+    TypeInfo *operand[2];
+    for (int i = 0; i < 2; i++) {
+        operand[i] = copy_argument_info(call->as.call.args[i], env, 0, true);
+        empty[i] = operand[i] && operand[i]->base_type == TYPE_ARRAY && !operand[i]->element_type;
+    }
+    TypeInfo integer = {.base_type = TYPE_INT};
+    TypeInfo default_array = {.base_type = TYPE_ARRAY, .element_type = &integer};
+    FunctionSignature *previous = call->as.call.checked_signature;
+    const TypeInfo *array = empty[0] ? operand[1] : operand[0];
+    if (empty[0] && empty[1]) {
+        if (expected && expected->base_type == TYPE_ARRAY)
+            array = expected;
+        else
+            array = previous ? previous->return_type_info : &default_array;
+    }
+
+    bool valid = array && array->base_type == TYPE_ARRAY && reduce_types_exact(array, array, env, 0) &&
+        (empty[1] || reduce_types_exact(array, operand[1], env, 0)) &&
+        (!expected || expected->base_type != TYPE_ARRAY || reduce_types_exact(array, expected, env, 0));
+    if (valid) {
+        for (int i = 0; i < 2; i++)
+            annotate_empty_array_values(call->as.call.args[i], array->element_type->base_type);
+        Type params[] = {TYPE_ARRAY, TYPE_ARRAY};
+        FunctionSignature *signature = create_function_signature(params, 2, TYPE_ARRAY);
+        signature->return_type_info = copy_payload_type_info(array);
+        if (previous && function_signatures_equal(previous, signature)) {
+            free_function_signature(signature);
+        } else {
+            free_function_signature(previous);
+            call->as.call.checked_signature = signature;
+        }
+    }
+    free_payload_type_info(operand[0]);
+    free_payload_type_info(operand[1]);
+    if (!valid) {
+        emit_context_error("E001 TYPE MISMATCH", call->line, call->column, 1,
+            "I require matching array element types for array_concat.",
+            "Use the same element type for both operands and the result.");
+        return TYPE_UNKNOWN;
+    }
+    return TYPE_ARRAY;
 }
 
 static bool reduce_expression_matches(ASTNode *expression, const TypeInfo *expected,
@@ -2551,6 +2977,8 @@ static bool indirect_argument_matches(ASTNode *argument, Environment *env,
                                       const TypeInfo *expected, Type fallback,
                                       int depth) {
     if (depth > 128) return false;
+    if (expected && expected->base_type == TYPE_STRUCT &&
+        !retain_anonymous_record_context(env, expected->generic_name, argument)) return false;
     Type actual = check_expression(argument, env);
     if (!types_match(actual, expected ? expected->base_type : fallback)) return false;
     if (!expected) return true;
@@ -2688,6 +3116,38 @@ static bool effect_value_matches(ASTNode *value, const TypeInfo *expected,
     return effect_argument_matches(value, expected, env);
 }
 
+/* I check storage identity on every path that can reach the decoder. */
+static bool exact_byte_array_operand(ASTNode *value, Environment *env, unsigned depth) {
+    if (!value || depth > 128) return false;
+    if (ast_always_returns(value)) return true;
+    if (value->type == AST_BLOCK) {
+        int count = value->as.block.count;
+        return count > 0 &&
+            exact_byte_array_operand(value->as.block.statements[count - 1], env, depth + 1);
+    }
+    if (value->type == AST_IF)
+        return exact_byte_array_operand(value->as.if_stmt.then_branch, env, depth + 1) &&
+               exact_byte_array_operand(value->as.if_stmt.else_branch, env, depth + 1);
+    if (value->type == AST_COND) {
+        for (int i = 0; i < value->as.cond_expr.clause_count; ++i)
+            if (!exact_byte_array_operand(value->as.cond_expr.values[i], env, depth + 1))
+                return false;
+        return exact_byte_array_operand(value->as.cond_expr.else_value, env, depth + 1);
+    }
+    if (value->type == AST_MATCH) {
+        for (int i = 0; i < value->as.match_expr.arm_count; ++i)
+            if (!exact_byte_array_operand(value->as.match_expr.arm_bodies[i], env, depth + 1))
+                return false;
+        return value->as.match_expr.arm_count > 0;
+    }
+    TypeInfo *array = copy_generic_argument_info(value, env, depth);
+    TypeInfo element = {.base_type = TYPE_U8};
+    TypeInfo expected = {.base_type = TYPE_ARRAY, .element_type = &element};
+    bool matches = reduce_types_exact(array, &expected, env, 0);
+    free_payload_type_info(array);
+    return matches;
+}
+
 static Type check_perform(ASTNode *expr, Environment *env) {
     const char *effect_name = expr->as.effect_op.effect_name;
     const char *op_name = expr->as.effect_op.op_name;
@@ -2821,8 +3281,8 @@ static bool list_argument_owner_matches(Environment *env, const char *expected, 
     StructDef *expected_record = env_get_struct(env, expected);
     StructDef *actual_record = env_get_struct(env, actual);
     if (expected_record && actual_record) return expected_record == actual_record;
-    EnumDef *expected_enum = env_get_enum(env, expected);
-    EnumDef *actual_enum = env_get_enum(env, actual);
+    EnumDef *expected_enum = env_get_annotation_enum(env, expected);
+    EnumDef *actual_enum = env_get_annotation_enum(env, actual);
     if (expected_enum && actual_enum) return expected_enum == actual_enum;
     return !(expected_record || expected_enum) || !(actual_record || actual_enum);
 }
@@ -2860,7 +3320,8 @@ static void check_direct_call_context(const ASTNode *call, Function *func, Envir
 }
 
 static Type check_expression_impl(ASTNode *expr, Environment *env,
-                                  const TypeInfo *value_context, unsigned context_depth) {
+                                  const TypeInfo *value_context, unsigned context_depth,
+                                  MatchArrayInfo *match_array_info) {
     switch (expr->type) {
         case AST_NUMBER:
             return TYPE_INT;
@@ -2882,7 +3343,10 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
                 if (active_statement_checker) nested = *active_statement_checker;
                 nested.env = env;
                 nested.has_error = false;
+                CaptureCheck captures = {active_capture_check, expr->lambda_definition, first};
+                active_capture_check = &captures;
                 check_statement(&nested, expr->lambda_definition);
+                active_capture_check = captures.outer;
                 bound_scope_symbols(env, first, expr->lambda_definition->as.function.body);
                 check_function_ownership(env, expr->lambda_definition, &nested.has_error);
                 if (nested.has_error) {
@@ -2915,6 +3379,7 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
                 );
                 return TYPE_UNKNOWN;
             }
+            check_lexical_capture(env, sym);
             sym->is_used = true;  /* Mark variable as used */
             
             return (sym->type == TYPE_BORROW_SHARED || sym->type == TYPE_BORROW_MUT) ? TYPE_STRUCT : sym->type;
@@ -3009,6 +3474,7 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
         case AST_PREFIX_OP: {
             TokenType op = expr->as.prefix_op.op;
             int arg_count = expr->as.prefix_op.arg_count;
+            expr->as.prefix_op.has_exact_array_arithmetic_kind = false;
 
             /* Arithmetic operators */
             if (op == TOKEN_PLUS || op == TOKEN_MINUS || op == TOKEN_STAR ||
@@ -3058,6 +3524,16 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
 
                     Type left_elem = left_is_array ? infer_array_element_type(left_expr, env) : left;
                     Type right_elem = right_is_array ? infer_array_element_type(right_expr, env) : right;
+
+                    /* I record the exact kinds before the legacy C promotions. */
+                    Type exact_left = default_empty_array_element(left_expr, left_elem);
+                    Type exact_right = default_empty_array_element(right_expr, right_elem);
+                    if (op != TOKEN_PERCENT && exact_left == exact_right &&
+                        (exact_left == TYPE_INT || exact_left == TYPE_FLOAT ||
+                         (op == TOKEN_PLUS && exact_left == TYPE_STRING))) {
+                        expr->as.prefix_op.has_exact_array_arithmetic_kind = true;
+                        expr->as.prefix_op.exact_array_arithmetic_kind = exact_left;
+                    }
 
                     /* If both element types are unknown, allow and defer to runtime */
                     if (left_is_array && right_is_array && left_elem == TYPE_UNKNOWN && right_elem == TYPE_UNKNOWN) {
@@ -3355,6 +3831,7 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
                 expr->checked_global = binding ? binding->global_declaration : NULL;
                 expr->checked_function_name = binding == NULL;
                 if (binding) {
+                    check_lexical_capture(env, binding);
                     binding->is_used = true;
                     if (binding->type != TYPE_FUNCTION) {
                         emit_context_error("E001 TYPE MISMATCH", expr->line, expr->column, 1,
@@ -3373,6 +3850,32 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
             }
             check_direct_call_context(expr, func, env);
 
+            /* I require a scalar INT after lexical and foreign names resolve. */
+            if (func && !func->body && !func->is_extern) {
+                static const char *const character_names[] = {
+                    "is_digit", "is_alpha", "is_alnum", "is_whitespace", "is_upper",
+                    "is_lower", "digit_value", "char_to_lower", "char_to_upper"
+                };
+                for (size_t i = 0; i < sizeof(character_names) / sizeof(character_names[0]); ++i) {
+                    if (strcmp(expr->as.call.name, character_names[i]) != 0) continue;
+                    if (expr->as.call.arg_count != 1 ||
+                        check_expression(expr->as.call.args[0], env) != TYPE_INT) {
+                        emit_context_error("E001 TYPE MISMATCH", expr->line, expr->column, 1,
+                            "I require one INT character operand.",
+                            "Pass one integer character code.");
+                        return TYPE_UNKNOWN;
+                    }
+                    return func->return_type;
+                }
+            }
+
+            if ((!func || (!func->body && !func->is_extern)) &&
+                !strcmp(expr->as.call.name, "array_sort"))
+                return check_array_sort_call(expr, env, value_context);
+
+            if (!strcmp(env_array_operation(env, expr), "array_concat"))
+                return check_array_concat_call(expr, env, value_context);
+
             if ((!func || (!func->body && !func->is_extern)) &&
                 (!strcmp(expr->as.call.name, "bytes_from_string") ||
                  !strcmp(expr->as.call.name, "string_from_bytes"))) {
@@ -3383,9 +3886,20 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
                         argument->as.array_literal.element_count == 0)
                         argument->as.array_literal.element_type = TYPE_U8;
                     Type actual = check_expression(argument, env);
-                    if (encode && actual == TYPE_STRING) return TYPE_ARRAY;
+                    if (encode && actual == TYPE_STRING) {
+                        TypeInfo element = {.base_type = TYPE_U8};
+                        TypeInfo result = {.base_type = TYPE_ARRAY, .element_type = &element};
+                        if (value_context && value_context->base_type == TYPE_ARRAY &&
+                            !reduce_types_exact(value_context, &result, env, 0)) {
+                            emit_context_error("E001 TYPE MISMATCH", expr->line, expr->column, 1,
+                                "I require an array<u8> result for bytes_from_string.",
+                                "Use array<u8> for the result.");
+                            return TYPE_UNKNOWN;
+                        }
+                        return TYPE_ARRAY;
+                    }
                     if (!encode && actual == TYPE_ARRAY &&
-                        infer_array_element_type(argument, env) == TYPE_U8) return TYPE_STRING;
+                        exact_byte_array_operand(argument, env, 0)) return TYPE_STRING;
                 }
                 emit_context_error("E001 TYPE MISMATCH", expr->line, expr->column, 1,
                     encode ? "I require one string operand for bytes_from_string." :
@@ -3403,12 +3917,60 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
             if (strcmp(env_array_operation(env, expr), "reduce") == 0)
                 return check_reduce_call(expr, env);
 
-            /* Special handling for format builtin - variadic string interpolation */
+            /* I keep these existing string builtins exact after lexical binding. */
+            if (strncmp(expr->as.call.name, "str_", 4) == 0) {
+                const char *name = expr->as.call.name;
+                static const char *const unary[] = {
+                    "str_trim_left", "str_trim_right", "str_to_lower", "str_to_upper",
+                };
+                bool split = strcmp(name, "str_split") == 0;
+                bool join = strcmp(name, "str_join") == 0;
+                int arity = split || join ? 2 : strcmp(name, "str_replace") == 0 ? 3 : 0;
+                for (size_t i = 0; i < sizeof unary / sizeof unary[0]; ++i) {
+                    if (strcmp(name, unary[i]) == 0) arity = 1;
+                }
+                if (arity) {
+                    Function *definition = env_get_function_at(env, name, expr->line, expr->column);
+                    if (!definition || (!definition->body && !definition->is_extern)) {
+                        bool valid = expr->as.call.arg_count == arity;
+                        for (int i = 0; i < expr->as.call.arg_count; ++i) {
+                            ASTNode *argument = expr->as.call.args[i];
+                            bool exact;
+                            if (join && i == 0) {
+                                TypeInfo *array = copy_argument_info(argument, env, 0, true);
+                                exact = array && array->base_type == TYPE_ARRAY &&
+                                    (!array->element_type || array->element_type->base_type == TYPE_STRING);
+                                if (exact) annotate_empty_array_values(argument, TYPE_STRING);
+                                free_payload_type_info(array);
+                            } else {
+                                exact = check_expression(argument, env) == TYPE_STRING;
+                            }
+                            valid = valid && exact;
+                        }
+                        if (!valid) {
+                            emit_context_error("E001 TYPE MISMATCH", expr->line, expr->column, 1,
+                                "I require exact string stdlib arity and STRING operands, with ARRAY<STRING> for the join receiver.",
+                                "Use the declared builtin argument types and count.");
+                            return TYPE_UNKNOWN;
+                        }
+                        if (split && value_context && value_context->base_type == TYPE_ARRAY &&
+                            value_context->element_type && value_context->element_type->base_type != TYPE_STRING) {
+                            emit_context_error("E001 TYPE MISMATCH", expr->line, expr->column, 1,
+                                "I require the str_split result to match ARRAY<STRING>.",
+                                "Use string as the result array element type.");
+                            return TYPE_UNKNOWN;
+                        }
+                        return split ? TYPE_ARRAY : TYPE_STRING;
+                    }
+                }
+            }
+
+            /* I check the variadic builtin after bound function values resolve. */
             if (strcmp(expr->as.call.name, "format") == 0) {
                 if (expr->as.call.arg_count < 1) {
                     emit_context_error("E003 ARITY MISMATCH", expr->line, expr->column, 1,
-                        "format requires at least 1 argument (the template string).",
-                        "Usage: format(\"Hello %s\", name)");
+                        "I require a string template argument for format.",
+                        "Use (format \"Hello %s\" name).");
                     return TYPE_UNKNOWN;
                 }
                 Type template_type = check_expression(expr->as.call.args[0], env);
@@ -3606,54 +4168,27 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
                 strcmp(expr->as.call.name, "map_free") == 0 ||
                 strcmp(expr->as.call.name, "map_keys") == 0 ||
                 strcmp(expr->as.call.name, "map_values") == 0);
+            /* I retain exact source-array removal operands after lexical resolution. */
+            if (unbound_array_removal(func, expr->as.call.name)) {
+                bool pop = strcmp(expr->as.call.name, "array_pop") == 0;
+                bool valid = expr->as.call.arg_count == (pop ? 1 : 2);
+                if (valid) {
+                    valid = check_expression(expr->as.call.args[0], env) == TYPE_ARRAY;
+                    if (!pop && check_expression(expr->as.call.args[1], env) != TYPE_INT)
+                        valid = false;
+                }
+                if (!valid) {
+                    emit_context_error("E001 TYPE MISMATCH", expr->line, expr->column, 1,
+                        "I require the array removal arity, an array and an integer index.",
+                        "Use the declared array removal operands.");
+                    return TYPE_UNKNOWN;
+                }
+                return pop ? infer_array_element_type(expr->as.call.args[0], env) : TYPE_ARRAY;
+            }
             if (!func || (is_map_builtin && is_hashmap_generic_context)) {
                 /* Special handling for dynamic array builtins */
                 if (strcmp(expr->as.call.name, "array_push") == 0) {
                     /* array_push(array, value) -> array */
-                    if (expr->as.call.arg_count >= 1) {
-                        check_expression(expr->as.call.args[0], env);
-                        if (expr->as.call.arg_count >= 2) {
-                            check_expression(expr->as.call.args[1], env);
-                        }
-                    }
-                    return TYPE_ARRAY;
-                }
-                
-                if (strcmp(expr->as.call.name, "array_pop") == 0) {
-                    /* array_pop(array) -> element type (infer from array) */
-                    if (expr->as.call.arg_count >= 1) {
-                        ASTNode *array_arg = expr->as.call.args[0];
-                        check_expression(array_arg, env);
-                        
-                        /* Try to infer element type from array */
-                        if (array_arg->type == AST_IDENTIFIER) {
-                            Symbol *sym = env_get_var_visible_at(env, array_arg->as.identifier, array_arg->line, array_arg->column);
-                            if (sym && sym->element_type != TYPE_UNKNOWN) {
-                                return sym->element_type;
-                            }
-                        }
-
-                        if (array_arg->type == AST_CALL && array_arg->as.call.name) {
-                            if (strcmp(array_arg->as.call.name, "file_read_bytes") == 0 ||
-                                strcmp(array_arg->as.call.name, "bytes_from_string") == 0) {
-                                return TYPE_U8;
-                            }
-                            if (strcmp(array_arg->as.call.name, "array_slice") == 0 && array_arg->as.call.arg_count >= 1) {
-                                ASTNode *inner = array_arg->as.call.args[0];
-                                if (inner && inner->type == AST_IDENTIFIER) {
-                                    Symbol *sym = env_get_var_visible_at(env, inner->as.identifier, inner->line, inner->column);
-                                    if (sym && sym->element_type != TYPE_UNKNOWN) {
-                                        return sym->element_type;
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    return TYPE_INT;  /* Default fallback */
-                }
-                
-                if (strcmp(expr->as.call.name, "array_remove_at") == 0) {
-                    /* array_remove_at(array, index) -> array */
                     if (expr->as.call.arg_count >= 1) {
                         check_expression(expr->as.call.args[0], env);
                         if (expr->as.call.arg_count >= 2) {
@@ -4123,6 +4658,68 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
                 return TYPE_UNKNOWN;
             }
 
+            /* I check builtin operands after resolving lexical and declared calls. */
+            if (!func->body && !func->is_extern && !func->params &&
+                (!strcmp(func->name, "abs") || !strcmp(func->name, "min") || !strcmp(func->name, "max"))) {
+                Type result = check_expression(expr->as.call.args[0], env);
+                bool valid = result == TYPE_INT || result == TYPE_FLOAT;
+                for (int i = 1; i < expr->as.call.arg_count; ++i) {
+                    if (check_expression(expr->as.call.args[i], env) != result) {
+                        valid = false;
+                    }
+                }
+                if (!valid) {
+                    emit_context_error("E001 TYPE MISMATCH", expr->line, expr->column, 1,
+                        "I require matching int or float operands for this numeric builtin.",
+                        "Use one numeric kind for all operands.");
+                    return TYPE_UNKNOWN;
+                }
+                return result;
+            }
+
+            if (!func->body && !func->is_extern &&
+                (!strcmp(func->name, "array_reverse") ||
+                 !strcmp(func->name, "array_contains") ||
+                 !strcmp(func->name, "array_index_of"))) {
+                ASTNode *receiver = expr->as.call.args[0];
+                bool valid = check_expression(receiver, env) == TYPE_ARRAY;
+                if (valid && expr->as.call.arg_count == 2) {
+                    ASTNode *needle = expr->as.call.args[1];
+                    Type actual = check_expression(needle, env);
+                    Type element = infer_array_element_type(receiver, env);
+                    valid = actual != TYPE_UNKNOWN && (element == TYPE_UNKNOWN || actual == element);
+                    if (valid && element != TYPE_UNKNOWN) {
+                        TypeInfo *array = copy_generic_argument_info(receiver, env, 0);
+                        TypeInfo *value = copy_generic_argument_info(needle, env, 0);
+                        if (array && array->element_type && value)
+                            valid = type_infos_equal(array->element_type, value);
+                        free_payload_type_info(array);
+                        free_payload_type_info(value);
+                    }
+                }
+                if (!valid) {
+                    emit_context_error("E001 TYPE MISMATCH", expr->line, expr->column, 1,
+                        "I require an array and its exact needle element type for this builtin.",
+                        "Use matching array and element operands.");
+                    return TYPE_UNKNOWN;
+                }
+                if (expr->as.call.arg_count == 1 && value_context &&
+                    value_context->base_type == TYPE_ARRAY && value_context->element_type) {
+                    TypeInfo *array = copy_generic_argument_info(receiver, env, 0);
+                    bool mismatch = array && array->element_type &&
+                        array->element_type->base_type != TYPE_UNKNOWN &&
+                        !type_infos_equal(value_context->element_type, array->element_type);
+                    free_payload_type_info(array);
+                    if (mismatch) {
+                        emit_context_error("E001 TYPE MISMATCH", expr->line, expr->column, 1,
+                            "I require the array_reverse result to match the receiver element type.",
+                            "Use the receiver's exact element type.");
+                        return TYPE_UNKNOWN;
+                    }
+                }
+                return func->return_type;
+            }
+
             /* ── Generic function handling ─────────────────────────────────────── */
             /* If the function has type-variable parameters (T, E, etc.), collect
              * the concrete types from the call site, register a monomorphized
@@ -4498,22 +5095,6 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
                 return TYPE_ARRAY;
             }
             
-            /* Special handling for polymorphic built-in functions (abs, min, max) */
-            /* These functions return the same type as their input arguments */
-            if (strcmp(expr->as.call.name, "abs") == 0 ||
-                strcmp(expr->as.call.name, "min") == 0 ||
-                strcmp(expr->as.call.name, "max") == 0) {
-                /* Check the type of the first argument */
-                if (expr->as.call.arg_count >= 1) {
-                    Type arg_type = check_expression(expr->as.call.args[0], env);
-                    if (arg_type == TYPE_FLOAT) {
-                        return TYPE_FLOAT;
-                    }
-                    /* For int or other types, return int */
-                    return TYPE_INT;
-                }
-            }
-
             /* Check if function returns a function type */
             if (func->return_type == TYPE_FUNCTION) {
                 return TYPE_FUNCTION;
@@ -4945,14 +5526,16 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
             bool byte_fields = false;
             for (int i = 0; i < sdef->field_count; ++i)
                 if (sdef->field_types[i] == TYPE_U8) byte_fields = true;
-            if (byte_fields) {
-                for (int i = 0; i < expr->as.struct_literal.field_count; ++i)
-                    for (int j = 0; j < i; ++j)
-                        if (!strcmp(expr->as.struct_literal.field_names[i], expr->as.struct_literal.field_names[j])) {
-                            emit_context_error("E004 UNKNOWN FIELD", expr->line, expr->column, 1,
-                                "I require distinct byte record fields.", "Supply each field at most once.");
-                            return TYPE_UNKNOWN;
-                        }
+            for (int i = 0; i < expr->as.struct_literal.field_count; ++i) {
+                for (int j = 0; j < i; ++j) {
+                    if (!strcmp(expr->as.struct_literal.field_names[i], expr->as.struct_literal.field_names[j])) {
+                        emit_context_error("E004 UNKNOWN FIELD", expr->line, expr->column, 1,
+                            byte_fields ? "I require distinct byte record fields." :
+                                          "I require distinct record fields.",
+                            "Supply each field at most once.");
+                        return TYPE_UNKNOWN;
+                    }
+                }
             }
             /* Check each field */
             for (int i = 0; i < expr->as.struct_literal.field_count; i++) {
@@ -4983,8 +5566,21 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
 
                 /* I apply the complete field annotation before checking its constructor. */
                 ASTNode *field_value = expr->as.struct_literal.field_values[i];
+                if (sdef->field_types[field_index] == TYPE_STRUCT && sdef->field_type_names &&
+                    !retain_anonymous_record_context(env, sdef->field_type_names[field_index], field_value)) {
+                    return TYPE_UNKNOWN;
+                }
                 Type field_type = check_expression_with_context(field_value, env,
                     sdef->field_type_info ? sdef->field_type_info[field_index] : NULL, 0);
+                if (field_type == TYPE_STRUCT &&
+                    !(field_value->type == AST_STRUCT_LITERAL && field_value->as.struct_literal.spread_source) &&
+                    !record_identity_matches(env, sdef->field_types[field_index],
+                        sdef->field_type_names ? sdef->field_type_names[field_index] : NULL, field_value, 0)) {
+                    emit_context_error("E001 TYPE MISMATCH", field_value->line, field_value->column, 1,
+                        "I require the declared nominal record type for this field.",
+                        "Supply a record with the field's declared identity.");
+                    return TYPE_UNKNOWN;
+                }
                 if (sdef->field_types[field_index] == TYPE_TUPLE && sdef->field_type_info &&
                     !check_tuple_contract(env, sdef->field_type_info[field_index], field_value))
                     return TYPE_UNKNOWN;
@@ -5249,7 +5845,7 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
                         free_payload_type_info(expr->as.field_access.resolved_type_info);
                         TypeInfo *info = copy_payload_type_info(sdef->field_type_info[i]);
                         expr->as.field_access.resolved_type_info = info;
-                        if (info && info->generic_name && env_get_union(env, info->generic_name)) {
+                        if (info && info->generic_name && env_get_annotation_union(env, info->generic_name)) {
                             info->base_type = TYPE_UNION;
                             return TYPE_UNION;
                         }
@@ -5394,7 +5990,8 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
 
         case AST_MATCH: {
             /* Code generation may ask again without a function-checking context. */
-            if (!value_context && !active_statement_checker && expr->as.match_expr.result_type_checked)
+            if (!match_array_info && !value_context && !active_statement_checker &&
+                expr->as.match_expr.result_type_checked)
                 return expr->as.match_expr.result_type;
             expr->as.match_expr.checked_scrutinee_type = TYPE_UNKNOWN;
             expr->as.match_expr.scrutinee_type_checked = false;
@@ -5454,7 +6051,7 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
 
             if (match_expr_node->type == AST_FIELD_ACCESS || match_expr_node->type == AST_CALL) {
                 TypeInfo *field_info = try_get_expr_type_info(match_expr_node, env);
-                if (field_info && field_info->generic_name && env_get_union(env, field_info->generic_name)) {
+                if (field_info && field_info->generic_name && env_get_annotation_union(env, field_info->generic_name)) {
                     union_type_info = field_info;
                     union_type_name = field_info->generic_name;
                 }
@@ -5488,6 +6085,12 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
             
             /* Check each arm and infer return type from first arm */
             Type return_type = TYPE_UNKNOWN;
+            TypeInfo *joined_array = NULL;
+            /* I compare every payload against the declared record in either arm order. */
+            const StructDef *record = value_context && value_context->base_type == TYPE_STRUCT
+                ? canonical_record(env, value_context->generic_name) : NULL;
+            RecordJoin joined_record = {.name = record ? record->name : NULL};
+            bool collect_array = match_array_info != NULL;
             for (int i = 0; i < expr->as.match_expr.arm_count; i++) {
                 int arm_first_symbol = env->symbol_count;
                 /* Save symbol count for scope */
@@ -5531,14 +6134,28 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
 
                 /* I apply the declared result context while this payload is in scope. */
                 ASTNode *arm = expr->as.match_expr.arm_bodies[i];
-                Type arm_type = check_expression_with_context(arm, env, value_context,
-                                                              context_depth + 1);
+                bool exits = ast_always_returns(arm);
+                TypeInfo *arm_info = collect_array && !exits
+                    ? copy_argument_info(arm, env, context_depth + 1, match_array_info->infer_empty)
+                    : NULL;
+                const TypeInfo *arm_context = value_context;
+                if (exits && arm_context && arm_context->base_type == TYPE_STRUCT)
+                    arm_context = NULL;
+                Type arm_type = arm_info ? arm_info->base_type
+                    : check_expression_with_context(arm, env, arm_context, context_depth + 1);
+
+                /* I join full types before checking another arm with the same binding name. */
+                if (collect_array && !exits)
+                    collect_array = join_array_value_info(&joined_array, arm_info, env,
+                                                         match_array_info->infer_empty);
+                if (!exits && arm_type == TYPE_STRUCT)
+                    join_record_arms(arm, env, false, true, &joined_record);
                 
                 /* I retain emission metadata within its lexical arm only. */
                 bound_scope_symbols(env, arm_first_symbol, arm);
                 
                 /* A definite function exit contributes no match value. */
-                if (ast_always_returns(arm)) continue;
+                if (exits) continue;
                 if (return_type == TYPE_UNKNOWN) {
                     return_type = arm_type;
                 } else if (arm_type != return_type) {
@@ -5550,6 +6167,15 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
 
             check_match_totality(expr, env, union_base_name, match_domain);
 
+            if (joined_record.conflict && canonical_record(env, joined_record.name)) {
+                emit_context_error("E001 TYPE MISMATCH", expr->line, expr->column, 1,
+                    "I require the same nominal record type in every continuing match arm.",
+                    "Use values from the same record declaration in each continuing arm.");
+                return_type = TYPE_UNKNOWN;
+            }
+
+            if (collect_array) match_array_info->type = joined_array;
+            else free_payload_type_info(joined_array);
             expr->as.match_expr.result_type = return_type;
             expr->as.match_expr.result_type_checked = true;
             return return_type;
@@ -5846,7 +6472,7 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
 
         case AST_AWAIT:
             /* await expr: transparent in typechecker — returns the type of the inner expression */
-            return check_expression_impl(expr->as.await_expr.expr, env, NULL, 0);
+            return check_expression_impl(expr->as.await_expr.expr, env, NULL, 0, NULL);
 
         case AST_EFFECT_DECL:
             return TYPE_VOID;
@@ -5928,11 +6554,11 @@ static bool check_global_union_value(Environment *env,const char *name,
 }
 static void resolve_global_nominal_annotation(Environment *env,ASTNode *item) {
     if(item->as.let.var_type==TYPE_STRUCT && item->as.let.type_name &&
-       env_get_union(env,item->as.let.type_name)) {
+       env_get_annotation_union(env,item->as.let.type_name)) {
         item->as.let.var_type=TYPE_UNION;
         if(item->as.let.type_info)item->as.let.type_info->base_type=TYPE_UNION;
     } else if (item->as.let.var_type == TYPE_STRUCT && item->as.let.type_name &&
-               env_get_enum(env, item->as.let.type_name)) {
+               env_get_annotation_enum(env, item->as.let.type_name)) {
         item->as.let.var_type = TYPE_ENUM;
         if (item->as.let.type_info) item->as.let.type_info->base_type = TYPE_ENUM;
     }
@@ -6100,7 +6726,8 @@ static Type check_statement_impl(TypeChecker *tc, ASTNode *stmt) {
                 declared_type = inferred;
                 /* Preserve array representation for fields, aliases and calls too. */
                 if (inferred == TYPE_ARRAY && stmt->as.let.element_type == TYPE_UNKNOWN) {
-                    stmt->as.let.element_type = infer_array_element_type(stmt->as.let.value, tc->env);
+                    stmt->as.let.element_type = default_empty_array_element(stmt->as.let.value,
+                        infer_array_element_type(stmt->as.let.value, tc->env));
                 }
                 /* Infer struct/union type_name from expression where possible */
                 if ((inferred == TYPE_STRUCT || inferred == TYPE_UNION) && !stmt->as.let.type_name) {
@@ -6120,7 +6747,8 @@ static Type check_statement_impl(TypeChecker *tc, ASTNode *stmt) {
                     }
                 }
                 if (!stmt->as.let.type_info) {
-                    if (inferred == TYPE_ARRAY && stmt->as.let.element_type == TYPE_UNION)
+                    if (inferred == TYPE_ARRAY &&
+                        (stmt->as.let.element_type == TYPE_UNION || stmt->as.let.element_type == TYPE_ENUM))
                         stmt->as.let.type_info = copy_generic_argument_info(stmt->as.let.value, tc->env, 0);
                     else
                         stmt->as.let.type_info = copy_payload_type_info(
@@ -6205,16 +6833,16 @@ static Type check_statement_impl(TypeChecker *tc, ASTNode *stmt) {
             }
             
             /* Now check the expression - the specialized functions are registered */
-            Type value_type = check_expression_with_context(stmt->as.let.value, tc->env,
-                stmt->as.let.type_info, 0);
+            Type value_type = check_binding_value(tc->env, stmt);
+            check_record_binding_identity(tc, stmt, value_type);
             /* A projected concrete union retains its complete annotation; I
              * do not accept a different instantiation merely because both are unions. */
             if (stmt->as.let.value->type == AST_FIELD_ACCESS && stmt->as.let.type_info) {
                 TypeInfo *actual = try_get_expr_type_info(stmt->as.let.value, tc->env);
                 TypeInfo *expected = stmt->as.let.type_info;
                 if (actual && actual->generic_name && expected->generic_name &&
-                    env_get_union(tc->env, actual->generic_name) &&
-                    env_get_union(tc->env, expected->generic_name)) {
+                    env_get_annotation_union(tc->env, actual->generic_name) &&
+                    env_get_annotation_union(tc->env, expected->generic_name)) {
                     TypeInfo concrete_actual = *actual, concrete_expected = *expected;
                     concrete_actual.base_type = concrete_expected.base_type = TYPE_UNION;
                     if (!type_infos_equal(&concrete_actual, &concrete_expected)) {
@@ -6240,12 +6868,12 @@ static Type check_statement_impl(TypeChecker *tc, ASTNode *stmt) {
                 }
                 
                 /* Check if this is actually a union */
-                if (env_get_union(tc->env, stmt->as.let.type_name)) {
+                if (env_get_annotation_union(tc->env, stmt->as.let.type_name)) {
                     declared_type = TYPE_UNION;
                     stmt->as.let.var_type = TYPE_UNION;
                 }
                 /* Check if this is actually an enum */
-                else if (env_get_enum(tc->env, stmt->as.let.type_name)) {
+                else if (env_get_annotation_enum(tc->env, stmt->as.let.type_name)) {
                     declared_type = TYPE_ENUM;
                     stmt->as.let.var_type = TYPE_ENUM;
                 }
@@ -6493,6 +7121,7 @@ static Type check_statement_impl(TypeChecker *tc, ASTNode *stmt) {
 
         case AST_SET: {
             Symbol *sym = env_get_var_visible_at(tc->env, stmt->as.set.name, stmt->line, stmt->column);
+            check_lexical_capture(tc->env, sym);
             stmt->checked_global = NULL;
             stmt->as.set.qualified_global = false;
             bool qualified_global = false;
@@ -6560,6 +7189,13 @@ static Type check_statement_impl(TypeChecker *tc, ASTNode *stmt) {
                 tc->has_error=true;
             if (!check_record_array_contract(tc->env, sym->type, sym->element_type,
                     sym->struct_type_name, stmt->as.set.value)) tc->has_error = true;
+            if (value_type == TYPE_STRUCT && !record_identity_matches(tc->env,
+                    sym->type, sym->struct_type_name, stmt->as.set.value, 0)) {
+                emit_context_error("E001 TYPE MISMATCH", stmt->line, stmt->column, 1,
+                    "I require the assigned record to retain the binding's declared identity.",
+                    "Assign a value of the declared record type.");
+                tc->has_error = true;
+            }
             if (sym->type == TYPE_FUNCTION && sym->type_info && sym->type_info->fn_sig) {
                 FunctionSignature *signature = copy_contextual_callable_signature(
                     stmt->as.set.value, tc->env, sym->type_info->fn_sig);
@@ -6772,7 +7408,7 @@ static Type check_statement_impl(TypeChecker *tc, ASTNode *stmt) {
                 if (!check_record_array_contract(tc->env, tc->current_function_return_type,
                         tc->current_function_return_element_type, tc->current_function_return_struct_name,
                         stmt->as.return_stmt.value)) tc->has_error = true;
-                if (!return_record_identity_matches(tc->env, tc->current_function_return_type,
+                if (!record_identity_matches(tc->env, tc->current_function_return_type,
                         tc->current_function_return_struct_name, stmt->as.return_stmt.value, 0)) {
                     emit_context_error("E001 TYPE MISMATCH", stmt->line, stmt->column, 1,
                         "I require the declared nominal record type at this return.",
@@ -7070,7 +7706,7 @@ static Type check_statement_impl(TypeChecker *tc, ASTNode *stmt) {
 
             if (match_expr_node->type == AST_FIELD_ACCESS || match_expr_node->type == AST_CALL) {
                 TypeInfo *field_info = try_get_expr_type_info(match_expr_node, tc->env);
-                if (field_info && field_info->generic_name && env_get_union(tc->env, field_info->generic_name)) {
+                if (field_info && field_info->generic_name && env_get_annotation_union(tc->env, field_info->generic_name)) {
                     union_type_info = field_info;
                     union_type_name = field_info->generic_name;
                 }
@@ -7270,71 +7906,7 @@ static Type check_statement_impl(TypeChecker *tc, ASTNode *stmt) {
 }
 
 /* Check program */
-/* List of all built-in function names */
-static const char *builtin_function_names[] = {
-    /* Core */
-    "range", "print", "println", "assert",
-    /* Math */
-    "abs", "min", "max", "sqrt", "pow", "floor", "ceil", "round",
-    "sin", "cos", "tan", "atan2",
-    /* Type casting */
-    "float_from_bits", "float_to_bits", "cast_int", "cast_float", "cast_bool", "cast_string", "cast_bstring", "to_string", "null_opaque",
-    /* String (C strings) */
-    "str_length", "str_concat", "str_substring", "str_contains", "str_equals", "format",
-    /* Bytes (array<u8>) */
-    "bytes_from_string", "string_from_bytes",
-    /* Binary strings (nl_string_t) */
-    "bstr_new", "bstr_new_binary", "bstr_length", "bstr_concat", "bstr_substring",
-    "bstr_equals", "bstr_byte_at", "bstr_validate_utf8", "bstr_utf8_length",
-    "bstr_utf8_char_at", "bstr_to_cstr", "bstr_free",
-    /* Advanced string operations */
-    "char_at", "string_from_char",
-    /* Character classification */
-    "is_digit", "is_alpha", "is_alnum", "is_whitespace", "is_upper", "is_lower",
-    /* Type conversions */
-    "int_to_string", "string_to_int", "digit_value", "char_to_lower", "char_to_upper",
-    /* Array */
-    "at", "array_get", "array_length", "array_new", "array_set",
-    "array_slice",
-    /* Higher-order array functions */
-    "map", "reduce",
-    /* OS */
-    "getcwd", "getenv", "exit",
-    /* File I/O (stdlib functions) */
-    "file_read", "file_read_bytes", "file_write", "file_append", "file_remove", "file_rename",
-    "file_exists", "file_size",
-    /* Temp helpers */
-    "tmp_dir", "mktemp", "mktemp_dir",
-    /* Directory operations */
-    "dir_create", "dir_remove", "dir_list", "dir_exists", "chdir",
-    /* Path operations */
-    "path_isfile", "path_isdir", "path_join", "path_basename", "path_dirname",
-    /* Process operations */
-    "system",
-    "process_run",
-    /* List operations - list_int */
-    "list_int_new", "list_int_with_capacity", "list_int_push", "list_int_pop",
-    "list_int_get", "list_int_set", "list_int_insert", "list_int_remove",
-    "list_int_length", "list_int_capacity", "list_int_is_empty", "list_int_clear",
-    "list_int_free",
-    /* List operations - list_bool */
-    "list_bool_new", "list_bool_with_capacity", "list_bool_push", "list_bool_pop",
-    "list_bool_get", "list_bool_set", "list_bool_insert", "list_bool_remove",
-    "list_bool_length", "list_bool_capacity", "list_bool_is_empty", "list_bool_clear",
-    "list_bool_free",
-    /* List operations - list_string */
-    "list_string_new", "list_string_with_capacity", "list_string_push", "list_string_pop",
-    "list_string_get", "list_string_set", "list_string_insert", "list_string_remove",
-    "list_string_length", "list_string_capacity", "list_string_is_empty", "list_string_clear",
-    "list_string_free",
-    /* List operations - list_Token */
-    "nl_list_Token_new", "nl_list_Token_with_capacity", "nl_list_Token_push", "nl_list_Token_pop",
-    "nl_list_Token_get", "nl_list_Token_set", "nl_list_Token_insert", "nl_list_Token_remove",
-    "nl_list_Token_length", "nl_list_Token_capacity", "nl_list_Token_is_empty", "nl_list_Token_clear",
-    "nl_list_Token_free"
-};
-
-static const int builtin_function_name_count = sizeof(builtin_function_names) / sizeof(char*);
+#include "generated/reserved_builtin_names.h"
 
 static const char *g_typecheck_current_file = NULL;
 static int g_typecheck_error_count = 0;
@@ -7503,10 +8075,9 @@ static void emit_context_error(
     }
 }
 
-/* Check if a function name is a built-in */
+/* Check whether I reserve this function-definition name. */
 static bool is_builtin_name(const char *name) {
-    if (builtin_is_array_operation(name)) return false;
-    for (int i = 0; i < builtin_function_name_count; i++) {
+    for (size_t i = 0; i < sizeof(builtin_function_names) / sizeof(builtin_function_names[0]); i++) {
         if (strcmp(builtin_function_names[i], name) == 0) {
             return true;
         }
@@ -7526,6 +8097,7 @@ static void register_builtin_functions(Environment *env) {
     /* Important: zero-init so visibility/module_name pointers don't contain garbage. */
     func.is_pub = true;      /* Builtins are always accessible */
     func.module_name = NULL; /* Builtins are global */
+    func.is_seeded_builtin = true;
     
     /* range(start: int, end: int) -> void (special - only for for-loops) */
     func.name = "range";
@@ -8569,6 +9141,39 @@ static bool functions_match(Function *f1, Function *f2) {
     return true;
 }
 
+/* I keep the filesystem artifact's signature even when a local body has
+ * the same spelling. Ordinary functions can have their own signatures. */
+static bool check_path_join_declaration(const ASTNode *item) {
+    if (!item->as.function.is_extern || strcmp(item->as.function.name, "path_join")) return true;
+    if (item->as.function.param_count == 2 &&
+        item->as.function.return_type == TYPE_STRING &&
+        item->as.function.params[0].type == TYPE_STRING &&
+        item->as.function.params[1].type == TYPE_STRING) return true;
+    fprintf(stderr, "Error at line %d, column %d: I require the exact path_join FFI signature (string, string) -> string\n",
+            item->line, item->column);
+    return false;
+}
+
+/* An ordinary declaration owns its source spelling. I keep foreign
+ * declarations from other sources in the environment for their own callers. */
+static bool function_is_from_other_owner(const Function *existing, const Environment *env,
+                                         const ASTNode *program) {
+    if (!existing || !existing->module_name ||
+        (env->current_module && !strcmp(existing->module_name, env->current_module))) return false;
+    if (!existing->is_extern) return true;
+    if (!existing->source_file || !env->current_file ||
+        !strcmp(existing->source_file, env->current_file)) return false;
+
+    /* A matching local extern can share an existing signature entry.
+     * I still reject a definition of that extern in this source. */
+    for (int i = 0; i < program->as.program.count; i++) {
+        const ASTNode *item = program->as.program.items[i];
+        if (item->type == AST_FUNCTION && item->as.function.is_extern &&
+            !strcmp(item->as.function.name, existing->name)) return false;
+    }
+    return true;
+}
+
 /* I expose the running error count so later passes that recheck expressions
  * (NanoVirt emission) can fail closed on a diagnostic they raise (#1637). */
 int typecheck_error_count(void) {
@@ -8694,7 +9299,7 @@ static bool effect_type_known(Environment *env, Type type, const char *name,
     if (type == TYPE_STRUCT || type == TYPE_UNION || type == TYPE_ENUM ||
         type == TYPE_GENERIC || type == TYPE_OPAQUE) {
         if (!name) return false;
-        UnionDef *sum = env_get_union(env, name);
+        UnionDef *sum = env_get_annotation_union(env, name);
         int count = info ? info->type_param_count : 0;
         if (sum) return count == sum->generic_param_count;
         return !count && (env_get_struct(env, name) || env_get_enum(env, name) || env_get_opaque_type(env, name));
@@ -8863,8 +9468,9 @@ static Type check_global_initializer(TypeChecker *tc, ASTNode *item) {
     }
     TypeChecker *previous = active_statement_checker;
     active_statement_checker = tc;
-    Type result = check_expression_with_context(value, tc->env, item->as.let.type_info, 0);
+    Type result = check_binding_value(tc->env, item);
     active_statement_checker = previous;
+    check_record_binding_identity(tc, item, result);
     if (result == TYPE_STRUCT && destination && value->as.struct_literal.spread_source &&
         !check_global_spread_fields(tc->env, destination, value)) return TYPE_UNKNOWN;
     return result;
@@ -9015,11 +9621,11 @@ bool type_check(ASTNode *program, Environment *env) {
                     /* Fix type if this is actually an enum (parser can't distinguish at parse time) */
                     if (sdef.field_types[j] == TYPE_STRUCT) {
                         /* Check if this name is an enum */
-                        if (env_get_enum(env, item->as.struct_def.field_type_names[j])) {
+                        if (env_get_annotation_enum(env, item->as.struct_def.field_type_names[j])) {
                             sdef.field_types[j] = TYPE_ENUM;
                         }
                         /* Check if this name is a union */
-                        else if (env_get_union(env, item->as.struct_def.field_type_names[j])) {
+                        else if (env_get_annotation_union(env, item->as.struct_def.field_type_names[j])) {
                             sdef.field_types[j] = TYPE_UNION;
                         }
                     }
@@ -9145,9 +9751,10 @@ sdef.is_pub = item->as.struct_def.is_pub;            /* Propagate public visibil
         } else if (item->type == AST_OPAQUE_TYPE) {
             /* Register opaque type */
             const char *type_name = item->as.opaque_type.name;
+            const char *bound_name = item->as.opaque_type.bound_name;
             
             /* Check if opaque type already defined */
-            if (env_get_opaque_type(env, type_name)) {
+            if (env_get_opaque_type(env, type_name) || env_get_opaque_type(env, bound_name)) {
                 fprintf(stderr, "Error at line %d, column %d: Opaque type '%s' is already defined\n",
                         item->line, item->column, type_name);
                 tc.has_error = true;
@@ -9155,7 +9762,7 @@ sdef.is_pub = item->as.struct_def.is_pub;            /* Propagate public visibil
             }
             
             /* Register the opaque type in environment */
-            env_define_opaque_type(env, type_name);
+            env_define_opaque_type(env, type_name, bound_name ? bound_name : type_name);
 
         } else if (item->type == AST_EFFECT_DECL) {
             if (!register_effect_declaration(item, env)) tc.has_error = true;
@@ -9284,6 +9891,10 @@ sdef.is_pub = item->as.struct_def.is_pub;            /* Propagate public visibil
         } else if (item->type == AST_FUNCTION) {
 register_function_pass1:;
             const char *func_name = item->as.function.name;
+            if (!check_path_join_declaration(item)) {
+                tc.has_error = true;
+                continue;
+            }
 
             /* Check if function name collides with built-in (but allow extern functions) */
             if (!item->as.function.is_extern && is_builtin_name(func_name)) {
@@ -9298,8 +9909,7 @@ register_function_pass1:;
             /* Check if function is already defined */
             Function *existing = env_get_function(env, func_name);
             /* I distinguish an imported name from a duplicate in this module. */
-            if (existing && !existing->is_extern && !item->as.function.is_extern && existing->module_name &&
-                (!env->current_module || strcmp(existing->module_name, env->current_module) != 0)) {
+            if (!item->as.function.is_extern && function_is_from_other_owner(existing, env, program)) {
                 existing = NULL;
             }
             if (existing) {
@@ -9353,11 +9963,11 @@ register_function_pass1:;
                 if (item->as.function.params[j].type == TYPE_STRUCT &&
                     item->as.function.params[j].struct_type_name) {
                     /* Check if this is actually a union */
-                    if (env_get_union(env, item->as.function.params[j].struct_type_name)) {
+                    if (env_get_annotation_union(env, item->as.function.params[j].struct_type_name)) {
                         item->as.function.params[j].type = TYPE_UNION;
                     }
                     /* Check if this is actually an enum */
-                    else if (env_get_enum(env, item->as.function.params[j].struct_type_name)) {
+                    else if (env_get_annotation_enum(env, item->as.function.params[j].struct_type_name)) {
                         /* This is an enum, treat as int */
                         item->as.function.params[j].type = TYPE_INT;
                     }
@@ -9368,11 +9978,11 @@ register_function_pass1:;
             Type return_type = item->as.function.return_type;
             if (return_type == TYPE_STRUCT && item->as.function.return_struct_type_name) {
                 /* Check if this is actually a union */
-                if (env_get_union(env, item->as.function.return_struct_type_name)) {
+                if (env_get_annotation_union(env, item->as.function.return_struct_type_name)) {
                     return_type = TYPE_UNION;
                 }
                 /* Check if this is actually an enum */
-                else if (env_get_enum(env, item->as.function.return_struct_type_name)) {
+                else if (env_get_annotation_enum(env, item->as.function.return_struct_type_name)) {
                     return_type = TYPE_INT;
                 }
             }
@@ -9901,11 +10511,11 @@ bool type_check_module(ASTNode *program, Environment *env) {
                     /* Fix type if this is actually an enum (parser can't distinguish at parse time) */
                     if (sdef.field_types[j] == TYPE_STRUCT) {
                         /* Check if this name is an enum */
-                        if (env_get_enum(env, item->as.struct_def.field_type_names[j])) {
+                        if (env_get_annotation_enum(env, item->as.struct_def.field_type_names[j])) {
                             sdef.field_types[j] = TYPE_ENUM;
                         }
                         /* Check if this name is a union */
-                        else if (env_get_union(env, item->as.struct_def.field_type_names[j])) {
+                        else if (env_get_annotation_union(env, item->as.struct_def.field_type_names[j])) {
                             sdef.field_types[j] = TYPE_UNION;
                         }
                     }
@@ -10031,9 +10641,10 @@ sdef.is_pub = item->as.struct_def.is_pub;            /* Propagate public visibil
         } else if (item->type == AST_OPAQUE_TYPE) {
             /* Register opaque type */
             const char *type_name = item->as.opaque_type.name;
+            const char *bound_name = item->as.opaque_type.bound_name;
             
             /* Check if opaque type already defined */
-            if (env_get_opaque_type(env, type_name)) {
+            if (env_get_opaque_type(env, type_name) || env_get_opaque_type(env, bound_name)) {
                 fprintf(stderr, "Error at line %d, column %d: Opaque type '%s' is already defined\n",
                         item->line, item->column, type_name);
                 tc.has_error = true;
@@ -10041,7 +10652,7 @@ sdef.is_pub = item->as.struct_def.is_pub;            /* Propagate public visibil
             }
             
             /* Register the opaque type in environment */
-            env_define_opaque_type(env, type_name);
+            env_define_opaque_type(env, type_name, bound_name ? bound_name : type_name);
             
         } else if (item->type == AST_EFFECT_DECL) {
             if (!register_effect_declaration(item, env)) tc.has_error = true;
@@ -10150,14 +10761,17 @@ sdef.is_pub = item->as.struct_def.is_pub;            /* Propagate public visibil
         } else if (item->type == AST_FUNCTION) {
 register_function_pass2:;
             const char *func_name = item->as.function.name;
+            if (!check_path_join_declaration(item)) {
+                tc.has_error = true;
+                continue;
+            }
             
             /* Check for duplicate function definitions */
             Function *existing = env_get_function(env, func_name);
             if (existing && !existing->body && !existing->is_extern &&
                 builtin_is_array_operation(func_name)) existing = NULL;
             /* I distinguish an imported name from a duplicate in this module. */
-            if (existing && !existing->is_extern && !item->as.function.is_extern && existing->module_name &&
-                (!env->current_module || strcmp(existing->module_name, env->current_module) != 0)) {
+            if (!item->as.function.is_extern && function_is_from_other_owner(existing, env, program)) {
                 existing = NULL;
             }
             if (existing) {
@@ -10218,7 +10832,7 @@ register_function_pass2:;
             }
             f.return_type = item->as.function.return_type;
             if (f.return_type==TYPE_STRUCT && item->as.function.return_struct_type_name &&
-                env_get_enum(env,item->as.function.return_struct_type_name)) f.return_type=TYPE_ENUM;
+                env_get_annotation_enum(env,item->as.function.return_struct_type_name)) f.return_type=TYPE_ENUM;
             f.return_element_type = item->as.function.return_element_type;
             f.return_struct_type_name = item->as.function.return_struct_type_name ? 
                 env_own_checker_allocation(env, strdup(item->as.function.return_struct_type_name)) : NULL;
@@ -10396,7 +11010,7 @@ register_function_pass2:;
             /* Set current function return type for return statement checking */
             tc.current_function_return_type = item->as.function.return_type;
             if (tc.current_function_return_type==TYPE_STRUCT && item->as.function.return_struct_type_name &&
-                env_get_enum(env,item->as.function.return_struct_type_name)) tc.current_function_return_type=TYPE_ENUM;
+                env_get_annotation_enum(env,item->as.function.return_struct_type_name)) tc.current_function_return_type=TYPE_ENUM;
             tc.current_function_return_element_type = item->as.function.return_element_type;
             tc.current_function_return_info = item->as.function.return_type_info;
             tc.current_function_return_signature = item->as.function.return_fn_sig;

@@ -548,6 +548,47 @@ DynArray* dyn_array_clone(DynArray* arr) {
     return new_arr;
 }
 
+DynArray *dyn_array_concat(const DynArray *left, const DynArray *right) {
+    if (!left || !right || left->elem_type != right->elem_type ||
+        left->length < 0 || right->length < 0 ||
+        left->capacity < left->length || right->capacity < right->length ||
+        left->length > INT64_MAX - right->length) {
+        fputs("I require two compatible arrays for array_concat.\n", stderr);
+        abort();
+    }
+    ElementType type = left->elem_type;
+    size_t width = type == ELEM_STRUCT
+        ? (left->elem_size ? left->elem_size : right->elem_size)
+        : get_element_size(type);
+    if ((left->length && !dyn_array_has_storage(left, type, width, 0)) ||
+        (right->length && !dyn_array_has_storage(right, type, width, 0)) ||
+        (left->elem_size && left->elem_size != width) ||
+        (right->elem_size && right->elem_size != width)) {
+        fputs("I require matching native element storage for array_concat.\n", stderr);
+        abort();
+    }
+
+    int64_t length = left->length + right->length;
+    DynArray *result = dyn_array_new_with_capacity(type, length);
+    if (!result) darray_allocation_failure();
+    if (type == ELEM_STRUCT && width) {
+        size_t bytes;
+        if (darray_storage_size(result->capacity, width, &bytes))
+            result->data = darray_aligned_alloc(bytes);
+        if (!result->data) {
+            gc_release(result);
+            darray_allocation_failure();
+        }
+        result->elem_size = width;
+    }
+    size_t left_bytes = (size_t)left->length * width;
+    if (left_bytes) memcpy(result->data, left->data, left_bytes);
+    if (right->length)
+        memcpy((char *)result->data + left_bytes, right->data, (size_t)right->length * width);
+    result->length = length;
+    return result;
+}
+
 static int compare_int(const void *left, const void *right) {
     int64_t a = *(const int64_t *)left, b = *(const int64_t *)right;
     return (a > b) - (a < b);

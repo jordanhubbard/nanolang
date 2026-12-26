@@ -180,7 +180,7 @@ fn main()->int{
 shadow main{assert (== (main) 0)}
 ''')
 
-class NanoSortRefusals:
+class SortRefusals:
     def test_wrong_operands_and_arities_preserve_prior_output(self):
         for label, source in {
             'missing': 'fn main()->int{(array_sort) return 0}',
@@ -196,31 +196,445 @@ class NanoSortRefusals:
                 self.refuse(label, source)
 
 
-class CSeedSortContracts(SourceSortContracts, unittest.TestCase):
+class CSeedSortContracts(SourceSortContracts, SortRefusals, unittest.TestCase):
     compiler = BIN / 'nano_virt'
     scope = 'C seed'
     artifact_directory = 'array-sort-seed'
     direct_seed = True
 
-    def test_malformed_syntax_and_arities_preserve_prior_output(self):
-        self.refuse('missing', 'fn main()->int{(array_sort) return 0}')
-        self.refuse('extra', 'fn main()->int{(array_sort [1] [2]) return 0}')
-        self.refuse('syntax', 'fn main()->int{(array_sort [1) return 0}')
+    def refuse(self, label, source, *, diagnostic=None):
+        for direct in (False, True):
+            route = 'native' if direct else 'vm'
+            with self.subTest(route=route):
+                result = super().refuse(f'{label}-{route}', source, direct=direct)
+                if diagnostic:
+                    self.assertIn(diagnostic, result.stderr)
+                elif label != 'malformed':
+                    self.assertRegex(result.stderr, r'I require (?:exactly one operand for array_sort|'
+                                     r'one flat scalar array operand for array_sort|'
+                                     r'the array_sort result to match the declared array element type)')
+
+    def test_enum_result_identity_preserves_prior_output(self):
+        declarations = 'enum Rank{Low=1,High=9} enum Other{Low=1,High=9}'
+        for element in ('int', 'Other'):
+            with self.subTest(element=element):
+                self.refuse(f'enum-as-{element}', declarations + f'''
+fn main() -> int {{
+    let sorted = (array_sort [Rank.High, Rank.Low])
+    let wrong: array<{element}> = (array_sort sorted)
+    return 0
+}}
+''')
+
+    def test_byte_result_preserves_prior_output_for_int_binding(self):
+        self.refuse('byte-as-int', '''fn main() -> int {
+    let value: u8 = 1
+    let wrong: array<int> = (array_sort [value])
+    return 0
+}
+''')
+
+    def test_composed_receivers_reject_unproven_element_types(self):
+        self.refuse('reverse-nested',
+                    'fn main() -> int { (array_sort (array_reverse [[1]])) return 0 }')
+        self.refuse('split-as-int', '''fn main() -> int {
+    let wrong: array<int> = (array_sort (str_split "b,a" ","))
+    return 0
+}
+''')
+
+    def test_conditional_receivers_require_exact_element_identity(self):
+        self.refuse('if-float-as-int', '''fn main() -> int {
+    let wrong: array<int> = (array_sort (if true { [3.5] } else { [1.5] }))
+    return 0
+}
+''', diagnostic='I require the array_sort result to match the declared array element type.')
+        self.refuse('cond-mixed-storage', '''fn main() -> int {
+    (array_sort (cond (true [1.5]) (else [2])))
+    return 0
+}
+''', diagnostic='I require one flat scalar array operand for array_sort.')
+        self.refuse('if-mixed-enums', '''enum Rank { Low = 1 }
+enum Other { Low = 1 }
+fn main() -> int {
+    (array_sort (if true { [Rank.Low] } else { [Other.Low] }))
+    return 0
+}
+''', diagnostic='I require one flat scalar array operand for array_sort.')
+
+    def test_pushed_enum_result_preserves_prior_output(self):
+        for element in ('int', 'Other'):
+            with self.subTest(element=element):
+                self.refuse(f'push-enum-as-{element}', f'''enum Rank {{ Low = 1, High = 9 }}
+enum Other {{ Low = 1, High = 9 }}
+fn main() -> int {{
+    let ranks: array<Rank> = [Rank.High]
+    let wrong: array<{element}> = (array_sort (array_push ranks Rank.Low))
+    return 0
+}}
+''', diagnostic='I require the array_sort result to match the declared array element type.')
+
+    def test_inferred_enum_result_and_lexical_callable(self):
+        self.exercise('''enum Rank{Low=1,High=9}
+fn keep(value: int) -> int { return (+ value 100) }
+shadow keep { assert (== (keep 7) 107) }
+fn main() -> int {
+    let original = [Rank.High, Rank.Low]
+    let sorted = (array_sort original)
+    let ranks: array<Rank> = (array_sort sorted)
+    let array_sort: fn(int) -> int = keep
+    if (!= (array_sort 7) 107) { return 1 }
+    if (!= (at ranks 0) Rank.Low) { return 2 }
+    return 0
+}
+''', check_direct=True)
+
+    def test_declared_function_named_array_sort_keeps_its_signature(self):
+        self.exercise('''fn array_sort(value: int) -> int { return (+ value 100) }
+shadow array_sort { assert (== (array_sort 7) 107) }
+fn main() -> int {
+    if (!= (array_sort 7) 107) { return 1 }
+    return 0
+}
+''', check_direct=True)
+
+    def exercise_seeds(self, source_text):
+        output = ROOT / '.test_output' / self.artifact_directory
+        output.mkdir(parents=True, exist_ok=True)
+        work = Path(tempfile.mkdtemp(prefix=self._testMethodName + '-', dir=output))
+        source, module, native = work / 'main.nano', work / 'main.nvm', work / 'main'
+        source.write_text(source_text)
+        with self.subTest(route='vm'):
+            self.command(work, 'emit', [self.compiler, source, '--emit-nvm', '-o', module], build=True)
+            self.command(work, 'verify', [BIN / 'nano_vm', '--verify-only', module])
+            self.command(work, 'vm', [BIN / 'nano_vm', module])
+        with self.subTest(route='native'):
+            self.command(work, 'build-direct', [BIN / 'nanoc_c', source, '-o', native], build=True)
+            self.command(work, 'run-direct', [native])
+
+    def test_concat_literal_order(self):
+        self.exercise_seeds('''fn main() -> int {
+    let combined: array<float> = (array_concat [1.5] [3.5, 2.5])
+    assert (== (array_length combined) 3)
+    assert (== (at combined 0) 1.5)
+    assert (== (at combined 1) 3.5)
+    assert (== (at combined 2) 2.5)
+    return 0
+}
+shadow main {
+    assert (== (main) 0)
+}
+''')
+
+    def test_concat_preserves_named_and_aliased_inputs(self):
+        self.exercise_seeds('''fn main() -> int {
+    let left: array<float> = [1.5]
+    let right: array<float> = [3.5, 2.5]
+    let joined = (array_concat left right)
+    assert (== (array_length joined) 3)
+    assert (== (at joined 0) 1.5)
+    assert (== (at joined 1) 3.5)
+    assert (== (at joined 2) 2.5)
+    (array_set joined 0 9.5)
+    (array_set joined 1 8.5)
+    assert (== (array_length left) 1)
+    assert (== (at left 0) 1.5)
+    assert (== (array_length right) 2)
+    assert (== (at right 0) 3.5)
+    assert (== (at right 1) 2.5)
+
+    let repeated = (array_concat right right)
+    assert (== (array_length repeated) 4)
+    assert (== (at repeated 0) 3.5)
+    assert (== (at repeated 1) 2.5)
+    assert (== (at repeated 2) 3.5)
+    assert (== (at repeated 3) 2.5)
+    (array_set right 0 7.5)
+    assert (== (array_length right) 2)
+    assert (== (at repeated 0) 3.5)
+    assert (== (at repeated 2) 3.5)
+
+    let empty: array<float> = []
+    let grown = (array_concat empty empty)
+    (array_push grown 4.5)
+    assert (== (at grown 0) 4.5)
+    assert (== (array_length empty) 0)
+    return 0
+}
+shadow main {
+    assert (== (main) 0)
+}
+''')
+
+    def test_concat_accepts_inline_match_operands(self):
+        self.exercise_seeds('''union Input {
+    Values { items: array<float> },
+    Other { fallback: array<float> },
+    Missing {}
+}
+
+fn main() -> int {
+    let input: Input = Input.Values { items: [1.5] }
+    let joined: array<float> = (array_concat
+        (match input {
+            Values(payload) => payload.items
+            Other(payload) => payload.fallback
+            Missing() => { return 1 }
+        })
+        (match 1 {
+            1 => [3.5, 2.5]
+            _ => [9.5]
+        }))
+    if (!= (array_length joined) 3) { return 2 }
+    if (!= (at joined 0) 1.5) { return 3 }
+    if (!= (at joined 1) 3.5) { return 4 }
+    if (!= (at joined 2) 2.5) { return 5 }
+    return 0
+}
+shadow main {
+    assert (== (main) 0)
+}
+''')
+
+    def test_concat_infers_empty_match_arms(self):
+        self.exercise_seeds('''fn main() -> int {
+    let empty_selected = (array_concat [1.5] (match 0 {
+        0 => { [] }
+        _ => [2.5]
+    }))
+    if (!= (array_length empty_selected) 1) { return 1 }
+    if (!= (at empty_selected 0) 1.5) { return 2 }
+
+    let populated_selected = (array_concat (match 1 {
+        0 => []
+        _ => [2.5]
+    }) [1.5])
+    if (!= (array_length populated_selected) 2) { return 3 }
+    if (or (!= (at populated_selected 0) 2.5) (!= (at populated_selected 1) 1.5)) { return 4 }
+
+    let inferred_from_operand = (array_concat (match 0 { 0 => [] _ => [] }) [3.5])
+    if (!= (at inferred_from_operand 0) 3.5) { return 5 }
+
+    let inferred_from_result: array<float> = (array_concat [] (match 0 { 0 => [] _ => [] }))
+    (array_push inferred_from_result 4.5)
+    if (!= (at inferred_from_result 0) 4.5) { return 6 }
+
+    let nested = (array_concat (match 0 {
+        0 => (if true { (cond (false [9.5]) (else [])) } else { [8.5] })
+        _ => [7.5]
+    }) [6.5])
+    if (!= (array_length nested) 1) { return 7 }
+    if (!= (at nested 0) 6.5) { return 8 }
+    return 0
+}
+shadow main {
+    assert (== (main) 0)
+}
+''')
+
+    def test_concat_keeps_typed_storage_and_both_inputs(self):
+        self.exercise_seeds('''struct Entry { value: int }
+
+fn main() -> int {
+    let left: array<string> = ["left"]
+    let right: array<string> = ["right"]
+    let joined = (array_concat left right)
+    let repeated = (array_concat left left)
+    (array_set joined 0 "new")
+    (array_set right 0 "changed")
+    assert (== (at joined 1) "right")
+    assert (== (at left 0) "left")
+    assert (== (at right 0) "changed")
+    assert (== (array_length left) 1)
+    assert (== (array_length right) 1)
+    assert (== (array_length repeated) 2)
+    assert (== (at repeated 1) "left")
+
+    let empty: array<float> = []
+    let grows = (array_concat empty empty)
+    (array_push grows 2.5)
+    assert (== (array_length empty) 0)
+    assert (== (at (array_concat empty grows) 0) 2.5)
+    assert (== (at (array_concat grows empty) 0) 2.5)
+    assert (== (at (array_concat [] grows) 0) 2.5)
+    assert (== (at (array_concat grows []) 0) 2.5)
+    let literal_empty: array<float> = (array_concat [] [])
+    (array_push literal_empty 3.5)
+    assert (== (at literal_empty 0) 3.5)
+
+    let rows: array<array<float>> = (array_concat [[1.5]] [[2.5, 3.5]])
+    assert (== (at (at rows 1) 1) 3.5)
+
+    let entries: array<Entry> = (array_concat [] [])
+    let right_entries: array<Entry> = [Entry { value: 2 }]
+    let joined_entries: array<Entry> = (array_concat entries right_entries)
+    (array_push entries Entry { value: 1 })
+    let first: Entry = (at joined_entries 0)
+    assert (== first.value 2)
+    assert (== (array_length joined_entries) 1)
+
+    let sorted: array<string> = (array_sort ["z", "a"])
+    let mixed = (array_concat ["first"] sorted)
+    (array_set mixed 1 "new")
+    (array_set sorted 1 "changed")
+    assert (== (at sorted 0) "a")
+    assert (== (at mixed 0) "first")
+    assert (== (at mixed 2) "z")
+    return 0
+}
+shadow main {
+    assert (== (main) 0)
+}
+''')
+
+    def test_concat_evaluates_operands_once_in_order(self):
+        self.exercise_seeds('''let mut trace: int = 0
+
+fn record_operand(value: int) -> array<int> {
+    set trace (+ (* trace 10) value)
+    return [value]
+}
+shadow record_operand {
+    set trace 0
+    assert (== (at (record_operand 3) 0) 3)
+    assert (== trace 3)
+}
+
+fn main() -> int {
+    let joined = (array_concat (record_operand 1) (record_operand 2))
+    assert (== trace 12)
+    assert (== (at joined 0) 1)
+    assert (== (at joined 1) 2)
+    let array_concat: fn(int) -> array<int> = record_operand
+    assert (== (at (array_concat 4) 0) 4)
+    assert (== trace 124)
+    return 0
+}
+shadow main {
+    set trace 0
+    assert (== (main) 0)
+}
+''')
+
+    def test_concat_refuses_mismatched_types_before_publication(self):
+        for label, expression in {
+            'operands': '(array_concat [1.5] [2])',
+            'nonarray': '(array_concat 1 [2.5])',
+            'result': '(array_concat [1] [2])',
+            'match-arms': '(array_concat [1.5] (match 1 { 1 => [2.5] _ => [3] }))',
+            'match-arms-with-empty': '(array_concat [1.5] (match 1 { 0 => [] 1 => [2.5] _ => [3] }))',
+            'typed-empty-arm': '(array_concat [1.5] (match 1 { 1 => empty_ints _ => [] }))',
+        }.items():
+            with self.subTest(label=label):
+                source = f'''fn main() -> int {{
+    let empty_ints: array<int> = []
+    let result: array<float> = {expression}
+    return 0
+}}
+'''
+                for direct in (True, False):
+                    with self.subTest(route='c' if direct else 'vm'):
+                        result = OrPatternContracts.refuse(self, f'concat-{label}', source, direct=direct)
+                        self.assertIn('I require matching array element types for array_concat.', result.stderr)
+
+    def test_composed_receivers_keep_their_storage_kind(self):
+        self.exercise_seeds('''fn main() -> int {
+    let floats: array<float> = (array_sort (array_reverse [1.5, 3.5, 2.5]))
+    let words: array<string> = (array_sort (array_slice (str_split "b,a" ",") 0 2))
+    let high: u8 = 2
+    let low: u8 = 1
+    let bytes: array<u8> = (array_sort [high, low])
+    if (!= (at floats 1) 2.5) { return 1 }
+    if (!= (at words 0) "a") { return 2 }
+    if (!= (at bytes 0) low) { return 3 }
+    return 0
+}
+''')
+
+    def test_conditional_float_receivers_keep_their_storage_kind(self):
+        self.exercise_seeds('''fn main() -> int {
+    let floats: array<float> = (array_sort (if true { [3.5, 1.5] } else { [2.5] }))
+    let choice = (cond (false [2.5]) (else [3.5, 1.5]))
+    let more: array<float> = (array_sort choice)
+    if (!= (at floats 0) 1.5) { return 1 }
+    if (!= (at more 1) 3.5) { return 2 }
+    return 0
+}
+''')
+
+    def test_pushed_enum_receivers_keep_their_nominal_type(self):
+        self.exercise_seeds('''enum Rank { Low = 1, High = 9 }
+fn main() -> int {
+    let ranks: array<Rank> = [Rank.High]
+    let sorted: array<Rank> = (array_sort (array_push ranks Rank.Low))
+    let pushed = (array_push [] Rank.High)
+    let single: array<Rank> = (array_sort pushed)
+    if (!= (at sorted 0) Rank.Low) { return 1 }
+    if (!= (at sorted 1) Rank.High) { return 2 }
+    if (!= (at single 0) Rank.High) { return 3 }
+    return 0
+}
+''')
+
+    def test_sorted_string_arrays_stay_detached_in_shadow_and_execution(self):
+        self.exercise_seeds('''fn sorted_copy() -> array<string> {
+    let local_words: array<string> = ["z", "café", "a"]
+    return (array_sort local_words)
+}
+shadow sorted_copy {
+    let detached: array<string> = (sorted_copy)
+    assert (== (at detached 0) "a")
+    assert (== (at detached 1) "café")
+    assert (== (at detached 2) "z")
+}
+fn main() -> int {
+    let words: array<string> = ["z", "café", "a"]
+    let sorted: array<string> = (array_sort words)
+    assert (== (at sorted 2) "z")
+    (array_set words 0 "changed")
+    (array_set sorted 0 "other")
+    assert (== (at sorted 0) "other")
+    assert (== (at sorted 1) "café")
+    assert (== (at sorted 2) "z")
+    assert (== (at words 0) "changed")
+    assert (== (at words 1) "café")
+    assert (== (at words 2) "a")
+    let detached: array<string> = (sorted_copy)
+    assert (== (at detached 0) "a")
+    assert (== (at detached 1) "café")
+    assert (== (at detached 2) "z")
+    return 0
+}
+shadow main {
+    let words: array<string> = ["z", "café", "a"]
+    let sorted: array<string> = (array_sort words)
+    assert (== (at sorted 2) "z")
+    (array_set words 0 "changed")
+    (array_set sorted 0 "other")
+    assert (== (at sorted 0) "other")
+    assert (== (at sorted 1) "café")
+    assert (== (at sorted 2) "z")
+    assert (== (at words 0) "changed")
+    assert (== (at words 1) "café")
+    assert (== (at words 2) "a")
+    assert (== (main) 0)
+}
+''')
 
 
-class NanoSourceSortContracts(SourceSortContracts, NanoSortRefusals, unittest.TestCase):
+class NanoSourceSortContracts(SourceSortContracts, SortRefusals, unittest.TestCase):
     compiler = BIN / 'nanoc_match_or_source'
     scope = 'C-seed-created Nano source compiler'
     artifact_directory = 'array-sort-source'
 
 
-class Stage1SortContracts(SourceSortContracts, NanoSortRefusals, unittest.TestCase):
+class Stage1SortContracts(SourceSortContracts, SortRefusals, unittest.TestCase):
     compiler = BIN / 'nanoc_stage1'
     scope = 'fresh Stage 1'
     artifact_directory = 'array-sort-stage1'
 
 
-class Stage2SortContracts(SourceSortContracts, NanoSortRefusals, unittest.TestCase):
+class Stage2SortContracts(SourceSortContracts, SortRefusals, unittest.TestCase):
     compiler = BIN / 'nanoc_stage2'
     scope = 'fresh Stage 2'
     artifact_directory = 'array-sort-stage2'

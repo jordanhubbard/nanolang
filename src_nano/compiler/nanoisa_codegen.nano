@@ -1,5 +1,5 @@
 from "src_nano/compiler/checked_borrow_facts.nano" import borrow_fact_lookup, field_read_fact_lookup, field_write_fact_lookup
-from "src_nano/typecheck.nano" import frontend_advisory_effects, typecheck_for_immediate_emission, array_sort_type_supported
+from "src_nano/typecheck.nano" import frontend_advisory_effects, typecheck_for_immediate_emission, array_sort_type_supported, string_stdlib_result, string_stdlib_arity, character_builtin_result, float_math_builtin_arity
 from "src_nano/compiler/effect_declarations.nano" import effect_decl_index, effect_operation_index, effect_handler_owner
 import "src_nano/compiler/generic_types.nano"
 from "src_nano/compiler/function_signature.nano" import function_type_parts
@@ -239,6 +239,7 @@ shadow nisa_generic_call_text {
 }
 
 let mut nisa_names: array<string> = []
+let mut nisa_format_base: int = -1
 let mut nisa_types: array<string> = []
 let mut nisa_named_slots: array<int> = []
 let mut nisa_str_vals: array<string> = []
@@ -795,6 +796,7 @@ fn nisa_reset() -> int {
     set nisa_ordinary_init ""
     set nisa_ordinary_parameters ""
     set nisa_names []
+    set nisa_format_base -1
     set nisa_types []
     set nisa_named_slots []
     set nisa_str_vals []
@@ -933,6 +935,7 @@ fn nisa_emit_lambda(parser: Parser, index: int) -> string {
     if (< child 0) {
         let saved_frame: int = nisa_capture_frame
         let saved_names: array<string> = nisa_names
+        let saved_format_base: int = nisa_format_base
         let saved_types: array<string> = nisa_types
         let saved_slots: array<int> = nisa_named_slots
         let saved_params: int = nisa_param_count
@@ -960,6 +963,7 @@ fn nisa_emit_lambda(parser: Parser, index: int) -> string {
         set nisa_capture_frame saved_frame
         set nisa_capture_parent -1
         set nisa_names saved_names
+        set nisa_format_base saved_format_base
         set nisa_types saved_types
         set nisa_named_slots saved_slots
         set nisa_param_count saved_params
@@ -1133,15 +1137,17 @@ shadow nisa_str_prelude {
 }
 
 fn nisa_array_arithmetic_mnemonic(op: int) -> string {
-    if (== op LexerTokenType.TOKEN_PLUS) { return "ADD" }
-    if (== op LexerTokenType.TOKEN_MINUS) { return "SUB" }
-    if (== op LexerTokenType.TOKEN_STAR) { return "MUL" }
-    if (== op LexerTokenType.TOKEN_SLASH) { return "DIV" }
+    if (== op LexerTokenType.TOKEN_PLUS) { return "ARRAY_ADD" }
+    if (== op LexerTokenType.TOKEN_MINUS) { return "ARRAY_SUB" }
+    if (== op LexerTokenType.TOKEN_STAR) { return "ARRAY_MUL" }
+    if (== op LexerTokenType.TOKEN_SLASH) { return "ARRAY_DIV" }
     return ""
 }
 shadow nisa_array_arithmetic_mnemonic {
-    assert (== (nisa_array_arithmetic_mnemonic LexerTokenType.TOKEN_PLUS) "ADD")
-    assert (== (nisa_array_arithmetic_mnemonic LexerTokenType.TOKEN_SLASH) "DIV")
+    assert (== (nisa_array_arithmetic_mnemonic LexerTokenType.TOKEN_PLUS) "ARRAY_ADD")
+    assert (== (nisa_array_arithmetic_mnemonic LexerTokenType.TOKEN_MINUS) "ARRAY_SUB")
+    assert (== (nisa_array_arithmetic_mnemonic LexerTokenType.TOKEN_STAR) "ARRAY_MUL")
+    assert (== (nisa_array_arithmetic_mnemonic LexerTokenType.TOKEN_SLASH) "ARRAY_DIV")
     assert (== (nisa_array_arithmetic_mnemonic LexerTokenType.TOKEN_PERCENT) "")
 }
 fn nisa_array_arithmetic_type(op: int, left: string, right: string) -> string {
@@ -1163,6 +1169,26 @@ shadow nisa_array_arithmetic_type {
     assert (== (nisa_array_arithmetic_type LexerTokenType.TOKEN_PLUS "array<float>" "int") "")
     assert (== (nisa_array_arithmetic_type LexerTokenType.TOKEN_PLUS "array<string>" "array<string>") "")
     assert (== (nisa_array_arithmetic_type LexerTokenType.TOKEN_PERCENT "array<int>" "int") "")
+}
+
+fn nisa_array_string_addition_type(op: int, left: string, right: string) -> string {
+    if (!= op LexerTokenType.TOKEN_PLUS) { return "" }
+    if (and (== left "array<string>") (or (== right "array<string>") (== right "string"))) { return "array<string>" }
+    if (and (== left "string") (== right "array<string>")) { return "array<string>" }
+    return ""
+}
+shadow nisa_array_string_addition_type {
+    assert (== (nisa_array_string_addition_type LexerTokenType.TOKEN_PLUS "array<string>" "array<string>") "array<string>")
+    assert (== (nisa_array_string_addition_type LexerTokenType.TOKEN_PLUS "array<string>" "string") "array<string>")
+    assert (== (nisa_array_string_addition_type LexerTokenType.TOKEN_PLUS "string" "array<string>") "array<string>")
+    assert (== (nisa_array_string_addition_type LexerTokenType.TOKEN_MINUS "array<string>" "array<string>") "")
+    assert (== (nisa_array_string_addition_type LexerTokenType.TOKEN_PLUS "array<string>" "int") "")
+    assert (== (nisa_array_string_addition_type LexerTokenType.TOKEN_PLUS "string" "string") "")
+    let text: string = (nanoisa_emit_nasm "fn main()->int{let words:array<string> = (+ [\"a\"] \"b\") return (array_length words)}")
+    assert nisa_ok
+    assert (str_contains text "ARRAY_ADD")
+    assert (== (nanoisa_emit_nasm "fn main()->int{let words:array<string> = (- [\"a\"] \"b\") return 0}") "")
+    let reset: int = (nisa_reset)
 }
 
 fn nisa_binop_mnemonic(op: int) -> string {
@@ -1393,6 +1419,7 @@ shadow nisa_tuple_elements {
 }
 
 fn nisa_is_arr_builtin(name: string) -> bool {
+    if (or (== name "array_pop") (== name "array_remove_at")) { return true }
     if (== name "array_slice") { return true }
     if (or (== name "array_reverse") (or (== name "array_contains") (== name "array_index_of"))) { return true }
     return (or (== name "array_new") (or (== name "array_set") (or (== name "array_length")
@@ -1401,6 +1428,8 @@ fn nisa_is_arr_builtin(name: string) -> bool {
 }
 
 shadow nisa_is_arr_builtin {
+    assert (nisa_is_arr_builtin "array_pop")
+    assert (nisa_is_arr_builtin "array_remove_at")
     assert (nisa_is_arr_builtin "array_reverse")
     assert (nisa_is_arr_builtin "array_contains")
     assert (nisa_is_arr_builtin "array_index_of")
@@ -1578,7 +1607,7 @@ shadow nisa_string_binary_opcode {
     assert (== (nisa_string_binary_opcode "unknown") "")
 }
 
-# I match my C frontend: these names lower to CAST_STRING like int_to_string, and f-strings desugar to to_string.
+# I use these names for generic string conversions. I desugar f-strings to to_string.
 fn nisa_cast_string_name(name: string) -> bool {
     return (or (== name "to_string") (or (== name "cast_string") (== name "bool_to_string")))
 }
@@ -1591,11 +1620,30 @@ shadow nisa_cast_string_name {
     assert (not (nisa_cast_string_name "unknown"))
 }
 
+fn nisa_string_stdlib_opcode(name: string) -> string {
+    if (== name "str_to_lower") { return "STR_TO_LOWER" }
+    if (== name "str_to_upper") { return "STR_TO_UPPER" }
+    if (== name "str_replace") { return "STR_REPLACE" }
+    if (== name "str_split") { return "STR_SPLIT" }
+    return ""
+}
+shadow nisa_string_stdlib_opcode {
+    assert (== (nisa_string_stdlib_opcode "str_to_lower") "STR_TO_LOWER")
+    assert (== (nisa_string_stdlib_opcode "str_to_upper") "STR_TO_UPPER")
+    assert (== (nisa_string_stdlib_opcode "str_replace") "STR_REPLACE")
+    assert (== (nisa_string_stdlib_opcode "str_split") "STR_SPLIT")
+    assert (== (nisa_string_stdlib_opcode "str_join") "")
+}
+
 fn nisa_is_inline_call(name: string) -> bool {
+    if (== name "format") { return true }
+    if (!= (nisa_string_stdlib_opcode name) "") { return true }
+    if (nisa_cast_string_name name) { return true }
     if (or (== name "float_from_bits") (== name "float_to_bits")) { return true }
     if (== name "str_trim") { return true }
     if (or (== name "abs") (nisa_functional_name name)) { return true }
-    if (or (== name "cast_int") (== name "cast_bool")) { return true }
+    if (or (== name "min") (== name "max")) { return true }
+    if (or (== name "cast_float") (or (== name "cast_int") (== name "cast_bool"))) { return true }
     if (== name "float_to_string") { return true }
     if (== name "string_to_int") { return true }
     if (== name "string_to_float") { return true }
@@ -1612,10 +1660,17 @@ fn nisa_is_inline_call(name: string) -> bool {
 }
 
 shadow nisa_is_inline_call {
+    assert (nisa_is_inline_call "format")
+    assert (nisa_is_inline_call "str_split")
+    assert (nisa_is_inline_call "str_replace")
+    assert (nisa_is_inline_call "to_string")
+    assert (nisa_is_inline_call "cast_string")
+    assert (nisa_is_inline_call "bool_to_string")
     assert (nisa_is_inline_call "float_from_bits")
     assert (nisa_is_inline_call "float_to_bits")
     assert (nisa_is_inline_call "str_trim")
     assert (nisa_is_inline_call "cast_int")
+    assert (nisa_is_inline_call "cast_float")
     assert (nisa_is_inline_call "cast_bool")
     assert (nisa_is_inline_call "float_to_string")
     assert (nisa_is_inline_call "string_to_float")
@@ -2292,7 +2347,14 @@ shadow nisa_match_arm_type {
 }
 
 fn nisa_emit_match_arm(parser: Parser, id: int, kind: int, expected: string) -> string {
-    if (!= kind ParseNodeType.PNODE_BLOCK) { return (nisa_emit_expected_expr parser id kind expected) }
+    if (!= kind ParseNodeType.PNODE_BLOCK) {
+        if (and (== expected "array<string>")
+                (not (or (== kind ParseNodeType.PNODE_ARRAY_LITERAL)
+                    (or (== kind ParseNodeType.PNODE_MATCH) (== kind ParseNodeType.PNODE_IF))))) {
+            if (!= (nisa_expr_type parser id kind) expected) { return (nisa_fail "I require an exact string-array match value") }
+        }
+        return (nisa_emit_expected_expr parser id kind expected)
+    }
     let block: ASTBlock = (parser_get_block parser id)
     let count: int = (list_ASTStmtRef_length block.statements)
     if (== count 0) { return (nisa_fail "I require a final expression in a value arm") }
@@ -2321,6 +2383,9 @@ shadow nisa_emit_match_arm {
     assert (str_contains out "LOAD_LOCAL 0")
     assert (not (str_contains out "POP"))
     assert (== (nisa_reset) 0)
+    let nested: string = (nanoisa_emit_nasm "fn main()->string{return (str_join (match 0 {0 => { if true { [] } else { [\"x\"] } } _ => []}) \",\")}")
+    assert (str_contains nested "ARR_LITERAL 5 0")
+    assert (str_contains nested "ARR_LITERAL 5 1")
 }
 
 fn nisa_match_result_type(parser: Parser, node_id: int) -> string {
@@ -2366,7 +2431,13 @@ fn nisa_match_result_type(parser: Parser, node_id: int) -> string {
         set nisa_types saved_types
         let scalar: bool = (or (or (== arm_type "int") (== arm_type "bool"))
             (or (== arm_type "float") (== arm_type "string")))
-        if (not (or scalar (and (str_starts_with arm_type "array<") (nisa_type_ok parser arm_type)))) { return "" }
+        let array_result: bool = (and (str_starts_with arm_type "array<") (nisa_type_ok parser arm_type))
+        if (not (or scalar array_result)) {
+            let record_index: int = (nisa_struct_index parser arm_type)
+            if (< record_index 0) { return "" }
+            let record: ASTStruct = (parser_get_struct_def parser record_index)
+            if (or record.is_extern (or record.is_resource (not (nisa_is_pin_record parser arm_type)))) { return "" }
+        }
         if (== result "") { set result arm_type }
         if (!= arm_type result) { return "" }
         set i (+ i 1)
@@ -2400,6 +2471,12 @@ shadow nisa_match_result_type {
     assert (== (at nisa_names 0) "outer")
     assert (== (at nisa_types 0) "bool")
     assert (== (nisa_reset) 0)
+    let same_tokens: List<LexerToken> = (tokenize_string "struct Point{x:int} fn pick()->Point{return match 0 {0=>{Point{x:7}} _=>{Point{x:9}}}}" "record-match.nano" (diag_list_new))
+    let same: Parser = (parse_program same_tokens (list_LexerToken_length same_tokens) "record-match.nano")
+    assert (== (nisa_match_result_type same 0) "Point")
+    let mixed_tokens: List<LexerToken> = (tokenize_string "struct Point{x:int} struct Other{x:int} fn pick()->Point{return match 0 {0=>{Point{x:7}} _=>{Other{x:9}}}}" "record-match.nano" (diag_list_new))
+    let mixed: Parser = (parse_program mixed_tokens (list_LexerToken_length mixed_tokens) "record-match.nano")
+    assert (== (nisa_match_result_type mixed 0) "")
 }
 
 fn nisa_emit_match_value(parser: Parser, node_id: int) -> string {
@@ -3175,6 +3252,7 @@ fn nisa_emit_globals(parser: Parser) -> string {
         return (nisa_fail "I reserve __init__ for global initialization")
     }
     set nisa_names []
+    set nisa_format_base -1
     set nisa_types []
     set nisa_named_slots []
     let mut body: string = ""
@@ -3188,6 +3266,7 @@ fn nisa_emit_globals(parser: Parser) -> string {
     let locals: int = (array_length nisa_names)
     set nisa_ordinary_init (nisa_ordinary_contract parser "void" 0 nisa_types)
     set nisa_names []
+    set nisa_format_base -1
     set nisa_types []
     set nisa_named_slots []
     if (not nisa_ok) { return "" }
@@ -3380,19 +3459,85 @@ shadow nisa_regex_result {
     assert (== (nisa_regex_parameter "nl_regex_compile" 0) "string")
 }
 
+fn nisa_character_host_result(symbol: string) -> string {
+    if (not (str_starts_with symbol "vm_")) { return "" }
+    return (character_builtin_result (str_substring symbol 3 (- (str_length symbol) 3)))
+}
+shadow nisa_character_host_result {
+    assert (== (nisa_character_host_result "vm_is_digit") "bool")
+    assert (== (nisa_character_host_result "vm_char_to_upper") "int")
+    assert (== (nisa_character_host_result "is_digit") "")
+    assert (== (nisa_character_host_result "vm_is_digit_extra") "")
+}
+
+# I retain exact C99 scalar libm contracts, not arbitrary foreign symbols.
+fn nisa_math_arity(name: string) -> int {
+    if (== name "sqrt") { return 1 }
+    if (== name "sin") { return 1 }
+    if (== name "cos") { return 1 }
+    if (== name "tan") { return 1 }
+    if (== name "asin") { return 1 }
+    if (== name "acos") { return 1 }
+    if (== name "atan") { return 1 }
+    if (== name "floor") { return 1 }
+    if (== name "ceil") { return 1 }
+    if (== name "round") { return 1 }
+    if (== name "log") { return 1 }
+    if (== name "log2") { return 1 }
+    if (== name "log10") { return 1 }
+    if (== name "exp") { return 1 }
+    if (== name "exp2") { return 1 }
+    if (== name "log1p") { return 1 }
+    if (== name "expm1") { return 1 }
+    if (== name "sinh") { return 1 }
+    if (== name "cosh") { return 1 }
+    if (== name "tanh") { return 1 }
+    if (== name "asinh") { return 1 }
+    if (== name "acosh") { return 1 }
+    if (== name "atanh") { return 1 }
+    if (== name "fabs") { return 1 }
+    if (== name "cbrt") { return 1 }
+    if (== name "trunc") { return 1 }
+    if (== name "rint") { return 1 }
+    if (== name "nearbyint") { return 1 }
+    if (== name "pow") { return 2 }
+    if (== name "atan2") { return 2 }
+    if (== name "fmod") { return 2 }
+    if (== name "hypot") { return 2 }
+    if (== name "remainder") { return 2 }
+    if (== name "fmin") { return 2 }
+    if (== name "fmax") { return 2 }
+    if (== name "copysign") { return 2 }
+    return -1
+}
+shadow nisa_math_arity {
+    assert (== (nisa_math_arity "sqrt") 1)
+    assert (== (nisa_math_arity "atan") 1)
+    assert (== (nisa_math_arity "nearbyint") 1)
+    assert (== (nisa_math_arity "exp2") 1)
+    assert (== (nisa_math_arity "pow") 2)
+    assert (== (nisa_math_arity "copysign") 2)
+    assert (== (nisa_math_arity "arbitrary") -1)
+    assert (== (nisa_math_arity "min") -1)
+}
+
 # I name a bounded host ABI. Other externs need an explicit future contract.
 fn nisa_host_result(name: string) -> string {
+    if (>= (nisa_math_arity name) 0) { return "float" }
+    let character: string = (nisa_character_host_result name)
+    if (!= character "") { return character }
     if (== name "vm_array_sort") { return "array" }
+    if (or (== name "nl_os_setenv") (== name "nl_os_unsetenv")) { return "int" }
+    if (== name "getenv") { return "string" }
     if (!= (nisa_regex_result name) "") { return (nisa_regex_result name) }
     if (== name "vm_bytes_from_string") { return "array<u8>" }
     if (or (== name "vm_string_from_bytes") (== name "vm_str_join")) { return "string" }
     if (or (== name "file_read_bytes") (or (== name "vm_file_read_bytes") (== name "nl_os_file_read_bytes"))) { return "array<u8>" }
-    if (== name "atan") { return "float" }
     # I match the C frontend's host-runtime clock imports (nanovirt/codegen.c runtime_names).
     if (or (== name "nl_get_time_ms") (or (== name "nl_timing_get_microseconds") (== name "nl_timing_get_nanoseconds"))) { return "int" }
-    let strings: array<string> = ["vm_string_from_char", "get_argv", "nl_os_getenv", "file_read", "vm_file_read", "path_normalize", "nl_exec_capture", "vm_getenv", "vm_getcwd", "vm_tmp_dir", "vm_mktemp", "vm_mktemp_dir"]
+    let strings: array<string> = ["vm_str_trim_left", "vm_str_trim_right", "vm_string_from_char", "get_argv", "nl_os_getenv", "file_read", "vm_file_read", "path_normalize", "nl_exec_capture", "vm_getenv", "vm_getcwd", "vm_tmp_dir", "vm_mktemp", "vm_mktemp_dir"]
     let integers: array<string> = ["strlen", "get_argc", "file_write", "vm_file_write", "file_delete", "file_compare_identity", "file_compare_destinations", "nl_exec_shell", "vm_chdir", "vm_dir_create", "vm_setenv", "vm_str_index_of", "vm_str_last_index_of"]
-    let booleans: array<string> = ["vm_is_alnum", "file_exists", "vm_file_exists", "vm_dir_exists"]
+    let booleans: array<string> = ["file_exists", "vm_file_exists", "vm_dir_exists"]
     let mut i: int = 0
     while (< i (array_length strings)) {
         if (== name (at strings i)) { return "string" }
@@ -3411,9 +3556,16 @@ fn nisa_host_result(name: string) -> string {
     return ""
 }
 shadow nisa_host_result {
+    assert (== (nisa_host_result "exp2") "float")
+    assert (== (nisa_host_result "vm_str_trim_left") "string")
+    assert (== (nisa_host_result "vm_str_trim_right") "string")
     assert (== (nisa_host_result "vm_bytes_from_string") "array<u8>")
     assert (== (nisa_host_result "vm_string_from_bytes") "string")
     assert (== (nisa_host_result "vm_array_sort") "array")
+    assert (== (nisa_host_result "nl_os_setenv") "int")
+    assert (== (nisa_host_result "nl_os_unsetenv") "int")
+    assert (== (nisa_host_result "getenv") "string")
+    assert (== (nisa_host_result "nl_os_setenv_other") "")
     assert (== (nisa_host_result "vm_str_join") "string")
     assert (== (nisa_host_result "vm_file_read_bytes") "array<u8>")
     assert (== (nisa_host_result "vm_str_index_of") "int")
@@ -3432,6 +3584,9 @@ shadow nisa_host_result {
 }
 
 fn nisa_host_arity(name: string) -> int {
+    let math_arity: int = (nisa_math_arity name)
+    if (>= math_arity 0) { return math_arity }
+    if (== name "nl_os_setenv") { return 3 }
     if (== (nisa_host_result name) "") { return -1 }
     if (>= (nisa_regex_arity name) 0) { return (nisa_regex_arity name) }
     if (or (== name "get_argc") (or (== name "vm_getcwd") (== name "vm_tmp_dir"))) { return 0 }
@@ -3443,8 +3598,13 @@ fn nisa_host_arity(name: string) -> int {
     return 1
 }
 shadow nisa_host_arity {
+    assert (== (nisa_host_arity "atan2") 2)
     assert (== (nisa_host_arity "vm_bytes_from_string") 1)
     assert (== (nisa_host_arity "vm_string_from_bytes") 1)
+    assert (== (nisa_host_arity "nl_os_setenv") 3)
+    assert (== (nisa_host_arity "nl_os_unsetenv") 1)
+    assert (== (nisa_host_arity "vm_setenv") 2)
+    assert (== (nisa_host_arity "getenv") 1)
     assert (== (nisa_host_arity "vm_str_join") 2)
     assert (== (nisa_host_arity "vm_file_read_bytes") 1)
     assert (== (nisa_host_arity "vm_str_index_of") 2)
@@ -3459,11 +3619,21 @@ shadow nisa_host_arity {
 }
 
 fn nisa_host_parameter_at(name: string, index: int) -> string {
+    if (== name "nl_os_setenv") {
+        if (== index 2) { return "int" }
+        if (or (== index 0) (== index 1)) { return "string" }
+        return ""
+    }
     if (>= (nisa_regex_arity name) 0) { return (nisa_regex_parameter name index) }
     if (and (== name "vm_str_join") (== index 0)) { return "array<string>" }
     return (nisa_host_parameter name)
 }
 shadow nisa_host_parameter_at {
+    assert (== (nisa_host_parameter_at "nl_os_setenv" 0) "string")
+    assert (== (nisa_host_parameter_at "nl_os_setenv" 1) "string")
+    assert (== (nisa_host_parameter_at "nl_os_setenv" 2) "int")
+    assert (== (nisa_host_parameter_at "nl_os_setenv" 3) "")
+    assert (== (nisa_host_parameter_at "nl_os_unsetenv" 0) "string")
     assert (== (nisa_host_parameter_at "vm_str_join" 0) "array<string>")
     assert (== (nisa_host_parameter_at "vm_str_join" 1) "string")
     assert (== (nisa_host_parameter_at "nl_regex_match" 0) "Regex")
@@ -3471,14 +3641,16 @@ shadow nisa_host_parameter_at {
 }
 
 fn nisa_host_parameter(name: string) -> string {
+    if (>= (nisa_math_arity name) 0) { return "float" }
+    if (!= (nisa_character_host_result name) "") { return "int" }
     if (== name "vm_string_from_bytes") { return "array<u8>" }
     if (== name "vm_array_sort") { return "array" }
-    if (== name "atan") { return "float" }
     if (<= (nisa_host_arity name) 0) { return "" }
-    if (or (== name "vm_is_alnum") (or (== name "get_argv") (== name "vm_string_from_char"))) { return "int" }
+    if (or (== name "get_argv") (== name "vm_string_from_char")) { return "int" }
     return "string"
 }
 shadow nisa_host_parameter {
+    assert (== (nisa_host_parameter "hypot") "float")
     assert (== (nisa_host_parameter "vm_bytes_from_string") "string")
     assert (== (nisa_host_parameter "vm_string_from_bytes") "array<u8>")
     assert (== (nisa_host_parameter "vm_array_sort") "array")
@@ -3493,11 +3665,13 @@ shadow nisa_host_parameter {
 }
 
 fn nisa_builtin_host_symbol(name: string) -> string {
+    if (>= (float_math_builtin_arity name) 0) { return name }
+    if (!= (character_builtin_result name) "") { return (+ "vm_" name) }
     if (== name "bytes_from_string") { return "vm_bytes_from_string" }
     if (== name "string_from_bytes") { return "vm_string_from_bytes" }
     if (== name "array_sort") { return "vm_array_sort" }
     if (== name "str_join") { return "vm_str_join" }
-    let names: array<string> = ["is_alnum", "string_from_char", "getenv", "getcwd", "chdir", "file_read", "file_read_bytes", "file_write", "file_exists", "dir_exists", "dir_create", "tmp_dir", "mktemp", "mktemp_dir", "setenv", "str_index_of", "str_last_index_of"]
+    let names: array<string> = ["str_trim_left", "str_trim_right", "string_from_char", "getenv", "getcwd", "chdir", "file_read", "file_read_bytes", "file_write", "file_exists", "dir_exists", "dir_create", "tmp_dir", "mktemp", "mktemp_dir", "setenv", "str_index_of", "str_last_index_of"]
     let mut i: int = 0
     while (< i (array_length names)) {
         if (== name (at names i)) { return (+ "vm_" name) }
@@ -3506,6 +3680,12 @@ fn nisa_builtin_host_symbol(name: string) -> string {
     return ""
 }
 shadow nisa_builtin_host_symbol {
+    assert (== (nisa_builtin_host_symbol "sqrt") "sqrt")
+    assert (== (nisa_builtin_host_symbol "atan2") "atan2")
+    assert (== (nisa_builtin_host_symbol "atan") "")
+    assert (== (nisa_builtin_host_symbol "exp2") "")
+    assert (== (nisa_builtin_host_symbol "str_trim_left") "vm_str_trim_left")
+    assert (== (nisa_builtin_host_symbol "str_trim_right") "vm_str_trim_right")
     assert (== (nisa_builtin_host_symbol "bytes_from_string") "vm_bytes_from_string")
     assert (== (nisa_builtin_host_symbol "string_from_bytes") "vm_string_from_bytes")
     assert (== (nisa_builtin_host_symbol "array_sort") "vm_array_sort")
@@ -3527,7 +3707,10 @@ fn nisa_call_host_symbol(parser: Parser, name: string) -> string {
         let function: ASTFunction = (parser_get_function parser index)
         if (>= function.body 0) { return "" }
         if (or (== name "bytes_from_string") (== name "string_from_bytes")) { return "" }
-        if (== name "array_sort") { return "" }
+        if (or (== name "array_sort") (>= (string_stdlib_arity name) 0)) { return "" }
+        # I preserve the identity of an explicit foreign declaration.
+        if (!= (character_builtin_result name) "") { return "" }
+        if (== name "getenv") { return name }
     }
     let builtin: string = (nisa_builtin_host_symbol name)
     if (!= builtin "") { return builtin }
@@ -3535,6 +3718,10 @@ fn nisa_call_host_symbol(parser: Parser, name: string) -> string {
     return ""
 }
 shadow nisa_call_host_symbol {
+    let character_tokens: List<LexerToken> = (tokenize_string "extern fn is_digit(value:string)->bool" "character.nano" (diag_list_new))
+    let character_parser: Parser = (parse_program character_tokens (list_LexerToken_length character_tokens) "character.nano")
+    assert (== (nisa_call_host_symbol character_parser "is_digit") "")
+    assert (== (nisa_call_host_symbol character_parser "char_to_lower") "vm_char_to_lower")
     let diagnostics: List<CompilerDiagnostic> = (diag_list_new)
     let source: string = (+ "extern f" "n get_argc() -> int fn getenv(name: string) -> string { return name }")
     let tokens: List<LexerToken> = (tokenize_string source "t.nano" diagnostics)
@@ -3543,6 +3730,11 @@ shadow nisa_call_host_symbol {
     assert (== (nisa_call_host_symbol parser "getenv") "")
     assert (== (nisa_call_host_symbol parser "file_exists") "vm_file_exists")
     assert (== (nisa_call_host_symbol parser "unknown") "")
+    let raw: string = "extern fn getenv(name:string)->string"
+    let raw_tokens: List<LexerToken> = (tokenize_string raw "env.nano" (diag_list_new))
+    let raw_parser: Parser = (parse_program raw_tokens (list_LexerToken_length raw_tokens) "env.nano")
+    assert (== (nisa_call_host_symbol raw_parser "getenv") "getenv")
+    assert (== (nisa_call_host_symbol raw_parser "file_exists") "vm_file_exists")
 }
 
 fn nisa_import_find(symbol: string) -> int {
@@ -4088,10 +4280,21 @@ shadow nisa_module_result {
     assert (== (nisa_module_result "___module_unrelated_probe") "")
 }
 
-fn nisa_module_declarations_valid(parser: Parser) -> bool {
+fn nisa_module_declarations_valid(parser: Parser, bound: bool) -> bool {
     let mut i: int = 0
     while (< i (parser_get_function_count parser)) {
         let function: ASTFunction = (parser_get_function parser i)
+        let character: string = (nisa_character_host_result function.name)
+        if (and (< function.body 0) (!= character "")) {
+            # I merge the root last. A later source makes this declaration a foreign provider.
+            let dependency: bool = (and bound (!= (mb_source (+ (mb_owner function.line) 1)) ""))
+            let mut valid: bool = (and (not dependency) (and (== function.param_count 1) (== function.return_type character)))
+            if valid { set valid (== (parser_get_let parser function.param_start).var_type "int") }
+            if (not valid) {
+                let _: string = (nisa_fail (+ "I require the exact character host ABI for " function.name))
+                return false
+            }
+        }
         let result: string = (nisa_module_result function.name)
         if (and (< function.body 0) (!= result "")) {
             let mut arity: int = 0
@@ -4124,15 +4327,43 @@ shadow nisa_module_declarations_valid {
         let _: int = (nisa_reset)
         let tokens: List<LexerToken> = (tokenize_string (at sources i) "metadata.nano" (diag_list_new))
         let parser: Parser = (parse_program tokens (list_LexerToken_length tokens) "metadata.nano")
-        assert (== (nisa_module_declarations_valid parser) (< i 4))
+        assert (== (nisa_module_declarations_valid parser false) (< i 4))
         if (>= i 4) { assert (str_contains nisa_err "module introspection signature") }
         set i (+ i 1)
     }
+    let character_declarations: array<string> = [
+        "extern fn vm_is_digit(code:int)->bool",
+        "extern fn vm_char_to_upper(code:int)->int",
+        "fn vm_char_to_upper(code:string)->string{return code}",
+        "extern fn is_digit(code:string)->bool",
+        "extern fn vm_is_digit(code:int)->int",
+        "extern fn vm_char_to_lower(code:u8)->int",
+        "extern fn vm_digit_value()->int"
+    ]
+    for index in (range 0 (array_length character_declarations)) {
+        let _: int = (nisa_reset)
+        let tokens: List<LexerToken> = (tokenize_string (at character_declarations index) "character.nano" (diag_list_new))
+        let parser: Parser = (parse_program tokens (list_LexerToken_length tokens) "character.nano")
+        assert (== (nisa_module_declarations_valid parser false) (< index 4))
+        if (>= index 4) { assert (str_contains nisa_err "exact character host ABI") }
+    }
+    let _: int = (nisa_reset)
+    let source: string = (+ (at character_declarations 0) "\nfn main()->int{return 0}")
+    let tokens: List<LexerToken> = (tokenize_string source "character.nano" (diag_list_new))
+    let parser: Parser = (parse_program tokens (list_LexerToken_length tokens) "character.nano")
+    (mb_reset [1])
+    (mb_set_sources ["/root.nano"])
+    assert (nisa_module_declarations_valid parser true)
+    (mb_reset [1, 2])
+    (mb_set_sources ["/dependency.nano", "/root.nano"])
+    assert (not (nisa_module_declarations_valid parser true))
+    assert (str_contains nisa_err "exact character host ABI for vm_is_digit")
+    (mb_reset [])
     let _: int = (nisa_reset)
 }
 
 # I preserve an explicit provider before selecting the closed runtime ABI.
-fn nisa_register_regex_provider(function: ASTFunction) -> int {
+fn nisa_register_host_provider(function: ASTFunction) -> int {
     let owner: int = (mb_owner function.line)
     let source: string = (mb_source owner)
     let slash: int = (str_last_index_of source "/")
@@ -4150,33 +4381,40 @@ fn nisa_register_regex_provider(function: ASTFunction) -> int {
     if (== path "") { return -1 }
     let index: int = (array_length nisa_import_names)
     set nisa_import_names (array_push nisa_import_names key)
-    set nisa_import_text (+ nisa_import_text (+ ".import \"" (+ (nisa_escape_string path) (+ "\" \"" (+ function.name (+ "\" " (nisa_host_wire_type (nisa_regex_result function.name))))))))
+    set nisa_import_text (+ nisa_import_text (+ ".import \"" (+ (nisa_escape_string path) (+ "\" \"" (+ function.name (+ "\" " (nisa_host_wire_type (nisa_host_result function.name))))))))
     let mut i: int = 0
-    while (< i (nisa_regex_arity function.name)) {
-        set nisa_import_text (+ nisa_import_text (+ " " (nisa_host_wire_type (nisa_regex_parameter function.name i))))
+    while (< i (nisa_host_arity function.name)) {
+        set nisa_import_text (+ nisa_import_text (+ " " (nisa_host_wire_type (nisa_host_parameter_at function.name i))))
         set i (+ i 1)
     }
     set nisa_import_text (+ nisa_import_text (+ "\n.import_kind " (+ (int_to_string index) " artifact\n")))
     return index
 }
-shadow nisa_register_regex_provider {
+shadow nisa_register_host_provider {
     let reset: int = (nisa_reset)
     let tokens: List<LexerToken> = (tokenize_string "extern fn nl_regex_compile(pattern: string) -> Regex" "regex.nano" (diag_list_new))
     let parser: Parser = (parse_program tokens (list_LexerToken_length tokens) "regex.nano")
     (mb_reset [1])
     (mb_set_sources ["std/regex/regex.nano"])
-    assert (== (nisa_register_regex_provider (parser_get_function parser 0)) 0)
+    assert (== (nisa_register_host_provider (parser_get_function parser 0)) 0)
     assert (== nisa_import_text ".import \"\" \"nl_regex_compile\" opaque string\n")
-    assert (== (nisa_register_regex_provider (parser_get_function parser 0)) 0)
+    assert (== (nisa_register_host_provider (parser_get_function parser 0)) 0)
     assert (== (array_length nisa_import_names) 1)
     let reset_artifact: int = (nisa_reset)
     (mb_set_sources ["modules/compiler_support/compiler_support.nano"])
     set nisa_artifact_owners [0]
     set nisa_artifact_paths ["/retained/regex.so"]
-    assert (== (nisa_register_regex_provider (parser_get_function parser 0)) 0)
+    assert (== (nisa_register_host_provider (parser_get_function parser 0)) 0)
     assert (== nisa_import_text ".import \"/retained/regex.so\" \"nl_regex_compile\" opaque string\n.import_kind 0 artifact\n")
-    assert (== (nisa_register_regex_provider (parser_get_function parser 0)) 0)
+    assert (== (nisa_register_host_provider (parser_get_function parser 0)) 0)
     assert (== (array_length nisa_import_names) 1)
+    let math_reset: int = (nisa_reset)
+    let math_tokens: List<LexerToken> = (tokenize_string "extern fn exp(value:float)->float" "math.nano" (diag_list_new))
+    let math_parser: Parser = (parse_program math_tokens (list_LexerToken_length math_tokens) "math.nano")
+    set nisa_artifact_owners [0]
+    set nisa_artifact_paths ["/retained/math.so"]
+    assert (== (nisa_register_host_provider (parser_get_function math_parser 0)) 0)
+    assert (== nisa_import_text ".import \"/retained/math.so\" \"exp\" float float\n.import_kind 0 artifact\n")
     (mb_reset [])
     let reset_again: int = (nisa_reset)
 }
@@ -4334,7 +4572,13 @@ fn nisa_register_extern(parser: Parser, function: ASTFunction) -> int {
         }
         set i (+ i 1)
     }
-    if (>= (nisa_regex_arity function.name) 0) { return (nisa_register_regex_provider function) }
+    if (or (>= (nisa_regex_arity function.name) 0) (>= (nisa_math_arity function.name) 0)) {
+        return (nisa_register_host_provider function)
+    }
+    if (!= (nisa_character_host_result function.name) "") {
+        let existing: int = (nisa_import_find function.name)
+        if (>= existing 0) { return existing }
+    }
     return (nisa_import_add function.name)
 }
 shadow nisa_register_extern {
@@ -4352,6 +4596,27 @@ shadow nisa_register_extern {
     assert (== (nisa_register_extern parser (parser_get_function parser 0)) 0)
     assert (str_contains nisa_import_text "string int")
     let _2: int = (nisa_reset)
+    let declarations: array<string> = [
+        "extern fn nl_os_setenv(name:string,value:string,overwrite:int)->int",
+        "extern fn nl_os_unsetenv(name:string)->int",
+        "extern fn getenv(name:string)->string",
+        "extern fn vm_setenv(name:string,value:string)->int",
+        "extern fn nl_os_setenv(name:string,value:string,overwrite:bool)->int",
+        "extern fn nl_os_setenv(name:string,value:string)->int",
+        "extern fn nl_os_setenv(name:string,value:string,overwrite:int)->bool",
+        "extern fn nl_os_unsetenv(name:int)->int",
+        "extern fn getenv(name:int)->string"
+    ]
+    for i in (range 0 (array_length declarations)) {
+        let _: int = (nisa_reset)
+        let tokens: List<LexerToken> = (tokenize_string (at declarations i) "environment.nano" (diag_list_new))
+        let parser: Parser = (parse_program tokens (list_LexerToken_length tokens) "environment.nano")
+        let registered: int = (nisa_register_extern parser (parser_get_function parser 0))
+        assert (== (>= registered 0) (< i 4))
+        if (< i 4) { assert (str_contains nisa_import_text "string") }
+        if (>= i 4) { assert (== nisa_import_text "") assert (!= nisa_err "") }
+    }
+    let _: int = (nisa_reset)
 }
 
 fn nisa_emit_host_call(parser: Parser, call: ASTCall, symbol: string) -> string {
@@ -4365,10 +4630,12 @@ fn nisa_emit_host_call(parser: Parser, call: ASTCall, symbol: string) -> string 
             if (not (array_sort_type_supported parser actual)) { return (nisa_fail "I require one flat scalar array operand for array_sort.") }
         } else {
             let mut contextual_array: bool = (and (str_starts_with expected "array<") (== argument.node_type ParseNodeType.PNODE_ARRAY_LITERAL))
-            if (and contextual_array (== symbol "vm_string_from_bytes")) {
+            if (and contextual_array (or (== symbol "vm_string_from_bytes") (== symbol "vm_str_join"))) {
                 set contextual_array (== (parser_get_array_literal parser argument.node_id).element_count 0)
             }
-            if (and (not contextual_array) (!= (nisa_expr_type parser argument.node_id argument.node_type) expected)) {
+            let join_choice: bool = (and (== symbol "vm_str_join") (and (== expected "array<string>")
+                (or (== argument.node_type ParseNodeType.PNODE_MATCH) (== argument.node_type ParseNodeType.PNODE_IF))))
+            if (and (not (or contextual_array join_choice)) (!= (nisa_expr_type parser argument.node_id argument.node_type) expected)) {
                 return (nisa_fail "host call parameter type mismatch")
             }
         }
@@ -4388,6 +4655,13 @@ fn nisa_emit_host_call(parser: Parser, call: ASTCall, symbol: string) -> string 
         set index (nisa_register_extern parser (parser_get_function parser declaration))
         if (< index 0) { return "" }
     }
+    if (>= (nisa_math_arity symbol) 0) {
+        let declaration: int = (nisa_call_index parser call)
+        if (>= declaration 0) {
+            set index (nisa_register_extern parser (parser_get_function parser declaration))
+            if (< index 0) { return "" }
+        }
+    }
     if (< index 0) { set index (nisa_import_add symbol) }
     let mut arguments: string = ""
     for position in (range 0 call.arg_count) {
@@ -4402,6 +4676,18 @@ fn nisa_emit_host_call(parser: Parser, call: ASTCall, symbol: string) -> string 
     return (+ arguments (nisa_line_imm "CALL_EXTERN" (int_to_string index)))
 }
 shadow nisa_emit_host_call {
+    let math: string = (nanoisa_emit_nasm "fn main()->float{return (pow (sqrt 4.0) 3.0)}")
+    assert nisa_ok
+    assert (str_contains math ".import \"\" \"sqrt\" float float")
+    assert (str_contains math ".import \"\" \"pow\" float float float")
+    assert (== (nanoisa_emit_nasm "fn main()->float{return (sqrt true)}") "")
+    let math_reset: int = (nisa_reset)
+    let character: string = (nanoisa_emit_nasm "fn main()->int{assert (is_digit 48) return (char_to_lower 65)}")
+    assert nisa_ok
+    assert (str_contains character ".import \"\" \"vm_is_digit\" bool int")
+    assert (str_contains character ".import \"\" \"vm_char_to_lower\" int int")
+    assert (== (nanoisa_emit_nasm "fn main()->int{return (char_to_lower true)}") "")
+    let character_reset: int = (nisa_reset)
     let sorted: string = (nanoisa_emit_nasm "fn main()->int{let values:array<float> = (array_sort [2.5,1.5]) return 0}")
     assert nisa_ok
     assert (str_contains sorted ".import \"\" \"vm_array_sort\" array array")
@@ -4431,6 +4717,16 @@ shadow nisa_emit_host_call {
     assert nisa_ok
     assert (str_contains joined "ARR_LITERAL 5 0\n  PUSH_STR")
     assert (str_contains joined "CALL_EXTERN 0")
+    let matched: string = (nanoisa_emit_nasm "fn main()->string{return (str_join (match 0{0=>{[]} _=>[\"x\"]}) \",\")}")
+    assert nisa_ok
+    assert (str_contains matched "ARR_LITERAL 5 0")
+    assert (str_contains matched "ARR_LITERAL 5 1")
+    assert (str_contains matched "CALL_EXTERN 0")
+    assert (== (nanoisa_emit_nasm "fn main()->string{let wrong:array<int> = [] return (str_join (match 0{0=>[] _=>wrong}) \",\")}") "")
+    let conditional: string = (nanoisa_emit_nasm "fn main()->string{return (str_join (cond (true []) (else [\"x\"])) \",\")}")
+    assert (str_contains conditional "ARR_LITERAL 5 0")
+    assert (str_contains conditional "CALL_EXTERN 0")
+    assert (== (nanoisa_emit_nasm "fn main()->string{let wrong:array<int> = [] return (str_join (if true { [] } else { wrong }) \",\")}") "")
     let _3: int = (nisa_reset)
     let rejected: string = (nanoisa_emit_nasm "fn main() -> string { return (str_join [1] \",\") }")
     assert (== rejected "")
@@ -4920,11 +5216,27 @@ fn nisa_expr_type(parser: Parser, node_id: int, node_type: int) -> string {
             return (at parts (- (array_length parts) 1))
         }
         let target_name: string = (nisa_call_name parser call)
+        if (>= (nisa_math_arity target_name) 0) {
+            let declaration: int = (nisa_call_index parser call)
+            if (>= declaration 0) {
+                let function: ASTFunction = (parser_get_function parser declaration)
+                if (not (nisa_generic_function parser function)) { return function.return_type }
+            }
+        }
+        if (and (nisa_is_print_builtin target_name) (< (nisa_call_index parser call) 0)) { return "void" }
+        if (and (>= (string_stdlib_arity target_name) 0) (< (nisa_call_index parser call) 0)) { return (string_stdlib_result target_name) }
         if (and (!= (nisa_string_binary_opcode target_name) "") (< (nisa_call_index parser call) 0)) {
             if (== target_name "str_concat") { return "string" }
             return "bool"
         }
         if (< (nisa_call_index parser call) 0) {
+            if (or (== target_name "array_pop") (== target_name "array_remove_at")) {
+                let container: string = (nisa_array_removal_container parser call target_name)
+                if (== container "") { return "" }
+                if (== target_name "array_pop") { return (nisa_element_type parser container) }
+                return container
+            }
+            if (== target_name "format") { return "string" }
             if (== target_name "array_sort") {
                 if (!= call.arg_count 1) { return "" }
                 let receiver: ASTStmtRef = (parser_get_call_arg parser call.arg_start)
@@ -4940,6 +5252,7 @@ fn nisa_expr_type(parser: Parser, node_id: int, node_type: int) -> string {
                 return "int"
             }
             if (nisa_functional_name target_name) { return (nisa_functional_result parser call target_name) }
+            if (or (== target_name "min") (== target_name "max")) { return (nisa_numeric_call_type parser call) }
             if (and (== target_name "abs") (== call.arg_count 1)) {
                 let operand: ASTStmtRef = (parser_get_call_arg parser call.arg_start)
                 let kind: string = (nisa_expr_type parser operand.node_id operand.node_type)
@@ -4980,6 +5293,7 @@ fn nisa_expr_type(parser: Parser, node_id: int, node_type: int) -> string {
             return (nisa_access_result parser call)
         }
         if (and (== target_name "cast_int") (< (nisa_call_index parser call) 0)) { return "int" }
+        if (and (== target_name "cast_float") (< (nisa_call_index parser call) 0)) { return "float" }
         if (and (== target_name "cast_bool") (< (nisa_call_index parser call) 0)) { return "bool" }
         if (and (== target_name "float_from_bits") (< (nisa_call_index parser call) 0)) { return "float" }
         if (and (== target_name "float_to_bits") (< (nisa_call_index parser call) 0)) { return "int" }
@@ -5034,6 +5348,8 @@ fn nisa_expr_type(parser: Parser, node_id: int, node_type: int) -> string {
         let right: string = (nisa_expr_type parser binary.right binary.right_type)
         let array_result: string = (nisa_array_arithmetic_type binary.op left right)
         if (!= array_result "") { return array_result }
+        let string_array: string = (nisa_array_string_addition_type binary.op left right)
+        if (!= string_array "") { return string_array }
         if (and (== binary.op LexerTokenType.TOKEN_PLUS)
                 (and (== left "string") (== right "string"))) { return "string" }
         if (and (== left "float") (== right "float")) { return "float" }
@@ -5045,6 +5361,29 @@ fn nisa_expr_type(parser: Parser, node_id: int, node_type: int) -> string {
 }
 
 shadow nisa_expr_type {
+    let math_reset: int = (nisa_reset)
+    let math_tokens: List<LexerToken> = (tokenize_string "extern fn exp2(value:float)->float fn power()->float{return (exp2 3.0)}" "math.nano" (diag_list_new))
+    let math_parser: Parser = (parse_program math_tokens (list_LexerToken_length math_tokens) "math.nano")
+    assert (== (nisa_expr_type math_parser 0 ParseNodeType.PNODE_CALL) "float")
+    let cast_reset: int = (nisa_reset)
+    let cast_tokens: List<LexerToken> = (tokenize_string "fn convert()->float{return (cast_float true)}" "cast.nano" (diag_list_new))
+    let cast_parser: Parser = (parse_program cast_tokens (list_LexerToken_length cast_tokens) "cast.nano")
+    assert (== (nisa_expr_type cast_parser 0 ParseNodeType.PNODE_CALL) "float")
+    set nisa_names ["cast_float"] set nisa_types ["fn(bool)->string"]
+    assert (== (nisa_expr_type cast_parser 0 ParseNodeType.PNODE_CALL) "string")
+    let print_reset: int = (nisa_reset)
+    let print_tokens: List<LexerToken> = (tokenize_string "fn main()->int{(print 1) (println 2) return 0}" "print-result.nano" (diag_list_new))
+    let print_parser: Parser = (parse_program print_tokens (list_LexerToken_length print_tokens) "print-result.nano")
+    assert (== (nisa_expr_type print_parser 0 ParseNodeType.PNODE_CALL) "void")
+    assert (== (nisa_expr_type print_parser 1 ParseNodeType.PNODE_CALL) "void")
+    set nisa_names ["print", "println"]
+    set nisa_types ["fn(int)->int", "fn(int)->string"]
+    assert (== (nisa_expr_type print_parser 0 ParseNodeType.PNODE_CALL) "int")
+    assert (== (nisa_expr_type print_parser 1 ParseNodeType.PNODE_CALL) "string")
+    let format_reset: int = (nisa_reset)
+    let format_tokens: List<LexerToken> = (tokenize_string "fn main()->string{return (format \"%s\" 7)}" "format-result.nano" (diag_list_new))
+    let format_parser: Parser = (parse_program format_tokens (list_LexerToken_length format_tokens) "format-result.nano")
+    assert (== (nisa_expr_type format_parser 0 ParseNodeType.PNODE_CALL) "string")
     let byte_literal_reset: int = (nisa_reset)
     let byte_literal_tokens: List<LexerToken> = (tokenize_string "fn values(value:u8)->array<u8>{return [value]}" "byte-literal.nano" (diag_list_new))
     let byte_literal_parser: Parser = (parse_program byte_literal_tokens (list_LexerToken_length byte_literal_tokens) "byte-literal.nano")
@@ -5228,6 +5567,10 @@ shadow nisa_array_value_matches {
 }
 
 fn nisa_emit_expected_expr(parser: Parser, node_id: int, node_type: int, expected: string) -> string {
+    if (== expected "array<string>") {
+        if (== node_type ParseNodeType.PNODE_MATCH) { return (nisa_emit_match_body parser node_id expected) }
+        if (== node_type ParseNodeType.PNODE_IF) { return (nisa_emit_value_if parser (parser_get_if parser node_id) expected) }
+    }
     if (!= (nisa_map_value_type expected) "") {
         if (== node_type ParseNodeType.PNODE_MATCH) {
             return (nisa_emit_match_body parser node_id expected)
@@ -5505,7 +5848,11 @@ fn nisa_emit_call_args(parser: Parser, call: ASTCall) -> string {
 }
 
 shadow nisa_emit_call_args {
-    assert true
+    let text: string = (nanoisa_emit_nasm "fn take(value:int)->int{return value} fn main()->int{let value:u8=255 return (take value)}")
+    assert nisa_ok
+    assert (str_contains text "CAST_INT\n")
+    assert (str_contains text "CALL take")
+    let _: int = (nisa_reset)
 }
 
 fn nisa_emit_array_literal(parser: Parser, node_id: int) -> string {
@@ -6212,7 +6559,48 @@ shadow nisa_emit_filled_array {
     let final_reset: int = (nisa_reset)
 }
 
-# I stage all operands before bounds checks or mutation, preserving receiver aliases.
+fn nisa_array_removal_container(parser: Parser, call: ASTCall, name: string) -> string {
+    let mut count: int = 1
+    if (== name "array_remove_at") { set count 2 }
+    if (!= call.arg_count count) { return "" }
+    let source: ASTStmtRef = (parser_get_call_arg parser call.arg_start)
+    let container: string = (nisa_expr_type parser source.node_id source.node_type)
+    if (not (and (str_starts_with container "array<") (nisa_type_ok parser container))) { return "" }
+    if (== count 2) {
+        let index: ASTStmtRef = (parser_get_call_arg parser (+ call.arg_start 1))
+        if (!= (nisa_expr_type parser index.node_id index.node_type) "int") { return "" }
+    }
+    return container
+}
+shadow nisa_array_removal_container {
+    let reset: int = (nisa_reset)
+    let tokens: List<LexerToken> = (tokenize_string "fn main()->float{return (array_pop [1.5])}" "pop.nano" (diag_list_new))
+    let parser: Parser = (parse_program tokens (list_LexerToken_length tokens) "pop.nano")
+    assert (== (nisa_array_removal_container parser (parser_get_call parser 0) "array_pop") "array<float>")
+    assert (== (nisa_array_removal_container parser (parser_get_call parser 0) "array_remove_at") "")
+    let done: int = (nisa_reset)
+}
+
+# I use the existing array consumers without adding list bounds assertions.
+fn nisa_emit_array_removal(parser: Parser, call: ASTCall, name: string) -> string {
+    if (== (nisa_array_removal_container parser call name) "") {
+        return (nisa_fail "I require the array removal arity, an array and an integer index")
+    }
+    let text: string = (nisa_emit_call_args parser call)
+    if (== name "array_pop") { return (+ text (nisa_line "ARR_POP")) }
+    return (+ text (nisa_line "ARR_REMOVE"))
+}
+shadow nisa_emit_array_removal {
+    let text: string = (nanoisa_emit_nasm "fn main()->int{let xs:array<int> = [3,7] let same:array<int> = (array_remove_at xs 0) return (array_pop same)}")
+    assert nisa_ok
+    assert (str_contains text "ARR_POP")
+    assert (str_contains text "ARR_REMOVE")
+    assert (== (nanoisa_emit_nasm "fn main()->int{return (array_pop 1)}") "")
+    assert (== (nanoisa_emit_nasm "fn main()->int{let xs:array<int> = [1] let same:array<int> = (array_remove_at xs true) return 0}") "")
+    let done: int = (nisa_reset)
+}
+
+# I stage all operands before list bounds checks or mutation.
 fn nisa_emit_list_removal(parser: Parser, call: ASTCall, name: string) -> string {
     let count: int = (nisa_list_removal name)
     if (or (== count 0) (!= call.arg_count count)) { return (nisa_fail "I require the exact list removal arity") }
@@ -6514,6 +6902,64 @@ shadow nisa_functional_result {
     let reset_again: int = (nisa_reset)
 }
 
+fn nisa_numeric_call_type(parser: Parser, call: ASTCall) -> string {
+    if (!= call.arg_count 2) { return "" }
+    let operand: ASTStmtRef = (parser_get_call_arg parser call.arg_start)
+    let kind: string = (nisa_expr_type parser operand.node_id operand.node_type)
+    if (and (!= kind "int") (!= kind "float")) { return "" }
+    let right: ASTStmtRef = (parser_get_call_arg parser (+ call.arg_start 1))
+    if (!= (nisa_expr_type parser right.node_id right.node_type) kind) { return "" }
+    return kind
+}
+shadow nisa_numeric_call_type {
+    let _: int = (nisa_reset)
+    let tokens: List<LexerToken> = (tokenize_string "fn main()->int{(min 2 7) (max 2.0 7.0) (min true false) (max 1) return 0}" "numeric.nano" (diag_list_new))
+    let parser: Parser = (parse_program tokens (list_LexerToken_length tokens) "numeric.nano")
+    assert (== (nisa_numeric_call_type parser (parser_get_call parser 0)) "int")
+    assert (== (nisa_numeric_call_type parser (parser_get_call parser 1)) "float")
+    assert (== (nisa_numeric_call_type parser (parser_get_call parser 2)) "")
+    assert (== (nisa_numeric_call_type parser (parser_get_call parser 3)) "")
+    let _: int = (nisa_reset)
+}
+
+# I compare copies and keep an original, including its signed zero or NaN bits.
+fn nisa_emit_minmax(parser: Parser, call: ASTCall, name: string) -> string {
+    let kind: string = (nisa_numeric_call_type parser call)
+    if (== kind "") { return (nisa_fail "I require two matching int or float operands for min/max") }
+    let mut text: string = (nisa_emit_call_args parser call)
+    if (not nisa_ok) { return "" }
+    let second: string = (nisa_fresh)
+    let end: string = (nisa_fresh)
+    set text (+ text (nisa_line_imm "PICK" "1"))
+    set text (+ text (nisa_line_imm "PICK" "1"))
+    if (== kind "float") {
+        if (== name "min") { set text (+ text (nisa_line "F64_LT")) }
+        else { set text (+ text (nisa_line "F64_GT")) }
+    } else {
+        if (== name "min") { set text (+ text (nisa_line "I64_LT_S")) }
+        else { set text (+ text (nisa_line "I64_GT_S")) }
+    }
+    set text (+ text (nisa_line_imm "JMP_FALSE" second))
+    set text (+ text (nisa_line "POP"))
+    set text (+ text (nisa_line_imm "JMP" end))
+    set text (+ text (nisa_label_line second))
+    set text (+ text (nisa_line "SWAP"))
+    set text (+ text (nisa_line "POP"))
+    return (+ text (nisa_label_line end))
+}
+shadow nisa_emit_minmax {
+    let integer: string = (nanoisa_emit_nasm "fn main()->int{return (min -7 2)}")
+    assert nisa_ok
+    assert (str_contains integer "PICK 1\n  PICK 1\n  I64_LT_S")
+    assert (str_contains integer "SWAP\n  POP")
+    let floating: string = (nanoisa_emit_nasm "fn main()->int{let value:float = (max -7.0 2.0) return 0}")
+    assert nisa_ok
+    assert (str_contains floating "F64_GT")
+    assert (== (nanoisa_emit_nasm "fn main()->int{return (min true false)}") "")
+    assert (== (nanoisa_emit_nasm "fn main()->int{return (max 1)}") "")
+    let _: int = (nisa_reset)
+}
+
 fn nisa_emit_abs(parser: Parser, call: ASTCall) -> string {
     if (!= call.arg_count 1) { return (nisa_fail "I require one int or float operand for abs") }
     let operand: ASTStmtRef = (parser_get_call_arg parser call.arg_start)
@@ -6688,7 +7134,7 @@ fn nisa_emit_indirect_call(parser: Parser, call: ASTCall) -> string {
         let argument: ASTStmtRef = (parser_get_call_arg parser (+ call.arg_start i))
         let expected: string = (at parts i)
         let actual: string = (nisa_expr_type parser argument.node_id argument.node_type)
-        let mut contextual: bool = (and (== expected "u8") (== argument.node_type ParseNodeType.PNODE_NUMBER))
+        let mut contextual: bool = (or (and (== expected "u8") (== actual "int")) (and (== expected "int") (== actual "u8")))
         if (str_starts_with (nisa_compact_type expected) "fn(") { set contextual true }
         if (and (== argument.node_type ParseNodeType.PNODE_UNION_CONSTRUCT) (nisa_union_supported parser expected)) { set contextual true }
         if (and (str_starts_with expected "array<") (== argument.node_type ParseNodeType.PNODE_ARRAY_LITERAL)) {
@@ -6709,12 +7155,17 @@ fn nisa_emit_indirect_call(parser: Parser, call: ASTCall) -> string {
     return (+ text (nisa_line_imm "CALL_INDIRECT" (+ (int_to_string call.arg_count) (+ " " results))))
 }
 shadow nisa_emit_indirect_call {
-    let text: string = (nanoisa_emit_nasm "fn identity(n:int)->int{return n} fn choose()->fn(int)->int{return identity} fn main()->int{return ((choose) 42)}")
+    let text: string = (nanoisa_emit_nasm "fn identity(n:int)->int{return n} fn choose()->fn(int)->int{return identity} fn main()->int{let byte_value:u8=255 let call:fn(int)->int=identity let bound:int=(call byte_value) return ((choose) byte_value)}")
     assert nisa_ok
     assert (str_contains text "FUNCREF identity")
     assert (str_contains text "CALL_INDIRECT 1 1")
     assert (str_contains text ".parameters identity int")
+    assert (str_contains text "CAST_INT\n  LOAD_LOCAL")
+    let narrow: string = (nanoisa_emit_nasm "fn keep(n:u8)->u8{return n} fn main()->int{let call:fn(u8)->u8=keep let value:u8=(call (+ 255 2)) return 0}")
+    assert nisa_ok
+    assert (str_contains narrow "CAST_U8\n  LOAD_LOCAL")
     assert (== (nanoisa_emit_nasm "fn f(n:int)->int{return n} fn main()->int{let g:fn(int)->int = f return (g true)}") "")
+    assert (== (nanoisa_emit_nasm "fn f(values:array<int>)->int{return (array_length values)} fn main()->int{let g:fn(array<int>)->int=f let bytes:array<u8> = [7] return (g bytes)}") "")
     let _: int = (nisa_reset)
 }
 
@@ -6874,6 +7325,135 @@ shadow nisa_emit_module_fact {
     let _: int = (nisa_reset)
 }
 
+# I scan byte spans after saving every raw conversion in source order.
+fn nisa_emit_format(parser: Parser, call: ASTCall) -> string {
+    if (< call.arg_count 1) { return (nisa_fail "I require a string template argument for format") }
+    let source: ASTStmtRef = (parser_get_call_arg parser call.arg_start)
+    if (!= (nisa_expr_type parser source.node_id source.node_type) "string") {
+        return (nisa_fail "I require a string template argument for format")
+    }
+    if (== call.arg_count 1) { return (nisa_emit_expr parser source.node_id source.node_type) }
+    let mut text: string = (nisa_emit_expr parser source.node_id source.node_type)
+    set text (+ text (nisa_line_imm "ARR_NEW" "5"))
+    let mut argument_index: int = 1
+    while (< argument_index call.arg_count) {
+        let argument: ASTStmtRef = (parser_get_call_arg parser (+ call.arg_start argument_index))
+        set text (+ text (nisa_emit_stored_expr parser argument.node_id argument.node_type))
+        set text (+ text (nisa_line "CAST_STRING"))
+        set text (+ text (nisa_line "ARR_PUSH"))
+        set argument_index (+ argument_index 1)
+    }
+    # I finish nested operands on the stack before reusing my scan slots.
+    if (< nisa_format_base 0) {
+        set nisa_format_base (array_length nisa_names)
+        for value_type in ["string", "array<string>", "string", "int", "int", "int", "int"] {
+            let _: string = (nisa_temp_local value_type)
+        }
+    }
+    let template: string = (int_to_string nisa_format_base)
+    let parts: string = (int_to_string (+ nisa_format_base 1))
+    let result: string = (int_to_string (+ nisa_format_base 2))
+    let index: string = (int_to_string (+ nisa_format_base 3))
+    let start: string = (int_to_string (+ nisa_format_base 4))
+    let used: string = (int_to_string (+ nisa_format_base 5))
+    let code: string = (int_to_string (+ nisa_format_base 6))
+    let top: string = (nisa_fresh)
+    let literal: string = (nisa_fresh)
+    let done: string = (nisa_fresh)
+    set text (+ text (nisa_line_imm "STORE_LOCAL" parts))
+    set text (+ text (nisa_line_imm "STORE_LOCAL" template))
+    set text (+ text (nisa_line_imm "PUSH_STR" (nisa_intern "")))
+    set text (+ text (nisa_line_imm "STORE_LOCAL" result))
+    for slot in [index,start,used] {
+        set text (+ text (nisa_line_imm "PUSH_I64" "0"))
+        set text (+ text (nisa_line_imm "STORE_LOCAL" slot))
+    }
+    # I append from start to the next marker, then from start to the template end.
+    let span_prefix: string = (+ (nisa_line_imm "LOAD_LOCAL" result)
+        (+ (nisa_line_imm "LOAD_LOCAL" template) (nisa_line_imm "LOAD_LOCAL" start)))
+    let span_suffix: string = (+ (nisa_line_imm "LOAD_LOCAL" start)
+        (+ (nisa_line "I64_SUB") (+ (nisa_line "STR_SUBSTR") (nisa_line "STR_CONCAT"))))
+    set text (+ text (nisa_label_line top))
+    set text (+ text (nisa_line_imm "LOAD_LOCAL" index))
+    set text (+ text (nisa_line_imm "LOAD_LOCAL" template))
+    set text (+ text (nisa_line "STR_LEN"))
+    set text (+ text (nisa_line "I64_LT_S"))
+    set text (+ text (nisa_line_imm "JMP_FALSE" done))
+    set text (+ text (nisa_line_imm "LOAD_LOCAL" used))
+    set text (+ text (nisa_line_imm "PUSH_I64" (int_to_string (- call.arg_count 1))))
+    set text (+ text (nisa_line "I64_LT_S"))
+    set text (+ text (nisa_line_imm "JMP_FALSE" done))
+    set text (+ text (nisa_line_imm "LOAD_LOCAL" template))
+    set text (+ text (nisa_line_imm "LOAD_LOCAL" index))
+    set text (+ text (nisa_line "STR_CHAR_AT"))
+    set text (+ text (nisa_line_imm "PUSH_I64" "37"))
+    set text (+ text (nisa_line "I64_EQ"))
+    set text (+ text (nisa_line_imm "JMP_FALSE" literal))
+    set text (+ text (nisa_line_imm "LOAD_LOCAL" template))
+    set text (+ text (nisa_line_imm "LOAD_LOCAL" index))
+    set text (+ text (nisa_line_imm "PUSH_I64" "1"))
+    set text (+ text (nisa_line "I64_ADD"))
+    set text (+ text (nisa_line "STR_CHAR_AT"))
+    set text (+ text (nisa_line_imm "STORE_LOCAL" code))
+    let markers: array<int> = [115,100,102,103]
+    for marker_index in (range 0 4) {
+        set text (+ text (nisa_line_imm "LOAD_LOCAL" code))
+        set text (+ text (nisa_line_imm "PUSH_I64" (int_to_string (at markers marker_index))))
+        set text (+ text (nisa_line "I64_EQ"))
+        if (> marker_index 0) { set text (+ text (nisa_line "OR")) }
+    }
+    set text (+ text (nisa_line_imm "JMP_FALSE" literal))
+    set text (+ text span_prefix)
+    set text (+ text (nisa_line_imm "LOAD_LOCAL" index))
+    set text (+ text span_suffix)
+    set text (+ text (nisa_line_imm "LOAD_LOCAL" parts))
+    set text (+ text (nisa_line_imm "LOAD_LOCAL" used))
+    set text (+ text (nisa_line "ARR_GET"))
+    set text (+ text (nisa_line "STR_CONCAT"))
+    set text (+ text (nisa_line_imm "STORE_LOCAL" result))
+    set text (+ text (nisa_line_imm "LOAD_LOCAL" used))
+    set text (+ text (nisa_line_imm "PUSH_I64" "1"))
+    set text (+ text (nisa_line "I64_ADD"))
+    set text (+ text (nisa_line_imm "STORE_LOCAL" used))
+    set text (+ text (nisa_line_imm "LOAD_LOCAL" index))
+    set text (+ text (nisa_line_imm "PUSH_I64" "2"))
+    set text (+ text (nisa_line "I64_ADD"))
+    set text (+ text (nisa_line_imm "STORE_LOCAL" index))
+    set text (+ text (nisa_line_imm "LOAD_LOCAL" index))
+    set text (+ text (nisa_line_imm "STORE_LOCAL" start))
+    set text (+ text (nisa_line_imm "JMP" top))
+    set text (+ text (nisa_label_line literal))
+    set text (+ text (nisa_line_imm "LOAD_LOCAL" index))
+    set text (+ text (nisa_line_imm "PUSH_I64" "1"))
+    set text (+ text (nisa_line "I64_ADD"))
+    set text (+ text (nisa_line_imm "STORE_LOCAL" index))
+    set text (+ text (nisa_line_imm "JMP" top))
+    set text (+ text (nisa_label_line done))
+    set text (+ text span_prefix)
+    set text (+ text (nisa_line_imm "LOAD_LOCAL" template))
+    set text (+ text (nisa_line "STR_LEN"))
+    set text (+ text span_suffix)
+    for slot in [template,parts,result] {
+        set text (+ text (nisa_line "PUSH_VOID"))
+        set text (+ text (nisa_line_imm "STORE_LOCAL" slot))
+    }
+    return text
+}
+shadow nisa_emit_format {
+    let text: string = (nanoisa_emit_nasm "fn main()->int{let result:string=(format \"%s/%d\" \"x\" 7) assert (== result \"x/7\") return 0}")
+    assert nisa_ok
+    assert (str_contains text "STR_CHAR_AT")
+    assert (str_contains text "CAST_STRING")
+    assert (str_contains text "STR_SUBSTR")
+    assert (not (str_contains text "CALL_EXTERN"))
+    let nested: string = (nanoisa_emit_nasm "fn main()->int{assert (== (format \"%s\" (format \"%d\" 7)) \"7\") assert (== (format \"%d\" 8) \"8\") return 0}")
+    assert nisa_ok
+    assert (str_contains nested ".function main 0 7 0 int 1")
+    assert (== (nanoisa_emit_nasm "fn main()->int{(format) return 0}") "")
+    assert (== (nanoisa_emit_nasm "fn main()->int{(format 7) return 0}") "")
+    let reset: int = (nisa_reset)
+}
+
 fn nisa_emit_call(parser: Parser, call: ASTCall) -> string {
     if (nisa_indirect_call parser call) { return (nisa_emit_indirect_call parser call) }
     let function_name: string = (nisa_call_name parser call)
@@ -6899,12 +7479,15 @@ fn nisa_emit_call(parser: Parser, call: ASTCall) -> string {
         return (nisa_fail "I cannot use a bound value as a binary64 bit intrinsic")
     }
     if (< declared_index 0) {
+        if (or (== function_name "array_pop") (== function_name "array_remove_at")) { return (nisa_emit_array_removal parser call function_name) }
+        if (== function_name "format") { return (nisa_emit_format parser call) }
         if (nisa_is_list_free function_name) { return (nisa_emit_list_free parser call function_name) }
         if (== function_name "array_slice") { return (nisa_emit_array_slice parser call) }
         if (or (== function_name "array_reverse") (or (== function_name "array_contains") (== function_name "array_index_of"))) { return (nisa_emit_array_search parser call function_name) }
         if (nisa_is_list_insert function_name) { return (nisa_emit_list_insert parser call function_name) }
         if (> (nisa_list_removal function_name) 0) { return (nisa_emit_list_removal parser call function_name) }
         if (== function_name "abs") { return (nisa_emit_abs parser call) }
+        if (or (== function_name "min") (== function_name "max")) { return (nisa_emit_minmax parser call function_name) }
         if (nisa_functional_name function_name) { return (nisa_emit_functional_array parser call function_name) }
     }
     if (and (< declared_index 0) (>= (nisa_artifact_arity function_name) 0)) {
@@ -6964,6 +7547,14 @@ fn nisa_emit_call(parser: Parser, call: ASTCall) -> string {
         }
         return (+ (nisa_emit_call_args parser call) (nisa_line (nisa_string_binary_opcode function_name)))
     }
+    if (and (!= (nisa_string_stdlib_opcode function_name) "") (< declared_index 0)) {
+        if (!= call.arg_count (string_stdlib_arity function_name)) { return (nisa_fail "I require the string stdlib argument count") }
+        for index in (range 0 call.arg_count) {
+            let argument: ASTStmtRef = (parser_get_call_arg parser (+ call.arg_start index))
+            if (!= (nisa_expr_type parser argument.node_id argument.node_type) "string") { return (nisa_fail "I require STRING stdlib operands") }
+        }
+        return (+ (nisa_emit_call_args parser call) (nisa_line (nisa_string_stdlib_opcode function_name)))
+    }
     if (and (== function_name "str_trim") (< declared_index 0)) {
         if (!= call.arg_count 1) { return (nisa_fail "I require one string operand for str_trim") }
         let argument: ASTStmtRef = (parser_get_call_arg parser call.arg_start)
@@ -6972,9 +7563,26 @@ fn nisa_emit_call(parser: Parser, call: ASTCall) -> string {
         }
         return (+ (nisa_emit_call_args parser call) (nisa_line "STR_TRIM"))
     }
-    if (and (nisa_cast_string_name function_name) (< declared_index 0)) {
+    if (and (or (nisa_cast_string_name function_name) (== function_name "float_to_string")) (< declared_index 0)) {
         if (!= call.arg_count 1) { return (nisa_fail (+ "I require one argument for " function_name)) }
-        return (+ (nisa_emit_call_args parser call) (nisa_line "CAST_STRING"))
+        let argument: ASTStmtRef = (parser_get_call_arg parser call.arg_start)
+        let is_float: bool = (== (nisa_expr_type parser argument.node_id argument.node_type) "float")
+        if (and (== function_name "float_to_string") (not is_float)) {
+            return (nisa_fail "I require a float to format")
+        }
+        let mut output: string = (+ (nisa_emit_call_args parser call) (nisa_line "CAST_STRING"))
+        if (or (not is_float) (== function_name "bool_to_string")) { return output }
+        let done: string = (nisa_fresh)
+        let markers: array<string> = [".", "e", "n", "i"]
+        for marker in markers {
+            set output (+ output (nisa_line "DUP"))
+            set output (+ output (nisa_line_imm "PUSH_STR" (nisa_intern marker)))
+            set output (+ output (nisa_line "STR_CONTAINS"))
+            set output (+ output (nisa_line_imm "JMP_TRUE" done))
+        }
+        set output (+ output (nisa_line_imm "PUSH_STR" (nisa_intern ".0")))
+        set output (+ output (nisa_line "STR_CONCAT"))
+        return (+ output (nisa_label_line done))
     }
     if (== function_name "range") { return (nisa_fail "I require range inside a for loop") }
     if (== function_name "array_new") { return (nisa_emit_filled_array parser call) }
@@ -6987,6 +7595,10 @@ fn nisa_emit_call(parser: Parser, call: ASTCall) -> string {
             return (nisa_fail "I require int, u8, float, bool or string for cast_int")
         }
         return (+ (nisa_emit_call_args parser call) (nisa_line "CAST_INT"))
+    }
+    if (and (== function_name "cast_float") (< declared_index 0)) {
+        if (!= call.arg_count 1) { return (nisa_fail "I require one value argument for cast_float") }
+        return (+ (nisa_emit_call_args parser call) (nisa_line "CAST_FLOAT"))
     }
     if (and (== function_name "cast_bool") (< declared_index 0)) {
         if (!= call.arg_count 1) { return (nisa_fail "I require one scalar argument for cast_bool") }
@@ -7030,29 +7642,14 @@ fn nisa_emit_call(parser: Parser, call: ASTCall) -> string {
         return (+ (nisa_emit_call_args parser call) (nisa_line "CAST_INT"))
     }
     if (!= (nisa_map_opcode function_name) "") { return (nisa_emit_map_call parser call function_name) }
-    if (== function_name "float_to_string") {
-        if (!= call.arg_count 1) { return (nisa_fail "I require one float to format") }
-        let argument: ASTStmtRef = (parser_get_call_arg parser call.arg_start)
-        if (!= (nisa_expr_type parser argument.node_id argument.node_type) "float") {
-            return (nisa_fail "I require a float to format")
-        }
-        let done: string = (nisa_fresh)
-        let mut output: string = (+ (nisa_emit_expr parser argument.node_id argument.node_type) (nisa_line "CAST_STRING"))
-        let markers: array<string> = [".", "e", "n", "i"]
-        let mut index: int = 0
-        while (< index 4) {
-            set output (+ output (nisa_line "DUP"))
-            set output (+ output (nisa_line_imm "PUSH_STR" (nisa_intern (at markers index))))
-            set output (+ output (nisa_line "STR_CONTAINS"))
-            set output (+ output (nisa_line_imm "JMP_TRUE" done))
-            set index (+ index 1)
-        }
-        set output (+ output (nisa_line_imm "PUSH_STR" (nisa_intern ".0")))
-        set output (+ output (nisa_line "STR_CONCAT"))
-        return (+ output (nisa_label_line done))
+    if (and (>= (nisa_math_arity function_name) 0) (>= declared_index 0)) {
+        let declaration: ASTFunction = (parser_get_function parser declared_index)
+        if (< declaration.body 0) { return (nisa_emit_host_call parser call function_name) }
     }
     let host_symbol: string = (nisa_call_host_symbol parser function_name)
-    if (!= host_symbol "") { return (nisa_emit_host_call parser call host_symbol) }
+    if (and (!= host_symbol "") (or (< (nisa_math_arity host_symbol) 0) (< declared_index 0))) {
+        return (nisa_emit_host_call parser call host_symbol)
+    }
     if (and (nisa_is_list_call function_name) (str_ends_with function_name "_new")) {
         if (!= call.arg_count 0) {
             return (nisa_fail "list_T_new needs 0 arguments")
@@ -7131,12 +7728,11 @@ fn nisa_emit_call(parser: Parser, call: ASTCall) -> string {
                                         }
                                     }
                                 } else {
-                                    if (< (nisa_fn_index parser function_name) 0) {
+                                    if (< declared_index 0) {
                                         return (nisa_fail (+ "undefined function " function_name))
-                                    } else {
-                                        (nisa_require_function (nisa_fn_index parser function_name))
-                                        return (+ (nisa_emit_call_args parser call) (nisa_line_imm "CALL" function_name))
                                     }
+                                    (nisa_require_function declared_index)
+                                    return (+ (nisa_emit_call_args parser call) (nisa_line_imm "CALL" function_name))
                                 }
                             }
                             }
@@ -7151,6 +7747,15 @@ fn nisa_emit_call(parser: Parser, call: ASTCall) -> string {
 }
 
 shadow nisa_emit_call {
+    let math: string = (nanoisa_emit_nasm "extern fn exp2(value:float)->float fn main()->float{return (exp2 3.0)}")
+    assert nisa_ok
+    assert (str_contains math ".import \"\" \"exp2\" float float")
+    assert (str_contains math "CALL_EXTERN")
+    let math_reset: int = (nisa_reset)
+    let strings: string = (nanoisa_emit_nasm "fn main()->int{let parts:array<string> = (str_split (str_to_lower \"A,B\") \",\") let text:string=(str_replace (str_to_upper \"a\") \"A\" \"B\") return (array_length parts)}")
+    assert nisa_ok
+    for opcode in ["STR_SPLIT", "STR_TO_LOWER", "STR_TO_UPPER", "STR_REPLACE"] { assert (str_contains strings opcode) }
+    assert (== (nanoisa_emit_nasm "fn main()->int{let text:string=(str_to_upper true) return 0}") "")
     let _: int = (nisa_reset)
     let diags: List<CompilerDiagnostic> = (diag_list_new)
     let src: string = (+ "f" "n len3() -> int { let xs: array<int> = [1, 2, 3] return (array_length xs) } shadow len3 { assert true }")
@@ -7176,11 +7781,27 @@ shadow nisa_emit_call {
     let parsed: string = (nanoisa_emit_nasm "fn main() -> float { return (string_to_float \"2.5tail\") }")
     assert nisa_ok
     assert (str_contains parsed "CAST_FLOAT")
+    let cast: string = (nanoisa_emit_nasm "fn convert()->float{return (cast_float true)} fn main()->int{return (cast_int (convert))}")
+    assert nisa_ok
+    assert (str_contains cast (nisa_line "CAST_FLOAT"))
+    assert (not (str_contains cast "CALL_EXTERN"))
+    assert (== (nanoisa_emit_nasm "fn main()->int{let result:float=(cast_float) return 0}") "")
+    assert (== (nanoisa_emit_nasm "fn main()->int{let result:float=(cast_float 1 2) return 0}") "")
     let formatted: string = (nanoisa_emit_nasm "fn main() -> string { return (float_to_string 2.0) }")
     assert (str_contains formatted "CAST_STRING")
     assert (str_contains formatted "STR_CONTAINS")
     assert (str_contains formatted "JMP_TRUE")
     assert nisa_ok
+    let generic_float: string = (nanoisa_emit_nasm "fn main() -> string { return (to_string 2.0) }")
+    assert nisa_ok
+    assert (str_contains generic_float "STR_CONCAT")
+    let alias_float: string = (nanoisa_emit_nasm "fn main() -> string { return (cast_string 2.0) }")
+    assert nisa_ok
+    assert (str_contains alias_float "STR_CONCAT")
+    let generic_integer: string = (nanoisa_emit_nasm "fn main() -> string { return (cast_string 2) }")
+    assert nisa_ok
+    assert (str_contains generic_integer "CAST_STRING")
+    assert (not (str_contains generic_integer "STR_CONCAT"))
     let widened: string = (nanoisa_emit_nasm "fn widen(value: u8) -> int { return (cast_int value) } fn main() -> int { return (widen 255) }")
     assert nisa_ok
     assert (str_contains widened "PUSH_U8 255")
@@ -7324,6 +7945,9 @@ fn nisa_emit_expr(parser: Parser, node_id: int, node_type: int) -> string {
                     let left_type: string = (nisa_expr_type parser binop.left binop.left_type)
                     let right_type: string = (nisa_expr_type parser binop.right binop.right_type)
                     if binop.is_unary {
+                        if (str_starts_with right_type "array<") {
+                            return (nisa_fail "I do not lower unary array negation to NanoISA")
+                        }
                         let operand: string = (nisa_emit_expr parser binop.right binop.right_type)
                         if (== right_type "float") { return (+ operand (nisa_line "F64_NEG")) }
                         if (nisa_value_type_matches parser right_type "int") { return (+ operand (nisa_line "I64_NEG")) }
@@ -7353,14 +7977,16 @@ fn nisa_emit_expr(parser: Parser, node_id: int, node_type: int) -> string {
                         if (== binop.op LexerTokenType.TOKEN_EQ) { return (+ (+ left right) (nisa_line "EQ")) }
                         return (+ (+ left right) (nisa_line "NE"))
                     }
-                    let arithmetic: bool = (or (!= (nisa_array_arithmetic_mnemonic binop.op) "") (== binop.op LexerTokenType.TOKEN_PERCENT))
-                    if (and array_operand arithmetic) {
-                        if (== (nisa_array_arithmetic_type binop.op left_type right_type) "") {
-                            return (nisa_fail "I require matching flat numeric array and scalar element types for arithmetic")
+                    if array_operand {
+                        let opcode: string = (nisa_array_arithmetic_mnemonic binop.op)
+                        if (== opcode "") { return (nisa_fail "I require a supported array operator") }
+                        if (and (== (nisa_array_arithmetic_type binop.op left_type right_type) "")
+                                (== (nisa_array_string_addition_type binop.op left_type right_type) "")) {
+                            return (nisa_fail "I require matching flat numeric array and scalar element types for arithmetic, or matching string addition")
                         }
                         let left: string = (nisa_emit_expr parser binop.left binop.left_type)
                         let right: string = (nisa_emit_expr parser binop.right binop.right_type)
-                        return (+ (+ left right) (nisa_line (nisa_array_arithmetic_mnemonic binop.op)))
+                        return (+ (+ left right) (nisa_line opcode))
                     }
                     if (or (nisa_function_type_ok parser left_type) (nisa_function_type_ok parser right_type)) {
                         let mut opcode: string = ""
@@ -7446,24 +8072,7 @@ fn nisa_emit_expr(parser: Parser, node_id: int, node_type: int) -> string {
                                         }
                                     } else {
                                         if (== node_type ParseNodeType.PNODE_IF) {
-                                            let inode: ASTIf = (parser_get_if parser node_id)
-                                            if (< inode.else_body 0) {
-                                                return (nisa_fail "if expression needs else")
-                                            } else {
-                                                let l_else: string = (nisa_fresh)
-                                                let l_end: string = (nisa_fresh)
-                                                let cnd_text: string = (nisa_emit_expr parser inode.condition inode.condition_type)
-                                                let expected: string = (nisa_expr_type parser node_id node_type)
-                                                let then_text: string = (nisa_emit_value_if_arm parser inode.then_body expected)
-                                                let else_text: string = (nisa_emit_value_if_arm parser inode.else_body expected)
-                                                let mut out: string = (+ cnd_text (nisa_line_imm "JMP_FALSE" l_else))
-                                                set out (+ out then_text)
-                                                set out (+ out (nisa_line_imm "JMP" l_end))
-                                                set out (+ out (nisa_label_line l_else))
-                                                set out (+ out else_text)
-                                                set out (+ out (nisa_label_line l_end))
-                                                return out
-                                            }
+                                            return (nisa_emit_value_if parser (parser_get_if parser node_id) (nisa_expr_type parser node_id node_type))
                                         } else {
                                             if (== node_type ParseNodeType.PNODE_BLOCK) {
                                                 return (nisa_emit_value_if_arm parser node_id (nisa_expr_type parser node_id node_type))
@@ -7480,6 +8089,27 @@ fn nisa_emit_expr(parser: Parser, node_id: int, node_type: int) -> string {
             }
         }
     }
+}
+
+fn nisa_emit_value_if(parser: Parser, choice: ASTIf, expected: string) -> string {
+    if (< choice.else_body 0) { return (nisa_fail "if expression needs else") }
+    let alternate: string = (nisa_fresh)
+    let end: string = (nisa_fresh)
+    let condition: string = (nisa_emit_expr parser choice.condition choice.condition_type)
+    let left: string = (nisa_emit_value_if_arm parser choice.then_body expected)
+    let right: string = (nisa_emit_value_if_arm parser choice.else_body expected)
+    let mut out: string = (+ condition (nisa_line_imm "JMP_FALSE" alternate))
+    set out (+ out left)
+    set out (+ out (nisa_line_imm "JMP" end))
+    set out (+ out (nisa_label_line alternate))
+    set out (+ out right)
+    return (+ out (nisa_label_line end))
+}
+shadow nisa_emit_value_if {
+    let text: string = (nanoisa_emit_nasm "fn main()->string{return (str_join (if true { [] } else { [\"x\"] }) \",\")}")
+    assert (str_contains text "JMP_FALSE")
+    assert (str_contains text "ARR_LITERAL 5 0")
+    assert (str_contains text "ARR_LITERAL 5 1")
 }
 
 fn nisa_emit_value_if_arm(parser: Parser, block: int, expected: string) -> string {
@@ -7500,6 +8130,10 @@ shadow nisa_emit_value_if_arm {
 }
 
 shadow nisa_emit_expr {
+    let array_negation: string = (nanoisa_emit_nasm "fn main() -> int { let result = (- [1]) return (array_length result) }")
+    assert (== array_negation "")
+    assert (not nisa_ok)
+    assert (== nisa_err "I do not lower unary array negation to NanoISA")
     let rejected_string: string = (nanoisa_emit_nasm "fn main()->int{let value:u8=1 let wrong:int=(+ value \"wrong\") return 0}")
     assert (== rejected_string "")
     assert (not nisa_ok)
@@ -8178,6 +8812,12 @@ shadow nisa_emit_par {
 }
 
 fn nisa_emit_stmt(parser: Parser, stmt: ASTStmtRef) -> string {
+    if (== stmt.node_type ParseNodeType.PNODE_PRINT) {
+        let printed: ASTPrint = (list_ASTPrint_get parser.prints stmt.node_id)
+        let value: string = (nisa_emit_expr parser printed.value printed.value_type)
+        if printed.is_println { return (+ value (nisa_line "PRINTLN")) }
+        return (+ value (nisa_line "PRINT"))
+    }
     if (or (== stmt.node_type ParseNodeType.PNODE_EFFECT_OP) (== stmt.node_type ParseNodeType.PNODE_HANDLE_EXPR)) { return (+ (nisa_emit_expr parser stmt.node_id stmt.node_type) (nisa_line "POP")) }
     if (== stmt.node_type ParseNodeType.PNODE_MATCH) { return (nisa_emit_match parser stmt.node_id) }
     if (== stmt.node_type ParseNodeType.PNODE_BLOCK) {
@@ -8280,7 +8920,7 @@ fn nisa_emit_stmt(parser: Parser, stmt: ASTStmtRef) -> string {
                         return (nisa_generic_call_text parser call call_index "TAIL_CALL")
                     }
                 }
-                if (and (>= call_index 0) (or (>= (nisa_artifact_arity function_name) 0) (!= (nisa_module_result function_name) ""))) {
+                if (and (>= call_index 0) (or (>= (nisa_math_arity function_name) 0) (or (>= (nisa_artifact_arity function_name) 0) (!= (nisa_module_result function_name) "")))) {
                     if (< (parser_get_function parser call_index).body 0) {
                         return (+ (nisa_emit_call parser call) (nisa_line "RET"))
                     }
@@ -8294,13 +8934,12 @@ fn nisa_emit_stmt(parser: Parser, stmt: ASTStmtRef) -> string {
                 if (or (nisa_is_inline_call function_name) (!= (nisa_call_host_symbol parser function_name) "")) {
                     return (+ (nisa_emit_call parser call) (nisa_line "RET"))
                 } else {
-                    if (< (nisa_fn_index parser function_name) 0) {
+                    if (< call_index 0) {
                         return (nisa_fail (+ "undefined function " function_name))
-                    } else {
-                        (nisa_require_function (nisa_fn_index parser function_name))
-                        if (> nisa_effect_depth 0) { return (+ (nisa_emit_call parser call) (nisa_line "RET")) }
-                        return (+ (nisa_emit_call_args parser call) (nisa_line_imm "TAIL_CALL" function_name))
                     }
+                    (nisa_require_function call_index)
+                    if (> nisa_effect_depth 0) { return (+ (nisa_emit_call parser call) (nisa_line "RET")) }
+                    return (+ (nisa_emit_call_args parser call) (nisa_line_imm "TAIL_CALL" function_name))
                 }
             }
         } else {
@@ -8391,6 +9030,17 @@ fn nisa_emit_stmt(parser: Parser, stmt: ASTStmtRef) -> string {
 }
 
 shadow nisa_emit_stmt {
+    let math_return: string = (nanoisa_emit_nasm "extern fn hypot(x:float,y:float)->float fn main()->float{return (hypot 3.0 4.0)}")
+    assert nisa_ok
+    assert (str_contains math_return "CALL_EXTERN 0\n  RET")
+    let math_reset: int = (nisa_reset)
+    let legacy_output: string = (nanoisa_emit_nasm "fn main()->int{par-let x=3 in (print x) par-let y=12 in (println y) par-let z=2 in (+ y z) return (+ x y)}")
+    assert nisa_ok
+    assert (str_contains legacy_output "PRINT\n")
+    assert (str_contains legacy_output "PRINTLN\n")
+    assert (not (str_contains legacy_output "PRINT\n  POP"))
+    assert (not (str_contains legacy_output "PRINTLN\n  POP"))
+    assert (str_contains legacy_output "I64_ADD\n  POP\n  LOAD_LOCAL")
     let _: int = (nisa_reset)
     let diags: List<CompilerDiagnostic> = (diag_list_new)
     let src: string = (+ "f" "n main() -> int { return 1 } shadow main { assert (== (main) 1) }")
@@ -8401,6 +9051,9 @@ shadow nisa_emit_stmt {
     let stmt: ASTStmtRef = (list_ASTStmtRef_get block.statements 0)
     let text: string = (nisa_emit_stmt p stmt)
     assert (str_contains text "RET")
+    let output: string = (nanoisa_emit_nasm "fn main()->int{print 7 println 8 return 0}")
+    assert nisa_ok
+    assert (str_contains output "PUSH_I64 7\n  PRINT\n  PUSH_I64 8\n  PRINTLN")
     let joined: string = (nanoisa_emit_nasm (+ "f" "n main() -> string { return (str_concat \"a\" \"b\") }"))
     assert (str_contains joined "STR_CONCAT\n  RET")
     assert nisa_ok
@@ -8408,6 +9061,16 @@ shadow nisa_emit_stmt {
     assert nisa_ok
     assert (str_contains narrowed "CALL integer\n  CAST_U8\n  RET")
     assert (not (str_contains narrowed "TAIL_CALL integer"))
+    let same_name: string = "extern fn path_join(a:string,b:string)->string\nfn path_join(a:string,b:string)->string{return (+ a b)}\nfn main()->string{return (path_join \"a\" \"b\")}"
+    let same_tokens: List<LexerToken> = (tokenize_string same_name "tail-owner.nano" (diag_list_new))
+    let same_parser: Parser = (parse_program same_tokens (list_LexerToken_length same_tokens) "tail-owner.nano")
+    (mb_reset [1, 2])
+    (mb_add 1 "path_join" "path_join")
+    let tail: string = (nanoisa_emit_bound_program_nasm same_parser)
+    (mb_reset [])
+    assert (str_contains tail "TAIL_CALL path_join")
+    assert (str_contains tail ".function path_join 2 ")
+    assert (not (str_contains tail ".import "))
     let inferred: string = (nanoisa_emit_nasm (+ "f" "n main() -> int { let value = 7 let copy = (+ value 1) return copy }"))
     assert nisa_ok
     assert (str_contains inferred ".function main 0 2 0 int 1")
@@ -8561,6 +9224,7 @@ fn nisa_emit_function_effects(parser: Parser, func: ASTFunction, advisory: int) 
     set nisa_has_par false
     set nisa_effect_depth 0
     set nisa_names []
+    set nisa_format_base -1
     set nisa_types []
     set nisa_named_slots []
     let result_tag: string = (nisa_result_tag parser func.return_type)
@@ -9283,7 +9947,7 @@ fn nisa_emit_shadows_native_inner(parser: Parser, first_shadow: int, bound: bool
     let _: int = (nisa_reset)
     set nisa_native_owner native_owner
     set nisa_native_artifact native_artifact
-    if (not (nisa_module_declarations_valid parser)) { return "" }
+    if (not (nisa_module_declarations_valid parser bound)) { return "" }
     set nisa_program_mode true
     let count: int = parser.shadows_count
     if (or (< first_shadow 0) (> first_shadow count)) {
@@ -9394,7 +10058,7 @@ fn nisa_emit_module_nasm(parser: Parser, program: bool, bound: bool) -> string {
 fn nisa_emit_module_context(parser: Parser, program: bool, bound: bool, context: array<CheckedAdvisoryOutput>, allow_shadow_entry: bool) -> string {
     if (> parser.services_count 0) { return (nisa_fail "I have not resolved File service declarations for this consumer.") }
     let _: int = (nisa_reset)
-    if (not (nisa_module_declarations_valid parser)) { return "" }
+    if (not (nisa_module_declarations_valid parser bound)) { return "" }
     set nisa_program_mode program
     let synthetic_main: bool = (and program (and (< (nisa_fn_index parser "main") 0) allow_shadow_entry))
     let mut selected_owned: bool = (nanoisa_has_borrows parser)
@@ -9646,8 +10310,8 @@ shadow nisa_effect_value_type {
     assert (== (nisa_effect_value_type p (parser_get_function p 0).body ParseNodeType.PNODE_BLOCK) "void")
 }
 
-# I leave exactly one value for handle/resume, including a void sentinel.
-fn nisa_effect_value(parser: Parser, id: int, kind: int) -> string {
+# I leave exactly one value on the stack, including a void sentinel.
+fn nisa_emit_stored_expr(parser: Parser, id: int, kind: int) -> string {
     if (!= kind ParseNodeType.PNODE_BLOCK) {
         let mut out: string = (nisa_emit_expr parser id kind)
         if (or (== kind ParseNodeType.PNODE_CALL) (== kind ParseNodeType.PNODE_MODULE_QUALIFIED_CALL)) {
@@ -9664,7 +10328,7 @@ fn nisa_effect_value(parser: Parser, id: int, kind: int) -> string {
     while (and nisa_ok (< index count)) {
         let stmt: ASTStmtRef = (list_ASTStmtRef_get block.statements index)
         set value (and (== index (- count 1)) (parser_is_value_expression stmt.node_type))
-        if value { set out (+ out (nisa_effect_value parser stmt.node_id stmt.node_type)) }
+        if value { set out (+ out (nisa_emit_stored_expr parser stmt.node_id stmt.node_type)) }
         else { set out (+ out (nisa_emit_stmt parser stmt)) }
         if (nisa_stmt_terminates parser stmt) { break }
         set index (+ index 1)
@@ -9672,11 +10336,11 @@ fn nisa_effect_value(parser: Parser, id: int, kind: int) -> string {
     if (not value) { set out (+ out (nisa_line "PUSH_VOID")) }
     return (+ out (nisa_effect_scope_end first))
 }
-shadow nisa_effect_value {
+shadow nisa_emit_stored_expr {
     let reset: int = (nisa_reset)
     let tokens: List<LexerToken> = (tokenize_string "fn main()->int{let x:int=7 x}" "effect.nano" (diag_list_new))
     let p: Parser = (parse_program tokens (list_LexerToken_length tokens) "effect.nano")
-    let text: string = (nisa_effect_value p (parser_get_function p 0).body ParseNodeType.PNODE_BLOCK)
+    let text: string = (nisa_emit_stored_expr p (parser_get_function p 0).body ParseNodeType.PNODE_BLOCK)
     assert (str_contains text "LOAD_LOCAL 0")
     assert (str_contains text ".local_end 0")
     assert (== (nisa_reset) 0)
@@ -9735,7 +10399,7 @@ fn nisa_effect_handle(parser: Parser, node: ASTEffectHandle) -> string {
         set arm (+ arm 1)
     }
     set nisa_effect_depth (+ nisa_effect_depth 1)
-    set out (+ out (nisa_effect_value parser node.body_id node.body_type))
+    set out (+ out (nisa_emit_stored_expr parser node.body_id node.body_type))
     set out (+ out (nisa_line_imm "HANDLER_POP" (int_to_string count)))
     let end: string = (nisa_fresh)
     set out (+ out (nisa_line_imm "JMP" end))
@@ -9757,7 +10421,7 @@ fn nisa_effect_handle(parser: Parser, node: ASTEffectHandle) -> string {
         let saved_end: string = nisa_loop_end
         let saved_index: string = nisa_loop_index
         set nisa_loop_top "" set nisa_loop_end "" set nisa_loop_index ""
-        set out (+ out (nisa_effect_value parser (at node.arm_ids arm) (at node.arm_types arm)))
+        set out (+ out (nisa_emit_stored_expr parser (at node.arm_ids arm) (at node.arm_types arm)))
         set nisa_loop_top saved_top set nisa_loop_end saved_end set nisa_loop_index saved_index
         set out (+ out (nisa_line "EFFECT_RESUME"))
         # Reserved sibling slots are unnamed; only this arm's names are active.

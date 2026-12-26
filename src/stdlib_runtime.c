@@ -656,10 +656,16 @@ void generate_string_operations(StringBuilder *sb) {
     sb_append(sb, "    return buffer;\n");
     sb_append(sb, "}\n\n");
 
-    sb_append(sb, "static char* float_to_string(double x) {\n");
+    sb_append(sb, "static char* nl_raw_float_to_string(double x) {\n");
     sb_append(sb, "    char* buffer = gc_alloc_string(63);\n");
     sb_append(sb, "    if (!buffer) return \"\";\n");
     sb_append(sb, "    nano_rt_f64_format(buffer, 64, x);\n");
+    sb_append(sb, "    return buffer;\n");
+    sb_append(sb, "}\n\n");
+
+    sb_append(sb, "static char* float_to_string(double x) {\n");
+    sb_append(sb, "    char* buffer = nl_raw_float_to_string(x);\n");
+    sb_append(sb, "    if (!*buffer) return buffer;\n");
     sb_append(sb, "    /* Ensure at least one decimal place for whole-number floats\n");
     sb_append(sb, "     * so 0.0 -> \"0.0\" rather than \"0\" */\n");
     sb_append(sb, "    if (!strchr(buffer, '.') && !strchr(buffer, 'e')\n");
@@ -1414,6 +1420,18 @@ void generate_file_operations(StringBuilder *sb) {
     sb_append(sb, "}\n\n");
 }
 
+void generate_environment_getter(StringBuilder *sb) {
+    sb_append(sb, "static const char* nl_os_getenv(const char* name) {\n");
+    sb_append(sb, "    const char* value = getenv(name);\n");
+    sb_append(sb, "    if (!value) return \"\";\n");
+    sb_append(sb, "    size_t length = strlen(value);\n");
+    sb_append(sb, "    char* copy = gc_alloc_string(length);\n");
+    sb_append(sb, "    if (!copy) { fputs(\"I cannot allocate an environment snapshot.\\n\", stderr); abort(); }\n");
+    sb_append(sb, "    memcpy(copy, value, length + 1);\n");
+    sb_append(sb, "    return copy;\n");
+    sb_append(sb, "}\n\n");
+}
+
 /* Generate complete stdlib runtime (convenience function) */
 void generate_stdlib_runtime(StringBuilder *sb) {
     /* OS stdlib runtime library */
@@ -1441,10 +1459,7 @@ void generate_stdlib_runtime(StringBuilder *sb) {
     sb_append(sb, "    exit((int)code);\n");
     sb_append(sb, "}\n\n");
 
-    sb_append(sb, "static const char* nl_os_getenv(const char* name) {\n");
-    sb_append(sb, "    const char* value = getenv(name);\n");
-    sb_append(sb, "    return value ? value : \"\";\n");
-    sb_append(sb, "}\n\n");
+    generate_environment_getter(sb);
     
     sb_append(sb, "/* system() wrapper - stdlib system() available via stdlib.h */\n");
     sb_append(sb, "int64_t nl_exec_shell(const char* cmd) {\n");

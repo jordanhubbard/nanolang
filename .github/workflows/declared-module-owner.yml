@@ -5,9 +5,17 @@ on:
     branches: [vteam/nanolang-work]
     paths:
       - .github/workflows/declared-module-owner.yml
+      - src/env.c
+      - src/nanolang.h
+      - src/nanovirt/codegen.c
       - src/nominal_types.c
+      - src/transpiler_iterative_v3_twopass.c
+      - src/typechecker.c
+      - src_nano/typecheck.nano
+      - src_nano/compiler/nanoisa_codegen.nano
       - tests/test_declared_module_annotation_owner.py
       - tests/test_nominal_owner_context.c
+      - tests/test_private_imported_records.py
   workflow_dispatch:
 
 permissions:
@@ -58,7 +66,8 @@ jobs:
             git -C "$NANOLANG_ORIGINAL_DECODER_ROOT" rev-parse HEAD
             uname -a
             cc --version
-            shasum -a 256 src/nominal_types.c "$NANOLANG_ORIGINAL_DECODER_ROOT"/src_nano/nvm2c/*.nano
+            shasum -a 256 src/env.c src/nominal_types.c src/typechecker.c src_nano/typecheck.nano \
+              src_nano/compiler/nanoisa_codegen.nano "$NANOLANG_ORIGINAL_DECODER_ROOT"/src_nano/nvm2c/*.nano
           } | tee "$evidence/inputs.log"
           make -j2 bin/nanoc_c nano_virt nano_vm nvm2c nvm2c-runtime 2>&1 | tee "$evidence/build.log"
           bin/nano_virt src_nano/nanoc_v06.nano --emit-nvm -o "$evidence/seed.nvm" 2>&1 | tee "$evidence/seed.log"
@@ -73,6 +82,8 @@ jobs:
           chmod +x "$NANOLANG_SOURCE_COMPILER"
           shasum -a 256 bin/{nanoc_c,nano_virt,nano_vm,nvm2c,nano_aot_runtime.o} "$evidence/seed.nvm" > "$evidence/products.sha256"
           make test-declared-module-annotation-owner 2>&1 | tee "$evidence/tests.log"
+          NANOLANG_VISIBILITY_TEST_SEED="$evidence/seed.nvm" \
+            python3 -m unittest -v tests.test_private_imported_records 2>&1 | tee "$evidence/visibility.log"
           shasum -c "$evidence/products.sha256"
 
       - name: Retain qualification logs

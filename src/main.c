@@ -1501,6 +1501,7 @@ static int compile_file(const char *input_file, const char *output_file, Compile
     
     /* Build library flags */
     char lib_flags[2048] = "-lm";
+    if (env->needs_legacy_capture_ffi) strcat(lib_flags, " -lffi");
 #ifdef __linux__
     strcat(lib_flags, " -ldl"); /* I resolve native array ABI declarations. */
 #endif

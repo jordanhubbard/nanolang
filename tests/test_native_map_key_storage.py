@@ -42,6 +42,24 @@ class NativeMapKeyStorage(unittest.TestCase):
             helpers='.function insert 2 2 0 hashmap 1\nLOAD_LOCAL 0\nLOAD_LOCAL 1\nPUSH_I64 7\nHM_SET\nRET\n.end\n'
             self.paired(HEADER+'.function main 0 2 0 int 1\n'+body+'PUSH_I64 0\nRET\n.end\n'+helpers)
 
+    def test_absent_raw_lookup_keys_preserve_map_and_alias(self):
+        keys = ((1, 'PUSH_I64 7'), (5, 'PUSH_STR key'))
+        values = ((1, 'PUSH_I64 42'), (5, 'PUSH_STR name'))
+        for key_tag, key in keys:
+            for value_tag, value in values:
+                with self.subTest(key=key_tag, value=value_tag):
+                    body = f'.function main 0 3 0 int 1\nHM_NEW {key_tag} {value_tag}\n'
+                    body += f'{key}\n{value}\nHM_SET\nSTORE_LOCAL 0\n'
+                    body += f'{key}\nARR_LITERAL {key_tag} 1\nPUSH_I64 1\nARR_GET\nSTORE_LOCAL 1\n'
+                    body += 'LOAD_LOCAL 1\nTYPE_CHECK 0\nASSERT\n'
+                    body += 'LOAD_LOCAL 0\nLOAD_LOCAL 1\nHM_GET\nTYPE_CHECK 0\nASSERT\n'
+                    body += 'LOAD_LOCAL 0\nLOAD_LOCAL 1\nHM_HAS\nBOOL_NOT\nASSERT\n'
+                    body += 'LOAD_LOCAL 0\nLOAD_LOCAL 1\nHM_DELETE\nSTORE_LOCAL 2\n'
+                    body += f'LOAD_LOCAL 2\n{key}\nHM_GET\n{value}\nEQ\nASSERT\n'
+                    body += f'LOAD_LOCAL 2\n{key}\nHM_DELETE\nPOP\n'
+                    body += 'LOAD_LOCAL 0\nHM_LEN\nPUSH_I64 0\nEQ\nASSERT\nPUSH_I64 0\nRET\n.end\n'
+                    self.paired(HEADER + body)
+
     def test_known_nonstring_keys_preserve_previous_output(self):
         values=('PUSH_I64 7\n','PUSH_BOOL 1\n','PUSH_F64 1.5\n',
                 'PUSH_I64 7\nARR_LITERAL 1 1\nPUSH_I64 0\nARR_GET\n')

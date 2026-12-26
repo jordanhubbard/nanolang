@@ -8,15 +8,21 @@ extern fn get_argv(index: int) -> string
 extern fn file_read(path: string) -> string
 
 fn main() -> int {
-    if (!= (get_argc) 4) { return 0 }
-    if (and (!= (get_argv 3) "raw") (!= (get_argv 3) "bound")) { return 0 }
-    let source: string = (file_read (get_argv 1))
-    let first: int = (string_to_int (get_argv 2))
+    let mut mode: string = ""
+    let mut source: string = ""
+    let mut first: int = 0
+    unsafe {
+        if (!= (get_argc) 4) { return 0 }
+        set mode (get_argv 3)
+        if (and (!= mode "raw") (!= mode "bound")) { return 0 }
+        set source (file_read (get_argv 1))
+        set first (string_to_int (get_argv 2))
+    }
     let diagnostics: List<CompilerDiagnostic> = (diag_list_new)
     let tokens: List<LexerToken> = (tokenize_string source "shadows.nano" diagnostics)
     let parser: Parser = (parse_program tokens (list_LexerToken_length tokens) "shadows.nano")
     (mb_reset [])
-    if (== (get_argv 3) "bound") {
+    if (== mode "bound") {
         (mb_reset [1, 4, 7])
         (mb_add 0 "value" "dep_a_value")
         (mb_add 1 "value" "dep_b_value")
