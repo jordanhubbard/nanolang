@@ -5300,3 +5300,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-26T10:56:06Z] Issue #1846: Bind NANO_FUNCTION_TYPE_CC to CC in the translator gate, prefer Clang CC over PATH wrappers in test_array_adapter_function_types.py, and add a focused Darwin/Linux translator function-type qualification workflow (task:01a2b0c1, by:Software Engineer/software_engineer)
 - [2026-12-26T04:10:54Z] I record passing hosted Linux and Apple casting suites and keep complete corpus qualification open (#1095). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-26T11:01:01Z] I restore my qualified bootstrap receipt and product checks before source 869 replay (#1095, #1127). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-26T14:12:12Z] I record paired casting and original-corpus verification for #1095 (task:01a274ef, by:Software Engineer/software_engineer)
