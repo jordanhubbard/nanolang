@@ -53,19 +53,19 @@ fn err_json(code: string, msg: string, line: int, col: int, path: string) -> Jso
     let e: Json = (new_object)
     (opl_json_set_str e "code" code)
     (opl_json_set_str e "msg" msg)
-    (opl_json_obj_set e "loc" (opl_json_loc line col))
+    (opl_json_set_owned e "loc" (opl_json_loc line col))
     (opl_json_set_str e "path" path)
     return e
 }
 
 shadow err_json {
     let e: Json = (err_json "E" "m" 1 2 "/x")
-    assert (== (as_string (get e "code")) "E")
+    assert (== (get_string e "code") "E")
     (free e)
 }
 
 fn add_error(errors: Json, code: string, msg: string, line: int, col: int, path: string) -> void {
-    (opl_json_arr_push errors (err_json code msg line col path))
+    (opl_json_push_owned errors (err_json code msg line col path))
 }
 
 shadow add_error {
@@ -105,7 +105,7 @@ fn validate_call_arg_dupes_and_ids_from_tokens(src: string, env: Json, errors: J
                         if (and (object_has seen key) has_colon) {
                             (add_error errors "E_DUPLICATE_KEY" (+ "Duplicate key: " key) key_line key_col "/call/args")
                         } else {
-                            (object_set seen key (new_bool true))
+                            (opl_json_set_bool seen key true)
                         }
 
                         if has_colon {
@@ -137,7 +137,7 @@ fn validate_call_arg_dupes_and_ids_from_tokens(src: string, env: Json, errors: J
 
 shadow validate_call_arg_dupes_and_ids_from_tokens {
     let env: Json = (new_object)
-    (object_set env "q" (new_bool true))
+    (opl_json_set_bool env "q" true)
     let errs: Json = (new_array)
     (validate_call_arg_dupes_and_ids_from_tokens "agent a { uses web.search input q:string call web.search { query: q, query: q } as r }" env errs)
     assert (> (array_size errs) 0)
@@ -153,10 +153,10 @@ fn collect_uses(block: Json) -> Json {
 
     while (< i n) {
         let node: Json = (get_index body i)
-        if (and (== (as_string (get node "kind")) "decl") (== (as_string (get node "declType")) "uses")) {
+        if (and (== (get_string node "kind") "decl") (== (get_string node "declType") "uses")) {
             let v: Json = (get node "value")
-            let ref: string = (as_string (get v "ref"))
-            (object_set uses ref (new_bool true))
+            let ref: string = (get_string v "ref")
+            (opl_json_set_bool uses ref true)
             (free v)
         } else {}
         (free node)
@@ -187,14 +187,14 @@ fn collect_inputs(block: Json) -> Json {
 
     while (< i n) {
         let node: Json = (get_index body i)
-        if (and (== (as_string (get node "kind")) "decl") (== (as_string (get node "declType")) "input")) {
+        if (and (== (get_string node "kind") "decl") (== (get_string node "declType") "input")) {
             let arr: Json = (get node "value")
             let m: int = (array_size arr)
             let mut j: int = 0
             while (< j m) {
                 let p: Json = (get_index arr j)
-                let nm: string = (as_string (get p "name"))
-                (object_set env nm (new_bool true))
+                let nm: string = (get_string p "name")
+                (opl_json_set_bool env nm true)
                 (free p)
                 set j (+ j 1)
             }
@@ -221,13 +221,13 @@ shadow collect_inputs {
 }
 
 fn validate_unresolved_ids_in_expr(expr: Json, env: Json, errors: Json) -> void {
-    let k: string = (as_string (get expr "kind"))
+    let k: string = (get_string expr "kind")
     if (== k "id") {
-        let nm: string = (as_string (get expr "name"))
+        let nm: string = (get_string expr "name")
         if (not (object_has env nm)) {
             let loc: Json = (get expr "loc")
-            let line: int = (as_int (get loc "line"))
-            let col: int = (as_int (get loc "col"))
+            let line: int = (get_int loc "line")
+            let col: int = (get_int loc "col")
             (free loc)
             (add_error errors "E_UNRESOLVED_ID" (+ "Unresolved identifier: " nm) line col "/expr")
         } else {}
@@ -240,7 +240,7 @@ shadow validate_unresolved_ids_in_expr {
     let id: Json = (new_object)
     (opl_json_set_str id "kind" "id")
     (opl_json_set_str id "name" "x")
-    (opl_json_obj_set id "loc" (opl_json_loc 1 2))
+    (opl_json_set_owned id "loc" (opl_json_loc 1 2))
     (validate_unresolved_ids_in_expr id env errs)
     assert (== (array_size errs) 1)
     (free id)
@@ -263,14 +263,14 @@ fn validate_block(block: Json, src: string, errors: Json) -> void {
 
     while (< i n) {
         let node: Json = (get_index body i)
-        let kind: string = (as_string (get node "kind"))
+        let kind: string = (get_string node "kind")
 
         if (== kind "call") {
-            let ref: string = (as_string (get node "ref"))
+            let ref: string = (get_string node "ref")
             if (not (object_has uses ref)) {
                 let loc: Json = (get node "loc")
-                let line: int = (as_int (get loc "line"))
-                let col: int = (as_int (get loc "col"))
+                let line: int = (get_int loc "line")
+                let col: int = (get_int loc "col")
                 (free loc)
                 (add_error errors "E_CALL_NOT_ALLOWED" (+ "Call not allowed: " ref) line col "/call")
             } else {}
@@ -280,24 +280,24 @@ fn validate_block(block: Json, src: string, errors: Json) -> void {
                 let nm: string = (as_string asv)
                 if (object_has env nm) {
                     let loc: Json = (get node "loc")
-                    let line: int = (as_int (get loc "line"))
-                    let col: int = (as_int (get loc "col"))
+                    let line: int = (get_int loc "line")
+                    let col: int = (get_int loc "col")
                     (free loc)
                     (add_error errors "E_DUPLICATE_NAME" (+ "Duplicate name: " nm) line col "/call/as")
                 } else {}
-                (object_set env nm (new_bool true))
+                (opl_json_set_bool env nm true)
             } else {}
             (opl_json_free_if_not_null asv)
         } else {
             if (== kind "assert") {
                 let condj: Json = (get node "cond")
                 # minimal boolean check: literal non-bool is rejected
-                if (== (as_string (get condj "kind")) "lit") {
+                if (== (get_string condj "kind") "lit") {
                     let v: Json = (get condj "v")
                     if (not (is_bool v)) {
                         let loc: Json = (get node "loc")
-                        let line: int = (as_int (get loc "line"))
-                        let col: int = (as_int (get loc "col"))
+                        let line: int = (get_int loc "line")
+                        let col: int = (get_int loc "col")
                         (free loc)
                         (add_error errors "E_ASSERT_NOT_BOOLEAN" "Assert condition must be boolean" line col "/assert")
                     } else {}
@@ -308,15 +308,15 @@ fn validate_block(block: Json, src: string, errors: Json) -> void {
                 (free condj)
             } else {
                 if (== kind "emit") {
-                    let nm: string = (as_string (get node "name"))
+                    let nm: string = (get_string node "name")
                     if (object_has emits_seen nm) {
                         let loc: Json = (get node "loc")
-                        let line: int = (as_int (get loc "line"))
-                        let col: int = (as_int (get loc "col"))
+                        let line: int = (get_int loc "line")
+                        let col: int = (get_int loc "col")
                         (free loc)
                         (add_error errors "E_DUPLICATE_NAME" (+ "Duplicate emit: " nm) line col "/emit")
                     } else {
-                        (object_set emits_seen nm (new_bool true))
+                        (opl_json_set_bool emits_seen nm true)
                     }
                     let ex: Json = (get node "expr")
                     (validate_unresolved_ids_in_expr ex env errors)
@@ -326,8 +326,8 @@ fn validate_block(block: Json, src: string, errors: Json) -> void {
                         let actions: Json = (get node "actions")
                         if (== (array_size actions) 0) {
                             let loc: Json = (get node "loc")
-                            let line: int = (as_int (get loc "line"))
-                            let col: int = (as_int (get loc "col"))
+                            let line: int = (get_int loc "line")
+                            let col: int = (get_int loc "col")
                             (free loc)
                             (add_error errors "E_RULE_EMPTY_ACTIONS" "Rule has no actions" line col "/rule")
                         } else {}
@@ -371,8 +371,9 @@ pub fn opl_validate(src: string) -> Json {
         let out: Json = (new_object)
         (opl_json_set_bool out "ok" false)
         let errs: Json = (new_array)
-        (opl_json_arr_push errs (err_json p.error.code p.error.msg p.error.loc.line p.error.loc.col p.error.path))
-        (opl_json_obj_set out "errors" errs)
+        (add_error errs p.error.code p.error.msg p.error.loc.line p.error.loc.col p.error.path)
+        (opl_json_set_owned out "errors" errs)
+        (free p.ast)
         return out
     } else {}
 
@@ -386,19 +387,19 @@ pub fn opl_validate(src: string) -> Json {
     let mut i: int = 0
     while (< i n) {
         let node: Json = (get_index nodes i)
-        if (== (as_string (get node "kind")) "block") {
-            let bt: string = (as_string (get node "blockType"))
-            let nm: string = (as_string (get node "name"))
+        if (== (get_string node "kind") "block") {
+            let bt: string = (get_string node "blockType")
+            let nm: string = (get_string node "name")
             let mut key: string = (+ bt ":")
             set key (+ key nm)
             if (object_has seen_blocks key) {
                 let loc: Json = (get node "loc")
-                let line: int = (as_int (get loc "line"))
-                let col: int = (as_int (get loc "col"))
+                let line: int = (get_int loc "line")
+                let col: int = (get_int loc "col")
                 (free loc)
                 (add_error errors "E_DUPLICATE_NAME" (+ "Duplicate block name: " nm) line col "/nodes")
             } else {
-                (object_set seen_blocks key (new_bool true))
+                (opl_json_set_bool seen_blocks key true)
             }
 
             (validate_block node src errors)
@@ -414,27 +415,26 @@ pub fn opl_validate(src: string) -> Json {
     let out: Json = (new_object)
     if (== (array_size errors) 0) {
         (opl_json_set_bool out "ok" true)
-        (opl_json_obj_set out "errors" (new_array))
     } else {
         (opl_json_set_bool out "ok" false)
-        (opl_json_obj_set out "errors" errors)
     }
 
+    (opl_json_set_owned out "errors" errors)
     (free root)
     return out
 }
 
 shadow opl_validate {
     let r1: Json = (opl_validate "agent a {\n  call web.search { query: \"x\" }\n}\n")
-    assert (not (as_bool (get r1 "ok")))
+    assert (not (get_bool r1 "ok"))
     (free r1)
 
     let r2: Json = (opl_validate "agent a {\n  uses web.search\n  call web.search { query: q }\n}\n")
-    assert (not (as_bool (get r2 "ok")))
+    assert (not (get_bool r2 "ok"))
     (free r2)
 
     let r3: Json = (opl_validate "agent a {\n  uses web.search\n  input q:string\n  call web.search { query: q, query: q }\n}\n")
-    assert (not (as_bool (get r3 "ok")))
+    assert (not (get_bool r3 "ok"))
     (free r3)
 
     let r4: Json = (opl_validate "agent a {
@@ -442,6 +442,22 @@ shadow opl_validate {
   assert null else \"x\"
 }
 ")
-    assert (not (as_bool (get r4 "ok")))
+    assert (not (get_bool r4 "ok"))
     (free r4)
+
+    let valid: Json = (opl_validate "agent a { uses web.search }")
+    assert (get_bool valid "ok")
+    let errors: Json = (get valid "errors")
+    assert (== (array_size errors) 0)
+    (free errors)
+    (free valid)
+
+    let invalid: Json = (opl_validate "agent a { input q: }")
+    assert (not (get_bool invalid "ok"))
+    let parse_errors: Json = (get invalid "errors")
+    let err: Json = (get_index parse_errors 0)
+    assert (== (get_string err "code") "E_PARSE_EXPECTED_TOKEN")
+    (free err)
+    (free parse_errors)
+    (free invalid)
 }
