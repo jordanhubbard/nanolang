@@ -5299,3 +5299,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T18:49:49Z] I retain the operand element type when my C seed lowers an inline unary array negation in `at` (#1838). (task:01a2adfa, by:Software Engineer/software_engineer)
 - [2026-12-26T05:39:15Z] I verify and reuse my qualified stage products during the hosted sort replay (#1847). (task:01a2b0c1, by:Software Engineer/software_engineer)
 - [2026-12-26T05:42:11Z] I release owned Json values in the original OPL golden and cases paths (#1848). (task:01a2b0c1, by:Software Engineer/software_engineer)
+- [2026-12-26T11:42:56Z] I resolve libcrypto through pkg-config when I link my paired mixed File/TCP native fixture (#990). (task:01a274ef, by:Software Engineer/software_engineer)
