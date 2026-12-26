@@ -32,7 +32,8 @@ int nms_copy_core(void) {
         }
         CHECK(nms_release(&r,array)==NMS_OK && nms_release(&r,copy)==NMS_OK);
     }
-    const struct {uint32_t declared,input;uint64_t bits,expected;} pairs[]={
+    /* I keep these fixtures in static storage to avoid a freestanding memcpy. */
+    static const struct {uint32_t declared,input;uint64_t bits,expected;} pairs[]={
         {1,2,255,255},{2,1,UINT64_MAX,255},{3,1,UINT64_C(9007199254740993),UINT64_C(0x4340000000000000)}};
     for(unsigned i=0;i<3;i++) {
         NmsHandle a;CHECK(nms_vm_array_literal(&r,pairs[i].declared,&pairs[i].bits,&pairs[i].input,1,&a)==NMS_OK);
