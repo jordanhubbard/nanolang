@@ -4660,7 +4660,12 @@ coverage-check: coverage.info
 		echo "⚠️  bc not found — skipping numeric threshold check"; \
 	fi
 
-# Install binaries
+# I require the self-hosted compiler before any prerequisite writes to the prefix.
+ifeq ($(wildcard $(SENTINEL_BOOTSTRAP3)),)
+install:
+	@printf '%s\n' 'I require `make bootstrap3` before `make install`.' >&2
+	@exit 1
+else
 install: $(COMPILER) vm nvm2c nvm2c-runtime install-resolver install-websocket-public-runtime install-file-public-runtime install-socket-public-runtime install-services-public-runtime
 	install -d $(PREFIX)/bin
 	install -m 755 $(COMPILER) $(PREFIX)/bin/nanoc
@@ -4675,6 +4680,7 @@ ifeq ($(UNAME_S),Linux)
 	install -m 755 bin/nano_as_capture.so $(PREFIX)/bin/nano_as_capture.so
 endif
 	@echo "Installed to $(PREFIX)/bin (nanoc, nano_virt, nano_vm, nano_cop, nano_vmd, nanoisa, nvm2c, nano_aot_runtime.o; explicit File runtime package)"
+endif
 
 uninstall:
 	rm -f "$(PREFIX)/bin/nano-resolver"
@@ -4886,7 +4892,7 @@ help:
 	@echo "  make coverage-report - Generate HTML coverage report + threshold check (requires lcov)"
 	@echo "  make coverage-check  - Check coverage.info meets threshold (COVERAGE_THRESHOLD=$(COVERAGE_THRESHOLD))"
 	@echo "  make valgrind        - Run memory checks with valgrind"
-	@echo "  make install         - Install to $(PREFIX)/bin"
+	@echo "  make install         - Install to $(PREFIX)/bin after make bootstrap3"
 	@echo "  make uninstall       - Uninstall from $(PREFIX)/bin (for example, PREFIX=/usr/local make uninstall)"
 	@echo "  make vscode-ext      - Build VS Code extension (npm install + compile + vsce package)"
 	@echo ""

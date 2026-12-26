@@ -2517,6 +2517,10 @@ their individual acceptance evidence closes them.
 
 ## Active Execution Queue
 
+- [x] Under [#1859](https://github.com/jordanhubbard/nanolang/issues/1859) I require a completed `make bootstrap3` before `make install` writes to a prefix. I name the prerequisite in my refusal and document it in my quick reference.
+- [x] Under #1859 I verify that serial and parallel pre-bootstrap installs leave fresh prefixes absent. On Linux x86-64 I finish `bootstrap3` with GCC 13.3 and GNU assembler 2.42, then compile and run my original hello example from a neutral directory with the post-bootstrap prefix and the bootstrap cache available.
+- [ ] Under [#1039](https://github.com/jordanhubbard/nanolang/issues/1039) I make my post-bootstrap prefix independent of the checkout's module cache. My installed Stage 2 compiler opens `libfile_source_inputs.so`, `libstd.so`, and `libnanoisa.so` at checkout paths. With the cache moved aside, my original hello compilation aborts in `nhost_source_inputs_4`. I require the smoke check to pass with the checkout cache unavailable.
+
 - [x] Under [#1840](https://github.com/jordanhubbard/nanolang/issues/1840) I join my work branch with `main` at `ca3ba9cd3`. I resolve seven conflicts and retain the declared-owner, nominal collision, and visibility checks.
 - [x] On Linux x86-64 I pass my three-stage build with the hosted shadow deadline of 120 seconds, the ten declared-owner regressions with both producers and the pinned decoder, and the 93 NanoVirt codegen checks. I verify the NanoLang producer with NanoVM before running the regressions.
 - [x] I retain my published reconciliation `9d2132d47` and both merge parents in `vteam/nanolang-work`, the source branch for `sync-work`.
