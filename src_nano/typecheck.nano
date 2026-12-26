@@ -6132,12 +6132,11 @@ shadow check_expr_node {
     (mb_add 0 "chosen" "owned_flag")
     (mb_add 0 "lib.flag" "owned_flag")
     let owned_flag: Symbol = (symbol_new "owned_flag" (type_bool) false false 0 (empty_param_types) (type_void))
-    let alias_call: Parser = (resource_test_parser "fn f()->bool{return (chosen)}")
-    let qualified_call: Parser = (resource_test_parser "fn f()->bool{return (lib.flag true)}")
+    let import_calls: Parser = (resource_test_parser "fn f()->bool{let a: bool = (chosen) return (lib.flag true)}")
     let alias_diags: List<CompilerDiagnostic> = (list_CompilerDiagnostic_new)
     let qualified_diags: List<CompilerDiagnostic> = (list_CompilerDiagnostic_new)
-    let _: NSType = (check_expr_node alias_call 0 ParseNodeType.PNODE_CALL [owned_flag] alias_diags "import.nano")
-    let _: NSType = (check_expr_node qualified_call 0 ParseNodeType.PNODE_MODULE_QUALIFIED_CALL [owned_flag] qualified_diags "import.nano")
+    let _: NSType = (check_expr_node import_calls 0 ParseNodeType.PNODE_CALL [owned_flag] alias_diags "import.nano")
+    let _: NSType = (check_expr_node import_calls 0 ParseNodeType.PNODE_MODULE_QUALIFIED_CALL [owned_flag] qualified_diags "import.nano")
     assert (== (list_CompilerDiagnostic_length alias_diags) 1)
     assert (== (list_CompilerDiagnostic_length qualified_diags) 1)
     assert (== (list_CompilerDiagnostic_get alias_diags 0).message "I cannot call `chosen`: its nearest binding is a bool value, not a function.")
@@ -6188,18 +6187,16 @@ shadow check_expr_node {
 
     # I check both arities before a builtin can supply the result type.
     let builtin_value: Symbol = (symbol_new "array_length" (type_bool) false false 0 (empty_param_types) (type_void))
-    let builtin_cases: array<string> = ["fn f()->bool{return (array_length)}", "fn f()->bool{return (array_length true)}"]
-    for case in (range 0 (array_length builtin_cases)) {
-        let call_parser: Parser = (resource_test_parser (at builtin_cases case))
+    let builtin_parser: Parser = (resource_test_parser "fn f()->bool{let a: bool = (array_length) return (array_length true)}")
+    for call_id in (range 0 2) {
         let call_diags: List<CompilerDiagnostic> = (list_CompilerDiagnostic_new)
-        let call_type: NSType = (check_expr_node call_parser 0 ParseNodeType.PNODE_CALL [builtin_value] call_diags "builtin.nano")
+        let call_type: NSType = (check_expr_node builtin_parser call_id ParseNodeType.PNODE_CALL [builtin_value] call_diags "builtin.nano")
         assert (== call_type.kind TypeKind.TYPE_UNKNOWN)
         assert (== (list_CompilerDiagnostic_length call_diags) 1)
     }
     let builtin_callback: Symbol = (symbol_new "array_length" (type_from_string "fn(bool)->bool") false false 0 (empty_param_types) (type_void))
-    let callback_parser: Parser = (resource_test_parser (at builtin_cases 1))
     let callback_diags: List<CompilerDiagnostic> = (list_CompilerDiagnostic_new)
-    let callback_type: NSType = (check_expr_node callback_parser 0 ParseNodeType.PNODE_CALL [builtin_value, builtin_callback] callback_diags "builtin.nano")
+    let callback_type: NSType = (check_expr_node builtin_parser 1 ParseNodeType.PNODE_CALL [builtin_value, builtin_callback] callback_diags "builtin.nano")
     assert (== callback_type.kind TypeKind.TYPE_BOOL)
     assert (== (list_CompilerDiagnostic_length callback_diags) 0)
 
