@@ -5281,6 +5281,7 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T16:13:01Z] I preserve imported extern record annotations and C ABI names beside opaque declarations in either load order (#1835) (task:01a2adcd, by:Software Engineer/software_engineer)
 - [2026-12-25T16:15:39Z] I restore self-hosted enum arithmetic inference and reconcile all 64 historical JUnit cases with their replay contracts (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T16:11:59Z] I retain dependency evidence for long Darwin shared links and exercise exact cache-generation reuse (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-25T18:53:46Z] I retain my pinned declared-owner qualification and refresh the canonical backport evidence (#1145). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T18:49:32Z] I reconcile my work branch with main and preserve both changelog histories (#1839). (task:01a2ae87, by:Software Engineer/software_engineer)
 
 - [2026-12-25T13:33:32Z] I bind nominal annotations in the declared module namespace and restore the borrowed owner after binding (#1145). (task:01a274ef, by:Software Engineer/software_engineer)
@@ -5298,7 +5299,6 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-26T04:21:20Z] I reconcile my grouped qualification with the early opaque parser and format uploads and retain both original bootstrap checks (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-26T04:15:56Z] I record my byte-stable Git checkout and integrated Windows ARM64 SDL verification (#1845). (task:01a2b087, by:Software Engineer/software_engineer)
 - [2026-12-26T04:45:01Z] I report my self-hosted compiler wall times and collect hosted samples against v5.1.0 before revising compile budgets (#1050). (task:01a274ef, by:Software Engineer/software_engineer)
-- [2026-12-25T18:53:46Z] I retain my pinned declared-owner qualification and refresh the canonical backport evidence (#1145). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T18:49:49Z] I retain the operand element type when my C seed lowers an inline unary array negation in `at` (#1838). (task:01a2adfa, by:Software Engineer/software_engineer)
 - [2026-12-26T05:39:15Z] I verify and reuse my qualified stage products during the hosted sort replay (#1847). (task:01a2b0c1, by:Software Engineer/software_engineer)
 - [2026-12-26T11:14:13Z] I record my hosted compiler timings, size my default Stage 2 alarm from the slowest completed build, and retain sanitizer diagnostics (#1050). (task:01a274ef, by:Software Engineer/software_engineer)
