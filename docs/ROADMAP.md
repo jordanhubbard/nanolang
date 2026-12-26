@@ -460,6 +460,14 @@ checks in that gate.
   it before publication. I preserve the exact declared tags at the producer
   and qualify the resulting module independently of the closed, zero-formal
   loop cases.
+  - [x] I publish exact ordered closed-scalar formals independently of my
+    callable and ownership metadata gates.
+  - [x] On Linux x86-64 I verify byte-stable NanoISA transport from my
+    source-created seed and NanoVirt. My original VM, reconstructed sanitized
+    C, and reconstructed NanoLang each exit 42. My unknown-signature and
+    prior-output refusal controls pass.
+  - [ ] I qualify my seed and both fresh stages on the paired Linux and Darwin
+    platforms before closing #1849.
 - [x] I link the paired #1756 ownership regression receipts from my
   [required-scope map](NANOISA_RECONSTRUCTION_REQUIRED_SCOPE_MAP.md).
 - [ ] I qualify the original selections and the new closed scalar test with

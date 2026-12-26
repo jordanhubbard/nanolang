@@ -40,6 +40,7 @@ on:
       - tests/fixtures/qualified_record_provider.nano
       - tests/test_match_or_source_contracts.py
       - tests/test_bootstrap_components.py
+      - tests/test_scalar_reconstruction.py
       - tests/test_environment_contracts.py
       - tests/test_native_record_variant.py
       - tests/test_std_integration_shadow_bindings.py
@@ -191,14 +192,24 @@ jobs:
           git ls-tree -r HEAD > .test_output/collection-qualification/source-tree.txt
           uname -a > .test_output/collection-qualification/host.txt
           "$CC" --version > .test_output/collection-qualification/compiler.txt
-          make -f Makefile.gnu -j2 CC="$CC" bootstrap3 nano_virt nano_vm nvm2c nvm2c-runtime \
+          make -f Makefile.gnu -j2 CC="$CC" bootstrap3 nano_virt nano_vm nvm2c nvm2c-runtime nvm2hl \
             2>&1 | tee .test_output/collection-qualification/bootstrap.log
-          shasum -a 256 bin/{nanoc_c,nano_virt,nano_vm,nvm2c,nanoisa,nano_aot_runtime.o,nanoc_bootstrap.json,nanoc_seed.nvm,nanoc_stage{1,2},nanoc_stage{1,2}.nvm} \
+          shasum -a 256 bin/{nanoc_c,nano_virt,nano_vm,nvm2c,nvm2hl,nanoisa,nanoisa_hl_facts,nano_aot_runtime.o,nanoc_bootstrap.json,nanoc_seed.nvm,nanoc_stage{1,2},nanoc_stage{1,2}.nvm} \
             tests/test_hashmap_set_advanced.nano tests/test_async.nano tests/test_casting.nano tests/unit/test_match_orpatterns.nano \
             tests/test_stdlib_arrays.nano tests/test_stdlib_strings.nano tests/test_symbol_scoping.nano tests/test_top_level_constants.nano \
             tests/test_array_search_reverse.nano tests/test_dynamic_arrays.nano tests/test_opaque_basic.nano \
             src_nano/compiler/lexer.nano \
             > .test_output/collection-qualification/products.sha256
+
+      - name: Qualify ordinary scalar formals and reconstruction from my seed and fresh stages
+        if: always() && steps.bootstrap.outcome == 'success'
+        timeout-minutes: 25
+        run: |
+          set -o pipefail
+          python3 -m unittest -v \
+            tests.test_scalar_reconstruction.ScalarReconstruction.test_ordinary_scalar_formals_from_actual_source_producers \
+            tests.test_scalar_reconstruction.ScalarReconstruction.test_refusal_preserves_prior_outputs \
+            2>&1 | tee .test_output/collection-qualification/scalar-formals.log
 
       # I retain the opaque parser and C unit evidence before the long source 869 replay.
       - name: Execute my opaque parser shadows and original fixture through both fresh stages
