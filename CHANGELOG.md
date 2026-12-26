@@ -5284,6 +5284,7 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-26T03:28:32Z] I keep my embedded managed runtime byte-stable in Git checkouts and rerun SDL extern qualification when checkout attributes change (#1845). (task:01a2af18, by:Software Engineer/software_engineer)
 - [2026-12-26T04:31:00Z] I use my existing CMD_TIMEOUT budget for the six reported fixture compiler setups and test their standalone defaults (#1065). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-26T04:15:56Z] I record my byte-stable Git checkout and integrated Windows ARM64 SDL verification (#1845). (task:01a2b087, by:Software Engineer/software_engineer)
-- [2026-12-26T04:55:12Z] I verify my string-retention compile and guest budgets at the process boundary and retain the original Xcode failure evidence (#1037). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-26T03:58:57Z] Restore length-aware TAG_BSTRING runtime, owner-heap VM intrinsics, nvm2c native lowering, C checker operand validation, and self-hosted NanoISA bstring codegen (#1114) (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-26T05:15:42Z] I qualify closed scalar pretest returns through three producers and record my self-hosted scalar formal-tag gap under #1849. (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T18:49:49Z] I retain the operand element type when my C seed lowers an inline unary array negation in `at` (#1838). (task:01a2adfa, by:Software Engineer/software_engineer)
 - [2026-12-26T05:39:15Z] I verify and reuse my qualified stage products during the hosted sort replay (#1847). (task:01a2b0c1, by:Software Engineer/software_engineer)
