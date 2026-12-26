@@ -108,7 +108,7 @@ class CseedConditionalProjection(unittest.TestCase):
             "        _ => { (cond (false other) (else item)) }\n"
             "    }).value 7)\n"
             "}\n",
-            "E001", "common nominal record type",
+            "E001", "I require the same nominal record type in every continuing match arm.",
         )
 
     def check_guard_rejection(self, guard, code, message):

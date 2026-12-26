@@ -59,10 +59,16 @@ shadow audio_list_add {
 fn list_audio_files(dir: string) -> array<string> {
     let mut out: array<string> = []
 
-    let mods: array<string> = (nl_fs_list_files_ci dir ".mod")
-    let mp3s: array<string> = (nl_fs_list_files_ci dir ".mp3")
-    let oggs: array<string> = (nl_fs_list_files_ci dir ".ogg")
-    let wavs: array<string> = (nl_fs_list_files_ci dir ".wav")
+    let mut mods: array<string> = []
+    let mut mp3s: array<string> = []
+    let mut oggs: array<string> = []
+    let mut wavs: array<string> = []
+    unsafe {
+        set mods (nl_fs_list_files_ci dir ".mod")
+        set mp3s (nl_fs_list_files_ci dir ".mp3")
+        set oggs (nl_fs_list_files_ci dir ".ogg")
+        set wavs (nl_fs_list_files_ci dir ".wav")
+    }
 
     let mut i: int = 0
     while (< i (array_length mods)) {
@@ -103,16 +109,18 @@ shadow list_audio_files {
 }
 
 fn main() -> int {
-    let pref_path: string = (nl_prefs_get_path "nanoamp")
+    let mut pref_path: string = ""
+    unsafe { set pref_path (nl_prefs_get_path "nanoamp") }
     (print "Preferences: ")
     (println pref_path)
 
-    let argc: int = (get_argc)
+    let mut argc: int = 0
+    unsafe { set argc (get_argc) }
 
     # Default music directory matches the # Default Args: examples/audio header.
     let mut music_dir: string = "examples/audio"
     if (>= argc 2) {
-        set music_dir (get_argv 1)
+        unsafe { set music_dir (get_argv 1) }
     } else {}
     (print "Loading from: ")
     (println music_dir)
@@ -124,8 +132,11 @@ fn main() -> int {
     let mut i: int = 0
     while (< i file_count) {
         let filename: string = (at files i)
-        let full_path: string = (nl_fs_join_path music_dir filename)
-        set playlist (array_push playlist full_path)
+        unsafe {
+            # I copy the joined path before the next call reuses its buffer.
+            let full_path: string = (+ "" (nl_fs_join_path music_dir filename))
+            set playlist (array_push playlist full_path)
+        }
         set i (+ i 1)
     }
     let mut playlist_count: int = (array_length playlist)
@@ -137,7 +148,8 @@ fn main() -> int {
     # Mirror the no-argument saved-playlist restore. An absent/empty prefs file
     # leaves the scanned default intact, so we never start empty.
     if (< argc 2) {
-        let saved: array<string> = (nl_prefs_load_playlist pref_path)
+        let mut saved: array<string> = []
+        unsafe { set saved (nl_prefs_load_playlist pref_path) }
         let saved_count: int = (array_length saved)
         if (> saved_count 0) {
             set playlist saved
@@ -162,7 +174,8 @@ fn main() -> int {
         let entry: string = (at playlist k)
         (print "  track: ")
         (print entry)
-        let exists: int = (nl_fs_file_exists entry)
+        let mut exists: int = 0
+        unsafe { set exists (nl_fs_file_exists entry) }
         if (== exists 1) {
             (println "  [exists]")
         } else {

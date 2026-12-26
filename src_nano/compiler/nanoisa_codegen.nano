@@ -7788,6 +7788,9 @@ shadow nisa_emit_call {
     let generic_float: string = (nanoisa_emit_nasm "fn main() -> string { return (to_string 2.0) }")
     assert nisa_ok
     assert (str_contains generic_float "STR_CONCAT")
+    let alias_float: string = (nanoisa_emit_nasm "fn main() -> string { return (cast_string 2.0) }")
+    assert nisa_ok
+    assert (str_contains alias_float "STR_CONCAT")
     let generic_integer: string = (nanoisa_emit_nasm "fn main() -> string { return (cast_string 2) }")
     assert nisa_ok
     assert (str_contains generic_integer "CAST_STRING")

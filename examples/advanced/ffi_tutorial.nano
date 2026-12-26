@@ -15,6 +15,7 @@
 #
 # FFI Basics:
 # - extern fn declares a C function without implementing it
+# - I use unsafe blocks around direct extern calls in this example
 # - NanoLang types map to C types automatically
 # - Shadow tests are NOT required for extern functions
 # - Use pub extern to export FFI wrappers from modules
@@ -41,7 +42,7 @@ fn safe_sqrt(x: float) -> float {
     if (< x 0.0) {
         return 0.0  # Return 0 for negative input
     } else {}
-    return (sqrt x)
+    unsafe { return (sqrt x) }
 }
 
 shadow safe_sqrt {
@@ -51,7 +52,7 @@ shadow safe_sqrt {
 }
 
 fn power(base: float, exp: float) -> float {
-    return (pow base exp)
+    unsafe { return (pow base exp) }
 }
 
 shadow power {
@@ -75,8 +76,10 @@ shadow power {
 
 fn demonstrate_type_mapping() -> int {
     # float → double
-    let f: float = (sqrt 16.0)
-    (println f)  # 4.0
+    unsafe {
+        let f: float = (sqrt 16.0)
+        (println f)  # 4.0
+    }
     
     # string → char*
     let s: string = "Hello"
@@ -99,11 +102,8 @@ shadow demonstrate_type_mapping {
 # You must check these in your wrapper functions
 
 fn check_math_result(x: float) -> bool {
-    let result: float = (sqrt x)
-    
-    # In real code, you'd check for NaN, infinity, etc.
-    # For this example, just check if result is positive
-    return (> result 0.0)
+    # I check whether the result is positive.
+    unsafe { return (> (sqrt x) 0.0) }
 }
 
 shadow check_math_result {
@@ -132,7 +132,7 @@ fn documented_wrapper(x: float) -> float {
         return 0.0
     } else {}
     
-    return (sqrt x)
+    unsafe { return (sqrt x) }
 }
 
 shadow documented_wrapper {
@@ -188,8 +188,10 @@ fn main() -> int {
     (println "")
     
     (println "Part 1: Basic C Functions")
-    (println (sqrt 16.0))  # 4.0
-    (println (pow 2.0 8.0))  # 256.0
+    unsafe {
+        (println (sqrt 16.0))  # 4.0
+        (println (pow 2.0 8.0))  # 256.0
+    }
     (println "")
     
     (println "Part 2: Wrapper Functions")

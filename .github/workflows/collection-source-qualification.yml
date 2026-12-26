@@ -200,6 +200,107 @@ jobs:
             src_nano/compiler/lexer.nano \
             > .test_output/collection-qualification/products.sha256
 
+      # I retain the opaque parser and C unit evidence before the long source 869 replay.
+      - name: Execute my opaque parser shadows and original fixture through both fresh stages
+        if: always() && steps.bootstrap.outcome == 'success'
+        timeout-minutes: 15
+        env:
+          NANO_SHADOW_TIMEOUT_SECONDS: '120'
+          NANO_SHADOW_TRACE: '1'
+        run: |
+          set -euo pipefail
+          logs=.test_output/collection-qualification
+          products=$(mktemp -d)
+          trap 'rm -rf "$products"' EXIT
+          printf '%s  %s\n' 5cd50077d862bb1e380e4a4823e91f99c6c7b2cb70a0018194067e7c8d9f7d9c \
+            tests/test_opaque_basic.nano | shasum -a 256 -c -
+          for stage in stage1 stage2; do
+            parser_log="$logs/opaque-parser-$stage.log"
+            fixture_log="$logs/opaque-fixture-$stage.log"
+            "./bin/nanoc_$stage" src_nano/parser_driver.nano --emit-nvm -o "$products/parser.nvm" \
+              2>&1 | tee "$parser_log"
+            for shadow in is_type_start_token_type parse_type_string parse_extern_function_definition parse_opaque_type; do
+              grep -Ex "I am testing shadow (__nano_module__[0-9]+_)?$shadow" "$parser_log"
+            done
+            ./bin/nano_vm --verify-only "$products/parser.nvm"
+            ./bin/nano_vm "$products/parser.nvm" 2>&1 | tee -a "$parser_log"
+            "./bin/nanoc_$stage" tests/test_opaque_basic.nano -o "$products/opaque" 2>&1 | tee "$fixture_log"
+            grep -Fx 'I am testing shadow test_param' "$fixture_log"
+            grep -Fx 'I am testing shadow main' "$fixture_log"
+            "$products/opaque" 2>&1 | tee -a "$fixture_log"
+          done
+          python3 -m unittest -v tests.test_selfhost_opaque_imports 2>&1 | tee "$logs/opaque-imports.log"
+
+      - name: Run the original C parser, typechecker, and transpiler units
+        if: always() && steps.bootstrap.outcome != 'skipped'
+        run: |
+          set -o pipefail
+          mkdir -p .test_output/collection-qualification
+          make -f Makefile.gnu -j2 -k CC="$CC" test-parser test-typechecker test-transpiler \
+            2>&1 | tee .test_output/collection-qualification/opaque-c-units.log
+
+      - name: Retain opaque parser and original C unit evidence
+        if: always() && steps.bootstrap.outcome != 'skipped'
+        uses: actions/upload-artifact@v4
+        with:
+          name: opaque-signatures-${{ matrix.os }}-${{ github.sha }}
+          path: |
+            .test_output/collection-qualification/opaque-*.log
+            .test_output/collection-qualification/revision.txt
+            .test_output/collection-qualification/host.txt
+            .test_output/collection-qualification/compiler.txt
+            .test_output/collection-qualification/products.sha256
+            bin/nanoc_bootstrap.json
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30
+
+      # I retain format evidence before the long source 869 replay.
+      - name: Verify original runtime format through both seeds and both fresh stages
+        id: format_contract
+        if: always() && steps.bootstrap.outcome != 'skipped'
+        timeout-minutes: 45
+        env:
+          NANO_SHADOW_TIMEOUT_SECONDS: '120'
+        run: |
+          set -o pipefail
+          export NANO_NATIVE_TEST_CC="$CC"
+          evidence=.test_output/collection-qualification
+          status=0
+          python3 -m unittest -v tests.test_format_source_contracts.CSeedFormatContracts \
+            2>&1 | tee "$evidence/format-seeds.log" || status=1
+          if [ '${{ steps.bootstrap.outcome }}' = success ]; then
+            for stage in 1 2; do
+              NANO_FORMAT_COMPILER="$PWD/bin/nanoc_stage$stage" \
+                python3 -m unittest -v tests.test_format_source_contracts.SourceFormatContracts \
+                2>&1 | tee "$evidence/format-stage$stage.log" || status=1
+            done
+          fi
+          exit "$status"
+
+      - name: Retain original runtime format qualification evidence
+        if: always() && steps.format_contract.outcome != 'skipped'
+        uses: actions/upload-artifact@v4
+        with:
+          name: format-source-${{ matrix.os }}-${{ github.sha }}
+          path: |
+            .test_output/collection-qualification/format-*.log
+            .test_output/collection-qualification/revision.txt
+            .test_output/collection-qualification/host.txt
+            .test_output/collection-qualification/compiler.txt
+            .test_output/collection-qualification/products.sha256
+            .test_output/format-source-*/**/*.json
+            .test_output/format-source-*/**/*.jsonl
+            .test_output/format-source-*/**/*.stdout
+            .test_output/format-source-*/**/*.stderr
+            .test_output/format-source-*/test_original_complete_format_fixture-*/
+            .test_output/format-source-*/original-native-*/
+            tests/test_format.nano
+            bin/nanoc_bootstrap.json
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30
+
       # I retain my source 869 evidence before I run supplemental qualification.
       - name: Verify the original advanced case and collection boundary controls
         if: always() && steps.bootstrap.outcome == 'success'
@@ -305,105 +406,6 @@ jobs:
             .test_output/match-or-*/**/*.jsonl
             .test_output/match-or-*/**/*.stdout
             .test_output/match-or-*/**/*.stderr
-          include-hidden-files: true
-          if-no-files-found: error
-          retention-days: 30
-
-      - name: Execute my opaque parser shadows and original fixture through both fresh stages
-        if: always() && steps.bootstrap.outcome == 'success'
-        timeout-minutes: 15
-        env:
-          NANO_SHADOW_TIMEOUT_SECONDS: '120'
-          NANO_SHADOW_TRACE: '1'
-        run: |
-          set -euo pipefail
-          logs=.test_output/collection-qualification
-          products=$(mktemp -d)
-          trap 'rm -rf "$products"' EXIT
-          printf '%s  %s\n' 5cd50077d862bb1e380e4a4823e91f99c6c7b2cb70a0018194067e7c8d9f7d9c \
-            tests/test_opaque_basic.nano | shasum -a 256 -c -
-          for stage in stage1 stage2; do
-            parser_log="$logs/opaque-parser-$stage.log"
-            fixture_log="$logs/opaque-fixture-$stage.log"
-            "./bin/nanoc_$stage" src_nano/parser_driver.nano --emit-nvm -o "$products/parser.nvm" \
-              2>&1 | tee "$parser_log"
-            for shadow in is_type_start_token_type parse_type_string parse_extern_function_definition parse_opaque_type; do
-              grep -Ex "I am testing shadow (__nano_module__[0-9]+_)?$shadow" "$parser_log"
-            done
-            ./bin/nano_vm --verify-only "$products/parser.nvm"
-            ./bin/nano_vm "$products/parser.nvm" 2>&1 | tee -a "$parser_log"
-            "./bin/nanoc_$stage" tests/test_opaque_basic.nano -o "$products/opaque" 2>&1 | tee "$fixture_log"
-            grep -Fx 'I am testing shadow test_param' "$fixture_log"
-            grep -Fx 'I am testing shadow main' "$fixture_log"
-            "$products/opaque" 2>&1 | tee -a "$fixture_log"
-          done
-          python3 -m unittest -v tests.test_selfhost_opaque_imports 2>&1 | tee "$logs/opaque-imports.log"
-
-      - name: Run the original C parser, typechecker, and transpiler units
-        if: always() && steps.bootstrap.outcome != 'skipped'
-        run: |
-          set -o pipefail
-          mkdir -p .test_output/collection-qualification
-          make -f Makefile.gnu -j2 -k CC="$CC" test-parser test-typechecker test-transpiler \
-            2>&1 | tee .test_output/collection-qualification/opaque-c-units.log
-
-      - name: Retain opaque parser and original C unit evidence
-        if: always() && steps.bootstrap.outcome != 'skipped'
-        uses: actions/upload-artifact@v4
-        with:
-          name: opaque-signatures-${{ matrix.os }}-${{ github.sha }}
-          path: |
-            .test_output/collection-qualification/opaque-*.log
-            .test_output/collection-qualification/revision.txt
-            .test_output/collection-qualification/host.txt
-            .test_output/collection-qualification/compiler.txt
-            .test_output/collection-qualification/products.sha256
-            bin/nanoc_bootstrap.json
-          include-hidden-files: true
-          if-no-files-found: error
-          retention-days: 30
-
-      - name: Verify original runtime format through both seeds and both fresh stages
-        id: format_contract
-        if: always() && steps.bootstrap.outcome != 'skipped'
-        timeout-minutes: 45
-        env:
-          NANO_SHADOW_TIMEOUT_SECONDS: '120'
-        run: |
-          set -o pipefail
-          export NANO_NATIVE_TEST_CC="$CC"
-          evidence=.test_output/collection-qualification
-          status=0
-          python3 -m unittest -v tests.test_format_source_contracts.CSeedFormatContracts \
-            2>&1 | tee "$evidence/format-seeds.log" || status=1
-          if [ '${{ steps.bootstrap.outcome }}' = success ]; then
-            for stage in 1 2; do
-              NANO_FORMAT_COMPILER="$PWD/bin/nanoc_stage$stage" \
-                python3 -m unittest -v tests.test_format_source_contracts.SourceFormatContracts \
-                2>&1 | tee "$evidence/format-stage$stage.log" || status=1
-            done
-          fi
-          exit "$status"
-
-      - name: Retain original runtime format qualification evidence
-        if: always() && steps.format_contract.outcome != 'skipped'
-        uses: actions/upload-artifact@v4
-        with:
-          name: format-source-${{ matrix.os }}-${{ github.sha }}
-          path: |
-            .test_output/collection-qualification/format-*.log
-            .test_output/collection-qualification/revision.txt
-            .test_output/collection-qualification/host.txt
-            .test_output/collection-qualification/compiler.txt
-            .test_output/collection-qualification/products.sha256
-            .test_output/format-source-*/**/*.json
-            .test_output/format-source-*/**/*.jsonl
-            .test_output/format-source-*/**/*.stdout
-            .test_output/format-source-*/**/*.stderr
-            .test_output/format-source-*/test_original_complete_format_fixture-*/
-            .test_output/format-source-*/original-native-*/
-            tests/test_format.nano
-            bin/nanoc_bootstrap.json
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 30

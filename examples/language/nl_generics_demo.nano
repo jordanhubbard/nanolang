@@ -29,24 +29,9 @@ struct DemoToken {
 }
 
 # ==============================================================================
-# External Functions for Built-in Generic Types
+# Generated List Operations
 # ==============================================================================
-# These are provided by the runtime for common primitive types
-
-# List<int> operations
-extern fn list_int_new() -> int64_t
-extern fn list_int_push(list: int64_t, value: int) -> void
-extern fn list_int_get(list: int64_t, index: int) -> int
-extern fn list_int_length(list: int64_t) -> int
-
-# List<string> operations
-extern fn list_string_new() -> int64_t
-extern fn list_string_push(list: int64_t, value: string) -> void
-extern fn list_string_get(list: int64_t, index: int) -> string
-extern fn list_string_length(list: int64_t) -> int
-
-# Note: For user-defined structs (Point, Player, DemoToken), the compiler
-# automatically generates specialized functions. No extern needed!
+# I generate specialized functions for primitive and user-defined list elements.
 
 # ==============================================================================
 # Example 1: List<int> - Generic List of Integers
