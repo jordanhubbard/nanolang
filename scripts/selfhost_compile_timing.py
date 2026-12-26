@@ -18,7 +18,8 @@ def compile_timing(label):
         outcome = 'timed-out'
         raise
     except subprocess.CalledProcessError as error:
-        outcome = 'timed-out' if error.returncode == -signal.SIGALRM else 'failed'
+        if -error.returncode == getattr(signal, 'SIGALRM', None):
+            outcome = 'timed-out'
         raise
     finally:
         elapsed = time.monotonic() - started

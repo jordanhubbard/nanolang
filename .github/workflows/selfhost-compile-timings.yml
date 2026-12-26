@@ -3,7 +3,10 @@ name: Self-hosted compile timings
 on:
   push:
     branches: ['vteam/nanolang-work-*']
-    paths: ['.github/workflows/selfhost-compile-timings.yml']
+    paths:
+      - '.github/workflows/selfhost-compile-timings.yml'
+      - 'scripts/measure_selfhost_compiles.sh'
+      - 'scripts/selfhost_compile_timing.py'
   workflow_dispatch:
 
 permissions:
