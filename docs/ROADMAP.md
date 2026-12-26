@@ -44,10 +44,11 @@ records the download, checksum, package metadata and Debian quickstart.
 ## My retained root identity on Darwin ([#1056](https://github.com/jordanhubbard/nanolang/issues/1056))
 
 I track this framework repair under L2 of my [delivery plan](RELEASE_DELIVERY_PLAN.md).
-My [Literate AI candidate](https://github.com/jordanhubbard/literate-ai/pull/765) addresses [framework issue #764](https://github.com/jordanhubbard/literate-ai/issues/764).
+My [Literate AI mainline repair](https://github.com/jordanhubbard/literate-ai/pull/765) addresses [framework issue #764](https://github.com/jordanhubbard/literate-ai/issues/764).
 
 - [x] I reproduce both directions of the simulated Darwin device discrepancy before the fix. At framework commit `720ed37` I pass 28 retained-input and eight dependency tests on Linux. I re-observe the first named ancestor through the current absolute path, require its exact held identity, and keep the full retained lineage checks. I report both device IDs if I cannot confirm the path.
-- [ ] I verify the framework change on a native APFS system/data volume group and adopt a reviewed, checksummed framework distribution.
+- [x] I verify that the SHA-256-checked `1.5.2` wheel in my current SDLC pin aborts on both simulated device changes. I backport the reviewed adapter and regression tests to the `1.5.x` release line in [framework PR #767](https://github.com/jordanhubbard/literate-ai/pull/767) at `d28450358b83`. On Linux I pass all 24 focused retained-input and dependency tests. I dispatch [framework qualification](https://github.com/jordanhubbard/literate-ai/actions/runs/51973838000) with the macOS cells enabled.
+- [ ] I verify the repair on a native APFS system/data volume group and adopt the reviewed framework wheel once it is published with a checksum and matching source provenance. I use my release-wheel pin for repository-native SDLC and the reviewed Standard rebind for the original retained project in [PR #1052](https://github.com/jordanhubbard/nanolang/pull/1052).
 - [ ] I replay my original retained lifecycle at that pin with the original corpus and deadlines, exact platform and sanitizer gates, and current verifier-owned receipts.
 
 ## My original JUnit corpus ([#1081](https://github.com/jordanhubbard/nanolang/issues/1081))
