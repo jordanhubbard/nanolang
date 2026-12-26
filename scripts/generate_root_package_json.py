@@ -95,14 +95,22 @@ def generate(version: str, source: Path = DEFAULT_SOURCE, output: Path = DEFAULT
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("version")
+    parser.add_argument("version", nargs="?", help="I use the version in --output when this is omitted")
     parser.add_argument("--source", type=Path, default=DEFAULT_SOURCE)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--version-header", type=Path, help="I also update the public C version header")
     parser.add_argument("--litai-pin", type=Path, help="I also update every version_authority.mirrors entry declared in this litai pin")
     parser.add_argument("--root", type=Path, help="Repository root for resolving relative mirror paths (defaults to repo root)")
     args = parser.parse_args()
-    generate(args.version, args.source, args.output, args.version_header, args.litai_pin, args.root)
+    version = args.version
+    if version is None:
+        try:
+            version = json.loads(args.output.read_text(encoding="utf-8"))["version"]
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            parser.error(f"I cannot read the version from {args.output}. {exc}")
+        if not isinstance(version, str):
+            parser.error(f"I require a version string in {args.output}.")
+    generate(version, args.source, args.output, args.version_header, args.litai_pin, args.root)
     return 0
 
 
