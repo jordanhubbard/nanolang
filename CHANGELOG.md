@@ -5255,3 +5255,5 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T14:41:18Z] I preserve the bound identity of imported record annotations beside same-named local records (#1145). (task:01a2ad95, by:Software Engineer/software_engineer)
 - [2026-12-25T14:42:10Z] I record passing casting controls in both fresh Linux stages and all four original-route outcomes at c3382fc88 while retaining the integrated platform gate (#1095). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-26T04:10:54Z] I record passing hosted Linux and Apple casting suites and keep complete corpus qualification open (#1095). (task:01a274ef, by:Software Engineer/software_engineer)
+
+- [2026-12-26T11:01:01Z] I restore my qualified bootstrap receipt and product checks before source 869 replay (#1095, #1127). (task:01a274ef, by:Software Engineer/software_engineer)
