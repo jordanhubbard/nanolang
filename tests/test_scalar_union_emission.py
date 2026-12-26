@@ -160,25 +160,37 @@ shadow main { assert true }
                     self.assertNotEqual(result.returncode, 0, result.stdout+result.stderr)
                     self.assertEqual(output.read_text(), 'retained')
 
-    def test_nested_union_payload_runs_in_vm_and_native_refusal_is_explicit(self):
-        # I accept a union-typed payload in the self-hosted compilers and execute
-        # it in NanoVM; native translation refuses it explicitly (#1061).
+    def test_nested_union_payload_runs_in_vm_and_native(self):
         source = self.work/'nested.nano'
         source.write_text('''union Inner { Empty {}, Num { n: int } }
 union Box { Some { value: Inner } }
-fn read(b: Box) -> int { return match b { Some(p) => (match p.value { Empty(q) => 0 Num(q) => q.n }) } }
-shadow read { assert (== (read Box.Some { value: Inner.Num { n: 5 } }) 5) assert (== (read Box.Some { value: Inner.Empty {} }) 0) }
-fn main() -> int { let x: Box = Box.Some { value: Inner.Num { n: 9 } } return (- (read x) 9) }
-shadow main { assert true }
+fn read(box: Box) -> int {
+    return match box {
+        Some(payload) => (match payload.value { Empty(empty) => 0 Num(number) => number.n })
+    }
+}
+shadow read {
+    assert (== (read Box.Some { value: Inner.Num { n: 5 } }) 5)
+    assert (== (read Box.Some { value: Inner.Empty {} }) 0)
+}
+fn main() -> int {
+    assert (== (read Box.Some { value: Inner.Num { n: 9 } }) 9)
+    assert (== (read Box.Some { value: Inner.Empty {} }) 0)
+    return 0
+}
+shadow main { assert (== (main) 0) }
 ''')
-        for compiler in ('nanoc_stage1', 'nanoc_stage2'):
-            module = self.work/f'nested-{compiler}.nvm'
-            self.command(ROOT/'bin'/compiler, source, '--emit-nvm', '-o', module)
-            self.command(ROOT/'bin/nano_vm', '--verify-only', module)
-            self.command(ROOT/'bin/nano_vm', module)
-            refused = subprocess.run([NVM2C, module, '-o', self.work/'nested.c'], cwd=ROOT,
-                                     capture_output=True, text=True, timeout=120)
-            self.assertNotEqual(refused.returncode, 0)
+        for compiler in ('nano_virt', 'nanoc_stage1', 'nanoc_stage2'):
+            with self.subTest(compiler=compiler):
+                module = self.work/f'nested-{compiler}.nvm'
+                self.command(ROOT/'bin'/compiler, source, '--emit-nvm', '-o', module)
+                self.execute(module)
+        for emitter in self.raw:
+            with self.subTest(emitter=emitter.name):
+                assembly, module = self.work/'nested.nasm', self.work/'nested.nvm'
+                self.command(emitter, source, '-o', assembly)
+                self.command(ROOT/'bin/nanoisa', 'asm', assembly, '-o', module)
+                self.execute(module)
 
     def test_c_seed_resource_payload_constructor_remains_checked(self):
         source = self.work/'resource.nano'

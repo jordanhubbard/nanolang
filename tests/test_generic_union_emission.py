@@ -43,7 +43,9 @@ shadow main { assert (== (main) 0) }
     def test_array_payload_and_phantom_arguments(self):
         self.paired('''union Box<T> { Some { value: T }, None {} }
 union Phantom<T> { Some { value: int }, None {} }
-fn array_value(boxed: Box<array<int>>) -> array<int> { match boxed { Some(v) => { return v.value } None(n) => { return [0] } } }
+fn array_value(boxed: Box<array<int>>) -> array<int> {
+ return match boxed { Some(v) => v.value None(n) => [0] }
+}
 shadow array_value { let boxed: Box<array<int>> = Box.Some { value: [7,8] } let values: array<int> = (array_value boxed) assert (== (at values 1) 8) }
 fn phantom(boxed: Phantom<array<int>>) -> int { match boxed { Some(v) => { return v.value } None(n) => { return 0 } } }
 shadow phantom { assert (== (phantom Phantom.Some { value: 7 }) 7) }
@@ -53,6 +55,7 @@ fn main() -> int {
  let first: array<int> = (array_value copy)
  let second: array<int> = (array_value boxed)
  assert (== (+ (at first 0) (at second 1)) 15)
+ assert (== (at (array_value Box.None {}) 0) 0)
  assert (== (phantom Phantom.Some { value: 7 }) 7)
  return 0
 }
@@ -70,7 +73,7 @@ shadow main { assert (== (main) 0) }
             'missing_arguments': 'let value: Box = Box.Some { value: 1 }',
             'extra_arguments': 'let value: Box<int,string> = Box.Some { value: 1 }',
             # I accept array arguments now; the element type must still match.
-            'unsupported_arguments': 'let value: Box<array<string>> = Box.Some { value: [1] }',
+            'wrong_array_element_type': 'let value: Box<array<string>> = Box.Some { value: [1] }',
             'missing_field': 'let value: Box<int> = Box.Some {}',
             'duplicate_field': 'let value: Box<int> = Box.Some { value: 1, value: 2 }',
         }
