@@ -2,6 +2,8 @@
 """I inventory the native recipes for my Make build and bootstrap on this host.
 
 My make_prerequisites field lists the paths Make reports as out of date.
+My make_rule_prerequisites and make_order_only_prerequisites describe the rule
+even when Make reports only an explanation for running its recipe.
 For each C compiler action, I record the union of the dependency rules for its
 C sources, keeping missing paths under unresolved.
 """
@@ -29,6 +31,11 @@ TARGET = re.compile(
     r"Makefile\.gnu:\d+: (?:update )?target '([^']+)'(?: due to:(.*)| does not exist| is \.PHONY)?"
 )
 TRACE_EXPLANATIONS = {"target does not exist", "target is .PHONY"}
+MAKE_DATABASE = re.compile(
+    r"(^# Make data base, printed on [^\n]*\n.*?^# Finished Make data base on [^\n]*\n?)",
+    re.MULTILINE | re.DOTALL,
+)
+TARGET_VARIABLE = re.compile(r"^\s*[^\s=]+\s*(?::+=|[+?!]?=)")
 COMPILER = re.compile(r"(?:cc|gcc|clang)(?:-\d+)?")
 ARCHIVER = re.compile(r"(?:ar|llvm-ar)(?:-\d+)?")
 RUNTIMES = {f"lib/libnano_{name}_runtime.a" for name in ("file", "socket", "services", "websocket")}
@@ -63,6 +70,32 @@ def parse_trace(trace: str) -> dict:
             units[target] = unit
         elif unit is not None and line.strip():
             unit["recipe"].append(line.strip())
+    return units
+
+
+def parse_make_plan(report: str) -> dict:
+    # Recursive recipes print their databases inline. The parent prints last.
+    parts = MAKE_DATABASE.split(report)
+    if len(parts) < 3:
+        raise ValueError("I did not observe the GNU Make rule database.")
+    units = parse_trace("".join(parts[::2]))
+    _, files_marker, files = parts[-2].partition("\n# Files\n")
+    files, end_marker, _ = files.partition("\n# files hash-table stats:")
+    if not files_marker or not end_marker:
+        raise ValueError("I cannot locate the GNU Make file rules.")
+    rules = set()
+    for line in files.splitlines():
+        target, colon, prerequisites = line.partition(":")
+        if not colon or target not in units or TARGET_VARIABLE.match(prerequisites):
+            continue
+        if target in rules or prerequisites.startswith(":"):
+            raise ValueError(f"I require a single GNU Make rule for {target}.")
+        normal, _, order_only = prerequisites.partition("|")
+        units[target]["make_rule_prerequisites"] = normal.split()
+        units[target]["make_order_only_prerequisites"] = order_only.split()
+        rules.add(target)
+    if missing := units.keys() - rules:
+        raise ValueError(f"I did not find GNU Make file rules for {', '.join(sorted(missing))}.")
     return units
 
 
@@ -143,9 +176,9 @@ def compiler_identity(root: Path, command: str) -> dict:
 
 
 def inventory(root: Path, make: str) -> dict:
-    trace = run(root, [make, "--no-print-directory", "--trace", "-n", "-B", "-j1",
+    trace = run(root, [make, "--no-print-directory", "--trace", "-n", "-B", "-p", "-j1",
                        "build", "bootstrap"])
-    units = parse_trace(trace)
+    units = parse_make_plan(trace)
     if missing := (RUNTIMES | STAGES | {"build", "bootstrap"}) - units.keys():
         raise ValueError(f"I did not observe the required Make recipes {', '.join(sorted(missing))}.")
     owners = {}

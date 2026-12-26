@@ -5307,3 +5307,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 
 - [2026-12-26T16:31:50Z] I inventory Linux build and bootstrap recipes, compiler header dependencies, and retained archive ownership. (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-26T17:04:06Z] I preserve my reported Make prerequisites and scan C inputs in direct link recipes under my native inventory gate (#1042). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-26T20:04:20Z] I recover native rule prerequisites on GNU Make 4.4 and verify the retained authority marker against the current source manifest (#1042). (task:01a274ef, by:Software Engineer/software_engineer)

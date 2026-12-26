@@ -49,6 +49,32 @@ class NativeInventoryTests(unittest.TestCase):
             ["python3 scripts/bootstrap_nanoisa.py stage1 --timeout 1800"],
         )
 
+    def test_parent_database_recovers_prerequisites_hidden_by_make_44_trace(self):
+        report = (
+            "Makefile.gnu:1: update target 'build' due to: target is .PHONY\n"
+            "  make child\n"
+            "# Make data base, printed on today\n"
+            "# Files\n"
+            "build: wrong\n"
+            "# files hash-table stats:\n"
+            "# Finished Make data base on today\n"
+            "echo done\n"
+            "# Make data base, printed on today\n"
+            "# Files\n"
+            "build: .SHELLSTATUS := 0\n"
+            "build: compiler lib | obj bin\n"
+            "# files hash-table stats:\n"
+            "# Finished Make data base on today\n"
+        )
+        self.assertEqual(inventory.parse_make_plan(report)["build"], {
+            "recipe": ["make child", "echo done"],
+            "make_prerequisites": [],
+            "make_rule_prerequisites": ["compiler", "lib"],
+            "make_order_only_prerequisites": ["obj", "bin"],
+        })
+        with self.assertRaisesRegex(ValueError, "did not find GNU Make file rules for build"):
+            inventory.parse_make_plan(report.replace("build: compiler lib | obj bin\n", ""))
+
     def test_archive_members_belong_to_the_public_archive(self):
         target = "lib/libnano_file_runtime.a"
         recipe = [
@@ -80,6 +106,7 @@ class NativeInventoryTests(unittest.TestCase):
                           'ar rcs "$tmp/runtime.a" obj/main.o obj/missing.o; \\',
                           f'mv "$tmp/runtime.a" {target}'])
         with (patch.object(inventory, "run", return_value="\n".join(trace)),
+              patch.object(inventory, "parse_make_plan", side_effect=inventory.parse_trace),
               patch.object(inventory, "header_inputs", return_value={}),
               self.assertRaisesRegex(ValueError, r"missing\.o")):
             inventory.inventory(Path.cwd(), "make")
@@ -152,10 +179,10 @@ class NativeInventoryTests(unittest.TestCase):
         root = inventory.ROOT
         report = inventory.inventory(root, "make")
         groups = report["recipe_groups"]
-        self.assertEqual(groups["build"]["make_prerequisites"],
+        self.assertEqual(groups["build"]["make_rule_prerequisites"],
                          ["schema", "modules-index", ".stage3.built", "bin/nano", "bin/nano-resolver"])
-        self.assertEqual(groups["bootstrap"]["make_prerequisites"], [".bootstrap3.built"])
-        self.assertIn("bin/nanoc_c", groups[".bootstrap0.built"]["make_prerequisites"])
+        self.assertEqual(groups["bootstrap"]["make_rule_prerequisites"], [".bootstrap3.built"])
+        self.assertIn("bin/nanoc_c", groups[".bootstrap0.built"]["make_rule_prerequisites"])
         for name, group in groups.items():
             with self.subTest(target=name):
                 words = group["make_prerequisites"]
@@ -176,7 +203,7 @@ class NativeInventoryTests(unittest.TestCase):
                 self.assertEqual(action["kind"], "link")
                 c_inputs = {arg for arg in action["argv"][1:] if arg.endswith(".c")}
                 self.assertEqual(len(c_inputs), source_count)
-                self.assertTrue(c_inputs <= set(groups[target]["make_prerequisites"]))
+                self.assertTrue(c_inputs <= set(groups[target]["make_rule_prerequisites"]))
                 observed = {(root / path).resolve() for path in action["header_scan"]["observed"]}
                 self.assertIn(root / header, observed)
                 self.assertEqual(report["native_output_owners"][target], target)
