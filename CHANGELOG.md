@@ -1096,3 +1096,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T03:38:07Z] I record my private Ubuntu Clang 21.1.8 report and retained-assembler qualification (#1159) (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T04:26:16Z] I resolve lexical value calls before builtin dispatch and check both arities before publication (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T05:00:44Z] I use the source spelling in imported-call diagnostics and verify it in both output modes. (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-26T20:26:13Z] Issue #1184: Rebase PR #1800 onto feat/5.1-service-module-integration and consolidate check_expr_node shadow parses to preserve Darwin 10s shadow budget (task:01a274ef, by:Software Engineer/software_engineer)
