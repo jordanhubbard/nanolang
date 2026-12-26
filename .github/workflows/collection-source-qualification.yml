@@ -193,12 +193,62 @@ jobs:
           "$CC" --version > .test_output/collection-qualification/compiler.txt
           make -f Makefile.gnu -j2 CC="$CC" bootstrap3 nano_virt nano_vm nvm2c nvm2c-runtime \
             2>&1 | tee .test_output/collection-qualification/bootstrap.log
-          shasum -a 256 bin/{nanoc_c,nano_virt,nano_vm,nvm2c,nanoisa,nano_aot_runtime.o,nanoc_seed.nvm,nanoc_stage{1,2},nanoc_stage{1,2}.nvm} \
+          shasum -a 256 bin/{nanoc_c,nano_virt,nano_vm,nvm2c,nanoisa,nano_aot_runtime.o,nanoc_bootstrap.json,nanoc_seed.nvm,nanoc_stage{1,2},nanoc_stage{1,2}.nvm} \
             tests/test_hashmap_set_advanced.nano tests/test_async.nano tests/test_casting.nano tests/unit/test_match_orpatterns.nano \
             tests/test_stdlib_arrays.nano tests/test_stdlib_strings.nano tests/test_symbol_scoping.nano tests/test_top_level_constants.nano \
-            tests/test_array_search_reverse.nano tests/test_dynamic_arrays.nano tests/test_opaque_basic.nano \
+            tests/test_array_search_reverse.nano tests/test_dynamic_arrays.nano tests/test_opaque_basic.nano tests/test_format.nano \
             src_nano/compiler/lexer.nano \
             > .test_output/collection-qualification/products.sha256
+
+      # I qualify my original bootstrap products before later gates can rebuild them.
+      - name: Verify original runtime format through both seeds and both fresh stages
+        id: format_contract
+        if: always() && steps.bootstrap.outcome != 'skipped'
+        timeout-minutes: 45
+        env:
+          NANO_SHADOW_TIMEOUT_SECONDS: '120'
+        run: |
+          set -o pipefail
+          export NANO_NATIVE_TEST_CC="$CC"
+          evidence=.test_output/collection-qualification
+          if [ '${{ steps.bootstrap.outcome }}' = success ]; then
+            shasum -a 256 -c "$evidence/products.sha256" \
+              | tee "$evidence/format-bootstrap-products.log" || exit 1
+          fi
+          status=0
+          python3 -m unittest -v tests.test_format_source_contracts.CSeedFormatContracts \
+            2>&1 | tee "$evidence/format-seeds.log" || status=1
+          if [ '${{ steps.bootstrap.outcome }}' = success ]; then
+            for stage in 1 2; do
+              NANO_FORMAT_COMPILER="$PWD/bin/nanoc_stage$stage" \
+                python3 -m unittest -v tests.test_format_source_contracts.SourceFormatContracts \
+                2>&1 | tee "$evidence/format-stage$stage.log" || status=1
+            done
+          fi
+          exit "$status"
+
+      - name: Retain original runtime format qualification evidence
+        if: always() && steps.format_contract.outcome != 'skipped'
+        uses: actions/upload-artifact@v4
+        with:
+          name: format-source-${{ matrix.os }}-${{ github.sha }}
+          path: |
+            .test_output/collection-qualification/format-*.log
+            .test_output/collection-qualification/revision.txt
+            .test_output/collection-qualification/host.txt
+            .test_output/collection-qualification/compiler.txt
+            .test_output/collection-qualification/products.sha256
+            .test_output/format-source-*/**/*.json
+            .test_output/format-source-*/**/*.jsonl
+            .test_output/format-source-*/**/*.stdout
+            .test_output/format-source-*/**/*.stderr
+            .test_output/format-source-*/test_original_complete_format_fixture-*/
+            .test_output/format-source-*/original-native-*/
+            tests/test_format.nano
+            bin/nanoc_bootstrap.json
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30
 
       # I retain the opaque parser and C unit evidence before the long source 869 replay.
       - name: Execute my opaque parser shadows and original fixture through both fresh stages
@@ -250,52 +300,6 @@ jobs:
             .test_output/collection-qualification/host.txt
             .test_output/collection-qualification/compiler.txt
             .test_output/collection-qualification/products.sha256
-            bin/nanoc_bootstrap.json
-          include-hidden-files: true
-          if-no-files-found: error
-          retention-days: 30
-
-      # I retain format evidence before the long source 869 replay.
-      - name: Verify original runtime format through both seeds and both fresh stages
-        id: format_contract
-        if: always() && steps.bootstrap.outcome != 'skipped'
-        timeout-minutes: 45
-        env:
-          NANO_SHADOW_TIMEOUT_SECONDS: '120'
-        run: |
-          set -o pipefail
-          export NANO_NATIVE_TEST_CC="$CC"
-          evidence=.test_output/collection-qualification
-          status=0
-          python3 -m unittest -v tests.test_format_source_contracts.CSeedFormatContracts \
-            2>&1 | tee "$evidence/format-seeds.log" || status=1
-          if [ '${{ steps.bootstrap.outcome }}' = success ]; then
-            for stage in 1 2; do
-              NANO_FORMAT_COMPILER="$PWD/bin/nanoc_stage$stage" \
-                python3 -m unittest -v tests.test_format_source_contracts.SourceFormatContracts \
-                2>&1 | tee "$evidence/format-stage$stage.log" || status=1
-            done
-          fi
-          exit "$status"
-
-      - name: Retain original runtime format qualification evidence
-        if: always() && steps.format_contract.outcome != 'skipped'
-        uses: actions/upload-artifact@v4
-        with:
-          name: format-source-${{ matrix.os }}-${{ github.sha }}
-          path: |
-            .test_output/collection-qualification/format-*.log
-            .test_output/collection-qualification/revision.txt
-            .test_output/collection-qualification/host.txt
-            .test_output/collection-qualification/compiler.txt
-            .test_output/collection-qualification/products.sha256
-            .test_output/format-source-*/**/*.json
-            .test_output/format-source-*/**/*.jsonl
-            .test_output/format-source-*/**/*.stdout
-            .test_output/format-source-*/**/*.stderr
-            .test_output/format-source-*/test_original_complete_format_fixture-*/
-            .test_output/format-source-*/original-native-*/
-            tests/test_format.nano
             bin/nanoc_bootstrap.json
           include-hidden-files: true
           if-no-files-found: error
