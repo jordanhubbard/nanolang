@@ -5306,3 +5306,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-26T14:11:27Z] I restore my freestanding Wasm array-copy link and repair the native managed-core test links on Clang 18 (#1854, #1856, #1857). (task:01a2b2ab, by:Software Engineer/software_engineer)
 - [2026-12-26T16:37:20Z] I select framework-verified Darwin toolchain custody for my retained build and track the receipt gap (#1041). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-26T16:44:28Z] I record the Darwin inspector and retained action selection mismatch under #1041. (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-26T16:56:22Z] I record the tested Darwin inspector selection repair submitted in Literate AI #771 (task:01a274ef, by:Software Engineer/software_engineer)
