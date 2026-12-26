@@ -2460,7 +2460,8 @@ their individual acceptance evidence closes them.
 
 - [x] Under [#1840](https://github.com/jordanhubbard/nanolang/issues/1840) I join my work branch with `main` at `ca3ba9cd3`. I resolve seven conflicts and retain the declared-owner, nominal collision, and visibility checks.
 - [x] On Linux x86-64 I pass my three-stage build with the hosted shadow deadline of 120 seconds, the ten declared-owner regressions with both producers and the pinned decoder, and the 93 NanoVirt codegen checks. I verify the NanoLang producer with NanoVM before running the regressions.
-- [ ] I land my reconciliation on `vteam/nanolang-work` through peer review so `sync-work` can advance `main`.
+- [x] I retain my published reconciliation `9d2132d47` and both merge parents in `vteam/nanolang-work`, the source branch for `sync-work`.
+- [ ] Under [#1845](https://github.com/jordanhubbard/nanolang/issues/1845), I keep my embedded managed runtime byte-stable in Git checkouts with CRLF conversion enabled. I verify the generated header and my hosted Windows ARM64 SDL family externs job.
 
 - [x] Under [#1809](https://github.com/jordanhubbard/nanolang/issues/1809) I join my work and main histories without rewriting either. I resolve 33 conflict paths and retain the newer array ABI, sanitizer shards and four-platform examples gate.
 - [x] Under #1809 my three-stage build passes on Linux x86-64 with GCC 13.3 and GNU assembler 2.42. My 14 focused targets, production bridge, focused examples and release publication controls pass. I publish the merge for sync-work review in [PR #1597](https://github.com/jordanhubbard/nanolang/pull/1597).
