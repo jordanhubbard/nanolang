@@ -8,6 +8,8 @@ import subprocess
 import tempfile
 import unittest
 ROOT = Path(__file__).resolve().parents[1]
+COMPILER_DIR = Path(os.environ.get('NANO_HL_COMPILER_DIR', ROOT/'bin'))
+SOURCE_PRODUCERS = (ROOT/'bin/nano_virt', COMPILER_DIR/'nanoc_stage1', COMPILER_DIR/'nanoc_stage2')
 
 LOOP = '''.entry main
 .function main 0 0 0 int 1
@@ -131,9 +133,8 @@ class ScalarReconstruction(unittest.TestCase):
                     # My fixture assertions are independent validation, not recovered source shadows.
                     output.write_text(source+'\n'+shadows+f'\nshadow main {{ assert (== (main) {expected}) }}\n')
                     for driver in ('nanoc_c','nanoc_stage1','nanoc_stage2'):
-                        compiler=Path(os.environ.get('NANO_HL_COMPILER_DIR',ROOT/'bin'))/driver
                         binary=directory/driver
-                        self.checked([compiler,output,'-o',binary])
+                        self.checked([COMPILER_DIR/driver,output,'-o',binary])
                         self.checked([binary],expected)
             self.assertEqual(module.read_bytes(),original)
 
@@ -196,16 +197,77 @@ shadow nlr_f1_walk {{ assert (== (nlr_f1_walk 0) 3) assert (== (nlr_f1_walk 2) 3
                            'shadow nlr_f2_identity { assert (== (nlr_f2_identity 7) 7) }')
                 self.paired(text, expected, shadows)
 
+    def test_pretest_return_from_actual_source_producers(self):
+        cases = (
+            ('zero_trip', 3, 'true', 0),
+            ('first_trip_return', 2, 'true', 41),
+            ('later_trip_return', 0, 'true', 43),
+            ('fallthrough', 0, 'false', 3),
+        )
+        loop = '''fn {name}() -> int {{
+    let mut step: int = {start}
+    let mut visits: int = 0
+    let stop: bool = {stop}
+    while (< step 3) {{
+        set visits (+ visits 1)
+        if (== step 2) {{
+            if stop {{
+                return (+ 40 visits)
+            }}
+        }}
+        set step (+ step 1)
+    }}
+    return visits
+}}
+
+shadow {name} {{ assert (== ({name}) {expected}) }}
+'''
+        source_text = '\n'.join(loop.format(name=name, start=start, stop=stop, expected=expected)
+                                for name, start, stop, expected in cases)
+        source_text += '\nfn main() -> int {\n'
+        for error, (name, _, _, expected) in enumerate(cases, start=1):
+            source_text += f'    if (!= ({name}) {expected}) {{ return {error} }}\n'
+        source_text += '    return 42\n}\n\nshadow main { assert (== (main) 42) }\n'
+        results = {name: expected for name, _, _, expected in cases}
+        results['main'] = 42
+        for producer in SOURCE_PRODUCERS:
+            with self.subTest(producer=producer), tempfile.TemporaryDirectory(prefix='nano-source-loop-') as d:
+                directory = Path(d)
+                source, module = directory/'input.nano', directory/'input.nvm'
+                source.write_text(source_text)
+                self.checked([producer, source, '--emit-nvm', '-o', module])
+                source.unlink()
+                assembly, transported = directory/'input.nasm', directory/'transported.nvm'
+                original = module.read_bytes()
+                assembly.write_text(self.checked([ROOT/'bin/nanoisa', 'dump', module]).stdout)
+                self.checked([ROOT/'bin/nanoisa', 'asm', assembly, '-o', transported])
+                self.assertEqual(transported.read_bytes(), original)
+                facts = json.loads(self.checked([ROOT/'bin/nanoisa_hl_facts', module]).stdout)
+                functions = {fn['name']: (i, fn['code']) for i, fn in enumerate(facts['functions'])}
+                self.assertEqual(functions.keys(), results.keys())
+                for name, _, _, _ in cases:
+                    _, code = functions[name]
+                    backedges = [ins for ins in code if ins['op'] == 'JMP' and ins['target'] < ins['pc']]
+                    self.assertEqual(len(backedges), 1, name)
+                    backedge = backedges[0]
+                    self.assertTrue(any(ins['op'] == 'RET' and backedge['target'] < ins['pc'] < backedge['pc']
+                                        for ins in code), name)
+                shadows = []
+                for name, expected in results.items():
+                    emitted = f'nlr_f{functions[name][0]}_{name}'
+                    shadows.append(f'shadow {emitted} {{ assert (== ({emitted}) {expected}) }}')
+                self.paired(None, 42, '\n'.join(shadows), names=('while (',), module_bytes=original)
+
     def test_tail_calls_from_actual_source_producers(self):
-        for driver in ('nano_virt', 'nanoc_stage1', 'nanoc_stage2'):
-            with self.subTest(driver=driver), tempfile.TemporaryDirectory(prefix='nano-source-tail-') as d:
+        for producer in SOURCE_PRODUCERS:
+            with self.subTest(producer=producer), tempfile.TemporaryDirectory(prefix='nano-source-tail-') as d:
                 directory = Path(d)
                 source, module = directory/'input.nano', directory/'input.nvm'
                 source.write_text('fn value() -> int { return 7 }\n'
                                   'shadow value { assert (== (value) 7) }\n'
                                   'fn main() -> int { return (value) }\n'
                                   'shadow main { assert (== (main) 7) }\n')
-                self.checked([ROOT/'bin'/driver, source, '--emit-nvm', '-o', module])
+                self.checked([producer, source, '--emit-nvm', '-o', module])
                 source.unlink()
                 facts = json.loads(self.checked([ROOT/'bin/nanoisa_hl_facts', module]).stdout)
                 self.assertEqual({fn['name'] for fn in facts['functions']}, {'main', 'value'})
