@@ -16930,7 +16930,7 @@ I retain [my focused imported-authority evidence](evidence/imported-ordinary-aut
 
 I retain my first tail-call fixture failure: the assembler already rejects mismatched result signatures, so that fixture cannot enter the reconstructor refusal corpus. I keep it as an explicit upstream verifier refusal control and retain the reconstructor prior-output controls for valid modules outside its structured contract.
 
-- [ ] Under #1003/#999 I remove unnecessary literal temporaries from reconstructed scalar source while preserving computed evaluation order, local snapshots and calls. My complete 64-method corpus exposes eight endpoint/carry subcase failures at the installed native product's 1024-local limit. I retain every fixture and the native limit, preserve the failed log, and require complete regression qualification.
+- [x] Under #1003/#999 I remove unnecessary literal temporaries from reconstructed scalar source while preserving computed evaluation order, local snapshots and calls. My complete 64-method corpus exposes eight endpoint/carry subcase failures at the installed native product's 1024-local limit. I retain every fixture, the native limit, and the complete failed log in commit `c8a03e979`.
 
 My first literal-only correction passes unsigned-division fixtures but still exceeds the native local limit in all six large carry groups. I retain that failed focused run. I next fold an adjacent temporary assignment into its sole local-store use, counting uses through all structured regions; shared values, calls and store ordering remain explicit.
 
@@ -16939,6 +16939,10 @@ My adjacent sole-use store fold passes the large carry/division cases. Its first
 My first 87-method scalar/binary64 gate exposes two more source-shape assertions requiring redundant argument/high-word temporaries, and a real U8 regression: inlining a byte literal removes the typed binding that supplies its exact tag at a call. I retain typed U8 temporaries, retain exactly-once call and high-word operation assertions without prescribing unused temporary names, and preserve the failed log. Three focused regression methods pass after these corrections. The two previously tracked computed-U8 source refusal assertions remain #1004 work; I do not report the full gate green.
 
 I retain [my local-pressure correction evidence](evidence/reconstruction-local-pressure-20261018/README.md): all 86 scoped scalar/binary64 methods pass in 412.667 seconds. I explicitly exclude only the separately tracked #1004 contextual-refusal method from this local optimization receipt; the repository gate remains complete and must pass after integration.
+
+I pass the complete integrated corpus in my [hosted Linux contract-effects job](https://github.com/jordanhubbard/nanolang/actions/runs/42397278317/job/128477253087) at `435dae34cc2c`. All 65 scalar methods and 22 binary64 methods pass, including the original division and carry/borrow fixtures, the shared-snapshot regression, and the #1004 contextual refusal method. I track broader reconstruction and platform qualification under their own criteria.
+
+I repeat all 87 methods locally on Linux at `cdfa77480` with rebuilt reconstruction tools, Clang for the C fixtures, and the retained Stage 1 and Stage 2 products from `9e90af657`. My scalar gate takes 636.671 seconds. Both stage binaries match their recorded hashes before and after the run.
 
 - [x] Under #978 I correct the File parser fixture link order after Linux qualification run39195672200 failed to resolve compiler-input archive symbols. I preserve all exact providers and place static archives after consuming objects, qualify the local native ownership/refusal gate, and retain fresh hosted qualification as the separate open child below.
 
