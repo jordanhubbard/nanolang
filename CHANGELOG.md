@@ -5306,3 +5306,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-26T14:11:27Z] I restore my freestanding Wasm array-copy link and repair the native managed-core test links on Clang 18 (#1854, #1856, #1857). (task:01a2b2ab, by:Software Engineer/software_engineer)
 
 - [2026-12-26T16:31:50Z] I inventory Linux build and bootstrap recipes, compiler header dependencies, and retained archive ownership. (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-26T17:04:06Z] I preserve my reported Make prerequisites and scan C inputs in direct link recipes under my native inventory gate (#1042). (task:01a274ef, by:Software Engineer/software_engineer)

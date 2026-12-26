@@ -7536,6 +7536,11 @@ test-quick test-units: test-litai-sdlc
 test-litai-sdlc:
 	python3 -m unittest -v tests.test_litai_sdlc
 
+.PHONY: test-litai-native-inventory
+test-quick test-units: test-litai-native-inventory
+test-litai-native-inventory:
+	python3 -m unittest -v tests.test_litai_native_inventory
+
 .PHONY: test-one-ir-product-invariants
 # I attach this to test-quick too, because my hosted CI runs test-quick and not test-units; it takes under a second.
 test-quick test-units: test-one-ir-product-invariants

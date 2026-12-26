@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""I inventory the native recipes for my Make build and bootstrap on this host."""
+"""I inventory the native recipes for my Make build and bootstrap on this host.
+
+My make_prerequisites field lists the paths Make reports as out of date.
+For each C compiler action, I record the union of the dependency rules for its
+C sources, keeping missing paths under unresolved.
+"""
 
 from __future__ import annotations
 
@@ -23,12 +28,14 @@ from scripts.qualify_collection_corpus import verify_bootstrap
 TARGET = re.compile(
     r"Makefile\.gnu:\d+: (?:update )?target '([^']+)'(?: due to:(.*)| does not exist| is \.PHONY)?"
 )
+TRACE_EXPLANATIONS = {"target does not exist", "target is .PHONY"}
 COMPILER = re.compile(r"(?:cc|gcc|clang)(?:-\d+)?")
 ARCHIVER = re.compile(r"(?:ar|llvm-ar)(?:-\d+)?")
 RUNTIMES = {f"lib/libnano_{name}_runtime.a" for name in ("file", "socket", "services", "websocket")}
 STAGES = {*(f".stage{i}.built" for i in range(1, 4)), *(f".bootstrap{i}.built" for i in range(4))}
 DEP_WORD = re.compile(r"(?:\\.|[^\s\\])+")
 DEP_OUTPUT_FLAGS = {"-M", "-MM", "-MD", "-MMD", "-MP", "-MG"}
+LINK_MODE_FLAGS = {"-shared", "-dynamiclib", "-rdynamic"}
 
 
 def run(root: Path, argv: list[str]) -> str:
@@ -45,10 +52,14 @@ def parse_trace(trace: str) -> dict:
     for line in trace.splitlines():
         match = TARGET.fullmatch(line)
         if match:
-            target, prerequisites = match.groups()
+            target, reason = match.groups()
             if target in units:
                 raise ValueError(f"I found multiple recipe owners for {target}.")
-            unit = {"make_prerequisites": (prerequisites or "").split(), "recipe": []}
+            reason = (reason or "").strip()
+            # I keep Make's reported out-of-date prerequisites. GNU Make can
+            # also put a reason with no prerequisite names after "due to:".
+            prerequisites = [] if reason in TRACE_EXPLANATIONS else reason.split()
+            unit = {"make_prerequisites": prerequisites, "recipe": []}
             units[target] = unit
         elif unit is not None and line.strip():
             unit["recipe"].append(line.strip())
@@ -93,21 +104,29 @@ def recipe_actions(target: str, recipe: list[str]) -> list[dict]:
 
 def header_inputs(root: Path, argv: list[str]) -> dict:
     # I run the preprocessor with the recipe's compile flags and keep system paths.
-    # I drop dependency-output flags so the observation cannot overwrite an object or depfile.
+    # I drop output and linker options so dependency mode keeps prior files and
+    # Clang does not diagnose unused libraries when the recipe uses -Werror.
     args = iter(argv[1:])
     scan = [argv[0]]
     for arg in args:
-        if arg in {"-o", "-MF", "-MT", "-MQ"}:
+        if arg in {"-o", "-MF", "-MT", "-MQ", "-l", "-L", "-framework", "-Xlinker"}:
             if next(args, None) is None:
                 raise ValueError(f"I require an argument after {arg}.")
-        elif arg != "-c" and arg not in DEP_OUTPUT_FLAGS:
+        elif (arg != "-c" and arg not in DEP_OUTPUT_FLAGS and arg not in LINK_MODE_FLAGS
+              and not arg.startswith(("-l", "-L", "-Wl,"))):
             scan.append(arg)
     result = run(root, scan + ["-M", "-MG", "-MT", "inventory", "-MF", "-"])
-    label, separator, names = result.replace("\\\n", " ").partition(":")
-    if label != "inventory" or not separator:
+    # I get a separate dependency rule for each C input to a combined driver invocation.
+    rules = result.replace("\\\n", " ").splitlines()
+    records = [line.partition(":") for line in rules if line.strip()]
+    sources = {arg for arg in scan[1:] if arg.endswith(".c") and not arg.startswith("-")}
+    if len(records) != len(sources) or any(label != "inventory" or not names.strip()
+                                          for label, _, names in records):
         raise ValueError(f"I cannot read the dependencies for {shlex.join(argv)}.")
     paths = {re.sub(r"\\(.)", r"\1", word).replace("$$", "$")
-             for word in DEP_WORD.findall(names)}
+             for _, _, names in records for word in DEP_WORD.findall(names)}
+    if not sources or not sources <= paths:
+        raise ValueError(f"I cannot find every C source in the dependencies for {shlex.join(argv)}.")
     present = sorted(path for path in paths if (root / path).is_file())
     return {"observed": present, "unresolved": sorted(paths - set(present))}
 
@@ -141,9 +160,13 @@ def inventory(root: Path, make: str) -> dict:
             output = action["output"]
             if owners.setdefault(output, target) != target:
                 raise ValueError(f"I found multiple Make targets publishing {output}.")
-            if action["kind"] == "compile":
-                compilers.add(action["argv"][0])
-                action["header_scan"] = header_inputs(root, action["argv"])
+            if action["kind"] != "archive":
+                argv = action["argv"]
+                compilers.add(argv[0])
+                if action["kind"] == "compile" or any(
+                    arg.endswith(".c") and not arg.startswith("-") for arg in argv[1:]
+                ):
+                    action["header_scan"] = header_inputs(root, argv)
     if not compilers:
         raise ValueError("I require compiler recipes in my build inventory.")
     for target, unit in units.items():

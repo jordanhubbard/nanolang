@@ -4,6 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 import shutil
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -12,6 +13,19 @@ from scripts import litai_native_inventory as inventory
 
 
 class NativeInventoryTests(unittest.TestCase):
+    def test_trace_explanations_are_not_prerequisites(self):
+        units = inventory.parse_trace(
+            "Makefile.gnu:1: update target 'obj' due to: target does not exist\n"
+            "mkdir -p obj\n"
+            "Makefile.gnu:2: update target 'prepare' due to: target is .PHONY\n"
+            "echo prepare\n"
+            "Makefile.gnu:3: update target 'build' due to: prepare target\n"
+            "echo build\n"
+        )
+        self.assertEqual(units["obj"], {"make_prerequisites": [], "recipe": ["mkdir -p obj"]})
+        self.assertEqual(units["prepare"], {"make_prerequisites": [], "recipe": ["echo prepare"]})
+        self.assertEqual(units["build"]["make_prerequisites"], ["prepare", "target"])
+
     def test_trace_groups_keep_shell_recipes_and_conditional_link_variants(self):
         units = inventory.parse_trace(
             "Makefile.gnu:10: target 'bin' does not exist\n"
@@ -116,6 +130,64 @@ class NativeInventoryTests(unittest.TestCase):
             self.assertEqual(result["unresolved"], ["generated.h"])
             self.assertEqual((root / "unit.d").read_text(), "prior dependency output")
             self.assertFalse((root / "unit.o").exists())
+
+    @unittest.skipUnless(shutil.which("cc"), "I require a host C compiler for the header scan.")
+    def test_compile_and_link_scan_combines_rules_and_preserves_output(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "tool").write_text("prior binary")
+            (root / "main.c").write_text('#include "main header.h"\n')
+            (root / "main header.h").touch()
+            (root / "part.c").write_text('#include "generated.h"\n')
+            result = inventory.header_inputs(
+                root, ["cc", "-Werror", "-shared", "-rdynamic", "main.c", "part.c",
+                       "-l", "missing", "-lm", "-o", "tool"]
+            )
+            self.assertTrue({"main.c", "main header.h", "part.c"} <= set(result["observed"]))
+            self.assertEqual(result["unresolved"], ["generated.h"])
+            self.assertEqual((root / "tool").read_text(), "prior binary")
+
+    @unittest.skipUnless(sys.platform.startswith("linux"), "I use the Linux build graph here.")
+    def test_real_make_build_and_bootstrap_inventory(self):
+        root = inventory.ROOT
+        report = inventory.inventory(root, "make")
+        groups = report["recipe_groups"]
+        self.assertEqual(groups["build"]["make_prerequisites"],
+                         ["schema", "modules-index", ".stage3.built", "bin/nano", "bin/nano-resolver"])
+        self.assertEqual(groups["bootstrap"]["make_prerequisites"], [".bootstrap3.built"])
+        self.assertIn("bin/nanoc_c", groups[".bootstrap0.built"]["make_prerequisites"])
+        for name, group in groups.items():
+            with self.subTest(target=name):
+                words = group["make_prerequisites"]
+                self.assertNotIn(" ".join(words), {"target does not exist", "target is .PHONY"})
+                for action in group["actions"]:
+                    if action["kind"] != "archive":
+                        sources = {arg for arg in action["argv"][1:]
+                                   if arg.endswith(".c") and not arg.startswith("-")}
+                        if sources:
+                            self.assertTrue(sources <= set(action["header_scan"]["observed"]))
+        for target, (source_count, header) in {
+            "bin/generate_module_index": (6, "src/runtime/directory_walk.h"),
+            "bin/nano_as_capture.so": (1, "src/runtime/assembler_capture.h"),
+            "bin/nano-resolver": (3, "src/nsi_socket.h"),
+        }.items():
+            with self.subTest(target=target):
+                (action,) = groups[target]["actions"]
+                self.assertEqual(action["kind"], "link")
+                c_inputs = {arg for arg in action["argv"][1:] if arg.endswith(".c")}
+                self.assertEqual(len(c_inputs), source_count)
+                self.assertTrue(c_inputs <= set(groups[target]["make_prerequisites"]))
+                observed = {(root / path).resolve() for path in action["header_scan"]["observed"]}
+                self.assertIn(root / header, observed)
+                self.assertEqual(report["native_output_owners"][target], target)
+        for target in inventory.RUNTIMES | {"lib/libnano_compiler_inputs.a"}:
+            with self.subTest(archive=target):
+                (action,) = groups[target]["actions"]
+                self.assertEqual(action["kind"], "archive")
+                self.assertEqual(report["native_output_owners"][target], target)
+                self.assertTrue(action["members"])
+                self.assertTrue(set(action["members"]) <= report["native_output_owners"].keys())
+        self.assertTrue(inventory.STAGES <= groups.keys())
 
 
 if __name__ == "__main__":
