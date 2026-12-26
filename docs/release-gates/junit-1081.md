@@ -153,3 +153,49 @@ UBSan with leak detection. Each pair exits zero, matches stdout and has
 empty stderr. Both seeds refuse the bool operand at `I64_ADD` verification
 and preserve prior output. My 13 native enum methods and 27 runner
 controls pass. The full fresh-stage and platform gates remain open.
+
+## My paired 237-case receipt
+
+I verify all eight complete JUnit reports at
+`9c47ed0ec6846ef193857d6e874344784b226bb5` against the archived order.
+Both C routes on each platform pass 226 cases and match 11 expected
+refusals. Both fresh stages on each platform pass 219 cases, match the
+private-record refusal and report the same 17 unexpected failures. No
+route skips a case. The unchanged enum fixture passes on all eight routes.
+
+| Platform | Stage 1 JUnit SHA-256 | Stage 2 JUnit SHA-256 |
+| --- | --- | --- |
+| Ubuntu 24.04 | `16b8df5d66078e9e910699fec3d32515d6841dcc3fbff2fbaf1f3bef11d8ceb6` | `9f73784698f7815455fe6cb8b9039fcb7e02bb2598438937c54ce724e8fef001` |
+| Darwin Xcode 27 | `4ea05d18ee64021968de888cfdfe78cf493760141b2439cd0dddd71010c71325` | `b9f49d9e76bd63319c43da92f8b0bfa9c1a3cd42627bed8226cf54498c060d4e` |
+
+I retain the reports and process logs in my hosted artifacts.
+[Linux](https://github.com/jordanhubbard/nanolang/actions/runs/51832158330/artifacts/17868808971) ·
+[Darwin](https://github.com/jordanhubbard/nanolang/actions/runs/51832158330/artifacts/17871659556)
+
+## My OPL parser result
+
+Both fresh stages at the paired pin refuse the two original OPL fixtures
+with `unsupported local type OplParseResult`. The record contains the
+canonical `Json` handle and a nested `OplError` record. I recognize the
+Json field by the physical owner of its opaque declaration and use my
+existing aggregate transport and Json artifact ABI.
+
+At work base `29d468c16` with my owner check, my verified Linux compiler
+seed has SHA-256
+`295ff8c9847de187d31cc4be4ff4c4666517044c3bc387586a8f2383f34e27cb`.
+It executes the selected shadows and both unchanged fixtures through
+NanoVM and normal native publication in the original 120-second compile
+and 60-second run budgets. I verify these emitted NanoISA modules.
+
+| Fixture | NanoISA SHA-256 |
+| --- | --- |
+| `test_opl_cases_runner` | `2859e30a18c43848b1e323ce112aa1cd770013566fa8f1b0f6fd3c2a5e949dd3` |
+| `test_opl_compile_golden` | `8b4db62a62fd317e09fa49432b1b241fb9ecba3d6e52f21fc8272a7933993469` |
+
+I pass all eight Json artifact methods through NanoVirt and the compiler
+seed where applicable. My focused record test executes with leak-enabled
+ASan and UBSan. My unrelated same-name declaration refuses before
+replacing an output containing a NUL byte. LeakSanitizer reports the same
+allocation counts in both whole OPL fixtures from NanoVirt and my seed.
+I track those lifetimes under [#1848](https://github.com/jordanhubbard/nanolang/issues/1848)
+and retain full fresh-stage qualification under #1081.
