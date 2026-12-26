@@ -1,8 +1,7 @@
 # Advisory module metadata transport
 
 I retain ordered v2 METADATA key/value pairs through my in-memory module and
-canonical assembly. This prerequisite does not implement local-name producers,
-frontend proof facts, compute profiles, or high-level reconstruction.
+canonical assembly. I use this transport for the source facts mapped below.
 
 I use existing string-pool indices and lengths, including empty strings and
 embedded zero bytes. Duplicate keys remain ordered entries. I give the last
@@ -23,11 +22,49 @@ v1 modules retain their encoding. My canonical `.metadata` directive uses two
 string-pool indices so every byte is carried by the existing escaped `.string`
 representation. It appears outside functions, after its strings are declared.
 
-Before acceptance I check v2 conversion and text roundtrips, source precedence,
-duplicate order, exact bytes, existing ownership/passive facts, lifetime and
-allocation cleanup, module-copy/link consumers, ordinary VM/native behavior,
-and the genuine canonical compiler seed build. I keep every broader Phase20
-acceptance row open.
+## My frontend fact map for row 10407
+
+I emit the mapped facts from my C NanoVirt frontend and my self-hosted NanoISA
+frontend. My C emitter appends records to the module. My self-hosted emitter
+uses typed assembler directives that call the same codecs. My canonical dump
+and assembler transport each record as `.metadata` with its exact payload
+bytes. The lookup APIs below interpret one version at a time.
+
+| Fact | Where I obtain it | Wire key | Lookup |
+| --- | --- | --- | --- |
+| Declared purity | I retain the emitted function's source `is_pure` flag. | `nano.purity.v1` | `nvm_function_purity` |
+| Inferred purity and possible effects | I analyze bounded reachable bodies and retain checked global bindings when the producer has that context. A closed empty effect mask is my inferred pure result. | `nano.effects.v1` | `nvm_function_effects` |
+| Generic bindings | I retain each resolved type variable from the emitted specialization and its original declaration identity. | `nano.generic.v1` | `nvm_generic_binding_at` |
+| Match exhaustiveness | I retain the existing checker's totality result at an emitted match site. | `nano.match.v1` | `nvm_match_coverage_at` |
+| Affine completion | I retain successful resource-flow completion for the checked source function. | `nano.affine.v1` | `nvm_function_affine` |
+| Affine binding use | I retain the resource-flow checker's observation or consumption at the emitted identifier site. | `nano.affine-use.v1` | `nvm_affine_use_at` |
+| Call borrow | I pair the checker's accepted call-argument hold with the actual emitted occurrence. | `nano.borrow-place.v1` | `nvm_borrow_place_at` |
+| Resource field read | I pair the checked projection and lexical root category with the actual emitted read. | `nano.field-read.v1` | `nvm_field_read_at` |
+| Exclusive resource field write | I pair the checked destination projection with the actual emitted assignment after the existing RHS check. | `nano.field-write.v1` | `nvm_field_write_at` |
+| Local and capture names (row 10400) | I retain lexical names from local-slot intervals and capture slots. | `nano.local.v1`, `nano.upvalue.v1` | `nvm_local_name_at`, `nvm_upvalue_name_at` |
+
+My advisory field and borrow records reuse the checker invocation's owner and
+epoch. I publish positive records only for matched, completed source sites.
+Unchecked lowering, stale contexts and unsupported specializations can leave
+these records absent. I use explicit UNKNOWN states where the format defines
+them. Absence and UNKNOWN never imply a closed empty effect mask, proved
+totality, or an exhaustive inventory of uses. I keep the tracked coverage
+limits for generic matches, borrowed places and resource projections.
+[Call borrows](NANOISA_CHECKED_CALL_BORROW_FACTS.md) · [Field reads](NANOISA_CHECKED_FIELD_READ_FACTS.md) · [Field writes](NANOISA_CHECKED_FIELD_WRITE_FACTS.md)
+
+I cover imported declaration identity in the purity and generic corpora,
+imported bound globals in the effects corpus, and same-spelled imported
+bindings in the affine corpus. The checked-borrow corpus exercises the
+caller's place for an imported helper, two imported helpers, and ownership
+refusals that preserve prior output. I retain those fixture boundaries.
+
+In the Linux and Darwin `contract-effects` legs I build my C seed and both
+installed stages from the checked-out candidate. I require identical raw
+Stage 1 and Stage 2 modules. I run the mapped source tests and the advisory
+codec, allocation and public-artifact controls against the same providers. I
+check canonical byte round trips, unchanged VM/native behavior after advisory
+stripping or tampering, and unchanged provider hashes. I record the exact
+hosted results under [#998](https://github.com/jordanhubbard/nanolang/issues/998).
 
 ## Shadow execution markers
 
@@ -127,15 +164,15 @@ My assembler accepts `.function_effects 0` through `.function_effects 63` inside
 a function and canonical assembly retains the raw metadata representation.
 Rewriters must remap function indices or discard these records.
 
-My first producer slice reuses the purity checker's reachable-body analysis for
+I reuse the purity checker's reachable-body analysis for
 ordinary functions, including direct calls and recursion. I bound advisory work
 at 64 source bodies and 4096 visited AST nodes; larger modules or exhausted
 budgets retain unknown. My self-hosted producer also bounds local scratch slots
 at 4096 and retains unknown for global identifiers without a symbol context.
 My declared-pure checking remains unchanged and does not use this advisory
-budget. These conservative summaries need not be equal outside the tested
-ordinary subset: imported/global context, specialization, nested declarations,
-affine uses, and match exhaustiveness remain separate completion work in #998.
+budget. My checked producer path resolves globals by bound identity, including
+imported globals and local shadowing. I retain UNKNOWN when I lack a qualified
+summary, including raw contexts without that binding and unresolved call targets.
 
 I do not consume these records as verifier, native lowering, optimization,
 handler, ownership, or runtime authority. Stripping, duplicating, changing, or
@@ -179,10 +216,9 @@ malformed known-version record and duplicate identity (function, path,
 coordinates, line, column), leaving its output unchanged. Unknown versions
 remain uninterpreted ordinary metadata.
 
-I do not feed these facts into verifier, runtime, ownership, or optimization
-admission. Stripping, forging, or duplicating them cannot make an invalid
-program valid. My checked affine-use requirement and broader frontend-fact
-requirement remain open under #998.
+My verifier, runtime, ownership and optimization admission use their own
+authority. Stripping, forging, or duplicating match records cannot make an
+invalid program valid.
 
 ## My retained affine checker completion
 

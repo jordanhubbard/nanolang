@@ -147,6 +147,10 @@ jobs:
             targets+=(obj/test_affine_c_frontend)
             providers+=(obj/test_affine_c_frontend)
           fi
+          if [[ "$QUALIFICATION_CORPUS" == contract-effects ]]; then
+            targets+=(nanoisa_emit)
+            providers+=(bin/nanoisa bin/nanoisa_emit)
+          fi
           make -f Makefile.gnu CC="${CC:-cc}" "${targets[@]}" 2>&1 | tee .test_output/retirement/bootstrap.log
           shasum -a 256 "${providers[@]}" > .test_output/retirement/providers-before.sha256
 
@@ -270,6 +274,7 @@ jobs:
           NANOLANG_EFFECT_CFLAGS: '-fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer'
         run: |
           set -o pipefail
+          # I reuse the raw emitter built and pinned in my fresh generation step.
           NANOLANG_BORROW_FACT_COMPILERS="$PWD/bin/nano_virt:$PWD/bin/nanoc_stage1:$PWD/bin/nanoc_stage2" \
           NANOLANG_AFFINE_USE_NATIVE_COMPILER="$PWD/bin/nanoc_stage2" \
           NANOLANG_AFFINE_USE_COMPILERS="$PWD/bin/nano_virt:$PWD/bin/nanoc_stage1:$PWD/bin/nanoc_stage2" \
@@ -278,7 +283,7 @@ jobs:
           NANOLANG_EFFECTS_COMPILERS="$PWD/bin/nano_virt:$PWD/bin/nanoc_stage1:$PWD/bin/nanoc_stage2" \
           NANOLANG_PURITY_COMPILERS="$PWD/bin/nano_virt:$PWD/bin/nanoc_stage1:$PWD/bin/nanoc_stage2" \
           NANOLANG_GENERIC_METADATA_COMPILERS="$PWD/bin/nano_virt:$PWD/bin/nanoc_stage1:$PWD/bin/nanoc_stage2" \
-          make -f Makefile.gnu CC="${CC:-cc}" test-local-binding-producers \
+          make -f Makefile.gnu -o nanoisa_emit CC="${CC:-cc}" test-advisory-metadata test-local-binding-producers \
             test-effect-binding-metadata test-function-purity-metadata test-function-effects-metadata test-match-coverage-metadata test-function-affine-metadata test-affine-use-metadata \
             test-generic-binding-metadata test-owned-effect-c-source test-selfhost-effects \
             test-checked-borrow-ledger test-checked-borrow-environment test-checked-borrow-metadata \
