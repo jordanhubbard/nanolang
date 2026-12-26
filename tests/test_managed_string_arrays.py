@@ -29,9 +29,11 @@ class StringArrayCore(unittest.TestCase):
                                   '-fsanitize=address,undefined', '-fno-sanitize-recover=all',
                                   *options, '-S', '-emit-llvm', CORE, '-o', ir])
                 self.run_command(['opt', '-passes=verify', '-disable-output', ir])
+                runtime = path / 'core.o'
+                self.run_command(['clang', *flags, '-O1', '-c', ir, '-o', runtime])
                 exe = path / 'test'
                 self.run_command(['clang', *flags, '-fsanitize=address,undefined', '-fno-sanitize-recover=all',
-                                  *options, ir, FIXTURE, LEAVES, '-o', exe])
+                                  *options, runtime, FIXTURE, LEAVES, '-o', exe])
                 self.run_command([exe])
 
     def test_wasm_real_targets_reuse_and_instances(self):
