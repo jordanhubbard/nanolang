@@ -5301,3 +5301,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T18:53:46Z] I retain my pinned declared-owner qualification and refresh the canonical backport evidence (#1145). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T18:49:49Z] I retain the operand element type when my C seed lowers an inline unary array negation in `at` (#1838). (task:01a2adfa, by:Software Engineer/software_engineer)
 - [2026-12-26T05:39:15Z] I verify and reuse my qualified stage products during the hosted sort replay (#1847). (task:01a2b0c1, by:Software Engineer/software_engineer)
+- [2026-12-26T11:14:13Z] I record my hosted compiler timings, size my default Stage 2 alarm from the slowest completed build, and retain sanitizer diagnostics (#1050). (task:01a274ef, by:Software Engineer/software_engineer)

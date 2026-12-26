@@ -400,9 +400,8 @@ static inline void tracked_free(void *p) {
             self.run_checked([ROOT / "bin/nanoc_c", ROOT / "src_nano/nanoc_v06.nano",
                               "-o", seed], timeout=600, timing_label="one-ir-nanoc_v06-c-seed")
             # I retain the canonical frontend's dependency and root shadow checks.
-            # This compile takes about 356 seconds of CPU on a development machine, and
-            # hosted ubuntu-latest and xcode-27 both exceeded the former 600-second
-            # budget, so I allow it 1500 seconds.
+            # I allow 1.75 times the 799.091-second hosted self-emission, rounded
+            # up to 300 seconds. I budget the seed the same way (302.013 s, #1050).
             self.run_checked([seed, ROOT / "src_nano/nanoc_v06.nano", "--emit-nvm",
                               "-o", module], timeout=1500, extra_env=helper_env,
                              timing_label="one-ir-nanoc_v06-selfhost")

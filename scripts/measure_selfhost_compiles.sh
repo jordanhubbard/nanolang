@@ -21,6 +21,17 @@ flags=("CC=${CC:-cc}")
 if [[ -n "${ASAN_OPTIONS:-}" ]]; then flags+=("CFLAGS=$CFLAGS" "LDFLAGS=$LDFLAGS"); fi
 limit=(perl -e 'alarm shift; exec @ARGV; die "I cannot execute the compiler: $!\n"' "$CMD_TIMEOUT")
 
+report_memory() {
+    printf 'I recorded runner memory counters %s self-emission.\n' "$1"
+    sed -n '/^MemTotal:/p; /^MemAvailable:/p' /proc/meminfo
+    for counter in memory.max memory.peak memory.events; do
+        if [[ -r "/sys/fs/cgroup/$counter" ]]; then
+            printf '%s\n' "$counter"
+            cat "/sys/fs/cgroup/$counter"
+        fi
+    done
+}
+
 case "$phase" in
     prepare)
         {
@@ -34,6 +45,11 @@ case "$phase" in
                 sysctl -n machdep.cpu.brand_string hw.ncpu hw.memsize
                 xcodebuild -version
             fi
+            if [[ -n "${ASAN_OPTIONS:-}" ]]; then
+                printf 'Installed package inventory SHA-256: '
+                dpkg-query -W | LC_ALL=C sort | sha256sum
+                printf 'ASAN_OPTIONS=%s\n' "$ASAN_OPTIONS"
+            fi
             printf 'CFLAGS=%s\nLDFLAGS=%s\n' "${CFLAGS:-Makefile defaults}" "${LDFLAGS:-Makefile defaults}"
         } | tee "$out/identity.log"
         make -f Makefile.gnu -j2 "${flags[@]}" bin/nanoc_c nano_virt nano_vm nanoisa_dump nvm2c nvm2c-runtime
@@ -45,6 +61,8 @@ case "$phase" in
             "${limit[@]}" "$PWD/bin/nanoc_c" "$PWD/src_nano/nanoc_v06.nano" -o "$out/seed"
         if [[ -n "${ASAN_OPTIONS:-}" ]]; then
             ldd "$out/seed" | grep libasan
+            report_memory before | tee "$out/memory.log"
+            trap 'report_memory after | tee -a "$out/memory.log"' EXIT
         fi
         python3 "$timing" one-ir-nanoc_v06-selfhost "$out/selfhost.log" \
             "${limit[@]}" "$out/seed" "$PWD/src_nano/nanoc_v06.nano" --emit-nvm -o "$out/compiler.nvm"

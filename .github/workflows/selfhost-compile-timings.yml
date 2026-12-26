@@ -122,4 +122,5 @@ jobs:
             .test_output/selfhost-timings/*.log
             obj/bootstrap-nanoisa/run-*/*.log
             baseline/obj/bootstrap-nanoisa/run-*/*.log
+          include-hidden-files: true
           retention-days: 30

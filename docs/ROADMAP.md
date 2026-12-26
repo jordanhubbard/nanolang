@@ -1119,7 +1119,8 @@ Before I reconcile the translator base, PR #1168 selects `c88e85d600` with the #
 
 ## I measure my self-hosted compiler budgets (#1050)
 
-- [ ] Under [#1050](https://github.com/jordanhubbard/nanolang/issues/1050) I report each legacy Stage 2 component and the One IR compiler-product builds in CI. I time the compiler commands at their existing deadlines and keep unsuccessful runs distinct from completed compiles.
+- [x] Under [#1050](https://github.com/jordanhubbard/nanolang/issues/1050) I report each legacy Stage 2 component and the One IR compiler-product builds in CI. [Hosted run 51899215701](https://github.com/jordanhubbard/nanolang/actions/runs/51899215701) reports elapsed time and outcome for successful and unsuccessful commands.
+- [ ] I retain compiler logs in downloadable timing artifacts. Run 51899215701 uploaded the bootstrap logs but omitted `.test_output/selfhost-timings/` because the uploader excludes hidden directories by default. For instrumented One IR I also record memory limit, peak and kill counters where the runner exposes them.
 - [ ] I collect repeated wall-clock samples for parser, typecheck, emitter and `nanoc_v06` on Ubuntu, xcode-27 and Ubuntu with ASan/UBSan. I retain source and toolchain identity for every sample. My Darwin capture-tool admission is tracked under #1049.
 - [ ] I compare instrumented typecheck runs with v5.1.0 under the same runner and toolchain profile. I keep the tag and candidate samples visible with their spread.
 - [ ] I set each gate budget from completed samples and document the headroom. I retain my existing budgets during collection.
@@ -1135,7 +1136,19 @@ I recover these wall-clock samples from the installed compiler's legacy Stage 2 
 
 My parser median is 700 s across four completions (422–727 s). My typecheck median is 1,950 s across four completions (1,219–2,074 s). I have one completed emitter sample and three censored samples. The later typecheck results range from 37% below to 7% above the tag sample, so I need repeated runs under the same pinned profile to decide whether typecheck regressed. I have no `nanoc_v06` observation in this cohort. The [current Darwin qualification](https://github.com/jordanhubbard/nanolang/actions/runs/51847691458/job/160292967505) stopped at capture-tool identity selection before compilation.
 
-My focused timing workflow keeps the hosted compiler-product C seed build and self-hosted module emission distinct. I pair the current and tagged ASan/UBSan legs by runner label, pinned toolchain, sanitizer flags and invocation order. I record the runner and compiler in every receipt and repeat the workflow for a distribution. I count job caps, failures and killed compiles as incomplete samples. The 7,200-second per-command collection cap applies only in that workflow.
+I measured these compiler commands at `93d9cf471450` and, for the two baseline invocations, the published tag `8e56a27ab538`. The completed One IR rows also passed module verification.
+
+| Hosted job | Parser (s) | Typecheck (s) | Emitter (s) | `nanoc_v06` C seed (s) | `nanoc_v06` self-emission (s) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [Ubuntu 24.04](https://github.com/jordanhubbard/nanolang/actions/runs/51899215701/job/160458479423) | 93.555 | 309.639 | 639.940 | 111.013 | 426.427 |
+| [xcode-27](https://github.com/jordanhubbard/nanolang/actions/runs/51899215701/job/160458479243) | 150.506 | 536.628 | 1,173.953 | 302.013 | 799.091 |
+| [Ubuntu ASan/UBSan Stage 2](https://github.com/jordanhubbard/nanolang/actions/runs/51899215701/job/160458479073) | 362.607 | 1,182.142 | 2,483.893 | — | — |
+| [v5.1.0 Ubuntu ASan/UBSan](https://github.com/jordanhubbard/nanolang/actions/runs/51899215701/job/160458479389) | 595.540 | 1,742.971 | — | — | — |
+| [Ubuntu ASan/UBSan One IR](https://github.com/jordanhubbard/nanolang/actions/runs/51899215701/job/160458479364) | — | — | — | 141.362 | 495.604, SIGKILL |
+
+My ASan/UBSan Stage 2 jobs both report four AMD EPYC 9V74 vCPUs, GCC 13.3.0, GNU as 2.42, the same sanitizer flags and linked `libasan.so.8`. I built the images separately. Their digests differ. The candidate typecheck takes 560.829 s less wall time (32.18% below the tag). This pair shows no regression on the sampled jobs. I still require repeats to estimate host variance. My ASan/UBSan One IR job used an Intel Xeon 6975P-C and returned 137, well before the collection cap. I have no completed instrumented self-emission measurement and no confirmed cause of the kill.
+
+I use 1,800 s as my provisional default Stage 2 component alarm. This is 1.5 times the slowest completed uninstrumented component (1,173.953 s on xcode-27), rounded up to 300 s, for 53.3% headroom. Explicit `CMD_TIMEOUT` and `TIMEOUT_CMD` settings still apply. My 600 s One IR C-seed and 1,500 s uninstrumented self-emission limits provide 98.7% and 87.7% headroom over the observed maxima. Each is 1.75 times its observed maximum rounded up to 300 s. I keep the sanitizer checkpoint alarms pending additional samples because I have censored emitter runs and an incomplete instrumented One IR run. I keep the 7,200-second per-command collection cap confined to the timing workflow.
 
 ## My Memory Sanitizers time budget (#1383)
 

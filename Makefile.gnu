@@ -3281,6 +3281,11 @@ TEST_TIMEOUT ?= 1800
 TEST_IMPL_GOAL ?= test-impl
 USERGUIDE_TIMEOUT ?= 2400
 SHADOW_CHECK_TIMEOUT ?= 120
+# I give my legacy Stage 2 commands 1.5 times the 1,173.953 s xcode-27
+# emitter measurement, rounded up to 300 s (#1050).
+ifeq ($(origin CMD_TIMEOUT),undefined)
+$(SENTINEL_STAGE2): private CMD_TIMEOUT = 1800
+endif
 CMD_TIMEOUT ?= 600
 TIMEOUT_CMD ?= perl -e 'alarm $(CMD_TIMEOUT); exec @ARGV; die "I cannot execute the requested command: $$!\n"'
 # Bootstrap2 needs extended timeout due to self-hosted compiler performance
