@@ -9,7 +9,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 from scripts.litai_retained_source_delta import tree
-from scripts.litai_retained_source_manifest import check_git_members
+from scripts.litai_retained_source_manifest import check_git_members, ownership_prefixes
 
 
 @dataclass(frozen=True)
@@ -64,6 +64,33 @@ class ManifestCustodyTest(unittest.TestCase):
                 self.check(members, self.directories)
         with self.assertRaisesRegex(ValueError, "retained directories"):
             self.check((self.member,), (*self.directories, "tests/extra"))
+
+
+class ManifestOwnershipTest(unittest.TestCase):
+    def test_most_specific_owner_and_literal_framework_boundaries(self):
+        policy = {
+            "owners": {
+                "frontend": ["src/"],
+                "isa": ["src/nanoisa/"],
+                "native": ["src/nanoisa/nvm2c"],
+            },
+            "file_prefixes": ["src/nanoisa/nvm2c"],
+            "fallback_owner": "distribution",
+        }
+        nodes = {
+            "README.md", "src", "src/lexer.c", "src_addon.c", "src/nanoisa",
+            "src/nanoisa/verify.c", "src/nanoisa/nvm2c_emit.c",
+        }
+        self.assertEqual(ownership_prefixes(nodes, policy), {
+            "README.md": "distribution",
+            "src": "frontend",
+            "src/nanoisa": "isa",
+            "src/nanoisa/nvm2c_emit.c": "native",
+            "src_addon.c": "distribution",
+        })
+        policy["owners"]["frontend"].append("src/nanoisa/")
+        with self.assertRaisesRegex(ValueError, "ambiguous retained Component ownership"):
+            ownership_prefixes(nodes, policy)
 
 
 if __name__ == "__main__":

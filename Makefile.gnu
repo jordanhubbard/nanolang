@@ -7535,7 +7535,8 @@ litai-sdlc-verify:
 test-quick test-units: test-litai-sdlc
 test-litai-sdlc:
 	python3 -m unittest -v tests.test_litai_sdlc \
-		tests.test_litai_retained_source_delta tests.test_litai_retained_source_manifest
+		tests.test_litai_retained_source_delta tests.test_litai_retained_source_manifest \
+		tests.test_litai_retained_cases
 
 .PHONY: test-one-ir-product-invariants
 # I attach this to test-quick too, because my hosted CI runs test-quick and not test-units; it takes under a second.

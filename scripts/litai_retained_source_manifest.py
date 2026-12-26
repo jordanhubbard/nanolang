@@ -8,6 +8,7 @@ import hashlib
 import json
 import subprocess
 import sys
+from dataclasses import replace
 from pathlib import Path, PurePosixPath
 
 from scripts.litai_retained_source_delta import ROOT, git, resolve_commit, tree
@@ -32,6 +33,7 @@ ROOT_ROLES = {
     "userguide": "docs-definition",
 }
 GIT_MODES = {"100644": 0o644, "100755": 0o755}
+OWNERSHIP_PATH = "literate/source-ownership.json"
 
 
 def require_membership(label, expected, actual):
@@ -74,6 +76,66 @@ def check_git_members(root, entries, manifest):
             raise ValueError("I could not read my retained Git blobs")
 
 
+def ownership_prefixes(nodes, policy):
+    """I emit a literal framework path only when ownership changes at that node."""
+    file_prefixes = set(policy["file_prefixes"])
+    rules = [
+        (rule.rstrip("/"), owner, rule.endswith("/"), rule in file_prefixes)
+        for owner, prefixes in policy["owners"].items()
+        for rule in prefixes
+    ]
+    selected = {}
+    boundaries = {}
+    for path in sorted(nodes):
+        matches = [
+            (len(prefix), owner)
+            for prefix, owner, is_prefix, is_file_prefix in rules
+            if path == prefix or (is_prefix and path.startswith(prefix + "/"))
+            or (is_file_prefix and path.startswith(prefix))
+        ]
+        depth, owner = max(matches, default=(0, policy["fallback_owner"]))
+        if any(length == depth and candidate != owner for length, candidate in matches):
+            raise ValueError(f"I found ambiguous retained Component ownership at {path}")
+        selected[path] = owner
+        if selected.get(path.rpartition("/")[0]) != owner:
+            boundaries[path] = owner
+    return boundaries
+
+
+def bind_component_ownership(root, commit, manifest):
+    from literate_ai.adapters.component_lock_application import current_project_component_lock_bindings
+    from literate_ai.contracts.retained_component_ownership import (
+        RetainedComponentOwner,
+        require_registered_retained_owners,
+    )
+    from literate_ai.projects import load_project
+
+    policy = json.loads(git(root, "show", f"{commit}:{OWNERSHIP_PATH}"))
+    if policy["schema"] != "nanolang/source-preservation-policy@1":
+        raise ValueError("I require my reviewed source ownership policy")
+    bindings = current_project_component_lock_bindings(load_project(root))
+    revisions = {}
+    for lock, _ in bindings:
+        revision = next(node.revision for node in lock.nodes if node.revision.identity == lock.root_revision)
+        key = revision.coordinate.name
+        if revision.coordinate.namespace != "nanolang" or key in revisions:
+            raise ValueError(f"I require a unique locked NanoLang Component for {key}")
+        revisions[key] = revision
+    expected = {*policy["owners"], policy["fallback_owner"]}
+    require_membership("locked Components", expected, revisions.keys())
+    nodes = set(manifest.directories) | {member.path for member in manifest.members}
+    owners = tuple(
+        RetainedComponentOwner(path, revisions[name].coordinate, revisions[name].authoring_identity)
+        for path, name in ownership_prefixes(nodes, policy).items()
+    )
+    # The retained planner reopens the same canonical catalog when it consumes
+    # this manifest. Check those references before emitting the authoring input.
+    catalog = bindings[0][1]
+    require_registered_retained_owners(owners, catalog.authorings)
+    catalog.require_unchanged()
+    return replace(manifest, component_ownership=owners)
+
+
 def observe(root, commit):
     from literate_ai.adapters.retained_project_inputs import discover_retained_project_inputs
     from literate_ai.contracts.retained_project import RetainedProjectLimits
@@ -89,6 +151,7 @@ def observe(root, commit):
     limits = RetainedProjectLimits(100_000, 128 * 1024**2, 2 * 1024**3)
     executables = tuple(sorted(path for path, (mode, _) in entries.items() if mode == "100755"))
     manifest = discover_retained_project_inputs(root, roots, limits, executable_paths=executables)
+    manifest = bind_component_ownership(root, commit, manifest)
     check_git_members(root, entries, manifest)
     if resolve_commit(root, "HEAD") != commit:
         raise ValueError("I found a different HEAD after observing the retained source")
@@ -116,7 +179,7 @@ def main():
                 raise ValueError("I found a retained manifest different from the prior observation")
         else:
             print(json.dumps(manifest.to_dict(), indent=2, sort_keys=True))
-    except (DriverError, ImportError, OSError, ValueError, subprocess.CalledProcessError) as error:
+    except (DriverError, RuntimeError, ImportError, OSError, ValueError, subprocess.CalledProcessError) as error:
         print(f"I could not observe retained source. {error}", file=sys.stderr)
         return 1
     print(f"I verified {len(manifest.members)} retained files at {commit}, {manifest.identity.uri}",
