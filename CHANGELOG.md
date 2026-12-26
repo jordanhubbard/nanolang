@@ -5281,6 +5281,7 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T16:13:01Z] I preserve imported extern record annotations and C ABI names beside opaque declarations in either load order (#1835) (task:01a2adcd, by:Software Engineer/software_engineer)
 - [2026-12-25T16:15:39Z] I restore self-hosted enum arithmetic inference and reconcile all 64 historical JUnit cases with their replay contracts (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T16:11:59Z] I retain dependency evidence for long Darwin shared links and exercise exact cache-generation reuse (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-26T04:11:09Z] I verify my hosted Linux and Apple opaque parser and C unit receipts and record the remaining corpus failures (#1098). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T18:49:32Z] I reconcile my work branch with main and preserve both changelog histories (#1839). (task:01a2ae87, by:Software Engineer/software_engineer)
 
 - [2026-12-25T13:33:32Z] I bind nominal annotations in the declared module namespace and restore the borrowed owner after binding (#1145). (task:01a274ef, by:Software Engineer/software_engineer)
@@ -5292,6 +5293,10 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T23:04:56Z] I check the nominal match-arm diagnostic before shadow execution or native output publication (#1841). (task:01a2af70, by:Software Engineer/software_engineer)
 - [2026-12-26T00:52:56Z] I make SQLite and example foreign calls explicit, restore typed list operations, and retain distinct playlist paths (#1842). (task:01a2afcc, by:Software Engineer/software_engineer)
 - [2026-12-26T03:00:18Z] I restore my user guide snippet gate by putting its direct argument reads inside explicit unsafe blocks (#1844). (task:01a2b047, by:Software Engineer/software_engineer)
+- [2026-12-26T03:29:38Z] I bind my legacy Forth terminal probe in NanoVM and test the no-argument demo and PTY REPL (#1843). (task:01a2afe8, by:Software Engineer/software_engineer)
 - [2026-12-26T03:28:32Z] I keep my embedded managed runtime byte-stable in Git checkouts and rerun SDL extern qualification when checkout attributes change (#1845). (task:01a2af18, by:Software Engineer/software_engineer)
 - [2026-12-26T04:10:04Z] I verify my original bootstrap checksums before runtime format qualification and retain paired Linux and Darwin receipts. (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-26T04:31:00Z] I use my existing CMD_TIMEOUT budget for the six reported fixture compiler setups and test their standalone defaults (#1065). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-26T04:15:56Z] I record my byte-stable Git checkout and integrated Windows ARM64 SDL verification (#1845). (task:01a2b087, by:Software Engineer/software_engineer)
+- [2026-12-26T04:39:19Z] I test fresh Stage 1 bootstraps from long checkouts and verify that NanoISA retains long import names (#1055). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-26T05:41:10Z] I distinguish seed-only format results from fresh-stage qualification and use my selected Clang for translator function-type checks (#1097). (task:01a274ef, by:Software Engineer/software_engineer)
