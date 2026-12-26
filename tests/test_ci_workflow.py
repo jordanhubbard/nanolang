@@ -106,7 +106,12 @@ class CIWorkflowTests(unittest.TestCase):
             (ROOT / ".github/workflows/retirement-qualification.yml").read_text(encoding="utf-8"),
             Loader=yaml.BaseLoader,
         )
-        steps = {step["name"]: step for step in workflow["jobs"]["retirement"]["steps"] if "name" in step}
+        retirement_steps = workflow["jobs"]["retirement"]["steps"]
+        artifact_names = [step["with"]["name"] for step in retirement_steps
+                          if step.get("uses", "").startswith("actions/upload-artifact@")]
+        self.assertEqual(len(artifact_names), len(set(artifact_names)))
+        self.assertEqual(sum(name.startswith("qualification-bootstrap-") for name in artifact_names), 1)
+        steps = {step["name"]: step for step in retirement_steps if "name" in step}
         bootstrap = steps["Build and verify fresh compiler generations"]
         affine = steps["Qualify affine identity with sanitized native products"]
         guard = steps["Verify unchanged source and compiler providers"]
