@@ -442,6 +442,28 @@ checks in that gate.
   - [x] On Linux I pass eight focused methods each through my C routes and my C-created Nano compiler. I verify the original fixture, exact output and both opcodes, and execute malformed-call checks with prior-output preservation.
 - [ ] I run the unchanged translator, C parser and checker units, and alias gates. I retain integrated Linux and Darwin evidence and the original four-route corpus under #1081.
 
+## My structured reconstruction qualification (#999)
+
+- [x] I qualify closed scalar pretest returns on Linux through NanoVirt and
+  the retained Stage 1 and Stage 2 compilers at `9e90af657`. I compare the
+  verified original VM module with reconstructed C and NanoLang on zero,
+  one and multiple iterations through nested control. My original modules
+  round-trip through canonical assembly byte for byte. I retain the assembled
+  terminal-body and arbitrary-graph refusal controls.
+- [ ] Under [#1849](https://github.com/jordanhubbard/nanolang/issues/1849) I
+  reconcile my ordinary self-hosted scalar formal tags for #999. My seed
+  built from `cdfa774809aa` runs the typed pretest fixture in NanoVM with exit
+  42 but serializes `walk(start: int, limit: int, stop: bool)` as
+  `.parameters 1 void void void`. My verifier-backed facts reader refuses
+  it before publication. I preserve the exact declared tags at the producer
+  and qualify the resulting module independently of the closed, zero-formal
+  loop cases.
+- [x] I link the paired #1756 ownership regression receipts from my
+  [required-scope map](NANOISA_RECONSTRUCTION_REQUIRED_SCOPE_MAP.md).
+- [ ] I qualify the original selections and the new closed scalar test with
+  fresh Stage 1 and Stage 2 on the exact v5.2.0 candidate on Linux and Darwin
+  under M3.2. I require linked ownership and verifier-profile transport under M3.3.
+
 ## My compiler import budget on main
 
 - [x] Under [#1102](https://github.com/jordanhubbard/nanolang/issues/1102) I port my exact bare `byte` alias to the team source parser and checker. In [fresh run 42468190057](https://github.com/jordanhubbard/nanolang/actions/runs/42468190057), both original C routes pass the unchanged `test_u8_basic.nano`, and both fresh stages treat the declared `byte` local as a nominal record. I preserve qualified names, function identity, array storage, literal range checks and computed narrowing. My parser and checker shadows and six native checker production cases pass with my 120-second qualification setting. My first local native checker and source CLI builds hit the default shadow deadline, which I track under #1298.
