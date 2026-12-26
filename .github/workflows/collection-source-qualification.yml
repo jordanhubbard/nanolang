@@ -193,7 +193,7 @@ jobs:
           "$CC" --version > .test_output/collection-qualification/compiler.txt
           make -f Makefile.gnu -j2 CC="$CC" bootstrap3 nano_virt nano_vm nvm2c nvm2c-runtime \
             2>&1 | tee .test_output/collection-qualification/bootstrap.log
-          shasum -a 256 bin/{nanoc_c,nano_virt,nano_vm,nvm2c,nanoisa,nano_aot_runtime.o,nanoc_seed.nvm,nanoc_stage{1,2},nanoc_stage{1,2}.nvm} \
+          shasum -a 256 bin/{nanoc_c,nano_virt,nano_vm,nvm2c,nanoisa,nano_aot_runtime.o,nanoc_bootstrap.json,nanoc_seed.nvm,nanoc_stage{1,2},nanoc_stage{1,2}.nvm} \
             tests/test_hashmap_set_advanced.nano tests/test_async.nano tests/test_casting.nano tests/unit/test_match_orpatterns.nano \
             tests/test_stdlib_arrays.nano tests/test_stdlib_strings.nano tests/test_symbol_scoping.nano tests/test_top_level_constants.nano \
             tests/test_array_search_reverse.nano tests/test_dynamic_arrays.nano tests/test_opaque_basic.nano \
@@ -239,6 +239,72 @@ jobs:
             obj/bootstrap-nanoisa/run-*/manifest.json
             obj/bootstrap-nanoisa/run-*/*.log
             tests/test_hashmap_set_advanced.nano
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Qualify grouped matches through both producers and both fresh stages
+        if: always() && steps.bootstrap.outcome != 'skipped'
+        env:
+          BOOTSTRAP_OUTCOME: ${{ steps.bootstrap.outcome }}
+        run: |
+          set -o pipefail
+          export NANO_NATIVE_TEST_CC="$CC"
+          evidence=.test_output/collection-qualification
+          if [[ "$BOOTSTRAP_OUTCOME" == success ]]; then
+            shasum -c "$evidence/products.sha256" | tee "$evidence/match-or-entry-products.log" || exit 1
+          fi
+          status=0
+          if make -f Makefile.gnu -j2 CC="$CC" bin/nanoc_c nano_virt nano_vm nvm2c nvm2c-runtime \
+              2>&1 | tee "$evidence/match-or-seed-build.log"; then
+            python3 -m unittest -v tests.test_match_or_source_contracts.CSeedOrPatternContracts \
+              2>&1 | tee "$evidence/match-or-seed.log" || status=1
+          else
+            status=1
+          fi
+          if env -u NANO_SHADOW_TIMEOUT_SECONDS NANO_SHADOW_TRACE=1 \
+              make -f Makefile.gnu -j2 CC="$CC" bin/nanoc_match_or_source \
+              2>&1 | tee "$evidence/match-or-source-build.log"; then
+            python3 -m unittest -v tests.test_match_or_source_contracts.SourceOrPatternContracts \
+              2>&1 | tee "$evidence/match-or-source.log" || status=1
+            python3 -m unittest -v tests.test_uppercase_condition_contracts.SourceUppercaseConditions \
+              2>&1 | tee "$evidence/uppercase-source.log" || status=1
+          else
+            status=1
+          fi
+          if [[ "$BOOTSTRAP_OUTCOME" == success ]]; then
+            shasum -c "$evidence/products.sha256" | tee "$evidence/match-or-stage-products.log" || exit 1
+            for stage in 1 2; do
+              NANO_SHADOW_TIMEOUT_SECONDS=120 NANO_MATCH_OR_COMPILER="$PWD/bin/nanoc_stage$stage" \
+                python3 -m unittest -v tests.test_match_or_source_contracts.SourceOrPatternContracts \
+                2>&1 | tee "$evidence/match-or-stage$stage.log" || status=1
+            done
+          fi
+          exit "$status"
+
+      - name: Run bootstrap and match component gates
+        if: always() && steps.bootstrap.outcome != 'skipped'
+        run: |
+          set -o pipefail
+          export NANO_NATIVE_TEST_CC="$CC"
+          make -f Makefile.gnu -j2 -k CC="$CC" \
+            test-bootstrap-components test-cseed-match-totality test-match-coverage-metadata test-nanovirt \
+            2>&1 | tee .test_output/collection-qualification/match-or-components.log
+
+      - name: Retain grouped match qualification evidence
+        if: always() && steps.bootstrap.outcome != 'skipped'
+        uses: actions/upload-artifact@v4
+        with:
+          name: match-or-source-${{ matrix.os }}-${{ github.sha }}
+          path: |
+            .test_output/collection-qualification/revision.txt
+            .test_output/collection-qualification/products.sha256
+            .test_output/collection-qualification/match-or-*.log
+            .test_output/collection-qualification/uppercase-source.log
+            .test_output/match-or-*/**/*.json
+            .test_output/match-or-*/**/*.jsonl
+            .test_output/match-or-*/**/*.stdout
+            .test_output/match-or-*/**/*.stderr
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 30
@@ -740,50 +806,6 @@ jobs:
             shasum -c .test_output/collection-qualification/products.sha256 \
               | tee .test_output/collection-qualification/products-verified.log
           fi
-
-      - name: Qualify grouped matches through both producers and both fresh stages
-        if: always() && steps.bootstrap.outcome != 'skipped'
-        env:
-          BOOTSTRAP_OUTCOME: ${{ steps.bootstrap.outcome }}
-        run: |
-          set -o pipefail
-          export NANO_NATIVE_TEST_CC="$CC"
-          evidence=.test_output/collection-qualification
-          status=0
-          if make -f Makefile.gnu -j2 CC="$CC" bin/nanoc_c nano_virt nano_vm nvm2c nvm2c-runtime \
-              2>&1 | tee "$evidence/match-or-seed-build.log"; then
-            python3 -m unittest -v tests.test_match_or_source_contracts.CSeedOrPatternContracts \
-              2>&1 | tee "$evidence/match-or-seed.log" || status=1
-          else
-            status=1
-          fi
-          if env -u NANO_SHADOW_TIMEOUT_SECONDS NANO_SHADOW_TRACE=1 \
-              make -f Makefile.gnu -j2 CC="$CC" bin/nanoc_match_or_source \
-              2>&1 | tee "$evidence/match-or-source-build.log"; then
-            python3 -m unittest -v tests.test_match_or_source_contracts.SourceOrPatternContracts \
-              2>&1 | tee "$evidence/match-or-source.log" || status=1
-            python3 -m unittest -v tests.test_uppercase_condition_contracts.SourceUppercaseConditions \
-              2>&1 | tee "$evidence/uppercase-source.log" || status=1
-          else
-            status=1
-          fi
-          if [[ "$BOOTSTRAP_OUTCOME" == success ]]; then
-            for stage in 1 2; do
-              NANO_SHADOW_TIMEOUT_SECONDS=120 NANO_MATCH_OR_COMPILER="$PWD/bin/nanoc_stage$stage" \
-                python3 -m unittest -v tests.test_match_or_source_contracts.SourceOrPatternContracts \
-                2>&1 | tee "$evidence/match-or-stage$stage.log" || status=1
-            done
-          fi
-          exit "$status"
-
-      - name: Run bootstrap and match component gates
-        if: always() && steps.bootstrap.outcome != 'skipped'
-        run: |
-          set -o pipefail
-          export NANO_NATIVE_TEST_CC="$CC"
-          make -f Makefile.gnu -j2 -k CC="$CC" \
-            test-bootstrap-components test-cseed-match-totality test-match-coverage-metadata test-nanovirt \
-            2>&1 | tee .test_output/collection-qualification/match-or-components.log
 
       - name: Qualify exact character contracts through both producers and both fresh stages
         if: always() && steps.bootstrap.outcome != 'skipped'
