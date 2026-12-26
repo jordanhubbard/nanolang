@@ -769,10 +769,8 @@ jobs:
           export NANO_NATIVE_TEST_CC="$CC"
           evidence=.test_output/collection-qualification
           shasum -c "$evidence/products.sha256" | tee "$evidence/array-sort-entry-products.log"
-          # I run the same suite as test-array-sort-fresh with my already qualified stages.
           status=0
-          python3 -m unittest -v tests.test_array_sort_contracts.Stage1SortContracts \
-            tests.test_array_sort_contracts.Stage2SortContracts \
+          make -f Makefile.gnu CC="$CC" test-array-sort-installed \
             2>&1 | tee "$evidence/array-sort-fresh.log" || status=$?
           shasum -c "$evidence/products.sha256" | tee "$evidence/array-sort-exit-products.log"
           exit "$status"
@@ -790,7 +788,7 @@ jobs:
         run: |
           set -o pipefail
           export NANO_NATIVE_TEST_CC="$CC"
-          make -f Makefile.gnu -j2 CC="$CC" test-byte-conversion-stages \
+          make -f Makefile.gnu -j2 CC="$CC" test-byte-conversion-installed \
             2>&1 | tee .test_output/collection-qualification/byte-conversion-stages.log
 
       - name: Verify environment contracts through both fresh stages
