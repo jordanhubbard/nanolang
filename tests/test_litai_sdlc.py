@@ -77,6 +77,7 @@ class PinTests(unittest.TestCase):
     def test_byte_bound_litai_files_stay_lf_on_every_checkout(self):
         attrs = (ROOT / ".gitattributes").read_text(encoding="utf-8").splitlines()
         self.assertIn("litai/** text eol=lf", attrs)
+        self.assertIn("literate/** text eol=lf", attrs)
         self.assertIn("tools/litai/** text eol=lf", attrs)
 
     def test_litai_refusal_on_stderr_is_read_not_masked(self):
@@ -112,6 +113,11 @@ class AdoptionTests(unittest.TestCase):
         proj = json.loads((ROOT / "litai" / "literate.project.json").read_text(encoding="utf-8"))
         self.assertEqual(proj["project_id"], "nanolang")
         self.assertEqual(proj["framework_directory"], "litai")
+        component_root, = proj["component_roots"]
+        locks = {path.parent.name for path in (ROOT / component_root).glob("*/component.lock.json")}
+        self.assertEqual(locks, {
+            "bootstrap", "distribution", "frontend", "isa", "libraries", "native", "qualification", "vm",
+        })
         rel_src, _, rel_frag = proj["repository_policy"]["release_engineer_source"].partition("#")
         self.assertEqual((rel_src, rel_frag), ("skills/releasing/SKILL.md", "releasing"))
         self.assertRegex((ROOT / rel_src).read_text(encoding="utf-8"), r"(?m)^# Releasing$")

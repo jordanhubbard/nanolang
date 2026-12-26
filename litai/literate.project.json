@@ -4,11 +4,19 @@
   "version": "5.2.0",
   "profile": "canonical",
   "agent_skill": "litai/SKILL.md",
-  "component_roots": [],
+  "component_roots": [
+    "literate/components"
+  ],
   "flavor_roots": [],
-  "skill_roots": [],
-  "workflow_roots": [],
-  "routing_roots": [],
+  "skill_roots": [
+    "literate/skills"
+  ],
+  "workflow_roots": [
+    "literate/workflows"
+  ],
+  "routing_roots": [
+    "literate/routing"
+  ],
   "documentation_roots": [
     "litai/docs"
   ],

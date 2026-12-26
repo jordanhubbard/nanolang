@@ -7534,7 +7534,8 @@ litai-sdlc-verify:
 # I check the pin, the plan, the workflow, receipts and the verifier without network access.
 test-quick test-units: test-litai-sdlc
 test-litai-sdlc:
-	python3 -m unittest -v tests.test_litai_sdlc
+	python3 -m unittest -v tests.test_litai_sdlc \
+		tests.test_litai_retained_source_delta tests.test_litai_retained_source_manifest
 
 .PHONY: test-one-ir-product-invariants
 # I attach this to test-quick too, because my hosted CI runs test-quick and not test-units; it takes under a second.
