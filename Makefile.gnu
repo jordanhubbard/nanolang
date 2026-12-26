@@ -3089,9 +3089,13 @@ test-verify-all-programs: nano_virt nano_vm test-verify-only
 	@bash tests/test_verify_all_programs.sh
 
 .PHONY: test-vm-examples
-test-vm-examples: nano_virt nano_vm nano_forth $(COMPILER) test-dispatch-callbacks test-mixer-callbacks
+test-vm-examples: nano_virt nano_vm nano_forth $(COMPILER) test-dispatch-callbacks test-mixer-callbacks test-forth-interpreter-terminal
 	@python3 tests/test_vm_example_reporting.py
 	@bash tests/test_vm_examples_coverage.sh
+
+.PHONY: test-forth-interpreter-terminal
+test-forth-interpreter-terminal: nano_virt nano_vm
+	python3 -m unittest -v tests.test_forth_interpreter_terminal
 
 # Ring-buffer unit tests (no compiler or VM required)
 .PHONY: test-ringbuf
@@ -4371,6 +4375,11 @@ BOOTSTRAP_TOOL_BINARIES = $(addprefix $(BIN_DIR)/,nano_virt nano_vm nanoisa nvm2
 
 bootstrap1: $(SENTINEL_BOOTSTRAP1)
 
+.PHONY: test-long-path-bootstrap
+LONG_PATH_BOOTSTRAP_JOBS ?= 4
+test-long-path-bootstrap:
+	python3 scripts/qualify_long_path_bootstrap.py --make "$(MAKE_COMMAND)" --jobs "$(LONG_PATH_BOOTSTRAP_JOBS)"
+
 $(SENTINEL_BOOTSTRAP1): $(SENTINEL_BOOTSTRAP0) $(MODULE_INDEX) $(SELFHOST_SOURCES) Makefile.gnu $(BOOTSTRAP_NANOISA_INPUTS) $(BOOTSTRAP_TOOL_BINARIES) | nano_virt nano_vm nanoisa_dump nvm2c nvm2c-runtime
 	@rm -f $(SENTINEL_BOOTSTRAP1) $(SENTINEL_BOOTSTRAP2) $(SENTINEL_BOOTSTRAP3)
 	@$(BOOTSTRAP_ENV) $(BOOTSTRAP_NANOISA) stage1 --timeout $(BOOTSTRAP_NANOISA_TIMEOUT)
@@ -4733,6 +4742,7 @@ help:
 	@echo "  make build              - Build compiler (3-stage bootstrap)"
 	@echo "  make vm                 - Build NanoISA VM backend (nano_virt, nano_vm, nano_cop, nano_vmd, nanoisa, nvm2c)"
 	@echo "  make bootstrap          - TRUE 3-stage bootstrap (GCC-style)"
+	@echo "  make test-long-path-bootstrap - I build Stage 1 from a fresh long-path checkout of HEAD"
 	@echo "  make test               - Build + run all tests (auto-detect best compiler)"
 	@echo "  make test-github        - Run tests; on failures, auto-create/update GitHub issues"
 	@echo ""
@@ -5077,11 +5087,12 @@ $(BIN_DIR)/nanoc_match_or_source: $(COMPILER_C) $(SELFHOST_SOURCES) | $(BIN_DIR)
 test-match-or-source-contracts: $(BIN_DIR)/nanoc_match_or_source nano_virt nano_vm nvm2c nvm2c-runtime
 	@python3 -m unittest -v tests.test_match_or_source_contracts
 
-.PHONY: test-byte-conversion-cseed test-byte-conversion-stages
+.PHONY: test-byte-conversion-cseed test-byte-conversion-stages test-byte-conversion-installed
 test-byte-conversion-cseed: stage1 nano_virt nano_vm nvm2c nvm2c-runtime nanoisa_dump
 	python3 -m unittest -v tests.test_byte_conversion_contracts.CSeedByteConversion tests.test_byte_conversion_contracts.NativeByteConversionRefusals
 
 test-byte-conversion-stages: bootstrap3 nano_virt nano_vm nvm2c nvm2c-runtime
+test-byte-conversion-stages test-byte-conversion-installed:
 	NANO_BYTE_COMPILER=$(CURDIR)/$(NANOC_STAGE1) python3 -m unittest -v tests.test_byte_conversion_contracts.SourceByteConversion
 	NANO_BYTE_COMPILER=$(CURDIR)/$(NANOC_STAGE2) python3 -m unittest -v tests.test_byte_conversion_contracts.SourceByteConversion
 
@@ -5175,7 +5186,7 @@ test-array-arithmetic-fresh: bootstrap3 nano_vm nvm2c nvm2c-runtime nanoisa_dump
 	NANO_ARRAY_ARITHMETIC_COMPILER=$(CURDIR)/$(NANOC_STAGE2) python3 -m unittest -v tests.test_array_arithmetic_contracts.NanoSourceArrayArithmetic
 
 # I exercise my original sorting fixture through both seeds and my Nano source compiler.
-.PHONY: test-array-sort-cseed test-array-sort-contracts test-array-sort-fresh test-array-sort-checker
+.PHONY: test-array-sort-cseed test-array-sort-contracts test-array-sort-fresh test-array-sort-installed test-array-sort-checker
 test-array-sort-cseed: $(COMPILER_C) nano_virt nano_vm nvm2c nvm2c-runtime
 	@python3 -m unittest -v tests.test_array_sort_contracts.CSeedSortContracts
 
@@ -5183,6 +5194,7 @@ test-array-sort-contracts: test-array-sort-cseed $(BIN_DIR)/nanoc_match_or_sourc
 	@python3 -m unittest -v tests.test_array_sort_contracts.NanoSourceSortContracts tests.test_array_sort_contracts.RawSortContracts
 
 test-array-sort-fresh: bootstrap3 nano_virt nano_vm nvm2c nvm2c-runtime
+test-array-sort-fresh test-array-sort-installed:
 	@python3 -m unittest -v tests.test_array_sort_contracts.Stage1SortContracts \
 		tests.test_array_sort_contracts.Stage2SortContracts
 

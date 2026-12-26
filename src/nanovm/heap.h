@@ -51,6 +51,14 @@ struct VmString {
     char data[];         /* Flexible array member */
 };
 
+/* Binary string: length-aware, reference counted, preserves embedded NULs */
+struct VmBString {
+    VmHeapHeader header;
+    uint32_t length;
+    bool is_utf8;
+    uint8_t data[];      /* Flexible array member (length + 1, data[length] = 0) */
+};
+
 /* Array: dynamic, growable.
  *
  * Homogeneous arrays of the non-reference primitive element types
@@ -219,6 +227,15 @@ bool vmstring_contains(VmString *haystack, VmString *needle);
  * needle is not present. An empty needle matches at offset 0. */
 int64_t vmstring_find(VmString *haystack, VmString *needle);
 VmString *vmstring_char_at(VmHeap *heap, VmString *s, uint32_t index);
+
+/* Binary string allocation & operations */
+VmBString *vm_bstring_new(VmHeap *heap, const uint8_t *data, uint32_t length);
+VmBString *vm_bstring_concat(VmHeap *heap, const VmBString *a, const VmBString *b);
+VmBString *vm_bstring_substr(VmHeap *heap, const VmBString *s, int64_t start, int64_t len);
+bool vm_bstring_equal(const VmBString *a, const VmBString *b);
+bool vm_bstring_validate_utf8(VmBString *s);
+int64_t vm_bstring_utf8_length(const VmBString *s);
+int64_t vm_bstring_utf8_char_at(const VmBString *s, int64_t char_index);
 
 /* Array allocation */
 VmArray *vm_array_new(VmHeap *heap, uint8_t elem_type, uint32_t initial_capacity);
