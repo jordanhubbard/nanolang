@@ -5145,3 +5145,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T07:30:51Z] I preserve exact byte-string conversion through source lowering and owned native storage (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T07:35:43Z] I retain standalone bang tokens and canonical unary negation in my source compiler (#1108). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T07:35:18Z] I preserve exact array_sort element types and detached native results in my source routes (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-26T04:13:53Z] Pass the validated operand array type instead of coarse "array" when lowering vm_array_sort in Nano source codegen so non-literal array<float> operands satisfy the float-array guard (#1109). (task:01a274ef, by:Software Engineer/software_engineer)

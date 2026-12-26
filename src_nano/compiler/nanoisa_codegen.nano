@@ -4392,7 +4392,11 @@ fn nisa_emit_host_call(parser: Parser, call: ASTCall, symbol: string) -> string 
     let mut arguments: string = ""
     for position in (range 0 call.arg_count) {
         let argument: ASTStmtRef = (parser_get_call_arg parser (+ call.arg_start position))
-        set arguments (+ arguments (nisa_emit_expected_expr parser argument.node_id argument.node_type (nisa_host_parameter_at symbol position)))
+        let mut expected_type: string = (nisa_host_parameter_at symbol position)
+        if (== symbol "vm_array_sort") {
+            set expected_type (nisa_expr_type parser argument.node_id argument.node_type)
+        }
+        set arguments (+ arguments (nisa_emit_expected_expr parser argument.node_id argument.node_type expected_type))
         if (not nisa_ok) { return "" }
     }
     return (+ arguments (nisa_line_imm "CALL_EXTERN" (int_to_string index)))
@@ -4401,6 +4405,9 @@ shadow nisa_emit_host_call {
     let sorted: string = (nanoisa_emit_nasm "fn main()->int{let values:array<float> = (array_sort [2.5,1.5]) return 0}")
     assert nisa_ok
     assert (str_contains sorted ".import \"\" \"vm_array_sort\" array array")
+    let sorted_local: string = (nanoisa_emit_nasm "fn main()->int{let floats:array<float> = [2.5,1.5] let values:array<float> = (array_sort floats) return 0}")
+    assert nisa_ok
+    assert (str_contains sorted_local ".import \"\" \"vm_array_sort\" array array")
     assert (== (nanoisa_emit_nasm "fn main()->int{(array_sort true) return 0}") "")
     let sort_reset: int = (nisa_reset)
     let bytes: string = (nanoisa_emit_nasm "fn main()->int{let bytes:array<u8> = (bytes_from_string \"Hi\") return (array_length bytes)}")
