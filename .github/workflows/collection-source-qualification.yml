@@ -313,7 +313,10 @@ jobs:
       - name: Apply the source 869 acceptance contract through the four producer routes
         if: always() && steps.bootstrap.outcome == 'success'
         timeout-minutes: 180
-        run: python3 scripts/qualify_collection_corpus.py
+        run: |
+          set -e
+          shasum -a 256 -c .test_output/collection-qualification/products.sha256
+          python3 scripts/qualify_collection_corpus.py
 
       - name: Retain source 869 replay and bootstrap products
         if: always() && steps.bootstrap.outcome != 'skipped'
