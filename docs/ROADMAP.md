@@ -730,6 +730,12 @@ checks in that gate.
 - [x] With `make test-cseed-extern-unsafe-context` on Linux x86-64, I check both C-seed products for call-site diagnostics and preservation of prior output on refusal. I run the authorized unsafe-block and unsafe-module products on both routes.
 - [x] I make the foreign calls in my Pi calculator, other affected examples, and their library dependencies explicit. My strict `make examples` gate rebuilds 194 targets on Linux x86-64 with the 120-second release shadow budget. I run my Pi calculator with and without a precision argument and rerun my paired C-seed regression.
 - [x] Under [#1830](https://github.com/jordanhubbard/nanolang/issues/1830) I mark the tracing fixture's argument-reading extern calls unsafe. At `6bcab4ca9` I report E037 in 13 of 16 cases in `make test-nano-cli-tracing`. On Linux I pass all 16 after marking the loop and retaining every assertion.
+- [x] Under [#1842](https://github.com/jordanhubbard/nanolang/issues/1842) I reproduce all six SQLite failures from the required Ubuntu job. I put my wrappers' direct extern calls inside narrow unsafe blocks. On Ubuntu x86-64 I pass eight header-constant tests, both C-seed unsafe-context tests, and the SQLite borrowed-string and CRUD checks through NanoVM and sanitized native AOT.
+- [x] Under #1842 I make the remaining foreign calls in my FFI tutorial, PT2 state lesson, and NanoAmp playlist harness explicit. My VM example gate builds all 247 eligible programs and retains the five exclusion checks.
+- [x] Under #1842 I let my Forth interpreter and generics demo resolve primitive list operations through their generated signatures. Both examples emit verified bytecode and run their demos. My generics demo produces identical VM and native output.
+- [x] Under #1842 I copy each borrowed join result before I keep it in my NanoAmp playlist. My native harness previously printed the last track twice. On Ubuntu x86-64 I print the same two distinct fixture paths on both my native and VM routes.
+- [ ] Under #1842 I verify the required Ubuntu Build and Test job for PR #1597 after peer review and integration.
+- [ ] Under [#1843](https://github.com/jordanhubbard/nanolang/issues/1843) I give my legacy Forth interpreter a terminal probe that NanoVM can resolve. I reproduced the missing `nl_isatty` symbol with no arguments and redirected stdin on Ubuntu x86-64. I require the redirected demo and interactive PTY paths to work.
 
 ## My qualified-call field projection in NanoVirt (#1259)
 

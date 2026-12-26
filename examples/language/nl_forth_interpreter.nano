@@ -30,15 +30,6 @@ from "modules/std/collections/stringbuilder.nano" import StringBuilder, sb_new, 
 from "modules/readline/readline.nano" import rl_readline, rl_add_history, rl_raw_getline, rl_hit_eof
 module "modules/forth_see/forth_see.nano"
 
-extern fn list_int_new() -> int64_t
-extern fn list_int_push(list: int64_t, value: int) -> void
-extern fn list_int_get(list: int64_t, index: int) -> int
-extern fn list_int_set(list: int64_t, index: int, value: int) -> void
-extern fn list_int_length(list: int64_t) -> int
-extern fn list_string_new() -> int64_t
-extern fn list_string_push(list: int64_t, value: string) -> void
-extern fn list_string_get(list: int64_t, index: int) -> string
-extern fn list_string_length(list: int64_t) -> int
 extern fn file_read(_path: string) -> string
 extern fn nl_isatty(_fd: int) -> int
 extern fn get_argc() -> int
