@@ -45,6 +45,7 @@ shadow opl_parse_err {
     let e: OplError = OplError { code: "E", msg: "m", loc: OplLoc { line: 1, col: 1 }, path: "" }
     let r: OplParseResult = (opl_parse_err e)
     assert (not r.ok)
+    (free r.ast)
 }
 
 fn tok_kind(t: OplTokensResult, i: int) -> int { return (at t.kinds i) }
@@ -96,24 +97,24 @@ fn jp_err(e: OplError, pos: int) -> JsonPos {
 fn expr_lit_null(line: int, col: int) -> Json {
     let o: Json = (new_object)
     (opl_json_set_str o "kind" "lit")
-    (opl_json_obj_set o "v" (new_null))
-    (opl_json_obj_set o "loc" (opl_json_loc line col))
+    (opl_json_set_owned o "v" (new_null))
+    (opl_json_set_owned o "loc" (opl_json_loc line col))
     return o
 }
 
 fn expr_lit_int(v: int, line: int, col: int) -> Json {
     let o: Json = (new_object)
     (opl_json_set_str o "kind" "lit")
-    (opl_json_obj_set o "v" (new_int v))
-    (opl_json_obj_set o "loc" (opl_json_loc line col))
+    (opl_json_set_owned o "v" (new_int v))
+    (opl_json_set_owned o "loc" (opl_json_loc line col))
     return o
 }
 
 fn expr_lit_str(v: string, line: int, col: int) -> Json {
     let o: Json = (new_object)
     (opl_json_set_str o "kind" "lit")
-    (opl_json_obj_set o "v" (new_string v))
-    (opl_json_obj_set o "loc" (opl_json_loc line col))
+    (opl_json_set_owned o "v" (new_string v))
+    (opl_json_set_owned o "loc" (opl_json_loc line col))
     return o
 }
 
@@ -121,7 +122,7 @@ fn expr_id(name: string, line: int, col: int) -> Json {
     let o: Json = (new_object)
     (opl_json_set_str o "kind" "id")
     (opl_json_set_str o "name" name)
-    (opl_json_obj_set o "loc" (opl_json_loc line col))
+    (opl_json_set_owned o "loc" (opl_json_loc line col))
     return o
 }
 
@@ -131,7 +132,7 @@ fn expr_bin(op: string, a: Json, b: Json, line: int, col: int) -> Json {
     (opl_json_set_str o "op" op)
     (opl_json_obj_set o "a" a)
     (opl_json_obj_set o "b" b)
-    (opl_json_obj_set o "loc" (opl_json_loc line col))
+    (opl_json_set_owned o "loc" (opl_json_loc line col))
     return o
 }
 
@@ -189,7 +190,10 @@ fn parse_expr_simple(t: OplTokensResult, pos: int) -> JsonPos {
             (free a.value)
             return b
         } else {}
-        return (jp_ok (expr_bin "!=" a.value b.value op_line op_col) b.pos)
+        let expr: Json = (expr_bin "!=" a.value b.value op_line op_col)
+        (free a.value)
+        (free b.value)
+        return (jp_ok expr b.pos)
     } else {}
 
     if (== opk OplTokKind.EQEQ) {
@@ -200,7 +204,10 @@ fn parse_expr_simple(t: OplTokensResult, pos: int) -> JsonPos {
             (free a.value)
             return b
         } else {}
-        return (jp_ok (expr_bin "==" a.value b.value op_line op_col) b.pos)
+        let expr: Json = (expr_bin "==" a.value b.value op_line op_col)
+        (free a.value)
+        (free b.value)
+        return (jp_ok expr b.pos)
     } else {}
 
     return a
@@ -250,7 +257,7 @@ fn parse_param_list(t: OplTokensResult, pos_in: int, decl_col: int) -> JsonPos {
 
         let p: Json = (new_object)
         (opl_json_set_str p "name" pname)
-        (opl_json_obj_set p "type" (parse_type_obj tname))
+        (opl_json_set_owned p "type" (parse_type_obj tname))
 
         if (== (tok_kind t pos) OplTokKind.EQ) {
             set pos (+ pos 1)
@@ -261,14 +268,14 @@ fn parse_param_list(t: OplTokensResult, pos_in: int, decl_col: int) -> JsonPos {
                 (free out)
                 return dv
             } else {}
-            (opl_json_obj_set p "default" dv.value)
+            (opl_json_set_owned p "default" dv.value)
             set pos dv.pos
         } else {
-            (opl_json_obj_set p "default" (new_null))
+            (opl_json_set_owned p "default" (new_null))
         }
 
-        (opl_json_obj_set p "loc" (opl_json_loc pline pcol))
-        (opl_json_arr_push out p)
+        (opl_json_set_owned p "loc" (opl_json_loc pline pcol))
+        (opl_json_push_owned out p)
 
         if (== (tok_kind t pos) OplTokKind.COMMA) {
             set pos (+ pos 1)
@@ -310,7 +317,7 @@ fn parse_args_object(t: OplTokensResult, pos_in: int, col_delta: int) -> JsonPos
             return ev
         } else {}
         set pos ev.pos
-        (opl_json_obj_set args key ev.value)
+        (opl_json_set_owned args key ev.value)
 
         if (== (tok_kind t pos) OplTokKind.COMMA) {
             set pos (+ pos 1)
@@ -327,12 +334,22 @@ fn parse_args_object(t: OplTokensResult, pos_in: int, col_delta: int) -> JsonPos
     return (jp_ok args (+ pos 1))
 }
 
+fn opl_parse_block_err(nodes: Json, body: Json, err: OplError) -> OplParseResult {
+    (free body)
+    (free nodes)
+    return (opl_parse_err err)
+}
+
+shadow opl_parse_block_err {
+    let r: OplParseResult = (opl_parse "agent a { uses web.search } agent b { input q: }")
+    assert (not r.ok)
+    assert (== r.error.code "E_PARSE_EXPECTED_TOKEN")
+    (free r.ast)
+}
+
 pub fn opl_parse(text: string) -> OplParseResult {
     let lr: OplTokensResult = (opl_lex text)
     if (not lr.ok) { return (opl_parse_err lr.error) } else {}
-
-    let root: Json = (new_object)
-    (opl_json_set_str root "version" "opl-0.1")
 
     let nodes: Json = (new_array)
 
@@ -352,21 +369,17 @@ pub fn opl_parse(text: string) -> OplParseResult {
                 set pos (+ pos 1)
 
                 if (!= (tok_kind lr pos) OplTokKind.IDENT) {
+                    (free nodes)
                     return (opl_parse_err (make_parse_error "E_PARSE_EXPECTED_TOKEN" "Expected block name" lr pos))
                 } else {}
                 let name: string = (tok_text lr pos)
                 set pos (+ pos 1)
 
                 if (!= (tok_kind lr pos) OplTokKind.LBRACE) {
+                    (free nodes)
                     return (opl_parse_err (make_parse_error "E_PARSE_EXPECTED_TOKEN" "Expected '{'" lr pos))
                 } else {}
                 set pos (+ pos 1)
-
-                let block: Json = (new_object)
-                (opl_json_set_str block "kind" "block")
-                (opl_json_set_str block "blockType" "agent")
-                (opl_json_set_str block "name" name)
-                (opl_json_obj_set block "loc" (opl_json_loc bline bcol))
 
                 let body: Json = (new_array)
 
@@ -383,9 +396,9 @@ pub fn opl_parse(text: string) -> OplParseResult {
                         let node: Json = (new_object)
                         (opl_json_set_str node "kind" "decl")
                         (opl_json_set_str node "declType" "doc")
-                        (opl_json_obj_set node "value" (new_string docv))
-                        (opl_json_obj_set node "loc" (opl_json_loc dline dcol))
-                        (opl_json_arr_push body node)
+                        (opl_json_set_owned node "value" (new_string docv))
+                        (opl_json_set_owned node "loc" (opl_json_loc dline dcol))
+                        (opl_json_push_owned body node)
                     } else {
                         if (== bk OplTokKind.KW_USES) {
                             let uline: int = (tok_line lr pos)
@@ -400,9 +413,9 @@ pub fn opl_parse(text: string) -> OplParseResult {
                             let node: Json = (new_object)
                             (opl_json_set_str node "kind" "decl")
                             (opl_json_set_str node "declType" "uses")
-                            (opl_json_obj_set node "value" val)
-                            (opl_json_obj_set node "loc" (opl_json_loc uline ucol))
-                            (opl_json_arr_push body node)
+                            (opl_json_set_owned node "value" val)
+                            (opl_json_set_owned node "loc" (opl_json_loc uline ucol))
+                            (opl_json_push_owned body node)
                         } else {
                             if (== bk OplTokKind.KW_INPUT) {
                                 let iline: int = (tok_line lr pos)
@@ -410,15 +423,18 @@ pub fn opl_parse(text: string) -> OplParseResult {
                                 set pos (+ pos 1)
 
                                 let pr: JsonPos = (parse_param_list lr pos icol)
-                                if (not pr.ok) { return (opl_parse_err pr.error) } else {}
+                                if (not pr.ok) {
+                                    (free pr.value)
+                                    return (opl_parse_block_err nodes body pr.error)
+                                } else {}
                                 set pos pr.pos
 
                                 let node: Json = (new_object)
                                 (opl_json_set_str node "kind" "decl")
                                 (opl_json_set_str node "declType" "input")
-                                (opl_json_obj_set node "value" pr.value)
-                                (opl_json_obj_set node "loc" (opl_json_loc iline icol))
-                                (opl_json_arr_push body node)
+                                (opl_json_set_owned node "value" pr.value)
+                                (opl_json_set_owned node "loc" (opl_json_loc iline icol))
+                                (opl_json_push_owned body node)
                             } else {
                                 if (== bk OplTokKind.KW_CALL) {
                                     let cline: int = (tok_line lr pos)
@@ -429,12 +445,15 @@ pub fn opl_parse(text: string) -> OplParseResult {
                                     set pos (+ pos 1)
 
                                     if (!= (tok_kind lr pos) OplTokKind.LBRACE) {
-                                        return (opl_parse_err (make_parse_error "E_PARSE_EXPECTED_TOKEN" "Expected '{'" lr pos))
+                                        return (opl_parse_block_err nodes body (make_parse_error "E_PARSE_EXPECTED_TOKEN" "Expected '{'" lr pos))
                                     } else {}
                                     set pos (+ pos 1)
 
                                     let ar: JsonPos = (parse_args_object lr pos ccol)
-                                    if (not ar.ok) { return (opl_parse_err ar.error) } else {}
+                                    if (not ar.ok) {
+                                        (free ar.value)
+                                        return (opl_parse_block_err nodes body ar.error)
+                                    } else {}
                                     set pos ar.pos
 
                                     let mut as_val: Json = (new_null)
@@ -442,7 +461,8 @@ pub fn opl_parse(text: string) -> OplParseResult {
                                         set pos (+ pos 1)
                                         if (!= (tok_kind lr pos) OplTokKind.IDENT) {
                                             (free as_val)
-                                            return (opl_parse_err (make_parse_error "E_PARSE_EXPECTED_TOKEN" "Expected alias name" lr pos))
+                                            (free ar.value)
+                                            return (opl_parse_block_err nodes body (make_parse_error "E_PARSE_EXPECTED_TOKEN" "Expected alias name" lr pos))
                                         } else {}
                                         let asn: string = (tok_text lr pos)
                                         set pos (+ pos 1)
@@ -453,11 +473,10 @@ pub fn opl_parse(text: string) -> OplParseResult {
                                     let node: Json = (new_object)
                                     (opl_json_set_str node "kind" "call")
                                     (opl_json_set_str node "ref" ref)
-                                    (opl_json_obj_set node "args" ar.value)
-                                    (opl_json_obj_set node "as" as_val)
-                                    (free as_val)
-                                    (opl_json_obj_set node "loc" (opl_json_loc cline ccol))
-                                    (opl_json_arr_push body node)
+                                    (opl_json_set_owned node "args" ar.value)
+                                    (opl_json_set_owned node "as" as_val)
+                                    (opl_json_set_owned node "loc" (opl_json_loc cline ccol))
+                                    (opl_json_push_owned body node)
                                 } else {
                                     if (== bk OplTokKind.KW_ASSERT) {
                                         let aline: int = (tok_line lr pos)
@@ -465,7 +484,10 @@ pub fn opl_parse(text: string) -> OplParseResult {
                                         set pos (+ pos 1)
 
                                         let cr: JsonPos = (parse_expr_simple lr pos)
-                                        if (not cr.ok) { return (opl_parse_err cr.error) } else {}
+                                        if (not cr.ok) {
+                                            (free cr.value)
+                                            return (opl_parse_block_err nodes body cr.error)
+                                        } else {}
                                         set pos cr.pos
 
                                         set pos (+ pos 1) # else
@@ -474,10 +496,10 @@ pub fn opl_parse(text: string) -> OplParseResult {
 
                                         let node: Json = (new_object)
                                         (opl_json_set_str node "kind" "assert")
-                                        (opl_json_obj_set node "cond" cr.value)
-                                        (opl_json_obj_set node "message" (new_string msg))
-                                        (opl_json_obj_set node "loc" (opl_json_loc aline acol))
-                                        (opl_json_arr_push body node)
+                                        (opl_json_set_owned node "cond" cr.value)
+                                        (opl_json_set_owned node "message" (new_string msg))
+                                        (opl_json_set_owned node "loc" (opl_json_loc aline acol))
+                                        (opl_json_push_owned body node)
                                     } else {
                                         if (== bk OplTokKind.KW_EMIT) {
                                             let eline: int = (tok_line lr pos)
@@ -490,15 +512,18 @@ pub fn opl_parse(text: string) -> OplParseResult {
 
                                             let ev_col: int = (- (tok_col lr pos) 1)
                                             let er: JsonPos = (parse_primary_at_col lr pos ev_col)
-                                            if (not er.ok) { return (opl_parse_err er.error) } else {}
+                                            if (not er.ok) {
+                                                (free er.value)
+                                                return (opl_parse_block_err nodes body er.error)
+                                            } else {}
                                             set pos er.pos
 
                                             let node: Json = (new_object)
                                             (opl_json_set_str node "kind" "emit")
                                             (opl_json_set_str node "name" nm)
-                                            (opl_json_obj_set node "expr" er.value)
-                                            (opl_json_obj_set node "loc" (opl_json_loc eline ecol))
-                                            (opl_json_arr_push body node)
+                                            (opl_json_set_owned node "expr" er.value)
+                                            (opl_json_set_owned node "loc" (opl_json_loc eline ecol))
+                                            (opl_json_push_owned body node)
                                         } else {
                                             if (== bk OplTokKind.KW_WHEN) {
                                                 let wline: int = (tok_line lr pos)
@@ -506,7 +531,10 @@ pub fn opl_parse(text: string) -> OplParseResult {
                                                 set pos (+ pos 1)
 
                                                 let cr: JsonPos = (parse_expr_simple lr pos)
-                                                if (not cr.ok) { return (opl_parse_err cr.error) } else {}
+                                                if (not cr.ok) {
+                                                    (free cr.value)
+                                                    return (opl_parse_block_err nodes body cr.error)
+                                                } else {}
                                                 set pos cr.pos
 
                                                 set pos (+ pos 1) # '->'
@@ -521,12 +549,18 @@ pub fn opl_parse(text: string) -> OplParseResult {
                                                 set pos (+ pos 1)
                                                 if (!= (tok_kind lr pos) OplTokKind.LBRACE) {
                                                     (free actions)
-                                                    return (opl_parse_err (make_parse_error "E_PARSE_EXPECTED_TOKEN" "Expected '{'" lr pos))
+                                                    (free cr.value)
+                                                    return (opl_parse_block_err nodes body (make_parse_error "E_PARSE_EXPECTED_TOKEN" "Expected '{'" lr pos))
                                                 } else {}
                                                 set pos (+ pos 1)
 
                                                 let ar: JsonPos = (parse_args_object lr pos (- 0 3))
-                                                if (not ar.ok) { return (opl_parse_err ar.error) } else {}
+                                                if (not ar.ok) {
+                                                    (free ar.value)
+                                                    (free actions)
+                                                    (free cr.value)
+                                                    return (opl_parse_block_err nodes body ar.error)
+                                                } else {}
                                                 set pos ar.pos
                                                 let mut as_val: Json = (new_null)
                                                 if (== (tok_kind lr pos) OplTokKind.KW_AS) {
@@ -534,7 +568,9 @@ pub fn opl_parse(text: string) -> OplParseResult {
                                                     if (!= (tok_kind lr pos) OplTokKind.IDENT) {
                                                         (free actions)
                                                         (free as_val)
-                                                        return (opl_parse_err (make_parse_error "E_PARSE_EXPECTED_TOKEN" "Expected alias name" lr pos))
+                                                        (free ar.value)
+                                                        (free cr.value)
+                                                        return (opl_parse_block_err nodes body (make_parse_error "E_PARSE_EXPECTED_TOKEN" "Expected alias name" lr pos))
                                                     } else {}
                                                     let asn: string = (tok_text lr pos)
                                                     set pos (+ pos 1)
@@ -545,11 +581,10 @@ pub fn opl_parse(text: string) -> OplParseResult {
                                                 let n1: Json = (new_object)
                                                 (opl_json_set_str n1 "kind" "call")
                                                 (opl_json_set_str n1 "ref" ref)
-                                                (opl_json_obj_set n1 "args" ar.value)
-                                                (opl_json_obj_set n1 "as" as_val)
-                                                (free as_val)
-                                                (opl_json_obj_set n1 "loc" (opl_json_loc cline ccol))
-                                                (opl_json_arr_push actions n1)
+                                                (opl_json_set_owned n1 "args" ar.value)
+                                                (opl_json_set_owned n1 "as" as_val)
+                                                (opl_json_set_owned n1 "loc" (opl_json_loc cline ccol))
+                                                (opl_json_push_owned actions n1)
 
                                                 set pos (+ pos 1) # ','
 
@@ -563,25 +598,30 @@ pub fn opl_parse(text: string) -> OplParseResult {
 
                                                 let ev2_col: int = (- (tok_col lr pos) 7)
                                                 let er2: JsonPos = (parse_primary_at_col lr pos ev2_col)
-                                                if (not er2.ok) { return (opl_parse_err er2.error) } else {}
+                                                if (not er2.ok) {
+                                                    (free er2.value)
+                                                    (free actions)
+                                                    (free cr.value)
+                                                    return (opl_parse_block_err nodes body er2.error)
+                                                } else {}
                                                 set pos er2.pos
 
                                                 let n2: Json = (new_object)
                                                 (opl_json_set_str n2 "kind" "emit")
                                                 (opl_json_set_str n2 "name" nm2)
-                                                (opl_json_obj_set n2 "expr" er2.value)
-                                                (opl_json_obj_set n2 "loc" (opl_json_loc eline2 ecol2))
-                                                (opl_json_arr_push actions n2)
+                                                (opl_json_set_owned n2 "expr" er2.value)
+                                                (opl_json_set_owned n2 "loc" (opl_json_loc eline2 ecol2))
+                                                (opl_json_push_owned actions n2)
 
                                                 let node: Json = (new_object)
                                                 (opl_json_set_str node "kind" "rule")
                                                 (opl_json_set_str node "ruleType" "when")
-                                                (opl_json_obj_set node "cond" cr.value)
-                                                (opl_json_obj_set node "actions" actions)
-                                                (opl_json_obj_set node "loc" (opl_json_loc wline wcol))
-                                                (opl_json_arr_push body node)
+                                                (opl_json_set_owned node "cond" cr.value)
+                                                (opl_json_set_owned node "actions" actions)
+                                                (opl_json_set_owned node "loc" (opl_json_loc wline wcol))
+                                                (opl_json_push_owned body node)
                                             } else {
-                                                return (opl_parse_err (make_parse_error "E_FEATURE_NOT_IMPLEMENTED" "Unsupported stmt" lr pos))
+                                                return (opl_parse_block_err nodes body (make_parse_error "E_FEATURE_NOT_IMPLEMENTED" "Unsupported stmt" lr pos))
                                             }
                                         }
                                     }
@@ -592,15 +632,22 @@ pub fn opl_parse(text: string) -> OplParseResult {
                 }
 
                 set pos (+ pos 1) # '}'
-                (opl_json_obj_set block "body" body)
-                (opl_json_arr_push nodes block)
+                let block: Json = (new_object)
+                (opl_json_set_str block "kind" "block")
+                (opl_json_set_str block "blockType" "agent")
+                (opl_json_set_str block "name" name)
+                (opl_json_set_owned block "loc" (opl_json_loc bline bcol))
+                (opl_json_set_owned block "body" body)
+                (opl_json_push_owned nodes block)
             } else {
                 set pos (+ pos 1)
             }
         }
     }
 
-    (opl_json_obj_set root "nodes" nodes)
+    let root: Json = (new_object)
+    (opl_json_set_str root "version" "opl-0.1")
+    (opl_json_set_owned root "nodes" nodes)
     return (opl_parse_ok root)
 }
 
@@ -656,29 +703,30 @@ shadow jp_err {
     let e: OplError = OplError { code: "E", msg: "m", loc: OplLoc { line: 1, col: 1 }, path: "" }
     let r: JsonPos = (jp_err e 2)
     assert (not r.ok)
+    (free r.value)
 }
 
 shadow expr_lit_null {
     let j: Json = (expr_lit_null 1 2)
-    assert (== (as_string (get j "kind")) "lit")
+    assert (== (get_string j "kind") "lit")
     (free j)
 }
 
 shadow expr_lit_int {
     let j: Json = (expr_lit_int 7 1 2)
-    assert (== (as_int (get j "v")) 7)
+    assert (== (get_int j "v") 7)
     (free j)
 }
 
 shadow expr_lit_str {
     let j: Json = (expr_lit_str "x" 1 2)
-    assert (== (as_string (get j "v")) "x")
+    assert (== (get_string j "v") "x")
     (free j)
 }
 
 shadow expr_id {
     let j: Json = (expr_id "x" 1 2)
-    assert (== (as_string (get j "name")) "x")
+    assert (== (get_string j "name") "x")
     (free j)
 }
 
@@ -686,7 +734,9 @@ shadow expr_bin {
     let a: Json = (expr_id "a" 1 1)
     let b: Json = (expr_lit_null 1 2)
     let j: Json = (expr_bin "!=" a b 1 3)
-    assert (== (as_string (get j "op")) "!=")
+    (free a)
+    (free b)
+    assert (== (get_string j "op") "!=")
     (free j)
 }
 
@@ -713,7 +763,7 @@ shadow parse_expr_simple {
 
 shadow parse_type_obj {
     let j: Json = (parse_type_obj "int")
-    assert (== (as_string (get j "t")) "int")
+    assert (== (get_string j "t") "int")
     (free j)
 }
 
