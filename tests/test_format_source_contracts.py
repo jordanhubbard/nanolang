@@ -188,7 +188,11 @@ class SourceFormatContracts(FormatSourceContracts, unittest.TestCase):
     scope = "I execute the Nano frontend's verified NanoISA and sanitized native products."
 
     def test_original_native_driver(self):
+        self.assertEqual(hashlib.sha256(ORIGINAL.read_bytes()).hexdigest(), ORIGINAL_SHA256)
         work = self.workspace("original-native")
         product = work / "original-native"
         self.command(work, "build-native", [self.compiler, ORIGINAL, "-o", product], build=True)
+        product_sha256 = hashlib.sha256(product.read_bytes()).hexdigest()
         self.assertEqual(self.command(work, "run-native", [product]).stdout, EXPECTED)
+        self.assertEqual(hashlib.sha256(product.read_bytes()).hexdigest(), product_sha256)
+        (work / "artifact.sha256").write_text(f"{product_sha256}  {product.name}\n")

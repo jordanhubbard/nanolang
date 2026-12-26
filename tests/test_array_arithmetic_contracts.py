@@ -141,7 +141,7 @@ shadow main{let old:int=trace assert (== (main) 0) set trace old}
     def test_known_mismatched_source_operands_preserve_output(self):
         for expression in ['(+ [1] 1.0)', '(+ [1.0] 1)',
                            '(+ [1] [1.0])', '(+ ["a"] 1)',
-                           '(- ["a"] "b")']:
+                           '(- ["a"] "b")', '(- 0 [1.5])']:
             with self.subTest(expression=expression):
                 self.refuse_source(expression, ("matching",))
 
@@ -156,6 +156,55 @@ shadow main{let old:int=trace assert (== (main) 0) set trace old}
         for setup, expression in cases:
             with self.subTest(setup=setup, expression=expression):
                 self.refuse_source(expression, ("matching",), setup=setup)
+
+    def test_unary_array_negation_refuses_before_publication(self):
+        work = self.workspace("unary-array-refusal")
+        source, product = work / "main.nano", work / "prior.nvm"
+        source.write_text('''fn main() -> int {
+    let integer: int = 3
+    let real: float = 1.5
+    assert (== (- integer) -3)
+    assert (== (- real) -1.5)
+    assert (== (at (- 0.0 [1.5]) 0) -1.5)
+    return 0
+}
+shadow main { assert (== (main) 0) }
+''')
+        emit = [self.compiler, source, "--emit-nvm", "-o", product]
+        self.command(work, "emit-prior", emit, build=True)
+        self.command(work, "verify-prior", [BIN / "nano_vm", "--verify-only", product])
+        self.command(work, "run-prior", [BIN / "nano_vm", product])
+        previous = product.read_bytes()
+
+        for element_type, value in (("int", "1"), ("float", "1.5")):
+            array_main = f"""fn main() -> int {{
+    let result = (- [{value}])
+    return (array_length result)
+}}
+"""
+            cases = {
+                "unshadowed": array_main,
+                "shadowed": array_main + "shadow main { assert (== (main) 1) }\n",
+                "shadow-only": f"""fn main() -> int {{ return 0 }}
+shadow main {{
+    let values: array<{element_type}> = [{value}]
+    let result = (- values)
+    assert (== (array_length result) 1)
+}}
+""",
+            }
+            for label, program in cases.items():
+                with self.subTest(element_type=element_type, case=label):
+                    source.write_text(program)
+                    product.write_bytes(previous)
+                    refusal = self.command(work, f"{element_type}-{label}", emit,
+                                           build=True, accepted=False)
+                    diagnostic = refusal.stdout + refusal.stderr
+                    self.assertGreater(refusal.returncode, 0, diagnostic)
+                    self.assertEqual(product.read_bytes(), previous)
+                    self.assertIn("I do not lower unary array negation to NanoISA", diagnostic)
+                    self.assertNotIn("I require matching flat numeric array", diagnostic)
+                    self.assertNotIn("NEG requires", diagnostic)
 
     def refuse_source(self, expression, diagnostics, *, setup=""):
         work = self.workspace("source-refusal")
@@ -178,6 +227,29 @@ class CSeedArrayArithmetic(ArrayArithmeticContracts, unittest.TestCase):
     scope = "I execute the C producer with NanoVM and sanitized C AOT."
     direct_seed = True
     refusal_binding = "let result="
+
+    def test_direct_seed_retains_unary_negation_element_kind(self):
+        cases = (
+            ("inline-float", "float", "1.5", "", "(- values)"),
+            ("named-float", "float", "1.5", "    let negated: array<float> = (- values)\n", "negated"),
+            ("inline-int", "int", "3", "", "(- values)"),
+        )
+        for label, element, value, binding, receiver in cases:
+            with self.subTest(case=label):
+                work = self.workspace(label)
+                source, product = work / "main.nano", work / "program"
+                source.write_text(f"""fn main() -> int {{
+    let values: array<{element}> = [{value}]
+{binding}    assert (== (at {receiver} 0) -{value})
+    return 0
+}}
+shadow main {{ assert (== (main) 0) }}
+""")
+                self.command(work, "build", [BIN / "nanoc_c", source, "--keep-c", "-o", product],
+                             build=True)
+                self.command(work, "run", [product])
+                generated = product.with_suffix(".c").read_text()
+                self.assertRegex(generated, rf"if \(!\([^\n]*\bnl_array_at_{element}\(")
 
     def test_unannotated_empty_literals_keep_nano_virt_int_storage(self):
         self.exercise('''fn main() -> int {

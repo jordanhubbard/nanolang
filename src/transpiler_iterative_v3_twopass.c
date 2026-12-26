@@ -116,7 +116,7 @@ static const char *match_union_c_name(ASTNode *match, Environment *env, char *bu
 
 /* I recover the declaration from registered instances, never name punctuation. */
 static UnionDef *native_union_definition(Environment *env, const char *name) {
-    UnionDef *definition = env_get_union(env, name);
+    UnionDef *definition = env_get_annotation_union(env, name);
     if (definition) return definition;
     for (int i = 0; i < env->generic_instance_count; ++i) {
         GenericInstantiation *instance = &env->generic_instances[i];
@@ -261,7 +261,7 @@ static const char *checked_match_union_name(ASTNode *match, Environment *env, ch
             check_expression(value, env);
             if (value->as.call.checked_signature) info = value->as.call.checked_signature->return_type_info;
         }
-        if (info && info->generic_name && env_get_union(env, info->generic_name)) {
+        if (info && info->generic_name && env_get_annotation_union(env, info->generic_name)) {
             info = native_generic_local(env, info);
             if (info->type_param_count && build_monomorphized_name_from_typeinfo_iter(buffer, size, info))
                 return buffer;
@@ -810,11 +810,15 @@ static const TypeInfo *array_expr_type_info(ASTNode *expr, Environment *env) {
 }
 
 static Type resolved_array_element(Type element, const char *name, Environment *env) {
-    return element == TYPE_STRUCT && name && env_get_enum(env, name) ? TYPE_ENUM : element;
+    return element == TYPE_STRUCT && name && env_get_annotation_enum(env, name) ? TYPE_ENUM : element;
 }
 
 static Type infer_array_element_type(ASTNode *array_expr, Environment *env) {
     if (!array_expr) return TYPE_UNKNOWN;
+    if (array_expr->type == AST_PREFIX_OP && array_expr->as.prefix_op.op == TOKEN_MINUS &&
+        array_expr->as.prefix_op.arg_count == 1) {
+        return infer_array_element_type(array_expr->as.prefix_op.args[0], env);
+    }
     if (array_expr->type == AST_CALL && !array_expr->as.call.func_expr &&
         array_expr->as.call.name && !strcmp(array_expr->as.call.name, "array_push") &&
         array_expr->as.call.arg_count == 2 &&
@@ -1501,6 +1505,24 @@ static void build_expr(WorkList *list, ASTNode *expr, Environment *env) {
             break;
             
         case AST_IDENTIFIER: {
+            const char *getter = legacy_callable_getter(env, expr->checked_global);
+            if (getter) {
+                emit_formatted(list, "%s()", getter);
+                break;
+            }
+            if (expr->lambda_definition && expr->lambda_definition->as.function.capture_count) {
+                ASTNode *function = expr->lambda_definition;
+                emit_formatted(list, "__nl_make_%s(", function->as.function.name);
+                for (int i = 0; i < function->as.function.capture_count; i++) {
+                    if (i) emit_literal(list, ", ");
+                    const char *name = function->as.function.captures[i].name;
+                    if (in_effect_handler)
+                        name = effect_capture_name(name, expr->line, expr->column);
+                    emit_literal(list, native_local_name(list, name));
+                }
+                emit_literal(list, ")");
+                break;
+            }
             if (expr->contextual_func_name) {
                 emit_formatted(list, "nl_%s", expr->contextual_func_name);
                 break;
@@ -1985,6 +2007,18 @@ static void build_expr(WorkList *list, ASTNode *expr, Environment *env) {
         }
         
         case AST_CALL: {
+            if (expr->checked_global && legacy_callable_getter(env, expr->checked_global)) {
+                ASTNode callee = {0};
+                callee.type = AST_IDENTIFIER;
+                callee.checked_global = expr->checked_global;
+                callee.as.identifier = expr->as.call.name;
+                ASTNode call = *expr;
+                call.checked_global = NULL;
+                call.as.call.name = NULL;
+                call.as.call.func_expr = &callee;
+                build_expr(list, &call, env);
+                break;
+            }
             if (expr->as.call.borrow_mode) {
                 emit_literal(list, "(&(");
                 build_expr(list, expr->as.call.args[0], env);
@@ -2910,6 +2944,18 @@ static void build_expr(WorkList *list, ASTNode *expr, Environment *env) {
         }
         
         case AST_MODULE_QUALIFIED_CALL: {
+            if (legacy_callable_getter(env, expr->checked_global)) {
+                ASTNode callee = {0};
+                callee.type = AST_IDENTIFIER;
+                callee.checked_global = expr->checked_global;
+                callee.as.identifier = expr->as.module_qualified_call.function_name;
+                ASTNode call = {.type = AST_CALL, .line = expr->line, .column = expr->column};
+                call.as.call.func_expr = &callee;
+                call.as.call.args = expr->as.module_qualified_call.args;
+                call.as.call.arg_count = expr->as.module_qualified_call.arg_count;
+                build_expr(list, &call, env);
+                break;
+            }
             /* Module-qualified function call: (Module.function args...) */
             const char *module_alias = expr->as.module_qualified_call.module_alias;
             const char *function_name = expr->as.module_qualified_call.function_name;
@@ -3138,6 +3184,11 @@ static void build_expr(WorkList *list, ASTNode *expr, Environment *env) {
         }
         
         case AST_FIELD_ACCESS: {
+            const char *getter = legacy_callable_getter(env, expr->checked_global);
+            if (getter) {
+                emit_formatted(list, "%s()", getter);
+                break;
+            }
             ASTNode *literal = env_qualified_import_literal(env, expr);
             if (literal) {
                 build_expr(list, literal, env);
@@ -4404,7 +4455,7 @@ static void build_stmt(WorkList *list, ScopeStack *scopes, ASTNode *stmt, int in
                         }
                     }
                     
-                    if (is_enum || (type_name && env_get_enum(env, type_name))) {
+                    if (is_enum || (type_name && env_get_annotation_enum(env, type_name))) {
                         /* Enum type */
                         const char *prefixed = get_prefixed_type_name(type_name);
                         emit_formatted(list, "%s %s = ", prefixed, binding_name);

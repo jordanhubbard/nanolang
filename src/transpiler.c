@@ -8,6 +8,7 @@
 #include "native_local_names.h"
 #include <stdarg.h>
 #include <libgen.h>
+#include <limits.h>
 
 /* String builder for C code generation - now defined in stdlib_runtime.h */
 
@@ -281,6 +282,7 @@ static const char *get_prefixed_type_name(const char *name) {
      * Extern declarations retain their C ABI spelling. My generated record
      * namespace cannot overlap the ordinary nl_ source-name prefix. */
     StructDef *record = native_type_environment ? env_get_struct(native_type_environment, name) : NULL;
+    if (record && record->is_extern && record->original_name) name = record->original_name;
     bool user_runtime_record = record && !record->is_extern && conflicts_with_runtime(name);
 
     /* Special mappings for runtime types */
@@ -1117,6 +1119,29 @@ bool g_trace_mode = false;            /* --trace: emit trace guard in next funct
 const char *g_trace_func_name = NULL; /* name of function being traced */
 
 #define TRANSPILER_INTERNAL_TYPES_DEFINED
+/* I expose a read of an immutable public callable without moving its storage. */
+static bool legacy_callable_export(const ASTNode *declaration) {
+    return declaration && declaration->type == AST_LET && declaration->as.let.is_pub &&
+        !declaration->as.let.is_mut && declaration->as.let.var_type == TYPE_FUNCTION &&
+        declaration->as.let.fn_sig;
+}
+
+static const char *legacy_callable_getter(Environment *env, const ASTNode *declaration) {
+    if (!legacy_callable_export(declaration)) return NULL;
+    Symbol *binding = env_get_declared_global(env, declaration);
+    if (!binding || !binding->def_file) return NULL;
+    char file[PATH_MAX];
+    const char *owner = realpath(binding->def_file, file) ? file : binding->def_file;
+    char local[PATH_MAX];
+    const char *source = g_source_file_for_line_directives;
+    if (source && realpath(source, local)) source = local;
+    if (source && strcmp(owner, source) == 0) return NULL;
+    static _Thread_local char name[8192];
+    snprintf(name, sizeof(name), "__nl_callable_global_%s__%s",
+             module_symbol_suffix(owner), declaration->as.let.name);
+    return name;
+}
+
 #include "transpiler_iterative_v3_twopass.c"
 
 
@@ -2415,7 +2440,7 @@ static int find_composite_type_item(NLCompositeTypeItem *items, int count, const
 static char *native_record_field_name(Environment *env, StructDef *definition, int field) {
     TypeInfo *info = definition->field_type_info ? definition->field_type_info[field] : NULL;
     if (info && info->generic_name && info->type_param_count > 0 &&
-        env_get_union(env, info->generic_name))
+        env_get_annotation_union(env, info->generic_name))
         return typeinfo_to_generic_arg_name(info);
     return definition->field_type_names && definition->field_type_names[field]
         ? strdup(definition->field_type_names[field]) : NULL;
@@ -2449,7 +2474,7 @@ static void emit_struct_definition_single(Environment *env, StringBuilder *sb, S
         if (info && (info->base_type == TYPE_FUNCTION || info->base_type == TYPE_TUPLE)) {
             emit_signature_type(sb, env, info->base_type, info->generic_name, info);
         } else if (info && info->generic_name && info->type_param_count > 0 &&
-            env_get_union(env, info->generic_name)) {
+            env_get_annotation_union(env, info->generic_name)) {
             char *field_name = native_record_field_name(env, sdef, j);
             if (!field_name) { fprintf(stderr, "I cannot allocate a native record field type\n"); exit(1); }
             sb_append(sb, get_prefixed_type_name(field_name));
@@ -3294,7 +3319,7 @@ static void generate_to_string_helpers(Environment *env, StringBuilder *sb) {
                         sb_append(sb, "    nl_fmt_sb_append_cstr(&sb, \"<opaque>\");\n");
                     } else {
                         StructDef *field_sdef = env_get_struct(env, sdef->field_type_names[j]);
-                        UnionDef *field_udef = env_get_union(env, sdef->field_type_names[j]);
+                        UnionDef *field_udef = env_get_annotation_union(env, sdef->field_type_names[j]);
                         if ((field_sdef && field_sdef->is_extern) || (field_udef && field_udef->is_extern)) {
                             sb_append(sb, "    nl_fmt_sb_append_cstr(&sb, \"<extern>\");\n");
                         } else {
@@ -3374,7 +3399,7 @@ static void generate_to_string_helpers(Environment *env, StringBuilder *sb) {
                                 sb_append(sb, "            nl_fmt_sb_append_cstr(&sb, \"<opaque>\");\n");
                             } else {
                                 StructDef *field_sdef = env_get_struct(env, udef->variant_field_type_names[j][k]);
-                                UnionDef *field_udef = env_get_union(env, udef->variant_field_type_names[j][k]);
+                                UnionDef *field_udef = env_get_annotation_union(env, udef->variant_field_type_names[j][k]);
                                 if ((field_sdef && field_sdef->is_extern) || (field_udef && field_udef->is_extern)) {
                                     sb_append(sb, "            nl_fmt_sb_append_cstr(&sb, \"<extern>\");\n");
                                 } else {
@@ -3509,7 +3534,7 @@ static void generate_module_function_declarations(StringBuilder *sb, ASTNode *pr
         
         for (int j = 0; j < module_ast->as.program.count; j++) {
             ASTNode *mi = module_ast->as.program.items[j];
-            if (!mi || mi->type != AST_FUNCTION) continue;
+            if (!mi || mi->type != AST_FUNCTION || mi->as.function.is_anonymous) continue;
             /* In modules (no main), all functions are implicitly public */
             if (!mi->as.function.is_pub && module_has_main) continue;
             /* main is always entry point, not a module function to be imported */
@@ -3608,9 +3633,8 @@ static void generate_module_function_declarations(StringBuilder *sb, ASTNode *pr
                 }
             } else if (mi->as.function.return_type == TYPE_TUPLE && mi->as.function.return_type_info) {
                 emit_signature_type(sb, env, TYPE_TUPLE, NULL, mi->as.function.return_type_info);
-            } else if (mi->as.function.return_type == TYPE_FUNCTION) {
-                /* Avoid emitting incorrect prototypes (not needed for current stdlib) */
-                continue;
+            } else if (mi->as.function.return_type == TYPE_FUNCTION && mi->as.function.return_fn_sig) {
+                sb_append(sb, register_function_signature(fn_registry, mi->as.function.return_fn_sig));
             } else {
                 sb_append(sb, type_to_c(mi->as.function.return_type));
             }
@@ -3689,6 +3713,19 @@ static void generate_module_function_declarations(StringBuilder *sb, ASTNode *pr
 }
 
 /* Generate forward declarations for program functions */
+static unsigned legacy_closure_parameter(ASTNode *function) {
+    for (unsigned id = 0;; id++) {
+        char name[64];
+        snprintf(name, sizeof(name), "__nl_lexical_%u", id);
+        bool taken = false;
+        for (int i = 0; i < function->as.function.param_count; i++)
+            if (!strcmp(name, function->as.function.params[i].name)) taken = true;
+        for (int i = 0; i < function->as.function.capture_count; i++)
+            if (!strcmp(name, function->as.function.captures[i].name)) taken = true;
+        if (!taken) return id;
+    }
+}
+
 static void generate_program_function_declarations(StringBuilder *sb, ASTNode *program, 
                                                     Environment *env,
                                                     FunctionTypeRegistry *fn_registry,
@@ -3716,7 +3753,8 @@ static void generate_program_function_declarations(StringBuilder *sb, ASTNode *p
              * BUT: When compiling modules, export all functions by default
              * (static functions can't be linked from other compilation units)
              */
-            if (!item->as.function.is_pub && !is_module) {
+            bool captured = item->as.function.capture_count != 0;
+            if (captured || (!item->as.function.is_pub && !is_module)) {
                 sb_append(sb, "static ");
             }
 
@@ -3802,11 +3840,14 @@ static void generate_program_function_declarations(StringBuilder *sb, ASTNode *p
             }
             /* Use namespace-aware function name (handles module::function -> module__function) */
             const char *c_func_name = get_c_func_name_with_module(item->as.function.name, module_name, item->as.function.is_extern);
-            sb_appendf(sb, " %s(", c_func_name);
-            
+            if (captured)
+                sb_appendf(sb, " __nl_body_%s(void *__nl_lexical_%u", item->as.function.name,
+                           legacy_closure_parameter(item));
+            else sb_appendf(sb, " %s(", c_func_name);
+
             /* Function parameters */
             for (int j = 0; j < item->as.function.param_count; j++) {
-                if (j > 0) sb_append(sb, ", ");
+                if (j > 0 || captured) sb_append(sb, ", ");
                 
                 if (item->as.function.params[j].type == TYPE_FUNCTION && item->as.function.params[j].fn_sig) {
                     /* Function parameter: use typedef */
@@ -4020,6 +4061,118 @@ static void emit_generic_implementation(StringBuilder *sb, const ASTNode *orig,
     pop_native_function_metadata(env, saved_sym_count);
 }
 
+/* I keep the legacy raw function-pointer ABI at the closure boundary. */
+static const char *legacy_closure_ffi_type(Type type) {
+    switch (type) {
+        case TYPE_INT: return "&ffi_type_sint64";
+        case TYPE_FLOAT: return "&ffi_type_double";
+        case TYPE_U8:
+        case TYPE_BOOL: return "&ffi_type_uint8";
+        case TYPE_STRING:
+        case TYPE_FUNCTION: return "&ffi_type_pointer";
+        case TYPE_VOID: return "&ffi_type_void";
+        default: return NULL;
+    }
+}
+
+static bool check_legacy_closure_profile(ASTNode *function) {
+    for (int i = 0; i < function->as.function.capture_count; i++) {
+        const LexicalCapture *capture = &function->as.function.captures[i];
+        if (legacy_capture_supported(capture)) continue;
+        fprintf(stderr, "I cannot emit lexical capture '%s' at %d:%d: %s.\n",
+                capture->name, function->line, function->column,
+                capture->is_mut ? "my legacy C emitter requires an immutable capture"
+                                : "its capture type is unsupported");
+        return false;
+    }
+    for (int i = 0; i < function->as.function.param_count; i++)
+        if (!legacy_closure_ffi_type(function->as.function.params[i].type)) goto unsupported;
+    if (legacy_closure_ffi_type(function->as.function.return_type)) return true;
+
+unsupported:
+    fprintf(stderr, "I cannot emit a captured callable with this legacy C signature at %d:%d.\n",
+            function->line, function->column);
+    return false;
+}
+
+static void emit_legacy_lambda_result(StringBuilder *sb, ASTNode *function, Environment *env) {
+    TypeInfo callable = {.base_type = TYPE_FUNCTION, .fn_sig = function->as.function.return_fn_sig};
+    Type type = function->as.function.return_type;
+    emit_signature_type(sb, env, type, function->as.function.return_struct_type_name,
+                        type == TYPE_FUNCTION ? &callable : function->as.function.return_type_info);
+}
+
+static void emit_legacy_lambda_parameter(StringBuilder *sb, const Parameter *parameter, Environment *env) {
+    TypeInfo callable = {.base_type = TYPE_FUNCTION, .fn_sig = parameter->fn_sig};
+    emit_signature_type(sb, env, parameter->type, parameter->struct_type_name,
+                        parameter->type == TYPE_FUNCTION ? &callable : parameter->type_info);
+}
+
+static void emit_legacy_closure(StringBuilder *sb, ASTNode *function, Environment *env) {
+    const char *name = function->as.function.name;
+    int count = function->as.function.capture_count;
+    LexicalCapture *captures = function->as.function.captures;
+    int argc = function->as.function.param_count;
+    Parameter *params = function->as.function.params;
+    Type result = function->as.function.return_type;
+
+    sb_appendf(sb, "typedef struct {\n");
+    for (int i = 0; i < count; i++) {
+        emit_signature_type(sb, env, captures[i].type, NULL, captures[i].type_info);
+        sb_appendf(sb, " field_%d;\n", i);
+    }
+    sb_appendf(sb, "} __nl_env_%s;\n", name);
+
+    sb_append(sb, "typedef ");
+    emit_legacy_lambda_result(sb, function, env);
+    sb_appendf(sb, " (*__nl_callable_%s)(", name);
+    if (!argc) sb_append(sb, "void");
+    for (int i = 0; i < argc; i++) {
+        if (i) sb_append(sb, ", ");
+        emit_legacy_lambda_parameter(sb, &params[i], env);
+    }
+    sb_append(sb, ");\n");
+
+    sb_appendf(sb, "static void __nl_invoke_%s(ffi_cif *cif, void *out, void **args, void *data) {\n", name);
+    if (result != TYPE_VOID) {
+        sb_append(sb, "    *(");
+        if (result == TYPE_BOOL || result == TYPE_U8) sb_append(sb, "ffi_arg");
+        else emit_legacy_lambda_result(sb, function, env);
+        sb_append(sb, " *)out = ");
+    } else {
+        sb_append(sb, "    ");
+    }
+    sb_appendf(sb, "__nl_body_%s(data", name);
+    for (int i = 0; i < argc; i++) {
+        sb_append(sb, ", *(");
+        emit_legacy_lambda_parameter(sb, &params[i], env);
+        sb_appendf(sb, " *)args[%d]", i);
+    }
+    sb_append(sb, ");\n}\n");
+
+    sb_appendf(sb, "static __nl_callable_%s __nl_make_%s(", name, name);
+    for (int i = 0; i < count; i++) {
+        if (i) sb_append(sb, ", ");
+        emit_signature_type(sb, env, captures[i].type, NULL, captures[i].type_info);
+        sb_appendf(sb, " value_%d", i);
+    }
+    sb_appendf(sb, ") {\n    __nl_env_%s *data = nl_legacy_closure_alloc(sizeof(*data));\n", name);
+    for (int i = 0; i < count; i++) {
+        if (captures[i].type == TYPE_STRING)
+            sb_appendf(sb, "    data->field_%d = nl_legacy_closure_copy_string(value_%d);\n", i, i);
+        else
+            sb_appendf(sb, "    data->field_%d = value_%d;\n", i, i);
+    }
+    if (argc) {
+        sb_append(sb, "    static ffi_type *types[] = {");
+        for (int i = 0; i < argc; i++)
+            sb_appendf(sb, "%s%s", i ? ", " : "", legacy_closure_ffi_type(params[i].type));
+        sb_append(sb, "};\n");
+    }
+    sb_appendf(sb, "    return (__nl_callable_%s)nl_legacy_closure_create(%d, %s, %s, __nl_invoke_%s, data);\n}\n",
+               name, argc, argc ? "types" : "NULL", legacy_closure_ffi_type(result), name);
+}
+
 /* Generate function implementations from program AST */
 static void generate_function_implementations(StringBuilder *sb, ASTNode *program, Environment *env,
                                               FunctionTypeRegistry *fn_registry, TupleTypeRegistry *tuple_registry) {
@@ -4045,7 +4198,8 @@ static void generate_function_implementations(StringBuilder *sb, ASTNode *progra
              * BUT: When compiling modules, export all functions by default
              * (static functions can't be linked from other compilation units)
              */
-            if (!item->as.function.is_pub && !is_module) {
+            bool captured = item->as.function.capture_count != 0;
+            if (captured || (!item->as.function.is_pub && !is_module)) {
                 sb_append(sb, "static ");
             }
             
@@ -4130,11 +4284,15 @@ static void generate_function_implementations(StringBuilder *sb, ASTNode *progra
             }
             /* Use namespace-aware function name (handles module::function -> module__function) */
             const char *c_func_name = get_c_func_name_with_module(item->as.function.name, module_name, item->as.function.is_extern);
-            sb_appendf(sb, " %s(", c_func_name);
-            
+            unsigned lexical_parameter = captured ? legacy_closure_parameter(item) : 0;
+            if (captured)
+                sb_appendf(sb, " __nl_body_%s(void *__nl_lexical_%u", item->as.function.name,
+                           lexical_parameter);
+            else sb_appendf(sb, " %s(", c_func_name);
+
             /* Function parameters */
             for (int j = 0; j < item->as.function.param_count; j++) {
-                if (j > 0) sb_append(sb, ", ");
+                if (j > 0 || captured) sb_append(sb, ", ");
                 
                 if (item->as.function.params[j].type == TYPE_FUNCTION && item->as.function.params[j].fn_sig) {
                     /* Function parameter: use typedef */
@@ -4211,6 +4369,17 @@ static void generate_function_implementations(StringBuilder *sb, ASTNode *progra
 
             /* Add parameters to environment for type checking during transpilation */
             int saved_symbol_count = env->symbol_count;
+            for (int j = 0; j < item->as.function.capture_count; j++) {
+                const LexicalCapture *capture = &item->as.function.captures[j];
+                env_define_var_with_type_info(env, capture->name, capture->type,
+                                              TYPE_UNKNOWN, capture->type_info, false, create_void());
+                Symbol *symbol = &env->symbols[env->symbol_count - 1];
+                symbol->def_line = item->line;
+                symbol->def_column = item->column;
+                symbol->def_file = g_source_file_for_line_directives;
+                symbol->scope_end_line = item->as.function.body->scope_end_line;
+                symbol->scope_end_column = item->as.function.body->scope_end_column;
+            }
             for (int j = 0; j < item->as.function.param_count; j++) {
                 Value dummy_val = create_void();
                 /* Preserve element_type for array parameters */
@@ -4273,7 +4442,19 @@ static void generate_function_implementations(StringBuilder *sb, ASTNode *progra
                 g_trace_mode = true;
                 g_trace_func_name = c_func_name;
             }
+            if (captured) {
+                sb_append(sb, "{\n");
+                for (int j = 0; j < item->as.function.capture_count; j++) {
+                    const LexicalCapture *capture = &item->as.function.captures[j];
+                    sb_append(sb, "    ");
+                    emit_signature_type(sb, env, capture->type, NULL, capture->type_info);
+                    sb_appendf(sb, " %s = ((const __nl_env_%s *)__nl_lexical_%u)->field_%d;\n",
+                               nl_native_c_local_name(capture->name), item->as.function.name,
+                               lexical_parameter, j);
+                }
+            }
             transpile_statement(sb, item->as.function.body, 0, env, fn_registry);
+            if (captured) sb_append(sb, "}\n");
             g_profile_mode = false;   /* Clear after body is emitted */
             g_profile_func_name = NULL;
             g_trace_mode = false;
@@ -4541,6 +4722,15 @@ static void generate_toplevel_globals(StringBuilder *sb, ASTNode *program, Envir
             transpile_expression(sb, item->as.let.value, env);
         }
         sb_append(sb, ";\n");
+
+        if (g_source_file_for_line_directives && legacy_callable_export(item)) {
+            char path[PATH_MAX];
+            const char *owner = realpath(g_source_file_for_line_directives, path)
+                ? path : g_source_file_for_line_directives;
+            const char *type = register_function_signature(g_function_registry, item->as.let.fn_sig);
+            sb_appendf(sb, "%s __nl_callable_global_%s__%s(void) { return %s; }\n",
+                       type, module_symbol_suffix(owner), item->as.let.name, item->as.let.name);
+        }
 
         if (!is_const_init) {
             if (runtime_init_count >= runtime_init_cap) {
@@ -5191,6 +5381,14 @@ static char *transpile_to_c_impl(ASTNode *program, Environment *env, const char 
         if (item->type == AST_LET) reserve_native_local_prefix(item->as.let.name);
     }
 
+    bool has_closures = false;
+    for (int i = 0; i < program->as.program.count; i++) {
+        ASTNode *item = program->as.program.items[i];
+        if (item->type != AST_FUNCTION || !item->as.function.capture_count) continue;
+        if (!check_legacy_closure_profile(item)) return NULL;
+        has_closures = true;
+    }
+
     /* Set source file for #line directive emission */
     g_source_file_for_line_directives = input_file;
 
@@ -5339,6 +5537,10 @@ static char *transpile_to_c_impl(ASTNode *program, Environment *env, const char 
                 free_payload_type_info(payload);
             }
     }
+    for (const GlobalImport *import = env->global_imports; import; import = import->next) {
+        if (legacy_callable_getter(env, import->declaration))
+            register_function_signature(fn_registry, import->declaration->as.let.fn_sig);
+    }
     close_native_type_dependencies(fn_registry, tuple_registry);
 
 
@@ -5375,8 +5577,24 @@ static char *transpile_to_c_impl(ASTNode *program, Environment *env, const char 
     /* Forward declare imported module functions */
     generate_module_function_declarations(sb, program, env, input_file, fn_registry);
     
+    for (const GlobalImport *import = env->global_imports; import; import = import->next) {
+        const char *getter = legacy_callable_getter(env, import->declaration);
+        if (getter) {
+            const char *type = register_function_signature(fn_registry, import->declaration->as.let.fn_sig);
+            sb_appendf(sb, "extern %s %s(void);\n", type, getter);
+        }
+    }
+
     /* I declare callable signatures before runtime global initializers use them. */
     generate_program_function_declarations(sb, program, env, fn_registry, tuple_registry);
+    if (has_closures) {
+        sb_append(sb, "#include \"runtime/legacy_closure.h\"\n");
+        for (int i = 0; i < program->as.program.count; i++) {
+            ASTNode *item = program->as.program.items[i];
+            if (item->type == AST_FUNCTION && item->as.function.capture_count)
+                emit_legacy_closure(sb, item, env);
+        }
+    }
 
     /* Emit top-level globals in their original initialization order. */
     sb_append(sb, global_initializers->buffer);

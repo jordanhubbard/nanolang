@@ -49,6 +49,10 @@ let negative = -value
 let disabled = not enabled
 ```
 
+I lower scalar integer and float negation to NanoISA. I refuse unary array
+negation before publishing NanoISA, including when it occurs in a shadow.
+My C seed supports element-wise negation for integer and float arrays.
+
 All infix binary operators, including equality and boolean operators, have
 equal precedence and associate left to right:
 
@@ -120,8 +124,12 @@ shadow make_offset {
 }
 ```
 
-This is tested bytecode behavior, not a claim that the C-native or tree-walking
-backends implement the same anonymous-capture semantics.
+My legacy C seed checks anonymous functions in their creation scope and
+retains immutable integer, byte, boolean, float, string, and callable captures
+in its evaluator and native C output. My legacy native callables expose raw C
+function addresses through libffi, so I retain the native environments for the
+process lifetime. I refuse mutable captures and native callback signatures
+that require aggregate arguments or results on this path.
 
 My self-hosted NanoISA emitter lowers computed calls such as `((choose) value)`
 when `choose` returns a function. My VM execution checks cover nested calls,

@@ -33,6 +33,11 @@ char *mkdtemp(char *);
 
 /* ── OS / File System ─────────────────────────────────────────────── */
 
+/* I export the same integer ABI as my legacy C transpiler's inline probe. */
+int64_t nl_isatty(int64_t fd) {
+    return (int64_t)isatty((int)fd);
+}
+
 const char *nl_exec_capture(const char *command) {
     static __thread char output[65536];
     output[0] = '\0';

@@ -12,6 +12,11 @@ same-named distinct imported record, through the C native seed and through
 NanoISA (`nano_virt --emit-nvm`) on `nano_vm` and on `nvm2c` native code. I
 keep nominal and visibility refusals before publication.
 
+Under #1835 I exercise both sibling import orders and root-owned records
+beside same-named union and opaque declarations on those same routes.
+I also use a C header to check an imported extern record beside an opaque
+declaration in both import orders.
+
 When `NANOLANG_SOURCE_COMPILER` names a NanoLang producer that writes NanoISA
 for `<source> -o <output>` (for example a script running
 `bin/nano_vm seed.nvm -- "$@" --emit-nvm`, where `seed.nvm` comes from
@@ -23,6 +28,7 @@ module through it on `nano_vm` and `nvm2c`, and require its refusals.
 through both C producers. When the NanoLang producer is configured as well,
 I verify its decoder module and execute it in NanoVM and through nvm2c.
 """
+import json
 import os
 from pathlib import Path
 import shlex
@@ -33,11 +39,11 @@ import unittest
 from tests.native_process import run_captured
 
 ROOT = Path(__file__).resolve().parents[1]
-PAYLOAD = '''module payload
-pub struct PayloadTable { count: int, width: int }
+PAYLOAD_DECLARATIONS = '''pub struct PayloadTable { count: int, width: int }
 pub fn make_table(count: int) -> PayloadTable { return PayloadTable { count: count, width: 4 } }
 shadow make_table { assert (== (make_table 2).count 2) }
 '''
+PAYLOAD = 'module payload\n' + PAYLOAD_DECLARATIONS
 # A distinct owner declares the same record name and shape.
 OTHER = '''module other_payload
 pub struct PayloadTable { count: int, width: int }
@@ -48,15 +54,13 @@ shadow make_table { assert (== (make_table 2).width 100) }
 # The file name infers owner `module`; the declaration says `nvm2c_module`.
 HEADER = ('module nvm2c_module\nmodule "payload.nano" as payload\n'
           'module "other.nano" as other\n')
-MODULE = HEADER + '''struct PayloadTable { local_count: int }
-pub fn decode(count: int) -> payload.PayloadTable {
-    let local: PayloadTable = PayloadTable { local_count: count }
-    return (payload.make_table local.local_count)
-}
-shadow decode { assert (== (decode 3).count 3) }
+FORWARDING = '''shadow decode { assert (== (decode 3).count 3) }
 pub fn forward(table: payload.PayloadTable) -> payload.PayloadTable { return table }
 shadow forward { assert (== (forward (decode 2)).count 2) }
-pub fn width(table: payload.PayloadTable) -> int { return table.width }
+pub fn width(table: payload.PayloadTable) -> int {
+    let imported: payload.PayloadTable = table
+    return imported.width
+}
 shadow width { assert (== (width (payload.make_table 1)) 4) }
 pub fn tables(count: int) -> array<payload.PayloadTable> {
     let mut out: array<payload.PayloadTable> = []
@@ -68,6 +72,69 @@ shadow tables { assert (== (array_length (tables 1)) 2) }
 pub fn foreign(count: int) -> other.PayloadTable { return (other.make_table count) }
 shadow foreign { assert (== (foreign 1).width 100) }
 '''
+MODULE = HEADER + '''struct PayloadTable { local_count: int }
+pub fn decode(count: int) -> payload.PayloadTable {
+    let local: PayloadTable = PayloadTable { local_count: count }
+    return (payload.make_table local.local_count)
+}
+''' + FORWARDING
+ENUM_MODULE = HEADER + '''enum PayloadTable { Pending, Ready }
+fn ready_count(state: PayloadTable) -> int {
+    if (== state PayloadTable.Ready) { return 1 }
+    return 0
+}
+shadow ready_count {
+    assert (== (ready_count PayloadTable.Pending) 0)
+    assert (== (ready_count PayloadTable.Ready) 1)
+}
+pub fn decode(count: int) -> payload.PayloadTable {
+    let ready: int = (ready_count PayloadTable.Ready)
+    return (payload.make_table (- (+ count ready) 1))
+}
+''' + FORWARDING
+UNION_DECLARATION = '''union PayloadTable { Pending {} Ready {} }
+fn ready_count(state: PayloadTable) -> int {
+    match state {
+        Pending(_) => { return 0 }
+        Ready(_) => { return 1 }
+    }
+}
+shadow ready_count {
+    assert (== (ready_count PayloadTable.Pending {}) 0)
+    assert (== (ready_count PayloadTable.Ready {}) 1)
+}
+'''
+UNION_MODULE = HEADER + UNION_DECLARATION + '''
+pub fn decode(count: int) -> payload.PayloadTable {
+    let ready: PayloadTable = PayloadTable.Ready {}
+    assert (== (ready_count ready) 1)
+    return (payload.make_table count)
+}
+''' + FORWARDING
+OPAQUE_DECLARATION = '''opaque type PayloadTable
+fn empty_handle() -> PayloadTable { return 0 }
+shadow empty_handle { assert (== (empty_handle) 0) }
+fn is_empty(ptr: PayloadTable) -> bool { return (== ptr 0) }
+shadow is_empty { assert (is_empty (empty_handle)) }
+'''
+OPAQUE_MODULE = HEADER + OPAQUE_DECLARATION + '''
+pub fn decode(count: int) -> payload.PayloadTable {
+    assert (is_empty (empty_handle))
+    return (payload.make_table count)
+}
+''' + FORWARDING
+COLLIDING_MODULES = {
+    'union': UNION_DECLARATION + '''pub fn check() -> bool {
+    return (== (ready_count PayloadTable.Ready {}) 1)
+}
+shadow check { assert (check) }
+''',
+    'opaque': OPAQUE_DECLARATION + '''pub fn check() -> bool {
+    return (is_empty (empty_handle))
+}
+shadow check { assert (check) }
+''',
+}
 MAIN = '''module "module.nano" as m
 module "payload.nano" as payload
 module "other.nano" as other
@@ -170,6 +237,71 @@ class DeclaredModuleAnnotationOwner(unittest.TestCase):
             work = Path(name)
             self.check_c_producer_routes(write(work, MODULE, MAIN), work, EXPECTED)
 
+    def test_local_enum_keeps_qualified_record_annotations(self):
+        with tempfile.TemporaryDirectory(prefix='declared-owner-enum-') as name:
+            work = Path(name)
+            self.check_c_producer_routes(write(work, ENUM_MODULE, MAIN), work, EXPECTED)
+
+    def test_local_union_and_opaque_keep_qualified_record_annotations(self):
+        for kind, source in [('union', UNION_MODULE), ('opaque', OPAQUE_MODULE)]:
+            with self.subTest(kind=kind), tempfile.TemporaryDirectory(prefix='declared-owner-') as name:
+                work = Path(name)
+                self.check_c_producer_routes(write(work, source, MAIN), work, EXPECTED)
+
+    def test_record_collisions_across_module_load_orders(self):
+        record_import = 'module "payload.nano" as payload\n'
+        collision_import = 'module "collision.nano" as collision\n'
+        orders = {
+            'record first': (record_import + collision_import, 'payload.'),
+            'collision first': (collision_import + record_import, 'payload.'),
+            'root record': (collision_import + PAYLOAD_DECLARATIONS, ''),
+        }
+        for kind, collision in COLLIDING_MODULES.items():
+            for order, (header, qualifier) in orders.items():
+                with self.subTest(kind=kind, order=order), \
+                        tempfile.TemporaryDirectory(prefix='record-collision-') as name:
+                    work = Path(name)
+                    (work / 'payload.nano').write_text(PAYLOAD)
+                    (work / 'collision.nano').write_text(collision)
+                    self.check_record_collision(work, header, qualifier)
+
+    def test_extern_record_keeps_c_abi_beside_opaque_in_both_orders(self):
+        imports = ['module "foreign/payload.nano" as payload\n', 'module "collision.nano" as collision\n']
+        for order in (imports, imports[::-1]):
+            with self.subTest(first=order[0].strip()), \
+                    tempfile.TemporaryDirectory(prefix='extern-record-collision-') as name:
+                work = Path(name)
+                foreign = work / 'foreign'
+                foreign.mkdir()
+                (foreign / 'payload.nano').write_text(PAYLOAD.replace('pub struct', 'pub extern struct', 1))
+                (foreign / 'payload.h').write_text(
+                    '#pragma once\n#include <stdint.h>\n'
+                    'typedef struct { int64_t count, width; } nl_PayloadTable;\n')
+                (foreign / 'module.json').write_text(json.dumps({
+                    'name': 'payload', 'headers': ['payload.h'], 'include_dirs': ['.'],
+                }))
+                (work / 'collision.nano').write_text(COLLIDING_MODULES['opaque'])
+                self.check_record_collision(work, ''.join(order), 'payload.')
+
+    def check_record_collision(self, work, header, qualifier):
+        record = qualifier + 'PayloadTable'
+        main = work / 'main.nano'
+        main.write_text(header + f'''
+fn decode(count: int) -> {record} {{ return ({qualifier}make_table count) }}
+shadow decode {{ assert (== (decode 3).count 3) }}
+fn width(table: {record}) -> int {{ return table.width }}
+shadow width {{ assert (== (width (decode 1)) 4) }}
+fn main() -> int {{
+    assert (collision.check)
+    let tables: array<{record}> = [(decode 6), (decode 7)]
+    let last: {record} = (at tables 1)
+    (println (+ (+ (at tables 0).count last.count) (width last)))
+    return 0
+}}
+shadow main {{ assert (== (main) 0) }}
+''')
+        self.check_c_producer_routes(main, work, b'17\n')
+
     @unittest.skipUnless(os.environ.get('NANOLANG_ORIGINAL_DECODER_ROOT'), 'no pinned decoder named')
     def test_original_decoder_c_producer_routes(self):
         original = Path(os.environ['NANOLANG_ORIGINAL_DECODER_ROOT']).resolve()
@@ -208,7 +340,7 @@ class DeclaredModuleAnnotationOwner(unittest.TestCase):
     def test_nominal_and_visibility_refusals_keep_prior_products(self):
         cases = [(key, HEADER + body, ROOT_MAIN, message) for key, (body, message) in REFUSALS.items()]
         cases.append(('private_record', PRIVATE_RECORD, ROOT_MAIN,
-                      "I cannot name private record 'other.HiddenTable'."))
+                      "E009 PRIVATE ACCESS: I cannot name private record 'other.HiddenTable'."))
         cases.append(('private_function', PRIVATE, PRIVATE_MAIN, "Function 'hidden' is private to module 'nvm2c_module'."))
         for key, module, main_source, message in cases:
             for producer_name, producer, flags in PRODUCERS:
@@ -233,6 +365,9 @@ class DeclaredModuleAnnotationOwner(unittest.TestCase):
         with tempfile.TemporaryDirectory(prefix='declared-owner-nanolang-') as name:
             work = Path(name)
             self.check_nanolang_producer_routes(producer, write(work, MODULE, MAIN), work, EXPECTED)
+        with tempfile.TemporaryDirectory(prefix='declared-owner-nanolang-enum-') as name:
+            work = Path(name)
+            self.check_nanolang_producer_routes(producer, write(work, ENUM_MODULE, MAIN), work, EXPECTED)
         for key, (body, _message) in REFUSALS.items():
             with self.subTest(case=key), tempfile.TemporaryDirectory(prefix='declared-owner-nanolang-') as name:
                 work = Path(name)

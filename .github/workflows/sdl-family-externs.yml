@@ -4,11 +4,13 @@ on:
   workflow_dispatch:
   push:
     paths:
+      - '.gitattributes'
       - '.github/workflows/sdl-family-externs.yml'
       - 'modules/sdl*/**'
       - 'tests/nanovm/sdl_family_externs.*'
   pull_request:
     paths:
+      - '.gitattributes'
       - '.github/workflows/sdl-family-externs.yml'
       - 'modules/sdl*/**'
       - 'tests/nanovm/sdl_family_externs.*'

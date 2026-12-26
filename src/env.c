@@ -208,7 +208,7 @@ static Function *function_named(Environment *env, const char *name,
             return function; /* I prefer the nearest visible lexical declaration. */
         }
         /* I keep a visible extern ahead of an earlier seeded builtin entry. */
-        if (first && first->is_extern && !function->is_extern && !function->body) continue;
+        if (first && first->is_extern && function->is_seeded_builtin) continue;
         first = function; /* I retain the earliest matching module declaration. */
     }
     return first;
@@ -356,12 +356,7 @@ static void env_free_value(Value v) {
         return;
     }
     if (v.type == VAL_FUNCTION) {
-        if (v.as.function_val.function_name) {
-            free((char*)v.as.function_val.function_name);
-        }
-        if (v.as.function_val.signature) {
-            free_function_signature(v.as.function_val.signature);
-        }
+        free_function_value(v);
         return;
     }
 }
@@ -1959,6 +1954,14 @@ EnumDef *env_get_enum(Environment *env, const char *name) {
     return NULL;
 }
 
+/* I keep a bound record name from matching an enum by source spelling. */
+EnumDef *env_get_annotation_enum(Environment *env, const char *name) {
+    EnumDef *enumeration = env_get_enum(env, name);
+    if (!enumeration || strcmp(enumeration->name, name) == 0) return enumeration;
+    StructDef *record = env_get_struct(env, name);
+    return record && strcmp(record->name, name) == 0 ? NULL : enumeration;
+}
+
 /* Get enum variant value */
 int env_get_enum_variant(Environment *env, const char *variant_name) {
     if (!env || !variant_name) return -1;
@@ -2033,6 +2036,14 @@ UnionDef *env_get_union(Environment *env, const char *name) {
     return ambiguous ? NULL : fallback;
 }
 
+/* I keep a bound record name from matching a union by source spelling. */
+UnionDef *env_get_annotation_union(Environment *env, const char *name) {
+    UnionDef *definition = env_get_union(env, name);
+    if (!definition || strcmp(definition->name, name) == 0) return definition;
+    StructDef *record = env_get_struct(env, name);
+    return record && strcmp(record->name, name) == 0 ? NULL : definition;
+}
+
 /* Get variant index in union (returns -1 if not found) */
 int env_get_union_variant_index(Environment *env, const char *union_name, const char *variant_name) {
     UnionDef *udef = env_get_union(env, union_name);
@@ -2047,9 +2058,9 @@ int env_get_union_variant_index(Environment *env, const char *union_name, const 
 }
 
 /* Define opaque type */
-void env_define_opaque_type(Environment *env, const char *name) {
+void env_define_opaque_type(Environment *env, const char *name, const char *bound_name) {
     /* Check if opaque type already exists - prevent duplicates */
-    if (env_get_opaque_type(env, name) != NULL) {
+    if (env_get_opaque_type(env, bound_name) != NULL) {
         /* Opaque type already defined - skip duplicate registration */
         return;
     }
@@ -2060,7 +2071,7 @@ void env_define_opaque_type(Environment *env, const char *name) {
     }
     
     OpaqueTypeDef opaque_type;
-    opaque_type.name = strdup(name);
+    opaque_type.name = strdup(bound_name);
     
     /* Generate C type name by adding pointer: "GLFWwindow" -> "GLFWwindow*" */
     size_t len = strlen(name);
@@ -2727,14 +2738,35 @@ bool function_signatures_equal(FunctionSignature *a, FunctionSignature *b) {
 
 /* Create a function value */
 Value create_function(const char *function_name, FunctionSignature *signature) {
-    Value val;
-    val.type = VAL_FUNCTION;
-    val.is_return = false;
-    val.is_break = false;
-    val.is_continue = false;
+    Value val = {.type = VAL_FUNCTION};
     val.as.function_val.function_name = strdup(function_name);
     val.as.function_val.signature = signature;
     return val;
+}
+
+Value copy_function_value(Value value) {
+    Value copy = create_function(value.as.function_val.function_name,
+        copy_function_signature(value.as.function_val.signature));
+    copy.as.function_val.closure = value.as.function_val.closure;
+    if (copy.as.function_val.closure) copy.as.function_val.closure->owners++;
+    return copy;
+}
+
+void free_function_value(Value value) {
+    free(value.as.function_val.function_name);
+    free_function_signature(value.as.function_val.signature);
+    if (value.as.function_val.closure)
+        release_eval_closure(value.as.function_val.closure);
+}
+
+void release_eval_closure(EvalClosure *closure) {
+    if (--closure->owners) return;
+    for (int i = 0; i < closure->count; i++) {
+        Value capture = closure->values[i];
+        if (capture.type == VAL_STRING) free(capture.as.string_val);
+        if (capture.type == VAL_FUNCTION) free_function_value(capture);
+    }
+    free(closure);
 }
 
 /* Create tuple value */
@@ -2757,9 +2789,7 @@ Value create_tuple(Value *elements, int element_count) {
                 val.as.tuple_val->elements[i].as.string_val = strdup(elements[i].as.string_val);
             } else if (elements[i].type == VAL_FUNCTION) {
                 /* I retain tuple callbacks beyond their source call frame. */
-                val.as.tuple_val->elements[i] = create_function(
-                    elements[i].as.function_val.function_name,
-                    copy_function_signature(elements[i].as.function_val.signature));
+                val.as.tuple_val->elements[i] = copy_function_value(elements[i]);
             }
         }
     } else {
@@ -2778,8 +2808,7 @@ void free_tuple(TupleValue *tuple) {
         if (tuple->elements[i].type == VAL_STRING && tuple->elements[i].as.string_val) {
             free(tuple->elements[i].as.string_val);
         } else if (tuple->elements[i].type == VAL_FUNCTION) {
-            free(tuple->elements[i].as.function_val.function_name);
-            free_function_signature(tuple->elements[i].as.function_val.signature);
+            free_function_value(tuple->elements[i]);
         }
     }
     

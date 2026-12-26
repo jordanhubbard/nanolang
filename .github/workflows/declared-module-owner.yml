@@ -6,7 +6,10 @@ on:
     paths:
       - .github/workflows/declared-module-owner.yml
       - src/env.c
+      - src/nanolang.h
+      - src/nanovirt/codegen.c
       - src/nominal_types.c
+      - src/transpiler_iterative_v3_twopass.c
       - src/typechecker.c
       - src_nano/typecheck.nano
       - src_nano/compiler/nanoisa_codegen.nano

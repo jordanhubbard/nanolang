@@ -7,6 +7,9 @@ import struct
 import subprocess
 import tempfile
 import unittest
+
+from tests.native_process import native_compile_timeout
+
 ROOT=Path(__file__).resolve().parents[1]
 POSITIVE='''struct Leaf { text: string }
 struct Parent { child: Leaf }
@@ -40,10 +43,11 @@ class OrdinaryProducers(unittest.TestCase):
         cls.work=Path(cls.temp.name);cls.emitters=[];cls.shadows=[]
         driver=cls.work/'shadows.nano'
         driver.write_text((ROOT/'tests/nanoisa/fixtures/shadow_module_driver.nano.txt').read_text())
+        timeout = native_compile_timeout(default=900)
         for compiler in ('nanoc_c','nanoc_stage1','nanoc_stage2'):
             emitter=cls.work/(compiler+'-emit');shadow=cls.work/(compiler+'-shadow')
-            cls.command(ROOT/'bin'/compiler,ROOT/'src_nano/nanoisa_emit.nano','-o',emitter)
-            cls.command(ROOT/'bin'/compiler,driver,'-o',shadow)
+            cls.command(ROOT/'bin'/compiler,ROOT/'src_nano/nanoisa_emit.nano','-o',emitter,timeout=timeout)
+            cls.command(ROOT/'bin'/compiler,driver,'-o',shadow,timeout=timeout)
             cls.emitters.append(emitter);cls.shadows.append(shadow)
     @classmethod
     def tearDownClass(cls):cls.temp.cleanup()

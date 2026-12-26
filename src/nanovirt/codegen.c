@@ -1,5 +1,6 @@
 #include "../generic_list_operation.h"
 #include "../list_intrinsic_contracts.h"
+#include "../bstring_intrinsic_contracts.h"
 /*
  * codegen.c - NanoISA bytecode generation from nanolang AST
  *
@@ -690,8 +691,8 @@ static uint8_t type_to_tag(Type t, const char *name, Environment *env) {
     /* I retain the runtime kind of named opaque signatures. The parser uses
      * TYPE_STRUCT for named types, so the enum alone is not a representation. */
     if (t == TYPE_STRUCT && name && env_get_opaque_type(env, name)) return TAG_OPAQUE;
-    if (t == TYPE_STRUCT && name && env_get_union(env, name)) return TAG_UNION;
-    if (t == TYPE_STRUCT && name && env_get_enum(env, name)) return TAG_INT;
+    if (t == TYPE_STRUCT && name && env_get_annotation_union(env, name)) return TAG_UNION;
+    if (t == TYPE_STRUCT && name && env_get_annotation_enum(env, name)) return TAG_INT;
     switch (t) {
         case TYPE_INT:     return TAG_INT;
         case TYPE_U8:      return TAG_U8;
@@ -1537,23 +1538,6 @@ static bool compile_builtin_call(CG *cg, ASTNode *node) {
         emit_op(cg, OP_CAST_BOOL);
         return true;
     }
-    if (strcmp(name, "float_to_string") == 0 && argc == 1) {
-        compile_expr(cg, args[0]);
-        emit_op(cg, OP_CAST_STRING);
-        const char *markers[] = {".", "e", "n", "i"};
-        uint32_t done[4];
-        for (int i = 0; i < 4; i++) {
-            emit_op(cg, OP_DUP);
-            emit_op(cg, OP_PUSH_STR, nvm_add_string(cg->module, markers[i], 1));
-            emit_op(cg, OP_STR_CONTAINS);
-            done[i] = emit_op(cg, OP_JMP_TRUE, (int32_t)0);
-        }
-        emit_op(cg, OP_PUSH_STR, nvm_add_string(cg->module, ".0", 2));
-        emit_op(cg, OP_STR_CONCAT);
-        for (int i = 0; i < 4; i++)
-            patch_jump(cg, done[i] + 1, done[i], cg->code_size);
-        return true;
-    }
     /* I keep source float text distinct from the raw CAST_STRING contract. */
     if (argc == 1 && (strcmp(name, "float_to_string") == 0 ||
         ((strcmp(name, "to_string") == 0 || strcmp(name, "cast_string") == 0) &&
@@ -2394,19 +2378,6 @@ static bool compile_builtin_call(CG *cg, ASTNode *node) {
         return true;
     }
 
-    /* bstr_validate_utf8(str) - check if string is valid UTF-8 */
-    if (strcmp(name, "bstr_validate_utf8") == 0 && argc == 1) {
-        compile_expr(cg, args[0]);
-        int32_t ext_idx = extern_find(cg, "vm_bstr_validate_utf8");
-        if (ext_idx < 0) {
-            uint8_t ptags[1] = {TAG_STRING};
-            register_extern(cg, "vm_bstr_validate_utf8", "", 1, TAG_BOOL, ptags);
-            ext_idx = extern_find(cg, "vm_bstr_validate_utf8");
-        }
-        if (ext_idx >= 0) emit_op(cg, OP_CALL_EXTERN, (uint32_t)ext_idx);
-        return true;
-    }
-
     /* Generic list operations: list_T_new, list_T_push, list_T_get, list_T_length, list_T_set */
     if (strncmp(name, "list_", 5) == 0 || strncmp(name, "List_", 5) == 0) {
         /* Find the operation suffix */
@@ -2549,86 +2520,36 @@ static bool compile_builtin_call(CG *cg, ASTNode *node) {
         }
     }
 
-    /* bstring operations */
-    if (strcmp(name, "bstr_new") == 0 && argc == 1) {
-        /* bstr_new(str) - for now, just pass through as string */
-        compile_expr(cg, args[0]);
-        return true;
-    }
-    if (strcmp(name, "bstr_length") == 0 && argc == 1) {
-        compile_expr(cg, args[0]);
-        emit_op(cg, OP_STR_LEN);
-        return true;
-    }
-    if (strcmp(name, "bstr_concat") == 0 && argc == 2) {
-        compile_expr(cg, args[0]);
-        compile_expr(cg, args[1]);
-        emit_op(cg, OP_STR_CONCAT);
-        return true;
-    }
-    if (strcmp(name, "bstr_substring") == 0 && argc == 3) {
-        compile_expr(cg, args[0]);
-        compile_expr(cg, args[1]);
-        compile_expr(cg, args[2]);
-        emit_op(cg, OP_STR_SUBSTR);
-        return true;
-    }
-    if (strcmp(name, "bstr_to_string") == 0 && argc == 1) {
-        compile_expr(cg, args[0]);
-        return true;
-    }
-    if ((strcmp(name, "bstr_get_byte") == 0 || strcmp(name, "bstr_byte_at") == 0) && argc == 2) {
-        compile_expr(cg, args[0]);
-        compile_expr(cg, args[1]);
-        emit_op(cg, OP_STR_CHAR_AT);
-        /* STR_CHAR_AT returns a string, we need the byte value */
-        emit_op(cg, OP_CAST_INT);
-        return true;
-    }
-    if (strcmp(name, "bstr_new_binary") == 0 && argc == 1) {
-        /* bstr_new_binary(bytes_array) - create bstring from byte array */
-        compile_expr(cg, args[0]);
-        return true;
-    }
-    if ((strcmp(name, "bstr_to_cstr") == 0 || strcmp(name, "bstr_to_str") == 0) && argc == 1) {
-        /* bstr_to_cstr/bstr_to_str - identity operation in VM (strings are strings) */
-        compile_expr(cg, args[0]);
-        return true;
-    }
-    if (strcmp(name, "bstr_equals") == 0 && argc == 2) {
-        compile_expr(cg, args[0]);
-        compile_expr(cg, args[1]);
-        emit_op(cg, OP_STR_EQ);
-        return true;
-    }
-    if (strcmp(name, "bstr_free") == 0 && argc == 1) {
-        /* No-op in VM - GC handles memory. Evaluate and discard the argument. */
-        compile_expr(cg, args[0]);
-        emit_op(cg, OP_POP);
-        return true;
-    }
-    if (strcmp(name, "bstr_utf8_length") == 0 && argc == 1) {
-        compile_expr(cg, args[0]);
-        int32_t ext_idx = extern_find(cg, "vm_bstr_utf8_length");
-        if (ext_idx < 0) {
-            uint8_t ptags[1] = {TAG_STRING};
-            register_extern(cg, "vm_bstr_utf8_length", "", 1, TAG_INT, ptags);
-            ext_idx = extern_find(cg, "vm_bstr_utf8_length");
+    /* bstring operations: length-aware TAG_BSTRING owner-heap intrinsics */
+    if (strncmp(name, "bstr_", 5) == 0) {
+        const char *intrinsic = NULL;
+        if (strcmp(name, "bstr_new") == 0) intrinsic = "vm_bstr_new";
+        else if (strcmp(name, "bstr_new_binary") == 0) intrinsic = "vm_bstr_new_binary";
+        else if (strcmp(name, "bstr_length") == 0) intrinsic = "vm_bstr_length";
+        else if (strcmp(name, "bstr_byte_at") == 0 || strcmp(name, "bstr_get_byte") == 0) intrinsic = "vm_bstr_byte_at";
+        else if (strcmp(name, "bstr_concat") == 0) intrinsic = "vm_bstr_concat";
+        else if (strcmp(name, "bstr_substring") == 0) intrinsic = "vm_bstr_substring";
+        else if (strcmp(name, "bstr_equals") == 0) intrinsic = "vm_bstr_equals";
+        else if (strcmp(name, "bstr_validate_utf8") == 0) intrinsic = "vm_bstr_validate_utf8";
+        else if (strcmp(name, "bstr_utf8_length") == 0) intrinsic = "vm_bstr_utf8_length";
+        else if (strcmp(name, "bstr_utf8_char_at") == 0) intrinsic = "vm_bstr_utf8_char_at";
+        else if (strcmp(name, "bstr_to_cstr") == 0 || strcmp(name, "bstr_to_string") == 0 ||
+                 strcmp(name, "bstr_to_str") == 0) intrinsic = "vm_bstr_to_cstr";
+        else if (strcmp(name, "bstr_free") == 0) intrinsic = "vm_bstr_free";
+
+        const NanoBStringIntrinsicContract *contract = intrinsic
+            ? nano_bstring_intrinsic_contract(intrinsic) : NULL;
+        if (contract && argc == contract->argc) {
+            for (int i = 0; i < argc; i++) compile_expr(cg, args[i]);
+            int32_t ext_idx = extern_find(cg, contract->name);
+            if (ext_idx < 0) {
+                register_extern(cg, contract->name, "", contract->argc,
+                                contract->result, contract->parameters);
+                ext_idx = extern_find(cg, contract->name);
+            }
+            if (ext_idx >= 0) emit_op(cg, OP_CALL_EXTERN, (uint32_t)ext_idx);
+            return true;
         }
-        if (ext_idx >= 0) emit_op(cg, OP_CALL_EXTERN, (uint32_t)ext_idx);
-        return true;
-    }
-    if (strcmp(name, "bstr_utf8_char_at") == 0 && argc == 2) {
-        compile_expr(cg, args[0]);
-        compile_expr(cg, args[1]);
-        int32_t ext_idx = extern_find(cg, "vm_bstr_utf8_char_at");
-        if (ext_idx < 0) {
-            uint8_t ptags[2] = {TAG_STRING, TAG_INT};
-            register_extern(cg, "vm_bstr_utf8_char_at", "", 2, TAG_INT, ptags);
-            ext_idx = extern_find(cg, "vm_bstr_utf8_char_at");
-        }
-        if (ext_idx >= 0) emit_op(cg, OP_CALL_EXTERN, (uint32_t)ext_idx);
-        return true;
     }
     if (strcmp(name, "bytes_from_string") == 0 && argc == 1) {
         /* bytes_from_string(str) - convert string to byte array */
@@ -3120,6 +3041,10 @@ static void compile_expr(CG *cg, ASTNode *node) {
         if (argc == 1) {
             /* Unary operators */
             Type arg_type = check_expression(args[0], cg->env);
+            if (op == TOKEN_MINUS && arg_type == TYPE_ARRAY) {
+                cg_error(cg, node->line, "I do not lower unary array negation to NanoISA");
+                break;
+            }
             compile_expr(cg, args[0]);
             switch (op) {
                 case TOKEN_MINUS:

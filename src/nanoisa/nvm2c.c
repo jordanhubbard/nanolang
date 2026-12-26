@@ -25,6 +25,7 @@
 #include "affine_bytecode.h"
 #include "verifier.h"
 #include "regex_host_contracts.h"
+#include "../bstring_intrinsic_contracts.h"
 #include "../nanovm/vm_decode.h"
 #include "../runtime/dyn_array.h"
 
@@ -454,7 +455,7 @@ static const char *c_result_type(const Nvm2cBuf *b, const NvmFunctionEntry *fn, 
     if (fn->result_count == 0 || fn->result_tag == TAG_VOID) return "void";
     if (fn->result_count != 1) return NULL;
     if (fn->result_tag == TAG_INT || fn->result_tag == TAG_BOOL) return "int64_t";
-    if (fn->result_tag == TAG_U8 || fn->result_tag == TAG_ENUM || fn->result_tag == TAG_OPAQUE || (fn->result_tag == TAG_FUNCTION || fn->result_tag == TAG_CLOSURE)) return "nmap_value";
+    if (fn->result_tag == TAG_U8 || fn->result_tag == TAG_ENUM || fn->result_tag == TAG_OPAQUE || fn->result_tag == TAG_BSTRING || (fn->result_tag == TAG_FUNCTION || fn->result_tag == TAG_CLOSURE)) return "nmap_value";
     if (fn->result_tag == TAG_FLOAT) return "double";
     if (fn->result_tag == TAG_STRING) return "const char *";
     if (fn->result_tag == TAG_ARRAY) {
@@ -751,6 +752,27 @@ static const NanoRegexHostContract *regex_adapter_contract(const Nvm2cHost *host
     return NULL;
 }
 
+static const Nvm2cHost bstr_adapters[] = {
+    {"vm_bstr_new",           "nhost_bstr_new",           1, TAG_VOID, TAG_BSTRING},
+    {"vm_bstr_new_binary",    "nhost_bstr_new_binary",    1, TAG_VOID, TAG_BSTRING},
+    {"vm_bstr_length",        "nhost_bstr_length",        1, TAG_VOID, TAG_INT},
+    {"vm_bstr_byte_at",       "nhost_bstr_byte_at",       2, TAG_VOID, TAG_INT},
+    {"vm_bstr_concat",        "nhost_bstr_concat",        2, TAG_VOID, TAG_BSTRING},
+    {"vm_bstr_substring",     "nhost_bstr_substring",     3, TAG_VOID, TAG_BSTRING},
+    {"vm_bstr_equals",        "nhost_bstr_equals",        2, TAG_VOID, TAG_BOOL},
+    {"vm_bstr_validate_utf8", "nhost_bstr_validate_utf8", 1, TAG_VOID, TAG_BOOL},
+    {"vm_bstr_utf8_length",   "nhost_bstr_utf8_length",   1, TAG_VOID, TAG_INT},
+    {"vm_bstr_utf8_char_at",  "nhost_bstr_utf8_char_at",  2, TAG_VOID, TAG_INT},
+    {"vm_bstr_to_cstr",       "nhost_bstr_to_cstr",       1, TAG_VOID, TAG_STRING},
+    {"vm_bstr_free",          "nhost_bstr_free",          1, TAG_VOID, TAG_VOID},
+};
+
+static const NanoBStringIntrinsicContract *bstr_adapter_contract(const Nvm2cHost *host) {
+    for (size_t i = 0; i < sizeof bstr_adapters / sizeof bstr_adapters[0]; ++i)
+        if (host == &bstr_adapters[i]) return &nano_bstring_intrinsic_contracts[i];
+    return NULL;
+}
+
 static bool regex_integer_array(const Nvm2cHost *host) {
     const NanoRegexHostContract *contract = regex_adapter_contract(host);
     return contract && contract->array_element == TAG_INT;
@@ -761,6 +783,8 @@ static uint8_t host_parameter(const Nvm2cHost *host, uint8_t index) {
     if (index == 2 && !strcmp(host->c_name, "nhost_setenv")) return TAG_INT;
     const NanoRegexHostContract *regex = regex_adapter_contract(host);
     if (regex) return index < regex->argc ? regex->parameters[index] : TAG_VOID;
+    const NanoBStringIntrinsicContract *bstr = bstr_adapter_contract(host);
+    if (bstr) return index < bstr->argc ? bstr->parameters[index] : TAG_VOID;
     if (typed_artifact_adapter(host)) {
         for (size_t i = 0; i < sizeof typed_artifact_adapters / sizeof typed_artifact_adapters[0]; ++i)
             if (host == &typed_artifact_adapters[i].host)
@@ -812,6 +836,14 @@ static const Nvm2cHost *import_host(const NvmModule *mod, uint32_t index) {
         for (uint8_t p = 0; p < regex->argc; ++p)
             if (mod->import_param_types[index][p] != regex->parameters[p]) return NULL;
         return &regex_adapters[regex - nano_regex_host_contracts];
+    }
+    const NanoBStringIntrinsicContract *bstr = nano_bstring_intrinsic_contract(name);
+    if (bstr) {
+        if (imp->param_count != bstr->argc || imp->return_type != bstr->result ||
+            !mod->import_param_types || !mod->import_param_types[index]) return NULL;
+        for (uint8_t p = 0; p < bstr->argc; ++p)
+            if (mod->import_param_types[index][p] != bstr->parameters[p]) return NULL;
+        return &bstr_adapters[bstr - nano_bstring_intrinsic_contracts];
     }
     for (size_t i = 0; i < sizeof host_adapters / sizeof host_adapters[0]; ++i) {
         const Nvm2cHost *host = &host_adapters[i];
@@ -1782,9 +1814,9 @@ static int classify_direct_call(Nvm2cBuf *b, const NvmModule *mod, uint32_t idx,
         }
     }
     if (!tail) {
-        if (cf->result_count == 1 && (cf->result_tag == TAG_U8 || cf->result_tag == TAG_ENUM || cf->result_tag == TAG_OPAQUE)) {
+        if (cf->result_count == 1 && (cf->result_tag == TAG_U8 || cf->result_tag == TAG_ENUM || cf->result_tag == TAG_OPAQUE || cf->result_tag == TAG_BSTRING)) {
             if (!sim_push(b, idx, stk, &sp, NVM2C_VK_VALUE, -1)) return 0;
-            stk[sp - 1].scalar_tags = cf->result_tag == TAG_OPAQUE ? NVM2C_SCALAR_UNKNOWN : 1u << cf->result_tag;
+            stk[sp - 1].scalar_tags = (cf->result_tag == TAG_OPAQUE || cf->result_tag == TAG_BSTRING) ? NVM2C_SCALAR_UNKNOWN : 1u << cf->result_tag;
         } else if (cf->result_count == 1 && (cf->result_tag == TAG_FUNCTION || cf->result_tag == TAG_CLOSURE)) {
             b->has_maps = 1;
             if (!sim_push(b, idx, stk, &sp, NVM2C_VK_FUNC, -1)) return 0;
@@ -3292,7 +3324,7 @@ static int classify_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t id
                 nvm2c_fail(b, "function %u: CALL_EXTERN has no exact builtin host ABI", idx);
                 return 0;
             }
-            if (context_artifact_adapter(host)) b->has_maps = 1;
+            if (context_artifact_adapter(host) || bstr_adapter_contract(host)) b->has_maps = 1;
             if (array_sort_adapter(host)) {
                 Nvm2cSimSlot array;
                 if (!sim_pop(b, idx, stk, &sp, &array)) return 0;
@@ -3331,8 +3363,8 @@ static int classify_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t id
                     continue;
                 }
                 uint8_t expected = parameter == TAG_STRING ? NVM2C_VK_STR :
-                    parameter == TAG_ARRAY ? NVM2C_VK_SARR :
-                    parameter == TAG_OPAQUE ? NVM2C_VK_VALUE :
+                    parameter == TAG_ARRAY ? (bstr_adapter_contract(host) ? NVM2C_VK_U8ARR : NVM2C_VK_SARR) :
+                    (parameter == TAG_OPAQUE || parameter == TAG_BSTRING) ? NVM2C_VK_VALUE :
                     parameter == TAG_FLOAT ? NVM2C_VK_FLOAT : NVM2C_VK_INT;
                 if (string_from_bytes_adapter(host)) {
                     /* Tagged arrays keep their ABI and undergo the exact byte
@@ -3358,9 +3390,9 @@ static int classify_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t id
                     mark_origin(local_kind, nloc, arg.origin, expected);
             }
             if (host->result == TAG_VOID) break;
-            if (host->result == TAG_OPAQUE) b->has_maps = 1;
+            if (host->result == TAG_OPAQUE || host->result == TAG_BSTRING) b->has_maps = 1;
             if (!sim_push(b, idx, stk, &sp,
-                          host->result == TAG_OPAQUE ? NVM2C_VK_VALUE :
+                          (host->result == TAG_OPAQUE || host->result == TAG_BSTRING) ? NVM2C_VK_VALUE :
                           host->result == TAG_ARRAY ? (regex_integer_array(host) ? NVM2C_VK_ARR :
                               byte_array_result_adapter(host) ? NVM2C_VK_U8ARR : NVM2C_VK_SARR) :
                           host->result == TAG_STRING ? NVM2C_VK_STR :
@@ -3379,7 +3411,7 @@ static int classify_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t id
         case OP_HALT: {
             if (b->has_unwind && ins.opcode == OP_HALT) { sp = 0; break; }
             if (fn->result_count == 1 &&
-                (fn->result_tag == TAG_INT || fn->result_tag == TAG_BOOL || (fn->result_tag == TAG_U8 || fn->result_tag == TAG_ENUM || fn->result_tag == TAG_OPAQUE) || fn->result_tag == TAG_FLOAT ||
+                (fn->result_tag == TAG_INT || fn->result_tag == TAG_BOOL || (fn->result_tag == TAG_U8 || fn->result_tag == TAG_ENUM || fn->result_tag == TAG_OPAQUE || fn->result_tag == TAG_BSTRING) || fn->result_tag == TAG_FLOAT ||
                  fn->result_tag == TAG_STRING || fn->result_tag == TAG_ARRAY || (fn->result_tag == TAG_FUNCTION || fn->result_tag == TAG_CLOSURE) ||
                  aggregate_value_tag(fn->result_tag) || fn->result_tag == TAG_HASHMAP) &&
                 sp > 0) {
@@ -3458,7 +3490,7 @@ static int classify_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t id
                         !merge_fields(b, facts, facts->results + (size_t)idx * b->record_width,
                                       v.rec_k)) return 0;
                 }
-                NvmShapeKind declared = (fn->result_tag == TAG_FUNCTION || fn->result_tag == TAG_CLOSURE) ? NVM_SHAPE_FUNCTION : (fn->result_tag == TAG_U8 || fn->result_tag == TAG_ENUM || fn->result_tag == TAG_OPAQUE) ? NVM_SHAPE_OPTIONAL :
+                NvmShapeKind declared = (fn->result_tag == TAG_FUNCTION || fn->result_tag == TAG_CLOSURE) ? NVM_SHAPE_FUNCTION : (fn->result_tag == TAG_U8 || fn->result_tag == TAG_ENUM || fn->result_tag == TAG_OPAQUE || fn->result_tag == TAG_BSTRING) ? NVM_SHAPE_OPTIONAL :
                     fn->result_tag == TAG_STRING ? NVM_SHAPE_STRING :
                     fn->result_tag == TAG_BOOL ? NVM_SHAPE_BOOL :
                     fn->result_tag == TAG_FLOAT ? NVM_SHAPE_FLOAT :
@@ -4496,7 +4528,7 @@ static int build_direct_call(Nvm2cBuf *b, Nvm2cStack *st, const NvmModule *mod,
 
 static int scalar_return_profile(const NvmFunctionEntry *fn) {
     return fn->result_count == 0 || (fn->result_count == 1 &&
-        (fn->result_tag == TAG_INT || fn->result_tag == TAG_BOOL || (fn->result_tag == TAG_U8 || fn->result_tag == TAG_ENUM || fn->result_tag == TAG_OPAQUE || (fn->result_tag == TAG_FUNCTION || fn->result_tag == TAG_CLOSURE)) || fn->result_tag == TAG_FLOAT));
+        (fn->result_tag == TAG_INT || fn->result_tag == TAG_BOOL || (fn->result_tag == TAG_U8 || fn->result_tag == TAG_ENUM || fn->result_tag == TAG_OPAQUE || fn->result_tag == TAG_BSTRING || (fn->result_tag == TAG_FUNCTION || fn->result_tag == TAG_CLOSURE)) || fn->result_tag == TAG_FLOAT));
 }
 
 static int emit_scalar_return(Nvm2cBuf *b, Nvm2cStack *st,
@@ -4505,7 +4537,7 @@ static int emit_scalar_return(Nvm2cBuf *b, Nvm2cStack *st,
         nvm2c_fail(b, "function %u: return leaves %d values, expected %u", idx, st->sp, fn->result_count);
         return 0;
     }
-    if (fn->result_count && (fn->result_tag == TAG_U8 || fn->result_tag == TAG_ENUM || fn->result_tag == TAG_OPAQUE || (fn->result_tag == TAG_FUNCTION || fn->result_tag == TAG_CLOSURE))) {
+    if (fn->result_count && (fn->result_tag == TAG_U8 || fn->result_tag == TAG_ENUM || fn->result_tag == TAG_OPAQUE || fn->result_tag == TAG_BSTRING || (fn->result_tag == TAG_FUNCTION || fn->result_tag == TAG_CLOSURE))) {
         int slot = stack_pop_expect(b, st, NVM2C_VK_VALUE, "RET");
         if (b->failed) return 0;
         if (fn->result_tag == TAG_OPAQUE)
@@ -4547,7 +4579,7 @@ static int emit_direct_call(Nvm2cBuf *b, Nvm2cStack *st, const NvmModule *mod,
     if (result_is_i64(cf)) {
         if (cf->result_tag == TAG_BOOL) stack_push_bool(b, st, call);
         else stack_push_temp(b, st, call);
-    } else if (cf->result_count == 1 && (cf->result_tag == TAG_U8 || cf->result_tag == TAG_ENUM || cf->result_tag == TAG_OPAQUE)) {
+    } else if (cf->result_count == 1 && (cf->result_tag == TAG_U8 || cf->result_tag == TAG_ENUM || cf->result_tag == TAG_OPAQUE || cf->result_tag == TAG_BSTRING)) {
         stack_push_value(b, st, call);
     } else if (cf->result_count == 1 && (cf->result_tag == TAG_FUNCTION || cf->result_tag == TAG_CLOSURE)) {
         stack_push_function(b, st, call);
@@ -5828,6 +5860,12 @@ static void emit_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t idx,
                     snprintf(key_expression, sizeof key_expression, "(nmap_value){5, 0, (char *)s[%d]}", key);
                 else if (key_kind == NVM2C_VK_INT)
                     snprintf(key_expression, sizeof key_expression, "(nmap_value){1, t[%d], NULL}", key);
+                else if (key_kind == NVM2C_VK_VALUE && ins.opcode != OP_HM_SET)
+                    /* I preserve exactly VOID as a raw missing lookup key.
+                     * Every present key still passes the declaration guard. */
+                    snprintf(key_expression, sizeof key_expression,
+                        "(v[%d].kind == 0 ? v[%d] : (nmap_key_kind(m[%d]) == 5 ? (nmap_value){5, 0, (char *)nvalue_require_string(v[%d])} : (nmap_value){1, nvalue_require_int(v[%d]), NULL}))",
+                        key, key, map, key, key);
                 else if (key_kind == NVM2C_VK_VALUE)
                     snprintf(key_expression, sizeof key_expression,
                         "(nmap_key_kind(m[%d]) == 5 ? (nmap_value){5, 0, (char *)nvalue_require_string(v[%d])} : (nmap_value){1, nvalue_require_int(v[%d]), NULL})",
@@ -6734,7 +6772,7 @@ static void emit_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t idx,
             if (record_result) {
                 nvm2c_printf(b, "    %s;\n    goto L_return;\n", call);
             } else if (fn->result_count == 1 &&
-                (result_is_i64(fn) || (fn->result_tag == TAG_FUNCTION || fn->result_tag == TAG_CLOSURE) || fn->result_tag == TAG_U8 || fn->result_tag == TAG_ENUM || fn->result_tag == TAG_OPAQUE || fn->result_tag == TAG_FLOAT || fn->result_tag == TAG_STRING ||
+                (result_is_i64(fn) || (fn->result_tag == TAG_FUNCTION || fn->result_tag == TAG_CLOSURE) || fn->result_tag == TAG_U8 || fn->result_tag == TAG_ENUM || fn->result_tag == TAG_OPAQUE || fn->result_tag == TAG_BSTRING || fn->result_tag == TAG_FLOAT || fn->result_tag == TAG_STRING ||
                  fn->result_tag == TAG_ARRAY || aggregate_value_tag(fn->result_tag) || fn->result_tag == TAG_HASHMAP)) {
                 nvm2c_printf(b, "    nresult = %s;\n    goto L_return;\n", call);
             } else {
@@ -6874,6 +6912,24 @@ static void emit_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t idx,
                 if (b->failed) goto done;
                 snprintf(expression, sizeof expression, "%s(sa[%d], s[%d])",
                          host->c_name, parts, separator);
+            } else if (bstr_adapter_contract(host)) {
+                char arguments[160] = "";
+                int slots[3] = {0};
+                for (uint8_t p = host->argc; p > 0; --p) {
+                    uint8_t tag = host_parameter(host, p - 1);
+                    uint8_t expected = tag == TAG_BSTRING ? NVM2C_VK_VALUE :
+                        tag == TAG_STRING ? NVM2C_VK_STR :
+                        tag == TAG_ARRAY ? NVM2C_VK_U8ARR : NVM2C_VK_INT;
+                    slots[p - 1] = stack_pop_expect(b, &st, expected, "bstring builtin");
+                }
+                if (b->failed) goto done;
+                for (uint8_t p = 0; p < host->argc; ++p) {
+                    uint8_t tag = host_parameter(host, p);
+                    size_t used = strlen(arguments);
+                    snprintf(arguments + used, sizeof arguments - used, "%s%c[%d]", p ? ", " : "",
+                        tag == TAG_BSTRING ? 'v' : tag == TAG_STRING ? 's' : tag == TAG_ARRAY ? 'a' : 't', slots[p]);
+                }
+                snprintf(expression, sizeof expression, "%s(%s)", host->c_name, arguments);
             } else if (regex_adapter_contract(host)) {
                 char arguments[160] = "";
                 int slots[3] = {0};
@@ -6953,7 +7009,7 @@ static void emit_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t idx,
                 snprintf(expression, sizeof expression, "%s()", host->c_name);
             }
             if (host->result == TAG_VOID) nvm2c_printf(b, "    %s;\n", expression);
-            else if (host->result == TAG_OPAQUE) stack_push_value(b, &st, expression);
+            else if (host->result == TAG_OPAQUE || host->result == TAG_BSTRING) stack_push_value(b, &st, expression);
             else if (regex_integer_array(host)) stack_push_iarray(b, &st, expression, NVM2C_VK_ARR);
             else if (byte_array_result_adapter(host)) stack_push_iarray(b, &st, expression, NVM2C_VK_U8ARR);
             else if (sort_kind != NVM2C_VK_UNK) {
@@ -8081,6 +8137,151 @@ static void emit_host_str_join(Nvm2cBuf *b) {
 }
 
 /* I mirror vm_bytes_from_string: a null string yields an empty array. */
+static void emit_bstr_adapters(Nvm2cBuf *b, const NvmModule *mod) {
+    int used = 0;
+    for (uint32_t i = 0; i < mod->import_count; ++i) {
+        if (bstr_adapter_contract(import_host(mod, i))) { used = 1; break; }
+    }
+    if (!used) return;
+    nvm2c_puts(b,
+        "typedef struct nbstr_s { struct nbstr_s *next; uint32_t len; int is_utf8; uint8_t data[]; } nbstr_t;\n"
+        "static nbstr_t *nbstr_head;\n"
+        "static int nbstr_atexit_set;\n"
+        "static void nbstr_cleanup_all(void) {\n"
+        "    while (nbstr_head) { nbstr_t *cur = nbstr_head; nbstr_head = cur->next; free(cur); }\n"
+        "}\n"
+        "static inline nbstr_t *nbstr_alloc(const uint8_t *data, uint32_t len) {\n"
+        "    if ((uint64_t)len + sizeof(nbstr_t) + 1 > SIZE_MAX) NVM2C_ABORT();\n"
+        "    nbstr_t *s = (nbstr_t *)malloc(sizeof(nbstr_t) + (size_t)len + 1);\n"
+        "    if (!s) NVM2C_ABORT();\n"
+        "    if (!nbstr_atexit_set) { nbstr_atexit_set = 1; atexit(nbstr_cleanup_all); }\n"
+        "    s->next = nbstr_head; nbstr_head = s; s->len = len; s->is_utf8 = 0;\n"
+        "    if (len && data) memcpy(s->data, data, len);\n"
+        "    s->data[len] = 0;\n"
+        "    return s;\n"
+        "}\n"
+        "static inline nbstr_t *nvalue_require_bstring(nmap_value v) {\n"
+        "    if (v.kind != 6 || !v.text) NVM2C_ABORT();\n"
+        "    return (nbstr_t *)v.text;\n"
+        "}\n"
+        "static inline int nbstr_utf8_check(const uint8_t *d, uint32_t n) {\n"
+        "    uint32_t i = 0;\n"
+        "    while (i < n) {\n"
+        "        uint8_t c = d[i], lo = 0x80, hi = 0xBF;\n"
+        "        uint32_t need = 0;\n"
+        "        if (c <= 0x7F) { i++; continue; }\n"
+        "        if (c >= 0xC2 && c <= 0xDF) need = 2;\n"
+        "        else if (c == 0xE0) { need = 3; lo = 0xA0; }\n"
+        "        else if (c >= 0xE1 && c <= 0xEC) need = 3;\n"
+        "        else if (c == 0xED) { need = 3; hi = 0x9F; }\n"
+        "        else if (c == 0xEE || c == 0xEF) need = 3;\n"
+        "        else if (c == 0xF0) { need = 4; lo = 0x90; }\n"
+        "        else if (c >= 0xF1 && c <= 0xF3) need = 4;\n"
+        "        else if (c == 0xF4) { need = 4; hi = 0x8F; }\n"
+        "        else return 0;\n"
+        "        if (need > n - i) return 0;\n"
+        "        if (d[i + 1] < lo || d[i + 1] > hi) return 0;\n"
+        "        for (uint32_t k = 2; k < need; ++k) if (d[i + k] < 0x80 || d[i + k] > 0xBF) return 0;\n"
+        "        i += need;\n"
+        "    }\n"
+        "    return 1;\n"
+        "}\n"
+        "static inline int nbstr_seq_len(uint8_t b) {\n"
+        "    if ((b & 0x80u) == 0) return 1;\n"
+        "    if ((b & 0xE0u) == 0xC0u) return 2;\n"
+        "    if ((b & 0xF0u) == 0xE0u) return 3;\n"
+        "    if ((b & 0xF8u) == 0xF0u) return 4;\n"
+        "    return 0;\n"
+        "}\n"
+        "static inline nmap_value nhost_bstr_new(const char *cstr) {\n"
+        "    if (!cstr) cstr = \"\";\n"
+        "    size_t len = strlen(cstr);\n"
+        "    if (len > UINT32_MAX) NVM2C_ABORT();\n"
+        "    return (nmap_value){6, 0, (char *)nbstr_alloc((const uint8_t *)cstr, (uint32_t)len)};\n"
+        "}\n"
+        "static inline nmap_value nhost_bstr_new_binary(narr_t bytes) {\n"
+        "    if (!bytes || !bytes->len) return (nmap_value){6, 0, (char *)nbstr_alloc(NULL, 0)};\n"
+        "    if (bytes->len > UINT32_MAX) NVM2C_ABORT();\n"
+        "    nbstr_t *s = nbstr_alloc(NULL, (uint32_t)bytes->len);\n"
+        "    for (size_t i = 0; i < bytes->len; ++i) s->data[i] = (uint8_t)bytes->data[i];\n"
+        "    return (nmap_value){6, 0, (char *)s};\n"
+        "}\n"
+        "static inline int64_t nhost_bstr_length(nmap_value v) { return (int64_t)nvalue_require_bstring(v)->len; }\n"
+        "static inline int64_t nhost_bstr_byte_at(nmap_value v, int64_t idx) {\n"
+        "    nbstr_t *s = nvalue_require_bstring(v);\n"
+        "    if (idx < 0 || (uint64_t)idx >= (uint64_t)s->len) return 0;\n"
+        "    return (int64_t)s->data[(uint32_t)idx];\n"
+        "}\n"
+        "static inline nmap_value nhost_bstr_concat(nmap_value av, nmap_value bv) {\n"
+        "    nbstr_t *a = nvalue_require_bstring(av), *b = nvalue_require_bstring(bv);\n"
+        "    uint64_t total = (uint64_t)a->len + (uint64_t)b->len;\n"
+        "    if (total > UINT32_MAX) NVM2C_ABORT();\n"
+        "    nbstr_t *out = nbstr_alloc(NULL, (uint32_t)total);\n"
+        "    if (a->len) memcpy(out->data, a->data, a->len);\n"
+        "    if (b->len) memcpy(out->data + a->len, b->data, b->len);\n"
+        "    out->is_utf8 = a->is_utf8 && b->is_utf8;\n"
+        "    return (nmap_value){6, 0, (char *)out};\n"
+        "}\n"
+        "static inline nmap_value nhost_bstr_substring(nmap_value v, int64_t start, int64_t len) {\n"
+        "    nbstr_t *s = nvalue_require_bstring(v);\n"
+        "    if (start < 0 || len < 0) return (nmap_value){6, 0, (char *)nbstr_alloc(NULL, 0)};\n"
+        "    if ((uint64_t)start >= (uint64_t)s->len) {\n"
+        "        nbstr_t *e = nbstr_alloc(NULL, 0); e->is_utf8 = 1; return (nmap_value){6, 0, (char *)e};\n"
+        "    }\n"
+        "    uint32_t us = (uint32_t)start, rem = s->len - us;\n"
+        "    uint32_t ul = (uint64_t)len > (uint64_t)rem ? rem : (uint32_t)len;\n"
+        "    nbstr_t *out = nbstr_alloc(s->data + us, ul);\n"
+        "    if (s->is_utf8) out->is_utf8 = nbstr_utf8_check(out->data, out->len);\n"
+        "    return (nmap_value){6, 0, (char *)out};\n"
+        "}\n"
+        "static inline int64_t nhost_bstr_equals(nmap_value av, nmap_value bv) {\n"
+        "    nbstr_t *a = nvalue_require_bstring(av), *b = nvalue_require_bstring(bv);\n"
+        "    return a->len == b->len && (a->len == 0 || memcmp(a->data, b->data, a->len) == 0);\n"
+        "}\n"
+        "static inline int64_t nhost_bstr_validate_utf8(nmap_value v) {\n"
+        "    nbstr_t *s = nvalue_require_bstring(v);\n"
+        "    s->is_utf8 = nbstr_utf8_check(s->data, s->len);\n"
+        "    return s->is_utf8;\n"
+        "}\n"
+        "static inline int64_t nhost_bstr_utf8_length(nmap_value v) {\n"
+        "    nbstr_t *s = nvalue_require_bstring(v);\n"
+        "    if (!s->is_utf8) return -1;\n"
+        "    int64_t count = 0; uint32_t i = 0;\n"
+        "    while (i < s->len) {\n"
+        "        int seq = nbstr_seq_len(s->data[i]);\n"
+        "        if (seq <= 0 || (uint32_t)seq > s->len - i) return -1;\n"
+        "        i += (uint32_t)seq; count++;\n"
+        "    }\n"
+        "    return count;\n"
+        "}\n"
+        "static inline int64_t nhost_bstr_utf8_char_at(nmap_value v, int64_t char_index) {\n"
+        "    nbstr_t *s = nvalue_require_bstring(v);\n"
+        "    if (!s->is_utf8 || char_index < 0) return -1;\n"
+        "    int64_t cur = 0; uint32_t i = 0;\n"
+        "    while (i < s->len) {\n"
+        "        uint8_t byte = s->data[i]; int seq = nbstr_seq_len(byte);\n"
+        "        if (seq <= 0 || (uint32_t)seq > s->len - i) return -1;\n"
+        "        if (cur == char_index) {\n"
+        "            if (seq == 1) return byte;\n"
+        "            if (seq == 2) return ((int64_t)(byte & 0x1Fu) << 6) | (s->data[i + 1] & 0x3Fu);\n"
+        "            if (seq == 3) return ((int64_t)(byte & 0x0Fu) << 12) | ((int64_t)(s->data[i + 1] & 0x3Fu) << 6) | (s->data[i + 2] & 0x3Fu);\n"
+        "            if (seq == 4) return ((int64_t)(byte & 0x07u) << 18) | ((int64_t)(s->data[i + 1] & 0x3Fu) << 12) | ((int64_t)(s->data[i + 2] & 0x3Fu) << 6) | (s->data[i + 3] & 0x3Fu);\n"
+        "            return -1;\n"
+        "        }\n"
+        "        i += (uint32_t)seq; cur++;\n"
+        "    }\n"
+        "    return -1;\n"
+        "}\n"
+        "static inline const char *nhost_bstr_to_cstr(nmap_value v) {\n"
+        "    nbstr_t *s = nvalue_require_bstring(v);\n"
+        "    size_t n = 0; while (n < s->len && s->data[n] != 0) n++;\n"
+        "    char *out = nstr_allocate(n);\n"
+        "    if (n) memcpy(out, s->data, n);\n"
+        "    return out;\n"
+        "}\n"
+        "static inline void nhost_bstr_free(nmap_value v) { (void)nvalue_require_bstring(v); }\n");
+}
+
 static void emit_host_bytes_from_string(Nvm2cBuf *b) {
     nvm2c_puts(b,
         "static inline narr_t nhost_bytes_from_string(const char *text) {\n"
@@ -8834,7 +9035,7 @@ static char *nvm2c_emit_core(const NvmModule *mod, char *err, size_t err_len
         if (host && host->result == TAG_STRING)
             b.has_owned_strings = 1;
         if (context_artifact_adapter(host)) b.has_maps = 1;
-        if (regex_adapter_contract(host)) b.has_maps = 1;
+        if (regex_adapter_contract(host) || bstr_adapter_contract(host)) b.has_maps = 1;
     }
     int has_global_store = 0, has_array_constructor = 0;
     /* The tagged map runtime also provides shared frame/aggregate root tracing.
@@ -8869,10 +9070,10 @@ static char *nvm2c_emit_core(const NvmModule *mod, char *err, size_t err_len
             nvm2c_fail(&b, "function %u: arity exceeds local_count", f);
             return NULL;
         }
-        if (fn->result_tag == TAG_U8 || fn->result_tag == TAG_ENUM || fn->result_tag == TAG_OPAQUE || (fn->result_tag == TAG_FUNCTION || fn->result_tag == TAG_CLOSURE)) b.has_maps = 1;
+        if (fn->result_tag == TAG_U8 || fn->result_tag == TAG_ENUM || fn->result_tag == TAG_OPAQUE || fn->result_tag == TAG_BSTRING || (fn->result_tag == TAG_FUNCTION || fn->result_tag == TAG_CLOSURE)) b.has_maps = 1;
         if (mod->function_param_types && mod->function_param_types[f])
             for (uint16_t p = 0; p < fn->arity; ++p)
-                if (mod->function_param_types[f][p] == TAG_U8 || mod->function_param_types[f][p] == TAG_ENUM || mod->function_param_types[f][p] == TAG_OPAQUE || (mod->function_param_types[f][p] == TAG_FUNCTION || mod->function_param_types[f][p] == TAG_CLOSURE)) b.has_maps = 1;
+                if (mod->function_param_types[f][p] == TAG_U8 || mod->function_param_types[f][p] == TAG_ENUM || mod->function_param_types[f][p] == TAG_OPAQUE || mod->function_param_types[f][p] == TAG_BSTRING || (mod->function_param_types[f][p] == TAG_FUNCTION || mod->function_param_types[f][p] == TAG_CLOSURE)) b.has_maps = 1;
         if ((size_t)fn->local_count + fn->upvalue_count > b.local_width)
             b.local_width = (size_t)fn->local_count + fn->upvalue_count;
         if (fn->upvalue_count > b.record_width) b.record_width = fn->upvalue_count;
@@ -9059,7 +9260,7 @@ static char *nvm2c_emit_core(const NvmModule *mod, char *err, size_t err_len
                     if (*kind != NVM2C_VK_UNK) continue;
                     uint8_t declared = tags[p] == TAG_INT ? NVM2C_VK_INT :
                         (tags[p] == TAG_U8 || tags[p] == TAG_ENUM || tags[p] == TAG_OPAQUE ||
-                         tags[p] == TAG_ARRAY) ? NVM2C_VK_VALUE :
+                         tags[p] == TAG_ARRAY || tags[p] == TAG_BSTRING) ? NVM2C_VK_VALUE :
                         tags[p] == TAG_BOOL ? NVM2C_VK_BOOL :
                         tags[p] == TAG_FLOAT ? NVM2C_VK_FLOAT :
                         tags[p] == TAG_STRING ? NVM2C_VK_STR :
@@ -9696,6 +9897,7 @@ static char *nvm2c_emit_core(const NvmModule *mod, char *err, size_t err_len
         if (module_uses_host(mod, "nhost_bytes_from_string")) emit_host_bytes_from_string(&b);
         if (module_uses_host(mod, "nhost_string_from_bytes")) emit_host_string_from_bytes(&b);
         if (module_uses_host(mod, "nhost_str_join")) emit_host_str_join(&b);
+        emit_bstr_adapters(&b, mod);
         emit_regex_adapters(&b, mod);
         if (need_sort) emit_array_sort(&b);
         emit_walk_adapters(&b, mod);
