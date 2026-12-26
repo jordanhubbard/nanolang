@@ -5294,3 +5294,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-26T03:00:18Z] I restore my user guide snippet gate by putting its direct argument reads inside explicit unsafe blocks (#1844). (task:01a2b047, by:Software Engineer/software_engineer)
 - [2026-12-26T03:28:32Z] I keep my embedded managed runtime byte-stable in Git checkouts and rerun SDL extern qualification when checkout attributes change (#1845). (task:01a2af18, by:Software Engineer/software_engineer)
 - [2026-12-26T04:10:04Z] I verify my original bootstrap checksums before runtime format qualification and retain paired Linux and Darwin receipts. (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-26T05:41:10Z] I distinguish seed-only format results from fresh-stage qualification and use my selected Clang for translator function-type checks (#1097). (task:01a274ef, by:Software Engineer/software_engineer)
