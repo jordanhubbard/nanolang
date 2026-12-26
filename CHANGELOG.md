@@ -5274,3 +5274,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T15:41:06Z] I restore the source 869 upload ahead of supplemental gates and index the second paired collection replay (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T15:31:31Z] I diagnose unary numeric array negation at my NanoISA publication boundary (task:01a2adcd, by:Software Engineer/software_engineer)
 - [2026-12-25T15:49:38Z] I retain my paired opaque parser and C unit evidence before the original corpus replay (#1098). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-26T04:11:09Z] I verify my hosted Linux and Apple opaque parser and C unit receipts and record the remaining corpus failures (#1098). (task:01a274ef, by:Software Engineer/software_engineer)
