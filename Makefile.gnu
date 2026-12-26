@@ -4375,6 +4375,11 @@ BOOTSTRAP_TOOL_BINARIES = $(addprefix $(BIN_DIR)/,nano_virt nano_vm nanoisa nvm2
 
 bootstrap1: $(SENTINEL_BOOTSTRAP1)
 
+.PHONY: test-long-path-bootstrap
+LONG_PATH_BOOTSTRAP_JOBS ?= 4
+test-long-path-bootstrap:
+	python3 scripts/qualify_long_path_bootstrap.py --make "$(MAKE_COMMAND)" --jobs "$(LONG_PATH_BOOTSTRAP_JOBS)"
+
 $(SENTINEL_BOOTSTRAP1): $(SENTINEL_BOOTSTRAP0) $(MODULE_INDEX) $(SELFHOST_SOURCES) Makefile.gnu $(BOOTSTRAP_NANOISA_INPUTS) $(BOOTSTRAP_TOOL_BINARIES) | nano_virt nano_vm nanoisa_dump nvm2c nvm2c-runtime
 	@rm -f $(SENTINEL_BOOTSTRAP1) $(SENTINEL_BOOTSTRAP2) $(SENTINEL_BOOTSTRAP3)
 	@$(BOOTSTRAP_ENV) $(BOOTSTRAP_NANOISA) stage1 --timeout $(BOOTSTRAP_NANOISA_TIMEOUT)
@@ -4737,6 +4742,7 @@ help:
 	@echo "  make build              - Build compiler (3-stage bootstrap)"
 	@echo "  make vm                 - Build NanoISA VM backend (nano_virt, nano_vm, nano_cop, nano_vmd, nanoisa, nvm2c)"
 	@echo "  make bootstrap          - TRUE 3-stage bootstrap (GCC-style)"
+	@echo "  make test-long-path-bootstrap - I build Stage 1 from a fresh long-path checkout of HEAD"
 	@echo "  make test               - Build + run all tests (auto-detect best compiler)"
 	@echo "  make test-github        - Run tests; on failures, auto-create/update GitHub issues"
 	@echo ""
