@@ -2,7 +2,7 @@
 import json
 
 PROVIDERS = ['src/nanovm/heap.c', 'src/nanovm/heap_cycles.c', 'src/nanovm/value.c',
-             'src/nanoisa/isa.c']
+             'src/nanoisa/isa.c', 'src/utf8.c']
 
 
 def compile_flags(extra, runtime):
