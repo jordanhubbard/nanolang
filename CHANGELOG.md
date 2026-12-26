@@ -5297,3 +5297,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-26T03:38:41Z] I bind my early grouped-match qualification to the original bootstrap receipt and retain its evidence before supplemental builds (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-26T04:21:20Z] I reconcile my grouped qualification with the early opaque parser and format uploads and retain both original bootstrap checks (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-26T04:15:56Z] I record my byte-stable Git checkout and integrated Windows ARM64 SDL verification (#1845). (task:01a2b087, by:Software Engineer/software_engineer)
+- [2026-12-26T04:45:01Z] I report my self-hosted compiler wall times and collect hosted samples against v5.1.0 before revising compile budgets (#1050). (task:01a274ef, by:Software Engineer/software_engineer)

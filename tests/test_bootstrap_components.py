@@ -31,6 +31,9 @@ class BootstrapComponents(unittest.TestCase):
         with tempfile.TemporaryDirectory(prefix='nano-component-recipes-') as tmp:
             root = Path(tmp)
             shutil.copyfile(ROOT / 'Makefile.gnu', root / 'Makefile.gnu')
+            (root / 'scripts').mkdir()
+            timing = 'scripts/selfhost_compile_timing.py'
+            shutil.copyfile(ROOT / timing, root / timing)
             compiler = root / 'compiler'
             compiler.write_text(STUB)
             compiler.chmod(0o755)
@@ -119,6 +122,8 @@ class BootstrapComponents(unittest.TestCase):
                          ['parser_driver.nano', 'typecheck_driver.nano', 'nanoisa_driver.nano'])
         self.assertEqual(stamps, (True, True))
         self.assertIn('nanoisa_emitter entry assertions passed', result.stdout)
+        for component in ('parser', 'typecheck', 'nanoisa_emitter'):
+            self.assertRegex(result.stdout, rf'stage2-{component} elapsed_seconds=\d+\.\d+ outcome=passed')
 
     def test_failed_component_compile_or_entry_refuses_validation_stamp(self):
         for failure in ('FAIL_COMPILE', 'FAIL_ENTRY'):
@@ -126,6 +131,8 @@ class BootstrapComponents(unittest.TestCase):
                 result, calls, stamps = self.run_recipe(**{failure: 'nanoisa_emitter'})
                 self.assertNotEqual(result.returncode, 0)
                 self.assertFalse(stamps[1])
+                if failure == 'FAIL_COMPILE':
+                    self.assertRegex(result.stdout, r'stage2-nanoisa_emitter elapsed_seconds=\d+\.\d+ outcome=failed')
                 self.assertEqual(Path(calls[-1][0]).name, 'nanoisa_driver.nano')
 
     def test_profile_uses_diagnostic_seed_and_propagates_failures(self):

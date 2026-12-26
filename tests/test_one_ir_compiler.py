@@ -1,4 +1,5 @@
 """I require a native compiler built from bytecode to compile a real program."""
+from contextlib import nullcontext
 import os
 import re
 from pathlib import Path
@@ -9,6 +10,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
+from scripts.selfhost_compile_timing import compile_timing
 from tests.native_process import native_compile_timeout, run_captured
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -134,15 +136,17 @@ class OneIrCompiler(unittest.TestCase):
                 self.run_checked([cc, "-std=c11", "-Wall", "-Wextra", "-Werror", source, "-o", binary], build=True)
                 self.run_checked([binary])
 
-    def run_checked(self, args, timeout=180, extra_env=None, *, build=False):
+    def run_checked(self, args, timeout=180, extra_env=None, *, build=False, timing_label=None):
         env = dict(os.environ, NANO_MODULE_PATH=str(ROOT / "modules"))
         env.update(extra_env or {})
         try:
-            result = run_captured(args, cwd=ROOT, env=env, timeout=timeout, build=build)
+            with compile_timing(timing_label) if timing_label else nullcontext():
+                result = run_captured(args, cwd=ROOT, env=env, timeout=timeout, build=build)
+                self.assertEqual(result.returncode, 0,
+                                 f"I failed {args[0]}\n" +
+                                 (result.stdout + result.stderr).decode(errors="replace")[-6000:])
         except subprocess.TimeoutExpired as error:
             self.fail(f"I exceeded {error.timeout}s running {args[0]}")
-        self.assertEqual(result.returncode, 0,
-                         f"I failed {args[0]}\n" + (result.stdout + result.stderr).decode(errors="replace")[-6000:])
         return result.stdout
 
     def test_global_discovery_rebuilds_optional_boolean_join_facts(self):
@@ -394,13 +398,14 @@ static inline void tracked_free(void *p) {
             seed, module, source, compiler = (work / name for name in
                                               ("seed", "compiler.nvm", "compiler.c", "compiler"))
             self.run_checked([ROOT / "bin/nanoc_c", ROOT / "src_nano/nanoc_v06.nano",
-                              "-o", seed], timeout=600)
+                              "-o", seed], timeout=600, timing_label="one-ir-nanoc_v06-c-seed")
             # I retain the canonical frontend's dependency and root shadow checks.
             # This compile takes about 356 seconds of CPU on a development machine, and
             # hosted ubuntu-latest and xcode-27 both exceeded the former 600-second
             # budget, so I allow it 1500 seconds.
             self.run_checked([seed, ROOT / "src_nano/nanoc_v06.nano", "--emit-nvm",
-                              "-o", module], timeout=1500, extra_env=helper_env)
+                              "-o", module], timeout=1500, extra_env=helper_env,
+                             timing_label="one-ir-nanoc_v06-selfhost")
             self.assertGreater(module.stat().st_size, 0)
             self.run_checked([ROOT / "bin/nvm2c", module, "-o", source], timeout=240)
             self.assert_no_vm_wrapper(source.read_text())

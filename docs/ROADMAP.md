@@ -1093,6 +1093,26 @@ Before I reconcile the translator base, PR #1168 selects `c88e85d600` with the #
 - [x] Under #1357 I derive every metadata readback counter view (`checks`, `check_counts`, `count`, `unique_check_labels`) from one completed CHECKS state after final pin verification. My frozen `readback1356.py` built the header views at line 105, before the line-106 pin loop, and kept `check_counts` as a live CHECKS alias, so its retained report says 1559511 calls/9843 labels in the header and 1564120/14452 in the map (exactly 4609 late pin checks). `docs/evidence/metadata-counter-views-1357/` keeps the byte-identical frozen reader and a corrected `readback1357.candidate.py.txt` that changes only the report tail. `scripts/metadata_counter_views.py` freezes and verifies the views and can write a *separate* refreshed-views document for a retained raw report: it binds the raw sha256, never overwrites, keeps every other field and false authority flag, and refuses to run unless an approval names that exact sha256 and denies replay. `make test-metadata-counter-views` (13 tests) runs the real tails of both readers on synthetic inputs. These counts are metadata bookkeeping, not independent assertions.
 - [ ] Under #1357 an independent reviewer approves, and then I run, the metadata-only counter refresh (or the corrected candidate reader) against the retained `fourpub1355b20261206/readback.json` (sha256 `0fc6384b…f2`) on its source host, with no target, control, API or worker replay. Result review has already classified the discrepancy as low and nonblocking for narrow qualification.
 
+## I measure my self-hosted compiler budgets (#1050)
+
+- [ ] Under [#1050](https://github.com/jordanhubbard/nanolang/issues/1050) I report each legacy Stage 2 component and the One IR compiler-product builds in CI. I time the compiler commands at their existing deadlines and keep unsuccessful runs distinct from completed compiles.
+- [ ] I collect repeated wall-clock samples for parser, typecheck, emitter and `nanoc_v06` on Ubuntu, xcode-27 and Ubuntu with ASan/UBSan. I retain source and toolchain identity for every sample. My Darwin capture-tool admission is tracked under #1049.
+- [ ] I compare instrumented typecheck runs with v5.1.0 under the same runner and toolchain profile. I keep the tag and candidate samples visible with their spread.
+- [ ] I set each gate budget from completed samples and document the headroom. I retain my existing budgets during collection.
+
+I recover these wall-clock samples from the installed compiler's legacy Stage 2 recipe. The Ubuntu ASan/UBSan jobs compiled different source revisions. I count each 3,600-second alarm as a lower bound on completion time.
+
+| Hosted job | Parser (s) | Typecheck (s) | Emitter (s) |
+| --- | ---: | ---: | ---: |
+| [v5.1.0](https://github.com/jordanhubbard/nanolang/actions/runs/48867193551/job/150365223221) | 699 | 1,946 | ≥3,600 |
+| [50408697717](https://github.com/jordanhubbard/nanolang/actions/runs/50408697717/job/155615963054) | 701 | 1,954 | ≥3,600 |
+| [50393849759](https://github.com/jordanhubbard/nanolang/actions/runs/50393849759/job/155614412027) | 727 | 2,074 | ≥3,600 |
+| [50418356977](https://github.com/jordanhubbard/nanolang/actions/runs/50418356977/job/155614390544) | 422 | 1,219 | 2,399 |
+
+My parser median is 700 s across four completions (422–727 s). My typecheck median is 1,950 s across four completions (1,219–2,074 s). I have one completed emitter sample and three censored samples. The later typecheck results range from 37% below to 7% above the tag sample, so I need repeated runs under the same pinned profile to decide whether typecheck regressed. I have no `nanoc_v06` observation in this cohort. The [current Darwin qualification](https://github.com/jordanhubbard/nanolang/actions/runs/51847691458/job/160292967505) stopped at capture-tool identity selection before compilation.
+
+My focused timing workflow keeps the hosted compiler-product C seed build and self-hosted module emission distinct. I pair the current and tagged ASan/UBSan legs by runner label, pinned toolchain, sanitizer flags and invocation order. I record the runner and compiler in every receipt and repeat the workflow for a distribution. I count job caps, failures and killed compiles as incomplete samples. The 7,200-second per-command collection cap applies only in that workflow.
+
 ## My Memory Sanitizers time budget (#1383)
 
 - [ ] I qualify the explicit-generic constructor fixture's installed Stage 2 emitter within 3,600 seconds. In [run 51338581434](https://github.com/jordanhubbard/nanolang/actions/runs/51338581434/job/158805445840), shard 7 reaches this component deadline before the fixture produces its emitter. On the same run shard 1 reaches the separate 120-minute step limit in the source-borrow Stage 2 emitter after 2,517.1 and 2,597.5 seconds of Stage 1 emitter and shadow setup. I verify 18 Actions ZIPs and count 403 passes, 16 failures and 46 targets without terminal results. My aggregate fails.

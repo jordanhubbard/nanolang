@@ -4220,7 +4220,7 @@ $(OBJ_DIR)/eval/%.o: $(SRC_DIR)/eval/%.c $(HEADERS) | $(OBJ_DIR) $(OBJ_DIR)/eval
 
 stage2: $(SENTINEL_STAGE2)
 
-$(SENTINEL_STAGE2): $(SENTINEL_STAGE1) $(SELFHOST_SOURCES) Makefile.gnu
+$(SENTINEL_STAGE2): $(SENTINEL_STAGE1) $(SELFHOST_SOURCES) Makefile.gnu scripts/selfhost_compile_timing.py
 	@echo ""
 	@echo "=========================================="
 	@echo "Stage 2: Building Self-Hosted Components"
@@ -4244,7 +4244,8 @@ $(SENTINEL_STAGE2): $(SENTINEL_STAGE1) $(SELFHOST_SOURCES) Makefile.gnu
 		log="$(COMPONENT_LOG_DIR)/stage2_$$comp.log"; \
 		echo "  Building $$comp..."; \
 		rm -f "$$out" "$$log"; \
-		if $(TIMEOUT_CMD) $(COMPILER) "$(SRC_NANO_DIR)/$$src.nano" -o "$$out" >"$$log" 2>&1; then \
+		if python3 scripts/selfhost_compile_timing.py "stage2-$$comp" "$$log" \
+			$(TIMEOUT_CMD) $(COMPILER) "$(SRC_NANO_DIR)/$$src.nano" -o "$$out"; then \
 			if [ -x "$$out" ]; then \
 				echo "    ✓ $$comp compiled successfully"; \
 				success=$$((success + 1)); \

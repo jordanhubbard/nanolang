@@ -1,0 +1,118 @@
+name: Self-hosted compile timings
+
+on:
+  push:
+    branches: ['vteam/nanolang-work-*']
+    paths: ['.github/workflows/selfhost-compile-timings.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  timings:
+    name: Compile timings (${{ matrix.profile }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - profile: ubuntu
+            runner: ubuntu-24.04
+          - profile: xcode-27
+            runner: xcode-27
+          - profile: asan
+            runner: ubuntu-latest
+            asan: true
+          - profile: asan-v5.1.0
+            runner: ubuntu-latest
+            asan: true
+            baseline: true
+          - profile: asan-one-ir
+            runner: ubuntu-latest
+            asan: true
+            one_ir_only: true
+    env:
+      NANO_SHADOW_TIMEOUT_SECONDS: ${{ matrix.asan && '300' || '120' }}
+      BOOTSTRAP_NANOISA_TIMEOUT: ${{ matrix.asan && '10800' || '5400' }}
+      # I use a finite collection cap to observe slower compiles without editing
+      # the gate budgets. A compile at this cap is still an incomplete sample.
+      CMD_TIMEOUT: '7200'
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        if: matrix.baseline
+        with:
+          # I compare with the source at my published v5.1.0 tag.
+          ref: 8e56a27ab538f7b8727009d33ad999dac177b122
+          path: baseline
+          persist-credentials: false
+
+      - name: Install Ubuntu dependencies
+        if: runner.os == 'Linux' && !matrix.asan
+        run: |
+          ./scripts/ci-apt-install.sh build-essential pkg-config libssl-dev libffi-dev \
+            libsqlite3-dev libsdl2-dev libsdl2-image-dev libsdl2-mixer-dev \
+            libsdl2-ttf-dev libutf8proc-dev python3-yaml
+
+      - name: Install Darwin dependencies and select qualified capture tools
+        if: runner.os == 'macOS'
+        run: |
+          ./scripts/ci-brew-install.sh llvm pkg-config openssl sqlite sdl2 \
+            sdl2_image sdl2_mixer sdl2_ttf utf8proc
+          printf 'CC=%s/bin/clang\n' "$(brew --prefix llvm)" >> "$GITHUB_ENV"
+          python3 -c 'import yaml' || python3 -m pip install --break-system-packages --user pyyaml
+          python3 scripts/ci_select_capture_clang.py
+
+      - name: Load the pinned ASan/UBSan toolchain
+        if: matrix.asan
+        timeout-minutes: 35
+        run: |
+          archive="$RUNNER_TEMP/timings-image.tar"
+          NANO_CI_TIMING_OUTPUT="$RUNNER_TEMP/timings-image.env"
+          GITHUB_OUTPUT="$NANO_CI_TIMING_OUTPUT" python3 scripts/ci_container.py build "$archive"
+          NANO_CI_IMAGE_ID="$(sed -n 's/^image-id=//p' "$NANO_CI_TIMING_OUTPUT")"
+          NANO_CI_ARCHIVE_SHA256="$(sed -n 's/^archive-sha256=//p' "$NANO_CI_TIMING_OUTPUT")"
+          NANO_CI_IMAGE_PLATFORM="$(sed -n 's/^platform=//p' "$NANO_CI_TIMING_OUTPUT")"
+          export NANO_CI_IMAGE_ID NANO_CI_ARCHIVE_SHA256 NANO_CI_IMAGE_PLATFORM
+          python3 scripts/ci_container.py load "$archive"
+          {
+            printf 'NANO_CI_IMAGE_ID=%s\n' "$NANO_CI_IMAGE_ID"
+            printf 'NANO_CI_ARCHIVE_SHA256=%s\n' "$NANO_CI_ARCHIVE_SHA256"
+            printf 'NANO_CI_IMAGE_PLATFORM=%s\n' "$NANO_CI_IMAGE_PLATFORM"
+            echo 'CFLAGS=-Wall -Wextra -Werror -std=c99 -O3 -g -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer'
+            echo 'LDFLAGS=-lm -lcrypto -fsanitize=address,undefined'
+            echo 'ASAN_OPTIONS=detect_leaks=0'
+          } >> "$GITHUB_ENV"
+
+      - name: Record build identity and prepare compiler tools
+        id: prepare
+        timeout-minutes: 30
+        shell: bash
+        run: bash scripts/measure_selfhost_compiles.sh prepare
+
+      - name: Measure installed Stage 2 component builds
+        if: '!matrix.one_ir_only'
+        shell: bash
+        run: bash scripts/measure_selfhost_compiles.sh stage2 2>&1 | tee .test_output/selfhost-timings/components.log
+
+      - name: Measure nanoc_v06 native seed and self-hosted module
+        if: "!cancelled() && steps.prepare.outcome == 'success' && (!matrix.asan || matrix.one_ir_only)"
+        timeout-minutes: 245
+        shell: bash
+        run: bash scripts/measure_selfhost_compiles.sh one-ir 2>&1 | tee .test_output/selfhost-timings/one-ir-timings.log
+
+      - name: Retain timings and compile logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: selfhost-timings-${{ matrix.profile }}-attempt-${{ github.run_attempt }}
+          path: |
+            .test_output/selfhost-timings/*.log
+            obj/bootstrap-nanoisa/run-*/*.log
+            baseline/obj/bootstrap-nanoisa/run-*/*.log
+          retention-days: 30
